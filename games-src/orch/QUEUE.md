@@ -9,9 +9,9 @@ Status: ready, running, look (coordinator looks), owner (waits for his yes), blo
 | 5 | Loosened battery brake into all games, ONE build | owner | Haiku | 0 | Nightrun freeze repair live 19:41 (`nightrun/proof/exit-REPORT.md`); not proven on a real card | owner | - | 0 | his word |
 | 6 | Overdrive live | owner | - | 0 | Nightrun freeze repair live 19:41 (`nightrun/proof/exit-REPORT.md`); not proven on a real card | owner | - | 0 | his word |
 | 7 | Contact sheets of held back games, one deploy | ready | Sonnet | 0 | Nightrun freeze repair live 19:41 (`nightrun/proof/exit-REPORT.md`); not proven on a real card | owner | - | 0 | his word |
-| 8 | Nightrun flight over the avenue, round 6 on the test page; phone: enemies get lost in the traffic | owner | - | 0 | his yes = normal look, live |
+| 8 | Nightrun flight over the avenue: twelve passes, enemies on the phone (round 6 is on the test page) | running since 19:57 | Opus | 0 | beside the taxi film, then owner, live |
 | 0 | Nightrun freeze repair live 19:41 (`nightrun/proof/exit-REPORT.md`); not proven on a real card | owner | - | 0 | his word |
-| 13 | Clockwork Cadets by night, round 4 on `games/test/clockwork-night/`; judge 5 to 7, no gain in two rounds: pieces pile up, phone small | owner | - | 0 | his word first, then figures apart and a closer phone view |
+| 13 | Clockwork Cadets by night: twelve passes, no piles (round 4 is on the test page) | running since 19:57 | Opus | 0 | beside the taxi film, then owner |
 | 14 | Nebula Aces space battle: live behind `?look=film` (publishing 19:26), then finished | running since 19:26 | Opus | 0 | Nightrun freeze repair live 19:41 (`nightrun/proof/exit-REPORT.md`); not proven on a real card | owner | - | 0 | his word |
 | 15 | Crumb Robbery, Pancake Derby, Dome Sweet Dome: rules were done, no table; now playable tables on `games/test/<slug>/` | running since 19:29 | Opus x3 | 0 | Nightrun freeze repair live 19:41 (`nightrun/proof/exit-REPORT.md`); not proven on a real card | owner | - | 0 | his word |
 | 16 | Overdrive new version live (`next/publish.py --write`) | waits for 12 | - | 0 | Nightrun freeze repair live 19:41 (`nightrun/proof/exit-REPORT.md`); not proven on a real card | owner | - | 0 | his word |
