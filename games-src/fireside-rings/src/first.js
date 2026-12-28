@@ -41,10 +41,11 @@ const FR1 = (() => {
     }
     const m = r.discs.find(d => d.id === r.id), p = r.facts.some(f => f.type === 'twenty' && f.disc === r.id) ? 20 : m ? E.ptsAt(m.x, m.y) : 0;
     if (now.stage === 1) { last = e.G; last.left = [8, 8]; done([(p === 20 ? 'Your disc fell into the <b>hole: 20</b>.' : p === 15 ? 'Your disc lies in the <b>inner circle: 15</b>.' : p === 10 ? 'Your disc touches the inner circle. That is allowed, and <b>on a line the lower number counts: 10</b>.' : 'Your shot pushed a red disc to the inner circle. That counts too.'), 'When all discs are shot, <b>the most points on the table win the round</b>.'], worth()); return 'stop'; }
-    if (now.stage === 2) { done(['You hit it' + (miss ? '' : ' at once') + ': <b>everything stays where it stops</b>' + (p ? '. Yours lies on ' + p : '') + '.', 'Miss, and <b>your disc goes out</b>, with every red disc it moved.', 'No blue disc on the board: reach the inner circle, or your disc goes out.']); return 'stop'; }
+    if (now.stage === 2) { const fell = r.facts.some(f => f.type === 'twenty' && f.side === 1) ? ['Your shot put a <b>blue disc into the hole</b>: that 20 is Korbin’s.'] : []; done(['You hit it' + (miss ? '' : ' at once') + ': <b>everything stays where it stops</b>' + (p ? '. Yours lies on ' + p : '') + '.', ...fell, 'Miss, and <b>your disc goes out</b>, with every red disc it moved.', 'No blue disc on the board: reach the inner circle, or your disc goes out.']); return 'stop'; }
     const T = THREE[part], good = T.want(r, e.before); got[part] = good;
+    const fell = r.facts.some(f => f.type === 'twenty' && f.side === 1) ? 'A blue disc fell into the hole: 20 for Korbin.' : '';
     if (part === 2) { said3 = good ? T.yes : T.no; return; }   // now Korbin answers
-    part++; miss = 0; easy = false; again(pos(THREE[part].d), (good ? T.yes : T.no) + ' ' + START[part]); return 'stop';
+    part++; miss = 0; easy = false; again(pos(THREE[part].d), (fell || (good ? T.yes : T.no)) + ' ' + START[part]); return 'stop';
   }
   const got = [false, false, false]; let said3 = '';
   function again(G, said) { if (now.stage === 1 || now.stage === 3 || G.turn === 1) G.turn = 0; G.left = [8, 8]; lay(JSON.parse(JSON.stringify(G)), said); }
