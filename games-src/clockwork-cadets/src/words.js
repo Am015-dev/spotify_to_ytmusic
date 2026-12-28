@@ -116,18 +116,18 @@ window.CCWords = (function () { 'use strict';
   function steps(G) { var L = ['Pick', 'Slot', 'Lines']; if (G.m > 0 || G.waves) L.push('Beetles'); if (G.boss) L.push('King'); else if (D.MISSION[G.m].wall) L.push('Slag'); var at = STEP[G.phase]; return { list: L, now: at === undefined ? -1 : Math.min(at, L.length - 1) }; }
   /* aim, how we lose, and the number that counts down */
   function aim(G) {
-    var m = G.m, left = G.shards.filter(function (s) { return s.st !== 'gone'; }).length, top = G.suits.filter(function (s) { return s.r === 0; }).length, n = G.suits.length, a = '', l = '', k = '', x = null;
+    var m = G.m, left = G.shards.filter(function (s) { return s.st !== 'gone'; }).length, top = G.suits.filter(function (s) { return s.r === 0; }).length, n = G.suits.length, gun = G.boss ? 'His gun: ' + Math.max.apply(null, D.BLINE.map(function (e) { return G.boss.line[e].length; })) + ' of 3 orders' : '', a = '', l = '', k = '', x = null;
     if (m === 0) { a = left ? 'Break ' + pl(left, 'glass heart') : 'Fell all beetles: ' + Object.keys(G.bt).length + ' left'; l = 'You cannot lose here'; }
     if (m === 1) { a = 'Push the heart onto the pad'; l = 'Lost at 0'; k = 'heart'; x = G.bomb.hp; }
     if (m === 2) { a = 'Bring glass into the school: ' + G.home + ' of 3'; l = 'Lost at 0'; k = 'heart'; x = G.hp; }
-    if (m === 3) { a = 'Beat the king: ' + G.boss.hp + ' left'; l = 'Lost: his slot runs at 3'; }
+    if (m === 3) { a = 'Beat the king: ' + G.boss.hp + ' left'; l = gun; }
     if (m === 4) { a = 'All in the top row: ' + top + ' of ' + n; l = 'Lost: a beetle gets down'; }
     if (m === 5) { a = 'Heart to the pads: ' + G.pads + ' of 3'; l = 'Lost at 0'; k = 'heart'; x = G.bomb.hp; }
-    if (m === 6) { a = left ? 'Break ' + pl(left, 'glass heart') : 'All to the top row: ' + top + ' of ' + n; l = 'Lost: his slot runs at 3'; }
+    if (m === 6) { a = left ? 'Break ' + pl(left, 'glass heart') : 'All to the top row: ' + top + ' of ' + n; l = gun; }
     if (m === 7) { a = 'Glass onto the 4 middle runes: ' + G.home; l = 'Lost at 0'; k = 'heart'; x = G.hp; }
     if (m === 8) { a = 'Push the heart onto the far pad'; l = 'Lost at 0'; k = 'heart'; x = G.bomb.hp; }
     if (m === 9) { a = 'All in the top row: ' + top + ' of ' + n; l = 'Lost: the slag pushes you'; }
-    if (m === 10) { a = left ? 'Break ' + pl(left, 'glass heart') + ' first' : 'Beat the king: ' + G.boss.hp + ' left'; l = 'Lost: his slot runs at 3'; }
+    if (m === 10) { a = left ? 'Break ' + pl(left, 'glass heart') + ' first' : 'Beat the king: ' + G.boss.hp + ' left'; l = gun; }
     return { aim: a, lose: l, icon: k, n: x };
   }
   function coming(G) { var M = D.MISSION[G.m], L = [['Goal', M.goal], ['We lose', M.loss]]; M.rules.forEach(function (t) { L.push(['', t]); }); return L; }

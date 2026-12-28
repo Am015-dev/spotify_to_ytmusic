@@ -65,3 +65,9 @@ The other pictures are reused repo art, resized to 512 px or less (webp). Per so
 
 ## Eternal Decks art
 - No third-party art. Every picture is the owner's own shelf art reused (Doorkick Dungeon cards/media, Sands of Qamar media, Shipwreck Isle media), copied by `eternal-decks/tools-art.py`; list in `eternal-decks/ART-MAP.md`. Music: Doorkick Dungeon tracks. Fonts: the shared shell faces (Cinzel, Alegreya Sans, SIL OFL 1.1).
+
+## Clockwork Cadets (`clockwork-cadets/`)
+
+- All pictures, figures, board models and sounds are our own, made in code (`src/pics.js`, `src/flat.js`, `src/yard3d.js`, `src/sound.js`). No downloaded picture, model or sound.
+- three.js r158, MIT, Copyright © 2010-2023 three.js authors: inside `games/clockwork-cadets/models/yard3d.js` (its own licence line is kept there).
+- Letters: Alegreya Sans and Cinzel, SIL Open Font Licence 1.1, from `shell/fonts/`.
