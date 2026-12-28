@@ -495,7 +495,7 @@ function backSpots(p){
   if(!G||!myTurn('fig'))return;
   for(const m of figMoves(p)){
     if(m.act!=='back')continue;
-    const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);
+    const same=figMoves(p).filter(q=>q.act==='back'&&q.q===m.q&&q.w===m.w),n=same.findIndex(q=>q.k===m.k),[wx,wy]=m.q?[CAPMID[m.q][0]+(n-(same.length-1)/2)*44,CAPMID[m.q][1]]:m.w!=null?crownPos(m.w,G.whl.cr[m.w].findIndex(q=>q.p===p&&q.k===m.k)):spotWorld(G.sk[m.s],G.sl[m.s]);
     xpGlowBtn(m,p,wx,wy,xpSvg('firework'),'Take home','Take this figure home',()=>onExtra(m));
   }
   placeOverlay()}
@@ -503,7 +503,7 @@ function backSpots(p){
 function festCam(){
   if(!G||!myTurn('fig'))return;
   const keys=new Set([G.cur.k]);
-  for(const m of figMoves(sideToAct()))if((m.act==='esc'||m.act==='back')&&m.s!=null)keys.add(G.sk[m.s]);
+  for(const m of figMoves(sideToAct()))if(m.act==='esc'||m.act==='back')if(m.s!=null)keys.add(G.sk[m.s]);else for(const k of m.q?['0,0','3,2']:['0,0','3,3'])keys.add(k);
   if(keys.size<2)return;
   tweenView(frameCells([...keys].map(unkey),GLOWMIN(),CAMMAX()),400)}
 // the keep step: a glowing keep on each town tile; a tap builds the keep
@@ -624,7 +624,7 @@ function msgSpots(){
   xpClearSpots();
   for(const m of validMoves(s).filter(q=>q.act==='msg1')){
     if(m.s==null||m.s<0||G.sk[m.s]==null)continue;
-    const r=find(m.s),pts=majority(figsIn(r)).includes(s)?featPoints(G.fd[r],false):0;
+    const r=find(m.s),pts=m1Pts(G.fd[r],r,figsIn(r),s);
     const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);
     xpGlowBtn(m,s,wx,wy,xpSvg('letter'),pts+(pts===1?' pt':' pts'),'Score this follower alone: '+pts+(pts===1?' point':' points'),()=>performMove(m,s));
   }
@@ -1081,8 +1081,14 @@ const MSG_SHORT={road:'smallest road',town:'smallest town',priory:'smallest prio
 const MSG_SAY={road:'Points of your smallest open road.',town:'Points of your smallest open town.',priory:'Points of your smallest open priory.',pen:'2 points for each banner in your towns.',kn:'2 points for each of your followers in towns.',fa:'2 points for each of your farmers.',tile:'Lay one more tile now.',one:'Score one follower alone. It comes home.'};
 function msgPanel(){
   let p=$('#msgp');
-  if(!G||!G.ex||!G.ex.ms||G.step!=='msg'||!G.msgUp||G.over||UI.show||!myTurn('msg')){if(p)p.remove();return}
+  const mk=!!G&&!!G.ex&&!!G.ex.ms&&G.step==='mark'&&myTurn('mark')&&!UI.show&&!G.over;
+  if(!mk&&(!G||!G.ex||!G.ex.ms||G.step!=='msg'||!G.msgUp||G.over||UI.show||!myTurn('msg'))){if(p)p.remove();return}
   if(!p){p=document.createElement('div');p.id='msgp';p.setAttribute('role','group');p.setAttribute('aria-label','A royal message');document.body.appendChild(p)}
+  if(mk){const [s,n]=G.mkq[0],o=P(s);p.setAttribute('aria-label','Choose a score marker');
+    p.innerHTML=`<h3 class="bzh">${n} point${n===1?'':'s'}: which marker moves?</h3><p class="bzl">${s===G.cur.p?'On your turn a stop on 5 or 0, alone there, brings a message.':'Both are added up at the end. Messages come only on your own turn.'}</p><div class="bzbtns">${[0,1].map(i=>`<button type="button" class="bzb mkb" data-i="${i}">${i?xpSvg('letter'):fi('meeple',s)}<span><b>${i?'Messenger':'Marker'} ${o.mk[i]} to ${o.mk[i]+n}</b><small>${s===G.cur.p&&msgAt(s,o.mk[i]+n)?'Brings a message':'No message'}</small></span></button>`).join('')}</div>`;
+    p.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>performMove({act:'mark',i:+b.dataset.i},s));
+    const hand=$('#hand'),hr=hand?hand.getBoundingClientRect():null;panelAt(p,hr);return}
+  p.setAttribute('aria-label','A royal message');
   const s=sideToAct(),w=G.msgUp,pts=msgPts(w,s);
   const take=w==='tile'?'Lay one more tile':w==='one'?'Choose a follower':`Take it: ${pts} point${pts===1?'':'s'}`;
   p.innerHTML=`<h3 class="bzh">A royal message</h3><p class="bzl">${esc(MSG_SAY[w]||'')}</p><div class="bzbtns"><button type="button" class="bzb" data-do="1">${esc(take)}</button></div><div class="bzbtns"><button type="button" class="bzb" data-do="0">Take 2 points</button></div>`;
