@@ -7,4 +7,4 @@ def one(t, s):
     for o, k in ((-.16, .9), (.14, 1.), (.02, .6)): a = a + k * np.exp(-((q - o * (1 + 1.6 * u)) / (wd * .40)) ** 2)
     return np.clip(a * np.clip(.55 + 1.5 * p(1.6, 1.8, 2.6), 0, 1.5), 0, 1.4) * np.clip(u / .10, 0, 1) * np.clip((1 - u) / .75, 0, 1) ** 1.5 * np.clip((1 - np.abs(x)) / .3, 0, 1)
 for i in range(n): f = i / n; out[(i // c) * h:(i // c + 1) * h, (i % c) * w:(i % c + 1) * w] = one(f * 1.5, 0) * f + one(f * 1.5 + 1.5, 0) * (1 - f) 
-a = (np.clip(out * .50, 0, .85) * 255).astype(np.uint8); Image.merge('RGBA', [Image.new('L', a.shape[::-1], v) for v in (255, 246, 232)] + [Image.fromarray(a)]).save(sys.argv[1])
+a = (np.clip(out * .95, 0, .92) * 255).astype(np.uint8); Image.merge('RGBA', [Image.new('L', a.shape[::-1], v) for v in (255, 246, 232)] + [Image.fromarray(a)]).save(sys.argv[1])
