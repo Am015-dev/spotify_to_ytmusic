@@ -14,12 +14,18 @@ const SCENES = {
   await p.clock.install();   // before the page: later it would drop the loops that wait for their next picture
   await p.goto('http://hb.test/?look=' + look); await p.waitForFunction(() => window.HB && window.HB3K, null, { timeout: 40000 });
   await p.evaluate(() => { HB.first(11); }); await p.waitForFunction(() => window.HB3, null, { timeout: 60000 }); await p.waitForTimeout(1500);
-  await p.evaluate(S => { const G = HB.state(), m = G.mons[0]; G.tut = null; G.dice = (S.dice || []).slice(); if (!S.tile) { G.heroes[0].x = 5; G.heroes[0].y = 1; } HB.refresh(); window.stageScene && stageScene(S); }, S);
+  await p.evaluate(S => { const G = HB.state(), m = G.mons[0]; G.tut = null; G.dice = (S.dice || []).slice(); if (!S.tile) { G.heroes[0].x = 5; G.heroes[0].y = 1; } 
+    if (S.fall) { m.k = G.c.foe; m.hp = 1; m.max = 6; G.heroes[0].cards.forEach(c => { c.k = m.k; }); } if (S.over === 0) G.heroes[0].hp = 0; if (S.enter) G.mons = []; HB.refresh(); }, S);
   await p.waitForTimeout(1800); await p.clock.pauseAt(await p.evaluate(() => Date.now() + 1500));
+  await p.evaluate(s => { HB3K.gap = s - 10; }, step);   // draw every picture: the slow software would skip some
+  /* the great moments: on to three pictures before they begin, then only as long as they last */
+  const seek = async () => { await p.evaluate(() => { HB3K.gap = 200; }); for (let i = 0; i < 400 && !await p.evaluate(want => { const f = HB3M.film(); return f && f.name === want && f.t0; }, scene); i++) await p.clock.runFor(20); await p.evaluate(s => { HB3K.gap = s - 10; }, step); };
   let k = 0; const run = async s => { for (let i = 0; i < Math.round(s * 1000 / step); i++) { await p.clock.runFor(step); await p.screenshot({ path: OUT + '/' + String(k++).padStart(4, '0') + '.jpg', type: 'jpeg', quality: 90 }); } };
-  if (S.dice && !S.foe) { await p.evaluate(() => document.querySelector('.fig.tgt').click()); await run(.6); await p.evaluate(() => document.querySelector('#die').click()); }
+  if (S.dice && !S.foe) { await p.evaluate(() => document.querySelector('.fig.tgt').click()); if (/^d/.test(scene)) await run(.6); else await p.clock.runFor(600); await p.evaluate(() => document.querySelector('#die').click()); }
   if (S.tile) await p.evaluate(() => { const G = HB.state(); G.heroes[0].x = 1; G.heroes[0].y = 0; HB.refresh(); document.querySelector('#pTiles').click(); });
   if (S.foe) await p.evaluate(() => { HB.act({ t: 'end' }); });
-  await run(+secs || S.sec); console.log(scene, dev, k, 'pictures'); await b.close();
+  if (S.enter) await p.evaluate(() => { const o = HBE.apply; HBE.apply = (G, m) => { HBE.apply = o; const k = G.c.foe; G.mons.push({ uid: 99, k, x: 5, y: 2, hp: 6, max: 6 }); return [{ e: 'spawn', uid: 99, k, x: 5, y: 2 }, { e: 'villain', uid: 99, k }]; }; const G = HB.state(); G.heroes[0].x = 3; HB.refresh(); HB.act({ t: 'end' }); });
+  if (S.over !== undefined) await p.evaluate(w => { document.querySelectorAll('.cell,.ghost,.fig.tgt').forEach(e => e.classList.contains('fig') ? e.classList.remove('tgt') : e.remove()); document.querySelector('#say').textContent = ''; HB.state().over = { win: !!w, why: 'down' }; HB.finish(); }, S.over);
+  if (!/^d|foe/.test(scene)) await seek(); await run(+secs || S.sec); console.log(scene, dev, k, 'pictures'); await b.close();
   execSync(`ffmpeg -y -loglevel error -framerate ${1000 / step} -i ${OUT}/%04d.jpg -c:v libx264 -pix_fmt yuv420p -vf "scale=trunc(iw/2)*2:trunc(ih/2)*2" -crf 24 ${OUT}.mp4`);
 })().catch(e => { console.log('FAILED', e.message.slice(0, 600)); process.exit(1); });
