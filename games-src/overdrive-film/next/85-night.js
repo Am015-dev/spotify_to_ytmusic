@@ -22,7 +22,7 @@ float niPt=0.; vec3 niW=vec3(0.),niV=vec3(0.,0.,1.),niN=vec3(0.,1.,0.);
   /* the old lamp light of 75-hours.js goes, its windows stay */
   { const s = C.emissivemap_fragment, a = s.indexOf('  float hrD=dot(hrV,hrV);'), b = s.indexOf('totalEmissiveRadiance+=hrG*hrW*.55;'); if (a < 0 || b < 0) throw Error('night: 75-hours.js has changed');
     C.emissivemap_fragment = cut(s.slice(0, a) + s.slice(s.indexOf('} }', b) + 2), 'totalEmissiveRadiance*=vec3(1.,.74,.44)*mix(.12,1.,smoothstep(hrS,hrS+.12,uHr.y));', `if(uNi.x<.5)totalEmissiveRadiance*=vec3(1.,.74,.44)*mix(.12,1.,smoothstep(hrS,hrS+.12,uHr.y));
-    else{ vec3 q=floor((hrP-hrN*.3)/vec3(3.1,3.3,3.1)); float h=hrH(q.xz+q.y*17.3),g=fract(h*57.3),on=step(h,.52+.3*step(hrS,.5)); vec3 c=mix(vec3(1.,.50,.17),vec3(1.,.72,.40),g); if(g>.86)c=vec3(.42,.52,.66); if(g<.05)c=vec3(1.,.28,.45); totalEmissiveRadiance*=c*mix(.02,.35+1.5*g*g,on); }`) + `
+    else{ vec3 q=floor((hrP-hrN*.3)/vec3(3.1,3.3,3.1)); float h=hrH(q.xz+q.y*17.3),g=fract(h*57.3),on=step(h,.52+.3*step(hrS,.5)); vec3 c=mix(vec3(1.,.50,.17),vec3(1.,.72,.40),g); totalEmissiveRadiance*=c*mix(.05,.30+1.1*g*g,on); }`) + `
 #if defined( STANDARD ) && defined( USE_FOG )
 if(uNi.x>.5){ 
   #ifdef LADDER
@@ -30,15 +30,20 @@ if(uNi.x>.5){
   #endif
   float d2=dot(niV,niV),hy=max(niW.y-uNiM.w,0.); vec3 rd=normalize(niV),R=reflect(rd,niN),e=vec3(0.),g=vec3(0.); float nv=max(-dot(rd,niN),0.),fr=pow(1.-nv,5.);
   if(d2<14400.){ float up=max(niN.y,0.),low=exp(-max(hy-3.5,0.)*.17); vec2 out_=normalize(niN.xz+1e-4)*(1.-up);
+    #if defined( LAD_CAR )
+    e=niAt(niW.xz+out_*3.2)*.30+niAt(niW.xz+out_*7.5)*1.3*(1.-up);
+    #else
     e=(niAt(niW.xz+out_*1.5)*.75+niAt(niW.xz+out_*4.5)*.55*(1.-up))*low;
+    #endif
     { float wl=1.-smoothstep(.2,.6,abs(niN.y)),h=hrH(floor(niW.xz/8.)); e+=mix(vec3(1.,.50,.20),vec3(1.,.72,.45),fract(h*9.))*(wl*1.3*exp(-hy*.28)*step(.35,h)*step(.6,hy+.6)); }   // shop fronts and doors warm the foot of the walls
+    e/=1.+.42*max(e.r,max(e.g,e.b));
     #ifdef FILM_ROAD
     g+=diffuseColor.rgb*niPt*vec3(.24,.23,.21);   // paint for wet nights throws light back
     #else
       #if defined( LAD_CAR ) || defined( FILM_FINE )
-      e+=vec3(.030,.034,.06)*(.5+.5*niN.y); g+=(niAt(niW.xz+R.xz*3.)*.55+niAt(niW.xz+R.xz*9.)*.75)*(.05+.95*fr)*2.2*smoothstep(-.5,.3,R.y+.35)+vec3(.10,.12,.22)*pow(1.-nv,3.);
+      e+=vec3(.03,.03,.04)*(.5+.5*niN.y); g+=(niAt(niW.xz+R.xz*3.)*.55+niAt(niW.xz+R.xz*9.)*.75)*(.05+.95*fr)*1.5*smoothstep(-.5,.3,R.y+.35)+vec3(.07,.085,.15)*pow(1.-nv,4.);
       #else
-      g+=(niAt(niW.xz+R.xz*5.)*(.02+.5*fr)*low+vec3(.030,.034,.055)*pow(1.-nv,3.)*step(-.3,niN.y))*(1.-up);
+      g+=(niAt(niW.xz+R.xz*5.)*(.02+.5*fr)*low+vec3(.060,.066,.10)*pow(1.-nv,3.)*step(-.3,niN.y))*(1.-up);
       #endif
     #endif
     #if defined( FILM_ROAD ) || defined( LAD_CAR ) || defined( FILM_FINE )
@@ -69,11 +74,11 @@ if(uNi.x>.5){ niV=(vec4(-vViewPosition,0.)*viewMatrix).xyz; niW=cameraPosition+n
     { float a=fmN(niW.xz*.7+3.)-.5,b=fmN(niW.xz*.7+31.)-.5; niN=normalize(niN+vec3(a,0.,b)*mix(.10,.018,fmPud));
       vec2 q=niW.xz*1.9,c=floor(q),f=fract(q)-.5; float t=uNi.w*1.4+fmH(c)*7.; vec2 o=(vec2(fmH(c+floor(t)),fmH(c+floor(t)+9.))-.5)*.5; float r=length(f-o),w=fract(t)*.42; niN=normalize(niN+vec3((f-o)/max(r,.01),0.).xzy*(sin((r-w)*46.)*exp(-abs(r-w)*26.)*(1.-fract(t))*.16*near_)); }
   #elif defined( LAD_CAR ) || defined( FILM_FINE )
-    diffuseColor.rgb*=.80; roughnessFactor=min(roughnessFactor,.16);
+    { float m=min(diffuseColor.r,min(diffuseColor.g,diffuseColor.b)),l=dot(diffuseColor.rgb,vec3(.3,.59,.11)); diffuseColor.rgb=max(mix(vec3(l),diffuseColor.rgb,1.15),0.)*.46/(1.+1.5*m); } roughnessFactor=min(roughnessFactor,.14);
     { vec2 q=(abs(niN.y)>.6?vFilm.xz:abs(niN.x)>abs(niN.z)?vFilm.zy:vFilm.xy)*15.,c=floor(q); float h=fmH(c); vec2 f=fract(q)-.5-(vec2(fmH(c+5.),fmH(c+8.))-.5)*.4; float d=length(f); if(h<.3&&d<.25)niN=normalize(niN+vec3(f.x,.0,f.y)*.7*near_); }
   #else
     float l=dot(diffuseColor.rgb,vec3(.3,.59,.11)),wall=1.-smoothstep(.2,.6,abs(niN.y)); vec2 q=vec2((niW.x+niW.z)*1.3,niW.y*.11); float run=fmN(q*vec2(1.,1.)+7.)*.6+fmN(q*vec2(3.7,2.1))*.4,spot=fmN(vec2(niW.x+niW.z,niW.y)*.55+niW.zx*.2);
-    diffuseColor.rgb=mix(vec3(l),diffuseColor.rgb,mix(1.1,.86,wall))/(1.+.9*l*(1.-wall))*mix(.40,mix(.30,.62,smoothstep(.30,.62,run))*mix(.72,1.12,smoothstep(.35,.6,spot)),wall); diffuseColor.rgb*=mix(1.,.62,wall*smoothstep(2.2,0.,niW.y-uNiM.w)); roughnessFactor=mix(.95,mix(roughnessFactor,.42,.6),wall);
+    diffuseColor.rgb=mix(vec3(l),diffuseColor.rgb,mix(1.1,.86,wall))/(1.+.9*l*(1.-wall))*mix(.40,mix(.34,.52,smoothstep(.30,.62,run))*mix(.88,1.06,smoothstep(.35,.6,spot)),wall); diffuseColor.rgb*=mix(1.,.62,wall*smoothstep(2.2,0.,niW.y-uNiM.w)); roughnessFactor=mix(.95,mix(roughnessFactor,.42,.6),wall);
   #endif
 }
 #endif`;
@@ -104,7 +109,7 @@ vec3 niMirror(vec3 e){ if(uFilmMir<.5)return e; vec3 d=normalize(niV); d=reflect
   /* markers and rings are read at night without being lamps */
   THREE.ShaderLib.basic.uniforms.uNiB = { value: U.uNi };
   C.fog_fragment = `#if ! defined( STANDARD ) && ! defined( NI_FREE )
-	if(uLad.y>.5){ float m=max(gl_FragColor.r,max(gl_FragColor.g,gl_FragColor.b)); if(m>.8)gl_FragColor.rgb*=mix(.8,1.25,smoothstep(.8,4.,m))/m; }
+	if(uLad.y>.5){ float m=max(gl_FragColor.r,max(gl_FragColor.g,gl_FragColor.b)); if(m>.8)gl_FragColor.rgb*=mix(.8,mix(1.25,3.,smoothstep(.04,.012,gl_FragCoord.w)),smoothstep(.8,4.,m))/m; }
 #endif
 ` + C.fog_fragment;
   const LADS = PU.uLad && PU.uLad.value;
@@ -129,59 +134,69 @@ vec3 niMirror(vec3 e){ if(uFilmMir<.5)return e; vec3 d=normalize(niV); d=reflect
       void main(){float a,r=length(v);if(c.w>2.5){a=max(1.-r,0.);a*=a*(.35+1.3*N(v*2.3+n*9.));}else if(c.w>1.5){float f=v.y*.5+.5;a=pow(max(1.-abs(v.x),0.),1.5)*(1.-f)*(1.-f)*smoothstep(0.,.04,f);}else if(c.w>.5){float f=.5-v.y*.5;a=pow(max(1.-abs(v.x),0.),1.3)*exp(-f*2.2)*(1.-f);}else{r=max(1.-r,0.);a=r*r*r*.55+smoothstep(.80,.95,r)*2.2;}gl_FragColor=vec4(c.rgb*a,0.);}` })); let pn = 0;
   const puff = (x, y, z, s, r, g, b, k = 0, h = 0, st = 1) => { if (pn >= GN) return; const a = gg.attributes; a.aP.array.set([x, y, z, s], pn * 4); a.aQ.array.set([r, g, b, k], pn * 4); a.aD.array.set([h, st], pn++ * 2); };
   /* rain: thin streaks in a box that travels with the camera, along the way a drop goes for the eye; lit by the picture of the ground light */
-  const RN = phone ? 700 : 1500, rg = inst(RN, [['aR', 4]]); { let s = 5; const r = () => (s = s * 16807 % 2147483647) / 2147483647; const a = rg.attributes.aR.array; for (let i = 0; i < a.length; i++) a[i] = r(); }
+  const RN = phone ? 700 : 1500, rg = inst(RN, [['aR', 4]]); { const a = rg.attributes.aR.array; for (let i = 0; i < a.length; i++) a[i] = Math.random(); }
   const rain = new THREE.Mesh(rg, new THREE.ShaderMaterial({ ...ADD, side: THREE.DoubleSide, uniforms: { uT: { value: 0 }, uV: { value: new THREE.Vector3() }, uM, tNi: { value: rt.texture }, uP: { value: 1 } },
     vertexShader: `attribute vec4 aR;uniform float uT,uP;uniform vec3 uV;uniform vec4 uM;uniform sampler2D tNi;varying vec2 v;varying vec3 c;void main(){v=position.xz;vec3 B=vec3(26.,15.,26.),w=vec3(1.6,-15.-5.*aR.w,.8);vec3 q=aR.xyz*B+w*uT;q=mod(q-cameraPosition+B*.5,B)-B*.5+cameraPosition;
-      vec3 d=(w-uV)*.022;vec3 m=q+d*v.y*.5,s=normalize(cross(d,cameraPosition-m));float z=distance(m,cameraPosition);m+=s*v.x*max(.0035,z*uP);vec3 l=texture2D(tNi,(q.xz-uM.xy)/uM.z+.5).rgb*exp(-max(q.y-uM.w-4.,0.)*.2);c=(vec3(.09,.10,.14)+l*.45)*smoothstep(1.2,3.5,z)*smoothstep(13.,8.,z)/(1.+length(d)*1.2);gl_Position=projectionMatrix*viewMatrix*vec4(m,1.);}`,
+      vec3 d=(w-uV)*.022;vec3 m=q+d*v.y*.5,s=normalize(cross(d,cameraPosition-m));float z=distance(m,cameraPosition);m+=s*v.x*max(.005,z*uP);vec3 l=texture2D(tNi,(q.xz-uM.xy)/uM.z+.5).rgb*exp(-max(q.y-uM.w-4.,0.)*.2);c=(vec3(.15,.16,.21)+l*.6)*smoothstep(1.2,3.5,z)*smoothstep(13.,8.,z)/(1.+length(d)*1.2);gl_Position=projectionMatrix*viewMatrix*vec4(m,1.);}`,
     fragmentShader: 'varying vec2 v;varying vec3 c;void main(){gl_FragColor=vec4(c*(1.-abs(v.x))*(1.-v.y*v.y),0.);}' }));
 
   /* signs: upright boards with letters on the house walls and on every second lamp post, tubes on house corners. One draw call. aS: half sizes, kind; aW: word, dice */
-  const WORDS = ['KNETT', 'RADAU', 'HOPPSA', 'BAR', 'ZIPFEL', 'MURMEL', 'NUDEL', 'KINO'], COL = ['#ff5a1f', '#ff2f5e', '#ffb43a', '#a05cff', '#ff4fa8', '#ffe3b0'].map(c => new THREE.Color(c)), SN = phone ? 90 : 160;
+  const WORDS = ['KNETT', 'RADAU', 'HOPPSA', 'BAR', 'ZIPFEL', 'MURMEL', 'NUDEL', 'KINO'], COL = ['#ff5a1f', '#ff2f5e', '#ffb43a', '#a05cff', '#ff4fa8', '#ffe3b0'].map(c => new THREE.Color(c)), SKY_N = phone ? 44 : 70, SN = (phone ? 90 : 160) + SKY_N;
   const tex = (() => { const [c, g] = cv(1024, 1024); g.fillStyle = '#000'; g.fillRect(0, 0, 1024, 1024); g.textAlign = 'center'; g.textBaseline = 'middle'; WORDS.forEach((w, i) => { const s = 118; [...w].forEach((ch, j) => { g.font = `900 ${s}px system-ui,sans-serif`; g.fillStyle = '#fff'; g.fillText(ch, i * 128 + 64, 512 + (j - (w.length - 1) / 2) * 121); }); }); const t = new THREE.CanvasTexture(c); t.anisotropy = 4; return t; })();
   const box = new THREE.BoxGeometry(2, 2, 2), sg = new THREE.InstancedBufferGeometry(); sg.index = box.index; for (const k of ['position', 'normal', 'uv']) sg.setAttribute(k, box.attributes[k]); for (const [k, s] of [['aP', 4], ['aS', 4], ['aC', 4]]) sg.setAttribute(k, new THREE.InstancedBufferAttribute(new Float32Array(SN * s), s).setUsage(THREE.DynamicDrawUsage)); sg.instanceCount = 0;
   const signs = new THREE.Mesh(sg, new THREE.ShaderMaterial({ toneMapped: false, uniforms: { t: { value: tex }, uF: { value: new THREE.Vector4() } },
     vertexShader: 'attribute vec4 aP,aS,aC;varying vec2 v,e;varying vec3 c,n;varying float w,d,k,L;void main(){v=uv;n=normal;c=aC.rgb;w=aC.w;L=floor(aS.w/10.+.01);k=aS.w-L*10.;e=(abs(n.z)>.5?aS.xy:abs(n.x)>.5?aS.zy:aS.xz);vec3 q=position*aS.xyz;float s=sin(aP.w),o=cos(aP.w);vec4 p=viewMatrix*vec4(aP.x+q.x*o+q.z*s,aP.y+q.y,aP.z-q.x*s+q.z*o,1.);d=length(p.xyz);gl_Position=projectionMatrix*p;}',
-    fragmentShader: `uniform sampler2D t;uniform vec4 uF;varying vec2 v,e;varying vec3 c,n;varying float w,d,k,L;void main(){vec3 o;if(k>1.5)o=c*2.6;else if(abs(n.z)<.5)o=c*.35;else{vec2 q=(1.-abs(v*2.-1.))*e;float b=min(q.x,q.y),l=texture2D(t,vec2((floor(w+.5)+.06+v.x*.88)/8.,.5+(v.y-.5)*(L+.7)*.1182)).r,tube=smoothstep(.10,.05,abs(b-.11));if(k<.5)o=c*c*.05+c*(l*2.4+tube*1.8)+vec3(.5)*l;else o=mix(c*(.75+.25*sin(v.y*40.)*.2),c*c*.03,l)*1.25+c*tube;}
+    fragmentShader: `uniform sampler2D t;uniform vec4 uF;varying vec2 v,e;varying vec3 c,n;varying float w,d,k,L;void main(){vec3 o;if(k>2.5&&k<3.5){vec2 q=v*e/vec2(3.6,3.4),f=fract(q);float h=fract(sin(dot(floor(q)+w*7.,vec2(12.99,78.23)))*43758.5),g=fract(h*71.);o=uF.rgb*.34+step(h,.17)*step(.22,f.x)*step(f.x,.8)*step(.25,f.y)*step(f.y,.8)*mix(vec3(1.,.52,.2),vec3(.8,.85,1.),step(.8,g))*(.25+g*.5);o=mix(uF.rgb*.8,o,c.r*smoothstep(0.,.45,v.y+c.g));gl_FragColor=vec4(o,0.);return;}if(k>3.5)o=c;else if(k>1.5)o=c*2.6;else if(abs(n.z)<.5)o=c*.35;else{vec2 q=(1.-abs(v*2.-1.))*e;float b=min(q.x,q.y),l=texture2D(t,vec2((floor(w+.5)+.06+v.x*.88)/8.,.5+(v.y-.5)*(L+.7)*.1182)).r,tube=smoothstep(.10,.05,abs(b-.11));if(k<.5)o=c*c*.05+c*(l*2.4+tube*1.8)+vec3(.5)*l;else o=mix(c*(.75+.25*sin(v.y*40.)*.2),c*c*.03,l)*1.25+c*tube;}
       gl_FragColor=vec4(mix(uF.rgb,o,exp(-uF.w*d*.7)),1.-clamp((d-70.)/420.,0.,1.));}` }));
   for (const [m, n, o] of [[glow, 'night-glow', 6], [rain, 'night-rain', 7], [signs, 'night-signs', 0]]) { m.name = n; m.frustumCulled = false; m.userData.keep = 1; m.raycast = () => { }; m.renderOrder = o; m.visible = false; scene.add(m); }
 
   const riding = () => state === 'roam' && RO.on && FILM.mood() && !SP_S.on;
-  let of = null, lampAll = [], still = [], posts = [], ladder = null, lookT = -1e9, lx = 1e9, lz = 1e9;
+  let spans = [], of = null, lampAll = [], still = [], posts = [], ladder = null, lookT = -1e9, lx = 1e9, lz = 1e9;
   const h1 = (x, z) => mod(Math.sin(x * 12.99 + z * 78.23) * 43758.5, 1), WARM = [1, .52, .17], COLD = [.62, .80, 1];
   /* four times a second: lamps, signs and shop windows round me. still: [x, y, z, r, g, b, reach, strength, kind] */
   function look() {
-    if (of !== HUB.props) { of = HUB.props; lampAll = (of || []).filter(p => p.t === 'lamp').map(p => ({ p, x: p.x + Math.cos(p.ry) * 1.2, y: p.y + 6.6, z: p.z - Math.sin(p.ry) * 1.2, h: h1(p.x, p.z), street: h1(Math.floor(p.x / 240), Math.floor(p.z / 240)) })); }
-    const cx = U.uNiM[0], cz = U.uNiM[1], R = SIZE / 2; still = []; let n = 0; const A = sg.attributes, board = (x, y, z, h, a, b, d, k, c, w) => { if (n >= SN) return; A.aP.array.set([x, y, z, h], n * 4); const L = WORDS[w].length; if (k < 1.5) a = b / (L + .7) * 1.08; A.aS.array.set([a, b, d, k + L * 10], n * 4); A.aC.array.set([c.r, c.g, c.b, w], n++ * 4); };
-    for (const l of lampAll) { const dx = Math.abs(l.x - cx), dz = Math.abs(l.z - cz); if (dx > R || dz > R || l.p.alive === false) continue; const c = l.street > .72 ? COLD : WARM; still.push([l.x, l.y, l.z, c[0], c[1], c[2], 18, 5.2, 0]);
+    if (of !== HUB.props) { of = HUB.props; lampAll = (of || []).filter(p => p.t === 'lamp').map(p => ({ p, x: p.x, y: p.y + 5.9, z: p.z, h: h1(p.x, p.z), street: h1(Math.floor(p.x / 240), Math.floor(p.z / 240)) })); }
+    const cx = U.uNiM[0], cz = U.uNiM[1], R = SIZE / 2; still = []; let n = 0; const A = sg.attributes, board = (x, y, z, h, a, b, d, k, c, w) => { if (n >= SN - SKY_N) return; A.aP.array.set([x, y, z, h], n * 4); const L = WORDS[w].length; if (k < 1.5) a = b / (L + .7) * 1.08; A.aS.array.set([a, b, d, k + L * 10], n * 4); A.aC.array.set([c.r, c.g, c.b, w], n++ * 4); };
+    spans = []; const strung = []; for (const l of lampAll) { const dx = Math.abs(l.x - cx), dz = Math.abs(l.z - cz); if (dx > R || dz > R || l.p.alive === false) continue; const c = l.street > .72 ? COLD : WARM; still.push([l.x, l.y, l.z, c[0], c[1], c[2], 18, 5.2, 0]);
+      if (dx + dz < 210 && spans.length < 12) { const q = span(l); if (q && strung.every(o => Math.hypot(o.x - q.x, o.z - q.z) > 24)) { strung.push(q); spans.push(q); const dark = { r: .03, g: .03, b: .04 }; for (const [px, pz] of [[l.p.x, l.p.z], [q.ex, q.ez]]) board(px, l.p.y + 4.7, pz, 0, .09, 4.7, .09, 4, dark, 0); const w = WORDS.length, i = (l.h * 7919 | 0) % w; if (l.h < .25) { board(q.x, q.y - 3.1, q.z, q.h + Math.PI / 2, 0, 1.7, .08, 0, q.c, i); still.push([q.x, q.y - 3, q.z, q.c.r, q.c.g, q.c.b, 13, 1.8, 1]); } else still.push([q.x, q.y - 1, q.z, 1, .6, .26, 13, 1.6, 3]); } }
       if (l.h < .75 && dx + dz < 170) { const i = l.h * 997 | 0, q = COL[i % 6], y = l.p.y + 4.35, sx = l.p.x - Math.cos(l.p.ry) * .72, sz = l.p.z + Math.sin(l.p.ry) * .72; board(sx, y, sz, l.p.ry, 0, 1.75, .07, i % 3 ? 0 : 1, q, i % 8); still.push([sx, y, sz, q.r, q.g, q.b, 12, 2.4, 1]); } }
     if (!ladder || ladder.parent !== scene) ladder = scene.children.find(o => o.isInstancedMesh && o.geometry.attributes.aKind);
     if (ladder && ladder.visible) { const a = ladder.geometry.attributes, m = ladder.instanceMatrix.array; for (let i = 0, last = null; i < ladder.count && still.length < 260; i++) { const kd = a.aKind.array[i * 2], w = a.aDim.array[i * 3]; if (!(kd >= 10 || kd === 1 && w > 2.2 && m[i * 16 + 13] < RO.y + 5)) continue; const o = i * 16, x = m[o + 12] + m[o + 8] * 1.6, z = m[o + 14] + m[o + 10] * 1.6; if (Math.abs(x - cx) > R || Math.abs(z - cz) > R) continue; const q = kd >= 10 ? COL[(kd - 10) % 6] : null; still.push([x, m[o + 13], z, ...(q ? [q.r, q.g, q.b] : [1, .62, .30]), 10, q ? 1.6 : 2.2, 2]); } }
     const took = []; for (const W of FILM.ladder && FILM.ladder.walls ? FILM.ladder.walls() : []) { if (W.r < 3.4) continue; if (!W.top) { let t = 0; for (let i = 13; i < W.M.length; i += 16) t = Math.max(t, W.M[i]); W.top = t; } const g = RO.y, H = W.top - g; if (H < 9 || Math.hypot(W.x - cx, W.z - cz) > 135 || took.some(o => o.nx === W.nx && Math.hypot(o.x - W.x, o.z - W.z) < 13)) continue; took.push(W); const q = h1(W.x, W.z), i = q * 997 | 0, c = COL[i % 6], s = q < .5 ? -1 : 1, u = (W.r - 1.1) * s, hh = Math.min(H - 6.5, 7 + 4 * q) / 2, x = W.x + W.nz * u + W.nx * 1.25, z = W.z - W.nx * u + W.nz * 1.25, y = W.top - H + 5.2 + hh, a = Math.atan2(W.nx, W.nz) + Math.PI / 2;
       board(x, y, z, a, 0, hh, .12, i % 3 ? 0 : 1, c, i % 8); still.push([x, Math.min(y, g + 6), z, c.r, c.g, c.b, 17, 3.8, 1]); if (q > .35 && q < .75) { const e = -u * 1.0 - Math.sign(u) * .9; board(W.x + W.nz * e + W.nx * .3, g + 3 + (H - 3) / 2, W.z - W.nx * e + W.nz * .3, a, .07, (H - 3) / 2, .07, 2, COL[(i + 3) % 6], 0); } }
-    sg.instanceCount = n; for (const k of ['aP', 'aS', 'aC']) A[k].needsUpdate = true; NI.st.boards = n; NI.st.still = still.length;
+    for (let i = n; i < SN - SKY_N; i++) A.aS.array.fill(0, i * 4, i * 4 + 4); skyline(); sg.instanceCount = SN; for (const k of ['aP', 'aS', 'aC']) A[k].needsUpdate = true; NI.st.boards = n; NI.st.still = still.length;
   }
-  const spray = []; let sprayA = 0, lastT = 0, ps = 0; for (let i = 0; i < 46; i++) spray.push({ t: 9, k: i * .37 });
+  /* a string of lamps from a lamp post across the road: closes the street overhead, comes past, stands in the wet road */
+  const span = l => { if (l.span !== undefined) return l.span; l.span = null; if (l.h > .62) return null; const c0 = cityAt(l.p.x, l.p.z); if (!c0) return null; const a = { d: c0.d, road: c0.road, p: { x: c0.p.x, z: c0.p.z } }; if ( a.d > a.road.w / 2 + 7 || a.road.w > 34 || a.road.ab || a.road.cls === 'ped') return null; const ex = a.p.x + (a.p.x - l.p.x), ez = a.p.z + (a.p.z - l.p.z), out = 1 + 1.2 / Math.max(1, Math.hypot(ex - a.p.x, ez - a.p.z)), onRoad = (x, z) => { const c = cityAt(x, z), f = fillAt(x, z); return c && c.road.cls !== 'ped' && c.d < c.road.w / 2 - .2 || f && f.d < f.r.w / 2 - .2; }; const Ex = a.p.x + (ex - a.p.x) * out, Ez = a.p.z + (ez - a.p.z) * out; if (onRoad(Ex, Ez)) return null;   // never a mast in a lane
+    const dx = a.p.x - l.p.x, dz = a.p.z - l.p.z, d = Math.hypot(dx, dz) || 1, len = d * 2, y = l.p.y + 9.2, q = []; for (let i = 0; i <= 12; i++) { const u = i / 12; q.push(l.p.x + dx / d * len * u, y - Math.sin(u * Math.PI) * 1.3, l.p.z + dz / d * len * u); } return l.span = { q, x: a.p.x, z: a.p.z, y, d, h: Math.atan2(dx, dz), ex: Ex, ez: Ez, c: l.h < .25 ? COL[(l.h * 997 | 0) % 6] : new THREE.Color(1, .60, .26) }; };
+  /* the town goes on behind the last house: towers that stand still while I turn and come nearer very slowly (12 %) */
+  function skyline() { const A = sg.attributes; let n = SN - SKY_N; for (let i = 0; i < SKY_N; i++) { const q = h1(i * 3.7, 1.3), p = h1(i * 1.9, 7.7), a = (i + q * .8) / SKY_N * Math.PI * 2, d = 430 + 380 * p, w = 13 + 15 * h1(i, 4.4), h = (60 + 170 * q * q) * (.75 + .5 * p) / 2; const x = RO.x * .88 + Math.sin(a) * d, z = RO.z * .88 + Math.cos(a) * d, bx = RO.x + mod(x - RO.x + 900, 1800) - 900, bz = RO.z + mod(z - RO.z + 900, 1800) - 900, far = Math.hypot(bx - RO.x, bz - RO.z), k = far < 300 ? 0 : 1;
+      A.aP.array.set([bx, RO.y - 12 + h * k, bz, Math.floor(q * 4) * .4], n * 4); A.aS.array.set([w * k, h * k, w * k, 3], n * 4); A.aC.array.set([(.9 - .6 * clamp((far - 420) / 480, 0, 1)) * clamp((far - 300) / 130, 0, 1), .1, 0, i], n++ * 4); } }
+  const spray = []; const sparks = [], calm = !matchMedia('(prefers-reduced-motion:reduce)').matches; let hit0 = 0, sprayA = 0, lastT = 0, ps = 0; for (let i = 0; i < 46; i++) spray.push({ t: 9, k: i * .37 });
   function lamps(dt) {
     gn = pn = 0; const e = camera.position, near = []; const fx = Math.sin(RO.h), fz = Math.cos(RO.h), v = Math.abs(RO.v || 0);
-    for (const s of still) { const [x, y, z, r, g, b, R, w, k] = s; splat(x, z, R, R, r * w, g * w, b * w); const d = Math.hypot(x - e.x, z - e.z); if (k === 0) { puff(x, y, z, 2.6, r * .75, g * .75, b * .75); if (d < 85) puff(x, y, z, 5.2, r * .16, g * .16, b * .16, 1, 0, 6.6); } else if (k === 1) puff(x, y, z, R * .36, r * .10, g * .10, b * .10); if (k < 2 && d < 80) near.push([d - ((x - e.x) * fx + (z - e.z) * fz) * .35, x, y, z, r, g, b, k ? 1.3 : 3.2]); }
+    for (const s of still) { const [x, y, z, r, g, b, R, w, k] = s; splat(x, z, R, R, r * w, g * w, b * w); const d = Math.hypot(x - e.x, z - e.z); if (k === 0) { puff(x, y, z, 2.6, r * .75, g * .75, b * .75); if (d < 85) puff(x, y, z, 5.2, r * .16, g * .16, b * .16, 1, 0, 6.6); } else if (k === 1) puff(x, y, z, R * .36, r * .10, g * .10, b * .10); if (k !== 2 && d < 80) near.push([d - ((x - e.x) * fx + (z - e.z) * fz) * .35, x, y, z, r, g, b, k ? 1.5 : 3.2]); }
+    for (const o of spans) for (let i = 0; i < 39; i += 3) puff(o.q[i], o.q[i + 1], o.q[i + 2], .42, o.c.r * 1.1, o.c.g * 1.1, o.c.b * 1.1);
     /* a car: two lamps in front and their light on the road, two behind */
     const car = (x, y, z, h, brk, own) => { const s = Math.sin(h), c = Math.cos(h), d = Math.hypot(x - e.x, z - e.z), come = (e.x - x) * s + (e.z - z) * c > 0; if (Math.abs(x - U.uNiM[0]) > SIZE / 2 || Math.abs(z - U.uNiM[1]) > SIZE / 2) return; const p = own ? 4.2 : 2;
-      splat(x + s * 1.6, z + c * 1.6, 5.4, own ? 17 : 11, 1.0 * p, .86 * p, .62 * p, h, 1); splat(x - s * 3.4, z - c * 3.4, 3.2, 3.2, 1.7 * brk, .07, .05);
-      for (const q of [-.72, .72]) { const X = x + c * q, Z = z - s * q; if (come && !own) { puff(X + s * 2.2, y + .8, Z + c * 2.2, 1.15, 1.5, 1.25, .85); near.push([d, X + s * 2.2, y + .8, Z + c * 2.2, 1, .85, .6, 1.6]); } if (!come || own) { puff(X - s * 2.35, y + .95, Z - c * 2.35, own ? .5 + .25 * brk : .75, .95 * brk, .06 * brk, .03 * brk); near.push([own ? -99 : d + 6, X - s * 2.35, y + .9, Z - c * 2.35, 1, .05, .03, .7 * brk]); } }
+      splat(x + s * 1.6, z + c * 1.6, 5.4, own ? 17 : 11, 1.0 * p, .86 * p, .62 * p, h, 1); splat(x - s * 4.6, z - c * 4.6, 2.8, 2.8, 1.7 * brk, .07, .05);
+      for (const q of [-.72, .72]) { const X = x + c * q, Z = z - s * q; if (come && !own) { puff(X + s * 2.2, y + .8, Z + c * 2.2, 1.15, 1.5, 1.25, .85); near.push([d, X + s * 2.2, y + .8, Z + c * 2.2, 1, .85, .6, 1.6]); } if (!come || own) { puff(X - s * 2.35 + (own ? c * q * .05 : 0), y + (own ? 1.06 : .95), Z - c * 2.35 - (own ? s * q * .05 : 0), own ? .42 + .2 * brk : .75, .95 * brk, .06 * brk, .03 * brk); near.push([own ? -99 : d + 6, X - s * 2.35, y + .9, Z - c * 2.35, 1, .05, .03, .7 * brk]); } }
       if (d < 60) puff(x + s * 2.2, y + .75, z + c * 2.2, 2.2, .17, .145, .10, 2, h, 15); };
-    const brk = CTL.brk > .05 || v < .4 ? 2.4 : 1; car(RO.x, RO.y, RO.z, RO.h, brk, 1);
+    const brk = CTL.brk > .05 || v < .4 ? 1.7 : 1; car(RO.x, RO.y, RO.z, RO.h, brk, 1);
     for (const c of HUB.cars || []) if (!(c.dead > 0) && !c.tr && !c.pk && Math.hypot(c.x - RO.x, c.z - RO.z) < 120) car(c.x, c.y || RO.y, c.z, Math.atan2(c.hdx || 0, c.hdz || 1), (c.fcA || 0) > .2 || (c.cv || 0) < .3 ? 2 : 1);
     if (RO.sp && !RO.sp.done) for (const a of RO.sp.ai || []) if (a.g && a.g.visible) { const m = a.g.matrixWorld.elements; car(a.g.position.x, a.g.position.y, a.g.position.z, a.g.rotation.order === 'XYZ' && !a.g.rotation.x ? a.g.rotation.y : Math.atan2(m[8], m[10]), 1); }
     /* spray behind my wheels and behind near cars, lit from the lamps in it */
     sprayA += dt * Math.min(56, Math.max(0, v - 6) * 2.4); while (sprayA > 1) { sprayA--; const o = spray[ps = (ps + 1) % spray.length], q = ps % 2 ? 1 : -1; Object.assign(o, { t: 0, x: RO.x - fx * 2.2 + fz * q, y: RO.y + .3, z: RO.z - fz * 2.2 - fx * q, vx: fx * v * .45 + fz * q * 1.6, vz: fz * v * .45 - fx * q * 1.6, s: Math.min(1, v / 30) }); }
-    for (const o of spray) if (o.t < .8) { o.t += dt; const k = o.t / .8; if (k >= 1) continue; o.x += o.vx * dt; o.z += o.vz * dt; o.y += (1.6 - 2.4 * k) * dt; o.vx *= 1 - 2.2 * dt; o.vz *= 1 - 2.2 * dt; const a = .050 * o.s * (1 - k) * Math.min(1, o.t * 9); puff(o.x, o.y, o.z, .7 + 2.0 * k, a * 1.15, a * .75, a * .78, 3, o.k, 1.5); }
+    for (const o of spray) if (o.t < .8) { o.t += dt; const k = o.t / .8; if (k >= 1) continue; o.x += o.vx * dt; o.z += o.vz * dt; o.y += (1.6 - 2.4 * k) * dt; o.vx *= 1 - 2.2 * dt; o.vz *= 1 - 2.2 * dt; const a = .06 * o.s * (1 - k) * Math.min(1, o.t * 9); puff(o.x, o.y, o.z, .7 + 2.0 * k, a * 1.15, a * .75, a * .78, 3, o.k, 1.5); }
+    { const h = clamp(hitFx, 0, 1); if (h > hit0 + .15 && calm) for (let i = 0; i < 26; i++) sparks.push({ t: 0, x: RO.x + fx * 2, y: RO.y + .7, z: RO.z + fz * 2, vx: fx * v * .6 + (h1(i, T) - .5) * 15, vy: 2 + 7 * h1(i, T + 1), vz: fz * v * .6 + (h1(i, T + 2) - .5) * 15, l: .35 + .5 * h1(i, 3) }); hit0 = h; if (h > .02) { splat(RO.x + fx * 3, RO.z + fz * 3, 10, 10, 4 * h, 2 * h, .7 * h); puff(RO.x + fx * 2.3, RO.y + .8, RO.z + fz * 2.3, 1.6 + h, 1.4 * h, .7 * h, .25 * h); }
+      for (let i = sparks.length - 1; i >= 0; i--) { const o = sparks[i]; if ((o.t += dt) > o.l) { sparks.splice(i, 1); continue; } o.x += o.vx * dt; o.y = Math.max(RO.y + .1, o.y + o.vy * dt); o.z += o.vz * dt; o.vy -= 17 * dt; const k = 1 - o.t / o.l; puff(o.x, o.y, o.z, .13 + .1 * k, 2.6 * k, 1.5 * k * k, .5 * k * k); } }
     near.sort((a, b) => a[0] - b[0]); const n = Math.min(near.length, FILM.q > 1 ? 10 : L16); U.uNiL.fill(0); for (let i = 0; i < n; i++) { const o = near[i], w = o[7] * (n === L16 && o[0] > 0 ? clamp((near[Math.min(n, near.length - 1)][0] - o[0]) / 6 + .02, 0, 1) : 1); U.uNiL.set([o[1], o[2], o[3], near.length > n ? w : o[7]], i * 4); U.uNiC.set([o[4], o[5], o[6], 0], i * 4); }
     gl.instanceCount = gn; gg.instanceCount = pn; for (const k in gl.attributes) if (k !== 'position') gl.attributes[k].needsUpdate = true; for (const k in gg.attributes) if (k !== 'position') gg.attributes[k].needsUpdate = true; NI.st.splats = gn; NI.st.glows = pn;
   }
 
   /* ---------- the hour: no sun, a low violet sky lit by the town ---------- */
   const lin = (c, r, g, b) => c.setRGB(r, g, b, THREE.LinearSRGBColorSpace), FOG = [.098, .062, .080];
-  function sky() { const S = SKYU; S.uHor.value.set(.20, .108, .115); S.uGround.value.set(.05, .035, .05); S.uMid.value.set(.062, .040, .062); S.uTop.value.set(.010, .010, .024); S.uSun.value.set(0, 0, 0); S.uStar.value = S.uMoon.value = S.uBand.value = 0; S.uCloud.value = .8; S.uLit.value = .045; }
+  function sky() { const S = SKYU; S.uHor.value.set(.20, .108, .115); S.uGround.value.set(.05, .035, .05); S.uMid.value.set(.040, .026, .040); S.uTop.value.set(.007, .007, .015); S.uSun.value.set(0, 0, 0); S.uStar.value = S.uMoon.value = S.uBand.value = 0; S.uCloud.value = .8; S.uLit.value = .045; }
   function light() { sky(); lin(moonL.color, .55, .68, 1); moonL.intensity = .26; lin(hemi.color, .50, .55, 1); hemi.intensity = .30; lin(hemi.groundColor, .95, .55, .42); lin(scene.fog.color, ...FOG); scene.fog.density = .0095 * NI.fog; FX.uniforms.uExp.value = 1.55; scene.environmentIntensity = .8; if (PU.uFilm) { PU.uFilm.value[1] = .5 + .62 * NI.wet; PU.uFilm.value[2] = 0; }
     if (LADS) { LADS[1] = 1; LADS[2] = .35; } signs.material.uniforms.uF.value.set(...FOG, scene.fog.density); }
   { const f = scene.onBeforeRender; scene.onBeforeRender = function () { if (f) f.apply(this, arguments); if (U.uNi[0]) light(); }; }
@@ -191,11 +206,12 @@ vec3 niMirror(vec3 e){ if(uFilmMir<.5)return e; vec3 d=normalize(niV); d=reflect
   const thr = Object.getOwnPropertyDescriptor(bloom, 'threshold'), str = Object.getOwnPropertyDescriptor(bloom, 'strength');
   Object.defineProperty(bloom, 'threshold', { configurable: true, get() { return U.uNi[0] ? .95 : thr.get.call(bloom); }, set() { } }); Object.defineProperty(bloom, 'strength', { configurable: true, get() { return U.uNi[0] ? .34 : str.get.call(bloom); }, set(v) { str.set.call(bloom, v); } });
   /* smear only at the edges and only at speed; deep corners */
-  FX.uniforms.uNi = { value: 0 }; { const m = FX.material; m.uniforms.uNi = FX.uniforms.uNi; m.fragmentShader = 'uniform float uNi;\n' + cut(m.fragmentShader, 'float k=(uSpeed*uSpeed*.05+uBoost*.05)*edge;', 'float k=uNi>.5?(uSpeed*uSpeed*.30+uBoost*.05)*smoothstep(.34,.95,r):(uSpeed*uSpeed*.05+uBoost*.05)*edge;'); m.needsUpdate = true; }
+  FX.uniforms.uNi = { value: 0 }; { const m = FX.material; m.uniforms.uNi = FX.uniforms.uNi; m.fragmentShader = 'uniform float uNi;\n' + cut(m.fragmentShader, 'float k=(uSpeed*uSpeed*.05+uBoost*.05)*edge;', 'float k=uNi>.5?(uSpeed*uSpeed*.28+uBoost*.05)*smoothstep(.34,.95,r):(uSpeed*uSpeed*.05+uBoost*.05)*edge;'); m.fragmentShader = cut(m.fragmentShader, 'uHit*vec3(.32,0.,.05)', 'uHit*(uNi>.5?vec3(.13,.012,0.):vec3(.32,0.,.05))'); m.needsUpdate = true; }
 
+  { const st = document.createElement('style'); st.textContent = 'body.fnight #map{filter:brightness(.62) saturate(.7)}'; document.head.append(st); }
   let cam0 = null, dust = null; const vel = new THREE.Vector3();
   function night() {
-    const on = !!riding(); U.uNi[0] = on ? 1 : 0; FX.uniforms.uNi.value = U.uNi[0]; glow.visible = rain.visible = signs.visible = on; TUNE.fxLines = on ? 0 : 1;   /* the game's white speed strokes: here rain and smear tell the speed */ if (on && !dust && (dust = scene.children.find(o => o.name === 'ladder' && !o.geometry.attributes.aKind))) { dust.name = 'ladder-dust'; } if (dust) dust.material.visible = !on; if (!on) { if (LADS) LADS[1] = 0; cam0 = null; return; }
+    const on = !!riding(); U.uNi[0] = on ? 1 : 0; FX.uniforms.uNi.value = U.uNi[0]; glow.visible = rain.visible = signs.visible = on; if (on !== NI.on) document.body.classList.toggle('fnight', NI.on = on); TUNE.fxLines = on ? 0 : 1;   /* the game's white speed strokes: here rain and smear tell the speed */ if (on && !dust && (dust = scene.children.find(o => o.name === 'ladder' && !o.geometry.attributes.aKind))) { dust.name = 'ladder-dust'; } if (dust) dust.material.visible = !on; if (!on) { if (LADS) LADS[1] = 0; cam0 = null; return; }
     const t = performance.now(), dt = Math.min(.05, Math.max(0, (t - lastT) / 1000)); lastT = t; const px = SIZE / rt.width; U.uNi[3] = t / 1000 % 600;
     U.uNiM.set([Math.round((RO.x + Math.sin(RO.h) * 62) / px) * px, Math.round((RO.z + Math.cos(RO.h) * 62) / px) * px, SIZE, RO.y]); uM.value.fromArray(U.uNiM);
     if (t - lookT > 250 || t < lookT || Math.hypot(RO.x - lx, RO.z - lz) > 25) { lookT = t; lx = RO.x; lz = RO.z; look(); }

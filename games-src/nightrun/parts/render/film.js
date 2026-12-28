@@ -9,9 +9,9 @@ const FILMV=window.FILMV=(()=>{
   const Q=new URLSearchParams(location.search),AVE=Q.get('sky')==='avenue'&&window.AVENUE,CITY=AVE||window.CITY,PIN=Q.has('film')?Q.get('film')|0:-1,MEM=AVE?'mnr_film_ave':'mnr_film',mem=load(MEM,{});if(mem.slow===1)mem.slow=0;   // 1 = judged before step 4 existed: tried once more. 2 = also too slow at step 4
   const MOOD={get(di){const n=['bank','ufer','docks','messe','athens'][di];return CITY.MOODS[n]?n:null;}};   // by district; a place without a mood keeps its painted picture
   const PLAIN=/^(gtank|gturret|gwalker|efdrone|fk-crawler|fk-bait|minelayer|ebomber|bomber|ecarrier|carrier|shielder|healer)$/;   // coordinator, 28 Dec: plainer than the owner's picture, so the sprite stays until the model says rich: 1 in MODELS.TYPES
-  const ACT=+(Q.get('act')||0),WARM=+(Q.get('warm')||0);   // round 2 (movement) and the warm ship: off until the owner has seen proof/film/grey-2.mp4 and warm.jpg
+  const ACT=+(Q.get('act')||(AVE?1:0)),WARM=+(Q.get('warm')||0);   // round 2 (movement) and the warm ship: off until the owner has seen proof/film/grey-2.mp4 and warm.jpg
   const F={grey:Q.get('grey')==='1',act:ACT,no:0,t0:0,on:false,C:null,A:null,q:0,why:'',rows:[],hits:[],n:0,last:-1,dts:[],mem};
-  const K=new WeakMap();let c=null,gl=null,port=false,lost=0,U=1,booting=0;
+  const K=new WeakMap();let c=null,gl=null,port=false,tall=false,lost=0,U=1,booting=0;
   /* ---- brakes for the graphics card (owner, 28 Dec: "on exit freezes machines even powerful ones"; proof/exit-REPORT.md) ----
      size: a new size waits until it has stood still for 200 ms (leaving full screen sends many; each used to throw away and build 226 MB); never more points than CAP; behind the menus the small MENU size.
      busy/sent: one unfinished picture on the card, never a queue; two pictures in a row over 250 ms = one step down at once, in menus too. A pinned step (?film=N, tests and recordings) draws every picture. */
@@ -23,15 +23,15 @@ const FILMV=window.FILMV=(()=>{
   F.sent=down=>{if(PIN>=0)return;const s=sync=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);gl.flush();setTimeout(()=>{if(document.hidden)return;if(sync!==s||!F.busy()){late=0;return;}if(++late>1){late=0;down(250);}},250);};
   F.want=()=>Q.has('look')?Q.get('look')!=='classic':SET.look!=='classic'&&!mem.slow;
   const drop=why=>{F.on=F.live=false;F.why=why||'';F.C=F.A=null;if(c)c.remove();if(gl){const x=gl.getExtension('WEBGL_lose_context');if(x)x.loseContext();}c=gl=sync=null;F.lent=0;F.lk='';late=0;};
-  function boot(){booting=0;if(F.on||F.away||document.hidden||!F.want()||lost)return;port=wcv!==cv;U=port?402/H:1440/W;
+  function boot(){booting=0;if(F.on||F.away||document.hidden||!F.want()||lost)return;port=wcv!==cv;tall=port||!!AVE;U=tall?402/H:1440/W;
     c=document.createElement('canvas');c.id='film';c.style.cssText='position:absolute;inset:0;z-index:-1;width:100%;height:100%';[c.width,c.height]=capped(cv.width,cv.height);F.menu=false;
     gl=c.getContext('webgl2',{alpha:false,antialias:true,depth:true,powerPreference:'high-performance'});if(!gl){c=null;lost=9;F.why='no WebGL2';return;}
     const me=c;c.addEventListener('webglcontextlost',e=>{if(me!==c)return;e.preventDefault();lost++;c.remove();c=gl=sync=null;F.lent=0;F.lk='';F.on=F.live=false;F.C=F.A=null;F.why='graphics lost';});
-    const o={w:port?H*U:W*U,h:port?W*U:H*U,portrait:port,seed:7};F.di=G.di;
+    const o={w:tall?H*U:W*U,h:tall?W*U:H*U,portrait:tall,seed:7};F.di=G.di;
     try{F.C=CITY.make(gl,Object.assign({mood:MOOD.get(G.di)||'bank',quality:PIN>=0?PIN:mem.q||(AVE&&port?AVE.PHONE:0)},o));F.A=F.C&&ACTORS.make(gl,Object.assign({quality:port?2:1},o));}catch(e){F.C=null;console.warn('film look: '+e.message);}
     if(!F.C){lost=9;drop('no film look here');return;}
     F.q=CITY.quality();cv.after(c);if(PIN<0&&F.ms===undefined&&!trial())return;F.on=true;
-    F.cold=['ship',...ACTORS.types()].filter(k=>!PLAIN.test(k)||MODELS.TYPES[k].rich);}
+    F.cold=['ship',...ACTORS.types()].filter(k=>AVE||!PLAIN.test(k)||MODELS.TYPES[k].rich);}
   // the page tries itself once behind the title: a picture is drawn and one pixel asked for, so the time is the real one. Later (feed) it only steps down between fights
   function trial(){const px=new Uint8Array(4),one=()=>{const t=performance.now();CITY.draw(1,900,{still:1});gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);return performance.now()-t;};
     for(one();;){const ms=Math.min(one(),one());F.ms=ms;if(ms<(port?24:12))break;if(F.q>=CITY.LAST){if(ms>30){slow(ms,30);return false;}break;}step(ms,port?24:12);}return true;}
@@ -40,12 +40,12 @@ const FILMV=window.FILMV=(()=>{
   function feed(){const n=performance.now(),d=n-(F.ln||n);F.ln=n;if(d<=0||d>400||paused||!running)return;F.dts.push(d);if(F.dts.length>90)F.dts.shift();F.fps=1000/(F.dts.reduce((a,b)=>a+b,0)/F.dts.length);
     if(PIN>=0||F.dts.length<45||G.en.length||G.eb.length)return;   // never in the middle of a fight
     const m=F.dts.slice().sort((a,b)=>a-b)[F.dts.length>>1],want=port||SET.fps===30?33.4:16.8;if(m>want*1.2&&F.q<CITY.LAST)step(m,want);else if(F.q>=CITY.LAST&&m>36)slow(m,36);}
-  const X=(x,y)=>port?y*U:x*U,Y=(x,y)=>port?(W-x)*U:y*U,push=(o,x,y,dx,dy)=>{o.x=X(x,y);o.y=Y(x,y);if(dx!==undefined){o.dx=port?dy:dx;o.dy=port?-dx:dy;}return o;};
-  F.has=e=>{if(!F.live)return'';const n=e.type==='boss'?ART.bossN[ART.artK(e)]:e.type==='gate'?'gate':FOEART.id(e);if(PLAIN.test(n)&&!(MODELS.TYPES[n]||{}).rich)return'';return ACTORS.has(n)?n:ACTORS.has('boss-'+n)?'boss-'+n:'';};   // the model's name (actor-fleet.js), or '' = the owner's sprite
+  const X=(x,y)=>tall?y*U:x*U,Y=(x,y)=>tall?(W-x)*U:y*U,push=(o,x,y,dx,dy)=>{o.x=X(x,y);o.y=Y(x,y);if(dx!==undefined){o.dx=tall?dy:dx;o.dy=tall?-dx:dy;}return o;};
+  F.has=e=>{if(!F.live)return'';const n=e.type==='boss'?ART.bossN[ART.artK(e)]:e.type==='gate'?'gate':FOEART.id(e);if(!AVE&&PLAIN.test(n)&&!(MODELS.TYPES[n]||{}).rich)return'';return ACTORS.has(n)?n:ACTORS.has('boss-'+n)?'boss-'+n:'';};   // the model's name (actor-fleet.js), or '' = the owner's sprite
   // is this picture drawn in the new look? (called once a picture by PURL.draw)
   F.go=()=>{const l=F.live=go();if(l!==F.skin){F.skin=l;applyTheme();}return l;};   // the new ships wear the bought colour themselves: no filter over the canvas, it would tint the enemy shots
   // STREET (film/street-game.js): on foot the one canvas lies behind #footC; the city keeps no pictures meanwhile and gets the canvas back with the next flight picture
-  F.pin=PIN;F.tooSlow=ms=>slow(ms,36);F.lend=L=>{if(!F.on&&!F.away&&F.want()&&!lost&&!F.why)boot();if(!F.on)return null;const f=L.cv,w=f.width,h=f.height;if(!F.lent){if(F.busy())return null;F.lent=1;c.hidden=false;c.width=c.height=2;F.menu=false;F.C.size(port?H*U:W*U,port?W*U:H*U);f.before(c);}
+  F.pin=PIN;F.tooSlow=ms=>slow(ms,36);F.lend=L=>{if(!F.on&&!F.away&&F.want()&&!lost&&!F.why)boot();if(!F.on)return null;const f=L.cv,w=f.width,h=f.height;if(!F.lent){if(F.busy())return null;F.lent=1;c.hidden=false;c.width=c.height=2;F.menu=false;F.C.size(tall?H*U:W*U,tall?W*U:H*U);f.before(c);}
     size(w,h,false);const s=f.style,k=[s.left,s.top,s.width,s.height].join();if(F.lk!==k){F.lk=k;c.style.cssText='position:absolute;left:'+s.left+';top:'+s.top+';width:'+s.width+';height:'+s.height;}return{gl,c,q:F.q};};
   const unlend=()=>{F.lent=0;F.lk='';if(window.STREET)STREET.free();if(window.AVST)AVST.free();c.style.cssText='position:absolute;inset:0;z-index:-1;width:100%;height:100%';F.menu=undefined;cv.after(c);};
   const go=()=>{if(F.away)return false;if(!F.on){if(!booting&&!lost&&F.want()&&!F.why){booting=1;setTimeout(boot,running?0:300);}return false;}
@@ -56,12 +56,15 @@ const FILMV=window.FILMV=(()=>{
     if(F.di!==G.di){F.di=G.di;CITY.mood(MOOD.get(G.di));}return true;};
   const wall=(x,y,k,p,t)=>{if(SET.flash)CITY.flash(x,y,k,SET.flash===2?p:p*.4,t);};   // Settings > Flash intensity
   // the rows of one enemy (fields: top of film/actor-fleet.js); a gate is two pylons, its beams stay with PB.gate
-  const rows=(e,k,m,t,end)=>{const B=e.type==='boss',id=m.id,o={id,kind:k,end,arm:!!e.arm,act:m.now.act,to:[X(...m.now.to),Y(...m.now.to)],sh:m.sh,ldr:!!e.ldr,ph:e.ph||1,open:B&&BPL.k(e)>=1,foot:e.gnd?e.r*U:null};
+  const rows=(e,k,m,t,end)=>{const B=e.type==='boss',id=m.id,o={id,kind:k,end,hr:e.r*U,sq:!!(e.bq&&!e.bq.end&&e.bq.pay),arm:!!e.arm,act:m.now.act,to:[X(...m.now.to),Y(...m.now.to)],sh:m.sh,ldr:!!e.ldr,ph:e.ph||1,open:B&&BPL.k(e)>=1,foot:e.gnd?e.r*U:null};
     if(k==='gate')return[-1,1].map(s=>push(Object.assign({},o,{id:id+(s<0?'u':'d'),up:s<0,len:ACTORS.bodyLen(k,150*U)}),e.x,e.gy+s*e.gap/2));
     const q=B?{w:e._dw||e.r*4,m:{}}:PURL.foeLen(e);o.len=ACTORS.bodyLen(k,q.w*U*(B?1:1.15));o.rot=q.m.rot?q.m.rot(e,t):0;return[push(o,e.x,e.y)];};
   // where the ship still has to go (finger, not yet there): it leans before the turn. View pixels
   const lead=()=>{if(!touch||P.dashT>0)return[0,0];const k=SENS[SET.sens-1]||1.5,x=touch.px+(touch.x-touch.sx)*k,y=touch.py+(touch.y-touch.sy)*k;return[X(x,y)-X(P.x,P.y),Y(x,y)-Y(P.x,P.y)];};
   F.draw=(t,sh)=>{if(F.busy())return;try{draw(t,sh);F.sent(ms=>F.q<CITY.LAST?step(ms,port?24:12):slow(ms,250));}catch(e){console.warn('film look: '+e.message);lost=9;drop('a drawing error');}};   // never stops the game: the next picture is classic
+  const paint=(x,p,t)=>{const o=ctx;ctx=x;try{if(p.t==='pw')PW.coin(p.k,16);else pkPaint(p,t);}finally{ctx=o;}};   // one pick-up picture of the owner on another canvas
+  // ?sky=avenue: the field lies in the depth of the street, up = forward on every screen. at(): where a place of the game is seen (HUD units), pick(): where on the field a finger points
+  F.up=()=>!!AVE&&F.live;F.at=(x,y)=>{const q=AVE.field(x,y);return port?[q[0]*H,q[1]*W]:[q[0]*W,q[1]*H];};F.pick=(u,v)=>AVE.game(u,v);
   const draw=(t,sh)=>{if(t<F.last){F.hits=[];F.n=0;}F.last=t;const L=F.rows;L.length=0;if(F.cold.length&&!G.en.length&&!G.eb.length)F.A.warm([F.cold.shift()]);   // models are built one a picture, behind the title or between fights, not at first sight
    
     for(const e of G.en){const k=F.has(e);if(!k)continue;let m=K.get(e);if(!m)K.set(e,m={id:++F.n,hp:e.hp,t:-1,vx:0,x:e.x,u:t,ph:e.ph||1});
@@ -76,8 +79,11 @@ const FILMV=window.FILMV=(()=>{
     if(!F.grey)ACTORS.arms({G,P,WP,WS,AX,SH,TP,PW,PURL,W,U,port,bolt:!!AVE},t,push,L,wall);   // film/actor-weapons.js: every own shot, blades, mines, fields, drones, pick-up stands, shield, dash, EMP
     for(let i=ART.fx.length-1;i>=0;i--){const q=ART.fx[i];if(/muzzle/.test(q.k)?F.ship():/hit/.test(q.k)&&G.en.some(e=>F.has(e)&&Math.hypot(e.x-q.x,e.y-q.y)<e.r+40))ART.fx.splice(i,1);}   // models have their own sparks; the painted ones are partly pink
     F.hits=F.hits.filter(h=>t-h.t<2.6);for(const h of F.hits)if(F.act||!h.act)L.push(h);
-    const s=G.scroll*U*(port?6.5:4.5);if(AVE)AVE.plane([...G.en.map(e=>[X(e.x,e.y),Y(e.x,e.y),e.r*U*(e.type==='boss'?2.4:3),1,.30,.16,.06]),...G.pk.map(p=>[X(p.x,p.y),Y(p.x,p.y),(p.t==='shard'?34:58)*U,.8,...(p.t==='shard'?[.05,.62,.5]:[.42,.44,.5])]),...G.eb.map(b=>[X(b.x,b.y),Y(b.x,b.y),30*U,.8,.42,.03,.16]),[X(P.x-26,P.y),Y(P.x-26,P.y),95*U,.9,.12,.30,.42]]);const O=F.A.opt;if(AVE&&!F.grey){O.read=.85;O.ink=O.rim=0;O.view=port?null:AVE.view;O.hull=AVE.body;O.mid=()=>{AVE.draw(t,s,O);gl.clear(gl.DEPTH_BUFFER_BIT);};}else{CITY.draw(t,s,{still:1,grey:F.grey});if(!F.grey)CITY.front(t,s);}   // the avenue is drawn once all poses are known (actor-fleet.js calls mid)
-    gl.clear(gl.DEPTH_BUFFER_BIT);O.scroll=s*.004;F.A.opt.grey=F.grey?1:0;F.A.opt.act=F.act;F.A.opt.warm=WARM;F.A.opt.skin=GA.theme;F.A.opt.jx=sh?rnd(-sh,sh)*.4:0;F.A.opt.jy=sh?rnd(-sh,sh)*.4:0;F.A.draw(L,t,CITY.light,wall);feed();};
+    const s=G.scroll*U*(tall?6.5:4.5);const O=F.A.opt;O.act=F.act;O.skin=GA.theme;O.jx=sh?rnd(-sh,sh)*.4:0;O.jy=sh?rnd(-sh,sh)*.4:0;
+    // the avenue is a world of its own: the actors only hand over their poses, hits and shots, then everything is drawn there at once
+    if(AVE){O.world=AVE.fx;O.hull=AVE.hull;O.arm=AVE.arm;O.view=AVE.view;AVE.env({G,P,hz:BMV.on?BMV.hz:[],prims:BMV.prims,hb:B2X.on?B2X.hz:[],walls:CTR.on?CTR.walls:[],col:MM.col,spb:BT.spb,paint});F.A.draw(L,t,AVE.light,wall);AVE.draw(t,s,O);feed();return;}
+    CITY.draw(t,s,{still:1,grey:F.grey});if(!F.grey)CITY.front(t,s);
+    gl.clear(gl.DEPTH_BUFFER_BIT);O.scroll=s*.004;F.A.opt.grey=F.grey?1:0;F.A.opt.warm=WARM;F.A.draw(L,t,CITY.light,wall);feed();};
   // ?grey=1: the film to talk about. Own shots thin white lines, enemy shots black lines, telegraphs dashed; a letter on every enemy; number, second and name of the moment on a black bar
   const SAY=[['dive','DIVES AT ME',6],['aim','PICKS ITS LINE',5],['open','OPENS ITS PLATE',7],['wind','DRAWS BACK TO FIRE',3],['fire','FIRES',3],['flee','IS HIT AND TURNS AWAY',4],['cover','COVERS THE OTHERS',2],['dodge','DODGES',2],['back','FALLS BACK',2],['in','COMES IN',1],['out','LEAVES',1]];
   F.moment=t=>{let b=['FLIGHT',0,-9];for(const e of G.en){const m=K.get(e);if(!m||!m.now||e.type==='gate')continue;const s=SAY.find(q=>q[0]===m.act),n=m.L=m.L||(e.type==='boss'?'BOSS':String.fromCharCode(65+(F.li=((F.li===undefined?-1:F.li)+1)%26)));

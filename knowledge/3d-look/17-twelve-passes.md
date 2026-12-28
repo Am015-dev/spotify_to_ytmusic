@@ -39,5 +39,5 @@ Points of the picture (1.5, then 1) > size of the mirror > fog steps, then plain
 | edges drawn several times, streaks | dark corners sampled too far away (our own fault, Overdrive 28 Dec): radius small |
 
 ## Measured against it, our games on 28 Dec (from page 15 and what we saw today)
-Overdrive: 1 to 4, 8 and 11 are in, 5 was too strong and is halved, 7 and 9 missing. Nebula: 5 and 10 came today; no caustics or thin things needed. Hoardbreakers: 12 strong, 5 came today, 7 (paper that glows) would fit best and is missing.
+Overdrive: we wrote "1 to 4, 8 and 11 are in" because they were in the CODE; the owner looked at 20:20 and saw none of the twelve: wet road everywhere, dark muddy cars, coarse picture, water like a floating road. **In the code does not count, only what a stranger sees.** Dry is the normal state; wet is a place's own weather, never a style for every street. Nebula: 5 and 10 came today; no caustics or thin things needed. Hoardbreakers: 12 strong, 5 came today, 7 (paper that glows) would fit best and is missing.
 Back to [3D look](README.md), words: [12](12-words.md), what players see: [15](15-rules-met.md).
