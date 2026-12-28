@@ -11,7 +11,7 @@ Status: ready, running, look (coordinator looks), owner (waits for his yes), blo
 | 7 | Contact sheets of held back games, one deploy | ready | Sonnet | 0 | Nightrun freeze repair live 19:41 (`nightrun/proof/exit-REPORT.md`); not proven on a real card | owner | - | 0 | his word |
 | 8 | Nightrun flight over the avenue, round 5: looks like the film; on the test page `nightrun-new/?sky=avenue` | running, owner | Opus | 0 | his yes = normal look, live |
 | 0 | Nightrun freeze repair live 19:41 (`nightrun/proof/exit-REPORT.md`); not proven on a real card | owner | - | 0 | his word |
-| 13 | Clockwork Cadets by night, round 2 (first one that looks like the film) on `games/test/clockwork-night/` | running, owner | Opus | 0 | his yes = live |
+| 13 | Clockwork Cadets by night, round 4 on `games/test/clockwork-night/`; judge 5 to 7, no gain in two rounds: pieces pile up, phone small | owner | - | 0 | his word first, then figures apart and a closer phone view |
 | 14 | Nebula Aces space battle: live behind `?look=film` (publishing 19:26), then finished | running since 19:26 | Opus | 0 | Nightrun freeze repair live 19:41 (`nightrun/proof/exit-REPORT.md`); not proven on a real card | owner | - | 0 | his word |
 | 15 | Crumb Robbery, Pancake Derby, Dome Sweet Dome: rules were done, no table; now playable tables on `games/test/<slug>/` | running since 19:29 | Opus x3 | 0 | Nightrun freeze repair live 19:41 (`nightrun/proof/exit-REPORT.md`); not proven on a real card | owner | - | 0 | his word |
 | 16 | Overdrive new version live (`next/publish.py --write`) | waits for 12 | - | 0 | Nightrun freeze repair live 19:41 (`nightrun/proof/exit-REPORT.md`); not proven on a real card | owner | - | 0 | his word |
