@@ -19,3 +19,9 @@ Five small changes; tried together in a private copy of the page (`film-test/fle
 5. Nothing for engines: today's loop already drives them (`userData.eng`).
 For ACT: `m.userData.mdl` is the ship: `.hull .wings[] .cockpit .engines[] (userData.r) .guns[] (userData.muzzle, in the space of the ship)`, `.power(k)`, `.damage(0..2)`. While a ship lives it is ONE mesh and the parts are empty places; `.split()` (at its end) puts a mesh into every part, then move and turn the parts. Colour of danger: `XWF.DANGER`, magenta 0xff3fc8.
 ## ACT wants
+Three lines (tried in every film and in `film-act-test.js`, which put them into the served page by `proof/film/act-hooks.js` until they stand in the file). `body.html` and `build.py` are done: `film-ships.js`, then `film-act.js`, behind `hulls-late.js`.
+1. `drainFx`, right after `const m=V3.ships[f.id];`: `if(XWF.act&&XWF.act.fx(f,m))continue;`
+2. `loop3D`, before `if(XWF.on)XWF.tick(t,reduce);`: `if(XWF.act)XWF.act.tick(now,t,reduce);`
+3. `loop3D`, `V3.busy=!!(` becomes `V3.busy=!!(XWF.act&&XWF.act.busy||`
+FLEET's line 4 (damage in `sync3D`) is not needed: ACT sets `.damage()` when the shot has landed, not when the dice know it. If you put it in, write `if(!XWF.act&&m.userData.mdl.damage)`.
+`?act=0` = the film look without ACT, `node film-act-test.js` = the same game number for number.
