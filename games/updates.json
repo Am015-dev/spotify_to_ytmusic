@@ -1,6 +1,22 @@
 [
  {
   "date": "2026-12-27",
+  "game": "short-fuse",
+  "title": "The big crowd job",
+  "items": [
+   "Seven jobs now follow the printed rule exactly: 3, 12, 40, 47, 53, 59 and 65",
+   "Jobs and kits we could not check are out for now; the boxes page names them",
+   "The three pencil sheets carry the printed numbers",
+   "The upright kit with end wires can be switched on again",
+   "The first game defuses one real bomb in 4 short stages.",
+   "The table is now in 3D, on the phone and the laptop.",
+   "A job for 12 to 30 people: you play at one table, the computer plays all the others.",
+   "One dial and twelve fuses for everybody. Choose 3 to 6 tables under More."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "hollowbough",
   "title": "A full hand on the phone",
   "items": [
@@ -253,20 +269,6 @@
    "On the phone everything in your hand is readable.",
    "The board, animals and landscapes are now in 3D.",
    "When red pays nothing, the game says so."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "short-fuse",
-  "title": "First game in four stages",
-  "items": [
-   "Seven jobs now follow the printed rule exactly: 3, 12, 40, 47, 53, 59 and 65",
-   "Jobs and kits we could not check are out for now; the boxes page names them",
-   "The three pencil sheets carry the printed numbers",
-   "The upright kit with end wires can be switched on again",
-   "The first game defuses one real bomb in 4 short stages.",
-   "The table is now in 3D, on the phone and the laptop."
   ],
   "check": ""
  },

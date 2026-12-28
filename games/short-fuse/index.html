@@ -1983,6 +1983,46 @@ html.look3d #tb :is(.tile,.eqk).fgring{outline:4px solid #ffd34d!important;outli
 #start .st-main button.first,#start .st-main button.first span{font-size:18px;line-height:1.15}#start .st-main>:is(.btn.first,.btn.second){min-height:56px;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;gap:8px}
 @media (min-width:1024px){#start .st-main button.first,#start .st-main button.first span,#start .st-main>.btn.second{font-size:1.5rem}}
 
+/* ===================== crowd.css: the big crowd job (72). Everything is under #tb.crowd, .crb, .crend or #crpeek ===================== */
+.crd{display:flex;flex-direction:column;gap:1px;align-items:stretch;min-width:126px;max-width:260px;cursor:pointer}
+.crd .cells{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.crd .cells i{height:22px;border-radius:4px;background:#4a4138;color:var(--cream);font:700 13px/22px var(--fb);text-align:center}
+.crd .cells .neg{background:#2d4a63}.crd .cells .hot{background:#7a4318}.crd .cells .end{background:#a5231a;color:#fff}.crd .cells .end.neg{background:#0e0b08}
+.crd .cells .at{background:#ffd34d!important;color:#14110c!important;outline:2px solid #fff;font-weight:800}
+.crd>b{font:700 14px/17px var(--fb);color:var(--cream);text-align:center;white-space:nowrap}.crd>b.some{color:#ffd34d}.crd>b.bad{color:#ffb9ab}
+.crd.hop .at{animation:crhop .5s}@keyframes crhop{40%{transform:scale(1.35)}}
+#crowd{flex:none;display:grid;grid-template-columns:repeat(var(--c,3),1fr);gap:4px;padding:4px 6px 0}
+#crowd.n4{--c:4}#crowd.n5,#crowd.n6{--c:3}
+.crs{display:flex;flex-direction:column;gap:2px;min-width:0;min-height:44px;padding:3px 5px 4px;border:2px solid #45382a;border-radius:8px;background:var(--panel);color:var(--cream);cursor:pointer;text-align:left}
+.crs.me{border-color:#c98a3a}.crs.now{border-color:#ffd34d;box-shadow:0 0 8px #ffd34d}
+.crs>span:first-child{display:flex;justify-content:space-between;gap:4px;white-space:nowrap;font:600 14px/17px var(--fb)}.crs b{font-weight:800}.crs em{font-style:normal}.crs.clear em{color:#8cf06a}
+.fs{display:flex;flex-wrap:wrap;gap:2px}.fs small,.crs small{font:600 14px/22px var(--fb);opacity:.85}
+.crf{display:inline-grid;place-items:center;min-width:23px;height:22px;padding:0 2px;box-sizing:border-box;border-radius:5px;background:#ff9d2e;color:#14110c;font:800 15px/1 var(--fb);font-style:normal;font-variant-numeric:lining-nums}
+.crf.ok{background:#1f7a33;color:#fff}.crf.redw{background:var(--wr);color:#fff}
+.crf.no{outline:2px solid #ff5a48;outline-offset:0}.crf.yes{outline:2px solid #fff}
+.crs.good{border-color:#8cf06a;box-shadow:0 0 12px #8cf06a}.crs.bad{border-color:#ff8a3a;box-shadow:0 0 12px #ff8a3a}.crs.boom{border-color:#ff4a3a;box-shadow:0 0 16px #ff4a3a;animation:shk .12s 4}
+.crk{display:flex;flex-direction:column;width:62px;height:44px;box-sizing:border-box;padding:0;border:2px solid #14110c;border-radius:7px;overflow:hidden;background:#2d4a63;color:#fff;align-items:stretch;text-align:center;cursor:pointer}
+.crk b{font:800 17px/22px var(--fb)}.crk span{font:700 14px/18px var(--fb);background:var(--panel);color:#ffe9ad}.crk.used{opacity:.6}.crk.glow{box-shadow:0 0 0 2px #ffd34d}.crk.glow span{background:#1f7a33;color:#fff}
+#crpeek{position:absolute;z-index:30;left:50%;top:112px;transform:translateX(-50%);width:min(440px,calc(100% - 16px));max-height:calc(100% - 130px);overflow:auto;box-sizing:border-box;padding:10px 12px;border-radius:14px;border:2px solid #c98a3a;background:#17110b;color:var(--cream);font:600 16px/1.3 var(--fb);box-shadow:0 12px 30px rgba(0,0,0,.6)}
+#crpeek h2{margin:0;font:800 20px/1.2 var(--fb)}#crpeek p{margin:6px 0;display:flex;flex-wrap:wrap;gap:6px 12px}.cph{display:flex;align-items:center;gap:10px}.cph em{font-style:normal;flex:1}.cph .gx-x{width:44px;height:44px;flex:none}
+.cpf{display:inline-flex;align-items:center;gap:5px}.crp{font:800 15px/22px var(--fb);background:#2d4a63;color:#fff;border-radius:5px;padding:0 6px}
+.cpr{display:flex;gap:8px;align-items:flex-start;margin-top:6px}.cpr>b{flex:0 0 46px}.cpr>span{display:flex;flex-wrap:wrap;gap:2px}.cpr i{width:20px;height:24px;border-radius:4px;font:700 14px/24px var(--fb);text-align:center;font-style:normal}
+.cpr .c{background:#5b5550;color:#fff}.cpr .u{background:var(--back);border:1px solid #6d79c4;box-sizing:border-box}.cpr .u u{display:block;text-decoration:none;margin:2px auto 0;width:17px;height:18px;border-radius:9px;background:#fff;color:#14110c;font:800 13px/18px var(--fb)}
+.crb .crr.dl .crd{max-width:none;margin-bottom:4px;cursor:auto}.crb .crr.dl.dl{display:block}.crb .crr{display:grid;grid-template-columns:54px 1fr;gap:10px;align-items:center;text-align:left;margin:7px 0}.crb .crr p{margin:0;font-size:16px;line-height:1.25}.crb .crr .fs{justify-content:center}.crb .crmine{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-items:center;font-weight:700}
+#start [data-crset="cl"]{white-space:nowrap;padding-inline:9px}
+.crband{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:8px 0}.crband span{padding:5px 2px;border-radius:8px;background:rgba(0,0,0,.1);font:600 15px/1.2 var(--fb)}.crband b{display:block}.crband .on{background:#ffd34d;color:#14110c;outline:2px solid #14110c}
+.crend table{margin:6px auto;border-collapse:collapse;font:600 15px/1.35 var(--fb)}.crend td,.crend th{padding:1px 10px;text-align:center}.crend td:first-child{text-align:left}.crend .me{font-weight:800}
+@media (min-width:900px){#crowd,#crowd.n5,#crowd.n6{--c:auto-fit;display:flex;justify-content:center}.crs{flex:0 1 200px}#crowd.n5 .crs,#crowd.n6 .crs{flex-basis:170px}.crd{min-width:230px}}
+@media (min-width:1500px) and (min-height:850px){#tb.crowd #strip{height:68px}.crd{min-width:440px;max-width:440px}.crd .cells i{height:36px;font-size:20px;line-height:36px}.crd>b{font-size:19px;line-height:24px}
+ .crs,#crowd.n5 .crs,#crowd.n6 .crs{flex-basis:236px;padding:5px 9px 7px}.crs>span:first-child{font-size:19px;line-height:25px}.crs .crf{min-width:32px;height:30px;font-size:20px}}
+/* phones: the gear is one row that slides, cards already used are in the gear drawer; four tables or more stand in one row */
+@media (max-width:599px){#tb.crowd #gear{flex-wrap:nowrap!important;overflow-x:auto;justify-content:safe center;scrollbar-width:none}#tb.crowd #gear>*{flex:none}#tb.crowd #gear .crk.glow{order:-1}#tb.crowd #gear :is(.eqk,.crk).used,#tb.crowd #gear .mkl{display:none}#tb.crowd #gear .eqk,.crk{width:48px!important}.crk span{font-size:13px}
+ #crowd.n4,#crowd.n5,#crowd.n6{--c:4;gap:3px}#crowd.n5{--c:5}#crowd.n6{--c:6}
+ :is(.n4,.n5,.n6)>.crs{padding:2px 3px;gap:0;height:54px;overflow:hidden}:is(.n5,.n6)>.crs em{display:none}:is(.n5,.n6)>.crs.clear b::after{content:" ✓";color:#8cf06a}
+ :is(.n4,.n5,.n6)>.crs .fs{gap:0 5px}:is(.n4,.n5,.n6)>.crs .crf{min-width:0;height:16px;padding:0 1px;background:none;color:#ffb04d;font-size:15px}:is(.n4,.n5,.n6)>.crs .crf.ok{color:#8cf06a;text-decoration:line-through}:is(.n4,.n5,.n6)>.crs :is(.crf.no,.crf.yes){outline:0;border-bottom:2px solid #ff5a48}:is(.n4,.n5,.n6)>.crs .crf.yes{border-color:#fff}
+ :is(.n5,.n6)>.crs{background:linear-gradient(90deg,#ffd34d var(--p),#45382a var(--p)) bottom/100% 4px no-repeat,var(--panel)}}
+@media (prefers-reduced-motion:reduce){.crd.hop .at,.crs.boom{animation:none}}
+
 /*W663 contrast plates*/html body .gx-drawer-body li,html body .rules li,html body .row>button.btn>b{background:#1b1208!important;color:#fff4d8!important;opacity:1!important;text-shadow:none!important;border-radius:6px;padding:1px 6px;box-shadow:none!important;background-image:none!important}
 /* drawers: children never fade in from hidden, so a panel is never captured or seen empty */
 .gx-drawer.on,.gx-drawer.on .gx-drawer-head,.gx-drawer.on .gx-drawer-body,.gx-drawer.on .gx-drawer-body *{visibility:visible;transition:none}
@@ -2712,7 +2752,7 @@ html body :is(.gxh-ring,.gxt-ring){animation-duration:1.6s}
     id: 'sf-boxes', name: 'Boxes and cards', ask: 'Can you choose the boxes and see their cards?', seed: 16, when: function () { return booted() && typeof BXP !== 'undefined'; }, group: 'UI',
     setup: function () { try { GX.close(); } catch (e) { } showStart(); BXP.open(); return GXS.wait(function () { return document.querySelector('#gxBoxes'); }, 4000); },
     checks: [
-      { kind: 'fn', name: 'six boxes, each with its printed number; only the two known gaps', fn: function () { var t = [].map.call(document.querySelectorAll('.bplist .bpo em'), function (e) { return e.textContent; }); return (t.length === 6 && !BXP.missing().length && /^Not in the game yet/.test(t[4]) && /^72 of 72 wire tiles, 0 of 11/.test(t[5])) || BXP.missing().join(', ') + ' | ' + t.join(' | '); } },
+      { kind: 'fn', name: 'six boxes, each with its printed number; only the kit jobs are missing', fn: function () { var t = [].map.call(document.querySelectorAll('.bplist .bpo em'), function (e) { return e.textContent; }); return (t.length === 6 && !BXP.missing().length && /^31 of 31 /.test(t[4]) && /^72 of 72 wire tiles, 0 of 11/.test(t[5])) || BXP.missing().join(', ') + ' | ' + t.join(' | '); } },
       { kind: 'tap', sel: '.bplist [data-bpsw="x1"]', name: 'leave one expansion out', state: function () { return !!xGet().x1; }, expect: function (a, b) { return a !== b || 'the switch did not move'; } },
       { kind: 'tap', sel: '[data-bpbox="base"]', name: 'base box shows its 129 cards', state: function () { return document.querySelectorAll('.bpcards [data-bpcard]').length; }, expect: function (a, b) { return b === 129 || b + ' cards shown'; } },
       { kind: 'tap', sel: '.bpk [data-bpkind="eq"]', name: 'only the gear cards', state: function () { return document.querySelectorAll('.bpcards [data-bpcard]').length; }, expect: function (a, b) { return b === 12 || b + ' cards shown'; } },
@@ -5731,6 +5771,7 @@ function newGame(o){o=o||{};const seed=o.seed!=null?o.seed>>>0:DEFSEED!=null?DEF
   G={v:1,seed,rng:seed,np,mission:n,phase:'setup',step:null,turn:0,round:0,cur:-1,actor:-1,captain:0,pos:[],seats:[],st:[],robot:null,pile:[],aside:[],box:[],gone:[],
     dial:0,eq:[],eqPool:[],eqDeck:[],tokSup:clone(INFO_TOKENS),tokBox:{},valid:[],fin:{},validOff:0,ann:[],hist:[],marks:[],ms:{},markers:{},tot:{},clock:0,ag:[],agI:0,q:null,over:null,winText:'',
     log:[],logN:0,uid:0,tfx:{},prompt:null,blockRun:0,stats:{dual:0,dualOk:0,solo:0,miss:0,eqUse:0,turns:0},opts:{turnSec:o.turnSec||12,realtime:!!o.realtime,full:!!o.full},eqOut:[],tokFam:M.tok};
+  if(o.crowd)G.opts.crowd=o.crowd;   // job 72: how many tables, which level
   if(o.years)G.opts.years=Math.min(99,o.years|0);
   if(o.up)G.up=1;if(o.ew&&ewOK(n))G.ew=o.ew;   // the upright kit: G.ew 1 = end wires, 2 = a wrong number on one explodes
   G.captain=o.captain!=null?o.captain:rnd(np);
@@ -5909,7 +5950,7 @@ function advanceClock(sec){G.clock+=sec;hook('tick')}
 function advance(n,why,ctx){if(G.over||n<=0)return;if(hookAny('dialAdv',n,ctx||{}))return;G.dial-=n;lg(`The fuse burns ${n} step${n>1?'s':''} (${why}). ${Math.max(0,G.dial)} left.`,'bad');if(G.dial<=0)explode('the fuse burnt down')}
 function rewind(n,why){if(G.dial==null)return;const b=G.dial;G.dial=Math.min(DIAL_MAX,G.dial+n);if(G.dial>b)lg(`The fuse turns back (${why}). ${G.dial} left.`,'good')}
 function explode(why){if(G.over)return;G.over={win:false,why,by:G.actor!=null?G.actor:null};G.winText='BOOM! '+why;G.phase='over';G.q=null;G.ag=[];lg('BOOM! '+why,'big')}
-function checkWin(){if(G.over)return;if(G.st.some(s=>s.w.some(x=>!x.cut)))return;if(G.robot&&G.robot.w.length)return;const r=hookAny('winBlock');if(r){explode(r);return}
+function checkWin(){if(G.over)return;if(G.st.some(s=>s.w.some(x=>!x.cut)))return;if(G.robot&&G.robot.w.length)return;if(hookAny('tableClear'))return;const r=hookAny('winBlock');if(r){explode(r);return}
   G.over={win:true,why:'every wire is safe'};G.winText='Defused! Every wire is safe.';G.phase='over';G.q=null;G.ag=[];lg('Defused! The crew made it.','big')}
 // ---------- cutting ----------
 function cutSlot(sl){if(sl.cut)return;sl.cut=1;for(const t of sl.tok.splice(0))if(t.t==='n'||t.t==='y'||t.t==='f')returnTok(t);else if(t.t!=='w')sl.tok.push(t);
@@ -6000,6 +6041,7 @@ function dualMiss(d){const seat=d.seat;const T=d.us.map(u=>findU(u));const owner
   const damper=!!G.tfx.damper;
   if(d.ownFlip){explode(`${SP(seat).nm} missed while cutting their own flipped wire`);return}
   if(T.every(x=>isRed(x.sl.id))){if(damper){lg(`The Damper smothers it: that was red! Nothing happens.`,'good');G.stats.miss++;afterMiss({seat,v:d.v,kind:'dual'});endAction();return}
+    if(hookAny('redHit',{seat,sl:T[0].sl,v:d.v}))return;   // job 72 counts it and plays on
     explode(`${SP(seat).nm} pointed at ${T.length>1?'only red wires':'a red wire'}`);return}
   const isEnd=x=>cv(x.sl.id)==='E',ends=G.ew?T.filter(isEnd):[];
   if(ends.length&&T.every(x=>isEnd(x)||isRed(x.sl.id))){lg(`${SP(owner).nm}: "That is an end wire."`);   // only end and red wires were pointed at
@@ -6595,7 +6637,7 @@ function checkInvariants(){const v=[];if(!G)return v;const WC=WIRE_COUNT+(G.ew?2
   if(G.ms.ox){const t=G.ms.ox.res+G.seats.reduce((a,s)=>a+s.ox,0)+(G.ms.ox.lost||0);if(t!==G.ms.ox.total)v.push(`oxygen ${t} != ${G.ms.ox.total}`)}
   if(G.q&&(!SP(G.q.who)||!G.q.opts.length))v.push('bad question');
   for(const k in G.tfx)if(typeof G.tfx[k]==='function')v.push('function in G');
-  if(G.phase==='turn'&&!G.over&&!G.q&&!G.ag.length&&!['act','claim','snip'].includes(G.step))v.push('stalled step '+G.step);
+  if(G.phase==='turn'&&!G.over&&!G.q&&!G.ag.length&&!['act','claim','snip'].includes(G.step)&&!G.tfx.wait)v.push('stalled step '+G.step);
   return v}
 // ===================== text view, save, clock =====================
 function wireText(seat,si,sl){const x=slotView(seat,si,sl);let s=x.v==null?'??':x.v==='R'?'R'+(x.s!=null?x.s:''):x.v==='Y'?'Y'+x.s:String(x.v);if(x.cut)s='['+s+']';if(x.x)s+='X';if(x.flip)s+='~';if(x.tok.length)s+='{'+x.tok.map(t=>t.t+(t.v!=null?t.v:'')).join(',')+'}';return s}
@@ -6769,9 +6811,9 @@ function pJoint(Z,cells,fn){if(!Z.samples.length)return 0;let n=0;for(const s of
 const BOOM=1000;
 function fuseLeft(K){if(K.dial!=null)return K.dial;if(K.ms.robotFuse)return Math.max(1,Math.floor((13-K.ms.robotFuse.at)/2));return 9}
 function missSteps(K){let s=1;const me=K.seats[K.seat];const cons=[me.con&&me.con!=='?'&&!me.conDown?me.con:null,K.ms.globCon&&K.ms.globCon.con].filter(Boolean);if(cons.includes('L'))s=2;return s}
-function missCost(K,extra){if(K.tfx.damper)return 0;const me=K.seats[K.seat];if(K.ms.rookie&&me.role==='rookie')return BOOM;if(K.rules.includes('butterfingers')&&K.seat===K.captain)return BOOM;
+function missCost(K,extra){if(K.tfx.damper)return 0;if(K.ms.crowd)return crMissCost(K);const me=K.seats[K.seat];if(K.ms.rookie&&me.role==='rookie')return BOOM;if(K.rules.includes('butterfingers')&&K.seat===K.captain)return BOOM;
   const f=fuseLeft(K)-(missSteps(K)+(extra||0));if(K.ms.robotFuse)return f<=0?BOOM:1.5+4/(f+.5);if(f<=0)return BOOM;return (1.2+4/(f+.5))*1.6}
-function redCost(K){return K.tfx.damper?0:BOOM}
+function redCost(K){return K.tfx.damper?0:K.ms.crowd?CR_BANG+1:BOOM}
 function heldCounts(K){const o={};for(const st of K.stands)if(st.mine)for(const x of st.slots)if(!x.cut&&x.v!=null&&!x.flip)o[x.v]=(o[x.v]||0)+1;return o}
 function bonusFor(K,v,n){let b=typeof xBonus==='function'?xBonus(K,v,n):0;const ms=K.ms;
   if(ms.gate&&ms.gate.vals[ms.gate.at]===v)b+=.3;if(ms.line5&&ms.line5.head===v)b+=.3;
@@ -6840,7 +6882,7 @@ function decide(K){const rnd=mkRng(kHash(K));const L=AILV[K.seats[K.seat].lv]||A
   if(K.q&&K.q.who===K.seat)return {a:'q',i:aiAnswer(K,rnd,L)};
   if(!K.legal)return offTurn(K,rnd,L);
   return mainDecision(K,rnd,L)}
-function offTurn(K,rnd,L){for(const m of K.off)if(m.a==='tada')return m;
+function offTurn(K,rnd,L){if(K.ms.crowd)return crOffTurn(K);for(const m of K.off)if(m.a==='tada')return m;
   if(K.off.some(m=>m.a==='signal')&&K.ms.oxygen&&K.ms.oxygen.v!=='shared'){const me=K.seats[K.seat];const held=heldCounts(K);const vals=Object.keys(held).filter(v=>v!=='R').map(v=>v==='Y'?1:+v);if(vals.length&&me.ox<Math.min(...vals))return {a:'signal'}}
   // 61: if my restriction leaves me nothing to cut, trade it (one step) just before my turn, while I still can: a blocked player is skipped
   if(L.think>=1&&K.off.some(m=>m.a==='swapCon')&&K.step==='act'&&K.actor!==K.seat&&seatsAfter(K,K.actor)[0]===K.seat&&stepCost(K)<BOOM){const me=K.seats[K.seat];const c=me.con;
@@ -6902,6 +6944,7 @@ function mainDecision(K,rnd,L){const lg2=K.legal;const held=heldCounts(K);const 
         const short=lo.filter(x=>x>ox+pay).length/lo.length;c.ev-=short*sc1*.9;
         // and keep enough for my own next turn if nobody is likely to refill me
         if(pay&&me.ox-pay<1)c.ev-=.15}}}
+  if(ms.crowd&&!me.human)crPeople(K,cand,rnd);
   cand.sort((a,b)=>b.ev-a.ev);
   // a "certain" single cut is checked once more: look for a consistent deal in which that wire is NOT the value; if one exists the
   // sampler missed a mode, and the cut is only likely
@@ -7218,12 +7261,12 @@ const EW_NOT=['liar','searchlight','xWire','declare','bus','persCon','globCon','
 function ewOK(n){const M=MISSIONS[n];return n<=66&&M.tok!=='false'&&M.tok!=='none'&&!M.rules.some(r=>EW_NOT.includes(r.k))}
 // ---------- the computer crew on the sheets (public facts only) ----------
 const shOf=K=>K.ms.dialGrid||K.ms.leftRight||K.ms.linkMap||null;
-function xPlan(K){return !!shOf(K)}
+function xPlan(K){return !!shOf(K)||!!K.ms.crowd}
 // what ticking box b is worth in fuse steps or freedom
 function shWorth(K,S,r,n){const D=SHEETS[S.k];if(S.t[r].filter(x=>!x).length>(n||1))return S.k==='leftRight'?.05:0;
   if(S.k==='leftRight')return .25;if(S.k==='linkMap')return .4+(D.bonus.includes(r)?.3:0)+(D.cup.includes(r)?.15:0);
   const f=D.fx[r];if(!f)return .1;if(f>0)return K.dial<=1?-BOOM:K.dial>=S.start?-.05:-1.6/(K.dial-1);return K.dial>=S.start?-BOOM:.7}
-function xBonus(K,v,n){const S=shOf(K);if(!S)return 0;const can=shOpen(S.k,S,v);const all=shOpen(S.k,S,v,true);if(!all.length)return 0;
+function xBonus(K,v,n){if(K.ms.crowd)return crBonus(K,v,n);const S=shOf(K);if(!S)return 0;const can=shOpen(S.k,S,v);const all=shOpen(S.k,S,v,true);if(!all.length)return 0;
   if(n===4&&all.length===2&&all[0].r===all[1].r)return shWorth(K,S,all[0].r,2);
   if(n===4&&all.length===2){const a=shWorth(K,S,all[0].r),b=shWorth(K,S,all[1].r);if(S.k==='dialGrid'&&a+b<-BOOM/2){const f=all.map(x=>S.t[x.r].filter(y=>!y).length>1?0:SHEETS.dialGrid.fx[x.r]);const d=K.dial-f[0]-f[1];return d<1||d>S.start?-BOOM:.2}return a+b}
   return Math.max(...(can.length?can:all).map(b=>shWorth(K,S,b.r)))}
@@ -7231,7 +7274,7 @@ function xCand(K,m){if(m.a!=='cup')return null;const nx=seatsAfter(K,K.seat);ret
 // my heart goes where my partner can cut best: how clear a wire is to them times the chance that they hold its number
 function heartBest(K,rnd,L,pick){const Z=solve(K,Math.min(L.S,40),rnd),M=sampleMasks(K,Z),Zp=solve(publicK(K),Math.min(L.S,60),rnd);const mate=K.seats.find(q=>q.i!==K.seat).i;
   return pick(d=>{let best=0,sum=0;const st=K.stands.find(s=>s.i===d.si);st.slots.forEach((x,k)=>{if(x.cut||x.v==null||x.v==='R')return;const p=pAt(Zp,d.si,k,CODE(x.v))*pHolds(M,mate,1<<CODE(x.v));if(p>best)best=p;sum+=p});return best+sum*.05+rnd()*.01})}
-function xAnswer(K,q,rnd,L,held,pick){if(q.kind==='heartPlace'||q.kind==='heartMove')return heartBest(K,rnd,L,pick);if(q.kind==='heartGear')return pick(d=>({eq6:2,eq9:1.8,eq5:1.5,eq3:1.4})[d.id]||rnd());
+function xAnswer(K,q,rnd,L,held,pick){if(q.kind==='infoStd'&&K.ms.crowd)return crToken(K,rnd,held,pick);if(q.kind==='heartPlace'||q.kind==='heartMove')return heartBest(K,rnd,L,pick);if(q.kind==='heartGear')return pick(d=>({eq6:2,eq9:1.8,eq5:1.5,eq3:1.4})[d.id]||rnd());
   const S=shOf(K);if(!S)return null;
   if(q.kind==='tickBox')return pick(d=>shWorth(K,S,d.r)+rnd()*.01);
   if(q.kind==='cupOrBurn'){const Z=solve(K,Math.min(L.S,40),rnd),M=sampleMasks(K,Z);let mask=0;for(const v of NUMS.concat(['Y']))if(shOpen(S.k,S,v).length&&!K.fin[v])mask|=1<<CODE(v);return pick(d=>d.next==null?-1:pHolds(M,d.next,mask)+rnd()*.01)}
@@ -7239,6 +7282,96 @@ function xAnswer(K,q,rnd,L,held,pick){if(q.kind==='heartPlace'||q.kind==='heartM
     const worth=v=>{if(K.fin[v]||!K.tot[v])return 0;let s=held[v]?bestFor(K,Z,v,null).p+.2:0;for(const st of K.stands)for(const x of st.slots)if(!x.cut&&x.tok.some(t=>t.v===v))s+=.35;return shOpen('linkMap',S,v).length?s*.35:s};
     return pick(d=>d.r===LONE?.1:D.cells[d.r].reduce((a,v)=>a+worth(v),0)+(D.cup.includes(d.r)?.2:0)+(D.bonus.includes(d.r)?.4:0)+rnd()*.02)}
   return null}
+
+</script>
+<script>
+// ===================== Short Fuse: the big crowd job (72). Several tables play at once round one shared dial =====================
+// The engine still plays ONE table: G. Table 0 is mine; the other tables are whole engine states inside mine (G.cr.others), so a save holds them all.
+// Everything the tables share lives in G.cr of table 0 and is changed here only: the dial, the twelve fuses, the two-number cards, the count of explosions.
+// Rules and source: ../content/x4.json, ../EXPANSION-RULES.md (x4). Turn order (ours, the sheet says "all at once"): when a turn at my table ends, every other table plays one turn.
+const CR_JOB=72,CR_END=4,CR_BACK=-2;   // the printed dial: four steps on or two steps back from the start to an end mark
+const CR_PAIRS=[[1,2],[2,3],[2,5],[3,4],[3,6],[4,5],[4,7],[5,6],[5,8],[6,7],[6,9],[7,8],[7,10],[8,9],[8,11],[9,10],[10,11],[11,12]];
+const CR_BANDS=[[4,'Best','The best crowd in town.'],[10,'Good','Well done, all of you.'],[15,'Fair','You kept your good name. There is more in you.'],[1e9,'Poor','Too many bangs. Time for a quieter job?']];
+const CR_LV=['','First time','Practised','Expert'];
+const CR_NAMES=[['Bo','Ida','Otto','Pia','Lars'],['Mina','Jule','Hugo','Wim','Tess'],['Rolf','Gus','Lotte','Nell','Kai'],['Edda','Finn','Oda','Max','Runa'],['Sven','Lia','Arno','Greta','Nico']];
+const crFits=(n,np)=>n>=3&&n<=6&&np>=3&&np<=5&&n*np>=12&&n*np<=30;
+const crBand=n=>CR_BANDS.find(b=>n<=b[0]);
+XBOX.splice(3,0,{id:'x4',nm:'Big crowd',jobs:[CR_JOB],tx:'Three or more tables, one shared dial, twelve fuses. You sit at one table.'});
+xJob(CR_JOB,{pl:[3,4,5],red:{m:'exact',n:1},dial:null,eq:{ex:['eq6','eq9']}},{nm:'Big Crowd',rules:[{k:'crowd'}],
+  text:'Three or more tables play at once, 12 to 30 people. One dial for everybody: a wrong guess at any table moves it on. Twelve fuses lie at the tables. Cut all four of a number at the table that holds its fuse first: the dial goes back a step. Any other table that finishes the number earlier moves the dial on. A red wire, or the dial at an end mark, is one explosion. Nobody stops: count them at the end.'});
+Object.defineProperty(MISSIONS[CR_JOB],'yel',{get(){return G&&G.opts&&G.opts.crowd&&G.opts.crowd.level===3?{m:'exact',n:2}:null}});
+let CRM=null,CRB=0;   // CRM: my table while another one is in G; CRB: the number of the table being set up
+const crMe=()=>CRM||G,crOf=()=>crMe().cr;
+const crT=t=>t?'Table '+(t+1):crMe().seats.some(q=>q.human)?'Your table':'Table 1';
+// runs f with table t in G
+function crOn(t,f){const me=crMe(),g=G,m=CRM,s=UI.sim;CRM=me;G=t?me.cr.others[t-1]:me;if(t)UI.sim=1;try{return f()}finally{G=g;CRM=m;UI.sim=s}}
+// a call-out everybody hears: k = safe, early, miss, card, bang, red, clear
+function crSay(k,x,c){const cr=crOf(),t=G.crT;cr.ev.push({i:++cr.evN,k,t,x,d:cr.dial});if(cr.ev.length>40)cr.ev.shift();const g=G;G=crMe();try{lg(x,c)}finally{G=g}}
+// the shared dial, one step at a time. Ruling: it stays on an end mark, and a step that would pass the mark counts again (the sheet counts "reached, or should have gone past")
+function crDial(s){const cr=crOf(),d=cr.dial+s;cr.dial=Math.max(CR_BACK,Math.min(CR_END,d));if(d>=CR_END||d<=CR_BACK){cr.bang++;crSay('bang',`The shared dial is at the ${s>0?'red':'black'} end mark: explosion ${cr.bang+cr.red}.`,'bad')}}
+function crDeal(){const cr=crOf();cr.dealt=1;const g=G;G=crMe();try{lg(`The special cards are dealt: ${G.np} to each table, face up.`)}finally{G=g}}
+const crReady=c=>!c.used&&cutCount(c.a)>=2&&cutCount(c.b)>=2;   // a card opens like gear: a cut pair of each of its numbers, at its own table
+RH.crowd={
+  setup(){if(CRB){G.crT=CRB;return}
+    const o=Object.assign({tables:3,level:1},G.opts.crowd),np=G.np,n=o.tables;if(!crFits(n,np))throw new Error('12 to 30 people, not '+n+' x '+np);
+    const cr=G.cr={n,level:o.level,dial:0,fuse:{},pairs:[],red:0,bang:0,ev:[],evN:0,due:null,began:0,dealt:0,clear:[],others:[]};G.crT=0;G.opts.crowd=o;
+    const deck=shuffle(NUMS.map(v=>({v})).concat(shuffle(CR_PAIRS.map(p=>({a:p[0],b:p[1]}))).slice(0,n*np-12)));
+    deck.forEach((c,i)=>{const t=Math.floor(i/np);if(c.v)cr.fuse[c.v]={t,done:0};else cr.pairs.push(Object.assign(c,{t,used:0}))});
+    if(o.level===1)crDeal();   // before the opening tokens; the other levels deal after them
+    const me=G,lv=(G.seats.find(q=>!q.human)||{lv:'normal'}).lv,seeds=[];for(let t=1;t<n;t++)seeds.push(rnd(2**31));
+    for(let t=1;t<n;t++){const s=UI.sim;CRM=me;CRB=t;UI.sim=1;try{newGame({np,mission:CR_JOB,mode:'ai',level:lv,seed:seeds[t-1],captain:seeds[t-1]%np,names:CR_NAMES[t-1],crowd:o});cr.others.push(G);CRB=0;crPlay()}finally{G=me;CRM=null;CRB=0;UI.sim=s}}
+    lg(`${n} tables of ${np}: ${n*np} people round one dial.`,'big')},
+  start(){G.tfx.wait=1},   // every turn waits here until the other tables have had theirs (crStep)
+  nextTurn(){if(!crOf().clear[G.crT])return null;G.tfx.wait=1;G.step='clear';return 'wait'},
+  tableClear(){const cr=crOf();if(!cr.clear[G.crT]){cr.clear[G.crT]=1;crSay('clear',`${crT(G.crT)}: every wire is cut.`,'good')}return true},
+  dialAdv(r,n,ctx){for(let i=0;i<n;i++){crSay('miss',`${crT(G.crT)}: ${ctx.miss?'a wrong guess':'a lost turn'}. The dial goes on 1.`,'bad');crDial(1)}return true},
+  redHit(r,x){const cr=crOf();cr.red++;G.reds=(G.reds||0)+1;cutSlot(x.sl);G.stats.miss++;crSay('red',`${crT(G.crT)} cuts the red wire: explosion ${cr.bang+cr.red}. Play goes on.`,'bad');
+    afterCut({seat:x.seat,v:x.v,n:1,kind:'dual',ok:0});endAction();return true},
+  finish(r,v){const cr=crOf(),f=cr.fuse[v];if(!f||f.done)return;
+    if(f.t===G.crT){f.done=1;crSay('safe',`${crT(G.crT)} makes fuse ${v} safe. The dial goes back 1.`,'good');crDial(-1)}
+    else{crSay('early',`${crT(G.crT)} finishes the ${v}s before fuse ${v} is safe. The dial goes on 1.`,'bad');crDial(1)}},
+  // the two-number cards belong to the table: at a table with people the people play them
+  offMoves(r,seat){const cr=crOf(),o=[];if(!cr.dealt||G.over||!SP(seat).human&&G.seats.some(q=>q.human))return o;cr.pairs.forEach((c,i)=>{if(c.t===G.crT&&crReady(c))for(const d of [-1,1])o.push({a:'shift',c:i,d})});return o},
+  acts:['shift'],legalX(r,m,seat){return RH.crowd.offMoves(r,seat).some(x=>x.c===m.c&&x.d===m.d)?'':'that card is not open'},
+  doX(r,m,seat){const c=crOf().pairs[m.c];c.used=1;crSay('card',`${crT(G.crT)} plays card ${c.a}-${c.b}: the dial goes ${m.d>0?'on':'back'} 1.`,m.d>0?'':'good');crDial(m.d)},
+  // what a table may know: the shared dial, the fuses (they lie face up and are called out), the count, and its own cards
+  pub(){const cr=crOf(),t=G.crT;return {t,n:cr.n,level:cr.level,dial:cr.dial,red:cr.red,bang:cr.bang,dealt:cr.dealt,clear:cr.clear.map(x=>x?1:0),
+    fuse:cr.dealt?clone(cr.fuse):{},pairs:cr.dealt?cr.pairs.map((c,i)=>({i,t:c.t,a:c.a,b:c.b,used:c.used,open:c.t===t&&crReady(c)?1:0})):[]}}};
+// the computer crews play the table in G until its next turn waits (or it has nothing left to do)
+function crPlay(){for(let k=0;k<200&&!G.over;k++){const s=aiStep();if(!s)break;const r=performMove(s.m,s.seat);if(!r.success)throw new Error('crowd: '+r.error)}if(G.log.length>30)G.log.length=30}
+function crRelease(){G.tfx.wait=0;later('ready');flow()}
+// one thing between two turns of my table: another table plays one whole turn, or my table's next turn begins, or the job ends. null = my table is playing
+function crStep(){const cr=G&&G.cr;if(!cr||G.over||G.q||!G.tfx.wait)return null;const i0=cr.evN,out=t=>({t,ev:cr.ev.filter(e=>e.i>i0)});
+  if(!cr.dealt)crDeal();if(!cr.began){cr.began=1;cr.due=[]}
+  const all=[...Array(cr.n).keys()];if(all.every(t=>cr.clear[t])){crEnd();return out(-1)}
+  if(!cr.due)cr.due=all.filter(t=>t&&(!cr.clear[t]||cr.pairs.some(c=>c.t===t&&!c.used)));
+  if(cr.due.length){const t=cr.due.shift();crOn(t,()=>{if(!cr.clear[t])crRelease();crPlay();if(G.over)throw new Error('crowd: a side table stopped: '+G.over.why)});return out(t)}
+  cr.due=null;if(!cr.clear[0])crRelease();return out(0)}
+function crEnd(){const cr=G.cr,n=cr.red+cr.bang,b=crBand(n),win=n<=4;   // ruling: only the best printed band ticks the job off (the sheet has four ratings and no winning line)
+  G.over={win,why:`${n} explosion${n===1?'':'s'}: ${b[1].toLowerCase()}`,crowd:1};G.winText=`${n} explosions. ${b[2]}`;G.phase='over';G.q=null;G.ag=[];lg(G.winText,'big')}
+// ---------- the computer crews: what a step of the shared dial costs (own table's facts and the call-outs only) ----------
+const CR_BANG=5,CR_PHI={'-2':2,'-1':.6,0:0,1:.1,2:.5,3:1.6,4:2.6};
+function crCost(d,s){const n=d+s,e=Math.max(CR_BACK,Math.min(CR_END,n));return (n>=CR_END||n<=CR_BACK?CR_BANG:0)+CR_PHI[e]-CR_PHI[d]}
+const crMissCost=K=>1+crCost(K.ms.crowd.dial,1);
+function crBonus(K,v,n){const C=K.ms.crowd,f=C.fuse[v];if(!f||f.done)return 0;const last=(K.tot[v]||0)-(K.cut[v]||0)<=(n||2);
+  return f.t===C.t?(last?.8-crCost(C.dial,-1):.4):last?-crCost(C.dial,1):0}
+// the crews play as ordinary people do, not as calculators. No rule, no wire is touched: only which legal cut looks best to them this turn.
+//   look: a cut that cannot fail is overlooked now and then (one with its number on a token far less often)   hunch: how far a fair guess is misjudged
+//   fair: nobody guesses below these odds while something better is there   mine: guesses at a person's wires are left to that person   fuse: how often they forget whose fuse a number is
+//   care: the more tables hang on one dial, the harder everybody looks (all lapses times (3/tables)^care)
+const CR_FOLK={look:.4,seen:.15,hunch:.5,fair:.3,mine:1,fuse:.4,care:1.6};
+function crPeople(K,cand,rnd){const F=CR_FOLK,few=(3/K.ms.crowd.n)**F.care,forgot={};
+  for(const c of cand){const m=c.m;if(m.a!=='dual'&&m.a!=='solo')continue;
+    if(forgot[m.v]==null)forgot[m.v]=rnd()<F.fuse*few;if(forgot[m.v])c.ev-=c.p*crBonus(K,m.v,m.a==='solo'?m.n:0);
+    if(c.p>=.985){const x=m.a==='dual'&&K.stands[m.st].slots[m.ks[0]];if(rnd()<(x&&x.tok.some(t=>t.t==='n')?F.seen:F.look)*few)c.lost=1}
+    else if(c.p>=F.fair){c.ev+=(rnd()-.5)*2*F.hunch*few;if(m.a==='dual'&&K.seats[K.stands[m.st].owner].human)c.ev-=F.mine}}
+  if(!cand.some(c=>!c.lost&&c.p>=F.fair))return;
+  // an overlooked cut comes last, not never: whoever fears a red at the guess looks again and finds it
+  const left=cand.filter(c=>c.m.a!=='dual'||c.p>=F.fair);for(const c of left)if(c.lost)c.ev-=20;cand.length=0;cand.push(...left)}
+function crOffTurn(K){const d=K.ms.crowd.dial,s=d>=3?-1:d<=-1?1:0;return s&&K.off.find(m=>m.a==='shift'&&m.d===s)||null}
+// the opening token: a number the others hold; with the special cards on the table first (level 1) rather one of this table's own fuses
+function crToken(K,rnd,held,pick){const C=K.ms.crowd;if(!C.dealt)return null;return pick(d=>{for(const st of K.stands){const k=st.slots.findIndex(x=>x.u===d.u);if(k<0)continue;const v=st.slots[k].v,f=C.fuse[v];
+  return (K.tot[v]||0)-(held[v]||0)+(k>0&&k<st.slots.length-1?.5:0)+(f&&f.t===C.t?1.5:0)+rnd()*.4}return -1})}
 
 </script>
 <script>
@@ -8194,7 +8327,8 @@ function lobbyPlayers(){if(isClient()&&NET.opt&&Array.isArray(NET.opt.pl))return
   return NET.peers.map(p=>{const by=p.isMe?NET.uid:(p.by||'');const i=NET.seatUid.indexOf(by);
     return {nm:cleanName(p.isMe?NET.myName:(p.presence&&p.presence.name))||'Player',by,host:p.isMe?isHost():!!(p.presence&&p.presence.role==='host'),me:!!p.isMe,seat:G&&by&&i>=0?i:-1}})}
 // who gets which seat for the job on the start screen: null + a reason when the job cannot take that many players
-function netPlan(s){const hum=NET.peers.slice(0,5).map(p=>({peer:p.peer,uid:p.isMe?NET.uid:(p.by||null),nm:cleanName(p.isMe?NET.myName:(p.presence&&p.presence.name))}));
+function netPlan(s){if(s.job===CR_JOB)return {err:'Big Crowd is not played online: the computers fill the other tables. Pick another job.'};
+  const hum=NET.peers.slice(0,5).map(p=>({peer:p.peer,uid:p.isMe?NET.uid:(p.by||null),nm:cleanName(p.isMe?NET.myName:(p.presence&&p.presence.name))}));
   if(!hum.some(h=>h.peer===NET.peer))hum.unshift({peer:NET.peer,uid:NET.uid,nm:cleanName(NET.myName)});
   const M=MISSIONS[s.job];const np=M.pl.find(x=>x>=Math.max(s.np,hum.length));
   if(!np)return {err:`Job ${s.job} takes ${M.pl[0]}-${M.pl[M.pl.length-1]} players and ${hum.length} are here. Pick another job.`};
@@ -8446,7 +8580,7 @@ function aiHeld(){return !!(G&&!G.over&&UI.brief)}
 // one step of the computer crew is waiting to happen; aiNow() (a tap on the table) ends that wait, never more than one step
 function aiLater(f,ms){UI.aiFn=f;UI.aiT=setTimeout(()=>{UI.aiT=null;UI.aiFn=null;f()},ms)}
 function aiNow(){const f=UI.aiFn;if(!UI.aiT||!f)return false;clearTimeout(UI.aiT);UI.aiT=null;UI.aiFn=null;UI.aiNotBefore=0;TBL.sayT=0;f();return true}
-function schedule(){if(UI.first&&FG.card||isClient()||UI.aiT||!G||G.over||UI.pause||!UI.started||aiHeld()||window.GXR&&GXR.isOpen())return;
+function schedule(){if(crUp()&&G.tfx.wait&&!G.q&&!G.over)return crPace();if(UI.first&&FG.card||isClient()||UI.aiT||!G||G.over||UI.pause||!UI.started||aiHeld()||window.GXR&&GXR.isOpen())return;
   if(UI.sel&&UI.sel.off)return;                 // a human is choosing an any-time card: wait
   const s=decider();const open=G.step==='claim'||G.step==='snip';
   if(s>=0&&isHuman(s)&&!open){if(UI.offChecked!==G.logN){UI.offChecked=G.logN;const st=UI.first?FG.crew(aiStep()):aiStep();if(st&&!isHuman(st.seat))UI.aiT=setTimeout(()=>{UI.aiT=null;if(G&&!G.over&&!UI.pause&&!legal(st.m,st.seat))applyMove(st.m,st.seat)},ANIM?AIDELAY/UI.speed:0)}return}
@@ -8556,7 +8690,7 @@ function renderLog(){const V=UI.V||view();const gs=[];for(const l of G?G.log.sli
   $('#logbody').innerHTML=G?`<div class="loglist">${gs.reverse().map(g=>`<section>${g.map(l=>`<div class="lg-${l.c||'n'}">${esc(l.c==='turn'?plain(l.t).replace(/^— | —$/g,'').replace(/^your/,'Your'):nice(plWords([l.t]),V))}</div>`).join('')}</section>`).join('')}</div>`:'<p>No job yet.</p>'}
 function mixHTML(n,np){const M=MISSIONS[n];const two=np===2&&M.two||{};const R=two.red!==undefined?two.red:M.red,Y=two.yel!==undefined?two.yel:M.yel;let h=`<span class="mix"><span class="mw b">1</span>…<span class="mw b">${M.blue}</span> <b>×4</b>`;
   if(Y){const n=Y.n==='players_max_4'?'1/player':Y.n;h+=` + ${Y.m==='of'?`<span class="mw y">${n}</span> of ${Y.of}`:`<span class="mw y">${n}</span>`} yellow`}if(R){h+=` + ${R.m==='of'?`<span class="mw r">${R.n}</span> of ${R.of}`:`<span class="mw r">${R.n}</span>`} red`}if(G&&G.ew&&G.mission===n)h+=' + <span class="mw e">E</span> 2 end wires';return h+'</span>'}
-function fuseStart(n,np){const d=MISSIONS[n].dial;return d==='players'?np:d==='players+1'?Math.min(DIAL_MAX,np+1):d==null?'robot':d}
+function fuseStart(n,np){if(n===CR_JOB)return '0 on the shared dial';const d=MISSIONS[n].dial;return d==='players'?np:d==='players+1'?Math.min(DIAL_MAX,np+1):d==null?'robot':d}
 function ruleChips(n){const M=MISSIONS[n];const out=[];for(const r of M.rules){const d=RULE_DOC[r.k];if(d)out.push(d)}if(TOKFAM_DOC[M.tok])out.push(['eye','Tokens',TOKFAM_DOC[M.tok]]);if(INFO_DOC[M.info])out.push(['info','Opening',INFO_DOC[M.info]]);if(G&&G.ew&&G.mission===n)out.push(X_EWDOC[G.ew]);return out}
 function renderMission(){const n=G.mission,M=MISSIONS[n],V=UI.V||view();const chips=ruleChips(n);
   let h=`<div class="mcard"><div class="mh"><b>${n}</b><h3>${esc(M.nm)}</h3></div><div class="mb"><p class="flav">${esc(BRIEFS[n]||'')}</p>
@@ -8567,7 +8701,7 @@ function cardsRow(V){const mc=missionCards(V);let h='';if(mc.numbers.length)h+=`
   if(mc.constraints.length)h+=`<div><div class="lbl">Restrictions</div>${mc.constraints.map(c=>`<div class="rule"><span class="ri" style="background:#ffd9d4;font:1.3rem var(--fd)">${esc(c.letter)}</span><div><b>${c.seat!=null?esc(nm(G.pos.indexOf(c.seat)))+': ':'Everyone: '}${c.letter==='?'?'hidden':esc(CONSTRAINTS[c.letter].n)}${c.faceDown&&c.letter!=='?'?' (turned down)':''}</b><p>${c.letter==='?'?'Face down.':esc(CONSTRAINTS[c.letter].text)}</p></div></div>`).join('')}</div>`;
   if(mc.challenges.length)h+=`<div><div class="lbl">Dares</div>${mc.challenges.map(c=>`<div class="rule"><span class="ri" style="background:#dff7e8;font:1.3rem var(--fd)">${c.n}</span><div><b>${esc(CHALLENGES[c.n].n)}${c.done?' (cannot be met any more)':''}</b><p>${esc(CHALLENGES[c.n].text)}</p></div></div>`).join('')}</div>`;return h}
 function jobNow(V){const lines=jobState(V);return lines.length?`<div class="now"><b>Right now</b><ul class="ann">${lines.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>`:''}
-function jobState(V){const ms=V.ms,o=[];const N=s=>nm(s);
+function jobState(V){const ms=V.ms,o=crUp()?crState():[];const N=s=>nm(s);
   if(ms.gate)o.push(`Order: ${ms.gate.vals.join(' → ')}. ${ms.gate.at>0?'Cleared: '+ms.gate.vals.slice(0,ms.gate.at).join(', ')+'. ':''}${ms.gate.at<ms.gate.vals.length?'Next in the order: '+ms.gate.vals[ms.gate.at]+' (cut '+ms.gate.req+' of it to open the next one).':'All order cards are cleared.'}`);
   if(ms.timer)o.push(`The clock shows ${fmt(ms.timer.show)}.`);if(ms.freeTurns&&ms.freeTurns.last!=null)o.push(`${N(ms.freeTurns.last)} played last and may not claim the next turn.`);
   if(ms.fakeRed&&ms.fakeRed.v!=null)o.push(`Blue ${ms.fakeRed.v} acts as red: never cut it.`);
@@ -8699,7 +8833,7 @@ function plateHolds(V,s){const cut=v=>V.stands.reduce((n,st)=>n+(st.owner===s?st
 function crewOrder(V){const me=V.seat>=0?V.seat:kitMe();const o=[];for(let j=1;j<G.np;j++)o.push(G.pos.indexOf((posOf(me)+j)%G.np));return V.seat>=0?o:(function(){const a=[];for(let p=0;p<G.np;p++)a.push(G.pos.indexOf(p));return a})()}
 // ---------- the fuse ----------
 function fuseTotal(){if(G.dial==null)return G.ms.robotFuse?13:0;const M=MISSIONS[G.mission];let st=M.dial==='players'?G.np:M.dial==='players+1'?Math.min(DIAL_MAX,G.np+1):M.dial;if(G.twist&&G.twist.id==='short-fuse')st-=G.twist.param||1;st=Math.max(1,st);UI.fuseMax=Math.max(UI.fuseMax||0,st,G.dial);if(UI.fuseG!==G.seed+':'+G.mission){UI.fuseG=G.seed+':'+G.mission;UI.fuseMax=Math.max(st,G.dial)}return UI.fuseMax}
-function fuseHTML(){const tot=fuseTotal();if(!tot)return '';const left=G.dial!=null?G.dial:Math.max(0,13-(G.ms.robotFuse?G.ms.robotFuse.at:0));const burnt=Math.max(0,Math.min(tot,tot-left));
+function fuseHTML(){if(crUp())return crDialHTML();const tot=fuseTotal();if(!tot)return '';const left=G.dial!=null?G.dial:Math.max(0,13-(G.ms.robotFuse?G.ms.robotFuse.at:0));const burnt=Math.max(0,Math.min(tot,tot-left));
   let seg='';for(let i=0;i<tot;i++)seg+=`<i class="${i<burnt?'ash':'rope'}${i===burnt?' next':''}"></i>`;
   return `<div class="fz${left<=1?' danger':''}" data-left="${left}" data-tot="${tot}"><span class="lit">${ico('fuse')}</span><div class="rp">${seg}<b class="spark" style="left:${(burnt/tot*100).toFixed(1)}%"></b></div><svg class="bm" viewBox="0 0 24 24" width="26" height="26">${ICO.bomb}</svg>${G.dial!=null?'<span class="mlc">misses left</span>':''}</div>`}
 function trackHTML(V){if(V.validOff)return '';let h='';for(let v=1;v<=12;v++){if(V.blueMax&&v>V.blueMax)break;const done=V.valid.includes(v);h+=`<i class="cn12${done?' done':''}">${done?'✓':v}</i>`}return `<div class="trk">${h}</div>`}
@@ -8728,11 +8862,11 @@ function gearHTML(V){let h='';
   if(ms.oxygen)h+=`<div class="jc ox" data-gx="missiond" role="button" tabindex="0" aria-label="Oxygen">${ico('bubble')}<b>${ms.oxygen.res}</b></div>`;
   if(ms.bunker)h+=`<div class="jc bk" data-gx="missiond" role="button" tabindex="0" aria-label="Bunker floor">${ico('map')}<b>${(ms.bunker.f||0)+1}</b></div>`;
   const M=V.markers||{};if(!V.validOff&&((M.red||[]).length||(M.yel||[]).length))h+=`<div class="jc mk" data-gx="missiond" role="button" tabindex="0" aria-label="Where the red and yellow wires hide">${(M.red||[]).length?'<b class="mkl">Red</b>':''}${(M.red||[]).map(s=>`<i class="mkr r">${esc(s)}</i>`).join('')}${(M.yel||[]).length?'<b class="mkl">Yellow</b>':''}${(M.yel||[]).map(s=>`<i class="mkr y">${esc(s)}</i>`).join('')}</div>`;
-  return h+xSheet(V)}
+  return h+xSheet(V)+(crUp()?crGear(V):'')}
 // ---------- the tray: answers that are not wires ----------
 function shortOpt(l){let s=String(l||'');s=s.replace(/^Take /,'').replace(/ - .*$/,'').replace(/\s*\(.*\)\s*$/,'');const w=s.split(/\s+/);return w.length>6?w.slice(0,6).join(' ')+'…':s}
 function chipLabelOpt(o,q){const d=o.d||{};let m=/hold no (\w+)/.exec(o.l||'');if(m)return 'No '+m[1];m=/^Give token (\w+) to (.+)$/.exec(o.l||'');if(m)return m[1]+' to '+m[2];m=/^(?:Token|Take|Lay a token for|Place)\s+(\w+)$/.exec(o.l||'');if(m)return m[1];if(q.kind==='draftCon'&&d.c&&CONSTRAINTS[d.c])return d.c+' '+CONSTRAINTS[d.c].n;if(q.kind==='bkArrange'&&d.sw){const b=UI.V.ms.bunker;return b.action+' with '+b.sides[d.sw]}return shortOpt(nice(o.l,UI.V))}
-function trayItems(V){const items=[];const me=V.seat;if(me<0||G.over||UI.brief||passTo()>=0)return items;const sel=UI.sel;const L=V.legal;
+function trayItems(V){const items=[];const me=V.seat;if(me<0||G.over||UI.brief||passTo()>=0)return items;if(crUp()){const c=crTray();if(c)return c}const sel=UI.sel;const L=V.legal;
   const grp=(moves,off)=>{const gs={};for(const m of moves){const k=moveKey(m);(gs[k]=gs[k]||[]).push(m)}return Object.keys(gs).map(k=>({k,ms:gs[k],off}))};
   if(V.q&&V.q.who===me&&V.q.opts){const q=V.q;if(q.kind==='designate'||X_ONSHEET[q.kind])return items;
     q.opts.forEach((o,i)=>{const d=o.d||{};if(d.u!=null||(d.st!=null&&d.k!=null))return;items.push({t:'q',i,label:chipLabelOpt(o,q)})});return items}
@@ -8751,7 +8885,7 @@ function trayItems(V){const items=[];const me=V.seat;if(me<0||G.over||UI.brief||
     for(const t of ['pt10','eq10'])if(T[t])items.push({t:'two',tool:t,on:sel&&sel.two===t,label:toolName(t),mine:1});
     if(sel)items.push({t:'cancel',label:'✕',mine:1})}
   // any-time and rule moves for the waiting seat (claim, snip ...)
-  const off=(V.off||[]);if(off.length)off.forEach((m,i)=>{if(!(noGear()&&(m.a==='eq'||m.a==='item')))items.push({t:'off',i,label:keyName(m),go:m.a==='claim'||m.a==='snip'})});
+  const off=(V.off||[]);if(off.length)off.forEach((m,i)=>{if(m.a!=='shift'&&!(noGear()&&(m.a==='eq'||m.a==='item')))items.push({t:'off',i,label:keyName(m),go:m.a==='claim'||m.a==='snip'})});
   if(!L||decider()!==me){let any=[];try{any=validMoves(me).filter(m=>m.a==='item')}catch(e){}for(const g of grp(any,true))if(!noGear())items.push({t:'grp',k:g.k,off:true,label:keyName(g.ms[0])})}
   else{let any=[];try{any=L.other.filter(m=>m.a==='item')}catch(e){}}
   return items}
@@ -8786,7 +8920,7 @@ function setSay(t,hold){const el=document.getElementById('say');if(!el)return;if
   el.textContent=t;el.className=hold?TBL.cap||'':'';if(!hold)TBL.cap='';const s=G&&!G.over?curSeat():-1;el.style.setProperty('--sc',s>=0?SEATC[posOf(s)%5]:'transparent')}
 function toast(t){TBL.capSeat=-1;const w=String(t).split(/\s+/).slice(0,8).join(' ');setSay(w,typeof plRead==='function'?plRead(w):4000);if(typeof plWait==='function')plWait();const l=document.getElementById('live');if(l)l.textContent=t}
 // ---------- the whole table ----------
-function renderTable(V){if(!G)return;const tb=document.getElementById('tb');if(!tb)return;if(UI.first)FG.aim(V);
+function renderTable(V){if(!G)return;crRender();const tb=document.getElementById('tb');if(!tb)return;if(UI.first)FG.aim(V);
   if(TBL.hot&&!TBL.hotNew&&Date.now()>=TBL.sayT)TBL.hot=null;TBL.hotNew=0;const g=glowInfo(V);TBL.lastG=g;const me=V.seat>=0?V.seat:-1;
   // crew
   const order=crewOrder(V).filter(s=>V.stands.some(st=>st.owner===s));let crew='';const zm=!!TBL.zm&&order.length>0;if(zm)zoomPick(V,g,order);
@@ -8906,7 +9040,7 @@ function layoutTable(){const tb=document.getElementById('tb');if(!tb||!G)return;
 function redRule(V){const M=V.markers||{},at=(M.red||[]).map(String);if(G.ms.fakeRed)return `<p class="bred"><b>Every ${G.ms.fakeRed} counts as red: point at one and the bomb explodes at once.</b></p>`;if(!M.redN&&!at.length)return '';const n=M.redN||0,l=at.length>1?at.slice(0,-1).join(', ')+' or '+at[at.length-1]:at[0];
   return `<p class="bred"><b>Never point at a red wire: the bomb explodes at once.</b>${at.length?` ${n===1?'One red is':n+' reds are'} in play, at ${at.length===n&&n>1?at.slice(0,-1).join(', ')+' and '+at[n-1]:l}.`:''}</p>`}
 // ---------- overlays: briefing, pass-the-phone, the end ----------
-function renderOverlays(V){const ov=document.getElementById('over'),cv=document.getElementById('cover');if(!ov||!cv)return;
+function renderOverlays(V){const ov=document.getElementById('over'),cv=document.getElementById('cover');if(!ov||!cv)return;if(crUp()&&(UI.brief||G.over))return crCards(V,ov,cv);
   const p=G.over?-1:passTo();
   if(UI.brief&&!G.over){const n=G.mission,M=MISSIONS[n];const chips=ruleChips(n).slice(0,4);cv.hidden=false;
     const h=`<div class="card2 briefc"><div class="bn">${n}</div><div class="bvil" aria-hidden="true"></div><h2>Goal</h2><p class="bgoal">Cut all ${wires()} wires before the fuse (${G.dial==null?'timer':G.dial+(G.dial===1?' step':' steps')}) runs out.</p>${redRule(V)}<ul class="bpts"><li>Match a crew wire. Both wires are cut.</li><li>Wrong guess. The fuse burns one step.</li><li>Hold all of a number? Cut them alone.</li></ul>${chips.map(c=>`<p class="brule">${ico(c[0])}<b>${esc(c[1])}</b>: ${esc(c[2]||'')}</p>`).join('')}${n===1?'<p class="blg">Warm-up job: try a match, a solo cut and your Twin Probe.</p>':''}<p class="blg"><span class="star">★</span> = foreman, goes first. ${(()=>{const me=V.seat>=0?V.seats[V.seat]:null;const it=me&&me.ch&&CHARS[me.ch]&&ITEMS[CHARS[me.ch].item];return it?`<u class="tl" style="--ai:var(--a-${CHARS[me.ch].item})"></u> = your ${esc(it.n)}, once per job. `:''})()}Tap a name for help.</p><p class="bjob">Job ${n}: ${esc(M.nm)}</p>${JOBTIP[n]?`<p class="btip"><b>Tip</b> ${esc(JOBTIP[n])}</p>`:''}<p class="bstar">&#10003; Clean job: ${missCap(cleanCap(n))}</p><button class="big go" data-a="briefok">Go</button></div>`;if(cv._s!==h){cv._s=h;cv.innerHTML=paintHTML(h)}}
@@ -9150,7 +9284,7 @@ const plA=v=>(/^8|^11/.test(String(v))?'an ':'a ')+v;
 // why a shown wire helps: the stand is sorted, so it bounds its neighbours (the side it tells more about)
 function plShown(w,k){if(k.t==='y'||k.v==='Y')return 'a yellow wire: only a yellow matches it.';const st=G.st.find(s=>s.w.includes(w)),i=st.w.indexOf(w),n=st.w.length,max=MISSIONS[G.mission].blue||12;
   const left=i>0&&(i===n-1||k.v<=max+1-k.v);return `${plA(k.v)}: wires ${left?'left':'right'} of it are ${k.v} or ${left?'lower':'higher'}.`}
-function plResult(log,newTok,kind){if(G&&G.over)TBL.sayT=0;if(!G||UI.tut||G.over||(typeof NET!=='undefined'&&NET.on&&!UI.V))return;
+function plResult(log,newTok,kind){if(crUp()&&!UI.crIn)return crResult(log,newTok,kind);if(G&&G.over)TBL.sayT=0;if(!G||UI.tut||G.over||(typeof NET!=='undefined'&&NET.on&&!UI.V))return;
   const L=log.filter(l=>l.c!=='turn'&&!/fuse is lit|^Job /.test(l.t)).map(l=>l.t);if(!L.length)return;let t='';
   const op=L.map(x=>/^(\w+) places? an opening token\.$/.exec(x)).find(Boolean);
   if(op){const w=newTok.map(u=>{for(const s of G.st)for(const x of s.w)if(x.u===u)return x}).find(Boolean);const k=w&&w.tok[w.tok.length-1];const you=plain(op[1])==='you';
@@ -9168,7 +9302,7 @@ function plResult(log,newTok,kind){if(G&&G.over)TBL.sayT=0;if(!G||UI.tut||G.over
 function plPop(big,cls){const c=document.getElementById('strip');if(!c)return;let p=document.getElementById('spop');if(p)p.remove();p=document.createElement('div');p.id='spop';p.setAttribute('aria-hidden','true');p.setAttribute('data-help','');
   p.innerHTML='<b>'+esc(big)+'</b>';const q=document.getElementById('cutc');if(q)p.style.left=(q.offsetLeft+q.offsetWidth/2)+'px';c.appendChild(p);if(cls==='good')plTick(18);void p.offsetWidth;p.className='on '+cls;clearTimeout(PL.pt);PL.pt=setTimeout(()=>p.remove(),1600/(UI.speed||1))}
 // ---------- (b) the one instruction line, in plain words ----------
-(function(){const o=sayText;sayText=function(V){const t=o(V);if(!G||G.over||UI.brief||!V||V.seat<0)return t;const me=V.seat,s=decider();if(UI.tut)return t;
+(function(){const o=sayText;sayText=function(V){const t=o(V);if(!G||G.over||UI.brief||!V)return t;if(crUp()){const c=crSayText(V);if(c)return c}if(V.seat<0)return t;const me=V.seat,s=decider();if(UI.tut)return t;
   if(V.q&&V.q.who===me&&V.q.kind==='infoStd')return 'Tap one of your own wires to show it to the crew.';
   if(V.legal&&s===me&&!(V.q&&V.q.who===me)){const sel=UI.sel;
     if(sel&&sel.mode==='dual'&&!sel.tool&&!sel.two){if(sel.tg.length&&sel.v==null)return 'Now tap the number you think it has.';if(sel.v!=null&&!sel.tg.length)return 'Now tap the crew wire that matches.'}
@@ -9633,10 +9767,10 @@ function campMigrate(){try{const k='gns-campaign-short-fuse',s=JSON.parse(localS
 </script>
 <script>
 // ===================== xui.js: the add-on boxes on the page (switches, their jobs, their pieces) =====================
-// The extra jobs (67-71) are open in the job list until switched off on the boxes page; the end wires stay off until picked.
+// The extra jobs (67-72) are open in the job list until switched off on the boxes page; the end wires stay off until picked.
 const X_KEY='sf_boxes2';   // a new key: everybody starts with the extra jobs open once, whatever the old default stored
 const xAll=()=>Object.fromEntries(XBOX.filter(b=>b.jobs).map(b=>[b.id,1]));
-function xGet(){if(!UI.x)UI.x=lsGet(X_KEY,null)||Object.assign(xAll(),lsGet('sf_boxes',{}).x5?{x5:lsGet('sf_boxes',{}).x5}:{});return UI.x}
+function xGet(){if(!UI.x){UI.x=lsGet(X_KEY,null)||Object.assign(xAll(),lsGet('sf_boxes',{}).x5?{x5:lsGet('sf_boxes',{}).x5}:{});if(!lsGet('sf_x4',0)){lsSet('sf_x4',1);UI.x.x4=1;lsSet(X_KEY,UI.x)}}return UI.x}   // x4 came later: it is open once for old players too
 function xOn(id){return !!xGet()[id]}
 // a rules page is there while its box is on, or while the job on the table came from it (the upright kit: only as that job was dealt)
 function xBook(id){const g=UI.started&&G&&!G.over&&$('#start').hidden?G:null,b=XBOX.find(q=>q.id===id);return b.lv&&g?!!g.up:xOn(id)||!!g&&b.jobs.includes(g.mission)}
@@ -9645,7 +9779,7 @@ function jobStep(n,d){const l=jobList(),i=l.indexOf(n);return i<0?null:l[i+d]||n
 function xBoxes(){return XBOX.filter(b=>b.jobs&&xOn(b.id)).map(b=>[b.jobs[0],b.jobs[b.jobs.length-1],'Extra: '+b.nm])}
 function xTitle(){const on=XBOX.filter(b=>xOn(b.id)&&(!b.jobs||b.jobs.includes(UI.setup.job))).map(b=>b.lv?b.lv[xGet()[b.id]-1]:b.nm);return on.length?`<p class="xon">With ${on.length} extra${on.length===1?'':'s'}: ${esc(on.join(', '))}${xGet().x5>1&&!ewOK(UI.setup.job)?'. Not in this job: end wires':''}</p>`:`<p class="xon">${XBOX.some(b=>b.jobs&&xOn(b.id))?'This job uses the base box only.':'Base box only.'}</p>`}
 // the boxes are switched on the "Boxes and cards" page (boxpage.js); under More only the kit's level is left, while the kit is on
-function xSwitches(){const b=XBOX.find(q=>q.lv);return xOn(b.id)?`<div class="xsw">${xLevels(b)}</div>`:''}
+function xSwitches(){const b=XBOX.find(q=>q.lv);return (xOn(b.id)?`<div class="xsw">${xLevels(b)}</div>`:'')+crTables()}
 function xToggle(id,v){xGet()[id]=+v;lsSet(X_KEY,xGet());sfx('select');renderStart()}
 // ---------- the pencil sheets (68-70): they lie on the table; when a choice is asked, the boxes themselves glow and are tapped ----------
 const X_ONSHEET={tickBox:1,drawLink:1};
@@ -9677,7 +9811,7 @@ function xBunkerMap(V){const q=V.q,b=V.ms&&V.ms.bunker;if(!b||!q||q.who!==V.seat
 // ---------- 71: the hearts, and a couple's years together ----------
 function heartPic(){const u=typeof window!=='undefined'&&window.gxExp&&gxExp('token-heart');return u?`<img alt="" src="${u}" style="width:100%;height:100%;object-fit:contain">`:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.500 2 12 2 8a5.200 5.200 0 0 1 10-2 5.200 5.200 0 0 1 10 2c0 4-3 7.500-10 13z" fill="#e0315a" stroke="#1d1712" stroke-width="2"/></svg>'}
 function xHeart(V,st){const h=V.ms.hearts;return h&&h.at[st.owner]===st.i?`<i class="hrt" title="${st.mine?'Your heart: your partner may point here':'The heart: you may point here'}">${heartPic()}</i>`:''}
-function xYears(s){if(!hasRule(s.job,'hearts'))return '';const y=s.years||0;return `<div class="seg" role="group" aria-label="Years together"><span class="seglbl">Couple</span><button class="btn small" data-a="years" data-v="-1" aria-label="One year less"${y?'':' disabled'}>−</button><span class="xyr">${y?y+(y===1?' year':' years'):'No'}</span><button class="btn small" data-a="years" data-v="1" aria-label="One year more">+</button></div>`}
+function xYears(s){if(s.job===CR_JOB)return crLevels(s);if(!hasRule(s.job,'hearts'))return '';const y=s.years||0;return `<div class="seg" role="group" aria-label="Years together"><span class="seglbl">Couple</span><button class="btn small" data-a="years" data-v="-1" aria-label="One year less"${y?'':' disabled'}>−</button><span class="xyr">${y?y+(y===1?' year':' years'):'No'}</span><button class="btn small" data-a="years" data-v="1" aria-label="One year more">+</button></div>`}
 // ---------- the upright kit: one switch with three steps ----------
 function xLevels(b){const v=xGet()[b.id]||0;return `<div class="xrow xlv"><span><b>${esc(b.nm)}</b><small>${['The wires stand on the table, nothing else changes.','Two more wires, 0 and 13. A wrong number there is a plain miss.','Two more wires, 0 and 13. A wrong number there explodes.'][v-1]}</small></span><div class="seg" role="group" aria-label="${esc(b.nm)}">${b.lv.map((l,i)=>`<button class="btn small${v===i+1?' on':''}" data-a="xbox" data-x="${b.id}" data-v="${i+1}" aria-pressed="${v===i+1}">${esc(l)}</button>`).join('')}</div></div>`}
 const X_EWDOC={1:['probe','End wires','Two wires sort as 0 and 13: the very first or last of a stand. They match only each other. A wrong number there: no token, the owner just says so.'],
@@ -9735,7 +9869,7 @@ function GXBOX(C){
 <script>
 // ===================== boxpage.js: "Boxes and cards" (shell/gx-boxes.js): every box, its pieces and every card =====================
 // Ids come from the game's own tables, so each count is a real count; book = the printed number (../coverage.json).
-// The switches are the start page's own (xGet, key sf_boxes2). The kit jobs (x5) and the big crowd job (x4) are said as missing.
+// The switches are the start page's own (xGet, key sf_boxes2). The kit jobs (x5) are said as missing.
 const BXP=(()=>{
   const job=n=>'j:'+n,jobs=b=>XBOX.find(x=>x.id===b).jobs.map(job);
   const g=(k,l,ids,extra,note)=>({k,l,ids,extra,note});
@@ -9758,8 +9892,8 @@ const BXP=(()=>{
     box('x1','Marked reds',x('x1').tx,['x1'],1,()=>[g('j','Job cards',jobs('x1'))],{what:'job card',p:'It uses only base box pieces.'}),
     box('x2','Pencil sheets',x('x2').tx,['x2'],3,()=>[g('j','Job cards',jobs('x2')),g('sh','Pencil sheets',Object.keys(SHEETS).map(k=>'sh:'+k),true,'The printed numbers. Y is the yellow pair.')],{what:'job cards',p:'The pencil is yours: you tap the boxes on the screen.'}),
     box('x3','Two hearts',x('x3').tx,['x3'],1,()=>[g('j','Job cards',jobs('x3'))],{what:'job card',p:'Also two heart-shaped position tokens.'}),
-    box('x4','Big crowd job','For 12 to 30 people at several tables.',null,48,()=>[],{say:'Not in the game yet',inL:'not yet',inT:'not in the game yet',
-      p:'Not in the game yet. Three or more tables play at the same time around one shared dial, with a coordinator. This game has one table of five.'}),
+    box('x4','Big crowd job',x('x4').tx,['x4'],31,()=>[g('j','Job card',jobs('x4')),g('fz','Fuse cards',NUMS.map(v=>'fz:'+v)),g('tw','Two-number cards',CR_PAIRS.map((p,i)=>'tw:'+i))],{what:'job, fuse and two-number cards',
+      p:'The printed job card comes four times, one for each table; here one is enough. The page does the work of the coordinator: it deals, moves the shared dial, calls out the fuses and counts the explosions. The markers on the numbers are the lit and green fuses at the tables. You sit at one table, computer crews fill the others.'}),
     box('x5',x('x5').nm,'Two end wires for jobs 1 to 66. The kit\'s own 11 jobs are not in yet.',['x5'],11,()=>[],{say:`${nW(['b','r','y','e'])} of 72 wire tiles, 0 of 11 job cards`,tilesN:nW(['b','r','y','e']),tiles:tiles(['b','r','y','e']),
       p:'In: standing wires, both end wires and their two levels. Pick the level under More on the start page. Not in the game yet: the 11 kit jobs, because their cards are not public. The page deals, so there are no draw bags.'})];
   // ---- one card
@@ -9774,6 +9908,8 @@ const BXP=(()=>{
     if(id==='order')return {n:RULE_DOC.gate[1],ty:'Order card, two sides: two cuts or four',x:RULE_DOC.gate[2],face:face('order',ico(RULE_DOC.gate[0]))};
     if(id==='bunker')return {n:'The bunker',ty:'Two-floor map for job 66',x:'Walls block moves. The door and the laser open with their objectives.',y:BUNKER.floors.map(f=>[f.name,[...new Set(Object.values(f.squares))].join(', ')]),
       face:face('bk',BUNKER.floors.map(f=>`<span>${[0,1,2,3].map(r=>[0,1,2].map(c=>`<i class="${f.squares[r+','+c]?'on':''}"></i>`).join('')).join('')}</span>`).join(''))};
+    if(t==='fz')return {n:'Fuse '+k,ty:'Fuse card, opens with a cut pair of '+k,x:`When its own table has cut all four ${k}s, the fuse is safe for everybody and the shared dial goes back 1. Until then a table without this card that finishes its ${k}s moves the dial on 1.`,face:face('num',k)};
+    if(t==='tw'){const p=CR_PAIRS[k];return {n:p[0]+' and '+p[1],ty:'Two-number card, opens with a cut pair of each number',x:'Play it at any time, once: the shared dial goes 1 on or 1 back, as you like.',face:face('num',p[0]+'·'+p[1])}}
     if(t==='sh'){const D=SHEETS[k],n={dialGrid:68,leftRight:69,linkMap:70}[k];return {n:MISSIONS[n].nm+' sheet',ty:'Pencil sheet for job '+n,x:MISSIONS[n].text,
       face:face('sh '+k,D.cells.map(r=>`<b>${r.map(v=>`<i>${v}</i>`).join('')}</b>`).join(''))}}
     const M=MISSIONS[k],chips=ruleChips(+k);return {n:k+'. '+M.nm,ty:'Job card'+(M.audio||hasRule(+k,'timer')?', timed':''),x:M.text,y:chips.map(c=>[c[1],c[2]]),
@@ -9788,7 +9924,7 @@ const BXP=(()=>{
 // ===================== start.js: the start screen, story chapters, starting a job, boot =====================
 // ---------- the start screen: one big Play button, the story, a job stepper ----------
 function defaultSetup(){const s=lsGet('sf_setup',null);const d={job:1,np:3,seats:['human','ai','ai','ai','ai'],lv:'normal',chars:[],names:DEFNAMES.slice()};if(s)Object.assign(d,s,{names:(s.names||DEFNAMES).slice()});fixSetup(d);return d}
-function fixSetup(s){s=s||UI.setup;if(!MISSIONS[s.job]||!jobList().includes(s.job))s.job=1;const M=MISSIONS[s.job];if(!M.pl.includes(s.np))s.np=M.pl.find(x=>x>=s.np)||M.pl[M.pl.length-1];const ok=allowedChars(s.job,s.np);s.chars=s.chars||[];for(let i=0;i<5;i++)if(s.chars[i]&&!ok.includes(s.chars[i]))s.chars[i]='';return s}
+function fixSetup(s){s=s||UI.setup;if(!MISSIONS[s.job]||!jobList().includes(s.job))s.job=1;const M=MISSIONS[s.job];if(!M.pl.includes(s.np))s.np=M.pl.find(x=>x>=s.np)||M.pl[M.pl.length-1];const ok=allowedChars(s.job,s.np);s.chars=s.chars||[];for(let i=0;i<5;i++)if(s.chars[i]&&!ok.includes(s.chars[i]))s.chars[i]='';if(s.job===CR_JOB)crSetup(s);return s}
 function preset(v){const s=UI.setup;if(v==='solo')s.seats=['human','ai','ai','ai','ai'];if(v==='hot')s.seats=['human','human','human','human','human'];if(v==='watch')s.seats=['ai','ai','ai','ai','ai'];s.picked=v;renderStart()}
 function seatMode(s){const k=s.seats.slice(0,s.np).filter(x=>x==='human').length;return k===0?'watch':k===1?'solo':'hot'}
 function endLesson(){if(window.GXST)try{GXST.close()}catch(e){}}   // a lesson and its card never outlive the way to the title or into a real game
@@ -9826,7 +9962,7 @@ function realtimeJob(n){const M=MISSIONS[n];return !!(M.audio||hasRule(n,'timer'
 function startJob(s){if(isClient())return;endLesson();
   lsSet('sf_played',1);s=Object.assign({},s);s.names=(s.names||DEFNAMES).slice();let plan=null;
   if(isHost()){plan=netPlan(s);if(plan.err){NET.err=plan.err;UI.netOpen=true;netRender();return}NET.err='';s.np=plan.np;s.seats=plan.seats;s.names=plan.names;fixSetup(s)}
-  if(!plan&&!s.camp)lsSet('sf_setup',{job:s.job,np:s.np,seats:s.seats,lv:s.lv,chars:s.chars,names:s.names,years:s.years});UI.lastSetup=s.camp?UI.lastSetup:s;
+  if(!plan&&!s.camp)lsSet('sf_setup',{job:s.job,np:s.np,seats:s.seats,lv:s.lv,chars:s.chars,names:s.names,years:s.years,ct:s.ct,cl:s.cl});UI.lastSetup=s.camp?UI.lastSetup:s;
   const seats=s.seats.slice(0,s.np);const chars={};let any=0;for(let i=0;i<s.np;i++)if(s.chars&&s.chars[i]){chars[i]=s.chars[i];any=1}
   UI.rt=realtimeJob(s.job);UI.started=false;clearTimeout(UI.aiT);UI.aiT=null;UI.sel=null;UI.prev=null;UI.holder=-1;UI.offSeat=null;UI.campDone=0;UI.campShown=0;UI.wwk=null;UI.pause=false;
   UI.camp=s.camp||null;UI.brief=(NET.on||isHost()||s.camp)?null:{n:s.job};UI.aiNotBefore=0;UI.lastPrompt=null;
@@ -9834,7 +9970,7 @@ function startJob(s){if(isClient())return;endLesson();
   if(typeof GXH!=='undefined'){UI.ghost={info:0,turn:0};if(s.camp&&s.camp.hints)GXH.setEnabled(true)}
   const o={np:s.np,mission:s.job,seats,level:s.lv,names:s.names.slice(0,s.np),realtime:UI.rt};if(any){try{const ch=[];for(let i=0;i<s.np;i++)ch[i]=chars[i]||null;o.chars=ch}catch(e){}}
   if(s.captain==null&&s.job===1&&!s.camp&&!NET.on&&seats.indexOf('human')>=0)s.captain=seats.indexOf('human');   // review R1: job 1, you are the foreman: you go first and hold the two labelled stands
-  if(s.captain!=null&&s.captain<s.np)o.captain=s.captain;if(s.seed!=null)o.seed=s.seed;if(s.twist)o.twist=s.twist;if(s.clues)o.clues=s.clues;if(s.fuse)o.fuse=s.fuse;if(s.notYou)o.notYou=1;if(s.lvs)o.lv=s.lvs;if(xOn('x5')&&!s.camp){o.up=1;o.ew=xGet().x5-1}if(s.years&&hasRule(s.job,'hearts'))o.years=s.years;
+  if(s.captain!=null&&s.captain<s.np)o.captain=s.captain;if(s.seed!=null)o.seed=s.seed;if(s.twist)o.twist=s.twist;if(s.clues)o.clues=s.clues;if(s.fuse)o.fuse=s.fuse;if(s.notYou)o.notYou=1;if(s.lvs)o.lv=s.lvs;if(xOn('x5')&&!s.camp){o.up=1;o.ew=xGet().x5-1}if(s.years&&hasRule(s.job,'hearts'))o.years=s.years;if(s.job===CR_JOB)o.crowd={tables:s.ct||3,level:s.cl||1};
   kitReset();UI.started=true;hideStart();NET.starting=true;try{try{newGame(o)}catch(e){try{delete o.chars;newGame(o)}catch(e2){console.error(e2);UI.started=false;showStart();return}}
   if(plan)netBound(plan)}finally{NET.starting=false}
   if(humans().length===1&&!NET.on)UI.holder=humans()[0];
@@ -9894,6 +10030,110 @@ function boot(){GX.init({key:'sf'});paintIcons();loadSettings();
   setInterval(clockTick,250);setInterval(()=>{if(G&&UI.started&&timedJob()&&!G.over){const p=document.querySelector('#timerpill span');if(p&&UI.V){const c=clockLeft(knowledge(Math.max(0,UI.V.seat)));if(c){p.textContent=fmt(c.left)+(UI.pause?' ⏸':'');const cl=p.parentNode;if(cl)cl.classList.toggle('low',c.real<30)}}}},1000);
   campInit();netInit();showStart();if(UI.netOpen)netRender()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+
+</script>
+<script>
+// ===================== crowdui.js: the big crowd job (72) on the page: shared dial, stations with their fuses, call-outs, first and last card =====================
+// Rules are in src/crowd.js. Nothing here runs in another job: the page's own functions (tbl.js, ui.js, playable.js, start.js, xui.js, net.js) call in here after asking crUp() or for job 72.
+const crUp=()=>!!(G&&G.cr);
+BRIEFS[CR_JOB]='The whole town came to help. Every table has its own bomb, and one dial ties them all together.';
+RULE_DOC.crowd=['fuse','One dial for all tables','A wrong guess at any table moves the shared dial on 1. At an end mark, on either side, it is one explosion. It stays there until it is moved away. A red wire is one explosion too. Play goes on, the explosions are counted at the end.'];
+const crNm=t=>t?'Table '+(t+1):viewer()>=0?'You':'Table 1';
+const crCut=t=>crOn(t,()=>[wires(x=>x.cut),wires()]);
+const crBangs=()=>G.cr.red+G.cr.bang;
+const crPl=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+// ---------- the shared dial, in the place of the fuse ----------
+function crDialHTML(){const cr=G.cr,c=[];for(let d=CR_BACK;d<=CR_END;d++)c.push(`<i class="${d===CR_BACK||d===CR_END?'end':''}${d<0?' neg':d>1?' hot':''}${d===cr.dial?' at':''}">${d===CR_BACK||d===CR_END?'✹':d===0?'0':d>0?'+'+d:'−'+-d}</i>`);
+  const n=crBangs();return `<div class="crd" data-gx="missiond" role="button" tabindex="0" aria-label="Shared dial at ${cr.dial}, explosions ${n}"><div class="cells">${c.join('')}</div><b class="${n>4?'bad':n?'some':''}">${crPl(n,'explosion')}</b></div>`}
+// ---------- the stations: every table with its wires and the fuses it holds ----------
+// a fuse chip: lit = still open, green = safe. "mine" = my next pair of that number is the one that counts
+function crFuse(v){const f=G.cr.fuse[v],left=remaining(v),next=!f.done&&left>0&&left<=2;return `<i class="crf${f.done?' ok':''}${next?f.t?' no':' yes':''}" title="Fuse ${v}: ${f.done?'safe':'open'}">${v}</i>`}
+function crStations(){const cr=G.cr,now=G.tfx.wait&&cr.due&&cr.due.length&&!UI.brief?cr.due[0]:-1;let h='';
+  for(let t=0;t<cr.n;t++){const [a,b]=crCut(t),fs=cr.dealt?NUMS.filter(v=>cr.fuse[v].t===t):[],lit=UI.crLit&&UI.crLit.t===t&&Date.now()<UI.crLit.till?' '+UI.crLit.k:'';
+    h+=`<button class="crs${t?'':' me'}${now===t?' now':''}${cr.clear[t]?' clear':''}${lit}" data-crt="${t}" style="--p:${Math.round(a/b*100)}%" aria-label="${crNm(t)}: ${a} of ${b} wires cut. Tap to look"><span><b>${t&&cr.n>3&&innerWidth<600?"T"+(t+1):crNm(t)}</b><em>${cr.clear[t]?'✓ clear':a+'/'+b}</em></span><span class="fs">${cr.dealt?fs.map(crFuse).join('')||'<small>–</small>':cr.n>3?'':'<small>fuses come soon</small>'}</span></button>`}
+  return h}
+function crRender(){const tb=document.getElementById('tb');if(!tb)return;let e=document.getElementById('crowd');const on=crUp();tb.classList.toggle('crowd',on);
+  if(!on){if(e)e.remove();crPeek(null);return}
+  if(!e){e=document.createElement('div');e.id='crowd';e.setAttribute('role','group');e.setAttribute('aria-label','All tables and their fuses');document.getElementById('strip').after(e)}
+  e.className='n'+G.cr.n;const h=crStations();if(e._s!==h){e._s=h;e.innerHTML=h}}
+// ---------- one tap looks at a table: its stands as everybody there sees them, its cards, what it still owes ----------
+function crPeek(t){UI.crPk=t;let p=document.getElementById('crpeek');if(t==null){if(p)p.remove();return}
+  const cr=G.cr,[a,b]=crCut(t);if(!p){p=document.createElement('div');p.id='crpeek';p.setAttribute('role','dialog');document.getElementById('tb').appendChild(p)}p.setAttribute('aria-label',crNm(t));
+  const rows=t?crOn(t,()=>{const K=knowledge(0);return K.seats.map(q=>`<div class="cpr"><b>${esc(q.nm)}</b><span>${K.stands.filter(s=>s.owner===q.i).map(s=>s.slots.map((x,k)=>{const sl=G.st[s.i].w[k],i=sl.tok.map(tokInfo).filter(Boolean)[0];return sl.cut?`<i class="c">${VN(cv(sl.id))[0]==='y'?'Y':cv(sl.id)}</i>`:`<i class="u">${i?`<u>${esc(i.s)}</u>`:''}</i>`}).join('')).join('')}</span></div>`).join('')}):'';
+  const fs=crOn(t,()=>NUMS.filter(v=>cr.dealt&&cr.fuse[v].t===t).map(v=>({v,ok:cr.fuse[v].done,c:cutCount(v)})));
+  const cs=crOn(t,()=>cr.dealt?cr.pairs.filter(c=>c.t===t).map(c=>({c,open:crReady(c)})):[]);
+  p.innerHTML=`<div class="cph"><h2>${t?crNm(t):'Your table'}</h2><em>${a} of ${b} wires cut</em><button class="gx-x" data-crx aria-label="Close">×</button></div>
+   ${fs.length?`<p>${fs.map(f=>`<span class="cpf"><i class="crf${f.ok?' ok':''}">${f.v}</i>${f.ok?'safe':f.c+' of 4 cut'}</span>`).join('')}</p><p class="cpn">${fs.some(f=>!f.ok)?(t?`Keep your last pair of ${fs.filter(f=>!f.ok).map(f=>f.v+'s').join(', ')} until this table has cut all four.`:'The others wait for these: cut all four of each early.'):'All its fuses are safe.'}</p>`:'<p class="cpn">No fuse lies here.</p>'}<p class="cpn">Orange fuse: open. Green: safe. Red line: your table has one pair of it left, wait. White line: cut it.</p>
+   ${cs.length?`<p>${cs.map(x=>`<span class="cpf"><i class="crp">${x.c.a}·${x.c.b}</i>${x.c.used?'card played':x.open?'card open: moves the dial 1, once':`card opens with a cut pair of ${x.c.a} and of ${x.c.b}`}</span>`).join('')}</p>`:''}${rows}`}
+document.addEventListener('click',e=>{const q=s=>e.target.closest&&e.target.closest(s);
+  if(q('[data-crx]')||UI.crPk!=null&&!q('#crpeek')&&!q('[data-crt]')){const x=q('[data-crx]');crPeek(null);if(x)return}
+  const s=q('[data-crt]');if(s&&crUp()){const t=+s.dataset.crt;sfx('select');crPeek(UI.crPk===t?null:t);return}
+  const c=q('[data-crc]');if(c&&crUp()&&!G.over){const i=+c.dataset.crc;sfx('select');UI.sel=UI.sel&&UI.sel.mode==='crowd'&&UI.sel.c===i?null:{mode:'crowd',off:true,offSeat:UI.V.seat,c:i,tg:[]};clearTimeout(UI.aiT);UI.aiT=null;TBL.sayT=0;refresh()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&UI.crPk!=null)crPeek(null)});
+// a choice of a two-number card: its two buttons stand where other answers stand
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-chip]');if(!b||!UI.sel||UI.sel.mode!=='crowd')return;const it=(TBL.items||[])[+b.dataset.chip];e.stopImmediatePropagation();e.preventDefault();
+  const m=UI.sel;UI.sel=null;if(it&&it.d){const n0=G.cr.evN,r=act({a:'shift',c:m.c,d:it.d},UI.V.seat);if(r&&r.success!==false)crTold(n0)}else refresh()},true);
+const crTray=()=>UI.sel&&UI.sel.mode==='crowd'?[{t:'param',d:-1,label:'Dial back 1'},{t:'param',d:1,label:'Dial on 1'},{t:'cancel',label:'✕'}]:null;
+// the two-number cards of my table lie with the gear
+function crGear(V){if(!G.cr.dealt)return '';const can=i=>(V.off||[]).some(m=>m.a==='shift'&&m.c===i);
+  return G.cr.pairs.map((c,i)=>c.t?'':can(i)?`<button class="crk glow" data-crc="${i}" aria-label="Card ${c.a} and ${c.b}: move the shared dial 1"><b>${c.a}·${c.b}</b><span>Dial ±1</span></button>`:`<div class="crk${c.used?' used':''}" data-gx="missiond" role="button" tabindex="0" aria-label="Card ${c.a} and ${c.b}"><b>${c.a}·${c.b}</b><span>${c.used?'Used':'cut both'}</span></div>`).join('')}
+// ---------- the call-outs: one line and a light ----------
+// what the last events mean to me, in one line
+function crLine(ev){const o=[];for(const e of ev){const w=e.t?crNm(e.t):viewer()>=0?'Your table':'Table 1',v=(/fuse (\d+)/.exec(e.x)||[])[1],left=v?remaining(+v):0;
+    if(e.k==='safe')o.push(`${w} made fuse ${v} safe: dial back 1.${e.t&&left?` Your ${v}s are free now.`:''}`);
+    else if(e.k==='early')o.push(`${w} finished its ${v}s too early: dial on 1.`);
+    else if(e.k==='miss')o.push(`${w} guessed wrong: dial on 1.`);
+    else if(e.k==='card')o.push(`${w} played a card: dial ${/ on 1/.test(e.x)?'on':'back'} 1.`);
+    else if(e.k==='red')o.push(`${w} cut the red wire: an explosion!`);
+    else if(e.k==='bang')o.push('End mark: an explosion!');
+    else if(e.k==='clear')o.push(`${w} is clear.`)}
+  return o.slice(-2).join(' ')}
+const crBad=ev=>ev.some(e=>e.k==='bang'||e.k==='red');
+function crTold(n0){const ev=G.cr.ev.filter(e=>e.i>n0);if(!ev.length||G.over)return;const bad=crBad(ev),t=crLine(ev),e=ev.find(x=>x.k!=='bang')||ev[0];
+  UI.crLit={t:e.t,k:bad?'boom':e.k==='safe'||e.k==='clear'?'good':'bad',till:Date.now()+plRead(t)};crRender();
+  TBL.capSeat=-1;TBL.cap=bad||e.k==='miss'||e.k==='early'?'bad':'good';setSay(t,plRead(t));plWait();const l=document.getElementById('live');if(l)l.textContent=t;
+  const d=document.querySelector('.crd');if(d&&ANIM){d.classList.remove('hop');void d.offsetWidth;d.classList.add('hop')}
+  if(bad){sfx('boom');plTick(60)}else if(e.k==='safe')sfx('phew');else if(e.k!=='clear')sfx('dial')}
+// a turn at my own table: its result first, then what it did to the dial
+function crResult(log,tok,kind){if(G.over||UI.crStepping){if(G.over)TBL.sayT=0;return}
+  const ev=G.cr.ev.filter(e=>e.i>(UI.crSeen||0)&&e.t===0);UI.crSeen=G.cr.evN;const own=log.filter(l=>!G.cr.ev.some(e=>e.x===l.t));
+  UI.crIn=1;try{plResult(own,tok,kind)}finally{UI.crIn=0}if(!ev.length)return;const say=document.getElementById('say'),t=(own.some(l=>l.c!=='turn'&&/Hit|Miss|solo-cuts/.test(l.t))?say.textContent.split(/(?<=[.!]) (?=[A-Z])/).slice(0,/^(Match|Miss)!/.test(say.textContent)?2:1).join(' ')+' ':'')
+    +ev.filter(e=>e.k!=='clear').map(e=>e.k==='safe'?`Fuse ${/fuse (\d+)/.exec(e.x)[1]} is safe: dial back 1.`:e.k==='bang'?'An explosion!':e.k==='red'?'That was the red wire: an explosion!':e.k==='early'?(v=>`Too early, fuse ${v} waits at ${crNm(G.cr.fuse[v].t)}: dial on 1.`)(/fuse (\d+)/.exec(e.x)[1]):e.k==='miss'?'Dial on 1.':'').join(' ')+(ev.some(e=>e.k==='clear')?' Your table is clear.':'');
+  crTold(ev[0].i-1);TBL.cap=crBad(ev)||kind==='miss'||ev.some(e=>e.k==='early')?'bad':'good';TBL.sayT=0;setSay(t.trim(),plRead(t));plWait()}
+// ---------- pacing: the other tables play between two turns of mine, one after the other, at a pace the eye can follow ----------
+function crPace(){
+  if(UI.aiT||UI.pause||!UI.started||aiHeld()||UI.sel&&UI.sel.off||UI.crPk!=null||window.GXR&&GXR.isOpen()){if(UI.crPk!=null&&!UI.aiT)UI.aiT=setTimeout(()=>{UI.aiT=null;schedule()},300);return}
+  const cr=G.cr,play=cr.due&&cr.due.length;let d=ANIM?(play?1700/(cr.n-1):120)/UI.speed:0;if(ANIM&&UI.aiNotBefore)d=Math.max(d,UI.aiNotBefore-Date.now());
+  if(!ANIM)d=0;aiLater(()=>{if(!crUp()||G.over||UI.pause)return;const n0=G.cr.evN;let s=null;UI.crStepping=1;try{s=crStep();if(s)refresh()}catch(e){console.error(e)}finally{UI.crStepping=0}
+    UI.crSeen=G.cr.evN;if(s&&!G.over)crTold(n0);schedule()},d)}
+function crSayText(V){if(UI.sel&&UI.sel.mode==='crowd')return 'Move the shared dial which way?';
+  if(G.tfx.wait)return G.cr.clear[0]&&V.seat>=0?'Your table is clear. The other tables finish.':'The other tables play one turn each.';
+  // the number I am about to finish: does its fuse lie elsewhere and is it still open?
+  const s=UI.sel,v=s&&s.mode==='dual'&&s.v!=null?s.v:null,f=v&&G.cr.fuse[v];if(f&&V.legal&&!s.tg.length&&G.cr.dealt&&!f.done&&remaining(v)<=2)return f.t?`Last pair of ${v}s: ${crNm(f.t)} holds fuse ${v}. The dial would go on 1.`:`Last pair of ${v}s: your fuse ${v} gets safe, dial back 1.`;
+  return ''}
+function crState(){const cr=G.cr;return [`Shared dial at ${cr.dial}: ${CR_END-cr.dial} on or ${cr.dial-CR_BACK} back to an end mark.`,`Explosions: ${cr.red} by red wires, ${cr.bang} by the dial.`].concat(cr.dealt?[...Array(cr.n).keys()].map(t=>`${crNm(t)}: `+(NUMS.filter(v=>cr.fuse[v].t===t).map(v=>`fuse ${v}${cr.fuse[v].done?' (safe)':''}`).concat(cr.pairs.filter(c=>c.t===t).map(c=>`card ${c.a} and ${c.b}${c.used?' (used)':''}`)).join(', ')||'no card')):[])}
+// ---------- first and last card ----------
+function crBrief(V){const cr=G.cr,mine=NUMS.filter(v=>cr.dealt&&cr.fuse[v].t===0),ex=NUMS.find(v=>cr.fuse[v].t===1);const cells='<i class="end neg">✹</i><i class="neg">−1</i><i class="at">0</i><i>+1</i><i class="hot">+2</i><i class="hot">+3</i><i class="end hot">✹</i>';
+  return `<div class="card2 briefc crb"><h2>${cr.n} tables, one dial</h2><p class="bgoal">You sit at one of ${cr.n} tables. Everybody cuts all their wires. Keep the explosions at 4 or less.</p>
+   <div class="crr dl"><div class="crd"><div class="cells">${cells}</div></div><p><b>Shared dial.</b> A wrong guess at any table moves it on 1. An end mark, left or right, is an explosion.</p></div>
+   <div class="crr"><span class="fs"><i class="crf">7</i><i class="crf ok">7</i></span><p><b>Fuses.</b> The table that holds fuse 7 should cut all its 7s first: dial back 1. Any other table that finishes its 7s sooner: dial on 1.</p></div>
+   <div class="crr"><span class="fs"><i class="crf redw">R</i></span><p><b>Red wire.</b> One explosion. Nobody stops playing.</p></div>
+   ${mine.length?`<p class="crmine">Your fuses: ${mine.map(v=>`<i class="crf">${v}</i>`).join('')} The others wait for these.</p>`:cr.dealt?'':'<p class="crmine">The fuses are dealt after the opening tokens.</p>'}
+   ${cr.pairs.some(c=>c.t===0)&&cr.dealt?'<p>Your two-number card opens with a cut pair of both numbers. It moves the dial 1, either way, any time.</p>':''}
+   <p class="blg">After each turn here every other table plays one turn. Tap a table to look at it.</p><button class="big go" data-a="briefok">Go</button></div>`}
+function crEndCard(){const cr=G.cr,n=crBangs(),b=crBand(n),i=CR_BANDS.indexOf(b),rng=['0–4','5–10','11–15','16+'];
+  const row=[...Array(cr.n).keys()].map(t=>crOn(t,()=>`<tr${t?'':' class="me"'}><td>${t?'Table '+(t+1):viewer0()?'You':'Table 1'}</td><td>${G.stats.miss-crReds()}</td><td>${crReds()?'✹':'–'}</td></tr>`)).join('');
+  return `<div class="card2 end crend ${G.over.win?'win':'lose'}"><h2>${crPl(n,'explosion')}</h2><p class="endline">${b[2]}</p><div class="crband">${CR_BANDS.map((x,j)=>`<span class="${j===i?'on':''}"><b>${rng[j]}</b>${x[1]}</span>`).join('')}</div>
+   <p class="endstar ${G.over.win?'got':''}">${G.over.win?'✓ Job done!':'Job done needs 4 or less. Try again?'}</p><p class="endstat">${cr.red} by red wires · ${cr.bang} by the dial</p><table><tr><th></th><th>Wrong guesses</th><th>Red cut</th></tr>${row}</table>
+   <div class="row"><button class="big go" data-a="again">${ico('flip')}Again</button><button class="big" data-a="board">${ico('map')}Jobs</button></div></div>`}
+const viewer0=()=>crMe().seats.some(q=>q.human);
+const crReds=()=>G.reds||0;   // red wires cut by a wrong pointing (a red shown at the end is not one)
+function crCards(V,ov,cv){const put=(e,h)=>{e.hidden=!h;if(e._s!==h){e._s=h;e.innerHTML=h}};put(cv,G.over?'':crBrief(V));put(ov,G.over?crEndCard():'')}
+// ---------- the start page: the printed difficulty beside the crew, the number of tables under More ----------
+function crSetup(s){if(!s.ct){s.ct=3;s.np=4}if(!s.cl)s.cl=1;if(!crFits(s.ct,s.np))s.ct=4}
+function crLevels(s){return `<div class="seg" role="group" aria-label="Difficulty"><span class="seglbl">Level</span>${[1,2,3].map(l=>`<button class="btn small${s.cl===l?' on':''}" data-crset="cl" data-v="${l}">${CR_LV[l]}</button>`).join('')}</div><p class="xon">${s.ct} tables of ${s.np}: ${s.ct*s.np} people. ${['','Fuses are dealt before the opening tokens.','Fuses are dealt after the opening tokens.','Fuses after the tokens, 2 yellow wires at each table.'][s.cl]}</p>`}
+function crTables(){const s=UI.setup;return s.job!==CR_JOB?'':`<div class="seg" role="group" aria-label="Tables"><span class="seglbl">Tables</span>${[3,4,5,6].map(n=>`<button class="btn small${s.ct===n?' on':''}" data-crset="ct" data-v="${n}" ${crFits(n,s.np)?'':'disabled'}>${n}</button>`).join('')}</div>`}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-crset]');if(!b||b.disabled)return;UI.setup[b.dataset.crset]=+b.dataset.v;fixSetup();sfx('select');renderStart()});
 
 </script>
 <script>
@@ -10390,6 +10630,15 @@ const PAGES=[
   ['row',H('cut'),'Your own wire','It may come from either of your stands.'],
   ['row',H('turn'),'After your turn','You may move your own heart. No talking about it.'],
   ['row',H('gear'),'Gear','One random card. A couple uses its years together: 5 years is card 5, 12 years is cards 1 and 2. A zero or a double digit: the second card is your choice.']]},
+ {id:'x4',on:()=>xBook('x4'),title:'Extra: big crowd',blocks:[
+  ['line','Job 72, 12 to 30 people at 3 to 6 tables. Every table has its own 48 blue wires and one red. You sit at one, computers play the rest. After a turn at your table every other table plays one.'],
+  ['row',I('fuse'),'Shared dial','A wrong guess at any table moves it on 1. Four steps on or two steps back from the start is an end mark: one explosion. The dial stays there, and every step that would go past it is one more.'],
+  ['row',H('token',7),'Fuses','Twelve fuse cards lie at the tables. The table with fuse 7 cuts all four 7s: the fuse is safe, the dial goes back 1. A table that finishes its 7s before that moves the dial on 1. After it: nothing happens.'],
+  ['row',I('cards'),'Two-number cards','With more than 12 people. A cut pair of both numbers opens one. Once, at any time: dial 1 on or back.'],
+  ['row',H('tile','R','r'),'Red wire','One explosion. Nobody stops.'],
+  ['row',I('trophy'),'The end','All tables clear. 0 to 4 explosions: best. 5 to 10: good. 11 to 15: fair. 16 or more: poor. The job counts as done with 4 or less.'],
+  ['row',I('order'),'Levels','First time: fuses are dealt before the opening tokens. Practised: after them. Expert: after them, and two yellow wires more at each table.'],
+  ['line','Gear cards 6 and 9 are not used.']]},
  {id:'x5',on:()=>xBook('x5'),title:'Extra: upright kit',blocks:[
   ['line','The wires stand in rows on the table. A row is a stand. All cards and jobs stay the same.'],
   ['row',H('tile','E',''),'Two end wires','One sorts as 0, far left, one as 13, far right. They match only each other and go together.'],
@@ -10556,7 +10805,7 @@ GXR.init({key:'short-fuse',title:'How to play',pages:PAGES,drawer:'rulesd',onClo
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  var BUILD = 'd55fb8cedd21294eb4d6365fb62f258e', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
+  var BUILD = '1d3241468690e3886e210a899e600c3c', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
   var SKIP = '[data-gxdev]';
 
   window.__devState = function () {
