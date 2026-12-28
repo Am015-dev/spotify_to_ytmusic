@@ -5,7 +5,7 @@ One page a game. Facts as of 28 Dec. "Not known" means we did not find it. Back 
 
 | Game | Kind | Look | Live since (oldest news note) | Missing most | Page |
 |---|---|---|---|---|---|
-| [Rumpus Cup](../../games/rumpus-cup/index.html) | auto-battle deck building | Clay figures on a raft | 2026-12-28 | Play instead of watching: the hands-on version is not live yet | [notes](rumpus-cup.md) |
+| [Rumpus Cup](../../games/rumpus-cup/index.html) | auto-battle deck building | Clay figures on a raft | 2026-12-28 | The owner's word: does the hands-on version feel like a game? | [notes](rumpus-cup.md) |
 | [Fireside Rings](../../games/fireside-rings/index.html) | flicking table duel | 3D wooden table at a mountain inn | 2026-12-27 | A real-phone check of the flick (pull) feel | [notes](fireside-rings.md) |
 | [Whisperwood](../../games/whisperwood/index.html) | deduction on a hex map | A painted hex wood | 2026-12-27 | The owner's answer on using our own map tiles | [notes](whisperwood.md) |
 | [Clockwork Cadets](../../games/clockwork-cadets/index.html) | co-op card programming | Wind-up suits and tin beetles | 2026-12-27 | The content of the last envelope after mission 10 (not found) | [notes](clockwork-cadets.md) |
@@ -42,7 +42,7 @@ One page a game. Facts as of 28 Dec. "Not known" means we did not find it. Back 
 | [Emberclimb](../../games/emberclimb/index.html) | deck-building tower climb | Tavern table with wooden tokens | 2026-11-07 | The bosses' climb (cards not published) | [notes](emberclimb.md) |
 | [Twin Thrones](../../games/twin-thrones/index.html) | two-player city building duel | City of wonders | 2026-11-07 | Split the first game into 3 named stages, one per age | [notes](twin-thrones.md) |
 | [Mainhattan Nightrun](../../games/mainhattan-nightrun/index.html) | neon arcade shooter, flight and on foot | 3D rain-and-neon city (Classic look kept) | 2026-10-08 | Speed on a real phone is unknown | [notes](mainhattan-nightrun.md) |
-| [Mainhattan Overdrive](../../games/mainhattan-overdrive/index.html) | hover racing | Neon racer; brick-toy 3D trial | 2026-10-08 | The owner's lift of the lock to replace the live game | [notes](mainhattan-overdrive.md) |
+| [Mainhattan Overdrive](../../games/mainhattan-overdrive/index.html) | open city driving and races | Sunny toy brick city; new light on test | 2026-10-08 | The owner's lift of the lock to replace the live game | [notes](mainhattan-overdrive.md) |
 
 ## In work (5)
 
