@@ -90,7 +90,7 @@ float fcKeep=1.,fcCoat=0.; if(vFH.w!=0.){ float S=abs(vFH.w); vec3 fo=normalize(
 /* the second skin: rubber and joints have none, clean plastic mirrors a little more */
 FC.ft = `
 #ifdef USE_CLEARCOAT
-material.clearcoat*=clamp(fcKeep,0.,1.); material.clearcoatF0=mix(material.clearcoatF0,vec3(.11),fcCoat); material.clearcoatRoughness=max(material.clearcoatRoughness,mix(.05,.3,1.-clamp(fcKeep,0.,1.)));
+material.clearcoat*=clamp(fcKeep,0.,1.); material.clearcoatF0=mix(material.clearcoatF0,vec3(.05),fcCoat); material.clearcoatRoughness=max(material.clearcoatRoughness,mix(.05,.3,1.-clamp(fcKeep,0.,1.)));
 #endif
 `;
 /* the game's sky is so blue that red plastic mirrors purple: the mirror picture keeps its light and loses colour */
