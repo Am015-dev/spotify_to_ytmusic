@@ -9,41 +9,72 @@ var RC = (function (T) { 'use strict';
     var q = function (c) { return m(m(hash(i, j, c), hash(i + 1, j, c), f), m(hash(i, j + 1, c), hash(i + 1, j + 1, c), f), g); };
     return m(q(k), q(k + 1), h) * 2 - 1;
   }
-  /* the skin: a tile of 512 points with finger prints, thumb dents, tool scratches. Red and green hold the slope, blue the height */
-  function skin() {
-    var N = 512, H = new Float32Array(N * N), R = rand(41), D = new Uint8Array(N * N * 4), x, y, i;
-    var wrap = function (v, p) { var c = [], a = Math.floor(v); c[0] = (a % p + p) % p; c[1] = (c[0] + 1) % p; c[2] = v - a; c[2] = c[2] * c[2] * (3 - 2 * c[2]); return c; };
-    var tile = function (u, v, p, s) { var a = wrap(u * p, p), b = wrap(v * p, p), h = function (r, t) { return hash(r + s, t, s * 3) * 2 - 1; }, k = h(a[0], b[0]) * (1 - a[2]) + h(a[1], b[0]) * a[2], l = h(a[0], b[1]) * (1 - a[2]) + h(a[1], b[1]) * a[2]; return k * (1 - b[2]) + l * b[2]; };
-    for (y = 0; y < N; y++) for (x = 0; x < N; x++) H[y * N + x] = tile(x / N, y / N, 5, 1) * 7 + tile(x / N, y / N, 13, 2) * 3.4 + tile(x / N, y / N, 38, 3) * 1.1 + tile(x / N, y / N, 120, 4) * .5;
-    for (i = 0; i < 15; i++) {   // finger prints: arched ridges in a pressed oval
-      var cx = R() * N, cy = R() * N, a = R() * 6.28, rx = 34 + R() * 20, ry = rx * 1.4, ca = Math.cos(a), sa = Math.sin(a), w = R() * 9, ox = (R() - .5) * 40, oy = 34 + R() * 34, B = Math.ceil(ry + 6);
-      for (y = -B; y <= B; y++) for (x = -B; x <= B; x++) {
-        var u = x * ca + y * sa, v = y * ca - x * sa, d = Math.hypot(u / rx, v / ry); if (d > 1.12) continue;
-        var m = Math.min(1, Math.max(0, (1.02 - d) * 4)), r = Math.hypot((u - ox) * 1.25, v - oy) + 3 * Math.sin(u * .07 + w) + 2 * Math.sin(v * .09 + w), P = ((Math.round(cy + y) % N + N) % N) * N + (Math.round(cx + x) % N + N) % N;
-        H[P] += -5 * m * (1 - d * d * .6) + (d > .9 ? 1.8 * (1 - Math.abs(d - 1) * 9) * (d < 1.1) : 0) + m * 2.1 * Math.sin(r * .62);
-      }
-    }
-    for (i = 0; i < 9; i++) { var px = R() * N, py = R() * N, an = R() * 6.28, L = 50 + R() * 90; for (var s = 0; s < L; s += .5) { an += (R() - .5) * .02; px += Math.cos(an) * .5; py += Math.sin(an) * .5; for (var o = -3; o <= 3; o++) { var X = (Math.round(px - Math.sin(an) * o) % N + N) % N, Y = (Math.round(py + Math.cos(an) * o) % N + N) % N; H[Y * N + X] += (Math.abs(o) < 2 ? -.42 : .16) * Math.min(1, s / 12, (L - s) / 12); } } }
-    for (y = 0; y < N; y++) for (x = 0; x < N; x++) {
-      var at = function (p, q) { return H[((q + N) % N) * N + (p + N) % N]; }, gx = at(x + 1, y) - at(x - 1, y), gy = at(x, y + 1) - at(x, y - 1); i = (y * N + x) * 4;
-      D[i] = Math.max(0, Math.min(255, 128 + gx * 26)); D[i + 1] = Math.max(0, Math.min(255, 128 + gy * 26)); D[i + 2] = Math.max(0, Math.min(255, 140 + H[y * N + x] * 9)); D[i + 3] = 255;
-    }
+  var N = 512;
+  function wrap(v, p) { var a = Math.floor(v), f = v - a; return [(a % p + p) % p, ((a + 1) % p + p) % p, f * f * (3 - 2 * f)]; }
+  function tile(u, v, p, s) { var a = wrap(u * p, p), b = wrap(v * p, p), h = function (r, t) { return hash(r + s, t, s * 3) * 2 - 1; }, k = h(a[0], b[0]) * (1 - a[2]) + h(a[1], b[0]) * a[2], l = h(a[0], b[1]) * (1 - a[2]) + h(a[1], b[1]) * a[2]; return k * (1 - b[2]) + l * b[2]; }
+  function plate(H, A, k) {   // heights become a picture: red and green the slope, blue the height, alpha the specks
+    var D = new Uint8Array(N * N * 4), x, y, i, c = function (v) { return Math.max(0, Math.min(255, v)); }, at = function (p, q) { return H[((q + N) % N) * N + (p + N) % N]; };
+    for (y = 0; y < N; y++) for (x = 0; x < N; x++) { i = (y * N + x) * 4; D[i] = c(128 + (at(x + 1, y) - at(x - 1, y)) * k); D[i + 1] = c(128 + (at(x, y + 1) - at(x, y - 1)) * k); D[i + 2] = c(140 + H[y * N + x] * 9); D[i + 3] = A ? A[y * N + x] : 0; }
     var t = new T.DataTexture(D, N, N, T.RGBAFormat); t.wrapS = t.wrapT = T.RepeatWrapping; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true; return t;
   }
-  var SKIN, WHITE = new T.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1), KEPT = { value: WHITE }; WHITE.needsUpdate = true;   // KEPT: the shadows of the still set, made once (still.js)
-  function material(bump, few) {   // bump: how deep the prints are; few: on big things only some spots carry prints. uBoil moves on every picture: clay that was touched between two pictures never looks the same
-    SKIN = SKIN || skin();
-    var m = new T.MeshStandardMaterial({ vertexColors: true, roughness: .74, metalness: 0 }), U = m.userData = { uSkin: { value: SKIN }, uBoil: { value: new T.Vector3() }, uBump: { value: bump }, uSway: { value: 0 }, uFew: { value: few || 0 }, uKeep: { value: 0 }, uKept: KEPT };   // uKeep: 0 today's one shadow picture, 1 figures + still set, 2 still set only
+  /* the skin: clay that was pushed into place with a thumb, dab over dab, then crumbs, tool lines, specks of other clay and a hair. No finger prints here: a tile repeats, a print must not */
+  function skin() {
+    var H = new Float32Array(N * N), A = new Uint8Array(N * N), R = rand(41), x, y, i, o, s, I = function (x, y) { return ((Math.round(y) % N + N) % N) * N + (Math.round(x) % N + N) % N; };
+    for (y = 0; y < N; y++) for (x = 0; x < N; x++) H[y * N + x] = tile(x / N, y / N, 4, 1) * 6 + tile(x / N, y / N, 11, 2) * 2.4;
+    for (i = 0; i < 150; i++) {   // a dab: flat, a little tilted, with clay pushed up at its far end
+      var cx = R() * N, cy = R() * N, a = R() * 6.28, rx = 20 + R() * R() * 60, ry = rx * (.55 + R() * .35), ca = Math.cos(a), sa = Math.sin(a), tl = (R() - .3) * 3.4, B = Math.ceil(rx * 1.15), h0 = H[I(cx, cy)] * .7 - 1.2 * R(), hold = .45 + R() * .5;
+      for (y = -B; y <= B; y++) for (x = -B; x <= B; x++) {
+        var u = (x * ca + y * sa) / rx, v = (y * ca - x * sa) / ry, d = Math.hypot(u, v) + .09 * Math.sin(u * 5 + i) * Math.sin(v * 4 + i); if (d > 1.14) continue;
+        var m = Math.min(1, Math.max(0, (1 - d) * 4.5)), P = I(cx + x, cy + y); m = m * m * (3 - 2 * m) * hold; H[P] += (h0 + tl * u + .8 * (u * u + v * v) - H[P]) * m + (u > 0 ? 1.5 * u * hold * Math.max(0, 1 - Math.abs(d - 1) * 8) : 0);
+      }
+    }
+    for (y = 0; y < N; y++) for (x = 0; x < N; x++) H[y * N + x] += tile(x / N, y / N, 47, 3) * .55 + tile(x / N, y / N, 128, 4) * .34 + (hash(x, y, 9) - .5) * .16;
+    for (i = 0; i < 6; i++) { var px = R() * N, py = R() * N, an = R() * 6.28, L = 40 + R() * 110; for (s = 0; s < L; s += .5) { an += (R() - .5) * .02; px += Math.cos(an) * .5; py += Math.sin(an) * .5; for (o = -3; o <= 3; o++) H[I(px - Math.sin(an) * o, py + Math.cos(an) * o)] += (Math.abs(o) < 2 ? -.5 : .2) * Math.min(1, s / 12, (L - s) / 12); } }
+    for (i = 0; i < 46; i++) { var qx = R() * N, qy = R() * N, r = .9 + R() * R() * 3, up = R() < .55; for (y = -5; y <= 5; y++) for (x = -5; x <= 5; x++) { var e = Math.max(0, 1 - Math.hypot(x, y * (1 + (i % 3) * .3)) / r); if (!e) continue; if (up) H[I(qx + x, qy + y)] += 2.6 * Math.sqrt(e); else A[I(qx + x, qy + y)] = Math.max(A[I(qx + x, qy + y)], 255 * Math.min(1, e * 2)); } }
+    for (i = 0; i < 2; i++) { var fx = R() * N, fy = R() * N, fa = R() * 6.28, bend = (R() - .5) * .03; for (s = 0; s < 90; s += .5) { fa += bend + (R() - .5) * .05; fx += Math.cos(fa) * .5; fy += Math.sin(fa) * .5; A[I(fx, fy)] = 190; H[I(fx, fy)] += .25; } }
+    return plate(H, A, 26);
+  }
+  /* four single marks, a quarter of the picture each: a thumb, a finger tip, a nail and a cloth. The shader puts one here and there, turned, never twice alike */
+  function prints() {
+    var H = new Float32Array(N * N), n = N / 2, x, y, q, S = function (a, b, v) { v = Math.max(0, Math.min(1, (v - a) / (b - a))); return v * v * (3 - 2 * v); };
+    for (q = 0; q < 4; q++) for (y = 0; y < n; y++) for (x = 0; x < n; x++) {
+      var u = (x - n / 2) / 64, v = (y - n / 2) / 84, d = Math.hypot(u, v), h = 0, w = 0, P = (y + (q >> 1) * n) * N + x + (q & 1) * n, no = tile(x / n, y / n, 7, 11 + q);
+      if (q < 2) { if (q) { u *= 1.35; v *= 1.3; d = Math.hypot(u, v); } w = 1 - S(.72, 1.05, d + no * .12); var r = q ? Math.hypot(u * 30, v * 84 + 150) : Math.hypot(u * 64 * (1.25 + .3 * v), v * 84 - 16 + u * u * 26); h = -9 * w * (1 - d * d * .5) + 2.4 * Math.max(0, 1 - Math.abs(d - 1.04) * 9) * (v > 0 ? 1 : .3) + w * (1.05 + .5 * no) * Math.sin(r * .74 + no * 1.6) * S(-.5, .1, no + .45 - d * .3); }
+      else if (q === 2) { var a = Math.abs(Math.hypot(x - 128, y - 190) - 72), k = Math.max(0, 1 - Math.abs(x - 128) / 52); h = -11 * Math.max(0, 1 - a / 6) * Math.sqrt(k) * (y < 175 ? 1 : 0) + 4 * Math.max(0, 1 - Math.abs(a - 9) / 7) * k * (y < 118 ? 1 : 0); }
+      else { w = (1 - S(.6, 1.1, Math.hypot((x - 128) / 104, (y - 128) / 92) + no * .28)); h = -2.5 * w + w * 1.5 * Math.sin(x * .72 + no) * Math.sin(y * .72 + no * 1.4) * (Math.sin((x + y) * .36) > 0 ? 1 : .55); }
+      H[P] = h;
+    }
+    return plate(H, null, 20);
+  }
+  var SKIN, PRINTS, WHITE = new T.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1), KEPT = { value: WHITE }; WHITE.needsUpdate = true;   // KEPT: the shadows of the still set, made once (still.js)
+  /* bump: how deep the hands went; few: big things carry a print only now and then. uBoil moves on every picture: clay that was touched between two pictures never looks the same.
+     seed (one number for each lump): every lump was made by itself, so its skin begins somewhere else, and there is a seam where two meet; below 0: wiped clean (eyes, numbers) */
+  function material(bump, few) {
+    SKIN = SKIN || skin(); PRINTS = PRINTS || prints();
+    var m = new T.MeshStandardMaterial({ vertexColors: true, roughness: .74, metalness: 0 }), U = m.userData = { uSkin: { value: SKIN }, uPrints: { value: PRINTS }, uBoil: { value: new T.Vector3() }, uBump: { value: bump }, uSway: { value: 0 }, uFew: { value: few || 0 }, uKeep: { value: 0 }, uKept: KEPT };   // uKeep: 0 today's one shadow picture, 1 figures + still set, 2 still set only
     m.onBeforeCompile = function (s) {
       Object.assign(s.uniforms, U);
-      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform vec3 uBoil; uniform float uSway; attribute float row; varying vec3 vP; varying vec3 vO;')
-        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvP = position; vO = normal; transformed += normal * .012 * sin(dot(position, vec3(5.1,6.3,4.7)) + uBoil * 40.).x * step(.0001, abs(uBoil.x));\nif (row > 0.) { transformed.x += .16 * sin(uSway + row * 2.4); transformed.y += .045 * sin(uSway * 1.0 + row * 1.3 + position.x * .8); }');
-      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D uSkin; uniform vec3 uBoil; uniform float uBump; uniform float uFew; uniform float uKeep; uniform sampler2D uKept; uniform mat3 normalMatrix; varying vec3 vP; varying vec3 vO; vec3 skinA; vec3 skinB; float skinH;\n' +
-        'vec3 tri(vec3 p, vec3 w, out float h){ vec4 a=texture2D(uSkin,p.yz), b=texture2D(uSkin,p.xz), c=texture2D(uSkin,p.xy); h=a.b*w.x+b.b*w.y+c.b*w.z; return (vec3(0.,a.rg-.502)*w.x + vec3(b.r-.502,0.,b.g-.502)*w.y + vec3(c.rg-.502,0.)*w.z); }')
-        .replace('#include <color_fragment>', '#include <color_fragment>\nvec3 oN = normalize(vO), tw = pow(abs(oN), vec3(4.)); tw /= tw.x+tw.y+tw.z; float hA, hB; skinA = tri(vP*.46 + uBoil, tw, hA); skinB = tri(vP*.13 + 3.1 + uBoil*.2, tw, hB); float few = mix(1., smoothstep(uFew, uFew + .14, hB), step(.01, uFew)); skinA *= .25 + .75*few; hA = mix(.55, hA, .35 + .65*few); skinH = hA; diffuseColor.rgb *= (.74 + .44*hA) * (.86 + .26*hB);')
-        .replace('#include <lights_fragment_begin>', T.ShaderChunk.lights_fragment_begin.replace(/getShadow\( spotShadowMap\[ i \], ([^:]*)\) : 1\.0/, '( uKeep < 1.5 ? getShadow( spotShadowMap[ i ], $1) : 1.0 ) * ( uKeep > .5 ? getShadow( uKept, $1) : 1.0 ) : 1.0'))
-        .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = clamp(roughness + (.55 - skinH)*.5, .45, 1.);')
-        .replace('#include <normal_fragment_maps>', 'vec3 sg = skinA*uBump + skinB*uBump*.8; sg -= oN*dot(sg,oN); normal = normalize(normalMatrix*(oN - sg));');
+      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform vec3 uBoil; uniform float uSway; attribute float row; attribute float seed; varying vec3 vP; varying vec3 vO; varying float vS;')
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvP = position; vO = normal; vS = seed; transformed += normal * .012 * sin(dot(position, vec3(5.1,6.3,4.7)) + uBoil * 40.).x * step(.0001, abs(uBoil.x));\nif (row > 0.) { transformed.x += .16 * sin(uSway + row * 2.4); transformed.y += .045 * sin(uSway * 1.0 + row * 1.3 + position.x * .8); }');
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
+uniform sampler2D uSkin, uPrints, uKept; uniform vec3 uBoil; uniform float uBump, uFew, uKeep; uniform mat3 normalMatrix; varying vec3 vP; varying vec3 vO; varying float vS; vec3 skinA, skinB, mark; float skinH, pit;
+vec3 tri(vec3 p, vec3 w, out float h, out float k){ vec4 a=texture2D(uSkin,p.yz), b=texture2D(uSkin,p.xz), c=texture2D(uSkin,p.xy); h=a.b*w.x+b.b*w.y+c.b*w.z; k=a.a*w.x+b.a*w.y+c.a*w.z; return (vec3(0.,a.rg-.502)*w.x + vec3(b.r-.502,0.,b.g-.502)*w.y + vec3(c.rg-.502,0.)*w.z); }
+vec3 h3(vec2 p){ vec3 q=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973)); q+=dot(q,q.yxz+33.33); return fract((q.xxy+q.yzz)*q.zyx); }
+vec3 hand(vec3 p, vec3 n, out float h){ vec3 a=abs(n); float big=max(a.x,max(a.y,a.z)); vec2 g=(a.x==big?p.yz:a.y==big?p.xz:p.xy)*1.7, c=floor(g), f; vec3 r=h3(c+floor(vS*91.)+(a.x==big?7.:a.y==big?19.:41.)); h=.55; if(r.x>mix(.36,.1,step(.01,uFew))) return vec3(0.);
+ float t=r.y*6.283, q=floor(r.z*3.999), z=.85+.3*fract(r.z*37.); mat2 R=mat2(cos(t),-sin(t),sin(t),cos(t)); f=R*(g-c-.5)*z; vec2 dx=R*dFdx(g)*.5*z, dy=R*dFdy(g)*.5*z; vec4 s=textureGrad(uPrints,(clamp(f+.5,.01,.99)+vec2(mod(q,2.),floor(q*.5)))*.5,dx,dy);
+ vec2 e=(s.rg-.502)*R*smoothstep(.62,.8,big)*step(abs(f.x),.49)*step(abs(f.y),.49); h=mix(.55,s.b,smoothstep(.62,.8,big)); return a.x==big?vec3(0.,e):a.y==big?vec3(e.x,0.,e.y):vec3(e,0.); }`)
+        .replace('#include <color_fragment>', `#include <color_fragment>
+vec3 oN = normalize(vO), tw = pow(abs(oN), vec3(5.)), hP = vP + abs(vS)*vec3(7.3,3.1,5.7); tw /= tw.x+tw.y+tw.z; float hA, hB, kA, kB, hM, wiped = step(vS, -.0001); skinA = tri(hP*.46 + uBoil, tw, hA, kA); skinB = tri(hP*.13 + 3.1 + uBoil*.2, tw, hB, kB); mark = hand(hP + uBoil*.3, oN, hM);
+skinA *= mix(1., .3, wiped); mark *= 1. - wiped; hM = mix(hM, .55, wiped); skinH = hA; pit = clamp((hA - .55)*1.5 + (hM - .55)*1.1 + (hB - .55)*.8, -.5, .5);
+diffuseColor.rgb *= mix(vec3(.60,.52,.55), vec3(1.16,1.15,1.12), .5 + pit*mix(1.,.35,wiped)); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.13,.07,.05), kA*.5*(1. - wiped));`)
+        .replace('#include <lights_fragment_begin>', T.ShaderChunk.lights_fragment_begin.replace(/getShadow\( spotShadowMap\[ i \], ([^:]*)\) : 1\.0/, '( uKeep < 1.5 ? getShadow( spotShadowMap[ i ], $1) : 1.0 ) * ( uKeep > .5 ? getShadow( uKept, $1) : 1.0 ) : 1.0') + `
+#if NUM_SPOT_LIGHTS > 0
+{ vec3 toL = normalize(spotLights[0].position - geometryPosition); float nl = dot(normalize(normalMatrix*oN), toL), inside = smoothstep(-.42, .08, nl)*(1. - smoothstep(.08, .5, nl)), cone = getSpotAttenuation(spotLights[0].coneCos, spotLights[0].penumbraCos, dot(toL, spotLights[0].direction));
+reflectedLight.directDiffuse += inside*cone*.10*spotLights[0].color*pow(material.diffuseColor, vec3(.8,1.15,1.3))*RECIPROCAL_PI*vec3(1.5,.8,.62); }
+#endif
+`)
+        .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = clamp(roughness - (hM < .5 ? .16 : 0.) + (.55 - skinH)*.55 - wiped*.2, .4, 1.);')
+        .replace('#include <normal_fragment_maps>', 'vec3 sg = skinA*uBump + skinB*uBump*.9 + mark*uBump*.75; sg -= oN*dot(sg,oN); normal = normalize(normalMatrix*(oN - sg));');
     };
     m.customProgramCacheKey = function () { return 'rumpus-clay'; };
     return m;
@@ -58,16 +89,29 @@ var RC = (function (T) { 'use strict';
   }
   var V = new T.Vector3(), M = new T.Matrix4(), C = new T.Color(), seedNo = 1;
   function Lump(seed, q) { this.q = q || 1;   // q: fineness, 1 as modelled, less = the same shape from fewer triangles
-    this.p = []; this.n = []; this.c = []; this.r = []; this.ix = []; this.R = rand(seed || seedNo++); }
+    this.p = []; this.n = []; this.c = []; this.r = []; this.s = []; this.ix = []; this.clean = 0; this.R = rand(seed || seedNo++); }
+  /* where two lumps meet no light gets in: the shapes are written into a grid of small boxes, and every point looks around for walls close by. Pressed into the colour once, free afterwards */
+  function nooks(L) {
+    var p = L.p, n = L.n, I = L.ix, lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9], i, j, k, S = [0, 0, 0]; for (i = 0; i < p.length; i++) { lo[i % 3] = Math.min(lo[i % 3], p[i]); hi[i % 3] = Math.max(hi[i % 3], p[i]); }
+    var e = Math.max(.05, Math.max(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]) / 240); for (i = 0; i < 3; i++) { lo[i] -= e; S[i] = Math.ceil((hi[i] - lo[i]) / e) + 2; } var G = new Uint8Array(S[0] * S[1] * S[2]), at = function (x, y, z) { x = (x - lo[0]) / e | 0; y = (y - lo[1]) / e | 0; z = (z - lo[2]) / e | 0; return x < 0 || y < 0 || z < 0 || x >= S[0] || y >= S[1] || z >= S[2] ? -1 : (z * S[1] + y) * S[0] + x; };
+    for (i = 0; i < I.length; i += 3) { var a = I[i] * 3, b = I[i + 1] * 3, c = I[i + 2] * 3, m = Math.ceil(Math.max(Math.hypot(p[a] - p[b], p[a + 1] - p[b + 1], p[a + 2] - p[b + 2]), Math.hypot(p[a] - p[c], p[a + 1] - p[c + 1], p[a + 2] - p[c + 2]), Math.hypot(p[c] - p[b], p[c + 1] - p[b + 1], p[c + 2] - p[b + 2])) / e) + 1; for (j = 0; j <= m; j++) for (k = 0; k <= m - j; k++) { var u = j / m, v = k / m, w = 1 - u - v, q = at(p[a] * w + p[b] * u + p[c] * v, p[a + 1] * w + p[b + 1] * u + p[c + 1] * v, p[a + 2] * w + p[b + 2] * u + p[c + 2] * v); if (q >= 0) G[q] = 1; } }
+    var FAR = [1.3, 2.6, 4.6], HOW = [1, .75, .42], out = new Float32Array(p.length / 3);
+    for (i = 0; i < p.length; i += 3) {
+      var nx = n[i], ny = n[i + 1], nz = n[i + 2], tx = Math.abs(ny) < .9 ? -nz : 0, ty = Math.abs(ny) < .9 ? 0 : nz, tz = Math.abs(ny) < .9 ? nx : -ny, tl = Math.hypot(tx, ty, tz) || 1; tx /= tl; ty /= tl; tz /= tl; var bx = ny * tz - nz * ty, by = nz * tx - nx * tz, bz = nx * ty - ny * tx, sum = 0;
+      for (j = 0; j < 9; j++) { var g = j * .7854, cs = j < 8 ? Math.cos(g) * .82 : 0, sn = j < 8 ? Math.sin(g) * .82 : 0, up = j < 8 ? .57 : 1, dx = tx * cs + bx * sn + nx * up, dy = ty * cs + by * sn + ny * up, dz = tz * cs + bz * sn + nz * up; for (k = 0; k < 3; k++) { var h = at(p[i] + (nx * 1.15 + dx * FAR[k]) * e, p[i + 1] + (ny * 1.15 + dy * FAR[k]) * e, p[i + 2] + (nz * 1.15 + dz * FAR[k]) * e); if (h >= 0 && G[h]) { sum += HOW[k]; break; } } }
+      out[i / 3] = sum / 9;
+    }
+    return out;
+  }
   Lump.prototype = {
     add: function (P, I, col, rough, row) {   // rough: how uneven the skin is, in units
-      var s = this.R() * 90, base = this.p.length / 3, g = new T.BufferGeometry(), i;
+      var s = this.R() * 90, sd = this.clean ? -.001 : .02 + (s * 7.13 % 1), base = this.p.length / 3, g = new T.BufferGeometry(), i;
       if (rough) for (i = 0; i < P.length; i += 3) { var x = P[i], y = P[i + 1], z = P[i + 2]; P[i] += rough * noise(x * 2.6 + s, y * 2.6, z * 2.6); P[i + 1] += rough * noise(x * 2.6, y * 2.6 + s, z * 2.6); P[i + 2] += rough * noise(x * 2.6, y * 2.6, z * 2.6 + s); }
       g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setIndex(I); g.computeVertexNormals(); var N = g.attributes.normal.array, two = Array.isArray(col);
       for (i = 0; i < P.length; i += 3) {
         C.set(two ? (noise(P[i] * 1.7 + s, P[i + 1] * 3.1, P[i + 2] * 1.7) > .12 ? col[1] : col[0]) : col);   // two colours: badly kneaded clay
         var t = 1 + .07 * noise(P[i] * 1.3 + s, P[i + 1] * 1.3, P[i + 2] * 1.3);
-        this.p.push(P[i], P[i + 1], P[i + 2]); this.n.push(N[i], N[i + 1], N[i + 2]); this.c.push(C.r * t, C.g * t, C.b * t); this.r.push(row || 0);
+        this.p.push(P[i], P[i + 1], P[i + 2]); this.n.push(N[i], N[i + 1], N[i + 2]); this.c.push(C.r * t, C.g * t, C.b * t); this.r.push(row || 0); this.s.push(sd);
       }
       for (i = 0; i < I.length; i++) this.ix.push(I[i] + base); return this;
     },
@@ -99,7 +143,8 @@ var RC = (function (T) { 'use strict';
       return this.add(P, I, col, .045);
     },
     mesh: function (mat) {
-      var g = new T.BufferGeometry(); [['position', this.p, 3], ['normal', this.n, 3], ['color', this.c, 3], ['row', this.r, 1]].forEach(function (a) { g.setAttribute(a[0], new T.Float32BufferAttribute(a[1], a[2])); }); g.setIndex(this.ix);
+      var g = new T.BufferGeometry(), O = nooks(this), i; for (i = 0; i < O.length; i++) { var o = Math.min(1, O[i] * 1.5), c = this.c; c[i * 3] *= 1 - .62 * o; c[i * 3 + 1] *= 1 - .74 * o; c[i * 3 + 2] *= 1 - .7 * o; }
+      [['position', this.p, 3], ['normal', this.n, 3], ['color', this.c, 3], ['row', this.r, 1], ['seed', this.s, 1]].forEach(function (a) { g.setAttribute(a[0], new T.Float32BufferAttribute(a[1], a[2])); }); g.setIndex(this.ix);
       var m = new T.Mesh(g, mat); m.castShadow = m.receiveShadow = true; return m;
     }
   };

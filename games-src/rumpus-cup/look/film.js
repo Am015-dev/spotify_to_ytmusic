@@ -54,7 +54,7 @@ var LOOK = (function (RC, RCF, RCS) { 'use strict';
       if (!q[id]) return; var p = q[id], f = figure(id, X.cast[id].fig), aim = String(a) === id ? (id === String(hold) ? line : hold) : a, o = aim != null && q[aim];
       if (o) at.set(o.x, o.y + 1.1 * o.k * Math.min(1, o.sy), o.z); else at.copy(cam.position); wear(f, p, at, n, i); f.g.updateMatrix();
       var sd = X.cast[id].side, two = p.badge === 2, high = tall && sd > 0 && f.d.badge > 2.25; badge(f.badge, two ? [p.x, p.y + .1, p.z + .4] : [p.x, p.y + (high ? 2.25 : f.d.badge) * Math.min(1.05, p.sy) + .16, p.z + (high ? .45 : 0)], p.n, two ? (sd < 0 ? 5 : 6) : sd, p.badge); f.badge.scale.setScalar((p.pop ? 1.35 : 1) * (two ? (sd > 0 && tall ? 1.3 : 1.12) : 1)); shade(f.badge); f.all.forEach(shade);
-      var hi = (f.d.badge + (p.badge ? .7 : 0)) * p.k * Math.max(1, p.sy), wide = 1.05 * p.k * Math.max(1, Math.abs(p.sx), p.es * .5) + (p.rz ? .4 : 0); boxes.push([p.x, p.y - .2 - (p.mid ? .4 : 0), p.y + hi, p.z, wide]);
+      var hi = (f.d.badge + (p.badge ? .7 : 0)) * p.k * Math.max(1, p.sy), wide = 1.05 * p.k * Math.max(1, Math.abs(p.sx), p.es * .5) + (p.rz ? .4 : 0); boxes.push([p.x, p.y - .2 - (p.mid ? .4 : 0), p.y + hi, p.z, wide, p.y, .62 * p.k * Math.max(.8, Math.abs(p.sx))]);
     });
     // splashes, drops, the loose things, counters, the sum, the scoreboard
     for (var c = 0; c < 3; c++) { var w = st.pose(X, 'crown' + c, t); props.crowns[c].forEach(function (m, k) { m.visible = !!w.on && w.f === k; m.position.set(w.x, w.y, w.z); m.scale.setScalar(w.k); shade(m); }); if (w.on) boxes.push([w.x, -.4, 1.7, w.z, 1.5]); }
@@ -135,7 +135,7 @@ var LOOK = (function (RC, RCF, RCS) { 'use strict';
     todo = todo.concat(kinds.filter(function (k) { return todo.indexOf(k) < 0 && !RCF.has(k); })); ready = [done]; if (!todo.length) { done(); return false; }
     var me = ++turnOn, step = function () { if (me !== turnOn || !r) return; if (todo.length) { make(todo[0]); todo.shift(); } if (todo.length) requestAnimationFrame(step); else { var f = ready; ready = []; f.forEach(function (x) { x(); }); } }; requestAnimationFrame(step); return true;
   }
-  function keep() { if (scene === 'match' && !Q.has('plain')) RC.keep.make({ r: r, S: S, cam: cam, key: key, set: set, mats: [clay, skinMat, wave], lake: [P().lake[0] + .9, P().lake[1] + .8] }); }
+  function keep() { if (scene === 'match' && !Q.has('plain')) RC.keep.make({ r: r, S: S, cam: cam, key: key, set: set, mats: [clay, skinMat, wave], lake: [P().lake[0] + .9, P().lake[1] + .8], lens: tall ? .19 : .3, n: +Q.get('n') || 24, ms: +Q.get('ms') || 900 }); }
   function clear() { RC.keep.drop(); if (S) S.traverse(function (o) { if (o.geometry) o.geometry.dispose(); }); Object.keys(discs).forEach(function (k) { discs[k].dispose(); }); Object.keys(tallies).forEach(function (k) { tallies[k].dispose(); }); discs = {}; tallies = {}; figs = {}; props = {}; }
   function stage() {
     W = innerWidth; H = innerHeight; tall = W < H * 1.05; if (!r) { r = new T.WebGLRenderer({ canvas: $('#film'), antialias: true, powerPreference: 'low-power' }); r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap; r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.14; clay = RC.material(2.1, .5); skinMat = RC.material(2.3); wave = RC.material(1.7, .54); }
