@@ -21,7 +21,11 @@ one('foam', foam)
 for i, c in enumerate(('#e9dcc0', '#cf8a5a', '#f2c04a')): one('crumb%d' % i, lambda: (lambda k: (k.lump(0, .5, .1, .06, .05, .055, L.clay(c, 0, name='cr'), .3, 3, 2., i), k.obj('c')))(Kit()), .5)
 def stick(): k = Kit(); k.can(0, .40, .02, .055, .055, .95, L.M.wood('#a8703c', 'y', .6), n=14); k.obj('stick')   # a disc sits on a match stick
 def disc(col): return lambda: (lambda k, m: (stick(), k.can(0, 1, .1, .5, .5, .16, m, (math.pi / 2 - T.PITCH, 0, 0), 48, .07), L.K.melt(k, .02, 4, lambda p: .022 * L.fbm(p * 3.1, 3), None, m)))(Kit(), L.clay(col, .7, .08, name='disc', k=.7))
-for n, c in (('me', '#f6e7c4'), ('his', '#6f3a8a'), ('won', '#f6b51e')): one('disc-' + n, disc(c), 1.)
+for n, c in (('me', '#f2c21c'), ('his', '#7a3aa0'), ('won', '#7fc43a')): one('disc-' + n, disc(c), 1.)
+def base(col):
+    def f(): k = Kit(); m = L.clay(col, .8, .08, name='base', k=.8); k.lathe(0, T.RAFT, .1, [(.60, 0), (.63, .03), (.61, .075), (.55, .095), (0, .09)], m, n=44); L.K.melt(k, .022, 3, lambda p: .02 * L.fbm(p * 3.4, 3), None, m)
+    return f
+one('base-me', base('#f2c21c'), T.RAFT); one('base-his', base('#7a3aa0'), T.RAFT)
 x = y = rh = 0; big = Image.new('RGBA', (1000, 3000))
 for n in sorted(pics, key=lambda n: -pics[n].height):
     q = pics[n]

@@ -4,7 +4,7 @@ import numpy as np
 from lampkit import K, M, Kit, lin, fbm, empty, link, clay, water, biscuit, cut, G
 P2 = math.pi / 2
 PITCH, DIST, TARGET = math.radians(21), 13., (0, .3, .1)     # the lens looks at the middle of the raft where feet stand
-SHOT = dict(tall=dict(size=(804, 1780), unit=88 * 2, at=(402, 922)), figs=dict(size=(804, 1340), unit=88 * 2, at=(402, 702)), wide=dict(size=(2048, 1152), unit=112 * 1.5, at=(1024, 672)))   # unit: pixels of one unit at the raft; at: where TARGET lies in the picture
+SHOT = dict(tall=dict(size=(804, 1780), unit=88 * 2, at=(402, 922)), figs=dict(size=(804, 1340), unit=88 * 2, at=(402, 702)), wide=dict(size=(2048, 1152), unit=126 * 1.5, at=(1024, 650)))   # unit: pixels of one unit at the raft; at: where TARGET lies in the picture
 RAFT, MINE, HIS = .30, .34, .95
 SEAT = lambda s, n: ((-1.5 + n * .60, MINE, 2.95) if s == 0 else (-2.45 + n * .98, HIS, -4.6))
 def cam(which):
@@ -23,11 +23,11 @@ def light(kind, name, p, to, col, e, size=1., **k):
     o = link(bpy.data.objects.new(name, l)); o.location = p; o.rotation_euler = (Vector(p) - Vector(to)).to_track_quat('Z', 'Y').to_euler(); return o
 def lamps():
     light('AREA', 'spill', (-3, 6, 9), (0, -.4, 7), (1., .72, .45), 70, 2.)
-    light('SPOT', 'lamp', (-5.6, 8.6, 5.2), (.1, .2, -.4), (1., .65, .35), 14500, .7, spot_size=1.35, spot_blend=.9)
+    light('SPOT', 'lamp', (-5.6, 8.6, 5.2), (.1, .2, -.4), (1., .65, .35), 17500, .55, spot_size=.86, spot_blend=1.)
     light('SPOT', 'boardlamp', (-6.5, 7.5, -1.5), (-.4, 1.9, -7.2), (1., .66, .36), 2600, .5, spot_size=1.25, spot_blend=1.)
-    light('AREA', 'window', (6.5, 7.5, -10.5), (0, .5, 0), (.36, .56, 1.), 900, 5.)
-    light('AREA', 'fill', (5.5, 4.5, 9), (0, .4, 0), (.62, .72, 1.), 75, 6.)
-    w = bpy.data.worlds.new('w'); bpy.context.scene.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (.10, .15, .30, 1); w.node_tree.nodes['Background'].inputs[1].default_value = .16
+    light('AREA', 'window', (6.5, 7.5, -10.5), (0, .5, 0), (.36, .56, 1.), 1000, 4.)
+    light('AREA', 'fill', (5.5, 4.5, 9), (0, .4, 0), (.62, .72, 1.), 30, 6.)
+    w = bpy.data.worlds.new('w'); bpy.context.scene.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (.10, .15, .30, 1); w.node_tree.nodes['Background'].inputs[1].default_value = .10
 
 def stick(b, x, y, z, L, w, mat, r=(0, 0, 0), h=.075):   # a lolly stick, along z
     n = 9; o = [(math.cos(a) * w / 2, -(L / 2 - w / 2) - math.sin(a) * w / 2) for a in np.linspace(math.pi, 0, n)[::-1] * 1.] ; o = [(w / 2 * math.cos(a), -(L - w) / 2 - w / 2 * math.sin(a)) for a in np.linspace(0, math.pi, n)] + [(-w / 2 * math.cos(a), (L - w) / 2 + w / 2 * math.sin(a)) for a in np.linspace(0, math.pi, n)]
@@ -86,7 +86,7 @@ def jetty(s):
     for x in (x0 + .14, 0, x1 - .14):
         for dz in (-.42, .42): b.can(x, (y - .1) / 2 - .1, z + dz * L, .062 if s == 0 else .085, .07 if s == 0 else .1, y + .35 if dz < 0 else y + .15, pw, n=14)
         if s: rope(b, x, y - .3, z + .42 * L, .1, 4, M.cloth('#d8c7a0', 60.), w=.0)
-    b.obj('jetty'); c = Kit(); cm = clay('#efe0bd' if s == 0 else '#6d3a86', 1.4, name='seat%d' % s)
+    b.obj('jetty'); c = Kit(); cm = clay('#e9b71c' if s == 0 else '#7a3aa0', 1.4, name='seat%d' % s)
     for n in range(6): p = SEAT(s, n); r = .255 if s == 0 else .40; c.lathe(p[0], p[1] - .11, p[2], [(r * .8, 0), (r, .015), (r * 1.02, .05), (r * .96, .09), (r * .7, .105), (0, .095)], cm, n=30)
     o = melted('seats%d' % s, c, cm, .02, pressed(.018, 5, 3), None, 2)
 def tree(b, x, z, h, kind, R):
@@ -144,8 +144,8 @@ def studio():
     for x, z, r, c in ((-7.4, 5.9, .55, '#2fae96'), (-8.4, 6.9, .42, '#e58aa0'), (7.0, 5.9, .62, '#d8321f'), (8.0, 6.7, .5, '#f0ac20'), (6.3, 6.9, .34, '#6d3a86'), (2.7, 6.6, .24, '#efe0bd'), (-1.9, 6.5, .2, '#d8321f')): b.lump(x, -.47 + r * .8, z, r, r * .84, r, clay(c, 1.6, name='lump'), .10, 5, 1.3, x)
     b.obj('studio')
     # the desk lamp that makes the light, left of the raft; a paper boat and buttons on the right (only the laptop sees them)
-    b = Kit(); en = M.paint('#b8321f', .28, .8, .3); br = M.brass(); hx, hy, hz = -5.35, 3.25, -.9; ax = (0, 0, .95); b.tube([(-8.6, -.2, -1.2), (-9.0, 3.0, -1.2), (-7.6, 4.6, -1.1), (hx - .45, hy + .62, hz)], .075, br, 12)
-    b.lathe(hx, hy, hz, [(.88, -.42), (.9, -.40), (.72, .06), (.36, .48), (.22, .60), (.18, .84), (0, .86)], en, ax, 40); b.lathe(hx, hy, hz, [(.865, -.41), (.68, .05), (.32, .44), (0, .5)], M.paint('#f4ead2', .3, 0, 0), ax, 40); b.ball(hx + .10, hy - .12, hz, .24, .27, .24, M.glow('#ffc070', 55.)); b.obj('desklamp')
+    b = Kit(); en = M.paint('#b8321f', .28, .8, .3); br = M.brass(); hx, hy, hz = -4.25, 2.25, -2.3; ax = (-.55, 0, .80); b.tube([(-8.6, -.2, -3), (-8.4, 2.6, -2.8), (-6.4, 3.7, -2.5), (hx - .5, hy + .60, hz)], .075, br, 12); b.ball(hx - .5, hy + .6, hz, .14, .14, .14, br)
+    b.lathe(hx, hy, hz, [(.88, -.42), (.9, -.40), (.72, .06), (.36, .48), (.22, .60), (.18, .84), (0, .86)], en, ax, 40); b.lathe(hx, hy, hz, [(.865, -.41), (.68, .05), (.32, .44), (0, .5)], M.paint('#f4ead2', .3, 0, 0), ax, 40); bu = K.rot(*ax) @ K.Vector((0, -.22, 0)); b.ball(hx + bu.x, hy + bu.y, hz + bu.z, .27, .27, .27, M.glow('#ffc070', 60.)); b.obj('desklamp')
     b = Kit(); pw = M.paper('#e9e2d0'); v = [(-1, .62, 0), (1, .62, 0), (0, 0, .0), (-.62, 0, .0), (.62, 0, 0), (0, .36, .42), (0, .36, -.42), (0, 1.15, 0), (-.45, .42, 0), (.45, .42, 0)]
     b.raw(v, [(0, 3, 5), (3, 4, 5), (4, 1, 5), (0, 6, 3), (3, 6, 4), (4, 6, 1), (8, 5, 7), (5, 9, 7), (8, 7, 6), (6, 7, 9)], pw, K.mat4((5.1, .08, -1.4), (0, .5, .04), (.95, .95, .95)), smooth=False); b.obj('boat')
     b = Kit()
