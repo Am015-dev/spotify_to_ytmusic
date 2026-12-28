@@ -68,6 +68,6 @@ window.CCDock = (function () { 'use strict';
   /* a card can be dragged onto a slot too */
   var pick = null, ghost = null, dragged = false; function pickUp(e) { var c = e.target.closest('[data-drag]'); if (c) pick = { x: e.clientX, y: e.clientY, n: +c.dataset.n, el: c }; }
   function carry(e) { if (!pick) return; if (!ghost) { if (Math.hypot(e.clientX - pick.x, e.clientY - pick.y) < 10) return; if (U.sel !== pick.n) CCTable.card(pick.n); ghost = pick.el.cloneNode(true); ghost.className = 'cd fly'; document.body.appendChild(ghost); } ghost.style.left = e.clientX + 'px'; ghost.style.top = e.clientY + 'px'; }
-  function drop(e) { if (ghost) { ghost.remove(); ghost = null; dragged = true; setTimeout(function () { dragged = false; }, 60); var t = document.elementFromPoint(e.clientX, e.clientY), s = t && t.closest('[data-a="slot"],[data-a="scrap"]'); if (s) { if (s.dataset.a === 'slot') CCTable.slot(+s.dataset.j); else CCTable.scrap(); } } pick = null; }
+  function drop(e) { if (ghost) { ghost.remove(); ghost = null; dragged = true; setTimeout(function () { dragged = false; }, 15); var t = document.elementFromPoint(e.clientX, e.clientY), s = t && t.closest('[data-a="slot"],[data-a="scrap"]'); if (s) { if (s.dataset.a === 'slot') CCTable.slot(+s.dataset.j); else CCTable.scrap(); } } pick = null; }
   return { draw: draw, line: line, sheet: sheet, slotSheet: slotSheet, choose: choose, tell: tell, over: over, fit: fit, more: more, start: start, log: logSheet, cardInfo: cardInfo };
 })();
