@@ -22,23 +22,22 @@ const LINE={can:[[916,768],[930,756],[948,754],[956,748],[976,750],[984,758],[10
 const KIND={scrate:['crate',.6,4],pair:['pair',1.1,4],gold:['crate',.6,4],can:['can',.6,4],dump:['dump',.8,7],barrier:['barrier',.62,4],box:['box',.58,4],boxes:['boxes',1.05,4],term:['term',1.1,5],kiosk:['machine',1.15,7],barrel:['barrel',.56,1]};
 for(const k in KIND){const[a,h,hp]=KIND[k],q=CUT[a],H=h*MAN;IN.PROPD[k]=Object.assign({c:'#7a5a30',dr:[]},IN.PROPD[k],{hp,h:H,w:H*q[3]/q[4]});}
 const C={cover:1,dr:[]},gift=(k,o)=>Object.assign({dr:[k]},o);
-W.SOLID=[[612,'scrate',gift('w_shot',{cover:1})],[895,'pair',C],[1154,'gold',gift('w_hmg')],[1354,'scrate',gift('w_rocket',{cover:1})],[1590,'pair',C],
- [1900,'can',C],[2119,'dump',C],[2400,'can',C],[2640,'dump',C],
- [2990,'barrier',C],[3285,'barrier',C],[3410,'barrel'],[3690,'barrier',gift('bomb',{cover:1})],[3950,'barrier',C],
- [4200,'boxes',C],[4400,'box',C],[4568,'gold',gift('heal')],[4760,'kiosk',C],[4960,'boxes',C],[5170,'box',C],
- [5440,'term',C],[5690,'box',gift('w_rocket',{cover:1})],[5934,'term',C],[6200,'term',C],
- [6500,'pair',C],[6829,'scrate',gift('w_shot',{cover:1})],[6947,'barrel'],[7194,'barrel'],[7350,'kiosk',C]];
+/* on the road stand only two kinds of things (strangers: "do they do anything?"): the red barrel (explodes, beside the men who shoot) and the gold crate (something in it) */
+W.SOLID=[[1154,'gold',gift('w_hmg')],[2800,'gold',gift('w_shot')],[3600,'barrel'],[4420,'barrel'],[4568,'gold',gift('heal')],[6600,'barrel'],[7150,'barrel']];
 /* ----- the places: name on the board, colour of the light, night tint of the houses, houses of the classic look (W = a roller door, H = the tall house, '-' = open view of the towers) ----- */
 W.PLACES=[{x:0,n:'SHOPS',c:[96,214,255],walls:'HWWHWHWWHW'},{x:1707,n:'GARAGE',c:[255,184,84],walls:'WWWWWW'},{x:2885,n:'BUILDING SITE',c:[255,140,56],walls:'---H---'},
  {x:4062,n:'FOOD MARKET',c:[255,206,120],walls:'HHWHHWHH'},{x:5240,n:'CROSSING',c:[120,240,214],walls:'------'},{x:6417,n:'STATION',c:[178,156,255],walls:'HHHWHHHWHHHHHH'}];
 /* ----- behind the kerb, no job but to say where one is: [x, picture, height in men, lift above the pavement in men] ----- */
 W.BACK=[];const put=(x,id,h,up)=>W.BACK.push({x,id,h,up:up||0});
-W.PLACES.forEach(p=>put(p.x+(p.x?300:330),'board:'+p.n,2.15));
+W.PLACES.forEach(p=>put(p.x+(p.x?300:850),'board:'+p.n,1.5));
 for(let x=90,i=0;x<8200;x+=560,i++){const b=W.BACK.find(q=>/^board/.test(q.id)&&Math.abs(q.x-x)<210);put(b?b.x+(x<b.x?-210:210):x,'lamp'+i%2,2.2);}   // never before a board
-put(700,'prop-neon/loop',1.25,1.1);put(1250,'prop-holo/loop',1.5);put(1480,'prop-neon/loop',1.25,1.1);
-put(2290,'car',1.5);put(2760,'car',1.5);put(3080,'prop-police/loop',.55);put(3560,'prop-beacon/loop',2.3);put(3830,'prop-police/loop',.55);put(3990,'prop-beacon/loop',2.3);
-put(4290,'prop-banner/loop',2.1);put(4620,'prop-steam/glow',.9);put(4840,'prop-banner/loop',2.1);put(5080,'prop-banner/loop',2.1);
-put(6060,'bill',2.1);put(6330,'car',1.5);put(6900,'door',1.2);put(7050,'door',1.2);put(7450,'prop-banner/loop',2.1);put(7650,'door',1.2);put(7900,'prop-banner/loop',2.1);
+/* the owner's crates, bins and machines: each belongs to its place, behind the kerb, small and dark, no two groups alike */
+put(250,'machine',1.15);put(1000,'prop-neon/loop',1.25,1.1);put(1320,'pair',1.1);put(1500,'prop-holo/loop',1.5);
+put(2290,'car',1.5);put(2480,'can',.6);put(2590,'dump',.8);put(2800,'car',1.5);
+put(3440,'crate',.6);put(3560,'prop-beacon/loop',1.5);put(3700,'pair',1.1);put(3860,'prop-police/loop',.55);
+put(4150,'boxes',1.05);put(4560,'prop-banner/loop',2.1);put(4700,'machine',1.15);put(4830,'prop-steam/glow',.9);put(4960,'box',.58);put(5080,'prop-banner/loop',2.1);
+put(5760,'term',1.1);put(5960,'bill',2.1);put(6280,'car',1.5);
+put(6950,'prop-banner/loop',2.1);put(7130,'term',1.1);put(7330,'machine',1.15);put(7480,'prop-banner/loop',2.1);put(7900,'prop-banner/loop',2.1);
 W.BACK.sort((a,b)=>a.x-b.x);W.BACK.unshift({id:'prop-drone/loop',h:.4,up:1.45,fly:1});   // his parcel drone flies by behind everything, every 24 s
 /* ----- into the stage: places are the sections (the moods of the 3D street follow them), props through the engine's own list ----- */
 ST.props.length=0;ST.props.push(...W.SOLID);F.SEC.forEach((r,i)=>{r.x=W.PLACES[i].x;r.n=W.PLACES[i].n;});
@@ -77,15 +76,15 @@ W.pks=(c,S,K,at)=>{for(const p of S.pk)pk(c,p,K,at);};const pk=(c,p,K,at)=>{cons
  if(am||hl){const k=am?'pk-ammo/spin':'pk-health/spin',m=ART_.ANIM.s[k];ART_.drawAnim(c,k,p.t,p.x,y,h/m[3]*1.25,false);}else c.drawImage(q,p.x-h*.6,y-h*.6,h*1.2,h*1.2*q.height/q.width);
  c.font='bold 9px monospace';c.textAlign='center';c.textBaseline='alphabetic';c.lineWidth=2.5;c.lineJoin='round';c.strokeStyle='#0a0814';c.fillStyle='#ffe08a';const t=NAME[p.k]||p.k.replace(/^w_/,'').toUpperCase();c.strokeText(t,p.x,y-h*.72);c.fillText(t,p.x,y-h*.72);c.restore();SL.z=null;};
 /* ----- behind the kerb ----- */
-let boards={};function board(n){if(boards[n])return boards[n];const cv=mk(),g=cv.getContext('2d'),P=W.PLACES.find(p=>p.n===n),w=Math.max(230,n.length*33+50),col='rgb('+P.c+')';cv.width=w;cv.height=300;
- g.fillStyle='#14151d';for(const x of[34,w-46]){g.fillRect(x,70,12,230);g.fillStyle='#2b2e3a';g.fillRect(x,70,4,230);g.fillStyle='#14151d';}
+let boards={};function board(n){if(boards[n])return boards[n];const cv=mk(),g=cv.getContext('2d'),P=W.PLACES.find(p=>p.n===n),w=Math.max(230,n.length*33+50),col='rgb('+P.c+')';cv.width=w;cv.height=210;
+ g.fillStyle='#14151d';for(const x of[34,w-46]){g.fillRect(x,70,12,140);g.fillStyle='#2b2e3a';g.fillRect(x,70,4,140);g.fillStyle='#14151d';}
  g.fillStyle='#0b0c14';g.fillRect(4,4,w-8,92);g.strokeStyle='#4a4f60';g.lineWidth=5;g.strokeRect(6,6,w-12,88);g.font='bold 52px monospace';g.textAlign='center';g.textBaseline='middle';g.fillStyle=col;g.shadowColor=col;g.shadowBlur=10;g.fillText(n,w/2,53,w-36);return boards[n]=cv;}
 function thing(b,t,H){ // -> [canvas, width, height] in canvas pixels, H = height in canvas pixels
  if(b.id.startsWith('board:')){const s=board(b.id.slice(6)),h=H,w=h*s.width/s.height;return[bake(b.id,s,0,0,s.width,s.height,w,h,{}),w,h];}
  if(/^lamp/.test(b.id)){const T=FILMST.lanterns&&FILMST.lanterns();if(!T)return null;const s=T[+b.id[4]].im,w=H*s.width/s.height;return[bake(b.id,s,0,0,s.width,s.height,w,H,{dark:.18}),w,H];}
  if(b.id==='car'){const m=ART.ANIM.s['prop-car/loop'],im=ART.anim('prop-car/loop');if(!im)return null;const w=H*388/158;return[bake('car',im,0,18*im.height/m[3],388*im.width/(m[0]*m[2]),158*im.height/m[3],w,H,{dark:.42,grey:.35}),w,H];}   // landed: his taxi without the flames
  const m=ART.ANIM.s[b.id];if(m){const im=ART.anim(b.id);if(!im)return null;const f=Math.floor(t*m[1]*.6)%m[0],fw=im.width/m[0],w=H*m[2]/m[3],st=/steam/.test(b.id);return[bake(b.id+f,im,f*fw,0,fw,im.height,w,H,st?{grey:1,dark:.3,soft:.5}:{dark:.42,grey:.45}),w,H];}
- const s=cut(b.id);if(!s)return null;const w=H*s.width/s.height;return[bake(b.id,s,0,0,s.width,s.height,w,H,{dark:.4,grey:.4}),w,H];}
+ const s=cut(b.id);if(!s)return null;const w=H*s.width/s.height;return[bake(b.id,s,0,0,s.width,s.height,w,H,{dark:.52,grey:.5,soft:.8}),w,H];}
 const PV=.34,BK=.64;   // BK = things on the pavement are further away, so smaller   // depth of the pavement on the picture, in men
 W.back=(c,S,V,shade)=>{const cam=S.camX,K=SL.k,M=MAN*K*KERB,FR=FL-(SL.band||0),m=c.getTransform();for(const b of W.BACK){const x=b.fly?V.x0-150+S.time%24*70:b.x-cam;if(x<V.x0-320||x>V.x0+V.W+320)continue;const q=thing(b,S.time,b.h*BK*M*m.d*(SL.port&&/^board/.test(b.id)?.6:1));if(!q)continue;
   const w=q[1]/m.a,h=q[2]/m.d,y=FR-(b.up?PV*M:b.id==='car'?.13*M:.2*M)-b.up*BK*M;if(x+w/2<V.x0||x-w/2>V.x0+V.W)continue;

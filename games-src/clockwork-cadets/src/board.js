@@ -1,15 +1,45 @@
 /* Clockwork Cadets: the yard on the page. Holds one look (CCFlat, or CCYard when 3D is ready), zoom and pan, the lit spaces, tags and chalk. window.CCBoard */
 window.CCBoard = (function () { 'use strict';
-  var E = CC_ENGINE, host, svg, tags, look = null, view = null, home = null, W = 0, H = 0, G = null, list = [], chalk = [], pts = {}, moved = 0, pinch = 0, B = { onmark: null, ontap: null, busy: false };
-  function start(el, g) { host = el; host.innerHTML = '<div class="look"></div><div class="tags"></div><svg class="marks" aria-label="Yard" data-gx-skip></svg><button type="button" class="whole" hidden>Whole yard</button>'; svg = host.querySelector('.marks'); tags = host.querySelector('.tags'); G = g; mount(window.GXL3 && GXL3.state === 'ready' && window.CCYard && !B.flat ? CCYard : CCFlat);
-    svg.addEventListener('pointerdown', down); svg.addEventListener('pointermove', drag); svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up); svg.addEventListener('wheel', wheel, { passive: false }); host.querySelector('.whole').onclick = whole; }
+  var E = CC_ENGINE, host, svg, tags, look = null, view = null, home = null, W = 0, H = 0, G = null, list = [], chalk = [], pts = {}, moved = 0, pinch = 0, gl = 0, B = { onmark: null, ontap: null, busy: false, me: 0 };
+  function start(el, g) { host = el; host.innerHTML = '<div class="look"></div><div class="tags"></div><svg class="marks" aria-label="Yard" data-gx-skip></svg><div class="edges"></div><button type="button" class="whole" hidden>Whole yard</button>'; svg = host.querySelector('.marks'); tags = host.querySelector('.tags'); G = g; mount(window.GXL3 && GXL3.state === 'ready' && window.CCYard && !B.flat ? CCYard : CCFlat);
+    svg.addEventListener('pointerdown', down); svg.addEventListener('pointermove', drag); svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up); svg.addEventListener('wheel', wheel, { passive: false }); host.querySelector('.whole').onclick = function () { B.wide = !zoomed() ? false : true; if (B.wide || !close()) whole(); else { setView(near(mine())); } };
+    host.querySelector('.edges').onclick = function (e) { var b = e.target.closest('button'); if (b) { B.wide = false; see([[+b.dataset.r, +b.dataset.c]]); } }; }
   function mount(F) { var old = look, v = view; try { look = F(); look.mount(host.querySelector('.look'), G); } catch (e) { if (F === CCFlat) throw e; look = CCFlat(); host.querySelector('.look').innerHTML = ''; look.mount(host.querySelector('.look'), G); old = null; } if (old) old.dispose(); look.onlost = function () { B.flat = true; mount(CCFlat); }; view = null; if (W) size(W, H); }
   function use(three) { B.flat = !three; if (host && three && window.CCYard && look.name !== '3d') mount(CCYard); if (host && !three && look.name !== 'flat') mount(CCFlat); }
-  function size(w, h) { if (!w || !h) return; W = w; H = h; svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); home = look.fit(W, H); setView(Object.assign({}, home)); }
-  function setView(v) { view = v; var z = v.k > home.k * 1.02; host.querySelector('.whole').hidden = !z; look.setView(v, W, H); paint(); }
+  function size(w, h) { if (!w || !h) return; if (view && w === W && h === H) return; var old = view && zoomed() ? view : null; W = w; H = h; svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); home = look.fit(W, H); setView(old ? Object.assign({}, old) : close() && !B.wide ? near(mine()) : Object.assign({}, home)); }   /* a dock that grows by a few px must not move what I am looking at */
+  /* a phone cannot hold a big yard at a readable size: open close up (a space about 34 px or more) and say at the edges what lies outside */
+  function close() { return W < 700 && home.k < 24; }
+  function zoomed() { return view.k > home.k * 1.02; }
+  function mine() { var s = G.suits[B.me]; return [s.r, s.c]; }
+  function near(p) { var k = look.name === '3d' ? 46 : 42, t = home.turn, c = look.name === '3d' ? Math.cos(36 * Math.PI / 180) : 1, a = W / 2 / k - .8, b = H / 2 / k / c - .8, hx = t ? b : a, hz = t ? a : b, cl = function (x, n, h) { h -= 1.4; return h * 2 >= n ? n / 2 : Math.max(h, Math.min(n - h, x)); }; return { k: k, x: cl(p[1] + .5, G.W, hx), z: cl(p[0] + .5, G.H, hz), turn: t }; }
+  var seen = function (p, m) { var q = look.project(p[1] + .5, 0, p[0] + .5); m = m > 1 ? m : view.k * .7; return q.x > m && q.x < W - m && q.y > m && q.y < H - m && !(q.x > W - 124 && q.y < 70); };   /* the corner is under the Whole yard button */
+  /* glide only when what matters is out of sight; any: one of them in sight is enough */
+  function see(pts, any, inner) {
+    if (!view || !close() || B.wide || !pts.length) return; var z = zoomed(); var ok = function (p) { return seen(p, inner ? 72 : 0); }; if (z && (any ? pts.some(ok) : pts.every(ok))) return;
+    var rs = pts.map(function (p) { return p[0]; }), cs = pts.map(function (p) { return p[1]; }), mid = [(Math.min.apply(0, rs) + Math.max.apply(0, rs)) / 2, (Math.min.apply(0, cs) + Math.max.apply(0, cs)) / 2], to = near(mid), was = view; view = to; look.setView(to, W, H); var fits = pts.every(function (p) { return seen(p); }); view = was; look.setView(was, W, H); if (!fits) { if (z && seen(pts[0])) return; to = near(pts[0]); } glide(to);
+  }
+  function glide(to) { cancelAnimationFrame(gl); var a = Object.assign({}, view), t0 = performance.now(); if (B.still || matchMedia('(prefers-reduced-motion: reduce)').matches) return setView(to); (function step(now) { var u = Math.min(1, Math.max(0, now - t0) / 350), e = u * u * (3 - 2 * u); setView({ k: a.k + (to.k - a.k) * e, x: a.x + (to.x - a.x) * e, z: a.z + (to.z - a.z) * e, turn: to.turn }); if (u < 1) gl = requestAnimationFrame(step); })(t0); }
+  function goals() { var M = E.D.MISSION[G.m]; return G.m === 5 ? M.pads.slice(G.pads).map(function (p, n) { return [p, 'pad ' + (G.pads + n + 1)]; }) : G.m === 8 ? [[M.deploy, 'goal']] : G.m === 1 ? [[[3, 9], 'goal']] : []; }
+  function edges() {
+    var el = host.querySelector('.edges'); if (!zoomed()) { el.innerHTML = ''; return; } var S = {}, add = function (r, c, kind, pic) { var q = look.project(c + .5, 0, r + .5), o = [-q.x, q.x - W, -q.y, q.y - H], i = o.indexOf(Math.max.apply(0, o)); if (o[i] <= 0) return; var s = S[i] = S[i] || { x: 0, y: 0, n: 0, k: {}, at: null, d: 1e9 }, d = o[i] + (kind === 'heart' ? -1e5 : kind === 'lit' ? -2e5 : 0); s.x += q.x; s.y += q.y; s.n++; (s.k[kind] = s.k[kind] || { pic: pic, n: 0 }).n++; if (d < s.d) { s.d = d; s.at = [r, c]; } };
+    list.forEach(function (m) { if (m.kind !== 'way') add(m.r, m.c, 'lit', '<b class="lit"></b>'); });
+    if (G.bomb) add(G.bomb.r, G.bomb.c, 'heart', CCPics.icon('heart'));
+    if (G.boss) add(G.boss.r + .5, G.boss.c + .5, 'king', CCPics.kingFace());
+    for (var k in G.bt) { var p = k.split(',').map(Number); add(p[0], p[1], 'beetle', CCPics.beetle()); }
+    G.suits.forEach(function (s, i) { add(s.r, s.c, 'suit' + i, CCPics.face(s.id)); });
+    (G.shards || []).forEach(function (s) { if (s.st === 'board' || s.st === 'locked') add(s.r, s.c, 'glass', CCPics.icon(G.m === 0 || G.m === 6 || G.m === 10 ? 'heart' : 'glass')); });
+    goals().slice(0, 1).forEach(function (g) { add(g[0][0], g[0][1], 'goal', '<em>' + g[1] + '</em>'); });
+    if (G.wall < G.H) add(G.wall, mine()[1], 'slag', CCPics.icon('slag'));
+    el.innerHTML = Object.keys(S).map(function (i) { var s = S[i]; return '<button type="button" class="off e' + i + '" data-r="' + s.at[0] + '" data-c="' + s.at[1] + '" aria-label="Look ' + ['left', 'right', 'up', 'down'][i] + '"><i>' + '◀▶▲▼'[i] + '</i>' + Object.keys(s.k).map(function (n) { return '<span>' + s.k[n].pic + (s.k[n].n > 1 ? s.k[n].n : '') + '</span>'; }).join('') + '</button>'; }).join('');
+    /* each sign stands at its edge, as near to what it points at as it can without crowding anything lit (a finger beside a lit space must not land on a sign) */
+    Object.keys(S).forEach(function (i, n) { var b = el.children[n], w = b.offsetWidth, h = b.offsetHeight, side = +i < 2, len = side ? H - h : W - w, want = Math.max(0, Math.min(len, (side ? S[i].y / S[i].n - h / 2 : S[i].x / S[i].n - w / 2))), fix = +i === 0 || +i === 2 ? 2 : (side ? W - w - 2 : H - h - 2), best = null, d = 1e9;
+      for (var p = 0; p <= len; p += 8) { var x = side ? fix : p, y = side ? p : fix, hit = x + w > W - 124 && y < 62 || list.some(function (m) { return m.at && m.at[0] > x - 30 && m.at[0] < x + w + 30 && m.at[1] > y - 30 && m.at[1] < y + h + 30; }), q = Math.abs(p - want) + (hit ? 1e4 : 0); if (q < d) { d = q; best = [x, y]; } }
+      if (best) { b.style.left = best[0] + 'px'; b.style.top = best[1] + 'px'; } });
+  }
+  function setView(v) { view = v; var z = zoomed(), b = host.querySelector('.whole'); b.hidden = !z && !close(); b.textContent = z ? 'Whole yard' : 'Close up'; look.setView(v, W, H); paint(); }
   function whole() { setView(Object.assign({}, home)); }
-  function reset(g) { G = g; look.show(g, { ms: 0 }); size(W, H); }
-  function show(g, o) { G = g; paintTags(); return look.show(g, o); }
+  function reset(g) { G = g; look.show(g, { ms: 0 }); view = null; B.wide = false; size(W, H); }
+  function show(g, o) { var was = G && mine().join(); G = g; paintTags(); var done = look.show(g, o); if (mine().join() !== was && G.suits[B.me].r >= 0) see([mine()]); return done; }
 
   /* lit spaces: {i, r, c, t (text on it), kind: 'space' | 'hit' | 'go' | 'way' (an arrow round r,c towards d) | 'tile', d} */
   function marks(L) { list = L || []; paint(); }
@@ -26,12 +56,12 @@ window.CCBoard = (function () { 'use strict';
     svg.innerHTML = s; paintTags();
   }
   function paintTags() {   /* numbers that belong to a figure hang on it */
-    if (!view || !look) return; var h = '', t = function (p, c, x) { h += '<span class="tag ' + c + '" style="left:' + p.x.toFixed(1) + 'px;top:' + p.y.toFixed(1) + 'px">' + x + '</span>'; };
-    var M = E.D.MISSION[G.m], goal = G.m === 5 ? M.pads.slice(G.pads).map(function (p, n) { return [p, 'pad ' + (G.pads + n + 1)]; }) : G.m === 8 ? [[M.deploy, 'goal']] : G.m === 1 ? [[[3, 9], 'goal']] : [];
-    goal.forEach(function (g) { if (g[0][0] < G.wall && !(G.bomb.r === g[0][0] && G.bomb.c === g[0][1]) && E.see.suitAt(G, g[0][0], g[0][1]) < 0) { var c = cen(g[0][0], g[0][1]); t({ x: c[0], y: c[1] - Math.max(view.k * .42, 15) }, 'goal', g[1]); } });
+    if (!view || !look) return; edges(); var h = '', t = function (p, c, x) { h += '<span class="tag ' + c + '" style="left:' + p.x.toFixed(1) + 'px;top:' + p.y.toFixed(1) + 'px">' + x + '</span>'; };
+    goals().forEach(function (g) { if (g[0][0] < G.wall && !(G.bomb.r === g[0][0] && G.bomb.c === g[0][1]) && E.see.suitAt(G, g[0][0], g[0][1]) < 0) { var c = cen(g[0][0], g[0][1]); t({ x: c[0], y: c[1] - Math.max(view.k * .42, 15) }, 'goal', g[1]); } });
     if (G.bomb) { var hb = look.up(G.bomb.r, G.bomb.c); if (E.see.suitAt(G, G.bomb.r - 1, G.bomb.c) >= 0) hb = { x: hb.x, y: hb.y + view.k * 1.25 }; }   /* never over a suit behind the heart */
     if (G.bomb) t(hb, 'hp', CCPics.icon('heart') + G.bomb.hp);
-    if (G.boss) { var p = look.project(G.boss.c + 1, 2.7, G.boss.r + 1); t({ x: p.x, y: Math.max(26, p.y) }, 'king', G.m === 10 && !E.see.superOff(G) ? 'safe behind glass' : CCPics.icon('heart') + G.boss.hp + '<i>' + 'RGYB'.split('').map(function (c) { return '<b class="sh ' + (G.rune[c] ? 'on' : '') + '" style="--c:' + CCPics.C[CCPics.RE[c]] + '">' + '</b>'; }).join('') + '</i>'); }
+    if (G.boss) { var p = look.project(G.boss.c + 1, 2.7, G.boss.r + 1); if (!zoomed() || p.x > 0 && p.x < W && p.y > -20 && p.y < H) t({ x: p.x, y: Math.max(26, p.y) }, 'king', G.m === 10 && !E.see.superOff(G) ? 'safe behind glass' : CCPics.icon('heart') + G.boss.hp + '<i>' + 'RGYB'.split('').map(function (c) { return '<b class="sh ' + (G.rune[c] ? 'on' : '') + '" style="--c:' + CCPics.C[CCPics.RE[c]] + '">' + '</b>'; }).join('') + '</i>'); }
+    var gh = B.gh; if (gh && gh.heart && G.bomb) { var e = gh.heart[gh.heart.length - 1]; if (gh.heart.length > 1 || gh.hp !== G.bomb.hp) t(look.up(e[0], e[1]), 'hp chalked', CCPics.icon('heart') + gh.hp); }
     tags.innerHTML = h;
   }
   var spot = function (e) { var r = host.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; };
@@ -50,6 +80,6 @@ window.CCBoard = (function () { 'use strict';
     var p = pts[e.pointerId], n = Object.keys(pts).length; delete pts[e.pointerId]; pinch = 0; if (!p || n > 1 || moved >= 9 || e.type === 'pointercancel') return; var best = null, d = 1e9; list.forEach(function (m) { var q = Math.hypot(m.at[0] - p[0], m.at[1] - p[1]); if (q < d) { d = q; best = m; } });
     if (best && (d <= Math.max(26, view.k * .75) || best.kind === 'tile' && d < view.k * 4)) return B.onmark && B.onmark(best); var c = null; d = 1e9; for (var r = 0; r < G.H; r++) for (var x = 0; x < G.W; x++) { if (G.cell[r][x] === ' ') continue; var z = cen(r, x), g = Math.hypot(z[0] - p[0], z[1] - p[1]); if (g < d) { d = g; c = [r, x]; } } if (B.ontap) B.ontap(c && d < view.k ? c : null);
   }
-  Object.assign(B, { start: start, use: use, size: size, reset: reset, show: show, marks: marks, cross: cross, whole: whole, finish: function () { look.finish(); }, ghost: function (s) { look.ghost(s); paint(); }, look: function () { return look; }, list: function () { return list; }, at: cen });
+  Object.assign(B, { start: start, use: use, size: size, reset: reset, show: show, marks: marks, cross: cross, whole: whole, finish: function () { look.finish(); }, ghost: function (s) { B.gh = s; look.ghost(s); if (s) see([[s.r, s.c]]); paint(); }, see: see, look: function () { return look; }, list: function () { return list; }, at: cen });
   return B;
 })();
