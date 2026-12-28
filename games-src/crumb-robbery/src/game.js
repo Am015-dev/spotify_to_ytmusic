@@ -4,7 +4,7 @@ const GAME = (() => {
   const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, write = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
   const prefs = Object.assign({ seats: 4, level: 'normal', who: 'quickpaw', expert: false, sound: true, pace: 1, first: 0 }, read(KEY + '-prefs')), keep = () => { write(KEY + '-prefs', prefs); LOOP.rate = prefs.pace * FAST; SND.set(prefs.sound); };
   const S = { G: null, V: null, view: null, mode: 'title', gen: 0, sel: null, turn: null, asking: null, first: null, level: 'normal', faults: [], log: [], kept: new Set() }, ORDER = ['grab', 'dash', 'climb', 'pop', 'shove', 'whistle'];
-  const SEATS = [2, 4];   // shortcut: only trains of five places have pictures yet; 3, 5 and 6 seats come back with film/play/*-set4, 6, 7
+  const SEATS = CR_SEATS;   // build.py: the numbers of seats whose train has its pictures
   if (!SEATS.includes(prefs.seats)) prefs.seats = 4;
   const human = s => s === 0 && !S.auto, G = () => S.G, mineB = i => S.G.b[i].seat === 0, wait = ms => LOOP.wait(ms), GONE = { gone: 1 };
   const save = () => write(KEY + '-save', S.G && S.G.phase !== 'over' ? { G: { ...S.G, ev: [] }, first: S.first, level: S.level } : null), saved = () => { const s = read(KEY + '-save'); return s && s.G && s.G.v === 1 && s.G.b && SEATS.includes(s.G.seats) ? s : null; };
@@ -115,7 +115,7 @@ const GAME = (() => {
         if (human(s)) { m = S.G.phase === 'run' ? await choose() : await myPlan(); ok(); } else { if (S.mode === 'plan') { all(); } m = CRAi.choose(E.view(S.G, s), S.level, S.G.rng ^ (S.G.at * 31 + S.G.step * 7 + S.G.round * 1009)); await wait(S.G.phase === 'plan' ? 160 : 30); ok(); }
         const x = m.a === 'play' ? { c: m.c, s, k: S.G.c[m.c].k, b: S.G.c[m.c].b } : null; E.act(S.G, s, m); save(); const evs = S.G.ev.splice(0); evs.forEach(e => { if (e.e === 'play') e.x = Object.assign(x, { t: e.t, down: e.down, seen: !e.down }); }); await show(evs, gen); ok(); if (S.mode === 'plan') hand();
       }
-      S.view.now(-1); save(); if (S.first) { prefs.first = 1; keep(); } await wait(300); ok(); await WIN.result(S); ok();
+      S.view.now(-1); save(); if (S.first) { prefs.first = 1; keep(); } await wait(300); ok(); const won = S.V.b.map((b, i) => i).filter(i => S.G.result.winners.includes(S.V.b[i].seat)); say(won.some(mineB) ? 'You win!' : won.map(i => SAY.NAME[S.V.b[i].who]).join(' and ') + (won.length > 1 ? ' win!' : ' wins!')); S.view.light(won.map(fig => ({ fig }))); await S.view.cheer(won); ok(); S.view.light(null); await WIN.result(S); ok();
     } catch (e) { if (e !== GONE) { S.faults.push(String(e.stack || e)); throw e; } }
   }
   function open(G, o) { LOOP.clear(); S.gen++; Object.assign(S, { G, first: o.first || null, level: o.level, turn: null, asking: null, sel: null, faults: [], log: [], mode: G.phase === 'run' ? 'run' : 'plan' }); S.had = SHOW.from(G).b[0].sum; G.ev = G.ev || []; S.V = SHOW.from(G); if (G.phase === 'plan' && !G.at && G.ev.length) S.V.stack = []; SAY.set(S.V, i => mineB(i) && !G.duel); $('#marks').innerHTML = $('#marks').className = ''; S.view.after = null; S.built = ''; S.view.now(-1); say(' '); all(); layout(); all(); play(); }
