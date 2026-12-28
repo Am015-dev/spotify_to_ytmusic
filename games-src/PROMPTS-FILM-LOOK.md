@@ -109,3 +109,10 @@ From `3dcity` over Neon Rain Chase to "something cooler", "something cab related
 5. Let [water, road, floor] move and mirror the light.
 6. Glow only on [lamps, fire, shots]; film curve last.
 (Our own wording and order; the film's prompts could not be read. Its steps 2 and 5 were seen: material on the cliffs, clouds.)
+
+**Form of a step, as read in the films' pictures:** `[technique]: [verb] [exact place]`. Read there: "Ambient occlusion: shades every corner", "Volumetric fog: fills the canyon with dust", "Detailed geometry: swaps plain boxes for a real street", "PBR materials: put bare rock on the cliffs". Ours in the same form:
+- Overdrive: "Ambient occlusion: darkens every joint where a brick meets the road." "Planar reflections: put the tail lamps of my car into the wet tiles."
+- Hoardbreakers: "Volumetric light: lets the torch fill the cave with dust." "Ambient occlusion: sets every paper figure firmly on its tile."
+- Nightrun: "Volumetric fog: lifts the towers off each other, three rows, one paler than the next."
+- Rumpus Cup: "Water caustics: dance on the pond under the raft."
+Order inside a job: the LARGEST surface of the phone picture first (road, water, ground), then the hero, then the rest.
