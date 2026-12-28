@@ -44,7 +44,7 @@ function build(s,o){let sd=77;const r=()=>{sd=(Math.imul(sd,1664525)+1013904223)
   for(let i=0;i<5;i++)lampPost(i%2?A+.5:B-.5,HW-9-i*13,WHT,5.2,0);
   for(let i=0;i<4;i++)b(x,R(6.5,9),HW-6-i*11,0,w,.03,.03,DARK);
   for(let i=0;i<5;i++){cars.push({x:x-1.5,z:HW-7-i*7.5-R(0,2),dir:0,v:0,k:i%3,c:Math.floor(r()*8),side:1});cars.push({x:x+1.6,z:HW-5-i*8-R(0,2),dir:0,v:0,k:(i+1)%3,c:Math.floor(r()*8),side:-1});}
-  const ex=x+(o&&o.dx||-6);b(ex,0,HW-112,11,30,64,12,[.13,.15,.20],0,[.55,3]);b(ex,18,HW-105.6,7,13,20,.4,o&&o.c||BLUE,1.0,[r()*9,1]);b(ex-19,0,HW-124,11,18,88,12,[.12,.13,.17],0,[.5,5]);b(ex+22,0,HW-130,11,18,76,12,[.12,.13,.17],0,[.5,4]);for(const q of[-7,0,7])b(ex+q,64,HW-111,4,.7,.7,.7,WHT,8);lamp(x,9,HW-60,o&&o.c||BLUE,60);};
+  if(!o||o.siren)cars.push({x:x+w*.12,z:-10.9,yaw:-.5,k:0,c:0,siren:1});const ex=x+(o&&o.dx||-6);b(ex,0,HW-112,11,30,64,12,[.13,.15,.20],0,[.55,3]);b(ex,18,HW-105.6,7,13,20,.4,o&&o.c||BLUE,1.0,[r()*9,1]);b(ex-19,0,HW-124,11,18,88,12,[.12,.13,.17],0,[.5,5]);b(ex+22,0,HW-130,11,18,76,12,[.12,.13,.17],0,[.5,4]);for(const q of[-7,0,7])b(ex+q,64,HW-111,4,.7,.7,.7,WHT,8);lamp(x,9,HW-60,o&&o.c||BLUE,60);};
  // houses from x0 to x1 made of shops
  const row=(x0,x1,list)=>{const n=Math.max(1,Math.round((x1-x0)/6.0)),w=(x1-x0)/n;for(let i=0;i<n;i++)shop(x0+i*w,x0+(i+1)*w,list[i%list.length]);};
  const P=o.places.map(v=>v/s),L=o.len/s,E=i=>i<5?P[i+1]:L+26,G=[];
@@ -56,7 +56,7 @@ function build(s,o){let sd=77;const r=()=>{sd=(Math.imul(sd,1664525)+1013904223)
   {wide:1,l:[{word:'APOTHEKE',c:GRN,box:1,up:'CROSSING',uc:GRN,uh:.62}],r:[{word:'FOTO',c:CY,left:1,up:'MUSIK',uc:VIO,ub:1},{word:'SCHUHE',c:WHT}]},
   {l:[{word:'STATION',h:1.0,c:VIO,up:'GLEIS 4',uc:WHT,uh:.6},{word:'TICKETS',c:WHT,box:1,left:1}],r:[{word:'KAFFEE',c:WHT,awn:[.24,.16,.30]},{word:'HOTEL',c:VIO,up:'BAR',uc:CY},{word:'BROT',c:WHT,left:1}]}];
  b(-14,0,HW-6,11,14,20,12,WALLS[1].slice(0,3),0,[.4,2]);row(-9,P[0],[{word:'RADIO',c:CY},{word:'BAR',c:VIO,left:1}]);
- P.forEach((x0,i)=>{const x1=E(i),K=LOOK[i],gw=K.wide?11:7.4,gx=x0+(x1-x0)*(i===0?.60:K.site?.42:.55);G.push([gx,gw]);gap(gx,gw,{dx:-5-i%3*2,c:HUE[i]});row(x0,gx-gw/2,K.l);if(!K.site)row(gx+gw/2,x1,K.r);
+ P.forEach((x0,i)=>{const x1=E(i),K=LOOK[i],gw=K.wide?11:7.4,gx=x0+(x1-x0)*(i===0?.60:K.site?.42:.55);G.push([gx,gw]);gap(gx,gw,{dx:-5-i%3*2,c:HUE[i],siren:i!==1&&i!==3});row(x0,gx-gw/2,K.l);if(!K.site)row(gx+gw/2,x1,K.r);
   if(K.site){const a=gx+gw/2,e=x1,w=Math.max(e-a,2);b((a+e)/2,0,HW-3,1,w,.4,6,[.3,.28,.25],0,[3]);for(let f=0;f<4;f++){b((a+e)/2,2.9+f*3,HW-3,1,w,.28,6,[.34,.32,.29],0,[3]);for(let k=0;k<=Math.round(w/3);k++)b(a+k*w/Math.round(w/3),f*3+.2,HW-.8-(k%2)*2.4,1,.4,2.8,.4,[.33,.31,.28],0,[3]);if(f<3)tube((a+e)/2-w*.2+f*w*.2,f*3+2.72,HW-2.4,1.4,.07,.07,f%2?WHT:ORG,6);}
    for(let k=0;k<=Math.round(w/2);k++){const x=a+k*w/Math.round(w/2);for(const z of[HW+.35,HW+1.25])b(x,0,z,0,.055,11,.055,[.5,.5,.48],0,undefined,M);}for(let f=1;f<5;f++){b((a+e)/2,f*2.1,HW+.8,8,w,.07,.95,[.40,.27,.14]);b((a+e)/2,f*2.1+1,HW+1.25,0,w,.045,.045,[.5,.5,.48],0,undefined,M);}
    for(let k=0;k<3;k++)b(a+w*(k+.5)/3,2.2,HW+1.3,6,w/3-.5,3.7,.02,[.05,.13,.10],0,[2],[0,0,.8,0]);sign((a+e)/2,4.5,HW+1.45,'BUILDING SITE',.78,ORG,1);
@@ -73,7 +73,7 @@ function build(s,o){let sd=77;const r=()=>{sd=(Math.imul(sd,1664525)+1013904223)
  });
  b(L+44,0,HW-6,11,36,24,12,WALLS[0].slice(0,3),0,[.4,2]);
  // kerbs of granite, one stone a metre; a gutter with drains in front
- for(let x=-22;x<L+34;x+=1.2){const c=.30+.07*r();for(const[z,h]of[[BK-.15,.15],[FP-.15,.15],[FK+.15,.15]])b(x+.6,-.14,z,1,1.19,h,.30,[c,c,c*1.02],0,[3],[0,0,.45,0]);}
+ for(let x=-22;x<L+34;x+=1.2){const c=.13+.05*r();for(const[z,h]of[[BK-.15,.15],[FP-.15,.15],[FK+.15,.15]])b(x+.6,-.14,z,1,1.19,h,.30,[c,c,c*1.02],0,[3],[0,0,.45,0]);}
  for(let x=4;x<L;x+=9){b(x,-.005,2.45,9,.95,.012,.36,[.10,.10,.11],0,undefined,[0,0,.35,.8]);for(let k=0;k<7;k++)b(x-.4+k*.133,.004,2.45,0,.06,.012,.30,[.02,.02,.02]);}
  // the edge of the paving towards the road: low posts, so one sees where the lane ends
  for(let x=1.5;x<o.goal/s-3;x+=3.6){if(o.bars.some(q=>Math.abs(q/s-x)<2))continue;b(x,0,BK+.28,0,.13,.62,.13,DARK,0,undefined,[0,0,.4,.7]);b(x,.62,BK+.28,0,.16,.05,.16,[.30,.31,.33],0,undefined,M);b(x,.50,BK+.28,0,.142,.05,.142,[.55,.54,.50],0,undefined,[0,0,.4,0]);}
