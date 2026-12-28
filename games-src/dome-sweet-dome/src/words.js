@@ -8,9 +8,9 @@ function step(d) { // one step of the engine in plain words
     case 'coins': case 'meals': case 'people': case 'crates': return n(d[1], d[0]);
     case 'draw': return n(d[1], 'plans'); case 'discard': return 'throw away ' + d[1]; case 'here': return n(d[1], 'crates');
     case 'losecoins': return 'lose ' + n(d[1], 'coins'); case 'losemeals': return 'lose ' + n(d[1], 'meals'); case 'lose': return 'lose ' + n(d[1], 'people');
-    case 'favour': return 'a favour in the Agenda'; case 'act': return ACT[d[1]]; case 'any': return 'any one thing'; case 'pick': return d[1].map(steps).join(' or ');
+    case 'favour': return 'a favour'; case 'act': return ACT[d[1]]; case 'any': return 'any one thing'; case 'pick': return d[1].map(steps).join(' or ');
     case 'build': return d[1] && d[1].max ? 'a building that costs ' + d[1].max + ' or less' : d[1] && d[1].min ? 'a building that costs ' + d[1].min + ' or more' : 'building once';
-    case 'idea': return K[d[1]].name + ' in the Agenda'; case 'may': return 'a trade';
+    case 'idea': return K[d[1]].name + ', a card for everybody'; case 'may': return 'a trade';
   } return '';
 }
 function steps(L) { return L.map(step).filter(Boolean).join(', '); }
@@ -20,8 +20,8 @@ function line(q, S) { // the instruction: always a verb and the thing
   var G = S.G, p = G.p[0];
   switch (q.k) {
     case 'work': return q.any ? 'Do any one thing.' : 'Build a plan or do one thing.'; case 'build': return 'Build which plan?'; case 'discard': return 'Throw away one plan.';
-    case 'foreman': return 'Pin one plan. It must be built first.'; case 'pass': return 'Pass one plan to ' + S.names[1] + '.'; case 'place': return 'Put a crate on which building?'; case 'losecrate': return 'One crate must go. From where?';
-    case 'move': return 'Move a crate from where?'; case 'raze': return 'Close a building: ' + (q.n - p.people) + ' more must leave.'; case 'may': return may(q); case 'pick': return 'Choose one.'; case 'order': return 'Choose what happens first.';
+    case 'foreman': return 'Pin one plan. It must be built first.'; case 'pass': return 'Pass one plan to ' + S.names[1] + '.'; case 'place': return K[q.w] && K[q.w].kind !== 'building' ? 'A crate for you. On which building?' : 'Put a crate on which building?'; case 'losecrate': return 'One crate must go. From where?';
+    case 'move': return 'Move a crate from where?'; case 'raze': return 'Close a building: ' + (q.n - p.people) + ' more must go.'; case 'may': return may(q); case 'pick': return 'Choose one.'; case 'order': return 'Choose what happens first.';
     case 'favour': return 'Add which favour? It comes back.'; case 'mix': return 'Pay ' + q.n + ' with coins or meals?'; case 'echo': return 'Repeat which building?'; case 'again': return 'Use which building again?'; case 'sell': return 'Sell a crate for 2 coins?';
     case 'piler': return q.n + ' would leave. Each crate saves 2.'; case 'oops': return 'Spend a crate and keep all ' + q.n + '?'; case 'mince': return 'Turn how many coins into meals?'; case 'bury': return 'Hide a plan, or dig them up?'; case 'window': return 'Use the Drawer before this card?';
   } return 'Choose one.';
