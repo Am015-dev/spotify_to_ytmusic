@@ -32,7 +32,7 @@ _FD=_ROOT+'games-src/nightrun/film/';_fs=sorted(f for f in os.listdir(_FD) if f.
 _fs=[f for f in _fs if not re.search(r'-(film|shoot|shots|sheet|stand|test|check|rec)\.js$',f)]   # stand-ins, sheets and tests stay out
 _FF=['city-glsl.js','city-build.js','city.js'];_FF+=[f for f in _fs if f.startswith('city-') and f not in _FF]+['actor-motion.js','actor-models.js'];_FF+=[f for f in _fs if f.startswith('actor-models-')]+['actor.js','actor-fleet.js'];_FF+=[f for f in _fs if f.startswith('actor-') and f not in _FF]
 _FF+=['street-cars-data.js','street-cars.js','street-build.js','street.js','street-game.js','street-world.js']   # the street levels in the film look
-_FF+=['still-world.js','still-glsl.js','still.js','plated-ships.js','avenue-game.js']   # ?sky=avenue: runs only with the switch
+_FF+=['still-world.js','still-glsl.js','still.js','plated-ships.js','avenue-shots.js','avenue-game.js']   # ?sky=avenue: runs only with the switch
 _FF+=['street-motion-data.js','avenue-street-cast.js','street-keys-men.js','avenue-street-world.js','avenue-street-glsl.js','street-body-men.js','street-body-big.js','street-keys-big.js','street-figs-glsl.js','street-impact.js','avenue-street.js','street-drawn.js']   # ?street=new&sky=avenue: the first street as one 3D world
 FILMJS='<script>\n'+''.join(open(_FD+f,encoding='utf8').read()+'\n' for f in _FF)+'</script>\n'
 assert FILMJS.count('</script')==1
@@ -75,6 +75,7 @@ PARTS_EXTRA.append('streetguard.js')
 PARTS_EXTRA.append('streetcircle.js')
 PARTS_EXTRA.append('streetblend.js')
 PARTS_EXTRA.append('film.js')
+PARTS_EXTRA.append('volley.js')
 PARTS_EXTRA.append('pure.js')
 PARTS_EXTRA.append('purefoot.js')
 PARTS_EXTRA.append('way-new.js')
