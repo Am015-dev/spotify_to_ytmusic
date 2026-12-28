@@ -38,7 +38,7 @@ Complete = every released card, piece with a rule, and rule is playable. Cardboa
 | Perch & Plume | solo only: 6 of 10 rival cards assumed equal, 2 round goals unknown, 1 booklet partly unread |
 | Rampart & Vine | longer river variant (count unclear), village variants, later promo tiles (not found), a few capital combinations (not re-tested), 1 magazine printing |
 | Short Fuse | Big crowd job (12-30 players) not built. Upright kit: 10 of 11 jobs not found, 1 only half |
-| Hoardbreakers | box E and expansion G not built; 4 Allies and 4 Adventures of the third box off; 5 level-4 hero values not found |
+| Hoardbreakers | box E: rules done and off, pictures missing, 9 of 46 treasures and 17 of 20 token prices not found; expansion G not built; 4 Allies and 4 Adventures of the third box off; 5 level-4 hero values not found |
 | Hollowbough ✔ (station box) | 5 and 6 players and the jubilee solo variants not built; spider solo with the two small card sets (prices not found); table pieces drawn on screen |
 
 On the shelf: 35 board games, 14 complete, 21 with something missing (several only promos or looks).

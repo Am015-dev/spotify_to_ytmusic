@@ -9,7 +9,7 @@ var H = D.FERN.HEROES = {
   lockkeeper: { nm: 'Barbara', role: 'Lock keeper', ac: 17, hp: 10, sp: 5, sv: 5, lv: [[17, 10, 5, 5], [18, 12, 5, 6]], cards: ['pa-oath-blade', 'pa-twin-cuts', 'pa-heavy-blow', 'pa-inner-calm', 'pa-hold-fast'], more: ['pa-lunge', 'pa-challenge', 'pa-holy-blow', 'pa-war-cloak', 'pa-brave-heart'], ab: 'Nothing sticks to her', abt: 'At the beginning of her move one condition goes away before it does anything.' },
   gardener: { nm: 'Veit', role: 'Gardener', ac: 16, hp: 8, sp: 6, sv: 4, lv: [[16, 8, 6, 4], [17, 10, 6, 5]], cards: ['dr-cudgel', 'dr-palm-fire', 'dr-storm-bolts', 'dr-long-legs', 'dr-bark-hide'], more: ['dr-bramble-lash', 'dr-ape-form', 'dr-cat-form', 'dr-croc-form', 'dr-berries'], ab: 'Kohlrabi', abt: 'Instead of a blow he calls Kohlrabi, who fights beside him until it falls.' }
 };
-var P = {
+var CARDS6 = {
   'br-rousing-song': { nm: 'Mister Punch', use: 'will', rg: 'adj', atk: 4, dmg: 1, cheer2: 2, txt: 'A monster next to you. Hit or miss: up to two other heroes on your tile have a good eye.' },
   'br-quick-blade': { nm: 'The Wooden Sword', use: 'will', rg: 'adj', atk: 7, dmg: 1, hi18: 1, txt: 'A monster next to you. 18 or more on the die: 1 more damage.' },
   'br-darts': { nm: 'Hat Pins', use: 'will', rg: 1, atk: 6, dmg: 1, dim18: 1, txt: 'A monster within 1 tile. 18 or more on the die: it has a poor eye.' },
@@ -68,8 +68,8 @@ var P = {
 var SHAPE = D.FERN.SHAPE = { ape: { id: 'e-shape-ape', nm: 'Ape', ac: 12, hp: 3, sp: 5, back: 2 }, croc: { id: 'e-shape-croc', nm: 'Crocodile', ac: 12, hp: 3, sp: 4, back: 2 }, cat: { id: 'e-shape-cat', nm: 'Great Cat', ac: 12, hp: 2, sp: 7, back: 1 } };
 var S = { 'shape-ape': { nm: 'Both Fists', use: 'will', duo2: 1, rg: 'adj', atk: 4, dmg: 2, txt: 'A monster next to you, then again one next to you.' }, 'shape-croc': { nm: 'Snap', use: 'will', rg: 'adj', atk: 4, dmg: 2, miss: 1, clamp: 1, txt: 'A monster next to you, a miss does 1. If it hits, it cannot walk while you are a crocodile.' }, 'shape-cat': { nm: 'Pounce', use: 'will', rg: 'adj', atk: 6, dmg: 1, dash: 1, txt: 'A monster next to you. After 4 spaces in a straight line 1 more damage, and it has a poor eye.' } };
 var STRONG = { iceseller: ['rg-mark', 'rg-aimed-shot', 'rg-turning-blade', 'rg-quick-hands', 'rg-no-trail', 'fr-cold-fan', 'fr-ice-fist'], balloonist: ['wz-acid-drops', 'wz-hex-bolt', 'wz-three-rays', 'wz-spell-coat', 'wz-sticky-web'], puppeteer: ['br-rousing-song', 'br-quick-blade', 'br-resting-song', 'br-old-tales', 'br-unweave'], lockkeeper: ['pa-oath-blade', 'pa-twin-cuts', 'pa-heavy-blow', 'pa-inner-calm', 'pa-hold-fast'], gardener: ['dr-cudgel', 'dr-palm-fire', 'dr-storm-bolts', 'dr-bark-hide', 'dr-berries'] };
-var e = function (c) { return 'e-' + c; }; for (k in P) { P[k].box = 'e'; D.POW['e-' + k] = P[k]; } for (k in S) { S[k].box = 'e'; S[k].form = 1; D.POW['e-' + k] = S[k]; }
-for (k in H) { H[k].box = 'e'; H[k].cards = H[k].cards.map(e); H[k].all = H[k].cards.concat(H[k].more.map(e)); delete H[k].more; H[k].extra = []; H[k].strong = STRONG[k].map(e); H[k].own = [H[k].cards[0]]; D.POW[H[k].cards[0]].mine = 1; D.HEROES[k] = H[k]; }
+var pre6 = function (c) { return 'e-' + c; }; for (k in CARDS6) { CARDS6[k].box = 'e'; D.POW['e-' + k] = CARDS6[k]; } for (k in S) { S[k].box = 'e'; S[k].form = 1; D.POW['e-' + k] = S[k]; }
+for (k in H) { H[k].box = 'e'; H[k].cards = H[k].cards.map(pre6); H[k].all = H[k].cards.concat(H[k].more.map(pre6)); delete H[k].more; H[k].extra = []; H[k].strong = STRONG[k].map(pre6); H[k].own = [H[k].cards[0]]; D.POW[H[k].cards[0]].mine = 1; D.HEROES[k] = H[k]; }
 D.CREW.e = Object.keys(H);
 if (typeof module !== 'undefined' && typeof require !== 'undefined') module.exports = D;
 })(typeof window !== 'undefined' ? window : globalThis);

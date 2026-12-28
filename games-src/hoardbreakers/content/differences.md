@@ -85,3 +85,22 @@ Built 27 Dec, box F (monsters, villains, encounters, treasures, spells, traps, r
 - The die that sets a card right after a throw is offered when the throw was not enough.
 - Damage that somebody takes over or gets back (porter, shield of faith, waistcoat) is counted first and given back at once.
 - An adventure played alone (outside the campaign, not in the book) uses the starting deck, cards up to 184, level 1, no gold.
+
+Built 28 Dec, box E as data and rules, no pictures (cards and hero sheets from a public card index, second hand; both books read; tiles from photos; content/box-e.json). Where the print is silent, two sources differ, or we simplify:
+- Out of play, unread: treasures 121 to 126, 140, 141, 213, and the price of 17 of 20 advance tokens. The last blow in adventure 9 should win no 213; it wins nothing here.
+- The book adds a second Slap of Green (after 6), a second That Was No Rope (after 5) and a fourth Ape That Stares (after 8); the index knows no such copies. A pile never holds more copies than the index lists.
+- Trap tokens: the list after adventure 9 takes 8 empty ones out and puts 4 trap cards in; a component note reads "added". We play the list: 16 empty and 4 trap cards first, 8 and 8 in the tomb. (In the campaign the change comes with the tenth adventure.)
+- First hand of the gardener: the index says 1 help and 2 more cards for every turn, the book's hand has 2 helps and 1. The book wins.
+- A natural 20 does 1 more damage at every level, as in the other two campaign boxes; box-e.json does not say it.
+- The Door Guard's first printed line would also fit next to a hero; there we play the line for "next to a hero" (three claws).
+- "Four-arm gargoyle" after adventure 10: the book names the villain; the only card of that kind is the monster no 197, so that one comes in.
+- The coat of hot air: the index gives no line for what happens after use. It is put away, like the same kind of cloak in the first box.
+- Freezing touch: printed bonus read as +0.
+- No 173 (Get Off Our Mushrooms) is second hand, one source.
+- The three gates: where the standee stands on its tile is not known, so a hero anywhere on the tile counts as next to it.
+- Double tiles that are found lie at the edge we came from: the tree and the crypt with their south side, the ruin with its west side. The villain stands on the ambush space of the inner half, if there is room.
+- A spell that a card or a trap casts comes from a space of that tile. When the trap has chosen a hero, a spell for a whole tile takes his tile.
+- Cards of the dead are never spent in adventure 5, not even on encounters (the book forbids them only for the footprints).
+- Monsters the Rolling Judge crushes bring no experience. His first move is in the second turn of the last hero.
+- An adventure played alone (not in the book) uses the piles as the book has them at that point, level 1, no gold, no things.
+- The game itself: a flight of the balloonist may land on any free space of a tile he can pay for.
