@@ -22,7 +22,7 @@ vFilm = vFilm * vec3(length(instanceMatrix[0].xyz), length(instanceMatrix[1].xyz
 #endif`;
   C.fog_pars_fragment += `
 #ifdef STANDARD
-varying vec3 vFilm; uniform vec4 uFilm;
+varying vec3 vFilm; uniform vec4 uFilm; vec3 fmLaid=vec3(0.);   // tilt of this brick, slope at its edges along the wall and up; set where the game draws the joints
 float fmH(vec2 p){p=fract(p*vec2(.1031,.1030)+.013);p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*1.7+p.y);}
 float fmN(vec2 p){vec2 i=floor(p),f=p-i;f=f*f*(3.-2.*f);return mix(mix(fmH(i),fmH(i+vec2(1,0)),f.x),mix(fmH(i+vec2(0,1)),fmH(i+vec2(1,1)),f.x),f.y);}
 /* moulded plastic seen close: slow waves, hair scratches, a finger mark here and there. u in studs; fades out before it can shimmer */
@@ -31,6 +31,12 @@ void fmSkin(vec2 u,float px,inout vec2 b,inout float r,inout float wear){
   float f=smoothstep(.09,.015,px); if(f<=0.)return;
   for(int i=0;i<3;i++){ float t=float(i)*1.17+.35; mat2 m=mat2(cos(t),sin(t),-sin(t),cos(t)); vec2 q=m*u; float s=fmN(vec2(q.x*.9+float(i)*31.,q.y*26.)),g=smoothstep(.86,.93,s)*smoothstep(.45,.7,fmN(q*vec2(.7,1.9)+float(i)*9.)); r+=g*.34*f; wear+=g*f; b+=m[1]*g*.05*f; }
   vec2 c=floor(u/2.6),l=fract(u/2.6)-.5; float k=fmH(c+3.7); if(k>.72){ l=(l-(vec2(fmH(c),fmH(c+9.))-.5)*.5)*2.6; float d=length(l*vec2(1.,.72)),w=smoothstep(.40,.26,d)*(.55+.45*sin(d*78.+3.*fmN(l*5.))); r+=w*.26*f; wear+=w*.35*f; } }
+#ifdef FILM_ROAD
+uniform sampler2D tFilmPrev; uniform mat4 mFilmPrev; uniform float uFilmMir; float fmPud=0.;
+float fmFbm(vec2 p){return fmN(p)*.5+fmN(p*2.13+7.)*.28+fmN(p*4.7+3.)*.15+fmN(p*9.9)*.07;}
+/* what a puddle shows: the last picture, looked up where the mirror ray stands 45 m out. Outside of that picture the reflection cube stays */
+vec3 fmMirror(vec3 e){ if(uFilmMir<.5||fmPud<.01)return e; vec3 V=(vec4(-vViewPosition,0.)*viewMatrix).xyz,d=normalize(V); vec3 n=normalize(vec3(fmN(vFilm.xz*2.3)-.5,34.,fmN(vFilm.xz*2.3+9.)-.5)); vec4 q=mFilmPrev*vec4(cameraPosition+V+reflect(d,n)*45.,1.); if(q.w<=0.)return e; vec2 s=q.xy/q.w*.5+.5; vec2 k=smoothstep(vec2(0.),vec2(.08),s)*smoothstep(vec2(0.),vec2(.08),1.-s); return mix(e,min(texture2D(tFilmPrev,s).rgb,vec3(6.)),k.x*k.y*fmPud); }
+#endif
 #endif`;
   /* haze: thin near, thick far, warm towards the sun. Alpha of solid things carries how far away they are, for the far blur */
   C.fog_fragment = `#ifdef USE_FOG
@@ -53,33 +59,56 @@ void fmSkin(vec2 u,float px,inout vec2 b,inout float r,inout float wear){
 #endif`;
   /* surface: runs after colour, roughness and normal are known, before the light */
   C.normal_fragment_maps += `
+#if defined( STANDARD ) && defined( FILM_ROAD )
+/* road: worn dark tiles of 4 studs, the game's own lines rubbed off in places, water where the ground is low */
+{ vec3 fmP=cameraPosition+(vec4(-vViewPosition,0.)*viewMatrix).xyz,fmUp=(vec4(normal,0.)*viewMatrix).xyz; vec2 w=fmP.xz/.32,s=vec2(4.),id=floor(w/s),q=w-id*s-s*.5,d=s*.5-abs(q); float px=max(length(dFdx(w)),length(dFdy(w))),f=smoothstep(.9,.15,px),k=fmH(id),big=fmFbm(w*.045+3.),mid=uFilm.x<1.5?fmFbm(w*.8):.5;
+  vec3 c=diffuseColor.rgb; float hi=max(c.r,max(c.g,c.b)),paint=smoothstep(.22,.42,hi)*smoothstep(.80,.45,fmN(w*1.7+11.)*.6+mid*.5);
+  vec3 tar=min(c,vec3(.17))*vec3(1.02,.99,.97)*(.72+.42*k)*(.72+.56*mid)*(.8+.4*big); if(k>.95)tar*=1.35; tar*=1.-smoothstep(.06+px*.6,0.,min(d.x,d.y))*.6*mix(.35,1.,f);
+  diffuseColor.rgb=mix(tar,c*(.8+.3*mid),paint); roughnessFactor=mix(.42+.18*mid,.34,paint); metalnessFactor=0.;
+  vec2 b=(vec2(fmH(id+3.),fmH(id+6.))-.5)*.04; float fmW=0.; if(uFilm.x<.5&&px<.5)fmSkin(w,px,b,roughnessFactor,fmW); b+=sign(q)*smoothstep(.14,0.,d)*.5*f;
+  float flat_=smoothstep(.985,.996,fmUp.y),wat=big+(k-.5)*.04+(fmN(w*.9)-.5)*.10,t=mix(.70,.47,uFilm.y)+step(uFilm.y,.01); fmPud=smoothstep(t,t+.025,wat)*flat_; float damp=smoothstep(t-.13,t+.01,wat)*flat_;
+  diffuseColor.rgb*=(1.-.4*damp)*(1.-.45*fmPud); roughnessFactor=mix(mix(roughnessFactor,.2,damp*.7),.04,fmPud); normal=normalize(mix(normal+(viewMatrix*vec4(b.x,0.,b.y,0.)).xyz,normal,fmPud)); }
+#endif
 #if defined( STANDARD ) && defined( USE_FOG ) && defined( OPAQUE ) && ! defined( FILM_ROAD )
 { vec3 fmDx=dFdx(vFilm),fmDy=dFdy(vFilm),fmA=abs(cross(fmDx,fmDy)); vec2 fmu=fmA.y>fmA.x&&fmA.y>fmA.z?vFilm.xz:fmA.x>fmA.z?vFilm.zy:vFilm.xy; fmu/=.32;
   float fmPx=max(length(dFdx(fmu)),length(dFdy(fmu))); vec3 fmUp=(vec4(normal,0.)*viewMatrix).xyz;
   #if ! defined( FILM_RUBBER ) && ! defined( FILM_GLASS ) && ! defined( FILM_METAL )
     roughnessFactor=min(roughnessFactor,fmUp.y>.9?.62:.40);
   #endif
+  if(fmLaid!=vec3(0.)){ vec3 fmS=normalize(cross(vec3(0.,1.,0.),fmUp)+vec3(1e-5,0.,0.)); normal=normalize(normal+(viewMatrix*vec4(fmS*(fmLaid.x*.09+fmLaid.y)+vec3(0.,fmLaid.z,0.),0.)).xyz); roughnessFactor=min(roughnessFactor,.30); }
   if(uFilm.x<1.5&&fmPx<.5){ vec2 fmB=vec2(0.); float fmW=0.; fmSkin(fmu,fmPx,fmB,roughnessFactor,fmW); diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*.8+.13,min(fmW,1.)*.30);
     vec2 fmX=dFdx(fmu),fmY=dFdy(fmu); vec3 fmPX=dFdx(-vViewPosition),fmPY=dFdy(-vViewPosition); float fmDet=fmX.x*fmY.y-fmX.y*fmY.x; vec3 fmT=(fmPX*fmY.y-fmPY*fmX.y)*sign(fmDet),fmBt=(fmPY*fmX.x-fmPX*fmY.x)*sign(fmDet);
     if(dot(fmT,fmT)>1e-20&&dot(fmBt,fmBt)>1e-20)normal=normalize(normal+normalize(fmT)*fmB.x+normalize(fmBt)*fmB.y); }
 }
 #endif`;
   /* the sky in the reflection is wanted, its flat fill is not: the two-colour light does that */
-  C.lights_fragment_maps = C.lights_fragment_maps.replace(/iblIrradiance \+= (getIBLIrradiance\([^;]*\));/, 'iblIrradiance += .3 * $1;');
+  C.lights_fragment_maps = C.lights_fragment_maps.replace(/iblIrradiance \+= (getIBLIrradiance\([^;]*\));/, 'iblIrradiance += .3 * $1;')
+    .replace('#ifdef USE_CLEARCOAT', '#ifdef FILM_ROAD\n\t\tradiance = fmMirror(radiance);\n\t#endif\n\t#ifdef USE_CLEARCOAT');
 }
 FILM.mat = function (m, o) {
   const k = 'FILM_' + o.kind.toUpperCase(), r = { brick: [.19, 0], road: [.45, 0], metal: [.22, 1], glass: [.05, 0], rubber: [.62, 0] }[o.kind];
   if (!r) throw Error('FILM.mat: unknown kind ' + o.kind);
   if (!m || m.defines && k in m.defines) return m;
   for (const d in m.defines) if (d.startsWith('FILM_')) delete m.defines[d];
-  m.defines = Object.assign(m.defines || {}, { [k]: '' }); m.roughness = r[0]; m.metalness = r[1]; m.needsUpdate = true; return m;
+  m.defines = Object.assign(m.defines || {}, { [k]: '' }); m.roughness = r[0]; m.metalness = r[1];
+  if (o.kind === 'road') { const f = m.onBeforeCompile, c = m.customProgramCacheKey; m.onBeforeCompile = function (sh, R) { f.call(this, sh, R); Object.assign(sh.uniforms, FILM_MIR); }; m.customProgramCacheKey = function () { return c.call(this) + '|film road'; }; }
+  m.needsUpdate = true; return m;
 };
+const FILM_MIR = { tFilmPrev: { value: null }, mFilmPrev: { value: new THREE.Matrix4() }, uFilmMir: { value: 0 } };
+/* the game draws joints on its walls as lines of colour: give the same bricks their own tilt and rounded edges */
+BW_code = (f => k => f(k).replace('bwT=(1.+(h-.5)*.07)', '{ vec2 e=vec2(fract(bU),fract(bv)); vec2 fw=vec2(fwidth(bU)*2.,fwidth(bv)); float vis=clamp(1.-fw.y*3.,0.,1.); fmLaid=vec3((h-.5)*vis,(smoothstep(.93,1.,e.x)-smoothstep(.07,0.,e.x))*.45*vis,(smoothstep(.86,1.,e.y)-smoothstep(.14,0.,e.y))*.5*vis); }\n  bwT=(1.+(h-.5)*.07)'))(BW_code);
+/* roads: everything that wears one of the game's road pictures. Looked for behind the loading curtain, before the shaders are built */
+const FILM_ROADT = new WeakSet(); abTex = (f => function () { const t = f.apply(this, arguments); FILM_ROADT.add(t); return t; })(abTex);
+function FILM_roads(root) { const M = HUB.M || {}; for (const t of [M.road && M.road.map, M.jn, M.resSt && M.resSt.map, MAT.road && MAT.road.map]) if (t) FILM_ROADT.add(t);
+  root.traverse(o => { if (o.isMesh) for (const m of [].concat(o.material)) if (m && m.map && m.isMeshStandardMaterial && FILM_ROADT.has(m.map)) FILM.mat(m, { kind: 'road' }); }); }
+ldPrewarm = (f => function () { FILM_roads(scene); return f.apply(this, arguments); })(ldPrewarm);
+loadTrack = (f => function () { const r = f.apply(this, arguments); if (WORLD) FILM_roads(WORLD); return r; })(loadTrack); if (WORLD) FILM_roads(WORLD);
 
 /* light. Numbers of the trial; the library divides by pi, the trial did not */
 const FILM_V = (a, k = 1) => new THREE.Vector3(a[0] * k, a[1] * k, a[2] * k);
 const FILM_MOODS = {
-  day: { sunC: FILM_V([1, .75, .44], 4.1 * Math.PI), skyC: FILM_V([.48, .70, 1], .80 * Math.PI), gndC: FILM_V([.62, .50, .36], .5 * Math.PI), fog: FILM_V([.80, .86, .92], .95), mid: FILM_V([.30, .56, .95], .95), top: FILM_V([.05, .21, .68], .95), glow: FILM_V([1, .75, .44], .22), far: .0011, exp: .82, env: .9, bloom: .16, thr: 4.5, n: 0 },
-  evening: { sunC: FILM_V([1, .42, .30], .9 * Math.PI), skyC: FILM_V([.34, .36, .85], .40 * Math.PI), gndC: FILM_V([.50, .32, .36], .20 * Math.PI), fog: FILM_V([.62, .30, .34], .42), mid: FILM_V([.30, .20, .46], .42), top: FILM_V([.045, .06, .22], .5), glow: FILM_V([1, .42, .30], .16), far: .0015, exp: 1.25, env: .9, bloom: .30, thr: 1.1, n: 1 },
+  day: { sunC: FILM_V([1, .75, .44], 4.1 * Math.PI), skyC: FILM_V([.48, .70, 1], .80 * Math.PI), gndC: FILM_V([.62, .50, .36], .5 * Math.PI), fog: FILM_V([.80, .86, .92], .95), mid: FILM_V([.30, .56, .95], .95), top: FILM_V([.05, .21, .68], .95), glow: FILM_V([1, .75, .44], .22), far: .0008, exp: .82, env: .9, bloom: .16, thr: 4.5, n: 0 },
+  evening: { sunC: FILM_V([1, .42, .30], .9 * Math.PI), skyC: FILM_V([.34, .36, .85], .40 * Math.PI), gndC: FILM_V([.50, .32, .36], .20 * Math.PI), fog: FILM_V([.62, .30, .34], .42), mid: FILM_V([.30, .20, .46], .42), top: FILM_V([.045, .06, .22], .5), glow: FILM_V([1, .42, .30], .16), far: .0011, exp: 1.25, env: .9, bloom: .30, thr: 1.1, n: 1 },
 };
 const FILM_L = {}; for (const k in FILM_MOODS.day) { const v = FILM_MOODS.day[k]; FILM_L[k] = v.isVector3 ? v.clone() : v; }
 FILM.light = { sun: new THREE.Vector3(0, 1, 0), night: 0, wet: .5 };
@@ -125,6 +154,7 @@ const FILM_FAR = {
     const [half, a, b] = this.rt, on = FILM.q < 3;
     if (on) { this.go(R, this.down, half, { t: read.texture, px: this.px.set(1 / this.w, 1 / this.h) }); this.go(R, this.blur, a, { t: half.texture, px: this.px.set(3 / this.w, 0), first: 1 }); this.go(R, this.blur, b, { t: a.texture, px: this.px.set(0, 3 / this.h), first: 0 }); }
     this.go(R, this.mix, this.renderToScreen ? null : write, { t: read.texture, far: b.texture, k: on ? .8 : 0 });
+    FILM_MIR.uFilmMir.value = on && !SP_S.on ? 1 : 0; if (on) { FILM_MIR.tFilmPrev.value = half.texture; FILM_MIR.mFilmPrev.value.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); }
   },
   dispose() { for (const t of this.rt) t.dispose(); },
 };
