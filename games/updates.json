@@ -1,6 +1,20 @@
 [
  {
   "date": "2026-12-27",
+  "game": "meadowfold",
+  "title": "The valley in 3D",
+  "items": [
+   "The gift spirit, two animal cards and one refuge tile are now exactly as printed",
+   "Boxes and cards: see every card and piece, box by box",
+   "On the laptop the board is larger, and Undo and the rival's cards show in full.",
+   "On the phone everything in your hand is readable.",
+   "The board, animals and landscapes are now in 3D.",
+   "When red pays nothing, the game says so."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "short-fuse",
   "title": "First game in four stages",
   "items": [
@@ -455,18 +469,6 @@
    "All ten circuits are now real landscapes: mountains, harbour, desert, dunes, vineyards and more.",
    "Tunnels, a bridge, rain, and a finish with a cheering crowd.",
    "Weak devices keep the drawn table."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "meadowfold",
-  "title": "A larger board and whole cards",
-  "items": [
-   "The gift spirit, two animal cards and one refuge tile are now exactly as printed",
-   "Boxes and cards: see every card and piece, box by box",
-   "On the laptop the board is larger, and Undo and the rival's cards show in full.",
-   "On the phone everything in your hand is readable."
   ],
   "check": ""
  },
