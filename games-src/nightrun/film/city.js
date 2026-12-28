@@ -104,7 +104,7 @@ CY.draw=(t,scroll,o={})=>{const S=st;if(!S)return;const gl=S.gl,v=S.v,q=STEPS[S.
  gl.disable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.bindFramebuffer(gl.FRAMEBUFFER,S.lm.f);gl.viewport(0,0,512,192);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);
  for(const m of S.portrait?[1,2,3]:[1,3]){gl.viewport(0,(m-1)*64,512,64);glow(m);}gl.disable(gl.BLEND);
  // 2 the mirror picture for wet ground and river, 3 the city
- const scene=(pr,flip,w,h,mir)=>{gl.viewport(0,0,w,h);gl.clear(gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.depthFunc(gl.LEQUAL);gl.enable(gl.CULL_FACE);gl.cullFace(flip<0?gl.FRONT:gl.BACK);
+ const scene=(pr,flip,w,h,mir)=>{gl.viewport(0,0,w,h);gl.depthMask(true);gl.clear(gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.enable(gl.CULL_FACE);gl.cullFace(flip<0?gl.FRONT:gl.BACK);
   bind(0,S.nz);bind(1,S.gt);bind(2,S.lm.t);bind(3,mir?S.nz:S.mir.t);
   pr.use({VP,flip,eye:flip<0?e:e,T:t,NZ:0,GL:1,LM:2,MR:3,lx:[lx[0],lx[1],0,0],fogLo:M.fogLo,fogHi:M.fogHi,amb:M.amb,low:M.low,dens:M.dens*(S.portrait?.8:1),cx,wet:1,litK:M.lit,R:[w,h],river:[r1,r2,r3,r4],acc});
   for(const c of vis){const d=S.portrait?c.x0-cx:0,few=(S.portrait&&c.row==='near'&&d>q.far)||(mir&&c.row!=='near')||(mir&&d>100);pr.set({off:[c.x0-cx,0,0,0]});inst(c.box,S.nb,few?c.nBig:c.nBox);inst(c.cyl,S.nc,few?c.cBig:c.nCyl);}
