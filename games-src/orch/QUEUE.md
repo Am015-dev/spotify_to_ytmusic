@@ -9,7 +9,7 @@ Status: ready, running, look (coordinator looks), owner (waits for his yes), blo
 | 5 | Loosened battery brake into all games, ONE build | owner | Haiku | 0 | Nightrun freeze repair live 19:41 (`nightrun/proof/exit-REPORT.md`); not proven on a real card | owner | - | 0 | his word |
 | 6 | Overdrive live | owner | - | 0 | Nightrun freeze repair live 19:41 (`nightrun/proof/exit-REPORT.md`); not proven on a real card | owner | - | 0 | his word |
 | 7 | Contact sheets of held back games, one deploy | ready | Sonnet | 0 | Nightrun freeze repair live 19:41 (`nightrun/proof/exit-REPORT.md`); not proven on a real card | owner | - | 0 | his word |
-| 8 | Nightrun flight over the avenue: twelve passes, enemies on the phone (round 6 is on the test page) | running since 19:57 | Opus | 0 | beside the taxi film, then owner, live |
+| 8 | Nightrun flight as ONE world (owner 19:58: "photoshop layers"): field inside the avenue in depth, solid enemies and shots | running since 20:00 | Opus | 1 | one world = yes, then test page |
 | 0 | Nightrun freeze repair live 19:41 (`nightrun/proof/exit-REPORT.md`); not proven on a real card | owner | - | 0 | his word |
 | 13 | Clockwork Cadets by night: twelve passes, no piles (round 4 is on the test page) | running since 19:57 | Opus | 0 | beside the taxi film, then owner |
 | 14 | Nebula Aces space battle: live behind `?look=film` (publishing 19:26), then finished | running since 19:26 | Opus | 0 | Nightrun freeze repair live 19:41 (`nightrun/proof/exit-REPORT.md`); not proven on a real card | owner | - | 0 | his word |

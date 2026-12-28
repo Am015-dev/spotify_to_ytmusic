@@ -8,6 +8,7 @@ For each: SEEN (where in the picture) / WEAK / MISSING / DOES NOT FIT (why). Fil
 More than two MISSING or WEAK, or no real shapes to begin with (boxes stay boxes): no mark over 5, back to work, the first missing pass first. The builder brings one picture per pass, same place, before and after (`?step=N`); without that sheet the round does not count.
 
 ## How the owner judges (his words)
+- "all enemies bullets are transparent to the gamer it feels like photoshop layers there is no reality of a game": Nightrun flight, 28 Dec, `nightrun/proof/avenue/round-6-*.jpg`. A fine background with flat things in front of it is worth nothing. Ask first: ONE camera, one scale, things grow when they come near, hide each other, throw shadow and light on the place, are solid? One no = no mark over 3.
 - "i do not want films i want games": it must be a game. Look at the sequence of a real turn or fight, made by code (`games-src/scripts/quick-shots.js`), never at human pace. If it can only be watched, every mark is at most 3.
 - "the game assets are not making sense the actions are not making sense the background and everything seems off": Nightrun on foot, 28 Dec, pictures in `nightrun/street-plan/before-*.jpg`. Two strangers gave 2/2/3/2 and 3/3/2/3. That is what 2 and 3 look like.
 - "Very cluttered": Hoardbreakers on the phone. Too much at once is a fault, even if each part is pretty.
