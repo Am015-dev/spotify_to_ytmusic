@@ -2,7 +2,7 @@
 // One instanced mesh of boxes, one draw call; plates, windows, deck lamps and embers are worked out in the shader. Never casts, never catches a click, never touches G. ?yard=0 leaves it out.
 (function(X){
 if(!X.on||!X.opt('yard'))return;
-const V=(x,y,z)=>new THREE.Vector3(x,y,z);let mesh=null;
+const v3d=(x,y,z)=>new THREE.Vector3(x,y,z);let mesh=null;
 const vs=`attribute vec4 k;varying vec3 vN,vW,vL,vS;varying vec4 vK;varying vec2 vF;
 void main(){mat4 im=instanceMatrix;vec3 s=vec3(length(im[0].xyz),length(im[1].xyz),length(im[2].xyz));vL=position*s;vS=s;vK=k;
   vec3 n=im[0].xyz/s.x*normal.x+im[1].xyz/s.y*normal.y+im[2].xyz/s.z*normal.z;vN=normalize(mat3(modelMatrix)*n);
@@ -51,12 +51,12 @@ function yard(R,put){// one yard, 560 long along x, deck at 0; put(x,y,z,a,b,c,t
   for(let j=-1;j<2;j++){put(286,-20,j*24,26,20,17,.3,0,0);put(302,-20,j*24,12,15,13,.1,0,0)}
   // loose plates round the break
   for(let j=0;j<46;j++){const a=R()*6.28,r=18+R()*R()*110;put(-62+Math.cos(a)*r*.9,20+R()*50-r*.2,Math.sin(a)*r,1.5+R()*9,.8+R(),1.5+R()*6,R(),0,R()<.25?.8:0,R()*3,R()*3,R()*3)}}
-function make(){const R=rng(2024),L=[],E=new THREE.Euler(),Q=new THREE.Quaternion(),one=(T,cut)=>yard(R,(x,y,z,a,b,c,t,l,h,rx,ry,rz)=>{const s=R();if(cut&&Math.min(a,c)<4)return;L.push([new THREE.Matrix4().compose(V(x,y,z),Q.setFromEuler(E.set(rx||0,ry||0,rz||0)),V(a,b,c)).premultiply(T),t,l,s,h||0])});
-  one(new THREE.Matrix4(),0);one(new THREE.Matrix4().compose(V(330,-520,-420),new THREE.Quaternion().setFromEuler(new THREE.Euler(.1,1.1,.05)),V(1.05,1.05,1.05)),1);
-  const g=new THREE.BoxGeometry(1,1,1),k=new Float32Array(L.length*4),U={};for(const [n,v] of Object.entries({sun:X.sun.dir,sunC:new THREE.Color(),cold:new THREE.Color(),hz:new THREE.Color(),hw:new THREE.Color(),core:V(0,-1,0),mid:V(45.7,0,45.7),c:null,two:1,drift:0,pw:1,tight:1}))U[n]={value:v};
+function make(){const R=rng(2024),L=[],E=new THREE.Euler(),Q=new THREE.Quaternion(),one=(T,cut)=>yard(R,(x,y,z,a,b,c,t,l,h,rx,ry,rz)=>{const s=R();if(cut&&Math.min(a,c)<4)return;L.push([new THREE.Matrix4().compose(v3d(x,y,z),Q.setFromEuler(E.set(rx||0,ry||0,rz||0)),v3d(a,b,c)).premultiply(T),t,l,s,h||0])});
+  one(new THREE.Matrix4(),0);one(new THREE.Matrix4().compose(v3d(330,-520,-420),new THREE.Quaternion().setFromEuler(new THREE.Euler(.1,1.1,.05)),v3d(1.05,1.05,1.05)),1);
+  const g=new THREE.BoxGeometry(1,1,1),k=new Float32Array(L.length*4),U={};for(const [n,v] of Object.entries({sun:X.sun.dir,sunC:new THREE.Color(),cold:new THREE.Color(),hz:new THREE.Color(),hw:new THREE.Color(),core:v3d(0,-1,0),mid:v3d(45.7,0,45.7),c:null,two:1,drift:0,pw:1,tight:1}))U[n]={value:v};
   const m=mesh=new THREE.InstancedMesh(g,new THREE.ShaderMaterial({uniforms:U,vertexShader:vs,fragmentShader:fs(),extensions:{derivatives:true}}),L.length);L.forEach(([M,t,l,s,h],i)=>{m.setMatrixAt(i,M);k.set([t,l,s,h],i*4)});g.setAttribute('k',new THREE.InstancedBufferAttribute(k,4));m.frustumCulled=false;m.renderOrder=-7;m.raycast=()=>{};V3.scene.add(m)}
 // after every new sky: same star, same colours; laptop: across the picture, phone: along it
 X.yard=function(M,up,core,tex,two){if(!mesh)make();const u=mesh.material.uniforms;u.sunC.value.set(M.sun).multiplyScalar(1.5);u.cold.value.set(M.cold);u.hz.value.set(M.far).multiplyScalar(.055).add(new THREE.Color(M.sky).multiplyScalar(.9));u.hw.value.set(M.ramp[2]).multiplyScalar(up?.17:.24);u.core.value.copy(core);u.mid.value.x=MATX/20;u.c.value=tex;u.two.value=two;u.pw.value=V3.post?1.3:1.9;u.tight.value=up?2.4:1;
-  const f=V(0,-.909,-.418);mesh.position.set(47,0,51).addScaledVector(f,up?640:560).add(up?V(26,0,-30):V(30,0,-18));mesh.rotation.set(.05,up?1.12:.42,-.06,'YXZ');mesh.updateMatrixWorld()};
+  const f=v3d(0,-.909,-.418);mesh.position.set(47,0,51).addScaledVector(f,up?640:560).add(up?v3d(26,0,-30):v3d(30,0,-18));mesh.rotation.set(.05,up?1.12:.42,-.06,'YXZ');mesh.updateMatrixWorld()};
 X.yardDrift=d=>{if(mesh)mesh.material.uniforms.drift.value=d};
 })(window.XWF);
