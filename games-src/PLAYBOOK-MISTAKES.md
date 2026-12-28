@@ -428,7 +428,7 @@ At most 10 minutes apart while a job runs, at most 5 minutes long, always in thi
 1. `list_sessions`: every finished worker is collected, its pictures looked at, then archived. None stays finished and open.
 2. Its next job starts at once (`orch/QUEUE.md`), or the row says why not.
 3. `python3 games-src/scripts/facts.py` and the queue: whatever is handed in and plays goes online now, live behind a switch or on `games/test/`. Several things in ONE push: each push to `games/` takes 2 to 3 minutes, and a waiting one is dropped when the next comes.
-4. The owner gets the link as soon as the page is proven online, one line what is new, one line what is still bad. Then only longer texts.
+4. A look is shown to him only when the coordinator has put it beside its target picture (taxi film, `test/crumb-train`) and it is not clearly worse; else it goes back to work without a link (owner 28 Dec 19:52: "all look extremely ugly this is why i gave you the cab example"). The owner gets the link as soon as the page is proven online, one line what is new, one line what is still bad. Then only longer texts.
 5. The next check is planned before the turn ends. Anything over 5 minutes of reading, writing or testing goes to a worker.
 The coordinator cannot give a running worker a new order: the brief must be right; if the owner changes his mind, let the round end and start a new worker.
 
