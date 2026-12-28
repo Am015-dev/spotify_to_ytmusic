@@ -1,6 +1,38 @@
 [
  {
   "date": "2026-12-27",
+  "game": "hoardbreakers",
+  "title": "A new box: Fernhorn",
+  "items": [
+   "The mountain now holds the 13 adventures of the first box and those of the second",
+   "All tiles, tokens and doors are as printed; several cards corrected",
+   "Our own side adventures and cards are out",
+   "All 15 villains and the rules of the adventures were compared; seven adventures corrected",
+   "A missing adventure of Duskholm is in",
+   "Several choices are yours now: the order of cards, map edges, who rides along",
+   "Oskar, Nela, Runa, Pim and Ulrich join the camp with 49 powers",
+   "The Host heals only when he hits, as printed",
+   "The computer heroes play three hard adventures better",
+   "Stops 17 to 22 in Duskholm, open from the start",
+   "All 50 powers of the five new heroes are in",
+   "The chapel and robbing the Host follow the printed rules, so they are harder",
+   "The Hollow Range: nine adventures with cracks, stances and allies",
+   "The Four Quarrels: thirteen adventures as one long story, with a town, a shop and traps",
+   "Switch them on under Boxes and cards",
+   "The dungeon is now in 3D, with a real 20-sided die. Weak devices keep the flat table.",
+   "New region: The Upside-down Peak, thirteen adventures with a town and a shop. Switch it on under Boxes and cards.",
+   "Level 2 now costs its experience, and a lost game says what felled the hero.",
+   "Playing Come and Get It no longer stops the game.",
+   "Clearer 3D figures in a crowd.",
+   "The first adventure now shows three stages: walk and strike, beyond the edge, the mountain is awake.",
+   "A jungle box with 13 adventures and 5 new heroes. Switch it on on the boxes page.",
+   "A long story with gold, levels and a shop between the adventures.",
+   "Adventures 6, 10 and 13 are marked very hard."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "rampart-and-vine",
   "title": "Boxes play together",
   "items": [
@@ -343,35 +375,6 @@
    "The table is now in 3D, on the phone and the laptop.",
    "Stones that cannot join your pick fade clearly; those that can keep a gold ring.",
    "The first game now shows three stages: take gems, buy jewels, ways to win."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "hoardbreakers",
-  "title": "Learn it in three stages",
-  "items": [
-   "The mountain now holds the 13 adventures of the first box and those of the second",
-   "All tiles, tokens and doors are as printed; several cards corrected",
-   "Our own side adventures and cards are out",
-   "All 15 villains and the rules of the adventures were compared; seven adventures corrected",
-   "A missing adventure of Duskholm is in",
-   "Several choices are yours now: the order of cards, map edges, who rides along",
-   "Oskar, Nela, Runa, Pim and Ulrich join the camp with 49 powers",
-   "The Host heals only when he hits, as printed",
-   "The computer heroes play three hard adventures better",
-   "Stops 17 to 22 in Duskholm, open from the start",
-   "All 50 powers of the five new heroes are in",
-   "The chapel and robbing the Host follow the printed rules, so they are harder",
-   "The Hollow Range: nine adventures with cracks, stances and allies",
-   "The Four Quarrels: thirteen adventures as one long story, with a town, a shop and traps",
-   "Switch them on under Boxes and cards",
-   "The dungeon is now in 3D, with a real 20-sided die. Weak devices keep the flat table.",
-   "New region: The Upside-down Peak, thirteen adventures with a town and a shop. Switch it on under Boxes and cards.",
-   "Level 2 now costs its experience, and a lost game says what felled the hero.",
-   "Playing Come and Get It no longer stops the game.",
-   "Clearer 3D figures in a crowd.",
-   "The first adventure now shows three stages: walk and strike, beyond the edge, the mountain is awake."
   ],
   "check": ""
  },
