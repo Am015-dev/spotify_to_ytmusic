@@ -253,11 +253,26 @@
 | Gold belongs to all | replaces: Each hero has a purse; a shop between the adventures | in | quarrel-test.js: the long story |
 | Heroes win together | exception: In the last adventure one of them can change sides | in | quarrel-test.js: d13: who listens to the dragon |
 
-### Box E (?, ?): not started
+### Fernhorn (box E) (?, SET.fern, off, no button on the page: data and rules are in the engine, pictures and pages are step 2): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| The whole box: heroes, monsters, villains, tiles, cards and adventures | 13 | 0 | missing: adventures counted; see content/todo.md and BOXES.md; not started | LIST |
+| Heroes, levels 1 and 2 | 5 | 5 | in: Gesine, Albrecht, Moritz, Barbara, Veit | INDEX |
+| Power cards | 54 | 54 | in | INDEX |
+| Monster cards, 20 kinds | 46 | 46 | in | INDEX |
+| Villains | 8 | 8 | in | INDEX |
+| Allies and animal shapes | 5 | 5 | in | INDEX |
+| Encounters, 30 kinds | 42 | 42 | in: no 173 is second hand, one source | INDEX |
+| Trap cards | 17 | 17 | in | INDEX |
+| Spells | 10 | 10 | in: eight are the same cards as in box F | INDEX |
+| Treasures | 46 | 37 | part: nine printed cards are unread, see the next line | INDEX |
+| Treasures no 121 to 126, 140, 141 and 213 | 9 | 0 | not public: effect stands in no source we may read; 213 is the sword won in adventure 9. Second search on 28 Dec: no workshop mod holds this box's cards. Out of play | NOT FOUND |
+| Trap tokens | 41 | 41 | in | BOOK |
+| Advance tokens with a known price | 20 | 3 | part: reroll 500, +1 damage 700, recharge 900 | BOOK |
+| Advance tokens, price unread | 17 | 0 | not public: the kinds are known, the prices are not. Not sold | NOT FOUND |
+| Tiles, 40 and 5 double ones | 45 | 45 | in | PHOTO |
+| Adventures | 13 | 13 | in | BOOK |
+| Campaign | 1 | 1 | in | BOOK |
 
 ### The Upside-down Peak (box F) (?, SET.peak, off by default; its own map, a campaign with a market, or any stop alone): incomplete
 

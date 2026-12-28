@@ -1,10 +1,15 @@
 # Missing boxes of the series
 
+Box E, step 1 is done (28 Dec): data and rules are in the engine (src/fern*.js, fern-test.js, sim-fern.js), switch `fern`, off, without a button. Step 2 = pictures and pages: figures of 5 heroes, 3 animals, 17 monsters, 8 villains, 3 allies; pictures of 54 powers, 30 encounters, 17 trap cards, 2 spells, 25 treasures, 40 tiles and 5 double ones (themes `fern` and `ferntomb`); the map panel, 13 place cards, the voices (`says`) and the campaign pages (port, fort, top, tomb); words for its questions and films for its events (names in fernrules.js and fernheroes.js: `eshape`, `eturn`, `eweb`, `ecoat`, `espark`, `ecarry`, `epicked`, `echild`, `eholder`, `elost`, ...). Then the switch gets its button in src/boxpage.js. Open:
+- Unread, needs photos of the printed pieces: treasures no 121 to 126, 140, 141, 213; the price of 17 advance tokens. Looked again on 28 Dec: no workshop mod has the cards of this box (only tiles), web search gives shops and rule texts.
+- Hard for the companions in the campaign: adventure 6 (22 % of the tries) and 13 (15 %). One game of each followed move by move: no rule fault, the printed numbers stay.
+
+Found on the way, not changed (old boxes play as before): companions never use help cards and things of box F without a blow, because src/ai.js asks for boxes c, d and e only. Adding f there would make its adventures easier for them.
+
 Looked at 27 Dec: our two box files, BOXES.md (full research with sources) and a mod search. Rules: BOXES.md sections 3 and 6. No box newer than G is known.
 
 | box | pieces | new rules it needs |
 |---|---|---|
-| E (13) | 5 heroes, 46 monster cards, 8 villains, 40 tiles, 42 encounters, 46 treasures, 54 power cards, trap and spell cards | campaign, trap cards, spells, chests, events |
 | G, expansion (9) | 0 heroes, 55 monster cards, 2 villains, 23 tiles, 38 encounters, 40 adventure cards | needs a full box; village, traps, spells |
 | new print of B (2027) | new pictures, same play | none |
 

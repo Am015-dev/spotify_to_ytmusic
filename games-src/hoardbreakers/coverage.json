@@ -1681,15 +1681,141 @@
   },
   {
    "id": "x4",
-   "name": "Box E",
+   "name": "Fernhorn (box E)",
+   "switch": "SET.fern, off, no button on the page: data and rules are in the engine, pictures and pages are step 2",
    "items": [
     {
-     "what": "The whole box: heroes, monsters, villains, tiles, cards and adventures",
-     "published": 13,
+     "what": "Heroes, levels 1 and 2",
+     "published": 5,
+     "ours": 5,
+     "state": "in",
+     "source": "INDEX",
+     "note": "Gesine, Albrecht, Moritz, Barbara, Veit",
+     "test": "fern-test.js: heroes, levels"
+    },
+    {
+     "what": "Power cards",
+     "published": 54,
+     "ours": 54,
+     "state": "in",
+     "source": "INDEX",
+     "test": "fern-test.js: every power has had its position"
+    },
+    {
+     "what": "Monster cards, 20 kinds",
+     "published": 46,
+     "ours": 46,
+     "state": "in",
+     "source": "INDEX",
+     "test": "fern-test.js: every monster card has had its position"
+    },
+    {
+     "what": "Villains",
+     "published": 8,
+     "ours": 8,
+     "state": "in",
+     "source": "INDEX",
+     "test": "fern-test.js: every villain has had its position"
+    },
+    {
+     "what": "Allies and animal shapes",
+     "published": 5,
+     "ours": 5,
+     "state": "in",
+     "source": "INDEX",
+     "test": "fern-test.js: Kohlrabi, the spider, three animals"
+    },
+    {
+     "what": "Encounters, 30 kinds",
+     "published": 42,
+     "ours": 42,
+     "state": "in",
+     "source": "INDEX",
+     "note": "no 173 is second hand, one source",
+     "test": "fern-test.js: every encounter has had its position"
+    },
+    {
+     "what": "Trap cards",
+     "published": 17,
+     "ours": 17,
+     "state": "in",
+     "source": "INDEX",
+     "test": "fern-test.js: every trap card has had its position"
+    },
+    {
+     "what": "Spells",
+     "published": 10,
+     "ours": 10,
+     "state": "in",
+     "source": "INDEX",
+     "note": "eight are the same cards as in box F",
+     "test": "fern-test.js and peak-test.js: cast by a monster and by a hero"
+    },
+    {
+     "what": "Treasures",
+     "published": 46,
+     "ours": 37,
+     "state": "part",
+     "source": "INDEX",
+     "note": "nine printed cards are unread, see the next line",
+     "test": "fern-test.js: every treasure we can read has had its position"
+    },
+    {
+     "what": "Treasures no 121 to 126, 140, 141 and 213",
+     "published": 9,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST",
-     "note": "adventures counted; see content/todo.md and BOXES.md; not started"
+     "state": "not public",
+     "source": "NOT FOUND",
+     "note": "effect stands in no source we may read; 213 is the sword won in adventure 9. Second search on 28 Dec: no workshop mod holds this box's cards. Out of play"
+    },
+    {
+     "what": "Trap tokens",
+     "published": 41,
+     "ours": 41,
+     "state": "in",
+     "source": "BOOK",
+     "test": "fern-test.js: trap tokens"
+    },
+    {
+     "what": "Advance tokens with a known price",
+     "published": 20,
+     "ours": 3,
+     "state": "part",
+     "source": "BOOK",
+     "note": "reroll 500, +1 damage 700, recharge 900",
+     "test": "fern-test.js: 3 of 20 advance tokens"
+    },
+    {
+     "what": "Advance tokens, price unread",
+     "published": 17,
+     "ours": 0,
+     "state": "not public",
+     "source": "NOT FOUND",
+     "note": "the kinds are known, the prices are not. Not sold"
+    },
+    {
+     "what": "Tiles, 40 and 5 double ones",
+     "published": 45,
+     "ours": 45,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "fern-test.js: 50 tile pieces as printed"
+    },
+    {
+     "what": "Adventures",
+     "published": 13,
+     "ours": 13,
+     "state": "in",
+     "source": "BOOK",
+     "test": "fern-test.js: each to its win and its loss; sim-fern.js"
+    },
+    {
+     "what": "Campaign",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "test": "fern-test.js: the long story"
     }
    ]
   },

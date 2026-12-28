@@ -105,7 +105,7 @@ Things and rules: how many are in with the published number and function. A box 
 | hoardbreakers | Duskholm (box B) | 32 of 32 | 58 of 58 | 0 | 0 | 0 | 0 | complete |
 | hoardbreakers | The Hollow Range (box C) | 14 of 16 | 12 of 12 | 2 | 0 | 0 | 0 | incomplete |
 | hoardbreakers | The Four Quarrels (box D) | 12 of 12 | 7 of 7 | 0 | 0 | 0 | 0 | complete |
-| hoardbreakers | Box E | 0 of 1 | 0 of 0 | 0 | 0 | 1 | 0 | not started |
+| hoardbreakers | Fernhorn (box E) | 12 of 16 | 0 of 0 | 2 | 0 | 0 | 2 | incomplete |
 | hoardbreakers | The Upside-down Peak (box F) | 15 of 16 | 0 of 0 | 0 | 0 | 0 | 1 | incomplete |
 | hoardbreakers | Expansion G (needs a full box) | 0 of 1 | 0 of 0 | 0 | 0 | 1 | 0 | not started |
 | hollowbough | The base game | 68 of 77 | 216 of 223 | 0 | 16 | 0 | 0 | incomplete |
