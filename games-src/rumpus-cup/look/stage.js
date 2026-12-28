@@ -1,12 +1,12 @@
 /* Rumpus Cup look, part 6: the stage (RC.stage). It turns a list of events into one timeline and plays it: 1x, 2x, pause, skip, jump to any event. A picture is a
    pure function of the time, so a jump always shows the right one. The events are listed in STAGE.md; the drawing is film.js. */
 RC.stage = (function (RC, RCF) { 'use strict';
-  var FPS = 12, clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); }, mix = function (a, b, u) { return a + (b - a) * u; }, soft = function (u) { return u * u * (3 - 2 * u); }, out = function (u) { return 1 - Math.pow(1 - u, 3); };
+  var FPS = 12, JOKE = .62, clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); }, mix = function (a, b, u) { return a + (b - a) * u; }, soft = function (u) { return u * u * (3 - 2 * u); }, out = function (u) { return 1 - Math.pow(1 - u, 3); };
   function blank() { return { on: 0, x: 0, y: 0, z: 0, face: 0, rx: 0, rz: 0, mid: 0, sx: 1, sy: 1, sz: 1, k: 1, fl: 0, fr: 0, ex: 0, es: 1, ep: 1, ez: 0, badge: 0, n: 0, pop: 0, wet: 0, f: 0, to: null, o: null }; }
 
   /* ---- a list of events becomes tracks: per figure or thing pieces [from, to, what it does to the pose] ---- */
   function build(list, plan, tall, score) {
-    var X = { tracks: {}, look: [[0, null]], says: [[0, '']], sums: [], holds: [[0, null]], tags: [], sounds: [], scores: [[0, score.slice()]], start: [], still: [], cast: {}, end: 0 }, m = { pos: {}, tall: tall, wet: wet }, t = 0, line = [], hold = null, under = [], bench = [[], []], free = {}, afloat = {}, small = {};
+    var X = { tracks: {}, look: [[0, null]], says: [[0, '']], hits: [], sums: [], holds: [[0, null]], tags: [], sounds: [], scores: [[0, score.slice()]], start: [], still: [], cast: {}, end: 0 }, m = { pos: {}, tall: tall, wet: wet }, t = 0, line = [], hold = null, under = [], bench = [[], []], free = {}, afloat = {}, small = {};
     function seg(id, a, d, fn) { (X.tracks[id] = X.tracks[id] || []).push([a, a + d, fn]); }
     function hop(id, a, d, from, to, n, h, o) {   // n hops, flat before and after each, long in the air
       n = n || 1; seg(id, a, d, function (u, q) {
@@ -29,6 +29,8 @@ RC.stage = (function (RC, RCF) { 'use strict';
     function wet(s, i) { var c = plan.splash[s < 0 ? 0 : 1], w = [c[0] + s * (i || 0) * (tall ? .25 : .5), -.35, c[1] + ((i || 0) % 2 ? .45 : 0)]; m.lastWet = w; return w; }
     function row(s, i, n) { var c = jetty(s), L = s < 0 ? 4 : 2.7, w = Math.min(.78, L / Math.max(1, n - 1)); return [c[0] + s * (2.2 - i * w), .2, c[1] + .78]; }   // the older attackers, small, along the front edge, each with its number
     m.blank = blank; m.seg = seg; m.hop = hop; m.fly = fly; m.sound = sound; m.off = off; m.drift = drift;
+    // the tools of a knock with its clock running a little faster: the joke stays whole, only shorter
+    function brisk(t0) { var w = Object.create(m), z = function (a) { return t0 + (a - t0) * JOKE; }; w.seg = function (id, a, d, fn) { seg(id, z(a), d * JOKE, fn); }; w.hop = function (id, a, d, f, to, n, h, o) { hop(id, z(a), d * JOKE, f, to, n, h, o); }; w.fly = function (id, a, d, f, to, h, sp, o) { fly(id, z(a), d * JOKE, f, to, h, sp, o); }; w.sound = function (a, k) { sound(z(a), k); }; w.off = function (id, a) { off(id, z(a)); }; w.drift = function (id, a) { drift(id, z(a)); }; return w; }
     var eyes = function (id) { return RCF.F[X.cast[id].fig].eyes; };
     m.faceOf = function (id) { var e = eyes(id); return [0, (e[0][1] + e[1][1]) / 2 - .16, Math.max(e[0][2], e[1][2]) + .12]; }; m.headOf = function (id) { var e = eyes(id); return (e[0][1] + e[1][1]) / 2 - .2; }; m.waistOf = function (id) { return Math.max(.42, m.headOf(id) * .62); };
     function fresh(e, a) { if (!RCF.F[e.fig]) throw new Error('stage: no figure called ' + e.fig); var c = X.cast[e.id] = X.cast[e.id] || { id: e.id, order: Object.keys(X.cast).length }; c.fig = e.fig; c.side = e.side; small[e.id] = 0; seg(e.id, a, 0, function (u, q) { Object.assign(q, blank(), { n: e.n || 0 }); }); m.pos[e.id] = gate(e.side); free[e.id] = a; afloat[e.id] = null; }
@@ -40,7 +42,7 @@ RC.stage = (function (RC, RCF) { 'use strict';
     }
     function sit(id, s, key, now) {   // to its place on the bench: from the water, from the raft or fresh from the gate
       var b = bench[s < 0 ? 0 : 1], i = b.findIndex(function (p) { return p && p.key === key; }), a = Math.max(t, free[id] || 0), first; if (i < 0) { i = b.indexOf(null); if (i < 0) i = b.length; if (i > 5) return a; b[i] = { key: key, ids: [] }; first = true; } b[i].ids.push(id);
-      var to = seat(s, i), o = { k: .7, face: -s * .5, rz: 0, badge: 0 }, w = afloat[id];
+      var to = seat(s, i), o = { k: .58, face: -s * .5, rz: 0, badge: 0 }, w = afloat[id];
       if (now) { seg(id, a, 0, function (u, q) { q.on = 1; q.x = to[0]; q.y = to[1]; q.z = to[2]; Object.assign(q, o); }); m.pos[id] = to; }
       else if (w) {
         var at = [to[0], w[1], tall ? (s < 0 ? 2.5 : -2.35) : (s < 0 ? 1.75 : 1.3)]; seg(id, a, 1.1, function (u, q) { q.x = mix(w[0], at[0], u); q.z = mix(w[2], at[2], u); q.y = -.68 + .1 * Math.sin(u * 19); q.rz = .22 * Math.sin(u * 19); q.fl = 1.5 + Math.sin(u * 19) * 1.3; q.fr = 1.5 - Math.sin(u * 19) * 1.3; q.ep = 1; q.face = at[0] > w[0] ? .8 : -.8; });
@@ -50,8 +52,8 @@ RC.stage = (function (RC, RCF) { 'use strict';
     }
     function leave(id, s, a) {   // goes home or back into the cards
       a = Math.max(a, free[id] || 0); var b = bench[s < 0 ? 0 : 1], i = b.findIndex(function (p) { return p && p.ids.indexOf(id) >= 0; }), from = m.pos[id], w = afloat[id];
-      gone(id); if (i >= 0) { if (b[i]) a = Math.max(a, free[b[i].ids[0]]); tag(a, s, i); if (b[i]) { var next = b[i].ids[0], to = seat(s, i); seg(next, a, 0, function (u, q) { Object.assign(q, { on: 1, x: to[0], y: to[1], z: to[2], k: .7, rz: 0, wet: 0, face: -s * .5 }); }); } }
-      if (w) seg(id, a, 1, function (u, q) { q.on = u < 1; q.y = mix(-.6, -2.2, u * u); q.fl = q.fr = 2.9; }); else { var k = i >= 0 ? .7 : small[id] ? .5 : 1; hop(id, a, .8, from, gate(s), 2, .7, { k: k, badge: 0 }); off(id, a + .8); } free[id] = a + 1; afloat[id] = null; m.pos[id] = gate(s); return a + .8;
+      gone(id); if (i >= 0) { if (b[i]) a = Math.max(a, free[b[i].ids[0]]); tag(a, s, i); if (b[i]) { var next = b[i].ids[0], to = seat(s, i); seg(next, a, 0, function (u, q) { Object.assign(q, { on: 1, x: to[0], y: to[1], z: to[2], k: .58, rz: 0, wet: 0, face: -s * .5 }); }); } }
+      if (w) seg(id, a, 1, function (u, q) { q.on = u < 1; q.y = mix(-.6, -2.2, u * u); q.fl = q.fr = 2.9; }); else { var k = i >= 0 ? .58 : small[id] ? .5 : 1; hop(id, a, .8, from, gate(s), 2, .7, { k: k, badge: 0 }); off(id, a + .8); } free[id] = a + 1; afloat[id] = null; m.pos[id] = gate(s); return a + .8;
     }
 
     var DO = {
@@ -59,27 +61,27 @@ RC.stage = (function (RC, RCF) { 'use strict';
         var raft = e.how === 'raft', to; fresh(e, t); if (raft) { hold = e.id; under = []; to = centre(e.side); X.holds.push([t + (e.there ? 0 : 1), e.id]); } else {   // the two newest stand in front, large; from the third on the older ones step into the row
           var i = line.length, old = line[i - 2]; to = spot(e.side, i % 2); if (i > 1) line.slice(0, i - 1).forEach(function (id, j) { var p = row(e.side, j, i - 1), was = m.pos[id]; if (id !== old && Math.abs(p[0] - was[0]) < .01) return; if (e.there) seg(id, t, 0, function (u, q) { Object.assign(q, { x: p[0], y: p[1], z: p[2], k: .5, badge: 2 }); }); else hop(id, t, .5, was, p, 1, .3, { k: .5, badge: 2 }); m.pos[id] = p; small[id] = 1; }); line.push(e.id);
         } var o = { face: -e.side * (raft ? .75 : .55), badge: 1 }; eye(t, e.id); say(t, e.text);
-        if (e.there) { seg(e.id, t, 0, function (u, q) { Object.assign(q, { on: 1, x: to[0], y: to[1], z: to[2] }, o); }); m.pos[e.id] = to; return raft ? 1.3 : 0; } hop(e.id, t, 1.05, gate(e.side), to, 2, 1, o); return raft ? 2.2 : 1.1;
+        if (e.there) { seg(e.id, t, 0, function (u, q) { Object.assign(q, { on: 1, x: to[0], y: to[1], z: to[2] }, o); }); m.pos[e.id] = to; return raft ? 1.3 : 0; } hop(e.id, t, raft ? 1 : .65, gate(e.side), to, 2, 1, o); return raft ? 1.3 : .55;
       },
-      add: function (e) { say(t, e.text); eye(t, e.id); seg(e.id, t, 0, function (u, q) { q.n = e.n; }); seg(e.id, t, .5, function (u, q) { q.pop = u < .4 ? 1 : 0; q.sy = u < 1 ? 1 + .2 * Math.sin(u * 6.3) : 1; q.ep = u < 1 ? 1.15 : 1; }); sound(t, 'pop'); return e.text ? 1.1 : .6; },
-      sum: function (e) { X.sums.push([t, e.side, e.got, e.ok]); say(t, e.text); sound(t, 'pat'); return e.ok ? .9 : 1.3; },
+      add: function (e) { say(t, e.text); eye(t, e.id); seg(e.id, t, 0, function (u, q) { q.n = e.n; }); seg(e.id, t, .5, function (u, q) { q.pop = u < .4 ? 1 : 0; q.sy = u < 1 ? 1 + .2 * Math.sin(u * 6.3) : 1; q.ep = u < 1 ? 1.15 : 1; }); sound(t, 'pop'); return e.text ? 1.1 : .45; },
+      sum: function (e) { X.sums.push([t, e.side, e.got, e.ok]); say(t, e.text); sound(t, 'pat'); return e.ok ? .45 : .75; },
       knock: function (e) {
         var id = hold, s = X.cast[id].side, a = line[line.length - 1], v = s, kind = RCF.F[e.kind] ? e.kind : X.cast[a].fig, all = under.slice();
         ['toast', 'tea', 'puddle', 'lips', 'plunger', 'bucket', 'ring'].forEach(function (p) { seg('p:' + p, t, 0, function (u, q) { Object.assign(q, blank()); }); }); wet(v); eye(t, a);
-        var r = (RC.KNOCKS[kind] || RC.ownKnock(RCF.F[kind].knock))({ a: a, b: id, v: v, t: t, hold: m.pos[id], m: m }); say(r.hit, e.text || r.say); eye(r.hit, id); X.sums.push([r.hit, 0, 0]); X.holds.push([r.hit, null]); splash(id, r.land, wet(v), 0);
+        var r = (RC.KNOCKS[kind] || RC.ownKnock(RCF.F[kind].knock))({ a: a, b: id, v: v, t: t, hold: m.pos[id], m: brisk(t) }); r.hit = t + (r.hit - t) * JOKE; r.land = t + (r.land - t) * JOKE; X.hits.push([r.hit, e.text || r.say]); say(r.hit, e.text || r.say); eye(r.hit, id); X.sums.push([r.hit, 0, 0]); X.holds.push([r.hit, null]); var over = (X.tracks[a] || []).reduce(function (n, q) { return Math.max(n, q[1]); }, 0); splash(id, r.land, wet(v), 0);
         all.forEach(function (h, i) { var w = wet(v, i + 1), p = m.pos[h], z = r.hit + .25 + i * .2; fly(h, z, .7, p, w, 1.1, function (u, q) { q.rz = -v * u * 5; q.k = .6; }); splash(h, z + .7, w, i + 1); });
-        wet(v); X.still[X.still.length - 1] = r.hit + .15; hold = null; under = []; X.lastKnock = { hit: r.hit, land: r.land, kind: kind }; return r.land + .2 - t;
+        wet(v); X.still[X.still.length - 1] = r.hit + .15; hold = null; under = []; X.lastKnock = { hit: r.hit, land: r.land, kind: kind }; return Math.min(r.land + .2, Math.max(r.hit + .7, Math.min(over, r.hit + .9))) - t;
       },
       bench: function (e) { var on = X.cast[e.id] && (afloat[e.id] || m.pos[e.id]) && !e.fresh, was = on && (line.indexOf(e.id) >= 0 || under.indexOf(e.id) >= 0); if (!on) fresh(e, t); if (was) gone(e.id); say(t, e.text); var w = afloat[e.id], z = sit(e.id, e.side, e.place || e.fig || e.id, e.there); return e.there ? 0 : w && !e.text ? 0 : Math.min(1.2, z - t + .1); },
       raft: function (e) {
-        var id = e.id, s = e.side, c = centre(s), p = m.pos[id]; gone(id); hop(id, t, .4, p, c, 1, .35, { face: -s * .75, badge: 1, sx: 1, rz: 0, rx: 0, ep: 1, es: 1, ez: 0, ex: 0 }); if (e.n != null) seg(id, t, 0, function (u, q) { q.n = e.n; });
-        under = line.slice(); line = []; under.forEach(function (h, i) { hop(h, t + .1 * i, .8, m.pos[h], lie(s, i), 2, .6, { k: .6, badge: 0, face: -s * .3 }); }); hold = id; X.holds.push([t, id]); eye(t + .1, id); say(t, e.text); return 1.5;
+        var id = e.id, s = e.side, c = centre(s), p = m.pos[id]; gone(id); X.tracks[id] = X.tracks[id].filter(function (q) { return q[0] < t; }); hop(id, t, .4, p, c, 1, .35, { face: -s * .75, badge: 1, sx: 1, rz: 0, rx: 0, ep: 1, es: 1, ez: 0, ex: 0 }); if (e.n != null) seg(id, t, 0, function (u, q) { q.n = e.n; });
+        under = line.slice(); line = []; under.forEach(function (h, i) { hop(h, t + .1 * i, .8, m.pos[h], lie(s, i), 2, .6, { k: .6, badge: 0, face: -s * .3 }); }); hold = id; X.holds.push([t, id]); eye(t + .1, id); say(t, e.text); return .62;
       },
       leave: function (e) { say(t, e.text); if (!X.cast[e.id]) return e.text ? 1.2 : 0; var z = leave(e.id, e.side, t); return z - t + .2; },
-      effect: function (e) { say(t, e.text); if (e.id != null && X.cast[e.id] && m.pos[e.id]) { eye(t, e.id); seg(e.id, Math.max(t, free[e.id] || 0), .5, function (u, q) { q.sy = u < 1 ? 1 + .22 * Math.sin(u * 6.3) : 1; q.fl = q.fr = u < 1 ? 1.8 : 0; }); sound(t, 'pop'); } return 1.4; },
+      effect: function (e) { say(t, e.text); if (e.id != null && X.cast[e.id] && m.pos[e.id]) { eye(t, e.id); seg(e.id, Math.max(t, free[e.id] || 0), .5, function (u, q) { q.sy = u < 1 ? 1 + .22 * Math.sin(u * 6.3) : 1; q.fl = q.fr = u < 1 ? 1.8 : 0; }); sound(t, 'pop'); } return 1.2; },
       won: function (e) {
         say(t, e.text); var c = X.scores[X.scores.length - 1][1].slice(); c[e.side < 0 ? 0 : 1]++; X.scores.push([t, c]); X.sums.push([t, 0, 0]); eye(t + .4, hold); sound(t, 'pop');
-        Object.keys(X.cast).forEach(function (id, i) { if (X.cast[id].side !== e.side || (id !== String(hold) && !bench[e.side < 0 ? 0 : 1].some(function (p) { return p && String(p.ids[0]) === id; }))) return; var y = m.pos[id][1], a = Math.max(t + .2 + i % 3 * .1, free[id] || 0); seg(id, a, 1.7, function (u, q) { var j = Math.abs(Math.sin(u * 9.42)); q.y = y + (u < 1 ? .35 * j : 0); q.fl = q.fr = u < 1 ? 2.7 : 0; q.sy = u < 1 ? .88 + .2 * j : 1; }); }); return 3;
+        Object.keys(X.cast).forEach(function (id, i) { if (X.cast[id].side !== e.side || (id !== String(hold) && !bench[e.side < 0 ? 0 : 1].some(function (p) { return p && String(p.ids[0]) === id; }))) return; var y = m.pos[id][1], a = Math.max(t + .2 + i % 3 * .1, free[id] || 0); seg(id, a, 1.7, function (u, q) { var j = Math.abs(Math.sin(u * 9.42)); q.y = y + (u < 1 ? .35 * j : 0); q.fl = q.fr = u < 1 ? 2.7 : 0; q.sy = u < 1 ? .88 + .2 * j : 1; }); }); return 2.2;
       }
     };
     list.forEach(function (e, i) { X.start[i] = t; X.still.push(null); if (!DO[e.e]) throw new Error('stage: no event called ' + e.e); var d = DO[e.e](e, i); if (X.still[i] == null) X.still[i] = t + Math.max(0, d - .05); t += d; });
@@ -100,7 +102,8 @@ RC.stage = (function (RC, RCF) { 'use strict';
   function turn() {   // called on every page frame; draws 12 times a second and stops for good when the list is over
     frame = 0; if (!going) return; var n = performance.now(), k = Math.floor((n - real) * FPS / 1000); if (document.hidden) { real = n; } else if (k > 0) {
       real += k * 1000 / FPS; var was = at; at = Math.min(X.end, Math.round((at + Math.min(k, 24) * speed / FPS) * 1e4) / 1e4); draw(); F.pace();
-      var heard = {}; X.sounds.forEach(function (s) { if (s[0] > was + 1e-6 && s[0] <= at + 1e-6 && !heard[s[1]]) { heard[s[1]] = 1; RC.sound.play(s[1]); } });
+      var heard = {}; if (O.onHit) X.hits.forEach(function (s) { if (s[0] > was + 1e-6 && s[0] <= at + 1e-6) O.onHit(s[1]); });
+      X.sounds.forEach(function (s) { if (s[0] > was + 1e-6 && s[0] <= at + 1e-6 && !heard[s[1]]) { heard[s[1]] = 1; RC.sound.play(s[1]); } });
       if (at >= X.end) { going = false; if (O.onEnd) O.onEnd(); return; }
     } wake();
   }

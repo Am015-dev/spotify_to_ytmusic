@@ -4,7 +4,7 @@
   const flip = (ev, me) => me ? ev.map(e => { const o = { ...e, side: 1 - e.side }; if (e.winner != null) o.winner = 1 - e.winner; return o; }) : ev;
   const fresh = left => ({ raft: null, line: [], bench: [[], []], home: [[], []], left: left.slice(), sum: null, over: null, gone: false, fans: [0, 0], turn: null });
   // cards each side brought: the first card it plays says how many are left; gifts and lifts before that are taken off again
-  function start(ev) { return [0, 1].map(s => { let d = 0; for (const e of ev) { if (e.side !== s) continue; if (e.e === 'play') return e.left + 1 - d; if (e.e === 'gift' || e.e === 'lift') d++; if (e.e === 'pushed') d--; if (e.e === 'home' && e.deck) d--; } return Math.max(0, -d); }); }
+  function start(ev) { return ev.left0 ||  [0, 1].map(s => { let d = 0; for (const e of ev) { if (e.side !== s) continue; if (e.e === 'play') return e.left + 1 - d; if (e.e === 'gift' || e.e === 'lift') d++; if (e.e === 'pushed') d--; if (e.e === 'home' && e.deck) d--; } return Math.max(0, -d); }); }
   // which 'home' events take a card from the deck (not from the bench, the raft or a pile)? Found once by walking through, written on the event
   function prepare(ev) { const T = fresh([0, 0]); let last = null; for (const e of ev) { if (e.e === 'home') { const on = T.bench[e.side].some(b => b.c.includes(e.c)), raft = T.raft && T.raft.c === e.c; e.deck = !on && !raft && !(last && last.e === 'gone'); } step(T, e, () => ''); last = e; } return ev; }
   function step(T, e, name) {
@@ -27,19 +27,19 @@
   }
   function at(ev, i, name) { const T = fresh(start(ev)); for (let j = 0; j <= i && j < ev.length; j++) step(T, ev[j], name); return T; }
 
-  // ---- one line per event. R: name of the side above; me: false when two others play (L: name of the side below)
+  // ---- one line per event ('' = the line before stays: the sum names the attacker, 'raft' tells the whole knock). R: name of the side above; me: false when two others play (L: name of the side below)
   function words(ev, i, id, R, L) {
     const e = ev[i], me = e.side === 0 && !L, W = e.side === 0 ? (L || 'You') : R, n = c => K[id(c)].name, my = me ? 'Your' : W + (/s$/.test(W) ? '’' : '’s'), v = (a, b) => W + ' ' + (me || W !== 'Driftwood' ? a : b), x = e.c != null ? n(e.c) : '';
     const by = w => { const k = K[w]; return k ? k.name : ''; };
     switch (e.e) {
       case 'start': return e.why === 'toss' ? `A toss decides: ${me ? 'you begin' : v('begin', 'begins')}.` : `${v('hold', 'holds')} the later trophy and ${me || W !== 'Driftwood' ? 'begin' : 'begins'}.`;
-      case 'play': return e.how === 'open' ? `${my} ${x} stands on the raft first.` : `${my} ${x} attacks.`;
+      case 'play': return e.how === 'open' ? `${my} ${x} stands on the raft first.` : '';
       case 'turn': return `${v('attack', 'attacks')}. The raft holds ${e.need}.`;
       case 'bonus': return `${x} ${e.n > 0 ? '+' + e.n : e.n}: ${short(K[id(e.c)].text)}`;
       case 'sum': { const why = {}; e.cards.forEach(c => c.plus.forEach(([m, w]) => { if (w !== id(c.c)) why[w] = (why[w] || 0) + m; })); const P = Object.entries(why).map(([w, m]) => `${by(w)} ${m > 0 ? '+' + m : m}`), on = {}; e.raft.plus.forEach(([m, w]) => on[w] = (on[w] || 0) + m); const own = Object.entries(on).map(([w, m]) => `${by(w)} ${m > 0 ? '+' + m : m}`);
-        const sum = e.cards.length > 1 ? e.cards.map(c => c.sum).join(' + ') + ' = ' + e.got : String(e.got); return `${sum} against ${e.need}. ${e.won ? 'Enough!' : 'Not enough.'}${P.length ? ' (' + P.join(', ') + ')' : own.length && !e.won && e.cards.length === 1 ? ' (On the raft: ' + own.join(', ') + ')' : ''}`; }
-      case 'knock': return `${my} ${x} is knocked off: ${e.got} against ${e.need}.`;
-      case 'raft': return `${my} ${x} takes the raft and holds ${e.holds}.`;
+        const sum = e.cards.length > 1 ? e.cards.map(c => c.sum).join(' + ') + ' = ' + e.got : String(e.got); const who = n(e.cards[e.cards.length - 1].c); return `${who}${e.cards.length > 1 ? ' joins' : ''}: ${sum} against ${e.need}. ${e.won ? 'Enough!' : 'Not enough.'}${P.length ? ' (' + P.join(', ') + ')' : own.length && !e.won && e.cards.length === 1 ? ' (On the raft: ' + own.join(', ') + ')' : ''}`; }
+      case 'knock': return '';
+      case 'raft': { let k = i; while (k && ev[k].e !== 'knock') k--; const q = ev[k]; return q.e === 'knock' ? `${me ? 'Your ' : ''}${x} knocks ${n(q.c)} off, ${q.got} against ${q.need}, and holds ${e.holds}.` : `${my} ${x} takes the raft and holds ${e.holds}.`; };
       case 'bench': { const T = at(ev, i, n), B = T.bench[e.side], g = B.find(b => b.n === n(e.c)); return e.why === 'pushed' || g.c.length < 2 ? `${x} sits down: ${B.length} of 6 places taken.` : `${x} shares a place: still ${B.length} of 6.`; }
       case 'nobench': return `No place left for ${x}: six other names sit there.`;
       case 'home': return `${my} ${x} goes home${e.by != null && e.by !== e.c ? ` (${n(e.by)})` : ''}.`;
