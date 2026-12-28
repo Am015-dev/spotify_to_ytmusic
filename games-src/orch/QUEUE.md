@@ -20,4 +20,5 @@ Status: ready, running, look (coordinator looks), owner (waits for his yes), blo
 | 18 | Crumb Robbery, Dome Sweet Dome, Pancake Derby, Rumpus Cup: tables in the quality of `games/test/crumb-train/` (path traced set and poses); the flat ones are rejected (owner 19:49) | running since 19:51 | Opus x4 | 1 | still after 35 min, then playable |
 | 20 | Nightrun flight: near camera, plated ships in (judges 5 to 6 of 7), playable on the test page; owner's note 21:34 "bullets transparent" | running since 21:36 | Opus | 0 | hits seen and felt; after that: real car models, torn wrecks, shots that light walls |
 | 21 | Nebula Aces: Ember from plates done (6 of 10, on the test page); enemy ships next | owner | Opus | 0 | his word on one ship |
-| 22 | Redline night: camera, cars, light after the taxi example; reason of the guard | running since 21:00 | Opus | 1 | proof/near/round-1 at 21:25 |
+| 22 | Redline night: near camera done (judges 5 to 7), on the test page; owner 21:38 "Lot of clutter" on the phone | running since 21:42 | Opus | 0 | `proof/calm/round-1.jpg` about 22:07 |
+| 23 | Bug tool on the iPhone shows no 3D view | running since 21:42 | Sonnet | 0 | then restart devserve |
