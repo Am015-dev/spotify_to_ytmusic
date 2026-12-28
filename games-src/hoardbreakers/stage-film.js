@@ -26,6 +26,6 @@ const SCENES = {
   if (S.foe) await p.evaluate(() => { HB.act({ t: 'end' }); });
   if (S.enter) await p.evaluate(() => { const o = HBE.apply; HBE.apply = (G, m) => { HBE.apply = o; const k = G.c.foe; G.mons.push({ uid: 99, k, x: 5, y: 2, hp: 6, max: 6 }); return [{ e: 'spawn', uid: 99, k, x: 5, y: 2 }, { e: 'villain', uid: 99, k }]; }; const G = HB.state(); G.heroes[0].x = 3; HB.refresh(); HB.act({ t: 'end' }); });
   if (S.over !== undefined) await p.evaluate(w => { document.querySelectorAll('.cell,.ghost,.fig.tgt').forEach(e => e.classList.contains('fig') ? e.classList.remove('tgt') : e.remove()); document.querySelector('#say').textContent = ''; HB.state().over = { win: !!w, why: 'down' }; HB.finish(); }, S.over);
-  if (!/^d|foe/.test(scene)) await seek(); await run(+secs || S.sec); console.log(scene, dev, k, 'pictures'); await b.close();
+  if (!/^d|foe/.test(scene)) await seek(); await run(+secs || S.sec); console.log(scene, dev, k, 'pictures', JSON.stringify(await p.evaluate(() => ({ calls: HB3K.calls, triangles: HB3K.tris })))); await b.close();
   execSync(`ffmpeg -y -loglevel error -framerate ${1000 / step} -i ${OUT}/%04d.jpg -c:v libx264 -pix_fmt yuv420p -vf "scale=trunc(iw/2)*2:trunc(ih/2)*2" -crf 24 ${OUT}.mp4`);
 })().catch(e => { console.log('FAILED', e.message.slice(0, 600)); process.exit(1); });
