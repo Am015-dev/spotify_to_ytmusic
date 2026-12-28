@@ -278,9 +278,10 @@
     if (M.length < 2) return M[0] && M[0].m;
     var world = function () {
       var H = ED.clone(G), pool = []; H.log = [];
+      if (!o.open) {   // open: only Wren in the first game (first-deal.js)
       H.seats.forEach(function (S, s) { if (s !== me && !H.solo) pool = pool.concat(S.hand); pool = pool.concat(S.deck); }); mixUp(pool, rnd);
       H.seats.forEach(function (S, s) { if (s !== me && !H.solo) S.hand = pool.splice(0, S.hand.length); S.deck = pool.splice(0, S.deck.length); });
-      hide(H, me, rnd); H.seed = (rnd() * 4294967295) >>> 0; H.fast = 1; even(H); return { j: JSON.stringify(H), r: (rnd() * 2147483646 | 0) + 1 };
+      hide(H, me, rnd); } H.seed = (rnd() * 4294967295) >>> 0; H.fast = 1; even(H); return { j: JSON.stringify(H), r: (rnd() * 2147483646 | 0) + 1 };
     };
     for (var step = 0, from = 0; step < o.r.length; step++) {
       var upto = from + o.r[step]; while (worlds.length < upto) worlds.push(world());
@@ -288,7 +289,7 @@
         for (var i = from; i < upto; i++) {
           var H = JSON.parse(worlds[i].j), q = worlds[i].r, rn = function () { return (q = q * 16807 % 2147483647) / 2147483647; }, n = 0;
           ED.play(H, c.m, true);
-          while (!H.over && n < cap) { var s0 = H.cur, bm = best(H, rn, 1); if (!bm || (bm.t === 'draw' && !H.seats[s0].hand.length && !H.seats[bm.seat].deck.length)) { H.over = 'lose'; break; } ED.play(H, bm, true); signal(H, s0); n++; }
+          while (!H.over && n < cap) { var s0 = H.cur, bm = best(H, rn, o.rough && s0 !== me ? o.rough : 1); if (!bm || (bm.t === 'draw' && !H.seats[s0].hand.length && !H.seats[bm.seat].deck.length)) { H.over = 'lose'; break; } ED.play(H, bm, true); signal(H, s0); n++; }
           var pr = progress(H); c.t += H.over === 'win' ? 4 : H.over === 'lose' ? pr * 0.35 + n * 0.004 : pr * 0.5 + 0.5; c.n++;
         }
       });
@@ -309,6 +310,6 @@
     while (!G.over && t < 3000) { var s = G.cur, m = o.policy === 'random' ? randomMove(G, rnd) : o.policy === 'smart' ? think(G, o) : o.policy === 'team' ? teamMove(G) : best(G, rnd); ED.play(G, m); if (o.policy !== 'random') signal(G, s); t++; }
     return G;
   }
-  var B = { W0: W0, TUNE: TUNE, PLAN: PLAN, progress: progress, score: score, best: best, hint: hint, think: think, teamMove: teamMove, signal: signal, stone: stone, TEAM: TEAM, randomMove: randomMove, playGame: playGame };
+  var B = { plan: plan, W0: W0, TUNE: TUNE, PLAN: PLAN, progress: progress, score: score, best: best, hint: hint, think: think, teamMove: teamMove, signal: signal, stone: stone, TEAM: TEAM, randomMove: randomMove, playGame: playGame };
   if (typeof module !== 'undefined' && module.exports) module.exports = B; else root.EDBOT = B;
 })(this);

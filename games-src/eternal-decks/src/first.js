@@ -3,21 +3,21 @@
 (function () {
   var U = window.EDUI, H = U.h, D = document, BOT = window.EDBOT, KEY = 'ed2-first2';
   var GOAL = 'Together, win 4 Stars before anyone runs out of cards.';
-  var F = U.first = { stage: 0, card: null, undo: [], practise: null };
+  var F = U.first = { stage: 0, card: null, undo: [], back: [], begins: {}, practise: null };
   var ls = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) { } }, del: function (k) { try { localStorage.removeItem(k); } catch (e) { } } };
   var N = function (n, c, c2) { return { id: 'L' + (N.i = (N.i || 0) + 1), k: 'n', n: n, c: c2 ? [c, c2] : [c] }; };
-  // the four stages: [name, what is new and my goal (at most 25 words)]
-  var STG = [null, ['Wake a Sleeper', 'Together, win 4 Stars before cards run out. Each turn, place one card. Goal: fill a row, wake a Sleeper.'],
-    ['Curses', 'New: a woken Sleeper’s curse stops some cards. Goal: wake one more Sleeper.'],
-    ['Gems and River', 'New: Gems stop a curse; the River takes stuck cards. Goal: make one Gem.'],
-    ['Win the Stars', 'New: signal stones, Favors and power cards. Goal: win 4 Stars together.']];
+  // the four stages: [name, [label, words] of the opening card (at most 25 words together)]
+  var STG = [null, ['Wake a Sleeper', [['Aim', 'Together, win 4 Stars.'], ['Your turn', 'Play one card.'], ['We lose', 'if one of us cannot play.'], ['Now', 'Fill a row: 8 new cards.']]],
+    ['Curses', [['New', 'A woken Sleeper’s curse stops some cards.'], ['Now', 'Fill a row to wake one more Sleeper.']]],
+    ['Gems and River', [['New', 'A Gem stops a curse. On Sleeper 1-3: a Star.'], ['River', 'takes stuck cards.'], ['Now', 'Pay for a Gem, pick a Sleeper.']]],
+    ['Win the Stars', [['New', 'Stones show plans. A Favor gives Wren a card.'], ['Share', 'Wren needs full rows too.'], ['Now', 'Win 4 Stars. Tap one to see how.']]]];
   var stName = function (n) { return 'Stage ' + n + ' of 4: ' + STG[n][0]; };
-  var opening = function (n) { return { t: stName(n), p: STG[n][1], btns: [['play', 'Play stage ' + n], ['know', 'I know this']] }; };
+  var opening = function (n) { return { t: stName(n), list: STG[n][1], btns: [['play', 'Play stage ' + n], ['know', 'I know this']] }; };
   var name = function (w) { return ED.ETERNALS[w.id].name; };
   var curse = function (w) { return H.curseText(w.id).replace(/ on the rows.*/, '').toLowerCase(); };
 
   // ------------------------------------------------------------ the game state of the first game
-  function start() { var G = ED.newGame({ players: 2, seed: (Date.now() % 100000) + 1 }); G.first = 1; return G; }   // the normal Beginner game for two, Wren opposite
+  function start() { return EDFD.start((Date.now() % 100000) + 1); }   // the normal Beginner game for two, Wren opposite
   function allow() { return !F.card; }
   F.aim = function () { return F.stage === 1 && !F.quiet && !U.G.turn; };
   // after every drawing: which stage it is (style.css keeps quiet what is explained later) and, on my first turn, everything that wins a Star is lit
@@ -27,59 +27,86 @@
     if (on && F.lit && !F.card) bd.querySelectorAll(F.lit).forEach(function (e) { e.classList.add('aim'); });
     if (on && F.aim() && !U.cap && !U.sel.length) bd.querySelectorAll('.starboard,.src,.rec .star,.plaque .star').forEach(function (e) { e.classList.add('aim'); });
   }
-  function save() { if (F.stage) ls.set(KEY, JSON.stringify({ stage: F.stage, G: U.G, begin: F.begin, told: F.told, gemAt: F.gemAt, quiet: F.quiet, opened: F.opened })); }
+  function save() { if (F.stage) ls.set(KEY, JSON.stringify({ stage: F.stage, G: U.G, begin: F.begin, told: F.told, gemAt: F.gemAt, quiet: F.quiet, opened: F.opened, back: F.back, begins: F.begins })); }
   function hooks() { U.allow = allow; U.line = line; U.felt = felt; U.onMove = onMove; U.onSettled = settled; U.onRender = dress; U.show = null; U.nosave = true; }
   function off() { U.show = U.allow = U.line = U.felt = U.onMove = U.onSettled = U.onRender = null; F.stage = 0; F.card = null; F.undo = []; U.nosave = false; }
+  function from(n) { var B = F.begin = F.begins[n]; F.base = B.woke.length; F.gems = B.woke.filter(function (w) { return w.gem; }).length; }   // what this stage counts from
   function enter(n, G) {
-    F.stage = n; F.card = null; F.undo = []; F.told = n > 1 && F.told && F.told.favor != null ? { favor: F.told.favor } : {}; F.gemAt = null; F.begin = ED.clone(G); F.base = G.woke.length; F.gems = G.woke.filter(function (w) { return w.gem; }).length;
+    F.stage = n; F.card = null; F.undo = []; F.told = n > 1 && F.told && F.told.favor != null ? { favor: F.told.favor } : {}; F.gemAt = null; F.begins[n] = ED.clone(G); from(n);
     F.lit = null; F.opened = !!F.quiet; if (!F.quiet) F.card = opening(n);
     hooks(); U.set(G); touch(); save(); if (!F.card && G.cur !== 0 && !G.over) U.runAI();
   }
   F.open = function () {   // from the title: a new first game, or go on where it was left
     var o = null; try { o = JSON.parse(ls.get(KEY)); } catch (e) { }
     if (o && o.G && o.G.v === 2 && o.stage && !o.G.over) {
-      F.stage = o.stage; F.quiet = o.quiet; F.told = o.told || {}; F.gemAt = o.gemAt == null ? null : o.gemAt; F.begin = o.begin || o.G; F.base = F.begin.woke.length; F.gems = F.begin.woke.filter(function (w) { return w.gem; }).length; F.card = null; F.undo = [];
+      F.stage = o.stage; F.quiet = o.quiet; F.told = o.told || {}; F.gemAt = o.gemAt == null ? null : o.gemAt; F.back = o.back || []; F.begins = o.begins || {}; F.begins[F.stage] = o.begin || o.G; from(F.stage); F.card = null; F.undo = [];
       F.opened = o.opened !== false; if (!F.opened) F.card = opening(F.stage);
       hooks(); U.set(o.G); touch(); if (F.opened && !check() && U.G.cur !== 0) U.runAI(); return;
     }
-    F.quiet = false; enter(1, start());
+    F.quiet = false; F.back = []; F.begins = {}; F.mend = null; enter(1, start());
   };
   F.saved = function () { try { var o = JSON.parse(ls.get(KEY)); return o && o.G && o.G.v === 2 && !o.G.over ? o.stage : 0; } catch (e) { return 0; } };
   F.close = function () { if (F.practise) leave(); if (F.stage) { save(); off(); } };
 
   // ------------------------------------------------------------ what happens after a move
   function onMove(A, m) {
-    F.undo.push({ G: A });
+    F.undo.push({ G: A }); if (F.stage) { var B = ED.clone(A); B.log = []; F.back.push({ G: B, m: m, st: F.stage, gemAt: F.gemAt }); if (F.back.length > EDFD.KEEP) F.back.shift(); }
     if (F.stage === 3 && m.t === 'gem' && F.gemAt == null) F.gemAt = A.turn;   // then the River gets its turn: a Prism, or five more moves
     save();
   }
   function check() {
     var G = U.G; if (G.over) return false;
     var gems = G.woke.filter(function (w) { return w.gem; }).length;
-    if ((F.stage < 3 && G.woke.length > F.base) || (F.stage === 3 && gems > F.gems && (G.bonus.length < F.begin.bonus.length || G.turn - F.gemAt >= 5))) { finish(); return true; }
+    if ((F.stage < 3 && G.woke.length > F.base) || (F.stage === 3 && gems > F.gems && G.turn - F.begin.turn >= 6 && (G.bonus.length < F.begin.bonus.length || G.turn - F.gemAt >= 5))) { finish(); return true; }
     return false;
   }
   function settled(A, m) { save(); touch(); return check(); }
   function finish() {
     var G = U.G, w = G.woke, L = w[w.length - 1], n = F.stage, on = w.filter(function (x) { return !x.gem; }).length, st = ED.nStars(G);
-    var did = n === 1 ? 'The row is full, so ' + name(L) + ' woke. Its 8 cards are in ' + (L.by ? 'Wren’s' : 'your') + ' deck now.' :
+    var did = n === 1 ? (L.by ? 'Wren' : 'You') + ' filled the row and ' + name(L) + ' woke. Who fills it gets the 8 cards.' :
       n === 2 ? name(L) + ' woke too: ' + (on > 1 ? on + ' curses are on.' : on ? 'one curse is on.' : 'no curse is on.') :
       'A Gem stopped a curse.' + (G.bonus.length < F.begin.bonus.length ? ' The full River gave you a Prism.' : '');
     F.card = { end: 1, t: 'Stage ' + n + ' of 4 done', p: did, n: null, sum: 'Stars ' + st + ' of 4. Awake: ' + w.length + '. Your cards left: ' + U.clear.left(G.seats[0]) + '.', next: 'Next: ' + stName(n + 1), btns: [['next', 'Go on'], ['know', 'I know this']] };
     F.undo = []; U.busy = false; H.sfx('star'); U.render();
   }
+  // a move of mine in words: "red 8 in the River"
+  function told(G, m) {
+    var c = G.seats[0].hand.filter(function (x) { return x.id === (m.card || m.cards[0]); })[0], n = H.cname(c);
+    return m.t === 'field' ? n + ' on the ' + H.ruleName(G.rows[m.row]) + (m.wake ? ', waking ' + ED.ETERNALS[m.wake].name : '') : m.t === 'river' ? n + ' in the River' : m.t === 'give' ? n + ' given to Wren' :
+      m.t === 'gem' ? 'the “' + H.REC_LABEL[m.rec] + '” Gem for ' + ED.ETERNALS[ED.gemAt(G, m.to).id].name : m.off ? 'the power card put away' : 'the power card used';
+  }
+  // after a loss: go back over my moves, the last one first, for the one that would have saved us (first-deal.js). In small steps, the window is open meanwhile
+  function look(w) {
+    var back = F.back, i = back.length - 1, t0 = Date.now(), top = F.saver = null, p = w.querySelector('.saver');
+    var done = function () {
+      w.removeAttribute('data-look'); var s = F.saver; if (!s) { p.innerHTML = '<b>' + (U.clear.helped(U.G) || 'Fill rows sooner: each one brings 8 new cards.') + '</b>'; return; }
+      var b = back[s.i], ago = back.length - s.i, good = told(b.G, s.m), mine = told(b.G, b.m);
+      p.innerHTML = (ago === 1 ? 'On your last turn' : ago + ' of your turns ago') + ' this could have saved us:<b class="good">' + good.replace(/^./, function (x) { return x.toUpperCase(); }) + '</b>' + (mine === good ? '' : '<span>You played ' + mine + '.</span>');
+      w.querySelector('[data-f=again]').textContent = 'Try again from that turn';
+    };
+    (function step() {
+      if (!w.isConnected) return; if (i < 0 || Date.now() - t0 > 5000) return done();
+      var x = EDFD.better(back, i--); if (x && x.p > x.was && (EDFD.good(x) || !top || x.p - x.was > top.p - top.was)) F.saver = top = x; if (EDFD.good(x)) return done(); setTimeout(step, 0);
+    })();
+  }
+  function again() {   // back to that turn, with the better move ringed; without one the stage starts again as it was
+    var s = F.saver, e = s && F.back[s.i]; F.saver = null; if (!e) { F.back = []; return enter(F.stage, ED.clone(F.begin)); }
+    if (!F.quiet) F.stage = e.st; from(F.stage); F.back = F.back.slice(0, s.i); F.undo = []; F.card = null; F.opened = true; F.gemAt = e.gemAt; F.mend = { turn: e.G.turn, m: s.m };
+    hooks(); U.set(ED.clone(e.G)); touch(); save(); U.hint();
+  }
+  F.advice = function (G) { return F.mend && F.mend.turn === G.turn ? F.mend.m : EDFD.hint(G); };   // what the bulb says in the first game
   F.end = function (G) {   // ui.js endWin asks here first (through EDJ.onEnd)
     if (!F.stage) return false;
     var win = G.over === 'win', n = F.stage;
     if (win) { ls.set('ed2-learned', '1'); ls.del(KEY); }
-    var w = H.win('<h3>' + (win ? (n === 4 ? 'Stage 4 of 4 done: you won' : 'You won your first game') : 'We are stuck') + '</h3><p>' + (win ? 'Four Stars, won like this:' : U.whyOver(G) + (U.clear.helped(G) ? '</p><p><b>' + U.clear.helped(G) + '</b>' : '') + '</p><p>This stage starts again as it was.') + '</p>' + (win ? U.wonList(G) : '') +
+    var w = H.win('<h3>' + (win ? (n === 4 ? 'Stage 4 of 4 done: you won' : 'You won your first game') : 'We are stuck') + '</h3><p>' + (win ? 'The 4th Star wins at once. Won like this:' : U.whyOver(G)) + '</p>' + (win ? U.wonList(G) : '<p class="saver">Looking back for the move that could have saved us…</p>') +
       (win ? '<button class="btn big" data-f="quick">Play the full game</button>' : '<button class="btn big" data-f="again">Try stage ' + n + ' again</button>') + '<button class="btn big sec" data-f="title">Title screen</button>', 'small end');
     H.sfx(win ? 'star' : 'low');
     w.addEventListener('click', function (e) {
       var b = e.target.closest('[data-f],.x'); if (!b) return; var f = b.dataset.f || (win ? 'title' : 'again'); H.closeWin();
-      if (f === 'again') { var B = ED.clone(F.begin); B.seed = (B.seed + 77) >>> 0; enter(n, B); } else { off(); if (f === 'quick') U.newGame(2); else EDJ.home(); }
+      if (f === 'again') again(); else { off(); if (f === 'quick') U.newGame(2); else EDJ.home(); }
     });
-    return true;
+    if (!win) { w.setAttribute('data-look', '1'); setTimeout(function () { look(w); }, 60); } return true;
   };
 
   // ------------------------------------------------------------ the one line (max 12 words); each rule is told when it first matters
@@ -88,6 +115,7 @@
     F.lit = null;
     if (F.practise) return U.sel.length ? '' : F.practise.goal;
     if (F.card) return ' ';
+    var lv = EDFD.leave(U.G); if (lv != null && (!U.sel.length || U.sel.length === 1 && U.targets().rows[lv])) { F.lit = '[data-plaque="' + lv + '"]'; return 'Wren has fewer cards. Leave the ' + H.ruleName(U.G.rows[lv]) + '’s last space to Wren.'; }
     if (F.quiet) return '';
     var G = U.G, sel = U.sel.length, S = G.seats[0], w = G.woke, n = F.stage, near = G.rows.filter(function (r) { return !r.closed && r.et.length && ED.openSpaces(r) === 1; })[0];
     var mate = U.clear.left(G.seats[1]); if (!sel && !F.aim() && (mate <= 2 || U.clear.left(S) <= 3 || G.river.length === 4 && !G.bonus.length)) { if (mate <= 2) F.told.favor = G.turn; return ''; }
@@ -95,11 +123,11 @@
     if (!sel && S.hand.some(function (c) { return c.k === 'ab'; })) { var ab = once('ab', 'A power card! Pick it: the place to use it glows.'); if (ab) return ab; }
     // each rule once, when it first matters; else what holds in every game (clear.js)
     if (sel === 1) { var c1 = H.hcard(U.sel[0]); if (c1 && U.clear.turns(G, c1, U.flip[c1.id]) != null) return ''; }   // a two-colour card that fits when turned
-    if (n === 1) return sel ? Object.keys(U.targets().rows).some(function (r) { return ED.wouldFill(G.rows[r]); }) ? '' : once('tags', 'Each place shows what can follow your card there.') || '' : F.aim() ? D.querySelector('.port') ? 'Together, win 4 Stars before anyone runs out of cards. Tap a card.' : 'Tap a card. The glowing Stars show the ways to win one.' : once('side', 'Side by side: never the same colour or the same number.') || once('lose', 'No card on your turn: we both lose. Full rows bring 8.') || '';
+    if (n === 1) return sel ? Object.keys(U.targets().rows).some(function (r) { return ED.wouldFill(G.rows[r]); }) ? '' : once('tags', 'Each place shows what can follow your card there.') || '' : F.aim() ? D.querySelector('.port') ? 'Together, win 4 Stars before anyone runs out of cards. Tap a card.' : 'Tap a card. The glowing Stars show the ways to win one.' : once('side', 'In a row, neighbours never share a colour or a number.') || once('lose', 'No card to play on a turn: we lose. Full rows bring 8.') || '';
     if (n === 2) return sel ? '' : (w.length && !w[w.length - 1].gem && once('curse', name(w[w.length - 1]) + ' is awake: ' + curse(w[w.length - 1]) + ' on any row.', '.eternal.woke')) || once('sign', 'The sign under a Sleeper shows what it blocks, awake.', '.eternal:not(.woke)') || once('rows', 'Up row: each card higher. Down row: each lower.') || '';
     if (n === 3) {
       if (sel) { var ms = H.moves().filter(function (m) { return m.t === 'gem' && U.sel.every(function (id) { return m.cards.indexOf(id) >= 0; }); }); return sel === 1 && ms.length && !ms.some(function (m) { return m.cards.length === 1; }) ? once('two', 'Pick another card for a Gem, or place this one.') || '' : ''; }
-      var gi = F.gemAt == null && (once('gems', 'A Gem stops a curse. Pay cards here to get one.', '.rec') || once('prism', 'A Prism can be any number. A full River gives one.', '[data-what="bonus"]')); if (gi) return gi;
+      var gi = F.gemAt == null && (once('gems', 'Pay cards here for a Gem. Give it to a cursed Sleeper.', '.rec') || once('prism', 'A Prism can be any number. A full River gives one.', '[data-what="bonus"]')); if (gi) return gi;
       if (F.gemAt != null) return G.river.length >= 3 ? 'The River’s 5th card brings you a Prism. It fits anywhere.' : 'Gem cards lie in the River now. Any card can go there.';
       if (G.river.length >= 3 && ED.gemTargets(G).length) { var rv = once('rv', 'River: the 5th card brings a Prism. No Prism left, we lose.'); if (rv) return rv; }
       return Object.keys(U.clear.pay(G)).length && once('gem', 'Pick cards for a blue frame, or play one on a row.') || once('river', 'A stuck card can go in the River.') || '';
@@ -122,7 +150,7 @@
     } else h.push('<div class="starboard" style="' + pos(L.goal.x, L.goal.y, L.goal.w, L.goal.h) + '"><b>Practise: ' + F.practise.name + '</b></div>');
     if (F.card) {
       var c = F.card, y = L.line.y - 4, x = P ? 4 : L.board.x;
-      h.push('<div class="scard" role="dialog" style="' + pos(x, y, P ? 392 : L.board.w, L.H - y - 6) + '"><h4>' + c.t + '</h4><p>' + c.p + '</p>' + (c.sum ? '<p>' + c.sum + '</p><p><b>' + c.next + '</b></p>' : '') + '<div class="sbtns">' + c.btns.map(function (b, i) { return '<button class="btn' + (i ? '' : ' pri') + '" data-card="' + b[0] + '">' + b[1] + '</button>'; }).join('') + '</div></div>');
+      h.push('<div class="scard" role="dialog" style="' + pos(x, y, P ? 392 : L.board.w, L.H - y - 6) + '"><h4>' + c.t + '</h4>' + (c.list ? '<dl>' + c.list.map(function (x) { return '<dt>' + x[0] + '</dt><dd>' + x[1] + '</dd>'; }).join('') + '</dl>' : '<p>' + c.p + '</p>') + (c.sum ? '<p>' + c.sum + '</p><p><b>' + c.next + '</b></p>' : '') + '<div class="sbtns">' + c.btns.map(function (b, i) { return '<button class="btn' + (i ? '' : ' pri') + '" data-card="' + b[0] + '">' + b[1] + '</button>'; }).join('') + '</div></div>');
     }
     return h.join('');
   }
@@ -132,7 +160,7 @@
   D.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-know],[data-undo],[data-card]'); if (!b) return; e.stopPropagation(); e.preventDefault();
     if (b.dataset.know || b.dataset.card === 'know') { if (F.card || !U.busy) { F.quiet = true; enter(4, U.G); } return; }   // only the explaining stops
-    if (b.dataset.undo) { if (U.busy) return; var u = F.undo.pop(); if (u) { var keep = F.undo; U.set(u.G); F.undo = keep; save(); U.render(); H.sfx('card'); } return; }
+    if (b.dataset.undo) { if (U.busy) return; var u = F.undo.pop(); if (u) { F.back.pop(); var keep = F.undo; U.set(u.G); F.undo = keep; save(); U.render(); H.sfx('card'); } return; }
     var k = b.dataset.card; if (k === 'play') { F.card = null; F.opened = true; touch(); save(); U.render(); if (U.G.cur !== 0 && !U.G.over) U.runAI(); return; }
     if (F.practise) return k === 'next' ? practise(F.practise.i + 1) : k === 'again' ? practise(F.practise.i) : leave();
     enter(F.stage + 1, U.G);

@@ -37,7 +37,7 @@ button:focus-visible{outline:3px solid #ffd75e;outline-offset:2px}
 #pl1{left:12px;top:66px}
 #top.four #pl1{top:74px}
 #pl0{left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px))}
-.tag{position:absolute;left:0;top:0;z-index:4;font-size:15px;color:#ffe9c4;text-shadow:0 1px 2px #000,0 0 6px #000;white-space:nowrap}
+.tag{position:absolute;left:0;top:0;z-index:4;padding:0 8px;border-radius:10px;background:rgba(20,8,3,.78);font-size:15px;color:#ffe9c4;text-shadow:0 1px 2px #000,0 0 6px #000;white-space:nowrap}
 .tag b{font-size:19px}
 /* the sign: one place, right under my disc */
 #sign{position:absolute;left:50%;top:calc(var(--by) + 2px);transform:translateX(-50%);z-index:7;box-sizing:border-box;width:max-content;max-width:min(256px,96vw);padding:6px 10px;border-radius:12px;background:rgba(27,13,6,.84);text-align:center;text-shadow:none}
@@ -88,8 +88,8 @@ html.gx-reduce #ghost.on .pl{animation:none;opacity:1;transform:scaleY(1)}
 .btn.go{background:linear-gradient(#f9bf57,#df8a22);color:#2c1305;box-shadow:0 3px 0 #7d4208,0 6px 16px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,250,220,.7)}
 .btn:active{transform:translateY(2px)}.btn[aria-pressed=true]{background:linear-gradient(#f9bf57,#df8a22);color:#2c1305}
 /* the count: a slip of paper in the thumb room, the board stays in sight */
-#card{position:absolute;inset:0;z-index:20;display:grid;align-items:end;justify-items:center;padding:8px;background:linear-gradient(rgba(20,8,3,0) 30%,rgba(20,8,3,.6))}
-#card .in{width:min(440px,100%);box-sizing:border-box;padding:14px 18px 16px;border-radius:12px;background:var(--paper);color:var(--ink);box-shadow:0 10px 34px rgba(0,0,0,.6);max-height:calc(100dvh - 16px);display:flex;flex-direction:column}
+#card{position:absolute;inset:0;z-index:20;pointer-events:none;display:grid;align-items:end;justify-items:center;padding:8px;background:linear-gradient(rgba(20,8,3,0) 30%,rgba(20,8,3,.6))}
+#card .in{pointer-events:auto;width:min(440px,100%);box-sizing:border-box;padding:14px 18px 16px;border-radius:12px;background:var(--paper);color:var(--ink);box-shadow:0 10px 34px rgba(0,0,0,.6);max-height:calc(100dvh - 16px);display:flex;flex-direction:column}
 #card.end{align-items:center;background:rgba(20,8,3,.55)}
 #card h2,#choose h2{margin:0 0 6px;font:700 24px/1.15 var(--big);text-wrap:balance}
 #card p{margin:8px 0}.won{font-size:18px}.won b{font-size:22px;margin-left:6px}
@@ -110,6 +110,8 @@ html.gx-reduce #ghost.on .pl{animation:none;opacity:1;transform:scaleY(1)}
 .doors{width:min(360px,100%);display:grid;gap:12px}#mainacts{display:grid;gap:12px}#mainacts .go{min-height:62px;font-size:23px}.more{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 body.door #top>:not(#nav),body.door .tag,body.door #sign,body.door .plate,body.door #talk{display:none}
 body.door #top{z-index:12}
+@media (max-width:899px){body.door:has(.gx-drawer.on) .doors{visibility:hidden}}
+#mainacts .btn:not(.go){font-size:17px}
 #choose{position:absolute;inset:0;z-index:15;background:rgba(20,8,3,.5);display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center}
 #choose .in{width:min(860px,100%);height:min(900px,100%);box-sizing:border-box;display:flex;flex-direction:column;background:var(--paper);color:var(--ink)}
 #choose header{display:flex;gap:14px;align-items:center;padding:10px 14px;background:#4b2411;color:#ffeccb}#choose header h2{margin:0;font-size:22px}

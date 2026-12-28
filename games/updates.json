@@ -1,6 +1,96 @@
 [
  {
   "date": "2026-12-27",
+  "game": "fireside-rings",
+  "title": "New on the shelf: Fireside Rings",
+  "items": [
+   "Flick wooden discs over a round board against five regulars of a mountain inn.",
+   "A first game in 4 stages shows how to shoot, when you must hit and how to win a round.",
+   "The Twelfth Disc: a story of ten winter evenings."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "eternal-decks",
+  "title": "First game in four stages",
+  "items": [
+   "Green and yellow start with the printed step and prices",
+   "At most four growth points a chapter, and rare cards in the River score",
+   "The first game teaches in 4 stages: wake a Sleeper, curses, gems and river, win the Stars.",
+   "When we lose, the game names the move that would have saved us and lets you go back to it."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "shipwreck-isle",
+  "title": "First game in four stages",
+  "items": [
+   "The fever island of the Survey Ship is in, with the printed rules",
+   "Seven journey stops that hardly anybody could win have new goals",
+   "Islands 3 and 4 wait: how much wins them is not known yet",
+   "Five linked islands, one after the other, as printed",
+   "New: sail and repair the ship on island 3, win over the tribes on island 4",
+   "Islands 1, 2 and 5 follow the printed goals and set-up",
+   "39 of the 52 logbook stories can be played, sorted by difficulty",
+   "The danger mark now also counts when you build or gather",
+   "The boxes page names the stories still missing",
+   "Nine more logbook stories, among them the monkey king, the walking dead and a TV island",
+   "On seven sheets a mark meant throw again, not danger: corrected",
+   "Special jobs can be done several times a day, as printed",
+   "A horror box with mind, cultists and helpers, two single islands and five linked ones with a diary",
+   "48 of 52 logbook stories; seven sheets no longer mistake throw again for danger",
+   "Switch the box on under Boxes and cards",
+   "Scouting the next lands works again when only one or two lands are left.",
+   "Morning cards are shown before you start, and wrong card texts are corrected.",
+   "Totem lands are marked, and lost mind is named at the end of the day.",
+   "The first game now teaches in 4 stages: explore, rain and camp, shelter, finish the island.",
+   "The island is now in 3D on the laptop. The phone keeps the drawn island."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "nebula-aces",
+  "title": "Learn it in three stages",
+  "items": [
+   "The damage decks of the huge ships hold the printed cards, with the printed number of copies",
+   "About ten upgrade cards now take the slots and do what the printed cards say",
+   "The trader cruiser is out until its damage cards are found",
+   "The trader cruiser flies, with 19 cards and its own damage deck",
+   "Titles of big ships change how much energy they hold",
+   "The opening card is readable, also with many ships",
+   "Eighteen printed missions with their own way to win, sorted by box",
+   "52 cards now do what the printed card does",
+   "A question during an attack shows its whole sentence",
+   "Four campaigns with the large ships: what you lose stays lost",
+   "Every mission has its own way to win, sorted by box",
+   "A battle with three sides and the trade route campaign are in.",
+   "The ship cards no longer cover the Fly button on the phone.",
+   "Every campaign starts, and the board no longer turns black.",
+   "The first battle now shows three stages: move, shoot, finish the fight.",
+   "A shot you cannot take says why, and a red move says that it costs your action."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
+  "game": "wildmark",
+  "title": "Learn it in four stages",
+  "items": [
+   "Tiles with two lands were drawn mirrored; now you see exactly what is scored",
+   "The 45 tiles of the big box are the printed ones, and the missing elk card is in",
+   "Eight waymark cards of our own are out",
+   "In pairs for peak and river, Wide land for the meadow",
+   "One fox card corrected to the printed points",
+   "The first game now shows four stages, and each animal says how it scores.",
+   "The valley is in 3D, on the phone and the laptop."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "stitchwise",
   "title": "First game in four stages",
   "items": [
@@ -477,54 +567,6 @@
  },
  {
   "date": "2026-12-27",
-  "game": "shipwreck-isle",
-  "title": "The horror box tells you more",
-  "items": [
-   "The fever island of the Survey Ship is in, with the printed rules",
-   "Seven journey stops that hardly anybody could win have new goals",
-   "Islands 3 and 4 wait: how much wins them is not known yet",
-   "Five linked islands, one after the other, as printed",
-   "New: sail and repair the ship on island 3, win over the tribes on island 4",
-   "Islands 1, 2 and 5 follow the printed goals and set-up",
-   "39 of the 52 logbook stories can be played, sorted by difficulty",
-   "The danger mark now also counts when you build or gather",
-   "The boxes page names the stories still missing",
-   "Nine more logbook stories, among them the monkey king, the walking dead and a TV island",
-   "On seven sheets a mark meant throw again, not danger: corrected",
-   "Special jobs can be done several times a day, as printed",
-   "A horror box with mind, cultists and helpers, two single islands and five linked ones with a diary",
-   "48 of 52 logbook stories; seven sheets no longer mistake throw again for danger",
-   "Switch the box on under Boxes and cards",
-   "Scouting the next lands works again when only one or two lands are left.",
-   "Morning cards are shown before you start, and wrong card texts are corrected.",
-   "Totem lands are marked, and lost mind is named at the end of the day."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "nebula-aces",
-  "title": "Five more missions, and Fly works on the phone",
-  "items": [
-   "The damage decks of the huge ships hold the printed cards, with the printed number of copies",
-   "About ten upgrade cards now take the slots and do what the printed cards say",
-   "The trader cruiser is out until its damage cards are found",
-   "The trader cruiser flies, with 19 cards and its own damage deck",
-   "Titles of big ships change how much energy they hold",
-   "The opening card is readable, also with many ships",
-   "Eighteen printed missions with their own way to win, sorted by box",
-   "52 cards now do what the printed card does",
-   "A question during an attack shows its whole sentence",
-   "Four campaigns with the large ships: what you lose stays lost",
-   "Every mission has its own way to win, sorted by box",
-   "A battle with three sides and the trade route campaign are in.",
-   "The ship cards no longer cover the Fly button on the phone.",
-   "Every campaign starts, and the board no longer turns black."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
   "game": "final-approach",
   "title": "Rough air, as printed",
   "items": [
@@ -535,29 +577,6 @@
    "Two ability cards explain better what they do",
    "On a big screen the phrases of your partner are no longer cut off",
    "A die that is put aside no longer starts a reroll"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "wildmark",
-  "title": "Three more far waymarks",
-  "items": [
-   "Tiles with two lands were drawn mirrored; now you see exactly what is scored",
-   "The 45 tiles of the big box are the printed ones, and the missing elk card is in",
-   "Eight waymark cards of our own are out",
-   "In pairs for peak and river, Wide land for the meadow",
-   "One fox card corrected to the printed points"
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-27",
-  "game": "eternal-decks",
-  "title": "Solo story as printed",
-  "items": [
-   "Green and yellow start with the printed step and prices",
-   "At most four growth points a chapter, and rare cards in the River score"
   ],
   "check": ""
  },
