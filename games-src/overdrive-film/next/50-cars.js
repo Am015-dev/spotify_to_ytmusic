@@ -10,24 +10,30 @@ attribute vec4 fP; attribute vec4 fH;
 attribute vec4 fI; /* brake +, pull away - | dirt | way driven, m | 0 */
 #endif
 uniform vec4 uFC; /* dirt, damage, brake, time */ uniform vec4 uFHit[3]; uniform float uFK; /* 0 body 1 wheels of traffic 2 glass of traffic 3 clear glass 4 lamps */
-varying vec3 vFP,vFO,vFN; flat varying vec4 vFH; flat varying mat3 vFM; flat varying vec4 vFC; flat varying float vFK;
+varying vec3 vFP,vFO,vFN,vFR; flat varying vec4 vFH; flat varying mat3 vFM; flat varying vec4 vFC; flat varying float vFK;
 float fcR(float a){return fract(sin(a*91.7+3.1)*4375.85);}
 vec3 fcTurn(vec3 v,vec3 k,float a){return v*cos(a)+cross(k,v)*sin(a)+k*dot(k,v)*(1.-cos(a));}
-void fcPose(inout vec3 p,inout vec3 n){ float S=abs(fH.w)/512.; vec3 q=fP.xyz/512.; vFP=q/max(S,1e-4); vFH=vec4(fH.xyz/512./max(S,1e-4),fH.w<0.?-S:S); vFO=p/max(S,1e-4); vFN=n; vFC=vec4(uFC.xyz,fcR(fP.w)); 
+void fcPose(inout vec3 p,inout vec3 n){ float S=abs(fH.w)/512.; vec3 q=fP.xyz/512.; vFP=q/max(S,1e-4); vFH=vec4(fH.xyz/512./max(S,1e-4),fH.w<0.?-S:S); vFO=p/max(S,1e-4); vFN=n;
+#if defined( USE_COLOR ) || defined( USE_COLOR_ALPHA )
+  vFR=color.rgb; /* the brick's own colour, before the paint of this car: it tells rubber, chrome and lamps */
+#else
+  vFR=vec3(.5);
+#endif
+  vFC=vec4(uFC.xyz,fcR(fP.w)); 
 #ifdef USE_INSTANCING
   vFC=vec4(fI.y,0.,max(fI.x,0.),fcR(fP.w)+floor(fI.y*97.));
   if(uFK==1.){ float a=fI.z/max(fH.y/512.,.05); p-=q; q=fcTurn(q,vec3(1.,0.,0.),a); p+=q; n=fcTurn(n,vec3(1.,0.,0.),a); }
   else p.y-=clamp(fI.x,-1.,1.)*.022*p.z;
 #else
-  if(uFC.y>.02&&S>0.){ vec3 c=p-q; float sd=fcR(fP.w+7.),lo=smoothstep(1.-uFC.y*.5,1.,sd); vec3 k=normalize(vec3(fcR(fP.w+1.),fcR(fP.w+2.),fcR(fP.w+3.))-.5); float dent=0.; vec3 sh=vec3(0.);
-    for(int i=0;i<3;i++){ vec3 d=c-vec3(uFHit[i].x,c.y*.7,uFHit[i].y); float g=exp(-dot(d,d)*.45)*uFHit[i].z; dent+=g; sh+=vec3(-uFHit[i].x,0.,-uFHit[i].y)*.10*g; }
-    float a=(lo*.20+dent*.34*(sd-.3))+lo*.03*sin(uFC.w*31.+fP.w); q=fcTurn(q,k,a); n=fcTurn(n,k,a); p=c+q+sh*(.4+.6*sd)+k*lo*.035; }
+  if(uFC.y>.02&&fP.w>0.){ vec3 c=p-q; float sd=fcR(fP.w+7.),lo=smoothstep(1.-uFC.y*.7,1.,sd); vec3 k=normalize(vec3(fcR(fP.w+1.),fcR(fP.w+2.),fcR(fP.w+3.))-.5); float dent=0.; vec3 sh=vec3(0.);
+    for(int i=0;i<3;i++){ vec3 d=c-vec3(uFHit[i].x,c.y*.7,uFHit[i].y); float g=exp(-dot(d,d)*.45)*uFHit[i].z; dent+=g; sh+=vec3(-uFHit[i].x,0.,-uFHit[i].y)*.17*g; }
+    float a=(lo*.30+dent*.55*(sd-.3))+lo*.03*sin(uFC.w*31.+fP.w); q=fcTurn(q,k,a); n=fcTurn(n,k,a); p=c+q+sh*(.4+.6*sd)+k*lo*.07; }
 #endif
 }
 vec3 fcp;
 `;
 FC.fp = `
-varying vec3 vFP,vFO,vFN; flat varying vec4 vFH; flat varying mat3 vFM; flat varying vec4 vFC; flat varying float vFK; uniform vec4 uFC; uniform float uFK;
+varying vec3 vFP,vFO,vFN,vFR; flat varying vec4 vFH; flat varying mat3 vFM; flat varying vec4 vFC; flat varying float vFK; uniform vec4 uFC; uniform float uFK;
 float fch(vec2 p){p=fract(p*vec2(.1031,.1030)+.013);p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*1.7+p.y);}
 float fcn(vec2 p){vec2 i=floor(p),f=p-i;f=f*f*(3.-2.*f);return mix(mix(fch(i),fch(i+vec2(1,0)),f.x),mix(fch(i+vec2(0,1)),fch(i+vec2(1,1)),f.x),f.y);}
 `;
@@ -42,7 +48,7 @@ vec3 fcRoom(vec3 o,vec3 d,vec3 h,float seed){ vec3 iv=1./(d+sign(d+1e-5)*1e-4),t
   return c; }
 `;
 FC.fm = `
-float fcKeep=1.,fcCoat=0.; { float S=max(abs(vFH.w),1e-3); vec3 fo=normalize(vFN),an=abs(fo),raw=vColor.rgb; float px=max(length(dFdx(vFO)),length(dFdy(vFO))),hi=max(raw.r,max(raw.g,raw.b)),lo=min(raw.r,min(raw.g,raw.b)),near=smoothstep(.16,.03,px);
+float fcKeep=1.,fcCoat=0.; { float S=max(abs(vFH.w),1e-3); vec3 fo=normalize(vFN),an=abs(fo),raw=vFR; float px=max(length(dFdx(vFO)),length(dFdy(vFO))),hi=max(raw.r,max(raw.g,raw.b)),lo=min(raw.r,min(raw.g,raw.b)),near=smoothstep(.16,.03,px);
   float rubber=step(hi,.0145)*step(uFK,1.5),metal=0.; vec3 bn=vec3(0.); vec2 u=an.y>an.x&&an.y>an.z?vFO.xz:an.x>an.z?vFO.zy:vFO.xy; u/=.6;
   { vec3 g=raw; float m=min(min(distance(g,vec3(.584,.617,.672)),distance(g,vec3(.686,.723,.775))),min(min(distance(g,vec3(.397,.434,.479)),distance(g,vec3(.738,.768,.807))),min(distance(g,vec3(.254,.275,.318)),distance(g,vec3(.485,.527,.578))))); metal=step(m,.006); }
   bool lamp=hi>1.05&&uFK<1.5;
@@ -54,13 +60,13 @@ float fcKeep=1.,fcCoat=0.; { float S=max(abs(vFH.w),1e-3); vec3 fo=normalize(vFN
     diffuseColor.rgb*=.35;
 #endif
     roughnessFactor=.05; float du=fcn(u*2.3)*vFC.x*.5; diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.22,.19,.15),du*.5); fcKeep=1.-du*.6; }
-  else if(uFK==3.){ float f=1.-abs(dot(normalize(vViewPosition),normal)); diffuseColor.a=mix(.26,.92,f*f*f); roughnessFactor=.05; float du=smoothstep(.45,.8,fcn(u*1.7)+vFC.x*.35-.1)*vFC.x; diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.30,.26,.20),du); diffuseColor.a=mix(diffuseColor.a,.8,du*.6); fcKeep=1.-du*.8; }
+  else if(uFK==3.){ float f=1.-abs(dot(normalize(vViewPosition),normal)); float lens=vFH.x>0.&&max(vFH.x,max(vFH.y,vFH.z))<.68?1.:0.; /* small coloured glass is a lamp or a beacon and keeps its colour */ diffuseColor.a=mix(mix(.26,.80,lens),.92,f*f*f); totalEmissiveRadiance+=raw*.22*lens; roughnessFactor=.05; float du=smoothstep(.45,.8,fcn(u*1.7)+vFC.x*.35-.1)*vFC.x; diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.30,.26,.20),du); diffuseColor.a=mix(diffuseColor.a,.8,du*.6); fcKeep=1.-du*.8; }
   else {
     if(rubber>.5){ float r=length(vFP.yz),w=vFH.x; diffuseColor.rgb=vec3(.017)*(1.+.5*fcn(u*5.)*near); roughnessFactor=.74; metalnessFactor=0.; fcKeep=.06;
       if(vFH.y>.3&&an.x<.6){ float g=smoothstep(.055,.03,abs(abs(vFP.x)-w*.36))+smoothstep(.055,.03,abs(vFP.x)); float an2=atan(vFP.z,vFP.y)*18./6.2832; g=max(g,smoothstep(.12,.06,abs(fract(an2+step(0.,vFP.x)*.5)-.5))*step(w*.36,abs(vFP.x))); diffuseColor.rgb*=1.-.65*g*near; }
       else if(vFH.y>.3){ float g=smoothstep(.03,.012,abs(r-vFH.y*.9))+smoothstep(.03,.012,abs(r-vFH.y*.74)); bn+=vec3(0.,vFP.yz/max(r,.01))*g*.35*near; roughnessFactor-=.12*g; } }
     else if(metal>.5){ metalnessFactor=1.; roughnessFactor=.20+.16*fcn(u*vec2(1.,14.))*near; diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.78,.79,.80),.45); }
-    else { if(roughnessFactor<.5)roughnessFactor=min(roughnessFactor,.22); if(roughnessFactor<.5)fcCoat=1.; totalEmissiveRadiance-=diffuseColor.rgb*.12*fcCoat; diffuseColor.rgb*=(.94+.10*fract(vFC.w*7.31+.17))*mix(1.,.80,fcCoat); }
+    else { if(roughnessFactor<.5)roughnessFactor=min(roughnessFactor,.22); if(roughnessFactor<.5)fcCoat=1.; totalEmissiveRadiance-=diffuseColor.rgb*.12*fcCoat; diffuseColor.rgb*=(.94+.10*fract(vFC.w*7.31+.17))*mix(1.,.90,fcCoat); }
     if(vFH.x>0.&&rubber<.5){ /* the true brick: joint, rounded edge, light and shade round a stud */
       vec3 d3=vFH.xyz-abs(vFP); d3+=step(.6,an)*9.; float dm=min(d3.x,min(d3.y,d3.z)); vec3 ax=step(d3,vec3(dm+1e-5))*sign(vFP); float f=smoothstep(.30,.05,px);
       float jo=smoothstep(.014+px*.9,.002,abs(dm))*step(max(vFH.x,max(vFH.y,vFH.z)),20.); diffuseColor.rgb*=1.-.62*jo*mix(.4,1.,f); roughnessFactor=mix(roughnessFactor,.75,jo*f); fcKeep*=1.-.8*jo*f;
@@ -126,10 +132,10 @@ FC.brick = function (g, bid, types, S) {
   for (let v = 0; v < n; v++) { const b = at(v); let q = B.get(b); if (!q) B.set(b, q = [1e9, 1e9, 1e9, -1e9, -1e9, -1e9]); const x = P.getX(v), y = P.getY(v), z = P.getZ(v); if (x < q[0]) q[0] = x; if (y < q[1]) q[1] = y; if (z < q[2]) q[2] = z; if (x > q[3]) q[3] = x; if (y > q[4]) q[4] = y; if (z > q[5]) q[5] = z; }
   const fp = new Int16Array(n * 4), fh = new Int16Array(n * 4), k = 512, cl = v => Math.max(-32767, Math.min(32767, Math.round(v))); let st = new Map();
   for (const [b, q] of B) { const t = types && types[b], T = t && GB_PC[String(t).split('@')[0]], stud = !!(T && T.s) && !/^(T|t|C)\d/.test(t); const top = stud ? q[4] - .125 * S : q[4]; st.set(b, [(q[0] + q[3]) / 2, (q[1] + top) / 2, (q[2] + q[5]) / 2, (q[3] - q[0]) / 2, (top - q[1]) / 2, (q[5] - q[2]) / 2, stud ? -1 : 1]); }
-  for (let v = 0; v < n; v++) { const b = at(v), c = st.get(b), o = v * 4; fp[o] = cl((P.getX(v) - c[0]) * k); fp[o + 1] = cl((P.getY(v) - c[1]) * k); fp[o + 2] = cl((P.getZ(v) - c[2]) * k); fp[o + 3] = ((b + 1) * 37) % 9973; fh[o] = cl(c[3] * k); fh[o + 1] = cl(c[4] * k); fh[o + 2] = cl(c[5] * k); fh[o + 3] = cl(c[6] * S * k); }
+  for (let v = 0; v < n; v++) { const b = at(v), c = st.get(b), o = v * 4; fp[o] = cl((P.getX(v) - c[0]) * k); fp[o + 1] = cl((P.getY(v) - c[1]) * k); fp[o + 2] = cl((P.getZ(v) - c[2]) * k); fp[o + 3] = bid ? ((b + 1) * 37) % 9973 : 0; /* 0 = a wheel: never dented */ fh[o] = cl(c[3] * k); fh[o + 1] = cl(c[4] * k); fh[o + 2] = cl(c[5] * k); fh[o + 3] = cl(c[6] * S * k); }
   g.setAttribute('fP', new THREE.BufferAttribute(fp, 4)); g.setAttribute('fH', new THREE.BufferAttribute(fh, 4)); };
 /* own cars and rivals: geometry as the garage builds it */
-FC.fit = function (o) { const g = o.geometry; if (!g || g.attributes.fP) return; const u = g.userData || {}; if (o.userData.r) FC.brick(g, null, null, 1); else if (u.bid) FC.brick(g, u.bid, u.bt, 1); else FC.none(g); };
+FC.fit = function (o) { const g = o.geometry; if (!g || g.attributes.fP) return; const u = g.userData || {}; if (o.userData.r) FC.brick(g, null, null, 1); else if (u.bid) FC.brick(g, u.bid, u.bt, 1); else if (o.material.transparent && !g.index && g.attributes.position.count < 30000) FC.brick(g, FC.lumps(g), null, 1); else FC.none(g); };
 /* the garage builds its cars with the same function: give them their joints too */
 GB_attach = (f => function (g) { const r = f.apply(this, arguments); try { for (const o of g && g.userData && g.userData.gbM || []) if (o.isMesh) FC.fit(o); } catch (e) { FC.err(e); } return r; })(GB_attach);
 FC.none = g => { const n = g.attributes.position.count, h = new Int16Array(n * 4); for (let i = 3; i < h.length; i += 4) h[i] = 512; g.setAttribute('fP', new THREE.BufferAttribute(new Int16Array(n * 4), 4)); g.setAttribute('fH', new THREE.BufferAttribute(h, 4)); };
@@ -178,7 +184,7 @@ FC.dress = function (s) { const ud = s.mesh && s.mesh.userData; if (!ud || !ud.m
   for (const o of ud.gbM || []) sw(o); for (const k in ud.gbV || {}) if (ud.gbV[k].visible) ud.gbV[k].traverse(sw); };
 FC.set = (s, dirt, dmg, brake) => { for (const m of s.fcMine || []) { const u = FC.U.get(m); if (u) { u.uFC.value.set(dirt, dmg, brake, FC.t); for (let i = 0; i < 3; i++) if (s.fcHit && s.fcHit[i]) u.uFHit.value[i].copy(s.fcHit[i]); else u.uFHit.value[i].set(0, 0, 0, 0); } } };
 /* a hit leaves its mark where the push came from: the change of speed, seen from the car */
-FC.mark = function (s, dvx, dvz, h, power) { const c = Math.cos(h), q = Math.sin(h), side = -(dvx * c - dvz * q), ahead = dvx * q + dvz * c, l = Math.hypot(side, ahead) || 1; (s.fcHit = s.fcHit || []).unshift(new THREE.Vector4(-side / l * 2.1 * -1, ahead / l * 4.2, clamp(power, .25, 1), 0)); s.fcHit.length = Math.min(3, s.fcHit.length); };
+FC.mark = function (s, dvx, dvz, h, power) { const c = Math.cos(h), q = Math.sin(h), side = -(dvx * c - dvz * q), ahead = dvx * q + dvz * c, l = Math.hypot(side, ahead) || 1; (s.fcHit = s.fcHit || []).unshift(new THREE.Vector4(-side / l * 2.1, ahead / l * 4.2, clamp(power, .25, 1), 0)); s.fcHit.length = Math.min(3, s.fcHit.length); };
 FC.step = function (dt) { FC.t = (FC.t + dt) % 1000; if (state === 'roam' && pl && pl.mesh) { const v = Math.abs(RO.v || 0), boat = (pl.boatK || 0) > .5, vx = Math.sin(RO.vh ?? RO.h) * (RO.v || 0), vz = Math.cos(RO.vh ?? RO.h) * (RO.v || 0), hp = RO.hp ?? 100; FC.dress(pl);
     FC.dirt = clamp(FC.dirt + (boat ? -v * dt / 120 : v * dt * (1 + 5 * (pl.dirtK || 0)) / 2600), 0, .7); if (FC.hp != null && hp < FC.hp - 1) FC.mark(pl, vx - FC.vx, vz - FC.vz, RO.h, (FC.hp - hp) / 12); if (hp >= 99.5) pl.fcHit = null; if (FC.wk && !RO.wk) FC.dirt = Math.min(FC.dirt, .1); FC.wk = !!RO.wk; FC.hp = hp; FC.vx = vx; FC.vz = vz;
     FC.set(pl, FC.dirt, clamp(1 - hp / 100, 0, 1), CTL.brk > .05 || v < .4 ? 1 : 0); FC.traffic(dt); }
