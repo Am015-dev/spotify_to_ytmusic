@@ -301,7 +301,7 @@ function update(dt){
   for(const x of G.delayed){x.t-=dt;if(x.t<=0){x.dead=1;x.f();}}G.delayed=G.delayed.filter(x=>!x.dead);
   if(G.dead){G.deadT+=dt;if(G.deadT>2.2)gameOver();}
   if(!G.dead){beatPump();
-    if(G.t>1.5&&!G.hint.txt&&!TIP.done&&!G.lab&&!G.tut){hintShow(say('Dash on the pulse to power up'),6);}}   // the one hint, until the first on-beat dash
+    if(G.t>1.5&&!G.hint.txt&&!TIP.done&&!G.lab&&!G.tut){hintShow(say('Dash through fire; on the pulse for more'),6);}}   // the one hint, until the first on-beat dash
   else G.bp=bpos();
 
   /* player */

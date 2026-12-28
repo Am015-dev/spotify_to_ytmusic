@@ -31,7 +31,7 @@ const TIM=window.TIM={get on(){return!!(RET.timing&&window.ABIL&&ABIL.on);},
   pk(j){return SET.all||Math.abs(j.dt)<=winMs()*this.pkW()&&j.ok;},
   /* a DASH press: on = dead on the beat; false = locked by heat. An EMP press is never locked: its charge is the price */
   heat(k,on){if(!this.on||k==='e')return true;const T=this.st();if(T.hl>0){if(k==='d')this.stat.hot++;return false;}
-    T.h=(T.h||0)+(on?this.HP:this.HD);if(T.h>this.HX){T.h=0;T.hl=this.HL;this.stat.lock++;floater(P.x,P.y-30,say('OVERHEAT'),'#ff5050');AU.sfx('heat');return false;}return true;},
+    T.h=(T.h||0)+(on?this.HP:this.HD);if(T.h>this.HX){T.h=0;T.hl=this.HL;this.stat.lock++;AU.sfx('heat');return false;}return true;},
   
   st(){return G.tm||(G.tm={pen:0,late:0,ch:0,hint:0,em:0});},
   near(){let tg=null,bd=1e9;for(const e of G.en){if(e.dead||e.hp<=0||e.gr||e.dying)continue;const d=Math.hypot(e.x-P.x,e.y-P.y);if(d<bd){bd=d;tg=e;}}return tg;},
@@ -82,9 +82,9 @@ const TIM=window.TIM={get on(){return!!(RET.timing&&window.ABIL&&ABIL.on);},
     const d=$('bDash'),e=$('bEmp');
     if(d&&touchUI){const ph=typeof PHF==='number'?PHF:0,ms=(ph<.5?ph:ph-1)*BT.spb*1000,win=SET.all||Math.abs(ms)<=winMs()*this.PK,k=SET.reduce?0:Math.max(0,Math.min(1,(1-ph)));
       d.style.setProperty('--tb',(win?2:3+9*k).toFixed(1)+'px');d.classList.toggle('tmWin',!!win);d.classList.toggle('tmPen',T.pen>0);}
-    if(d)d.classList.toggle('tmHot',T.hl>0);if(e)e.classList.toggle('tmHot',T.hl>0);if(e)e.classList.toggle('tmCall',!!T.ew||(T.ewo&&G.t-T.ewo<1.6&&P.emp>0));
+    if(d)d.classList.toggle('tmHot',T.hl>0);if(e)e.classList.toggle('tmCall',!!T.ew||(T.ewo&&G.t-T.ewo<1.6&&P.emp>0));
     if(e){const t=this.tier();if(e.dataset.t!==String(t))e.dataset.t=t;e.classList.toggle('tmBig',t>=3);}
-    if(!T.hint&&P.emp>=2&&!G.tut&&!G.lab){T.hint=1;if(window.ABIL)ABIL.tip('EMP spends all charges: hold 3 for the big burst');}
+    if(!T.hint&&P.emp>=2&&!G.tut&&!G.lab){T.hint=1;if(window.ABIL)ABIL.tip('EMP: one charge, or all when it is crowded');}
     if(T.hint===1&&P.emp>=3&&this.worth()&&!G.tut&&!G.lab){T.hint=2;if(window.ABIL)ABIL.tip('Crowded screen: EMP x3 now');}}
 };
 {const st=document.createElement('style');st.textContent=`#touch button#bDash{box-shadow:0 0 0 var(--tb,0px) rgba(25,227,255,.35)}
