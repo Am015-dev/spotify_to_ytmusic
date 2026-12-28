@@ -103,6 +103,7 @@
       else if (b.sh) own('shell', b.x, b.y, b.vx, b.vy, g, 0, al);
       else if (b.fz) add('shard', b.x, b.y, b.vx, b.vy, 7 * g, 7 * g, b.wid && W_[b.wid] ? W_[b.wid][3] : W_.shell[3], sd, al);
       else if (b.gw) own('wave', b.x, b.y, b.vx, b.vy, Math.max(1, (b.rad || 6) / 14) * (e.port ? 1.15 : 1), 0, al);
+      else if (e.bolt && b.wid === 'pulse') { if (al > .3) L.push(push({ kind: 'shot', big: 1 }, b.x, b.y, b.vx || 1, b.vy || 0)); }   // the avenue: a light trail, no drop that looks like a pick-up
       else if (b.wid && /^(pulse|laser|swarm|beat|disc|frost|drone)$/.test(b.wid)) own(b.wid, b.x, b.y, b.vx, b.vy, g * (b.wid === 'beat' && b.len < 30 ? .7 : 1), sd, al);
       else if (b.ec || b.gh) add('ghost', b.x, b.y, b.vx, b.vy, 15 * g, 4.6 * g, b.ec ? ICE : VIO, 0, al);
       else if (b.hk) own('swarm', b.x, b.y, b.vx, b.vy, .85 * g, sd, al);

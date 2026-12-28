@@ -35,7 +35,7 @@ setInterval(()=>{const n=DISTRICTS.length;if(document.hidden)return;
 const COVERS=()=>[pauseEl,setEl,garageEl,shopEl,selEl,resEl,chestEl,typeof wpEl!=='undefined'?wpEl:null];
 let covT=0;
 function lagCovered(now){let on=false;for(const e of COVERS())if(e&&!e.hidden){on=true;break;}
-  if(!on)return false;if(now-covT<120)return true;covT=now;return false;}
+  if(!on&&running&&!paused)return false;if(now-covT<120)return true;covT=now;return false;}
 RSC.on=()=>!RSC.off&&SET.fps!==30&&!(navigator.webdriver&&!/[?&]scale=1/.test(location.search));
 RSC.feed=function(raw){if(!RSC.on()||SH.active||G.dead||raw>250||document.hidden)return;
   if(RSC.cool>0){RSC.cool--;return;}

@@ -135,7 +135,7 @@ var FINE = window.matchMedia && matchMedia('(pointer:fine)').matches;
 function liveStart() {
   cancelAnimationFrame(LIVE.raf); var last = performance.now(); (function f(now) {
     LIVE.raf = requestAnimationFrame(f); LIVE.tick = now; if (!G || $('#game').hidden || noAnim() || CALM || document.hidden) { last = performance.now(); return; }
-    var busy = UI.busy || LIVE.cheer > .02 || LIVE.dust.length > 12 || on3() && ROAD3D.moving; LIVE.odd ^= 1; if (window.FILM3 && on3()) { busy = busy || FINE; if (R3.dirty) { R3.dirty = 0; last = performance.now(); ROAD3D.frame(0); return; } } if (!busy && LIVE.odd) return;   /* at rest every second frame is enough */
+    var busy = UI.busy || LIVE.cheer > .02 || LIVE.dust.length > 12 || on3() && ROAD3D.moving; LIVE.odd ^= 1; if (window.FILM3 && on3()) { if (!busy && now - (LIVE.at || 0) < FILM3.rest) return; LIVE.at = now; LIVE.odd = 0; if (R3.dirty) { R3.dirty = 0; last = performance.now(); ROAD3D.frame(0); return; } } if (!busy && LIVE.odd) return;   /* at rest every second frame is enough */
     var n = performance.now(), dt = Math.min(.05, (n - last) / 1000); last = n; LIVE.t += dt; LIVE.cheer *= Math.pow(.42, dt); LIVE.gasp *= Math.pow(.3, dt); drawLive(dt);
   })();
 }
