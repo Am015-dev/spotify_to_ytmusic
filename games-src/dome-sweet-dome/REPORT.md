@@ -19,7 +19,7 @@ Play: https://am015-dev.github.io/spotify_to_ytmusic/test/dome-sweet-dome/ (test
 ## Measured on the handed-in build
 | What | Number |
 |---|---|
-| Law 1, the eye stays | see laws.json; no touch too far, no sliding |
+| Law 1, the eye stays | laptop median 272 px (allowed 350), worst 570; phone median 156 px (allowed 181), worst 298; too far 0 and 0; no wait without a line |
 | Law 2, what next | pictures 10 of 10 answered with a right touch or "wait", only 3 to 4 of them "sure"; asked on an earlier build |
 | Law 3, random taps lose | 0 of 40 on Normal, 0 of 40 on Easy; careful play 27.5 % (chance 25 %); no row of touches without a choice |
 | Law 4, nothing missing | 10 of 10 pieces, 13 of 13 rules (coverage.json), rules-test 181 passed |

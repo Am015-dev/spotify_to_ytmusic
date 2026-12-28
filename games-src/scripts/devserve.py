@@ -149,8 +149,11 @@ class H(SimpleHTTPRequestHandler):
         tool = '' if '/__report' in h else '<script>' + open(os.path.join(SP, 'shell', 'gx-devreport.js'), encoding='utf-8').read() + '</script>'
         h = h[:i] + self.PRE + h[i:]; j = h.rfind('</body>'); self.html(h[:j] + tool + h[j:] if j > 0 else h + tool)
 
-    TEST_NOW = [('test/crumb-robbery/', 'Crumb Robbery', 'the lamp-lit train, now a real game'), ('test/clockwork-night/?look=night&mission=1', 'Clockwork Cadets by night', 'mission 1')]   # only what the coordinator has photographed and played (owner, 28 Dec 20:24: "I do not know what to see")
-    IN_WORK = ['Overdrive', 'Nightrun flight', 'Nightrun on foot', 'Dome Sweet Dome', 'Pancake Derby', 'Rumpus Cup', 'Redline Rally by night', 'Nebula Aces']
+    TEST_NOW = [('test/nightrun-new/?look=new&street=new&sky=avenue&film=0', 'Nightrun on foot, new 3D street', 'press ON FOOT; first street only; the flight behind the other button is still the old one'),
+                ('test/overdrive-new/', 'Overdrive, first round of the repair', 'dry road, clean cars, real river, rivals that race, weight; speed is still in work'),
+                ('test/rumpus-lamp/', 'Rumpus Cup on the lamp-lit pond', 'first playable version'),
+                ('test/crumb-robbery/', 'Crumb Robbery', 'the lamp-lit train, now a real game'), ('test/clockwork-night/?look=night&mission=1', 'Clockwork Cadets by night', 'mission 1')]   # only what the coordinator has photographed at exactly this link (owner, 28 Dec 20:24: "I do not know what to see")
+    IN_WORK = ['Nightrun flight', 'Dome Sweet Dome', 'Pancake Derby', 'Redline Rally by night', 'Nebula Aces']
 
     def work_list(self):   # the first page: what to test now, large; what is not ready, without links; then every live game
         rows = ''.join('<a class="now" href="%s">%s<i>%s</i></a>' % t for t in self.TEST_NOW)

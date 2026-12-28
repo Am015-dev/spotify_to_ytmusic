@@ -77,14 +77,14 @@ vec3 fmMirror(vec3 e){
 /* road: dry light asphalt. P in metres. The game's picture tells only where the painted lines are; grain, wear and wheel tracks are made here, each fades out before it can shimmer */
 { vec2 fmP=(cameraPosition+(vec4(-vViewPosition,0.)*viewMatrix).xyz).xz,fmPx=dFdx(fmP),fmPy=dFdy(fmP); float px=max(length(fmPx),length(fmPy));
   vec3 c=diffuseColor.rgb; float hi=max(c.r,max(c.g,c.b)),paint=smoothstep(.30,.50,hi); vec3 tar=mix(vec3(1.),c/max(hi,.02),.22)*.125; vec2 b=vec2(0.);
-  ${FILM_IF(2, `float big=fmTwo(fmP*.09+3.),mid=mix(.5,fmN(fmP*7.),smoothstep(.16,.04,px)); tar*=(.80+.40*big)*(.93+.14*mid);
-  #ifdef USE_MAP
+  ${FILM_IF(2, `float big=fmTwo(fmP*.09+3.),mid=mix(.5,fmN(fmP*7.),smoothstep(.05,.015,px)); tar*=(.84+.32*big)*(.94+.12*mid);
+  #ifdef FILM_LANES
   { float du=dFdx(vMapUv.x),dv=dFdy(vMapUv.x),det=fmPx.x*fmPy.y-fmPx.y*fmPy.x,W=abs(det)/max(length(vec2(du*fmPy.y-dv*fmPx.y,dv*fmPx.x-du*fmPy.x)),1e-6);   // width of this road in metres
-    if(W>6.&&W<45.){ float n=W<9.?2.:W<24.?4.:6.,q=abs((fract(vMapUv.x*n)-.5)*W/n)-.80,t=exp(-q*q*7.)*smoothstep(.5,.1,px); tar*=1.-t*(.20+.16*fmN(vec2(vMapUv.x*W*3.,vMapUv.y*2.))); } }   // two worn wheel tracks a lane
+    if(W>6.&&W<45.){ float n=W<9.?2.:W<24.?4.:6.,q=abs((fract(vMapUv.x*n)-.5)*W/n)-.80,t=exp(-q*q*9.)*smoothstep(.5,.1,px); tar*=1.-t*(.11+.10*fmN(vec2(vMapUv.x*W*3.,vMapUv.y*2.))); } }   // two worn wheel tracks a lane
   #endif
-  float f=smoothstep(.030,.007,px); if(f>0.){ float g=fmN(fmP*62.),h=fmN(fmP*97.+31.); tar*=1.+((g-.5)*.34+smoothstep(.74,.92,h)*.42-smoothstep(.26,.08,h)*.26)*f; ${FILM_IF(3, 'b=(vec2(fmN(fmP*62.+vec2(.35,0.)),fmN(fmP*62.+vec2(0.,.35)))-g)*.55*f;')} }`)}
-  diffuseColor.rgb=mix(tar,c*.84,paint); roughnessFactor=${FILM_IF(4, 'mix(.93,.62,paint)', '.8')}; metalnessFactor=0.;
-  normal=normalize(mix(normal,(viewMatrix*vec4(0.,1.,0.,0.)).xyz,.7)+(viewMatrix*vec4(b.x,0.,b.y,0.)).xyz);   // pieces of road lie at slightly different angles: mostly lit as one
+  float f=smoothstep(.011,.004,px); if(f>0.){ float g=fmN(fmP*62.),h=fmN(fmP*97.+31.); tar*=1.+((g-.5)*.34+smoothstep(.74,.92,h)*.42-smoothstep(.26,.08,h)*.26)*f; ${FILM_IF(3, 'b=(vec2(fmN(fmP*62.+vec2(.35,0.)),fmN(fmP*62.+vec2(0.,.35)))-g)*.55*f;')} }`)}
+  diffuseColor.rgb=mix(tar,c*.84,paint); roughnessFactor=${FILM_IF(4, 'mix(.93,.62,paint)', '.6')}; metalnessFactor=0.;
+  normal=normalize(mix(normal,(viewMatrix*vec4(0.,1.,0.,0.)).xyz,.95)+(viewMatrix*vec4(b.x,0.,b.y,0.)).xyz);   // pieces of road lie at slightly different angles: mostly lit as one
   #ifdef FILM_WET
   { float w=uFilm.y*smoothstep(.42,.60,fmTwo(fmP*.16+3.)); diffuseColor.rgb*=1.-.28*w; roughnessFactor=mix(roughnessFactor,.34,w); fmPud=.30*uFilm.y*smoothstep(.62,.68,fmTwo(fmP*.16+3.)); }   // rain: a thin film, no pools
   #endif
@@ -95,6 +95,9 @@ vec3 fmMirror(vec3 e){
   #if ! defined( FILM_RUBBER ) && ! defined( FILM_GLASS ) && ! defined( FILM_METAL )
     roughnessFactor=min(roughnessFactor,fmUp.y>.9?.62:.40);
   #endif
+  ${FILM_IF(7, `#if defined( DOUBLE_SIDED ) && NUM_DIR_LIGHTS > 0
+    totalEmissiveRadiance+=diffuseColor.rgb*directionalLights[0].color*(.15*max(-dot(normal,directionalLights[0].direction),0.));   // leaves, flags, awnings: sun from behind comes through in their own colour
+  #endif`)}
   if(fmLaid!=vec3(0.)){ vec3 fmS=normalize(cross(vec3(0.,1.,0.),fmUp)+vec3(1e-5,0.,0.)); normal=normalize(normal+(viewMatrix*vec4(fmS*(fmLaid.x*.09+fmLaid.y)+vec3(0.,fmLaid.z,0.),0.)).xyz); roughnessFactor=min(roughnessFactor,.30); }
 }
 #endif`;
@@ -108,7 +111,7 @@ FILM.mat = function (m, o) {
   if (!r) throw Error('FILM.mat: unknown kind ' + o.kind);
   if (!m || m.defines && k in m.defines) return m;
   for (const d in m.defines) if (d.startsWith('FILM_')) delete m.defines[d];
-  m.defines = Object.assign(m.defines || {}, { [k]: '' }); m.roughness = r[0]; m.metalness = r[1];
+  m.defines = Object.assign(m.defines || {}, { [k]: '' }); m.roughness = r[0]; m.metalness = r[1]; if (o.kind === 'road' && m.map && !(HUB.M && m.map === HUB.M.jn)) m.defines.FILM_LANES = '';   // a junction has no lanes
   if (o.kind === 'road') { const f = m.onBeforeCompile, c = m.customProgramCacheKey; m.onBeforeCompile = function (sh, R) { f.call(this, sh, R); Object.assign(sh.uniforms, FILM_MIR); }; m.customProgramCacheKey = function () { return c.call(this) + '|film road'; }; }
   m.needsUpdate = true; return m;
 };
@@ -143,7 +146,7 @@ function FILM_apply() {
   const own = !FILM_name, grey = own ? MOOD.cloud || 0 : 0;   // storm and fog keep their weather
   moonL.intensity = set(moonL.color, L.sunC) * (1 - .7 * grey); hemi.intensity = set(hemi.color, L.skyC); hemi.groundColor.setRGB(L.gndC.x / hemi.intensity, L.gndC.y / hemi.intensity, L.gndC.z / hemi.intensity, THREE.LinearSRGBColorSpace);
   U.uTop.value.copy(L.top); U.uMid.value.copy(L.mid); U.uHor.value.copy(L.fog); U.uGround.value.copy(L.fog).multiplyScalar(.8); U.uSun.value.copy(L.glow); U.uCloud.value = grey; U.uBand.value = n * .3; U.uStar.value = n; U.uMoon.value = n;
-  scene.fog.color.setRGB(L.fog.x, L.fog.y, L.fog.z, THREE.LinearSRGBColorSpace); scene.fog.density = L.far * (own ? clamp(MOOD.fogD / .0004, 1, 4) : 1); scene.environmentIntensity = L.env; bloom.strength = L.bloom; bloom.radius = .45; FX.uniforms.uExp.value = L.exp;
+  scene.fog.color.setRGB(L.fog.x, L.fog.y, L.fog.z, THREE.LinearSRGBColorSpace); scene.fog.density = (FILM_P >= 11 ? 1 : .1) * L.far * (own ? clamp(MOOD.fogD / .0004, 1, 4) : 1); scene.environmentIntensity = L.env; bloom.strength = FILM_P >= 12 ? L.bloom : 0; bloom.radius = .45; FX.uniforms.uExp.value = L.exp;
   FILM.light.sun.copy(moonL.position).sub(moonL.target.position).normalize(); FILM.light.night = n; FILM_wet(); FILM.light.wet = FILM_U[1] = FILM_rain ? .6 : 0; FILM_U[2] = 1 - n * .5;
   FILM.q = FILM_Q >= 0 ? FILM_Q : Math.max(FILM_PH ? 2 : 0, FILM_step()); FILM_U[0] = FILM.q;
 }
@@ -197,5 +200,3 @@ if (matchMedia('(pointer:fine)').matches) {
   window.__BUD = 5.2e6; GOV_S.length = 1; GOV.s = 1; DRES.s = 1;
   applyQuality = (f => function () { const r = f.apply(this, arguments), n = LK_lvl() === 'min' ? 0 : 4; for (const t of [composer.renderTarget1, composer.renderTarget2]) if (t.samples !== n) { t.samples = n; t.dispose(); } return r; })(applyQuality); applyQuality();
 }
-/* 6: the same shadow picture on a smaller square: 6 cm a point instead of 9 near the car */
-if (FILM_P >= 6) LK_roamLook = (f => function () { const r = f.apply(this, arguments); if (RO.shadowOn) { const c = moonL.shadow.camera; c.left = c.bottom = -62; c.right = c.top = 62; c.updateProjectionMatrix(); } return r; })(LK_roamLook);

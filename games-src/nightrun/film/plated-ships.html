@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nightrun: plated ships</title>
+<style>html,body{margin:0;background:#0b0a10;color:#dfe4f2;font:600 15px/1.4 system-ui,sans-serif}canvas{display:block;width:100%}p{margin:10px 14px}a{color:#9fc4ff}</style>
+<p id="r">Building the street ...</p><div id="box"></div>
+<script src="city-glsl.js"></script><script src="city-build.js"></script><script src="actor-motion.js"></script><script src="actor-models.js"></script><script src="actor-models-boss.js"></script><script src="actor-models-fleet.js"></script><script src="actor.js"></script><script src="actor-fleet.js"></script><script src="actor-act.js"></script><script src="actor-boss-a.js"></script><script src="actor-boss-b.js"></script><script src="actor-fleet-rich-data.js"></script><script src="actor-fleet-rich.js"></script><script src="actor-ships.js"></script><script src="actor-weapons.js"></script><script src="still-world.js"></script><script src="still-glsl.js"></script><script src="still.js"></script><script src="plated-ships.js"></script>
+<script>
+// The four ships in the real avenue (avenue-game.js as it is on disk, with WIRE put in while loading: that is all the game needs).
+// no query: the ships turn. ?sheet=1[&only=ship,dart][&old=0]: one sheet, own ships today left, plated right, close and at play size
+const WIRE = [
+  ["S.hull=s.mk('ghull',cen(HV),cen(HF_()));", "S.hull=s.mk('ghull',cen(HV),cen(HF_()));S.plated=s.mk('plated',PLATED.VS,PLATED.FS);"],
+  ["S.hull({...airU,R:[S.mir.w,S.mir.h],SH:7,...a.u,VP:V,", "(a.m.plated?S.plated:S.hull)({...airU,R:[S.mir.w,S.mir.h],SH:7,...a.u,...a.m.look,kd:PLATED.KD,VP:V,"],
+  ["S.hull({...F,...a.u,glass:0})", "(a.m.plated?S.plated:S.hull)({...F,...a.u,...a.m.look,kd:PLATED.KD,glass:0})"],
+  ["f=[-.24,.80,.55],x0=", "f=m.plated?PLATED.KD:[-.24,.80,.55],x0="]];
+const Q = new URLSearchParams(location.search), say = t => document.getElementById('r').textContent = t;
+(async () => {
+  let src = await (await fetch('avenue-game.js')).text(); for (const [a, b] of WIRE) { if (!src.includes(a)) throw Error('avenue-game.js has changed, not found: ' + a); src = src.replace(a, () => b); } (0, eval)(src);
+  const sheet = Q.has('sheet'), c = document.createElement('canvas'), W = 900, H = 560; c.width = W; c.height = H; const gl = c.getContext('webgl2', { alpha: false, antialias: false, preserveDrawingBuffer: true }), o = { w: 402, h: 715, portrait: true, seed: 7, quality: 1 }, t0 = performance.now();
+  AVENUE.make(gl, o); const tm = performance.now(), A = ACTORS.make(gl, o), G = { en: [], eb: [], pk: [], pb: [], boss: null, dead: true }; AVENUE.env({ G, P: { x: 0, y: 0 }, hz: [], hb: [], walls: [], prims: () => [], spb: .5, paint() { } });
+  const tb = performance.now(); PLATED.KINDS.forEach(k => PLATED.get(gl, k)); const built = performance.now() - tb, INFO = window.INFO = { built_ms: Math.round(built), tris: Object.fromEntries(PLATED.KINDS.map(k => [k, PLATED.get(gl, k).tris])) };
+  const TYPE = { ship: 'ship', dart: 'fk-diver', drone: 'drone', gunship: 'gunship' }, NAME = { ship: 'My ship', dart: 'Diver', drone: 'Police drone', gunship: 'Gunship' };
+  let neu = 1, turn = null; Object.assign(A.opt, { act: 0, world: AVENUE.fx, arm: AVENUE.arm, view: AVENUE.view });
+  // turn: [round, up, lean] = the ship seen close; the vectors are places in the street (x right, y up, z towards the camera)
+  A.opt.hull = a => { const b = Object.assign({}, a, { kind: a.me ? 'ship' : a.D.m }); let r = neu ? PLATED.row(gl, b) : b; if (turn) { const [y, p, l] = turn, C = Math.cos, S = Math.sin, m = ACTORS.mul(ACTORS.ry(y), ACTORS.mul(ACTORS.rz(p), ACTORS.rx(l))), R = []; for (let i = 0; i < 3; i++) R.push(m[i * 3], -m[i * 3 + 2], m[i * 3 + 1]); r = { ...r, R }; } AVENUE.hull(r); };
+  const draw = (rows, t) => { A.draw(rows, t, AVENUE.light, () => 0); AVENUE.draw(t, 300 + t * 60, {}); }, size = (w, h) => { if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } };
+  const one = (k, turnTo, t, len = 250, x = 201, y = 445) => { turn = turnTo; draw([{ id: k + (neu ? 'n' : 'o'), kind: TYPE[k], x, y, len }], t); turn = null; };
+  const POSE = { ship: [.62, .34, .30], dart: [3.85, .12, .1], drone: [3.8, .05, .05], gunship: [3.8, .1, .1] }, LEN = { ship: 450, dart: 330, drone: 270, gunship: 350 };
+  // play size: the lengths of the game, laptop picture 1366 x 768
+  const flock = t => { const L = [{ id: 'me', kind: 'ship', x: 175, y: 590, len: 88 }, { id: 'a', kind: 'fk-diver', x: 105, y: 330 }, { id: 'b', kind: 'fk-diver', x: 300, y: 250 }, { id: 'c', kind: 'drone', x: 215, y: 385 }, { id: 'd', kind: 'gunship', x: 300, y: 440 }, { id: 'e', kind: 'drone', x: 165, y: 200 }]; draw(L, t); };
+  if (sheet) { const ks = (Q.get('only') || PLATED.KINDS.join()).split(','), play = Q.get('play') !== '0', olds = Q.get('old') === '0' ? [1] : [0, 1], cols = olds.length, big = document.createElement('canvas'), g = big.getContext('2d'), w = +(Q.get('w') || 900), h = Math.round(w * .56), pw = w, ph = Math.round(w * 768 / 1366), top = 34; big.width = w * cols + 6 * (cols - 1); big.height = top + ks.length * (h + 6) + (play ? ph + 6 : 0); g.fillStyle = '#0b0a10'; g.fillRect(0, 0, big.width, big.height); g.font = '600 20px system-ui,sans-serif';
+    const put = (x, y, w, h, s) => { g.drawImage(c, x, y, w, h); g.fillStyle = '#0009'; g.fillRect(x, y, g.measureText(s).width + 20, 30); g.fillStyle = '#fff'; g.fillText(s, x + 10, y + 21); };
+    olds.forEach((n, i) => { neu = n; const x = i * (w + 6); g.fillStyle = '#fff'; g.fillText(n ? 'New: plated by code' : 'Today', x + 10, 24); ks.forEach((k, j) => { size(w, h); const p = Q.has('yaw') ? [+Q.get('yaw'), +(Q.get('up') || .3), +(Q.get('lean') || .3)] : POSE[k]; one(k, p, .5); one(k, p, 1.2, LEN[k] * +(Q.get('zoom') || 1)); put(x, top + j * (h + 6), w, h, NAME[k] + ', close'); }); if (play) { size(1366, 768); flock(.5); flock(.56); flock(1.3); if (n) INFO.play = { ...AVENUE.stat, at: undefined }; put(x, top + ks.length * (h + 6), pw, ph, 'Play size, laptop'); } });
+    document.getElementById('box').append(big); INFO.gl = gl.getError(); INFO.street_ms = Math.round(tm - t0); INFO.all_ms = Math.round(performance.now() - t0); say(''); window.SHEET = big; document.title = 'done'; return; }
+  document.getElementById('box').append(c); c.width = Math.min(1600, innerWidth); c.height = Math.round(c.width * .56); let i = 0; say('Click: next ship. Built in ' + INFO.built_ms + ' ms. Triangles: ' + JSON.stringify(INFO.tris)); c.onclick = () => i++; document.title = 'done';
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, go = n => { const t = n / 1000, k = PLATED.KINDS[i % 4]; one(k, [POSE[k][0] + t * .4, POSE[k][1], POSE[k][2]], t, LEN[k]); if (!still) requestAnimationFrame(go); }; requestAnimationFrame(go);
+})().catch(e => { say(e.message); document.title = 'error ' + e.message; console.error(e.stack); });
+</script></html>
