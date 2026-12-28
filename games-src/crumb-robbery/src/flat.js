@@ -30,5 +30,5 @@ const FlatTable = host => {
     if (f) f.style.zIndex = 3;
   }
   let nowB = -1;
-  return { flat: true, build, sync, play, draw() { arrow.hidden = nowB < 0; if (nowB >= 0) put(arrow, [figs[nowB].p[0], figs[nowB].p[1] - U * .98], 6); }, now(i) { nowB = i; LOOP.poke(); }, place(car, up) { const c = C[car]; return up ? { x: c[0] - cw / 2, y: c[1] - ch - Math.min(56, U * .8), w: cw, h: Math.min(56, U * .8) } : { x: c[0] - cw / 2, y: c[1] - ch, w: cw, h: ch }; }, fig(i) { const e = i === 'cat' ? cat : figs[i]; return { x: e.p[0], y: e.p[1] - U * .9, h: U * .9 }; }, stats: () => ({ flat: 1 }), close() { root.remove(); } };
+  return { flat: true, build, sync, play, after: null, plate(car) { const c = C[car]; return { x: c[0] - cw * .3, y: c[1] + 7 }; }, draw() { if (this.after) this.after(); arrow.hidden = nowB < 0; if (nowB >= 0) put(arrow, [figs[nowB].p[0], figs[nowB].p[1] - U * .98], 6); }, now(i) { nowB = i; LOOP.poke(); }, place(car, up) { const c = C[car]; return up ? { x: c[0] - cw / 2, y: c[1] - ch - Math.min(56, U * .8), w: cw, h: Math.min(56, U * .8) } : { x: c[0] - cw / 2, y: c[1] - ch, w: cw, h: ch }; }, fig(i) { const e = i === 'cat' ? cat : figs[i]; return { x: e.p[0], y: e.p[1] - U * .9, h: U * .9 }; }, stats: () => ({ flat: 1 }), close() { root.remove(); } };
 };

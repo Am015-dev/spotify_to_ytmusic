@@ -39,7 +39,7 @@ window.CrumbTable3D = function (host, lost) { 'use strict';
   function free() { if (!S) return; drop(S); back.userData.rt.forEach(function (t) { if (t.depthTexture) t.depthTexture.dispose(); t.dispose(); }); mat.dispose(); S = null; }
   // the loot: a paper bag, a candied cherry on its stalk, a round cake tin
   var MAKE = {
-    bag: function (b) { CC.bag(b, 0, .19, 0, .8); },
+    bag: function (b) { CC.bag(b, 0, .22, 0, .94); },
     cherry: function (b) { b.stuff = 1; b.ball(0, .17, 0, .19, .17, .18, '#e0203c', { glow: .3 }); b.ball(-.06, .25, .12, .05, .035, .03, '#ffd9dc', { lo: 1, glow: .7 }); b.stuff = 6; b.tube([[0, .3, 0], [.03, .42, 0], [.12, .52, 0]], .018, '#6f8f34', { m: 5 }); b.ball(.17, .5, 0, .09, .03, .05, '#7fb23c', { lo: 1, rz: .4 }); b.stuff = 5; for (var i = 0; i < 9; i++) b.ball(.17 * Math.cos(i * 2.4), .06 + .02 * i, .15 * Math.sin(i * 2.4) + .03, .018, .018, .018, '#fff', { lo: 1, glow: .6 }); },
     tin: function (b) { b.stuff = 1; b.can(0, .15, 0, .31, .31, .3, '#3aa7c9', { n: 26 }); b.can(0, .32, 0, .33, .33, .08, '#ffd24a', { n: 26 }); b.ring(0, .08, 0, .312, .018, '#fff4da', { rx: 1.5708, n: 24 }); b.ball(0, .4, 0, .06, .05, .06, '#c8402f'); for (var i = 0; i < 7; i++) b.ball(.31 * Math.sin(i * .9 - 2.7), .17, .31 * Math.cos(i * .9 - 2.7), .035, .035, .02, '#fff4da', { lo: 1, ry: i * .9 - 2.7 }); }
   };
@@ -78,7 +78,7 @@ window.CrumbTable3D = function (host, lost) { 'use strict';
     });
     if (nowB >= 0 && figs[nowB]) { var a = figs[nowB]; props.arrow.visible = true; props.arrow.position.set(a.q.x, a.q.y + (a.tall + .12) * a.d.big * a.k + .06 * Math.sin(t * 5), a.q.z); props.arrow.rotation.y = t * 1.6; } else props.arrow.visible = false;
     var t0 = performance.now(); r.render(S, cam);
-    if (!idle && now0) { var g = now - now0; if (g < 700) { slow = slow * .9 + g * .1; if (slow > 62 && level < 3 && !stepping) stepping = true; } } now0 = idle ? 0 : now; if (window.GXL3) GXL3.frame();
+    if (!idle && now0) { var g = now - now0; if (g < 700) { slow = slow * .9 + g * .1; if (slow > 62 && level < 3 && !stepping) stepping = true; } } now0 = idle ? 0 : now; if (window.GXL3) GXL3.frame(); if (api.after) api.after();
   }
   var stepping = false;
   function calm() { if (stepping) { stepping = false; slow = 0; level++; r.setPixelRatio(ratio()); r.setSize(W, H, false); if (level > 2) { r.shadowMap.enabled = false; shadowFloor.visible = false; figs.concat(cat).forEach(function (f) { f.m.material.needsUpdate = true; }); } } }   // steps down only between two plan cards
@@ -118,11 +118,11 @@ window.CrumbTable3D = function (host, lost) { 'use strict';
     if (e.e === 'ticket' || e.e === 'fine') return act(f, 520, function (q, u) { q.nod = .4; q.head = .35 * Math.sin(u * 12); q.sy = .94; });
   }
   function px(p) { V3.fromArray(p).project(cam); return [(V3.x + 1) * W / 2, (1 - V3.y) * H / 2]; }
-  return {
+  var api = {
     flat: false, canvas: canvas, build: build, sync: sync, draw: draw, play: play, now: function (i) { nowB = i; LOOP.poke(); },
-    place: function (car, up) { var c = P.C[car], a = car ? -1.5 : -.05, b = car ? 1.5 : 1.55, y = c[1] + (up ? CS.ROOF : CS.FLOOR), h = up ? 1.25 : 1.6, p = px([c[0] + a, y + h, c[2] + .5]), q = px([c[0] + b, y - .02, c[2] + .5]); return { x: p[0], y: p[1], w: q[0] - p[0], h: q[1] - p[1] }; },
+    plate: function (car) { var c = P.C[car], p = px([c[0] + (car ? -1.2 : .02), c[1] + .4, c[2] + .8]); return { x: p[0], y: p[1] }; }, place: function (car, up) { var c = P.C[car], a = car ? -1.5 : -.05, b = car ? 1.5 : 1.55, y = c[1] + (up ? CS.ROOF : CS.FLOOR), h = up ? 1.25 : 1.6, p = px([c[0] + a, y + h, c[2] + .5]), q = px([c[0] + b, y - .02, c[2] + .5]); return { x: p[0], y: p[1], w: q[0] - p[0], h: q[1] - p[1] }; },
     fig: function (i) { var f = i === 'cat' ? cat : figs[i], h = f.tall * f.d.big * f.k, a = px([f.at[0], f.at[1], f.at[2]]), b = px([f.at[0], f.at[1] + h, f.at[2]]); return { x: a[0], y: b[1], h: a[1] - b[1] }; },
     stats: function () { return { level: level, ratio: r.getPixelRatio(), calls: r.info.render.calls, tris: r.info.render.triangles, geo: r.info.memory.geometries, tex: r.info.memory.textures }; },
     close: function () { dead = true; free(); if (room3) room3.dispose(); r.dispose(); r.forceContextLoss(); canvas.remove(); }
-  };
+  }; return api;
 };
