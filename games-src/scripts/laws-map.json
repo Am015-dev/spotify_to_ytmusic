@@ -958,6 +958,7 @@
   "skip": "^(menu|you lead|you are|mishap)",
   "mine": "!!(DSDGame.S&&DSDHand.spec&&!DSDShow.busy)",
   "move": "DSDGame.S?DSDGame.S.G.turn+':'+DSDGame.S.G.rng+':'+JSON.stringify([DSDGame.S.G.p[0].b,DSDGame.S.G.p[0].hand,DSDGame.S.G.p[0].coins,DSDGame.S.G.p[0].meals,(DSDGame.S.G.p[0].ask||{}).k]):0",
+  "state": "(window.__h=window.__h||{n:0,l:''},__h.l!==document.querySelector('#say').textContent&&(__h.l=document.querySelector('#say').textContent,__h.n++),__h.n)",
   "over": "!!(DSDGame.S&&DSDGame.S.G.over)",
   "sim": {
    "init": "return {G:DSDEngine.newGame({seats:4,seed:seed,rules:'simple'}),n:seed,i:0,level:level}",

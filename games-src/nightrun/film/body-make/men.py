@@ -127,19 +127,23 @@ LIMB={'leg','shaft','arm'}
 FR_BACK={'trunk','hood','pelvis','collar','cowl'}
 def paint(B,V,o):
     v=B.v;t=B.t;own=V.skin(v);cand=[V.px(own),V.px(V.skin(v,True))];Q=cand[0][t];z,idn,_=raster(Q*A([2,2,1]),V.w*2,V.h*2);Np=np.cross(own[t[:,1]]-own[t[:,0]],own[t[:,2]]-own[t[:,0]]);face=[None,None];vis=[]
-    al=np.asarray(V.im.getchannel('A')).astype(float)/255;cover=idn>=0;m2=np.asarray(V.im.getchannel('A').resize((V.w*2,V.h*2),2))>110;skip=o.get('skip');hid=np.isin(np.array(B.names)[B.part],o.get('hidden',[]));cv=raster((Q*A([2,2,1]))[~hid],V.w*2,V.h*2)[1]>=0;iou=(cv&m2).sum()/(cv|m2).sum()
+    al=np.asarray(V.im.getchannel('A')).astype(float)/255;cover=idn>=0;m2=np.asarray(V.im.getchannel('A').resize((V.w*2,V.h*2),2))>110;skip=o.get('skip');hid=np.isin(np.array(B.names)[B.part],o.get('hidden',[])+['weapon']);cv=raster((Q*A([2,2,1]))[~hid],V.w*2,V.h*2)[1]>=0;iou=(cv&m2).sum()/(cv|m2).sum()
     for k,P in enumerate(cand):
         q=P[t];c=q.mean(1);W=(own if k==0 else V.skin(v,True))[t];n=np.cross(W[:,1]-W[:,0],W[:,2]-W[:,0])*(1 if k==0 else -1);n/=np.linalg.norm(n,axis=1)[:,None]+1e-12;vd=A([0,np.sin(V.p),np.cos(V.p)]);f=n@vd;xi=np.clip((c[:,0]*2).astype(int),0,V.w*2-1);yi=np.clip((c[:,1]*2).astype(int),0,V.h*2-1);vz=(c[:,2]>z[yi,xi]-.022);vis.append((f,vz))
-    S=np.where(vis[0][1],vis[0][0],-1);M=np.where(vis[1][1],vis[1][0],-1);use=np.where((S>.30)&(S>=M-.35),0,np.where(M>.30,1,2));nm=np.array(B.names)[B.part];ctr=v[:,:3][t].mean(1)
+    S=np.where(vis[0][1],vis[0][0],-1);M=np.where(vis[1][1],vis[1][0],-1);use=np.where((S>.40)&(S>=M-.35),0,np.where(M>.40,1,2));nm=np.array(B.names)[B.part];ctr=v[:,:3][t].mean(1)
     if 'hood' in B.names:
-        I=(nm=='head')&((np.abs(ctr[:,2])>.050)|(ctr[:,0]<.045))&(ctr[:,1]>1.56);o.setdefault('dark',I)
+        I=(nm=='head')&((np.abs(ctr[:,2])>.060)|(ctr[:,0]<.030))&(ctr[:,1]>1.56);o.setdefault('dark',I)
+    far=np.isin(nm,['trunk','pelvis'])&(ctr[:,2]<(-.10 if 'hood' in B.names else -.02))&(M>.25);use[far]=1   # his near half is the better one
     force=o.get('from',{})
     for k in force:use[nm==k]=force[k]
     uv=np.zeros((len(t),3,2))
     for k in(0,1):I=use==k;uv[I]=cand[k][t][I][:,:,:2]
+    EDGE(V,np.zeros((1,2)));dd=_EC[id(V)][0];q=uv.mean(1)*2;dc=dd[np.clip(q[:,1].astype(int),0,V.h*2-1),np.clip(q[:,0].astype(int),0,V.w*2-1)]
+    use[(use<2)&(dc<1.5)&np.isin(np.char.rstrip(nm.astype(str),'RL'),['arm','leg','shaft','trunk','pelvis','cowl'])]=2   # past his outline there is nothing to see
     I=np.where(use==2)[0];pv=v.copy();back=np.isin(nm,list(FR_BACK))
     # the unseen back of the trunk: his side, turned round; limbs: straight through
     for i in I:
+        if nm[i].startswith('weapon'):continue
         L=nm[i].endswith('L');k=1 if L or (nm[i] in FR_BACK and ctr[i][2]<0) else 0
         if nm[i] in force:k=force[nm[i]]
         P=v[t[i]].copy()
@@ -171,6 +175,7 @@ def paint(B,V,o):
                     e=EDGE(V,q);q=q+e
                 uv[J_]=q.reshape(-1,3,2)
     if 'dark' in o:uv[o['dark']]=A(o.get('darkpx',(74,86)))
+    import patch;patch.lay(B,V,o,uv,use,nm)
     return uv,use,iou,cover,m2
 _EC={}
 def EDGE(V,q):   # a step away from the edge of his figure, where a point lies outside or on the outer line (2.2 px)
@@ -191,7 +196,11 @@ def texture(V,up=3,who='kai'):   # his frame, three times as large and crisp; co
     for y,x in WHITE.get(who,[]):big[y[0]:y[1],x[0]:x[1]]=True
     m&=~(w2&big);pu=np.minimum(c[:,:,0],c[:,:,2])-c[:,:,1];e=m.copy()
     for _ in range(9):e=e&np.roll(e,1,0)&np.roll(e,-1,0)&np.roll(e,1,1)&np.roll(e,-1,1)
-    m&=~((pu>26)&~e&(PURPLE.get(who,1)>0));f=m.copy()   # his purple light on the far edge comes from our lamps instead
+    m&=~((pu>26)&~e&(PURPLE.get(who,1)>0));te=np.minimum(c[:,:,1],c[:,:,2])-c[:,:,0];e2=m.copy()
+    for _ in range(5):e2=e2&np.roll(e2,1,0)&np.roll(e2,-1,0)&np.roll(e2,1,1)&np.roll(e2,-1,1)
+    m&=~((te>16)&~e2&(np.arange(V.h)[:,None]>dict(DETEAL,gunner=0).get(who,999)));e3=m.copy()
+    for _ in range(4):e3=e3&np.roll(e3,1,0)&np.roll(e3,-1,0)&np.roll(e3,1,1)&np.roll(e3,-1,1)
+    m&=~(~e3&(c@A([.35,.5,.15])<58));f=m.copy()   # his dark outer line goes too (the shader draws it round the body); what runs on beyond the edge is cloth.  his purple light on the far edge comes from our lamps instead
     for _ in range(40):
         s=np.zeros_like(c);n=np.zeros(m.shape)
         for dy,dx in((0,1),(0,-1),(1,0),(-1,0)):r=np.roll(f,(dy,dx),(0,1));s+=np.roll(c,(dy,dx),(0,1))*r[:,:,None];n+=r
