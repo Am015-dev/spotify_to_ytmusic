@@ -9,7 +9,7 @@ const $=id=>document.getElementById(id);
 const HOOK={},HOOKS={};
 function hookable(n,get,set){HOOKS[n]=[];HOOK[n]=w=>{HOOKS[n].push(w);set(w(get()));};}
 const cv=$('game'),frame=$('frame'),stage=$('stage');
-let ctx=cv.getContext('2d',{alpha:false});                              // the context everything draws on right now
+let ctx=cv.getContext('2d');   /* clear where film.js shows the city behind */                           // the context everything draws on right now
 const vctx=ctx;                                         // the visible canvas
 let wctx=ctx,wcv=cv,VS=1;                               // world layer: portrait draws the world on its own canvas, then turns it upright; VS = visible px per HUD unit
 let S=1,rotMode=false,touchUI=false;
@@ -45,7 +45,7 @@ window.phText=()=>/[?&]placeholders=1/.test(location.search)||!!(typeof G==='obj
 let RM=false;try{RM=matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
 // every setting, its default and (in c.js) its row in the settings panel. Saved under mnr_set, applied live by applySet().
 const DEFS={music:.45,sfx:.8,master:1,duck:true,keepmus:true,react:true,mute:false,diff:'normal',hud:'min',auto:true,aim:false,layout:'right',sens:3,dsize:'M',win:'normal',all:false,sync:0,cue:'M',
-  part:1,shake:2,flash:RM?1:2,rm:RM,hc:false,pal:'neon',q:'M',fps:60,fpsc:false,asSpd:100,asBul:100,asHull:0,asWin:0,asBig:false};
+  part:1,shake:2,flash:RM?1:2,rm:RM,hc:false,pal:'neon',q:'M',look:'new',fps:60,fpsc:false,asSpd:100,asBul:100,asHull:0,asWin:0,asBig:false};
 const SET=Object.assign({},DEFS,load('mnr_set',{}));
 if(!SET.v3){SET.v3=1;if(SET.guide===false)SET.cue='off';if(SET.reduce){SET.rm=true;SET.flash=1;}SET.part=1;SET.music=Math.min(SET.music,.45);   // older saves: calm visuals everywhere, music under the effects
   if(load('mnr_hard',false))SET.diff='hard';delete SET.guide;delete SET.calm;delete SET.reduce;delete SET.mv2;}
