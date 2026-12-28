@@ -37,3 +37,7 @@ Status: ready, running, look (coordinator looks), owner (waits for his yes), blo
 | 42 | nightrun-figures part B: shield man, bruiser, ninja, hound | running | proof/figures/shield.jpg about 23:05 |
 | 43 | nightrun-figures part C: his own drawings in the new street, `?men=drawn` | running | playable about 23:20, he chooses |
 | 38 | bug-tool-iphone | done 22:23 | restart devserve |
+| 30 | nightrun-walk | done 22:37 | walk, run, start 7 of 10; fight moves 4 to 5 (`proof/walk/REPORT.md`) |
+| 35 | pancake-clutter | done 22:34 | on the test page, seen on the phone size |
+| 44 | Nightrun fight moves (punch, lunge, charge, hit, turn, heavy) from the owner's frames; owns avenue-street-cast.js | ready after 41 and 42 hand over STREETKEYS | Opus |
+| 45 | Rumpus, Dome, Crumb: same calm as Pancake (row 39) | ready | after 40 |
