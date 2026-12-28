@@ -14,7 +14,7 @@ const SCN={
  turn:{k:'kai',t0:1.95,dt:.06,d:t=>({v:t<2?RUN:-RUN,f:t<2?1:-1,q:go(RUN)})},
  turnstand:{k:'kai',t0:.95,dt:.06,d:t=>({v:0,f:t<1?1:-1,q:go(0)})},
  aimrun:{k:'kai',t0:2.0,dt:.77/12,d:t=>({v:RUN,q:{st:'aim',sp:30,freeR:0,freeL:0},shot:(t*5|0)!==((t-1/60)*5|0)})},
- hit:{k:'rusher',t0:.97,dt:.055,d:t=>({v:0,q:t>1&&t<1.2?{st:'hurt',sp:38,freeR:0,freeL:1}:{st:'k_idle',sp:13,freeR:0,freeL:1},hit:Math.abs(t-1)<.0084})},
+ hit:{k:'rusher',t0:.97,dt:.085,d:t=>({v:0,q:t>1&&t<1.2?{st:'hurt',sp:38,freeR:0,freeL:1}:{st:'k_idle',sp:13,freeR:0,freeL:1},hit:Math.abs(t-1)<.0084})},
  herohit:{k:'kai',t0:.97,dt:.06,d:t=>({y:t>1&&t<1.35?4*(t-1)/.35*(1-(t-1)/.35)*.24:0,v:t>1&&t<1.35?-150/67.5:0,q:t>1&&t<1.35?{st:'hurt',sp:30,freeR:0,freeL:0}:go(0)})},
  fall:{k:'gunner',k_:86,cx:-.35,t0:.97,dt:.085,d:t=>({v:0,q:t>1?{st:'limp',sp:10,fallen:t-1,dir:-1,far:.5}:{st:'g_aim',sp:16,freeR:0,freeL:0}})},
  fallrun:{k:'rusher',k_:74,cx:.8,t0:.97,dt:.085,d:t=>({v:t>1?0:3.1,q:t>1?{st:'limp',sp:10,fallen:t-1,dir:1,far:.6}:{st:'k_run',sp:13,freeR:0,freeL:1}})},
