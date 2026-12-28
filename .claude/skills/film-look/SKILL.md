@@ -32,4 +32,4 @@ Example: github.com/ezjones/cab-9-chase (MIT, 2026 Ez Jones): 37.5 s of film, ab
 7. Every press of the player is SEEN within a tenth of a second at phone size; a new effect is never weaker than the old one.
 8. The look changes no rule: same dice with and without it, numbers compared, test handed in.
 Demo of the code: serve `code/` and open `demo.html` (wet street, neon, rooms, worn paint; `?n=` = pictures added up). `node code/motion.js` tests the movement part. If you use the code in a game, keep its first comment and add the credit line of `code/LICENSE-cab-9-chase` to the game's credits.
-Found something new? Add it to the page it belongs to, with date and number, instead of a new file.
+The pages live in `knowledge/3d-look/` (this skill's `wiki` points there; the start of all knowledge is `knowledge/START.md`). Found something new? Add it to the page it belongs to, with date and number, instead of a new file.

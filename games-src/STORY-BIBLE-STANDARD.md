@@ -1,6 +1,6 @@
 # Story bible standard (every game fills this in)
 
-Why: the audit (STORY-AUDIT.md) found silent heroes, rules lessons in costume, no reversals, stock phrases. This file is the bar.
+Why: the audit (../knowledge/archive/STORY-AUDIT.md) found silent heroes, rules lessons in costume, no reversals, stock phrases. This file is the bar.
 A story worker (Opus) writes `<game>/STORY-BIBLE.md` from the template, then the story data, then runs `node scripts/story-lint.js <game>`.
 
 ## 1. The template (STORY-BIBLE.md, one page)
