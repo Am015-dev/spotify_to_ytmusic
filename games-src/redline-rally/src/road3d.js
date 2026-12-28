@@ -289,7 +289,7 @@ var R3 = { r: null, cam: {}, cars: [], signs: [], veils: [], puffs: [], peekAt: 
   function sharp(q) { if (q === ROAD3D.q || ROAD3D.pin) return; ROAD3D.q = q; R3.r.setPixelRatio(q); R3.r.setSize(MAP.W, MAP.H, false); }
   function pace(dt, gap) {   /* too slow while something moves: fewer pixels, one step at a time (a big screen down to half, a phone never under 1.5), and sharp again when I choose. Still slow at the last step: the flat table, once nothing moves any more */
     if (dt && (UI.busy || ROAD3D.moving)) {
-      if (gap < 900) R3.slow = R3.slow * .85 + gap * .15; var min = Math.min(full(), isWide() ? .5 : 1.5); if (++R3.n > 8 && R3.slow > 40 && R3.low > min) { R3.low = Math.max(min, R3.low - .25); R3.n = 0; } R3.bad = R3.low <= min && R3.slow > 80 && gap < 900 ? R3.bad + 1 : Math.max(0, R3.bad - 2); if (!LOOK3.force && R3.bad > 45) R3.tired = true; sharp(R3.low);
+      if (gap < 900 || window.FILM3) R3.slow = R3.slow * .85 + Math.min(gap, 900) * .15; var min = Math.min(full(), isWide() ? .5 : 1.5); if (++R3.n > 8 && R3.slow > 40 && R3.low > min) { R3.low = Math.max(min, R3.low - .25); R3.n = 0; } R3.bad = R3.low <= min && R3.slow > 80 && gap < 900 ? R3.bad + 1 : Math.max(0, R3.bad - 2); if (!LOOK3.force && R3.bad > 45) R3.tired = true; sharp(R3.low);
     } else { R3.n = 0; if (dt) { sharp(full()); if (R3.tired && !UI.busy) { R3.tired = false; lsSet('rr_flat3', String(Date.now())); giveUp(); return true; } } }
   }
   function peek(dt) {   /* a rival who moves far from me: a small window shows that car, my own view stays where it is */
@@ -305,7 +305,7 @@ var R3 = { r: null, cam: {}, cars: [], signs: [], veils: [], puffs: [], peekAt: 
     var g = document.querySelector('#mGhost g'); if (g && MAP.ghost) { var o = R3.ghost.g.position, p = onScreen(o.x, o.y + 8, o.z), k = clamp(56 * MAP.H / tan / p.d, 14, 170); g.setAttribute('transform', 'translate(' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ') scale(' + (k / 48).toFixed(3) + ')'); }
   }
   ROAD3D.frame = function (dt) {
-    if (!ROAD3D.on || !G || !R3.scene || !UI.vis[UI.seat]) return; if (window.FILM3 && !FILM3.ready()) { if (!liveOn()) ROAD3D.soon(); return; } var now = performance.now(), gap = now - R3.last, t = now3(); if (dt && R3.slow > 42 && !UI.busy && !ROAD3D.moving && gap < 160) return; R3.last = now;   /* a slow machine rests while I think */
+    if (!ROAD3D.on || !G || !R3.scene || !UI.vis[UI.seat]) return; if (window.FILM3 && !FILM3.ready()) { if (!liveOn()) ROAD3D.soon(); return; } var now = performance.now(), gap = now - R3.last, t = now3(); if (dt && R3.slow > 42 && !UI.busy && !ROAD3D.moving && gap < (window.FILM3 ? Math.max(160, R3.slow * 4) : 160)) return; R3.last = now;   /* a slow machine rests while I think */
     if (pace(dt, gap)) return;
     aim(dt); drawCars(dt); preview(); drawSigns(); party(dt); puffs(dt); if (R3.path) R3.path.material.opacity = CALM ? 1 : .94 + Math.sin(LIVE.t * 5) * .06; R3.wave.uT.value = LIVE.t; R3.wave.uUp.value = CALM ? 0 : LIVE.cheer; R3.mills.forEach(function (m) { m.rotation.z = LIVE.t * .5; }); if (R3.falls) R3.falls.fall(R3.camera, LIVE.t);
     if (window.FILM3) FILM3.frame(); R3.r.info.reset(); R3.r.render(R3.scene, R3.camera); if (!t) { if (now - (R3.tapT || 0) > 160 || !dt || !UI.busy) { R3.tapT = now; taps(); } ROAD3D.tags(); fan(); } peek(dt); R3.calls = R3.r.info.render.calls; R3.tris = R3.r.info.render.triangles; R3.ms = performance.now() - now; if (!t && (now - R3.miniT > 90 || !dt)) { R3.miniT = now; miniMap(); }

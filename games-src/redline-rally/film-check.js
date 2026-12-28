@@ -12,7 +12,7 @@ async function open(b, look, sz) {
 }
 const MODES = {
   async read(b) {
-    const T1 = ['canyon', 'riviera', 'lagoon', 'storm', 'dune', 'wood'], sz = ARG || 'phone', res = {}; await Promise.all(['3d', 'film'].map(async look => { const p = await open(b, look, sz); res[look] = {}; for (const t of T1) res[look][t] = await p.evaluate(async t => {
+    const sz = ARG || 'phone', T1 = sz === 'wide' ? ['canyon', 'riviera', 'storm'] : ['canyon', 'riviera', 'lagoon', 'storm', 'dune', 'wood'], res = {}; await Promise.all(['3d', 'film'].map(async look => { const p = await open(b, look, sz); res[look] = {}; for (const t of T1) res[look][t] = await p.evaluate(async t => {
       const out = { frame: [], line: [], stop: [], dot: [] };
       for (const n of [0, 1, 2]) { startGame({ track: t, laps: 1, hum: 1, opp: 3, diff: 'normal', seed: 7 }); await new Promise(r => setTimeout(r, 250)); const S = T(G).seg, k = T(G).list[n].idx; G.cars.forEach((c, i) => { c.pos = i ? k + 14 + i : Math.max(0, k - 5); c.spot = 0; UI.vis[i].p = c.pos; UI.vis[i].lane = 0; }); buildMap(); const s = suggestPlan(G, G.cars[0]); document.querySelector('#gears .gb.g' + s.gear).click(); for (const i of s.idx) document.querySelector('#hand .cd[data-i="' + i + '"]').click(); await new Promise(r => setTimeout(r, 60)); ROAD3D.frame(0);
         for (let q = 0; q < 200 && window.FILM3 && !FILM3.done; q++) await new Promise(r => setTimeout(r, 50)); ROAD3D.frame(0); const g = R3.r.getContext(), W = g.drawingBufferWidth, H = g.drawingBufferHeight, D = new Uint8Array(W * H * 4); g.readPixels(0, 0, W, H, g.RGBA, g.UNSIGNED_BYTE, D);

@@ -1,10 +1,10 @@
 // PURPOSE: PEOPLE of the new street (STREET-PLAN.md): who am I, who is an enemy, what is about to hit me, what did my press do. Draws only, the rules never read anything from here
-// FLAG: ?street=new (without it this file does nothing)
+// FLAG: ?street=new (without it this file does nothing); &people=0 = the new street with the old people (for the rule test)
 // TEST: qa/people-shots.js (everybody beside me, six action strips)
 /* Two colours carry the whole picture: GOLD is me (clothes trim, outline, shots, shield), RED is an enemy (outline, lights, shots, the floor he is about to hit). Yellow stars over a head = helpless, hit him.
    The owner's sheets stay underneath: his cyan lights change hue, a line runs round the figure. Hooks: parts/street/purefoot.js calls PEOPLE.frame / under / mine / theirs / over. */
 (function(){
-if(!/[?&]street=new/.test(location.search)||!window.FOOT||!FOOT._in||!FOOT.look||typeof ART==='undefined')return;
+if(!/[?&]street=new/.test(location.search)||/[?&]people=0/.test(location.search)||!window.FOOT||!FOOT._in||!FOOT.look||typeof ART==='undefined')return;
 const F=FOOT,IN=F._in,SL=F.look,FL=470,abs=Math.abs,clamp=(v,a,b)=>v<a?a:v>b?b:v,sgn=v=>v<0?-1:1,ease=u=>1-(1-u)*(1-u);
 const GOLD='#ffc23d',CREAM='#fff1c4',RED='#ff2b3e';
 /* ----- one coloured copy of each sheet, built the first time it is asked for ----- */

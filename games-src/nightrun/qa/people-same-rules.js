@@ -9,5 +9,5 @@ const run = async (g, q) => { const p = await L.open(g.br, g.base, 1100, 620, '?
     for (let i = 0; i < 2400 && !S.end; i++) { S.P.hp = S.P.max; F.sim(1 / 60, 1 / 60); if (i % 6 === 0) { Math.random = paint; const t = now0(); F.look.draw(F._in.L().ctx); ms += now0() - t; n++; Math.random = dice; } }
     Math.random = real; return { rules: [S.time.toFixed(2), Math.round(S.P.x), S.score, S.kills, S.hurts, S.shots, S.E.map(e => e.id + Math.round(e.x) + '/' + e.hp.toFixed(1)).join(' ')].join(' | '), people: !!window.PEOPLE, err: window.PEOPLE && PEOPLE.err, ms: +(ms / n).toFixed(1) }; });
   r.errs = p.errs.join(); await p.close(); return r; };
-(async () => { const g = await L.boot(); const [a, b] = await Promise.all([run(g, ''), run(g, '&street=new')]); console.log(a, b);
+(async () => { const g = await L.boot(); const [a, b] = await Promise.all([run(g, '&street=new&people=0'), run(g, '&street=new')]); console.log(a, b);
   L.ok('without the switch nothing of it is there', !a.people && !a.errs, a.errs); L.ok('with the switch it draws without an error', b.people && !b.err && !b.errs, b.err + b.errs); L.ok('same dice, same street', a.rules === b.rules, a.rules + ' <> ' + b.rules); await g.close(); L.done('people-same-rules'); })();
