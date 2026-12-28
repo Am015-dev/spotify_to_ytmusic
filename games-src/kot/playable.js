@@ -257,6 +257,7 @@
     const why = !w ? 'Everyone fell at once. The city wins.' : w.vp >= GOAL() ? `${w === me ? 'You' : mname(w)} reached ${w.vp} ★ first.` : `${w === me ? 'You were' : mname(w) + ' was'} the last monster standing.`;
     const html = `<div class="ccres-card nocut">${w ? `<div class="face">${monFace(w.m)}</div>` : ''}<h2>${w ? (w === me ? 'You win!' : esc(mname(w)) + ' wins!') : 'Nobody wins'}</h2>
       <p class="why">${esc(why)}</p>${me ? `<p class="mine"><span>You:</span> <b>${me.vp} ★</b> <span>· ${ordn(place)} of ${G.pl.length}</span></p>` : ''}
+      ${G.first ? `<p class="why">The game ended in stage ${G.first.stage} of 4: ${esc(G.pl.map(p => `${p.human ? 'you' : mname(p)} ${p.vp} stars, ${p.hp} hearts`).join('; '))}.</p>` : ''}
       <div class="acts"><button class="btn primary" data-a="new">Play again</button><button class="btn" data-ccpaper>Full results</button></div></div>`;
     if (el.dataset.k !== html) { el.innerHTML = html; el.dataset.k = html }
     el.hidden = false;

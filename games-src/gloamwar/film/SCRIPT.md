@@ -1,4 +1,4 @@
-# Basileia: the two tutorial films (script, version 2)
+# Basileia: the two tutorial films (script, version 3)
 
 For somebody who has never seen the game, watched once, muted, at most 130 s each. Part 1 "Your first round", part 2 "The Watch, battle, victory". Filmed from the Empire's side in the
 taught first game, which is the real war with all its rules (FIRST-GAME.md). The words are the ones on the buttons, or plain words explained by the picture.
@@ -7,34 +7,39 @@ taught first game, which is the real war with all its rules (FIRST-GAME.md). The
 a line over 12 words stops the recorder.
 
 **The war** (`war.js`, seed 209467). Part 1 is round 1 by real taps on the page. Part 2 opens at positions reached by real moves after exactly that first round, the game's own computer player
-playing on for both sides. They come from three ways the same war can go on: the fight (608), the hunt (19), the city and the end (634, one war, so the story on the last page fits).
-The cards between the scenes state round, step, corruption and heroes; if a change of the rules or the computer player makes one of them untrue, the recorder stops and says so.
-Then look for other numbers with `node find-war.js` (a held attack on Porthmos, a find on the second step, an empty Court stronghold taken, a win at the Furnace).
+playing on for both sides. They come from four ways the same war can go on: the fight (608), the empty stronghold (14), found and seen (71), the end (634); round, step and corruption never go back
+from one scene to the next. If a change of the rules or the computer player makes a card between scenes untrue, the recorder stops and says so. Then look for other numbers with `node find-war.js`.
+
+**The camera** takes a part of the picture larger (`zoom` in a line of `scenes.js`); the page itself never moves, so every tap is a real one. A zoomed picture is not dimmed.
+The laptop is filmed in its normal look, the relief; `--look=flat` gives the flat table. On a machine without a graphics card the laptop takes 10 to 15 minutes a part.
 
 ## Part 1: Your first round
-| # | One idea | Lines |
-|--:|---|---|
-| 1 | The aim | You are the Empire. Win: bring the relic to the Furnace. / Or win: hold 4 points of the Night Court's cities. / He wins at 12 corruption, or with 10 points of yours. |
-| 2 | The table | Blue is yours, red is his. / Shield: troops. Yellow: how many ride in armour. / The relic walks this road: 15 steps. |
-| 3 | Dice are actions | Roll your dice: each die is one action. |
-| 4 | Envoy, the Watch, his turn | Envoy: walk the relic, or move a hero. / His Watch box: a 6 on this die finds the relic. / Now he uses one of his dice. |
-| 5 | Decree: a card played, cards drawn | Decree: play a card, or draw one. / One more troop, and two new cards. |
-| 6 | Any, Levy, nations | Any: use it as the face you need. / Golden City sleeps. Nations at peace may not attack. / One step from war. A hero or attack must wake it. |
-| 7 | Legion: a march | Legion: march, attack, or use as Levy. / Guard a weak town beside a big red army. |
-| 8 | New round, the Lamp | card: Round 2: dice back, two new cards / The Lamp changes one die a round, then he gets it. |
-| 9 | Help | Stuck? Tap A plan? |
+| # | Lines, in order (card = full picture between scenes) |
+|--:|---|
+| 1 | Win: relic to the Furnace, or 4 city points. / Lose: 12 corruption, or 10 points for him. |
+| 2 | Blue is yours, red is his. / Shield: troops. Yellow: riders in armour. / His cities score for you. / The relic walks this road: 15 steps. |
+| 3 | Roll your dice: each die is one action. / card: What your dice can do: Envoy, Levy, Legion, Decree, Any |
+| 4 | His Watch: a 6 on this die finds it. / Now he uses one die. |
+| 5 | Upper half: used now. Lower half: in battle. / One troop, one card. Hero Kosmas adds another. |
+| 6 | Any: here used as Levy. / Golden City sleeps. At peace it may not attack. / A hero, card or attack wakes it. / One more step: at war. Then it may attack. |
+| 7 | Legion: guard a weak town beside a big red army. / Leave one to hold the town. |
+| 8 | card: Round 2: dice back, two new cards / Lamp: change one die a round. Then he gets it. |
+| 9 | Stuck? Tap A plan? |
 
 ## Part 2: The Watch, battle, victory
-| # | One idea | Lines |
-|--:|---|---|
-| 1 | A battle | card: Round 2: he attacks Porthmos, the town you guarded / Each side throws one die per troop, five at most. / You hit with 5 or 6. Behind walls: he needs a 6. / You choose who pays: a foot soldier, or a rider. / He lost 3, you lost 1. He goes home. |
-| 2 | Found: who pays? | card: Two rounds later: relic at step 4, corruption 0, six heroes left / Second step this round: now a 5 or 6 finds it. / Every new round begins at 6 again. / Found! Draw a tile: it says how much it hurts. / Who pays: the relic, or a hero? / The relic paid: corruption is 3 now. |
-| 3 | Taking a city | card: Four rounds later: Thanatra, his stronghold, stands empty / Thanatra is empty: march in. Guards you must beat first. / A stronghold is worth 2: half of the 4 you need. |
-| 4 | The end | card: Five rounds later: relic one step away, corruption 4, five heroes left / Last road: here every step draws a tile. / It costs 3. Below 12 you are safe. / The relic is in the Furnace: you win! |
-| 5 | Go | Leave the extras for later. / Tap First game. Good luck! |
+| # | Lines, in order (card = full picture between scenes) |
+|--:|---|
+| 1 | card: The Watch, battle, victory / card: Round 2: he attacks Porthmos / Each side throws one die per troop, five at most. / Play a card: he throws 3 dice at most. / You hit with 5 or 6. Walls: he needs a 6. / You choose who pays: a foot soldier, or a rider. / He lost 2, you lost 1. He goes home. |
+| 2 | card: Round 4: his stronghold Phasma Pass stands empty / No guards here: just march in. / A stronghold: 2 points. You need 4. |
+| 3 | card: Round 6: relic at step 8, corruption 2 / Relic +4: it walked 4 steps unseen. / Second step: 5 or 6 finds it. New round: 6 again. / Found! Draw a tile: it says how much it hurts. / Who pays: the relic, or a hero, gone for good? / He saw it! Place it: gold keeps every step. / Seen, it cannot walk. An Envoy die hides it again. |
+| 4 | card: Round 13: relic one step away, corruption 4 / Last road: here every step draws a tile. / It costs 3. Below 12 you are safe. |
+| 5 | card: Now you / Tap First game. Good luck! |
 
-Two new cards in part 1: the card gives one, Kosmas beside the relic gives one more after a Decree die. "Behind walls he needs a 6" holds for the first round of a fight at a city or fortification
-and always at a stronghold's walls. Left out, the first game says it when it matters: sieges, champions, hiding and resting, passing, the Wraiths' second roll.
+Rules behind the lines: a sleeping nation stops one step short of war until a hero, a card, an attack or the relic wakes it; the next step then brings it to war, and only then it may attack. The played card gives
+one card, Kosmas beside the relic adds one after a Decree die. "Walls: he needs a 6" holds for the first round of a fight at a city and always at a stronghold's walls. When a tile shows the relic it is set down
+within the steps it walked; places that keep the whole way are gold. Shown it cannot walk until an Envoy die hides it. Left out, the first game says it when it matters: sieges, champions, resting, passing.
 
-Picture rules: everything but the thing meant is dimmed and stands still while a line is read (at least 1 s plus 0.42 s a word); a line about a number comes after the counter has moved;
-his first move is shown at normal speed, his later ones four times as fast; a jump in time closes calmly and a full card says where things stand.
+The game's own stage cards (Stage 1 of 4: Walk the relic, and so on) are tapped through where they come: after his first answer and after the call of Golden City.
+
+Picture rules: what is not meant is dimmed or left out by the camera; the picture stands still while a line is read (at least 1 s plus 0.42 s a word); a line goes away when the finger presses;
+his first move is shown at normal speed, his later ones four times as fast; a jump in time closes calmly and the card names the round.

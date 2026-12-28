@@ -54,6 +54,7 @@ GAMES = {
     "hoardbreakers":    ("hoardbreakers",        "python3 build.py", "hoardbreakers.html"),   # new (22 Dec): not on the shelf, not deployed
     "ochre-horizon":    ("ochre-horizon/game",   "python3 build.py", "ochre-horizon.html"),
     "clockwork-cadets": ("clockwork-cadets",     "python3 build.py", "clockwork-cadets.html"),   # new (28 Dec): not on the shelf, not deployed
+    "fireside-rings":   ("fireside-rings",       "python3 build.py", "fireside-rings.html"),   # new (27 Dec): not on the shelf, not deployed
 }
 
 # slug -> (dir relative to games-src with the game's own sweeps, [scripts]). Full run = the script's own default size (the gate); QUICK=1 makes it 4 games.
@@ -90,6 +91,7 @@ SWEEPS = {
     "wildmark":         ("wildmark",            ["rules-test.js"]),
     "vinegrave":        ("vinegrave",           ["rules-test.js"]),
     "ochre-horizon":    ("ochre-horizon/game",  ["rules-test.js"]),
+    "fireside-rings":   ("fireside-rings",      ["rules-test.js"]),
 }
 PHONE_MS = {"crown-city-smash": 420000}   # its six phone scenarios need ~180 s on this machine (default limit per game is 180 s)
 TIMES = []   # (slug, check, seconds)

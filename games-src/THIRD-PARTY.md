@@ -71,3 +71,12 @@ The other pictures are reused repo art, resized to 512 px or less (webp). Per so
 - All pictures, figures, board models and sounds are our own, made in code (`src/pics.js`, `src/flat.js`, `src/yard3d.js`, `src/sound.js`). No downloaded picture, model or sound.
 - three.js r158, MIT, Copyright © 2010-2023 three.js authors: inside `games/clockwork-cadets/models/yard3d.js` (its own licence line is kept there).
 - Letters: Alegreya Sans and Cinzel, SIL Open Font Licence 1.1, from `shell/fonts/`.
+
+## Fireside Rings (`fireside-rings/art`, copied by its build to `games/fireside-rings/`)
+
+- `maple.webp`, `cherry.webp`: ambientCG "Wood 095" and "Wood 026" (https://ambientcg.com/view?id=Wood095, https://ambientcg.com/view?id=Wood026), CC0 1.0; made smaller.
+- `planks.webp`, `stone.webp`: Poly Haven "wood_cabinet_worn_long" and "stone_wall" (https://polyhaven.com/a/wood_cabinet_worn_long, https://polyhaven.com/a/stone_wall), CC0 1.0; made smaller.
+- `fire.mp3`: "Fire Crackling" by AntumDeluge (https://opengameart.org/content/fire-crackling), CC0 1.0; the loop already used by Shipwreck Isle (`audio/ASSETS.md`).
+- `inn.mp3`: the owner's own track, the same file as `games/cauldron-fair/music/tavern-short-b.mp3`.
+- Fonts: Cinzel, Alegreya Sans (SIL OFL 1.1, `shell/fonts`). 3D: three.js (MIT).
+- Our own: the people (`src/folk3d.js`, and the portraits `face-*.webp` rendered from them), board, discs, room, knocks, slide and fanfare.

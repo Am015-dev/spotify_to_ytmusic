@@ -3572,7 +3572,7 @@
   },
   {
    "id": "vg-first",
-   "name": "First game: the aim and your turn",
+   "name": "First game: stage 1 and the first move",
    "ask": "Do you know how to win and what to do on your turn?",
    "sizes": "all",
    "group": "UI",

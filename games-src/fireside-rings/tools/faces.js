@@ -1,0 +1,3 @@
+// Pictures of the five regulars for the round portraits: node tools/faces.js, then build.py. They are drawn by src/folk3d.js, so face and figure are the same person.
+const { open, D } = require('./page.js'), fs = require('fs'), cp = require('child_process');
+(async () => { const P = await open('laptop'); const out = await P.page.evaluate(() => Object.fromEntries(Object.keys(FRW.PEOPLE).map(w => [w, FRT.view().portrait(w, 512)]))); await P.close(); for (const w in out) { fs.writeFileSync('/tmp/face.png', Buffer.from(out[w].split(',')[1], 'base64')); cp.execFileSync('python3', ['-c', `from PIL import Image; Image.open('/tmp/face.png').convert('RGB').resize((192,192),Image.LANCZOS).save('${D}/art/face-${w}.webp',quality=84,method=6)`]); } })();
