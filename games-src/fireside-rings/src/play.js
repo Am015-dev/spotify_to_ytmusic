@@ -74,8 +74,9 @@ const FRP = (() => {
     const r = R.r, find = id => T.items.find(d => d.id === id);
     for (const f of r.facts.filter(f => f.type === 'twenty')) { const d = find(f.disc); if (!d) continue; pop('20', d.x, d.y, 'big s' + f.side); await FRT.wait(420); const to = FRT.bowlAt(f.side, FRT.inW('bowl', f.side).length); await FRT.fly(d, to, 620, 90); d.where = 'bowl'; d.id = null; FRS.play('bowl'); plates(); }
     const out = r.gone.map(g => ({ g, d: find(g.id) })).filter(o => o.d); let told = 0;
+    if (out.length) L.was = out.map(o => ({ x: o.d.x, y: o.d.y }));
     const lying = out.filter(o => o.g.why !== 'over-the-edge'), over = out.filter(o => o.g.why === 'over-the-edge');
-    if (over.length) { const mineOff = over.filter(o => o.g.side === 0).length; pop(over.length > 1 ? over.length + ' off the board' : 'Off the board', over[0].d.x, over[0].d.y, mineOff ? 'bad' : 'good', 30); }
+    if (over.length) { const mineOff = over.filter(o => o.g.side === 0).length; pop(over.length > 1 ? over.length + ' off the board' : 'Off the board', over[0].d.x, over[0].d.y, mineOff ? 'bad' : 'good', 30); FRT.wake(); await FRT.wait(700); }
     for (const o of over) { const a = FRT.ditchFree(Math.atan2(o.d.y, o.d.x)); o.d.where = 'ditch'; o.d.ang = a; o.d.id = null; ditch[o.g.side].push(a); FRT.fly(o.d, FRT.ditchAt(a), 260, 0); }
     if (lying.length) { plates(); const o = lying[0]; L.lit = lying.map(q => ({ id: q.g.id, c: '#ff7a4a' })); pop(W.WHY[o.g.why](r.side), o.d.x, o.d.y, 'why', 34); FRS.play('no'); told = 1; await FRT.wait(my ? 1250 : 950); L.lit = []; const ps = []; for (const q of lying) { const a = FRT.ditchFree(Math.atan2(q.d.y, q.d.x)); q.d.where = 'ditch'; q.d.ang = a; q.d.id = null; ditch[q.g.side].push(a); ps.push(FRT.fly(q.d, FRT.ditchAt(a), 560, 60)); } await Promise.all(ps); FRS.play('edge'); }
     const me = find(r.id); if (me && me.where !== 'bowl') { me.where = 'board'; const p = E.ptsAt(me.x, me.y); if (!r.foul) pop(String(p), me.x, me.y, 's' + r.side); }
@@ -83,7 +84,7 @@ const FRP = (() => {
     plates(); if (told || over.length) await FRT.wait(200);
   }
   async function shoot(shot, seat, how) {
-    const my = seat === 0, g = gen, R = record(shot), before = G, res = E.play(G, shot); busy = 'run'; shots++; L.lit = []; L.ring = L.rail = L.aim = L.plan = null; L.gauge = 0; $('#sign').classList.remove('mine'); if (my) $('#say').textContent = '';
+    const my = seat === 0, g = gen, R = record(shot), before = G, res = E.play(G, shot); busy = 'run'; shots++; L.was = null; L.lit = []; L.ring = L.rail = L.aim = L.plan = null; L.gauge = 0; $('#sign').classList.remove('mine'); if (my) $('#say').textContent = '';
     const me = T.items.find(d => d.where === 'me'); if (me) { me.id = R.r.id; me.where = 'board'; }
     const pts = R.r.discs.find(d => d.id === R.r.id), text = W.tell(seatName(seat), R.r, pts ? E.ptsAt(pts.x, pts.y) : 0);
     if (!prac && !sc) { // the evening is saved the moment the disc leaves the finger
@@ -166,7 +167,7 @@ const FRP = (() => {
   function card(html, btns, cls) { const c = $('#card'); c.className = cls || ''; c.innerHTML = `<div class="in">${html}<div class="acts"></div></div>`; btns.forEach(([t, f], i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.className = i ? 'btn' : 'btn go'; b.dataset.law = 'go'; b.onclick = () => { FRS.play('tap'); c.hidden = true; f(); }; c.querySelector('.acts').appendChild(b); }); c.hidden = false; c.querySelector('button').focus({ preventScroll: true }); }
 
   // ---- begin, go on, leave ----
-  function clear() { gen++; FRI.off(); ghost(false); busy = false; skip = null; T.zoom = null; T.hand = null; L.lit = []; L.ring = L.rail = L.aim = L.plan = null; $('#card').hidden = true; $('#again').hidden = true; $('#talk').classList.remove('on'); $('#pops').innerHTML = ''; $('#practice').hidden = $('#bar').hidden = true; FRS.sliding(0); prac = sc = null; }
+  function clear() { gen++; FRI.off(); ghost(false); busy = false; skip = null; T.zoom = null; T.hand = null; L.lit = []; L.was = L.ring = L.rail = L.aim = L.plan = null; $('#card').hidden = true; $('#again').hidden = true; $('#talk').classList.remove('on'); $('#pops').innerHTML = ''; $('#practice').hidden = $('#bar').hidden = true; FRS.sliding(0); prac = sc = null; }
   function open() { document.body.classList.add('playing'); FRT.build(G, ditch); seats(); FRT.layout(); plates(); }
   function start(c, seed) {
     clear(); cfg = JSON.parse(JSON.stringify(c)); seed = seed == null ? (Math.random() * 4294967296) >>> 0 : seed; ditch = [[], []]; rounds = []; shots = 0; talkT = -9; lastA = 0; const o = { players: cfg.players, rules: cfg.rules, change: cfg.change, seed };
@@ -186,6 +187,6 @@ const FRP = (() => {
   }
   // ---- scenes: o = { G, cfg, said, plain (no score), ask(G), after(e) -> 'stop', rival(G), over(ev, row) -> true when it shows its own card }. Never saved here.
   function scene(o) { clear(); cfg = o.cfg; rounds = []; shots = 0; talkT = 0; sc = o; table(o.G, o.said); }
-  function table(G2, s) { const k = sc; clear(); sc = k; G = G2; ditch = [[], []]; said = s || ''; lastA = 0; open(); line('', said); }
+  function table(G2, s) { const k = sc, was = L.was; clear(); L.was = was; sc = k; G = G2; ditch = [[], []]; said = s || ''; lastA = 0; open(); line('', said); }
   return { start, resume, leave, scene, table, go: () => step(), card, tally, inScene: () => !!sc, inPractice: () => !!prac, why, practise, pulls: () => pulls, saved: slot => store.get(slot), hurry: () => { if (skip) skip.on = true; else FRT.hurry(4); }, G: () => G, cfg: () => cfg, state: () => ({ busy, jobs: FRT.busy(), shots, rounds, said }), names, plates, seats, shoot: s => { FRI.off(); return shoot(s, 0); } };
 })();
