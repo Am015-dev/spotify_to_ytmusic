@@ -1,6 +1,6 @@
 {
  "slug": "whisperwood",
- "commit": "3a294b3f",
+ "commit": "16c24a14",
  "eye": {
   "laptop": {
    "touches": 35,
@@ -12,9 +12,9 @@
   },
   "phone": {
    "touches": 35,
-   "median": 178,
-   "far": 0,
-   "worst": 348,
+   "median": 146,
+   "far": 2,
+   "worst": 393,
    "jumps": 52,
    "scrolled": 0
   }
