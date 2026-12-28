@@ -7,7 +7,7 @@ FC.lite = () => (FILM.q != null ? FILM.q >= 2 : SET.q === 'low' || lowGfx || !!L
 FC.vp = `
 attribute vec4 fP; attribute vec4 fH;
 #ifdef USE_INSTANCING
-attribute vec4 fI; /* brake +, pull away - | dirt | way driven, m | 0 */
+attribute vec4 fI; /* brake lamp | dirt | way driven, m | nose down +, up - */
 #endif
 uniform vec4 uFC; /* dirt, damage, brake, time */ uniform vec4 uFHit[3]; uniform float uFK; /* 0 body 1 wheels of traffic 2 glass of traffic 3 clear glass 4 lamps */
 varying vec3 vFP,vFO,vFN,vFR; flat varying vec4 vFH; flat varying mat3 vFM; flat varying vec4 vFC; flat varying float vFK;
@@ -24,7 +24,7 @@ void fcPose(inout vec3 p,inout vec3 n){ vFP=vFO=vFN=vFR=vec3(0.); vFH=vFC=vec4(0
 #ifdef USE_INSTANCING
   vFC=vec4(fI.y,0.,max(fI.x,0.),fcR(fP.w)+floor(fI.y*97.));
   if(uFK==1.){ float a=fI.z/max(fH.y/512.,.05); p-=q; q=fcTurn(q,vec3(1.,0.,0.),a); p+=q; n=fcTurn(n,vec3(1.,0.,0.),a); }
-  else p.y-=clamp(fI.x,-1.,1.)*.022*p.z;
+  else p.y-=clamp(fI.w,-1.,1.)*.022*p.z;
 #else
   if(uFC.y>.02&&fP.w>0.){ vec3 c=p-q; float sd=fcR(fP.w+7.),lo=smoothstep(1.-uFC.y*.7,1.,sd); vec3 k=normalize(vec3(fcR(fP.w+1.),fcR(fP.w+2.),fcR(fP.w+3.))-.5); float dent=0.; vec3 sh=vec3(0.);
     for(int i=0;i<3;i++){ vec3 d=c-vec3(uFHit[i].x,c.y*.7,uFHit[i].y); float g=exp(-dot(d,d)*.45)*uFHit[i].z; dent+=g; sh+=vec3(-uFHit[i].x,0.,-uFHit[i].y)*.17*g; }
@@ -169,7 +169,7 @@ FC.traffic = function (dt) { const T = HUB && HUB.cim, C = HUB && HUB.cars; if (
   const B = typeof LV !== 'undefined' && LV.boats && LV.boats.m; if (B && FC.boat !== B) { FC.boat = B; const g = B.geometry, n = B.instanceMatrix.count; if (!g.attributes.fP) FC.brick(g, FC.lumps(g), null, 1); FC.row(B, n); B.material = FC.patch(B.material.clone(), 0); }
   for (const im of T) { if (!im) continue; const u = im.userData; if (!u.fcI) FC.row(im, im.instanceMatrix.count); FC.patch(im.material, 0); if (u.w) { if (!u.fcW) { FC.wm = FC.wm || FC.patch(u.w.material.clone(), 1); u.fcW = 1; } if (u.w.material !== FC.wm) u.w.material = FC.wm; } if (u.g) FC.patch(u.g.material, 2); u.fcI.needsUpdate = true; }
   for (const c of C) { const im = T[c.k]; if (!im || !im.userData.fcI) continue; const v = c.dead > 0 ? 0 : c.cv ?? c.v ?? 0, a = im.userData.fcI.array, pc = im.userData.pc, s = pc ? pc.slot[c.j] : c.j; if (c.fcV == null) { c.fcV = v; c.fcA = 0; c.fcS = 0; c.fcD = .06 + .5 * FC.h(c.k * 53 + c.j) ** 2; }
-    const acc = dt > 0 ? (c.fcV - v) / dt : 0; c.fcV = v; c.fcA += (clamp(acc / 5, -1, 1) - c.fcA) * Math.min(1, dt * 7); c.fcS = (c.fcS + v * dt) % 5000; if (!(s >= 0)) continue; const o = s * 4; a[o] = v < .3 && !(c.dead > 0) ? Math.max(c.fcA, .55) : c.fcA; a[o + 1] = c.fcD; a[o + 2] = c.fcS; } };
+    const acc = dt > 0 ? (c.fcV - v) / dt : 0; c.fcV = v; c.fcA += (clamp(acc / 5, -1, 1) - c.fcA) * Math.min(1, dt * 7); c.fcS = (c.fcS + v * dt) % 5000; if (!(s >= 0)) continue; const o = s * 4; a[o] = v < .3 && !(c.dead > 0) ? Math.max(c.fcA, .55) : c.fcA; a[o + 1] = c.fcD; a[o + 2] = c.fcS; a[o + 3] = c.fcA; } };
 FC.h = a => { const s = Math.sin(a * 91.7 + 3.1) * 4375.85; return s - Math.floor(s); };
 /* ---------- weight: the game's own lean spring, softer and with a second swing; the wishes are its real accelerations ---------- */
 Object.assign(FC, { pK: .0062, pMax: .085, rK: .0054, rMax: .085, w: 8.2, z: .34 });
