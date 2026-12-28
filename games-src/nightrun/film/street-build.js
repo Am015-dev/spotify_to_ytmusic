@@ -1,9 +1,9 @@
-// Nightrun street: the builder. Pure numbers, no drawing: make(length in metres, seed) -> {box, cyl, glow, steam, lamps}. Same seed, same street. Units: metres. x = way of walking, y up, z towards the camera.
+// Nightrun street: the builder. Pure numbers, no drawing: make(length in metres, seed) -> {box, cyl, glow, steam, pools, cars}. Same seed, same street. Units: metres. x = way of walking, y up, z towards the camera.
 // The fighters walk in the middle of the avenue (z -4 .. about 1); house fronts stand at z -17, parked cars at the kerb (z -8.3), pavement behind them. Numbers per instance as in city-build.js.
 (function(){
 const G_=typeof window!=='undefined'?window:global,B_=G_.CITYBUILD||require('./city-build.js'),FRONT=-17;
 const CY=[.05,.62,1],VI=[.42,.16,1],AM=[1,.46,.07],TE=[.03,.85,.62],IC=[.55,.78,1],BU=[.10,.26,1],OR=[1,.25,.04],GN=[.10,.85,.38],WW=[1,.70,.36];
-const DK=[.10,.10,.115],MT=[.16,.165,.18],BL=[.05,.05,.06],PAINT=[[.30,.30,.29],[.05,.05,.06],[.08,.12,.18],[.24,.05,.03],[.27,.19,.05],[.10,.16,.14]];
+const DK=[.10,.10,.115],MT=[.16,.165,.18],BL=[.05,.05,.06];
 // One place a room of the stage (street2.js ROOMS), one mood a place. No colour near hue 325..350: that pink belongs to the enemy shots.
 const M=(o)=>Object.assign({},B_.MOODS.bank,o),PLACE=[
  M({name:'arcade',neon:[CY,VI,TE,CY,BU],lamp:[1,.60,.26],wall:[[.20,.20,.23],[.15,.17,.21],[.23,.20,.19]],kinds:['shop','low','gap','shop','low']}),                                                                                   // THE STREET: shops, cyan and violet
@@ -12,6 +12,9 @@ const M=(o)=>Object.assign({},B_.MOODS.bank,o),PLACE=[
  M({name:'kiosks',neon:[AM,OR,TE,AM,VI],lamp:[1,.55,.20],wall:[[.25,.19,.14],[.21,.12,.09],[.22,.20,.18]],kinds:['stalls','low','stalls','gap'],fogLo:[.072,.040,.028],fogHi:[.028,.022,.036],amb:[.115,.095,.115],low:[.31,.18,.10]}), // KIOSK ROW: food stalls, steam, warm
  M({name:'crossing',neon:[TE,CY,IC,TE,AM],lamp:[.72,.88,1],wall:[[.16,.19,.21],[.18,.20,.20],[.13,.16,.19]],kinds:['square','low','gap','square'],fogLo:[.024,.054,.064],fogHi:[.010,.034,.062],amb:[.07,.12,.165],low:[.13,.17,.18]}),  // TWO WAYS: wide crossing, cold teal, the towers
  M({name:'station',neon:[VI,AM,CY,VI,OR],lamp:[1,.56,.30],wall:[[.18,.16,.22],[.15,.14,.19],[.21,.19,.21]],kinds:['shop','square','low','garage','gap'],fogLo:[.052,.034,.070],fogHi:[.020,.022,.060],amb:[.095,.09,.17],low:[.24,.15,.18]})];   // CLIMAX: screens, violet and amber
+const VIO=[.20,.13,.42],TEA=[.09,.30,.30],SAN=[.42,.33,.20],OLI=[.22,.26,.12],BLU=[.12,.20,.38],GRY=[.34,.35,.36],BRN=[.32,.17,.08],RED=[.40,.09,.04],SOO=[.11,.10,.10],N_=[1,1,1];
+const CARS={arcade:[[0,VIO,.25],[0,TEA,.3],[1,N_,.35],[3,BLU,.5]],garages:[[3,SAN,.6],[0,BLU,.45],[1,N_,.55],[3,TEA,.7]],site:[[1,N_,.7],[2,SOO,.9],[3,OLI,.8],[0,SAN,.6]],
+ kiosks:[[0,RED,.35],[1,N_,.45],[0,SAN,.4],[3,BRN,.7]],crossing:[[0,GRY,.2],[0,TEA,.25],[1,N_,.3],[2,SOO,.8]],station:[[2,SOO,.9],[0,VIO,.4],[3,GRY,.6],[1,N_,.5]]};   // 0 saloon, 1 hauler, 2 burnt out, 3 half stripped
 function make(len,edges,seed,step=4.8){   // step = metres between the lamps over the fighters: the game brightens a figure at the same places (street3.js LAMP)
  const R=B_.rng(seed*7919+17),box=[],cyl=[],glow=[],steam=[],pools=[];
  const add=(a,x,y,z,sx,sy,sz,k,c,e=0,tx=0,tz=0,yaw=0,ex=0,s=R())=>a.push(x,y,z,k,sx,sy,sz,s,c[0],c[1],c[2],e,tx,tz,yaw,ex);
@@ -30,13 +33,9 @@ function make(len,edges,seed,step=4.8){   // step = metres between the lamps ove
  const bench=(x,z)=>{b(x,.42,z,1.8,.07,.5,1,[.22,.14,.08]);b(x,.55,z-.24,1.8,.4,.06,1,[.22,.14,.08]);for(const q of[-.7,.7])b(x+q,0,z,.08,.45,.45,1,MT);};
  const plant=(x,z)=>{b(x,0,z,1.3,.55,.6,1,[.17,.16,.15],0,-.06,-.06);for(let k=0;k<9;k++)b(x-.5+.12*k,.5,z+(R()-.5)*.3,.16,.3+.5*R(),.12,1,tint([.03,.075,.04],.7),0,.6,.6,R()*3);};
  const post=(x,z,h,c,arm=1.3)=>{c_(x,0,z,.24,.5,.24,1,DK);c_(x,0,z,.12,h,.12,1,MT);b(x,h-.05,z+arm/2,.08,.08,arm,1,MT);b(x,h-.14,z+arm,.34,.10,.62,1,DK);b(x,h-.17,z+arm,.26,.05,.5,2,c,5);lamp(x,h-.3,z+arm,2.6,c,1,7);if(R.c(.6))b(x,1.5,z+.1,.42,.58,.05,1,tint([.3,.28,.24],.6));};
- const car=(x,z,d)=>{const pc=R.of(PAINT),van=R.c(.22),L=van?4.9:4.3,s=R();const g=[.018,.022,.03];
-  b(x,.24,z,L,.40,1.78,7,pc,0,.02,.05,0,0,s);b(x,.60,z,L*.985,.24,1.72,7,pc,0,.06,.16,0,0,s);b(x+d*L*.46,.30,z,L*.09,.24,1.7,1,BL);b(x-d*L*.46,.30,z,L*.09,.24,1.7,1,BL);
-  if(van){b(x-d*.35,.84,z,L*.80,1.0,1.7,7,pc,0,.06,.14,0,0,s);b(x+d*1.35,1.12,z,.95,.5,1.62,7,g,0,.2,.1);}
-  else{b(x-d*.18,.83,z,L*.60,.50,1.52,7,g,0,.34,.22,0,0,s);b(x-d*.18,1.31,z,L*.41,.06,1.2,7,pc,0,.1,.1,0,0,s);b(x-d*.15,.84,z+.70,.07,.46,.10,7,pc,0,0,0);}
-  for(const q of[-.3,.31]){c_(x+q*L,.33,z+.68,.70,.70,.24,9,[.02,.02,.022]);c_(x+q*L,.33,z+.80,.34,.34,.14,9,[.10,.10,.11]);b(x+q*L,.62,z+.82,.86,.07,.12,7,pc,0,.3,0,0,0,s);}
-  b(x,.13,z,L*.62,.16,1.6,1,BL);b(x,.815,z+.862,L*.9,.022,.03,1,[.34,.34,.36]);b(x,.36,z+.90,L*.5,.05,.03,1,BL);b(x+d*.5,.70,z+.875,.16,.03,.03,1,[.3,.3,.3]);b(x-d*.6,.70,z+.875,.16,.03,.03,1,[.3,.3,.3]);b(x+d*.12,.36,z+.893,.012,.46,.01,1,BL);
-  b(x-d*L*.492,.58,z+.6,.06,.13,.36,2,[1,.10,.02],.35);b(x+d*L*.49,.56,z+.6,.06,.12,.36,2,[.8,.85,1],.25);if(R.c(.3))b(x-d*.2,1.38,z,.62,.16,.22,2,AM,1.0);};
+ // parked cars (street-cars.js): every place has its own row of [shape, paint, rust], and never the same shape twice in a row
+ const RC=B_.rng(seed*31+5),cars=[];let lastCar=-1;const car=(x,z,d)=>{const L=CARS[at(x).name];let q=RC.of(L);for(let i=0;i<6&&q[0]===lastCar;i++)q=RC.of(L);lastCar=q[0];const m=.8+.4*RC();cars.push({x,z,d,k:q[0],c:q[1].map(v=>v*m),r:q[2]*(.8+.4*RC()),s:RC()});
+  if(q[0]<2)for(const o of[-1.25,1.2])lamp(x+d*o,.16,z+.5,.5,CY,.32,1.5);};
  const kiosk=(x,z,m)=>{const c=R.of(m.neon);b(x,0,z,3.2,1.05,2.2,1,tint(R.of(m.wall),.3));b(x,1.05,z-.9,3.2,1.5,.2,1,[.16,.13,.11]);for(const q of[-1.52,1.52])b(x+q,1.05,z,.14,1.5,2.2,1,DK);b(x,1.03,z+1.15,3.3,.07,.5,1,[.26,.24,.22]);
   b(x,2.55,z+.3,3.9,.16,3.2,1,DK,0,.03,.05);for(let k=0;k<13;k++)b(x-1.8+.3*k,2.28,z+1.86,.29,.30,.05,1,k&1?[.42,.36,.30]:[c[0]*.30+.02,c[1]*.30+.02,c[2]*.30+.02]);
   b(x,2.42,z+.2,2.6,.06,.12,2,WW,2.2);lamp(x,2.1,z+1.0,1.8,WW,.85,6);b(x,1.1,z-.78,2.9,1.35,.05,2,WW,.13);
@@ -92,12 +91,12 @@ function make(len,edges,seed,step=4.8){   // step = metres between the lamps ove
  // kerb, posts, parked cars, clutter on the far pavement
  for(let X=-24;X<len+26;X+=3){b(X,0,-9.75,2.94,.14,.32,1,tint([.17,.165,.16],.25));}
  for(let X=-21,k=0;X<len+24;X+=R.r(6.5,8.5),k++)post(X,-10.6,3.9,at(X).lamp,k%2?1.2:-1.2);
- for(let X=-20;X<len+22;){const t=R();if(t<.62){car(X+2.4,-8.25,R.c(.8)?1:-1);X+=R.r(5.4,6.6);}else X+=R.r(3,6);}
+ for(let X=-20;X<len+22;){const t=R();if(t<.62){car(X+2.6,-8.25,R.c(.8)?1:-1);X+=R.r(5.8,7);}else X+=R.r(3,6);}
  for(let X=-22;X<len+22;X+=R.r(2.2,4.2)){const m=at(X),t=R(),z=-11.2-R()*2.2;if(t<.2)bin(X,z);else if(t<.36)vend(X,z-1.2,R.of(m.neon));else if(t<.5)plant(X,z);else if(t<.6)bench(X,z);else if(t<.7)crates(X,z);else if(t<.86)for(let q=0;q<3;q++){c_(X+q*.9,0,-10.15,.15,.9,.15,1,DK);b(X+q*.9,.74,-10.15,.17,.06,.17,1,[.4,.38,.34]);}
    if(R.c(.16))steam.push(X,0,R.r(-9,-6.2),1.9,.5,m.lamp[0],m.lamp[1],m.lamp[2]);}
  // cables over the street with small lamps, and the lamps over the fighters: only their light is in the picture (they hang higher)
  for(let X=-18;X<len+20;X+=R.r(7,12)){const m=at(X),y=4.1+R()*.5,L=R.r(5,8);for(let q=0;q<10;q++){const a=(q+.5)/10,s=4*a*(1-a);b(X+L*a,y-.7*s,-11.5,L/10+.05,.035,.035,1,BL);if(q%3===1){b(X+L*a,y-.7*s-.2,-11.5,.08,.12,.08,2,R.of(m.neon),2.2);}}}
  for(let n=-4,k=0;(n+.5)*step<len+20;n++,k++){const X=(n+.5)*step,m=at(X),c=k%3===1?R.of(m.neon):m.lamp,z=k%2?-3.2:-.9,p=k%3===1?.85:1;lamp(X,3.6,z,0,c,p*1.15,5.2);pools.push({x:X,z,c,p});}
  // near things first: what they hide is then never coloured in
- const f=a=>new Float32Array(a),sort=a=>{const r=[];for(let i=0;i<a.length;i+=16)r.push(a.slice(i,i+16));return r.sort((p,q)=>q[2]+q[6]/2-p[2]-p[6]/2).flat();};return{box:f(sort(box)),cyl:f(cyl),glow:f(glow),steam:f(steam),pools};}
+ const f=a=>new Float32Array(a),sort=a=>{const r=[];for(let i=0;i<a.length;i+=16)r.push(a.slice(i,i+16));return r.sort((p,q)=>q[2]+q[6]/2-p[2]-p[6]/2).flat();};return{box:f(sort(box)),cyl:f(cyl),glow:f(glow),steam:f(steam),pools,cars};}
 const api={make,PLACE,FRONT};if(typeof module!=='undefined')module.exports=api;else window.STREETBUILD=api;})();
