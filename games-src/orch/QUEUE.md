@@ -59,3 +59,4 @@ Status: ready, running, look (coordinator looks), owner (waits for his yes), blo
 | 54, 55 | overdrive-alive: part 1 drive (slide, smoke, marks, camera, rivals), part 2 picture (washed out, faults of FINISH-REPORT 5) | running | proof/alive/ about 23:58 |
 | 56 | nightrun-shots: owner 23:35 "Bullets make no sense they are everywhere"; straight lines from a seen shooter, truth, order (`?shots=2`) | running | proof/flight-shots about 00:10 |
 | 57 | overdrive-cull: owner 23:33 "Very bad rendering": road, ground, houses missing on the iPhone; repeated here, module off since 23:39, page renewed | running | cause about 00:05 |
+| 58 | nightrun-weapons: owner 23:37 "Weapons and upgrade not doing anything"; first a measured table, then each one seen | running | TABLE.md about 00:08 |
