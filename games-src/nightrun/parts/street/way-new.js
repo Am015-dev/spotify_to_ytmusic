@@ -150,7 +150,8 @@ function lamp(k){const L=IN.L();if(!L||!L.touch)return;for(const n in L.btn){con
 function wayDraw(c,o){const S=F.S,W=S&&S.way,L=IN.L();if(!W||!L)return;const u=o.u,vw=o.vw,P=S.P,cam=S.camX,touch=L.touch,t=S.time;
   const m=S.win>0?null:bossWord(S)||(S.bossOn?null:lesson(S,W));lamp(m&&!S.end?m[0]:null);if(S.end)return;
   c.save();c.textAlign='center';c.textBaseline='alphabetic';
-  const headY=(x,y,z,h)=>{const k=o.K*(RET.footmove?.85+.15*z:.9+.1*z);return o.my(y)-(1-z)*o.band-h*k*1.04;};
+  const three=window.AVST&&AVST.live?AVST.pt:null;   // the 3D street has its own places on the picture
+  const headY=(x,y,z,h)=>{if(three)return three(x,h*1.9/64,z==null?1:z)[1];const k=o.K*(RET.footmove?.85+.15*z:.9+.1*z);return o.my(y)-(1-z)*o.band-h*k*1.04;};
   const down=(x,y,r,col)=>{c.fillStyle=col;c.strokeStyle='rgba(5,3,12,.92)';c.lineWidth=4*u;c.lineJoin='round';c.beginPath();c.moveTo(x-r,y-r);c.lineTo(x+r,y-r);c.lineTo(x,y+r*.6);c.closePath();c.stroke();c.fill();};
   /* the hearts panel in plain signs: hearts, gun, bombs (dots and x0 told nobody anything) */
   const hb=L.hud&&L.hud.hud||[],pn=hb[0]||{x:0,y:0,w:0,h:0};if(pn.w){const x=cam+pn.x+9*u,y=o.t0+pn.y+8*u,w=pn.w-18*u,h=pn.h-16*u,s=Math.min(19*u,w/P.max);c.fillStyle='#0a0714';c.fillRect(x,y,w,h);
@@ -171,9 +172,9 @@ function wayDraw(c,o){const S=F.S,W=S&&S.way,L=IN.L();if(!W||!L)return;const u=o
   if(m){const [k,q,e,v]=m,word=touch||!KEY[k]?q:q+' ['+KEY[k]+']';row(word,k==='hit'?'#7dff8a':'#fff',f,v);W.word=word;if(e&&!window.PEOPLE)down(e.x,headY(e.x,e.y,e.z==null?1:e.z,e.h)-18*u,10*u,'#fff');}
   else{W.word='';if(!s&&W.won&&t-W.won<3){const n=PL.find(q=>q.x>P.x),b=BEATS[W.next-1],g=b&&b.win&&b.win.length?'YOU WON: '+b.win.map(q=>NAME[q]).filter((a,i,q)=>q.indexOf(a)===i).join(' + ')+'. ':'ROAD CLEAR. ';row(g+(n?'NEXT: '+n.n+(wide?' '+Math.ceil((n.x-P.x)/PXM)+' m':''):'NEXT: THE DOOR'),'#ffd23a',f);}}
   /* he holds it up */
-  if(W.key){const a=ease1((t-W.key)/.4),x=P.x-82*u,y=headY(P.x,P.y,P.z,P.h)+58*u-26*u*a;c.save();c.translate(x,y);c.globalAlpha=.8*a;c.strokeStyle='#ffe9a0';c.lineWidth=3*u;for(let i=0;i<10;i++){c.rotate(.628);c.beginPath();c.moveTo(30*u,0);c.lineTo((40+6*Math.sin(t*8+i))*u,0);c.stroke();}c.restore();key(c,x,y,15*u);}
+  if(W.key&&!three){const a=ease1((t-W.key)/.4),x=P.x-82*u,y=headY(P.x,P.y,P.z,P.h)+58*u-26*u*a;c.save();c.translate(x,y);c.globalAlpha=.8*a;c.strokeStyle='#ffe9a0';c.lineWidth=3*u;for(let i=0;i<10;i++){c.rotate(.628);c.beginPath();c.moveTo(30*u,0);c.lineTo((40+6*Math.sin(t*8+i))*u,0);c.stroke();}c.restore();key(c,x,y,15*u);}
   /* the goal itself: an arrow over the door when it is open */
-  if(!W.key&&S.win>0){const y=headY(W.goal.x,FL,.05,84)-6*u+Math.sin(t*6)*5*u;down(W.goal.x,y,15*u,'#ffd23a');}
+  if(!W.key&&S.win>0){const g=three&&three(W.goal.x,3.5,.05),y=(g?g[1]:headY(W.goal.x,FL,.05,84))-6*u+Math.sin(t*6)*5*u;down(g?g[0]:W.goal.x,y,15*u,'#ffd23a');}
   c.restore();}
 const SL2=()=>F.look,ease1=v=>1-(1-clamp(v,0,1))**2;
 const d0=F.SB.draw;F.SB.draw=function(c,o){if(!on())return d0.apply(this,arguments);const S=F.S,SB=F.SB,gap=S.time-(SB.t0==null?0:SB.t0)>.3,dt=clamp(S.time-(SB.t0==null?S.time:SB.t0),0,.1);SB.t0=S.time;for(const f of SB.fx)f.l-=dt;SB.fx=SB.fx.filter(f=>f.l>0);SB.flash=gap?0:Math.max(0,SB.flash-dt);if(SB.flash>0){c.save();c.globalAlpha=SB.flash;c.fillStyle='#ff1030';c.fillRect(S.camX-900,o.t0-40,o.vw+1800,2000);c.restore();}wayDraw(c,o);};

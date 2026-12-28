@@ -66,6 +66,8 @@ function pure(c){const L=IN.L(),S=F.S;if(!L||!S)return false;X.slFrame(L,1.7);if
   c.setTransform(1,0,0,1,0,0);c.fillStyle='#05030c';c.fillRect(0,0,L.cv.width,L.cv.height);
   c.setTransform(sc,0,0,sc,(L.box.x-L.ox)*dpr,(L.box.y-L.oy)*dpr-t0*sc);
   const sh=S.shake?IN.ftRnd(-S.shake,S.shake)*.5:0;SL.road=L.box.y+(FL+sh*.5-t0)*L.sc;SL.cam=S.camX;
+  if(window.AVST&&AVST.frame(c,L)){const fs=n=>Math.max(14,n)*u;SL.hudB=0;X.slHud(c,L,S,vw,u,fs);tells(c,L,S,u,fs);   // ?street=new&sky=avenue: the whole street is one 3D picture (film/avenue-street.js); only the panel is drawn here
+    if(F.SB&&F.SB.draw){c.save();c.translate(-S.camX,0);F.SB.draw(c,{u,vw,K,t0,my:SL.my,band:SL.band||0,hudB:SL.hudB});c.restore();}const hb=SL.hudB,hf=SL.hudFull;X.slFrame(L);SL.hudB=hb;SL.hudFull=hf;return true;}
   c.save();c.translate(sh,sh*.5);const fst=window.FILMST&&FILMST.back(c,L,ART,SET);if(!fst)(window.WORLD||X).slBackdrop(c,S,vw,exl,exr,t0,Math.min(3,sc));   /* film look: the 3D street (film/street-game.js) */ if(RET.footmove&&!window.WORLD){const FR=FL-(SL.band||0),g=c.createLinearGradient(0,t0,0,FR);const bx=-exl-20,bw=vw+exl+exr+40;c.save();c.globalCompositeOperation='saturation';c.fillStyle='rgba(128,128,128,.45)';c.fillRect(bx,t0-10,bw,FR-t0+10);c.restore();   // W228: backdrop saturation down
     g.addColorStop(0,'rgba(9,5,26,.55)');g.addColorStop(1,'rgba(9,5,26,.42)');c.fillStyle=g;c.fillRect(bx,t0-10,bw,FR-t0+10);   // W228: backdrop value down (actors are the loudest plane)
     const hz=(FR-t0)*.4,hg=c.createLinearGradient(0,FR-hz,0,FR);hg.addColorStop(0,'rgba(70,58,96,0)');hg.addColorStop(.7,'rgba(70,58,96,.12)');hg.addColorStop(1,'rgba(70,58,96,.06)');c.fillStyle=hg;c.fillRect(bx,FR-hz,bw,hz);
