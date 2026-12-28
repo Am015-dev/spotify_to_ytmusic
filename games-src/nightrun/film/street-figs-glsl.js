@@ -15,7 +15,7 @@ void body(){int k=int(col.a-1.5);vec3 V=normalize(eye-P),n=normalize(N);
  vec3 lc=teal>pink?vec3(.10,1.,.72):vec3(.95,.16,1.);
  float wet=on(4.)?smoothstep(.1,.9,n.y)*.8+.2:0.;ro=mix(ro,ro*(k==0?.80:.66),wet*(k==3?.4:1.));
  vec3 D,S;lights(P,n,V,ro,.12,1.,D,S);D=mix(D,vec3(dot(D,vec3(.35,.5,.15))),.5);float up=n.y*.5+.5,nv=max(dot(n,V),0.);vec3 Gd=groundL(P.x,P.z,3.);D+=AM*(.9+.8*up)+Gd*(.07+.10*(1.-up))+TINT*.075*(.4+up);
- c*=k==3?vec3(1.02,.96,.92):vec3(1.75);vec3 f0=mix(vec3(.05),c*1.6,me),r=c*(1.-me*.6)*D+min(S,vec3(7.))*mix(vec3(.045),f0*1.2,me)*(k==0?.8:k==3?.7:1.5);
+ c*=k==3?vec3(.92,.85,.80):vec3(1.42);vec3 f0=mix(vec3(.05),c*1.6,me),r=c*(1.-me*.6)*D+min(S,vec3(7.))*mix(vec3(.045),f0*1.2,me)*(k==0?.45:k==3?.5:1.0);
  if(on(4.))r+=around(P,reflect(-V,n),ro)*(f0+(1.-f0)*pow(1.-nv,5.))*(1.25-ro)*(k==0?.30:1.0);
  r+=c*(vec3(.115,.112,.118)+.05*TINT);   // never lost in the dark: his figures are always readable
  float ao=on(5.)?mix(.6,1.,smoothstep(0.,.45,P.y+.12*n.y)):1.;r*=ao;

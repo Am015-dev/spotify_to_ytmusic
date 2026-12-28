@@ -1,7 +1,7 @@
 /* The bodies made from his sheets, in the real street and light, one start for all pictures: GAME_DIR=<build> node qa/figs-shots.js <outdir> <W>x<H> name:near|far:kinds[:hero state[:foe state]] ...
-   near = 2.3 m high close look, far = the game's own camera. kinds: kai,rusher,gunner,... */
+   near = 2.3 m high close look, far = the game's own camera. kinds: kai,rusher,gunner,... Q="&keys=1" adds switches. */
 const L=require('./lib.js'),fs=require('fs'),[,,out,size,...jobs]=process.argv,[W,H]=size.split('x').map(Number);
-(async()=>{fs.mkdirSync(out,{recursive:true});const g=await L.boot(['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']),p=await L.open(g.br,g.base,W<700?390:900,W<700?760:500,'?nomusic=1&look=new&street=new&sky=avenue&film=0',null,W<700);
+(async()=>{fs.mkdirSync(out,{recursive:true});const g=await L.boot(['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']),p=await L.open(g.br,g.base,W<700?390:900,W<700?760:500,'?nomusic=1&look=new&street=new&sky=avenue&film=0'+(process.env.Q||''),null,W<700);
  p.on('console',m=>{if(/error|street:|fig:/i.test(m.text()))console.log(m.text().slice(0,700));});
   const t0=Date.now();   // the picture maker loads behind the title; going on foot before it is ready starts it anew with every picture
  for(;;){const s=await p.evaluate(()=>JSON.stringify({on:!!FILMV.on,why:FILMV.why||'',av:AVST.why,mk:AVST.making}));if(JSON.parse(s).on)break;if(Date.now()-t0>30000||JSON.parse(s).why)throw Error('no street '+s);await new Promise(r=>setTimeout(r,200));}await p.evaluate(()=>{__mnr.RET.tale=false;FOOT.start('zeil');FOOT.S.sim=1;FOOT.S.paused=true;});
