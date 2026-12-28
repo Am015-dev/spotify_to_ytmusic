@@ -1,7 +1,7 @@
 // ===================== start.js: the start screen, story chapters, starting a job, boot =====================
 // ---------- the start screen: one big Play button, the story, a job stepper ----------
 function defaultSetup(){const s=lsGet('sf_setup',null);const d={job:1,np:3,seats:['human','ai','ai','ai','ai'],lv:'normal',chars:[],names:DEFNAMES.slice()};if(s)Object.assign(d,s,{names:(s.names||DEFNAMES).slice()});fixSetup(d);return d}
-function fixSetup(s){s=s||UI.setup;if(!MISSIONS[s.job]||!jobList().includes(s.job))s.job=1;const M=MISSIONS[s.job];if(!M.pl.includes(s.np))s.np=M.pl.find(x=>x>=s.np)||M.pl[M.pl.length-1];const ok=allowedChars(s.job,s.np);s.chars=s.chars||[];for(let i=0;i<5;i++)if(s.chars[i]&&!ok.includes(s.chars[i]))s.chars[i]='';return s}
+function fixSetup(s){s=s||UI.setup;if(!MISSIONS[s.job]||!jobList().includes(s.job))s.job=1;const M=MISSIONS[s.job];if(!M.pl.includes(s.np))s.np=M.pl.find(x=>x>=s.np)||M.pl[M.pl.length-1];const ok=allowedChars(s.job,s.np);s.chars=s.chars||[];for(let i=0;i<5;i++)if(s.chars[i]&&!ok.includes(s.chars[i]))s.chars[i]='';if(s.job===CR_JOB)crSetup(s);return s}
 function preset(v){const s=UI.setup;if(v==='solo')s.seats=['human','ai','ai','ai','ai'];if(v==='hot')s.seats=['human','human','human','human','human'];if(v==='watch')s.seats=['ai','ai','ai','ai','ai'];s.picked=v;renderStart()}
 function seatMode(s){const k=s.seats.slice(0,s.np).filter(x=>x==='human').length;return k===0?'watch':k===1?'solo':'hot'}
 function endLesson(){if(window.GXST)try{GXST.close()}catch(e){}}   // a lesson and its card never outlive the way to the title or into a real game

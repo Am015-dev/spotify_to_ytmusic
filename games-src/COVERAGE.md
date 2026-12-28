@@ -199,7 +199,7 @@ Things and rules: how many are in with the published number and function. A box 
 | short-fuse | Extra job A: marked reds (job 67) | 2 of 2 | 5 of 5 | 0 | 0 | 0 | 0 | complete |
 | short-fuse | Three pencil jobs (68-70) | 5 of 5 | 13 of 13 | 0 | 0 | 0 | 0 | complete |
 | short-fuse | Pair job for two (71) | 2 of 2 | 6 of 7 | 0 | 1 | 0 | 0 | incomplete |
-| short-fuse | Big crowd job (12-30 players, print-and-play) | 0 of 6 | 0 of 11 | 0 | 0 | 17 | 0 | not started |
+| short-fuse | Big crowd job (12-30 players, print-and-play) | 6 of 6 | 11 of 11 | 0 | 0 | 0 | 0 | complete |
 | short-fuse | Upright wires and end wires kit | 4 of 18 | 11 of 15 | 2 | 4 | 0 | 12 | incomplete |
 | stitchwise | The base game | 12 of 16 | 21 of 23 | 0 | 6 | 0 | 0 | incomplete |
 | stitchwise | The button box (cosmetic promo) | 4 of 4 | 1 of 1 | 0 | 0 | 0 | 0 | complete |

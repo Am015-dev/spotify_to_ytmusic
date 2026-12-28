@@ -1,5 +1,5 @@
 // ===================== crowdui.js: the big crowd job (72) on the page: shared dial, stations with their fuses, call-outs, first and last card =====================
-// Rules are in src/crowd.js. Nothing here runs in another job: every wrapper asks crUp() first.
+// Rules are in src/crowd.js. Nothing here runs in another job: the page's own functions (tbl.js, ui.js, playable.js, start.js, xui.js, net.js) call in here after asking crUp() or for job 72.
 const crUp=()=>!!(G&&G.cr);
 BRIEFS[CR_JOB]='The whole town came to help. Every table has its own bomb, and one dial ties them all together.';
 RULE_DOC.crowd=['fuse','One dial for all tables','A wrong guess at any table moves the shared dial on 1. At an end mark, on either side, it is one explosion. It stays there until it is moved away. A red wire is one explosion too. Play goes on, the explosions are counted at the end.'];
@@ -21,9 +21,6 @@ function crRender(){const tb=document.getElementById('tb');if(!tb)return;let e=d
   if(!on){if(e)e.remove();crPeek(null);return}
   if(!e){e=document.createElement('div');e.id='crowd';e.setAttribute('role','group');e.setAttribute('aria-label','All tables and their fuses');document.getElementById('strip').after(e)}
   e.className='n'+G.cr.n;const h=crStations();if(e._s!==h){e._s=h;e.innerHTML=h}}
-fuseHTML=(o=>function(){return crUp()?crDialHTML():o()})(fuseHTML);
-renderTable=(o=>function(V){crRender();return o(V)})(renderTable);
-fuseStart=(o=>function(n,np){return n===CR_JOB?'0 on the shared dial':o(n,np)})(fuseStart);
 // ---------- one tap looks at a table: its stands as everybody there sees them, its cards, what it still owes ----------
 function crPeek(t){UI.crPk=t;let p=document.getElementById('crpeek');if(t==null){if(p)p.remove();return}
   const cr=G.cr,[a,b]=crCut(t);if(!p){p=document.createElement('div');p.id='crpeek';p.setAttribute('role','dialog');document.getElementById('tb').appendChild(p)}p.setAttribute('aria-label',crNm(t));
@@ -41,10 +38,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&UI.crPk!=null)crPee
 // a choice of a two-number card: its two buttons stand where other answers stand
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-chip]');if(!b||!UI.sel||UI.sel.mode!=='crowd')return;const it=(TBL.items||[])[+b.dataset.chip];e.stopImmediatePropagation();e.preventDefault();
   const m=UI.sel;UI.sel=null;if(it&&it.d){const n0=G.cr.evN,r=act({a:'shift',c:m.c,d:it.d},UI.V.seat);if(r&&r.success!==false)crTold(n0)}else refresh()},true);
-trayItems=(o=>function(V){if(!crUp())return o(V);if(UI.sel&&UI.sel.mode==='crowd'&&V.seat>=0&&!G.over)return [{t:'param',d:-1,label:'Dial back 1'},{t:'param',d:1,label:'Dial on 1'},{t:'cancel',label:'✕'}];return o(Object.assign({},V,{off:(V.off||[]).filter(m=>m.a!=='shift')}))})(trayItems);
+const crTray=()=>UI.sel&&UI.sel.mode==='crowd'?[{t:'param',d:-1,label:'Dial back 1'},{t:'param',d:1,label:'Dial on 1'},{t:'cancel',label:'✕'}]:null;
 // the two-number cards of my table lie with the gear
-gearHTML=(o=>function(V){if(!crUp()||!G.cr.dealt)return o(V);const can=i=>(V.off||[]).some(m=>m.a==='shift'&&m.c===i);
-  return o(V)+G.cr.pairs.map((c,i)=>c.t?'':can(i)?`<button class="crk glow" data-crc="${i}" aria-label="Card ${c.a} and ${c.b}: move the shared dial 1"><b>${c.a}·${c.b}</b><span>Dial ±1</span></button>`:`<div class="crk${c.used?' used':''}" data-gx="missiond" role="button" tabindex="0" aria-label="Card ${c.a} and ${c.b}"><b>${c.a}·${c.b}</b><span>${c.used?'Used':'cut both'}</span></div>`).join('')})(gearHTML);
+function crGear(V){if(!G.cr.dealt)return '';const can=i=>(V.off||[]).some(m=>m.a==='shift'&&m.c===i);
+  return G.cr.pairs.map((c,i)=>c.t?'':can(i)?`<button class="crk glow" data-crc="${i}" aria-label="Card ${c.a} and ${c.b}: move the shared dial 1"><b>${c.a}·${c.b}</b><span>Dial ±1</span></button>`:`<div class="crk${c.used?' used':''}" data-gx="missiond" role="button" tabindex="0" aria-label="Card ${c.a} and ${c.b}"><b>${c.a}·${c.b}</b><span>${c.used?'Used':'cut both'}</span></div>`).join('')}
 // ---------- the call-outs: one line and a light ----------
 // what the last events mean to me, in one line
 function crLine(ev){const o=[];for(const e of ev){const w=e.t?crNm(e.t):viewer()>=0?'Your table':'Table 1',v=(/fuse (\d+)/.exec(e.x)||[])[1],left=v?remaining(+v):0;
@@ -63,25 +60,23 @@ function crTold(n0){const ev=G.cr.ev.filter(e=>e.i>n0);if(!ev.length||G.over)ret
   const d=document.querySelector('.crd');if(d&&ANIM){d.classList.remove('hop');void d.offsetWidth;d.classList.add('hop')}
   if(bad){sfx('boom');plTick(60)}else if(e.k==='safe')sfx('phew');else if(e.k!=='clear')sfx('dial')}
 // a turn at my own table: its result first, then what it did to the dial
-plResult=(o=>function(log,tok,kind){if(!crUp())return o(log,tok,kind);if(G.over||UI.crStepping){if(G.over)TBL.sayT=0;return}
+function crResult(log,tok,kind){if(G.over||UI.crStepping){if(G.over)TBL.sayT=0;return}
   const ev=G.cr.ev.filter(e=>e.i>(UI.crSeen||0)&&e.t===0);UI.crSeen=G.cr.evN;const own=log.filter(l=>!G.cr.ev.some(e=>e.x===l.t));
-  o(own,tok,kind);if(!ev.length)return;const say=document.getElementById('say'),t=(own.some(l=>l.c!=='turn'&&/Hit|Miss|solo-cuts/.test(l.t))?say.textContent.split(/(?<=[.!]) (?=[A-Z])/).slice(0,/^(Match|Miss)!/.test(say.textContent)?2:1).join(' ')+' ':'')
+  UI.crIn=1;try{plResult(own,tok,kind)}finally{UI.crIn=0}if(!ev.length)return;const say=document.getElementById('say'),t=(own.some(l=>l.c!=='turn'&&/Hit|Miss|solo-cuts/.test(l.t))?say.textContent.split(/(?<=[.!]) (?=[A-Z])/).slice(0,/^(Match|Miss)!/.test(say.textContent)?2:1).join(' ')+' ':'')
     +ev.filter(e=>e.k!=='clear').map(e=>e.k==='safe'?`Fuse ${/fuse (\d+)/.exec(e.x)[1]} is safe: dial back 1.`:e.k==='bang'?'An explosion!':e.k==='red'?'That was the red wire: an explosion!':e.k==='early'?(v=>`Too early, fuse ${v} waits at ${crNm(G.cr.fuse[v].t)}: dial on 1.`)(/fuse (\d+)/.exec(e.x)[1]):e.k==='miss'?'Dial on 1.':'').join(' ')+(ev.some(e=>e.k==='clear')?' Your table is clear.':'');
-  crTold(ev[0].i-1);TBL.cap=crBad(ev)||kind==='miss'||ev.some(e=>e.k==='early')?'bad':'good';TBL.sayT=0;setSay(t.trim(),plRead(t));plWait()})(plResult);
+  crTold(ev[0].i-1);TBL.cap=crBad(ev)||kind==='miss'||ev.some(e=>e.k==='early')?'bad':'good';TBL.sayT=0;setSay(t.trim(),plRead(t));plWait()}
 // ---------- pacing: the other tables play between two turns of mine, one after the other, at a pace the eye can follow ----------
-schedule=(o=>function(){if(!crUp()||!G.tfx.wait||G.q||G.over)return o();
+function crPace(){
   if(UI.aiT||UI.pause||!UI.started||aiHeld()||UI.sel&&UI.sel.off||UI.crPk!=null||window.GXR&&GXR.isOpen()){if(UI.crPk!=null&&!UI.aiT)UI.aiT=setTimeout(()=>{UI.aiT=null;schedule()},300);return}
   const cr=G.cr,play=cr.due&&cr.due.length;let d=ANIM?(play?1700/(cr.n-1):120)/UI.speed:0;if(ANIM&&UI.aiNotBefore)d=Math.max(d,UI.aiNotBefore-Date.now());
   if(!ANIM)d=0;aiLater(()=>{if(!crUp()||G.over||UI.pause)return;const n0=G.cr.evN;let s=null;UI.crStepping=1;try{s=crStep();if(s)refresh()}catch(e){console.error(e)}finally{UI.crStepping=0}
-    UI.crSeen=G.cr.evN;if(s&&!G.over)crTold(n0);schedule()},d)})(schedule);
-sayText=(o=>function(V){if(!crUp()||G.over||UI.brief)return o(V);if(UI.sel&&UI.sel.mode==='crowd')return 'Move the shared dial which way?';
+    UI.crSeen=G.cr.evN;if(s&&!G.over)crTold(n0);schedule()},d)}
+function crSayText(V){if(UI.sel&&UI.sel.mode==='crowd')return 'Move the shared dial which way?';
   if(G.tfx.wait)return G.cr.clear[0]&&V.seat>=0?'Your table is clear. The other tables finish.':'The other tables play one turn each.';
   // the number I am about to finish: does its fuse lie elsewhere and is it still open?
   const s=UI.sel,v=s&&s.mode==='dual'&&s.v!=null?s.v:null,f=v&&G.cr.fuse[v];if(f&&V.legal&&!s.tg.length&&G.cr.dealt&&!f.done&&remaining(v)<=2)return f.t?`Last pair of ${v}s: ${crNm(f.t)} holds fuse ${v}. The dial would go on 1.`:`Last pair of ${v}s: your fuse ${v} gets safe, dial back 1.`;
-  return o(V)})(sayText);
-jobState=(o=>function(V){if(!crUp())return o(V);const cr=G.cr;return [`Shared dial at ${cr.dial}: ${CR_END-cr.dial} on or ${cr.dial-CR_BACK} back to an end mark.`,`Explosions: ${cr.red} by red wires, ${cr.bang} by the dial.`].concat(cr.dealt?[...Array(cr.n).keys()].map(t=>`${crNm(t)}: `+(NUMS.filter(v=>cr.fuse[v].t===t).map(v=>`fuse ${v}${cr.fuse[v].done?' (safe)':''}`).concat(cr.pairs.filter(c=>c.t===t).map(c=>`card ${c.a} and ${c.b}${c.used?' (used)':''}`)).join(', ')||'no card')):[]).concat(o(V))})(jobState);
-// a red wire or an end mark is a blow, not a clean cut
-diffFx=(o=>function(a,b){o(a,b);if(crUp()&&UI.crStepping)UI.lastKind=null})(diffFx);
+  return ''}
+function crState(){const cr=G.cr;return [`Shared dial at ${cr.dial}: ${CR_END-cr.dial} on or ${cr.dial-CR_BACK} back to an end mark.`,`Explosions: ${cr.red} by red wires, ${cr.bang} by the dial.`].concat(cr.dealt?[...Array(cr.n).keys()].map(t=>`${crNm(t)}: `+(NUMS.filter(v=>cr.fuse[v].t===t).map(v=>`fuse ${v}${cr.fuse[v].done?' (safe)':''}`).concat(cr.pairs.filter(c=>c.t===t).map(c=>`card ${c.a} and ${c.b}${c.used?' (used)':''}`)).join(', ')||'no card')):[])}
 // ---------- first and last card ----------
 function crBrief(V){const cr=G.cr,mine=NUMS.filter(v=>cr.dealt&&cr.fuse[v].t===0),ex=NUMS.find(v=>cr.fuse[v].t===1);const cells='<i class="end neg">✹</i><i class="neg">−1</i><i class="at">0</i><i>+1</i><i class="hot">+2</i><i class="hot">+3</i><i class="end hot">✹</i>';
   return `<div class="card2 briefc crb"><h2>${cr.n} tables, one dial</h2><p class="bgoal">You sit at one of ${cr.n} tables. Everybody cuts all their wires. Keep the explosions at 4 or less.</p>
@@ -98,10 +93,9 @@ function crEndCard(){const cr=G.cr,n=crBangs(),b=crBand(n),i=CR_BANDS.indexOf(b)
    <div class="row"><button class="big go" data-a="again">${ico('flip')}Again</button><button class="big" data-a="board">${ico('map')}Jobs</button></div></div>`}
 const viewer0=()=>crMe().seats.some(q=>q.human);
 const crReds=()=>G.reds||0;   // red wires cut by a wrong pointing (a red shown at the end is not one)
-renderOverlays=(o=>function(V){if(!crUp()||!(UI.brief||G.over))return o(V);const ov=document.getElementById('over'),cv=document.getElementById('cover'),put=(e,h)=>{e.hidden=!h;if(e._s!==h){e._s=h;e.innerHTML=h}};put(cv,G.over?'':crBrief(V));put(ov,G.over?crEndCard():'')})(renderOverlays);
+function crCards(V,ov,cv){const put=(e,h)=>{e.hidden=!h;if(e._s!==h){e._s=h;e.innerHTML=h}};put(cv,G.over?'':crBrief(V));put(ov,G.over?crEndCard():'')}
 // ---------- the start page: the printed difficulty beside the crew, the number of tables under More ----------
-fixSetup=(o=>function(s){s=o(s);if(s.job===CR_JOB){if(!s.ct){s.ct=3;s.np=4}if(!s.cl)s.cl=1;if(!crFits(s.ct,s.np))s.ct=4}return s})(fixSetup);
-xYears=(o=>function(s){return s.job!==CR_JOB?o(s):`<div class="seg" role="group" aria-label="Difficulty"><span class="seglbl">Level</span>${[1,2,3].map(l=>`<button class="btn small${s.cl===l?' on':''}" data-crset="cl" data-v="${l}">${CR_LV[l]}</button>`).join('')}</div><p class="xon">${s.ct} tables of ${s.np}: ${s.ct*s.np} people. ${['','Fuses are dealt before the opening tokens.','Fuses are dealt after the opening tokens.','Fuses after the tokens, 2 yellow wires at each table.'][s.cl]}</p>`})(xYears);
-xSwitches=(o=>function(){const s=UI.setup;return o()+(s.job!==CR_JOB?'':`<div class="seg" role="group" aria-label="Tables"><span class="seglbl">Tables</span>${[3,4,5,6].map(n=>`<button class="btn small${s.ct===n?' on':''}" data-crset="ct" data-v="${n}" ${crFits(n,s.np)?'':'disabled'}>${n}</button>`).join('')}</div>`)})(xSwitches);
+function crSetup(s){if(!s.ct){s.ct=3;s.np=4}if(!s.cl)s.cl=1;if(!crFits(s.ct,s.np))s.ct=4}
+function crLevels(s){return `<div class="seg" role="group" aria-label="Difficulty"><span class="seglbl">Level</span>${[1,2,3].map(l=>`<button class="btn small${s.cl===l?' on':''}" data-crset="cl" data-v="${l}">${CR_LV[l]}</button>`).join('')}</div><p class="xon">${s.ct} tables of ${s.np}: ${s.ct*s.np} people. ${['','Fuses are dealt before the opening tokens.','Fuses are dealt after the opening tokens.','Fuses after the tokens, 2 yellow wires at each table.'][s.cl]}</p>`}
+function crTables(){const s=UI.setup;return s.job!==CR_JOB?'':`<div class="seg" role="group" aria-label="Tables"><span class="seglbl">Tables</span>${[3,4,5,6].map(n=>`<button class="btn small${s.ct===n?' on':''}" data-crset="ct" data-v="${n}" ${crFits(n,s.np)?'':'disabled'}>${n}</button>`).join('')}</div>`}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-crset]');if(!b||b.disabled)return;UI.setup[b.dataset.crset]=+b.dataset.v;fixSetup();sfx('select');renderStart()});
-netPlan=(o=>function(s){return s.job===CR_JOB?{err:'Big Crowd is not played online: the computers fill the other tables. Pick another job.'}:o(s)})(netPlan);

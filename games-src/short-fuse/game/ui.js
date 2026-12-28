@@ -134,7 +134,7 @@ function aiHeld(){return !!(G&&!G.over&&UI.brief)}
 // one step of the computer crew is waiting to happen; aiNow() (a tap on the table) ends that wait, never more than one step
 function aiLater(f,ms){UI.aiFn=f;UI.aiT=setTimeout(()=>{UI.aiT=null;UI.aiFn=null;f()},ms)}
 function aiNow(){const f=UI.aiFn;if(!UI.aiT||!f)return false;clearTimeout(UI.aiT);UI.aiT=null;UI.aiFn=null;UI.aiNotBefore=0;TBL.sayT=0;f();return true}
-function schedule(){if(UI.first&&FG.card||isClient()||UI.aiT||!G||G.over||UI.pause||!UI.started||aiHeld()||window.GXR&&GXR.isOpen())return;
+function schedule(){if(crUp()&&G.tfx.wait&&!G.q&&!G.over)return crPace();if(UI.first&&FG.card||isClient()||UI.aiT||!G||G.over||UI.pause||!UI.started||aiHeld()||window.GXR&&GXR.isOpen())return;
   if(UI.sel&&UI.sel.off)return;                 // a human is choosing an any-time card: wait
   const s=decider();const open=G.step==='claim'||G.step==='snip';
   if(s>=0&&isHuman(s)&&!open){if(UI.offChecked!==G.logN){UI.offChecked=G.logN;const st=UI.first?FG.crew(aiStep()):aiStep();if(st&&!isHuman(st.seat))UI.aiT=setTimeout(()=>{UI.aiT=null;if(G&&!G.over&&!UI.pause&&!legal(st.m,st.seat))applyMove(st.m,st.seat)},ANIM?AIDELAY/UI.speed:0)}return}
@@ -244,7 +244,7 @@ function renderLog(){const V=UI.V||view();const gs=[];for(const l of G?G.log.sli
   $('#logbody').innerHTML=G?`<div class="loglist">${gs.reverse().map(g=>`<section>${g.map(l=>`<div class="lg-${l.c||'n'}">${esc(l.c==='turn'?plain(l.t).replace(/^— | —$/g,'').replace(/^your/,'Your'):nice(plWords([l.t]),V))}</div>`).join('')}</section>`).join('')}</div>`:'<p>No job yet.</p>'}
 function mixHTML(n,np){const M=MISSIONS[n];const two=np===2&&M.two||{};const R=two.red!==undefined?two.red:M.red,Y=two.yel!==undefined?two.yel:M.yel;let h=`<span class="mix"><span class="mw b">1</span>…<span class="mw b">${M.blue}</span> <b>×4</b>`;
   if(Y){const n=Y.n==='players_max_4'?'1/player':Y.n;h+=` + ${Y.m==='of'?`<span class="mw y">${n}</span> of ${Y.of}`:`<span class="mw y">${n}</span>`} yellow`}if(R){h+=` + ${R.m==='of'?`<span class="mw r">${R.n}</span> of ${R.of}`:`<span class="mw r">${R.n}</span>`} red`}if(G&&G.ew&&G.mission===n)h+=' + <span class="mw e">E</span> 2 end wires';return h+'</span>'}
-function fuseStart(n,np){const d=MISSIONS[n].dial;return d==='players'?np:d==='players+1'?Math.min(DIAL_MAX,np+1):d==null?'robot':d}
+function fuseStart(n,np){if(n===CR_JOB)return '0 on the shared dial';const d=MISSIONS[n].dial;return d==='players'?np:d==='players+1'?Math.min(DIAL_MAX,np+1):d==null?'robot':d}
 function ruleChips(n){const M=MISSIONS[n];const out=[];for(const r of M.rules){const d=RULE_DOC[r.k];if(d)out.push(d)}if(TOKFAM_DOC[M.tok])out.push(['eye','Tokens',TOKFAM_DOC[M.tok]]);if(INFO_DOC[M.info])out.push(['info','Opening',INFO_DOC[M.info]]);if(G&&G.ew&&G.mission===n)out.push(X_EWDOC[G.ew]);return out}
 function renderMission(){const n=G.mission,M=MISSIONS[n],V=UI.V||view();const chips=ruleChips(n);
   let h=`<div class="mcard"><div class="mh"><b>${n}</b><h3>${esc(M.nm)}</h3></div><div class="mb"><p class="flav">${esc(BRIEFS[n]||'')}</p>
@@ -255,7 +255,7 @@ function cardsRow(V){const mc=missionCards(V);let h='';if(mc.numbers.length)h+=`
   if(mc.constraints.length)h+=`<div><div class="lbl">Restrictions</div>${mc.constraints.map(c=>`<div class="rule"><span class="ri" style="background:#ffd9d4;font:1.3rem var(--fd)">${esc(c.letter)}</span><div><b>${c.seat!=null?esc(nm(G.pos.indexOf(c.seat)))+': ':'Everyone: '}${c.letter==='?'?'hidden':esc(CONSTRAINTS[c.letter].n)}${c.faceDown&&c.letter!=='?'?' (turned down)':''}</b><p>${c.letter==='?'?'Face down.':esc(CONSTRAINTS[c.letter].text)}</p></div></div>`).join('')}</div>`;
   if(mc.challenges.length)h+=`<div><div class="lbl">Dares</div>${mc.challenges.map(c=>`<div class="rule"><span class="ri" style="background:#dff7e8;font:1.3rem var(--fd)">${c.n}</span><div><b>${esc(CHALLENGES[c.n].n)}${c.done?' (cannot be met any more)':''}</b><p>${esc(CHALLENGES[c.n].text)}</p></div></div>`).join('')}</div>`;return h}
 function jobNow(V){const lines=jobState(V);return lines.length?`<div class="now"><b>Right now</b><ul class="ann">${lines.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>`:''}
-function jobState(V){const ms=V.ms,o=[];const N=s=>nm(s);
+function jobState(V){const ms=V.ms,o=crUp()?crState():[];const N=s=>nm(s);
   if(ms.gate)o.push(`Order: ${ms.gate.vals.join(' → ')}. ${ms.gate.at>0?'Cleared: '+ms.gate.vals.slice(0,ms.gate.at).join(', ')+'. ':''}${ms.gate.at<ms.gate.vals.length?'Next in the order: '+ms.gate.vals[ms.gate.at]+' (cut '+ms.gate.req+' of it to open the next one).':'All order cards are cleared.'}`);
   if(ms.timer)o.push(`The clock shows ${fmt(ms.timer.show)}.`);if(ms.freeTurns&&ms.freeTurns.last!=null)o.push(`${N(ms.freeTurns.last)} played last and may not claim the next turn.`);
   if(ms.fakeRed&&ms.fakeRed.v!=null)o.push(`Blue ${ms.fakeRed.v} acts as red: never cut it.`);
