@@ -31,7 +31,7 @@
     // saw: a steel wheel with teeth, bright rim, hub
     + 'else if(M==6){float sp=g+T*17.,tt=fract(sp*11./6.2832);d=r-S.x*(.8+.2*tt);e+=C*.6*exp(-max(d,0.)/4.);me(d,vec3(p/S.x*.6,.75),vec3(.42,.5,.6)*(.7+.3*sin(sp*3.+r*.6)));en(abs(r-S.x*.66)-1.1,9.,1.5);ov(W,in_(r-S.x*.24));ov(INK,in_(r-S.x*.1));}'
     // mine: a round body with spikes and a heart that beats
-    + 'else if(M==7){float an=g+T*.8,k=pow(abs(cos(an*4.)),14.);d=r-S.x*(.58+.42*k);e+=C*.45*K*exp(-max(d,0.)/6.);me(d,rnd(p,S.x*.62+.01),vec3(.3,.22,.52));en(abs(r-S.x*.42)-.7,9.,1.);ov(mix(C*.35,W,K),in_(r-S.x*.22));}'
+    + 'else if(M==7){float an=g+T*.8,k=pow(abs(cos(an*4.)),14.);d=r-S.x*(.58+.42*k);e+=C*(.25+.4*K)*exp(-max(d,0.)/6.);me(d,rnd(p,S.x*.62+.01),vec3(.5,.38,.85));en(abs(r-S.x*.42)-.7,9.,1.);ov(mix(C*.35,W,K),in_(r-S.x*.22));}'
     // ice: a broken crystal spear, flakes round it
     + 'else if(M==8){float pr=S.x*.22,s=floor(p.x/pr),v=.4+.6*h1(s+floor(K*9.)+step(0.,p.y)*7.),q=fract(p.x/pr);w=S.y*smoothstep(-1.,.3,x)*smoothstep(1.,.5,x)*(.35+.8*v*(1.-q));d=y-w;e+=C*.4*exp(-max(d,0.)/5.);ov(INK,.8*(1.-smoothstep(.6,2.,d)));ov(mix(C*.62,W,smoothstep(.75,.15,y/max(w,.1)+q*.35)),in_(d));vec2 c=floor((p-vec2(T*-60.,0.))/6.),z=fract((p-vec2(T*-60.,0.))/6.)-.5;e+=W*step(.84,h2(c))*smoothstep(.3,.0,max(abs(z.x),abs(z.y))+min(abs(z.x),abs(z.y)))*smoothstep(-1.1,-.6,x)*step(x,.4)*step(y,S.y+7.);}'
     // torch: a cone of blue gas fire, open and thin at its end so that nothing hides in it
@@ -63,7 +63,7 @@
     // shield: a glass skin, strongest at its edge
     + 'else if(M==22){float q=length(p/S);vec2 v=p/7.;v.x+=.5*step(.5,fract(v.y*.5))*0.;float hx=abs(sin(v.x*1.8)+sin(v.x*-.9+v.y*1.56)+sin(v.x*-.9-v.y*1.56));e+=C*step(q,1.02)*(.07+.55*pow(q,9.)*(.7+.3*sin(g*2.+T*3.))+.10*smoothstep(.35,.0,hx));}'
     // neon: a cut crystal that turns
-    + 'else if(M==23){float c=cos(K),wd=S.x*(.35+.65*abs(c));d=(abs(p.x)/wd+y/S.y-1.)*wd*.8;e+=C*.45*exp(-max(d,0.)/5.);ov(INK,.9*(1.-smoothstep(.8,2.,d)));float s=step(0.,p.x*sign(c)-wd*.25),u=step(p.y,-S.y*.2);ov(C*mix(.5,1.05,s)*mix(.75,1.2,u)+L*.15,in_(d));ov(W,in_(max((abs(p.x+wd*.3)/2.+y/S.y*1.6-1.)*1.6,d+.5))*.9);}'
+    + 'else if(M==23){float c=cos(K),wd=S.x*(.35+.65*abs(c));d=(abs(p.x)/wd+y/S.y-1.)*wd*.8;e+=C*.6*exp(-max(d,0.)/6.);ov(INK,.9*(1.-smoothstep(.8,2.,d)));float s=step(0.,p.x*sign(c)-wd*.25),u=step(p.y,-S.y*.2);ov(C*mix(.62,1.05,s)*mix(.8,1.2,u)+L*.15,in_(d));ov(W,in_(max((abs(p.x+wd*.3)/2.+y/S.y*1.6-1.)*1.6,d+.5))*.9);}'
     // stand of a pick-up: warm ring with four marks and a soft pillar of light, so that nobody takes it for a shot
     + 'else if(M==24){float an=mod(g+T*.9,1.5708)-.7854;e+=C*(.30*exp(-pow((r-S.x*.3)/(S.x*.55),2.))+.95*exp(-pow((r-S.x)/1.1,2.))+1.1*exp(-pow((r-S.x*.94)/2.,2.))*smoothstep(.34,.26,abs(an)));}'
     // dash: a bundle of cold lines that thins out to the back
@@ -88,7 +88,7 @@
 
   // ---- the table: weapon -> shape, half length, half width (game pixels), colour
   var W_ = ACTORS.WEAPONS = {
-    pulse: ['pulse', 11, 5, [.5, .55, 1]], laser: ['laser', 40, 3.4, [.16, 1, .72]], swarm: ['swarm', 19, 6, [.2, .8, 1]], beat: ['beat', 19, 11, [.3, .75, 1]], arc: ['bolt', 14, 5, [.35, .9, 1]], orbit: ['blade', 13, 13, [.35, 1, .55]], disc: ['disc', 12, 12, [.25, .95, 1]], mine: ['mine', 13, 13, [.62, .4, 1]],
+    pulse: ['pulse', 11, 5, [.5, .55, 1]], laser: ['laser', 40, 3.4, [.16, 1, .72]], swarm: ['swarm', 19, 6, [.2, .8, 1]], beat: ['beat', 19, 11, [.3, .75, 1]], arc: ['bolt', 14, 5, [.35, .9, 1]], orbit: ['blade', 13, 13, [.35, 1, .55]], disc: ['disc', 12, 12, [.25, .95, 1]], mine: ['mine', 14, 14, [.8, .58, 1.25]],
     frost: ['frost', 31, 6.5, [.55, .88, 1]], flame: ['flame', 60, 40, [.2, .62, 1]], wave: ['wave', 14, 16, [.22, .5, 1]], shell: ['shell', 15, 7.5, [.4, 1, .9]], drone: ['echo', 13, 7, [.68, .5, 1]], well: ['well', 90, 10, [.5, .3, 1]], rail: ['rail', 400, 6, [.6, .85, 1]], storm: ['storm', 70, 5, [.3, 1, .95]] };
   var ICE = [.3, .85, 1], VIO = [.62, .5, 1], GOLD = [1, .72, .2], PICK = { hp: [.2, 1, .55], emp: [1, .7, .15], up: [.7, .5, 1] };
   var trail = [], seen = typeof WeakSet === 'undefined' ? null : new WeakSet(), lastWall = -9;
@@ -107,7 +107,7 @@
       else if (b.pl || b.pn && b.len > 40) add('laser', b.x, b.y, b.vx, b.vy, 30 * g, 4 * g, ICE, 0, al);
       else if (al > .3) L.push(push({ kind: 'shot', big: !!b.big }, b.x, b.y, b.vx || 1, b.vy || 0)); }
     for (i = 0; i < e.AX.arcs.length; i++) { b = e.AX.arcs[i]; line(b.x1, b.y1, b.x2, b.y2, Math.min(1, b.l * 6), i); }
-    for (i = 0; i < G.pk.length; i++) { b = G.pk[i]; var y = b.y + Math.sin(b.bob) * 3; if (b.t === 'shard') { var q = push({ kind: 'arm', s: 'neon', a: 6.5 * U * g, b: 10.5 * U * g, c: [.2, .95, .95], k: t * 3 + b.bob, z: .91 }, b.x, y); q.dx = 1; q.dy = 0; L.push(q); } else add('stand', b.x, y, 1, 0, 20 * (e.port ? 1.1 : 1), 20, PICK[b.t] || GOLD, 0, 1, .9); }
+    for (i = 0; i < G.pk.length; i++) { b = G.pk[i]; var y = b.y + Math.sin(b.bob) * 3; if (b.t === 'shard') { var q = push({ kind: 'arm', s: 'neon', a: 6.5 * U * g, b: 10.5 * U * g, c: [.34, 1.25, 1.2], k: t * 3 + b.bob, z: .91 }, b.x, y); q.dx = 1; q.dy = 0; L.push(q); } else add('stand', b.x, y, 1, 0, 20 * (e.port ? 1.1 : 1), 20, PICK[b.t] || GOLD, 0, 1, .9); }
     var S = G.ab; if (S) { S.rings.forEach(function (r) { if (r.r > 4) add('ring', r.x, r.y, 1, 0, r.r, 26, [.35, .85, 1], Math.max(0, 1 - r.t / .5), 1, .1); if (seen && !seen.has(r)) { seen.add(r); if (Math.abs(t - lastWall) > ACTORS.FLASH_GAP) { lastWall = t; var f = push({}, r.x, r.y); wall(f.x, f.y, [.35, .75, 1], 1.4, t); } } });
       S.arcs.forEach(function (r, j) { line(r.x0, r.y0, r.x1, r.y1, Math.min(1, r.t * 4), j); }); if (S.bub) add('bubble', S.bub.x, S.bub.y, 1, 0, S.bub.r, 1, [.1, .9, .8], 0, Math.min(1, S.bub.t * 2), .1); if (S.dec) add('drone', S.dec.x, S.dec.y, 1, 0, 17, 13, ICE, 0, .55); for (i = 1; i < S.trail.length; i++) { var c0 = S.trail[i - 1], c1 = S.trail[i], cl = Math.hypot(c1.x - c0.x, c1.y - c0.y); if (cl > 1 && cl < 90) add('flame', (c0.x + c1.x) / 2, (c0.y + c1.y) / 2, c0.x - c1.x, c0.y - c1.y, cl, 14, W_.flame[3], .12, c1.t, .3); } }
     G.rings.forEach(function (r) { if (/^#(c08aff|7a4dff|ffa94d|5b8cff)$/i.test(r.c)) add('ring', r.x, r.y, 1, 0, 14 + 62 * (1 - r.l / r.m), 12, VIO, r.l / r.m, 1, .3); });   // the blasts of mine, well and shell
