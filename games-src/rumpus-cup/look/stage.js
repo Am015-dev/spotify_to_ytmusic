@@ -29,6 +29,20 @@ RC.stage = (function (RC, RCF) { 'use strict';
     function wet(s, i) { var c = plan.splash[s < 0 ? 0 : 1], w = [c[0] + s * (i || 0) * (tall ? .25 : .5), -.35, c[1] + ((i || 0) % 2 ? .45 : 0)]; m.lastWet = w; return w; }
     function row(s, i, n) { var c = jetty(s), L = s < 0 ? 4 : 2.7, w = Math.min(.78, L / Math.max(1, n - 1)); return [c[0] + s * (2.2 - i * w), .2, c[1] + .78]; }   // the older attackers, small, along the front edge, each with its number
     m.blank = blank; m.seg = seg; m.hop = hop; m.fly = fly; m.sound = sound; m.off = off; m.drift = drift;
+    /* weight for every knock, laid over the joke it has: the attacker leans back and goes through with it, the other one's body is squashed and rings like jelly, crumbs jump off, and the bench has seen it.
+       It only changes what the knock itself does, so no knock gets longer */
+    function accent(a, b, v, r) {
+      var h = r.hit, ring = function (s, w, z) { return Math.exp(-s * z) * Math.cos(s * w); }, B = m.pos[b], s = -v;
+      seg(a, h - .3, .3, function (u, q) { if (u >= 1) return; var w = Math.sin(Math.min(1, u * 1.5) * 1.5708) * (u > .8 ? .4 : 1); q.rz += v * .2 * w; q.x -= v * .14 * w; q.sy *= 1 - .13 * w; });
+      seg(a, h, .55, function (u, q) { if (u >= 1) return; var w = ring(u * .55, 13, 7); q.rz -= v * .24 * w; q.x += v * .16 * w; q.sy *= 1 + .12 * w; });
+      seg(b, h, .5, function (u, q) { if (u >= 1) return; var w = ring(u * .5, 21, 6); q.sx *= 1 - .3 * w; q.sy *= 1 + .16 * w; q.rz -= v * .2 * w; q.ep *= 1 + .25 * Math.abs(w); if (!q.fl) q.fl = q.fr = 1.9 * Math.abs(w); });
+      seg('crumbs', h, .34, function (u, q) { q.on = u < 1; q.f = Math.min(2, Math.floor(u * 3)); q.x = B[0] - v * .42; q.y = B[1] + m.headOf(b) + .1; q.z = B[2] + .5; });
+      [s, -s].forEach(function (g) { bench[g < 0 ? 0 : 1].forEach(function (p, i) {
+        var id = p && p.ids[0], z = h + .12 + i * .06; if (!id || free[id] > h || !m.pos[id]) return; var y = m.pos[id][1];
+        if (g === X.cast[a].side) seg(id, z, .85, function (u, q) { var j = Math.abs(Math.sin(u * 6.283)); q.y = u < 1 ? y + .34 * j : y; q.fl = q.fr = u < 1 ? 2.6 : 0; q.sy = u < 1 ? .9 + .2 * j : 1; });
+        else seg(id, z, .7, function (u, q) { q.sy = u < 1 ? .84 : 1; q.ep = u < 1 ? 1.3 : 1; q.fl = q.fr = u < 1 ? 2.2 : 0; });
+      }); });
+    }
     // the tools of a knock with its clock running a little faster: the joke stays whole, only shorter
     function brisk(t0) { var w = Object.create(m), z = function (a) { return t0 + (a - t0) * JOKE; }; w.seg = function (id, a, d, fn) { seg(id, z(a), d * JOKE, fn); }; w.hop = function (id, a, d, f, to, n, h, o) { hop(id, z(a), d * JOKE, f, to, n, h, o); }; w.fly = function (id, a, d, f, to, h, sp, o) { fly(id, z(a), d * JOKE, f, to, h, sp, o); }; w.sound = function (a, k) { sound(z(a), k); }; w.off = function (id, a) { off(id, z(a)); }; w.drift = function (id, a) { drift(id, z(a)); }; return w; }
     var eyes = function (id) { return RCF.F[X.cast[id].fig].eyes; };
@@ -37,7 +51,7 @@ RC.stage = (function (RC, RCF) { 'use strict';
     function gone(id) { bench.forEach(function (b) { b.forEach(function (p, i) { if (p && p.ids.indexOf(id) >= 0) { p.ids.splice(p.ids.indexOf(id), 1); if (!p.ids.length) b[i] = null; } }); }); line = line.filter(function (x) { return x !== id; }); under = under.filter(function (x) { return x !== id; }); if (hold === id) hold = null; }
     function tag(a, s, i) { var p = bench[s < 0 ? 0 : 1][i]; X.tags.push([a, s, i, p ? p.ids.length : 0, seat(s, i)]); }
     function splash(id, a, w, i) {   // splash, gone, bobs up and waits for its bench place
-      seg('crown' + i % 3, a, .75, function (u, q) { q.on = u < 1; q.x = w[0]; q.z = w[2]; q.f = u < .22 ? 0 : u < .7 ? 2 : 1; q.y = u > .85 ? -.45 : -.2; q.k = i ? .7 : 1; }); sound(a, 'splash');
+      seg('crown' + i % 3, a, .75, function (u, q) { q.on = u < 1; q.x = w[0]; q.z = w[2]; q.f = u < .1 ? 0 : u < .23 ? 1 : u < .56 ? 2 : u < .78 ? 3 : 4; q.y = u > .78 ? -.3 : -.2; q.k = i ? .7 : 1; }); sound(a, 'splash');
       seg(id, a, 0, function (u, q) { var n = q.n; Object.assign(q, blank(), { n: n }); }); seg(id, a + .5, .7, function (u, q, now) { q.on = 1; q.x = w[0]; q.z = w[2]; q.y = -1.15 + .5 * out(u) + .1 * Math.sin(now * 12); q.fl = q.fr = 2.6; q.ep = 1.2; }); m.pos[id] = w; afloat[id] = w; free[id] = a + 1.2;
     }
     function sit(id, s, key, now) {   // to its place on the bench: from the water, from the raft or fresh from the gate
@@ -68,7 +82,7 @@ RC.stage = (function (RC, RCF) { 'use strict';
       knock: function (e) {
         var id = hold, s = X.cast[id].side, a = line[line.length - 1], v = s, kind = RCF.F[e.kind] ? e.kind : X.cast[a].fig, all = under.slice();
         ['toast', 'tea', 'puddle', 'lips', 'plunger', 'bucket', 'ring'].forEach(function (p) { seg('p:' + p, t, 0, function (u, q) { Object.assign(q, blank()); }); }); wet(v); eye(t, a);
-        var r = (RC.KNOCKS[kind] || RC.ownKnock(RCF.F[kind].knock))({ a: a, b: id, v: v, t: t, hold: m.pos[id], m: brisk(t) }); r.hit = t + (r.hit - t) * JOKE; r.land = t + (r.land - t) * JOKE; X.hits.push([r.hit, e.text || r.say]); say(r.hit, e.text || r.say); eye(r.hit, id); X.sums.push([r.hit, 0, 0]); X.holds.push([r.hit, null]); var over = (X.tracks[a] || []).reduce(function (n, q) { return Math.max(n, q[1]); }, 0); splash(id, r.land, wet(v), 0);
+        var r = (RC.KNOCKS[kind] || RC.ownKnock(RCF.F[kind].knock))({ a: a, b: id, v: v, t: t, hold: m.pos[id], m: brisk(t) }); r.hit = t + (r.hit - t) * JOKE; r.land = t + (r.land - t) * JOKE; X.hits.push([r.hit, e.text || r.say]); say(r.hit, e.text || r.say); eye(r.hit, id); accent(a, id, v, r); X.sums.push([r.hit, 0, 0]); X.holds.push([r.hit, null]); var over = (X.tracks[a] || []).reduce(function (n, q) { return Math.max(n, q[1]); }, 0); splash(id, r.land, wet(v), 0);
         all.forEach(function (h, i) { var w = wet(v, i + 1), p = m.pos[h], z = r.hit + .25 + i * .2; fly(h, z, .7, p, w, 1.1, function (u, q) { q.rz = -v * u * 5; q.k = .6; }); splash(h, z + .7, w, i + 1); });
         wet(v); X.still[X.still.length - 1] = r.hit + .15; hold = null; under = []; X.lastKnock = { hit: r.hit, land: r.land, kind: kind }; return Math.min(r.land + .2, Math.max(r.hit + .7, Math.min(over, r.hit + .9))) - t;
       },
