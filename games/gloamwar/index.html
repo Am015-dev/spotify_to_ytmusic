@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en"><head><!-- Copyright (c) 2026 Am015-dev. All rights reserved. Not licensed for copying, modification or redistribution; see LICENSE in the source repository. --><meta name="copyright" content="&copy; 2026 Am015-dev. All rights reserved."><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:,">
 <title>Basileia</title>
 <meta name="description" content="Two-player epic war on an old woodcut map: march armies, sway nations, and seek or guard the Relic carrying the Hollow Relic to the Furnace.">
 <style>
@@ -2620,6 +2621,12 @@ html body.gwp #dkSide button { background: #3a2110; border-color: #c99a55; color
 @media (orientation: portrait) { #t2zoom .sk { font-size: 14px !important; } .dklp { min-height: 32px; gap: 2px; } .dklp b { display: none; } .dklp i { width: 19px; height: 19px; } .dklp i svg { width: 12px; height: 12px; } #t2rim .dkrv .rd:has(.t2d:nth-child(7)) { gap: 1px; } html body.gwp #t2rim .dkrv .rd:has(.t2d:nth-child(7)) .t2d { width: 18px !important; height: 18px !important; } #dkSide button { min-height: 30px !important; } }
 @media (orientation: portrait) { #phSheet #dkAim.coach { padding: 4px 10px; font-size: 15px; line-height: 1.15; } }
 @media (orientation: landscape) { html body.gwp #phSheet > #dkLast:not([hidden]) { position: static; grid-area: 4 / 2; justify-self: start; align-self: end; max-width: 100%; } }
+@media (orientation: landscape) {   /* a hint and "Show again" share the edge: the hint keeps the left, the button stands under "A plan?" */
+  html body.gwp #phSheet:has(> #dkAim:not([hidden])) > #dkLast { justify-self: end; } html body.gwp #phSheet:has(> #dkLast:not([hidden])) > #dkAim { max-width: calc(100% - 330px); }
+}
+@media (orientation: landscape) and (max-width: 1699px) { html body.gwp #phSheet:has(> #dkAim:not([hidden])) > #dkLast span { display: none; } html body.gwp #phSheet:has(> #dkLast:not([hidden])) > #dkAim { max-width: calc(100% - 170px); } }
+@media (orientation: landscape) and (max-width: 1339px) { html body.gwp #phSheet:has(> #dkAim:not([hidden])) > #dkLast { position: absolute; grid-area: auto; left: 84px; right: auto; bottom: calc(100% + 10px); } html body.gwp #phSheet:has(> #dkLast:not([hidden])) > #dkAim { max-width: none; } }   /* no room for both: the button waits on the sea beside the compass */
+@media (orientation: landscape) and (max-height: 820px) { #phSheet #dkAim.coach { padding: 4px 10px; } }
 @media (orientation: portrait) { html body.gwp.dkfull #t2rules { display: none; } }   /* the strip of phases opens the rules, and so does the menu */
 #t2zoom .card.face .cb b, #t2zoom .phcard.g b { color: #ffd98a !important; } #t2zoom .card.face:not(.g):not(.gc) .cb b { color: inherit !important; }
 @media (orientation: portrait) {   /* the hunt: my dice in one row, box and button under them, each in its place */
@@ -2692,6 +2699,24 @@ html body.gwp #t2tray .t2dice:has(.t2faces) .t2d[data-i]:not(.lampd) { display: 
   html body.dkfull #phSheet:has(.t2faces) #twActs .twt em { display: none; } html body.dkfull #phSheet:has(.t2faces) #twActs .twr { min-height: 44px; white-space: nowrap; }
   html body.dkfull.trow #phSheet > #dkTroop:has(.trf b) { max-width: 100%; } #dkTroop .trf:has(b) { flex: 0 1 66px !important; } #dkTroop .trf:has(b) b { font-size: 13px; }   /* names of heroes stand apart */
 }
+
+/* the first game in four stages (stages.js) */
+.stc h3 { margin: 0 0 8px; } .sth { margin: 0 0 6px !important; font: 700 19px/1.25 var(--ui, sans-serif) !important; color: #8e1b1b; } .stc.done .sth { color: #2f5d3a; }
+.stx { margin: 8px 0 !important; } .stgoal { margin: 8px 0 14px !important; padding: 8px 12px; border-radius: 4px; background: #f3df9d; color: #24180e; }
+.stc ul { margin: 0 0 10px; padding-left: 20px; } .stc li { margin: 6px 0; }
+.stdice { display: flex; gap: 16px; margin: 8px 0 0 !important; } .stdice span { display: inline-flex; align-items: center; gap: 8px; } .stdice .t2d { position: static !important; margin: 0 !important; width: 44px !important; height: 44px !important; }
+.strow1 { display: flex; align-items: center; gap: 14px; margin: 8px 0; } .strow1 .stx { flex: 1; margin: 0 !important; } .strow1 .stdice { margin: 0 !important; } .stdice span { flex-direction: column; gap: 4px !important; font: 700 14px/1 var(--ui, sans-serif); } .stdice .t2d { display: grid !important; place-items: center; }
+#dkPhase.fst > b { margin-right: 6px; }
+.stskip { display: block; margin: 8px auto 0; min-height: 44px; padding: 0 14px; border: 0; background: none; color: #4a3520; font: 700 16px/1.2 var(--ui, sans-serif); text-decoration: underline; cursor: pointer; }
+#t2zoom:has(.stc, .st1) .zx { display: none; } .sthalf { margin: 4px 0 2px !important; padding: 2px 8px; background: #f3df9d; color: #24180e; font: 700 15px/1.3 var(--ui, sans-serif) !important; }
+#dkPhase .stg { text-decoration: none; margin-right: 12px; padding: 5px 11px; border-radius: 4px; background: #f6ead0; color: #24180e; font-weight: 700; white-space: nowrap; }
+.vp .o { fill: none; stroke: #e0261a; stroke-width: 5; } .vp.D .o { stroke: #2f6fe0; } .vp .n { fill: #a81e14; stroke: #fff3d2; stroke-width: 2; } .vp.D .n { fill: #1f4f9a; } .vp text { fill: #fff; font: 700 17px var(--ui, sans-serif); text-anchor: middle; } #gwV { pointer-events: none; }
+body[data-stage="1"] #dkObj .ob:is(.hand, .decks, .nats):not(.tgt, .ckring) { opacity: .7; } body[data-stage="2"] #dkObj .ob:is(.hand, .decks):not(.tgt, .ckring) { opacity: .7; }   /* explained later: quieter, never hidden */
+#stEnd ul { list-style: none; margin: 0 0 12px; padding: 0; } #stEnd li { display: grid; grid-template-columns: 1fr auto; gap: 0 10px; padding: 5px 8px; font: 16px/1.3 var(--ui, sans-serif); } #stEnd li.hit { background: #f3df9d; } #stEnd li b { font: 700 17px/1.3 var(--ui, sans-serif) !important; text-align: left; color: #24180e; } #stEnd h4 { margin: 0 0 6px !important; } #stEnd #stFull { position: sticky; bottom: 4px; width: 100%; margin: 0 0 14px; } #stEnd li em { text-align: left; grid-column: 1 / 3; font-style: normal; font-size: 15px; }
+@media (orientation: portrait) { #dkPhase.fst { justify-content: flex-start; } #dkPhase.fst i:not(.now) { display: none; } #dkPhase.fst .stg { margin-right: 10px; padding: 3px 8px; } #t2zoom .aimw.st1 .aimap svg { max-height: 14vh; } .aimw.st1 .aimg { margin: 4px 0 6px; gap: 4px; } .aimw.st1 h3 { margin: 0; } .aimw.st1 h4 { margin: 6px 0 3px; } .aimw.st1 ul { gap: 3px; } .aimw.st1 .aimap { padding: 3px; } .aimw.st1 .stgoal { margin: 4px 0 8px !important; padding: 5px 10px; } .aimw.st1 .strow1 { margin: 4px 0; } .aimw.st1 .stskip { margin: 2px auto 0; } .aimw.st1 li { line-height: 1.2; } }
+@media (orientation: landscape) { .aimw.st1 .aimap svg { max-height: 24vh; } .aimw.st1 .aimg { margin: 4px 0; } .aimw.st1 h4 { margin: 2px 0 3px; } .aimw.st1 ul { gap: 3px; } .aimw.st1 li { line-height: 1.2; } .aimw.st1 .strow1 { margin: 2px 0; } .aimw.st1 .stgoal { margin: 4px 0 8px !important; } .aimw.st1 .stskip { margin-top: 0; } }
+@media (orientation: landscape) and (max-width: 1300px) { #dkPhase.fst i:not(.now) { display: none; } }
+@media (orientation: portrait) { html body.dkfull #phSheet[data-mode=ask][data-n="3"] #dkObj { display: none; } }   /* three answers and their reason need the room: nothing half cut at the edge */
 
 /* ---- my battle (T2.scene): the ground from edge to edge, my table edge in front of it */
 html body.gwp #t2say { pointer-events: none; }   /* a line to read, never a cover over the buttons beside it */
@@ -5754,7 +5779,7 @@ function startTurn(G) {
   G.turn++; G.phase = 'start';
   G.retrieved = G.hb.d; if (G.sp) kpTurn(G); if (G.gv) gvTurn(G); G.hb = { g: 0, d: 0 }; G.lampUsed = { D: 0, G: 0 }; G.F.tried = false; G.F.moved = 0; G.F.declared = false; G.flags.turn = {};
   if (G.mp) mpStart(G); else ['D', 'G'].forEach(function (s) { drawCard(G, s, s + 'C'); drawCard(G, s, s + 'S'); }); if (G.pp) ['D', 'G'].forEach(function (s) { ppDraw(G, s); });
-  log(G, null, 'Turn ' + G.turn, 'turn');
+  log(G, null, 'Round ' + G.turn, 'turn');
   G.phase = 'company'; G.act = 'D';
   if (G.mp) mpGo(G); else handLimit(G, 'D') || handLimit(G, 'G');
 }
@@ -9402,7 +9427,7 @@ function actionDice(e) {
   if (!e.D) return 0; var me = UI.side, them = other(me), list = function (s) { return s === 'G' ? e.G.concat(Array(e.gz || 0).fill('Y')) : e.D; };
   var rows = [{ label: 'You', side: me, dice: list(me) }, { label: sideName(them), side: them, dice: list(them), note: them === 'G' && e.gz ? e.gz + ' eye' + (e.gz > 1 ? 's' : '') + ' join the Watch' : '' }];
   if (me === 'G' && e.gz) rows[0].note = e.gz + ' eye' + (e.gz > 1 ? 's' : '') + ' join the Watch';
-  var t = DICE.roll(rows, { kind: 'act', title: 'Turn ' + G.turn + ': the dice are cast', hold: 1100 });
+  var t = DICE.roll(rows, { kind: 'act', title: 'Round ' + G.turn + ': the dice are cast', hold: 1100 });
   if (human(me)) setTimeout(function () { DICE.explain(me, list(me)); }, t + 1300);
   return t;
 }
@@ -9444,7 +9469,7 @@ $('#vD').textContent = vpOf(G, 'D') + '/' + VPWIN.D; $('#vG').textContent = vpOf
   if (UI.sheet) refreshSheet();
   if (window.closeRCard && !UI.keepCard) closeRCard();
   if (window.COACH) { if (human(s) && !UI.hold) COACH.draw(); else COACH.hide(); }
-  if (UI.banT !== G.turn && G.turn > 0 && !G.win) { UI.banT = G.turn; banner('Turn ' + G.turn); }
+  if (UI.banT !== G.turn && G.turn > 0 && !G.win) { UI.banT = G.turn; banner('Round ' + G.turn); }
   markNext();
   if (window.ADV) setTimeout(ADV.turnNote, UI.fast ? 0 : 900);
   var ft = G.scn && G.scn.feat, has = function (f) { return !ft || ft.indexOf(f) >= 0; };   // campaign: parts not yet taught stay out of the dock
@@ -9545,7 +9570,7 @@ function phaseBanner() {
   var s = sideToAct(G), ph = G.pend ? (G.pend.h === 'battle' ? 'Battle' : 'Action') : { company: 'Relic', hunt: 'Watch', act: 'Action', over: 'Game over' }[G.phase] || 'Action';
   var who = G.win ? '' : human(s) ? 'Your turn' : sideName(s) + "'s turn", order = ['Relic', 'Watch', 'Action'], cur = ph === 'Battle' ? 2 : order.indexOf(ph);
   var me = UI.side, used = (G.used[me] || []).filter(Boolean).length, tot = (G.dice[me] || []).length;
-  $('#phT').textContent = 'Turn ' + G.turn + ' · ' + ph + ' phase' + (who ? ' · ' + who : '') + (ph === 'Action' && tot ? ' · ' + (tot - used) + ' dice left' : '');
+  $('#phT').textContent = 'Round ' + G.turn + ' · ' + ph + ' phase' + (who ? ' · ' + who : '') + (ph === 'Action' && tot ? ' · ' + (tot - used) + ' dice left' : '');
   if (G.scn && window.CAMP && CAMP.goal) $('#phT').textContent = CAMP.goal(G);   // campaign: the chapter goal and turn limit replace the phase line
   $('#phT').className = human(s) && !UI.hold ? 'mine' : '';
   $('#phS').innerHTML = order.map(function (o, i) { return '<i class="' + (i < cur ? 'done' : i === cur ? 'on' : '') + '" title="' + o + '"></i>'; }).join('');
@@ -9987,7 +10012,7 @@ function cardHtml(cid, extra, cls) {   // a real card face: deck band, art panel
   var pic = window.CARDART && CARDART[cid] && CARDIMG[CARDART[cid]], art = pic ? ' style="background-image:url(' + pic + ')"' : '';
   return '<div class="card face' + (g ? ' g' : '') + (c.tab ? ' cstay' : '') + (cls ? ' ' + cls : '') + '" data-cid="' + cid + '"><div class="cband"><span class="ctype">' + TYPE_NAME[c.type] + ' card</span>' + (c.tab ? '<span class="cdeck">stays</span>' : '') + '</div>' +
     '<div class="ct">' + c.n + '</div><div class="cart' + (pic ? '' : ' noart') + '"' + art + ' aria-hidden="true"><span class="cglyph">' + ico(TYPE_ICON[c.type], g ? '#f6e3d3' : '#1f1812', pic ? 16 : 72) + '</span></div><div class="eff">' + c.text + '</div>' +
-    '<div class="cb"><span class="ini" title="Initiative: lower goes first">' + c.cb.i + '</span><span><b>' + c.cb.t + '</b> ' + c.cb.text + '</span></div>' + (extra || '') + '</div>';
+    '<div class="cb"><span class="ini" title="Initiative: lower goes first">' + c.cb.i + '</span><span><b>' + c.cb.t + ':</b> ' + c.cb.text + '</span></div>' + (extra || '') + '</div>';
 }
 function ordinal(n) { return n + (n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'); }
 function openCards(discard) { try { if (window.TUT && TUT.on) TUT.act({ what: 'cards' }); } catch (e) { }
@@ -14028,7 +14053,7 @@ T2.pendTg = function (tg, ms, p) {
   return tg;
 };
 T2.BTOK = { field: ['Fight', 'swords'], walls: ['Walls', 'strong'], cont: ['Fight on', 'swords'], cease: ['Stop', 'broken'], stand: ['Stand', 'shield'], stop: ['Stop', 'broken'], extend: ['Press', 'swords'], stay: ['Stay', 'shield'], glory: ['Splendour', 'crown'], adv: ['Advance', 'army'] };
-T2.CAS = { r: ['Lose 1 skutatos', 'army', 'One foot soldier fewer'], e: ['Unhorse 1 cataphract', 'shield', 'He fights on as a skutatos'], E: ['Lose 1 cataphract', 'broken', 'He takes both hits'] };
+T2.CAS = { r: ['Lose 1 foot soldier', 'army', 'A skutatos: takes one hit'], e: ['Unhorse 1 rider', 'shield', 'A cataphract: fights on as a foot soldier'], E: ['Lose 1 rider', 'broken', 'A cataphract: takes both hits'] };
 T2.battleTg = function (tg, ms) {
   ms.forEach(function (m) {
     if (m.t === 'bcard') { if (m.c && T2.has('cards')) tg.card[m.c] = { m: m, battle: 1 }; else tg.bdice = { m: m }; }
@@ -14464,7 +14489,7 @@ T2.rivalHtml = function (big) {   // the rival's action dice (dark; spent ones t
 // ---------------------------------------------------------------- inspect cards for the tracks, the rival's seat, the turn guide (Rules icon)
 T2.trackZoom = function (k) {
   var t = SIMPLE.track(), h;
-  if (k === 'road') h = '<div class="scard"><p class="sk">Track</p><h3>Furnace Road</h3><p>The relic has walked <b>' + t.w + ' of ' + t.n + '</b> steps. Walk it all the way to the Furnace to unmake it and win.</p><p>Each step it takes, the Watch may roll to find it' + ((G.hb && G.hb.g) ? ' (' + G.hb.g + ' Watch dice are out now)' : '') + '.</p></div>';
+  if (k === 'road') h = '<div class="scard"><p class="sk">Track</p><h3>Furnace Road</h3><p>The relic has walked <b>' + t.w + ' of ' + t.n + '</b> steps. Walk it all the way to the Furnace to unmake it and win.</p><p>Each step it takes, the Watch may roll to find it' + ((G.hb && G.hb.g) ? ' (' + G.hb.g + (G.hb.g === 1 ? ' Watch die is' : ' Watch dice are') + ' out now)' : '') + '.</p></div>';
   else h = '<div class="scard"><p class="sk">Track</p><h3>Corruption</h3><p>The relic carries <b>' + G.F.taint + ' of ' + (window.TAINT_MAX || 12) + '</b> corruption. At ' + (window.TAINT_MAX || 12) + ' the relic is lost.</p><p>When the Watch finds the relic it adds corruption. Resting in a friendly city heals one.</p></div>';
   T2.zoom(h, null);
 };
@@ -14591,7 +14616,7 @@ T2.inPlay = function () {   // chapters 1-5: the chapter's own corner of the map
 T2.bagHeld = function () { var h = SIMPLE.pending === 'hunt' && SIMPLE.hunt; return !!(h && h.t && !h.drawn && T2.me() === 'D' && T2.active()); };   // the Watch found my relic: the tile lies in the bag until I draw it
 T2.bagDraw = function () { SIMPLE.hunt.drawn = 1; T2.sfx('card'); try { buzz(20); } catch (e) { } T2.bkey = ''; render(); };
 T2.bagHtml = function () {
-  var h = SIMPLE.hunt, t = h.t, n = h.bag; if (T2.bagHeld()) return '<button type="button" class="bagtile" id="t2bag"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M42,34C10,52 6,112 34,114H88C114,112 110,52 78,34Z" fill="#7b5a34" stroke="#24140a" stroke-width="4"/><path d="M40,34Q60,44 80,34L88,14Q74,22 60,14Q46,22 32,14Z" fill="#94703f" stroke="#24140a" stroke-width="4"/><path d="M38,35Q60,48 82,35" fill="none" stroke="#ffd76a" stroke-width="6"/><path d="M30,70Q34,56 44,50M88,64Q92,82 86,98" fill="none" stroke="#5d4122" stroke-width="4"/></svg><b>Draw a tile</b><em>' + n[0] + ' tiles in the bag. ' + n[1] + (n[1] === 1 ? ' of them gives' : ' of them give') + ' 3 corruption' + '</em></button>';
+  var h = SIMPLE.hunt, t = h.t, n = h.bag; if (T2.bagHeld()) return '<button type="button" class="bagtile" id="t2bag"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M42,34C10,52 6,112 34,114H88C114,112 110,52 78,34Z" fill="#7b5a34" stroke="#24140a" stroke-width="4"/><path d="M40,34Q60,44 80,34L88,14Q74,22 60,14Q46,22 32,14Z" fill="#94703f" stroke="#24140a" stroke-width="4"/><path d="M38,35Q60,48 82,35" fill="none" stroke="#ffd76a" stroke-width="6"/><path d="M30,70Q34,56 44,50M88,64Q92,82 86,98" fill="none" stroke="#5d4122" stroke-width="4"/></svg><b>Draw a tile</b><em>' + (n[0] === 1 ? '1 tile in the bag' + (n[1] ? '. It gives 3 corruption' : '') : n[0] + ' tiles in the bag. ' + n[1] + (n[1] === 1 ? ' of them gives' : ' of them give') + ' 3 corruption') + '</em></button>';
   var d = h.dmg, seen = t.r && !G.F.hid || G.pend && G.pend.h === 'damage' && G.pend.d.reveal, w = d > 0 ? T2.num(d) + ' corruption' : d < 0 ? 'heals ' + T2.num(-d) : 'no corruption';
   return '<div class="btile' + (d >= 3 ? ' bad' : d <= 0 ? ' ok' : '') + '"><span>' + (t.v === 'eye' ? ico('eye', '#8a1f16', 58) : t.v === 'die' ? '?' : t.v) + '</span><b>' + DIR.up(w) + (seen ? (d > 0 ? ', and' : ', but') + ' he saw where you are' : d > 0 ? '' : '. The road is quiet') + '</b>' + (t.sp ? '<em>' + T2.esc(tileName(t).replace(' + reveal', '')) + '</em>' : t.v === 'eye' ? '<em>The eye counts every hit</em>' : '') + '</div>';
 };
@@ -14910,7 +14935,7 @@ T2.scene = function (el, B0, R) {
   var tg = T2.tg || {}, st = B.stage, can = T2.has('cards') && (pk || ask && /^(choose|acard|dcard|cont|retreat|extend)$/.test(st)) ? battleCards(G, B, me) : []; if (open && S.card && can.indexOf(S.card) < 0) S.card = null;
   var pt = '', p = null, o = null, strong = !B.siege && !B.sortie && r.set === 'strong' && own === B.ds && !inn; if (open && !/^(advance|cas|cbq)$/.test(st) && units(mine) && units(his)) { o = WAR.here(G, B, me, S.card || null, att); p = T2.bpc(att ? o.p : 1 - o.p); }   // my storm: this one throw. His: all he can press on
   var cost = o ? T2.bcost(att ? o.la : o.ld) : '', w2 = o && strong ? WAR.storm(G, B.as, B.from, B.to, o.la) : null;
-  if (o) pt = B.siege ? '<p><b>' + (att ? 'Your throw breaks in' : 'You hold the walls') + ' ' + p + ' in 100</b> ' + cost + '</p>' + (att && bElites(ar.att) ? '<p>Fails it, a cataphract may step down for one more throw</p>' : '') : strong ? att ? '<p><i>1</i><b>Field battle: you win ' + p + ' in 100</b> ' + cost + '</p><p><i>2</i><b>Then the walls: a storm breaks in ' + T2.bpc(w2.p) + ' in 100</b> one more die, ' + T2.bcost(w2.la) + '</p>' : '<p><b>In the open you win ' + p + ' in 100</b> ' + cost + '</p><p><b>Behind the walls they break in ' + T2.bpc(w2.p) + ' in 100</b></p>' : '<p><b>' + (att ? 'You win ' : 'You hold ') + p + ' in 100</b> ' + cost + '</p>';
+  if (o) pt = B.siege ? '<p><b>' + (att ? 'Your throw breaks in' : 'You hold the walls') + ' ' + p + ' in 100</b> ' + cost + '</p>' + (att && bElites(ar.att) ? '<p>Fails it, a rider may step down for one more throw</p>' : '') : strong ? att ? '<p><i>1</i><b>Field battle: you win ' + p + ' in 100</b> ' + cost + '</p><p><i>2</i><b>Then the walls: a storm breaks in ' + T2.bpc(w2.p) + ' in 100</b> one more die, ' + T2.bcost(w2.la) + '</p>' : '<p><b>In the open you win ' + p + ' in 100</b> ' + cost + '</p><p><b>Behind the walls they break in ' + T2.bpc(w2.p) + ' in 100</b></p>' : '<p><b>' + (att ? 'You win ' : 'You hold ') + p + ' in 100</b> ' + cost + '</p>';
   if (G.sg) pt += SUI.battle(B); put('.bscroll', '<h3>' + esc(rn(B.to)) + (v ? '<small>' + (own === me ? 'yours, ' : 'worth ') + v + (v === 1 ? ' point' : ' points') + '</small>' : '') + '</h3>' + pt);
   [['me', mine, me], ['he', his, foe]].forEach(function (x, i) { var n = S[x[0]].filter(function (f) { return !f.dead && f.n && f.k !== 'lead'; }).length; put('.bban.' + x[0], '<b>' + n + '</b><span>' + (x[2] === me ? 'You' : esc(T2.rival())) + '<em>' + (S.lost[i] ? S.lost[i] + ' fallen' : n === 1 ? 'troop' : 'troops') + '</em></span>'); q('.bban.' + x[0]).className = 'bban ' + x[0] + ' ' + x[2].toLowerCase(); });
   // --- the dice on the ground: the last throw stays until the next one
@@ -14925,7 +14950,7 @@ T2.scene = function (el, B0, R) {
   if (open) {
     var W0 = { field: 'Meet them outside', cont: 'Press on: throw again', stand: 'Stand: throw again', extend: 'Storm again: throw' }, price = p == null ? '' : S.card ? p + ' in 100 with this card, then it is gone' : (att ? 'Wins ' : 'Holds ') + p + ' in 100';
     if (pk || hold) m0 = {}; else if (/card$/.test(st)) m0 = { t: 'bcard', c: S.card || null }; else (tg.btok || []).forEach(function (o) { if (W0[o.m.t] && !o.m.free) m0 = o.m; });
-    if (m0) act.push({ t: meet ? 'Attack' : W0[m0.t] || 'Throw your dice', s: meet ? 'They come out, or shut the gates' : st === 'extend' ? 'One cataphract steps down for it' : price, gold: 1, hand: !meet, go: function () { throwIt(m0); } });
+    if (m0) act.push({ t: meet ? 'Attack' : W0[m0.t] || 'Throw your dice', s: meet ? 'They come out, or shut the gates' : st === 'extend' ? 'One rider steps down for it' : price, gold: 1, hand: !meet, go: function () { throwIt(m0); } });
     (tg.btok || []).forEach(function (o) { var t = o.m.t, x = ask && (!W0[t] || o.m.free) && T2.BPRICE[t]; if (x) act.push(Object.assign({ gold: t === 'adv', cas: t === 'cas' ? o.m.k + (o.m.n || '') : '', go: function () { T2.play(o.m); } }, x(B, un, o))); });
     var dds = ask ? (tg.btok || []).filter(function (o) { return o.m.t === 'deed'; }).map(function (o) { return o.m; }) : []; if (dds.length) act.push({ t: 'A brave deed', s: 'Heroes and strategoi fight on their own, in place of a card', go: function () { SUI.deedWin(dds); } });
     if (ask && st === 'retreat') { var fb = Object.keys(tg.r || {}).map(function (x) { var a = armyAt(G, x, me); return { t: 'Fall back to ' + rn(x), s: 'Saves your ' + un + (a ? ', joins ' + units(a) : '') + (v && own === me ? ', gives up ' + num(v, 'point') : ''), go: function () { S.fb = 0; T2.play(tg.r[x][0].m); } }; });
@@ -14958,11 +14983,11 @@ T2.bresult = function (B, S, mine, his, att) {   // how the battle ended, seen f
   if (inn && armySide(inn) === me) return 'You hold the walls of ' + x; return !h ? 'You hold ' + x : S.fled === 'me' && !gone ? 'You fall back from ' + x : !m ? here || controller(G, B.to) === other(me) ? x + ' is lost' : 'Your army at ' + x + ' has fallen' : 'You hold ' + x;
 };
 T2.BPRICE = {   // every other answer: what it is, and what it costs or saves
-  extend: function (B, n, o) { return o.m.free === 4 ? { t: 'Give up a siege tower', s: 'One more round, no cataphract steps down' } : o.m.free === 3 ? { t: 'The lost governor helps', s: 'One more round for a skutatos, once' } : o.m.free === 2 ? { t: 'Fire from the ships', s: 'One more round for a ship' } : { t: 'The sorcerer drives them on', s: 'One more round, once, no cataphract lost' }; }, glory: function (B, n, o) { return o.m.v ? { t: 'Splendour of the Captains', s: 'The Court plays no card in this battle' } : { t: 'Keep the card', s: 'For another battle' }; },
+  extend: function (B, n, o) { return o.m.free === 4 ? { t: 'Give up a siege tower', s: 'One more round, no rider steps down' } : o.m.free === 3 ? { t: 'The lost governor helps', s: 'One more round for a foot soldier, once' } : o.m.free === 2 ? { t: 'Fire from the ships', s: 'One more round for a ship' } : { t: 'The sorcerer drives them on', s: 'One more round, once, no rider lost' }; }, glory: function (B, n, o) { return o.m.v ? { t: 'Splendour of the Captains', s: 'The Court plays no card in this battle' } : { t: 'Keep the card', s: 'For another battle' }; },
   cease: function (B, n) { return { t: 'Call it off', s: 'Your ' + n + ' stay in ' + rn(B.sortie || B.siege ? B.to : B.from) }; }, stop: function () { return { t: 'Hold the siege', s: 'They stay shut in' }; },
   walls: function (B, n) { return { t: 'Shut the gates', s: 'Then only a 6 hits you' + (n > 5 ? ', but only 5 fit inside' : '') }; }, stay: function (B) { return { t: 'Stay outside', s: 'Your army keeps ' + rn(B.from) }; },
   adv: function (B) { var v = VP[REG[B.to].set], ia = inAt(G, B.to), own = B.from !== B.to && REG[B.from].set && controller(G, B.from) === T2.me(); return { t: 'March in', s: (ia && armySide(ia) !== T2.me() ? 'Lays siege to the walls' : v && controller(G, B.to) !== T2.me() ? 'Takes it: ' + v + (v === 1 ? ' point' : ' points') : 'Your army moves there') + (own ? ', ' + rn(B.from) + (units(B.rear || {}) ? ' keeps ' + units(B.rear) : ' is left empty') : '') }; },
-  cas: function (B, n, o) { var a = bArmies(G, B)[B.casr], two = a && natsIn(a).filter(function (x) { return a[x][0] + a[x][1]; }).length > 1; return { t: T2.CAS[o.m.k][0], s: two && o.m.n ? NATIONS[o.m.n].short + (o.m.k === 'e' ? ', fights on as a skutatos' : '') : T2.CAS[o.m.k][2] }; }
+  cas: function (B, n, o) { var a = bArmies(G, B)[B.casr], two = a && natsIn(a).filter(function (x) { return a[x][0] + a[x][1]; }).length > 1; return { t: T2.CAS[o.m.k][0], s: two && o.m.n ? NATIONS[o.m.n].short + (o.m.k === 'e' ? ', fights on as a foot soldier' : '') : T2.CAS[o.m.k][2] }; }
 };
 T2.bhand = function (side, n) {   // my open hand with the dice of this throw in it
   var c = side === 'D' ? ['#2f5fae', '#d9b38c', '#1f4f9a'] : ['#5a1518', '#3a3330', '#8e1b1b'], h = '<svg viewBox="0 0 260 120" aria-hidden="true"><path d="M84,58V26q0,-12 12,-12t12,12V16q0,-12 12,-12t12,12V18q0,-12 12,-12t12,12V28q0,-11 11,-11t11,11V64Q206,88 178,100Q170,110 166,120H96Q78,104 70,86Q40,70 26,48Q22,36 32,34Q42,34 56,52L74,62Q84,66 84,58Z" fill="' + c[1] + '" stroke="#1b130c" stroke-width="4" stroke-linejoin="round"/><path d="M80,76Q130,98 176,74M108,26V56M132,16V54M156,18V56" fill="none" stroke="#1b130c" stroke-width="3" stroke-linecap="round" opacity=".45"/><path d="M88,104H176L184,122H80Z" fill="' + c[0] + '" stroke="#1b130c" stroke-width="4"/><path d="M90,110H176" stroke="#ffd76a" stroke-width="4"/></svg>', i;
@@ -15430,7 +15455,7 @@ DIR.stage = function (m, byAI, auto) {
     DIR.push({ kind: 'roll', roll: 1, side: T2.me(), cap: 'Your dice. They stay here until you use them', rids: [], dur: 1100 });
     DIR.push({ kind: 'roll', roll: 2, side: other(T2.me()), cap: foe, rids: [], dur: 1100 }); return true;
   }
-  if (byAI && SIMPLE.skip) return false;   // Skip to my turn: the rest is applied at once
+  if (byAI && SIMPLE.skip) { if (p.cap && p.pri >= 4) DIR.turnShots.push({ rids: p.rids, cap: p.cap, moves: p.moves, kind: p.moves.length ? 'march' : 'event' }); return false; }   // Skip to my turn: the rest is applied at once, and still told by the banner
   if (p.round && p.round.B) {   // a battle round: 2 shots on the region (both sides roll / the losses)
     var to = p.round.to || (G.pend && G.pend.d && G.pend.d.to), B = p.round.B, as = p.round.as || (G.pend && G.pend.d && G.pend.d.as) || side, from = p.round.from || G.pend && G.pend.d && G.pend.d.from;
     var me = T2.me(), bb = T2.sceneB(null, { to: to, from: from, as: as, B: B }), ba = bb && bArmies(G, bb), cap2 = function (n, a) { return n == null || !a ? n : Math.min(n, units(a)); }, tA = cap2(B.takenA, ba && ba.att), tD = cap2(B.takenD, ba && ba.def), myLoss = as === me ? tA : tD, foeLoss = as === me ? tD : tA, nm = rn(to);
@@ -15440,7 +15465,7 @@ DIR.stage = function (m, byAI, auto) {
     return true;
   }
   if (byAI && m.t === 'die' && !p.cap && /^(draw|skip)$/.test(m.a)) {   // his small moves are seen too: which die, and what he did with it
-    DIR.push({ kind: 'event', side: side, cap: T2.rival() + (m.a === 'draw' ? ' draws a card' : ' gives a die away'), rids: [], m: m, byAI: byAI, auto: auto, dur: 250, note: '', die: p.die, moves: [] }); return true;
+    DIR.push({ kind: 'event', side: side, cap: T2.rival() + (m.a === 'draw' ? ' draws a card' : ' sets a die aside, unused'), rids: [], m: m, byAI: byAI, auto: auto, dur: 250, note: '', die: p.die, moves: [] }); return true;
   }
   var silent = !p.cap || (!p.rids.length && p.pri < 5) || p.battle && !byAI && T2.bs && T2.bs.threw;   // my attack: the field of battle is open already
   if (silent) {   // a die choice or a step nobody needs to watch: it starts the next shot (its actor joins that frame)
@@ -15732,7 +15757,7 @@ PH.odds = function (m, to) {   // how often this attack takes the place: fought 
 PH.of = function (m, t, s, extra) { return Object.assign({ id: JSON.stringify(m), t: t, s: s || '', go: function () { T2.play(m); } }, extra || {}); };
 PH.back = function () { return { id: 'back', t: 'Put it back', s: '', quiet: 1, go: function () { if (PH.pick) PH.pick = null; else if (T2.from && (G.pend || T2.sel >= 0)) T2.from = null; else if (T2.as) { T2.as = null; T2.kind = null; } else { T2.sel = -1; T2.kind = null; } T2.sfx('knock'); render(); } }; };
 PH.KIND = { army: ['Armies', 'army', 'March or attack'], raise: ['Raise troops', 'muster', 'In your cities'], nation: ['Call a nation', 'bell', 'One step nearer war'], hero: ['Heroes', 'char', 'Send or move them'], call: ['Call a champion', 'crown', 'One more die a turn'] };
-PH.TROOP = { t: ['A siege tower', 'At a siege: 1 more roll again'], c: ['A catapult', 'At a siege: spreads despair'], r: ['2 skutatoi', 'Foot soldiers, in 2 cities'], e: ['1 cataphract', 'Armoured, takes 2 hits'], l: ['2 strategoi', 'They roll misses again'] };
+PH.TROOP = { t: ['A siege tower', 'At a siege: 1 more roll again'], c: ['A catapult', 'At a siege: spreads despair'], r: ['2 foot soldiers', 'Skutatoi, in 2 cities'], e: ['1 rider', 'A cataphract, takes 2 hits'], l: ['2 leaders', 'Strategoi: they roll misses again'] };
 PH.chips = function () {
   var tg = T2.tg || {}, P = SIMPLE.pending, p = G.pend, me = T2.me(), out = [], cards = Object.keys(tg.card || {}), add = function (o) { out.push(o); };
   if (tg.bdice) { if (cards.length) add({ id: 'bcards', t: cards.length === 1 ? 'Play ' + CARD[cards[0]].cb.t : 'Play a battle card', s: cards.length === 1 ? CARD[cards[0]].cb.text : 'You have ' + cards.length + ' for this battle', go: function () { if (cards.length === 1) T2.cardZoom(cards[0]); else PH.handWin(cards); } }); add({ id: 'bd', t: tg.bdice.cont ? 'Go on' : cards.length ? 'Roll without a card' : 'Roll the battle dice', gold: 1, go: function () { if (tg.bdice.cont) SIMPLE.act('cont'); else T2.play(tg.bdice.m); } }); return out; }
@@ -15748,7 +15773,7 @@ PH.chips = function () {
     return out;
   }
   if (p) {
-    if (p.h === 'damage') { var dm = p.d.dmg || 0, mx = window.TAINT_MAX || 12; return validMoves(G).map(function (m) { return m.t === 'taint' ? PH.of(m, 'The relic takes ' + dm, 'Corruption ' + G.F.taint + ' to ' + Math.min(mx, G.F.taint + dm) + ' of ' + mx) : m.c === 'random' ? PH.of(m, 'A hero by lot falls', 'He stops as much as his level') : PH.of(m, CHARS[m.c].short + ' falls for it', 'Lost for good, stops ' + Math.min(dm, CHARS[m.c].lv) + ' of ' + dm); }); }
+    if (p.h === 'damage') { var dm = p.d.dmg || 0, mx = window.TAINT_MAX || 12; return validMoves(G).map(function (m) { return m.t === 'taint' ? PH.of(m, 'The relic takes ' + dm, 'Corruption ' + G.F.taint + ' to ' + Math.min(mx, G.F.taint + dm) + ' of ' + mx) : m.c === 'random' ? PH.of(m, 'A hero by lot falls', 'Saves corruption up to his level') : PH.of(m, CHARS[m.c].short + ' falls for it', 'Gone for good, saves ' + Math.min(dm, CHARS[m.c].lv) + ' of ' + dm); }); }
     (tg.recK || []).length > 1 && tg.recK.forEach(function (k) { add({ id: 'k' + k, t: PH.TROOP[k][0], s: PH.TROOP[k][1], on: T2.recK === k, go: function () { T2.recK = k; T2.sfx('knock'); render(); } }); });
     if ((tg.who || []).length > 1) { var wh = tg.who.slice().sort(function (a, b) { return (b === T2.who) - (a === T2.who); }).slice(0, 3); tg.who.filter(function (c) { return wh.indexOf(c) >= 0; }).forEach(function (c) { add({ id: 'w' + c, t: CHARS[c].short, s: CHARS[c].nat ? 'Wakes the ' + NATIONS[CHARS[c].nat].short : 'Wakes any nation', on: T2.who === c, go: function () { T2.who = c; T2.sfx('knock'); render(); } }); }); if (tg.who.length > 3) add({ id: 'wm', t: 'Another hero', s: (tg.who.length - 3) + ' more', go: PH.heroWin }); }
     (tg.btok || []).forEach(function (o) { var L = SIMPLE.label({ m: o.m }), named = L[0] !== o.m.t; add(PH.of(o.m, named ? L[0] : o.w, o.s || (named ? PH.cap1(L[1]) : ''))); });
@@ -15782,7 +15807,7 @@ PH.say = function (old) {
     if (p.h === 'reveal') return 'The Watch saw the relic. Tap where it stands';
     if (p.h === 'damage') return 'Found! Who takes the ' + (p.d.dmg || 0) + ' corruption?';
     if (p.h === 'recruit' && /[tc]/.test(T2.recK)) return 'Tap the siege: ' + (T2.recK === 't' ? 'a tower' : 'a catapult') + ' is built there';
-    if (p.h === 'recruit') return 'Tap a lit city: ' + { r: 'a skutatos', e: 'a cataphract', l: 'a strategos' }[T2.recK] + ' joins there';
+    if (p.h === 'recruit') return 'Tap a lit city: ' + { r: 'a foot soldier', e: 'a rider', l: 'a leader' }[T2.recK] + ' joins there';
     if (p.h === 'sep' && TR.hs.length) return TR.names(TR.hs) + (TR.hs.length > 1 ? ' leave' : ' leaves') + ' the relic. Tap where to';
     if (p.h === 'guide') return 'Who guides the relic now?';
     if (p.h === 'trim') { var mx = p.d.k === 'IN' ? 5 : 10 - (G.pp ? ppHuge(G, p.d.rid) : 0); return rn(p.d.rid) + (p.d.k === 'IN' ? ' shelters ' : ' holds ') + mx + ': ' + (units(G[p.d.k][p.d.rid]) - mx) + ' must go. Who?'; }
@@ -15795,7 +15820,7 @@ PH.say = function (old) {
     if (p.h === 'effect' && n) return 'Tap a lit place for the card';
     return old.call(T2);
   }
-  if (G.phase === 'company') return Object.keys(tg.r || {}).length ? 'Roll, or rest the relic in a lit place' : 'Turn ' + G.turn + ': roll your dice';
+  if (G.phase === 'company') return Object.keys(tg.r || {}).length ? 'Roll, or rest the relic in a lit place' : 'Round ' + G.turn + ': roll your dice';
   if (G.phase === 'hunt') return old.call(T2);
   if (T2.lamp) return 'Turn this die into:';
   if (T2.fateOk() && T2.sel < 0) return 'A fate card lies here: tap it'; if (T2.sel < 0) { n = TW.left(T2.me()); return n ? 'Your move: pick a die, ' + n + ' left' : 'No dice left'; }
@@ -15811,9 +15836,9 @@ PH.why = function () {   // the line of reason: what my best aim is, or what the
   if (T2.split && T2.split.length && T2.all() && T2.myTurn() && !SIMPLE.pending) { var tm = TR.on() && TR.march(), nn = tm ? units(TR.u(tm)) : units(T2.split[0].u); return nn ? TN.gain(T2.split[0].from, T2.split[0].to, nn, units(G.A[T2.split[0].from])) : ''; }
   if (!SIMPLE.pending && T2.huntNow && T2.huntNow()) { var hn = T2.huntN(), g0 = G.hb.g, hp; G.hb.g = hn; hp = riskOfMove(G); G.hb.g = g0; return hn ? 'A step of the relic is then found ' + WAR.pc(hp) + '. ' + (diceCount(G, 'G') - hn) + ' dice are left for war.' : 'They seek the relic and miss the war.'; }
   if (SIMPLE.pending || !T2.myTurn() || T2.auto()) return '';
-  if (p && p.h === 'reveal') { var b = PH.good && PH.good[0], t = SIMPLE.track(), n = b ? PH.road(b) : 0; return 'It walked ' + G.F.prog + (G.F.prog === 1 ? ' step' : ' steps') + ' unseen. The road counts how near it really is: gold keeps ' + n + ' of ' + t.n + ' steps, the others lose what they say.'; }
-  if (p && p.h === 'damage') return 'At ' + (window.TAINT_MAX || 12) + ' corruption the war is lost. A fallen hero never comes back.';
-  if (p && p.h === 'battle' && p.d.stage === 'cas') return 'A cataphract (gold crest) takes two hits: the first leaves him a skutatos, a foot soldier.';
+  if (p && p.h === 'reveal') { var b = PH.good && PH.good[0], t = SIMPLE.track(), n = b ? PH.road(b) : 0; return 'It walked ' + G.F.prog + (G.F.prog === 1 ? ' step' : ' steps') + ' unseen, now choose where it stands. Gold keeps ' + n + ' of ' + t.n + ' steps, \u22121 loses one.' + (Object.keys(tg.r || {}).some(function (r) { return PH.badge(r) === '+1 tile'; }) ? ' The others pass his stronghold: one more tile is drawn.' : ''); }
+  if (p && p.h === 'damage') return 'At ' + (window.TAINT_MAX || 12) + ' corruption you lose. A fallen hero never helps you again.';
+  if (p && p.h === 'battle' && p.d.stage === 'cas') return 'A rider (cataphract, gold crest) takes two hits: the first makes him a foot soldier (skutatos).';
   if (p && p.h === 'recruit') return 'One die raises 2 foot soldiers (skutatoi), or 1 armoured rider (cataphract), or 2 leaders (strategoi).';
   if (p && p.h === 'sep' && TR.hs.length) return (TR.hs.length === 1 ? CHARS[TR.hs[0]].out + ' ' : 'A group walks as far as its best. ') + 'No hero returns to the relic.';
   if (p) return '';
@@ -15832,7 +15857,7 @@ PH.places = function () {   // reveal: gold = the places that lose no step and m
 };
 PH.badge = function (rid) {   // what a tap on this lit place does, in two or three words
   var a = (T2.tg.r[rid] || [])[0]; if (!a) return ''; var m = a.m;
-  if (m.t === 'place' && G.pend && G.pend.h === 'reveal') { var s = strongPath(G, G.F.loc, G.F.prog)[rid] || 0; n0 = PH.good.length ? PH.road(PH.good[0]) : 0, g = PH.good.indexOf(rid) >= 0; return g ? 'keeps ' + n0 : (PH.road(rid) < n0 ? '\u2212' + (n0 - PH.road(rid)) : 'hunted'); }
+  if (m.t === 'place' && G.pend && G.pend.h === 'reveal') { var s = strongPath(G, G.F.loc, G.F.prog)[rid] || 0; n0 = PH.good.length ? PH.road(PH.good[0]) : 0, g = PH.good.indexOf(rid) >= 0; return g ? 'keeps ' + n0 : (PH.road(rid) < n0 ? '\u2212' + (n0 - PH.road(rid)) : '+1 tile'); }
   if (m.t === 'retreat') return 'fall back';
   if (m.t === 'declare') return dawnHold(G, rid) && G.F.taint > 0 ? 'heals 1' : '';
   if (m.a === 'dip' || a.kind === 'nat') { var n = m.n; return G.pol[n].s === 1 ? 'to war' : G.pol[n].s + ' to ' + (G.pol[n].s - 1); }
@@ -15858,9 +15883,9 @@ PH.trace = function () {   // what the rival changed stays ringed until I make m
   if (!L) return; e.type = 'button';
   var S = PH.did(), on = S.length, last = on && S[on - 1], seen = {}, h = on && T2.sel < 0 ? S.map(function (x) { var r = (x.rids || []).slice(-1)[0]; if (seen[r] || !REG[r]) return ''; seen[r] = 1; return '<path d="' + polyD(REG[r].poly) + '"/>'; }).join('') : '';
   var at = on && T2.sel < 0 && !PH.pick && !PH.whole && !T2.pop ? PH.didAt() : '', mv = at && (last.moves || []).slice(-1)[0], g = T2.el('dkDid', 'div', document.getElementById('app')); if (mv && REG[mv.from] && REG[mv.to] && mv.from !== mv.to) h += PH.arrow(REG[mv.from], REG[mv.to], 'did', 'didtip');
-  if (at && !PH.wide() && DIR.where(at) === 'off') at = ''; g.hidden = !at; if (at) { g.textContent = PH.didSay(last.cap); TN.at(g, at); }
+  if (at && !PH.wide() && DIR.where(at) === 'off') at = ''; g.hidden = !at; if (at) { g.textContent = PH.didSay(last.cap); TN.at(g, at); PH.offNames(g); }
   if (L._h !== h) { L._h = h; L.innerHTML = h; } if (PH.wide() && (T2.sel >= 0 || PH.pick || (PH.list || []).length)) last = 0;   // never on a button
-  e.hidden = !last; if (!last) return; var t = '<span>' + T2.esc(last.cap) + '</span><b>Show again</b>'; if (e._h !== t) { e._h = t; e.innerHTML = t; e.onclick = function (ev) { ev.stopPropagation(); DIR.replay(); }; }
+  e.hidden = !last; if (!last) return; var t = '<span>' + T2.esc(last.cap) + '</span><b>Show again</b>'; if (e._h !== t) { e._h = t; e.innerHTML = t; e.title = last.cap; e.onclick = function (ev) { ev.stopPropagation(); DIR.replay(); }; }
 };
 // ---------------------------------------------------------------- my edge of the table
 PH.mode = function () {
@@ -15883,9 +15908,9 @@ PH.paint = function () {
   aim.disabled = true; var free = PH.free() && T2.sel < 0 && !PH.pick && !T2.lamp, seat = (T2.tg || {}).seat, hh = !free ? '' : (seat ? '<button type="button" data-h="wait">Wait</button>' : '') + (PH.adv ? '' : '<button type="button" data-h="hint">A plan?</button>');
   hb.hidden = !hh; if (hb._h !== hh) { hb._h = hh; hb.innerHTML = hh; } hb.querySelectorAll('button').forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); var k = b.getAttribute('data-h'); if (k === 'hint') PH.hint(); else T2.play(seat.m); }; });
   document.querySelectorAll('#t2tray .t2d[data-i]').forEach(function (d) { d.classList.toggle('pl', !!PH.adv && (PH.advDie || []).indexOf(+d.getAttribute('data-i')) >= 0); d.setAttribute('data-w', DICE.word(G.dice[T2.me()][+d.getAttribute('data-i')])); });
-  var hm = document.getElementById('t2mat'), hl = PH.free() && !PH.pick; hm.classList.toggle('hl', hl); hm.onclick = hl ? function () { T2.sfx('card'); PH.war(); } : null;
+  var hm = document.getElementById('t2mat'), hl = PH.free() && !PH.pick; hm.classList.toggle('hl', hl); hm.onclick = hl ? function (e) { if (!e.target.closest('.t2say')) return; T2.sfx('card'); PH.war(); } : null;   // the line opens it, the bare wood beside it does nothing
   TR.paint(sh); var tin = el.querySelector('.trin'); if (tin && !tin.firstChild) tin.appendChild(document.getElementById('dkTroop')); PH.slipAt(el, at, who ? { rids: [who.to], from: [who.from] } : PH.pick && PH.pick.o); PH.objects(); PH.size();
-  var wh = T2.el('dkWhere', 'div', document.getElementById('app')), wt = PH.wide() && T2.from && !T2.split && !PH.pick && !DIR.cur && T2.myTurn() && T2.tg; wh.hidden = !wt; if (wt) { var wq = (Object.keys(wt.r).some(function (r) { return wt.r[r][0].kind === 'atk'; }) ? 'March or attack where?' : 'March where?') + (T2.sel >= 0 && !G.pend ? '<button type="button">Put it back</button>' : ''); if (wh._h !== wq) { wh._h = wq; wh.innerHTML = wq; } if (wh.children[0]) wh.children[0].onclick = function (e) { e.stopPropagation(); PH.back().go(); }; PH.slipAt(wh, [MV.tx + REG[T2.from].x * MV.k, MV.ty + REG[T2.from].y * MV.k], { rids: Object.keys(wt.r), from: [T2.from] }); }
+  var wh = T2.el('dkWhere', 'div', document.getElementById('app')), wt = PH.wide() && T2.from && !T2.split && !PH.pick && !DIR.cur && T2.myTurn() && T2.tg; wh.hidden = !wt; if (wt) { var wq = (Object.keys(wt.r).some(function (r) { return wt.r[r][0].kind === 'atk'; }) ? 'March or attack where?' : 'March where?') + (T2.sel >= 0 && !G.pend ? '<button type="button">Put it back</button>' : ''); if (wh._h !== wq) { wh._h = wq; wh.innerHTML = wq; } if (wh.children[0]) wh.children[0].onclick = function (e) { e.stopPropagation(); PH.back().go(); }; PH.slipAt(wh, [MV.tx + REG[T2.from].x * MV.k, MV.ty + REG[T2.from].y * MV.k], { rids: Object.keys(wt.r), from: [T2.from] }); PH.offNames(wh); }
   var cup = document.getElementById('t2cup'); if (cup && T2.huntNow()) { var hn = T2.huntN(); cup.textContent = hn ? 'Send ' + hn + (hn === 1 ? ' die' : ' dice') : 'Send no dice'; }
   var mk = PH.pick ? PH.pick.o : T2.split && T2.split.length ? { rids: [T2.split[0].to], from: [T2.split[0].from] } : DIR.cur ? PH.shotMk : G.pend && G.pend.h === 'battle' ? { rids: [G.pend.d.to], from: REG[G.pend.d.from] && G.pend.d.from !== G.pend.d.to ? [G.pend.d.from] : [], atk: 1 } : null;
   document.body.classList.toggle('phpick', !!mk && !DIR.cur); PH.mark(mk); PH.trace(); PH.danger(); PH.voice(); PH.plate();
@@ -15899,13 +15924,20 @@ PH.slipAt = function (el, at, o) {   // on the big table the slip opens beside w
   var L = [[at[0] + 60, at[1] - h / 2], [at[0] - 60 - w, at[1] - h / 2], [at[0] - w / 2, at[1] + 60], [at[0] - w / 2, at[1] - 90 - h]].map(function (p) { return [Math.max(V.l + 8, Math.min(V.r - w - 8, p[0])), Math.max(V.t + 8, Math.min(V.b - h - 8, p[1]))]; });
   var hid = function (p) { return seen.filter(function (q) { return q[0] > p[0] - 30 && q[0] < p[0] + w + 30 && q[1] > p[1] - 20 && q[1] < p[1] + h + 50; }).length; }, b = L.slice().sort(function (x, y) { return hid(x) - hid(y); })[0]; el.style.left = Math.round(b[0]) + 'px'; el.style.top = Math.round(b[1]) + 'px';
 };
+PH.offNames = function (el) {   // a small note moves off the names and the strengths printed on the map, to the nearest free spot
+  var V = PH.view(), w = el.offsetWidth, h = el.offsetHeight, x0 = parseFloat(el.style.left) || 0, y0 = parseFloat(el.style.top) || 0, best = null, bv = 1e9, top = document.getElementById('dkLast'), T = [];
+  document.querySelectorAll('#gwN .nm:not(.cut), #map .plq, #gwB .bg').forEach(function (e) { T.push(e.getBoundingClientRect()); }); if (top && !top.hidden && !PH.wide()) T.push(top.getBoundingClientRect());
+  for (var i = -6; i <= 6; i++) for (var j = -7; j <= 7; j++) { var x = Math.max(V.l + 8, Math.min(V.r - w - 8, x0 + i * 26)), y = Math.max(V.t + 6, Math.min(V.b - h - 6, y0 + j * 20)), v = Math.abs(x - x0) + Math.abs(y - y0);
+    T.forEach(function (q) { var a = Math.min(x + w + 3, q.right) - Math.max(x - 3, q.left), b = Math.min(y + h + 3, q.bottom) - Math.max(y - 3, q.top); if (a > 0 && b > 0) v += 300 + a * b; }); if (v < bv) { bv = v; best = [x, y]; } }
+  if (best) { el.style.left = Math.round(best[0]) + 'px'; el.style.top = Math.round(best[1]) + 'px'; }
+};
 PH.size = function () { var sh = document.getElementById('phSheet'); if (!sh) return; if (!sh._ro) { sh._ro = 1; try { new ResizeObserver(PH.size).observe(sh); } catch (e) { } } document.body.style.setProperty('--shh', Math.round(sh.offsetHeight) + 'px'); };
 PH.tok = function (c, cls) { return window.PC && PC.face ? PC.face(c, cls || '') : '<i class="ht ' + (cls || '') + '">' + ico((CHARS[c] || PEOPLE[c]).icon, 'currentColor', 20) + '</i>'; };
 PH.objects = function () {   // my cards, the two decks, the heroes with the relic, the nations' road to war: always on the table, a tap reads them large
   var e = document.getElementById('dkObj'); if (!e) return; if (!G.pol) { e.hidden = true; return; } e.hidden = false;
   var me = T2.me(), tg = T2.tg || {}, D = me === 'D', hand = handOf(G, me), comp = companions(G), mine = NAT_ORDER.filter(function (n) { return natSide(n) === me; }), war = mine.filter(function (n) { return atWar(G, n); }).length, h = '', c = T2.has('cards'), lit = Object.keys(tg.card || {}), rally = SIMPLE.cats().rally, free = TW.mine() && T2.sel < 0;   // with a die in my hand only what that die can do is lit
   var pic = function (id) { var i = window.CARDART && CARDART[id] && CARDIMG[CARDART[id]]; return i ? ' style="background-image:url(' + i + ')"' : ''; };
-  if (c) h += '<div class="ob hand' + (lit.length ? ' tgt' : '') + '" data-ob="hand"><h4>Your cards <i>' + hand.length + '</i></h4><div class="fan">' + (hand.map(function (id) { return '<button type="button" class="hc' + (tg.card && tg.card[id] ? ' tgt' : '') + (free && PH.playable(id) ? ' can' : '') + (id[0] === 'g' ? ' g' : '') + '" data-c="' + id + '" aria-label="Card: ' + T2.esc(CARD[id].n) + '"><i' + pic(id) + '></i><b>' + T2.esc(CARD[id].n) + '</b></button>'; }).join('') || '<p>No cards</p>') + '</div></div>'
+  if (c) h += '<div class="ob hand' + (lit.length ? ' tgt' : '') + '" data-ob="hand"><h4>Your cards <i>' + hand.length + '</i></h4><div class="fan">' + (hand.map(function (id) { return '<button type="button" class="hc' + (tg.card && tg.card[id] ? ' tgt' : '') + (free && PH.playable(id) && !PH.noUse(id) ? ' can' : '') + (id[0] === 'g' ? ' g' : '') + '" data-c="' + id + '" aria-label="Card: ' + T2.esc(CARD[id].n) + '"><i' + pic(id) + '></i><b>' + T2.esc(CARD[id].n) + '</b></button>'; }).join('') || '<p>No cards</p>') + '</div></div>'
     + '<div class="ob decks"><h4>Decks</h4><div class="dk2' + (G.pp ? ' dk3' : '') + '">' + (G.pp ? ['C', 'S', 'P'] : ['C', 'S']).map(function (d) { return '<button type="button" class="dkb' + (tg.deck && tg.deck[d] ? ' tgt' : '') + '" data-d="' + d + '" aria-label="' + PH.DECK[d] + ' cards: ' + G.deck[me + d].length + ' left"><b>' + PH.DECK[d] + '</b><i>' + G.deck[me + d].length + '</i></button>'; }).join('') + '</div></div>';
   h += '<div class="ob heroes' + (tg.sep ? ' tgt' : '') + '" data-ob="hero"><h4>' + (D ? '<span class="lg">With the relic</span><span class="sm">Heroes ' + comp.length + '</span>' : 'Champions') + '</h4><div class="hts">' + (D ? comp.map(function (x) { return PH.tok(x, x === guideOf(G) ? 'guide' : ''); }).join('') : champs(G).map(function (x) { return PH.tok(x, isOnMap(G, x) ? 'g' : 'g out'); }).join('')) + '</div>' + (D && comp.length ? '<p>' + CHARS[guideOf(G)].short + ' guides it</p>' : '') + '</div>';
   if (rally) h += '<div class="ob nats' + (Object.keys(tg.nat || {}).length ? ' tgt' : '') + '" data-ob="nat"><h4>' + '<span>Your nations: </span>' + war + ' of ' + mine.length + ' at war</h4><div class="road">' + [3, 2, 1, 0].map(function (s) { return '<span class="st' + (s ? '' : ' war') + '"><em>' + (s || 'War') + '</em><span>' + NAT_ORDER.filter(function (n) { return G.pol[n].s === s; }).map(function (n) { return '<i class="nt ' + (natSide(n) === 'D' ? 'd' : 'g') + (G.pol[n].a ? '' : ' asleep') + (tg.nat && tg.nat[n] ? ' tgt' : '') + '" title="' + NATIONS[n].n + '" data-n="' + n + '">' + PH.emb(n) + '</i>'; }).join('') + '</span></span>'; }).join('') + '</div></div>';
@@ -15926,7 +15958,7 @@ PH.deckTap = function (d) {
 PH.handWin = function (only) {   // my hand, large: the lit cards can be used now
   var me = T2.me(), tg = T2.tg || {}, ids = Array.isArray(only) ? only : handOf(G, me), dis = ids.some(function (c) { return tg.card && tg.card[c] && tg.card[c].discard; });
   if (!dis && ids.length > 6 && TW.mine()) ids = ids.filter(PH.playable).concat(ids.filter(function (c) { return !PH.playable(c); }));   // many cards: those I can play now lie on top
-  T2.zoom('<div class="scard dkwin"><h3>' + (dis ? 'Discard one card' : ids.length ? 'Touch a card to read it' : 'Your cards') + '</h3>' + '<div class="phhand">' + (ids.map(function (c) { var bt = tg.card && tg.card[c] && tg.card[c].battle; return PH.face(c, bt ? CARD[c].cb.text : dis ? 'Discard' : TW.mine() && PH.playable(c) ? 'Can play now' : 'Keep for later'); }).join('') || '<p>No cards yet. You draw two every turn.</p>') + '</div>' + (!dis && T2.all() && TN.free() && TN.moves(function (m) { return m.a === 'draw'; }).length ? '<div class="dkdraw">' + [['C', 'Draw a hero card'], ['S', 'Draw a war card'], ['P', 'Draw a card of the peoples']].map(function (x) { return TN.moves(function (m) { return m.a === 'draw' && m.d.slice(1) === x[0]; }).length ? '<button type="button" class="phdo" data-draw="' + x[0] + '">' + x[1] + '</button>' : ''; }).join('') + '</div>' : '') + '</div>', null);
+  T2.zoom('<div class="scard dkwin"><h3>' + (dis ? 'Discard one card' : ids.length ? 'Touch a card to read it' : 'Your cards') + '</h3>' + '<div class="phhand">' + (ids.map(function (c) { var bt = tg.card && tg.card[c] && tg.card[c].battle; return PH.face(c, bt ? CARD[c].cb.text : dis ? 'Discard' : TW.mine() && PH.playable(c) ? PH.noUse(c) ? 'No corruption to heal yet' : 'Can play now' : 'Keep for later'); }).join('') || '<p>No cards yet. You draw two every turn.</p>') + '</div>' + (!dis && T2.all() && TN.free() && TN.moves(function (m) { return m.a === 'draw'; }).length ? '<div class="dkdraw">' + [['C', 'Draw a hero card'], ['S', 'Draw a war card'], ['P', 'Draw a card of the peoples']].map(function (x) { return TN.moves(function (m) { return m.a === 'draw' && m.d.slice(1) === x[0]; }).length ? '<button type="button" class="phdo" data-draw="' + x[0] + '">' + x[1] + '</button>' : ''; }).join('') + '</div>' : '') + '</div>', null);
   document.querySelectorAll('#t2zoom [data-draw]').forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); TN.deck(b.getAttribute('data-draw'), 1); }; });
   document.querySelectorAll('#t2zoom .phcard').forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); var c = b.getAttribute('data-c'); T2.sfx('card'); if (dis) T2.play(tg.card[c].m); else T2.cardZoom(c); }; });   // one card too many: a tap lays it down
 };
@@ -15953,6 +15985,7 @@ PH.face = function (cid, sub) {
   var c = CARD[cid], img = window.CARDART && CARDART[cid] && CARDIMG[CARDART[cid]];
   return '<button type="button" class="phcard' + (c.deck[0] === 'G' ? ' g' : '') + '" data-c="' + cid + '"><i' + (img ? ' style="background-image:url(' + img + ')"' : '') + '></i><b>' + T2.esc(c.n) + '</b><em>' + sub + '</em></button>';
 };
+PH.noUse = function (cid) { var e = CARD[cid].eff || []; return !G.F.taint && e.length > 0 && e.every(function (o) { return /^heal/.test(o.o); }); };   // it may be played, but there is nothing to heal
 PH.cant = function (cid) {   // why this card cannot be played now
   var c = CARD[cid], me = T2.me(), k = { C: 'an Envoy', A: 'a Legion', M: 'a Levy or Legion' }[c.type] || 'a Decree', ds = G.dice[me].filter(function (f, i) { return !G.used[me][i]; });
   var ok = ds.some(function (f) { return f === 'E' || f === 'W' || f === c.type || f === 'X' && (c.type === 'A' || c.type === 'M'); }); return ok ? 'Not now: the first words of the card say what it needs, and that is not so yet.' : 'Needs ' + k + ' or a Decree die. You have none left.';
@@ -15968,13 +16001,14 @@ PH.mark = function (o) {   // the chosen place: outlined, with an arrow from the
 };
 PH.names = function (kk) {   // text keeps its size at every zoom; a name that would touch another one waits until you zoom in (strongholds first)
   var L = TB.layer('gwN'); if (!L || !G || DIR.moving && !kk && L._k) return; var k = kk || MV.k || 1, goal = {}, h = '', put = [], fs = 15 * PH.ns() / k; T2.goals().forEach(function (o) { goal[o.rid] = o.ok ? 'ok' : 'no'; });
-  var tr = T2.myTurn() && !DIR.cur && !PH.pick && T2.tg && T2.tg.r || {}, lit = PH.good.length ? PH.good.reduce(function (o, r) { o[r] = 1; return o; }, {}) : Object.keys(tr).length <= 24 ? Object.assign({}, tr) : {}; (PH.marked ? (PH.marked.rids || []).concat(PH.marked.from || []) : []).forEach(function (r) { if (REG[r]) lit[r] = 1; }); var key = k.toFixed(3) + MAPW + G.log.length + JSON.stringify(goal) + Object.keys(lit); if (L._k === key) return; L._k = key;
-  var rank = function (r) { return lit[r.id] ? -1 : goal[r.id] ? 0 : r.set === 'strong' ? 1 : r.set === 'city' ? 2 : 3; };
+  var tr = T2.myTurn() && !DIR.cur && !PH.pick && T2.tg && T2.tg.r || {}, lit = PH.good.length ? PH.good.reduce(function (o, r) { o[r] = 1; return o; }, {}) : Object.keys(tr).length <= 24 ? Object.assign({}, tr) : {}; var told = {}; PH.did().forEach(function (x) { (x.rids || []).forEach(function (r) { if (x.cap.indexOf(rn(r)) >= 0) told[r] = 1; }); }); (PH.marked ? (PH.marked.rids || []).concat(PH.marked.from || []) : []).forEach(function (r) { if (REG[r]) lit[r] = 1; }); var key = k.toFixed(3) + MAPW + G.log.length + JSON.stringify(goal) + Object.keys(lit) + '/' + Object.keys(told) + PH.whole; if (L._k === key) return; L._k = key;
+  var rank = function (r) { return lit[r.id] ? -1 : goal[r.id] || told[r.id] ? 0 : r.set === 'strong' ? 1 : r.set === 'city' ? 2 : 3; };
   var ts = PH.whole ? .6 / k : Math.max(1, .84 / k), obs = [], put2 = function (id, x, y, a, r) { obs.push({ l: x - 23 * a, r: x + 23 * a, t: y - 62 * a, b: y + 32 * a, w: r }); };   // a name looks for the spot where it hides the least
-  document.querySelectorAll('#dyn .tok').forEach(function (e) { var m = /translate\(\s*([-\d.]+)[\s,]+([-\d.]+)/.exec(e.getAttribute('transform') || ''); if (m) put2(0, +m[1], +m[2], ts, 3); }); REGIONS.forEach(function (r) { if (r.set) { var c = setPos(r); obs.push({ l: c[0] - 26, r: c[0] + 26, t: c[1] - 38, b: c[1] + 12, w: 1 }); } });
-  REGIONS.filter(function (r) { return r.set || lit[r.id] || goal[r.id]; }).sort(function (a, b) { return rank(a) - rank(b); }).forEach(function (r) {
+  document.querySelectorAll('#dyn .tok').forEach(function (e) { var m = /translate\(\s*([-\d.]+)[\s,]+([-\d.]+)/.exec(e.getAttribute('transform') || ''); if (!m) return; put2(0, +m[1], +m[2], ts, 3); if (e.querySelector('.plq')) obs.push({ l: +m[1] - 22 * ts, r: +m[1] + (e.querySelectorAll('.plq').length > 1 ? 34 : 22) * ts, t: +m[2] - 2 * ts, b: +m[2] + 38 * ts, w: 9 }); });   // least of all the strength of an army
+  REGIONS.forEach(function (r) { if (r.set) { var c = setPos(r); obs.push({ l: c[0] - 26, r: c[0] + 26, t: c[1] - 38, b: c[1] + 12, w: 1 }); } });
+  REGIONS.filter(function (r) { return (PH.whole ? r.set === 'strong' : r.set) || lit[r.id] || goal[r.id] || told[r.id]; }).sort(function (a, b) { return rank(a) - rank(b); }).forEach(function (r) {
     var n = rn(r.id), g = goal[r.id], w = n.length * fs * .53 + fs * (g ? 1.9 : .8), x0 = r.x, y0 = r.y + 8 + 32 * ts, best = null, bv = 1e9, set = r.set || G.A[r.id], x, y;
-    (set ? [[0, 0], [-.3, 0], [.3, 0], [0, .7], [-.6, .3], [.6, .3], [-.35, .8], [.35, .8], [-.8, -1], [0, -(76 * ts + fs) / fs]] : [[0, -(8 + 32 * ts) / fs], [0, -(2 + 32 * ts) / fs - 1]]).forEach(function (c, i) {
+    (set ? [[0, 0], [-.3, 0], [.3, 0], [0, .7], [-.6, .3], [.6, .3], [-.35, .8], [.35, .8], [-.8, -1], [0, -(76 * ts + fs) / fs], [0, 1.4], [-.35, 1.5], [.35, 1.5], [.6, .9], [-.6, .9], [.8, -1]] : [[0, -(8 + 32 * ts) / fs], [0, -(2 + 32 * ts) / fs - 1]]).forEach(function (c, i) {
       var cx = Math.max(w / 2 + 4, Math.min(MAPW - w / 2 - 4, x0 + c[0] * w)), cy = Math.min(MAPH - fs, y0 + c[1] * fs), p = { l: cx - w / 2, r: cx + w / 2, t: cy - fs * .8, b: cy + fs * .8 }, v = i * .02; if (cy < fs || put.some(function (o) { return p.l < o.r && p.r > o.l && p.t < o.b && p.b > o.t; })) return;
       obs.forEach(function (o) { var ox = Math.min(p.r, o.r) - Math.max(p.l, o.l), oy = Math.min(p.b, o.b) - Math.max(p.t, o.t); if (ox > 0 && oy > 0) v += o.w * ox * oy / (w * fs * 1.6); }); if (v < bv) { bv = v; best = p; x = cx; y = cy; } });
     if (!best) return; put.push(best);
@@ -16036,7 +16070,7 @@ PH.war = function () {
   var ns = NAT_ORDER.filter(function (n) { return natSide(n) === me; }).sort(function (a, b) { return G.pol[a].s - G.pol[b].s; });
   var nat = '<p>Only nations at war can attack. Levy brings one a step closer.</p>' + ns.map(function (n) { var p = G.pol[n]; return spot(T2.capOf(n), NATIONS[n].n, p.s === 0 ? 'At war' : p.s + (p.s === 1 ? ' step' : ' steps') + ' from war' + (p.a ? '' : ', still asleep')); }).join('');
   var sec = function (t2, x) { return '<section><h3>' + t2 + '</h3>' + x + '</section>'; };
-  T2.zoom('<div class="scard phwar"><h2>The war, turn ' + G.turn + (G.scn && G.scn.lim ? ' of ' + G.scn.lim : '') + '</h2><div class="wscroll">' + sec('You win when', win) + sec('You lose when', lose) + sec('Threats now', dang) + sec(T2.rival(), foe) + sec('Your nations', nat) + '<p class="wend"><button type="button" class="zbtn" id="phRules">Read the rules</button></p></div></div>', null);
+  T2.zoom('<div class="scard phwar"><h2>The war, round ' + G.turn + (G.scn && G.scn.lim ? ' of ' + G.scn.lim : '') + '</h2><div class="wscroll">' + sec('You win when', win) + sec('You lose when', lose) + sec('Threats now', dang) + sec(T2.rival(), foe) + sec('Your nations', nat) + '<p class="wend"><button type="button" class="zbtn" id="phRules">Read the rules</button></p></div></div>', null);
   var z = document.getElementById('t2zoom'); z.classList.add('phfull'); z.setAttribute('aria-label', 'The war');
   z.querySelectorAll('[data-go]').forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); var r = b.getAttribute('data-go'); T2.zoomClose(); if (REG[r]) { PH.look([r], .5); T2.rings = {}; T2.rings[r] = Date.now() + 2400; T2.paint(); } }; });
   document.getElementById('phRules').onclick = function (e) { e.stopPropagation(); T2.zoomClose(); if (window.BOOK) BOOK.open(T2.PAGE[T2.STEPS[T2.phase().i][0]] || 'turn'); };
@@ -16076,7 +16110,7 @@ PH.explain = function (k) {
   wrap(DIR, 'kMax', function () { return PH.read() * (PH.wide() ? 1 : 1.25); });
   wrap(DIR, 'fit', function (_o, _t, rids, share, kMin, kMax) { rids = (rids || []).filter(function (r) { return REG[r]; }); var c = PH.cam(rids, Math.max(share, .62), Math.max(PH.minK(), PH.read() * .55), Math.max(kMin, kMax)); if (!c) return null; var V = PH.view(); c.ok = rids.every(function (r) { var b = PH.box([r]), x = c.tx + (b.l + b.r) / 2 * c.k, y = c.ty + (b.t + b.b) / 2 * c.k; return x > V.l && x < V.r && y > V.t && y < V.b; }); return c; });
   wrap(DIR, 'homeRids', function (old) {
-    if (!PH.wide() && G.phase === 'act' && !SIMPLE.pending && T2.sel < 0 && PH.didAt()) return [PH.didAt()];   // a phone stays where he acted
+    if (!PH.wide() && G.phase === 'act' && !SIMPLE.pending && T2.sel < 0 && PH.didAt()) return [T2.me() !== 'D' ? PH.didAt() : G.F.road < 0 && REG[G.F.loc] ? G.F.loc : 'spire'];   // after his moves a phone comes back to my relic ("Show again" goes to where he acted), the Night Court stays where they met
     if (SIMPLE.pending === 'round' && SIMPLE.roundNow && SIMPLE.roundNow()) return [SIMPLE.roundNow().to]; if (SIMPLE.pending === 'hunt' && REG[G.F.loc]) return [G.F.loc];
     if (T2.split && T2.split.length) return [T2.split[0].from, T2.split[0].to];
     if ((G.phase === 'company' || SIMPLE.pending === 'roll') && !PH.wide() && REG[G.F.loc]) return [G.F.loc].concat(REG[G.F.loc].adj || []);   // a round begins where the relic stands
@@ -16153,7 +16187,7 @@ TR.pp = function (o) { var u = null; o.f.forEach(function (f) { if (f.p) { u = u
 TR.many = function (a, cs) { return units(a) > 1 || leaders(a) + (cs || []).length > 0 && units(a) > 0; };
 TR.u = function (o) { var u = {}; o.f.forEach(function (f) { if (f.on && f.n) { (u[f.n] = u[f.n] || [0, 0, 0])[f.i]++; } }); return u; };
 TR.cs = function (o) { return o.f.filter(function (f) { return f.on && f.c; }).map(function (f) { return f.c; }); };
-TR.word = function (f) { return f.p ? PEOPLE[f.p].n : f.c ? CHARS[f.c].short : ['Skutatos', 'Cataphract', f.n === 'pt' ? 'Lamp Wraith' : 'Strategos'][f.i] + ', ' + NATIONS[f.n].short; };
+TR.word = function (f) { return f.p ? PEOPLE[f.p].n : f.c ? CHARS[f.c].short : ['Foot soldier', 'Rider', f.n === 'pt' ? 'Lamp Wraith' : 'Leader'][f.i] + ', ' + NATIONS[f.n].short; };
 TR.pic = function (f) {
   if (f.p) return '<svg viewBox="-24 -62 48 68" aria-hidden="true"><ellipse cy="1" rx="17" ry="5" fill="#7a4a1e"/>' + (window.PC && PC.leader ? '<use href="#fg-lead-' + f.p + '"/>' : icoPath(PEOPLE[f.p].icon, 0, -26, 40, '#7a1e1e')) + '</svg>';
   var side = f.c ? CHARS[f.c].side || 'D' : natSide(f.n), p = f.c ? { t: side === 'G' ? 'minion' : 'hero', c: side === 'G' ? '#8a1c1c' : '#e9e4d6' } : TB.pieces(side, (function () { var x = {}; x[f.n] = [f.i === 0 ? 1 : 0, f.i === 1 ? 1 : 0, f.i === 2 ? 1 : 0]; return x; })()).all[0];
@@ -16176,9 +16210,12 @@ TR.fit = function (o) {   // the first choice is one that may go: all of them, e
   for (i = 0; i < F.length; i++) if (F[i].n && F[i].i < 2) { F[i].on = 0; if (units(TR.u(o)) && ok()) return; } F.forEach(function (f) { f.on = 1; });
   for (i = 0; i < F.length; i++) { F[i].on = 0; if (units(TR.u(o)) && ok()) return; F[i].on = 1; }
 };
+TR.cnt = function (n, all, l) {   // the figures I see are the troops and their leaders: both are counted
+  return (n === all ? (n === 1 ? 'The one troop' : 'All ' + n + ' troops') : n + ' of ' + all + ' troops') + (l ? ' and ' + l + (l === 1 ? ' leader' : ' leaders') : '');
+};
 TR.chips = function () {
   var o = TR.march(); if (!o) return []; if (!o.fit) TR.fit(o); var u = TR.u(o), cs = TR.cs(o), n = units(u), all = units(G.A[o.from]), ok = o.ok(u, cs), rest = all - n;
-  return [{ id: 'trgo', t: n === all ? 'All ' + n + ' march' : n + ' of ' + all + ' march', s: ok ? rest ? rest + (rest === 1 ? ' stays' : ' stay') + ' in ' + rn(o.from) : rn(o.from) + (REG[o.from].set ? ' is left empty' : ' is free again') : TR.why(o, u, cs), gold: 1, go: function () { if (ok) o.go(u, cs); else T2.sfx('knock'); } },
+  return [{ id: 'trgo', t: TR.cnt(n, all, leaders(u) + cs.length) + ' march', s: ok ? rest ? rest + (rest === 1 ? ' stays' : ' stay') + ' in ' + rn(o.from) : rn(o.from) + (REG[o.from].set ? ' is left empty' : ' is free again') : TR.why(o, u, cs), gold: 1, go: function () { if (ok) o.go(u, cs); else T2.sfx('knock'); } },
     { id: 'trno', t: 'Another place', s: '', quiet: 1, go: function () { T2.split = null; TR.key = ''; T2.sfx('knock'); render(); } }];
 };
 // ---------------------------------------------------------------- heroes: who leaves the relic, who walks together
@@ -16247,7 +16284,7 @@ TR.some = function (B) {   // after the battle: only some move in
       if (one) { one.forEach(function (m) { T2.addR(tg, m.rid, m, 'rec'); }); rest = rest.filter(function (m) { return m.t !== 'erec'; }); kinds = []; }
       if (kinds.length > 1) { if (kinds.indexOf(T2.recK) < 0) T2.recK = kinds.indexOf('e') >= 0 ? 'e' : kinds[0]; rest = rest.filter(function (m) { return m.t !== 'erec' || m.k === T2.recK; }); } if (rest.some(function (m) { return m.t === 'cm'; })) T2.cm = rest.filter(function (m) { return m.t === 'cm'; })[0].c; }
     var btok = tg.btok.length, rk = T2.recK; tg = old.pend.call(T2, tg, rest, p); if (d) { T2.recK = rk; tg.btok.length = btok; tg.recK = kinds.length > 1 ? ['r', 'e', 'l'].filter(function (k) { return kinds.indexOf(k) >= 0; }) : []; }
-    if (one) one.forEach(function (m) { tg.btok.push({ m: m, w: { r: 'A skutatos', e: 'A cataphract' }[m.k], s: 'joins at ' + rn(m.rid) + (m.k === 'e' ? ', takes 2 hits' : ''), ico: 'army' }); });
+    if (one) one.forEach(function (m) { tg.btok.push({ m: m, w: { r: 'A foot soldier', e: 'A rider' }[m.k], s: 'joins at ' + rn(m.rid) + (m.k === 'e' ? ', takes 2 hits' : ''), ico: 'army' }); });
     if (T2.epr && !mine.some(function (m) { return m.rid === T2.epr; })) T2.epr = null;
     mine.forEach(function (m) { if (m.rid && !T2.epr) { T2.addR(tg, m.rid, m, 'go'); return; } if (m.rid && m.rid !== T2.epr) return; var L = SIMPLE.label({ m: m }); tg.btok.push({ m: m, w: L[0], s: L[1], ico: 'event' }); });
     return tg;
@@ -16285,7 +16322,7 @@ TR.some = function (B) {   // after the battle: only some move in
   var askChips = function () {
     var p = G && G.pend, zz = seen(T2.tg || {}), mine = p && T2.myTurn() && !SIMPLE.pending && !T2.auto() && !PH.pick && !T2.split, tg = T2.tg || {}, out;
     if (mine && p.h === 'damage') { var ms = validMoves(G), x = ms.filter(function (m) { return own.test(m.t); }), rest = ms.filter(function (m) { return !own.test(m.t); }), v = validMoves; if (!x.length) return old.chips.call(PH); validMoves = function () { return rest; }; try { out = old.chips.call(PH); } finally { validMoves = v; } return x.map(function (m) { var L = SIMPLE.label({ m: m }); return PH.of(m, L[0], L[1] ? PH.cap1(L[1]) : ''); }).concat(out); }
-    if (p || !mine && !(tg.btok || []).length) { out = old.chips.call(PH); if (mine && eff()) { out.forEach(function (o) { var k = /^k([rel])$/.exec(o.id || ''); if (k) { o.t = { r: 'A skutatos', e: 'A cataphract', l: 'A strategos' }[k[1]]; o.s = { r: 'Foot soldier', e: 'Armoured, takes 2 hits', l: 'Rolls misses again' }[k[1]]; } if (o.id === 'done') o.t = G.pend.d.cur.o === 'maskgo' ? 'They stay here' : 'No more'; }); if (mine && eff() && G.pend.d.cur.o === 'maskgo') out = out.filter(function (o) { return o.id !== 'other'; });   // only one army may go
+    if (p || !mine && !(tg.btok || []).length) { out = old.chips.call(PH); if (mine && eff()) { out.forEach(function (o) { var k = /^k([rel])$/.exec(o.id || ''); if (k) { o.t = { r: 'A foot soldier', e: 'A rider', l: 'A leader' }[k[1]]; o.s = { r: 'Foot soldier', e: 'Armoured, takes 2 hits', l: 'Rolls misses again' }[k[1]]; } if (o.id === 'done') o.t = G.pend.d.cur.o === 'maskgo' ? 'They stay here' : 'No more'; }); if (mine && eff() && G.pend.d.cur.o === 'maskgo') out = out.filter(function (o) { return o.id !== 'other'; });   // only one army may go
         if (tg.swap) out.push({ id: 'swap', t: tg.swap, quiet: 1, go: function () { T2.side = T2.side === 'map' ? null : 'map'; T2.sfx('knock'); render(); } }); if (T2.epr) out.push({ id: 'epr', t: 'Another place', quiet: 1, go: function () { T2.epr = null; T2.sfx('knock'); render(); } }); } return out; }
     out = old.chips.call(PH); if (T2.sel >= 0) (tg.btok || []).slice(0, G.pp || G.gv || G.sg ? 7 : G.sp ? 4 : 2).forEach(function (o) { out.push(PH.of(o.m, o.w, PH.cap1(o.s || ''))); }); return out;
   };
@@ -16309,26 +16346,34 @@ TR.some = function (B) {   // after the battle: only some move in
 var FG = {};
 FG.on = function () { return !!(window.G && G.first); };
 FG.lift = function () { var i = T2.sel; return i < 0 ? '' : T2.as || G.dice[T2.me()][i]; };
+FG.holds = function (f) { return function () { return FG.lift() === f; }; };
+FG.fallen = function () { return Object.keys(G.C).filter(function (c) { return G.C[c] === 'dead' && COMPANIONS.indexOf(c) >= 0 && !(c === 'kestrel' && isOnMap(G, 'queen')) && !(c === 'orrin' && isOnMap(G, 'kindled')); })[0]; };
 FG.lit = function (f) { return function () { return FG.lift() === f || f === 'A' && FG.lift() === 'X'; }; };
 FG.idle = function () { return G.phase === 'act' && T2.sel < 0 && !T2.lamp; };
 FG.NOTES = [   // id, whose game, when it matters, the line (at most 14 words), the thing it is about (ringed). The first that fits is said, each once
-  ['aim', 'D', function () { return G.turn === 1 && G.phase === 'company'; }, 'Bring the relic to the Furnace, or take 4 points of his cities.', '#t2road, #t2goal'],
+  ['aim', 'D', function () { return G.turn === 1 && G.phase === 'company'; }, 'Red rings score for you: a city 1 point, a stronghold 2.', '#t2goal', 1],
   ['huntG', 'G', function () { return G.phase === 'hunt'; }, 'Dice you send to the Watch look for the relic. They are missing for your armies.', '#t2wbox'],
+  ['points', 'D', function () { return vpOf(G, 'G') > 0 && FG.idle(); }, function () { return 'He holds ' + FG.held('G') + ': ' + vpOf(G, 'G') + ' of the 10 points he needs.'; }, '#t2goal'],
+  ['fight', 'DG', function () { return FG.stage() === 3 && FG.idle() && !FG.since('battle', T2.me(), /attacks|storms|sallies/); }, function () { return Object.keys(G.A).some(function (r) { return armyAt(G, r, T2.me()) && attackTargets(G, T2.me(), r).length; }) ? 'To attack: touch your army, then the enemy army beside it.' : 'No army of yours can attack yet: its nation must be at war.'; }, '.ob.nats'],
   ['turn', 'DG', function () { return G.turn === 1 && FG.idle(); }, 'Take one die, or touch a piece. Then he takes one of his.', '#t2tray .t2dd'],
   ['box', 'D', function () { return G.hb.g > 0 && FG.idle(); }, function () { return 'He put ' + G.hb.g + (G.hb.g === 1 ? ' die' : ' dice') + ' in the Watch box. They look for your relic.'; }, '#dkHt'],
   ['seen', 'D', function () { return !G.F.hid && G.F.road < 0 && FG.idle(); }, 'He saw the relic. Hide it with an Envoy die before it walks again.', '#company'],
-  ['walk', 'D', FG.lit('C'), 'Touch the relic to walk one step. Each step makes the next one riskier.', '#company'],
-  ['army', 'DG', FG.lit('A'), 'Touch an army. Only nations at war may attack or enter other lands.', '.ob.nats'],
-  ['raise', 'DG', FG.lit('M'), 'Touch one of your nations on the road to war. At War it can raise troops.', '.ob.nats'],
-  ['card', 'DG', FG.lit('E'), 'Touch a card to play it, or a deck to draw one.', '.ob.hand, .ob.decks'],
-  ['any', 'D', FG.lit('W'), 'This die may be anything. It can also bring a great hero.', '#t2tray .t2d.up'],
+  ['prog', 'D', function () { return G.F.hid && G.F.road < 0 && G.F.prog > 0 && FG.idle(); }, function () { return '"Relic +' + G.F.prog + '": it walked ' + G.F.prog + (G.F.prog === 1 ? ' step' : ' steps') + ' since he last saw it.'; }, '#company'],
+  ['fallen', 'D', function () { return FG.idle() && !!FG.fallen(); }, function () { return CHARS[FG.fallen()].short + ' is gone for good: wakes no nation, leads no army.'; }, '.ob.heroes'],
+  ['walk', 'D', FG.holds('C'), 'Envoy: the relic walks one step, or a hero travels.', '#company'],
+  ['envoyG', 'G', FG.holds('C'), 'Envoy: your Wraiths and champions fly, or lead one army.', ''],
+  ['legion', 'DG', FG.holds('X'), 'Legion: march, attack, raise troops or call a nation.', '.ob.nats'],
+  ['army', 'G', FG.holds('A'), 'March: two armies move, or one attacks.', '.ob.nats'],
+  ['raise', 'DG', FG.holds('M'), 'Levy: call a nation one step to war. At war it raises troops.', '.ob.nats'],
+  ['card', 'DG', FG.holds('E'), 'Decree: play any card, or draw one from a deck.', '.ob.hand, .ob.decks'],
+  ['any', 'D', FG.holds('W'), 'Any: use it as every other face. It also brings great heroes.', '#t2tray .t2d.up'],
   ['lamp', 'DG', function () { return G.turn > 1 && FG.idle() && T2.has('lamps') && !G.lampUsed[T2.me()]; }, function () { return 'A Lamp turns one die to the face you need, once a round.' + (T2.me() === 'D' ? ' Then he gets it.' : ''); }, '#t2tray .t2lamp'],
   ['taint', 'D', function () { return G.F.taint >= 4 && G.phase === 'company'; }, 'At 12 corruption you lose. Resting in your own city heals one.', '#t2corr'],
   ['siege', 'DG', function () { return Object.keys(G.IN).some(function (r) { return armySide(G.IN[r]) === T2.me(); }) && G.phase === 'act'; }, 'A besieged army cannot leave. Send help, or break out with a die.', ''],
   ['champ', 'D', function () { return MINIONS.some(function (c) { return isOnMap(G, c); }) && FG.idle(); }, 'Each champion he brings gives him one more die.', '#dkRv'],
   ['champG', 'G', function () { return MINIONS.every(function (c) { return !isOnMap(G, c); }) && G.turn > 1 && FG.idle(); }, 'A champion gives you one more die a round. A Levy die brings one.', '.ob.heroes'],
-  ['points', 'D', function () { return vpOf(G, 'G') >= 4 && FG.idle(); }, function () { return 'He holds ' + vpOf(G, 'G') + ' points of your cities. At 10 he wins.'; }, '#t2goal'],
-  ['pointsG', 'G', function () { return vpOf(G, 'G') >= 1 && FG.idle(); }, function () { return 'Your first points: ' + vpOf(G, 'G') + ' of 10. A city gives 1, a stronghold 2.'; }, '#t2goal'],
+  ['pointsG', 'G', function () { return vpOf(G, 'G') >= 1 && FG.idle(); }, function () { return 'Your points: ' + vpOf(G, 'G') + ' of 10. A city gives 1, a stronghold 2.'; }, '#t2goal'],
+  ['aimG', 'G', function () { return FG.idle() && (G.used.G || []).some(function (u) { return u; }); }, 'Blue rings score for you: a city 1 point, a stronghold 2.', '#t2goal', 1],
   ['road', 'DG', function () { return G.F.road >= 0; }, 'The five last steps. A tile is drawn for each one.', '#t2road'],
   ['plan', 'DG', function () { return FG.idle() && !(G.used[T2.me()] || []).some(function (u) { return u; }) && !!FG.plan(); }, function () { return FG.plan(); }, '']
 ];
@@ -16340,7 +16385,7 @@ FG.note = function () {
   if (!FG.on() && G && G.x && T2.myTurn() && !G.pend && !SIMPLE.pending && !DIR.busy() && !PH.pick) return SEATS.note(); if (!FG.on() || !T2.myTurn() || G.pend || SIMPLE.pending || DIR.busy() || PH.pick || PH.adv || T2.from || T2.split) return '';
   var F = G.first, t = F.told, k = G.log.length, me = T2.me(), n = FG.NOTES.filter(function (x) { return x[1].indexOf(me) >= 0 && (x[0] === 'plan' ? t.plan !== G.turn || F.last === 'plan' && F.at === k : !t[x[0]] || F.last === x[0] && F.at === k) && x[2](); })[0]; if (!n) return '';
   if (F.last !== n[0] || F.at !== k) { t[n[0]] = G.turn; F.last = n[0]; F.at = k; }   // a line stays until something happens
-  if (n[4]) document.querySelectorAll(n[4]).forEach(function (e) { e.classList.add('ckring'); });
+  FG.rings = n[5] && Date.now() + 1; if (n[4]) document.querySelectorAll(n[4]).forEach(function (e) { e.classList.add('ckring'); });
   return typeof n[3] === 'function' ? n[3]() : n[3];
 };
 FG.sum = function () {   // what the last round changed, said once at the start of the next
@@ -16349,14 +16394,15 @@ FG.sum = function () {   // what the last round changed, said once at the start 
 };
 FG.start = function () {
   ls('gw-first', 1); try { localStorage.setItem('gw-played', '1'); } catch (e) { }
-  startGame({ side: UI.side, level: 'easy', noGoal: true }); G.first = { told: {} }; UI.level = 'easy'; render(); TN.aim();
+  startGame({ side: UI.side, level: 'easy', noGoal: true }); G.first = { told: {}, stage: 1, card: 'open' }; UI.level = 'easy'; render(); FG.show();
 };
 FG.title = function () {
   var sb = document.getElementById('startB'), row = sb && sb.parentNode, last = ls('gw-war'); if (!sb) return; var done = +ls('gw-first') === 2;
   var full = function () { startWar(null); }, short = function () { startWar(last ? nextWar(last) : WARS[0].id); };   // the short war is a named extra
   var add = function (id, t, f) { var b = document.getElementById(id); if (!b) { b = document.createElement('button'); b.type = 'button'; b.id = id; b.className = 'btn big'; row.appendChild(b); } b.innerHTML = t; b.onclick = f; return b; };
-  sb.innerHTML = done ? 'Play the full war<small>' + SEATS.with() + '</small>' : 'First game<small>The real war, with help</small>'; sb.onclick = startMain = done ? full : FG.start;
-  add('fullB', done ? 'First game' : 'Play the full war<small>' + SEATS.with() + '</small>', done ? FG.start : full); add('shortB', 'Short war', short).title = 'Our own start in the middle of the war';
+  sb.innerHTML = done ? 'Play the full war<small>' + SEATS.with() + '</small>' : 'First game<small>Learn in ' + FG.STAGES + ' stages</small>'; sb.onclick = startMain = done ? full : FG.start;
+  add('fullB', done ? 'First game<small>Learn in ' + FG.STAGES + ' stages</small>' : 'Play the full war<small>' + SEATS.with() + '</small>', done ? FG.start : full); add('shortB', 'Short war', short).title = 'Our own start in the middle of the war';
+  var sv = ls('gw-save'), at = sv && sv.G && !sv.G.win && sv.G.first && sv.G.first.stage; if (at) { sb.innerHTML = 'Go on: first game<small>Stage ' + at + ' of ' + FG.STAGES + ': ' + FG.name(at, sv.side) + '</small>'; sb.onclick = startMain = resumeGame; document.getElementById('contRow').style.display = 'none'; add('fullB', 'Play the full war<small>' + SEATS.with() + '</small>', full); add('againB', 'First game again', FG.start); } else if (document.getElementById('againB')) document.getElementById('againB').remove();
   var on = SEATS.words(); add('boxB', 'Players and boxes' + (on ? '<small>' + on + '</small>' : ''), SEATS.open);
   add('bxB', 'Boxes and cards', null).setAttribute('data-bx-open', '');
   add('chapB', 'Chapters', function () { if (window.CAMP && CAMP.open) CAMP.open(); });
@@ -16790,7 +16836,7 @@ TN.whyTo = function (from, to) {
 };
 TN.why = function (rid) {
   var me = T2.me(), up = T2.sel >= 0 ? G.dice[me][T2.sel] : null, mine = armyAt(G, rid, me), foe = armyAt(G, rid, other(me)), w = up && DICE.word(up), n = REG[rid].nat;
-  if (foe) { var near = adj(rid).filter(function (r) { return armyAt(G, r, me); }); return near.length ? near.some(function (r) { return canAttackFrom(G, me, r); }) ? 'Touch your army next to it first, then this one' : TN.the(natsIn(G.A[near[0]])[0]) + ' stand next to it, but they are not at war' : ''; }
+  if (foe) { var near = adj(rid).filter(function (r) { return armyAt(G, r, me); }); return near.length ? near.some(function (r) { return canAttackFrom(G, me, r); }) ? 'Touch your army next to it first, then this one' : TN.the(natsIn(G.A[near[0]])[0]) + ' stand next to it, but they are not at war' : TW.mine() ? 'No army of yours stands next to it' : ''; }
   var cap = Object.keys(G.pol).filter(function (q) { return natSide(q) === me && T2.capOf(q) === rid && G.pol[q].s; })[0];
   if ((up === 'M' || up === 'X') && cap && !G.pol[cap].a && G.pol[cap].s === 1) return TN.the(cap) + ' still sleeps, one step from war. A hero who comes here wakes it, or an attack';
   if (mine) {
@@ -16840,10 +16886,10 @@ TN.aim = function (line) {
 // ---------------------------------------------------------------- the six phases of a round, always on the table
 TN.PH = ['Cards', 'Relic', 'Watch', 'Roll', 'Actions', 'Victory'];
 TN.strip = function () {
-  var sh = document.getElementById('phSheet'); if (!sh) return; var e = T2.el('dkPhase', 'button', sh), s = DIR.cur, i = s && s.ph != null ? s.ph : s && s.roll ? 3 : T2.phase().i, h = '<b>Round ' + G.turn + '</b>' + TN.PH.map(function (w, k) { return '<i class="' + (k === i ? 'now' : k < i ? 'past' : '') + '">' + w + '</i>'; }).join('');
+  var sh = document.getElementById('phSheet'); if (!sh) return; var fs = FG.bar(), e = T2.el('dkPhase', 'button', sh), s = DIR.cur, i = s && s.ph != null ? s.ph : s && s.roll ? 3 : T2.phase().i, h = fs + '<b>Round ' + G.turn + '</b>' + TN.PH.map(function (w, k) { return '<i class="' + (k === i ? 'now' : k < i ? 'past' : '') + '">' + w + '</i>'; }).join('');
   h += SEATS.strip();
-  e.type = 'button'; e.hidden = !TN.on(); if (e._h !== h) { e._h = h; e.innerHTML = h; e.setAttribute('aria-label', 'Round ' + G.turn + ', phase ' + TN.PH[i] + '. Tap for the rules of a round'); }
-  e.onclick = function (ev) { ev.stopPropagation(); if (DIR.busy() || G.pend || SIMPLE.pending) return; if (window.BOOK) BOOK.open(T2.PAGE[T2.STEPS[i][0]] || 'turn'); };
+  e.type = 'button'; e.classList.toggle('fst', !!fs); e.hidden = !TN.on(); if (e._h !== h) { e._h = h; e.innerHTML = h; e.setAttribute('aria-label', 'Round ' + G.turn + ', phase ' + TN.PH[i] + '. Tap for the rules of a round'); }
+  e.onclick = function (ev) { ev.stopPropagation(); if (ev.target.closest('.stg') && !DIR.busy() && !G.pend) return FG.show('open'); if (DIR.busy() || G.pend || SIMPLE.pending) return; if (window.BOOK) BOOK.open(T2.PAGE[T2.STEPS[i][0]] || 'turn'); };
 };
 TN.round = function () {   // the end of a round and the start of the next one are seen: who holds how many points, then the new cards
   if (!TN.on() || UI.fast) return; var id = G.rs0 || G.seed, k = G.turn; if (k === 1) { TN.id = id; TN.t = 1; return; } if (TN.id !== id || k < TN.t) { TN.id = id; TN.t = k; return; } if (k === TN.t) return; TN.t = k;
@@ -16871,6 +16917,98 @@ setInterval(function () {   // the table never stands still: a step that was los
   if (!TN.on() || UI.fast || document.hidden || DIR.busy() || DIR.moving || SIMPLE.pending || DIR.freeze || document.body.classList.contains('scr-on')) { TN.idle = 0; return; }
   var k = human(sideToAct(G)) && !T2.auto() ? '' : [G.turn, G.phase, G.log.length, JSON.stringify(G.pend || '').length].join(); if (!k || TN.idleK !== k) { TN.idleK = k; TN.idle = 0; return; } if (++TN.idle >= 3) { TN.idle = 0; UI.due = 0; step(); }
 }, 1500);
+
+</script>
+<script>
+/* The first game in four visible stages (FIRST-GAME.md): the bar "Stage 1 of 4: Walk the relic", an opening and a closing card each, the ringed cities that score,
+   the two halves of a card, the points at the end. One real war all the way: nothing here changes a rule, a die or a move. State: G.first {stage, card, b}. Loaded after turn.js. */
+FG.STAGES = 4;
+FG.ST = {   // name, the dice it is about, what is new, my goal, and the round after its start in which it ends at the latest
+  D: [null,
+    { n: 'Walk the relic', f: 'C', x: 'An Envoy die walks the relic one step. Dice in his Watch look for it.', g: 'walk the relic one step.', lim: 1 },
+    { n: 'Call a nation', f: 'MX', x: 'A Levy or Legion die calls a nation one step nearer to war. Only nations at war attack and raise troops.', g: 'call one nation.', lim: 2 },
+    { n: 'March and fight', f: 'XE', x: 'A Legion die marches or attacks. In battle a 5 or 6 hits. A card\'s lower half helps there, free.', g: 'march once, see one battle.', lim: 2 },
+    { n: 'Win the war', f: '', x: 'Choose your way: the relic to the Furnace, or 4 points of his cities. He needs corruption 12 or 10 points.', g: 'win the war.' }],
+  G: [null,
+    { n: 'Look for the relic', f: 'Y', x: 'Before the roll you send dice to the Watch. They look for the relic at every step it walks.', g: 'let your Watch search once.', lim: 1 },
+    { n: 'Call a nation', f: 'MX', x: 'A Levy or Legion die calls a nation one step nearer to war. Only nations at war attack and raise troops.', g: 'call one nation.', lim: 2 },
+    { n: 'March and fight', f: 'AX', x: 'A March or Legion die marches or attacks. In battle a 5 or 6 hits. A card\'s lower half helps there, free.', g: 'march once, see one battle.', lim: 2 },
+    { n: 'Win the war', f: '', x: 'Choose your way: corruption to 12, or 10 points of his cities. He needs the Furnace or 4 points.', g: 'win the war.' }]
+};
+FG.held = function (sd) { return REGIONS.filter(function (q) { return VP[q.set] && ownerSide(q.id) !== sd && controller(G, q.id) === sd; }).map(function (q) { return rn(q.id) + ' ' + VP[q.set]; }).join(', '); };
+FG.stage = function () { return FG.on() && G.first.stage || 0; };
+FG.name = function (s, side) { return FG.ST[side || T2.me()][s].n; };
+FG.pl = function (n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); };
+FG.times = function (n) { return n === 1 ? 'once' : n + ' times'; };
+FG.steps = function (n) { return G.pol[n].s; };
+FG.base = function () {   // the table as the stage began: the closing card tells the difference
+  var me = T2.me(), p = {}; NAT_ORDER.forEach(function (n) { if (natSide(n) === me) p[n] = FG.steps(n); });
+  G.first.b = { t: G.turn, at: G.log.length, w: SIMPLE.track().w, c: G.F.taint, v: vpOf(G, me), o: vpOf(G, other(me)), p: p };
+};
+FG.since = function (k, side, re) { if (!G.first.b) FG.base(); return G.log.slice(G.first.b.at).filter(function (e) { return e.k === k && (!side || e.s === side) && (!re || re.test(e.x)); }).length; };
+FG.count = function () {   // what I did in this stage, read from the war's own log
+  var me = T2.me(), b = G.first.b;
+  return { walk: FG.since('company', null, /moves on|Road step/), found: FG.since('hunt', null, /finds them/), look: FG.since('hunt', null, /finds|misses/), call: Object.keys(b.p).filter(function (n) { return FG.steps(n) < b.p[n]; }), march: FG.since('move', me), fight: FG.since('battle', null, /attacks|storms|sallies/) };
+};
+FG.met = function (s, c) { var D = T2.me() === 'D'; return s === 1 ? D ? c.walk > 0 : c.look > 0 : s === 2 ? c.call.length > 0 : s === 3 ? c.march > 0 && c.fight > 0 : false; };
+FG.did = function (s, c) {
+  var D = T2.me() === 'D', t = SIMPLE.track(), b = G.first.b, L = [], up = G.F.taint - b.c, cor = 'Corruption: ' + G.F.taint + ' of ' + TAINT_MAX + (up > 0 ? ', up ' + up : '') + '.', sc = 'City points: you ' + vpOf(G, T2.me()) + ' of ' + VPWIN[T2.me()] + ', he ' + vpOf(G, other(T2.me())) + ' of ' + VPWIN[other(T2.me())] + '.';
+  if (s === 1) L = D ? [c.walk ? 'The relic walked ' + FG.pl(c.walk, 'step') + ': now ' + Math.max(0, t.w) + ' of ' + t.n + '.' : 'The relic stood still. Any Envoy die can still walk it.', c.walk ? c.found ? 'His Watch found it.' : 'His Watch did not find it.' : '', cor]
+    : [c.look ? 'Your Watch searched ' + FG.times(c.look) + (c.found ? ' and found the relic.' : ' and found nothing.') : 'The relic did not walk, so nobody searched.', cor, 'The relic is at step ' + Math.max(0, t.w) + ' of ' + t.n + '.'];
+  if (s === 2) L = c.call.length ? c.call.map(function (n) { var k = FG.steps(n); return NATIONS[n].n + ': ' + (k ? FG.pl(k, 'step') + ' from war.' : 'at war now.'); }) : ['No nation called yet. Any Levy or Legion die can do it.'];
+  if (s === 2) L.push('Your nations at war: ' + Object.keys(b.p).filter(function (n) { return atWar(G, n); }).length + ' of ' + Object.keys(b.p).length + '.');
+  if (s === 3) L = [c.march ? 'Your armies marched ' + FG.times(c.march) + '.' : 'No army of yours marched yet. A Legion die moves one.', c.fight ? FG.pl(c.fight, 'battle') + ' fought.' : 'No battle yet. Bring a nation to war, then attack.', sc];
+  return L.filter(Boolean);
+};
+FG.can = function () { return FG.stage() && !UI.fast && !G.win && !document.body.classList.contains('scr-on') && T2.active() && T2.myTurn() && !G.pend && !SIMPLE.pending && !DIR.busy() && !DIR.moving && !DIR.homing && !DIR.settling && !PH.pick && !PH.whole && T2.sel < 0 && !T2.from && !T2.lamp && !T2.pop && !T2.auto() && !document.getElementById('t2zoom'); };
+FG.dice = function (f) { return f ? '<p class="stdice">' + f.split('').map(function (x) { return '<span>' + T2.dieHtml(x, T2.me() === 'G' ? 'r' : '', '', 26) + '<b>' + T2.esc(DICE.word(x)) + '</b></span>'; }).join('') + '</p>' : ''; };
+FG.go = function (s) { var F = G.first; F.stage = s; F.card = 'open'; FG.base(); saveGame(); };
+FG.show = function (kind) {   // kind given = the bar was touched: the card is read again
+  var F = G.first, s = F.stage, k = kind || F.card, S = FG.ST[T2.me()][s], h, z; if (!F.b) FG.base();
+  var btn = function (id, f) { var e = document.getElementById(id); if (e) e.onclick = function (ev) { ev.stopPropagation(); T2.sfx('card'); f(); }; };
+  if (k === 'done') {
+    h = '<div class="scard stc done"><p class="sth">Stage ' + s + ' of ' + FG.STAGES + ' done</p><h3>' + T2.esc(S.n) + '</h3><ul>' + FG.did(s, FG.count()).map(function (x) { return '<li>' + T2.esc(x) + '</li>'; }).join('') + '</ul><p>Next: <b>Stage ' + (s + 1) + ' of ' + FG.STAGES + ': ' + T2.esc(FG.name(s + 1)) + '</b></p><button type="button" class="phdo" id="stGo">Go on</button></div>';
+    F.card = 'done'; T2.zoom(h, null); btn('stGo', function () { FG.go(s + 1); FG.show(); }); FG.hold(); return;   // the stage goes on at the button: a window that comes in between loses nothing
+  }
+  var head = '<p class="sth">Stage ' + s + ' of ' + FG.STAGES + ': ' + T2.esc(S.n) + '</p>', body = '<div class="strow1">' + FG.dice(S.f) + '<p class="stx">' + T2.esc(S.x) + '</p></div><p class="stgoal"><b>Your goal:</b> ' + T2.esc(S.g) + '</p>', end = function () { F.card = ''; T2.zoomClose(); saveGame(); render(); };
+  var skip = s < FG.STAGES ? '<button type="button" class="stskip" id="stKnow">I know this: skip this stage</button>' : '';
+  if (s === 1 && !kind) {   // the aim of the whole war and the first stage are one card
+    TN.aim(); z = document.querySelector('#t2zoom .aimw'); z.classList.add('st1'); z.insertAdjacentHTML('afterbegin', head); document.getElementById('warGo').insertAdjacentHTML('beforebegin', body); document.getElementById('warGo').textContent = 'Start'; document.getElementById('warGo').insertAdjacentHTML('afterend', skip); btn('warGo', end);
+  } else { T2.zoom('<div class="scard stc">' + head + body + '<button type="button" class="phdo" id="stGo">' + (kind ? 'Back to the table' : s === FG.STAGES ? 'Play on' : 'Start') + '</button>' + skip + '</div>', null); btn('stGo', end); }
+  btn('stKnow', function () { FG.go(s + 1); FG.show(); }); FG.hold();
+};
+FG.hold = function () {   // a stage card goes only by its own buttons, and not by a touch that was already on its way
+  var z = document.getElementById('t2zoom'), t = Date.now(); if (!z) return; z.onclick = null; z.addEventListener('click', function (e) { if (Date.now() - t < 700) { e.stopPropagation(); e.preventDefault(); } }, true);
+};
+FG.tick = function () {   // a card comes only when the table rests and the move is mine
+  if (!FG.can()) return; var F = G.first; if (!F.b) FG.base(); if (F.card) return FG.show(); if (F.stage >= FG.STAGES) return;
+  if (FG.met(F.stage, FG.count()) || G.turn >= F.b.t + FG.ST[T2.me()][F.stage].lim) FG.show('done');
+};
+setInterval(FG.tick, 150);
+FG.bar = function () { var s = FG.stage(); if (s) document.body.setAttribute('data-stage', s); else document.body.removeAttribute('data-stage'); return s ? '<u class="stg">Stage ' + s + ' of ' + FG.STAGES + ': ' + T2.esc(FG.name(s)) + '</u>' : ''; };
+// ---------------------------------------------------------------- the places that score, ringed on the board with their points
+FG.vp = function () {
+  var L = TB.layer('gwV', 'gwN'); if (!L) return; var on = !DIR.cur && T2.myTurn() && (FG.rings || FG.ringT > Date.now() || FG.stage() && (T2.from || /[AX]/.test(FG.lift()))), foe = other(T2.me()), k = 1 / (MV.k || 1), h = '';
+  if (on) REGIONS.forEach(function (r) { if (!VP[r.set] || controller(G, r.id) !== foe) return; var c = setPos(r); h += '<g class="vp ' + foe + '" transform="translate(' + c[0] + ',' + (c[1] - 12) + ') scale(' + k + ')"><circle class="o" r="30"/><circle class="n" cx="21" cy="-21" r="13"/><text x="21" y="-15">' + VP[r.set] + '</text></g>'; });
+  if (L._h !== h) { L._h = h; L.innerHTML = h; }
+};
+(function () {
+  var nt = FG.note; FG.note = function () { FG.rings = 0; if (FG.on()) { var v = vpOf(G, 'G'), F = G.first; if (v > (F.hp || 0)) F.told.points = 0; F.hp = v; } /* every new point of his is told */ return nt.apply(this, arguments); };
+  var pt = T2.paint; T2.paint = function () { var r = pt.apply(this, arguments); if (PH.on && G && T2.active()) FG.vp(); return r; };
+  var lb = MV.labels; MV.labels = function () { var r = lb.apply(this, arguments); if (PH.on && G && T2.active()) FG.vp(); return r; };
+  var ex = PH.explain; PH.explain = function (k) { if (k === 'goal' && !(G.scn && G.scn.goal)) { FG.ringT = Date.now() + 12000; FG.vp(); setTimeout(FG.vp, 12100); } return ex.apply(this, arguments); };   // the points were touched: the places shine behind and after the window
+  var cz = T2.cardZoom; T2.cardZoom = function () {   // the first card I read: what its two halves are for
+    var r = cz.apply(this, arguments), z = FG.stage() && !G.first.told.halves && document.querySelector('#t2zoom .card .eff'); if (z) { G.first.told.halves = 1; z.insertAdjacentHTML('beforebegin', '<p class="sthalf">Upper half: play it with a die.</p>'); document.querySelector('#t2zoom .card .cb').insertAdjacentHTML('beforebegin', '<p class="sthalf">Lower half: only in a battle, free.</p>'); } return r;
+  };
+  var sr = showResult; showResult = function () {   // the last card: how it ended, row by row, then the full war
+    var s = FG.stage(), r = sr.apply(this, arguments), at = document.getElementById('rStats'), row = document.getElementById('resRow'); if (!s || !at || document.getElementById('stEnd')) return r;
+    var t = SIMPLE.track(), me = T2.me(), D = me === 'D', w = G.win.why, li = function (n, v, m, x, hit) { return '<li' + (hit ? ' class="hit"' : '') + '><b>' + n + '</b><span>' + v + ' of ' + m + '</span><em>' + x + '</em></li>'; };
+    var held = function (sd) { return FG.held(sd) || 'none taken'; };
+    var rows = [li('The relic\'s road', Math.max(0, t.w), t.n, 'The Empire wins at the Furnace.', w === 'kiln'), li('Corruption', G.F.taint, TAINT_MAX, 'The Night Court wins at ' + TAINT_MAX + '.', /taint|joke/.test(w)), li((D ? 'Your' : 'His') + ' city points', vpOf(G, 'D'), VPWIN.D, held('D'), w === 'vp' && G.win.side === 'D'), li((D ? 'His' : 'Your') + ' city points', vpOf(G, 'G'), VPWIN.G, held('G'), w === 'vp' && G.win.side === 'G')];
+    at.insertAdjacentHTML('afterbegin', '<div id="stEnd"><h4>Stage ' + FG.STAGES + ' of ' + FG.STAGES + ': how it ended</h4><ul>' + rows.join('') + '</ul></div>');
+    row.querySelectorAll('.pri').forEach(function (b) { b.classList.remove('pri'); }); var b = document.createElement('button'); b.type = 'button'; b.className = 'btn big pri'; b.id = 'stFull'; b.textContent = 'Play the full war'; b.onclick = function () { startWar(null); }; document.getElementById('stEnd').appendChild(b); return r;
+  };
+})();
 
 </script>
 <script>
@@ -17301,7 +17439,7 @@ X.board=function(z){
   /* the sea has its own life */
   const fl=[],free=(m,x0)=>{for(let i=0;i<900;i++){const x=70+r()*(W-140),y=80+r()*(H-150);if(sea(x,y,m)&&fl.every(q=>Math.hypot(q[0]-x,q[1]-y)>m*2.4)){fl.push([x,y]);return[x,y]}}};
   let s=free(86)||free(64);if(s)sp('rose',S.rose,s[0],s[1]+50,1);[C.red,C.lapis,C.gold].forEach((c,i)=>{s=free(46);if(s)sp('boat'+i,S.boat(c),s[0],s[1]+20,[1,.84,.92][i])});s=free(54);if(s)sp('serpent',S.serpent,s[0],s[1]+20,1);
-  put.sort((a,b)=>a[0]-b[0]).forEach(q=>{if(!X.bare||q[2]==='rose')l.push([q[1]])});   /* bare: ?look=3d sets these up itself */
+  put.sort((a,b)=>a[0]-b[0]).forEach(q=>{if(!X.bare||q[2]==='rose')l.push([q[1]])});   /* bare: war3d.js sets these up itself, on a painting of its own */
   /* one lamp over the table, upper left */
   l.push({fn:g=>{const w=g.canvas.width,h=g.canvas.height,q=g.createRadialGradient(w*.22,h*.05,0,w*.3,h*.2,Math.hypot(w,h)*.86);q.addColorStop(0,'rgba(255,236,190,.2)');q.addColorStop(.45,'rgba(255,236,190,0)');q.addColorStop(1,'rgba(30,10,50,.26)');g.fillStyle=q;g.fillRect(0,0,w,h)}});
   return{w:W,h:H,l,put,coast};
@@ -17335,14 +17473,103 @@ X.boards=boards;
 
 </script>
 <script>
-/* ?look=3d: the war on a relief map (trial, off by default). This little piece is all that every player loads: it fetches models/war3d.js
-   (three + relief3d.js + war3d.js, joined by build.py) only when the address asks for it. PC.bare = the painted board leaves out what will stand on it.
-   No WebGL, no file, lost context: PC.no3d() gives back today's board. */
+/* Shared choice of the 3D look for the games, decided once after the title by start().
+   The 3D file is fetched only when this says so; until then, and whenever 3D is not right, the flat table stays.
+   on: true, false, or 'laptop' (3D only from 1000 px width).
+   Flat at once: ?look=flat, the game has 3D off, or a slow machine was remembered within the last 7 days.
+   Flat later: no WebGL, a software renderer, a missing or late file, a lost context (lost()), or pictures that stay too slow (frame()).
+   ?look=3d tries 3D even where the machine is slow and ignores the memory.
+   The lazy 3D file asks may() first, hands over run(stop, busy), and calls frame() after each picture it draws. */
 (function () { 'use strict';
-  if (!window.PC || !PC.on || new URLSearchParams(location.search).get('look') !== '3d') return;
-  try { var gl = document.createElement('canvas').getContext('webgl2'); if (!gl) return; var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch (e) { return; }
-  PC.bare = 1; PC.no3d = function () { if (!PC.bare) return; PC.bare = 0; Object.keys(PC.boards || {}).forEach(function (k) { delete PC.boards[k]; }); if (window.G && document.getElementById('land')) { MV.draw(); render(); } };
-  var s = document.createElement('script'); s.src = 'models/war3d.js?v=f57af228'; s.async = true; s.onerror = PC.no3d; document.head.appendChild(s);
+  var m = /[?&]look=([^&#]*)/.exec(location.search || ''), Q = m ? m[1] : '';
+  var KEY = 'gx_flat3_', WEEK = 7 * 864e5;
+  var G = { state: 'idle', why: '', start: start, may: may, run: run, frame: frame, lost: lost };
+  var opts = {}, stopFn = null, busyFn = null, timer = 0, open = false, tiring = false, slow = 16, bad = 0, vis = 0;
+  window.GXL3 = G;
+  document.addEventListener('visibilitychange', function () { vis++; });
+
+  function quiet(why) { G.state = 'flat'; G.why = why; return false; }
+  function call(f, a) { try { if (typeof f === 'function') f(a); } catch (e) { } }
+  function mem() { try { var t = +localStorage.getItem(KEY + opts.id); return !!t && Date.now() - t < WEEK; } catch (e) { return false; } }
+
+  function start(o) {
+    opts = o || {}; G.state = 'idle'; G.why = '';
+    if (Q === 'flat') return quiet('asked');
+    var on = opts.on === 'laptop' ? innerWidth >= 1000 && innerHeight >= 600 : opts.on;   // 'laptop': the phone keeps the flat table
+    if (!on && Q !== '3d') return quiet('off');
+    if (Q !== '3d' && mem()) return quiet('slow before');
+    G.state = 'loading';
+    var go = function () { setTimeout(poll, 250); };
+    if (document.readyState === 'complete') go(); else addEventListener('load', go);
+    return true;
+  }
+  function poll() {
+    if (G.state !== 'loading') return;
+    var ok = false; try { ok = !opts.when || !!opts.when(); } catch (e) { ok = false; }
+    if (ok) checkGL(); else setTimeout(poll, 40);
+  }
+  function checkGL() {
+    var c = null, chip = '', x = null;
+    try { c = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: Q !== '3d' }); } catch (e) { c = null; }
+    if (!c) return flat('no webgl');
+    try { var d = c.getExtension('WEBGL_debug_renderer_info'); chip = String(c.getParameter(d ? d.UNMASKED_RENDERER_WEBGL : c.RENDERER)); } catch (e) { chip = ''; }
+    try { x = c.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch (e) { }
+    if (Q !== '3d' && /swiftshader|llvmpipe|softpipe|software|basic render/i.test(chip)) return flat('software');
+    fetch3d();
+  }
+  function fetch3d() {
+    var s = document.createElement('script');
+    s.src = opts.src; s.async = true;
+    s.onload = function () { clearTimeout(timer); if (G.state === 'loading') { G.state = 'ready'; call(opts.ready); } };
+    s.onerror = function () { flat('missing'); };
+    timer = setTimeout(function () { flat('late'); }, Q === '3d' ? 60000 : 6000);
+    document.head.appendChild(s);
+  }
+  function flat(why) { if (G.state === 'flat') return; G.state = 'flat'; G.why = why; call(opts.flat, why); }
+  function may() { return G.state !== 'flat'; }
+  function run(stop, busy) { stopFn = stop; busyFn = busy; }
+  function lost() { if (G.state === 'flat') return; G.state = 'flat'; G.why = 'lost'; }
+
+  function frame() {
+    if (Q === '3d' || G.state !== 'ready' || open || tiring) return;
+    open = true;
+    var t0 = performance.now(), v = vis, hid = document.hidden, done = false;
+    var end = function () { done = true; open = false; };
+    try {
+      requestAnimationFrame(function () {
+        if (done) return;
+        var gap = performance.now() - t0; end();
+        if (!hid && !document.hidden && v === vis) sample(gap);
+      });
+    } catch (e) { end(); return; }
+    setTimeout(function () { if (done) return; end(); if (!hid && !document.hidden && v === vis) sample(900); }, 900);   // slower than one picture a second counts too
+  }
+  function sample(gap) {
+    slow = slow * .85 + gap * .15;
+    if (slow > 80) bad++; else bad = Math.max(0, bad - 2);
+    if (bad > 45) tire();
+  }
+  function tire() {
+    tiring = true;
+    try { localStorage.setItem(KEY + opts.id, String(Date.now())); } catch (e) { }
+    settle();
+  }
+  function settle() {
+    var b = false;
+    try { b = typeof busyFn === 'function' && !!busyFn(); } catch (e) { b = false; }
+    if (b) { setTimeout(settle, 200); return; }
+    if (G.state !== 'ready') return;
+    G.state = 'flat'; G.why = 'slow';
+    try { if (typeof stopFn === 'function') stopFn(); } catch (e) { }
+  }
+})();
+
+/* 3D is the normal look on the laptop only: the war map as a relief and my battles. DEFAULT_3D: 'laptop', true = phone too, false = only behind ?look=3d.
+   The shared decision and all ways out stand in shell/gx-look3d.js. This little piece is all that every player loads: models/war3d.js
+   (three + relief3d.js + fight3d.js + war3d.js, joined by build.py) is fetched through GXL3. Today's board lies underneath all the time, so going back needs nothing. */
+(function () { 'use strict';
+  var DEFAULT_3D = 'laptop';
+  if (window.PC && PC.on) GXL3.start({ id: 'gloamwar', on: DEFAULT_3D, src: 'models/war3d.js?v=1b9602c0' });
 })();
 
 </script>

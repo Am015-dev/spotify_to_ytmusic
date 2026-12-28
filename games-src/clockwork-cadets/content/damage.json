@@ -1,0 +1,26 @@
+{
+ "what": "Damage cards. slot = hardware fault: do it now, then it covers a slot and is done again every round. once = glitch: do it, discard. system = lasts until repaired. since = the mission that adds it.",
+ "count": 49,
+ "cards": [
+  {"id": "stuckL", "name": "Jammed Lever, left", "kind": "slot", "copies": 3, "since": 0, "text": "Slide 1 to your left.", "source": "photo"},
+  {"id": "stuckR", "name": "Jammed Lever, right", "kind": "slot", "copies": 3, "since": 0, "text": "Slide 1 to your right.", "source": "photo"},
+  {"id": "stuckB", "name": "Jammed Lever, back", "kind": "slot", "copies": 2, "since": 0, "text": "Slide 1 back.", "source": "photo"},
+  {"id": "wildMove", "name": "Wild Legs", "kind": "slot", "copies": 4, "since": 0, "text": "Roll the rune die and slide 2 that way.", "source": "photo"},
+  {"id": "swap12", "name": "Glitch 1-2", "kind": "once", "copies": 4, "since": 0, "text": "Slots 1 and 2 change places.", "source": "photo"},
+  {"id": "swap34", "name": "Glitch 3-4", "kind": "once", "copies": 4, "since": 0, "text": "Slots 3 and 4 change places.", "source": "photo"},
+  {"id": "swap56", "name": "Glitch 5-6", "kind": "once", "copies": 4, "since": 0, "text": "Slots 5 and 6 change places.", "source": "photo"},
+  {"id": "mirror", "name": "Big Glitch", "kind": "once", "copies": 3, "since": 0, "text": "Turn the whole line round: 1 with 6, 2 with 5, 3 with 4.", "source": "photo"},
+  {"id": "spinL", "name": "Loose Hip, left", "kind": "slot", "copies": 3, "since": 0, "text": "Turn left.", "source": "photo"},
+  {"id": "spinR", "name": "Loose Hip, right", "kind": "slot", "copies": 3, "since": 0, "text": "Turn right.", "source": "photo"},
+  {"id": "spinB", "name": "Loose Hip, about", "kind": "slot", "copies": 2, "since": 0, "text": "Turn about.", "source": "photo"},
+  {"id": "wildSpin", "name": "Wild Hips", "kind": "slot", "copies": 3, "since": 0, "text": "Roll the rune die and face that way.", "source": "photo"},
+  {"id": "rocket", "name": "Runaway Rocket", "kind": "slot", "copies": 1, "since": 2, "text": "Slide 3 ahead, then turn about.", "source": "photo"},
+  {"id": "double", "name": "Total Breakdown", "kind": "once", "copies": 2, "since": 3, "text": "Draw 2 damage cards.", "source": "photo"},
+  {"id": "beam", "name": "Stray Beam", "kind": "once", "copies": 1, "since": 4, "text": "1 damage to every suit in your row or column, over anything.", "source": "photo"},
+  {"id": "gas", "name": "Bad Smell", "kind": "once", "copies": 1, "since": 5, "text": "1 damage to every suit within 1 of you.", "source": "photo"},
+  {"id": "skid", "name": "No Brakes", "kind": "system", "copies": 1, "since": 5, "text": "Each time you slide on oil or another suit shoves you: roll the rune die and face that way.", "source": "photo"},
+  {"id": "nocount", "name": "Broken Counter", "kind": "system", "copies": 2, "since": 8, "text": "Your kills do not count for gears.", "source": "photo"},
+  {"id": "switch", "name": "Wrong Suit", "kind": "once", "copies": 1, "since": 9, "text": "Roll the number die: 1 to 3 change place and facing with the cadet on your left, 4 to 6 on your right.", "source": "photo"},
+  {"id": "crack", "name": "Cracked Shell", "kind": "system", "copies": 2, "since": 10, "text": "Beetles hurt you from all 8 sides, not only 4.", "source": "photo"}
+ ]
+}

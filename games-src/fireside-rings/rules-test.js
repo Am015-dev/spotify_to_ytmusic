@@ -10,7 +10,7 @@ const lastShot = (discs, twenties = [0, 0], o = {}, lead = 1) => { const G = gam
 // ---- the table equals the engine ----
 T('C1 every measure equals content/board.json', () => J('board.json').parts.every(p => B[p.key] === (p.mm ?? p.value ?? p.count) && (!p.inch || Math.abs(p.inch * 25.4 - p.mm) < 1e-9)) || 'differs');
 T('C2 eight pegs on the inner circle, 22.5 degrees off the quadrant lines', () => E.PEG_XY.length === 8 && E.PEG_XY.every(([x, y]) => Math.abs(Math.hypot(x, y) - 101.6) < 1e-9 && Math.abs((((Math.atan2(y, x) * 180 / Math.PI - 45) % 45) + 45) % 45 - 22.5) < 1e-6));
-T('C3 every offered variant has rules, Play starts home', () => { const v = J('variants.json'); return v.play === 'home' && v.variants.filter(x => x.offered).every(x => E.newGame(x.change ? { change: x.change } : { rules: x.engine }).left.length === 2); });
+T('C3 every offered variant has rules, Play starts the match', () => { const v = J('variants.json'); return v.play === 'tour' && v.variants.filter(x => x.offered).every(x => E.newGame(x.change ? { change: x.change } : { rules: x.engine }).left.length === 2); });
 T('C4 discs: 12 a side, in pairs 6 each', () => eq([E.newGame().left, E.newGame({ players: 4 }).left], [[12, 12], [6, 6, 6, 6]]));
 T('C5 discs in the match rules: 8 each, in pairs 6 each, youth 6', () => eq([E.newGame({ rules: 'tour' }).left, E.newGame({ rules: 'tour', players: 4 }).left, E.newGame({ rules: 'youth' }).left], [[8, 8], [6, 6, 6, 6], [6, 6]]));
 

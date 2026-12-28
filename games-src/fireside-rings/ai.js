@@ -3,8 +3,9 @@ const FE = typeof require !== 'undefined' ? require('./engine.js') : FireEngine;
 // aim: wobble of the direction in degrees, force: wobble of the force (0.1 = 10 %), one standard deviation each. places, offs, speeds: how many shots come to mind.
 // look: how many of the best are thought through with the own wobble, tries: how often each. guard: how much a disc in the open counts as already lost.
 const LEVELS = {
-  easy:   { aim: 2.2, force: 0.14, places: 5, offs: [0, -0.4, 0.4], speeds: [1600], look: 3, tries: 3, guard: 0 },
-  normal: { aim: 1.0, force: 0.08, places: 7, offs: [0, -0.3, 0.3, -0.65, 0.65], speeds: [900, 2200], look: 8, tries: 6, guard: 0.35 },
+  easy:   { aim: 1.7, force: 0.12, places: 5, offs: [0, -0.4, 0.4], speeds: [1600], look: 3, tries: 3, guard: 0 },
+  fair:   { aim: 1.44, force: 0.104, places: 5, offs: [0, -0.35, 0.35], speeds: [1000, 2000], look: 4, tries: 3, guard: 0.1 },
+  normal: { aim: 1.2, force: 0.094, places: 7, offs: [0, -0.3, 0.3, -0.65, 0.65], speeds: [900, 2200], look: 8, tries: 6, guard: 0.35 },
   hard:   { aim: 0.6, force: 0.055, places: 11, offs: [0, -0.2, 0.2, -0.45, 0.45, -0.7, 0.7, -0.9, 0.9], speeds: [500, 1200, 2400], look: 12, tries: 10, guard: 0.5 }
 };
 const AB = FE.B, DEG = 180 / Math.PI, slideV = mm => Math.sqrt(2 * AB.MU * AB.G * mm); // the force that dies after so many mm

@@ -244,3 +244,9 @@ body:has(.spot) .mark{pointer-events:none}.spot{position:absolute;width:400px;he
 body:has(#acts .btn.quiet) #foes{margin-top:44px}#hand{bottom:19px}}
 @media(max-width:899px){.tall .hintl{bottom:268px}.fan[data-cap]::before{top:-4px}}
 @media(min-width:900px){.card .tx{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3}}
+/* the first game in three stages (stages.js) */
+#goal .stgl{font-weight:800;font-size:15px;white-space:nowrap}
+@media(max-width:899px){#goal:has(.stgl){flex-wrap:wrap;row-gap:0}#goal .stgl{flex-basis:100%;font-size:14px}}
+.hbstg{position:absolute;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;background:#160a02b3;padding:14px}
+.hbstg .bigc{width:min(420px,100%);height:auto}.hbstg .btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.hbstg .btn{min-height:48px}
+.hbstg .bigc .nm{font-size:23px}.hbstg .bigc p{font-size:19px;line-height:1.35}

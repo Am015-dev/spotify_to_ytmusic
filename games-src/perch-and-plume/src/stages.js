@@ -13,13 +13,15 @@ var FG = (function () {
   function card(id, title, lines, btns) {
     close(); $$('.tip').forEach(dropEl);
     var d = document.createElement('div'); d.id = 'fgcard'; d.dataset.card = id;
-    d.innerHTML = '<div class="fgbox" role="dialog" aria-label="' + esc(title) + '"><h2>' + esc(title) + '</h2>' + lines.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') +
+    d.innerHTML = '<div class="fgbox" role="dialog" aria-label="' + esc(title) + '"><h2>' + esc(title) + '</h2>' + lines.map(function (l) { return Array.isArray(l) ? '<ul class="fgways">' + l.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '<p>' + esc(l) + '</p>'; }).join('') +
       btns.map(function (b, i) { return '<button type="button" class="btn' + (i ? '' : ' big primary') + '" data-fg="' + b[0] + '">' + esc(b[1]) + '</button>'; }).join('') + '</div>';
     document.body.appendChild(d);
     d.addEventListener('click', function (e) { var b = e.target.closest('[data-fg]'); if (!b) return; sfx('tap'); btns.filter(function (x) { return x[0] === b.dataset.fg; })[0][2](); });
   }
   function open(s) {
-    card('open' + s, 'Stage ' + s + ' of 4: ' + NAME[s], [NEW[s]], [['go', 'Start', function () { close(); T().stage = s; save(); render(); pump(); }], ['skip', 'I know this', function () { skip(s); }]]);
+    var lines = [NEW[s]];
+    if (s === 1) lines.push('Six ways to score:', ['Birds: the yellow number on each', 'Eggs in nests: 1 each', 'Stored food: 1 each', 'Tucked cards: 1 each', 'Round goals: after each round', 'Your bonus card: at the end']);
+    card('open' + s, 'Stage ' + s + ' of 4: ' + NAME[s], lines, [['go', 'Start', function () { close(); T().stage = s; save(); render(); pump(); }], ['skip', 'I know this', function () { skip(s); }]]);
   }
   // "I know this": the computer's choice plays both seats to the end of the round, by the same rules
   function skip(s) {
@@ -39,7 +41,7 @@ var FG = (function () {
   function end() {
     var a = G.final[0], b = G.final[1], rows = [['Birds, their yellow numbers', 'birds'], ['Bonus card', 'bonus'], ['Round goals', 'goals'], ['Eggs, 1 each', 'eggs'], ['Stored food, 1 each', 'cache'], ['Tucked cards, 1 each', 'tuck']];
     card('end', 'Stage 4 done: the year is over', rows.map(function (r) { return r[0] + ': you ' + a[r[1]] + ', Pip ' + b[r[1]]; }).concat(['Total: you ' + a.total + ', Pip ' + b.total + '.']),
-      [['go', 'See the result', function () { close(); T().end = 1; pump(); }], ['full', 'Play the full game', function () { close(); T().end = 1; UI.overShown = G; clearSave(); showConfig(); }]]);
+      [['go', 'See the result', function () { close(); T().end = 1; pump(); }], ['full', 'Play the full game: base box, extras on the title page', function () { close(); T().end = 1; UI.overShown = G; clearSave(); showConfig(true); }]]);
   }
   // what is due between two moves; true = a card is up and the game waits
   function due() {

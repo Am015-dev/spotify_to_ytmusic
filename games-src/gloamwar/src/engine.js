@@ -160,7 +160,7 @@ function startTurn(G) {
   G.turn++; G.phase = 'start';
   G.retrieved = G.hb.d; if (G.sp) kpTurn(G); if (G.gv) gvTurn(G); G.hb = { g: 0, d: 0 }; G.lampUsed = { D: 0, G: 0 }; G.F.tried = false; G.F.moved = 0; G.F.declared = false; G.flags.turn = {};
   if (G.mp) mpStart(G); else ['D', 'G'].forEach(function (s) { drawCard(G, s, s + 'C'); drawCard(G, s, s + 'S'); }); if (G.pp) ['D', 'G'].forEach(function (s) { ppDraw(G, s); });
-  log(G, null, 'Turn ' + G.turn, 'turn');
+  log(G, null, 'Round ' + G.turn, 'turn');
   G.phase = 'company'; G.act = 'D';
   if (G.mp) mpGo(G); else handLimit(G, 'D') || handLimit(G, 'G');
 }
