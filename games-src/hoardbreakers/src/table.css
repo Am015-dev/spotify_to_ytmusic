@@ -286,3 +286,19 @@ html,body,#hb{background-color:var(--tab)}html{color-scheme:dark}#ledge{height:c
 /* a raised card is as tall as its whole text: it grows upwards */
 @media(min-width:900px){.card.sel .in{top:auto;height:auto;width:calc(var(--w)*1.5);left:calc(var(--w)*-.25)}.card.sel .fr{position:relative;inset:auto;min-height:var(--ch)}.card.sel .tx.all{overflow:visible}}
 @media(min-width:900px) and (max-width:1700px){.card.sel .in{width:calc(var(--w)*1.8);left:calc(var(--w)*-.4)}}/* so that the order never lies over its name */
+/* upright: the outer cards of the hand stay on the screen */
+@media(max-width:899px) and (orientation:portrait){.tall .pc{margin:0 -.95vw}}
+/* the camp on a phone held sideways: all heroes in one row, the rug and the hand side by side, nothing under the fold */
+@media(max-width:899px) and (max-height:500px) and (orientation:landscape){#page.setup.tall .fire{min-height:0}#page.setup.tall .aimsign{flex-direction:row;justify-content:center;align-items:baseline;gap:10px;top:3px;padding:1px 10px 3px}#page.setup.tall .aimsign b{font-size:16px}
+#page.setup.tall .line{display:flex;flex-wrap:nowrap;justify-content:safe center;top:30px;padding:4px 6px 0;overflow-x:auto;overflow-y:hidden}#page.setup.tall .who{width:auto;flex:1;min-width:0}#page.setup.tall .crowd .who{flex:none;min-width:74px}#page.setup.tall .who img{width:auto;max-width:100%;height:76px;margin:0;object-fit:contain}#page.setup.tall .who.look{transform:none}
+#page.setup.tall .seat{top:132px;left:6px;right:auto;flex-wrap:nowrap}#page.setup.tall .mix{top:132px;bottom:auto;right:6px;flex-direction:row}#page.setup.tall .mix button{position:static}
+#page.setup.tall .rug,#page.setup.tall .fan{top:190px;bottom:auto;width:49%;justify-content:center;padding:0;overflow:visible}#page.setup.tall .rug{left:2px;right:auto}#page.setup.tall .fan{right:2px;left:auto}#page.setup.tall .pc{width:9.4vw;height:112px;margin:0 -.3vw;font-size:13px}#page.setup.tall .hintl{top:308px;bottom:auto}
+#page.setup.tall .foot{bottom:6px;flex-direction:row;justify-content:space-between;padding:0 8px}#page.setup.tall .foot .lv,#page.setup.tall .foot .btns{margin:0;align-self:center}}
+/* a short upright phone: smaller heroes, so that no button lies on another */
+@media(max-width:899px) and (max-height:600px) and (orientation:portrait){#page.setup.tall .who img{width:auto;height:62px;margin:0}#page.setup.tall .seat{top:208px}#page.setup.tall .rug{top:262px}#page.setup.tall .fan{bottom:108px}#page.setup.tall .pc{height:80px}#page.setup.tall .hintl{display:none}}
+/* a phone has all piles on one spot: the lit one (End) takes the touch, not a pile that a tip points at */
+@media(max-width:899px){#piles>.lit{z-index:3}}
+@media(max-width:899px) and (max-height:600px) and (orientation:portrait){#page.setup.tall .pc .pic{height:32%}}
+@media(max-width:899px) and (min-height:601px) and (max-height:700px) and (orientation:portrait){#page.setup.tall .pc{height:102px}#page.setup.tall .hintl{bottom:258px}}
+/* a phone held sideways: the card of the adventure fits, its Close button too */
+@media(max-height:500px) and (orientation:landscape){.peek .bigc.place{max-height:96vh;overflow:auto}.peek .bigc.place>img,.peek .bigc.place>.pic{height:80px;object-fit:cover;flex:none}}
