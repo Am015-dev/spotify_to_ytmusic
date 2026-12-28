@@ -20,7 +20,7 @@ function gestures() { var P = {}, last = null;
   ['pointerup', 'pointercancel'].forEach(function (t) { addEventListener(t, function (e) { delete P[e.pointerId]; last = null; }); });
   host.addEventListener('wheel', function (e) { if (!L) return; e.preventDefault(); var r = host.getBoundingClientRect(); zoomAt({ x: e.clientX - r.left, y: e.clientY - r.top }, Math.exp(-e.deltaY * .0012)); apply(); }, { passive: false }); }
 function zoomAt(m, f) { var a = L.unproject(m.x, m.y); view.k = Math.max(fitV.k, Math.min(fitV.k * 3.2, view.k * f)); L.setView(view, W, H); var b = L.unproject(m.x, m.y); view.x += a.x - b.x; view.z += a.z - b.z; }
-function size() { var r = host.getBoundingClientRect(), w = Math.round(host.clientWidth), h = Math.round(host.clientHeight); if (!L || !w || !h || w === W && h === H) return; W = w; H = h; var was = fitV && view.k > fitV.k * 1.02 ? view.k / fitV.k : 1; fitV = L.fit(W, H); view = was > 1 ? { k: fitV.k * was, x: view.x, z: view.z } : Object.assign({}, fitV); apply(); }
+function size() { var r = host.getBoundingClientRect(), w = Math.round(host.clientWidth), h = Math.round(host.clientHeight); if (!L || !w || !h || w === W && h === H) return; W = w; H = h; var was = fitV && view.k > fitV.k * 1.02 ? view.k / fitV.k : 1; fitV = L.fit(W, H); L.setView(fitV, W, H); fitV.z -= Math.max(0, H - 1 - L.project(Q.MX, L.id === '3d' ? -.5 : 0, WWFlat.RIM.z1).y) / fitV.k; view = was > 1 ? { k: fitV.k * was, x: view.x, z: view.z } : Object.assign({}, fitV); apply(); }
 function apply() { var f = view.k / fitV.k; if (f <= 1.02) view = Object.assign({}, fitV); else { var hw = W / view.k / 2, hh = H / view.k / 2, cx = function (v, a, b, m) { return a > b ? m : Math.max(a, Math.min(b, v)); }; view.x = cx(view.x, Q.X0 - 1 + hw, Q.X1 + 1 - hw, fitV.x); view.z = cx(view.z, Q.Z0 - 1 + hh, Q.Z1 + 1.5 - hh, fitV.z); } $('#whole').hidden = f <= 1.02; L.setView(view, W, H); place(); }
 function place() { ov.setAttribute('viewBox', '0 0 ' + W + ' ' + H); for (var h = 0; h < Q.N; h++) { var s = '', y = L.top(h); for (var i = 0; i < 6; i++) { var c = Q.corner(h, i, .95), p = L.project(c.x, y, c.z); s += p.x.toFixed(1) + ',' + p.y.toFixed(1) + ' '; } polys[h].setAttribute('points', s); } pencils(); if (hold.onmove) hold.onmove(); }
 var PEN = {};
@@ -41,6 +41,6 @@ window.WWBoard = {
   // the box of a hex on the page
   box: function (h) { var r = polys[h].getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom, x: (r.left + r.right) / 2, y: (r.top + r.bottom) / 2 }; },
   // the phone drawer comes up: move the board so that this hex stays seen above it
-  lift: function (h, y) { var d = 0; if (h != null) d = Math.max(0, this.box(h).b + liftPx + 8 - y); liftPx = d; host.style.transform = d ? 'translateY(' + -d + 'px)' : ''; }
+  lift: function (h, y) { var d = 0; if (h != null) d = Math.max(0, this.box(h).b - host.getBoundingClientRect().top + host.offsetTop + 8 - y); liftPx = d; host.style.transform = d ? 'translateY(' + -d + 'px)' : ''; }
 };
 })();
