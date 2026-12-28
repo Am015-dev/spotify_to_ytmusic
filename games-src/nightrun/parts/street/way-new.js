@@ -98,7 +98,7 @@ ST.hook.step=function(S,dt,env){const pr=S.pr;if(S.way)S.pr=pr.filter(solid);   
   return r;};
 const gh0=F.guardHit;F.guardHit=function(n,fromX,src){const r=gh0.apply(this,arguments),S=F.S;if(r&&on()&&src==='mel:guard'&&S.way){const e=S.E.filter(q=>!q.dead&&q.id==='guard').sort((a,b)=>abs(a.x-S.P.x)-abs(b.x-S.P.x))[0];
     if(e&&!e.open){e.open=1;e.openT=S.time+3;S.gd.m=1;S.way.log.block++;learnt(S.way,'guard');IN.hitstop(70);IN.sfx('big');}}return r;};
-const hf0=F.hitFeel;F.hitFeel=function(e,d,src){if(hf0)hf0.apply(this,arguments);const S=F.S;if(!on()||!S.way||!src)return;if(!src.melee&&src.pierce&&d>=7&&(e.id==='rusher'||e.id==='gunner'))e.hp=0;if(src.melee&&e.id==='rusher'){e.hp=0;S.way.log.stab++;learnt(S.way,'knife');}};
+const hf0=F.hitFeel;F.hitFeel=function(e,d,src){if(hf0)hf0.apply(this,arguments);const S=F.S;if(!on()||!S.way||!src)return;if(!src.melee&&src.pierce&&d>=7&&(e.id==='rusher'||e.id==='gunner'))e.hp=0;if(e.open&&e.id==='guard'||e.state==='stun'&&e.id==='heavy')S.way.hn=(S.way.hn|0)+1;if(S.way.hn>5)learnt(S.way,'hit');if(src.melee&&e.id==='rusher'){e.hp=0;S.way.log.stab++;learnt(S.way,'knife');}};
 const bo0=F.post;F.post=function(S,dt){if(bo0)bo0.apply(this,arguments);if(!on()||!S.way)return;const P=S.P,W=S.way;S.note.t=0;
   for(const e of S.E)if(e.id==='gunner'&&!e.dead){if(e.tele>0){if(e._lz==null)e._lz=P.z;e.z+=clamp(e._lz-e.z,-5*dt,5*dt);}else e._lz=null;}   // his line is fixed the moment he aims
   if(P.dash>0)P.dashIF=Math.max(P.dashIF,.02);
@@ -112,23 +112,24 @@ const LINE='YOU ARE THE COURIER. THE KEY TO THE LEDGER IS BEHIND THE STATION DOO
 function txt(c,t,x,y,px,col){c.font='900 '+px+'px monospace';c.lineJoin='round';c.lineWidth=px*.2;c.strokeStyle='rgba(5,3,12,.92)';c.strokeText(t,x,y);c.fillStyle=col;c.fillText(t,x,y);}
 /* the one thing to say now: [action, word, x, foot height, depth, height over the feet] */
 function lesson(S,W){const P=S.P,D=W.done,L=S.E.filter(e=>!e.dead&&e.seen),near=(id,d)=>L.filter(e=>e.id===id&&abs(e.x-P.x)<d).sort((a,b)=>abs(a.x-P.x)-abs(b.x-P.x))[0],A=(k,w,e)=>[k,w,e.x,e.y,e.z,e.h];let e;
+  if(!D.hit&&(e=L.find(q=>q.id==='guard'&&q.open||q.id==='heavy'&&q.state==='stun')))return A('hit','HIT HIM',e);
   if(!D.guard&&(e=L.find(q=>q.id==='guard'&&q.state==='wind')))return A('guard','GUARD',e);
   if(!D.dash&&(e=L.find(q=>q.id==='heavy'&&(q.state==='wind'||q.state==='charge'))))return A('dash','DASH THROUGH',e);
   if(!D.bomb&&P.bombs>0&&L.filter(q=>q._pack).length>=3){e=L.filter(q=>q._pack)[1];return A('bomb','BOMB',e);}
   if(!D.step&&(e=L.find(q=>q.id==='gunner'&&(q.tele>0||q.state==='pop'))))return A('step','STEP ASIDE',{x:P.x,y:P.y,z:P.z,h:P.h});
-  if(!D.knife&&W.next>2&&(e=near('rusher',135)))return A('knife','KNIFE',e);
+  if(!D.knife&&W.next>2&&(e=near('rusher',135)))return A('knife','PUNCH',e);
   const q=W.bar.find(b=>b.x>P.x&&b.x-P.x<240);if(!D.jump&&q)return ['jump','JUMP',q.x,FL,P.z,q.h];
   if(!D.shoot&&(e=L[0])&&!(F.autoOn&&F.autoOn()))return A('shoot','SHOOT',e);
   if(!D.walk&&S.time>.4)return A('walk','GO',{x:P.x,y:P.y,z:P.z,h:P.h});
   return null;}
-function lamp(k){const L=IN.L();if(!L||!L.touch)return;for(const n in L.btn){const s=L.btn[n].style,v=k&&BTN[k]===n?'0 0 0 4px #ffd23a, 0 0 22px #ffd23a':'';if(s.boxShadow!==v)s.boxShadow=v;}}
+function lamp(k){const L=IN.L();if(!L||!L.touch)return;for(const n in L.btn){const s=L.btn[n].style,v=k&&BTN[k]===n?'0 0 0 4px #fff, 0 0 22px #fff':'';if(s.boxShadow!==v)s.boxShadow=v;}}
 function wayDraw(c,o){const S=F.S,W=S&&S.way,L=IN.L();if(!W||!L)return;const u=o.u,vw=o.vw,P=S.P,cam=S.camX,touch=L.touch,t=S.time;
   const m=lesson(S,W);lamp(m&&!S.end?m[0]:null);if(S.end)return;
   c.save();c.textAlign='center';c.textBaseline='alphabetic';
   const headY=(x,y,z,h)=>{const k=o.K*(RET.footmove?.85+.15*z:.9+.1*z);return o.my(y)-(1-z)*o.band-h*k*1.04;};
   if(m){const [k,w,x,y,z,h]=m,px=Math.max(22,touch?22:26)*u,s=touch||!KEY[k]?w:w+' ['+KEY[k]+']';c.font='900 '+px+'px monospace';const tw=c.measureText(s).width/2+8*u;
-    txt(c,s,clamp(x,cam+tw,cam+vw-tw),Math.max(o.t0+Math.max(150*u,(o.hudB||0)+26*u),headY(x,y,z==null?1:z,h)-12*u)+Math.sin(t*7)*3*u,px,'#ffd23a');W.word=s;}else W.word='';
-  for(const e of S.E)if(!e.dead&&(e.id==='guard'&&e.open||e.id==='heavy'&&e.state==='stun'))txt(c,'OPEN',e.x,Math.max(o.t0+140*u,headY(e.x,e.y,e.z==null?1:e.z,e.h)-10*u),22*u,'#7dff8a');
+    txt(c,s,clamp(x,cam+tw,cam+vw-tw),Math.max(o.t0+Math.max(150*u,(o.hudB||0)+26*u),headY(x,y,z==null?1:z,h)-12*u)+Math.sin(t*7)*3*u,px,'#fff');W.word=s;}else W.word='';
+  if(!window.PEOPLE)for(const e of S.E)if(!e.dead&&(e.id==='guard'&&e.open||e.id==='heavy'&&e.state==='stun'))txt(c,'OPEN',e.x,Math.max(o.t0+140*u,headY(e.x,e.y,e.z==null?1:e.z,e.h)-10*u),22*u,'#7dff8a');
   /* the way: DOOR, metres, arrow, bar */
   const hb=L.hud&&L.hud.hud||[],pn=hb[0]||{x:0,y:0,w:0,h:0},l=pn.x+pn.w+12*u,wide=vw-l>430*u,x0=cam+(wide?Math.max(l,vw/2-150*u):l),x1=cam+(wide?Math.min(vw-150*u,vw/2+190*u):vw-10*u),y0=o.t0+(wide?12:62)*u,w=x1-x0,big=wide?1.3:1,h=36*u*big;
   const gx=W.goal.x-30,left=Math.max(0,Math.ceil((gx-P.x)/PXM)),hold=!!S.lock&&!(S.win>0),open=!hold&&t-(W.go||0)<2.5;
@@ -141,5 +142,5 @@ function wayDraw(c,o){const S=F.S,W=S&&S.way,L=IN.L();if(!W||!L)return;const u=o
     const bh=ls.length*f*1.25+14*u,by=Math.max(o.t0+112*u,y0+h+8*u);c.fillStyle='rgba(5,3,12,.86)';c.fillRect(cam+vw/2-mw/2,by,mw,bh);c.fillStyle='#fff';ls.forEach((q,i)=>c.fillText(q,cam+vw/2,by+7*u+f*(1+i*1.25)));}
   c.restore();}
 const d0=F.SB.draw;F.SB.draw=function(c,o){d0.apply(this,arguments);if(on())wayDraw(c,o);};
-NR.on('footEnd',()=>lamp(null));
+NR.on('footEnd',()=>lamp(null));NR.on('footStart',()=>{const L=IN.L();if(L&&L.btn.melee&&on())L.btn.melee.textContent='PUNCH';});   // the owner's drawings are punches: every stranger said so
 })();

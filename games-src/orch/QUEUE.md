@@ -2,10 +2,14 @@
 Status: ready, running, look (coordinator looks), owner (waits for his yes), blocked, done (delete the row). Fails: after the 1st one model up, after an Opus fail: blocked. `PAUSED: no`
 | # | Job | Status | Model | Fails | Next |
 |---|---|---|---|---|---|
-| 1 | Nightrun flight: one live picture beside the taxi film | running | Opus | 0 | owner's yes before any other new 3D look |
-| 2 | Nightrun on foot WORLD, PEOPLE, WAY (Zeil, `?street=new`) | running | Opus | 0 | join, two strangers at 7 or more, test page, owner |
-| 3 | Overdrive start time | running | Opus | 0 | drive-check, test page, owner |
-| 4 | Redline rainy night in the real race | look | Opus | 0 | look at sheet and clip, blind beside the taxi film, owner |
+| 1 | Nightrun flight: one live scene beside the taxi film | running (round 1 of 5 on `games/test/nightrun-still/`) | Opus | 0 | owner's yes, then into the real flight |
+| 2 | Nightrun on foot: WORLD done 18:47; PEOPLE and WAY | running | Opus | 0 | join, two strangers at 7 or more, test page, owner |
+| 3 | Overdrive start time: done, on the test page | owner | - | 0 | question 1 |
+| 4 | Redline rainy night in the real race: done, `?look=film`, flat shapes lit differently, far from the film | blocked | - | 0 | by row 1 (no new look before his yes); not published |
 | 5 | Loosened battery brake into all games, ONE build | owner | Haiku | 0 | his word on the Nebula test page |
 | 6 | Overdrive live | owner | - | 0 | question 1 |
 | 7 | Contact sheets of held back games, one deploy | ready | Sonnet | 0 | free place |
+| 8 | The avenue behind the real Nightrun flight, `?sky=avenue` | running since 18:56 | Opus | 0 | look, test page, owner |
+| 9 | Overdrive: Frankfurt circuit fault, red beam in "nord" | running since 18:56 | Sonnet | 0 | test page |
+| 10 | Hoardbreakers: box E to a win, cut heroes, cut button | running since 18:56 | Sonnet | 0 | look, publish |
+| 11 | Clockwork Cadets: show my line, larger spaces | running since 18:56 | Sonnet | 0 | look, publish |
