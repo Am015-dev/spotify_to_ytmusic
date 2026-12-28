@@ -1,6 +1,6 @@
 # Rumpus Cup: the rules in our words
 Eight odd teams fight for one raft on a lake. Whoever stands on it gets knocked into the water and swims to the bench. Between the matches you choose cards and throw cards out; the matches play themselves.
-Sources: rule book of the box, its four-page play example, pictures of all cards, plans and trophies; the newer rule book of the second box says the same. RULING = an answer of the designer quoted on a public question page. OURS = the book is silent, our choice.
+Sources: rule book of the box, its four-page play example, pictures of all cards, plans and trophies; the newer rule book of the second box says the same. RULING = an answer of the designer quoted on a public question page. OURS = the book is silent, our choice. Checked again on 28 Dec from the book alone: `proof/rules-check/REPORT.md`; the answers marked RULING could not be found again.
 
 ## What Play starts
 8 decks: you and 7 rivals, five of the six sets, seven rounds and a final.
@@ -22,7 +22,7 @@ Sources: rule book of the box, its four-page play example, pictures of all cards
 | 6 | 2 of B, or 1 of C |
 | 7 | 2 of C |
 - Draw 5 from the pile, keep up to that many; keeping fewer or none is allowed. The rest goes to the box of thrown-off cards of its pile.
-- Once per round: throw off the cards in front of you and draw as many new ones from the same pile, before or after your first pick. You never change the pile (RULING).
+- Once per round: throw off the cards in front of you and draw as many new ones from the same pile, before or after your first pick. You never change the pile (book, page 3).
 - "When chosen" cards work now. The extra card comes from what lies there, or from the new cards after your swap; there is still one swap only (RULING). Card and price may be the chooser itself (OURS).
 - Then throw out any number of cards of your deck. A, B, C cards go to their thrown-off cards, start cards leave the game. No lower limit; an empty deck loses its match.
 - Empty pile: the thrown-off cards are shuffled and make the pile (the book does this when its card tray is full; a tray has no number, so OURS).
