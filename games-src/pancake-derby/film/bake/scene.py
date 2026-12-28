@@ -5,15 +5,15 @@ from kit import Kit, link, lin
 from mathutils import Vector, Matrix
 import importlib.util, os
 # size: the baked picture in page points (1 point = 1 px at the base window), at: where the middle of the ring lies in it, u: points a unit at the middle of the ring
-PLAN = dict(tall=dict(rx=3.08, rz=3.30, size=(524, 860), at=(262, 352), u=50.5, D=13.5, px=2.), wide=dict(rx=4.75, rz=2.75, size=(1500, 880), at=(750, 372), u=88., D=12., px=1.4))
-PITCH = math.radians(36); TOP = .27; SUN = Vector((-.84, .43, .16)).normalized()   # towards the sun
+PLAN = dict(tall=dict(rx=3.08, rz=3.30, size=(524, 860), at=(262, 352), u=50.5, D=13.5, px=2., wall=-9.4), wide=dict(rx=4.75, rz=2.75, size=(1500, 880), at=(750, 372), u=88., D=10.5, px=1.4, wall=-8.3))
+PITCH = math.radians(36); BACK = .30; TOP = .27; SUN = Vector((-.84, .43, .16)).normalized()   # towards the sun
 def ring(P):   # as in look/set.js: 16 even steps, forward runs left to right in front
     n = 720; a = np.arange(n + 1) / n * TAU; x, z = P['rx'] * np.sin(a), P['rz'] * np.cos(a); L = np.r_[0, np.cumsum(np.hypot(np.diff(x), np.diff(z)))]
     def pos(s): d = ((s - 8) / 16) % 1 * L[-1]; t = float(np.interp(d, L, a)); return P['rx'] * math.sin(t), P['rz'] * math.cos(t), math.atan2(math.sin(t) / P['rx'], math.cos(t) / P['rz'])
     return pos
-def cup_at(tall): return (-1.25, .15) if tall else (-2.45, .35)
-def pile_at(P, tall, on): m = -1 if on == 'first' else 1; return (m * (P['rx'] - .22), P['rz'] + .28) if tall else (m * (P['rx'] + .55), P['rz'] - .15)
-def out_at(tall, i): return (-1.42 + i * .60, 1.72) if tall else (-1.45 + i * .72, 1.02)
+def cup_at(tall): return (-1.35, .40) if tall else (-2.65, .45)
+def pile_at(P, tall, on): m = -1 if on == 'first' else 1; return (m * 2.52, 3.80) if tall else (m * (P['rx'] + .55), P['rz'] - .15)
+def out_at(tall, i): return (-1.50 + i * .60, 1.32) if tall else (-1.70 + i * .70, .86)
 
 def mug(k, x, z, s=1., col='#e8e2d4', band=None):
     c = F.china(col); pr = [(.0, .02), (.40, .0), (.46, .04), (.50, .25), (.52, .62), (.525, .90), (.50, .925), (.475, .90), (.47, .62), (.44, .22), (.38, .10), (.0, .09)]; k.lathe(x, .10 * s, z, [(a * s, b * s) for a, b in pr], c, n=64)
@@ -42,8 +42,25 @@ def flower(k, x, z):   # white daisies in a small bottle, far away
     for i in range(9):
         a, q, h = i * 2.4, .35 + .75 * R.random(), 2.3 + 1.1 * R.random(); t = (x + math.cos(a) * q, h, z + math.sin(a) * q * .7); k.tube([(x, .3, z), (x + math.cos(a) * .1, 1.5, z), t], .03, F.soft('#5f8a3a', .2), 6, 5); k.ball(*t, .12, .10, .12, F.soft('#f0b52a', .2), n=2)
         for j in range(12): b = j / 12 * TAU; k.ball(t[0] + math.cos(b) * .24, t[1], t[2] + math.sin(b) * .24, .16, .025, .06, F.soft('#fbf7ee', .4), (0, -b, .15), 2)
+def goal(k, S):   # finish between 16 and 1: two paper straws with a chequered band, and a chequered ribbon over the joint
+    x, z = S.pos(16.5)[:2]; b, w, r = F.soft('#2b2320', 0, .8), F.soft('#fbf5e8', .2, .8), F.soft('#c22b22', .1, .7); w0 = 1.42; zz = z - .98
+    for q in (-w0, w0):
+        k.can(q, 1.0, zz, .055, .055, 2.0, w, n=24)
+        for i in range(9): k.ring(q, .14 + i * .22, zz, .056, .024, r, (math.pi / 2 + .35, 0, 0), n=20, k=6)
+        k.lathe(q, 0, zz, [(0, 0), (.24, 0), (.25, .05), (.16, .13), (0, .14)], F.soft('#e8c07a', .3, .8, bump=.4), n=30)
+    n = 14
+    for i in range(n):
+        for j in range(3):
+            v = []; m = 5
+            for u in np.linspace(i / n, (i + 1) / n, m): X = -w0 + 2 * w0 * u; sag = .16 * (1 - (2 * u - 1) ** 2); f = .035 * math.sin(u * 15); v += [(X, 1.88 - sag - j * .17, zz + f), (X, 1.88 - sag - (j + 1) * .17, zz + f)]
+            k.raw(v, [(2 * a, 2 * a + 1, 2 * a + 3, 2 * a + 2) for a in range(m - 1)], b if (i + j) % 2 else w)
+    for i in range(12):
+        for j in range(2): k.box(x + (j - .5) * .13, TOP + .035, z - .74 + i * .13, .13, .012, .13, b if (i + j) % 2 else w, b=0)
+def chevrons(k, x, z):   # chocolate arrows on the cloth: this way round
+    c = F.sauce('#3a1608', .0)
+    for i in range(3): q = x - .62 + i * .58; k.tube([(q - .17, .045, z - .27), (q + .16, .05, z), (q - .17, .045, z + .27)], [.045, .075, .045], c, 14, 8)
 def room(S, tall):
-    k = Kit(); zb = -11.5; wall = M.paint('#8d9a94', .9, 0, .1, .3); fr = F.china('#efe8da', 0, .5)
+    k = Kit(); zb = S.P['wall'] + 2.6; wall = M.paint('#8d9a94', .9, 0, .1, .3); fr = F.china('#efe8da', 0, .5)
     k.box(0, -9, zb - 4, 60, .3, 40, M.wood('#5a3a22', 'x', .6, .3), b=0); k.box(0, -4.6, zb - 2.6, 60, 9.4, .3, wall, b=0); k.box(0, -.20, zb - 2.0, 30, .22, 1.3, fr, b=.05)   # wall under the sill
     for x in (-13, -6.5, 0, 6.5, 13): k.box(x, 6, zb - 2.8, .35, 14, .3, fr, b=.03)
     for y in (2.6, 6.2): k.box(0, y, zb - 2.8, 30, .22, .25, fr, b=.03)
@@ -59,19 +76,20 @@ def build(tall):
     F.cloth(-X, X, zb + .35, zf, [(0, 0, rx + 1.0, rz + 1.0)] + [(*pile_at(P, tall, o), 1.0, 1.1) for o in ('first', 'last')], n=620 if tall else 820)
     for s in range(1, 17): x, z, yaw = S.pos(s); F.slice_(x, z, yaw * 1.0 + R.uniform(-.05, .05), s, s)
     # inside the ring: coffee, melting butter
-    jam, syr, juice, marm = F.sauce('#b3101c', .55), F.sauce('#a04408', .62), F.sauce('#ff9a14', .4), F.sauce('#f07a0c', .55)
-    if tall: S.steam = (1.12, 1.05, -.35); mug(k, 1.12, -.35, 1.0); butterdish(k, -.55, -1.62, .78, -.25)
-    else: S.steam = (2.45, 1.2, .05); mug(k, 2.45, .05, 1.12); butterdish(k, .25, -.62, .92, -.2)
+    jam, syr, juice, marm = F.sauce('#8f0d18', .5), F.sauce('#8a3a08', .6), F.soft('#f0a22e', .5, .25, .3, .05), F.sauce('#c85a0c', .5)
+    if tall: S.steam = (.62, 1.05, -.95); mug(k, .62, -.95, .95); butterdish(k, -1.12, -1.30, .60, -.25)
+    else: S.steam = (1.55, 1.2, -.50); mug(k, 1.55, -.50, 1.05); butterdish(k, -.75, -.72, .85, -.2)
     for o in ('first', 'last'): x, z = pile_at(P, tall, o); board(k, x, z, o.capitalize(), -.10 if o == 'first' else .10)
     ging = M.cloth('#b3392e', 60)
     if tall:
-        jar(k, -3.0, -4.75, 1.05, jam, ging); jug(k, 2.75, -4.8, 1.05, syr); jar(k, -1.3, -5.6, .85, marm, ging); k.lathe(1.1, 0, -5.6, [(0, .03), (.44, .03), (.56, 1.35), (0, 1.36)], juice, n=40); k.lathe(1.1, .0, -5.6, [(0, 0), (.48, 0), (.62, 1.75)], F.pane(), n=40); flower(k, -4.7, -5.7); jar(k, 4.6, -5.2, 1.1, juice, None)
+        jar(k, -3.0, -4.75, 1.05, jam, ging); jug(k, 2.95, -4.75, 1.05, syr); jar(k, -1.75, -5.6, .85, marm, ging); k.lathe(1.75, 0, -5.7, [(0, .03), (.44, .03), (.56, 1.35), (0, 1.36)], juice, n=40); k.lathe(1.75, .0, -5.7, [(0, 0), (.48, 0), (.62, 1.75)], F.pane(), n=40); flower(k, -4.7, -5.7); jar(k, 4.6, -5.2, 1.1, juice, None)
         fr = [(-3.6, -3.55, .30), (3.75, -3.2, .27), (4.1, -2.75, .22)]; spoon(k, 1.9, 5.15, .25, 1.0); spoon(k, -1.0, 5.55, .12, 1.05, True); fr += [(-3.3, 4.85, .33), (-2.65, 5.2, .28)]; bl = [(3.6, 5.1), (3.9, 4.75), (3.2, 5.45), (-3.7, 3.3), (4.2, 5.3), (0.2, 4.95), (3.35, 2.7)]
     else:
         jar(k, -5.9, -3.7, 1.15, jam, ging); jug(k, 5.9, -3.5, 1.2, syr); jar(k, -4.0, -4.8, .95, marm, ging); k.lathe(4.1, 0, -5.0, [(0, .03), (.46, .03), (.58, 1.4), (0, 1.41)], juice, n=40); k.lathe(4.1, 0, -5.0, [(0, 0), (.5, 0), (.64, 1.8)], F.pane(), n=40); flower(k, -7.9, -5.2); jar(k, 7.7, -5.0, 1.2, marm, ging)
         k.lathe(-8.0, 0, .3, [(0, .03), (1.2, .03), (1.75, .2), (1.78, .24), (1.72, .25), (1.2, .1), (0, .08)], F.china(), n=80); fr = [(-7.6, .2, .36), (-8.3, -.2, .33), (-8.5, .75, .35), (-7.8, .95, .30), (-6.3, 3.4, .30), (6.9, -1.6, .3)]; spoon(k, 7.6, 2.4, 1.15, 1.25); spoon(k, 8.7, 2.0, 1.25, 1.25, True); bl = [(6.9, 1.0), (7.25, .7), (7.3, 1.25), (-6.1, 3.9), (-3.4, 4.2), (3.6, 4.1), (6.6, -2.2)]
     for i, (x, z, s) in enumerate(fr): F.strawberry(k, x, s * (.95 if not (not tall and i < 4) else 1.3), z, s, (1.35 + .3 * math.sin(i * 2.1), 0, i * 1.9))
     for i, (x, z) in enumerate(bl): F.blueberry(k, x, .15, z, .155, (.5 * math.sin(i), i, .6))
+    goal(k, S); chevrons(k, 0, rz - 1.12)
     def spot(r):
         if r.random() < .6: x, z, _ = S.pos(r.uniform(0, 16)); q = r.choice((-1, 1)) * r.uniform(.6, 1.1); l = math.hypot(x, z); return x * (1 + q / l), z * (1 + q / l), .03
         return r.uniform(-rx - 1.5, rx + 1.5), r.uniform(-rz - 1, rz + 1.6), .03

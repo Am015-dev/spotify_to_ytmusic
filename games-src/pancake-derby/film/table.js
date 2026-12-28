@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var A0 = window.PD_FILM, W = window.PDW, SH = A0.sheet, SW = A0.shadow, clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; }, lerp = function (a, b, u) { return a + (b - a) * u; }, ease = function (u) { u = clamp(u); return u * u * (3 - 2 * u); };
-  var LAY = .437, LEG = .3, TAU = Math.PI * 2, IMG = {}, P, cv, c, WW, HH, dpr = 1, v = { k: 1, x: 0, y: 0 }, bg, dark, mask, tmp, tint = {}, len, raf = 0, last = 0, lastDraw = 0, now = 0, busyTo = 0, idleTo = 0, jobs = [], still = false, frames = 0;
+  var BACK = .30, LAY = .564, LEG = .3, TAU = Math.PI * 2, IMG = {}, P, cv, c, WW, HH, dpr = 1, v = { k: 1, x: 0, y: 0 }, bg, dark, mask, tmp, tint = {}, len, raf = 0, last = 0, lastDraw = 0, now = 0, busyTo = 0, idleTo = 0, jobs = [], still = false, frames = 0;
   var A = [], st = {}, go = null, fx = {}, mood = {}, naps = {}, out = [], piles = { first: [], last: [] }, die = null, cup = { x: 0, y: 0, r: 0 }, glow = [], bits = [];
   var TB = window.TB = { speed: 1, on: function () { }, flat: false, ready: false, err: '' };
   function pic(n) { return IMG[n] ? Promise.resolve(IMG[n]) : new Promise(function (ok, no) { var i = new Image(); i.onload = function () { IMG[n] = i; ok(i); }; i.onerror = function () { no(new Error(n)); }; i.src = 'art/' + n + '.webp?v=' + A0.v; }); }
@@ -16,7 +16,7 @@
   function pos(s) { var n = 720, d = (((s - 8) / 16) % 1 + 1) % 1 * len[n], i = 0; while (len[i + 1] < d) i++; var a = (i + (d - len[i]) / (len[i + 1] - len[i])) / n * TAU; return { x: P.rx * Math.sin(a), z: P.rz * Math.cos(a), yaw: Math.atan2(Math.sin(a) / P.rx, Math.cos(a) / P.rz) }; }
   function base(x, y, z) { var C = P.cam, a = y - C.o[1], b = z - C.o[2], d = -(a * C.z[1] + b * C.z[2]); return [C.cx + C.f * (x - C.o[0]) / d, C.cy - C.f * (a * C.y[1] + b * C.y[2]) / d, C.f / d]; }
   function at(x, y, z) { var q = base(x, y, z); return [q[0] * v.k + v.x, q[1] * v.k + v.y, q[2] * v.k]; }   // third: points a unit there
-  function spot(s, y) { var p = pos(s); return [p.x, P.top + (y || 0), p.z - .2]; }
+  function spot(s, y) { var p = pos(s); return [p.x, P.top + (y || 0), p.z - BACK]; }
 
   /* ---- the clock ---- */
   function wake(sec) { busyTo = Math.max(busyTo, now + (sec || .4)); idleTo = performance.now() + 20000; if (!raf && TB.ready) { last = 0; raf = requestAnimationFrame(tick); } }
@@ -51,7 +51,7 @@
   }
   function blot(x, y, z, w, a) { var p = at(x, y, z), g = c.createRadialGradient(0, 0, 0, 0, 0, 1); g.addColorStop(0, 'rgba(38,16,4,' + a + ')'); g.addColorStop(.55, 'rgba(38,16,4,' + a * .6 + ')'); g.addColorStop(1, 'rgba(38,16,4,0)'); c.setTransform(dpr * w * p[2], 0, 0, dpr * w * p[2] * .6, dpr * p[0], dpr * p[1]); c.fillStyle = g; c.fillRect(-1, -1, 2, 2); }
   function look(id) {   // where a racer is now and which picture it shows
-    var a = A[id], g = go && go.g.indexOf(id) >= 0 ? go : null, i = a.i, n = a.n, y = cur(a), p = pos(g ? g.slot : a.slot), o = { id: id, i: i, x: p.x, z: p.z - .2, y: P.top + y, z0: p.z + (g ? .02 : 0), r: 0, sq: 0, flip: false, dx: 0 }, ld = fx.land, ht = fx.hit, up = mood[id] === 'up' && i === n - 1, dt, sway = 0, t = now;
+    var a = A[id], g = go && go.g.indexOf(id) >= 0 ? go : null, i = a.i, n = a.n, y = cur(a), p = pos(g ? g.slot : a.slot), o = { id: id, i: i, x: p.x, z: p.z - BACK, y: P.top + y, z0: p.z + (g ? .02 : 0), r: 0, sq: 0, flip: false, dx: 0 }, ld = fx.land, ht = fx.hit, up = mood[id] === 'up' && i === n - 1, dt, sway = 0, t = now;
     if (g) { o.y += g.y + (n > 1 && g.type !== 'slide' ? LEG * (i ? 1 : 0) : 0); var step = g.type === 'slide' ? 0 : (g.u < .5) === (g.odd === 1); sway = g.type === 'stick' ? .12 * Math.sin(t * 26) : g.type === 'slide' ? -.5 * Math.sin(g.u * Math.PI) : .30 * Math.sin(g.u * Math.PI * 2);
       o.p = n === 1 ? (g.type === 'slide' ? 'up' : step ? 'run1' : 'run2') : i === 0 ? (g.type === 'slide' ? 'load' : step ? 'car1' : 'car2') : i === n - 1 ? 'whee' : 'load'; var d = pos(g.slot + .02 * g.dir).x - p.x; o.flip = n > 1 && i ? false : d < 0; if (g.type === 'hop') o.sq = g.u < .2 ? .20 * Math.sin(g.u / .2 * Math.PI) : -.07 * Math.sin((g.u - .2) / .8 * Math.PI); if (n === 1) o.r = (d < 0 ? 1 : -1) * (g.type === 'slide' ? .22 : 0); }
     else {
@@ -75,7 +75,7 @@
     ['first', 'last'].forEach(function (on) { piles[on].forEach(function (e, i) { S.push([P[on][1] - .9 + i * .001, function () { sprite2(card(e.s), at(P[on][0] + (i % 3 - 1) * .05, .12 + i * .035 + (e.y || 0), P[on][1] - .10 + (i % 2) * .04), 'card', ((i * 1.7) % 1 - .5) * .25); }]); }); });
     S.push([P.cup[1], function () { blot(P.cup[0], 0, P.cup[1], .55, .30 * (1 - clamp(cup.y))); sprite('props', 'cup', at(P.cup[0] + cup.x, cup.y, P.cup[1]), 1, { r: cup.r, y0: .45 }); }]);
     D().forEach(function (d) { S.push([d.z + (d.top ? .4 : 0), function () { if (d.y < .2) blot(d.x, 0, d.z, .42 * d.s, .35); sprite('props', d.pic, at(d.x, d.y, d.z), d.s); }]); });
-    L.forEach(function (o) { S.push([o.z0 + o.i * .001 + (go && go.g.indexOf(o.id) >= 0 && go.over ? .5 : 0), function () { if (!o.i) { var h = o.y - P.top; if (h < .5) blot(o.x, P.top, o.z + .05, .72, .42 * (1 - h * 2)); } sprite('racers', o.id + '-' + o.p + '-' + o.v, at(o.x + o.dx, o.y, o.z), 1, { r: o.r, sq: o.sq, flip: o.flip, y0: o.p === 'stand' || o.p === 'up' ? 0 : .2 }); }]); });
+    L.forEach(function (o) { S.push([o.z0 + o.i * .001 + (go && go.g.indexOf(o.id) >= 0 && go.over ? .5 : 0), function () { if (!o.i) { var h = o.y - P.top; if (h < .5) blot(o.x, P.top, o.z + .05, .74, .42 * (1 - h * 2)); } sprite('racers', o.id + '-' + o.p + '-' + o.v, at(o.x + o.dx, o.y, o.z), 1, { r: o.r, sq: o.sq, flip: o.flip, y0: o.p === 'stand' || o.p === 'up' ? 0 : .2 }); }]); });
     S.push([P.steam[2] + .3, steam]); S.sort(function (a, b) { return a[0] - b[0]; }).forEach(function (s) { s[1](); }); strands(); puffs(); c.setTransform(1, 0, 0, 1, 0, 0);
   }
   function D() {   // all dice that can be seen

@@ -3,10 +3,10 @@ make(who, pose) -> root (an empty on the ground). Poses: stand, run1, run2, up (
 import food as F, bpy, math, numpy as np, kit, mats as M
 from food import TAU, sm
 from kit import Kit, noise, fbm, lin
-R, H, LEG = .665, .47, .30   # radius, thickness, legs
+R, H, LEG = .64, .60, .30   # radius, thickness, legs
 WHO = ['blueberry', 'matcha', 'strawberry', 'honey', 'plum', 'cocoa', 'cream']
-C = dict(blueberry=('#a9bcf0', '#8b8cc4', '#5c4668', '#1b2a86', '#27408f', '#ffcf3a'), matcha=('#c6d97c', '#a3b348', '#6f6a22', '#f7efe0', '#4f7a24', '#e2572f'), strawberry=('#ffb3b2', '#f08f78', '#b4583a', '#c00f22', '#b3203c', '#fff3e6'),
-         honey=('#ffe89a', '#f0b545', '#b0641a', '#f5a800', '#b06a00', '#2b8f88'), plum=('#cba6ea', '#a678b4', '#643450', '#54146c', '#5d2585', '#f0a83a'), cocoa=('#7a4a2c', '#5a3018', '#381a0c', '#2a1006', '#3f1f10', '#e8a0b8'), cream=('#f7dfa6', '#e8b65c', '#c07e28', '#b8590c', '#a06a26', '#4c74c8'))
+C = dict(blueberry=('#8fa8f2', '#c4a07e', '#7a4a32', '#17258a', '#2443a8', '#ffcf3a'), matcha=('#b4d64e', '#b0ac44', '#7a5a1c', '#f7efe0', '#4f8a24', '#e2572f'), strawberry=('#ff93a0', '#f09a78', '#ac5430', '#c00f22', '#c0203c', '#fff3e6'),
+         honey=('#ffe27a', '#efb044', '#a55a14', '#f5a800', '#b06a00', '#2b8f88'), plum=('#bd86ee', '#c69a84', '#7c4836', '#54146c', '#6a2a9a', '#f0a83a'), cocoa=('#7a4a2c', '#5a3018', '#381a0c', '#2a1006', '#3f1f10', '#e8a0b8'), cream=('#f7dfa6', '#e8b65c', '#c07e28', '#b8590c', '#a06a26', '#4c74c8'))
 PR = np.array([(0, .5), (.45, .5), (.70, .49), (.88, .45), (.965, .33), (1, .12), (1, -.12), (.965, -.33), (.88, -.45), (.70, -.49), (.45, -.5), (0, -.5)])
 _t = np.r_[0, np.cumsum(np.hypot(*np.diff(PR, axis=0).T))]; _t /= _t[-1]
 def prof(s): s = np.asarray(s, float); a = np.stack([sum(np.interp(np.clip(s + d, 0, 1), _t, PR[:, i]) for d in (-.03, -.015, 0, .015, .03)) / 5 for i in (0, 1)], -1); a[..., 0] = np.where(s <= 0, 0, np.where(s >= 1, 0, a[..., 0])); return a
@@ -28,7 +28,7 @@ def body(who, par, load, seed):
 def polar_(n, m): return [(i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j) for i in range(m - 1) for j in range(n)][::1]
 def cover(k, who, seed, head):   # sauce on top, running down the rim in drops; upright only as hair over the forehead
     n, m = 170, 20; a = np.arange(n) / n * TAU; wav = .5 + .5 * np.sin(a * 8 + seed * 3) * np.cos(a * 3 + seed); front = sm(np.sin(a), .55, .92); back = sm(-np.sin(a), .0, .5)
-    s1 = .245 + .20 * wav ** 1.9 - .03 * front; s0 = (.27 - (.10 + .035 * np.sin(a * 7 + seed)) * back) if head else 0 * a; s1 = np.where(back > .02, s1, s0 + .02) if head else s1; v = []
+    s1 = .250 + (.20 if head else .25) * wav ** 1.7 - .03 * front; s0 = (.27 - (.10 + .035 * np.sin(a * 7 + seed)) * back) if head else 0 * a; s1 = np.where(back > .02, s1, s0 + .02) if head else s1; v = []
     for i in range(m):
         t = i / (m - 1); p = prof(s0 + (s1 - s0) * t); d = .040 * np.sin(np.pi * np.clip(t * (1 if head else .5) + (0 if head else .5), 0, 1)) ** .45 * (1 + 1.1 * t ** 3 * wav) - .008; nx = sm(p[:, 0], .62, 1.); ny = np.where(p[:, 1] > 0, 1 - nx * .6, 0); q = p[:, 0] * R * 1.012 + nx * d; v += list(np.c_[q * np.cos(a), p[:, 1] * H + ny * d, q * np.sin(a)])
     k.raw(v, [t for t in F.polar(n, m, False) if not head or back[t[0] % n] > .02 and back[t[1] % n] > .02], F.sauce(C[who][3], .15 if who != 'honey' else .4) if who != 'matcha' else F.soft('#fbf3e4', .4, .4, .2))
@@ -77,7 +77,7 @@ def mouth(k, who, P, w, kind):   # P(u, v) -> point on the skin, u right, v up, 
     k.tube([P(u, v, .012) for u, v in ring_ + ring_[:1]], .017, F.soft(C[who][2], .2), 8, 2)
 def limb(k, who, pts, r=.052, hand=True, thumb=1):
     m = F.soft(C[who][4], .2, .38, .35, .03); k.tube(pts, r, m, 14, 8)
-    if hand: x, y, z = pts[-1]; k.ball(x, y, z, .098, .092, .085, F.soft('#fff4e4', .35, .45, .1, .03), n=3); k.ball(x - .06 * thumb, y + .065, z + .03, .040, .055, .038, F.soft('#fff4e4', .35, .45, .1, .03), n=2)
+    if hand: x, y, z = pts[-1]; k.ball(x, y, z, .098, .092, .085, m, n=3); k.ball(x - .06 * thumb, y + .065, z + .03, .040, .055, .038, m, n=2)
 def shoe(k, who, x, y, z, yaw=0, pitch=0):
     A = kit.mat4((x, y, z), (pitch, yaw, 0)); v, f = kit._ico(4); q = v.copy(); q[:, 1] = np.where(q[:, 1] < 0, q[:, 1] * .55, q[:, 1] * (1 - .30 * sm(v[:, 2], 0, 1))); k.raw(q * (.105, .10, .165) + (0, .065, .05), f, F.soft(C[who][5], .15, .30, .5, .02), A); v2 = np.sign(v) * np.abs(v) ** .6; k.raw(v2 * (.100, .022, .150) + (0, .018, .05), f, F.soft('#f7efe0', .1, .5), A)
 def make(who, pose):
@@ -98,12 +98,12 @@ def make(who, pose):
             if sy: x, y, z, pt = sy[j]; e = (x, y + .08, z); kn = ((a[0] + x) / 2 + .10, max(.16, (a[1] + y) / 2 + .03), (a[2] + z) / 2 + .10); limb(k, who, [a, kn, e], .055, False); shoe(k, who, x, y, z, 1.0, -pt)
             else: t = pose == 'up'; x = s * (.25 if not t else .30); limb(k, who, [a, (x + s * .02, .19, .0), (x, .08, .02)], .055, False); shoe(k, who, x, 0, .04, s * .35)
     else:
-        car = pose[:3] == 'car'; load = pose in ('load', 'car1', 'car2'); y0 = (LEG if car else 0) + H / 2; J = kit.empty((0, y0, 0), root); J.scale = (1.045, .93, 1.045) if load else (1, 1, 1); body(who, J, load, seed); g = Kit(); h = H / 2
+        car = pose[:3] == 'car'; load = pose in ('load', 'car1', 'car2'); y0 = (LEG if car else 0) + H / 2; J = kit.empty((0, y0, 0), root); J.scale = (1.04, .94, 1.04) if load else (1, 1, 1); body(who, J, load, seed); g = Kit(); h = H / 2
         if not wa: cover(g, who, seed, False)
         else: F.puddle(g, 0, h - .03, 0, .44, .07, F.sauce(C[who][3], .3), seed, 1.1, .2); g.tube([(s * .30, h - .01, .42) for s in (1,)] + [(.31, h - .02, .60), (.32, h - .16, .70)], [.05, .06, .075], F.sauce(C[who][3], .3), 14, 6)
         if not load: fruit(g, who, kit.mat4((0, h + .0, -.12)), True)
-        zf = R * (1.0 if not wa else .99); rim = lambda u, v, d=0: (math.sin(u / R) * (zf + d) if not wa else u, v, (math.cos(u / R) if not wa else 1.) * (zf + d + .030)); r = .15 if load else .165; ex = .205; ez = zf * .93; yy = .13 if load else .15
-        eyes(g, who, [(-ex, yy, ez), (ex, yy, ez)], r, dict(load=(0, .10), ride=(0, .1), whee=(0, .3)).get(pose, (.30, .1)), dict(load=.55, ride=.40).get(pose, 0), 1.1); mouth(g, who, lambda u, v, d=0: rim(u, v - .075 + (0 if load else .0), d), .125 if load else .135, 'groan' if load else 'smile'); g.obj('face', J)
+        zf = R * (1.0 if not wa else .99); rim = lambda u, v, d=0: (math.sin(u / R) * (zf + d) if not wa else u, v, (math.cos(u / R) if not wa else 1.) * (zf + d + .030)); r = .150 if load else .165; ex = .205; ez = zf * .93; yy = .115 if load else .15
+        eyes(g, who, [(-ex, yy, ez), (ex, yy, ez)], r, dict(load=(0, .10), ride=(0, .1), whee=(0, .3)).get(pose, (.30, .1)), dict(load=.55, ride=.40).get(pose, 0), 1.1); mouth(g, who, lambda u, v, d=0: rim(u, v - .115, d), .125 if load else .135, 'groan' if load else 'smile'); g.obj('face', J)
         s0 = R * .95
         for s in (-1, 1):
             if pose == 'whee': limb(k, who, [(s * s0, y0, .1), (s * (R + .20), y0 + .22, .14), (s * (R + .12), y0 + .52, .16)], thumb=s)
@@ -115,4 +115,4 @@ def make(who, pose):
 def table(S, spec):   # figures standing in the set, for a still: 'who:pose:slot:height,...'
     import scene
     for t in spec.split(','):
-        w, p, s, y = t.split(':'); x, z, _ = S.pos(float(s)); r = make(WHO[int(w)], p); r.location = (x, scene.TOP + float(y), z - .20)
+        w, p, s, y = t.split(':'); x, z, _ = S.pos(float(s)); r = make(WHO[int(w)], p); r.location = (x, scene.TOP + float(y), z - scene.BACK)
