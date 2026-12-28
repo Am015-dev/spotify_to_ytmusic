@@ -61,6 +61,10 @@ function figMoves(pi){if(G.co)return coFigMoves(pi);const c=G.cur,p=P(pi),T=G.ti
   if(!c.esc)for(const f of G.figs){if(f.p!==pi||!isFol(f.k))continue;const r=find(f.s),F=G.fd[r];if(!F||F.ty!=='C'||!F.sg||F.done)continue;if(escOpen(r))o.push({act:'esc',s:f.s,k:f.k})}
   // the festival (switch fe): every own figure on the map but a granary may be sent home; that is the figure of the turn (see doBack)
   if(TT[T.t].fes)for(const f of G.figs)if(f.p===pi&&f.k!=='brn')o.push({act:'back',s:f.s,k:f.k});
+  // also out of a quarter of the capital without the overseer, or off a crown space; prisoners stay
+  if(TT[T.t].fes&&G.comb){const one=(L,x)=>[...new Set(L.filter(f=>f.p===pi).map(f=>f.k))].forEach(k=>o.push({act:'back',...x,k}));
+    if(G.cap)for(const q of CPQ)if(q!==G.cap.ov)one(G.cap.q[q],{q});
+    if(G.whl)G.whl.cr.forEach((C,w)=>one(C,{w}))}
   if(G.ex.ri)riMoves(pi,T,o);
   if(G.toll&&!c.figPlaced)for(const k of G.order)if(!G.toll.at.includes(k)&&crossing(G.tiles[k].t))o.push({act:'toll',k});
   return o}
@@ -73,7 +77,10 @@ function doEsc(m){const c=G.cur,p=P(c.p);const f=G.figs.find(q=>q.s===m.s&&q.k==
   sprGone(f);
   c.esc=1;lg(`${p.nm}’s ${FIGN[f.k]} slips out of the besieged town and goes home.`,'good');fx('esc',{p:c.p});sendHome([f])}
 // the festival: a figure of mine goes home from the map, without points; it is the figure of the turn
-function doBack(m){const c=G.cur,p=P(c.p);const f=G.figs.find(q=>q.s===m.s&&q.k===m.k&&q.p===c.p);
+function doBack(m){const c=G.cur,p=P(c.p);
+  if(m.s==null){const L=m.q?G.cap.q[m.q]:G.whl.cr[m.w];L.splice(L.findIndex(q=>q.p===c.p&&q.k===m.k),1);p.sup[m.k]++;
+    lg(`${p.nm}’s ${FIGN[m.k]} leaves the ${m.q?m.q+' of the capital':'wheel'} for the festival.`,'big');fx('back',{p:c.p});finishTurn();return}
+  const f=G.figs.find(q=>q.s===m.s&&q.k===m.k&&q.p===c.p);
   sprGone(f);
   lg(`${p.nm}’s ${FIGN[f.k]} goes home for the festival.`,'big');fx('back',{p:c.p});sendHome([f]);finishTurn()}
 // little buildings (switch lb): the house takes the figure step; the building stays on the tile
@@ -275,6 +282,9 @@ function capOutStart(c){if(!G.cap)return false;
   const roots=[...finRoots(c),...finPriories(c)].filter(r=>CAPQ[G.fd[r].ty]);
   const coq=[];for(const r of roots){const q=CAPQ[G.fd[r].ty];if(G.cap.ov===q)continue;
     for(let i=1;i<=G.np;i++){const p=(c.p+i)%G.np;if(G.cap.q[q].some(f=>f.p===p))coq.push({r,q,p})}}
+  // a field with a granary is about to be scored: the market may send farmers there too
+  if(G.comb&&G.cap.ov!=='market')for(const r of new Set(G.figs.filter(f=>f.k==='brn').map(f=>find(f.s))))if(figsIn(r).some(f=>isFol(f.k)))
+    for(let i=1;i<=G.np;i++){const p=(c.p+i)%G.np;if(G.cap.q.market.some(f=>f.p===p))coq.push({r,q:'market',p})}
   if(!coq.length)return false;
   c.coq=coq;G.step='capout';lg('The capital’s figures may go onto the features this tile finishes.','big');capoutNext();return true}
 // the scoring of the turn, after the capital's questions about the figures that leave the quarters (see capOutStart)
@@ -374,7 +384,7 @@ function phMoves(pi,T,o){const c=G.cur,p=P(pi),nf=G.rules&&G.rules.nofield;if(p.
 function afterKeeps(){if(norseAsk())return;const c=G.cur;
   payKeeps();
   // the royal messages (switch ms): after all scoring of the turn (keeps and gold), before the signs and the carts
-  if(G.ex.ms){if(G.ex.go)goldShare(c);if(msgNext())return}
+  if(G.ex.ms){if(G.ex.go)goldShare(c);if(mkAsk()||msgNext())return}
   const sk=signDue(c);if(sk){c.sgn=1;G.sq={kind:sk,add:null,ask:[]};G.step='sign';lg(`The sign on “${TT[G.tiles[c.k].t].n}” calls on the ${SIGNW[sk]}.`,'big');return}
   if(c.carts&&c.carts.length){c.carts.sort((a,b)=>(a.p-c.p+G.np)%G.np-(b.p-c.p+G.np)%G.np);nextCart();return}
   endTurn()}

@@ -20,12 +20,13 @@ function newGame(mode, o) {
   if (mode === 'solo') { players = [{ name: 'You', ai: null }]; solo = { difficulty: cfg.solo, harder: (cfg.solov = o.solov || '').split(',').filter(Boolean) }; }
   else if (mode === 'tutorial') { players = [{ name: 'You', ai: null }, { name: PNAMES[0], ai: 'easy' }]; }
   else if (mode === 'guided') { players = [{ name: 'You', ai: null }, { name: PNAMES[0], ai: 'normal' }]; }   // the first real game: the default (gentle builder) rival, never the random one
-  else if (mode === 'hot') { players = []; for (let i = 0; i < cfg.np; i++) players.push({ name: (cfg.names && cfg.names[i]) || 'Player ' + (i + 1), ai: null }); }
+  else if (mode === 'hot') { players = []; for (let i = 0; i < cfg.np; i++) players.push({ name: (cfg.names && cfg.names[i]) || (i > 3 ? PNAMES[i] : 'Player ' + (i + 1)), ai: i > 3 ? cfg.level : null }); }
   else if (mode === 'net') { players = o.players; }
   else if (mode === 'ai') { players = []; for (let i = 0; i < cfg.np; i++) players.push({ name: PNAMES[i], ai: cfg.level }); if (cfg.np < 2) players.push({ name: PNAMES[1], ai: cfg.level }); }
   else { players = [{ name: 'You', ai: null }]; for (let i = 1; i < cfg.np; i++) players.push({ name: PNAMES[i - 1], ai: (o.levels && o.levels[i - 1]) || cfg.level }); }
   if (o.camp && mode === 'vs') { const cn = o.camp.names || []; players.forEach((p, i) => { if (i > 0 && cn[i - 1]) p.name = cn[i - 1]; }); }
   if (!o.camp && ['vs', 'solo', 'hot', 'ai'].includes(mode)) cfg.boxes = o.boxes || (/[?&]scn=/.test(location.search) ? {} : boxesOn());   // add-on boxes: never in the story, the lessons or the guided first game
+  if (players.length > 4 && cfg.boxes) cfg.boxes = HB.crowdBoxes(cfg.boxes, players.length);   // 5 and 6 seats belong to the jubilee box
   if (cfg.spider) cfg.boxes = HB.SPIDER.with(cfg.spider, cfg.boxes);
   G = HB.newGame({ players, solo, seed: UI.seed != null ? UI.seed : undefined, boxes: cfg.boxes, spider: cfg.spider });
   if (o.camp) campTwist(o.camp);
@@ -52,7 +53,7 @@ function overTable(ov) {
   const ord = overOrder(ov);
   let of = s => ov.scores[s]; if (G.grim) { const g = ov.grim, i = ord.findIndex(s => ov.scores[s].total <= g.total), x = { cards: g.cardPts, tokens: g.tokens, events: g.basic + g.special, journey: g.journey, boxes: g.more, total: g.total }; ord.splice(i < 0 ? ord.length : i, 0, 'G'); of = s => s === 'G' ? x : ov.scores[s]; }   // the spider has a column of her own
   const top = k => k === 0 || (ov.tie && ord[0] !== 'G' && ord[k] !== 'G' && ['total', 'evCount', 'left'].every(f => of(ord[k])[f] === of(ord[0])[f]));
-  const t = h('table.vs.ovt'); t.appendChild(h('tr', h('th', ''), ord.map((s, k) => h('th' + (top(k) ? '.win' : ''), pawn(s, 20), ' ' + (s === 'G' ? SPQ.short : G.players[s].name)))));
+  const t = h('table.vs.ovt' + (ord.length > 4 ? '.crowd' : '')); t.appendChild(h('tr', h('th', ''), ord.map((s, k) => h('th' + (top(k) ? '.win' : ''), pawn(s, 20), ' ' + (s === 'G' ? SPQ.short : G.players[s].name)))));
   [['Cards in city', 'cards'], ['Purple bonuses', 'bonus'], ['Point tokens', 'tokens'], ['Goals', 'events'], ['Journey', 'journey'], ['Extra boxes', 'boxes']].forEach(([k, f]) => { if (ord.some(s => of(s)[f])) t.appendChild(h('tr', h('td', k), ord.map((s, i) => h('td' + (top(i) ? '.win' : ''), of(s)[f] || 0)))); });
   t.appendChild(h('tr.tot', h('td', 'Total'), ord.map((s, i) => h('td' + (top(i) ? '.win' : ''), h('b', of(s).total)))));
   if (ov.tie) t.appendChild(h('tr', h('td', 'Goods left (tie-break)'), ord.map(s => h('td', of(s).left || 0))));

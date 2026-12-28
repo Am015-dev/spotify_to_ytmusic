@@ -23,6 +23,7 @@
 | river event e3 | tokens to the player, all cellars counted | tokens lie on the cellar, one cellar | changed |
 | rest of the river box: 8 deck cards (20 copies), 12 river cards, 12 keepsakes, 4 works, 4 river spots, the shallows, 4 forest places, 3 events | from a list | the same on the photos | nothing to change; the 3 free-building pairs are printed so |
 | river extras (4 keepsakes, 4 forest places, 6 events) | "not found" | they are in the river box: 4 of its 12 keepsakes carry a star, its 4 forest cards and 6 events are all there are | were in the game all the time; off the missing list |
+| players | 2 to 4 | 5 and 6 with the jubilee box: hands 5 5 6 6 7 7, limit 7, no spring worker, a special event for each player, hand discarded on passing, meadow as the last draw pile | built (six-test.js), jubilee box switched on with them |
 
 Sources that disagree: for `prickle` and `bushy` the card itself is short, the later rule book has an example with 6 berries for 3 goods; the rule book was taken. The Deepwater Gaol is printed tan although its banner card is blue; the card was taken.
 The spider rival: our rulings where the book is silent are listed in content/x10-spider.json (`our_ruling`).

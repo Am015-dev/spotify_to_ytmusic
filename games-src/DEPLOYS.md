@@ -2,6 +2,8 @@
 A refusal is about ONE command at ONE time. Never write "blocked" without the row it comes from.
 | When (UTC) | Command | Result |
 |---|---|---|
+| 26 Dec 07:25 | rampart-and-vine, all checks on, green ones counted once (owner, 26 Dec: boxes to choose, cards to see) | published |
+| 26 Dec 07:15 | hollowbough, all checks on, green ones counted once (owner, 26 Dec: boxes to choose, cards to see) | published |
 | 26 Dec 04:21 | clockwork-cadets, all checks on, green ones counted once (owner, 26 Dec: boxes to choose, cards to see) | published |
 | 26 Dec 02:45 | whisperwood, all checks on, green ones counted once (owner, 26 Dec: boxes to choose, cards to see) | published |
 | 26 Dec 02:12 | crown-city-smash, all checks on, green ones counted once (owner, 26 Dec: boxes to choose, cards to see) | published |

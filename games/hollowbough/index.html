@@ -1517,6 +1517,26 @@ html #bd.pv.tall.ord :is(.hc,.mc).glow .pvc{box-shadow:0 0 0 3px #ffd24a,0 0 10p
 html #bd.pv.ord #acts .btn.prep.dis{background:#efe3c6!important;border:2px dashed #b39a6c!important;box-shadow:none!important;color:#6b5636!important}
 html #bd.pv.ord #acts .btn.prep.dis :is(span,b,small){color:#6b5636!important}html #bd.pv.ord #acts .btn.prep.dis>:first-child{filter:grayscale(1);opacity:.6}
 #bd.pv.tall.ord:has(:is(.hc,.mc).glow) :is(.hc,.mc):not(.glow) .pvc{filter:saturate(.5) brightness(.78)}   /* phone: what cannot be built steps back */
+/* 5 and 6 players: every seat has a plate. Phone: one slim row under the top bar; laptop: narrower plates, the season gives way to them */
+#bd.pv.tall .pv-hud .chips.crowd{display:grid;grid-template-columns:repeat(var(--crowd,6),minmax(0,1fr));gap:3px}
+#bd.pv.tall .chips.crowd .pvsea{display:none}
+#bd.pv.tall .chips.crowd .chip{display:grid;grid-template-columns:auto 1fr;grid-template-rows:20px 20px;align-items:center;gap:0 2px;padding:0 1px;min-height:44px}
+#bd.pv.tall .chips.crowd .pvch-t{grid-area:2/1/3/3;min-width:0}#bd.pv.tall .chips.crowd .pvch-n{display:block;font-size:13px!important;letter-spacing:-.6px!important;line-height:18px;text-align:center;white-space:nowrap;overflow:hidden}
+#bd.pv.tall .chips.crowd .pvch-s{display:none}
+#bd.pv.tall .chips.crowd .pawnw{display:inline-block;margin:0;transform:none;--pw:18px!important}
+#bd.pv.tall .chips.crowd .pvch-pt{grid-area:1/2;justify-self:end;font-size:15px}
+#bd.pv.wide .chips.crowd{gap:4px}#bd.pv.wide .chips.crowd .chip{gap:3px;padding:3px 5px 3px 2px}
+#bd.pv.lap-s .pv-hud:has(.crowd) .resrow{flex:0 0 auto}#bd.pv.lap-s .chips.crowd{min-width:0}
+#bd.pv.lap-s .chips.crowd .pawnw{--pw:18px!important}#bd.pv.lap-s .chips.crowd .pvch-n{font-size:15px;letter-spacing:-.4px;overflow:visible;white-space:nowrap}#bd.pv.lap-s .chips.crowd .pvch-star{font-size:13px}#bd.pv.lap-s .chips.crowd .pvch-pt{font-size:18px}
+#bd.pv.lowhand .strip.hand .pvc-name{line-height:1.05}#bd.pv.lowhand .strip.hand .pvc.small .pvc-cost{flex-flow:row nowrap;gap:0 5px}#bd.pv.lowhand .strip.hand .pvc.small .pvc-cost .pvc-w{display:none}
+#bd.pv.tall .pv-board-s.five:not(.pv-board-t) .pv-cell{width:19.4%}
+@media (max-width:600px){.pcard table.vs.ovt.crowd,.pcard table.vs.ovt.crowd th{font-size:14px;letter-spacing:-.4px}.pcard table.vs.ovt.crowd td,.pcard table.vs.ovt.crowd th{padding-left:2px;padding-right:2px}.pcard table.vs.ovt.crowd td:first-child{width:62px;overflow-wrap:anywhere}.pcard table.vs.ovt.crowd th .pawnw{display:block;margin:0 auto}}
+/* 13 places in 3 rows of 5: name, picture and reward of each stay readable */
+#bd.pv.tall .pv-board-s.five .tile.pv-place,#bd.pv.tall .pv-board-s.five .tile.pv-place::before{width:74px;height:69px!important}
+#bd.pv.tall .pv-board-s.five .pv-nm{width:74px;font-size:13px;letter-spacing:-.5px;line-height:1}#bd.pv.tall .pv-board-s.five .tile.pv-place .pv-tin{width:74px!important}
+#bd.pv.tall .pv-board-s.five .pv-sw b,#bd.pv.tall .pv-board-s.five .pv-sw b .pv-it{font-size:13px!important;line-height:1;letter-spacing:-.5px}
+#bd.pv.tall .pv-board-s.five .tile.pv-place .pv-shtag{bottom:27px;font-size:12px;line-height:13px}#bd.pv.tall .pv-board-s.five .tile.pv-place .pw{bottom:24px}
+#bd.pv.tall.ord .strip.hand.hscroll.wide9{overflow-x:auto;overflow-y:hidden}
 
 /* ===== the laptop table (#bd.lap, lapWood in src/ui2.js): map and meadow side by side with the hand as a fan under them; my city and every goal in the right column.
    Every word is dark ink on plain light paper. ===== */
@@ -6251,7 +6271,9 @@ const PLAYER = [
   { name: 'river', c: '#3d78b5', d: '#244d7d', glyph: 'drop' },
   { name: 'honey', c: '#e3b02e', d: '#9a7312', glyph: 'sun' },
   { name: 'moss',  c: '#4a9a6e', d: '#2a6446', glyph: 'star' },
-  { name: 'automa',c: '#9a9a96', d: '#5f5f5c', glyph: 'moon' }
+  { name: 'automa',c: '#9a9a96', d: '#5f5f5c', glyph: 'moon' },
+  { name: 'plum',  c: '#8450a8', d: '#573073', glyph: 'berry' },
+  { name: 'bark',  c: '#4b3a33', d: '#241a16', glyph: 'acorn' }
 ];
 const NS = 'http://www.w3.org/2000/svg';
 const f1 = n => (Math.round(n * 10) / 10);
@@ -6662,7 +6684,7 @@ function tokenOccupied() {
 }
 function glyph(g, c) {
   const w = '#fffaf0';
-  return { leaf: `<path d="M12 14 C9 15 8.4 18.4 10 20.4 C13.4 20.4 15.4 17 14 14Z" fill="${w}" stroke="none"/>`, drop: `<path d="M12 13.4 C14.2 16 15 17 15 18.4 A3 3 0 0 1 9 18.4 C9 17 9.8 16 12 13.4Z" fill="${w}" stroke="none"/>`, sun: `<circle cx="12" cy="18" r="2.2" fill="${w}" stroke="none"/><path d="M12 13.6 v1 M12 21.4 v1 M7.6 18 h1 M15.4 18 h1" stroke="${w}" stroke-width=".9"/>`, star: `<path d="M12 14 L13 16.8 L16 17 L13.7 18.8 L14.5 21.6 L12 20 L9.5 21.6 L10.3 18.8 L8 17 L11 16.8Z" fill="${w}" stroke="none"/>`, moon: `<path d="M14 14.4 A4 4 0 1 0 14 21.4 A3.2 3.2 0 1 1 14 14.4Z" fill="${w}" stroke="none"/>` }[g];
+  return { leaf: `<path d="M12 14 C9 15 8.4 18.4 10 20.4 C13.4 20.4 15.4 17 14 14Z" fill="${w}" stroke="none"/>`, drop: `<path d="M12 13.4 C14.2 16 15 17 15 18.4 A3 3 0 0 1 9 18.4 C9 17 9.8 16 12 13.4Z" fill="${w}" stroke="none"/>`, sun: `<circle cx="12" cy="18" r="2.2" fill="${w}" stroke="none"/><path d="M12 13.6 v1 M12 21.4 v1 M7.6 18 h1 M15.4 18 h1" stroke="${w}" stroke-width=".9"/>`, star: `<path d="M12 14 L13 16.8 L16 17 L13.7 18.8 L14.5 21.6 L12 20 L9.5 21.6 L10.3 18.8 L8 17 L11 16.8Z" fill="${w}" stroke="none"/>`, moon: `<path d="M14 14.4 A4 4 0 1 0 14 21.4 A3.2 3.2 0 1 1 14 14.4Z" fill="${w}" stroke="none"/>`, berry: `<circle cx="10.4" cy="18.6" r="2" fill="${w}" stroke="none"/><circle cx="13.8" cy="18.6" r="2" fill="${w}" stroke="none"/><circle cx="12" cy="15.8" r="2" fill="${w}" stroke="none"/>`, acorn: `<path d="M9 16.4 C9 13.8 15 13.8 15 16.4Z M9.6 17.2 H14.4 C14.4 19.6 13 21 12 21.8 C11 21 9.6 19.6 9.6 17.2Z" fill="${w}" stroke="none"/>` }[g];
 }
 function meeple(idx) {
   const P = PLAYER[idx] || PLAYER[0];
@@ -7832,14 +7854,31 @@ function flow() {
 H.noop = () => { };
 
 // ---------- deck / meadow / hand ----------
-function deckTake() {
+// more than 4 players: with an empty deck and no discards the meadow stands in for the deck (fill: a card for a table place, never taken from there)
+const crowd = () => G.np > 4;
+function deckTake(fill) {
   if (!G.deck.length && G.discard.length) { G.deck = G.discard; G.discard = []; shuffle(G.deck); lg('The discard pile is shuffled into a new deck.'); }
-  return G.deck.length ? G.deck.pop() : -1;
+  if (G.deck.length) return G.deck.pop();
+  if (fill || !crowd()) return -1;
+  const i = G.meadow.indexOf(meadowCards()[0]); if (i < 0) return -1;
+  const id = G.meadow[i]; G.meadow[i] = -1; use('crowd:meadow'); return id;
 }
 const JB = () => G && G.x && G.x.jubilee && BOX.jubilee, hl = s => (JB() ? BOX.jubilee.hand(s) : HAND) + (G.x && G.x.river && P(s).city.some(e => key(e.id) === 'river_bridge') ? G.x.river.pl[s].pearl : 0) + handPlus(s) - (SP() ? G.x.spider.held.length : 0);   // the river bridge and the Toll Arch raise the hand limit
 const handPlus = s => { let n = 0; for (const e of P(s).city) if (key(e.id) === 'toll_arch') n += e.tok; return n; };
-function draw(seat, n, force, inner) { const p = P(seat); let k = 0; if (!force && !inner && JB() && BOX.jubilee.draws(seat, n)) return 0; while (k < n && (force || p.hand.length < hl(seat))) { const c = force ? deckTake() : fit('hand', deckTake()); if (c < 0) break; p.hand.push(c); k++; } if (k && !force && !inner && JB()) BOX.jubilee.drawn(seat); if (k && !force && G.x && (G.x.mist || G.x.founder)) BOX.mist.drawn(seat, p.hand.slice(-k)); return k; }
-function refill() { for (let i = 0; i < G.meadow.length; i++) if (G.meadow[i] < 0 && !(SP() && G.x.spider.slot === i)) { const c = fit('meadow', deckTake()); if (c >= 0) G.meadow[i] = c; } }
+function draw(seat, n, force, inner) { const p = P(seat); let k = 0; if (!force && !inner && JB() && BOX.jubilee.draws(seat, n)) return 0; while (k < n && (force || p.hand.length < hl(seat))) { const c = force ? deckTake(true) : fit('hand', deckTake(true)); if (c < 0) break; p.hand.push(c); k++; } if (!force && k < n && crowd()) now('crowdDraw', { seat, n: n - k, first: !k && !inner }); if (k && !force && !inner && JB()) BOX.jubilee.drawn(seat); if (k && !force && G.x && (G.x.mist || G.x.founder)) BOX.mist.drawn(seat, p.hand.slice(-k)); return k; }
+// the choice of a card from the meadow while deck and discards are empty
+H.crowdDraw = d => {
+  const p = P(d.seat), c = meadowCards(); if (d.n <= 0 || p.hand.length >= hl(d.seat)) return;
+  if (G.deck.length || G.discard.length) { draw(d.seat, d.n, false, !d.first); return; }
+  ask(d.seat, 'murmur', 'The deck is empty: take a card from the meadow', c.map(id => ({ label: 'Take ' + cn(id), card: id, h: 'crowdTake', d: { seat: d.seat, n: d.n, first: d.first, id } })));
+};
+H.crowdTake = d => {
+  G.meadow[G.meadow.indexOf(d.id)] = -1; P(d.seat).hand.push(d.id); use('crowd:meadow');
+  now('crowdDraw', { seat: d.seat, n: d.n - 1 });
+  if (d.first && JB()) BOX.jubilee.drawn(d.seat); if (G.x && (G.x.mist || G.x.founder)) BOX.mist.drawn(d.seat, [d.id]);
+};
+H.crowdPass = d => { const p = P(d.seat); if (p.hand.length) { lg(p.name + ' discards the last ' + p.hand.length + (p.hand.length === 1 ? ' card.' : ' cards.')); G.discard.push(...p.hand.splice(0)); } };
+function refill() { for (let i = 0; i < G.meadow.length; i++) if (G.meadow[i] < 0 && !(SP() && G.x.spider.slot === i)) { const c = fit('meadow', deckTake(true)); if (c >= 0) G.meadow[i] = c; } }
 const blockedSlot = i => !!(G.grim && (G.grim.mb.indexOf(i) >= 0 || (SP() && BOX.spider.shut(i))));
 function meadowCards() { const o = []; for (let i = 0; i < G.meadow.length; i++) if (G.meadow[i] >= 0 && !blockedSlot(i)) o.push(G.meadow[i]); return o; }
 function gain(seat, o) { const p = P(seat); for (const r of RES) if (o[r]) p.res[r] += o[r]; }
@@ -8002,6 +8041,9 @@ function grimClaimBasic() {
 }
 
 // ================= setup =================
+const handAt = (np, i) => 5 + (np > 4 ? i >> 1 : i);   // 5 6 7 8, and with 5 or 6 players 5 5 6 6 7 7
+// 5 and 6 seats belong to the jubilee box; one set of legends has 5 of each kind, so 6 players use both sets
+HB.crowdBoxes = (b, np) => { const o = Object.assign({}, b, { jubilee: true }); if (np > 5 && !o.mist && (o.renown || o.renownx)) o.renown = o.renownx = true; return o; };
 function newGame(o) {
   o = o || {};
   const seed = (o.seed != null ? o.seed : Math.floor(Math.random() * 2147483647)) >>> 0;
@@ -8009,7 +8051,8 @@ function newGame(o) {
   let solo = o.solo || null;
   if (!solo && pl.length === 1) solo = { difficulty: 1 };
   const two = !!(solo && solo.two); if (solo) { pl = pl.slice(0, two ? 2 : 1); if (typeof solo.difficulty === 'string') solo.difficulty = Math.max(1, DATA.soloLevels.indexOf(solo.difficulty) + 1) || +solo.difficulty || 1; solo = { difficulty: Math.max(1, Math.min(3, solo.difficulty | 0 || 1)), harder: (solo.harder || []).filter(k => HB.HARDER[k]) }; }
-  else if (pl.length > 4 || pl.length < 2) throw new Error('2-4 players (or solo)');
+  else if (pl.length > 6 || pl.length < 2) throw new Error('2-6 players (or solo)');
+  if (pl.length > 4) o = Object.assign({}, o, { boxes: HB.crowdBoxes(o.boxes, pl.length) });
   const np = pl.length;
   G = {
     v: 1, seed, rng: seed, np, solo: solo ? { difficulty: solo.difficulty } : null,
@@ -8024,12 +8067,12 @@ function newGame(o) {
   pl.forEach((x, i) => {
     G.players.push({ name: x.name || ('Player ' + (i + 1)), ai: x.ai || null, seat: i, hand: [], city: [], res: newRes(), pts: 0, workers: 2, lost: 0, season: 0, passed: false, dep: [] });
   });
-  for (let i = 0; i < np; i++) draw(i, two ? 5 : 5 + i, true);   // two against the spider: 5 cards each
+  for (let i = 0; i < np; i++) draw(i, two ? 5 : handAt(np, i), true);   // two against the spider: 5 cards each
   const fi = []; for (let i = 0; i < DATA.forest.length; i++) if (inBox(DATA.forest[i])) fi.push(i);
   shuffle(fi); G.forest = fi.slice(0, np >= 3 || two ? 4 : 3);   // she counts as a player
   DATA.basicEvents.forEach((e, i) => { if (inBox(e)) G.bev.push({ k: i, o: -1 }); });
   const si = []; for (let i = 0; i < DATA.specialEvents.length; i++) if (inBox(DATA.specialEvents[i])) si.push(i);
-  shuffle(si); for (const i of si.slice(0, 4)) G.sev.push({ k: i, o: -1, tuck: [], hid: false, stock: newRes() });
+  shuffle(si); for (const i of si.slice(0, Math.max(4, np))) G.sev.push({ k: i, o: -1, tuck: [], hid: false, stock: newRes() });
   if (solo) G.grim = { diff: solo.difficulty, city: [], pts: 0, mb: [], fi: 0, bi: 4, ji: -1 }; if (solo && solo.harder.length) G.grim.v = solo.harder;
   lg(solo ? 'A solo game against ' + DATA.soloName + ' (' + DATA.soloLevels[solo.difficulty - 1] + ') begins.' : 'A game for ' + np + ' begins. ' + pn(0) + (pn(0) === 'You' ? ' go first.' : ' goes first.'));
   boxes('setup'); if (G.x) flow();
@@ -8094,7 +8137,7 @@ function locLabel(l) {
 function locOpts(seat) {
   const p = P(seat), out = [];
   DATA.basic.forEach((b, i) => { if (!b.shared && occCount('basic', i) > 0) return; out.push({ k: 'basic', i, label: b.name + ' - ' + b.text }); });
-  const cap = G.np === 4 ? 2 : 1;
+  const cap = G.np >= 4 ? 2 : 1;
   G.forest.forEach((fi, i) => {
     if (occCount('forest', i) >= cap) return;
     if (DATA.forest[fi].key === 'forest_twig_exchange' && p.res.twig < 3) return;
@@ -8288,12 +8331,12 @@ function doAction(seat, m) {
     lg(p.name + ' prepares for ' + SEASONS[p.season + 1] + '.');
     now('prepare', { seat });
   } else if (m.type === 'pass') {
-    p.passed = true; lg(p.name + ' passes.'); if (G.x) now('boxHook', { fn: 'passed', seat });
+    p.passed = true; lg(p.name + ' passes.'); if (G.x) now('boxHook', { fn: 'passed', seat }); if (crowd()) now('crowdPass', { seat });
   } else if (BOX[m.box] && G.x && G.x[m.box]) BOX[m.box].act(seat, m);
   else throw new Error('bad move');
 }
 H.endTurn = d => {
-  G.turn++;
+  G.turn++; if (crowd()) refill();
   if (G.players.every(p => p.passed)) { finish(); return; }
   let n = G.cur;
   for (let k = 0; k < G.np; k++) { n = (n + 1) % G.np; if (!P(n).passed) { G.cur = n; return; } }
@@ -8981,7 +9024,7 @@ function checkInvariants(g) {
   const occ = {};
   for (const p of g.players) for (const pl of p.dep) { if (pl.big === 'shadow_lynx') continue; if (pl.cat) continue; const k = pl.k + ':' + (pl.i != null ? pl.i : pl.c); occ[k] = (occ[k] || 0) + 1; }
   DATA.basic.forEach((b, i) => { if (!b.shared && (occ['basic:' + i] || 0) + ((g.grim && g.grim.bi === i) ? 1 : 0) > 1) err.push('exclusive basic overfull ' + i); });
-  g.forest.forEach((f, i) => { if ((occ['forest:' + i] || 0) + ((g.grim && g.grim.fi === i) ? 1 : 0) > (g.np === 4 ? 2 : 1)) err.push('forest overfull ' + i); });
+  g.forest.forEach((f, i) => { if ((occ['forest:' + i] || 0) + ((g.grim && g.grim.fi === i) ? 1 : 0) > (g.np >= 4 ? 2 : 1)) err.push('forest overfull ' + i); });
   return err;
 }
 
@@ -8991,7 +9034,7 @@ Object.assign(HB, {
   cardOf: id => def(id), cardKey: key, cardName: cn, NCARDS, NALL, inPlay, BOX, HAND, CITY, RES, SEASONS,
   cityCount: (g, seat) => withG(g, () => cityCount(P(seat))),
   // internals the AI and tests use
-  _: { stuck, foolTargets, giveCard, cardRecips, rn, inBox, destOK, withG, locOpts, howOptions, placeable, occTargets, rnd, shuffle, lg, now, flow, ask, H, PROD, SIMPLE, ONPLAY, later, use, gain, payRes, meadowCards, pn, cityCount, startPlay, placeInCity, evOK, destOK, availW, deckTake, draw, refill, cityEntries, grimScore, scoreOf, resRecips, cardRecips, pickRecip, giveCard, plain, lim: s => hl(s), destFx, sevScore, FOREST, EVFX, ent, def, key, cn, rsum, afford, dungeonPrisoners, judgeSwaps, queenCands, innCands, boxPay, activateProduction, removeFromCity, getG: () => G },
+  _: { stuck, foolTargets, giveCard, cardRecips, rn, inBox, destOK, withG, locOpts, howOptions, placeable, occTargets, rnd, shuffle, lg, now, flow, ask, H, PROD, SIMPLE, ONPLAY, later, use, gain, payRes, meadowCards, pn, cityCount, startPlay, placeInCity, evOK, destOK, availW, handAt, deckTake, draw, refill, cityEntries, grimScore, scoreOf, resRecips, cardRecips, pickRecip, giveCard, plain, lim: s => hl(s), destFx, sevScore, FOREST, EVFX, ent, def, key, cn, rsum, afford, dungeonPrisoners, judgeSwaps, queenCands, innCands, boxPay, activateProduction, removeFromCity, getG: () => G },
 });
 if (typeof module === 'object' && module.exports) module.exports = HB;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
@@ -9572,7 +9615,7 @@ function ribbon(o) { if (gs().x.spider && gs().np < 2) return duel(o); const who
 
 HB.BOX.jubilee = {
   did: 'uses the market', ribbon,
-  hand: s => HB.HAND + ({ crest: 2, night: 1, murmur: 3, wings: 4 }[pow(s)] || 0),
+  hand: s => (gs().np > 4 ? 7 : HB.HAND) + ({ crest: 2, night: 1, murmur: 3, wings: 4 }[pow(s)] || 0),
   // what 1 good of a building's price may be paid with: k of res r
   subs: (s, c) => c.kind !== 'construction' ? null : ({ prickle: { r: 'berry', k: 2 }, bushy: { r: 'twig', k: 2 }, slider: { r: 'resin', k: 1 } })[pow(s)] || null,
   setup() {
@@ -9929,7 +9972,7 @@ const pow = (s, k) => me(s).pow === k;
 const rivals = s => { const o = []; for (let i = 0; i < gs().np; i++) if (i !== s) o.push(i); if (gs().grim) o.push('G'); return o; };
 const worth = id => 0.4 + CARD(id).pts * 0.6 + (CARD(id).color === 'green' ? 0.5 : 0);
 const SP = () => gs().x.spider, bear = () => gs().grim && !SP();   // what the bear gains from this box the spider does not
-const refill = () => { const t = S().st; for (let i = 0; i < 3; i++) if (!(SP() && SP().slot === 8 + i) && (t[i] == null || t[i] < 0)) { const c = X.deckTake(); t[i] = c; } };
+const refill = () => { const t = S().st; for (let i = 0; i < 3; i++) if (!(SP() && SP().slot === 8 + i) && (t[i] == null || t[i] < 0)) { const c = X.deckTake(true); t[i] = c; } };
 const stCards = () => S().st.filter(c => c >= 0);
 const topG = i => { const q = S(); if (!q.gp[0].length && !q.gp[1].length && q.gd.length) { X.shuffle(q.gd); const n = Math.ceil(q.gd.length / 2); q.gp = [q.gd.slice(0, n), q.gd.slice(n)]; q.gd = []; } const p = q.gp[i]; return p.length ? p[p.length - 1] : -1; };
 
@@ -10161,7 +10204,7 @@ HB.BOX.railway = {
     // 4 open special events: 2 of the new ones and 2 of the others
     const E = D.specialEvents, mine = X.shuffle(E.map((e, i) => i).filter(i => E[i].x === 'railway')), old = G.sev.map(e => e.k).filter(k => E[k].x !== 'railway').slice(0, 2);
     const rest = X.shuffle(E.map((e, i) => i).filter(i => !E[i].x && !old.includes(i)));
-    const pick = mine.slice(0, 2).concat(old, rest).slice(0, 4); G.sev.forEach((e, i) => { e.k = pick[i]; });
+    const pick = mine.slice(0, 2).concat(old, rest).slice(0, G.sev.length); G.sev.forEach((e, i) => { e.k = pick[i]; });
     if (!jub) G.players.forEach((p, i) => X.lg(p.name + ' has the power ' + R.powers.find(a => a.key === q.pl[i].pow).name + '.'));
   },
   sources(a) { const w = me(a.seat); for (const id of stCards()) a.srcs.push([id, 'station']); if (w.res >= 0) a.srcs.push([w.res, 'reserve']); for (const id of w.attic) a.srcs.push([id, 'attic']); },
@@ -11026,7 +11069,7 @@ H.jOrder = () => {
   // Wide Wings goes first, else the Web Weaver last; the hands follow the new order (with both, the first seat decides)
   const first = wings >= 0 ? wings : web >= 0 ? (web + 1) % np : G.cur;
   G.cur = G.first = first;
-  G.players.forEach((p, i) => { const n = i === wings ? 12 : G.x.spider ? 5 : 5 + (i - first + np) % np; if (p.hand.length > n) G.deck.unshift(...p.hand.splice(n)); X.draw(i, n - p.hand.length, true); });
+  G.players.forEach((p, i) => { const n = i === wings ? (np > 4 ? 11 : 12) : G.x.spider ? 5 : X.handAt(np, (i - first + np) % np); if (p.hand.length > n) G.deck.unshift(...p.hand.splice(n)); X.draw(i, n - p.hand.length, true); });
   if (first) X.lg(P(first).name + ' goes first.');
   if (pig >= 0) X.later('jPlot', { seat: pig });
   if (web >= 0) X.later('jWeb', { seat: web });
@@ -12895,7 +12938,7 @@ const cname = id => HB.cardName(id);
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
-const PNAMES = ['Bramble', 'Fern', 'Quill', 'Thistle'];
+const PNAMES = ['Bramble', 'Fern', 'Quill', 'Thistle', 'Moss', 'Wren'];
 // tiny element builder: h('div.cls#id', {attr:..}, ...kids)
 function h(sel, at) {
   const m = /^([a-z0-9]*)((?:[.#][\w-]+)*)$/i.exec(sel) || [0, 'div', ''];
@@ -12972,8 +13015,9 @@ function availW(p) { return p.workers - p.dep.length; }
 function movesFor(seat) { return G && G.phase !== 'over' ? HB.moves(G, seat) : []; }
 function mkey(m) { const o = {}; Object.keys(m).sort().forEach(k => { if (k !== 'label') o[k] = m[k]; }); return JSON.stringify(o); }
 function sameM(a, b) { return !!a && !!b && mkey(a) === mkey(b); }
-function pcolor(i) { return HBKit.PLAYER[i === 'G' ? 4 : i % 4]; }
-function pawn(i, px) { if (i === 'G' && spOn()) return spPawn(px); const k = i === 'G' ? 4 : i % 4, w = h('span.pawnw', h('span.wpg', { style: '--wc:' + HBKit.PLAYER[k].c }, h('img', { src: 'models/worker@512.webp', alt: '', draggable: 'false' })), h('i.gx-cbm', { 'aria-hidden': 'true' }, GX.mark(k))); w.style.setProperty('--pw', px + 'px'); return w; }
+const seatK = i => i === 'G' ? 4 : i > 3 ? i + 1 : i;   // the figure of a seat in HBKit.PLAYER; 4 is the solo rival
+function pcolor(i) { return HBKit.PLAYER[seatK(i)]; }
+function pawn(i, px) { if (i === 'G' && spOn()) return spPawn(px); const k = seatK(i), w = h('span.pawnw', h('span.wpg', { style: '--wc:' + HBKit.PLAYER[k].c }, h('img', { src: 'models/worker@512.webp', alt: '', draggable: 'false' })), h('i.gx-cbm', { 'aria-hidden': 'true' }, GX.mark(k))); w.style.setProperty('--pw', px + 'px'); return w; }
 function score(seat) { try { return HB.score(G, seat); } catch (e) { return { total: 0 }; } }
 function lastLogs(n) { return G.log.slice(-n).map(x => x.t); }
 function logSince(i) { return G.log.filter(x => x.i > i).map(x => x.t); }
@@ -13708,7 +13752,7 @@ function pvChip(s, n) {
   e.style.setProperty('--pc', pcolor(s).c);
   const nm = s === viewSeat() && humans().length === 1 ? 'You' : pname(s);
   e.appendChild(pawn(s, 24));
-  e.appendChild(h('span.pvch-t', h('b.pvch-n', n >= 4 ? nm.slice(0, 5) : nm), h('span.pvch-s', p && p.passed ? (innerWidth < 440 ? 'done' : cards + '/15 done') : cards + (innerWidth < 380 ? '/15' : '/15 city'))));
+  e.appendChild(h('span.pvch-t', h('b.pvch-n', n === 4 || (n === 5 && G.np < 5) ? nm.slice(0, 5) : nm), h('span.pvch-s', p && p.passed ? (innerWidth < 440 ? 'done' : cards + '/15 done') : cards + (innerWidth < 380 || (G.np > 4 && innerWidth < 1800) ? '/15' : '/15 city'))));
   e.appendChild(h('b.pvch-pt.cp' + (me ? '.rs' : ''), me ? { 'data-res': 'point' } : {}, h('span.pvch-star', '★'), String(pts)));
   return e;
 }
@@ -13836,12 +13880,12 @@ function pvRender() {
   const lc = document.querySelector('.gxst-card'), room = tall && !tiny && typeof GXST !== 'undefined' && GXST.active() ? Math.max(150, (lc ? lc.offsetHeight : 0)) + 8 : 0;
   // the order line lies between the boards and the hand (.pv-order); short screens and a phone lesson keep it in the bar
   const strip = !short && !tiny && !room, actsH = strip ? 0 : actsH0; R.strip = strip; R.one = strip && !tall && !big; bd.classList.toggle('ord', strip);
-  bd.classList.toggle('minihand', tiny || room > 0);
+  bd.classList.toggle('minihand', tiny || room > 0); bd.classList.toggle('lowhand', strip && tall && G.np > 4 && H < 780);
   bd.classList.toggle('lsn-done', room > 0 && GXST.state().phase !== 'play');   // the taller result card: the hand and tabs step aside, the places keep their height
   const col = h('div.pv-col'); col.style.height = (H - actsH - room) + 'px'; if (room) col.style.top = room + 'px'; bd.appendChild(col);
   // ---- top bar: scores, then my resource piles and my workers
   const hud = h('div.pv-hud'); col.appendChild(hud);
-  { const c = h('div.chips'), n = G.np + (G.grim ? 1 : 0); c.setAttribute('data-n', n);
+  { const c = h('div.chips'), n = G.np + (G.grim ? 1 : 0); c.setAttribute('data-n', n); if (G.np > 4) { c.classList.add('crowd'); c.style.setProperty('--crowd', G.np); }
     for (let s = 0; s < G.np; s++) c.appendChild(pvChip(s, n)); if (G.grim) c.appendChild(pvChip('G', n));
     const sea = h('span.pvsea', { title: SEASN[me.season] }, seasonIcon(me.season, 30), h('b', SEASN[me.season])); c.appendChild(sea);
     hud.appendChild(c); }
@@ -13888,7 +13932,7 @@ function pvRender() {
     if (UI.sel && UI.sel.tg === tg) e.classList.add('sel');
     if (G.x) for (const b in G.x) { const t = HB.BOX[b].mark && HB._.withG(G, () => HB.BOX[b].mark(kind, i)); if (t) { e.classList.add('m-' + b); e.appendChild(h('span.wveil')); e.appendChild(h('span.wmarked', t)); } }   // what an add-on box laid on this place
     if (kind === 'bev' || kind === 'sev') { const ev = (kind === 'bev' ? G.bev : G.sev)[i]; if (ev.o !== -1 && ev.o != null) { e.classList.add('done'); e.appendChild(h('div.pw', pawn(ev.o, 22))); } }
-    else { const ws = workersAt(kind, i); if (ws.length) { const pw = h('div.pw'); ws.slice(0, 4).forEach(s => pw.appendChild(pawn(s, tall ? 30 : !plates ? 26 : big ? 40 : 28))); e.appendChild(pw); if (!info.shared && kind !== 'journey' && kind !== 'haven' && !e.classList.contains('glow')) { e.classList.add('taken'); e.appendChild(h('span.pv-taken', 'Taken')); } } }
+    else { const ws = workersAt(kind, i); if (ws.length) { const pw = h('div.pw'); ws.slice(0, G.np > 4 ? 6 : 4).forEach(s => pw.appendChild(pawn(s, tall ? (ws.length > 3 && G.np > 4 ? 22 : 30) : !plates ? 26 : big ? 40 : 28))); e.appendChild(pw); if (!info.shared && kind !== 'journey' && kind !== 'haven' && !e.classList.contains('glow')) { e.classList.add('taken'); e.appendChild(h('span.pv-taken', 'Taken')); } } }
     return e;
   };
   const cell = e => spots.appendChild(h('div.pv-cell', e));   // a plain grid cell around each button: rows then size to the words
@@ -13897,7 +13941,7 @@ function pvRender() {
   cell(tile('haven', 0));
   // phone: the places are round clearings on the painted tree-stump table (owner art), not a grid of boxes; staggered so it reads as a board
   if (tiny) { spots.classList.add('pv-board', 'pv-board-s', 'pv-board-t', 'hscroll'); spots.style.setProperty('--cw', Math.floor((W - 16 - 8 - 12 - 16) / 4) + 'px'); }   // 4 whole columns, the 5th peeks in   // 3 across in a grid that fills the band: every place whole, none overlapping
-  else if (tall) { const short = H < 780 || room > 0 || spots.children.length > 12, nc = short ? 4 : 3, xs = short ? [13, 38, 62, 87] : [19, 50, 81]; spots.classList.add('pv-board'); if (short) spots.classList.add('pv-board-s');   // short phones (and a lesson's card band): 4 across, 3 rows
+  else if (tall) { const short = H < 780 || room > 0 || spots.children.length > 12, five = short && G.np > 4 && !room, nc = five ? 5 : short ? 4 : 3, xs = five ? [10, 30, 50, 70, 90] : short ? [13, 38, 62, 87] : [19, 50, 81]; spots.classList.toggle('five', five); spots.classList.add('pv-board'); if (short) spots.classList.add('pv-board-s');   // short phones (and a lesson's card band): 4 across, 3 rows
     const n = spots.children.length, rows = Math.ceil(n / nc), y0 = short ? 15 : 13, yr = short ? 66 : 74;
     Array.from(spots.children).forEach((c, k) => { const r = Math.floor(k / nc), col = k % nc; c.style.left = xs[col] + '%'; c.style.top = (0.6 + r * 99 / rows + (short ? 0 : col % 2 ? 1.2 : 0)) + '%';   /* rows hang from the top of their band, so nothing overlaps or leaves the board */ }); }
   else if (lap) { spots.classList.add('pv-board'); const S = lapSpots(G.forest.length, big), at = S.basic.concat(S.forest);   // laptop: clearings on a drawn map
@@ -13975,21 +14019,22 @@ function pvRender() {
   const cw = short ? 112 : mini ? 124 : !tall ? wideW : fits ? Math.max(HW, Math.min(124, Math.floor((W - 16) / Math.max(1, nH)) - gapH)) : Math.ceil((W - 8) / kFit) - gapH; let ch = tall ? Math.round(Math.min(cw, 86) * 1.5) + (H >= 600 ? 34 : 0) : big ? Math.min(286, Math.round(H * .28)) : Math.round(cw * 1.16) + 8;
   const step = lap ? Math.min(cw + 14, big ? 133 : 999, (HD - cw - 64) / Math.max(1, nH - 1)) : cw + gapH;
   if (mini) ch = 48;
-  const gw = Math.floor((W - 8 - 3 * gapH) / 4), two = nH > 4; if (strip && tall) ch = rows4 && two ? 94 : 186;   // phone: the whole hand in sight, rows of four, nothing to swipe
-  if (strip && tall) hs.style.height = '208px'; else if (!short) hs.style.height = (ch + (mini ? 8 : tall ? 22 : lap ? 24 : 30)) + 'px';
+  const gw = Math.floor((W - 8 - 3 * gapH) / 4), two = nH > 4, wide9 = G.np > 4 && rows4 && nH > 8, perRow = wide9 ? Math.ceil(nH / 2) : 4;   // 5 or 6 seats: a 9th card (a power raised the limit) lengthens the two rows, it never covers the tabs
+  const lowH = strip && tall && G.np > 4 && H < 780 ? 24 : 0; if (strip && tall) ch = rows4 && two ? 94 - lowH : 186 - 2 * lowH;   /* lowH: the row of 5 or 6 seats takes its height from the hand, not from the board */   // phone: the whole hand in sight, rows of four, nothing to swipe
+  if (strip && tall) hs.style.height = 208 - 2 * lowH + 'px'; else if (!short) hs.style.height = (ch + (mini ? 8 : tall ? 22 : lap ? 24 : 30)) + 'px';
   if (tiny) { hs.classList.add(mini ? 'mini' : 'open'); hs.appendChild(h('button.scount.hs-tg', { type: 'button', 'aria-expanded': mini ? 'false' : 'true', 'aria-label': (mini ? 'Show' : 'Hide') + ' hand cards' }, h('span', 'Hand'), h('b', held.length + '/8 ' + (mini ? '▴' : '▾'))));
     hs.lastChild.addEventListener('click', e => { e.stopPropagation(); UI.handOpen = mini ? G.logN : 0; renderBoard(); }); }
   else if (room) hs.classList.add('mini');   // a lesson: name cards only, all in one row (hold one to read it)
-  else hs.appendChild(h('span.scount', v >= 0 ? 'Hand ' + held.length + '/8' + (fits || rows4 ? '' : ' ›') : ''));
+  else hs.appendChild(h('span.scount', v >= 0 ? 'Hand ' + held.length + '/' + (G.np > 4 ? HB._.withG(G, () => HB._.lim(v)) : 8) + (fits || (rows4 && !wide9) ? '' : ' ›') : ''));
   if (hs.lastChild) { const sc = hs.querySelector('.scount'); const keep = () => { if (sc) sc.style.transform = 'translateX(' + hs.scrollLeft + 'px)'; }; hs.addEventListener('scroll', keep, { passive: true }); requestAnimationFrame(keep); }   // the Hand label stays put while the cards scroll
   const x0 = hx || (lap ? (HD - cw - (nH - 1) * step) / 2 : fits ? Math.max(4, (W - nH * (cw + gapH) + gapH) / 2) : 8);
-  const hin = h('div.hin'); hin.style.cssText = short ? `position:relative;width:100%;height:${24 + nH * (ch + gapH)}px` : `position:relative;width:${tiny ? hx + nH * (cw + gapH) + 4 : fits || rows4 ? HD - 4 : x0 * 2 + nH * (cw + gapH)}px;height:100%`; hs.appendChild(hin);
+  if (wide9) hs.classList.add('wide9'); const hin = h('div.hin'); hin.style.cssText = short ? `position:relative;width:100%;height:${24 + nH * (ch + gapH)}px` : `position:relative;width:${tiny ? hx + nH * (cw + gapH) + 4 : wide9 ? 8 + perRow * (gw + gapH) : fits || rows4 ? HD - 4 : x0 * 2 + nH * (cw + gapH)}px;height:100%`; hs.appendChild(hin);
   hand.forEach((id, i) => {
     if (!held.includes(id)) return;
     const tg = 'p:hand:' + id, off = i - (nH - 1) / 2;
     const b = h('button.sc.hc', { 'data-zoom': 'card:' + id, 'data-id': id, type: 'button', 'aria-label': cname(id) + ' (in hand)' }, pvFace(id, { small: true }));
     b.style.cssText = short ? `left:0;top:${20 + i * (ch + gapH)}px;width:${cw}px;height:${ch}px;--dy:0px;z-index:${i + 2}` : `left:${x0 + i * step}px;width:${cw}px;height:${ch}px;${lap ? '--z:' + (i + 2) + ';--ro:' + (off * 1.5).toFixed(2) + 'deg;--ov:' + Math.max(0, Math.round(cw - step - 4)) + 'px;' : ''}--dy:${lap ? -Math.round(((nH - 1) ** 2 / 4 - off * off) * 1.3 + Math.abs(off) * 2) : fits && tall && !mini && !tiny ? Math.round(off * off * 1.6) : 0}px;z-index:${i + 2}`;
-    if (rows4) { b.classList.add(two ? 'g4' : 'g1'); b.style.cssText = `left:${4 + (i % 4) * (gw + gapH)}px;top:${16 + (i >> 2) * (ch + 4)}px;bottom:auto;width:${gw}px;height:${ch}px;--dy:0px;z-index:${i + 2}`; }
+    if (rows4) { b.classList.add(two ? 'g4' : 'g1'); b.style.cssText = `left:${4 + (i % perRow) * (gw + gapH)}px;top:${16 + Math.floor(i / perRow) * (ch + 4)}px;bottom:auto;width:${gw}px;height:${ch}px;--dy:0px;z-index:${i + 2}`; }
     if (okp.has(tg)) { b.classList.add('glow'); regTg(tg, b); }
     else if (qCard.has(id)) { b.classList.add('glow'); regTg('q:' + qCard.get(id), b); qShown.add(qCard.get(id)); }
     else { b.setAttribute('data-a', 't'); b.setAttribute('data-t', 'x:h' + id); }
@@ -14116,16 +14161,16 @@ function pvRing(r, cls) {
 }
 // short phones: when the places need more rows than the board has, it shows whole rows only and a button says how many places are further down
 function pvRows(sp) {
-  const cells = [...sp.children], rows = Math.ceil(cells.length / 4), H = sp.clientHeight, k = Math.max(1, Math.floor((H - 26) / 80));
-  if (rows * 80 <= H || rows <= k) return;
+  const cells = [...sp.children], nc = sp.classList.contains('five') ? 5 : 4, th = nc > 4 ? 69 : 80, rows = Math.ceil(cells.length / nc), H = sp.clientHeight, k = Math.max(1, Math.floor((H - 26) / th));
+  if (rows * th <= H || rows <= k) return;
   const rh = Math.floor((H - 26) / k); sp.classList.add('pv-rows'); sp.style.setProperty('height', k * rh + 'px', 'important');
-  cells.forEach((c, i) => { c.style.top = Math.floor(i / 4) * rh + 'px'; c.style.height = rh + 'px'; });
-  const b = h('button.pv-morerows', { type: 'button' }), below = () => cells.length - Math.min(cells.length, (Math.round(sp.scrollTop / rh) + k) * 4);
+  cells.forEach((c, i) => { c.style.top = Math.floor(i / nc) * rh + 'px'; c.style.height = rh + 'px'; });
+  const b = h('button.pv-morerows', { type: 'button' }), below = () => cells.length - Math.min(cells.length, (Math.round(sp.scrollTop / rh) + k) * nc);
   const say = () => { const n = below(); b.textContent = n ? '\u25BE ' + n + ' more ' + (n === 1 ? 'place' : 'places') : '\u25B4 first places'; };
   b.addEventListener('click', e => { e.stopPropagation(); sp.scrollTo({ top: below() ? sp.scrollTop + rh : 0, behavior: 'smooth' }); });
   sp.addEventListener('scroll', () => { UI.pvPy = sp.scrollTop; say(); }, { passive: true }); sp.after(b);
   sp.scrollTop = UI.pvPy || 0;
-  const glow = cells.map((c, i) => c.querySelector('.glow') ? Math.floor(i / 4) : -1).filter(r => r >= 0), top = Math.round(sp.scrollTop / rh);
+  const glow = cells.map((c, i) => c.querySelector('.glow') ? Math.floor(i / nc) : -1).filter(r => r >= 0), top = Math.round(sp.scrollTop / rh);
   if (glow.length && !glow.some(r => r >= top && r < top + k)) sp.scrollTop = glow[0] * rh;   // what can be tapped is in view
   say();
 }
@@ -14462,12 +14507,13 @@ function newGame(mode, o) {
   if (mode === 'solo') { players = [{ name: 'You', ai: null }]; solo = { difficulty: cfg.solo, harder: (cfg.solov = o.solov || '').split(',').filter(Boolean) }; }
   else if (mode === 'tutorial') { players = [{ name: 'You', ai: null }, { name: PNAMES[0], ai: 'easy' }]; }
   else if (mode === 'guided') { players = [{ name: 'You', ai: null }, { name: PNAMES[0], ai: 'normal' }]; }   // the first real game: the default (gentle builder) rival, never the random one
-  else if (mode === 'hot') { players = []; for (let i = 0; i < cfg.np; i++) players.push({ name: (cfg.names && cfg.names[i]) || 'Player ' + (i + 1), ai: null }); }
+  else if (mode === 'hot') { players = []; for (let i = 0; i < cfg.np; i++) players.push({ name: (cfg.names && cfg.names[i]) || (i > 3 ? PNAMES[i] : 'Player ' + (i + 1)), ai: i > 3 ? cfg.level : null }); }
   else if (mode === 'net') { players = o.players; }
   else if (mode === 'ai') { players = []; for (let i = 0; i < cfg.np; i++) players.push({ name: PNAMES[i], ai: cfg.level }); if (cfg.np < 2) players.push({ name: PNAMES[1], ai: cfg.level }); }
   else { players = [{ name: 'You', ai: null }]; for (let i = 1; i < cfg.np; i++) players.push({ name: PNAMES[i - 1], ai: (o.levels && o.levels[i - 1]) || cfg.level }); }
   if (o.camp && mode === 'vs') { const cn = o.camp.names || []; players.forEach((p, i) => { if (i > 0 && cn[i - 1]) p.name = cn[i - 1]; }); }
   if (!o.camp && ['vs', 'solo', 'hot', 'ai'].includes(mode)) cfg.boxes = o.boxes || (/[?&]scn=/.test(location.search) ? {} : boxesOn());   // add-on boxes: never in the story, the lessons or the guided first game
+  if (players.length > 4 && cfg.boxes) cfg.boxes = HB.crowdBoxes(cfg.boxes, players.length);   // 5 and 6 seats belong to the jubilee box
   if (cfg.spider) cfg.boxes = HB.SPIDER.with(cfg.spider, cfg.boxes);
   G = HB.newGame({ players, solo, seed: UI.seed != null ? UI.seed : undefined, boxes: cfg.boxes, spider: cfg.spider });
   if (o.camp) campTwist(o.camp);
@@ -14494,7 +14540,7 @@ function overTable(ov) {
   const ord = overOrder(ov);
   let of = s => ov.scores[s]; if (G.grim) { const g = ov.grim, i = ord.findIndex(s => ov.scores[s].total <= g.total), x = { cards: g.cardPts, tokens: g.tokens, events: g.basic + g.special, journey: g.journey, boxes: g.more, total: g.total }; ord.splice(i < 0 ? ord.length : i, 0, 'G'); of = s => s === 'G' ? x : ov.scores[s]; }   // the spider has a column of her own
   const top = k => k === 0 || (ov.tie && ord[0] !== 'G' && ord[k] !== 'G' && ['total', 'evCount', 'left'].every(f => of(ord[k])[f] === of(ord[0])[f]));
-  const t = h('table.vs.ovt'); t.appendChild(h('tr', h('th', ''), ord.map((s, k) => h('th' + (top(k) ? '.win' : ''), pawn(s, 20), ' ' + (s === 'G' ? SPQ.short : G.players[s].name)))));
+  const t = h('table.vs.ovt' + (ord.length > 4 ? '.crowd' : '')); t.appendChild(h('tr', h('th', ''), ord.map((s, k) => h('th' + (top(k) ? '.win' : ''), pawn(s, 20), ' ' + (s === 'G' ? SPQ.short : G.players[s].name)))));
   [['Cards in city', 'cards'], ['Purple bonuses', 'bonus'], ['Point tokens', 'tokens'], ['Goals', 'events'], ['Journey', 'journey'], ['Extra boxes', 'boxes']].forEach(([k, f]) => { if (ord.some(s => of(s)[f])) t.appendChild(h('tr', h('td', k), ord.map((s, i) => h('td' + (top(i) ? '.win' : ''), of(s)[f] || 0)))); });
   t.appendChild(h('tr.tot', h('td', 'Total'), ord.map((s, i) => h('td' + (top(i) ? '.win' : ''), h('b', of(s).total)))));
   if (ov.tie) t.appendChild(h('tr', h('td', 'Goods left (tie-break)'), ord.map(s => h('td', of(s).left || 0))));
@@ -14779,6 +14825,7 @@ function boxNew() {
   return UI.boxNote = { at, t: BOXNEW[k] || 'New: ' + cdef(own.find(c => cdef(c).box === k)).name + ', a pack card.', page: BOXNEW[k] ? k : 'packs' };
 }
 
+const CROWDSAY = np => 'With The Jubilee. Hand limit 7, no new worker in spring.' + (np > 5 && (boxesOn().renown || boxesOn().renownx) ? ' Both sets of legends.' : '');
 function renderStart() {
   const s = $('#start'); s.hidden = false; s.innerHTML = '';
   if (NET.on) { netStartScreen(s); return; }
@@ -14794,7 +14841,7 @@ function renderStart() {
     hasSave() ? h('button.sbtn', { 'data-a': 'loadsave', type: 'button' }, h('b', 'Continue'), h('span', 'Your saved game')) : null,
     first ? FG.button() : null,
     play,
-    h('div.opts', seg('Computer', 'level', ['easy', 'normal', 'hard'], v => v[0].toUpperCase() + v.slice(1)), seg('Players', 'np', [2, 3, 4]),
+    h('div.opts', seg('Computer', 'level', ['easy', 'normal', 'hard'], v => v[0].toUpperCase() + v.slice(1)), seg('Players', 'np', [2, 3, 4, 5, 6]), o.np > 4 ? h('p.sm.crowd', CROWDSAY(o.np)) : null,
       h('details.more.xbox', { open: UI.boxOpen ? true : null }, h('summary', boxLine()), ...(UI.boxOpen ? [h('div.seg', [['none', 'Base box only'], ['all', 'All extras']].map(([k, t]) => h('button.chipb.quick', { 'data-a': 'boxes', 'data-v': k, type: 'button' }, t))), h('p.sm', boxWhy()), h('div.seg.boxes', OFFER.map(b => h('button.chipb' + (boxesOn()[b] ? '.on' : ''), { 'data-a': 'box', 'data-v': b, type: 'button', 'aria-pressed': boxesOn()[b] ? 'true' : 'false' }, h('b', BOXNAME[b] + ': ' + (boxesOn()[b] ? 'on' : 'off')), h('span', BOXADDS[b]))))] : []))),
     h('button.sbtn', { 'data-bx-open': '1', type: 'button' }, h('b', 'Boxes and cards'), h('span', 'Every card, box by box')),
     window.CAMPAIGN ? h('button.sbtn.jrn', { 'data-a': 'story', type: 'button' }, h('i', { html: '<img alt="" src="' + HBFOLK.pic('you', campLine() === 'Who took the city?' ? 'oh' : '') + '">' }), h('span.jt', h('b', 'Journey'), h('span', campLine()))) : null,
@@ -15632,7 +15679,7 @@ const COACH = [
   { id: 'free', when: (p) => !!p.hand.find(id => HB.cardKey(id) === 'goodwife_vole') && p.city.some(e => HB.cardKey(e.id) === 'bramble_allotment') && myTurnC(), say: () => 'The Goodwife fits your Allotment. She moves in free. Play her from your hand.', later: 'A critter moves into its matching building free.' },
   { id: 'meadow', when: (p) => myTurnC() && p.dep.length >= 2 && p.res.berry >= 1, say: () => 'Anyone can buy from the meadow. Critters cost berries. The meadow refills.', later: 'The meadow holds 8 cards for anyone. Critters cost berries.' },
   { id: 'event', when: (p) => myTurnC() && p.season >= 1, say: () => 'Flags are events. Build what one needs, then claim it for three points. Only one player can.', later: 'Events: build what they need, claim first, 3 points.' },
-  { id: 'prep', when: (p) => !p.passed && p.season < 3 && p.workers - p.dep.length === 0 && myTurnC(), say: p => 'All workers are out. Prepare: they come home and you gain ' + (p.season === 2 ? 'two more' : 'one more') + '. ' + (p.season === 1 ? 'Summer: take up to 2 meadow cards.' : 'Green cards pay.'), later: 'Prepare: workers come home. Spring and Autumn: green cards pay. Summer: take up to 2 meadow cards.' },
+  { id: 'prep', when: (p) => !p.passed && p.season < 3 && p.workers - p.dep.length === 0 && myTurnC(), say: p => 'All workers are out. Prepare: they come home' + (p.season === 0 && G.x && G.x.jubilee ? '' : ' and you gain ' + (p.season === 2 ? 'two more' : 'one more')) + '. ' + (p.season === 1 ? 'Summer: take up to 2 meadow cards.' : 'Green cards pay.'), later: 'Prepare: workers come home. Spring and Autumn: green cards pay. Summer: take up to 2 meadow cards.' },
   { id: 'spring', when: (p) => p.season >= 1, say: p => 'A new season! You have ' + p.workers + ' workers. Summer lets you take meadow cards. Autumn brings two more workers.', later: 'Seasons: Spring +1 worker, Summer +1 (meadow cards), Autumn +2.' },
   { id: 'shared', when: (p) => myTurnC() && p.season >= 1, say: () => 'Shared places take many workers. Rivals share the Berry Patch.', later: 'Shared places take many workers.' },
   { id: 'forest', when: (p) => myTurnC() && p.dep.length >= 2, say: () => G.np >= 4 ? 'The forest pays more goods. Each spot takes two workers, never two of yours.' : 'The forest pays more goods. Each spot holds one worker.', later: 'Forest places pay more.' },
@@ -15664,7 +15711,7 @@ function coachFeedback(p) {
   if (snap.passed && !b.passed) return snap.un > 0 ? say('poor:pass', 'You passed with ' + snap.un + ' worker' + (snap.un > 1 ? 's' : '') + ' still home. Each was a lost action.') : say('good:pass', 'Good: every worker was used before you passed.');
   if (snap.city > b.city) { const e = p.city[p.city.length - 1], sp = e && spec(e.id); return say('good:build', 'Good: ' + (sp ? sp.name : 'a building') + ' is built' + (sp && sp.points ? ', worth ' + sp.points + ' point' + (sp.points > 1 ? 's' : '') + ' for good.' : (e && HB.cardOf(e.id).color === 'green' ? '. It pays again in Spring and Autumn.' : '.'))); }
   if (snap.pts >= b.pts + 3) return say('good:points', 'Good: +' + (snap.pts - b.pts) + ' points in one move. Events and big cards pay best.');
-  if (snap.hand >= 8 && b.hand < 8) return say('poor:hand', 'Careful: your hand is full at 8. Extra cards are lost. Play one soon.');
+  const full = G.np > 4 ? 7 : 8; if (snap.hand >= full && b.hand < full) return say('poor:hand', 'Careful: your hand is full at ' + full + '. Extra cards are lost. Play one soon.');
   if (snap.dep > b.dep && snap.res <= b.res && snap.hand <= b.hand && snap.pts <= b.pts) return say('poor:empty', 'That worker gained nothing. Check what glows before you send one.');
   if (snap.res >= b.res + 3 && snap.dep > b.dep) return say('good:goods', 'Good: ' + (snap.res - b.res) + ' goods at once. Goods pay for buildings.');
   return null;
@@ -16223,7 +16270,7 @@ const BXP = (() => {
   const B = [
     box('base', 'Base box', 'The deck, the places and the events.', 92, 'Also: workers in 4 colours (6 each), the four kinds of goods, point and occupied tokens, the die of the solo rival and the board. All drawn on the screen.'),
     box('river', 'The River Deep', 'The river box as printed, in our words. On for a new player.', 46, 'All 46 printed cards and tiles work: 8 new deck cards (20 copies), 12 river cards, 12 keepsakes, 4 great works, 6 special events, 4 forest places. The 14 extras of the collector edition (4 keepsakes, 4 forest places, 6 events) are among them. New paintings are still to come.', { say: '46 of 46 printed cards and tiles' }),
-    box('jubilee', 'The Jubilee', 'The jubilee box as printed, in our own words and pictures. On for a new player.', 40, 'Not here: seats for 5 and 6 players, the 5 optional solo variants, its boards and figures. Pictures for the new places, events and powers still need painting.', { say: '40 of 40 printed pieces with a text' }),
+    box('jubilee', 'The Jubilee', 'The jubilee box as printed, in our own words and pictures. On for a new player, and always with 5 or 6 players.', 40, '5 and 6 players: start hands 5 5 6 6 7 7, hand limit 7, no new worker in spring, a special event for each player. Who passes discards the hand. When deck and discards are empty you draw from the meadow. Alone: Cranky, Glitzy, Hasty, Lucky and Squatty make the rival harder (title, under More). The boards are drawn on the screen. Pictures for the new places, events and powers still need painting.', { say: '40 of 40 printed pieces with a text' }),
     box('railway', 'The Station Yard', 'The railway box as printed, in our words. Not with the river or the mountain box.', 80, 'All printed cards, tiles and powers work, the 18 wagon tiles (6 kinds) too. New paintings are still to come.', { say: '92 of 92 printed cards and tiles' }),
     box('trail', 'The Mountain Trail', 'The mountain box as printed, in our words. Not with the river or the station box.', 69, 'All 12 weather cards, 33 finds and 24 map tiles work. New paintings are still to come.', { say: '69 of 69 printed cards and tiles' }),
     box('cubs', 'The Little Ones', 'The give-away cubs as printed.', 2, 'Both cards work: 6 copies in the deck.'),
@@ -16575,7 +16622,7 @@ const PAGES = () => [
   { id: 'cards', title: 'Play a card', blocks: [
     ['row', cardPic('bramble_allotment'), 'From your hand or the meadow', 'Pay the price. Eight cards lie in the meadow; a taken card is replaced.'],
     ['row', I('berry'), 'Prices', 'Paid in twigs, resin, pebbles and berries.'],
-    ['line', 'Your hand holds 8 cards. A <b>unique</b> card can be in your city once. A common card as often as you like.'],
+    ['line', 'Your hand holds ' + (G && G.np > 4 ? 7 : 8) + ' cards. A <b>unique</b> card can be in your city once. A common card as often as you like.'],
     ['note', 'No room in your city, no card. Some [[cheaper|cheaper ways]] exist.']], size: CARD },
   { id: 'goods', title: 'The four resources', blocks: [
     ['row', I('twig'), 'Twigs', 'Mostly for buildings.'],
@@ -16605,7 +16652,7 @@ const PAGES = () => [
     ['row', cardPic('glowworm_playhouse'), 'Purple, Prosperity', 'Bonus points at the end.']], size: CARD },
   { id: 'seasons', title: 'Seasons', blocks: [
     ['line', 'Everyone starts in Winter with 2 workers. When all are out, <b>Prepare</b>: they come home.'],
-    ['row', Se(1), 'Spring', '+1 worker. Green cards produce.'],
+    ['row', Se(1), 'Spring', (G && G.x && G.x.jubilee ? 'No new worker with powers.' : '+1 worker.') + ' Green cards produce.'],
     ['row', Se(2), 'Summer', '+1 worker. Take up to 2 meadow cards. No production.'],
     ['row', Se(3), 'Autumn', '+2 workers. Green cards produce again.'],
     ['note', 'Each player moves through seasons alone. Workers on the Long Road, the Glade and the Cloister stay.']] },
@@ -16785,7 +16832,7 @@ GXR.init({ key: 'hollowbough', title: 'How to play', pages: PAGES, drawer: 'rule
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  var BUILD = 'fbcdb78e6cb045af01695cb6aeddd750', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
+  var BUILD = '78c009721bc10520cc354720d313b55c', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
   var SKIP = '[data-gxdev]';
 
   window.__devState = function () {

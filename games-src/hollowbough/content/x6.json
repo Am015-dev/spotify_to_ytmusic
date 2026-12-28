@@ -1,6 +1,64 @@
 {
  "box": "x6",
  "name": "The Jubilee",
+ "crowd": {
+  "players": [
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "start_hands": [
+   5,
+   5,
+   6,
+   6,
+   7,
+   7
+  ],
+  "hand_limit": 7,
+  "workers_by_season": [
+   2,
+   2,
+   3,
+   5
+  ],
+  "special_events": {
+   "5": 5,
+   "6": 6
+  },
+  "basic_events": "as many as with fewer players",
+  "forest_places": 4,
+  "workers_on_a_forest_place": "2 with more than 3 players, never 2 of one player",
+  "after_passing": "discard the hand",
+  "deck_and_discards_empty": "draw from the meadow as if it were the deck; once that is empty too, no more cards until some are discarded",
+  "with_other_boxes": "any; every player has a figure of the own kind for the river and the mountain; legends: one set holds 5 buildings and 5 critters, so 6 players use both",
+  "source": "rule book of the box (public copy); collected rule book (photos of its pages)",
+  "our_ruling": "A plain draw from the meadow is the player's choice; a card that turns up cards from the deck takes the first open one."
+ },
+ "solo_variants": [
+  {
+   "key": "cranky",
+   "effect": "A roll of 8 costs you 1 random card of your hand."
+  },
+  {
+   "key": "glitzy",
+   "effect": "His purple cards score 5, not 3."
+  },
+  {
+   "key": "hasty",
+   "effect": "At each of his Prepares he takes the first open special event."
+  },
+  {
+   "key": "lucky",
+   "effect": "The same number as the roll before gives him 1 point token."
+  },
+  {
+   "key": "squatty",
+   "effect": "He scores 2 for each space of your city without a card."
+  }
+ ],
  "pieces": [
   {
    "kind": "basic event",

@@ -18,7 +18,7 @@ const pow = (s, k) => me(s).pow === k;
 const rivals = s => { const o = []; for (let i = 0; i < gs().np; i++) if (i !== s) o.push(i); if (gs().grim) o.push('G'); return o; };
 const worth = id => 0.4 + CARD(id).pts * 0.6 + (CARD(id).color === 'green' ? 0.5 : 0);
 const SP = () => gs().x.spider, bear = () => gs().grim && !SP();   // what the bear gains from this box the spider does not
-const refill = () => { const t = S().st; for (let i = 0; i < 3; i++) if (!(SP() && SP().slot === 8 + i) && (t[i] == null || t[i] < 0)) { const c = X.deckTake(); t[i] = c; } };
+const refill = () => { const t = S().st; for (let i = 0; i < 3; i++) if (!(SP() && SP().slot === 8 + i) && (t[i] == null || t[i] < 0)) { const c = X.deckTake(true); t[i] = c; } };
 const stCards = () => S().st.filter(c => c >= 0);
 const topG = i => { const q = S(); if (!q.gp[0].length && !q.gp[1].length && q.gd.length) { X.shuffle(q.gd); const n = Math.ceil(q.gd.length / 2); q.gp = [q.gd.slice(0, n), q.gd.slice(n)]; q.gd = []; } const p = q.gp[i]; return p.length ? p[p.length - 1] : -1; };
 
@@ -250,7 +250,7 @@ HB.BOX.railway = {
     // 4 open special events: 2 of the new ones and 2 of the others
     const E = D.specialEvents, mine = X.shuffle(E.map((e, i) => i).filter(i => E[i].x === 'railway')), old = G.sev.map(e => e.k).filter(k => E[k].x !== 'railway').slice(0, 2);
     const rest = X.shuffle(E.map((e, i) => i).filter(i => !E[i].x && !old.includes(i)));
-    const pick = mine.slice(0, 2).concat(old, rest).slice(0, 4); G.sev.forEach((e, i) => { e.k = pick[i]; });
+    const pick = mine.slice(0, 2).concat(old, rest).slice(0, G.sev.length); G.sev.forEach((e, i) => { e.k = pick[i]; });
     if (!jub) G.players.forEach((p, i) => X.lg(p.name + ' has the power ' + R.powers.find(a => a.key === q.pl[i].pow).name + '.'));
   },
   sources(a) { const w = me(a.seat); for (const id of stCards()) a.srcs.push([id, 'station']); if (w.res >= 0) a.srcs.push([w.res, 'reserve']); for (const id of w.attic) a.srcs.push([id, 'attic']); },

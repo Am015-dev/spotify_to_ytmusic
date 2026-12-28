@@ -3367,10 +3367,10 @@
     {
      "what": "Extra critter figures (2 new colours, 6 each)",
      "published": 12,
-     "ours": 0,
-     "state": "ours",
+     "ours": 12,
+     "state": "in",
      "source": "BOOK",
-     "note": "not in: figures for seats 5 and 6 and for the river box, neither is in the game",
+     "note": "two seat colours of their own, plum and bark, drawn on the screen",
      "pic": {
       "kind": "none"
      }
@@ -3378,10 +3378,10 @@
     {
      "what": "Frog ambassadors for the river box",
      "published": 2,
-     "ours": 0,
-     "state": "ours",
+     "ours": 2,
+     "state": "in",
      "source": "BOOK",
-     "note": "not in: figures for seats 5 and 6 and for the river box, neither is in the game",
+     "note": "every seat has its own frog in the river box, drawn on the screen",
      "pic": {
       "kind": "none"
      }
@@ -3855,64 +3855,64 @@
      "rule": "2 to 4 players",
      "change": "5 and 6 players allowed",
      "kind": "adds",
-     "state": "ours",
-     "test": "",
+     "state": "in",
+     "test": "six-test.js \"2 to 6 players, never 7\"",
      "source": "BOOK",
-     "note": "not in: the game seats 2 to 4; rules for 5 and 6 players are not built"
+     "note": ""
     },
     {
      "rule": "Spring Prepare gives +1 worker",
      "change": "5-6 players: no spring worker",
      "kind": "removes",
-     "state": "ours",
-     "test": "",
+     "state": "in",
+     "test": "six-test.js \"no new worker in spring, 1 in summer, 2 in autumn\"",
      "source": "BOOK",
-     "note": "not in: the game seats 2 to 4; rules for 5 and 6 players are not built"
+     "note": ""
     },
     {
      "rule": "4 special events",
      "change": "5 players 5 events, 6 players 6",
      "kind": "replaces",
-     "state": "ours",
-     "test": "",
+     "state": "in",
+     "test": "six-test.js \"5 special events with 5 players, 6 with 6\"",
      "source": "BOOK",
-     "note": "not in: the game seats 2 to 4; rules for 5 and 6 players are not built"
+     "note": ""
     },
     {
      "rule": "Hand limit 8",
      "change": "5-6 players: 7",
      "kind": "replaces",
-     "state": "ours",
-     "test": "",
+     "state": "in",
+     "test": "six-test.js \"hand limit 7, 8 with up to 4\"",
      "source": "BOOK",
-     "note": "not in: the game seats 2 to 4; rules for 5 and 6 players are not built"
+     "note": ""
     },
     {
      "rule": "Start hands 5/6/7/8",
      "change": "5-6 players: 5,5,6,6,7,7",
      "kind": "replaces",
-     "state": "ours",
-     "test": "",
+     "state": "in",
+     "test": "six-test.js \"start hands 5 5 6 6 7 7\"",
      "source": "BOOK",
-     "note": "not in: the game seats 2 to 4; rules for 5 and 6 players are not built"
+     "note": ""
     },
     {
      "rule": "Hand kept at end",
      "change": "5-6 players: after passing discard your hand",
      "kind": "adds",
-     "state": "ours",
-     "test": "",
+     "state": "in",
+     "test": "six-test.js \"who passes discards the hand\"",
      "source": "BOOK",
-     "note": "not in: the game seats 2 to 4; rules for 5 and 6 players are not built"
+     "note": ""
     },
     {
      "rule": "Empty deck: reshuffle discard",
      "change": "5-6: if both are empty draw from the Meadow; if that is empty no more draws until cards are discarded",
      "kind": "adds",
-     "state": "ours",
-     "test": "",
+     "state": "in",
+     "test": "six-test.js \"deck and discards empty: cards come from the meadow\"",
      "source": "BOOK",
-     "note": "not in: the game seats 2 to 4; rules for 5 and 6 players are not built"
+     "note": ""
     },
     {
      "rule": "All players alike",
@@ -3946,7 +3946,7 @@
      "change": "purple 5 pts to him; 2 pts per empty space in your city; takes leftmost special event each Prepare; same die roll twice gives him 1 token; a roll of 8 makes you discard 1 random card",
      "kind": "adds",
      "state": "in",
-     "test": "renown-test.js: solo made harder",
+     "test": "six-test.js, one test each: Cranky, Glitzy, Hasty, Lucky, Squatty",
      "source": "BOOK",
      "note": "on the title under More, each with its own button"
     },
@@ -3954,10 +3954,10 @@
      "rule": "Great beasts of the mountain box",
      "change": "player powers do not combine with them",
      "kind": "combination",
-     "state": "ours",
-     "test": "",
+     "state": "in",
+     "test": "six-test.js \"a great beast gets nothing from a power\"",
      "source": "BOOK",
-     "note": "not in: the mountain box with its great beasts is not in the printed form here"
+     "note": ""
     },
     {
      "rule": "Ours: set-up: 4 contests, everybody keeps 1 of 2 talents",
@@ -4022,6 +4022,24 @@
      "own": true,
      "note": "our own rule",
      "test": "fair-test.js: 9 computer games with all boxes"
+    },
+    {
+     "rule": "4 forest places from 3 players on, 2 workers on each from 4 on",
+     "change": "the same with 5 and 6 players",
+     "kind": "combination",
+     "state": "in",
+     "test": "six-test.js \"4 forest places, 2 workers on each\"",
+     "source": "BOOK",
+     "note": "collected rule book"
+    },
+    {
+     "rule": "Other boxes with 5 and 6 players",
+     "change": "any; a set of legends has 5 of each kind, so 6 players use both sets",
+     "kind": "combination",
+     "state": "in",
+     "test": "six-test.js \"6 with legends use both sets\"; whole games with each box",
+     "source": "BOOK",
+     "note": "collected rule book; both sets for 6 is our reading of the number of cards"
     }
    ],
    "offered": true
