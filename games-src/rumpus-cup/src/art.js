@@ -1,7 +1,7 @@
 // art.js: the clay things of the page (RCArt): pictures of figures and coaches, a card slab, the strength disc, bench places, a trophy, small signs.
 window.RCArt = (function () { 'use strict';
 var E = RCEngine, K = E.K, SETS = RCTeams.SETS, esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-var file = function (id) { return 'media/f-' + id.replace(/S$/, '') + '.webp?v=@M@'; };
+var file = function (id) { var p = window.RC_LAMP && RC_LAMP.c[id.replace(/S$/, '')]; if (p) return 'lamp/c-' + p + '.webp?v=' + RC_LAMP.v; return 'media/f-' + id.replace(/S$/, '') + '.webp?v=@M@'; };
 function fig(id, cls) { return '<img class="fi ' + (cls || '') + '" src="' + file(id) + '" alt="" draggable="false">'; }
 function face(id, cls) { return '<img class="fa ' + (cls || '') + '" src="media/t-' + id + '.webp?v=@M@" alt="" draggable="false">'; }
 function power(id, round) { return K[id].do === 'round' ? (round || 'R') : K[id].p; }
