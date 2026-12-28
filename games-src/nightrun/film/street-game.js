@@ -15,8 +15,8 @@ function back(c,L,ART,set){FS.live=false;art=ART;SET=set;if(FS.why||!window.FILM
  if(!open(L,s))return false;
  const fr=FL-(SL.band||0),yh=SL.t0+SL.VV*.34,D0=5.6;   // the walking strip is as deep as the ground behind it wants: no kink at its back line
  const m=c.getTransform(),t0=-m.f/m.d,x0=-m.e/m.a,H=c.canvas.height/m.d;const V={x0,t0,W:c.canvas.width/m.a,H,FR:fr,FL,yh,s,D0,B:(FL-fr||1)*D0/(fr-yh)};
- STREET.view(V);STREET.edges(edges(s));FS.V=V;look(S);STREET.draw(S.time,S.camX/s,window.WORLD?{sign:.3,band:[-.2,1.2,1-(fr-.17*s-V.t0)/V.H,1-(FL+16-V.t0)/V.H],calm:.3}:undefined);
- c.save();c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,c.canvas.width,c.canvas.height);c.restore();FS.live=true;for(const p of S.pr)if(p.draw&&!p._fs)prop(p);props(c,S);feed(S);return true;}
+ STREET.view(V);STREET.edges(edges(s));FS.V=V;look(S);if(!STREET.now()||!FILMV.busy()){STREET.draw(S.time,S.camX/s,window.WORLD?{sign:.3,band:[-.2,1.2,1-(fr-.17*s-V.t0)/V.H,1-(FL+16-V.t0)/V.H],calm:.3}:undefined);FILMV.sent(down);feed(S);}
+ c.save();c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,c.canvas.width,c.canvas.height);c.restore();FS.live=true;for(const p of S.pr)if(p.draw&&!p._fs)prop(p);props(c,S);return true;}
 // ---- light of shots, explosions and the boss's blow on walls, ground and figures: looks at what the game has, each thing once. Settings > Flash intensity; never more than 2.5 a second (street.js GAP)
 let seen=new WeakSet(),shotT=0,blow=null;const WARM=[1,.62,.28],COLD=[.45,.75,1];
 function look(S){const P=S.P,B=S.boss,V=FS.V,k=(SET.flash===2?1:SET.flash?.4:0)*(SET.rm?.4:1),go=(x,y,z,c,p)=>{if(k)STREET.flash(x/V.s,Math.max(.2,(FL-y)/V.s*FOOT.look.k),STREET.ZB+(z==null?1:z)*V.B,c,p*k,S.time);},one=o=>!seen.has(o)&&!!seen.add(o);
@@ -24,8 +24,9 @@ function look(S){const P=S.P,B=S.boss,V=FS.V,k=(SET.flash===2?1:SET.flash?.4:0)*
  for(const b of S.eb)if(one(b))go(b.x,b.y,b.z,WARM,.5);
  for(const f of S.fx)if(f.pic&&one(f)){if(/rocket-hit|boom/.test(f.pic))go(f.x,f.y-20,f.z,WARM,3);else if(/hit|spark/.test(f.pic))go(f.x,f.y,f.z,WARM,.5);}
  const b=B&&!B.dead&&B.state==='sb_go'&&B.atk;if(b!==blow&&b==='pound')go(B.x,FL-10,B.z,COLD,2.2);blow=b;}
+const down=ms=>{if(FS.q<STREET.LAST){FS.q=STREET.quality(FS.q+1);FS.dts.length=0;console.info('film look: street step '+FS.q+', two pictures over '+ms+' ms');}else FILMV.tooSlow(ms);};
 // steps down between fights only, like the flight; too slow at the last step = the classic look for the whole game
-function feed(S){const n=performance.now(),d=n-(FS.ln||n);FS.ln=n;if(FILMV.pin>=0||d<=0||d>400||S.sim)return;const D=FS.dts;D.push(d);if(D.length>90)D.shift();FS.fps=1000/(D.reduce((a,b)=>a+b,0)/D.length);
+function feed(S){const n=performance.now(),d=n-(FS.ln||n);FS.ln=n;if(FILMV.pin>=0||d<=0||d>400||S.sim||S.paused||S.end)return;const D=FS.dts;D.push(d);if(D.length>90)D.shift();FS.fps=1000/(D.reduce((a,b)=>a+b,0)/D.length);
  if(D.length<45||S.eb.length||S.E.some(e=>!e.dead))return;const m=D.slice().sort((a,b)=>a-b)[D.length>>1],want=L_t()?33.4:16.8;if(m>want*1.2&&FS.q<STREET.LAST){FS.q=STREET.quality(FS.q+1);D.length=0;console.info('film look: street step '+FS.q+', a picture took '+m.toFixed(0)+' ms, goal '+want+' ms');}else if(FS.q>=STREET.LAST&&m>36)FILMV.tooSlow(m);}
 const L_t=()=>FOOT._in.L().touch;
 // ---- the owner's figures in the light of the street: a mirror picture on the wet ground, a contact shadow, the night over them, the lamp's colour from its side, a thin rim
