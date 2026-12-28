@@ -47,7 +47,7 @@ const FILMV=window.FILMV=(()=>{
   // STREET (film/street-game.js): on foot the one canvas lies behind #footC; the city keeps no pictures meanwhile and gets the canvas back with the next flight picture
   F.pin=PIN;F.tooSlow=ms=>slow(ms,36);F.lend=L=>{if(!F.on&&!F.away&&F.want()&&!lost&&!F.why)boot();if(!F.on)return null;const f=L.cv,w=f.width,h=f.height;if(!F.lent){if(F.busy())return null;F.lent=1;c.hidden=false;c.width=c.height=2;F.menu=false;F.C.size(tall?H*U:W*U,tall?W*U:H*U);f.before(c);}
     size(w,h,false);const s=f.style,k=[s.left,s.top,s.width,s.height].join();if(F.lk!==k){F.lk=k;c.style.cssText='position:absolute;left:'+s.left+';top:'+s.top+';width:'+s.width+';height:'+s.height;}return{gl,c,q:F.q};};
-  const unlend=()=>{F.lent=0;F.lk='';if(window.STREET)STREET.free();c.style.cssText='position:absolute;inset:0;z-index:-1;width:100%;height:100%';F.menu=undefined;cv.after(c);};
+  const unlend=()=>{F.lent=0;F.lk='';if(window.STREET)STREET.free();if(window.AVST)AVST.free();c.style.cssText='position:absolute;inset:0;z-index:-1;width:100%;height:100%';F.menu=undefined;cv.after(c);};
   const go=()=>{if(F.away)return false;if(!F.on){if(!booting&&!lost&&F.want()&&!F.why){booting=1;setTimeout(boot,running?0:300);}return false;}
     if(F.lent){if(FOOT.on)return false;unlend();}
     if(!F.want()){drop();return false;}if((wcv!==cv)!==port){if(still('turned'))drop();return false;}

@@ -2,7 +2,7 @@
    and nothing uses the game's dice. `?feel=0` = without this file. Method and spring numbers: skill film-look, wiki page 2 (after cab-9-chase, MIT, (c) 2026 Ez Jones).
    Works on top of the game's own lean (and of 50-cars.js, which makes that one softer). City courses move their rivals another way and are not touched. */
 if (!/[?&]feel=0/.test(location.search)) {
-  const FE = FILM.feel = { calm: matchMedia('(prefers-reduced-motion:reduce)').matches ? .3 : 1, t: 0, ms: 0, hits: 0 }, B = new WeakMap(), fr = mkF(), qa = new THREE.Quaternion(), ea = new THREE.Euler(), va = new THREE.Vector3(), vb = new THREE.Vector3(), white = new THREE.Color(1, 1, 1);
+  const FE = FILM.feel = { get calm() { return (matchMedia('(prefers-reduced-motion:reduce)').matches ? .3 : 1) * [.35, 1][+(SET.fx === 'full')]; }, t: 0, ms: 0, hits: 0 }, B = new WeakMap(), fr = mkF(), qa = new THREE.Quaternion(), ea = new THREE.Euler(), va = new THREE.Vector3(), vb = new THREE.Vector3(), white = new THREE.Color(1, 1, 1);
   const soft = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); }, hash = (a, b) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); };
   const noise = (x, k) => { const i = Math.floor(x), f = soft(0, 1, x - i); return lerp(hash(i, k), hash(i + 1, k), f) * 2 - 1; };
   let seed = 7; const own = (a, b) => { seed = seed * 48271 % 2147483647; return a + (b - a) * seed / 2147483647; };
@@ -23,9 +23,11 @@ if (!/[?&]feel=0/.test(location.search)) {
   /* the point where two cars touch: half way across, in the middle of the length they share */
   function between(a, b, out) { const f = frameAt(TD, a.dist + tdd(b.dist, a.dist) / 2, fr); return out.copy(f.p).addScaledVector(f.r, (a.x + b.x) / 2).addScaledVector(f.u, .75); }
   function knock(s, side, power) { const b = body(s), p = power * FE.calm; b.roll[1] += side * p * .75; b.yaw[1] += side * p * (s.isPlayer ? .25 : .7); b.up[1] += p * .5; b.tap = Math.max(b.tap, s.isPlayer ? 0 : .22); }
+  /* the lighter car is thrown further */ const mass = s => clamp((s.stats && s.stats.hull) || 1, .6, 1.6);
+  FE.chips = chips; FE.knock = knock;
   function contacts(dt) { if (state !== 'race' && state !== 'finished') return; for (let i = 0; i < ships.length; i++) for (let j = i + 1; j < ships.length; j++) { const a = ships[i], b = ships[j]; if (!alive(a) || !alive(b) || a.air || b.air) continue; const dd = tdd(b.dist, a.dist), dx = b.x - a.x; if (Math.abs(dd) > 5.5 || Math.abs(dx) > 2.62 || Math.abs(tdd(a.dist, pl.dist)) > 120) continue;
       const A = body(a), C = body(b), L = A.met || (A.met = new Map()), was = L.get(b) ?? -9, fresh = FE.t - was > .4, side = Math.sign(dx) || 1; L.set(b, FE.t); between(a, b, vb); const floor = vb.y - .6, sp = (a.v + b.v) / 2; frameAt(TD, a.dist, fr); const v = new THREE.Vector3().copy(fr.t).multiplyScalar(sp * .62);
-      if (fresh) { const pw = clamp(.45 + Math.abs(A.lv - C.lv) * .07 + Math.abs(a.v - b.v) * .04, .45, 1.3), pushed = A.lv * side > -C.lv * side ? b : a; FE.hits++; knock(a, -side, pw * (pushed === a ? 1 : .5)); knock(b, side, pw * (pushed === b ? 1 : .5)); chips(vb, v, Math.round(4 + pw * 5), teamCols(a.team).slice(0, 2).concat(teamCols(b.team).slice(0, 2)), floor); dust(vb, v, 3, sandC, .5, 2.4, .4); A.rub = FE.t + .15; }
+      if (fresh) { const pw = clamp(.45 + Math.abs(A.lv - C.lv) * .07 + Math.abs(a.v - b.v) * .04, .45, 1.3), pushed = A.lv * side > -C.lv * side ? b : a; FE.hits++; const ma = mass(a), mb = mass(b); knock(a, -side, pw * (pushed === a ? 1 : .5) * 2 * mb / (ma + mb)); knock(b, side, pw * (pushed === b ? 1 : .5) * 2 * ma / (ma + mb)); if (FE.onHit && (a.isPlayer || b.isPlayer)) FE.onHit(a.isPlayer ? b : a, a.isPlayer ? side : -side, pw); chips(vb, v, Math.round(4 + pw * 5), teamCols(a.team).slice(0, 2).concat(teamCols(b.team).slice(0, 2)), floor); dust(vb, v, 3, sandC, .5, 2.4, .4); A.rub = FE.t + .15; }
       else if (sp > 12 && FE.t > (A.rub || 0)) { A.rub = FE.t + own(.09, .2); dust(vb, v, 1, sandC, .3, 1.5, .3); if (own(0, 1) < .3) chips(vb, v, 1, teamCols((own(0, 1) < .5 ? a : b).team), floor, .8); } } }
 
   /* ---------- one car, once a picture ---------- */
@@ -58,7 +60,7 @@ if (!/[?&]feel=0/.test(location.search)) {
     ud.m.position.addScaledVector(f.r, gone); if (ud.shadow) ud.shadow.position.addScaledVector(f.r, gone); if (ud.under) ud.under.position.addScaledVector(f.r, gone); if (ud.shield) ud.shield.position.copy(ud.m.position); ud.m.quaternion.multiply(qa.setFromEuler(ea.set(0, -b.yaw[0], 0)));
     for (const w of ud.gbM) { if (!w.userData.r) continue; if (front(w)) { w.rotation.order = 'YXZ'; w.rotation.y = -b.turn; } n++; if (!kerbs || s.v < 4) continue; const lx = w.position.x * sc, at = s.x + gone + lx + Math.sign(lx) * .15; if (Math.abs(at) < HALF - 1.45 || Math.sign(lx) !== Math.sign(at)) continue;
       const h = .09 + .06 * Math.abs(Math.sin((s.dist - w.position.z * sc) * Math.PI / 2)); w.position.y += h / sc; lift += h; tilt += Math.sign(lx) * h; if (s.v > 14 && FE.t > b.dust) { b.dust = FE.t + own(.05, .1); w.getWorldPosition(vb); vb.y -= w.userData.r * sc * .8; dust(vb, vb.clone().copy(f.t).multiplyScalar(s.v * .5), 1, sandC, .4, 2.2, .42); if (own(0, 1) < .16) chips(vb, f.t.clone().multiplyScalar(s.v * .55), 1, [white, new THREE.Color('#d8302a')], vb.y - .1, .7); } }
-    if (n) { spring(b.up, lift / n, 13, .3, dt); b.roll[1] += tilt / n * 6 * dt * b.w; } b.up[0] = clamp(b.up[0], -.06, .16);
+    if (n) { spring(b.up, lift / n, 12, .24, dt); b.roll[1] += tilt / n * 9 * dt * b.w; } b.up[0] = clamp(b.up[0], -.06, .16);
     if (b.lock > FE.t && s.v > 6 && FE.t > b.dust) { b.dust = FE.t + .07; const ws = ud.gbM.filter(w => w.userData.r && !front(w)); if (ws.length) { ws[Math.floor(own(0, ws.length))].getWorldPosition(vb); vb.y -= .35; dust(vb, vb.clone().copy(f.t).multiplyScalar(s.v * .4), 1, smokeC, .5, 2.6, .34); } }
     /* the body above its wheels; it rises a little as it rolls, so the low side stays out of the road */
     qa.setFromEuler(ea.set(b.dive[0] - (b.hold || 0) * (s.c26p || 0), 0, b.roll[0])); const up = (b.up[0] + Math.abs(b.roll[0]) * .7 + Math.abs(b.dive[0]) * .8) / sc; for (const o of ud.gbM) if (o.userData.gb && !o.userData.r) { o.position.applyQuaternion(qa); o.quaternion.premultiply(qa); o.position.y += up; } }
@@ -74,7 +76,7 @@ if (!/[?&]feel=0/.test(location.search)) {
     const calm = racingNow() && camMode === 0 && !(typeof SP_S !== 'undefined' && SP_S.on), sh = shake; if (calm) shake = Math.min(shake, .3); const r = f.apply(this, arguments); if (calm) shake = Math.max(sh, shake > .3 ? shake : 0);
     if (!pl || snap || !calm) { CAM.k = CAM.side = 0; CAM.back = [0, 0]; CAM.look = [0, 0]; return r; }
     const on = state === 'race' && !CC && !(pl.dead > 0); CAM.k = clamp(CAM.k + (on ? dt / .9 : -dt / .35), 0, 1); if (!CAM.k) return r; const k = CAM.k * CAM.k * (3 - 2 * CAM.k) * FE.calm, v = clamp(pl.v / pl.stats.top0, 0, 1.2);
-    spring(CAM.back, 1.5 * v * v, 2.4, 1, dt); const kk = (kAt(TD, pl.dist + pl.v * .5) + kAt(TD, pl.dist + pl.v * .9)) / 2; spring(CAM.look, clamp(kk * pl.v * .11, -.07, .07), 2.8, 1, dt);
+    spring(CAM.back, 1.5 * v * v, 2.4, 1, dt); const kk = (kAt(TD, pl.dist + pl.v * .5) + kAt(TD, pl.dist + pl.v * .9)) / 2; spring(CAM.look, clamp(kk * pl.v * .15, -.1, .1), 2.8, 1, dt);
     camera.getWorldDirection(side); camera.position.addScaledVector(side, -CAM.back[0] * k); /* a hard shove: the car is at its place at once, the camera comes after it */ camera.position.addScaledVector(frameAt(TD, pl.dist, fr).r, CAM.side * k); CAM.side *= Math.exp(-dt * 7); camera.rotateY(-CAM.look[0] * k); camera.updateMatrixWorld(); return r; })(updateCam);
 
   /* brake lamps tell what the driver does; 50-cars.js owns the lamps, here only their strength */
