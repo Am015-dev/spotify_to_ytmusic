@@ -24,3 +24,11 @@ Status: ready, running, look (coordinator looks), owner (waits for his yes), blo
 | 23 | Bug tool on the iPhone shows no 3D view | running since 21:42 | Sonnet | 0 | then restart devserve |
 | 24 | Nebula phone: texts and boxes overlap (owner 21:43); overlap check for all games | running since 21:45 | Opus | 0 | renew-neb.py, tell him; then repair what the check finds in the other games |
 | 25 | Nebula: living enemy ship missing on its base after a hit (owner 21:45) | running since 21:47 | Opus | 0 | renew-neb.py, tell him |
+## After the usage limit (21:47 to 22:00 all workers stood still); started again 22:07, jobs stand in `orch/briefs/`
+| # | Job | Status | Next |
+|---|---|---|---|
+| 30 | nightrun-walk: people move like people (owner 21:55 "walks like an idiot") | running | proof/walk run strip about 22:35 |
+| 31 | nightrun-street-near: camera, light, street after the examples | running | proof/street-near/round-1 about 22:35 |
+| 32 | nightrun-hits, 33 overdrive-finish (iPhone sharp first), 34 redline-clutter, 35 pancake-clutter, 36 nebula-overlap, 37 nebula-missing-ship, 38 bug-tool-iphone | running | first pushes about 22:30, renew the page, look, tell the owner |
+| 39 | Rumpus Cup, Dome Sweet Dome, Crumb Robbery tables: playable, last polish cut off by the limit; same clutter check as 35 | ready | after 35 shows the way |
+
