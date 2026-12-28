@@ -59,11 +59,13 @@ reviews while assistants, free actions and an aim were missing. Work in the orde
 | M28 | **Finished work not published**: Redline's night 48 minutes, Nebula's space battle since the afternoon, three games with rules and no table since the morning. Nobody compared "handed in" with "online" | "you have not even published" | 6.14, line 3 |
 | M29 | **Whole games before one picture**: many workers built looks nobody had said yes to, online although our own check gave no game 8 | "all the images on 3d now look shitty" | PLAYBOOK-FILM-LOOK 2: one playable picture first, judged beside the target |
 | M30 | A scene to watch and a clip were handed in as progress | "i do not want films i want games" | every look job is playable from round 1 or 2; JUDGE.md: only watchable = 3 at most |
-| M31 | The brief itself ordered the fault: "city darker than everything" made the flight 81 % black; "built from the look trials" would have brought back Crumb Robbery's paper figures he dislikes | "again with the old style" | before sending a look brief: name ONE picture he liked as the target, and say which old look must not come back |
+| M31 | The brief itself ordered the fault: "city darker than everything" made the flight 81 % black; "built from the look trials" or a new table made without opening our own best scene: Crumb Robbery got flat blue boxes although `test/crumb-train` was there; I even took its link away and called it the look he disliked, without opening it | "you have dropped all the past work we did with cab example" | before sending a look brief: name ONE picture he liked as the target, and say which old look must not come back |
 | M32 | A number from a test that was not the real thing was passed on ("city in 23 s": recorded without textures) | - | with every number: how measured, and what differs from his laptop; say it before he finds out |
 | M33 | New 3D went live without a limit on the graphics card: 20 size changes asked for 4.3 GB at once | "on exit freezes machines even powerful ones" | 6.15 before any 3D goes live |
 | M34 | "Both workers have the new order" written before the messages were sent; both were refused | - | WrapUp and answer only after the last action has succeeded |
 | M35 | Reports, playbooks and tables while he waited for something to play | "NO deliverables or anything to test ???" | 6.14: a link comes before a text |
+| M36 | Tested like a human: waits of 3 to 25 seconds, clicking through menus in real time, "by real taps" in every order of 28 Dec, although turbo.js and the rule of 24 Nov were there | "did not i tell you use the code based approach !!! what is the point playing like a human ???" | games are driven by code at machine speed: `scripts/quick-shots.js` (steps, taps sent by code that also find covered buttons, pictures only at the shots). A sleep in a test is a fault |
+| M37 | The twelve passes were written down at 18:23 and then left out of the orders for Clockwork Cadets, Redline, Nebula, Overdrive and the four tables | "al your work have not follow the make it realistic playbook" | every 3D order carries the table of page 17; JUDGE.md asks for all twelve; no sheet per pass, no round |
 
 ## BEFORE I ANSWER (22 Dec; for the coordinator and every worker report)
 One cause behind all false answers: an old note was repeated as if it had just been checked. So:
@@ -428,7 +430,7 @@ At most 10 minutes apart while a job runs, at most 5 minutes long, always in thi
 1. `list_sessions`: every finished worker is collected, its pictures looked at, then archived. None stays finished and open.
 2. Its next job starts at once (`orch/QUEUE.md`), or the row says why not.
 3. `python3 games-src/scripts/facts.py` and the queue: whatever is handed in and plays goes online now, live behind a switch or on `games/test/`. Several things in ONE push: each push to `games/` takes 2 to 3 minutes, and a waiting one is dropped when the next comes.
-4. The owner gets the link as soon as the page is proven online, one line what is new, one line what is still bad. Then only longer texts.
+4. A look is shown to him only when the coordinator has put it beside its target picture (taxi film, `test/crumb-train`) and it is not clearly worse; else it goes back to work without a link (owner 28 Dec 19:52: "all look extremely ugly this is why i gave you the cab example"). The owner gets the link as soon as the page is proven online, one line what is new, one line what is still bad. Then only longer texts.
 5. The next check is planned before the turn ends. Anything over 5 minutes of reading, writing or testing goes to a worker.
 The coordinator cannot give a running worker a new order: the brief must be right; if the owner changes his mind, let the round end and start a new worker.
 
