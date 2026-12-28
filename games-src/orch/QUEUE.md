@@ -3,13 +3,13 @@ Status: ready, running, look (coordinator looks), owner (waits for his yes), blo
 | # | Job | Status | Model | Fails | Next |
 |---|---|---|---|---|---|
 | 1 | Nightrun flight scene: done 19:00 (round 5, judges 4 to 6 of 10, film 6 to 8); not a game, only the base for row 8 | done | - | 0 | row 8 |
-| 2 | Nightrun on foot: WORLD and PEOPLE done, playable at `games/test/nightrun-new/?street=new`; WAY | running | Opus | 0 | seen 19:05: a knife man runs behind me for ever, hints cover the place signs; two strangers at 7, owner |
+| 2 | Nightrun on foot, first street joined 19:11, marks 7/6/4/5 and 7/7/4/6 (wanted 7) | owner | - | 0 | test page (classic look); then "world makes sense" 4: next round; other streets after his yes |
 | 3 | Overdrive start time: done, on the test page | owner | - | 0 | question 1 |
 | 4 | Redline rainy night in the real race: done, `?look=film`, flat shapes lit differently, far from the film | blocked | - | 0 | by row 1 (no new look before his yes); not published |
 | 5 | Loosened battery brake into all games, ONE build | owner | Haiku | 0 | his word on the Nebula test page |
 | 6 | Overdrive live | owner | - | 0 | question 1 |
 | 7 | Contact sheets of held back games, one deploy | ready | Sonnet | 0 | free place |
-| 8 | The avenue behind the real Nightrun flight, `?sky=avenue` | running since 18:56 | Opus | 0 | look, test page, owner |
+| 8 | The avenue behind the real flight, `?sky=avenue`: round 2 plays. Seen 19:16: too smeared and dull, ships still like stickers | running | Opus | 0 | next brief: less smear, bright lamps, light of the signs on the ships; link only after job 0 |
 | 9 | Overdrive: circuit fault and beam repaired 19:07 (not on the test page yet) | look | - | 0 | with row 12 on the test page |
 | 10 | Hoardbreakers: box E to a win, cut heroes, cut button | running since 18:56 | Sonnet | 0 | look, publish |
 | 11 | Clockwork Cadets: show my line, larger spaces | running since 18:56 | Sonnet | 0 | look, publish |
