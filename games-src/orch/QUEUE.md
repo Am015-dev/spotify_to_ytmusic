@@ -3,13 +3,13 @@ Status: ready, running, look (coordinator looks), owner (waits for his yes), blo
 | # | Job | Status | Model | Fails | Next |
 |---|---|---|---|---|---|
 | 1 | Nightrun flight scene: done 19:00 (round 5, judges 4 to 6 of 10, film 6 to 8); not a game, only the base for row 8 | done | - | 0 | Nightrun freeze repair live 19:41 (`nightrun/proof/exit-REPORT.md`); not proven on a real card | owner | - | 0 | his word |
-| 2 | Nightrun on foot, first street joined 19:11, marks 7/6/4/5 and 7/7/4/6 (wanted 7) | owner | - | 0 | Nightrun freeze repair live 19:41 (`nightrun/proof/exit-REPORT.md`); not proven on a real card | owner | - | 0 | his word |
+| 2 | Nightrun on foot in the avenue `?street=new&sky=avenue`; readable street round 3 done (8/7/6/6, 7/7/5/6) | running since 19:54 | Opus | 0 | beside the taxi film, then owner |
 | 3 | Overdrive start time: done, on the test page | owner | - | 0 | Nightrun freeze repair live 19:41 (`nightrun/proof/exit-REPORT.md`); not proven on a real card | owner | - | 0 | his word |
 | 4 | Redline night race: first version live behind `?look=film` (publishing 19:25), then finished to a normal look | running since 19:26 | Opus | 0 | Nightrun freeze repair live 19:41 (`nightrun/proof/exit-REPORT.md`); not proven on a real card | owner | - | 0 | his word |
 | 5 | Loosened battery brake into all games, ONE build | owner | Haiku | 0 | Nightrun freeze repair live 19:41 (`nightrun/proof/exit-REPORT.md`); not proven on a real card | owner | - | 0 | his word |
 | 6 | Overdrive live | owner | - | 0 | Nightrun freeze repair live 19:41 (`nightrun/proof/exit-REPORT.md`); not proven on a real card | owner | - | 0 | his word |
 | 7 | Contact sheets of held back games, one deploy | ready | Sonnet | 0 | Nightrun freeze repair live 19:41 (`nightrun/proof/exit-REPORT.md`); not proven on a real card | owner | - | 0 | his word |
-| 8 | Nightrun flight over the avenue, round 5: looks like the film; on the test page `nightrun-new/?sky=avenue` | running, owner | Opus | 0 | his yes = normal look, live |
+| 8 | Nightrun flight over the avenue, round 6 on the test page; phone: enemies get lost in the traffic | owner | - | 0 | his yes = normal look, live |
 | 0 | Nightrun freeze repair live 19:41 (`nightrun/proof/exit-REPORT.md`); not proven on a real card | owner | - | 0 | his word |
 | 13 | Clockwork Cadets by night, round 4 on `games/test/clockwork-night/`; judge 5 to 7, no gain in two rounds: pieces pile up, phone small | owner | - | 0 | his word first, then figures apart and a closer phone view |
 | 14 | Nebula Aces space battle: live behind `?look=film` (publishing 19:26), then finished | running since 19:26 | Opus | 0 | Nightrun freeze repair live 19:41 (`nightrun/proof/exit-REPORT.md`); not proven on a real card | owner | - | 0 | his word |
