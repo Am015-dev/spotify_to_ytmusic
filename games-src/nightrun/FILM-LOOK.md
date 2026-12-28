@@ -15,3 +15,20 @@ Border between both (keep it this small): `CITY.make(gl or three renderer, {w, h
 - The owner's pictures (ships, enemies, bosses, story) are never unwired: 3D versions of ships are an offer beside them (switch), built from the owner's own ship as seen in media/.
 - No names, logos or signs of real companies; towers may have Frankfurt's shapes (pencil tower, twin towers, pointed tower, dome of the opera), signs say invented words.
 - Flashes under three a second.
+
+# Owner's yes, 28 Dec: "Nightrun replace with the new style"
+The new city, ships, shots and hits become the NORMAL look of the flight. The old look stays in the code as the fallback (no WebGL2, too slow device) and as a switch "Look: new / classic" in Settings; the owner's art stays wired in classic and wherever no new version exists yet.
+| Part | Worker | Owns | Deliverable |
+|---|---|---|---|
+| JOIN | 1 | the flight draw path, `film/city*.js`, build, settings switch | city behind the running game, ACTORS drawn from the game's own lists (ship, three enemies, shots, hits); everything else stays the owner's sprite on the new city, toned to its light |
+| FLEET | 2 | `film/actor-models*.js`, new `film/actor-*.js` | the other flight enemies and the bosses by code, each after the owner's own picture (`proof/film/` sheet: owner's picture beside it), registered so that JOIN's table picks them up by the game's own type name; until one is there or better, the sprite stays |
+Border: `ACTORS.has(type)` is true for every type that has a model. FLEET never edits the game's files, JOIN never edits models.
+## Must hold for JOIN
+- Rules, hit boxes, speeds, positions, seeds: not one change (same seed = same run; compare with the flag off).
+- The game's canvas order: city, front of city, actors, shots, HUD. No second full-size canvas read back; one WebGL2 context, lost context goes back to classic.
+- Speed: the page measures itself in the first seconds and steps down 0 to 3; if step 3 still misses 30 pictures a second it changes to classic by itself and says so in Settings. It never changes in the middle of a fight. `?fps=1` shows it.
+- Play first: squint test in dense fights on 402x724 and 2048x1085; enemy pink only for enemy shots; signs dimmer near the play on the phone (known weak spot).
+- Levels: map today's city, docks and boss places to the moods of CITY; a place without a mood keeps its old picture until it has one. Name them.
+- Street levels keep their look; no visible jump of colour between flight and street.
+- Credits page: "Motion code: cab-9-chase, Ez Jones, MIT" plus licence text.
+- Finished = build passes with the new look as default, played from the title through one whole flight and a boss on phone and laptop, film under 4 MB, report of 10 lines in `proof/film/JOIN-REPORT.md`. NOT published by the worker: the coordinator looks first and publishes.

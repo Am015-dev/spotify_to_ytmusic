@@ -31,7 +31,8 @@ W, H = {'phone': (432, 768), 'laptop': (768, 432)}[kind]
 if grey:
     clay = mat('clay', '#8f9296', .8); [o.data.materials.__setitem__(i, clay) for c in (me, he) for o in c['root'].children for i in range(len(o.data.materials))]; w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (.5, .55, .6, 1); W, H = W // 2, H // 2; cycles(sc, W, H, 6, 1)
 else:
-    cycles(sc, W, H, 14, 5, 4); sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = .3; sc.cycles.transparent_max_bounces = 14; sc.cycles.adaptive_threshold = .08
+    cycles(sc, W, H, 14, 5, 4); sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = .3; sc.cycles.transparent_max_bounces = 96   # with fewer the spray before the lens turns black
+    sc.cycles.max_bounces = 5; sc.cycles.adaptive_threshold = .08
     for c in (me, he):
         for d in (-1, 1):
             l = lamp('SPOT', V(c['head'][0] + 3, 13, c['head'][2] * d), 85, '#ffdca8', V(c['head'][0] + 160, -8, c['head'][2] * d), spot_size=.95, spot_blend=.8, shadow_soft_size=.05); l.parent = c['root']
@@ -74,7 +75,10 @@ def air(f):
         g = t - t0
         if not 0 <= g < LIFE[k]: continue
         u = g / LIFE[k]
-        if k == 'mist': q = p + vel * (1 - math.exp(-2.2 * g)) / 2.2; r_ = size * (1 + 5.5 * u); near = min(1, max(0, ((q - eye).length - 1.6) / 2.6)); L[k].append((q, (co.matrix_world.to_3x3() @ Vector((r_, 0, 0))), r_, al * (1 - u) ** 1.5 * min(1, u * 7) * near)); continue
+        if k == "mist":
+            q = p + vel * (1 - math.exp(-2.2 * g)) / 2.2; r_ = size * (1 + 5.5 * u); near = min(1, max(0, ((q - eye).length - 2) / 4)); a_ = al * (1 - u) ** 1.5 * min(1, u * 7) * near
+            if a_ > .04: L[k].append((q, co.matrix_world.to_3x3() @ Vector((r_, 0, 0)), r_, a_))
+            continue
         q = p + vel * g + Vector((0, 0, -4.9 * g * g)); vv = vel + Vector((0, 0, -9.8 * g))
         if q.z < .01:
             if k == 'drop': continue

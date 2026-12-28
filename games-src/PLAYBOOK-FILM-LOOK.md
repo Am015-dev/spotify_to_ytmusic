@@ -88,4 +88,10 @@ Ideas (world, light, material, faces), title films, and great moments between tw
 - What made our look trials of 28 Dec good: one material seen at first sight, one joke in every figure, one line of text, a still camera, a second worker for the rules.
 - Weak points each time: tall or many figures hide numbers; picture and line say different things; nobody tried a real phone.
 - Blender 5.3 as a Python module runs on the workers' machines: 8 s for a simple 804x1340 picture on 4 cores.
-- After the trials this list gets: size, first picture, pictures a second on the owner's phone and laptop, and which of the ways A and B wins for which kind of game.
+- 28 Dec, first four hand-ins (all measured without a graphics card; real devices still open, `?fps=1`):
+  - Code only (Redline `film-code/`): 116 KB, no pictures; sharp at any zoom; overtaking film nearest to the example. Phone 86 to 170 ms a picture in software.
+  - Blender set (Redline `film/`): most like a photo from far, soft when the camera goes close. Bake the close views too, or keep the camera far.
+  - Nightrun city and ships (`nightrun/film/`): raw WebGL2 by code, about 72,000 + 237,000 triangles, 106 + 11 draw calls; calm grey values behind the play, one pink kept for enemy shots.
+- Rule of thumb until the devices say otherwise: moving camera or endless world = code; still board seen from one place = Blender set.
+- Look at the RUNNING picture, not only at stills: the city smeared from the second picture on (depth cleared while `depthMask` was false) and every still was fine. `depthMask(true)` before `clear`.
+- New game before its first publish: own title font in `src/scn.js` (`GXS.MENU_FONTS.push`), title words overlap under 30 %.
