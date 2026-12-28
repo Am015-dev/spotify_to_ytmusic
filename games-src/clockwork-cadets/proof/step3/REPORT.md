@@ -1,0 +1,14 @@
+# Clockwork Cadets, step 3: a stranger learns it (28 Dec). Not published
+1. **Law 3 repaired.** Two partners, my seat random, 100 games each (mission 2 Normal: 89 played): mission 1 0 % / 0 %, mission 2 0 % / 0 %, mission 3 2 % / 11 % (Normal / Easy). In the browser build (mission 1): 0 of 40 and 0 of 40, a good player 20 of 40 on Normal (law: under 60 %).
+2. **Careful player in my seat** (the partner's own thinking), 76 to 101 games each: Easy 64, 63, 68 %; Normal 49, 53, 43 % for missions 1, 2, 3. A game over 40 rounds counts as not won (not in mission 1 Normal, played to the end).
+3. **Missions 4 to 10, Easy only, 9 to 17 games each, a rough picture:** 67, 33, 60, 50, 6 (1 of 17), 58, 42 %. Normal was not measured there. Mission 8 is nearly always lost; it says "very hard" and may be passed after three tries.
+4. **Mine alone:** 1 the heart; 2, 7 the last glass; 3, 10 the last hits; 5 the last pad; 6 the last glass heart; 8 the last 6 spaces; 4, 9 my own step into the top row. If all is nearly lost the partners help; the king's last hit stays mine. No sign yet for "you do it".
+5. **They say it:** "I guard the heart.", "I hit 2 beetles near the heart." No rule, card or number changed. On Hard (new in More and the journey) partners play all out and can win without me, so Hard is not the hardest.
+6. **First game, 4 stages:** yard, then mission 1. Goal and closing card per stage, "I know this", stage kept after a reload, a miss gets one line and another try. A short-sighted learner wins stage 4 in 69 of 100.
+7. **Journey "The Tin King":** ten printed missions on one drawn road, 4 regions, 5 scenes and words at every stop, printed easier version, three brass gears each.
+8. **Help:** 10 rules to practise (each finished on phone and laptop size), rules book with every mission, card, plan and order; boxes page shows the 64 counted rows (62 in, 2 not public).
+9. **Real taps, no page error:** first game won at 402x724, 402x670, 1366x768 and once in 3D (phone); missions 1 and 2 of the journey at all three. Mission 1 Normal's last tuning (helpers a little weaker) came after these taps.
+10. **Stranger, pictures only:** said the aim, my part, a turn, a stack and why the line surprises. Repaired: "blue steel", "they are out", the blast, gears never explained, "You felled 0 beetles" (a real fault). No second stranger after the repairs.
+11. **Tests:** rules 160 of 160 (engine untouched), words, buttons, first-test.js. Pictures: first-*, journey-*, damage-end-*, help-phone.jpg; journey-* show an earlier build (mission 2 aim now round 15).
+12. **Weak:** missions 1 and 2 last 15 to 19 rounds because only I do the deed; on Easy and Normal partners act on impulse on purpose, that is how the rates were reached.
+13. **Laws:** 1, 3 and 4 pass, `laws.py` is still red on law 2: nobody has been shown the ten new pictures (step 4). **Not checked:** a real phone, a person's win rate, missions 3 to 10 by taps in the journey, sound by ear.

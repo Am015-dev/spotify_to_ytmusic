@@ -6,7 +6,7 @@ const E = typeof CC_ENGINE !== 'undefined' ? CC_ENGINE : require('./engine.js'),
 const LEVEL = { easy: { n: 30, wild: 0.12, far: 0, learn: 0.65 }, normal: { n: 150, wild: 0, far: 1, learn: 0.8 }, hard: { n: 180, wild: 0, far: 1, learn: 0.8 }, guard: { n: 60, wild: 0, far: 0, learn: 0.8 } };   // guard: the steadiest helpers, for the first game and the easier offer
 // Easy partners in missions 1 to 3, set by measuring: with one careful player the team wins about 60 % there on Easy
 const EASY = { 1: { wild: 0.75 }, 2: { n: 40, wild: 0.1 }, 3: { n: 20, wild: 0.9 } };
-const HELP = { easy: { 1: { wild: 0.6 }, 2: { n: 60, wild: 0.15, far: 1 }, 3: { wild: 0.75 }, 7: { n: 150, wild: 0, far: 1 }, 8: { n: 150, wild: 0, far: 1 } }, normal: { 1: { wild: 0.8 }, 3: { wild: 0.4 } }, guard: { 1: { wild: 0.15 } } };   // the same for the helpers of a person, by level and mission: set by measuring with sim.js careful+easy, random+easy and so on
+const HELP = { easy: { 1: { wild: 0.6 }, 2: { n: 60, wild: 0.15, far: 1 }, 3: { wild: 0.75 }, 7: { n: 150, wild: 0, far: 1 }, 8: { n: 150, wild: 0, far: 1 } }, normal: { 1: { wild: 0.86 }, 3: { wild: 0.4 } }, guard: { 1: { wild: 0.15 } } };   // the same for the helpers of a person, by level and mission: set by measuring with sim.js careful+easy, random+easy and so on
 let seed = 7; const rnd = () => { seed = (Math.imul(seed, 1664525) + 1013904223) | 0; return ((seed >>> 8) & 0xffff) / 65536; };
 const man = (a, b, c, d) => Math.abs(a - c) + Math.abs(b - d);
 const mapOf = (G, id, L) => { const c = CACHE[id + G.m + (G.wall < 99 ? '/' + G.wall : '')]; if (c) return c; return CACHE[id + G.m + (G.wall < 99 ? '/' + G.wall : '')] = S.flood(G, L); }, CACHE = {};
