@@ -2,7 +2,7 @@
 import os, re, subprocess, sys
 D = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); S = os.path.join(D, 'src'); O = os.path.join(D, 'night', 'models'); rd = lambda p: open(p, encoding='utf-8').read()
 live = os.path.join(D, '..', '..', 'games', 'clockwork-cadets', 'models', 'yard3d.js'); keep = open(live, 'rb').read(); subprocess.check_call([sys.executable, os.path.join(D, 'build.py')]); open(live, 'wb').write(keep);   # build.py writes the live file: put it back
- os.makedirs(O, exist_ok=True)
+os.makedirs(O, exist_ok=True)
 three = re.sub(r"^console\.warn\([^)]*\),", '!', rd(os.path.join(D, '..', 'node_modules', 'three', 'build', 'three.min.js')), count=1).strip()
 import json
 js = '\n;\n'.join([three] + [rd(os.path.join(S, f)) for f in ('night-glsl.js', 'night-set.js', 'night-cast.js')] + ['CCN.css=%s;' % json.dumps(rd(os.path.join(S, 'night.css')))] + [rd(os.path.join(S, 'night.js'))])
