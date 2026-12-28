@@ -5,7 +5,7 @@
 Older notes: HANDOFF-OLD.md (history, Nightrun entries included).
 
 ## 28 Dec 12:10 UTC: new games and the film look
-- rumpus-cup (clay look, owner's yes): steps 1 to 4 done, publishing now; after it is live apply `rumpus-cup/proof/step4/shelf.patch`. Open points: its REPORT.md 8 to 11.
+- rumpus-cup (clay look, owner's yes): live 12:16, on the shelf 12:17 (md5 checked). Open points: its REPORT.md 8 to 11.
 - pancake-derby, crumb-robbery, dome-sweet-dome: rules done, look trials shown, no table yet; owner has not chosen the looks.
 - Film look (skill `film-look`, `PLAYBOOK-FILM-LOOK.md`): handed in: redline-rally `film-code/`, nightrun `film/` (city and ships, not joined, live game untouched). Still rendering: redline-rally `film/`, crumb-robbery `film/`.
 - Waits for the owner: yes or no to the Nightrun film look; then join CITY and ACTORS behind a flag. Speed on a real phone.

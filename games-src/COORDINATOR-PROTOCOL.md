@@ -25,4 +25,4 @@ Playbook 6.12. Each try gets a row in DEPLOYS.md, also a refused one. After a de
 
 ## Handoff
 Newest section first in HANDOFF.md, at most 30 lines, each fact with its time and how it was checked ("facts.py 16:30", "played", "worker says"). At about 100k tokens of context.
-- Before archiving a session: its status says IDLE is not enough; every file its report names must be on the branch (28 Dec: three proof pictures lost).
+- Before archiving a session: its status says IDLE is not enough; every file its report names must be on the branch (28 Dec: one was archived while it still worked).
