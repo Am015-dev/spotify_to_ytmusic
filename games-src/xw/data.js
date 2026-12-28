@@ -67,7 +67,7 @@ function randomSquad(f,limit,ex,r,o){o=o||{};r=r||(n=>Math.floor(Math.random()*n
   return sq}
 const CORE_DUEL=[[{p:'kael',u:['u_plasma','u_tinker']}],[{p:'knife',u:[]},{p:'slate',u:[]}]];// the core-set learning battle: one heavy fighter against two light fighters
 // the learning game behind "First game" (bench-first.js): one heavy fighter against two light fighters, no upgrades, normal start; no round limit (base rules: fight to destruction)
-const FIRST_GAME={sq:[[{p:'ember',u:[]}],[{p:'nightjar',u:[]},{p:'drill',u:[]}]],ex:{}};
+const FIRST_GAME={sq:[[{p:'ember',u:[]}],[{p:'drill',u:[]},{p:'sentbr',u:[]}]],ex:{}};// rival picked so a learner wins about 7 in 10 (proof/first-battle)
 // the standard game's squadrons, ready to fly: exactly 100 points a side
 const READY=[[{p:'kael',u:[]},{p:'brink',u:[]},{p:'ember',u:['u_juke']},{p:'cadet',u:[]}],['knife','hex','nightjar','onyx','slate','slate','drill'].map(p=>({p,u:[]}))];
 // ready-made 100-point squadrons that show one box each: READYX[box][side], filled by the box files
