@@ -276,3 +276,13 @@ html.ph #bftop .mat{gap:3px;padding-left:4px;padding-right:4px;min-width:0}html.
 .na-crit{position:fixed;z-index:120;left:50%;top:34%;transform:translate(-50%,-50%);width:min(340px,92vw);display:grid;gap:8px;text-align:center;padding:16px;border-radius:16px;border:2px solid #ffc86b;background:#140a12f2;color:#fff;font:600 16px/1.35 "Exo 2",sans-serif}
 .na-crit b{color:#ffc86b;font-size:20px}
 #bftop .mat b,#bftop .mat i[data-v]{display:inline-block;vertical-align:middle}
+/* ---- one strip (28 Dec): on a big table the dial's line stands where every other line stands; its moves lie beside it ---- */
+html.bf-wide #bfdial{left:0;right:0;bottom:0;width:auto;height:0;transform:none;z-index:9}/* above the empty strip */
+html.bf-wide #bfdial .dface{position:absolute;bottom:8px;left:max(16.5% + 8px,50% - 660px);width:min(330px,calc(33.5% - 186px))}
+html.bf-wide #bfdial .dwin{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:340px;min-height:100px;box-sizing:border-box;padding:6px 10px 8px;border:0;border-radius:14px 14px 0 0;background:rgba(5,4,15,.9);box-shadow:none;pointer-events:auto;justify-content:flex-end}
+html.bf-wide #bfdial .dwin::after{display:none}
+html.bf-wide #bfdial .dwd{height:auto;flex:0 0 auto;text-align:center}html.bf-wide #bfdial .dwd>b{display:block;color:#ffe2a8;font-size:18px}
+html.bf-wide #bfdial.rt .dface{left:auto;right:max(16.5% + 8px,50% - 660px)}
+html.bf-wide #bfbtns:has(.btn:nth-child(7)) .btn{flex:0 1 166px;max-width:166px;min-height:44px;font-size:16px;padding:2px 4px;border-width:8px}
+html.bf #bftap .bfgo{flex:0 0 260px}
+#bfside .scard small{white-space:nowrap}

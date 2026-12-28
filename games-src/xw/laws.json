@@ -1,33 +1,33 @@
 {
  "slug": "nebula-aces",
  "owner_yes": "\"Publish all now\" (owner, 23 Dec 04:25 UTC), after he was told at 04:22 UTC that most games still break some laws and would go out with their numbers",
- "commit": "f20b6e79",
+ "commit": "5963dcd5e",
  "eye": {
   "laptop": {
    "touches": 35,
-   "median": 270,
-   "far": 3,
-   "worst": 861,
-   "jumps": 56,
+   "median": 312,
+   "far": 0,
+   "worst": 633,
+   "jumps": 59,
    "scrolled": 0
   },
   "phone": {
    "touches": 35,
-   "median": 166,
-   "far": 1,
-   "worst": 406,
-   "jumps": 65,
+   "median": 139,
+   "far": 0,
+   "worst": 357,
+   "jumps": 61,
    "scrolled": 0
   }
  },
  "next": {
   "pictures": 10,
   "waits": 70,
-  "silent": 1,
+  "silent": 0,
   "right": 10,
-  "who": "a small model that saw only the ten pictures; the next step was right in all ten, in three it hesitated only over which option to pick"
+  "who": "a small model that saw only the ten pictures; the next step was clear in all ten"
  },
- "emptyTouch": 5.7,
+ "emptyTouch": 7.1,
  "random": {
   "games": 40,
   "unfinished": 0,
