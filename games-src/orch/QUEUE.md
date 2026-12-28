@@ -32,3 +32,4 @@ Status: ready, running, look (coordinator looks), owner (waits for his yes), blo
 | 32 | nightrun-hits, 33 overdrive-finish (iPhone sharp first), 34 redline-clutter, 35 pancake-clutter, 36 nebula-overlap, 37 nebula-missing-ship, 38 bug-tool-iphone | running | first pushes about 22:30, renew the page, look, tell the owner |
 | 39 | Rumpus Cup, Dome Sweet Dome, Crumb Robbery tables: playable, last polish cut off by the limit; same clutter check as 35 | ready | after 35 shows the way |
 
+| 40 | rumpus-aim: aim first, real round from the first minute, one rule order after the book (owner 22:20) | running | proof/aim/round-1 about 22:55 |
