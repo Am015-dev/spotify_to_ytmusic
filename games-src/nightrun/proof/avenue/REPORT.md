@@ -1,4 +1,51 @@
-# The avenue behind the real flight, `?sky=avenue` (28 Dec, 3 rounds)
+# Second job: the playable flight close to round-5.jpg, `?sky=avenue` (28 Dec, rounds 4 to 6)
+**Result: a big step, the flight now looks like the still scene, but the goal of 7 in every row is NOT reached.** 7 on the laptop only for hero and depth; on the phone no row in the last round. Not published, nothing built into `games/`.
+See it: `round-6-pc.jpg` and `round-6-phone.jpg` (on top the taxi film and round-5.jpg, under them six moments of one flight). Build with `NR_OUT=<file> python3 parts/build.py`, open with `?sky=avenue`; `&film=0..3` pins the step.
+
+## Marks (a new helper each time, shown beside round-5.jpg; laptop / phone; stills only, nobody has judged it moving)
+| | round 4 | round 5 | round 6, first try | **round 6, repaired** |
+|---|---|---|---|---|
+| hero | 6 / 6 | 6 / 7 | 7 / 6 | **7 / 6** |
+| light | 6 / 5 | 6 / 5 | 6 / 5 | **6 / 5** |
+| depth | 7 / 6 | 7 / 6 | 7 / 6 | **7 / 6** |
+| material | 5 / 4 | 5 / 5 | 6 / 5 | **6 / 5** |
+| readable | 6 / 5 | 5 / 4 | 6 / 5 | **6 / 5** |
+
+Round 6 was judged twice: a comment in the middle of a line had switched off three of its changes (warm rim, fainter rotor discs, no glare). The code now stops with a message when a text it wants to change is not found. The last judge would play it on the laptop, "on the phone not yet, because I lose the enemies in the traffic".
+
+## What changed
+1. **Ships and enemies are drawn inside the street**, by the hull shader of the still scene, before glow, rain and film curve: six strongest signs beside each ship, walls mirrored in wet paint, own shadow side, engine light, no outline. Before, they were laid over the finished picture. Wrecks, sparks and shots stay with the game.
+2. Camera looks into the avenue like the still scene (laptop yaw 28, pitch -19; phone pitch -34). Blur a third of before and only along the flight. Signs and headlights glow again; only the lane of the fight and the place right behind each ship is calmer.
+3. Rain in front in every step, spray on the hulls in steps 0 to 2, more haze in depth.
+4. Enemy shots lie on top of the finished picture, pink is kept free (red signs and lamps lean to orange). My blue drops are light trails now (they were taken for pick-ups), crystals and capsules have a glow. Both only with the switch.
+5. Ships and enemies 20 % larger in the PICTURE, bosses, gates and road units not. Hit boxes unchanged. So a shot may touch the edge of a wing without a hit, in the player's favour; an enemy looks up to a tenth of its length closer on each side than it is.
+
+## Largest faults left
+1. **Phone, dense fight:** helicopters over car roofs, crystals and capsules on top of them. Next: darker, softer traffic under the play area on the phone (`calm` in `AV.draw`), brighter rim.
+2. **Laptop, signs in the band of the fight** are still louder than the ships: half the brightness there (`LANE`).
+3. **Light on hulls too even**; the boss has no light or shadow on the road.
+4. Not the background: spiked balls and round dots are two styles of enemy shot; the points multiplier and CHAIN BROKEN stand on signs; the GOLD bar cuts the picture.
+
+## Checks
+- Same run with and without the switch: 252 checks over 7,560 steps, start to boss. Phone identical. Laptop identical up to the last check, where the score differs by 4 between sessions; the old look alone gives both results too.
+- A press is in the same picture: ship moved, one picture drawn, body stands at the new place (4 places, both sizes).
+- Green, each run alone: `avenue-test`, `film-street-test`, `exit-test`. `film-test` green too; it ran before the last repair, which touches only the avenue's hull text. Three suites at once gave false reds here (no graphics card).
+- `avenue-test` now waits for each picture, because the new brake against freezing draws only one at a time. What it asks for is unchanged.
+
+## Cost, counted, not timed (no graphics card here): NO speed is claimed
+| | laptop: draw calls / passes / thousand triangles | phone |
+|---|---|---|
+| start, step 0 | 27 / 18 / 273 | 25 / 16 / 298 |
+| dense fight, step 0 | 44 / 18 / 290 | 41 / 16 / 374 |
+| start, steps 1, 2, 3 (small test window) | 25 / 16 / 267, 23 / 14 / 262, 17 / 11 / 130 | phones start on step 2 |
+
+Dearer than round 3 (18 draw calls, 14 passes, 114 thousand triangles). New: ships at full size with 4 samples at the edges (steps 0 to 2), a shadow map of 2048 x 2048, the long hull shader. Calculated picture memory at 1920x1080, step 0: about 180 MB. **Try it on the real laptop and phone before it becomes the normal look.** First to give up: samples at the edges (`aa`), then ship shadows (`sh`).
+
+## Files
+`film/avenue-game.js` (all of it), hooks in `film/actor.js`, `film/actor-fleet.js`, `film/actor-weapons.js`, `parts/render/film.js`; `film/still.js` builds no ships when only the avenue is wanted. Sheets: `qa/avenue-shots.js`, then `qa/avenue-beside.py`.
+
+---
+# First job: the avenue behind the real flight, `?sky=avenue` (28 Dec, 3 rounds)
 **Result: works and reads better than the old look, but the goal of 7 in every row is NOT reached.** Pick-ups (6 / 6) and "one picture" (4 laptop / 5 phone) are below. Not published, nothing built into `games/`.
 See it: build with `NR_OUT=<file> python3 parts/build.py`, open with `?sky=avenue`; `&film=0..3` pins the step. Sheets, old left and new right: `round-1..3-pc.jpg`, `-phone.jpg`; `-squint.jpg` = the dense fight small, grey, blurred.
 
