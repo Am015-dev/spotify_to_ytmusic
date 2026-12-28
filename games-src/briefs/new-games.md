@@ -6,6 +6,9 @@
 | `whisperwood` | a creature hides in one spot of a wood; every keeper knows one clue | deduction, 2 to 5 keepers |
 | `clockwork-cadets` | four cadets program wind-up suits against hordes of tin beetles, mission after mission | played together, programming |
 | `rumpus-cup` (owner chose it 28 Dec) | king of the raft: eight odd teams knock each other into the lake, card by card, round after round, until a final | deck building between matches, the matches play themselves; 1 to 8 seats, rivals fill the rest |
+| `pancake-derby` (28 Dec) | five pancakes on thin legs race round a breakfast table and land on each other's backs; whoever lies on top rides along; two waffles run the wrong way | betting race, stacks, 1 to 8 seats with rivals |
+| `crumb-robbery` (28 Dec), shown as "The Great Crumb Robbery" | raccoons rob a night train on a model railway: everybody plans first, then all plans run and go wrong | programming, grabbing, knocking off, 1 to 6 seats with rivals |
+| `dome-sweet-dome` (28 Dec) | a colony under a glass dome that everybody builds up and then watches fall apart, with black humour | engine building, then survival, 1 to 5 seats with rivals |
 
 Names, people, places, pictures and all wording are ours. What a rule, card, tile, board or mission DOES is the printed game's, to the number. The printed game's name, publisher, designer
 or characters stand in no file, commit or picture (sources: "rule book", "photo"). Mod files, scans and PDFs stay in /home/user/ttscards on your machine, never in the repo; a mod is data, its scripts are read, never run.
