@@ -48,7 +48,7 @@ var RCF = (function (RC) { 'use strict';
     var key = id + l; if (made[key]) return made[key]; var d = F[id], c = TEAMS[d.team].col, q = FINE[l], L = new RC.Lump(id.length * 31 + d.str * 7 + id.charCodeAt(0), q), o = {}, geo = function (b) { return b.mesh(null).geometry; };
     d.body(L, c); o.body = geo(L); o.arms = [-1, 1].map(function (s) { var a = new RC.Lump(9 + s, q); d.arm(a, s, c); return geo(a); });
     if (d.extra) { var x = new RC.Lump(5, q); d.extra(x); o.extra = geo(x); if (d.extraAt) o.extra.translate(-d.extraAt[0], -d.extraAt[1], -d.extraAt[2]); }
-    o.eyes = d.eyes.map(function (e, i) { var b = new RC.Lump(3 + i, q); b.ball(0, 0, 0, e[3], e[3], e[3] * .92, '#fffaf0', { rough: e[3] * .05, dents: 0, d: l ? 7 : 6 }); var p = e[3] * (i ? .42 : .36); b.ball(0, 0, e[3] * .84, p, p, p * .5, '#1b1210', { rough: 0, d: 4 }); b.ball(p * .35, p * .4, e[3] * .84 + p * .42, p * .28, p * .28, p * .2, '#ffffff', { rough: 0, d: 2 }); return geo(b); });
+    o.eyes = d.eyes.map(function (e, i) { var b = new RC.Lump(3 + i, q); b.clean = 1; b.ball(0, 0, 0, e[3], e[3], e[3] * .92, '#fffaf0', { rough: e[3] * .05, dents: 0, d: l ? 7 : 6 }); var p = e[3] * (i ? .42 : .36); b.ball(0, 0, e[3] * .84, p, p, p * .5, '#1b1210', { rough: 0, d: 4 }); b.ball(p * .35, p * .4, e[3] * .84 + p * .42, p * .28, p * .28, p * .2, '#ffffff', { rough: 0, d: 2 }); return geo(b); });
     return (made[key] = o);
   }
   function build(id, mat) {
