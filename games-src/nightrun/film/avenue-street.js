@@ -118,7 +118,7 @@ const REACH={rusher:290,heavy:570,guard:130,sninja:300};
 function move(e,m,x,z){if(last.gap){m.vx=m.vz=0;}else if(dt>0){const k=1-Math.exp(-dt*22);m.vx=mix(m.vx,clamp((x-m.x)/dt,-13,13),k);m.vz=mix(m.vz,clamp((z-m.z)/dt,-6,6),k);}m.x=x;m.z=z;m.face=e.facing<0?-1:1;const f=e.facing<0?-Math.PI:0;m.fa+=(f-m.fa)*(1-Math.exp(-dt*(last.gap?99:15)));if(last.gap)m.fa=f;}
 function steps(m,sc,q){if(!m.up)return;for(const i of[0,1]){const u=m.up[i];if(m.pu&&m.pu[i]>.03&&u<=.03&&!q.air&&m.v>.7){const f=i?m.fL:m.fR,c=Math.cos(m.fa),s=Math.sin(m.fa);splash(m.x+(f[0]*c+f[2]*s)*sc,m.z+(-f[0]*s+f[2]*c)*sc,clamp(m.v/3.4,.45,1.15)*(sc>1.15?1.4:1));}}m.pu=m.up.slice();}
 const wpos=(m,p,sc)=>{const c=Math.cos(m.fa),s=Math.sin(m.fa);return[m.x+(p[0]*c+p[2]*s)*sc,m.yy+p[1]*sc,m.z+(-p[0]*s+p[2]*c)*sc];};
-function draw1(OUT,k,m,q,sc,o){const M=mesh(k);q.t=now;q.face=m.face;q.vz=q.vz||0;const O=CAST.pose(M.m,m,q,dt);m.sc=sc;OUT.push(Object.assign({M,O,m,sc,x:m.x,y:m.yy,z:m.z,fa:m.fa,seed:m.seed||0,dang:0,hit:0,dim:0,hero:0},o));}
+function draw1(OUT,k,m,q,sc,o){const M=mesh(window.STREETFIGS?STREETFIGS.who(k,m):k);q.t=now;q.face=m.face;q.vz=q.vz||0;const O=CAST.pose(M.m,m,q,dt);m.sc=sc;OUT.push(Object.assign({M,O,m,sc,x:m.x,y:m.yy,z:m.z,fa:m.fa,seed:m.seed||0,dang:0,hit:0,dim:0,hero:0},o));}
 function me(S,OUT){const P=S.P,m=mem(P,'kai'),W_=S.way,x=X(P.x),z=Z(P.z);move(P,m,x,z);const f=P.facing<0?-1:1,air=!P.onGround;m.yy=J(P.y);const q={vx:m.vx*f,vz:m.vz*f,st:'stand',sp:14,freeR:1,freeL:1},sh=now-(last.lst==null?-9:last.lst),ml=now-(last.mt==null?-9:last.mt),th=now-(last.thr==null?-9:last.thr);
  m.rec=(m.rec||0)*Math.exp(-dt*16);q.rec=m.rec;const v=abs(m.vx);
  if(P.hp<=0){last.dead=last.dead==null?now:last.dead;q.fallen=now-last.dead;q.dir=-1;q.st='limp';q.sp=9;q.vx=q.vz=0;q.far=.6;m.yy=0;}
@@ -162,7 +162,7 @@ function them(S,OUT,DG){const P=S.P,px=X(P.x);const A=S.E.filter(e=>!e.dead&&KIN
    if(m.head){const h=wpos(m,m.head,sc);m.D=pw;last.dl=[h[0]+f*.5,h[1]-.1,h[2]+.15,pw];}}
  }
  for(const b of BOD){const t=now-b.t,m=b.m;if(!b.done||t<1.2){b.done=1;m.yy=0;const q={st:'limp',face:b.f<0?-1:1,sp:10,vx:0,vz:0,fallen:t,dir:b.dir,far:b.far,t:now};CAST.pose(mesh(b.k).m,m,q,dt);if(!b.hitg&&t>.42){b.hitg=1;if(!last.gap)splash(b.x+b.dir*b.f*.8,b.z,2,9);}}
-  OUT.push({M:mesh(b.k),O:m.O,m,sc:b.sc||1,x:b.x,y:0,z:b.z,fa:b.f<0?-Math.PI:0,seed:m.seed||0,dang:0,hit:t<.05?.3:0,dim:ss(.1,.8,t),hero:0});}}
+  OUT.push({M:mesh(window.STREETFIGS?STREETFIGS.who(b.k,b.m):b.k),O:m.O,m,sc:b.sc||1,x:b.x,y:0,z:b.z,fa:b.f<0?-Math.PI:0,seed:m.seed||0,dang:0,hit:t<.05?.3:0,dim:ss(.1,.8,t),hero:0});}}
 function things(S,OUT){const put=(k,x,y,z,fa,sc=1,o)=>OUT.push(Object.assign({M:mesh(k),O:CAST.ONE,x,y,z,fa,sc,seed:hsh(x|0),dang:0,hit:0,dim:0,hero:0},o));
  for(const p of S.pr){if(p.hp<=0)continue;const x=X(p.x);if(x<V.x0-2||x>V.x1+2)continue;if(p.k==='barrel')put('barrel',x,0,Z(p.z),.35,1.06,{hit:p.fl>0?.5:0});else if(p.k==='gold')put('gold',x,0,Z(p.z),-.38,1.02,{hit:p.fl>0?.5:0});}
  const bobs=(k,p,sc,y=.52)=>put(k,X(p.x),y+.07*Math.sin(p.t*4),Z(p.z),now*1.5+p.x,sc,{glow:1});
