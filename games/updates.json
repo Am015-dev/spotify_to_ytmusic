@@ -1,6 +1,39 @@
 [
  {
   "date": "2026-12-28",
+  "game": "mainhattan-nightrun",
+  "title": "Leaving the game no longer floods the graphics card",
+  "items": [
+   "Frankfurt and Athens are now real 3D cities in rain and neon, in flight and on foot.",
+   "Ships, enemies and bosses are built new after the old pictures. Rules and scores are the same.",
+   "The old look is still there: Settings, Look, Classic. A slow device takes it by itself.",
+   "DASH: every press is now a full dash with a shield, for one charge. Before, a press off the beat used up all charges and hardly moved the ship.",
+   "EMP: every press sends out a wave. With little around you it costs one charge, not all of them.",
+   "The wave and the dash shield are easy to see in the new look.",
+   "Bought ship colours now paint the new ships too.",
+   "The dash leaves a long trail, slowed enemies wear ice, and the signs in the city are calmer on a phone.",
+   "A button that cannot fire says so: red ring and the time left. On foot, a press during a hit is no longer lost.",
+   "Street: new parked vehicles, steam and lanterns, and shots light up the walls.",
+   "A warm line runs round your ship; crystals and pick-ups are quieter.",
+   "Calmer flying lane on the phone.",
+   "On foot: the new 3D street starts again.",
+   "Slow devices get a lighter version of the new look first.",
+   "Leaving full screen or changing the window size builds the picture once, not twenty times.",
+   "Menus, pause and a hidden page draw very little or nothing."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-28",
+  "game": "nebula-aces",
+  "title": "Try it: the battle in space",
+  "items": [
+   "Add ?look=film to the address: new space, ships and flight, a wider map, name plates only where needed. A first version, more to come."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-28",
   "game": "redline-rally",
   "title": "Try it: a night race in the rain",
   "items": [
@@ -23,28 +56,6 @@
    "Phone held sideways: the whole camp fits, with Go in.",
    "Small phones: the open edge with the ? is whole on the screen.",
    "A tip no longer covers the lit End button."
-  ],
-  "check": ""
- },
- {
-  "date": "2026-12-28",
-  "game": "mainhattan-nightrun",
-  "title": "Your ship stands out, the 3D street is back",
-  "items": [
-   "Frankfurt and Athens are now real 3D cities in rain and neon, in flight and on foot.",
-   "Ships, enemies and bosses are built new after the old pictures. Rules and scores are the same.",
-   "The old look is still there: Settings, Look, Classic. A slow device takes it by itself.",
-   "DASH: every press is now a full dash with a shield, for one charge. Before, a press off the beat used up all charges and hardly moved the ship.",
-   "EMP: every press sends out a wave. With little around you it costs one charge, not all of them.",
-   "The wave and the dash shield are easy to see in the new look.",
-   "Bought ship colours now paint the new ships too.",
-   "The dash leaves a long trail, slowed enemies wear ice, and the signs in the city are calmer on a phone.",
-   "A button that cannot fire says so: red ring and the time left. On foot, a press during a hit is no longer lost.",
-   "Street: new parked vehicles, steam and lanterns, and shots light up the walls.",
-   "A warm line runs round your ship; crystals and pick-ups are quieter.",
-   "Calmer flying lane on the phone.",
-   "On foot: the new 3D street starts again.",
-   "Slow devices get a lighter version of the new look first."
   ],
   "check": ""
  },
