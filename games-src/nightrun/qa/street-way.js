@@ -17,11 +17,13 @@ const BOT = (kind) => { const no = kind.split('-')[1] || '', F = FOOT, R = Math.
     if (e) { face(e); I.fire = 1; } if (!live.length || S.win) { I.r = 1; I.fire = 0; }
     const b = W.bar.find(b => b.x > P.x && b.x - P.x < 75); if (b && !live.length) { I.r = 1; if (P.onGround) I.jumpP = 1; I.jump = 1; } if (!P.onGround) I.jump = 1;
     const pk = live.filter(q => q._pack), g = live.find(q => q.id === 'guard'), h = live.find(q => q.id === 'heavy'), gn = live.find(q => q.id === 'gunner'), ru = live.find(q => q.id === 'rusher');
-    if (no !== 'step' && gn && (gn.tele > 0 || gn.state === 'pop') && react(gn, 'p' + (gn._n = !gn._tl ? (gn._n | 0) + 1 : gn._n)) && Math.abs(gn.z - P.z) < .25) { if (P.z > .5) I.u = 1; else I.d = 1; }
+    if (no !== 'step') for (const q of live) if (q.id === 'gunner' && (q.tele > 0 || q.state === 'pop') && react(q, 'p' + (q._n = !q._tl ? (q._n | 0) + 1 : q._n))) { if (!q._tk) { q._tk = 1; S._to = q.z > .5 ? Math.max(0, q.z - .3) : Math.min(1, q.z + .3); S._tt = S.time + .6; } }
+    for (const q of live) if (!(q.tele > 0)) q._tk = 0;
+    if (S._tt > S.time) { if (S._to < P.z - .03) I.u = 1; else if (S._to > P.z + .03) I.d = 1; }   // one step aside, then he stays there
     for (const q of live) q._tl = q.tele > 0 || q.state === 'pop';
     if (g && (g.state === 'wind' || g.state === 'bash') && react(g, 'w' + (g._n = g.state === 'wind' && g.sT < .03 ? (g._n | 0) + 1 : g._n | 0))) { face(g); if (no !== 'guard') P1(I, 'guard'); return; }
     if (h && h.state === 'charge' && react(h, 'c' + (h._n = h.sT < .03 ? (h._n | 0) + 1 : h._n | 0)) === true || h && h.state === 'charge' && seen.get(h) && seen.get(h).go && Math.abs(h.x - P.x) < 120) { face(h); if (Math.abs(h.x - P.x) < 150 && no !== 'dash') P1(I, 'dash'); return; }
-    if (no !== 'bomb' && pk.length >= 3 && P.bombs > 0 && Math.abs(pk[1].x - P.x) < 330 && !S.bombsL.length && react(pk[0], 'b')) { face(pk[1]); P1(I, 'bomb'); return; }
+    if (no !== 'bomb' && pk.length >= 3 && P.bombs > 0 && Math.abs(pk[1].x - P.x) < 275 && Math.abs(pk[1].x - P.x) > 130 && !S.bombsL.length && react(pk[0], 'b')) { face(pk[1]); P1(I, 'bomb'); return; }
     if (no !== 'knife' && ru && Math.abs(ru.x - P.x) < 118 && react(ru, 'k')) { face(ru); P1(I, 'melee'); }
     if (gn && !ru && !g && !h && Math.abs(gn.x - P.x) > 260) I.r = gn.x > P.x ? 1 : 0; }; };
 (async () => { const g = await L.boot(SH ? ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : []), W = +process.env.W || 1280, H = +process.env.H || 720, q = '?nomusic=1&street=new&' + (process.env.Q || 'look=cla');

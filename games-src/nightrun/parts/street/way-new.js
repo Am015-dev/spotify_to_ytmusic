@@ -2,18 +2,19 @@
 // FLAG: streetnew (?street=new; off by default = nothing here runs)
 // TEST: qa/street-way.js (three robots, 10 runs each)
 /* ---------- WAY-NEW (STREET-PLAN.md, 28 Dec). The street's clock waves are replaced by BEATS at places on the road; a fight holds the camera until it is won.
-   One use per action:  JUMP the barrier | KNIFE a runner (one stab) | STEP out of a gunman's line | GUARD the shield man's blow (opens him) | BOMB a pack | DASH through the charge (opens him).
+   One use per action:  JUMP the barrier | KNIFE a runner (one stab) | STEP out of a gunman's line | GUARD the shield man's blow (opens him) | BOMB a group | DASH through the charge (opens him).
    Numbers changed (old -> new, why):
    - runner hp 4.2 -> 10, a stab kills (was 3 damage), he crouches 120 away (was 210), the knife carries Kai up to 90 to him (was 0): shooting a runner is slower than he runs, the knife is the answer
    - shield man: lowers his shield by himself after 4 s -> never, turns in 1 s -> .35 s, walks 60 -> 110, strikes every 8 s -> 1.8 s, hp 5 -> 8: a blocked blow is what opens him (3 s)
    - guard: held at most .4 s -> 1.5 s: a player who raises it at the warning is still guarded when the blow lands
    - runner's crouch .75 s -> .75 to 1.4 s, by chance; things by the wall no longer stop shots (a gunman's shot died in mid-air)
-   - bomb: kills every runner in its ring (8 damage would leave them 2 hp)
+   - gunman's line is fixed when he aims (it followed Kai until the shot)
+   - bomb: kills every runner and gunman in its ring (its 8 damage would leave them standing): three gunmen in a group are its target
    - big man's front plate lets 55% through -> 10%; charge starts from 300 (was 140); a charge that ran into the edge no longer opens him: only a dash through it does (2.4 s)
    - dash: untouchable .13 s -> the whole dash (.24 s): "through" has to work every time
    - runners, shield man and big man come into Kai's line; his shots and knife find the foe's line: depth is for ONE thing, the gunman's shot
    - gunmen no longer call help; no random drops, no overdrive, no dropped hearts: what lies on the road was put there
-   - gunman hp 2.7 -> 12, first shot .35 s after he is seen: he lives long enough to shoot, so stepping aside matters
+   - gunman hp 2.7 -> 12, first shot .35 s after he is seen, reloads 3.1 s -> 1.3 s: he lives long enough to shoot, so stepping aside matters
    - boss hp 252 -> 90: he is the exam (guard, dash, jump), not a wall ---------- */
 RET.streetnew=/[?&]street=new\b/.test(location.search);
 (function(){
@@ -21,34 +22,34 @@ if(!RET.streetnew||!window.FOOT||!FOOT.S3||!FOOT.SH||!FOOT.GD||!FOOT.SB||!FOOT._
 const F=FOOT,IN=F._in,I=IN.I,ST=F.STAGES.zeil,FL=470,abs=Math.abs,sgn=v=>v<0?-1:1,clamp=(v,a,b)=>v<a?a:v>b?b:v,FE=window.FOOT_ENEMIES;
 const on=()=>F.S&&F.S.st===ST,END=ST.boss.x,PXM=34;   // PXM: road units in a metre (Kai is 64 = 1.8 m)
 /* the road: x = where Kai is when it starts; e = foes [id, seconds later, from the left]; bar = a barrier to jump; pk = lies there from the start */
-const BEATS=[{x:0,e:[['rusher',1.2]],easy:1},{x:900,bar:1090},{x:1300,e:[['rusher',0],['rusher',1.1]],hold:1},{x:1900,e:[['gunner',0]],hold:1},{x:2450,e:[['guard',0]],hold:1},
-  {x:2950,bar:3130},{x:3180,e:[['gunner',0],['gunner',.8]],hold:1},{x:3950,e:[['rusher',0],['rusher',.1],['rusher',.2],['rusher',.3],['rusher',.4],['rusher',.5],['rusher',.6]],pack:1,hold:1},{x:4650,e:[['heavy',0]],hold:1},
-  {x:5350,e:[['guard',0],['rusher',2.5]],hold:1},{x:5800,bar:5980},{x:6120,e:[['rusher',0],['rusher',.1],['rusher',.2],['rusher',.3],['rusher',.4],['rusher',.5],['gunner',3]],pack:1,hold:1},{x:6750,e:[['heavy',0],['gunner',3]],hold:1}];
-const PK=[[2750,'heal'],[3600,'bomb'],[3680,'bomb'],[5000,'w_hmg'],[5120,'heal'],[5700,'bomb'],[7120,'heal'],[7220,'heal']];
+const BEATS=[{x:0,e:[['rusher',1.2]],easy:1},{x:820,bar:1010},{x:1220,e:[['rusher',0],['rusher',1.1]],hold:1},{x:1900,e:[['gunner',0]],hold:1},{x:2450,e:[['guard',0]],hold:1},
+  {x:2950,bar:3130},{x:3180,e:[['gunner',0],['gunner',.8]],hold:1},{x:3950,e:[['gunner',0],['gunner',.2],['gunner',.4]],pack:1,hold:1},{x:4650,e:[['heavy',0]],hold:1},
+  {x:5350,e:[['guard',0],['rusher',2.5]],hold:1},{x:5800,bar:5980},{x:6120,e:[['gunner',0],['gunner',.2],['gunner',.4],['rusher',2.5]],pack:1,hold:1},{x:6750,e:[['heavy',0],['gunner',3]],hold:1}];
+const PK=[[2750,'heal'],[3600,'bomb'],[3680,'bomb'],[5000,'w_hmg'],[5120,'heal'],[5700,'bomb'],[7120,'heal']];
 F.WAY={BEATS,PK,PXM,barX:BEATS.filter(b=>b.bar).map(b=>b.bar)};
-RET.overdrive=false;F.SH.CALL0=1e9;F.SH.HPK.rusher=10/3;F.SH.HPK.gunner=4;F.SH.LUNGE=0;F.SH.FRONT=-.2;Object.assign(F.GD,{TIRED:1e9,TURN:.35,SPD:110,CD:1.8});FE.guard.hp=8;
+RET.overdrive=false;F.SH.CALL0=1e9;F.SH.HPK.rusher=10/3;F.SH.HPK.gunner=4;F.SH.LUNGE=0;F.S3.GCD=.6;F.SH.FRONT=-.2;Object.assign(F.GD,{TIRED:1e9,TURN:.35,SPD:110,CD:1.8});FE.guard.hp=8;
 F.S3.T.boss=F.S3.T.peakT=1e6;   // no clock: the boss comes when Kai stands at the end of the road
 for(const id of ['rusher','gunner','heavy','guard'])FE[id].dropP=0;
 {const p0=FE.guard.pose;FE.guard.pose=e=>e.open&&e.state!=='dead'?'hit':p0(e);}
-IN.PROPD.barrier={hp:1e9,w:46,h:27,c:'#7a5a30',dr:[]};IN.PROPD.goal={hp:1e9,w:70,h:84,c:'#405060',dr:[]};
+IN.PROPD.jumpbar={hp:1e9,w:46,h:27,c:'#7a5a30',dr:[]};IN.PROPD.goal={hp:1e9,w:70,h:84,c:'#405060',dr:[]};
 const pic=n=>{const q=window.FA&&FA._pic?FA._pic('foot/'+n+'.webp'):null;return q&&q.width?q:null;};
-/* barrier = the lower crate of the owner's stack, a low slanted row across the whole road (SL = how far it slants); goal = the owner's door */
+/* barrier = WORLD's striped barrier, a low slanted row across the whole road (SL = how far it slants); without WORLD the lower crate of the owner's stack; goal = the owner's door */
 const SL=150;
-const drawBar=p=>(c,K,at)=>{const q=pic('sc-crate');if(!q)return false;at(c,p.x,FL,K);const sy=q.height*.46,h=p.h,w=h*q.width/(q.height-sy);c.drawImage(q,0,sy,q.width,q.height-sy,p.x-w/2,FL-h,w,h);c.restore();return true;};
-const drawGoal=p=>(c,K,at)=>{const q=pic('sc-door');if(!q)return false;at(c,p.x,FL,K);c.drawImage(q,p.x-p.h/2,FL-p.h,p.h,p.h);c.restore();return true;};
-const prop=(S,k,x,z,dr)=>{const d=IN.PROPD[k],p={x,y:FL-2,k,hp:d.hp,mhp:d.hp,w:d.w,h:d.h,c:d.c,i:0,fl:0,z,pass:true,dr:[]};p.draw=dr(p);S.pr.push(p);return p;};
+const drawBar=p=>(c,K,at)=>{const b=window.WORLD&&WORLD.pic({k:'barrier'}),q=b||pic('sc-crate');if(!q)return false;at(c,p.x,FL,K);const H=b?34:27,sy=b?0:q.height*.46,w=H*q.width/(q.height-sy);if(window.FA&&FA.shadow){c.save();c.translate(p.x,FL);FA.shadow(c,w*1.2,1);c.restore();}c.drawImage(q,0,sy,q.width,q.height-sy,p.x-w/2,FL-H,w,H);c.restore();return true;};
+const drawGoal=p=>(c,K,at)=>{const q=pic('sc-door');if(!q)return false;at(c,p.x,FL,K);c.drawImage(q,p.x-42,FL-84,84,84);c.restore();return true;};
+const prop=(S,k,x,z,dr)=>{const d=IN.PROPD[k],p={x,y:FL-2,k,hp:d.hp,mhp:d.hp,w:d.w,h:d.h,c:d.c,i:0,fl:0,z,pass:true,dr:[],_wn:1};p.draw=dr(p);S.pr.push(p);return p;};
 const vwOf=()=>(IN.L()||{}).vw||960;
 function init(S){const W=S.way={done:{},next:0,bar:[],q:[],stuck:0,say:0,fr:0,log:{open:0,block:0,stab:0,bombs:0,bars:0,t:[]}};
   for(const w of S.s3.waves)w.left=[];
-  S.pr=S.pr.filter(p=>!F.WAY.barX.some(x=>abs(x-p.x)<150)&&p.x<END+vwOf()/2-190);
+  S.pr=S.pr.filter(p=>p.k!=='barrier'&&!F.WAY.barX.some(x=>abs(x-p.x)<105)&&p.x<END+vwOf()/2-190);
   for(const p of S.pr)if(!solid(p)){p.cover=false;p.pass=true;p.y=FL-2;}   // scenery: no cover, no target for the automatic fire
-  for(const x of F.WAY.barX){if(x<S.P.x)continue;W.bar.push({x0:x,x,w:46,h:27});for(const z of [0,.33,.67,1])prop(S,'barrier',x-(z-.5)*SL,z,drawBar);}
+  for(const x of F.WAY.barX){if(x<S.P.x)continue;W.bar.push({x0:x,x,w:46,h:27});for(const z of [0,.33,.67,1])prop(S,'jumpbar',x-(z-.5)*SL,z,drawBar);}
   W.goal=prop(S,'goal',END+vwOf()/2-50,.05,drawGoal);W.goal.y=FL-3;
   S.pk=PK.filter(p=>p[0]>S.P.x).map(([x,k])=>({k,x,y:FL-16,vy:0,t:0,on:true,fix:1,z:.5}));
   if(S.bres)W.next=BEATS.length;else S.P.bombs=0;}
-function foe(S,W,id,left,b){const vw=vwOf(),e=F.env.spawn(id,left?S.camX-40:S.camX+vw+40,null);if(!e)return null;e._b=b;if(b.easy)e.hp=e.max=e.maxHp=e.mhp=3;if(b.pack&&id==='rusher')e._pack=1;return e;}
+function foe(S,W,id,left,b){const vw=vwOf(),e=F.env.spawn(id,left?S.camX-40:S.camX+vw+40,null);if(!e)return null;e._b=b;if(b.easy)e.hp=e.max=e.maxHp=e.mhp=3;if(b.pack&&id==='gunner')e._pack=1;return e;}
 const learnt=(W,k)=>{W.done[k]=1;};
-const solid=p=>p.k==='barrel',h0=ST.hook.step;
+const solid=p=>p.k==='barrel'||p.k==='gold',h0=ST.hook.step;
 ST.hook.step=function(S,dt,env){const pr=S.pr;if(S.way)S.pr=pr.filter(solid);   // things by the wall do not stop a shot in the middle of the road
   let r;try{r=h0.apply(this,arguments);}finally{if(S.way)S.pr=pr;}if(!S.s3)return r;const W=S.way||(init(S),S.way),P=S.P,vw=vwOf();
   S.s3.lastHeal=S.time;S.s3.bh=1;
@@ -68,7 +69,8 @@ ST.hook.step=function(S,dt,env){const pr=S.pr;if(S.way)S.pr=pr.filter(solid);   
   if(W.stuck>4&&!S.lock&&free()){W.stuck=1;S.behind={until:S.time+1};W.q.push({id:'rusher',at:S.time+1,left:1,b:{}});}   // leaning on a barrier: a runner comes from behind
   /* lines: runners, shield men and big men step into Kai's line; his shots drift into the line of the foe they fly at */
   for(const e of S.E){if(e.dead||e.boss||e.id==='gunner'||e.z==null||abs(e.x-P.x)>320)continue;e.z+=clamp(P.z-e.z,-2.5*dt,2.5*dt);if(e._cirZ!=null)e._cirZ=e.z;}
-  for(const s of S.pb){let t=null,bd=1e9;for(const e of S.E){const dx=(e.x-s.x)*sgn(s.vx);if(!e.dead&&IN.hittable(e)&&dx>-10&&dx<bd){bd=dx;t=e;}}if(t&&t.z!=null)s.z+=(t.z-s.z)*Math.min(1,dt*abs(s.vx)/Math.max(30,bd-60));}
+  for(const s of S.pb){let t=null,bd=1e9;for(const e of S.E){const dx=(e.x-s.x)*sgn(s.vx);if(!e.dead&&IN.hittable(e)&&dx>-10&&dx<bd){bd=dx;t=e;}}if(!t)for(const q of S.pr){const dx=(q.x-s.x)*sgn(s.vx);if(solid(q)&&q.hp>0&&dx>-10&&dx<Math.min(bd,420)){bd=dx;t=q;}}
+    if(t&&t.z!=null)s.z+=(t.z-s.z)*Math.min(1,dt*abs(s.vx)/Math.max(30,bd-60));}
   for(const p of S.pk)if(abs(p.x-P.x)<90)p.z=P.z;
   /* guard holds as long as the key does (1.5 s at most) */
   const g=S.gd;if(g){g.cap=1;if(!g.on)g._h=null;else{if(g._h==null)g._h=S.time;if(I.guard&&S.time-g._h<1.5)g.t0=Math.max(g.t0,S.time-.3);}}
@@ -96,8 +98,9 @@ ST.hook.step=function(S,dt,env){const pr=S.pr;if(S.way)S.pr=pr.filter(solid);   
   return r;};
 const gh0=F.guardHit;F.guardHit=function(n,fromX,src){const r=gh0.apply(this,arguments),S=F.S;if(r&&on()&&src==='mel:guard'&&S.way){const e=S.E.filter(q=>!q.dead&&q.id==='guard').sort((a,b)=>abs(a.x-S.P.x)-abs(b.x-S.P.x))[0];
     if(e&&!e.open){e.open=1;e.openT=S.time+3;S.gd.m=1;S.way.log.block++;learnt(S.way,'guard');IN.hitstop(70);IN.sfx('big');}}return r;};
-const hf0=F.hitFeel;F.hitFeel=function(e,d,src){if(hf0)hf0.apply(this,arguments);const S=F.S;if(!on()||!S.way||!src)return;if(!src.melee&&src.pierce&&d>=7&&e.id==='rusher')e.hp=0;if(src.melee&&e.id==='rusher'){e.hp=0;S.way.log.stab++;learnt(S.way,'knife');}};
+const hf0=F.hitFeel;F.hitFeel=function(e,d,src){if(hf0)hf0.apply(this,arguments);const S=F.S;if(!on()||!S.way||!src)return;if(!src.melee&&src.pierce&&d>=7&&(e.id==='rusher'||e.id==='gunner'))e.hp=0;if(src.melee&&e.id==='rusher'){e.hp=0;S.way.log.stab++;learnt(S.way,'knife');}};
 const bo0=F.post;F.post=function(S,dt){if(bo0)bo0.apply(this,arguments);if(!on()||!S.way)return;const P=S.P,W=S.way;S.note.t=0;
+  for(const e of S.E)if(e.id==='gunner'&&!e.dead){if(e.tele>0){if(e._lz==null)e._lz=P.z;e.z+=clamp(e._lz-e.z,-5*dt,5*dt);}else e._lz=null;}   // his line is fixed the moment he aims
   if(P.dash>0)P.dashIF=Math.max(P.dashIF,.02);
   if(S.bombsL.length){W.bk=S.kills;W.bt=S.time;}else if(W.bt&&S.time-W.bt<.2&&S.kills-W.bk>=2){W.bt=0;W.log.bombs++;learnt(W,'bomb');}};
 /* old tips say other things: silent here; the hand on the stick stays until he walks */
@@ -105,7 +108,7 @@ const ho=IN.hintOn,go=IN.ghost;IN.hintOn=function(){return !on()&&ho.apply(this,
 IN.ghost=function(){go.apply(this,arguments);const L=IN.L();if(on()&&F.S.moved>=60&&L&&L.ghost)L.ghost.hidden=true;};
 /* ===== what is drawn: the way (always the same place), the opening line, one word at the thing itself ===== */
 const KEY={shoot:'J',jump:'SPACE',knife:'L',step:'↑ ↓',guard:'I',bomb:'G',dash:'SHIFT',walk:'→'},BTN={shoot:'fire',jump:'jump',knife:'melee',guard:'guard',bomb:'bomb',dash:'dash'};
-const LINE='YOU ARE THE COURIER. GET THE KEY BEHIND THE LAST DOOR: IT OPENS THE LEDGER.';
+const LINE='YOU ARE THE COURIER. THE KEY TO THE LEDGER IS BEHIND THE STATION DOOR. GET IT.';
 function txt(c,t,x,y,px,col){c.font='900 '+px+'px monospace';c.lineJoin='round';c.lineWidth=px*.2;c.strokeStyle='rgba(5,3,12,.92)';c.strokeText(t,x,y);c.fillStyle=col;c.fillText(t,x,y);}
 /* the one thing to say now: [action, word, x, foot height, depth, height over the feet] */
 function lesson(S,W){const P=S.P,D=W.done,L=S.E.filter(e=>!e.dead&&e.seen),near=(id,d)=>L.filter(e=>e.id===id&&abs(e.x-P.x)<d).sort((a,b)=>abs(a.x-P.x)-abs(b.x-P.x))[0],A=(k,w,e)=>[k,w,e.x,e.y,e.z,e.h];let e;
@@ -130,7 +133,7 @@ function wayDraw(c,o){const S=F.S,W=S&&S.way,L=IN.L();if(!W||!L)return;const u=o
   const hb=L.hud&&L.hud.hud||[],pn=hb[0]||{x:0,y:0,w:0,h:0},l=pn.x+pn.w+12*u,wide=vw-l>430*u,x0=cam+(wide?Math.max(l,vw/2-150*u):l),x1=cam+(wide?Math.min(vw-150*u,vw/2+190*u):vw-10*u),y0=o.t0+(wide?12:62)*u,w=x1-x0,big=wide?1.3:1,h=36*u*big;
   const gx=W.goal.x-30,left=Math.max(0,Math.ceil((gx-P.x)/PXM)),hold=!!S.lock&&!(S.win>0),open=!hold&&t-(W.go||0)<2.5;
   c.fillStyle='rgba(5,3,12,.8)';c.fillRect(x0,y0,w,h);c.fillStyle='#ffffff2a';c.fillRect(x0+6*u,y0+h-9*u,w-12*u,4*u);c.fillStyle='#ffd23a';c.fillRect(x0+6*u,y0+h-9*u,(w-12*u)*clamp(P.x/gx,0,1),4*u);
-  c.font='900 '+18*u*big+'px monospace';c.textAlign='left';c.fillStyle='#fff';c.fillText(W.key?'KEY FOUND':'DOOR '+left+' m',x0+8*u,y0+20*u*big);
+  c.font='900 '+15*u*big+'px monospace';c.textAlign='left';c.fillStyle='#fff';c.fillText(W.key?'KEY FOUND':'STATION DOOR '+left+' m',x0+8*u,y0+20*u*big);
   if(!W.key){const ax=x1-26*u+(open?Math.sin(t*10)*5*u:0),ay=y0+14*u*big;c.globalAlpha=hold?.3:1;c.fillStyle='#ffd23a';c.beginPath();c.moveTo(ax-9*u,ay-4*u);c.lineTo(ax+2*u,ay-4*u);c.lineTo(ax+2*u,ay-10*u);c.lineTo(ax+15*u,ay);c.lineTo(ax+2*u,ay+10*u);c.lineTo(ax+2*u,ay+4*u);c.lineTo(ax-9*u,ay+4*u);c.fill();c.globalAlpha=1;}
   /* one line: the start, the open door, the key */
   const s=t<4.5&&!S.bres?LINE:W.key?'YOU HAVE THE KEY.':S.win>0?'THE DOOR IS OPEN. WALK IN.':'';
