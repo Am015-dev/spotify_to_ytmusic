@@ -81,8 +81,8 @@ const LSN=[
     hit:m=>{m.fail('hit: EMP as it gets close');m.reset();},prog:m=>m.cleared?1:0}]},
  {id:'timing',n:'TIMING',ph:[
    {id:'t-dash',say:'DASH as the ring touches you',chips:['dash'],init:m=>{m.wp=[];m.beat=1;m.n=0;m.lane=1;lsWall(m,{v:130});},
-    tick:m=>{if(!m.eb.length){if(m.n>=2)m.win('on the beat, a dash goes through bullets');else lsWall(m,{v:130});}},
-    hit:m=>{m.fail('hit: dash on the beat as the wall arrives');m.eb.length=0;},prog:m=>m.n/2}]}];
+    tick:m=>{if(!m.eb.length){if(m.n>=2)m.win('a dash goes through bullets');else lsWall(m,{v:130});}},
+    hit:m=>{m.fail('hit: dash as the wall arrives');m.eb.length=0;},prog:m=>m.n/2}]}];
 const LS_CH={pulse:['tri','#ff8ad8','PULSE'],laser:['tri','#7dffd8','LANCE'],swarm:['tri','#ffb020','SWARM'],forge:['dia','#ffe14d','FORGE'],
   std:['tri','#19e3ff','COURIER'],tri:['tri','#ffb020','TRIPLET'],hv:['tri','#ff3d6a','HEAVY'],emp:['ring','#3dffb0','EMP'],dash:['tri','#ffe14d','DASH'],
   'i:w1':['tri','#ff8ad8','PULSE'],'i:w2':['tri','#7dffd8','LANCE'],'i:c':['dia','#3dffb0','CORE'],'i:p':['dot','#ffe14d','PASSIVE'],

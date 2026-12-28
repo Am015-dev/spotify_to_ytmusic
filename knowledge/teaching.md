@@ -41,7 +41,7 @@ Status: on trial since 22 Dec, not yet accepted by the owner. Proof for the chan
 ## What is my turn, and what is the aim
 - The screen always answers: whose turn, what can I do, what will it cause, who is winning (3.1).
 - On my turn the line is an order with a verb, 4 to 8 words, and the thing it names glows. Rival reports never replace it ([laws brief](../games-src/BRIEF-LAWS-FIX.md), 2).
-- A permanent turn tracker, and a "why" when the turn ends. Proof: "not easy to understand what I have to do ... when my turn ends and why" ([playable brief](../games-src/BRIEF-PLAYABLE.md), addendum 5, 8 Nov).
+- A permanent turn tracker, and a "why" when the turn ends. Proof: "not easy to understand what I have to do ... when my turn ends and why" ([playable brief](archive/briefs/BRIEF-PLAYABLE.md), addendum 5, 8 Nov).
 - The first text is the aim, with the things that score lit on the board (2.3b). Each source of points shows my number and the rival's (3.13).
 - Never print the best move. Show the situation; advice only when asked. Proof: "just tap anywhere, no strategy" (M4).
 - After the rival's move one line says what they did and stays until I act ([playbook](../games-src/PLAYBOOK-MISTAKES.md), law 2, 4.5).

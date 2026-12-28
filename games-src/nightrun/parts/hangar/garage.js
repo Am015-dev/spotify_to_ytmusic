@@ -22,7 +22,7 @@ const GA={bank:0,own:{},ship:'std',theme:'neon',runs:0,tab:'ships',from:'title'}
   if(THEMES.some(x=>x.id===t)&&(t==='neon'||GA.own['th_'+t]))GA.theme=t;})();
 const gsave=()=>{save('mnr_bank',GA.bank);save('mnr_own',GA.own);save('mnr_ship',GA.ship);save('mnr_theme',GA.theme);save('mnr_runs',GA.runs);};
 const shipDef=()=>SHIPS.find(s=>s.id===GA.ship)||SHIPS[0];
-function applyTheme(){const th=THEMES.find(x=>x.id===GA.theme)||THEMES[0];cv.style.filter=th.f||'';}
+function applyTheme(){const th=THEMES.find(x=>x.id===GA.theme)||THEMES[0];cv.style.filter=window.FILMV&&FILMV.live?'':th.f||'';}
 applyTheme();
 
 const NEON_D='M12 1l9 11-9 11L3 12z';

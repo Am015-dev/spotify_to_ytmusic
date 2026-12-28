@@ -1,6 +1,6 @@
 # New game build brief (owner, 20 Nov 2026: "5 more games, free assets, different styles, fun")
 
-Read CLAUDE.md first and obey its hard rules. Never write the original game's, publisher's or designer's name anywhere in the repo or on the site (use your new original name and a slug). No AI attribution in files or commits; commit as am015-dev <alexandrosk21@gmail.com>. Don't edit shell files (games-src/shell/*). Load the skills boardgame-builder, fun-game-design and impeccable, and read games-src/board-first-play.md. Decide, never ask. If an approval is refused, do it another way. Push after every step to your branch (never force-push; `git add` explicit paths only).
+Read CLAUDE.md first and obey its hard rules. Never write the original game's, publisher's or designer's name anywhere in the repo or on the site (use your new original name and a slug). No AI attribution in files or commits; commit as am015-dev (address not written here: public repo). Don't edit shell files (games-src/shell/*). Load the skills boardgame-builder, fun-game-design and impeccable, and read games-src/board-first-play.md. Decide, never ask. If an approval is refused, do it another way. Push after every step to your branch (never force-push; `git add` explicit paths only).
 
 ## What the owner wants
 - A FUN game that a first-timer can play on a phone within 10 seconds.

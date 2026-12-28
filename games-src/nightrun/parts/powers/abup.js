@@ -61,12 +61,12 @@ const ABUP=window.ABUP={get on(){return!!RET.abup&&!!(window.ABIL&&ABIL.on);},
     ABIL.tip(pre+(ro==='def'?'SHIELD':ro==='off'?'HOMING':'SLOW-FIELD')+' blast');},
   /* the star button (pwrclear): use the held power-up now */
   nm(k){const r=this.role(k);return r==='def'?'SHIELD':r==='off'?'HOMING':'SLOW';},
-  use(){if(!this.on||!running||paused||!G||G.dead||G.tut||!P)return false;const h=this.held(true);if(!h){ABIL.tip('Pick up a power-up to use it');return false;}
+  use(){if(!this.on||!running||paused||!G||G.dead||!P)return false;const h=!G.tut&&this.held(true);if(!h){btnNo($('bPwr'));ABIL.tip('Pick up a power-up to use it');return false;}
     this.stat.use++;AU.sfx('up');this.blast(h,'Used your power-up: ');return true;},
   /* the power-up slot: trade the held power-up for a dash refill, or (dash full) a fresh drop from the right edge */
-  trade(){if(!this.on||!running||paused||!G||G.dead||G.tut||!P)return false;const R=this.r();
-    if(G.t<R.cd){floater(P.x,P.y-30,'SLOT '+Math.ceil(R.cd-G.t)+'s','#8c86b8');return false;}
-    const h=this.held(true);if(!h){ABIL.tip('Pick up a power-up to trade it');return false;}
+  trade(){if(!this.on||!running||paused||!G||G.dead||!P)return false;const R=this.r();
+    if(G.t<R.cd){btnNo($('bPwr'),Math.ceil(R.cd-G.t)+'s');return false;}
+    const h=!G.tut&&this.held(true);if(!h){btnNo($('bPwr'));ABIL.tip('Pick up a power-up to trade it');return false;}
     this.take(h);R.cd=G.t+this.CD;this.stat.trade++;const S=ABIL.st(),mx=ABIL.max();AU.sfx('up');
     if(S.n<mx){S.n=mx;S.r=0;P.dashCd=0;this.stat.tRef++;floater(P.x,P.y-30,'DASH REFILL','#19e3ff');}
     else{G.pk.push({t:'pw',k:PW.pick(),x:W-12,y:clamp(P.y+rnd(-120,120),60,H-60),vx:-170,vy:0,bob:0});this.stat.tSpawn++;floater(P.x,P.y-30,'NEW DROP',this.col(h.k));}
@@ -99,8 +99,7 @@ if(ABUP.on){
   /* DASH: the double hop, the trail window and the PERFECT refund */
   {const d0=ABIL.dashIn;ABIL.dashIn=function(ts,mx,my,dt){if(!ABUP.on||!G)return d0.apply(this,arguments);const X=ABUP,R=X.r(),S=this.st(),TM=window.TIM&&TIM.on;
     if(ts&&X.has('dd')&&R.dd>G.t&&P.dashT<=0){R.dd=0;
-      if(S.n>=1&&(!TM||TIM.heat('d',true))){S.n--;P.dashT=X.DDH;P.dashSh=9;if(!(mx||my)){const d=dashSafeDir();P.dx=d[0];P.dy=d[1];}AU.sfx('dash');X.stat.dd++;floater(P.x,P.y-30,'DOUBLE','#19e3ff');X.tip('dd');}
-      return d0.call(this,0,mx,my,dt);}
+      if(S.n>=1&&(!TM||TIM.heat('d',true))){S.n--;P.dashT=X.DDH;P.dashSh=9;if(!(mx||my)){const d=dashSafeDir();P.dx=d[0];P.dy=d[1];}AU.sfx('dash');X.stat.dd++;floater(P.x,P.y-30,'DOUBLE','#19e3ff');X.tip('dd');return d0.call(this,0,mx,my,dt);}}
     const n0=this.stat.dash,pf0=TM?TIM.stat.pf:0,pa0=TM?TIM.stat.parry:0;d0.apply(this,arguments);if(this.stat.dash===n0)return;
     const j=J.last;if(!j||j.kind!=='dash'||!j.ok)return;
     if(X.has('dd'))R.dd=G.t+X.DDW;
