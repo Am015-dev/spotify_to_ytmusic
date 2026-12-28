@@ -151,6 +151,25 @@ t('fans on trophies: open with two decks, hidden with more', () => { const f = n
 t('the final starts with the higher trophy', () => { for (let s = 1; s < 10; s++) { const G = playAll(E.newGame({ seats: 4, seed: s })), m = G.m[0], h = m.seat.map(i => Math.max(0, ...G.p[i].won.map(w => w.r))); if (h[0] !== h[1]) is(m.ev[0], { e: 'start', side: h[0] > h[1] ? 0 : 1, why: 'trophy' }); } });
 t('cards given to the stand-in stay with it', () => { const x = table({ me: ['beginner', 'mirage'], foe: ['log'], B: ['pan'], bot: true }); is(x.G.p[1].deck.some(c => x.G.k[c] === 'pan'), true); });
 
+// ---- the play example of the printed book, picture by picture (I to VI); the figures under our names ----
+t('book example I, left: one card, swap the other four, one more card; right: swap all five, one card, throw four start cards out', () => {
+  const G = fresh(6), [f] = give(G, 'B', ['fortune', 'pan', 'pan', 'top', 'hedgehog', 'can']), id = c => G.k[c], can = P(G).deck.length;
+  E.act(G, 0, { a: 'pile', l: 'B' }); is(P(G).d.hand.length, 5); E.act(G, 0, { a: 'pick', c: f }); E.act(G, 0, { a: 'swap' }); is([P(G).d.hand.length, G.disc.B.length, id(P(G).d.hand[0])], [4, 4, 'can']);
+  E.act(G, 0, { a: 'pick', c: P(G).d.hand[0] }); is([P(G).d.step, G.disc.B.length, P(G).deck.slice(can).map(id)], ['trim', 7, ['fortune', 'can']]); E.act(G, 0, { a: 'done' });
+  give(G, 'C', ['organ', 'organ', 'racer', 'racer', 'stew', 'kaleido']); E.act(G, 1, { a: 'pile', l: 'C' }); E.act(G, 1, { a: 'swap' }); is([P(G, 1).d.hand.length, id(P(G, 1).d.hand[0])], [5, 'kaleido']); E.act(G, 1, { a: 'pick', c: P(G, 1).d.hand[0] }); is([P(G, 1).d.step, G.disc.C.length], ['trim', 9]);
+  for (const c of P(G, 1).deck.filter(c => /^(beginner|regularS)$/.test(id(c)))) E.act(G, 1, { a: 'cut', c }); is([P(G, 1).deck.map(id).sort(), G.disc.A.length, G.disc.B.length, G.disc.C.length], [['captainS', 'gooseS', 'kaleido'], 0, 7, 9]);
+});
+t('book example II to IV: 1 is not enough, 5 is; 3 + 3 trophies = 6; the bonus ends on the raft; the chosen card comes next; 2 fans', () => {
+  const x = table({ me: ['rocker', 'fork', 'stew'], foe: ['jackbox', 'fortune', 'jackbox', 'moth', 'can'], won: [2, 3] });
+  is(x.sums(), [[1, 1, 3], [1, 5, 3], [0, 6, 4]]); is([x.bench(0), x.bench(1), x.ask().side], [[['rocker']], [], 1]); x.say('can');
+  is(x.sums().slice(3, 5), [[1, 2, 3], [1, 3, 3]]); is([x.bench(1).slice(0, 2), x.bench(0).slice(0, 2), x.G.p[1].fans], [[['fortune'], ['jackbox', 'jackbox']], [['rocker'], ['fork']], 2]); is(x.id(x.ev('play').filter(e => e.side === 1).map(e => e.c)), ['jackbox', 'fortune', 'can', 'jackbox', 'moth'], 'the rest of the deck keeps its order');
+});
+t('book example V and VI: a card goes home, 4 + 1 from the bench, 5 is equal, then 6 with one free place; 4 + 2 beats 5; no card left', () => {
+  const x = table({ me: ['rocker', 'kaleido', 'captain'], foe: ['pin', 'pepper', 'sprout'], won: [2, 3], bench: [['fork', 'banner', 'oven', 'oven', 'gooseS'], ['toymaker', 'pepper', 'can', 'fortune', 'fortune', 'jackbox', 'jackbox']] });
+  x.say('toymaker'); is(x.home(1), ['toymaker']); is(x.sums(), [[1, 4, 3], [0, 5, 5], [1, 4, 6], [1, 8, 6], [0, 6, 5]]);
+  is([x.bench(0).length, x.bench(1).length, x.M.winner, x.M.why], [6, 6, 0, 'cards']);
+});
+
 // ---- the rivals ----
 t('a rival sees only its own: other decks, piles and trophy values change, the view does not', () => { for (let s = 1; s < 30; s++) { const G = E.newGame({ seats: 4, seed: s }); let i = 0; while (G.phase !== 'over') { const q = E.toAct(G)[0], L = E.legal(G, q), v = J(E.view(G, q)), H = JSON.parse(J(G)), m = G.m.find(m => m.ask && m.seat[m.ask.side] === q); H.rng = 99; for (const l of 'ABC') H.pile[l].forEach(c => H.k[c] = 'moth'); H.p.forEach((p, j) => { if (j !== q) { p.won.forEach(w => w.f = 1); if (!m || !m.seat.includes(j)) p.deck.forEach(c => H.k[c] = 'moth'); } }); if (m) { const o = 1 - m.ask.side; H.m.find(x => x.at === m.at).deck[o].forEach(c => H.k[c] = 'moth'); m.hid.filter(c => m.deck[m.ask.side].includes(c) && !m.ask.cards.includes(c)).forEach(c => H.k[c] = 'moth'); } H.cups = {}; is(J(E.view(H, q)), v); E.act(G, q, G.p[q].d && G.p[q].d.step === 'trim' ? L[L.length - 1] : L[i++ * 5 % L.length]); } } });
 t('ai.js reads the view only', () => is(/\.pile|\.cups|\.rng|newGame|E\.(act|legal|toAct|inner\.match)/.test(require('fs').readFileSync(__dirname + '/ai.js', 'utf8')), false));

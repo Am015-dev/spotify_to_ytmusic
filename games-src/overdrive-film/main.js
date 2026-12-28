@@ -11,7 +11,7 @@ function mood(n) { E.mood(n); $('#eve').textContent = n ? 'Day' : 'Evening'; $('
 function wake() { if (!live && !Q.get('keep')) { live = true; last = 0; requestAnimationFrame(tick); } }
 $('#go').onclick = function () { if (run) return; if (now > 0) { now = 0; $('#go').textContent = 'Drift'; dirty = true; wake(); return; } if (CALM) { now = M.T; over(); wake(); return; } run = performance.now(); $('#go').disabled = true; wake(); };
 $('#eve').onclick = function () { mood(E.night ? 0 : 1); };
-function over() { run = 0; $('#go').disabled = false; $('#go').textContent = 'Back to the start'; $('#say').textContent = 'Kiosk in ' + REST.length + ' pieces. Nobody hurt.'; dirty = true; }
+function over() { run = 0; $('#go').disabled = false; $('#go').textContent = 'Again'; $('#say').textContent = 'Kiosk in ' + REST.length + ' pieces. Nobody hurt.'; dirty = true; }
 /* steps itself down after half a second of slow pictures; never up again during the same drive */
 function pace(dt) { slow = dt > (PHONE ? 42 : 24) ? slow + 1 : Math.max(0, slow - .5); if (slow > 10 && E.level < 3 && !Q.get('q')) { E.level++; slow = -8; size(); } }
 function tick(ms) { var dt = last ? ms - last : 0, more = true; last = ms;

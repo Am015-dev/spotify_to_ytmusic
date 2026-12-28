@@ -60,7 +60,7 @@ const PURL=window.PURL={K:90/520,get PK(){return wcv!==cv?2.1:1.3;},   // W215/W
   ink(w_,h_,fn,lit,ck){   // W244/W329: ONE light pass for every actor (player, enemies, boss, pickups): fn draws the actor at the local origin; we add a soft contact shadow below, a faint 1 px dark rim, a cyan/magenta scene grade and a top-down neon rim light. Built once per sheet frame into pooled canvases, then cached.
     const m=ctx.getTransform(),ps=Math.hypot(m.a,m.b),O=this.O||(this.O=[document.createElement('canvas'),document.createElement('canvas'),document.createElement('canvas')]),w=Math.ceil(w_*ps+14),h=Math.ceil(h_*ps+14);
     if(!(ps>0)||w*h>4e6){fn();return;}
-    const CC=this.IC||(this.IC=new Map()),CK=ck&&ck+'|'+Math.round(ps*50)+'|'+Math.round(Math.atan2(m.b,m.a)*12)+'|'+lit,hit=CK&&CC.get(CK);   // W255: an actor sheet frame (time in 1/15 s steps, rotation in 1/12 rad steps) is inked once and then copied: the ink pass was 18 canvas ops per actor per frame
+    const tn=FILMV.tone(),CC=this.IC||(this.IC=new Map()),CK=ck&&ck+'|'+Math.round(ps*50)+'|'+Math.round(Math.atan2(m.b,m.a)*12)+'|'+lit+(tn?tn[0]:''),hit=CK&&CC.get(CK);   // W255: an actor sheet frame (time in 1/15 s steps, rotation in 1/12 rad steps) is inked once and then copied: the ink pass was 18 canvas ops per actor per frame
     if(hit){ctx.drawImage(hit.cv,0,0,hit.w,hit.h,-hit.W/2,-hit.H/2,hit.W,hit.H);return;}
     for(const c of O)if(c.width<w||c.height<h){c.width=Math.max(c.width,w);c.height=Math.max(c.height,h);}
     const a=O[0].getContext('2d'),b=O[1].getContext('2d'),W_=w/ps,H_=h/ps,o=ctx;
@@ -74,7 +74,7 @@ const PURL=window.PURL={K:90/520,get PK(){return wcv!==cv?2.1:1.3;},   // W215/W
     tc.globalAlpha=.32;for(const[x,y]of[[-u,0],[u,0],[0,-u],[0,u]])im(O[1],x,y);tc.globalAlpha=1;   // 1 device px dark rim, faint: separates from bright sky, invisible on the dark city (no pale outline)
     im(O[0],0,0);
     const c=O[2].getContext('2d');c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-over';c.clearRect(0,0,w,h);c.drawImage(O[0],0,0,w,h,0,0,w,h);c.globalCompositeOperation='source-in';
-    const gx=w/2-dx*h/2,gy=h/2-dy*h/2,gr=c.createLinearGradient(gx,gy,w/2+dx*h/2,h/2+dy*h/2);gr.addColorStop(0,'#38e8ff');gr.addColorStop(.55,'#7a3cff');gr.addColorStop(1,'#ff2fa8');c.fillStyle=gr;if(pb)pb.hud++;c.fillRect(0,0,w,h);if(pb)pb.hud--;
+    const gx=w/2-dx*h/2,gy=h/2-dy*h/2,gr=c.createLinearGradient(gx,gy,w/2+dx*h/2,h/2+dy*h/2);gr.addColorStop(0,tn?tn[1]:'#38e8ff');gr.addColorStop(.55,tn?tn[2]:'#7a3cff');gr.addColorStop(1,tn?tn[3]:'#ff2fa8');c.fillStyle=gr;if(pb)pb.hud++;c.fillRect(0,0,w,h);if(pb)pb.hud--;
     tc.globalCompositeOperation='soft-light';tc.globalAlpha=.5;im(O[2],0,0);tc.globalCompositeOperation='source-over';tc.globalAlpha=1;   // W329: graded toward the city's cyan (top) / magenta (bottom) so the actor sits in the scene's light
     if(lit!==0){c.globalCompositeOperation='source-over';c.clearRect(0,0,w,h);c.drawImage(O[0],0,0,w,h,0,0,w,h);c.globalCompositeOperation='source-in';c.fillStyle='#bdf6ff';if(pb)pb.hud++;c.fillRect(0,0,w,h);if(pb)pb.hud--;   // top-down neon rim light: the art's own shape minus itself shifted down (screen)
       const sx=Math.max(1.5,1.8*(window.devicePixelRatio||1));c.globalCompositeOperation='destination-out';c.drawImage(O[0],0,0,w,h,dx*sx,dy*sx,w,h);c.globalCompositeOperation='source-over';
@@ -83,7 +83,7 @@ const PURL=window.PURL={K:90/520,get PK(){return wcv!==cv?2.1:1.3;},   // W215/W
   hot(n,v){const b=ART.bm[n];if(!b){if(b===undefined)ART.load(n);return null;}const c=document.createElement('canvas');c.width=b.width;c.height=b.height;const x=c.getContext('2d');const P_=v==='c'?Math.round(b.height*.35):0;if(P_){c.width=b.width+2*P_;c.height=b.height+2*P_;}x.filter=v==='w'?'saturate(0) brightness(1.6)':v==='c'?`sepia(1) saturate(6) hue-rotate(150deg) brightness(1.1) blur(${Math.max(2,b.height*.18)}px)`:'hue-rotate(-55deg) saturate(2.6) brightness(1.2)';x.drawImage(b,P_,P_);if(P_){x.filter='none';x.globalCompositeOperation='lighter';x.drawImage(b,P_,P_);}if(P_&&window.createImageBitmap)createImageBitmap(c).then(i=>{ART.bm[n+'~'+v]=i;},()=>{});return ART.bm[n+'~'+v]=c;},   // ~o orange-red, ~w white, ~c W329 tracer: the streak over its own soft cyan glow, baked into one picture (padded so the blur is not cut) (made once per picture)
   pic(n,x,y,w,ang,hk){const v=/~([owc])$/.exec(n),b=v?(ART.bm[n]||this.hot(n.slice(0,-2),v[1])):ART.bm[n];if(!b&&v)return false;if(!b){if(b===undefined)ART.load(n);return false;}const h=w*b.height/b.width*(hk||1);ctx.save();ctx.globalCompositeOperation='lighter';ctx.translate(x,y);if(ang)ctx.rotate(ang);ctx.drawImage(b,-w/2,-h/2,w,h);ctx.restore();return true;},
   fade:b=>b.y<12?0:Math.min(b.x>W*.7?1-(b.x-W*.7)/(W*.3):1,1-(Math.hypot(b.x-P.x,b.y-P.y)-W*.55)/(W*.25)),
-  plain(b){return!b.wid||this.WARM.test(b.wid);},   // no weapon picture of its own: the standard shot
+  plain(b){return!b.wid||this.WARM.test(b.wid)||FILMV.live&&/^(pulse|rail)$/.test(b.wid);},   // no weapon picture of its own: the standard shot (film look: the pink pictures too, pink belongs to the enemy)
   shots(film){const ph=wcv!==cv,g=ph?1.4:1;   // W302: phone player shots 1.4x and thicker (owner: 'player bullets are not visible at all'); still under the enemy shots (drawn first)
     for(const b of G.pb){const fa=this.fade(b);if(fa<.05||film&&this.plain(b))continue;ctx.globalAlpha=Math.min(1,fa);const a=(b.vx||b.vy)?Math.atan2(b.vy,b.vx):0,wn=b.wid&&!this.WARM.test(b.wid)?'fx-w-'+b.wid+'-bullet':null;   // player shots keep the cool hues (cyan / white / violet); enemy shots own lime to orange
       if(wn&&this.pic(wn,b.x,b.y,44*g,a))continue;
@@ -104,7 +104,7 @@ const PURL=window.PURL={K:90/520,get PK(){return wcv!==cv?2.1:1.3;},   // W215/W
     const sh=G.shake;if(film)FILMV.draw(t,sh);ctx.save();if(sh)ctx.translate(rnd(-sh,sh)*.5,rnd(-sh,sh)*.5);
     if(!PT&&!film)this.bg(false,G.scroll);
     PB.pickups(t);   // W302: pickups have one owner, PB.pickups (pureboss.js)
-    FOEART.fr++;for(const e of G.en)if(!FILMV.has(e)&&!this.foe(e,t))drawEnemy(e,t);   // bosses / gate pylons: the old draw (no single sheet here yet)
+    FOEART.fr++;for(const e of G.en)if((e.type==='boss'||e.type==='gate'||!FILMV.has(e))&&!this.foe(e,t))drawEnemy(e,t);   // bosses / gate pylons: the old draw (no single sheet here yet)
     if(ART.gh.length)ART.ghosts();
     this.shots(film);PB.ebul();
     for(const q of ART.fx)if(!q._h&&/muzzle/.test(q.k)){q.sz*=.5;q._h=1;}   // W219: the player's muzzle burst at half size (render-only fx list)

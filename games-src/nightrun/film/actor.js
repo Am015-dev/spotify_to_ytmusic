@@ -6,7 +6,7 @@
    light(x, y, t) -> [r, g, b] or [r, g, b, strength]. flash(x, y, colour, power, t) = CITY.flash, called once for a big hit.
    x, y are drawn exactly where the game says: only the body leans round that point. */
 var ACTORS = (function (FILM, MODELS) { 'use strict';
-  var NAMES = { std: 'ship', drone: 'drone', 'fk-diver': 'dart', gunship: 'gunship' }, KINDS = ['ship', 'drone', 'dart', 'gunship'], LEN = { ship: 130, drone: 78, dart: 84, gunship: 128 }, LEN_P = { ship: 90, drone: 56, dart: 62, gunship: 92 };
+  var KINDS = ['ship', 'drone', 'dart', 'gunship'], LEN = { ship: 130, drone: 78, dart: 84, gunship: 128 }, LEN_P = { ship: 90, drone: 56, dart: 62, gunship: 92 };
   // springs: quickness, damping, roll and nose per pixel/s2 of real acceleration, most lean (rad)
   var FEEL = { ship: { w: 8.5, z: .5, roll: 1 / 5200, nose: 1 / 9000, max: .62 }, drone: { w: 5.2, z: .4, roll: 1 / 3000, nose: 1 / 3600, max: .5 }, dart: { w: 9.5, z: .55, roll: 1 / 2600, nose: 1 / 9000, max: .8 }, gunship: { w: 3.1, z: .4, roll: 1 / 3800, nose: 1 / 5200, max: .3 } };
   var MASS = { ship: 1, drone: .8, dart: .7, gunship: 2.4 }, ESHOT = [1, .1, .42], H = 1 / 120, FLASH_GAP = .36;
@@ -104,7 +104,7 @@ var ACTORS = (function (FILM, MODELS) { 'use strict';
       hits.forEach(function (h) { (byId[h.id] = byId[h.id] || []).push(h); if (seenHit.indexOf(h) < 0) { seenHit.push(h); if (h.end) { var prev = flashes[flashes.length - 1]; h.full = !prev || h.t - prev >= FLASH_GAP; if (h.full) { flashes.push(h.t); if (flash) flash(h.x, h.y, [1, .55, .2], h.power || 1, h.t); } } } });
       if (seenHit.length > 200) seenHit = seenHit.slice(-100);
       var lamp = function (x, y) { var c = light(x, y, t), k = c[3] == null ? 1 : c[3], r = [c[0] * k, c[1] * k, c[2] * k]; hits.forEach(function (h) { var a = t - h.t; if (a > .9) return; var d = Math.hypot(x - h.x, y - h.y), s = h.end ? (h.full ? 3.2 : .8) * (h.power || 1) * Math.exp(-a * 5) * 26000 / (26000 + d * d) : .5 * Math.exp(-a * 14) * 3000 / (3000 + d * d); r[0] += s; r[1] += s * .5; r[2] += s * .16; }); var mx = Math.max(r[0], r[1], r[2]), lim = 1.05 / (1 + .62 * mx); return A.lin ? r : [r[0] * lim, r[1] * lim, r[2] * lim]; };
-      var groups = {}; KINDS.forEach(function (k) { groups[k] = []; });
+      var groups = { ship: [], drone: [], dart: [], gunship: [] };
       act.forEach(function (r, i) { var kind = r.kind, m = model(kind), len = r.len || (P ? LEN_P : LEN)[kind], sc = len / m.len, enemy = kind !== 'ship', fwd = enemy ? -1 : 1, b = bodies[r.id] || (bodies[r.id] = new Body(kind, r.x, r.y, t)), brk = r.end != null && t > r.end ? t - r.end : 0; if (brk > 2.5) return; if (!brk) b.step(r.x, r.y, t, P, fwd); b.seen = t;
         var sd = seedOf(r.id), ms = MASS[kind], roll = b.s.roll[0], nose = b.s.nose[0], tail = b.s.tail[0], ox = 0, oy = 0, glow = 0, hl = [0, 0, 0];
         // idle life: slow, different for everybody
@@ -112,7 +112,7 @@ var ACTORS = (function (FILM, MODELS) { 'use strict';
         (byId[r.id] || []).forEach(function (h) { var a = t - h.t, pw = (h.power || .3) / ms, dl = Math.hypot(h.dx, h.dy) || 1, k = FILM.knock(a) - FILM.knock(0) * Math.exp(-a * 30), wb = FILM.wobble(a), arm = ((h.y - r.y) * (P ? 0 : 1) + (h.x - r.x) * (P ? 1 : 0)) / len; if (h.end) { hl = [(h.x - r.x) / sc, -(h.y - r.y) / sc, 0]; return; }
           if (enemy || kind === 'ship') { ox += h.dx / dl * k * pw * 15; oy += h.dy / dl * k * pw * 15; } roll += wb * pw * .3 * (arm >= 0 ? 1 : -1); nose += wb * pw * .12; if (a < .1) { if (hot[r.id] == null || h.t - hot[r.id] >= FLASH_GAP || h.t === hot[r.id]) { hot[r.id] = h.t; glow = Math.max(glow, (1 - a / .1) * .75); } } });
         if (kind === 'ship') { ox = clamp(ox, -3, 3); oy = clamp(oy, -3, 3); }   // the player's place never moves more than 3 px, only after an own hit
-        var R0 = mul(mul(enemy ? ry(Math.PI) : [1, 0, 0, 0, 1, 0, 0, 0, 1], ry(tail)), mul(rz(nose), rx(((enemy && !P) ? -1 : 1) * 0 + (P ? roll : (enemy ? -roll : roll)) + (BASE[kind] || 0) * (enemy ? -1 : 1)))), R = mul(r.rot ? mul(rz(-r.rot), VIEW) : A.still ? A.still.view : VIEW, A.still && A.still.pose ? mul(A.still.pose, R0) : R0), x = r.x + ox, y = r.y + oy, z = kind === 'ship' ? .8 : .2 + (i % 20) * .028, d = len * .55;
+        var R0 = mul(mul(enemy ? ry(Math.PI) : [1, 0, 0, 0, 1, 0, 0, 0, 1], ry(tail)), mul(rz(nose), rx(((enemy && !P) ? -1 : 1) * 0 + (P ? roll : (enemy ? -roll : roll)) + (BASE[kind] || 0) * (enemy ? -1 : 1)))), R = mul(A.still ? A.still.view : VIEW, A.still && A.still.pose ? mul(A.still.pose, R0) : R0), x = r.x + ox, y = r.y + oy, z = kind === 'ship' ? .8 : .2 + (i % 20) * .028, d = len * .55;
         if (brk) { var inv = [R[0], R[3], R[6], R[1], R[4], R[7], R[2], R[5], R[8]]; hl = app(inv, hl); }
         var l0 = lamp(x + d, y), l1 = lamp(x - d, y), l2 = lamp(x, y - d), l3 = lamp(x, y + d); if (A.still && A.still.key) { l0 = A.still.key[0]; l1 = A.still.key[1]; l2 = A.still.key[2]; l3 = A.still.key[3]; }
         groups[kind].push([x, y, z, sc, R[0], R[1], R[2], sd + (enemy ? 0 : 2), R[3], R[4], R[5], glow, R[6], R[7], R[8], brk, l0[0], l0[1], l0[2], l3[0], l1[0], l1[1], l1[2], l3[1], l2[0], l2[1], l2[2], l3[2], hl[0], hl[1], hl[2], A.drift]);
@@ -128,7 +128,7 @@ var ACTORS = (function (FILM, MODELS) { 'use strict';
         else if (a < .13) { var v = 1 - a / .13; E(h.x, h.y, h.x, h.y, (9 + 8 * pw) * ref, .9, 6, sd, 1.3 * v, 1.2 * v, .9 * v, 0); }
         if (a < 1.3) FILM.sparks({ n: h.end ? 90 : 16, at: [h.x, -h.y, 0], vel: [dx * 40, -dy * 40, 0], out: h.end ? [0, .25, 0] : [-dx * .9, dy * .9, 0], power: h.end ? Math.min(1.4, pw) : 1, scale: h.end ? 34 : 17, scrape: h.end ? .1 : .03, seed: Math.round(h.t * 997) & 65535 }, a, 1 / 45).forEach(function (s) { var c = FILM.heatColor(s[6]); E(s[0], -s[1], s[3], -s[4], .55 + .75 * s[7], .91, 4, 0, c[0] * .13, c[1] * .13, c[2] * .13, 0); }); });
       stat.actors = act.length; stat.shots = shots.length;
-      shots.sort(function (a, b) { return (a.kind === 'eshot') - (b.kind === 'eshot'); }).forEach(function (s) { var l = Math.hypot(s.dx, s.dy) || 1, ux = s.dx / l, uy = s.dy / l, k = (P ? .85 : 1) * (s.big ? 1.5 : 1); if (s.kind === 'shot') E(s.x - ux * 40 * k, s.y - uy * 40 * k, s.x, s.y, 3.8 * k, .93, 1, 0, .1, .8, 1.5, 0); else { E(s.x, s.y, s.x, s.y, 17 * k, .95, 0, 0, ESHOT[0] * .32, ESHOT[1] * .32, ESHOT[2] * .32, 0); E(s.x, s.y, s.x, s.y, 7.6 * k, .97, 2, 0, ESHOT[0], ESHOT[1], ESHOT[2], 0); } });
+      shots.sort(function (a, b) { return (a.kind === 'eshot') - (b.kind === 'eshot'); }).forEach(function (s) { var l = Math.hypot(s.dx, s.dy) || 1, ux = s.dx / l, uy = s.dy / l, k = (P ? .85 : 1) * (s.big ? 1.5 : 1); if (s.kind === 'shot') E(s.x - ux * 40 * k, s.y - uy * 40 * k, s.x, s.y, (s.big ? 2.9 : 3.4) * (P ? .85 : 1), .93, 1, 0, .1, .8, 1.5, 0); else { E(s.x, s.y, s.x, s.y, 17 * k, .95, 0, 0, ESHOT[0] * .32, ESHOT[1] * .32, ESHOT[2] * .32, 0); E(s.x, s.y, s.x, s.y, 7.6 * k, .97, 2, 0, ESHOT[0], ESHOT[1], ESHOT[2], 0); } });
 
       if (A.still && A.still.rain) for (var ri = 0; ri < A.still.rain; ri++) { var h1 = FILM.hash(ri, 21), h2 = FILM.hash(ri, 22), h3 = FILM.hash(ri, 23), rl = (30 + 90 * h3 * h3) * W / 1600, qx = h1 * W * 1.1, qy = h2 * HH * 1.2 - rl, c0 = light(qx, qy, t), rb = .05 + .1 * h3; E(qx, qy, qx - rl * .16, qy + rl, (.7 + 1.1 * h3 * h3) * W / 1600, .985, 4, 0, (c0[0] + .25) * rb, (c0[1] + .25) * rb, (c0[2] + .3) * rb, 0); }
       // draw: enemies and ship (dark edge, body, glass), then all effects in one call
@@ -139,9 +139,6 @@ var ACTORS = (function (FILM, MODELS) { 'use strict';
       if (fn) { gl.useProgram(eff.p); u = eff.u; gl.uniform2f(u.R, W, HH); gl.uniform2f(u.J, A.jx, A.jy); gl.uniform1f(u.T, t); gl.uniform1f(u.uLin, A.lin); gl.bindVertexArray(fvao); gl.bindBuffer(gl.ARRAY_BUFFER, fbuf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, fx, 0, fn * 12); gl.depthMask(false); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, fn); gl.depthMask(true); stat.calls++; stat.tris += fn * 2; }
       gl.bindVertexArray(null); stat.fx = fn; stat.js = performance.now() - t0; return stat; }
     return { draw: draw, opt: opt, warm: function () { KINDS.forEach(model); }, size: function (w, h) { W = w; HH = h; }, get stat() { return stat; } }; }
-  // names = the game's own type names -> model. add('kind', {names: ['charger'], len, lenP, feel, mass}) makes a new model (MODELS.build knows the kind) usable by the game
-  function has(type) { return NAMES[type] || ''; }
-  function add(kind, o) { if (KINDS.indexOf(kind) < 0) KINDS.push(kind); LEN[kind] = o.len; LEN_P[kind] = o.lenP; FEEL[kind] = o.feel; MASS[kind] = o.mass || 1; (o.names || [kind]).forEach(function (n) { NAMES[n] = kind; }); }
-  return { make: make, has: has, add: add, Body: Body, LEN: LEN, LEN_P: LEN_P, rx: rx, ry: ry, rz: rz, mul: mul, FLASH_GAP: FLASH_GAP };
+  return { make: make, Body: Body, LEN: LEN, LEN_P: LEN_P, rx: rx, ry: ry, rz: rz, mul: mul, FLASH_GAP: FLASH_GAP };
 })(typeof FILM === 'undefined' ? require('./actor-motion.js') : FILM, typeof MODELS === 'undefined' ? require('./actor-models.js') : MODELS);
 if (typeof module !== 'undefined') module.exports = ACTORS;
