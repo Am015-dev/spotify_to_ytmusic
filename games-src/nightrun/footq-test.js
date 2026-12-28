@@ -25,11 +25,11 @@ const PROBE = async () => { const cv = document.getElementById('footC'), A = __m
     if (n % 90 === 20) I.jump = 1; if (n % 200 > 150) I.d = 1; if (n % 70 === 5) I.meleeP = 1; if (n % 300 === 100) I.dashP = 1;
     if (n % 25 === 1 && S_.E.filter(e => !e.dead).length < 8) { try { F.env.spawn(ids[(n / 25 | 0) % ids.length], S_.camX + F.hudInfo().vw - 40, 470); } catch (x_) {} } };
   await new Promise(r => setTimeout(r, 12000)); F.ctl = null;
-  const cw0 = cv.width, cs0 = cv.getBoundingClientRect().width; if (F.q) F.stop(); Q.off = document.createElement('canvas'); Q.off.width = Q.off.height = 600; const og = Q.off.getContext('2d'); Q.bot = Q.act.slice(); Q.act.length = 0; const sw = {};
+  const cw0 = cv.width, sm0 = cv.getContext('2d').imageSmoothingQuality, en0 = cv.getContext('2d').imageSmoothingEnabled, cs0 = cv.getBoundingClientRect().width; if (F.q) F.stop(); Q.off = document.createElement('canvas'); Q.off.width = Q.off.height = 600; const og = Q.off.getContext('2d'); Q.bot = Q.act.slice(); Q.act.length = 0; const sw = {};
   const poses = ['idle', 'run', 'run-a', 'run-b', 'shoot', 'melee', 'hit', 'die', 'jump', 'fall', 'crouch', 'crouch-shoot', 'attack2', 'enrage', 'hover', 'fly', 'walk', 'spray', 'pounce', 'bite', 'block', 'dash', 'slash', 'heal'], xa = ['', 'dash', 'runshoot', 'land', 'combo2', 'combo3', 'aimup', 'aimdiag', 'grenade', 'victory', 'hurt', 'crouchshoot'];
   for (const who in F.q ? A.FM : {}) { const e = { h: 64 }; A.fE = e; for (const po of poses) for (const x of (who === 'kai' ? xa : [''])) for (const t of [0, .1, .25, .4, .7, 1.1]) { e._xa = x; e._cr = /^crouch/.test(po); A.fS = {}; const hh = /^crouch/.test(po) && who === 'kai' ? 44 : 64; F.q.draw(og, who, po, 300, 500, hh, false, t); } }
   A.fE = null; for (const a of Q.act) { const k = a.who + (a.cr ? '|crouch' : ''); (sw[k] = sw[k] || []).push(a.h); } Q.sweep = sw;
-  const c = cv.getContext('2d'); return { cw: cw0, cssw: cs0, sweep: Object.fromEntries(Object.entries(sw).map(([k, v]) => [k, [Math.min(...v), Math.max(...v), v.length]])),  smooth: c.imageSmoothingQuality, en: c.imageSmoothingEnabled, dpr: devicePixelRatio, miss: F.q ? F.q.miss : null }; };
+  return { cw: cw0, cssw: cs0, sweep: Object.fromEntries(Object.entries(sw).map(([k, v]) => [k, [Math.min(...v), Math.max(...v), v.length]])),  smooth: sm0, en: en0, dpr: devicePixelRatio, miss: F.q ? F.q.miss : null }; };
 (async () => {
   const port = await freePort(), srv = cp.spawn('python3', ['-m', 'http.server', String(port), '--bind', '127.0.0.1', '--directory', GAME_DIR], { stdio: 'ignore' });
   await sleep(700); const br = await PW.chromium.launch(), errs = [];

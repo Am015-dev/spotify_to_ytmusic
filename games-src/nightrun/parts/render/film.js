@@ -12,12 +12,21 @@ const FILMV=window.FILMV=(()=>{
   const ACT=+(Q.get('act')||0),WARM=+(Q.get('warm')||0);   // round 2 (movement) and the warm ship: off until the owner has seen proof/film/grey-2.mp4 and warm.jpg
   const F={grey:Q.get('grey')==='1',act:ACT,no:0,t0:0,on:false,C:null,A:null,q:0,why:'',rows:[],hits:[],n:0,last:-1,dts:[],mem};
   const K=new WeakMap();let c=null,gl=null,port=false,lost=0,U=1,booting=0;
+  /* ---- brakes for the graphics card (owner, 28 Dec: "on exit freezes machines even powerful ones"; proof/exit-REPORT.md) ----
+     size: a new size waits until it has stood still for 200 ms (leaving full screen sends many; each used to throw away and build 226 MB); never more points than CAP; behind the menus the small MENU size.
+     busy/sent: one unfinished picture on the card, never a queue; two pictures in a row over 250 ms = one step down at once, in menus too. A pinned step (?film=N, tests and recordings) draws every picture. */
+  const CAP=3.7e6,MENU=.6e6;let sync=null,late=0;
+  const capped=(w,h,m)=>{const k=Math.min(1,Math.sqrt((m?MENU:CAP)/(w*h)));return[Math.round(w*k),Math.round(h*k)];};
+  const still=k=>{const n=performance.now();if(F.szk!==k){F.szk=k;F.szt=n;}return n-F.szt>=200;};
+  const size=(W,H,m)=>{const[w,h]=capped(W,H,m);if(c.width===w&&c.height===h){F.szk='';F.menu=m;return;}if(F.busy()||m===F.menu&&c.width>2&&!still(w+'x'+h))return;F.menu=m;F.szk='';c.width=w;c.height=h;};
+  F.busy=()=>{if(!sync)return false;if(gl.getSyncParameter(sync,gl.SYNC_STATUS)!==gl.SIGNALED)return true;gl.deleteSync(sync);sync=null;return false;};
+  F.sent=down=>{if(PIN>=0)return;const s=sync=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);gl.flush();setTimeout(()=>{if(document.hidden)return;if(sync!==s||!F.busy()){late=0;return;}if(++late>1){late=0;down(250);}},250);};
   F.want=()=>Q.has('look')?Q.get('look')!=='classic':SET.look!=='classic'&&!mem.slow;
-  const drop=why=>{F.on=F.live=false;F.why=why||'';F.C=F.A=null;if(c)c.remove();if(gl){const x=gl.getExtension('WEBGL_lose_context');if(x)x.loseContext();}c=gl=null;};
-  function boot(){booting=0;if(F.on||!F.want()||lost)return;port=wcv!==cv;U=port?402/H:1440/W;
-    c=document.createElement('canvas');c.id='film';c.style.cssText='position:absolute;inset:0;z-index:-1';c.width=cv.width;c.height=cv.height;
+  const drop=why=>{F.on=F.live=false;F.why=why||'';F.C=F.A=null;if(c)c.remove();if(gl){const x=gl.getExtension('WEBGL_lose_context');if(x)x.loseContext();}c=gl=sync=null;F.lent=0;F.lk='';late=0;};
+  function boot(){booting=0;if(F.on||F.away||document.hidden||!F.want()||lost)return;port=wcv!==cv;U=port?402/H:1440/W;
+    c=document.createElement('canvas');c.id='film';c.style.cssText='position:absolute;inset:0;z-index:-1;width:100%;height:100%';[c.width,c.height]=capped(cv.width,cv.height);F.menu=false;
     gl=c.getContext('webgl2',{alpha:false,antialias:true,depth:true,powerPreference:'high-performance'});if(!gl){c=null;lost=9;F.why='no WebGL2';return;}
-    const me=c;c.addEventListener('webglcontextlost',e=>{if(me!==c)return;e.preventDefault();lost++;c.remove();c=gl=null;F.on=F.live=false;F.C=F.A=null;F.why='graphics lost';});
+    const me=c;c.addEventListener('webglcontextlost',e=>{if(me!==c)return;e.preventDefault();lost++;c.remove();c=gl=sync=null;F.lent=0;F.lk='';F.on=F.live=false;F.C=F.A=null;F.why='graphics lost';});
     const o={w:port?H*U:W*U,h:port?W*U:H*U,portrait:port,seed:7};F.di=G.di;
     try{F.C=CITY.make(gl,Object.assign({mood:MOOD.get(G.di)||'bank',quality:PIN>=0?PIN:mem.q||(AVE&&port?AVE.PHONE:0)},o));F.A=F.C&&ACTORS.make(gl,Object.assign({quality:port?2:1},o));}catch(e){F.C=null;console.warn('film look: '+e.message);}
     if(!F.C){lost=9;drop('no film look here');return;}
@@ -36,13 +45,13 @@ const FILMV=window.FILMV=(()=>{
   // is this picture drawn in the new look? (called once a picture by PURL.draw)
   F.go=()=>{const l=F.live=go();if(l!==F.skin){F.skin=l;applyTheme();}return l;};   // the new ships wear the bought colour themselves: no filter over the canvas, it would tint the enemy shots
   // STREET (film/street-game.js): on foot the one canvas lies behind #footC; the city keeps no pictures meanwhile and gets the canvas back with the next flight picture
-  F.pin=PIN;F.tooSlow=ms=>slow(ms,36);F.lend=L=>{if(!F.on&&F.want()&&!lost&&!F.why)boot();if(!F.on)return null;const f=L.cv,w=f.width,h=f.height;if(!F.lent){F.lent=1;c.hidden=false;c.width=c.height=2;F.C.size(port?H*U:W*U,port?W*U:H*U);f.before(c);}
-    if(c.width!==w||c.height!==h){c.width=w;c.height=h;}const s=f.style,k=[s.left,s.top,s.width,s.height].join();if(F.lk!==k){F.lk=k;c.style.cssText='position:absolute;left:'+s.left+';top:'+s.top+';width:'+s.width+';height:'+s.height;}return{gl,c,q:F.q};};
-  const unlend=()=>{F.lent=0;F.lk='';if(window.STREET)STREET.free();c.style.cssText='position:absolute;inset:0;z-index:-1';c.width=cv.width;c.height=cv.height;cv.after(c);};
-  const go=()=>{if(!F.on){if(!booting&&!lost&&F.want()&&!F.why){booting=1;setTimeout(boot,running?0:300);}return false;}
+  F.pin=PIN;F.tooSlow=ms=>slow(ms,36);F.lend=L=>{if(!F.on&&!F.away&&F.want()&&!lost&&!F.why)boot();if(!F.on)return null;const f=L.cv,w=f.width,h=f.height;if(!F.lent){if(F.busy())return null;F.lent=1;c.hidden=false;c.width=c.height=2;F.menu=false;F.C.size(port?H*U:W*U,port?W*U:H*U);f.before(c);}
+    size(w,h,false);const s=f.style,k=[s.left,s.top,s.width,s.height].join();if(F.lk!==k){F.lk=k;c.style.cssText='position:absolute;left:'+s.left+';top:'+s.top+';width:'+s.width+';height:'+s.height;}return{gl,c,q:F.q};};
+  const unlend=()=>{F.lent=0;F.lk='';if(window.STREET)STREET.free();c.style.cssText='position:absolute;inset:0;z-index:-1;width:100%;height:100%';F.menu=undefined;cv.after(c);};
+  const go=()=>{if(F.away)return false;if(!F.on){if(!booting&&!lost&&F.want()&&!F.why){booting=1;setTimeout(boot,running?0:300);}return false;}
     if(F.lent){if(FOOT.on)return false;unlend();}
-    if(!F.want()){drop();return false;}if((wcv!==cv)!==port){drop();return false;}
-    if(c.width!==cv.width||c.height!==cv.height){c.width=cv.width;c.height=cv.height;}
+    if(!F.want()){drop();return false;}if((wcv!==cv)!==port){if(still('turned'))drop();return false;}
+    size(cv.width,cv.height,!running&&PIN<0);
     const old=!MOOD.get(G.di);if(c.hidden!==old)c.hidden=old;if(old)return false;
     if(F.di!==G.di){F.di=G.di;CITY.mood(MOOD.get(G.di));}return true;};
   const wall=(x,y,k,p,t)=>{if(SET.flash)CITY.flash(x,y,k,SET.flash===2?p:p*.4,t);};   // Settings > Flash intensity
@@ -52,7 +61,7 @@ const FILMV=window.FILMV=(()=>{
     const q=B?{w:e._dw||e.r*4,m:{}}:PURL.foeLen(e);o.len=ACTORS.bodyLen(k,q.w*U*(B?1:1.15));o.rot=q.m.rot?q.m.rot(e,t):0;return[push(o,e.x,e.y)];};
   // where the ship still has to go (finger, not yet there): it leans before the turn. View pixels
   const lead=()=>{if(!touch||P.dashT>0)return[0,0];const k=SENS[SET.sens-1]||1.5,x=touch.px+(touch.x-touch.sx)*k,y=touch.py+(touch.y-touch.sy)*k;return[X(x,y)-X(P.x,P.y),Y(x,y)-Y(P.x,P.y)];};
-  F.draw=(t,sh)=>{try{draw(t,sh);}catch(e){console.warn('film look: '+e.message);lost=9;drop('a drawing error');}};   // never stops the game: the next picture is classic
+  F.draw=(t,sh)=>{if(F.busy())return;try{draw(t,sh);F.sent(ms=>F.q<CITY.LAST?step(ms,port?24:12):slow(ms,250));}catch(e){console.warn('film look: '+e.message);lost=9;drop('a drawing error');}};   // never stops the game: the next picture is classic
   const draw=(t,sh)=>{if(t<F.last){F.hits=[];F.n=0;}F.last=t;const L=F.rows;L.length=0;if(F.cold.length&&!G.en.length&&!G.eb.length)F.A.warm([F.cold.shift()]);   // models are built one a picture, behind the title or between fights, not at first sight
    
     for(const e of G.en){const k=F.has(e);if(!k)continue;let m=K.get(e);if(!m)K.set(e,m={id:++F.n,hp:e.hp,t:-1,vx:0,x:e.x,u:t,ph:e.ph||1});
@@ -64,11 +73,11 @@ const FILMV=window.FILMV=(()=>{
     for(const h of F.hits)if(h.end&&h.a)L.push(...h.a);
     if(!G.dead&&F.ship())L.push(push({id:'me',kind:F.ship(),len:ACTORS.shipLen(shipDef().id,PURL.pl()*U),lead:lead()},P.x,P.y));
     if(P.hp<F.hp&&!G.dead){F.hurt=t;F.hits.push(push({kind:'hit',act:1,t,id:'me',power:1.6},P.x+14,P.y+Math.sin(t*37)*12,-1,0));}F.hp=P.hp;   // my ship is hit: the same kind of row
-    if(!F.grey)ACTORS.arms({G,P,WP,WS,AX,SH,TP,PW,PURL,W,U,port},t,push,L,wall);   // film/actor-weapons.js: every own shot, blades, mines, fields, drones, pick-up stands, shield, dash, EMP
+    if(!F.grey)ACTORS.arms({G,P,WP,WS,AX,SH,TP,PW,PURL,W,U,port,bolt:!!AVE},t,push,L,wall);   // film/actor-weapons.js: every own shot, blades, mines, fields, drones, pick-up stands, shield, dash, EMP
     for(let i=ART.fx.length-1;i>=0;i--){const q=ART.fx[i];if(/muzzle/.test(q.k)?F.ship():/hit/.test(q.k)&&G.en.some(e=>F.has(e)&&Math.hypot(e.x-q.x,e.y-q.y)<e.r+40))ART.fx.splice(i,1);}   // models have their own sparks; the painted ones are partly pink
     F.hits=F.hits.filter(h=>t-h.t<2.6);for(const h of F.hits)if(F.act||!h.act)L.push(h);
-    const s=G.scroll*U*(port?6.5:4.5);if(AVE)AVE.plane([...G.en.map(e=>[X(e.x,e.y),Y(e.x,e.y),e.r*U*(e.type==='boss'?2.4:3),1,.30,.16,.06]),...G.pk.map(p=>[X(p.x,p.y),Y(p.x,p.y),(p.t==='shard'?34:58)*U,1,0,0,0]),...G.eb.map(b=>[X(b.x,b.y),Y(b.x,b.y),30*U,.8,.42,.03,.16]),[X(P.x-26,P.y),Y(P.x-26,P.y),95*U,.9,.12,.30,.42]]);CITY.draw(t,s,{still:1,grey:F.grey});if(!F.grey)CITY.front(t,s);
-    gl.clear(gl.DEPTH_BUFFER_BIT);F.A.opt.scroll=s*.004;if(AVE)F.A.opt.read=.85;F.A.opt.grey=F.grey?1:0;F.A.opt.act=F.act;F.A.opt.warm=WARM;F.A.opt.skin=GA.theme;F.A.opt.jx=sh?rnd(-sh,sh)*.4:0;F.A.opt.jy=sh?rnd(-sh,sh)*.4:0;F.A.draw(L,t,CITY.light,wall);feed();};
+    const s=G.scroll*U*(port?6.5:4.5);if(AVE)AVE.plane([...G.en.map(e=>[X(e.x,e.y),Y(e.x,e.y),e.r*U*(e.type==='boss'?2.4:3),1,.30,.16,.06]),...G.pk.map(p=>[X(p.x,p.y),Y(p.x,p.y),(p.t==='shard'?34:58)*U,1,0,0,0]),...G.eb.map(b=>[X(b.x,b.y),Y(b.x,b.y),30*U,.8,.42,.03,.16]),[X(P.x-26,P.y),Y(P.x-26,P.y),95*U,.9,.12,.30,.42]]);const O=F.A.opt;if(AVE&&!F.grey){O.read=.85;O.ink=O.rim=0;O.view=port?null:AVE.view;O.hull=AVE.body;O.mid=()=>{AVE.draw(t,s,O);gl.clear(gl.DEPTH_BUFFER_BIT);};}else{CITY.draw(t,s,{still:1,grey:F.grey});if(!F.grey)CITY.front(t,s);}   // the avenue is drawn once all poses are known (actor-fleet.js calls mid)
+    gl.clear(gl.DEPTH_BUFFER_BIT);O.scroll=s*.004;F.A.opt.grey=F.grey?1:0;F.A.opt.act=F.act;F.A.opt.warm=WARM;F.A.opt.skin=GA.theme;F.A.opt.jx=sh?rnd(-sh,sh)*.4:0;F.A.opt.jy=sh?rnd(-sh,sh)*.4:0;F.A.draw(L,t,CITY.light,wall);feed();};
   // ?grey=1: the film to talk about. Own shots thin white lines, enemy shots black lines, telegraphs dashed; a letter on every enemy; number, second and name of the moment on a black bar
   const SAY=[['dive','DIVES AT ME',6],['aim','PICKS ITS LINE',5],['open','OPENS ITS PLATE',7],['wind','DRAWS BACK TO FIRE',3],['fire','FIRES',3],['flee','IS HIT AND TURNS AWAY',4],['cover','COVERS THE OTHERS',2],['dodge','DODGES',2],['back','FALLS BACK',2],['in','COMES IN',1],['out','LEAVES',1]];
   F.moment=t=>{let b=['FLIGHT',0,-9];for(const e of G.en){const m=K.get(e);if(!m||!m.now||e.type==='gate')continue;const s=SAY.find(q=>q[0]===m.act),n=m.L=m.L||(e.type==='boss'?'BOSS':String.fromCharCode(65+(F.li=((F.li===undefined?-1:F.li)+1)%26)));
@@ -94,6 +103,8 @@ const FILMV=window.FILMV=(()=>{
   NR.on('kill',d=>{const m=d.e&&K.get(d.e);if(m)F.kd=[(m.L||(d.boss?'BOSS':'ONE'))+(d.boss?' BREAKS UP':' IS SHOT DOWN'),G.t];F.end(d.e,d.boss);});
   F.note=()=>F.on?'':mem.slow?'This device is too slow for the new look, so the classic one is on. Tap New to try again.':F.why?'The new look does not run here: '+F.why+'.':'';
   F.set=v=>{if(v==='new'){mem.slow=0;mem.q=0;save(MEM,mem);F.why='';if(lost<9)lost=0;}};
+  // the page goes (tab closed, back, another page): the card gets everything back at once; a page the browser kept starts anew
+  addEventListener('pagehide',()=>{F.away=true;if(F.on)drop();});addEventListener('pageshow',()=>{F.away=false;});
   if(Q.get('fps')==='1'){const d=document.createElement('div');d.style.cssText='position:absolute;left:8px;top:45%;z-index:3;font:12px/1.4 monospace;color:#cfe6ff;text-shadow:0 1px 3px #000;pointer-events:none;white-space:pre';frame.append(d);
     setInterval(()=>{d.textContent=F.on?(F.fps||0).toFixed(1)+' pictures a second\nstep '+F.q+' of 0..'+CITY.LAST:'classic '+F.why;},500);}
   F.twin=()=>{const o={w:port?H*U:W*U,h:port?W*U:H*U,portrait:port,quality:port?2:1};return ACTORS.make(gl,o);};   // qa/film-grey-rec.js: a second set of bodies, so that old and new movement are drawn from one and the same run
