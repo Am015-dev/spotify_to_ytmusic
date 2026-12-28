@@ -104,7 +104,7 @@ const PURL=window.PURL={K:90/520,get PK(){return wcv!==cv?2.1:1.3;},   // W215/W
     const sh=G.shake;if(film)FILMV.draw(t,sh);ctx.save();if(sh)ctx.translate(rnd(-sh,sh)*.5,rnd(-sh,sh)*.5);
     if(!PT&&!film)this.bg(false,G.scroll);
     PB.pickups(t);   // W302: pickups have one owner, PB.pickups (pureboss.js)
-    FOEART.fr++;for(const e of G.en)if((e.type==='boss'||e.type==='gate'||!FILMV.has(e))&&!this.foe(e,t))drawEnemy(e,t);   // bosses / gate pylons: the old draw (no single sheet here yet)
+    FOEART.fr++;for(const e of G.en)if((e.type==='boss'||!FILMV.has(e))&&!this.foe(e,t))drawEnemy(e,t);   // bosses / gate pylons: the old draw (no single sheet here yet)
     if(ART.gh.length)ART.ghosts();
     this.shots(film);PB.ebul();
     for(const q of ART.fx)if(!q._h&&/muzzle/.test(q.k)){q.sz*=.5;q._h=1;}   // W219: the player's muzzle burst at half size (render-only fx list)

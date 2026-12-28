@@ -37,10 +37,9 @@ const FILMV=window.FILMV=(()=>{
     const old=!MOOD.get(G.di);if(c.hidden!==old)c.hidden=old;if(old)return false;
     if(F.di!==G.di){F.di=G.di;CITY.mood(MOOD.get(G.di));}return true;};
   const wall=(x,y,k,p,t)=>{if(SET.flash)CITY.flash(x,y,k,SET.flash===2?p:p*.4,t);};   // Settings > Flash intensity
-  // the rows of one enemy, as actor-fleet.js wants them; a gate is two pylons
-  const rows=(e,k,id,t,end)=>{const o={id,kind:k,end,arm:!!e.arm,ldr:!!e.ldr,ph:e.ph||1};
-    if(k==='gate')return[-1,1].map(s=>push(Object.assign({},o,{id:id+(s<0?'u':'d'),up:s<0,len:ACTORS.bodyLen(k,ENEMY_ART.gate.h*U)}),e.x,e.gy+s*e.gap/2));
-    const q=e.type==='boss'?{w:e._dw||e.r*4,m:{}}:PURL.foeLen(e);o.len=ACTORS.bodyLen(k,q.w*U*(e.type==='boss'?1:1.15));o.rot=q.m.rot?q.m.rot(e,t):0;return[push(o,e.x,e.y)];};
+  // the rows of one enemy: place, length and turn from the game, the rest (tell, leader, phase, road, pylons and beams) from actor-fleet.js
+  const rows=(e,k,id,t,end)=>{const B=e.type==='boss',q=B?{w:e._dw||e.r*4,m:{}}:PURL.foeLen(e),o={id,kind:k,end,len:ACTORS.bodyLen(k,q.w*U*(B?1:1.15)),rot:q.m.rot?q.m.rot(e,t):0,x:e.x,y:e.y};
+    return(end!==undefined&&k==='gate'?[o]:ACTORS.rows(e,o,U)).map(r=>push(r,r.x,r.y));};
   F.draw=(t,sh)=>{if(t<F.last){F.hits=[];F.n=0;}F.last=t;const L=F.rows;L.length=0;
     for(const e of G.en){const k=F.has(e);if(!k)continue;let m=K.get(e);if(!m)K.set(e,m={id:++F.n,hp:e.hp,t:-1});if(e.type!=='boss')e._fs=0;
       L.push(...rows(e,k,m.id,t));

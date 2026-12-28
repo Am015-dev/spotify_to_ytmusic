@@ -30,7 +30,7 @@ const PB=window.PB={hud:0,   // >0 while a HUD function runs (qa/pureprobe.js co
   gate(e,t){ctx.save();ctx.translate(e.x,0);const top=e.gy-e.gap/2,bot=e.gy+e.gap/2,fl=e.flash>0;
     if(e.on){for(const [y0,y1] of[[0,top],[bot,H]])this.pic('fx-eb-laser-sweep',0,(y0+y1)/2,y1-y0,36,Math.PI/2,.95);}
     else if(e.tele){for(const [y0,y1] of[[0,top],[bot,H]])this.pic('fx-eb-aim-line',0,(y0+y1)/2,y1-y0,8,Math.PI/2,.5+.4*Math.abs(Math.sin(t*8)));}
-    if(!FILMV.has(e))for(const y of[top,bot])if(!FOEART.post(e,y,y===top,fl))gatePost(y,y===top,fl);
+    for(const y of[top,bot])if(!FOEART.post(e,y,y===top,fl))gatePost(y,y===top,fl);
     ctx.restore();return true;},
   // W302: ONE owner for every enemy shot. The owner's shot pictures (painted on black) are gradient-mapped once to the reserved enemy hue (alpha from
   // their own light: dark -> clear, mid -> danger pink, hot -> white), then each size gets a dark ink outline (8 offset copies of the silhouette) and is
