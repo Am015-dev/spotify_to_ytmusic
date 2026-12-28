@@ -6,7 +6,7 @@
    only by the picture code). View units: 1440 x 810 on a laptop, 402 x 715 on a phone, the sizes the models and the city were made for. ---------- */
 const FILMV=window.FILMV=(()=>{
   const Q=new URLSearchParams(location.search),PIN=Q.has('film')?Q.get('film')|0:-1,MEM='mnr_film',mem=load(MEM,{});
-  const MOOD={get(di){const n=['bank','ufer','docks','messe','athens'][di];return CITY.MOODS[n]?n:null;}};   // by district; a place without a mood (Athina until film/city-athens.js brings one) keeps its painted picture
+  const MOOD={get(di){const n=['bank','ufer','docks','messe','athens'][di];return CITY.MOODS[n]?n:null;}};   // by district; a place without a mood keeps its painted picture
   const F={on:false,C:null,A:null,q:0,why:'',rows:[],hits:[],n:0,last:-1,dts:[],mem};
   const K=new WeakMap();let c=null,gl=null,port=false,lost=0,U=1,booting=0;
   F.want=()=>Q.has('look')?Q.get('look')!=='classic':SET.look!=='classic'&&!mem.slow;
