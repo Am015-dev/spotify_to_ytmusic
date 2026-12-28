@@ -17,7 +17,7 @@ function mates(S, i, but) { return RCGame.group(S.G.p[0].deck).filter(function (
 // how many of the cards seen of the next rival it knocks off alone, without a changing effect
 function beats(S, i) { var L = RCGame.foe(), p = +RCArt.power(i, S.G.round) + (K[i].do === 'atk2' ? 2 : 0); return L.length ? [L.filter(function (c) { return p >= +RCArt.power(S.G.k[c], S.G.round); }).length, L.length] : null; }
 function look(S, i) { var n = names(S), has = S.G.p[0].deck.some(function (c) { return K[S.G.k[c]].name === K[i].name; }), M = mates(S, i), b = beats(S, i), place = has ? 'Shares a bench place.' : n < 6 ? 'Takes bench place ' + (n + 1) + ' of 6.' : 'Name no. ' + (n + 1) + ', only 6 bench places!';
-  return [!has && n > 5 || !b && !M.length ? place : '', b ? 'Alone it beats ' + b[0] + ' of the ' + b[1] + ' cards seen of them.' : '', M.length ? 'Works with ' + and(M) + '.' : ''].filter(Boolean).join(' '); }
+  return 'Take it? ' + [!has && n > 5 || !b && !M.length ? place : '', b ? 'Alone it beats ' + b[0] + ' of ' + b[1] + ' seen.' : '', M.length ? 'Works with ' + and(M) + '.' : ''].filter(Boolean).join(' '); }
 function ask(a) { return { under: 'The card you touch comes last. The others come first.', fetch: 'The card you touch is the next one you play.', order: 'The first one you touch is the next one you play.', home: a.from !== a.side ? 'Its effect from the bench ends. But they get a free place.' : 'Home frees the place if no other card shares it.', lift: 'It leaves the bench and is the next card you play.' }[a.act]; }
 // one answer, worked out: what comes next and whether it is enough, or which place gets free
 var GROWS = /^(per|any|noShore|last2)/;
