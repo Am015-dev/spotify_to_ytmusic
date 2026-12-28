@@ -18,7 +18,8 @@ window.CCTable = (function () { 'use strict';
   function leave() { U.run++; U.wait = false; if (U.hurry) U.hurry(); document.body.classList.remove('playing'); CCDock.sheet(null); CCBoard.marks([]); CCTitle.show(); }
 
   /* ---------- time ---------- */
-  function rest(ms) { if (fast0 || U.skip || ms <= 0) return Promise.resolve(); return new Promise(function (ok) { var t = setTimeout(done, ms * SP[U.set.speed]); function done() { clearTimeout(t); U.hurry = null; ok(); } U.hurry = done; }); }
+  function rest(ms) { if (fast0 || U.skip || ms <= 0) return Promise.resolve(); return new Promise(function (ok) { var t = setTimeout(done, ms * SP[U.set.speed]); function done() { clearTimeout(t); if (U.freeze) { t = setTimeout(done, 50); return; } U.hurry = null; ok(); }   /* freeze: only the picture test holds the game still */
+    U.hurry = done; }); }
   function touch() { return new Promise(function (ok) { U.hurry = function () { U.hurry = null; ok(); }; }); }
   function hurry() { CCBoard.finish(); if (U.hurry) U.hurry(); }
 
