@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Overlap check: does anything on the screen cover anything else, is any text cut off? Plays the game by code and measures after every step.
 //   node games-src/scripts/overlap-check.js <slug> [--html FILE] [--sizes 402x874,1366x768] [--steps 25] [--seed 1] [--scenes a,b] [--shots DIR] [--json FILE] [-v]
-//   --html: the built page (default <game folder>/<slug>.html or .staging, else games/<slug>). Start, line, lit and go come from laws-map.json (data-law marks count too).
+//   <slug> may also be test/<slug>, a test page under games/test. --html: the built page (default <game folder>/<slug>.html or .staging, else games/<slug>). Start, line, lit and go come from laws-map.json (data-law marks count too).
 //   A game folder may hold overlap-scenes.js: module.exports = {boot(page, scene), scenes:[{name, query, start:js, steps, at:js -> name of this moment, act:js -> true if it did the next step}]}.
 // An overlap = two visible texts, buttons or boxes, neither inside the other, that share more than 2 x 2 points, still there a second later (so nothing that only flies by or settles).
 //   A box counts only when it lies ON a text or button. What lies under an open window (role=dialog, or a sheet over 45 % of the screen) is not on the screen.
@@ -31,9 +31,9 @@ const PAGE = () => {
         const btn = e.matches('button,a[href],select,input,[role=button]'), c = getComputedStyle(e);
         const own = [...e.childNodes].filter(n => n.nodeType === 3 && n.data.trim() && parseFloat(c.fontSize) > 3);
         if (own.length) {
-          let r = null; for (const n of own) { const g = document.createRange(); g.selectNodeContents(n); for (const q of g.getClientRects()) if (q.width > 1) r = r ? [Math.min(r[0], q.left), Math.min(r[1], q.top), Math.max(r[2], q.right), Math.max(r[3], q.bottom)] : [q.left, q.top, q.right, q.bottom]; }
+          let r = null; const L = []; for (const n of own) { const g = document.createRange(); g.selectNodeContents(n); for (const q of g.getClientRects()) if (q.width > 1) L.push([q.left, q.top, q.right, q.bottom]), r = r ? [Math.min(r[0], q.left), Math.min(r[1], q.top), Math.max(r[2], q.right), Math.max(r[3], q.bottom)] : [q.left, q.top, q.right, q.bottom]; }
           if (r) { const lh = parseFloat(c.lineHeight) || 0, pad = Math.max(0, (r[3] - r[1] - Math.max(lh, parseFloat(c.fontSize))) / 2); if (own.length === 1 && pad < 12 && r[3] - r[1] < parseFloat(c.fontSize) * 1.6) { r[1] += Math.min(pad, 4); r[3] -= Math.min(pad, 4); }   // the letters, not the air above and below them
-            const k = clip(e, r); if (big(k.q)) { items.push({ e, k: 'text', r: k.q });
+            const k = clip(e, r); if (big(k.q)) { items.push({ e, k: 'text', r: k.q, L: L.length > 1 ? L.map(l => cut(l, k.q)) : null });
               if (k.hard || k.hard === null && (r[0] < -2 || r[1] < -2 || r[2] > W + 2 || r[3] > H + 2)) { const s = k.hard; if (!s || !(c.webkitLineClamp > 0 && 0)) cuts.push({ e, by: s ? nm(s) : 'the screen edge' }); } } }
         }
         if (btn) { const k = clip(e, R(e)); if (big(k.q)) items.push({ e, k: 'button', r: k.q }); continue; }
@@ -47,7 +47,8 @@ const PAGE = () => {
       const I = items.filter(i => !under(i)), out = new Map();
       for (let a = 0; a < I.length; a++) for (let b = a + 1; b < I.length; b++) {
         const x = I[a], y = I[b]; if (x.e.contains(y.e) || y.e.contains(x.e) || x.k === 'box' && y.k === 'box' || layer(x.e) !== layer(y.e)) continue;
-        const q = cut(x.r, y.r); if (!big(q)) continue;
+        let q = cut(x.r, y.r); if (!big(q)) continue;
+        if (x.L || y.L) { q = null; for (const m of x.L || [x.r]) for (const n of y.L || [y.r]) { const t = cut(m, n); if (big(t) && !q) q = t; } if (!q) continue; }   // text over several lines: line by line
         const bx = x.e.closest('button,[role=button]'), by = y.e.closest('button,[role=button]'); if (bx && bx === by) { if (x.k !== 'text' || y.k !== 'text') continue; }
         const l = at((q[0] + q[2]) / 2, (q[1] + q[3]) / 2), rx = rank(l, x.e), ry = rank(l, y.e);
         if (x.k === 'box' && !(rx >= 0 && (ry < 0 || rx < ry)) || y.k === 'box' && !(ry >= 0 && (rx < 0 || ry < rx))) continue;   // a box under a text is its ground
@@ -101,7 +102,7 @@ async function run(b, base, slug, cfg, own, scene, size) {
 }
 const SHOTS = arg('shots'), STEPS = +arg('steps', 25), V = A.includes('-v'); if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
 (async () => {
-  const slug = A[0], cfg = JSON.parse(fs.readFileSync(path.join(__dirname, 'laws-map.json'), 'utf8'))[slug] || {}, m = new RegExp('"' + slug + '":\\s*\\("([^"]+)",\\s*"[^"]*",\\s*"([^"]+)"').exec(fs.readFileSync(path.join(__dirname, 'build-all.py'), 'utf8'));
+  const slug = A[0], cfg = JSON.parse(fs.readFileSync(path.join(__dirname, 'laws-map.json'), 'utf8'))[path.basename(slug)] || {}, m = new RegExp('"' + slug + '":\\s*\\("([^"]+)",\\s*"[^"]*",\\s*"([^"]+)"').exec(fs.readFileSync(path.join(__dirname, 'build-all.py'), 'utf8'));
   const dir = m && path.join(SRC, m[1]), html = arg('html') || (m && fs.existsSync(path.join(dir, m[2])) ? path.join(dir, m[2]) : null), of = dir && path.join(dir, 'overlap-scenes.js'), own = of && fs.existsSync(of) ? require(of) : {};
   const s = await gx.startServer(html ? { overrides: { [slug]: path.resolve(html) } } : {}), base = s.base.replace(/\/*$/, '/'), pick = arg('scenes'), scenes = (own.scenes || [{ name: 'play' }]).filter(x => !pick || pick.split(',').includes(x.name));
   const b = await chromium.launch(fs.existsSync('/opt/pw-browsers/chromium') ? { executablePath: '/opt/pw-browsers/chromium' } : {}), jobs = [], res = [];
