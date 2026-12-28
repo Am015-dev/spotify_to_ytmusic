@@ -14,3 +14,4 @@ Status: ready, running, look (coordinator looks), owner (waits for his yes), blo
 | 10 | Hoardbreakers: box E to a win, cut heroes, cut button | running since 18:56 | Sonnet | 0 | look, publish |
 | 11 | Clockwork Cadets: show my line, larger spaces | running since 18:56 | Sonnet | 0 | look, publish |
 | 12 | Overdrive: start list may be recorded without real textures, so "23 s" may not hold for players | running since 19:09 | Opus | 0 | drive-check, test page |
+| 0 | URGENT Nightrun: leaving freezes strong computers (owner 19:1x) | running since 19:12 | Opus | 0 | test, publish live at once |
