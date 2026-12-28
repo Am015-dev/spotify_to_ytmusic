@@ -32,7 +32,7 @@ window.WWBoard = {
   show: function (s) { scene = s; marks = []; pawnAt = null; dimSet = null; PEN = {}; if (!L) useLook('flat'); else { L.mount(host, scene); L.pawn(null); W = 0; fitV = view = null; size(); L.setMarks(marks); }
     polys.forEach(function (p, h) { p.setAttribute('aria-label', s.text(h)); }); },
   setMarks: function (l, drop) { marks = l; return L.setMarks(l, drop == null ? null : { drop: drop }); },
-  pawn: function (h) { pawnAt = h; return L.pawn(h); }, dim: function (set) { dimSet = set; L.dim(set); },
+  pawn: function (h) { pawnAt = h; return L.pawn(h); }, dim: function (set) { dimSet = set; L.dim(set); }, get dark() { return dimSet; },
   // lit: hexes I may touch now (law 2), sel: the touched one, ring: what changed since my last step
   state: function (o) { var lit = o.lit, ring = o.ring || []; host.classList.toggle('all', !!o.all); polys.forEach(function (p, h) { var c = 'hx' + (lit && lit.has(h) ? ' lit' : '') + (o.can && o.can.has(h) ? ' can' : '') + (o.sel === h ? ' sel' : '') + (ring.indexOf(h) >= 0 ? ' ring' : ''); if (p.getAttribute('class') !== c) p.setAttribute('class', c); if (lit && lit.has(h) || o.can && o.can.has(h)) p.setAttribute('data-law', 'lit'); else p.removeAttribute('data-law'); }); },
   shown: function () { return marks.length; },
