@@ -49,6 +49,7 @@ if job == 'props':
     for y, r0 in ((.60, .478), (.86, .515)): k.ring(0, y * s, 0, r0 * s, .022 * s, red, (math.pi / 2, 0, 0), n=80, k=10)
     r = kit.empty(); k.obj('cup', r); aim(cam, o, 37, 300, 320, 150, 260); shoot(f'{out}/cup.png'); drop(r)
     SEAT = [('Y', '#12908a'), ('D', '#e0601c'), ('B', '#4b4a78'), ('N', '#a8703a'), ('T', '#5f8fa8'), ('M', '#c03a34'), ('G', '#7f9426'), ('I', '#b8508c')]; ic = F.soft('#fffdf6', .3, .3, .5, 0); wh = M.cloth('#f7f0e0', 60); aim(cam, o, 37, 280, 260, 140, 150)
+    g = M.G('icing'); big = g.done(g.X('ShaderNodeAddShader', {0: g.bsdf((.95, .93, .86), .3, Coat_Weight=.4), 1: g.X('ShaderNodeEmission', {0: (1, .93, .80), 1: .42})}))   # must be read at thumb size, also in the shade
     for i, (ch, col) in enumerate(SEAT):   # a cloth napkin folded twice, white woven border, a paper flag with its owner; syrup or crumbs on it
         r = kit.empty(); k = kit.Kit(); cl = M.cloth(col, 60)
         for q, (w, d, y) in enumerate(((1.04, .80, .015), (1.0, .77, .050), (.97, .745, .085))):
@@ -59,8 +60,8 @@ if job == 'props':
         for side in ('syrup', 'crumbs'):
             a = kit.empty(None or (0, 0, 0), r); k = kit.Kit()
             if side == 'syrup': F.puddle(k, .02, .115, .03, .33, .05, F.sauce('#8a3a08', .5), 3, 1.28, .20); F.puddle(k, .40, .115, -.22, .06, .035, F.sauce('#8a3a08', .5), 5); F.puddle(k, -.36, .115, .27, .05, .03, F.sauce('#8a3a08', .5), 6)
-            else: F.crumbs(k, 60, lambda q: (q.uniform(-.44, .44), q.uniform(-.33, .33), .115), 3 + i, (.018, .055))
-            k.obj('s', a); words('+1' if side == 'syrup' else '\u22121', .52, .026, ic, a, Matrix.Translation((.05, .185, .06)) @ Matrix.Rotation(-math.pi / 2 + .25, 4, 'X')); shoot(f'{out}/n{i}-{side}.png'); drop(a)
+            else: F.crumbs(k, 64, lambda q: (lambda x, z: (x, z, .115) if abs(x - .05) > .37 or abs(z - .04) > .25 else (x, .33 if z > 0 else -.31, .115))(q.uniform(-.45, .45), q.uniform(-.34, .34)), 3 + i, (.018, .048))
+            k.obj('s', a); words('+1' if side == 'syrup' else '\u22121', .66, .034, big, a, Matrix.Translation((.05, .20, .05)) @ Matrix.Rotation(-math.pi / 2 + .25, 4, 'X')); shoot(f'{out}/n{i}-{side}.png'); drop(a)
         drop(r); r = kit.empty(); k = kit.Kit(); k.box(0, .02, 0, .74, .035, .92, F.soft('#fbf3df', .1, .6), b=.012); k.box(0, .039, 0, .64, .006, .82, F.soft(col, .05, .55, .2, .1), b=.002); k.obj('card', r); words(ch, .62, .008, ic, r, Matrix.Translation((0, .046, .0)) @ Matrix.Rotation(-math.pi / 2, 4, 'X')); shoot(f'{out}/c{i}.png'); drop(r)
 if job == 'shadows':   # flat outlines from the direction of the sun, 60 points a unit
     out = sys.argv[2]; os.makedirs(out, exist_ok=True); S, cam, o = studio(); bpy.data.objects['floor'].hide_render = True; scene.setup(6, False); cam.type = 'ORTHO'; W, H, ax, ay, px = 150, 150, 75, 105, 60; cam.ortho_scale = W / px; s = scene.SUN; b = Vector((0, 1, 0)).cross(s).normalized(); u = s.cross(b); m = Matrix((b, u, s)).transposed(); o.matrix_local = Matrix.Translation(s * 12 + b * ((W / 2 - ax) / px) + u * ((ay - H / 2) / px)) @ m.to_4x4(); r = bpy.context.scene.render; r.resolution_x, r.resolution_y = W, H
