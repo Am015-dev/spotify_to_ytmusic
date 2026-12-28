@@ -21,7 +21,7 @@ layout(location=0)in vec2 p;out vec2 uv;void main(){uv=p*.5+.5;gl_Position=vec4(
 const BF=`#version 300 es
 precision highp float;in vec2 uv;out vec4 o;uniform sampler2D A;uniform vec2 px;
 float L(vec4 c){return max(c.r,max(c.g,c.b));}
-void main(){vec2 g=vec2(0);float e=0.,m=0.;for(int k=0;k<5;k++){float r=k==0?1.2:k==1?3.:k==2?6.:k==3?12.:24.,w=k==0?.20:k==1?.34:k==2?.42:k==3?.50:.55;for(int i=0;i<14;i++){float a=(float(i)+.5*float(k&1))*.44880;vec2 d=vec2(cos(a),sin(a));vec4 t=textureLod(A,uv+d*r*px,0.);float h=t.a*(k<3?mix(.25,1.,smoothstep(.04,.34,L(t))):1.);g+=d*h*w/7.;if(k==1||k==2){e+=1.-t.a;m+=1.;}}}
+void main(){vec2 g=vec2(0);float e=0.,m=0.;for(int k=0;k<5;k++){float r=k==0?1.2:k==1?3.:k==2?6.:k==3?12.:24.,w=k==0?.20:k==1?.34:k==2?.42:k==3?.50:.55;for(int i=0;i<14;i++){float a=(float(i)+.5*float(k&1))*.44880;vec2 d=vec2(cos(a),sin(a));vec4 t=textureLod(A,uv+d*r*px,0.);float h=t.a*(k<3?mix(.25,1.,smoothstep(.02,.17,L(t))):1.);g+=d*h*w/7.;if(k==1||k==2){e+=1.-t.a;m+=1.;}}}
  vec4 t=textureLod(A,uv,0.);vec3 c=t.rgb/max(t.a,.02);float te=min(c.g,c.b)-c.r,mg=min(c.r,c.b)-c.g,mx=L(vec4(c,1)),mn=min(c.r,min(c.g,c.b));
  float em=max(smoothstep(.20,.42,te)*smoothstep(.42,.62,c.g),max(smoothstep(.28,.48,mg)*smoothstep(.5,.7,c.b),smoothstep(.55,.7,mx-mn)*smoothstep(.90,.98,c.r)));
  o=vec4(clamp(vec2(-g.x,g.y),-1.,1.)*.5+.5,clamp(e/m*2.2,0.,1.),em*t.a);}`;
@@ -32,10 +32,10 @@ void main(){if(flip<0.&&P.y<0.)discard;float mag=length(fwidth(uv)*sz.xy);vec4 t
  vec2 s=(b.xy*2.-1.)*vec2(sign(at.w)*1.,1.)*1.25;float z=sqrt(max(1.-dot(s,s)*.8,.10));vec3 n=normalize(vec3(R.x,0,R.y)*s.x+vec3(0,s.y,0)+Z*z);
  float ro=mix(.62,.34,smoothstep(.02,.25,lu));if(on(4.)){float dr=smoothstep(.70,.78,nz(uv*sz.xy*.016+vec2(0,T*.012)).z);ro=mix(ro,.16,dr*.5);}
  vec3 D,S;lights(P+n*.12,n,V,ro,.22,1.,D,S);float up=n.y*.5+.5;vec3 G=groundL(P.x,P.z,3.);D+=AM*(.8+.9*up)+G*(.07+.10*(1.-up))+TINT*(.05+.05*up);
- vec3 k=c*1.55+.006;float nv=max(dot(n,V),0.);vec3 r=k*D+min(S,vec3(9.))*(.030+.16*lu);if(on(4.))r+=around(P,reflect(-V,n),ro)*(.05+.5*pow(1.-nv,4.))*(1.2-ro);
- if(on(10.)){float e=b.z*smoothstep(-.35,.5,n.y+.25*abs(n.x));r+=(TINT*.6+vec3(.24,.32,.46))*e*.55*(hero>.5?1.25:.8);r+=vec3(1.,.07,.03)*b.z*dang*1.5;}
+ vec3 k=c*1.55+.006;float nv=max(dot(n,V),0.);vec3 r=k*D+min(S,vec3(9.))*(.030+.16*lu);if(on(4.))r+=around(P,reflect(-V,n),ro)*(.05+.16*pow(1.-nv,4.))*(1.2-ro);
+ if(on(10.)){float ed=b.z*b.z,l=dot(n,KD);vec3 cool=TINT*.5+vec3(.20,.27,.40);r+=(KC*.34*smoothstep(.35,.95,l)*gS+cool*.55*smoothstep(.45,1.,n.y)+cool*.22*smoothstep(.55,.95,-l))*ed*(hero>.5?1.15:.8);r+=vec3(1.,.05,.02)*ed*dang*(.25+.75*smoothstep(-.2,.8,l));}
  r*=on(5.)?mix(.42,1.,smoothstep(0.,.42,P.y)):1.;r+=c*b.w*(hero>.5?2.6:1.9)*(1.-dim)*(on(12.)?1.:.4);
- r=mix(r,vec3(1.5,1.35,1.1)*(.25+.75*lu*2.),hit);r*=1.-.45*dim;o=vec4(fog(min(r,vec3(24)),P),msaa>.5?a:1.);}`;
+ r+=(c*2.+vec3(1.,.8,.55)*(.03+b.z*b.z*.8))*hit;r*=1.-.45*dim;o=vec4(fog(min(r,vec3(24)),P),msaa>.5?a:1.);}`;
 /* ---------- card: programs, one pair of pictures a sheet ---------- */
 let gl=null,G=null,ART=null;const SH=window.STREETDRAWN={n:0,ms:0};
 function program(v,f){const mk=(k,t)=>{const x=gl.createShader(k);gl.shaderSource(x,t);gl.compileShader(x);return x;},p=gl.createProgram(),a=mk(gl.VERTEX_SHADER,v),b=mk(gl.FRAGMENT_SHADER,f);gl.attachShader(p,a);gl.attachShader(p,b);gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error('drawn: '+(gl.getShaderInfoLog(a)||gl.getShaderInfoLog(b)||gl.getProgramInfoLog(p)));
@@ -60,11 +60,15 @@ function choose(e,s,who,act,x,sc,o={}){act=near(who,act);const key=who+'/'+act,R
  else{i=ART.aframe(key,tt);const q=ART.ANIM.sm.squash.frames[act];if(q&&q.includes(i)&&ART.aT<.125&&!o.tt)sq=1-.07*(1-ART.aT/.125);}
  s.o={key,who,act,i,bob,sq,ln:(s.ln||0)+(/^(run|runshoot|walk)$/.test(act)?.07:0)*(e.facing<0?-1:1)};}
 const F=()=>FOOT,danger=e=>e.boss&&e.sbT>0||e.tele>0||e.wind>0||e.state==='wind';
+// kaiX (foot.js) keeps its clocks on the player, and the rules read some of them (combo): they live here instead, the player is given back as he was
+function ask(S,P,s){const K=s.K||(s.K={}),b={},n=S.fx.length;for(const k in K)if(P[k]===K[k][0])P[k]=K[k][1];for(const k in P)b[k]=P[k];const r=FOOT._in.kaiX(P);S.fx.length=Math.min(n,S.fx.length);
+ const N={};for(const k in P)if(k in K&&P[k]===K[k][1])N[k]=K[k];else if(P[k]!==b[k])N[k]=[k in K&&b[k]===K[k][1]?K[k][0]:b[k],P[k]];for(const k in N)if(N[k][0]===undefined)delete P[k];else P[k]=N[k][0];s.K=N;return r;}
 SH.think=S=>{ART=__mnr.ART;const F=FOOT,IN=F._in,P=S.P,SC=F.look.VV/8;if(S!==S0||S.time<now){S0=S;ST=new WeakMap();now=S.time;for(const w of['kai','knife','gunman','shield','bruiser'])for(const a of FB(w))raw(w+'/'+a);}dt=S.time-now;if(dt>.3)dt=0;now=S.time;
  const get=e=>{let s=ST.get(e);if(!s)ST.set(e,s={});return s;};
- {const s=get(P),xa=IN.kaiX(P);let pose=IN.ppose(P),act=xa||ART.FM.kai[pose]||'idle',o={};if(P.shotT>(s.st||0)+1e-4){s.ls=now;if(/^(shoot|aimup|aimdiag)$/.test((s.o||{}).act))o.again=1;}s.st=P.shotT;
+ {const s=get(P),xa=ask(S,P,s);let pose=IN.ppose(P),act=xa||ART.FM.kai[pose]||'idle',o={};if(P.shotT>(s.st||0)+1e-4){s.ls=now;if(/^(shoot|aimup|aimdiag)$/.test((s.o||{}).act))o.again=1;}s.st=P.shotT;
   if(now-(s.ls==null?-9:s.ls)<.45&&P.onGround&&!P.crouch&&!xa&&/^(idle|run-a|run-b|shoot)$/.test(pose))act=abs(P.vx)>5?'runshoot':'shoot';   // the pistol stays up between two shots
-  if(P._gd&&!(P.hurtT>0)&&P.hp>0){act='melee';o.tt=9;}if(pose==='fall')o.fall=1;choose(P,s,'kai',act,P.x/SC,1,o);}
+  if(P._gd&&!(P.hurtT>0)&&P.hp>0){act='melee';o.tt=9;}if(P.mel>(s.ml||0)+1e-6){o.again=1;s.mt=now;}s.ml=P.mel;if(/^(melee|combo2|combo3)$/.test(act)&&o.tt==null)o.tt=Math.max(1e-3,now-(s.mt==null?now:s.mt)+ART.aS('kai/'+act).cum[0]-.03);   // the rules hit at once: the arm is out within two pictures of the press
+  if(pose==='fall')o.fall=1;choose(P,s,'kai',act,P.x/SC,1,o);}
  for(const e of S.E){const who=WHO[e.id];if(!who||e.dead)continue;const s=get(e),sc=who==='hound'?1.18:clamp(e.h/64,.94,1.52)*(e.id==='bigheavy'?1.02:1);s.who=who;let pose='idle',o={};try{pose=e.def.pose?e.def.pose(e):'idle';}catch(x){}let act=ART.FM[who][pose]||'idle';const w=WIND[who];
   if(danger(e)){act=w;o.tt=0;s.wd=1;s.s0=null;}   // winding up: the first picture of the blow, held
   else{if(s.wd){s.wd=0;s.s0=now;s.sd=e.state==='lunge'?.66:.40;}
@@ -82,7 +86,7 @@ function plan(S,V,OUT){IT.clear();SH.think(S);const h=Math.hypot(V.rt[0],V.rt[2]
  L.forEach((f,i)=>{const e=A[i];if(e){const o=ST.get(e).o,k=clamp(1-(now-(f.m.hit==null?-9:f.m.hit))/.22,0,1),d=f.m.hd||0;ST.set(f.m,{who:o.who,face:e.facing});add(f,o,e.facing,f.x+d*.16*k,d*.16*k);}
   else{const q=ST.get(f.m)||{who:WHO[f.m.k],face:Math.cos(f.fa)<0?-1:1};if(!q.who)return;if(q.t0==null){q.t0=now;q.d=f.x<S.P.x/(F().look.VV/8)?-1:1;ST.set(f.m,q);}const u=now-q.t0,key=q.who+'/die',w=clamp(u/.4,0,1);add(f,{key,who:q.who,act:'die',i:ART.aframe(key,u),bob:0,sq:1,ln:0},q.face,f.x+q.d*.55*(1-(1-w)*(1-w)));}});}
 SH.fig=(pr,f,g,U,V,S,OUT,mir)=>{if(!f.m||SH.why)return false;try{if(g!==gl)open(g);if(V!==V0){V0=V;plan(S,V,OUT);}}catch(e){console.warn(SH.why='street-drawn: '+e.message.slice(0,500));return false;}
- const q=IT.get(f);if(q===undefined)return false;if(!q)return true;const sh=pr==='figs',aa=!sh&&!mir&&AVST.q<AVST.LAST;gl.activeTexture(gl.TEXTURE7);gl.bindTexture(gl.TEXTURE_2D,q.t.A);if(!sh){gl.activeTexture(gl.TEXTURE8);gl.bindTexture(gl.TEXTURE_2D,q.t.B);}
+ const q=IT.get(f);if(q===undefined)return false;if(!q||mir&&SH.nomir)return true;const sh=pr==='figs',aa=!sh&&!mir&&AVST.q<AVST.LAST;gl.activeTexture(gl.TEXTURE7);gl.bindTexture(gl.TEXTURE_2D,q.t.A);if(!sh){gl.activeTexture(gl.TEXTURE8);gl.bindTexture(gl.TEXTURE_2D,q.t.B);}
  // the shadow board is turned half way to the lamp: edge-on it would throw only a line
  const K=U.KD,a=Math.hypot(K[0],K[2]),p=[-K[2]/a,K[0]/a],s=p[0]*q.R[0]+p[1]*q.R[1]<0?-1:1,r=[q.R[0]+p[0]*s,q.R[1]+p[1]*s],l=Math.hypot(...r);
  const own={A:7,B:8,at:q.at,cell:q.cell,sz:q.sz,ln:q.ln,R:sh?[r[0]/l,r[1]/l]:q.R};

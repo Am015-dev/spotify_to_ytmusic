@@ -297,3 +297,7 @@ html.bf #bftap .bfgo{flex:0 0 260px}
 @media (max-width:389px){#bfdial .dwd{font-size:14px}#bfdial .dwd .rk{margin-left:4px}}
 /* the end card: no name plates through it */
 html:has(#bfban:not([hidden]) [data-keep]) #tags{visibility:hidden}
+/* narrow ship cards and small phones: smaller signs, so that the words stay inside their box */
+#bfside.strip .scard{container-type:inline-size}
+@container (max-width:84px){html.ph #bfside.strip .scard .pr :is(.tok,.die,.die svg){width:14px;height:15px;margin:0 1px 0 0}html.ph #bfside.strip .scard .pr{font-size:14px;letter-spacing:-.3px}html.ph #bfside.strip .scard .pr::after{font-size:10px;margin-left:2px}}
+@media (max-width:419px){html.ph #bftop .mat{gap:2px;padding-left:2px;padding-right:2px}html.ph #bftop .mat .tok{width:18px;height:18px;margin-left:2px}}
