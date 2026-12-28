@@ -25,7 +25,11 @@ vFilm = vFilm * vec3(length(instanceMatrix[0].xyz), length(instanceMatrix[1].xyz
   C.fog_pars_fragment += `
 #ifdef STANDARD
 varying vec3 vFilm; uniform vec4 uFilm;
+#if defined( FILM_FINE ) || defined( FILM_ROAD )
 #define FMX ${FILM.x}
+#else
+#define FMX 2.
+#endif
 vec3 fmLaid=vec3(0.);   // tilt of this brick, slope at its edges along the wall and up; set where the game draws the joints
 float fmH(vec2 p){p=fract(p*vec2(.1031,.1030)+.013);p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*1.7+p.y);}
 float fmN(vec2 p){vec2 i=floor(p),f=p-i;f=f*f*(3.-2.*f);return mix(mix(fmH(i),fmH(i+vec2(1,0)),f.x),mix(fmH(i+vec2(0,1)),fmH(i+vec2(1,1)),f.x),f.y);}
@@ -93,6 +97,8 @@ vec3 fmMirror(vec3 e){ if(uFilmMir<.5||fmPud<.01)return e; vec3 V=(vec4(-vViewPo
   C.lights_fragment_maps = C.lights_fragment_maps.replace(/iblIrradiance \+= (getIBLIrradiance\([^;]*\));/, 'iblIrradiance += .3 * $1;')
     .replace('#ifdef USE_CLEARCOAT', '#ifdef FILM_ROAD\n\t\tradiance = fmMirror(radiance);\n\t#endif\n\t#ifdef USE_CLEARCOAT');
 }
+/* scratches and finger marks only on the own car and the road (28 Dec: every wall carried their code, about 200 programs to build, the owner's strong Windows laptop stood still at the start) */
+GB_MAT.defines = Object.assign(GB_MAT.defines || {}, { FILM_FINE: '' }); GB_MAT.needsUpdate = true;
 FILM.mat = function (m, o) {
   const k = 'FILM_' + o.kind.toUpperCase(), r = { brick: [.19, 0], road: [.45, 0], metal: [.22, 1], glass: [.05, 0], rubber: [.62, 0] }[o.kind];
   if (!r) throw Error('FILM.mat: unknown kind ' + o.kind);
