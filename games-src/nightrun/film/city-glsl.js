@@ -17,7 +17,7 @@ void main(){vec3 q=p*B.xyz;q.xz*=1.-D.xy*p.y;vec3 m=n;m.y+=(abs(n.x)*D.x*B.x+abs
  gl_Position=VP*vec4(W.x,W.y*flip,W.z,1);}`;
 const BOXF=HEAD+`#define LOW __LOW__
 in vec3 W,L,N,Nl;in vec3 col;flat in vec4 K;flat in vec4 X;flat in vec3 S;out vec4 o;
-uniform vec3 eye;uniform float T;uniform sampler2D NZ,GL,LM,MR;uniform vec4 lx;uniform vec3 fogLo,fogHi,amb,low;uniform float dens,cx,wet,litK;uniform vec2 R;uniform vec4 river;uniform vec3 acc[5];
+uniform vec3 eye;uniform float T;uniform sampler2D NZ,GL,LM,MR;uniform vec4 lx;uniform vec3 fogLo,fogHi,amb,low;uniform float dens,cx,wet,litK;uniform vec2 R;uniform vec4 river;uniform vec3 acc[5];uniform float grey;
 `+LIB+`
 vec4 nz(vec2 p){return texture(NZ,p);}
 float fb(vec2 p){return nz(p).x*.55+nz(p*3.1+.37).y*.3+nz(p*9.7+.11).z*.15;}
@@ -36,7 +36,7 @@ vec3 lights(vec3 P,vec3 n){vec3 l=amb*(.75+.25*n.y)+low*exp(-max(P.y,0.)/24.)*(a
 vec3 env(vec3 r,vec3 P){vec3 c=mix(fogLo*1.5,fogHi*.8,smoothstep(-.1,.45,r.y));vec2 q=vec2(atan(r.x,abs(r.z)+.001)*14.+P.x*.05,r.y*26.+P.y*.04);vec3 h=hash32(q*vec2(1.,2.),9u);float s=hash32(vec2(floor(q.x*.25),3),4u).x*.55;
  return c+step(h.x,.22)*step(r.y,s)*mix(vec3(1,.6,.3),vec3(.4,.7,1),step(.6,h.y))*.3;}
 float gly(float g,vec2 f){return texture(GL,vec2((g+clamp(f.x,.02,.98))/27.,f.y)).x*2.;}
-void main(){vec3 V=W-eye;float dist=length(V);V/=dist;vec3 n=normalize(N);int k=int(K.x+.5);vec3 c;float seed=K.y;vec3 P=W;
+void main(){vec3 V=W-eye;float dist=length(V);V/=dist;vec3 n=normalize(N);if(grey>.5){o=vec4(vec3(mix(int(K.x+.5)==5?.30:.36+.15*max(n.y,0.)+.07*n.x+.05*n.z+.03*step(.5,fract(W.y/7.)),.60,1.-exp(-dist*.0016))),1);return;}int k=int(K.x+.5);vec3 c;float seed=K.y;vec3 P=W;
 #if LOW
  if(W.y<.03)discard;
 #endif
@@ -123,7 +123,7 @@ const DOWNF=HEAD+`in vec2 v;out vec4 o;uniform sampler2D S;uniform vec2 px;unifo
 const UPF=HEAD+`in vec2 v;out vec4 o;uniform sampler2D S;uniform vec2 px;uniform float k;void main(){vec2 u=v*.5+.5;vec3 c=texture(S,u).rgb*4.;for(int i=0;i<4;i++){vec2 a=i<2?vec2(i*2-1,0):vec2(0,i*2-5);c+=texture(S,u+a*px).rgb*2.;}for(int y=-1;y<=1;y+=2)for(int x=-1;x<=1;x+=2)c+=texture(S,u+vec2(x,y)*px).rgb;o=vec4(c/16.*k,1);}`;
 const FINF=HEAD+LIB+`in vec2 v;out vec4 o;uniform sampler2D S,BL,NZ;uniform vec2 R,nad;uniform float T,flow,expo,calm,grey,port;uniform int rain;uniform vec4 band;
 vec3 aces(vec3 c){c=mat3(.59719,.076,.0284,.35458,.90834,.13383,.04823,.01566,.83777)*c;c=(c*(c+.0245786)-.000090537)/(c*(.983729*c+.432951)+.238081);return clamp(mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602)*c,0.,1.);}
-void main(){vec2 u=v*.5+.5,p=v*vec2(R.x/R.y,1.);vec2 ca=v*dot(v,v)*.0011;vec3 c=vec3(texture(S,u+ca).r,texture(S,u).g,texture(S,u-ca).b),b=texture(BL,u).rgb;c=c*.92+b*.13;
+void main(){vec2 u=v*.5+.5,p=v*vec2(R.x/R.y,1.);if(grey>.5){o=vec4(texture(S,u).rgb,1);return;}vec2 ca=v*dot(v,v)*.0011;vec3 c=vec3(texture(S,u+ca).r,texture(S,u).g,texture(S,u-ca).b),b=texture(BL,u).rgb;c=c*.92+b*.13;
  // rain: stripes in three depths, coloured by the blurred picture behind them
  float x=0.;for(int i=0;i<rain;i++){float z=float(i)+1.;vec2 a;if(port>.5){vec2 e=p-nad;a=vec2(atan(e.x,e.y)*(30.+z*22.),length(e)*z*1.1+T*(7.5-z));}else a=vec2((p.x+p.y*(.10+.03*z))*z*17.+flow*(.9-.2*z),p.y*z*1.05+T*(7.5-z*1.3));
   a.y+=hash32(vec2(a.x,3),uint(i)).x*9.;vec3 h=hash32(a,uint(40+i));vec2 f=fract(a);float w=.035+.014*z,ln=.35+.5*h.z;x+=step(port>.5?.80:.66,h.x)*smoothstep(w,0.,abs(f.x-.1-.8*h.y))*smoothstep(0.,ln*.7,f.y)*smoothstep(ln,ln*.7,f.y)*(1.35-.25*z);}

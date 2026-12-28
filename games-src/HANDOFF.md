@@ -1,3 +1,12 @@
+# HANDOFF 28 Dec, 14:00 UTC (newest first)
+- **Nightrun is live in the new look.** 13:56: DASH and EMP repaired (`parts/powers/timing.js`: every press works, one charge; before, off the beat burned all charges silently). At work: buttons and tips, balance, open look points, street cars. `?look=classic` = old look.
+- **Test pages** `games/test/` (`games-src/scripts/make-test-pages.py`): Overdrive copy with new streets, races, garage. The real Overdrive stays locked until the owner lifts it.
+- **Overdrive** `games-src/overdrive-film/NEXT.md`: base, track, race, garage handed in; cars (boats), ladder, join, race feel at work.
+- **Hoardbreakers** `games-src/hoardbreakers/FILM-LOOK.md`, behind `?look=film`: figures handed in; cave, movement, die and moments at work. Then: join, look, show the owner.
+- **Rumpus Cup**: live version is the older one; hands-on version waits for the four laws (worker), then publish by the queue.
+- **Owner's answers open**: full Crumb Robbery in film look? speed on his devices (`?fps=1`)? may Overdrive be replaced?
+- Film look words, ladder and the owner's four links: skill `film-look`, `wiki/12-words.md`; prompts `PROMPTS-FILM-LOOK.md`.
+
 # Handoff (newest first; at most 30 lines; each fact with time and source)
 
 **Before publishing (guard accepted these for the proof only, 22 Dec 19:37):** perch-and-plume `src/comic.js`, `src/toon.js` are override layers behind `?look=`. (Stitchwise keeps BOTH looks, owner 19:43: the layer `src/fabric.js` stays, the player chooses on the title.) When the look becomes the default, fold them into the files that own the functions and drop the old look.
