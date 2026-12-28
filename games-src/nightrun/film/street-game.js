@@ -20,9 +20,9 @@ function back(c,L,ART,set){FS.live=false;art=ART;SET=set;if(FS.why||!window.FILM
 // ---- light of shots, explosions and the boss's blow on walls, ground and figures: looks at what the game has, each thing once. Settings > Flash intensity; never more than 2.5 a second (street.js GAP)
 let seen=new WeakSet(),shotT=0,blow=null;const WARM=[1,.62,.28],COLD=[.45,.75,1];
 function look(S){const P=S.P,B=S.boss,V=FS.V,k=(SET.flash===2?1:SET.flash?.4:0)*(SET.rm?.4:1),go=(x,y,z,c,p)=>{if(k)STREET.flash(x/V.s,Math.max(.2,(FL-y)/V.s*FOOT.look.k),STREET.ZB+(z==null?1:z)*V.B,c,p*k,S.time);},one=o=>!seen.has(o)&&!!seen.add(o);
- if(P.shotT>shotT+1e-4)go(P.x+P.facing*34,P.y-40,P.z,WARM,.8);shotT=P.shotT;
- for(const b of S.eb)if(one(b))go(b.x,b.y,b.z,WARM,.7);
- for(const f of S.fx)if(f.pic&&one(f)){if(/rocket-hit|boom/.test(f.pic))go(f.x,f.y-20,f.z,WARM,3);else if(/hit|spark/.test(f.pic))go(f.x,f.y,f.z,WARM,.8);}
+ if(P.shotT>shotT+1e-4)go(P.x+P.facing*34,P.y-40,P.z,WARM,.5);shotT=P.shotT;
+ for(const b of S.eb)if(one(b))go(b.x,b.y,b.z,WARM,.5);
+ for(const f of S.fx)if(f.pic&&one(f)){if(/rocket-hit|boom/.test(f.pic))go(f.x,f.y-20,f.z,WARM,3);else if(/hit|spark/.test(f.pic))go(f.x,f.y,f.z,WARM,.5);}
  const b=B&&!B.dead&&B.state==='sb_go'&&B.atk;if(b!==blow&&b==='pound')go(B.x,FL-10,B.z,COLD,2.2);blow=b;}
 // steps down between fights only, like the flight; too slow at the last step = the classic look for the whole game
 function feed(S){const n=performance.now(),d=n-(FS.ln||n);FS.ln=n;if(FILMV.pin>=0||d<=0||d>400||S.sim)return;const D=FS.dts;D.push(d);if(D.length>90)D.shift();FS.fps=1000/(D.reduce((a,b)=>a+b,0)/D.length);
