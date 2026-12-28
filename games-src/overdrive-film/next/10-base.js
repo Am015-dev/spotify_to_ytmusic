@@ -135,7 +135,7 @@ const FILM_MOODS = {
 const FILM_L = {}; for (const k in FILM_MOODS.day) { const v = FILM_MOODS.day[k]; FILM_L[k] = v.isVector3 ? v.clone() : v; }
 FILM.light = { sun: new THREE.Vector3(0, 1, 0), night: 0, wet: 0 };
 let FILM_name = null;
-FILM.mood = function (name) { if (name !== undefined) { if (name && !FILM_MOODS[name]) throw Error('FILM.mood: unknown mood ' + name); FILM_name = name; ENVC.clear(); ENVD = true; } return FILM_name || (FILM.light.night > .5 ? 'evening' : 'day'); };
+FILM.mood = function (name) { if (name !== undefined) { if (name && !FILM_MOODS[name]) throw Error('FILM.mood: unknown mood ' + name); FILM_name = name; ENV_old.push(...ENVC.values()); ENVC.clear(); ENVD = true; } return FILM_name || (FILM.light.night > .5 ? 'evening' : 'day'); };
 /* wet only where the place itself is about rain: the storm races and the rain track. The city is always dry */
 let FILM_rain = false;
 function FILM_wet() { const w = !!WORLD && !RO.on && state !== 'roam' && (MOOD.id === 'storm' || TRK.id === 'nord'); if (w === FILM_rain) return; FILM_rain = w; if (WORLD) WORLD.traverse(o => { if (o.isMesh) for (const m of [].concat(o.material)) if (m && m.defines && 'FILM_ROAD' in m.defines) { if (w) m.defines.FILM_WET = ''; else delete m.defines.FILM_WET; m.needsUpdate = true; } }); }
@@ -164,7 +164,7 @@ skyMat.fragmentShader = skyMat.fragmentShader.replace('gl_FragColor=vec4(c,1.)',
   const lit = (c, k) => new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k) }), cols = ['#c8442e', '#e8b23a', '#4f8fd0', '#e9e4d8', '#4c9a4e', '#d9843a'];
   const g = new THREE.Mesh(new THREE.CircleGeometry(95, 32), lit('#8d8a80', .8)); g.rotation.x = -Math.PI / 2; g.position.y = -6; ENVSC.add(g);
   for (let i = 0; i < 26; i++) { const a = (i + .5) / 26 * Math.PI * 2; if (Math.abs(Math.sin(a)) < .2) continue; const h = 10 + (i * 7 % 5) * 5, b = new THREE.Mesh(new THREE.PlaneGeometry(16, h), lit(cols[i % 6], 1.1)); b.position.set(Math.cos(a) * 70, h / 2 - 6, Math.sin(a) * 70); b.lookAt(0, b.position.y, 0); ENVSC.add(b); }
-  buildEnv = (f => function () { FILM_apply(); return f.apply(this, arguments); })(buildEnv); GFX_room = () => scene.environment; ENVC.clear(); ENVD = true;
+  buildEnv = (f => function () { FILM_apply(); return f.apply(this, arguments); })(buildEnv); GFX_room = () => scene.environment; ENV_old.push(...ENVC.values()); ENVC.clear(); ENVD = true;
 }
 
 /* finish: bad numbers cleaned first, film curve last (in place of grade and output) */
@@ -178,10 +178,10 @@ const FILM_FAR = {
   rt: [2].map(d => { const t = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, depthBuffer: false }); t.div = d; return t; }),
   down: FILM_pass('varying vec2 vUv;uniform sampler2D t;uniform vec2 px;vec4 g(vec2 o){vec4 c=texture2D(t,vUv+o*px);float ok=c.r>=0.&&c.g>=0.&&c.b>=0.?1.:0.;return vec4(min(c.rgb,vec3(20.))*ok,clamp(c.a,0.,1.));}void main(){gl_FragColor=(g(vec2(-.5,-.5))+g(vec2(.5,-.5))+g(vec2(-.5,.5))+g(vec2(.5,.5)))*.25;}', ['t', 'px']),
   mix: FILM_pass('varying vec2 vUv;uniform sampler2D t;void main(){vec4 c=texture2D(t,vUv);c.rgb=vec3(c.r>=0.?min(c.r,256.):0.,c.g>=0.?min(c.g,256.):0.,c.b>=0.?min(c.b,256.):0.);gl_FragColor=vec4(c.rgb,1.);}', ['t']),
-  setSize(w, h) { this.w = w; this.h = h; for (const t of this.rt) t.setSize(Math.max(1, w / t.div | 0), Math.max(1, h / t.div | 0)); },
+  setSize(w, h) { this.w = w; this.h = h; const no = FILM_PH && !(FILM_rain || FILM.night); /* a phone has the small copy only while something mirrors it */ for (const t of this.rt) t.setSize(no ? 1 : Math.max(1, w / t.div | 0), no ? 1 : Math.max(1, h / t.div | 0)); },
   go(R, m, to, u) { for (const k in u) m.uniforms[k].value = u[k]; FILM_quad.me.material = m; R.setRenderTarget(to); R.render(FILM_quad.sc, FILM_quad.cam); },
   render(R, write, read) {   // cleans bad numbers, nothing else: no far blur (owner, 28 Dec: sharp). The small copy of the picture is made only where something mirrors it
-    const half = this.rt[0], on = FILM.q < 3 && (FILM_rain || !!FILM.night) && !SP_S.on; if (on) this.go(R, this.down, half, { t: read.texture, px: this.px.set(1 / this.w, 1 / this.h) });
+    const half = this.rt[0], on = FILM.q < 3 && (FILM_rain || !!FILM.night) && !SP_S.on; if (on && half.width < 2) this.setSize(this.w, this.h); if (on) this.go(R, this.down, half, { t: read.texture, px: this.px.set(1 / this.w, 1 / this.h) });
     this.go(R, this.mix, this.renderToScreen ? null : write, { t: read.texture });
     FILM_MIR.uFilmMir.value = on ? 1 : 0; if (on) { FILM_MIR.tFilmPrev.value = half.texture; FILM_MIR.mFilmPrev.value.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); }
   },

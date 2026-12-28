@@ -4,12 +4,12 @@
 (function () {
   'use strict';
   var A0 = window.PD_FILM, SH = A0.sheet, SW = A0.shadow, clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; }, lerp = function (a, b, u) { return a + (b - a) * u; }, ease = function (u) { u = clamp(u); return u * u * (3 - 2 * u); };
-  var BACK = .20, RS = .92, LAY = .564 * RS, LEG = .3 * RS, TAU = Math.PI * 2, IMG = {}, P, cv, c, WW, HH, dpr = 1, v = { k: 1, x: 0, y: 0 }, bg, dark, mask, tmp, len, raf = 0, last = 0, lastDraw = 0, now = 0, busyTo = 0, idleTo = 0, jobs = [], still = false, frames = 0;
+  var BACK = .20, RS = .88, LAY = .564 * RS, LEG = .3 * RS, TAU = Math.PI * 2, IMG = {}, P, cv, c, WW, HH, dpr = 1, v = { k: 1, x: 0, y: 0 }, bg, dark, mask, tmp, len, raf = 0, last = 0, lastDraw = 0, now = 0, busyTo = 0, idleTo = 0, jobs = [], still = false, frames = 0;
   var A = [], st = {}, go = null, fx = {}, mood = {}, naps = {}, out = [], piles = { first: [], last: [] }, die = null, cup = { x: 0, y: 0, r: 0 }, glow = [], bits = [], puff = null, back = [], cards = 0;   // back: racers I hold a ticket for; cards: the race bets are seen until then
   var TB = window.TB = { speed: 1, on: function () { }, flat: false, ready: false, err: '' };
   function pic(n) { return IMG[n] ? Promise.resolve(IMG[n]) : new Promise(function (ok, no) { var i = new Image(); i.onload = function () { IMG[n] = i; ok(i); }; i.onerror = function () { no(new Error(n)); }; i.src = 'art/' + n + '.webp?v=' + A0.v; }); }
   function side() { return innerWidth < innerHeight * 1.05 ? 'phone' : 'laptop'; }
-  TB.load = function (s) { s = s || side(); return Promise.all([s + '-sun', s + '-shade', 'racers', 'props', 'steam'].map(pic)); };
+  TB.load = function (s) { s = s || side(); return Promise.all([s + '-sun', s + '-shade', 'racers', 'props'].concat(A0[s].steam ? 'steam' : []).map(pic)); };
 
   /* ---- places ---- */
   function ringed() { var n = 720, i, x0, z0; len = [0]; for (i = 1; i <= n; i++) { var a = i / n * TAU, b = (i - 1) / n * TAU; len[i] = len[i - 1] + Math.hypot(P.rx * (Math.sin(a) - Math.sin(b)), P.rz * (Math.cos(a) - Math.cos(b))); } }
@@ -93,9 +93,9 @@
   function face(o) { return 'd' + (o.d < 5 ? o.d : o.light ? 6 : 5) + '-' + o.n; }
   function nap(n) { var p = pos(n.at), h = clamp(n.lift || 0), z = p.z - .20; blot(p.x, P.top, z, .60, .45 * (1 - h)); sprite('props', 'n' + n.s + '-' + n.side, at(p.x, P.top + (n.lift || 0), z), .86, { r: h * .12 }); }   // to the back of its slice: the number stays free
   function crown(o) {   // who leads, seen at a glance
-    var q = at(o.x + o.dx, o.y + 1.38 * o.s, o.z), k = q[2] * .20 * dpr, i; c.setTransform(k, 0, 0, k, dpr * q[0], dpr * (q[1] + (still ? 0 : Math.sin(now * 2.2) * 1.5))); c.beginPath(); [[-1.1, 0], [-1.25, -1.15], [-.55, -.55], [0, -1.45], [.55, -.55], [1.25, -1.15], [1.1, 0]].forEach(function (p, i) { i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]); }); c.closePath(); c.lineJoin = 'round'; c.lineWidth = .34; c.strokeStyle = '#3a1a05'; c.stroke(); c.fillStyle = '#ffd23f'; c.fill(); c.fillStyle = '#fff2b0'; c.fillRect(-1, -.26, 2, .16);
+    var q = at(o.x + o.dx, o.y + (o.i ? 1.2 : 1.52) * o.s, o.z), k = q[2] * .20 * dpr, i; c.setTransform(k, 0, 0, k, dpr * q[0], dpr * (q[1] + (still ? 0 : Math.sin(now * 2.2) * 1.5))); c.beginPath(); [[-1.1, 0], [-1.25, -1.15], [-.55, -.55], [0, -1.45], [.55, -.55], [1.25, -1.15], [1.1, 0]].forEach(function (p, i) { i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]); }); c.closePath(); c.lineJoin = 'round'; c.lineWidth = .34; c.strokeStyle = '#3a1a05'; c.stroke(); c.fillStyle = '#ffd23f'; c.fill(); c.fillStyle = '#fff2b0'; c.fillRect(-1, -.26, 2, .16);
   }
-  function arrows() { for (var i = 0; i < 3; i++) { var x = -.62 + i * .58, z = P.rz - 1.08, a = at(x - .17, .05, z - .27), b = at(x + .16, .05, z), d = at(x - .17, .05, z + .27); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.lineTo(d[0], d[1]); c.lineWidth = b[2] * .17; c.lineCap = c.lineJoin = 'round'; c.strokeStyle = '#73819a'; c.stroke(); } }   // this way round
+  function arrows() { if (P !== A0.phone) return; for (var i = 0; i < 3; i++) { var x = -.3 + i * .3, z = P.rz - 1.1, a = at(x - .08, .05, z - .14), b = at(x + .08, .05, z), d = at(x - .08, .05, z + .14); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.lineTo(d[0], d[1]); c.lineWidth = b[2] * .07; c.lineCap = c.lineJoin = 'round'; c.strokeStyle = '#73819a'; c.stroke(); } }   // this way round
   function numbers() {   // only where a racer stands or a napkin may lie: written on the front of the slice
     for (var s = 1; s <= 16; s++) { if (!(st[s] || []).length && glow.indexOf(s) < 0) continue; var p = pos(s), q = at(p.x, P.top + .02, p.z + .40), k = q[2] * dpr; c.setTransform(k, 0, 0, k * .74, dpr * q[0], dpr * q[1]); c.scale(.01, .01); c.font = '46px Lilita'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = 'rgba(34,12,3,.88)'; c.fillText(s, 0, 0); }
   }
