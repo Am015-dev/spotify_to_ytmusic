@@ -32,7 +32,7 @@ function lit(c,bx,by,bw,bh,gy,wx,z,o,fn){   // box and ground line in canvas pix
  const only=(g,f)=>{g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='copy';g.drawImage(A.canvas,0,0,w,h,0,0,w,h);f(g);g.globalCompositeOperation='source-over';};
  c.save();c.setTransform(1,0,0,1,0,0);
  // mirror picture: squashed a little, fading with the distance from the feet
- const foot=gy-by;if(o.mir&&foot>4){const fh=Math.min(h,foot*k);only(B,g=>{g.globalCompositeOperation='source-atop';g.fillStyle=rgb(M.amb.map(v=>v*.5),.35);g.fillRect(0,0,w,h);g.globalCompositeOperation='destination-in';const q=g.createLinearGradient(0,fh,0,fh-h*.72);q.addColorStop(0,'rgba(0,0,0,.9)');q.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=q;g.fillRect(0,0,w,h);});
+ const foot=gy-by;if(o.mir&&foot>4&&FS.q<3){const fh=Math.min(h,foot*k);only(B,g=>{g.globalCompositeOperation='source-atop';g.fillStyle=rgb(M.amb.map(v=>v*.5),.35);g.fillRect(0,0,w,h);g.globalCompositeOperation='destination-in';const q=g.createLinearGradient(0,fh,0,fh-h*.72);q.addColorStop(0,'rgba(0,0,0,.9)');q.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=q;g.fillRect(0,0,w,h);});
   c.setTransform(1,0,0,-.86,bx,gy+foot*.86);c.globalAlpha=o.mir;c.drawImage(B.canvas,0,0,w,h,0,0,bw,bh);c.setTransform(1,0,0,1,0,0);}
  // contact shadow, a little away from the lamp
  const r=o.r*Math.abs(m.a),q=c.createRadialGradient(0,0,0,0,0,r);q.addColorStop(0,'rgba(2,2,6,.85)');q.addColorStop(.45,'rgba(2,2,6,.5)');q.addColorStop(1,'rgba(2,2,6,0)');c.globalAlpha=.8*(o.lift||1);c.setTransform(1,0,0,.2,o.cx-sd*r*.22,gy);c.fillStyle=q;c.fillRect(-r,-r,2*r,2*r);c.restore();
@@ -40,7 +40,7 @@ function lit(c,bx,by,bw,bh,gy,wx,z,o,fn){   // box and ground line in canvas pix
  c.save();c.setTransform(1,0,0,1,0,0);
  only(B,g=>{g.globalCompositeOperation='source-in';const q=g.createLinearGradient(0,h*.1,0,h);q.addColorStop(0,rgb(M.amb.map(v=>v*.42),1));q.addColorStop(1,rgb(M.amb.map((v,i)=>v*.22+M.low[i]*.10),1));g.fillStyle=q;g.fillRect(0,0,w,h);});c.globalAlpha=o.dark*(1-.45*L);c.drawImage(B.canvas,0,0,w,h,bx,by,bw,bh);   // the night
  c.globalCompositeOperation='lighter';
- only(B,g=>{g.globalCompositeOperation='source-in';const cx=(o.cx-bx)*k,hw=r*k*1.3,e=sd>=0?1:-1,q=g.createLinearGradient(cx+e*hw,h*.1,cx-e*hw*.4,h*.55);q.addColorStop(0,rgb(col,1));q.addColorStop(1,rgb(col,0));g.fillStyle=q;g.fillRect(0,0,w,h);});c.globalAlpha=.26*L;c.drawImage(B.canvas,0,0,w,h,bx,by,bw,bh);   // the lamp from its side
+ if(FS.q<3){only(B,g=>{g.globalCompositeOperation='source-in';const cx=(o.cx-bx)*k,hw=r*k*1.3,e=sd>=0?1:-1,q=g.createLinearGradient(cx+e*hw,h*.1,cx-e*hw*.4,h*.55);q.addColorStop(0,rgb(col,1));q.addColorStop(1,rgb(col,0));g.fillStyle=q;g.fillRect(0,0,w,h);});c.globalAlpha=.26*L;c.drawImage(B.canvas,0,0,w,h,bx,by,bw,bh);}   // the lamp from its side
  const d=Math.max(1,h/150);only(B,g=>{g.globalCompositeOperation='source-in';const e=sd>=0?1:-1,q=g.createLinearGradient(w/2+e*w*.3,0,w/2-e*w*.3,h*.25);q.addColorStop(0,rgb(col.map(v=>v*.88+.12),1));q.addColorStop(1,rgb(col.map(v=>v*.5+.05),.25));g.fillStyle=q;g.fillRect(0,0,w,h);g.globalCompositeOperation='destination-out';g.drawImage(A.canvas,0,0,w,h,-(sd>=0?1:-1)*d,d*1.1,w,h);});c.globalAlpha=o.rim*(.35+.65*L);c.drawImage(B.canvas,0,0,w,h,bx,by,bw,bh);   // the rim
  c.restore();}
 function wrap(){if(hook)return;hook=1;const IN=FOOT._in,od=IN.drawWho,SL=FOOT.look;
@@ -58,4 +58,5 @@ let fg=null;function fgs(){if(fg)return fg;const one=(w,h,f)=>{const a=document.
 function front(c,L){if(!FS.live)return;const S=FOOT.S,V=FS.V,q=fgs(),P=1.55,cell=520,mid=S.camX+L.vw/2,y1=V.t0+V.H,lim=FL+Math.max(26,(y1-FL)*.44);
  c.save();for(let i=Math.floor(((V.x0-600)/P+mid)/cell);i<=Math.ceil(((V.x0+V.W+600)/P+mid)/cell);i++){const r=Math.abs(Math.sin(i*12.9898)*43758.5453)%1,r2=r*7.3%1;if(r>.66)continue;const im=q[Math.floor(r2*2.99)],x=((i+.2+.6*r2)*cell-mid)*P+L.vw/2,h=Math.min(im.height*.72,y1-lim),w=im.width*.95*(L.touch&&L.vw<500?.72:1);c.globalAlpha=.94;c.drawImage(im,x-w/2,y1-h,w,h*1.02);}
  c.restore();}
-Object.assign(FS,{back,front,step:q=>{FS.q=STREET.quality(q);}});})();
+const safe=f=>(...a)=>{try{return f(...a);}catch(e){console.warn('street: '+e.message);FS.live=false;FS.why='a drawing error';return false;}};   // never stops the game: the next picture is classic
+Object.assign(FS,{back:safe(back),front:safe(front),step:q=>{FS.q=STREET.quality(q);}});})();
