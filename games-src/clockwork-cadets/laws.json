@@ -1,20 +1,20 @@
 {
  "slug": "clockwork-cadets",
- "commit": "9e39783b",
+ "commit": "3788e4eb",
  "eye": {
   "laptop": {
    "touches": 35,
    "median": 312,
    "far": 0,
-   "worst": 564,
+   "worst": 600,
    "jumps": 51,
    "scrolled": 0
   },
   "phone": {
    "touches": 35,
    "median": 181,
-   "far": 2,
-   "worst": 376,
+   "far": 0,
+   "worst": 349,
    "jumps": 52,
    "scrolled": 0
   }
@@ -22,7 +22,7 @@
  "next": {
   "pictures": 10,
   "waits": 70,
-  "silent": 6
+  "silent": 0
  },
  "emptyTouch": 11.4,
  "random": {
