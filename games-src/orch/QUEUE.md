@@ -22,3 +22,4 @@ Status: ready, running, look (coordinator looks), owner (waits for his yes), blo
 | 21 | Nebula Aces: Ember from plates done (6 of 10, on the test page); enemy ships next | owner | Opus | 0 | his word on one ship |
 | 22 | Redline night: near camera done (judges 5 to 7), on the test page; owner 21:38 "Lot of clutter" on the phone | running since 21:42 | Opus | 0 | `proof/calm/round-1.jpg` about 22:07 |
 | 23 | Bug tool on the iPhone shows no 3D view | running since 21:42 | Sonnet | 0 | then restart devserve |
+| 24 | Nebula phone: texts and boxes overlap (owner 21:43); overlap check for all games | running since 21:45 | Opus | 0 | renew-neb.py, tell him; then repair what the check finds in the other games |
