@@ -1,0 +1,25 @@
+{
+ "source": "rule book (6 pages, all read), photos of the board, tickets, cards and dice; second reading: photos from another copy",
+ "seats": {"min": 3, "max": 8, "partnersFrom": 6},
+ "track": {"spaces": 16, "noNapkinOn": [1]},
+ "racers": [
+  {"id": 0, "name": "Blueberry", "colour": "blue"},
+  {"id": 1, "name": "Matcha", "colour": "green"},
+  {"id": 2, "name": "Strawberry", "colour": "red"},
+  {"id": 3, "name": "Honey", "colour": "yellow"},
+  {"id": 4, "name": "Plum", "colour": "purple"}
+ ],
+ "waffles": [
+  {"id": 5, "name": "Cocoa", "colour": "dark"},
+  {"id": 6, "name": "Cream", "colour": "light"}
+ ],
+ "dice": [
+  {"for": "racer", "count": 5, "faces": [1, 1, 2, 2, 3, 3]},
+  {"for": "waffles", "count": 1, "faces": [["dark", 1], ["dark", 2], ["dark", 3], ["light", 1], ["light", 2], ["light", 3]]}
+ ],
+ "start": {"coins": 3, "racers": {"1": 1, "2": 2, "3": 3}, "waffles": {"1": 16, "2": 15, "3": 14}},
+ "leg": {"shakes": 5, "shakeCoin": 1, "tickets": [5, 3, 2, 2], "second": 1, "rest": -1},
+ "napkin": {"perSeat": 1, "coin": 1, "sides": {"syrup": 1, "crumbs": -1}},
+ "finish": {"cardsPerSeat": 5, "right": [8, 5, 3, 2], "rightLater": 1, "wrong": -1},
+ "coins": {"1": 50, "5": 30}
+}
