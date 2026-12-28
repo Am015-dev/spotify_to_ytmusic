@@ -50,8 +50,8 @@ const FILMV=window.FILMV=(()=>{
       L.push(...rows(e,k,m.id,t));
       if(e.hp<m.hp&&e.flash>0&&t-m.t>.07){m.t=t;F.hits.push(push({kind:'hit',t,id:m.id,power:.3},e.x-e.r*.7,e.y+Math.sin(m.id*7+t*9)*e.r*.4,1,0));}m.hp=e.hp;}
     for(const h of F.hits)if(h.end&&h.a)L.push(...h.a);
-    if(!G.dead&&F.ship())L.push(push({id:'me',kind:F.ship(),len:PURL.pl()*U},P.x,P.y));
-    for(const b of G.pb)if(PURL.plain(b)){const a=PURL.fade(b);if(a>.3)L.push(push({kind:'shot',big:!!b.hv},b.x,b.y,b.vx||1,b.vy||0));}
+    if(!G.dead&&F.ship())L.push(push({id:'me',kind:F.ship(),len:ACTORS.shipLen(shipDef().id,PURL.pl()*U)},P.x,P.y));
+    ACTORS.arms({G,P,WP,WS,AX,SH,TP,PW,PURL,W,U,port},t,push,L,wall);   // film/actor-weapons.js: every own shot, blades, mines, fields, drones, pick-up stands, shield, dash, EMP
     for(let i=ART.fx.length-1;i>=0;i--){const q=ART.fx[i];if(/muzzle/.test(q.k)?F.ship():/hit/.test(q.k)&&G.en.some(e=>F.has(e)&&Math.hypot(e.x-q.x,e.y-q.y)<e.r+40))ART.fx.splice(i,1);}   // models have their own sparks; the painted ones are partly pink
     F.hits=F.hits.filter(h=>t-h.t<2.6);for(const h of F.hits)L.push(h);
     const s=G.scroll*U*(port?6.5:4.5);CITY.draw(t,s,{still:1});CITY.front(t,s);
