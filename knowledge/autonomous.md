@@ -22,3 +22,11 @@ Sources, read 28 Dec: [one job per session, progress in files](https://www.anthr
 6. State in files after each round (`progress.md`: 5 lines), so a new helper can go on.
 
 The owner decides whether it is fun. In none of these reports did a machine judge that reliably.
+
+## Second reading, 28 Dec: official pages and two user discussions
+The owner's Reddit thread stays closed to us (Reddit admits only approved keys). Same question elsewhere: [checks before you leave it alone](https://code.claude.com/docs/en/best-practices), [/goal](https://code.claude.com/docs/en/goal), [/loop](https://code.claude.com/docs/en/scheduled-tasks), users [1](https://news.ycombinator.com/item?id=48311705) and [2](https://news.ycombinator.com/item?id=46902368). No verified 36 hour run was found.
+- **`/goal <condition>`** is the built-in way to go on until done: after each turn a second, small model reads the conversation: met, not met, impossible. It runs nothing itself, so the condition must be a line the helper prints ("JUDGE: all four marks 7 or more, round N"). Always add "or stop after 5 rounds". Not tried by us yet in a worker's prompt.
+- **`/loop`** only repeats by the clock. Good for watching, not for finishing.
+- **The list is locked.** Users report helpers that changed the acceptance list, and a broken test set that stayed green for three weeks. The builder never edits `done.json` or the checks; the judge first breaks one thing on purpose and must see the check go red.
+- **Checking is the narrow place, not building.** More builders than one can look at is waste. Look and feel: one builder and one judge a game.
+- **Repeated polishing can make code worse** (one user's report): two rounds without gain, change the idea.
