@@ -1,20 +1,23 @@
-/* Finds the pose in which a body covers the owner's frame best (outline against outline): node qa/body-fit.js <kind> <sheet> <act> <frame> <{start pose}> [seconds] -> {"iou":..,"pose":{..}}
-   Same scale for all (256 px = 1.80 m); only the numbers of the pose and the place sideways move. MASK=1: leaves out bright effect colours (slash, sparks, smoke). */
-const B=require('./body-big.js'),{execFileSync}=require('child_process'),[,,k,who,act,fr,start,sec='15']=process.argv,D=__dirname+'/../../anims/mainhattan-nightrun/sheets/'+who+'/'+act+'-strip',J=JSON.parse(require('fs').readFileSync(D+'.json'));
-const raw=execFileSync('python3',['-c',`import sys
-from PIL import Image,ImageFilter
-import colorsys
-f=int(sys.argv[2]);w=int(sys.argv[3]);im=Image.open(sys.argv[1]).convert('RGBA');im=im.crop((f*w,0,f*w+w,im.height));a=im.split()[3].point(lambda v:255 if v>110 else 0)
-if sys.argv[4]=='1':
-    P=im.load();A=a.load()
-    for y in range(im.height):
-        for x in range(w):
-            r,g,b,_=P[x,y]
-            if A[x,y] and (max(r,g,b)>175 or (r>150 and b>150 and g<120)):A[x,y]=0
-    a=a.filter(ImageFilter.MedianFilter(5))
-sys.stdout.buffer.write(a.tobytes())`,D+'.webp',fr,String(J.w),process.env.MASK||'0'],{maxBuffer:1e8});
-const w=J.w,h=J.h,ppm=B.ppm(who),tall={shield:1,bruiser:1,ninja:1,hound:1}[who];let nT=0;for(const v of raw)if(v)nT++;
-const best={};const score=p=>{const{ma}=B.draw(k,p,(p.view||0),w,h,ppm,w/2+(p.ox||0),1);let i=0,n=0;for(let q=0;q<w*h;q++){if(ma[q]){n++;if(raw[q])i++;}}return i/(n+nT-i);};
-const S0=JSON.parse(start);let P=S0,s=score(P),pen=p=>{let e=0;for(const n in p)if(typeof p[n]==='number'&&n!=='ox')e+=(p[n]-(S0[n]||0))**2;return s_=>s_-e*.03;},g=pen(P)(s);const s0=s,step={ox:9,hy:.05,hx:.05,hp:.12,sp:.12,sy:.12,np:.12,yaw:.14,rx:.08,ry:.08,rz:.05,lx:.08,ly:.08,lz:.05,w:.15,fr:.08,fl:.08,shy:.15,sht:.12,view:.06},ks=Object.keys(step).filter(n=>!/^sh/.test(n)||S0.shy!==undefined),t0=Date.now();let seed=7,n=0;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-while(Date.now()-t0<sec*1000){const q=JSON.parse(JSON.stringify(P)),z=.35+rnd()*1.1;for(let i=0;i<1+(rnd()*3|0);i++){const n=ks[rnd()*ks.length|0];q[n]=(q[n]===undefined?B.C.poses.stand[n]||0:q[n])+(rnd()*2-1)*step[n]*z;}if(q.legs&&rnd()<.5){const l=q.legs[rnd()*2|0];l[rnd()*3|0]+=(rnd()*2-1)*.14*z;l[1]=Math.max(0,l[1]);}const a=score(q),b=pen(q)(a);n++;if(b>g){P=q;s=a;g=b;}}
-const r=v=>+v.toFixed(3);for(const n in P)if(typeof P[n]==='number')P[n]=r(P[n]);if(P.legs)P.legs=P.legs.map(l=>l.map(r));console.log(JSON.stringify({k,who,act,fr:+fr,n,from:r(s0),iou:r(s),pose:P}));
+/* Finds the pose in which a body covers the owner's frame best (outline against outline).
+     node qa/body-fit.js <kind> <sheet> <act> <frame> <{start pose} | name,name,...> [seconds]   -> {"iou":..,"pose":{..}}    names = poses of the cast to start from ("+" behind a name: feet off the ground)
+     node qa/body-fit.js all <list.jsonl> <out.jsonl> [seconds a frame] [workers]                 list: {"k","who","act","fr","from"}; a line already in <out> with a better mark stays
+     node qa/body-fit.js check                             every key of film/street-keys-big.js against his frame again
+   Same scale for all (256 px = 1.80 m); only the numbers of the pose and the place sideways move. Bright effects he has painted in (slash, sparks, smoke) are left out. */
+const fs=require('fs'),cp=require('child_process');
+if(process.argv[2]==='check'){const B=require('./body-big.js');let bad=0,n=0;for(const k in STREETKEYS)for(const a in STREETKEYS[k]){const A=STREETKEYS[k][a];if(!A.keys)continue;for(const q of A.keys){const f=B.frame(A.who,a,q.f),P=B.ppm(A.who);let best=0;const X=90,W=f.w+2*X,{ma}=B.draw(k,q.p,q.p.view||0,W,f.h,P,W/2,1);for(let ox=-X;ox<=X;ox++){let i=0,u=0;for(let y=0;y<f.h;y++)for(let x=0;x<f.w;x++){const h=f.b[(y*f.w+x)*4+3]>110,m=ma[y*W+x+X-ox]&&x+X-ox<W;if(m&&h)i++;if(m||h)u++;}best=Math.max(best,i/u);}n++;const ok=best>(q.iou>=.8?.78:q.iou-.12);if(!ok)bad++;console.log(ok?'PASS':'FAIL',k,a,q.f,best.toFixed(3),'said',q.iou);}}console.log(bad?'FAIL':'PASS',n,'keys,',bad,'bad');process.exit(bad?1:0);}
+if(process.argv[2]==='all'){const[,,,list,out,sec='12',nw='3']=process.argv,rd=f=>fs.existsSync(f)?fs.readFileSync(f,'utf8').trim().split('\n').filter(Boolean).map(l=>JSON.parse(l)):[],L=rd(list),R={};const id=j=>j.k+j.who+j.act+j.fr;for(const j of rd(out))R[id(j)]=j;let i=0,run=0;
+ const next=()=>{while(run<+nw&&i<L.length){const j=L[i++],o=R[id(j)],from=o&&!j.anew?JSON.stringify(o.pose):typeof j.from==='string'?j.from:JSON.stringify(j.from);run++;cp.execFile('node',[__filename,j.k,j.who,j.act,String(j.fr),from,sec],(e,so,se)=>{run--;if(e)console.log('FAIL',id(j),se.slice(0,300));else{const r=JSON.parse(so);if(!o||j.anew||r.iou>=o.iou)R[id(j)]=r;console.log(id(j),r.n,r.from,r.iou);fs.writeFileSync(out,Object.values(R).map(x=>JSON.stringify(x)).join('\n')+'\n');}next();});}};next();}
+else{
+const B=require('./body-big.js'),[,,k,who,act,fr,start,sec='15']=process.argv,D=__dirname+'/../../anims/mainhattan-nightrun/sheets/'+who+'/'+act+'-strip';
+const f0=B.frame(who,act,+fr),w=f0.w,h=f0.h,ppm=B.ppm(who),raw=new Uint8Array(w*h);let nT=0,sx=0;
+{const p=f0.b,fx=/slash|dash|block|shoot|die|melee/.test(act);for(let q=0;q<w*h;q++){const r=p[q*4],g=p[q*4+1],b=p[q*4+2],a=p[q*4+3],mx=Math.max(r,g,b),mn=Math.min(r,g,b);raw[q]=a>110&&!(fx&&(who==='hound'&&(mn>120&&mx-mn<40||r>190&&g>90&&b<120)||who==='ninja'&&(r>150&&b>150&&g<130&&(q%w)>w*.5&&act==='slash'||act==='dash'&&mn>95&&(q%w<w*.42||q/w>h*.86))))?1:0;}
+ // crumbs of an effect: keep only what hangs together with the figure
+ const lab=new Int32Array(w*h),st=[];let best=0,bn=0,n=0;for(let i=0;i<w*h;i++){if(!raw[i]||lab[i])continue;n++;let c=0;st.push(i);lab[i]=n;while(st.length){const q=st.pop();c++;for(const d of[1,-1,w,-w]){const e=q+d;if(e>=0&&e<w*h&&raw[e]&&!lab[e]&&Math.abs(e%w-q%w)<2){lab[e]=n;st.push(e);}}}if(c>bn){bn=c;best=n;}}for(let i=0;i<w*h;i++){if(raw[i]&&lab[i]!==best)raw[i]=0;if(raw[i]){nT++;sx+=i%w;}}}
+const score=p=>{const{ma}=B.draw(k,p,p.view||0,w,h,ppm,w/2+(p.ox||0),1);let i=0,n=0,x=0;for(let q=0;q<w*h;q++)if(ma[q]){n++;x+=q%w;if(raw[q])i++;}score.x=x/n;return i/(n+nT-i);};
+const center=p=>{const a=score(p),q=Object.assign({},p,{ox:(p.ox||0)+sx/nT-score.x});return score(q)>a?q:p;};
+const dog=k==='shound',J0=s=>{const f=/\+$/.test(s),n=s.replace('+','');const q=Object.assign({},B.C.poses[n]);if(f)q.legs=[[-.55,.14,-.9],[.42,.02,.1]];if(k==='guard'){q.shy=-.4;q.sht=0;}return q;};
+let S0,P;if(start[0]==='{')P=S0=JSON.parse(start);else{let g=-1;for(const n of start.split(',')){const p=center(J0(n)),s=score(p);if(s>g){g=s;P=S0=p;}}}
+P=S0=center(P);let s=score(P);const s0=s,flat=p=>dog?[...p.b,...p.f.flat()]:null,pen=(p,s_)=>{let e=0;if(dog){const a=flat(p),b=flat(S0);a.forEach((v,i)=>e+=(v-b[i])**2);return s_-e*.02;}for(const n in p)if(typeof p[n]==='number'&&n!=='ox')e+=(p[n]-(S0[n]||0))**2;return s_-e*.02;};let g=pen(P,s);
+const step={ox:9,hy:.05,hx:.05,hp:.12,sp:.12,sy:.12,np:.12,yaw:.14,rx:.08,ry:.08,rz:.05,lx:.08,ly:.08,lz:.05,w:.15,fr:.08,fl:.08,shy:.15,sht:.12,view:.06},ks=Object.keys(step).filter(n=>!/^sh/.test(n)||S0.shy!==undefined),t0=Date.now();let seed=7,n=0;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+while(Date.now()-t0<sec*1000){const q=JSON.parse(JSON.stringify(P)),z=(.3+rnd()*1.2)*(rnd()<.12?2.2:1);for(let i=0;i<1+(rnd()*3|0);i++){if(dog){const m=rnd();if(m<.15)q.ox=(q.ox||0)+(rnd()*2-1)*10*z;else if(m<.45)q.b[rnd()*4|0]+=(rnd()*2-1)*.09*z;else{const l=q.f[rnd()*4|0],e=rnd()*3|0;l[e]+=(rnd()*2-1)*[.12,.08,.25][e]*z;l[1]=Math.max(0,l[1]);}continue;}const e=ks[rnd()*ks.length|0];q[e]=(q[e]===undefined?B.C.poses.stand[e]||0:q[e])+(rnd()*2-1)*step[e]*z;}if(q.legs&&rnd()<.5){const l=q.legs[rnd()*2|0];l[rnd()*3|0]+=(rnd()*2-1)*.14*z;l[1]=Math.max(0,l[1]);}const a=score(q),b=pen(q,a);n++;if(b>g){P=q;s=a;g=b;}}
+const r=v=>+v.toFixed(3),deep=o=>Array.isArray(o)?o.map(deep):typeof o==='number'?r(o):o;for(const n in P)P[n]=deep(P[n]);console.log(JSON.stringify({k,who,act,fr:+fr,n,from:r(s0),iou:r(s),pose:P}));}
