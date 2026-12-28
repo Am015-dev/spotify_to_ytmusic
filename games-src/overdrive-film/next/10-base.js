@@ -48,6 +48,9 @@ vec3 fmMirror(vec3 e){ if(uFilmMir<.5||fmPud<.01)return e; vec3 V=(vec4(-vViewPo
 			fmC+=directionalLights[0].color*(.075*uFilm.z*pow(max(dot(-vViewPosition/fmD,directionalLights[0].direction),0.),6.));
 		#endif
 	#endif
+	#ifndef OPAQUE
+		fmD*=.3;   // signs, markers and rings stay readable
+	#endif
 	gl_FragColor.rgb=mix(gl_FragColor.rgb,fmC,(1.-exp(-fogDensity*fmD))*.94);
 	#ifdef OPAQUE
 		gl_FragColor.a=1.-clamp((fmD-70.)/420.,0.,1.);
@@ -65,7 +68,7 @@ vec3 fmMirror(vec3 e){ if(uFilmMir<.5||fmPud<.01)return e; vec3 V=(vec4(-vViewPo
   vec3 c=diffuseColor.rgb; float hi=max(c.r,max(c.g,c.b)),paint=smoothstep(.22,.42,hi)*smoothstep(.80,.45,fmN(w*1.7+11.)*.6+mid*.5);
   vec3 tar=min(c,vec3(.17))*vec3(1.02,.99,.97)*(.72+.42*k)*(.72+.56*mid)*(.8+.4*big); if(k>.95)tar*=1.35; tar*=1.-smoothstep(.06+px*.6,0.,min(d.x,d.y))*.6*mix(.35,1.,f);
   diffuseColor.rgb=mix(tar,c*(.8+.3*mid),paint); roughnessFactor=mix(.42+.18*mid,.34,paint); metalnessFactor=0.;
-  vec2 b=(vec2(fmH(id+3.),fmH(id+6.))-.5)*.04; float fmW=0.; if(uFilm.x<.5&&px<.5)fmSkin(w,px,b,roughnessFactor,fmW); b+=sign(q)*smoothstep(.14,0.,d)*.5*f*f;
+  vec2 b=(vec2(fmH(id+3.),fmH(id+6.))-.5)*.04; float fmW=0.; if(uFilm.x<.5&&px<.5)fmSkin(w,px,b,roughnessFactor,fmW); b+=sign(q)*smoothstep(.14,0.,d)*.5*smoothstep(.16,.05,px);
   float flat_=smoothstep(.985,.996,fmUp.y),wat=big+(k-.5)*.04+(fmN(w*.9)-.5)*.10,t=mix(.70,.47,uFilm.y)+step(uFilm.y,.01); fmPud=smoothstep(t,t+.025,wat)*flat_; float damp=smoothstep(t-.13,t+.01,wat)*flat_;
   diffuseColor.rgb*=(1.-.4*damp)*(1.-.45*fmPud); roughnessFactor=mix(mix(roughnessFactor,.2,damp*.7),.04,fmPud); normal=normalize(mix(normal+(viewMatrix*vec4(b.x,0.,b.y,0.)).xyz,normal,fmPud)); }
 #endif
@@ -99,7 +102,7 @@ const FILM_MIR = { tFilmPrev: { value: null }, mFilmPrev: { value: new THREE.Mat
 BW_code = (f => k => f(k).replace('bwT=(1.+(h-.5)*.07)', '{ vec2 e=vec2(fract(bU),fract(bv)); vec2 fw=vec2(fwidth(bU)*2.,fwidth(bv)); float vis=clamp(1.-fw.y*3.,0.,1.); fmLaid=vec3((h-.5)*vis,(smoothstep(.93,1.,e.x)-smoothstep(.07,0.,e.x))*.45*vis,(smoothstep(.86,1.,e.y)-smoothstep(.14,0.,e.y))*.5*vis); }\n  bwT=(1.+(h-.5)*.07)'))(BW_code);
 /* roads: everything that wears one of the game's road pictures. Looked for behind the loading curtain, before the shaders are built */
 const FILM_ROADT = new WeakSet(); abTex = (f => function () { const t = f.apply(this, arguments); FILM_ROADT.add(t); return t; })(abTex);
-function FILM_roads(root) { const M = HUB.M || {}; for (const t of [M.road && M.road.map, M.jn, M.resSt && M.resSt.map, MAT.road && MAT.road.map]) if (t) FILM_ROADT.add(t);
+function FILM_roads(root) { const M = HUB.M || {}; for (const t of [M.road && M.road.map, M.jn, M.street && M.street.map, M.resSt && M.resSt.map, MAT.road && MAT.road.map]) if (t) FILM_ROADT.add(t);
   root.traverse(o => { if (o.isMesh) for (const m of [].concat(o.material)) if (m && m.map && m.isMeshStandardMaterial && FILM_ROADT.has(m.map)) FILM.mat(m, { kind: 'road' }); }); }
 ldPrewarm = (f => function () { FILM_roads(scene); return f.apply(this, arguments); })(ldPrewarm);
 loadTrack = (f => function () { const r = f.apply(this, arguments); if (WORLD) FILM_roads(WORLD); return r; })(loadTrack); if (WORLD) FILM_roads(WORLD);
@@ -116,13 +119,13 @@ let FILM_name = null;
 FILM.mood = function (name) { if (name !== undefined) { if (name && !FILM_MOODS[name]) throw Error('FILM.mood: unknown mood ' + name); FILM_name = name; ENVC.clear(); ENVD = true; } return FILM_name || (FILM.light.night > .5 ? 'evening' : 'day'); };
 /* every part of the game that owns light writes its own numbers at its own time, so the film's are written last, before each picture */
 function FILM_apply() {
-  const n = FILM_name ? FILM_MOODS[FILM_name].n : RO.on ? Math.min(1, FL.n || 0) : Math.min(1, MOOD.lamps || 0), A = FILM_MOODS.day, B = FILM_MOODS.evening, L = FILM_L, U = SKYU;
+  const n = FILM_name ? FILM_MOODS[FILM_name].n : Math.min(1, MOOD.lamps || 0), A = FILM_MOODS.day, B = FILM_MOODS.evening, L = FILM_L, U = SKYU;
   for (const k in L) if (L[k].isVector3) L[k].lerpVectors(A[k], B[k], n); else L[k] = A[k] + (B[k] - A[k]) * n;
   const set = (c, v) => { const m = Math.max(v.x, v.y, v.z); c.setRGB(v.x / m, v.y / m, v.z / m, THREE.LinearSRGBColorSpace); return m; };
-  const race = !RO.on && !FILM_name, grey = race ? MOOD.cloud || 0 : 0;   // storm and fog of the races keep their weather
+  const own = !FILM_name, grey = own ? MOOD.cloud || 0 : 0;   // storm and fog keep their weather
   moonL.intensity = set(moonL.color, L.sunC) * (1 - .7 * grey); hemi.intensity = set(hemi.color, L.skyC); hemi.groundColor.setRGB(L.gndC.x / hemi.intensity, L.gndC.y / hemi.intensity, L.gndC.z / hemi.intensity, THREE.LinearSRGBColorSpace);
   U.uTop.value.copy(L.top); U.uMid.value.copy(L.mid); U.uHor.value.copy(L.fog); U.uGround.value.copy(L.fog).multiplyScalar(.8); U.uSun.value.copy(L.glow); U.uCloud.value = grey; U.uBand.value = n * .3; U.uStar.value = n; U.uMoon.value = n;
-  scene.fog.color.setRGB(L.fog.x, L.fog.y, L.fog.z, THREE.LinearSRGBColorSpace); scene.fog.density = L.far * (race ? clamp(MOOD.fogD / .0004, 1, 4) : 1); scene.environmentIntensity = L.env; bloom.strength = L.bloom; bloom.radius = .45; FX.uniforms.uExp.value = L.exp;
+  scene.fog.color.setRGB(L.fog.x, L.fog.y, L.fog.z, THREE.LinearSRGBColorSpace); scene.fog.density = L.far * (own ? clamp(MOOD.fogD / .0004, 1, 4) : 1); scene.environmentIntensity = L.env; bloom.strength = L.bloom; bloom.radius = .45; FX.uniforms.uExp.value = L.exp;
   FILM.light.sun.copy(moonL.position).sub(moonL.target.position).normalize(); FILM.light.night = n; FILM.light.wet = FILM_U[1] = .5 + .45 * Math.min(1, MOOD.wet || 0); FILM_U[2] = 1 - n * .5;
   FILM.q = FILM_Q >= 0 ? FILM_Q : FILM_step(); FILM_U[0] = FILM.q;
 }
