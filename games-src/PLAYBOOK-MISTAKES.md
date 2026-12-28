@@ -55,6 +55,18 @@ reviews while assistants, free actions and an aim were missing. Work in the orde
 | M24 | **The eyes jump around** (Perch & Plume, laptop): what to do was written in the lower right corner, the card to touch lay at the bottom, the lit space at the top, the price in another corner, the result in a box. Every step meant searching the whole screen; that holds the player back more than any rule | "very difficult to follow ... it's very badly placed"; "eyes jump around is restrictive" (22 Dec 20:42) | 4.4c: one place to look per step, measured; part of gate D for every game |
 | M25 | A new look was given out as progress on a game nobody could follow: the coordinator looked at pictures of Perch & Plume's comic look, sent them with "finished" and never played a turn. During the rival's turn my own board was gone, in plain sight | "looks better but the gameplay and tutorials are bad" (22 Dec 20:35) | table, turn and first game before the look (gate order A, B, D before C's polish); no game is called finished before I played two turns of mine and one of the rival's |
 | M26 | Ran the same tests again and again: the quick checks and then the same checks inside the publishing, both sizes after every refresh, old builds only to compare, 100 mixes | "excessively testing the same things is not allowed it's a waste of time and tokens" | 6.13 |
+| M27 | **Finished workers waited** (28 Dec): three results lay 4 to 16 minutes while the coordinator read and wrote; the next checks were planned 55 and 12 minutes ahead. Workers cannot wake him: messages to sessions were refused that day | "you left me hanging", "why you now lag", "you left workers hanging" | 6.14 |
+| M28 | **Finished work not published**: Redline's night 48 minutes, Nebula's space battle since the afternoon, three games with rules and no table since the morning. Nobody compared "handed in" with "online" | "you have not even published" | 6.14, line 3 |
+| M29 | **Whole games before one picture**: many workers built looks nobody had said yes to, online although our own check gave no game 8 | "all the images on 3d now look shitty" | PLAYBOOK-FILM-LOOK 2: one playable picture first, judged beside the target |
+| M30 | A scene to watch and a clip were handed in as progress | "i do not want films i want games" | every look job is playable from round 1 or 2; JUDGE.md: only watchable = 3 at most |
+| M31 | The brief itself ordered the fault: "city darker than everything" made the flight 81 % black; "built from the look trials" or a new table made without opening our own best scene: Crumb Robbery got flat blue boxes although `test/crumb-train` was there; I even took its link away and called it the look he disliked, without opening it | "you have dropped all the past work we did with cab example" | before sending a look brief: name ONE picture he liked as the target, and say which old look must not come back |
+| M32 | A number from a test that was not the real thing was passed on ("city in 23 s": recorded without textures) | - | with every number: how measured, and what differs from his laptop; say it before he finds out |
+| M33 | New 3D went live without a limit on the graphics card: 20 size changes asked for 4.3 GB at once | "on exit freezes machines even powerful ones" | 6.15 before any 3D goes live |
+| M34 | "Both workers have the new order" written before the messages were sent; both were refused | - | WrapUp and answer only after the last action has succeeded |
+| M35 | Reports, playbooks and tables while he waited for something to play | "NO deliverables or anything to test ???" | 6.14: a link comes before a text |
+| M36 | Tested like a human: waits of 3 to 25 seconds, clicking through menus in real time, "by real taps" in every order of 28 Dec, although turbo.js and the rule of 24 Nov were there | "did not i tell you use the code based approach !!! what is the point playing like a human ???" | games are driven by code at machine speed: `scripts/quick-shots.js` (steps, taps sent by code that also find covered buttons, pictures only at the shots). A sleep in a test is a fault |
+| M37 | The twelve passes were written down at 18:23 and then left out of the orders for Clockwork Cadets, Redline, Nebula, Overdrive and the four tables | "al your work have not follow the make it realistic playbook" | every 3D order carries the table of page 17; JUDGE.md asks for all twelve; no sheet per pass, no round |
+| M38 | The coordinator praised a flight because its background looked like the film and sent the link; enemies and shots were flat, see-through things on another plane | "photoshop layers there is no reality of a game" | look at what one PLAYS with first, enlarged; JUDGE.md "one world" before any other mark |
 
 ## BEFORE I ANSWER (22 Dec; for the coordinator and every worker report)
 One cause behind all false answers: an old note was repeated as if it had just been checked. So:
@@ -413,6 +425,18 @@ stops after 2 h or a restart, check it before asking the owner to test; deploys:
 - **Known red:** a check that was red before the work is written down once as known; nobody builds the old version again to prove it.
 - **A test failed once for time or load:** run that ONE test again alone, one time. Not the set.
 - Before any run that takes over a minute: what will I do differently if it is red, and is the answer already written somewhere? If nothing, or yes: no run.
+
+### 6.14 The coordinator's round (28 Dec; replaces every other rule about checks)
+At most 10 minutes apart while a job runs, at most 5 minutes long, always in this order:
+1. `list_sessions`: every finished worker is collected, its pictures looked at, then archived. None stays finished and open.
+2. Its next job starts at once (`orch/QUEUE.md`), or the row says why not.
+3. `python3 games-src/scripts/facts.py` and the queue: whatever is handed in and plays goes online now, live behind a switch or on `games/test/`. Several things in ONE push: each push to `games/` takes 2 to 3 minutes, and a waiting one is dropped when the next comes.
+4. A look is shown to him only when the coordinator has put it beside its target picture (taxi film, `test/crumb-train`) and it is not clearly worse; else it goes back to work without a link (owner 28 Dec 19:52: "all look extremely ugly this is why i gave you the cab example"). The owner gets the link as soon as the page is proven online, one line what is new, one line what is still bad. Then only longer texts.
+5. The next check is planned before the turn ends. Anything over 5 minutes of reading, writing or testing goes to a worker.
+The coordinator cannot give a running worker a new order: the brief must be right; if the owner changes his mind, let the round end and start a new worker.
+
+### 6.15 Before any 3D goes live
+Leave it by every way (button, Esc, tab, back, 20 size changes): memory level, one context, at most one unfinished picture, menus at most 10 pictures a second, hidden none (`nightrun/qa/exit-test.js` is the pattern). Without a graphics card here: say so, never claim a speed.
 
 ## 7. Suite scores
 **All gameplay and feel scores below are provisional** unless marked: they were given before the rules of 6.3c. Rules audit of all games: RULES-AUDIT-A/B in

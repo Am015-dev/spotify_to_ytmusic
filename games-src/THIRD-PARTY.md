@@ -84,4 +84,4 @@ The other pictures are reused repo art, resized to 512 px or less (webp). Per so
 
 ## cab-9-chase (movement with weight)
 - Copyright (c) 2026 Ez Jones, MIT (text: `../.claude/skills/film-look/code/LICENSE-cab-9-chase`)
-- Used in `xw/film-act.js` (spring, knock, wobble, sparks as a function of time; rewritten for the browser), behind `?look=film`. A line in the game's credits is still to be written when the look is turned on.
+- Used in `xw/film-act.js` (spring, knock, wobble, sparks as a function of time; rewritten for the browser), only drawn when the player chooses Menu, Settings, Look: New (off by default). The credit line stands under that switch.

@@ -1,0 +1,74 @@
+<!doctype html><meta charset="utf-8"><title>bake</title>
+<style>@font-face{font-family:litho;font-weight:900;src:url(../look/litho-900.woff2) format('woff2')}body{margin:0;font:900 14px litho,sans-serif}</style>
+<script src="../look/vendor/three.min.js"></script><script src="../look/tin.js"></script><script src="../look/toys.js"></script><script src="../src/toys45.js"></script>
+<script>
+/* Dome Sweet Dome: the toys' pictures for the page. BAKE(ids of buildings) -> {stats, sheet, order, proof, ink}. */
+var BAKE = (function () { 'use strict';
+  var T = DS.T, K = DS.col, toys = DS.toys, PI = Math.PI, CELL = 256, AIR = 14, COLS = 10, r, scene, cam;
+  function env() {   // the room that the tin mirrors (as in the look)
+    var s = new T.Scene(), b = function (c, x, y, z, w, h, d) { var q = new T.Mesh(new T.BoxGeometry(w, h, d), new T.MeshBasicMaterial({ color: c, side: T.DoubleSide })); q.position.set(x, y, z); s.add(q); return q; }; b('#8f9c94', 0, 0, 0, 20, 12, 20); b('#7a5638', 0, -5.6, 0, 19, .3, 19); var w = b('#fff', -9, 2.4, 3, .2, 5, 5); w.material.color.setRGB(9, 8.6, 7.8); w = b('#fff', -4, 5.8, 5, 6, .2, 3); w.material.color.setRGB(5, 5, 5); w = b('#fff', 9, 1, 4, .2, 3, 1.4); w.material.color.setRGB(3, 3.4, 4);
+    return new T.PMREMGenerator(r).fromScene(s, .03).texture;
+  }
+  function init() {
+    r = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); r.setSize(CELL * 2, CELL * 2, false); r.toneMapping = T.NoToneMapping; r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap; r.setClearColor(0, 0); DS.material(env());
+    scene = new T.Scene(); var key = new T.DirectionalLight('#fff1d6', 2.5); key.position.set(-7, 11, 9); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); var c = key.shadow.camera; c.left = c.bottom = -4; c.right = c.top = 4; c.near = 1; c.far = 34; key.shadow.bias = -.0006; key.shadow.normalBias = .025; key.shadow.radius = 3; scene.add(key, new T.HemisphereLight('#e4f0ff', '#c79a78', 1.25));
+    cam = new T.OrthographicCamera(-1, 1, 1, -1, .1, 60);
+  }
+  function each(o, fn) { o.updateWorldMatrix(true, true); var v = new T.Vector3(), M = new T.Matrix4(); o.traverse(function (m) { if (!m.isMesh) return; var p = m.geometry.attributes.position; M.copy(m.matrixWorld); if (m.isInstancedMesh) { var I = new T.Matrix4(); m.getMatrixAt(0, I); M.multiply(I); } for (var i = 0; i < p.count; i++) fn(v.fromBufferAttribute(p, i).applyMatrix4(M)); }); }
+  /* one toy into one 256 px canvas: fitted by what the camera sees of it, a soft shadow under it */
+  function shoot(o, yaw, pitch) {
+    var dir = new T.Vector3(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)); scene.add(o); cam.position.copy(dir).multiplyScalar(20); cam.lookAt(0, 0, 0); cam.updateMatrixWorld();
+    var inv = cam.matrixWorld.clone().invert(), x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, lo = new T.Box3(), v = new T.Vector3();
+    each(o, function (p) { lo.expandByPoint(p); v.copy(p).applyMatrix4(inv); x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y); });
+    // the shadow: an ellipse on the floor under the toy
+    var cx = (lo.min.x + lo.max.x) / 2, cz = (lo.min.z + lo.max.z) / 2, rx = (lo.max.x - lo.min.x) * .58, rz = (lo.max.z - lo.min.z) * .6, ring = [];
+    for (var i = 0; i < 32; i++) { v.set(cx + Math.cos(i / 32 * 2 * PI) * rx, lo.min.y, cz + Math.sin(i / 32 * 2 * PI) * rz).applyMatrix4(inv); ring.push([v.x, v.y]); x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); y0 = Math.min(y0, v.y); }
+    var half = Math.max(x1 - x0, y1 - y0) / 2 * CELL / (CELL - 2 * AIR), mx = (x0 + x1) / 2, my = (y0 + y1) / 2; cam.left = mx - half; cam.right = mx + half; cam.bottom = my - half; cam.top = my + half; cam.updateProjectionMatrix();
+    r.render(scene, cam); scene.remove(o);
+    var c = document.createElement('canvas'); c.width = c.height = CELL; var g = c.getContext('2d'), px = function (q) { return [(q[0] - cam.left) / (2 * half) * CELL, (cam.top - q[1]) / (2 * half) * CELL]; };
+    var P = ring.map(px), sx = 0, sy = 0; P.forEach(function (q) { sx += q[0] / 32; sy += q[1] / 32; });
+    var w = 0, h = 0; P.forEach(function (q) { w = Math.max(w, Math.abs(q[0] - sx)); h = Math.max(h, Math.abs(q[1] - sy)); });
+    g.save(); g.translate(sx, Math.min(sy, CELL - h - 4)); g.scale(w, h); var gr = g.createRadialGradient(0, 0, 0, 0, 0, 1); gr.addColorStop(0, 'rgba(43,32,80,.42)'); gr.addColorStop(.6, 'rgba(43,32,80,.3)'); gr.addColorStop(1, 'rgba(43,32,80,0)'); g.fillStyle = gr; g.beginPath(); g.arc(0, 0, 1, 0, 7); g.fill(); g.restore();
+    g.imageSmoothingQuality = 'high'; g.drawImage(r.domElement, 0, 0, CELL, CELL); return c;
+  }
+  function stat(m) { var g = m.geometry, b = new T.Box3().setFromBufferAttribute(g.attributes.position), nan = ['position', 'normal', 'uv', 'color', 'mr'].some(function (a) { return Array.prototype.some.call(g.attributes[a].array, function (x) { return !isFinite(x); }); }); return { w: b.max.x - b.min.x, h: b.max.y, d: b.max.z - b.min.z, y0: b.min.y, tris: g.index.count / 3, nan: nan }; }
+  function mesh(fn) { var s = DS.sheet(); fn(s); return s.mesh(); }
+  function inst(fn, col) { var s = DS.sheet(); fn(s); var m = new T.InstancedMesh(s.geo(), DS.mat(), 1); m.setMatrixAt(0, new T.Matrix4()); m.setColorAt(0, new T.Color(col)); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; return m; }
+  function folk(armL, armR) { var g = new T.Group(); g.add(inst(function (s) { toys.body(s); }, K.RED)); [[-1, armL], [1, armR]].forEach(function (q) { var a = inst(function (s) { toys.hand(s); }, K.RED); a.position.set(q[0] * .11, .19, .02); a.rotation.z = q[0] * q[1]; g.add(a); }); return g; }
+  function robot(mad) {
+    var R = toys.robot(), g = new T.Group(); g.add(R.g); R.g.rotation.y = -.42;
+    if (mad) { R.eyes.forEach(function (e, i) { e.material.color.set('#ff3b2a'); e.material.emissive.set('#8a0d05'); e.scale.setScalar(i ? .72 : 1.34); }); R.arms[0].rotation.x = -2.4; R.arms[0].rotation.z = -.5; R.arms[1].rotation.x = -1.5; R.head.rotation.z = -.16; R.key.rotation.z = .9; }
+    else { R.arms[1].rotation.x = -.4; R.key.rotation.z = .25; }
+    return g;
+  }
+  var ICONS = {
+    coin: function () { var g = new T.Group(); g.add(mesh(function (s) { s.as('satin').at(0, .5, 0, Math.PI / 2).turn([[0, -.07], [.5, -.07], [.5, -.07], [.5, .07], [.5, .07], [.41, .07], [.39, .045], [0, .045]], { segs: 32, cell: 'clean', cols: ['#e0a52e', '#e0a52e', '#e0a52e', '#e0a52e', '#e0a52e', '#ffe27a', '#ffcc3d', '#ffcc3d'] }); s.at(); for (var i = 0; i < 2; i++) s.at((i ? 1 : -1) * .13, .61, .07, 0, 0, 0, [1, 1.45, .6]).ball(.055, { segs: 8, rows: 5, cell: 'clean', col: '#8a5d14' }); var p = []; for (var k = 0; k <= 10; k++) { var a = Math.PI + .35 + k / 10 * (Math.PI - .7); p.push([Math.cos(a) * .24, .52 + Math.sin(a) * .24, .075]); } s.at().pipe(p, .038, { cell: 'clean', col: '#8a5d14' }); })); return g; },
+    meal: function () { return mesh(function (s) { s.turn([[0, 0], [.24, 0], [.24, 0], [.26, .06], [.26, .06], [.5, .24], [.62, .46], [.66, .48], [.66, .52], [.58, .52], [.55, .44]], { segs: 24, cell: 'clean', cols: ['#fff', '#fff', '#fff', '#fff', '#fff', '#3f7fc4', '#3f7fc4', '#fff', '#fff', '#fff', '#fff'] }).turn([[.56, .45], [0, .45]], { segs: 24, cell: 'soupTop' }); s.as('steel').at().pipe([[.08, .44, .1], [.48, .72, 0], [.8, .98, -.08]], [.04, .035, .06], { cell: 'plain' }).at(.84, 1.0, -.09, 0, 0, -.9, [1, .35, 1]).ball(.1, { segs: 8, rows: 4, cell: 'plain' }).as('tin'); [-.18, .14].forEach(function (x) { s.at().pipe([[x, .66, 0], [x + .08, .8, 0], [x - .02, .94, 0], [x + .06, 1.08, 0]], .03, { cell: 'clean', col: '#fbf4e2' }); }); }); },
+    crate: function () { return mesh(function (s) { toys.crate(s); }); },
+    plan: function () { return mesh(function (s) { var roll = function (x, y, z, rz) { s.at(x, y, z, 0, 0, rz).turn([[0, -.55], [.15, -.55], [.15, -.55], [.15, .55], [.15, .55], [0, .55]], { segs: 18, cell: 'clean', col: '#3f7fc4' }).turn([[.16, .45], [.17, .5], [.16, .55]], { segs: 18, col: '#2d5590', cell: 'clean' }).turn([[.02, .556], [.14, .556]].reverse(), { segs: 14, cell: 'clean', col: '#cfe2f7' }).turn([[.06, .558], [.1, .558]].reverse(), { segs: 14, cell: 'clean', col: '#2d5590' }).turn([[.162, -.06], [.165, 0], [.162, .06]], { segs: 18, col: '#d8382c', cell: 'clean' }); }; roll(0, .5, 0, -1.02); s.at(); s.both([-.38, .04, .2], [.5, .04, .2], [.42, .36, .0], [-.2, .68, -.05], 'clean', '#5b9be0'); [0, 1].forEach(function (i) { s.at().pipe([[-.2 + i * .1, .14 + i * .14, .2 - i * .08], [.3 - i * .12, .14 + i * .14, .2 - i * .08]], .012, { segs: 4, cell: 'clean', col: '#fff' }); }); }); },
+    person: function () { var g = folk(.55, 2.55); return g; },
+    leave: function () { var g = folk(2.7, 2.7); g.add(mesh(function (s) { toys.parachute(s); })); return g; },
+    agenda: function () { return mesh(function (s) { s.box(.86, 1.2, .08, { cell: 'clean', col: '#d8382c', e: .03, under: 'clean' }); s.at().quad([-.34, .26, .043], [.34, .26, .043], [.34, .94, .043], [-.34, .94, .043], 'flag'); [[-.35, .09, .35, .09], [.35, .09, .35, 1.11], [.35, 1.11, -.35, 1.11], [-.35, 1.11, -.35, .09]].forEach(function (q) { s.pipe([[q[0], q[1], .045], [q[2], q[3], .045]], .022, { cell: 'clean', col: '#f7e9c8' }); }); }); },
+    favour: function () { return mesh(function (s) { [-1, 1].forEach(function (i) { var p = []; for (var k = 0; k <= 14; k++) { var a = k / 14 * 6.2832, u = .3 - .3 * Math.cos(a); p.push([i * (.07 + u), .7 + Math.sin(a) * .24 * (.35 + u), 0]); } s.at().pipe(p, .085, { segs: 8, cell: 'clean', col: '#d8382c' }).pipe([[i * .06, .66, 0], [i * .24, .36, .02], [i * .36, .06, .02]], [.09, .11, .13], { segs: 8, cell: 'clean', col: '#a9231c' }); }); s.at(0, .7, .03).ball(.16, { segs: 12, rows: 7, cell: 'clean', col: '#e8574a' }); }); },
+    rule: function () { return mesh(function (s) { s.at().box(.5, .08, .36, { cell: 'clean', col: '#4fa34c', under: 'clean' }).at(0, .05, -.04).box(.12, .7, .1, { cell: 'card' }).at(0, .6, .03).box(.96, .6, .08, { cell: 'clean', col: '#d8382c', under: 'clean' }).at(0, .66, .075).box(.84, .48, .02, { cell: 'clean', col: '#f7e9c8', e: 0 }); [.98, .87, .76].forEach(function (y, i) { s.at(i === 2 ? -.1 : 0, y, .09).box(i === 2 ? .44 : .64, .045, .01, { cell: 'clean', col: '#2a2433', e: 0 }); }); s.at(); }); },
+    idea: function () { return mesh(function (s) { s.as('brass').turn([[0, 0], [.1, 0], [.19, .08], [.19, .36], [.19, .36], [0, .36]], { segs: 18, cell: 'brass' }); [.14, .23, .31].forEach(function (y) { var p = []; for (var i = 0; i <= 14; i++) { var a = i / 14 * 6.2832; p.push([Math.sin(a) * .2, y + Math.sin(a) * .02, Math.cos(a) * .2]); } s.at().pipe(p, .025, { segs: 5, cell: 'brass' }); }); s.as('satin').at(0, .34, 0).turn([[.17, 0], [.2, .14], [.36, .34], [.5, .58], [.52, .76], [.46, .98], [.3, 1.14], [0, 1.22]], { segs: 24, cell: 'clean', col: '#ffd84a' }); s.at().pipe([[-.1, .5, .24], [-.18, .96, .5], [-.06, 1.12, .5], [0, .96, .53], [.06, 1.12, .5], [.18, .96, .5], [.1, .5, .24]], .022, { segs: 4, cell: 'clean', col: '#a9231c' }); }); }
+  };
+  var VIEW = { echo: [.08, .26], dock: [.24, .26], coin: [.35, .2], agenda: [.3, .16], rule: [.3, .2], favour: [.15, .12], person: [.25, .2], leave: [.3, .14], robot: [.35, .24], 'robot-mad': [.35, .24] };
+  function words(ids, names, cells, size, ink) {
+    var rows = Math.ceil(ids.length / COLS), lab = 24, c = document.createElement('canvas'); c.width = COLS * size; c.height = rows * (size + lab); var g = c.getContext('2d'); g.fillStyle = '#f7e9c8'; g.fillRect(0, 0, c.width, c.height);
+    ids.forEach(function (id, i) { var x = i % COLS * size, y = Math.floor(i / COLS) * (size + lab), q = cells[id]; if (ink) { q = document.createElement('canvas'); q.width = q.height = CELL; var h = q.getContext('2d'); h.drawImage(cells[id], 0, 0); var d = h.getImageData(0, 0, CELL, CELL), a = d.data; for (var k = 0; k < a.length; k += 4) { a[k] = 42; a[k + 1] = 36; a[k + 2] = 51; a[k + 3] = a[k + 3] > 180 ? 255 : 0; } h.putImageData(d, 0, 0); } g.drawImage(q, x, y, size, size); g.fillStyle = '#2a2433'; g.textAlign = 'center'; g.font = '900 ' + (ink ? 13 : 17) + 'px litho, sans-serif'; g.fillText(names[id] || id, x + size / 2, y + size + 14, size - 6); });
+    return c;
+  }
+  return function (buildings, names) {
+    return document.fonts.load('900 20px litho').then(function () {
+      init(); var ids = buildings.concat(['robot', 'robot-mad']).concat(Object.keys(ICONS)), cells = {}, stats = {}, order = {}, sheet = document.createElement('canvas'); sheet.width = COLS * CELL; sheet.height = Math.ceil(ids.length / COLS) * CELL; var g = sheet.getContext('2d');
+      ids.forEach(function (id, i) {
+        var o; if (i < buildings.length) { o = toys.make(id); stats[id] = stat(o); } else o = id === 'robot' ? robot(false) : id === 'robot-mad' ? robot(true) : ICONS[id]();
+        var view = VIEW[id] || [.5, .36]; cells[id] = shoot(o, view[0], view[1]); order[id] = [i % COLS, Math.floor(i / COLS)]; g.drawImage(cells[id], order[id][0] * CELL, order[id][1] * CELL);
+      });
+      var jpg = function (c) { var q = .86, u; do { u = c.toDataURL('image/jpeg', q); q -= .06; } while (u.length * .75 > 390000 && q > .3); return u; };
+      return { stats: stats, order: order, sheet: sheet.toDataURL('image/webp', .9), proof: jpg(words(ids, names, cells, 200)), ink: jpg(words(ids, names, cells, 128, true)) };
+    });
+  };
+})();
+</script>
