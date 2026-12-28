@@ -1008,6 +1008,15 @@ html.ph #ob:has(#obmid .intro) #dicewrap,html.ph #ob:has(#obmid .intro) #obact{v
 @media (max-height:700px){html.ph #choice .bfintro .goal .how{display:none}html.ph #choice .bfintro .goal{margin:4px 0 0}}
 html.sk #choice .intro .acts .btn.primary{color:#1a1320!important;text-shadow:0 1px 0 rgba(255,255,255,.35)!important}   /* gate contrast: light text on the orange go-button art was 2.98:1; dark text is 5+:1 on every part of the art */
 
+/* what the rival did, held until a tap; high on the board, clear of the dice */
+#brival{position:fixed;left:8px;top:calc(var(--sat,0px) + 64px);z-index:28;display:flex;flex-direction:column;gap:2px;max-width:min(330px,calc(100vw - 16px));max-height:34vh;overflow:auto;padding:8px 12px;border-radius:14px;border:3px solid #1a1320;background:#fff6dc;color:#1a1320;font:800 15px/1.25 Nunito,sans-serif;text-align:left;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+#brival small{font:700 13px/1.2 Nunito,sans-serif;opacity:.7}
+html:not(.ph) #brival{left:auto;right:8px;top:80px}
+/* the line under the dice keeps two lines of room, so the dice stay where they are */
+html.ph.ph-p #ob #obline :is(#bline:not(.hid),#fgline:not([hidden])){min-height:66px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;text-align:center}
+/* phones: a short strip just under the score chips, clear of the city's middle */
+html.ph.ph-p #brival{right:8px;max-width:none;max-height:34vh;top:calc(var(--sat,0px) + 54px);flex-flow:row wrap;gap:0 10px;padding:4px 10px;font-size:13px}
+
 /* ===== Play on the board (see onboard.js): dice, Roll, SMASH!, End turn, painted cards for sale, your cards, questions ===== */
 #ob{position:absolute;inset:0;overflow:clip;z-index:6;pointer-events:none;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:10px;padding:0 14px calc(10px + var(--sab,0px));box-sizing:border-box;--dw:max(44px,min(60px,calc((var(--obw,360px) - 44px)/6.3)))}
 #ob button,#ob .die,#ob #choice{pointer-events:auto}
@@ -1097,9 +1106,37 @@ html.ph #ob #obown{top:48px}
 #ob.ondice #obmid{top:auto;bottom:var(--mb);transform:none}
 #ob #obmid #choice{position:relative;display:block;width:min(430px,100%);max-height:min(78%,560px);overflow:auto;overflow-x:hidden;margin:0;box-sizing:border-box;border:4px solid #1a1320;border-top-color:var(--red,#e0453a);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.6);background:var(--card,#fff6dc);color:#1a1320;overscroll-behavior:contain;padding:10px 12px 12px}
 #ob #obmid #choice.hidden{display:none}
-#ob.ondice #obmid #choice .mdice{display:none}   /* the same dice lie full size in the tray below; the small row was half hidden by the buttons */
 #ob #obmid #choice .acts{display:grid;gap:8px}
 #ob #obmid #choice .btn{min-height:50px}
+/* ONE RULE FOR EVERY QUESTION BOX (popup-test.js): it may use the whole screen under the top bar (never less, never more); it covers the dice only as far as it needs to; only a long list scrolls */
+#ob#ob #obmid:not(:has(.intro)){position:fixed;top:calc(var(--bar,56px) + 6px);bottom:calc(8px + var(--sab,0px));left:8px;right:8px;transform:none;align-items:center}
+html.ph-l #ob#ob #obmid:not(:has(.intro)){right:166px}
+html.ph-p #ob#ob #obmid:not(:has(.intro)){align-items:flex-start}
+#ob#ob #obmid:not(:has(.intro)) #choice{max-height:100%;scroll-padding:3.4em 0 8px}
+html:has(#choice:not(.hidden):not(:empty)) :is(#brival,#curse,#ccbanner,#bsub,#moment){visibility:hidden}   /* nothing lies over a question */
+#ob#ob #choice .mdice{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:4px 0}
+#ob#ob #choice .mdice .die.sm{width:40px;height:40px;min-width:0;min-height:0}
+/* phones: a card's words take the full width, its picture is a thumbnail beside the name; short screens pack tighter */
+html.ph #ob#ob #choice .btn img.evopic{float:left;width:48px;max-height:none;margin:0 6px 2px 0;border-radius:6px}
+html.ph #ob#ob #choice .acts:has(.evopic) .btn{padding:5px 8px;line-height:1.15;font-size:15px}
+html.ph #ob#ob #choice .acts:has(.evopic) .btn small{font-size:14px;line-height:1.15}
+@media (max-height:700px){
+html.ph #ob#ob #choice{padding:8px 10px 10px}
+html.ph #ob#ob #choice h2{font-size:1.25rem;margin:0 0 4px}
+html.ph #ob#ob #choice p{margin:2px 0;line-height:1.2}
+html.ph #ob#ob #choice .mdice .die.sm{width:30px;height:30px}
+html.ph #ob#ob #choice .acts{gap:6px;margin-top:4px}
+html.ph #ob#ob #choice .acts .btn{min-height:44px;padding:4px 8px;line-height:1.15}
+}
+@media (max-height:600px){
+html.ph #ob#ob #obmid:not(:has(.intro)){top:calc(var(--bar,56px) + 2px);bottom:2px;left:4px;right:4px}
+html.ph #ob#ob #choice{padding:4px 8px 6px}
+html.ph #ob#ob #choice .btn img.evopic{display:none}
+html.ph #ob#ob #choice :is(p,.btn,.btn small,.recchip){font-size:14px!important;line-height:1.15}
+html.ph #ob#ob #choice .acts{gap:4px}
+html.ph #ob#ob #choice .acts .btn{padding:3px 6px}
+}
+@media (min-width:700px){html:not(.ph) #ob#ob #choice .btn img.evopic{float:left;width:120px;margin:2px 10px 2px 0}}
 /* feedback line (desktop; the phone has its own line) */
 #ob #obtoast{left:50%;top:10px;transform:translateX(-50%);max-width:calc(100% - 20px);padding:6px 14px;border-radius:999px;background:#ffd23f;color:#1a1320;border:2px solid #1a1320;font:900 15px/1.2 Nunito,sans-serif;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap;z-index:7}
 #ob #obtoast.on{opacity:1}
@@ -2173,6 +2210,8 @@ html.ph-p #ob #obcard .obbig>:not(.obbtns){grid-column:1}
 html.ph-p #ob #obcard .obbig .obbtns{grid-column:2;grid-row:1/6;flex-direction:column;margin:0;align-self:center}
 html.ph-p #ob #obcard .obbig .obbtns .btn{min-width:96px}
 html.ph-p #ob #obcard .obbig .cost{display:none}
+#pppreview.on{min-height:54px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;column-gap:4px}
+.die.kept[data-lab]:not([data-lab="KEEP"])>.kp,.die.kept[data-lab^="ENERGY"]::before{content:'KEEP';width:auto;height:auto;padding:0 5px;border-radius:7px;font:900 10px/16px Nunito,sans-serif;right:-8px;top:-10px}
 
 /* ===== PC layout (owner 19 Dec: title unreadable on flat purple, stretched art, dice covered by a navy box, Roll/SMASH misplaced).
    Desktop only (html without .ph, >= 900 px wide); the phone layout is untouched. Loaded last by build.py. ===== */
@@ -2261,7 +2300,7 @@ html:not(.ph) .dlg.start>.acts .btn.primary>span{font-size:26px!important}
 html:not(.ph) #tags .tag{font-size:16px}
 }
 /* ---- 19 Dec pass: the opening card is a top sheet over the skyline, never over the arena; caption readable from a chair ---- */
-html:not(.ph) #ob #obmid:has(.intro){top:auto;bottom:calc(var(--dw,96px) + 72px);left:16px;right:16px;transform:none}
+html:not(.ph) #ob #obmid:has(.intro){top:auto;bottom:calc(var(--dw,96px) + 72px);left:250px;right:16px;transform:none}
 html:not(.ph) #ob #obmid #choice.box:has(.intro){width:min(1080px,100%);max-height:none;padding:14px 20px}
 html:not(.ph) #ob #obmid #choice .intro{display:grid;grid-template-columns:minmax(200px,250px) minmax(0,1fr) 220px;column-gap:22px;row-gap:6px;align-items:center}
 html:not(.ph) #ob #obmid #choice .intro>h2{grid-column:1;grid-row:1;font-size:28px;margin:0}
@@ -2521,9 +2560,10 @@ html.ph.ph-p .gx-dock #bfrace:not([hidden]){right:auto;width:100%;max-width:100v
 html.ph.ph.ph #ob #choice:not(:has(.intro))>h2{position:sticky;top:-14px;z-index:2;background:#fff6e0;padding:6px 0 4px}   /* a long question scrolls under its headline */
 html.ph-p #obcard.look{align-items:flex-end;padding-bottom:128px!important}
 /* a question never sticks out over the top of the board; one with pictures lies over the dice, which are used by then */
-html.ph-p.ph.ph #ob #obmid:not(:has(.intro)){top:6px;transform:none;align-items:flex-end}html.ph-p.ph.ph #ob:not(.ondice) #obmid:not(:has(.intro)){bottom:10px;align-items:center}
-html.ph-p.ph.ph #ob #obmid #choice:not(:has(.intro)){max-height:100%}
-html.ph-p.ph.ph #ob#ob #obmid:has(.evopic){bottom:10px}html.ph-p.ph.ph #ob:has(#choice:not(.hidden) .evopic) #dicewrap{visibility:hidden}
+
+/* choice sheets: buttons never float over the words; the whole sheet scrolls */
+html.ph.ph body #ob #obmid #choice .acts{position:static;margin-bottom:0;padding-bottom:4px}
+html.ph.ph body #ob #obmid #choice>*{flex:none;max-height:none}
 
 /* ===== First game (first.js): what is not taught yet is not on the table; one line; one window at the end of a stage ===== */
 html.fg1 #pacts [data-act="sweep"],html.fg2 #pacts [data-act="sweep"]{display:none!important}
@@ -2541,6 +2581,8 @@ html:not(.ph) #fgline{top:72px;font-size:22px;padding:12px 26px;max-width:900px}
 #fgend .acts .btn{flex:1;min-height:52px;margin:0;font-size:18px}
 html:not(.ph) #fgend{align-items:center}
 html:not(.ph) #fgend .fgcard{padding:28px 34px;font-size:20px}
+#fgend{align-items:flex-start!important;padding-top:calc(var(--sat,0px) + 64px)}
+#fgline::before{content:attr(data-stage);display:block;flex:none;width:100%;font-size:13px;font-weight:800;opacity:.65;line-height:1.1}
 
 /* ===== The reading pages: menu, settings, rules, log, cards, monsters, options, result (owner 22 Dec: "unreadable, font colours, alignment").
    A comic page: flat cream ground, ink letters, a yellow caption strip on top. No picture, texture, glow or shadow behind text.
@@ -5841,7 +5883,7 @@ const CARDS={
  egg:{n:'Egg Clutch',c:7,t:'K',v:5,x:'If you are knocked out, discard all your cards, lose all your stars, leave the city and hatch again with 10 hearts.'},
  vjets:{n:'Vapor Jets',c:5,t:'K',v:4,x:'You lose no hearts when you choose to yield the city.'},
  lab:{n:'Garage Lab',c:2,t:'K',v:2,x:'In your buy step you may peek at the top card of the deck, then buy it or put it back.'},
- meta:{n:'Shed Skin',c:3,t:'K',v:2,x:'At the end of your turn you may discard any of your Keep cards to gain their full cost in energy.'},
+ meta:{n:'Shed Skin',c:3,t:'K',v:2,x:'At the end of your turn you may throw away Keep cards (cards that stay with you) and gain their full cost in energy.'},
  mimic:{n:'Copycat Gland',c:8,t:'K',v:5,x:'Pick a Keep card any monster has: this card copies it. At the start of your turn you may pay 1 energy to copy a different one.'},
  cell:{n:'Power Cell',c:3,t:'K',v:4,x:'When you buy this, put 6 energy from the bank on it. At the start of your turn move 2 of them to your pool. Discard it when it is empty.'},
  nova:{n:'Nova Roar',c:7,t:'K',v:6,x:'Your claws hit every other monster, wherever they are.'},
@@ -6056,7 +6098,7 @@ Object.values(EVO).forEach(E=>{if(E.kws)E.kw=E.kws.map(w=>KWN[w]).join('/')});
 /* MONS index -> evolution group (Glacyx 1, Squidrik 2, Voltusk 3, Shroomhulk 4, Magmaw 5, Boltbox 6, Cortexa 62, Clampede 63, Bramblebat 61) */
 
 /* one-line gist shown in bold above each evolution's full text */
-const EVOG={11:'Hit the city monster and blank one of its dice faces',12:'Buy from the discard pile at 1 ⚡ off',13:'Play one of the top 3 deck cards for free',14:'Everyone else rolls 1 die fewer',15:'Pay 1 ⚡ to protect a die from tampering',16:'One roll each, and nobody can yield',17:'+1 star whenever you take or hold the city',18:"Copy another monster's permanent evolution",21:'Gain 2 star right now',22:'A free Keep card (cost 4 or less)',23:'1 ⚡ for every heart you lost this turn',24:'3 free swaps of the cards for sale',25:'Three 2s also hit everyone for 1',26:'Bet 2 ⚡ on a big claw roll',27:'Once a turn, 1 ⚡ buys 1 heart',28:'Buy Keep cards at half price (they may fall off)',31:'Come back from a K.O. with 9 ♥ and 9 star',32:'Everyone pays you 1 ⚡ or 1 star',33:'Everyone else loses 1 heart',34:'One roll only, but it counts double',35:'Trade some damage for their stars and ⚡',36:"Sneak into Downtown on someone else's turn",37:'+1 star whenever you roll a 1',38:'+1 claw whenever you roll a 1',41:'Take Downtown the moment it empties',42:'Lose no hearts this turn',43:'Hit the city and stay out: take another turn',44:'Gain 2 hearts right now',45:'Force the monsters you hit out of the city',46:'+1 star each turn you wound someone',47:'+1 star entering or starting in the city',48:'+1 star every turn you hold the city (lose all if you leave)',51:'Lose no hearts this turn',52:'Gain 2 ⚡ and 1 heart right now',53:'Everyone else loses 2 star',54:'Turn all dice of one face into another',55:'Starting in the city costs everyone else 1 star',56:'Whoever hurts you loses 1 star',57:'Once a turn, turn a die into a claw',58:'Once a turn, turn a die into a 1 or a 2',61:'Your claws hit 2 harder this turn',62:'1 ⚡ for each claw you rolled',63:'+3 star and +2 ⚡ whenever a monster falls',64:'Skip a turn to repair: +4 ♥ and +2 ⚡',65:'Hitting the city also hits the others outside',66:'Hit back when you are hurt',67:'Big hits hit 1 harder',68:'Mark an attacker: it takes +1 from you',611:'Survive one K.O. (then roll one die fewer)',612:'Survive one K.O. (then roll one die fewer)',613:'Pay 1 ⚡: swap 2 dice for one die of any face',614:'Exactly 3 damage heals you instead',615:'Three 3s steal a star from the leader',616:'Three of a kind also hits everyone for 1',617:'Three hearts heal 3 extra',618:'Three energy: your next card is 3 ⚡ cheaper',621:'Pay 6 ⚡ for another Brainjack token',622:'Once a turn, reroll your energy dice',623:'+1 star whenever someone scores 4+  star at once',624:'Leaving the city pays 2 ⚡ or 2 hearts',625:"Copy another monster's healing and energy",626:'Rivals may pledge 4 star to you',627:"Reroll 3 of a rival's dice",628:'A rival loses all its claws',631:'A slinking strike that also costs the city 1 star',632:'1 ⚡: turn a heart into a claw',633:"Take a card from a rival's evolution deck",634:'Monsters you wound drop their cards',635:'Shrug off one big heart loss',636:'Lock on to the richest monster with 2 extra claws',637:'Big hits on you poison everyone',638:'Take an encore turn (costs 2 star, 2 ♥, 2 ⚡)'};
+const EVOG={11:'Hit the city monster and blank one of its dice faces',12:'Buy from the discard pile at 1 ⚡ off',13:'Play one of the top 3 deck cards for free',14:'Everyone else rolls 1 die fewer',15:'Pay 1 ⚡ to protect a die from tampering',16:'One roll each, and nobody can yield',17:'+1 star whenever you take or hold the city',18:"Copy another monster's permanent evolution",21:'Gain 2 star right now',22:'A free Keep card (cost 4 or less)',23:'1 ⚡ for every heart you lost this turn',24:'3 free swaps of the cards for sale',25:'Three 2s also hit everyone for 1',26:'Bet 2 ⚡ on a big claw roll',27:'Once a turn, 1 ⚡ buys 1 heart',28:'Buy Keep cards at half price (they may fall off)',31:'Come back from a K.O. with 9 ♥ and 9 stars',32:'Everyone pays you 1 ⚡ or 1 star',33:'Everyone else loses 1 heart',34:'One roll only, but it counts double',35:'Trade some damage for their stars and ⚡',36:"Sneak into Downtown on someone else's turn",37:'+1 star whenever you roll a 1',38:'+1 claw whenever you roll a 1',41:'Take Downtown the moment it empties',42:'Lose no hearts this turn',43:'Hit the city and stay out: take another turn',44:'Gain 2 hearts right now',45:'Force the monsters you hit out of the city',46:'+1 star each turn you wound someone',47:'+1 star entering or starting in the city',48:'+1 star every turn you hold the city (lose all if you leave)',51:'Lose no hearts this turn',52:'Gain 2 ⚡ and 1 heart right now',53:'Everyone else loses 2 star',54:'Turn all dice of one face into another',55:'Starting in the city costs everyone else 1 star',56:'Whoever hurts you loses 1 star',57:'Once a turn, turn a die into a claw',58:'Once a turn, turn a die into a 1 or a 2',61:'Your claws hit 2 harder this turn',62:'1 ⚡ for each claw you rolled',63:'+3 star and +2 ⚡ whenever a monster falls',64:'Skip a turn to repair: +4 ♥ and +2 ⚡',65:'Hitting the city also hits the others outside',66:'Hit back when you are hurt',67:'Big hits hit 1 harder',68:'Mark an attacker: it takes +1 from you',611:'Survive one K.O. (then roll one die fewer)',612:'Survive one K.O. (then roll one die fewer)',613:'Pay 1 ⚡: swap 2 dice for one die of any face',614:'Exactly 3 damage heals you instead',615:'Three 3s steal a star from the leader',616:'Three of a kind also hits everyone for 1',617:'Three hearts heal 3 extra',618:'Three energy: your next card is 3 ⚡ cheaper',621:'Pay 6 ⚡ for another Brainjack token',622:'Once a turn, reroll your energy dice',623:'+1 star whenever someone scores 4+  star at once',624:'Leaving the city pays 2 ⚡ or 2 hearts',625:"Copy another monster's healing and energy",626:'Rivals may pledge 4 star to you',627:"Reroll 3 of a rival's dice",628:'A rival loses all its claws',631:'A slinking strike that also costs the city 1 star',632:'1 ⚡: turn a heart into a claw',633:"Take a card from a rival's evolution deck",634:'Monsters you wound drop their cards',635:'Shrug off one big heart loss',636:'Lock on to the richest monster with 2 extra claws',637:'Big hits on you poison everyone',638:'Take an encore turn (costs 2 star, 2 ♥, 2 ⚡)'};
 const MEVO=[3,2,5,4,6,1,62,63,61];
 /* all: also our retired cards, so their owner is still found in an old save (box-data.js) */
 const evoDeckOf=(m,all)=>{const g=MEVO[m];if(typeof EVODECK!=='undefined'&&EVODECK[g])return EVODECK[g].concat(all?EVOOLD[g]:[]);return [1,2,3,4,5,6,7,8].map(k=>g*10+k)};
@@ -6560,6 +6602,11 @@ function resolve(){const roller=cur();if(G.phase!=='roll')return;G.phase='resolv
   if(G.tf.skipWin){doResolve(roller);return}
   seq(preResolve(roller),(f,next)=>{if(G.winner||G.phase==='roll'){next();return}f(next)},()=>{if(G.phase==='roll'){UI.busy=false;refresh();return}if(G.winner){UI.busy=false;refresh();return}
     brainjackWindow(roller,p=>doResolve(p))})}
+/* a computer rival changed my dice: say which die became what and wait for a tap */
+const meddleFaces=()=>G.dice.map(d=>d.f);
+function tellMeddle(r,q,card,was,next){const ch=G.dice.map((d,k)=>d.f===was[k]?null:`${fname(was[k])} → ${fname(d.f)}`).filter(Boolean);
+  if(!ch.length||!isHuman(r.i)||isHuman(q.i)){next();return}
+  ask(r.i,`${mname(q)} uses ${card}`,`${mname(q)} changed your dice: ${ch.join(', ')}.`,[{k:'ok',l:'OK'}],()=>'ok',()=>next(),{dice:true})}
 /* other monsters may meddle with the dice after the last roll */
 function preResolve(r){const Q=[];boxTeam(r,Q);
   if(hasE(r,15)&&r.en>=1)Q.push(next=>askDie(r.i,evoName(15),'Pay 1 energy to freeze one of your dice? It cannot be changed, and the others must use it as it is, until your next turn.',null,()=>aiIceLock(r),k=>{if(k>=0){r.en--;G.dice[k].fz=true;G.ice={o:r.i,f:G.dice[k].f};cov('evo:15');lg(r.i,`${mname(r)} locks a ${fname(G.dice[k].f)} in ice.`)}next()},true));
@@ -6567,11 +6614,11 @@ function preResolve(r){const Q=[];boxTeam(r,Q);
   others(r).forEach(q=>{
     boxMeddle(q,r,Q);
     if(has(q,'c_cheer'))Q.push(next=>{if(!q.alive){next();return}ask(q.i,'Pom-Poms',`Cheer for ${mname(r)}? It adds a claw to its roll.`,[{k:'y',l:'Cheer! (+1 claw)'},{k:'n',l:'No'}],()=>aiCheer(q,r)?'y':'n',k=>{if(k==='y'){G.tf.cheer=(G.tf.cheer||0)+1;cov('cost:cheer');lg(q.i,`${mname(q)} cheers for ${mname(r)}.`)}next()})});
-    if(has(q,'probe'))Q.push(next=>{if(!q.alive||!has(q,'probe')){next();return}askDie(q.i,CARDS.probe.n,`Reroll one of ${mname(r)}'s dice? (If it comes up a heart, discard this card.)`,d=>d.t!=='f',()=>aiMeddle(q,r),k=>{if(k>=0){const d=G.dice[k];d.f=faceOf(d);cov('card:probe');lg(q.i,`${mname(q)} peeks into ${mname(r)}'s mind and rerolls a die: ${fname(d.f)}.`);if(d.f==='H'&&!d.t){discardCard(q,'probe');lg(q.i,'A heart! The Mind Peek is discarded.')}}next()},true)});
-    if(has(q,'c_witch'))Q.push(next=>{if(!q.alive||!willWound(r,q)){next();return}askDie(q.i,COSTUMES.c_witch.n,`${mname(r)} is about to wound you. Reroll one of its dice?`,d=>d.t!=='f',()=>aiMeddle(q,r,true),k=>{if(k>=0){const d=G.dice[k];d.f=faceOf(d);cov('cost:witch');lg(q.i,`${mname(q)} hexes a die of ${mname(r)}: ${fname(d.f)}.`)}next()},true)});
-    if(inHand(q,627)>=0)Q.push(next=>{if(!q.alive||inHand(q,627)<0){next();return}ask(q.i,evoName(627),`Play ${evoName(627)} and reroll 3 of ${mname(r)}'s dice?`,[{k:'y',l:'Play it'},{k:'n',l:'No'}],()=>aiPuppet(q,r)?'y':'n',k=>{if(k!=='y'){next();return}
+    if(has(q,'probe'))Q.push(next=>{const was=meddleFaces(),nx=next;next=()=>tellMeddle(r,q,CARDS.probe.n,was,nx);if(!q.alive||!has(q,'probe')){next();return}askDie(q.i,CARDS.probe.n,`Reroll one of ${mname(r)}'s dice? (If it comes up a heart, discard this card.)`,d=>d.t!=='f',()=>aiMeddle(q,r),k=>{if(k>=0){const d=G.dice[k];d.f=faceOf(d);cov('card:probe');lg(q.i,`${mname(q)} peeks into ${mname(r)}'s mind and rerolls a die: ${fname(d.f)}.`);if(d.f==='H'&&!d.t){discardCard(q,'probe');lg(q.i,'A heart! The Mind Peek is discarded.')}}next()},true)});
+    if(has(q,'c_witch'))Q.push(next=>{const was=meddleFaces(),nx=next;next=()=>tellMeddle(r,q,COSTUMES.c_witch.n,was,nx);if(!q.alive||!willWound(r,q)){next();return}askDie(q.i,COSTUMES.c_witch.n,`${mname(r)} is about to wound you. Reroll one of its dice?`,d=>d.t!=='f',()=>aiMeddle(q,r,true),k=>{if(k>=0){const d=G.dice[k];d.f=faceOf(d);cov('cost:witch');lg(q.i,`${mname(q)} hexes a die of ${mname(r)}: ${fname(d.f)}.`)}next()},true)});
+    if(inHand(q,627)>=0)Q.push(next=>{const was=meddleFaces(),nx=next;next=()=>tellMeddle(r,q,evoName(627),was,nx);if(!q.alive||inHand(q,627)<0){next();return}ask(q.i,evoName(627),`Play ${evoName(627)} and reroll 3 of ${mname(r)}'s dice?`,[{k:'y',l:'Play it'},{k:'n',l:'No'}],()=>aiPuppet(q,r)?'y':'n',k=>{if(k!=='y'){next();return}
       q.hand.splice(q.hand.indexOf(627),1);q.edisc.push(627);cov('evo:627');let left=3;const one=()=>{if(left--<=0){next();return}askDie(q.i,evoName(627),`Pick a die of ${mname(r)} to reroll (${left+1} left).`,d=>d.t!=='f',()=>aiMeddle(q,r),k2=>{if(k2<0){next();return}G.dice[k2].f=faceOf(G.dice[k2]);one()},true)};one()})});
-    if(inHand(q,628)>=0)Q.push(next=>{if(!q.alive||inHand(q,628)<0||!G.dice.some(d=>(d.f==='C'||d.f==='C2')&&!d.fz)){next();return}ask(q.i,evoName(628),`Play ${evoName(628)}: ${mname(r)} discards all its claws?`,[{k:'y',l:'Play it'},{k:'n',l:'No'}],()=>aiStare(q,r)?'y':'n',k=>{if(k==='y'){q.hand.splice(q.hand.indexOf(628),1);q.edisc.push(628);G.dice=G.dice.filter(d=>!((d.f==='C'||d.f==='C2')&&!d.fz));cov('evo:628');lg(q.i,`${mname(q)} stares ${mname(r)}'s claws away.`)}next()})});
+    if(inHand(q,628)>=0)Q.push(next=>{const was=meddleFaces(),nx=next;next=()=>tellMeddle(r,q,evoName(628),was,nx);if(!q.alive||inHand(q,628)<0||!G.dice.some(d=>(d.f==='C'||d.f==='C2')&&!d.fz)){next();return}ask(q.i,evoName(628),`Play ${evoName(628)}: ${mname(r)} discards all its claws?`,[{k:'y',l:'Play it'},{k:'n',l:'No'}],()=>aiStare(q,r)?'y':'n',k=>{if(k==='y'){q.hand.splice(q.hand.indexOf(628),1);q.edisc.push(628);G.dice=G.dice.filter(d=>!((d.f==='C'||d.f==='C2')&&!d.fz));cov('evo:628');lg(q.i,`${mname(q)} stares ${mname(r)}'s claws away.`)}next()})});
   });
   return Q}
 function willWound(r,q){const s=scoreDice(r,G.dice);return s.dmg>0&&s.targets.includes(q)}
@@ -10731,6 +10778,7 @@ function bfLineText0(){if(!G)return '';if(G.winner)return '';const p=cur();if(UI
   if(UI.intro||UI.choice)return '';
   if(!humanTurn()){if(NET.on&&G.pl[G.active].human)return `${mname(p)}’s turn`;return `${mname(p)}’s turn`}
   if(G.phase==='roll'){const nk=G.dice.filter(d=>!d.k).length;
+    if(!G.bug&&p.vp>=winAt(p))return `${winAt(p)} stars reached: SMASH, then End turn to win`;
     if(G.rolls<=0||!nk)return G.rolls>0?'You keep all your dice: tap SMASH':'No rolls left: tap SMASH';
     if(!G.dice.some(d=>d.k))return 'Tap dice to keep, then roll the rest';
     return `Keep more, roll the other ${nk}, or SMASH`}
@@ -10741,10 +10789,12 @@ function bfLineText0(){if(!G)return '';if(G.winner)return '';const p=cur();if(UI
   return ''}
 function noBuyLine(p){const c=G.market.map(id=>costOf(p,id));if(!c.length)return 'No cards for sale: End turn';const m=Math.min(...c);
   return p.en<m?`Cards cost ${m}⚡, you have ${p.en}⚡: End turn`:(whyNot(p,G.market[c.indexOf(m)])||'Nothing to buy: End turn')}
-function bfLine(){const el=$bf('bline');if(!el)return;bfRecapWatch();const fl=!!(BF.flash&&BF.flash.until>bfNow());let t=fl?BF.flash.t:bfLineText();
+function bfLine(){const el=$bf('bline');if(!el)return;
+  if((G?G.gid:0)!==BF.gid){BF.gid=G?G.gid:0;BF.rs=BF.flash=null;BF.rsA=-1;BF.recap='';BF.bought=[];if($bf('brival'))$bf('brival').remove()}   // nothing of the old game's notes goes into a new one
+  bfRecapWatch();if((!G||G.winner||UI.info)&&$bf('brival'))$bf('brival').remove();const fl=!!(BF.flash&&BF.flash.until>bfNow());let t=fl?BF.flash.t:bfLineText();
   const rv=!!(t&&G&&!G.winner&&!humanTurn()&&!NET.on&&!UI.choice&&!UI.intro&&!bfOut());
   if(!fl&&G&&humanTurn()&&G.phase==='roll'&&BF.spin&&bfNow()<BF.spin.end&&!UI.choice&&!UI.intro)t='Rolling the dice…';
-  const rc=BF.recap&&t&&!G.tut&&(rv||(humanTurn()&&G.phase==='roll'&&G.rolls>=rerollsOf(cur())))?BF.recap:'';
+  const rc=BF.recap&&!$bf('brival')&&t&&!G.tut&&(rv||(humanTurn()&&G.phase==='roll'&&G.rolls>=rerollsOf(cur())))?BF.recap:'';
   if(el.textContent!==t)el.textContent=t;bfSub(rc,rv&&!BF.fast,el);el.classList.toggle('hid',!t);el.classList.toggle('flash',!!(BF.flash&&BF.flash.until>bfNow()))}
 function bfFlash(t,ms){if(!document.documentElement.classList.contains('pp-hints')||(G&&G.tut))return;ms=Math.max(ms||0,4000+String(t).split(/\s+/).length*100);BF.flash={t,until:bfNow()+ms};bfLine();clearTimeout(BF.flashT);BF.flashT=setTimeout(bfLine,ms+20)}
 // ---- what the dice would do, shown on the board ----
@@ -10820,7 +10870,17 @@ function bfRecapWatch(){if(!G||G.winner||G.tut||NET.on){BF.rsA=-1;BF.recap='';re
     const dv=q.vp-o.vp,de=q.en-o.en,dh=q.hp-o.hp[q.i];const g=[];if(dv>0)g.push(`+${dv}★`);if(de>0)g.push(`+${de}⚡`);if(dh>0)g.push(`+${dh}♥`);
     const hit=G.pl.filter(r=>r.i!==q.i&&o.hp[r.i]>r.hp).map(r=>[r.i===me?'you':mname(r),o.hp[r.i]-Math.max(0,r.hp)]);
     BF.recap=bfShort(mname(q),[g.join(' '),G.city===q.i&&o.city!==q.i?'took Downtown':''].filter(Boolean).join(' · '),hit,BF.bought||[])}
-  BF.bought=[];BF.rsA=a;const q=G.pl[a];BF.rs=q?{a,vp:q.vp,en:q.en,hp:G.pl.map(r=>r.hp),city:G.city}:null}
+  if(o&&G.pl[o.a]&&!G.pl[o.a].human)bfRivalNote(G.pl[o.a],o);
+  BF.bought=[];BF.rsA=a;const q=G.pl[a];BF.rs=q?{a,vp:q.vp,en:q.en,hp:G.pl.map(r=>r.hp),city:G.city,cards:q.cards.slice()}:null}
+// one line per thing a rival gained or bought; stays until it is tapped
+function bfRivalNote(q,o){const L=[],many=(n,w)=>`${n} ${w}${n===1||w==='energy'?'':'s'}`,d=(now,was,w)=>{if(now!==was)L.push(`${now>was?'+':'−'}${many(Math.abs(now-was),w)}`)};
+  d(q.hp,o.hp[q.i],'heart');d(q.vp,o.vp,'star');d(q.en,o.en,'energy');
+  q.cards.filter(c=>!(o.cards||[]).includes(c)).forEach(c=>L.push(`got ${CARDS[base(c)].n}`));
+  if(G.city===q.i&&o.city!==q.i)L.push('took Downtown');
+  if(!L.length)return;let el=$bf('brival');
+  if(!el){el=document.createElement('button');el.type='button';el.id='brival';el.onclick=()=>el.remove();document.body.appendChild(el)}
+  el.insertAdjacentHTML('beforeend',L.map(t=>`<span><b>${esc(mname(q))}</b> ${esc(t)}</span>`).join(''));
+  if(!el.querySelector('small'))el.insertAdjacentHTML('afterbegin','<small>Tap to close</small>')}
 // the recap and the skip hint sit in their own small lines just under the board line (each one short)
 function bfSub(rc,sk,ln){let w=document.getElementById('bsub');if(!w){w=document.createElement('div');w.id='bsub';w.setAttribute('aria-live','polite');w.innerHTML='<div id="brecap"></div><div id="bskip">⏩ Tap to skip</div>';document.body.appendChild(w)}
   const r=w.firstChild,k=w.lastChild,on=!!(rc||sk)&&!!ln.textContent&&getComputedStyle(ln).display!=='none';if(r.textContent!==rc)r.textContent=rc;r.hidden=!rc||!!UI.wait;k.hidden=!sk||!!UI.wait;w.hidden=!on||!!UI.wait;
@@ -10976,6 +11036,7 @@ function obFlash(t,ms){if(phOn()&&typeof bfFlash==='function'){bfFlash(t,ms);ret
 function obPlace(){const ob=$ob('ob');if(!ob||!G)return;const bd=ob.getBoundingClientRect();if(!bd.width)return;
   let x=bd.width/2,y=bd.height*.42;
   try{if(typeof V3!=='undefined'&&V3.on&&V3.cam){const st=$ob('stage');const r=st.getBoundingClientRect();const v=new THREE.Vector3(0,6.2,0).project(V3.cam);x=r.left-bd.left+(v.x+1)/2*r.width;y=r.top-bd.top+(1-v.y)/2*r.height}}catch(e){}
+  const hd=document.querySelector('header.gx-bar');if(hd)ob.style.setProperty('--bar',Math.round(hd.getBoundingClientRect().bottom)+'px');
   const dw=$ob('dicewrap').getBoundingClientRect();ob.classList.toggle('ondice',dw.height>0&&getComputedStyle($ob('dicewrap')).visibility!=='hidden');ob.style.setProperty('--mb',Math.round(bd.bottom-dw.top+10)+'px');
   ob.style.setProperty('--obw',Math.round(bd.width)+'px');const tip=$ob('btip');if(tip&&tip.parentNode!==ob)ob.insertBefore(tip,$ob('dicewrap'));
   const pad=64;x=Math.max(pad,Math.min(bd.width-pad,x));y=Math.max(pad+36,Math.min(bd.height-pad-120,y));
@@ -12307,15 +12368,30 @@ function storyOpen(){if(typeof GXC==='undefined')return;
   const mine = () => ok() && G.active === meSeat() && !UI.intro && !UI.choice;
   const val = s => s.vp * 2 + s.en + s.hl + (s.targets && s.targets.length ? s.dmg * 1.5 : 0);
   // ---- live preview (above the dice)
+  // the stars these dice give me: the real engine plays them on a throwaway copy of the game, every choice made as the computer would.
+  // `leave` = what a rival in Downtown does when hit. Nothing of the real game, the screen or the dice luck changes.
+  const MUTE = { refresh() { }, render() { }, endTurn() { }, fx() { }, snd() { }, cov() { } };
+  window.dryStars = function (leave) {
+    const real = G, ui = Object.assign({}, UI), hits = HITS, pend = PENDING, luck = Math.random, fg = typeof FG !== 'undefined' && Object.assign({}, FG);
+    const mute = Object.assign({ aiYield: () => leave, confusedStep: (p, done) => done() }, MUTE), was = {};
+    for (const k in mute) { was[k] = window[k]; window[k] = mute[k] }
+    try {
+      let x = 7; Math.random = () => (x = (x * 16807) % 2147483647) / 2147483647;
+      G = JSON.parse(JSON.stringify(real)); G.log = []; HITS = []; PENDING = []; if (fg) FG.star = FG.dice = () => { };
+      G.pl.forEach(q => { q.human = false }); const p = cur(), had = p.vp; G.phase = 'resolve'; G.step = 2; doResolve(p);   // nobody is asked: every question is answered at once
+      return p.vp - had;
+    } finally { G = real; Object.assign(UI, ui); HITS = hits; PENDING = pend; Math.random = luck; if (fg) Object.assign(FG, fg); for (const k in was) window[k] = was[k] }
+  };
   function pvHTML() {
     const p = cur(), s = scoreDice(p, G.dice), chips = [];
-    if (s.vp) chips.push(`<b class="v">+${s.vp}★</b> from numbers`);
+    let stars = s.vp, more = 0; try { stars = dryStars(false); more = dryStars(true) - stars } catch (e) { console.error(e) }
+    if (stars || more > 0) chips.push(`<b class="v">${stars < 0 ? '−' : '+'}${Math.abs(stars)}★</b>${more > 0 ? ` (+${more} if they leave)` : stars === s.vp ? ' from numbers' : ' in all'}`);
     if (s.en) chips.push(`<b class="e">+${s.en}⚡</b> energy`);
     if (s.hl) chips.push(`<b class="h">+${s.hl}♥</b> heal`);
     else if (G.dice.some(d => d.f === 'H') && !canHealDice(p)) chips.push('<b class="n">♥ no heal in Downtown</b>');
     if (s.dmg && s.targets.length) chips.push(`<b class="c">−${s.dmg}♥</b> hits ${s.targets.map(q => esc(mname(q))).slice(0, 2).join(', ')}${s.targets.length > 2 ? '…' : ''}`);
     else if (G.dice.some(d => d.f === 'C')) chips.push('<b class="n">claws: nobody to hit</b>');
-    if (!inCity(p.i) && G.city === -1) chips.push('<b class="v">' + payIn() + '</b> Downtown is empty: you move in');
+    if (!inCity(p.i) && G.city === -1) chips.push('Downtown is empty: you move in');
     const om = G.dice.find(d => d.t === 'f'); if (om) return (chips.length ? chips.join(' · ') : 'Nothing scores yet') + `<span class="om">${esc(omenSays(om.f))}</span>`;
     return chips.length ? chips.join(' · ') : 'Nothing scores yet: keep dice and roll again';
   }
@@ -12458,6 +12534,7 @@ function storyOpen(){if(typeof GXC==='undefined')return;
     const why = !w ? 'Everyone fell at once. The city wins.' : w.vp >= GOAL() ? `${w === me ? 'You' : mname(w)} reached ${w.vp} ★ first.` : `${w === me ? 'You were' : mname(w) + ' was'} the last monster standing.`;
     const html = `<div class="ccres-card nocut">${w ? `<div class="face">${monFace(w.m)}</div>` : ''}<h2>${w ? (w === me ? 'You win!' : esc(mname(w)) + ' wins!') : 'Nobody wins'}</h2>
       <p class="why">${esc(why)}</p>${me ? `<p class="mine"><span>You:</span> <b>${me.vp} ★</b> <span>· ${ordn(place)} of ${G.pl.length}</span></p>` : ''}
+      ${G.first ? `<p class="why">The game ended in stage ${G.first.stage} of 4: ${esc(G.pl.map(p => `${p.human ? 'you' : mname(p)} ${p.vp} stars, ${p.hp} hearts`).join('; '))}.</p>` : ''}
       <div class="acts"><button class="btn primary" data-a="new">Play again</button><button class="btn" data-ccpaper>Full results</button></div></div>`;
     if (el.dataset.k !== html) { el.innerHTML = html; el.dataset.k = html }
     el.hidden = false;
@@ -12489,6 +12566,9 @@ document.addEventListener('click', function (e) { const t = e.target.closest && 
 const FG = (function () {
   const KEY = 'ccs_first', LEN = { 1: 2, 2: 2, 3: 2 }, R = document.documentElement, $ = id => document.getElementById(id);
   let making = false, snap = null, note = '', idleT = 0, idle = false;
+  const NAME = ['', 'Dice and Downtown', 'Claws and hearts', 'New cards', 'The full game'];
+  const OPEN = { 1: ['dice, stars, Downtown.', 'collect stars. 20 stars win.'], 2: ['claws and hearts.', 'take your rival\u2019s hearts, keep your own.'],
+    3: ['three fresh cards for 2 energy.', 'buy a card that helps you.'], 4: ['nothing more, every rule is on.', 'reach 20 stars or knock out your rival.'] };
   const on = () => typeof G !== 'undefined' && !!(G && G.first);
   const F = () => G.first, mine = () => on() && !G.winner && humanTurn() && !UI.busy && !UI.choice;
   const store = v => { try { v == null ? localStorage.removeItem(KEY) : localStorage.setItem(KEY, v) } catch (e) { } };
@@ -12510,7 +12590,7 @@ const FG = (function () {
   // built inside newGame, before the first turn: I sit in seat 0 and begin
   function seat() { if (!making) return false;
     const [a, b] = G.pl; if (b.human) { [a.m, b.m] = [b.m, a.m]; [a.edeck, b.edeck] = [b.edeck, a.edeck]; a.human = true; b.human = false }
-    G.first = { stage: 1, turn: 0, since: 0, told: {}, now: null, nowTurn: 0, src: [{}, {}] }; return true }
+    G.first = { open: 1, stage: 1, turn: 0, since: 0, told: {}, now: null, nowTurn: 0, src: [{}, {}] }; return true }
   function save_() { if (G.winner) { store(null); try { GXT.markDone(TUT_GAME) } catch (e) { } } else store(JSON.stringify(G)) }
 
   // ---- my turn begins: count it, or stop for the end of a stage first
@@ -12519,7 +12599,9 @@ const FG = (function () {
       if (f.stage < 4 && f.turn - f.since >= LEN[f.stage]) { f.hold = 1; UI.busy = false; save_(); render(); return true }
       f.turn++ }
     snap = null; note = ''; return false }
-  function next(skip) { const f = F(); if (!f.hold) return; delete f.hold; f.stage = Math.min(4, f.stage + (skip ? 2 : 1)); f.since = f.turn; startTurn(); render() }
+  function next(skip) { const f = F(); if (!f.hold) return; delete f.hold; f.open = 1; f.stage = Math.min(4, f.stage + (skip ? 2 : 1)); f.since = f.turn; startTurn(); save_(); render() }
+  // the card a stage opens with: Start takes it away; "I know this" goes to the next stage's card
+  function start(skip) { const f = F(); if (!f.open) return; if (skip && f.stage < 4) { f.stage++; f.since = f.turn } else delete f.open; save_(); render() }
 
   // ---- the only arranged dice: no claws from the rival in stage 1, two in its first throw of stage 2 (then it stops)
   function dice(p, fresh) { if (p.human) return; const f = F();
@@ -12545,21 +12627,25 @@ const FG = (function () {
   // ---- the one line: a rule when it first matters, help after 8 quiet seconds, else what the game says itself
   const RULE = {
     three: ['Tap dice to keep them. Three alike score. 20 stars win.', () => '#dice .die'],
-    city: ['You took Downtown: +1 star now, +2 each turn you start here.', () => '#pacts [data-act="end"]'],
+    city: ['Downtown: +1 star, +2 a turn, but no healing there.', () => '#pacts [data-act="end"]'],
     heart: [() => inCity(cur().i) ? 'Hearts never heal in Downtown. Yield later to heal outside.' : 'Each heart die heals one heart, but never in Downtown.', () => dieSel(d => d.f === 'H')],
-    cards: ['Energy buys cards, and a card can bend a rule. Tap one.', () => '#pshop [data-shop]'],
+    cards: ['Energy buys one of three cards. Each card bends a rule.', () => '#pshop [data-shop]'],
+    energy: ['Energy dice give money for the three cards shown.', () => '#pshop [data-shop]'],
+    cost: ['In Downtown every rival claw takes one of your hearts.', () => '.pchip.me,#mon-0'],
     sweep: ['Nothing you like? 2 energy deals three new cards.', () => '#pacts [data-act="sweep"]'] };
   const dieSel = fn => G.dice.map((d, k) => fn(d, k) ? `#dice .die[data-die="${k}"]` : '').filter(Boolean).join(',');
   function due() { const f = F(), p = cur(), roll = G.phase === 'roll' && G.dice.length, buy = G.phase === 'buy', want = k => !f.told[k];
     if (f.stage === 1 && buy && want('city') && inCity(p.i)) return 'city';   // said on the turn it happens
     if (f.nowTurn === f.turn && f.turn > 1) return null;   // one new rule per turn at most (the first turn has two: stars, then Downtown)
     if (f.stage > 1 && buy && want('cards') && G.market.some((_, k) => canBuy(p, k))) return 'cards';
-    if (f.stage === 1) return roll && want('three') ? 'three' : buy && want('city') && inCity(p.i) ? 'city' : null;
+    if (f.stage === 1) return roll && want('three') ? 'three' : buy && want('city') && inCity(p.i) ? 'city' : buy && want('energy') && p.en > 0 ? 'energy' : null;
+    if (f.stage === 2 && want('cost') && inCity(p.i)) return 'cost';
     if (f.stage === 2) return roll && want('heart') && p.hp < maxhp(p) && G.dice.some(d => d.f === 'H') ? 'heart' : null;
     if (f.stage === 3) return !buy ? null : want('sweep') && p.en >= 2 ? 'sweep' : null;
     return null }
   function tip() { const p = cur();   // one good move with its reason
     if (G.phase === 'buy') { const k = suggestCard(p); return k >= 0 ? [`${CARDS[base(G.market[k])].n} is a good buy for your ${p.en} energy.`, `#pshop [data-shop="${k}"]`] : ['Nothing more to do here. End your turn.', '#pacts [data-act="end"]'] }
+    if (p.vp >= winAt(p)) return [`${winAt(p)} stars reached: SMASH, then End turn to win`, '#pacts [data-act="resolve"]'];
     const m = suggestMask(p), keep = G.dice.filter((d, k) => m[k]), s = scoreDice(p, G.dice), word = { E: 'energy', H: 'hearts', C: 'claws' };
     if (!G.rolls || keep.length === G.dice.length) return [s.vp ? `SMASH! now for ${many(s.vp, 'star')}.` : 'No better roll to hope for: tap SMASH!', '#pacts [data-act="resolve"]'];
     if (!keep.length) return ['Nothing matches yet. Roll all six again.', '#pacts [data-act="reroll"]'];
@@ -12568,7 +12654,8 @@ const FG = (function () {
   function wake() { idle = false; clearTimeout(idleT); idleT = setTimeout(() => { if (mine() && !F().hold) { idle = true; paint() } }, 8000) }
   document.addEventListener('pointerdown', () => { if (on()) wake() }, true);
 
-  function line() { const f = F(); if (G.winner || f.hold || UI.choice) return ['', ''];
+  function line() { const f = F(); if (G.winner) return [`Game over: you ${G.pl[0].vp} stars, ${mname(G.pl[1])} ${G.pl[1].vp}. 20 stars or a knockout wins.`, ''];
+    if (f.hold || f.open || UI.choice) return ['', ''];
     if (!mine()) { const t = UI.wait ? UI.wline : bfLineText(); return [typeof ppLine === 'function' ? ppLine(t) : t, ''] }
     if (BF.spin && bfNow() < BF.spin.end) return ['Rolling the dice…', ''];
     const w = winCard(cur()); if (w >= 0) return [`This card wins now: ${CARDS[base(G.market[w])].n}.`, `#pshop [data-shop="${w}"]`];
@@ -12585,8 +12672,9 @@ const FG = (function () {
   function verdict() { const [a, b] = G.pl; if (a.vp === b.vp) return `You are level at ${many(a.vp, 'star')}.`;
     const me = a.vp > b.vp, w = me ? a : b, s = F().src[w.i], k = Object.keys(WHY).sort((x, y) => (s[y] || 0) - (s[x] || 0))[0];
     return `${me ? 'You lead' : mname(b) + ' leads'} ${w.vp} to ${me ? b.vp : a.vp}${s[k] ? `, because of ${WHY[k]} (+${s[k]})` : ''}.` }
-  function windowHTML() { const s = F().stage;
-    return `<div class="fgcard"><h2>Stage ${s} of 4 done</h2><p>${esc(verdict())}</p><p><b>${NEXT[s][0]}.</b> ${NEXT[s][1]}</p><div class="acts"><button type="button" class="btn primary" data-fg="next">Go on</button><button type="button" class="btn" data-fg="${s < 3 ? 'skip' : 'leave'}">${s < 3 ? 'I know this' : 'Stop here'}</button></div></div>` }
+  function windowHTML() { const s = F().stage, me = G.pl[0];
+    if (!F().hold) return `<div class="fgcard"><h2>Stage ${s} of 4: ${NAME[s]}</h2><p>New: ${OPEN[s][0]}</p><p>Goal: ${OPEN[s][1]}</p><div class="acts"><button type="button" class="btn primary" data-fg="start">Start</button>${s < 4 ? '<button type="button" class="btn" data-fg="know">I know this</button>' : ''}</div></div>`;
+    return `<div class="fgcard"><h2>Stage ${s} of 4 done</h2><p>${esc(verdict())} You have ${many(me.hp, 'heart')} and ${me.en} energy.</p><p><b>${NEXT[s][0]}.</b> ${NEXT[s][1]}</p><div class="acts"><button type="button" class="btn primary" data-fg="next">Go on</button><button type="button" class="btn" data-fg="${s < 3 ? 'skip' : 'leave'}">${s < 3 ? 'I know this' : 'Stop here'}</button></div></div>` }
 
   function el(id, tag, cls) { let e = $(id); if (!e) { e = document.createElement(tag); e.id = id; if (cls) e.className = cls; document.body.appendChild(e) } return e }
   function paint() { try { draw() } catch (e) { console.error(e) } }
@@ -12595,13 +12683,14 @@ const FG = (function () {
     const ln = el('fgline', 'div'), end = el('fgend', 'div'); ln.setAttribute('aria-live', 'polite');
     document.querySelectorAll('.fgring').forEach(e => e.classList.remove('fgring'));
     if (!act) { ln.hidden = end.hidden = true; return }
-    const [t, sel] = line(); if (ln.textContent !== t) ln.textContent = t; ln.hidden = !t;
-    if (sel) document.querySelectorAll(sel).forEach((e, k) => { if (k < 6) e.classList.add('fgring') });
-    if (end.hidden !== !F().hold) { end.hidden = !F().hold; if (F().hold) { end.innerHTML = windowHTML(); end.setAttribute('role', 'dialog'); end.setAttribute('aria-label', 'End of the stage'); const b = end.querySelector('button'); if (b) b.focus({ preventScroll: true }) } }
+    const [t, sel] = line(), f = F(), card = !G.winner && (f.hold || f.open); ln.dataset.stage = `Stage ${f.stage} of 4: ${NAME[f.stage]}`; if (ln.textContent !== t) ln.textContent = t; ln.hidden = !!card || !!UI.choice;
+    const hits = sel ? [...document.querySelectorAll(sel)] : [], everyDie = hits.length >= 6 && hits[0].classList.contains('die');   // a ring on every die suggests nothing and reads as kept
+    if (!everyDie) hits.forEach((e, k) => { if (k < 6) e.classList.add('fgring') });
+    const key = card ? (f.hold ? 'done' : 'open') + f.stage : ''; if ((end.dataset.k || '') !== key) { end.dataset.k = key; end.hidden = !key; if (key) { end.innerHTML = windowHTML(); end.setAttribute('role', 'dialog'); end.setAttribute('aria-label', 'End of the stage'); const b = end.querySelector('button'); if (b) b.focus({ preventScroll: true }) } }
     const pa = $('pacts'); let u = $('fgundo');
     if (canUndo() && pa) { if (!u) { u = document.createElement('button'); u.id = 'fgundo'; u.type = 'button'; u.className = 'btn'; u.dataset.fg = 'undo'; u.innerHTML = '<span class="bl">Undo</span>' } if (u.parentNode !== pa) pa.appendChild(u) } else if (u) u.remove() }
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-fg]'); if (!b) return; e.preventDefault(); e.stopPropagation(); const k = b.dataset.fg;
-    if (k === 'next') next(false); else if (k === 'skip') next(true); else if (k === 'undo') undo(); else if (k === 'leave') { G = null; UI.info = true; render() } }, true);
+    if (k === 'start') start(false); else if (k === 'know') start(true); else if (k === 'next') next(false); else if (k === 'skip') next(true); else if (k === 'undo') undo(); else if (k === 'leave') { G = null; UI.info = true; render() } }, true);
   setInterval(() => { if (on() && !UI.info) paint(); frameWin() }, 400);   // the dice finish rolling without a render
   function frameWin() { const w = typeof G !== 'undefined' && G && !UI.info && !UI.choice && humanTurn() && G.phase === 'buy' ? winCard(cur()) : -1;
     document.querySelectorAll('.winring').forEach(e => e.classList.remove('winring'));
@@ -12610,7 +12699,7 @@ const FG = (function () {
   return { go, on, saved, undo, seat, hold, dice, star, act, save: save_, paint, state: () => on() ? Object.assign({ line: $('fgline') && $('fgline').textContent }, F()) : null };
 })();
 // the words on the Learn button of the title and the menu
-const learnWords = () => { const g = FG.saved(); return g ? ['Learn: go on', `Your first game, stage ${g.first.stage} of 4`] : ['Learn: your first game', 'A real game. Each rule comes when you need it.'] };
+const learnWords = () => { const g = FG.saved(); return ['First game: learn in 4 stages', g ? `Go on at stage ${g.first.stage} of 4` : 'A real game. Each rule comes when you need it.'] };
 
 </script>
 <script>
