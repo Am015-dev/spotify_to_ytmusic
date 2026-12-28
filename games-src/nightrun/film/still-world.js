@@ -37,7 +37,7 @@ function build(seed){
   // light: strips on the edges, boards. Strong colour, a house either has one or it has none
   const n=pick(NEON);if(r()<.52)strip(sd,d+.2,5.6,h,n);if(r()<.16)strip(sd,d+w-.3,5.6,h,n);
   if(r()<.82)upright(sd,d+R(1,3),R(9,Math.max(10,Math.min(44,h-34))),R(2.3,4.4),pick(NEON),r()<.55);
-  if(r()<.42)upright(sd,d+w*R(.45,.7),R(7,18),R(1.4,2.2),pick(NEON),r()<.3);
+  if(r()<.6)upright(sd,d+w*R(.45,.7),R(7,18),R(1.4,2.2),pick(NEON),r()<.3);
   if(r()<.42)flat(sd,m+R(-3,3),R(10,Math.max(11,Math.min(50,h-12))),R(3.2,6),pick(NEON),r()<.5);
   if(r()<.24&&w>15){const c=pick(NEON),hh=R(9,14),ww=Math.min(w-4,R(10,17)),y=R(15,Math.max(16,h*.45));b(sd*(W-.45),y,m,4,.8,hh,ww,c,1.5);lamp(sd*(W-2.5),y+hh/2,m-3,c,120);lamp(sd*(W-2.5),y+hh/2,m+3,c,120);}
   d+=w;nr++;}
