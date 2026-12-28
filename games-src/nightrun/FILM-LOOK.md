@@ -44,3 +44,7 @@ JOIN and FLEET go on. New, each with its own files so that nobody waits:
 | STREET | `film/street*.js`, `proof/film/street*` | the street levels: real 3D street behind and before the owner's figures, same rain, lamps and neon as the flight |
 FLEET builds the ENEMIES only; bosses belong to BOSS-A and BOSS-B. FLEET owns the renderer (`actor-fleet.js`), JOIN owns `city*.js`, `parts/render/film.js`, `parts/build.py`: whoever needs a line there asks for it in his report or adds ONE small hook line and says so in the commit.
 Same names, sizes and `ACTORS.has('boss-<name>')` as in `FLEET.md` and `parts/render/film.js`. All of "Must hold" above counts for everybody.
+
+# Coordinator's look at the fleet sheets, 28 Dec 13:20
+Good enough for the game: drone, fk-diver, gunship, charger, turret, gate, flank, swarm, mine, kamikaze, splitter, einterceptor, sniper, ecruiser, zdrn.
+**Plainer than the owner's picture, so the OWNER'S SPRITE stays in the game until the model is at least as rich:** `gtank`, `gturret`, `gwalker`, `efdrone`, `fk-crawler`, `fk-bait`, `minelayer` (reads as a pistol), `ebomber`, `bomber`, `ecarrier`/`carrier`, `shielder`, `healer`. What is missing: broken-up outline, layered plates, pipes, dark gaps with light inside, several sizes of detail; today they are smooth tubes with a tile pattern. Compare at 100 % beside the owner's picture before saying done.
