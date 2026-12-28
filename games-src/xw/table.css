@@ -100,7 +100,7 @@ html.ph:not(.ph-big) .ph-chip i.you{display:none}
 #bfdial .dwd .rk{margin-left:8px;background:#a01020;color:#fff}
 #bfdial .dwin .btn{flex:0 0 auto;min-height:44px}#bfdial .dwin .btn:disabled{opacity:.45}
 #bfdial .dface{border-radius:0 0 12px 12px;border:2px solid #59627e;background:#171c30;box-shadow:none;grid-template-columns:repeat(5,1fr);gap:5px;padding:7px}
-#bfdial .dface.six{grid-template-columns:repeat(6,1fr)}#bfdial .dface.seven{grid-template-columns:repeat(7,1fr)}
+html.bf:not(.bf-wide) #bfdial .dface.tall{gap:2px 5px;padding:4px 7px}#bfdial .dface.six{grid-template-columns:repeat(6,1fr)}#bfdial .dface.seven{grid-template-columns:repeat(7,1fr)}
 #bfdial .ditem,#bfdial .ditem.g,#bfdial .ditem.r{position:relative;left:auto;top:auto;width:100%;height:44px;border-radius:8px;border:0;color:#10131f;background:#e9ecf5;font:800 24px/1 "Exo 2",sans-serif;gap:2px;transition:none}
 #bfdial .ditem.g{background:#7fe0a5}#bfdial .ditem.r{background:#c62839;color:#fff}
 #bfdial .ditem b{font-size:18px}
@@ -128,6 +128,7 @@ html.bf-wide #bfdial .dwin{flex-wrap:wrap}html.bf-wide #bfdial .dwd{height:66px;
 html.bf-wide #bfdice,html.bf-wide #bfdice.res{bottom:auto;right:auto;margin:0;width:720px;max-width:720px;border:3px solid #59627e;border-radius:14px;padding:12px 18px}
 html.bf-wide #bfdice .die,html.bf-wide #bfdice .die svg{width:86px;height:92px}html.bf-wide #bfdice .dw em{font-size:18px}
 html.bf-wide #bfdice .dice:has(.dw:nth-child(7)) :is(.die,.die svg){width:62px;height:66px}
+html.bf-wide #bfdice.slim{width:410px}html.bf-wide #bfdice.slim :is(.die,.die svg){width:58px;height:62px}html.bf-wide #bfdice.slim .dice{flex-wrap:wrap}
 html.bf-wide .bfd-r{grid-template-columns:130px 1fr}html.bf-wide .bfd-r .who{font-size:16px}html.bf-wide .bfd-r .who b{font-size:20px}html.bf-wide .bfd-out,html.bf-wide .bfd-out b{font-size:24px!important}
 #bfside.strip{position:absolute;left:0;right:0;bottom:calc(var(--dbar,90px) + 2px);display:flex;gap:6px;padding:0 6px;box-sizing:border-box;overflow:auto;pointer-events:auto;align-items:flex-start}#bfside.strip[hidden]{display:none}
 html #bfside.strip section{position:static;width:auto;flex:min(3,var(--y,1)) 1 0;padding:5px;gap:5px;flex-direction:row;flex-wrap:wrap;border:0;border-top:4px solid #3f8cff;border-radius:10px;overflow:visible}html #bfside.strip section.e{border-top-color:#e0304a;flex-grow:min(3,var(--e,1))}
