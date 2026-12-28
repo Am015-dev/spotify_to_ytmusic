@@ -355,7 +355,7 @@ function shipMesh(s){const g=new THREE.Group();const b=S3(B(s));const fc=sideCol
   const acr=new THREE.MeshPhysicalMaterial({color:0xcfe6ff,roughness:.05,metalness:0,transparent:true,opacity:.28,clearcoat:1,envMapIntensity:2,depthWrite:false});
   const sock=new THREE.Mesh(new THREE.CylinderGeometry(.34,.42,.3,16),plastic);sock.position.y=.66;g.add(sock);
   const peg=new THREE.Mesh(new THREE.CylinderGeometry(.13,.16,3.2,12),acr);peg.position.y=2.2;g.add(peg);
-  const T=SHIPS[s.type];const gk=glbOn()&&GLBS[T.model]&&V3.glbR[T.model];const mdl=gk?gk.clone(true):(MODELS[T.model]||MODELS.lance)(fc);if(gk)sidePaint(mdl,fc);mdl.position.y=3.6;const k=(s.base==='L'?1.55:1.7)*1.1*(T.scale||1);/* close to real size: the printed base, the rocks and the other ships stay visible around it (loop3D enlarges it only when the whole mat is in view) */mdl.scale.multiplyScalar(k);g.add(mdl);
+  const T=SHIPS[s.type];const fs=XWF.on&&XWF.ship&&XWF.ship(s.type,{side:sideIx(s.side)});if(fs)g.add(XWF.baseEdge(b,sideIx(s.side)));const gk=!fs&&glbOn()&&GLBS[T.model]&&V3.glbR[T.model];const mdl=fs||(gk?gk.clone(true):(MODELS[T.model]||MODELS.lance)(fc));if(gk)sidePaint(mdl,fc);mdl.position.y=3.6;const k=(s.base==='L'?1.55:1.7)*1.1*(T.scale||1);/* close to real size: the printed base, the rocks and the other ships stay visible around it (loop3D enlarges it only when the whole mat is in view) */mdl.scale.multiplyScalar(k);g.add(mdl);
   const pick=new THREE.Mesh(new THREE.BoxGeometry(Math.max(b,5),5,Math.max(b,5)),new THREE.MeshBasicMaterial({visible:false}));pick.position.y=2;pick.userData.ship=s.id;g.add(pick);
   const bs=new THREE.Box3().setFromObject(mdl);const sz=bs.getSize(new THREE.Vector3());
   const shield=new THREE.Mesh(new THREE.SphereGeometry(1,40,24),shieldMat());shield.scale.set(b*1.05,b*.7,b*1.05);shield.position.y=3.6;shield.renderOrder=5;g.add(shield);
@@ -391,7 +391,7 @@ function sync3D(){if(!V3.on||!G)return;matFit();if(PH)PH.wake();
   V3.bombs=V3.bombs||{};const live=new Set((G.bombs||[]).map(t=>t.id));for(const id in V3.bombs)if(!live.has(id)){V3.root.remove(V3.bombs[id]);delete V3.bombs[id]}
   for(const t of (G.bombs||[]))if(!V3.bombs[t.id]){V3.bombs[t.id]=bombMesh(t);V3.root.add(V3.bombs[t.id])}
   for(const s of G.ships){let m=V3.ships[s.id];if(!m){m=V3.ships[s.id]=shipMesh(s);V3.root.add(m);m.position.copy(W(s.x,s.y));m.rotation.y=s.h}
-    m.visible=s.alive||(V3.anim[s.id]&&V3.anim[s.id].boom)||!!(V3.keep&&V3.keep[s.id]);if(!V3.anim[s.id]){m.position.copy(W(s.x,s.y));m.rotation.y=s.h}}
+    m.visible=s.alive||(V3.anim[s.id]&&V3.anim[s.id].boom)||!!(V3.keep&&V3.keep[s.id]);if(m.userData.mdl.damage)at(s.id,()=>{const h=hullDmg(s);m.userData.mdl.damage(!h?0:h*2>=s.hull?2:1)});if(!V3.anim[s.id]){m.position.copy(W(s.x,s.y));m.rotation.y=s.h}}
   drainFx();drawGuides();tags3D()}
 // hits land when the bolt arrives: effects on a ship that was just shot at are delayed until then
 function at(id,fn){const t=V3.hitAt[id]||0,now=performance.now();if(t>now)V3.later.push({t,fn});else fn()}

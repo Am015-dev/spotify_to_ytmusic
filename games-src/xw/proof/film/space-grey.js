@@ -9,5 +9,5 @@ for(const s of G.ships){const m=V3.ships[s.id].userData.mdl;m.visible=false;out[
 V3.guide.visible=false;out.arcs=cmp(full,snap(),6);V3.guide.visible=true;
 V3.rocks.forEach(r=>r.visible=false);out.rocks=cmp(full,snap(),24);V3.rocks.forEach(r=>r.visible=true);
 {const m=V3.gridMat;if(XWF.on){const k=XWF.dm.x;XWF.dm.x=0;out.squares=cmp(full,snap(),12);XWF.dm.x=k}else{const o=[];V3.mat.traverse(x=>{if(x.material===m){o.push(x);x.visible=false}});out.squares=cmp(full,snap(),12);o.forEach(x=>x.visible=true)}}
-{Object.values(V3.ships).forEach(s=>s.visible=false);V3.guide.visible=false;const a=snap(),v=[];for(let i=0;i<a.length;i+=404)v.push(lab(a,i)[0]);v.sort((x,y)=>x-y);out.plate={half:+v[v.length>>1].toFixed(1),bright:+v[v.length*.99|0].toFixed(1)};Object.values(V3.ships).forEach(s=>s.visible=true);V3.guide.visible=true}
+{Object.values(V3.ships).forEach(s=>s.visible=false);V3.guide.visible=false;const a=snap(),v=[];for(let i=0;i<a.length;i+=404)v.push(lab(a,i)[0]);v.sort((x,y)=>x-y);out.plate={dark10:+v[v.length*.1|0].toFixed(1),half:+v[v.length>>1].toFixed(1),bright:+v[v.length*.99|0].toFixed(1)};Object.values(V3.ships).forEach(s=>s.visible=true);V3.guide.visible=true}
 V3.on=st;window.__out=out;
