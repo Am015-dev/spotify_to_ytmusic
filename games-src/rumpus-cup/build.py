@@ -3,8 +3,8 @@
 import base64, glob, hashlib, json, os, re, shutil
 D = os.path.dirname(os.path.abspath(__file__)); SP = os.path.abspath(os.path.join(D, '..')); S = os.path.join(D, 'src'); L = os.path.join(D, 'look'); OUT = os.path.join(SP, '..', 'games', 'rumpus-cup')
 rd = lambda p: open(p, encoding='utf-8').read(); SH = lambda f: os.path.join(SP, 'shell', f); mini = lambda f: json.dumps(json.loads(rd(os.path.join(D, f))), separators=(',', ':'), ensure_ascii=False)
-# the lazy 3D file: three.js, clay, figures (Shore, Kitchen, Attic last, see look/fig-shore.js), set, stage; only when the stage is there
-LAST = ['fig-shore.js', 'fig-kitchen.js', 'fig-attic.js']; figs = sorted((os.path.basename(f) for f in glob.glob(os.path.join(L, 'fig-*.js'))), key=lambda f: (LAST.index(f) + 1 if f in LAST else 0, f))
+# the lazy 3D file: three.js, clay, figures (order: src/figure-order.json, some files share parts), set, stage; only when the stage is there
+figs = [f for f in ('fig-%s.js' % n for n in json.loads(rd(os.path.join(S, 'figure-order.json')))) if os.path.exists(os.path.join(L, f))]
 bridge = os.path.join(S, 'stage3d.js'); has3d = os.path.exists(os.path.join(L, 'stage.js')) and os.path.exists(bridge); lazy = ''
 for d in ('models', 'media'): os.makedirs(os.path.join(OUT, d), exist_ok=True)
 if has3d:
