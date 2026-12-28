@@ -16,7 +16,9 @@ const PLAYER = [
   { name: 'river', c: '#3d78b5', d: '#244d7d', glyph: 'drop' },
   { name: 'honey', c: '#e3b02e', d: '#9a7312', glyph: 'sun' },
   { name: 'moss',  c: '#4a9a6e', d: '#2a6446', glyph: 'star' },
-  { name: 'automa',c: '#9a9a96', d: '#5f5f5c', glyph: 'moon' }
+  { name: 'automa',c: '#9a9a96', d: '#5f5f5c', glyph: 'moon' },
+  { name: 'plum',  c: '#8450a8', d: '#573073', glyph: 'berry' },
+  { name: 'bark',  c: '#4b3a33', d: '#241a16', glyph: 'acorn' }
 ];
 const NS = 'http://www.w3.org/2000/svg';
 const f1 = n => (Math.round(n * 10) / 10);
@@ -427,7 +429,7 @@ function tokenOccupied() {
 }
 function glyph(g, c) {
   const w = '#fffaf0';
-  return { leaf: `<path d="M12 14 C9 15 8.4 18.4 10 20.4 C13.4 20.4 15.4 17 14 14Z" fill="${w}" stroke="none"/>`, drop: `<path d="M12 13.4 C14.2 16 15 17 15 18.4 A3 3 0 0 1 9 18.4 C9 17 9.8 16 12 13.4Z" fill="${w}" stroke="none"/>`, sun: `<circle cx="12" cy="18" r="2.2" fill="${w}" stroke="none"/><path d="M12 13.6 v1 M12 21.4 v1 M7.6 18 h1 M15.4 18 h1" stroke="${w}" stroke-width=".9"/>`, star: `<path d="M12 14 L13 16.8 L16 17 L13.7 18.8 L14.5 21.6 L12 20 L9.5 21.6 L10.3 18.8 L8 17 L11 16.8Z" fill="${w}" stroke="none"/>`, moon: `<path d="M14 14.4 A4 4 0 1 0 14 21.4 A3.2 3.2 0 1 1 14 14.4Z" fill="${w}" stroke="none"/>` }[g];
+  return { leaf: `<path d="M12 14 C9 15 8.4 18.4 10 20.4 C13.4 20.4 15.4 17 14 14Z" fill="${w}" stroke="none"/>`, drop: `<path d="M12 13.4 C14.2 16 15 17 15 18.4 A3 3 0 0 1 9 18.4 C9 17 9.8 16 12 13.4Z" fill="${w}" stroke="none"/>`, sun: `<circle cx="12" cy="18" r="2.2" fill="${w}" stroke="none"/><path d="M12 13.6 v1 M12 21.4 v1 M7.6 18 h1 M15.4 18 h1" stroke="${w}" stroke-width=".9"/>`, star: `<path d="M12 14 L13 16.8 L16 17 L13.7 18.8 L14.5 21.6 L12 20 L9.5 21.6 L10.3 18.8 L8 17 L11 16.8Z" fill="${w}" stroke="none"/>`, moon: `<path d="M14 14.4 A4 4 0 1 0 14 21.4 A3.2 3.2 0 1 1 14 14.4Z" fill="${w}" stroke="none"/>`, berry: `<circle cx="10.4" cy="18.6" r="2" fill="${w}" stroke="none"/><circle cx="13.8" cy="18.6" r="2" fill="${w}" stroke="none"/><circle cx="12" cy="15.8" r="2" fill="${w}" stroke="none"/>`, acorn: `<path d="M9 16.4 C9 13.8 15 13.8 15 16.4Z M9.6 17.2 H14.4 C14.4 19.6 13 21 12 21.8 C11 21 9.6 19.6 9.6 17.2Z" fill="${w}" stroke="none"/>` }[g];
 }
 function meeple(idx) {
   const P = PLAYER[idx] || PLAYER[0];

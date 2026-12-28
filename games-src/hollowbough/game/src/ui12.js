@@ -267,7 +267,7 @@ function coachFeedback(p) {
   if (snap.passed && !b.passed) return snap.un > 0 ? say('poor:pass', 'You passed with ' + snap.un + ' worker' + (snap.un > 1 ? 's' : '') + ' still home. Each was a lost action.') : say('good:pass', 'Good: every worker was used before you passed.');
   if (snap.city > b.city) { const e = p.city[p.city.length - 1], sp = e && spec(e.id); return say('good:build', 'Good: ' + (sp ? sp.name : 'a building') + ' is built' + (sp && sp.points ? ', worth ' + sp.points + ' point' + (sp.points > 1 ? 's' : '') + ' for good.' : (e && HB.cardOf(e.id).color === 'green' ? '. It pays again in Spring and Autumn.' : '.'))); }
   if (snap.pts >= b.pts + 3) return say('good:points', 'Good: +' + (snap.pts - b.pts) + ' points in one move. Events and big cards pay best.');
-  if (snap.hand >= 8 && b.hand < 8) return say('poor:hand', 'Careful: your hand is full at 8. Extra cards are lost. Play one soon.');
+  const full = G.np > 4 ? 7 : 8; if (snap.hand >= full && b.hand < full) return say('poor:hand', 'Careful: your hand is full at ' + full + '. Extra cards are lost. Play one soon.');
   if (snap.dep > b.dep && snap.res <= b.res && snap.hand <= b.hand && snap.pts <= b.pts) return say('poor:empty', 'That worker gained nothing. Check what glows before you send one.');
   if (snap.res >= b.res + 3 && snap.dep > b.dep) return say('good:goods', 'Good: ' + (snap.res - b.res) + ' goods at once. Goods pay for buildings.');
   return null;

@@ -729,7 +729,7 @@ function pvChip(s, n) {
   e.style.setProperty('--pc', pcolor(s).c);
   const nm = s === viewSeat() && humans().length === 1 ? 'You' : pname(s);
   e.appendChild(pawn(s, 24));
-  e.appendChild(h('span.pvch-t', h('b.pvch-n', n >= 4 ? nm.slice(0, 5) : nm), h('span.pvch-s', p && p.passed ? (innerWidth < 440 ? 'done' : cards + '/15 done') : cards + (innerWidth < 380 ? '/15' : '/15 city'))));
+  e.appendChild(h('span.pvch-t', h('b.pvch-n', n === 4 || (n === 5 && G.np < 5) ? nm.slice(0, 5) : nm), h('span.pvch-s', p && p.passed ? (innerWidth < 440 ? 'done' : cards + '/15 done') : cards + (innerWidth < 380 || (G.np > 4 && innerWidth < 1800) ? '/15' : '/15 city'))));
   e.appendChild(h('b.pvch-pt.cp' + (me ? '.rs' : ''), me ? { 'data-res': 'point' } : {}, h('span.pvch-star', '★'), String(pts)));
   return e;
 }
@@ -857,12 +857,12 @@ function pvRender() {
   const lc = document.querySelector('.gxst-card'), room = tall && !tiny && typeof GXST !== 'undefined' && GXST.active() ? Math.max(150, (lc ? lc.offsetHeight : 0)) + 8 : 0;
   // the order line lies between the boards and the hand (.pv-order); short screens and a phone lesson keep it in the bar
   const strip = !short && !tiny && !room, actsH = strip ? 0 : actsH0; R.strip = strip; R.one = strip && !tall && !big; bd.classList.toggle('ord', strip);
-  bd.classList.toggle('minihand', tiny || room > 0);
+  bd.classList.toggle('minihand', tiny || room > 0); bd.classList.toggle('lowhand', strip && tall && G.np > 4 && H < 780);
   bd.classList.toggle('lsn-done', room > 0 && GXST.state().phase !== 'play');   // the taller result card: the hand and tabs step aside, the places keep their height
   const col = h('div.pv-col'); col.style.height = (H - actsH - room) + 'px'; if (room) col.style.top = room + 'px'; bd.appendChild(col);
   // ---- top bar: scores, then my resource piles and my workers
   const hud = h('div.pv-hud'); col.appendChild(hud);
-  { const c = h('div.chips'), n = G.np + (G.grim ? 1 : 0); c.setAttribute('data-n', n);
+  { const c = h('div.chips'), n = G.np + (G.grim ? 1 : 0); c.setAttribute('data-n', n); if (G.np > 4) { c.classList.add('crowd'); c.style.setProperty('--crowd', G.np); }
     for (let s = 0; s < G.np; s++) c.appendChild(pvChip(s, n)); if (G.grim) c.appendChild(pvChip('G', n));
     const sea = h('span.pvsea', { title: SEASN[me.season] }, seasonIcon(me.season, 30), h('b', SEASN[me.season])); c.appendChild(sea);
     hud.appendChild(c); }
@@ -909,7 +909,7 @@ function pvRender() {
     if (UI.sel && UI.sel.tg === tg) e.classList.add('sel');
     if (G.x) for (const b in G.x) { const t = HB.BOX[b].mark && HB._.withG(G, () => HB.BOX[b].mark(kind, i)); if (t) { e.classList.add('m-' + b); e.appendChild(h('span.wveil')); e.appendChild(h('span.wmarked', t)); } }   // what an add-on box laid on this place
     if (kind === 'bev' || kind === 'sev') { const ev = (kind === 'bev' ? G.bev : G.sev)[i]; if (ev.o !== -1 && ev.o != null) { e.classList.add('done'); e.appendChild(h('div.pw', pawn(ev.o, 22))); } }
-    else { const ws = workersAt(kind, i); if (ws.length) { const pw = h('div.pw'); ws.slice(0, 4).forEach(s => pw.appendChild(pawn(s, tall ? 30 : !plates ? 26 : big ? 40 : 28))); e.appendChild(pw); if (!info.shared && kind !== 'journey' && kind !== 'haven' && !e.classList.contains('glow')) { e.classList.add('taken'); e.appendChild(h('span.pv-taken', 'Taken')); } } }
+    else { const ws = workersAt(kind, i); if (ws.length) { const pw = h('div.pw'); ws.slice(0, G.np > 4 ? 6 : 4).forEach(s => pw.appendChild(pawn(s, tall ? (ws.length > 3 && G.np > 4 ? 22 : 30) : !plates ? 26 : big ? 40 : 28))); e.appendChild(pw); if (!info.shared && kind !== 'journey' && kind !== 'haven' && !e.classList.contains('glow')) { e.classList.add('taken'); e.appendChild(h('span.pv-taken', 'Taken')); } } }
     return e;
   };
   const cell = e => spots.appendChild(h('div.pv-cell', e));   // a plain grid cell around each button: rows then size to the words
@@ -918,7 +918,7 @@ function pvRender() {
   cell(tile('haven', 0));
   // phone: the places are round clearings on the painted tree-stump table (owner art), not a grid of boxes; staggered so it reads as a board
   if (tiny) { spots.classList.add('pv-board', 'pv-board-s', 'pv-board-t', 'hscroll'); spots.style.setProperty('--cw', Math.floor((W - 16 - 8 - 12 - 16) / 4) + 'px'); }   // 4 whole columns, the 5th peeks in   // 3 across in a grid that fills the band: every place whole, none overlapping
-  else if (tall) { const short = H < 780 || room > 0 || spots.children.length > 12, nc = short ? 4 : 3, xs = short ? [13, 38, 62, 87] : [19, 50, 81]; spots.classList.add('pv-board'); if (short) spots.classList.add('pv-board-s');   // short phones (and a lesson's card band): 4 across, 3 rows
+  else if (tall) { const short = H < 780 || room > 0 || spots.children.length > 12, five = short && G.np > 4 && !room, nc = five ? 5 : short ? 4 : 3, xs = five ? [10, 30, 50, 70, 90] : short ? [13, 38, 62, 87] : [19, 50, 81]; spots.classList.toggle('five', five); spots.classList.add('pv-board'); if (short) spots.classList.add('pv-board-s');   // short phones (and a lesson's card band): 4 across, 3 rows
     const n = spots.children.length, rows = Math.ceil(n / nc), y0 = short ? 15 : 13, yr = short ? 66 : 74;
     Array.from(spots.children).forEach((c, k) => { const r = Math.floor(k / nc), col = k % nc; c.style.left = xs[col] + '%'; c.style.top = (0.6 + r * 99 / rows + (short ? 0 : col % 2 ? 1.2 : 0)) + '%';   /* rows hang from the top of their band, so nothing overlaps or leaves the board */ }); }
   else if (lap) { spots.classList.add('pv-board'); const S = lapSpots(G.forest.length, big), at = S.basic.concat(S.forest);   // laptop: clearings on a drawn map
@@ -996,12 +996,12 @@ function pvRender() {
   const cw = short ? 112 : mini ? 124 : !tall ? wideW : fits ? Math.max(HW, Math.min(124, Math.floor((W - 16) / Math.max(1, nH)) - gapH)) : Math.ceil((W - 8) / kFit) - gapH; let ch = tall ? Math.round(Math.min(cw, 86) * 1.5) + (H >= 600 ? 34 : 0) : big ? Math.min(286, Math.round(H * .28)) : Math.round(cw * 1.16) + 8;
   const step = lap ? Math.min(cw + 14, big ? 133 : 999, (HD - cw - 64) / Math.max(1, nH - 1)) : cw + gapH;
   if (mini) ch = 48;
-  const gw = Math.floor((W - 8 - 3 * gapH) / 4), two = nH > 4; if (strip && tall) ch = rows4 && two ? 94 : 186;   // phone: the whole hand in sight, rows of four, nothing to swipe
-  if (strip && tall) hs.style.height = '208px'; else if (!short) hs.style.height = (ch + (mini ? 8 : tall ? 22 : lap ? 24 : 30)) + 'px';
+  const gw = Math.floor((W - 8 - 3 * gapH) / 4), two = nH > 4; const lowH = strip && tall && G.np > 4 && H < 780 ? 24 : 0; if (strip && tall) ch = rows4 && two ? 94 - lowH : 186 - 2 * lowH;   /* lowH: the row of 5 or 6 seats takes its height from the hand, not from the board */   // phone: the whole hand in sight, rows of four, nothing to swipe
+  if (strip && tall) hs.style.height = 208 - 2 * lowH + 'px'; else if (!short) hs.style.height = (ch + (mini ? 8 : tall ? 22 : lap ? 24 : 30)) + 'px';
   if (tiny) { hs.classList.add(mini ? 'mini' : 'open'); hs.appendChild(h('button.scount.hs-tg', { type: 'button', 'aria-expanded': mini ? 'false' : 'true', 'aria-label': (mini ? 'Show' : 'Hide') + ' hand cards' }, h('span', 'Hand'), h('b', held.length + '/8 ' + (mini ? '▴' : '▾'))));
     hs.lastChild.addEventListener('click', e => { e.stopPropagation(); UI.handOpen = mini ? G.logN : 0; renderBoard(); }); }
   else if (room) hs.classList.add('mini');   // a lesson: name cards only, all in one row (hold one to read it)
-  else hs.appendChild(h('span.scount', v >= 0 ? 'Hand ' + held.length + '/8' + (fits || rows4 ? '' : ' ›') : ''));
+  else hs.appendChild(h('span.scount', v >= 0 ? 'Hand ' + held.length + '/' + (G.np > 4 ? HB._.withG(G, () => HB._.lim(v)) : 8) + (fits || rows4 ? '' : ' ›') : ''));
   if (hs.lastChild) { const sc = hs.querySelector('.scount'); const keep = () => { if (sc) sc.style.transform = 'translateX(' + hs.scrollLeft + 'px)'; }; hs.addEventListener('scroll', keep, { passive: true }); requestAnimationFrame(keep); }   // the Hand label stays put while the cards scroll
   const x0 = hx || (lap ? (HD - cw - (nH - 1) * step) / 2 : fits ? Math.max(4, (W - nH * (cw + gapH) + gapH) / 2) : 8);
   const hin = h('div.hin'); hin.style.cssText = short ? `position:relative;width:100%;height:${24 + nH * (ch + gapH)}px` : `position:relative;width:${tiny ? hx + nH * (cw + gapH) + 4 : fits || rows4 ? HD - 4 : x0 * 2 + nH * (cw + gapH)}px;height:100%`; hs.appendChild(hin);

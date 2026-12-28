@@ -17,7 +17,7 @@ const cname = id => HB.cardName(id);
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
-const PNAMES = ['Bramble', 'Fern', 'Quill', 'Thistle'];
+const PNAMES = ['Bramble', 'Fern', 'Quill', 'Thistle', 'Moss', 'Wren'];
 // tiny element builder: h('div.cls#id', {attr:..}, ...kids)
 function h(sel, at) {
   const m = /^([a-z0-9]*)((?:[.#][\w-]+)*)$/i.exec(sel) || [0, 'div', ''];
@@ -94,8 +94,9 @@ function availW(p) { return p.workers - p.dep.length; }
 function movesFor(seat) { return G && G.phase !== 'over' ? HB.moves(G, seat) : []; }
 function mkey(m) { const o = {}; Object.keys(m).sort().forEach(k => { if (k !== 'label') o[k] = m[k]; }); return JSON.stringify(o); }
 function sameM(a, b) { return !!a && !!b && mkey(a) === mkey(b); }
-function pcolor(i) { return HBKit.PLAYER[i === 'G' ? 4 : i % 4]; }
-function pawn(i, px) { if (i === 'G' && spOn()) return spPawn(px); const k = i === 'G' ? 4 : i % 4, w = h('span.pawnw', h('span.wpg', { style: '--wc:' + HBKit.PLAYER[k].c }, h('img', { src: 'models/worker@512.webp', alt: '', draggable: 'false' })), h('i.gx-cbm', { 'aria-hidden': 'true' }, GX.mark(k))); w.style.setProperty('--pw', px + 'px'); return w; }
+const seatK = i => i === 'G' ? 4 : i > 3 ? i + 1 : i;   // the figure of a seat in HBKit.PLAYER; 4 is the solo rival
+function pcolor(i) { return HBKit.PLAYER[seatK(i)]; }
+function pawn(i, px) { if (i === 'G' && spOn()) return spPawn(px); const k = seatK(i), w = h('span.pawnw', h('span.wpg', { style: '--wc:' + HBKit.PLAYER[k].c }, h('img', { src: 'models/worker@512.webp', alt: '', draggable: 'false' })), h('i.gx-cbm', { 'aria-hidden': 'true' }, GX.mark(k))); w.style.setProperty('--pw', px + 'px'); return w; }
 function score(seat) { try { return HB.score(G, seat); } catch (e) { return { total: 0 }; } }
 function lastLogs(n) { return G.log.slice(-n).map(x => x.t); }
 function logSince(i) { return G.log.filter(x => x.i > i).map(x => x.t); }

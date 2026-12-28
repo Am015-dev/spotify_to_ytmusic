@@ -40,7 +40,7 @@ const PAGES = () => [
   { id: 'cards', title: 'Play a card', blocks: [
     ['row', cardPic('bramble_allotment'), 'From your hand or the meadow', 'Pay the price. Eight cards lie in the meadow; a taken card is replaced.'],
     ['row', I('berry'), 'Prices', 'Paid in twigs, resin, pebbles and berries.'],
-    ['line', 'Your hand holds 8 cards. A <b>unique</b> card can be in your city once. A common card as often as you like.'],
+    ['line', 'Your hand holds ' + (G && G.np > 4 ? 7 : 8) + ' cards. A <b>unique</b> card can be in your city once. A common card as often as you like.'],
     ['note', 'No room in your city, no card. Some [[cheaper|cheaper ways]] exist.']], size: CARD },
   { id: 'goods', title: 'The four resources', blocks: [
     ['row', I('twig'), 'Twigs', 'Mostly for buildings.'],
