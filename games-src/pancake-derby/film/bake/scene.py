@@ -5,7 +5,7 @@ from kit import Kit, link, lin
 from mathutils import Vector, Matrix
 import importlib.util, os
 # size: the baked picture in page points (1 point = 1 px at the base window), at: where the middle of the ring lies in it, u: points a unit at the middle of the ring
-PLAN = dict(tall=dict(rx=3.10, rz=3.50, size=(524, 860), at=(262, 352), u=50.5, D=13.5, px=2., wall=-9.4), wide=dict(rx=4.75, rz=2.75, size=(1500, 880), at=(750, 372), u=88., D=10.5, px=1.4, wall=-8.3))
+PLAN = dict(tall=dict(rx=3.10, rz=4.00, pitch=46, size=(524, 860), at=(262, 362), u=50.5, D=13.5, px=2., wall=-9.4), wide=dict(rx=4.75, rz=2.75, size=(1500, 880), at=(750, 372), u=88., D=10.5, px=1.4, wall=-8.3))
 PITCH = math.radians(36); BACK = .30; TOP = .27; SUN = Vector((-.84, .43, .16)).normalized()   # towards the sun
 def ring(P):   # as in look/set.js: 16 even steps, forward runs left to right in front
     n = 720; a = np.arange(n + 1) / n * TAU; x, z = P['rx'] * np.sin(a), P['rz'] * np.cos(a); L = np.r_[0, np.cumsum(np.hypot(np.diff(x), np.diff(z)))]
@@ -13,7 +13,7 @@ def ring(P):   # as in look/set.js: 16 even steps, forward runs left to right in
     return pos
 def cup_at(tall): return (0., -.55) if tall else (0., -.35)   # alone in the middle of the ring: the cup is the only thing in there
 def pile_at(P, tall, on): m = -1 if on == 'first' else 1; return (m * 2.62, 3.32) if tall else (m * (P['rx'] + .55), P['rz'] - .15)
-def out_at(tall, i): return (-1.10 + i * .55, 1.0) if tall else (-1.30 + i * .65, .95)
+def out_at(tall, i): return (-1.10 + i * .55, .75) if tall else (-1.30 + i * .65, .80)
 
 def mug(k, x, z, s=1., col='#e8e2d4', band=None):
     c = F.china(col); pr = [(.0, .02), (.40, .0), (.46, .04), (.50, .25), (.52, .62), (.525, .90), (.50, .925), (.475, .90), (.47, .62), (.44, .22), (.38, .10), (.0, .09)]; k.lathe(x, .10 * s, z, [(a * s, b * s) for a, b in pr], c, n=64)
@@ -68,18 +68,18 @@ def room(S, tall):
     k.obj('room')
 def build(tall):
     P = PLAN['tall' if tall else 'wide']; S = type('S', (), {})(); S.P = P; S.tall = tall; S.pos = ring(P); random.seed(5); k = Kit(); rx, rz = P['rx'], P['rz']; R = random.Random(11)
-    zb, zf = -7.0, (6.0 if tall else 4.6); X = 7.2 if tall else 11.5
+    zb, zf = -7.0, (7.0 if tall else 4.6); X = 7.2 if tall else 11.5
     for i in range(-3, 9): k.box(0, -.26 , zb - 1.0 + i * 1.95 + .97, 40, .5, 1.94, M.wood(('#4a2f20', '#43291c', '#513524')[i % 3], 'x', .38, .8, .5, .05, .35), b=.03)
     F.cloth(-X, X, zb + .35, zf, [(0, 0, rx + 1.0, rz + 1.0)], n=620 if tall else 820)
     for s in range(1, 17): x, z, yaw = S.pos(s); F.slice_(x, z, yaw * 1.0 + R.uniform(-.05, .05), 0, s)   # no number burnt in: the page writes one only where a racer stands or a napkin may lie
     S.steam = None   # calm table (28 Dec, owner: "very cluttered"): no jars, plants, fruit, cutlery, mug or boards; the version before is in git, 7d11ec3a
-    goal(k, S); chevrons(k, 0, rz - 1.08)
+    goal(k, S); tall or chevrons(k, 0, rz - 1.08)   # phone: the page draws them, small
     def spot(r):
         if r.random() < .6: x, z, _ = S.pos(r.uniform(0, 16)); q = r.choice((-1, 1)) * r.uniform(.6, 1.1); l = math.hypot(x, z); return x * (1 + q / l), z * (1 + q / l), .03
         return r.uniform(-rx - 1.5, rx + 1.5), r.uniform(-rz - 1, rz + 1.6), .03
     F.crumbs(k, 70 if tall else 90, spot); k.obj('things'); room(S, tall); lights(S, P); return S
 def camera(S, P):
-    W, H = P['size']; D = P['D']; o = Vector((0, math.sin(PITCH) * D + .3, math.cos(PITCH) * D)); f = P['u'] * D; sc = bpy.context.scene; cam = bpy.data.cameras.new('cam'); co = link(bpy.data.objects.new('cam', cam)); co.location = o; co.rotation_euler = (-PITCH, 0, 0); sc.camera = co
+    PITCH = math.radians(P.get('pitch', 36)); W, H = P['size']; D = P['D']; o = Vector((0, math.sin(PITCH) * D + .3, math.cos(PITCH) * D)); f = P['u'] * D; sc = bpy.context.scene; cam = bpy.data.cameras.new('cam'); co = link(bpy.data.objects.new('cam', cam)); co.location = o; co.rotation_euler = (-PITCH, 0, 0); sc.camera = co
     cam.sensor_fit = 'HORIZONTAL'; cam.sensor_width = 36; cam.lens = 36 * f / W; m = max(W, H); cam.shift_x = (W / 2 - P['at'][0]) / W; cam.shift_y = (P['at'][1] - H / 2) / W; cam.clip_end = 200; cam.dof.use_dof = True; cam.dof.focus_distance = D - .6; cam.dof.aperture_fstop = cam.lens / 1000 / (.20 if S.tall else .22); cam.dof.aperture_blades = 7
     c, s = math.cos(PITCH), math.sin(PITCH); S.cam = dict(o=list(o), y=[0, c, -s], z=[0, s, c], f=f, cx=P['at'][0], cy=P['at'][1], w=W, h=H)
 def lights(S, P):
