@@ -29,6 +29,7 @@ srv.listen(0, async () => {
       else e = [...document.querySelectorAll('.fglow')].concat(UI.figs || []).find(x => x.isConnected && x._m && same(x._m, m));
       if (!e && m.act === 'mark') e = document.querySelector(`#msgp [data-i="${m.i}"]`); if (!e && m.act === 'msg') e = document.querySelector(`#msgp [data-do="${m.do}"]`);
       if (!e && m.act === 'capout') e = document.querySelector(`#capp [data-k="${m.k}"]`); if (!e && m.act === 'capstay') e = document.querySelector('#capp [data-no]') || document.querySelector('#hskip');
+      if (!e && m.act === 'flip') e = document.querySelectorAll('#hand .xp3b')[validMoves(sideToAct()).findIndex(x => same(x, m))];
       if (!e && ['skip', 'capno', 'nofruit'].includes(m.act)) e = document.querySelector('#hskip'); if (e) e.setAttribute('data-tg', '1'); return !!e; });
     const key = () => p.evaluate(() => G.turn + G.step + G.order.length + G.logN + (G.mkq || []).length), k0 = await key(); let ok = false;
     if (m.act === 'place') { for (let k = 0; k < 4 && await p.evaluate(r => UI.rot !== r, m.r); k++) { await tap('#hturn') || await tap('#htile'); await sleep(120); } }

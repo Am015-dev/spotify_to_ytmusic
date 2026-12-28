@@ -495,8 +495,8 @@ function backSpots(p){
   if(!G||!myTurn('fig'))return;
   for(const m of figMoves(p)){
     if(m.act!=='back')continue;
-    const same=figMoves(p).filter(q=>q.act==='back'&&q.q===m.q&&q.w===m.w),n=same.findIndex(q=>q.k===m.k),[wx,wy]=m.q?[CAPMID[m.q][0]+(n-(same.length-1)/2)*44,CAPMID[m.q][1]]:m.w!=null?crownPos(m.w,G.whl.cr[m.w].findIndex(q=>q.p===p&&q.k===m.k)):spotWorld(G.sk[m.s],G.sl[m.s]);
-    xpGlowBtn(m,p,wx,wy,xpSvg('firework'),'Take home','Take this figure home',()=>onExtra(m));
+    const n=m.q?Math.min(3,G.cap.q[m.q].findIndex(q=>q.p===p&&q.k===m.k)):0,[wx,wy]=m.q?[CAPMID[m.q][0]+(n-2)*30,CAPMID[m.q][1]+40]:m.w!=null?crownPos(m.w,G.whl.cr[m.w].findIndex(q=>q.p===p&&q.k===m.k)):spotWorld(G.sk[m.s],G.sl[m.s]);
+    xpGlowBtn(m,p,wx,wy,m.s==null?pcHtml(FIGICON[m.k]||'meeple',p):xpSvg('firework'),'Take home','Take '+FIGN[m.k]+' home',()=>onExtra(m));
   }
   placeOverlay()}
 // the camera frames the siege or festival spots and the newest tile
