@@ -45,7 +45,7 @@ The street keeps its fixed shapes (a few MB) for the next visit; its full-size b
 The flight keeps full size while paused, so that RESUME does not jump.
 
 ## Tests
-- `qa/exit-test.js`: before 11 red checks (flight 5, in and out 1, street 5), after 0. Ten real ins and outs, 20 sizes, hidden, slow card, page left and back.
+- `qa/exit-test.js`: before 12 red checks (flight 5, in and out 1, street 6), after 0. Ten real ins and outs, 20 sizes, hidden, slow card, page left and back.
 - "Memory level" and "one context" were already green before: there was no leak.
 - Green: `film-test` (rules, fall), `film-street-test`, `focus-test`. Title, play, pause and game over look the same before and after.
 - `footq-test`: 3 red, the same 3 on the build before this work. Its smoothing check now reads the canvas during the run, because the canvas is given back afterwards.
