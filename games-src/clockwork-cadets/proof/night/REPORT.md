@@ -16,3 +16,8 @@ New: `src/night-glsl.js` (light, stones, water, rain), `night-set.js` (town), `n
 ## Round 1
 Pictures: `round-1.jpg` (choose, plan, move, hit, danger, win; laptop above, phone below).
 Seen by me: sparks and heart too white, puddle at the right too bright, beetles very shiny, phone board small.
+
+## Judge after round 1, then round 2
+Judge 1 (fresh, before round 2): know 6, apart 4, world 6, play on 5, hero 4, light 6, depth 6, material 7. Largest: "I cannot tell which suit is mine". (Film picture: hero 8, light 8, depth 9, material 7.)
+Round 2: "You" tag, my gold double ring, big arrows on the ground, red ground under beetles beside a suit or the heart, quieter rune discs, saw with trail and the burst only when it arrives, names on the cards while picking, phone board turned (heart is pushed upwards, figures a third larger), win leaves the yard in view, cooler darker stones, rain, no mirror spot from my own lamps.
+Judge 2 (fresh): know 5, apart 5, world 6, play on 5, hero 5, light 7, depth 6, material 7. Largest: "at the moment of danger the picture does not say what is about to be hurt, by whom".
