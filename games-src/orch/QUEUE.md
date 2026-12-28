@@ -40,4 +40,4 @@ Status: ready, running, look (coordinator looks), owner (waits for his yes), blo
 | 30 | nightrun-walk | done 22:37 | walk, run, start 7 of 10; fight moves 4 to 5 (`proof/walk/REPORT.md`) |
 | 35 | pancake-clutter | done 22:34 | on the test page, seen on the phone size |
 | 44 | Nightrun fight moves (punch, lunge, charge, hit, turn, heavy) from the owner's frames; owns avenue-street-cast.js | ready after 41 and 42 hand over STREETKEYS | Opus |
-| 45 | Rumpus, Dome, Crumb: same calm as Pancake (row 39) | ready | after 40 |
+| 45 | tables-calm: Dome Sweet Dome and Crumb Robbery as calm as Pancake Derby (Rumpus is row 40) | running | proof/calm/round-1.jpg about 23:10 |
