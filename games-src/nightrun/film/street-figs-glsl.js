@@ -22,12 +22,12 @@ void body(){int k=int(col.a-1.5);vec3 V=normalize(eye-P),n=normalize(N);
  if(on(10.)){vec3 g=normalize(N);float w=pow(1.-max(dot(g,V),0.),3.5);r+=mix(TINT*.30+vec3(.08,.12,.17),vec3(.07,.30,.28),hero)*w*max(dot(g,normalize(vec3(-.6,.6,-.5))),0.)*.9;}
  if(k==6)r+=vec3(1.,.09,.02)*dang*dang*1.6*(.4+.6*lu);   // the blade heats up before a blow, as before
  r+=lc*li*(1.-dim)*(on(12.)?.62:.3);
- r=mix(r,vec3(1.5,1.35,1.1)*(.35+.65*nv),hit);r+=vec3(1.,.05,.02)*dang*.10*pow(1.-nv,2.);r*=1.-.45*dim;o=vec4(fog(min(r,vec3(24)),P),1);}
+ r=mix(r,vec3(1.5,1.35,1.1)*(.35+.65*nv),hit*.75);r+=vec3(1.,.05,.02)*dang*.10*pow(1.-nv,2.);r*=1.-.45*dim;o=vec4(fog(min(r,vec3(24)),P),1);}
 `+F.slice(j).replace('void main(){','void main(){if(col.a>1.5){if(flip<0.&&P.y<0.)discard;body();return;}');
 /* small numbers -> points for the card, and his picture on it (unit 9) */
 const un=(s,T)=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new T(u.buffer);},pic=new WeakMap(),img={};
-const FG=window.STREETFIGS={
- who:(k,m)=>k==='rusher'&&m&&m.seed>.5&&window.STREETBODY&&STREETBODY.grunt?'grunt':k,   // the runner has two faces in his sheets: knife man and grunt, half and half; rules and moves are the same
+let turn=0;const FG=window.STREETFIGS={
+ who:(k,m)=>k==='rusher'&&m&&window.STREETBODY&&STREETBODY.grunt&&(m.two===undefined?m.two=turn++%2:m.two)?'grunt':k,   // the runner has two faces in his sheets: knife man and grunt take turns; rules and moves are the same
  pre(B){if(!img[B.t.length]){const m=img[B.t.length]=new Image();m.src=B.t;}return img[B.t.length];},
  mesh(B,rest){FG.pre(B);const P=un(B.p,Int16Array),W=un(B.w,Uint8Array),C=un(B.c,Uint16Array),I=un(B.i,Uint16Array),M=un(B.m,Uint8Array),nb=P.length/3,N=new Float32Array(nb*3),nt=M.length;
   for(let t=0;t<nt;t++){const q=[0,1,2].map(e=>C[I[t*3+e]*3]*3),e=(a,b,k)=>P[b+k]-P[a+k],[a,b,c]=q,x=e(a,b,1)*e(a,c,2)-e(a,b,2)*e(a,c,1),y=e(a,b,2)*e(a,c,0)-e(a,b,0)*e(a,c,2),z=e(a,b,0)*e(a,c,1)-e(a,b,1)*e(a,c,0);for(const v of q){N[v]+=x;N[v+1]+=y;N[v+2]+=z;}}

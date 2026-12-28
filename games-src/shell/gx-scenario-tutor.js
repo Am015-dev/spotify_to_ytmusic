@@ -81,7 +81,7 @@
     var s = cur();
     if (S.min) { W.appendChild(btn('gxst-chip', s && S.phase === 'play' ? s.title + ': ' + txt(s.goal) : 'Lessons', 'Open lesson card', function () { S.min = false; render(); })); place(); return; }
     if (over() && S.phase === 'play') {   // one row: goal, hint, restart, close
-      var row = mk('div', 'gxst-row'); row.appendChild(mk('p', 'gxst-goal', txt(s.goal))); row.appendChild(hintBtn(s));
+      var row = mk('div', 'gxst-row'); row.appendChild(mk('p', 'gxst-goal', txt(s.goal))); if (S.hint < s.hints.length) row.appendChild(hintBtn(s));
       row.appendChild(btn('gxst-btn gxst-re', '↻', 'Restart', function () { GXST.retry(); })); row.appendChild(btn('gxst-ib', '×', 'Close', function () { GXST.close(); }));
       W.appendChild(row); if (S.hint) W.appendChild(hintP(s)); return place();
     }

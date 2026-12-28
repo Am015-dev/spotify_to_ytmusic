@@ -95,7 +95,6 @@ def lay(B,V,o,uv,use,nm,who=''):   # which triangle takes which patch
     to(has('shaft')&un,'boot',.5+(z-np.sign(c[:,2])[:,None]*.12)/.18,(.42-y)/.40);to(has('hood')&un,'hair',.5+z/.30,(1.80-y)/.32)
     ri=np.hypot(c[:,1]-1.655,c[:,2]);J=has('hood')&(c[:,0]>.03)&((ri<.108)|(np.einsum('ij,ij->i',n,np.stack([c[:,0]*0,c[:,1]-1.655,c[:,2]],1))<0));use[J]=2;to(J,'hair',.5+z/.30,(1.80-y)/.32)   # the lining of the hood
     px=np.asarray(V.im).astype(int);q=uv.mean(1);s=px[np.clip(q[:,1].astype(int),0,V.h-1),np.clip(q[:,0].astype(int),0,V.w-1)];sk=(use<4)&(s[:,0]>s[:,2]+34)&(s[:,0]>105);to(sk&has('hood')&(o.get('ownface',0)>0),'hair',.5+z/.30,(1.80-y)/.32)   # no skin on cloth
-    if o.get('jaw'):to(has('neck'),'face',.36+z*0+.02*(z>0),.60+0*y)
     to(has('pocket')&(o.get('packall',0)>0),'pack',.5+(x+.235)/.20,.60+.36*(1.26-y)/.18)
     a=B.R['a'];sg=np.sign(c[:,2]);t=y*a[1]+z*a[2]*sg[:,None]-(B.R['S']@a);to(has('arm')&un,'coat',.5+x/.24,(t+.08)/.66)
     pk=has('pack');ba=pk&(np.abs(n[:,0])>.6)
