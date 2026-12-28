@@ -84,6 +84,6 @@ FG.vp = function () {
     var held = function (sd) { return FG.held(sd) || 'none taken'; };
     var rows = [li('The relic\'s road', Math.max(0, t.w), t.n, 'The Empire wins at the Furnace.', w === 'kiln'), li('Corruption', G.F.taint, TAINT_MAX, 'The Night Court wins at ' + TAINT_MAX + '.', /taint|joke/.test(w)), li((D ? 'Your' : 'His') + ' city points', vpOf(G, 'D'), VPWIN.D, held('D'), w === 'vp' && G.win.side === 'D'), li((D ? 'His' : 'Your') + ' city points', vpOf(G, 'G'), VPWIN.G, held('G'), w === 'vp' && G.win.side === 'G')];
     at.insertAdjacentHTML('afterbegin', '<div id="stEnd"><h4>Stage ' + FG.STAGES + ' of ' + FG.STAGES + ': how it ended</h4><ul>' + rows.join('') + '</ul></div>');
-    row.querySelectorAll('.pri').forEach(function (b) { b.classList.remove('pri'); }); var b = document.createElement('button'); b.type = 'button'; b.className = 'btn big pri'; b.id = 'stFull'; b.textContent = 'Play the full war'; b.onclick = function () { startWar(null); }; document.getElementById('stEnd').appendChild(b); return r;
+    row.querySelectorAll('.pri').forEach(function (b) { b.classList.remove('pri'); }); var b = document.createElement('button'); b.type = 'button'; b.className = 'btn big pri'; b.id = 'stFull'; b.textContent = 'Play the full war'; b.onclick = function () { startWar(null); }; document.getElementById('stEnd').prepend(b); return r;
   };
 })();
