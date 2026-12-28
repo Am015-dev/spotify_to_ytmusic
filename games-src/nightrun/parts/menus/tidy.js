@@ -27,7 +27,7 @@ F.post=(S,dt)=>{const SL=F.look;if(!SL||!S||S.end)return;const L=IN.L&&IN.L();if
 if(RET.hub)setTimeout(()=>{
   const sb=document.getElementById('setBody'),setm=document.getElementById('setm');if(!sb||!setm)return;
   document.documentElement.classList.add('td');
-  const MAIN='hud diff auto aim part q pal flash shake txt master music sfx mus layout sens dsize'.split(' ');
+  const MAIN='hud diff auto aim part look lookNote q pal flash shake txt master music sfx mus layout sens dsize'.split(' ');
   const ASSIST='asNote asSpd asBul asHull asWin win all asBig hc hbox rm cbp calmm'.split(' ');
   const MORE='tdH_d fps fpsc glow scan tdH_a duck keepmus react mute tdH_r cue sync calBox tdH_s ck stampRow labBtnS tut setLastSave svH svBox sioH sioBox'.split(' ');
   const css=document.createElement('style');let r='';

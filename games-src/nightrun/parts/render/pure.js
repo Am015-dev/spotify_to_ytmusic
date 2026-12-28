@@ -45,7 +45,8 @@ const PURL=window.PURL={K:90/520,get PK(){return wcv!==cv?2.1:1.3;},   // W215/W
     if(nr)this.tile(nr,H-130,130,scroll,1.1,'near');this.veil(W,H,.7);},   // W330: the near strip (just behind the play layer) gets the lightest grade
   sheet(e){const M=ENEMY_ART[FOEART.id(e)];if(!M||e.type==='gate')return null;const m=M.native?{s:M.s||'e'+e.type,k:M.k||4.2}:FOEART.map(e);if(!m||!m.s)return null;
     const b='ship-'+m.s+'/',v=e.arm&&ART.ANIM.s[b+'volley']&&ART.anim(b+'volley'),key=b+(v?'volley':'flame');if(!ART.ANIM.s[key]||!ART.anim(key))return null;ART.anim(b+'death');return{m,key};},
-  foe(e,t){const q=this.sheet(e);if(!q)return false;const{m,key}=q,s=ART.ANIM.s[key],fw=s[2],fl=this.pl()*(wcv!==cv?.68:.55),w=clamp(m.w||e.r*(m.k||4.2),Math.max(this.K*fw*.8,fl),Math.max(this.K*fw*1.25,fl)),sc=w/fw,rot=m.rot?m.rot(e,t):0;
+  foeLen(e){const M=ENEMY_ART[FOEART.id(e)]||{},m=M.native?{k:M.k||4.2}:FOEART.map(e)||M,s=ART.ANIM.s['ship-'+(m.s||'e'+e.type)+'/flame'],fw=s?s[2]:260,fl=this.pl()*(wcv!==cv?.68:.55);return{m,fw,w:clamp(m.w||e.r*(m.k||4.2),Math.max(this.K*fw*.8,fl),Math.max(this.K*fw*1.25,fl))};},   // the drawn length of an enemy (world units), sprite or model
+  foe(e,t){const q=this.sheet(e);if(!q)return false;const{m,key}=q,s=ART.ANIM.s[key],fw=s[2],sc=this.foeLen(e).w/fw,rot=m.rot?m.rot(e,t):0;
     ctx.save();ctx.translate(e.x,e.y);if(rot)ctx.rotate(rot);if(m.gnd)ctx.translate(0,e.r-sc*s[3]/2);this.ink(sc*s[2]+8,sc*s[3]+8,()=>{ctx.filter=this.FOEF;ART.drawAnim(ctx,key,(e.t||0)+eb_(e),0,0,sc,false);ctx.filter='none';},.6,key+'|'+Math.round(sc*20)+'|'+this.fk(key,(e.t||0)+eb_(e)));ctx.restore();
     e._fs=sc;e._fa=FOEART.fr;e._fk=FOEART.fr;return true;},
   player(t){if(G.dead)return;const id=shipDef().id,key='ship-'+id+'/flame',k=this.K*this.PK;ctx.save();ctx.translate(P.x,P.y);ctx.rotate(P.tilt);
@@ -81,8 +82,10 @@ const PURL=window.PURL={K:90/520,get PK(){return wcv!==cv?2.1:1.3;},   // W215/W
     if(T){const px=(this.IP||0)+w*h;this.IP=px;CC.set(CK,{cv:T,w,h,W:W_,H:H_});for(const[k,e]of CC){if(this.IP<=8e6)break;this.IP-=e.w*e.h;CC.delete(k);}ctx.drawImage(T,0,0,w,h,X,Y,W_,H_);}},
   hot(n,v){const b=ART.bm[n];if(!b){if(b===undefined)ART.load(n);return null;}const c=document.createElement('canvas');c.width=b.width;c.height=b.height;const x=c.getContext('2d');const P_=v==='c'?Math.round(b.height*.35):0;if(P_){c.width=b.width+2*P_;c.height=b.height+2*P_;}x.filter=v==='w'?'saturate(0) brightness(1.6)':v==='c'?`sepia(1) saturate(6) hue-rotate(150deg) brightness(1.1) blur(${Math.max(2,b.height*.18)}px)`:'hue-rotate(-55deg) saturate(2.6) brightness(1.2)';x.drawImage(b,P_,P_);if(P_){x.filter='none';x.globalCompositeOperation='lighter';x.drawImage(b,P_,P_);}if(P_&&window.createImageBitmap)createImageBitmap(c).then(i=>{ART.bm[n+'~'+v]=i;},()=>{});return ART.bm[n+'~'+v]=c;},   // ~o orange-red, ~w white, ~c W329 tracer: the streak over its own soft cyan glow, baked into one picture (padded so the blur is not cut) (made once per picture)
   pic(n,x,y,w,ang,hk){const v=/~([owc])$/.exec(n),b=v?(ART.bm[n]||this.hot(n.slice(0,-2),v[1])):ART.bm[n];if(!b&&v)return false;if(!b){if(b===undefined)ART.load(n);return false;}const h=w*b.height/b.width*(hk||1);ctx.save();ctx.globalCompositeOperation='lighter';ctx.translate(x,y);if(ang)ctx.rotate(ang);ctx.drawImage(b,-w/2,-h/2,w,h);ctx.restore();return true;},
-  shots(){const ph=wcv!==cv,g=ph?1.4:1;   // W302: phone player shots 1.4x and thicker (owner: 'player bullets are not visible at all'); still under the enemy shots (drawn first)
-    for(const b of G.pb){if(b.y<12)continue;const fa=Math.min(b.x>W*.7?1-(b.x-W*.7)/(W*.3):1,1-(Math.hypot(b.x-P.x,b.y-P.y)-W*.55)/(W*.25));if(fa<.05)continue;ctx.globalAlpha=Math.min(1,fa);const a=(b.vx||b.vy)?Math.atan2(b.vy,b.vx):0,wn=b.wid&&!this.WARM.test(b.wid)?'fx-w-'+b.wid+'-bullet':null;   // player shots keep the cool hues (cyan / white / violet); enemy shots own lime to orange
+  fade:b=>b.y<12?0:Math.min(b.x>W*.7?1-(b.x-W*.7)/(W*.3):1,1-(Math.hypot(b.x-P.x,b.y-P.y)-W*.55)/(W*.25)),
+  plain(b){return!b.wid||this.WARM.test(b.wid);},   // no weapon picture of its own: the standard shot
+  shots(film){const ph=wcv!==cv,g=ph?1.4:1;   // W302: phone player shots 1.4x and thicker (owner: 'player bullets are not visible at all'); still under the enemy shots (drawn first)
+    for(const b of G.pb){const fa=this.fade(b);if(fa<.05||film&&this.plain(b))continue;ctx.globalAlpha=Math.min(1,fa);const a=(b.vx||b.vy)?Math.atan2(b.vy,b.vx):0,wn=b.wid&&!this.WARM.test(b.wid)?'fx-w-'+b.wid+'-bullet':null;   // player shots keep the cool hues (cyan / white / violet); enemy shots own lime to orange
       if(wn&&this.pic(wn,b.x,b.y,44*g,a))continue;
       const n=b.hv?'fx-shot-hv':b.ec?'fx-shot-ec':'fx-shot-std',w=(b.hv?52:b.ec?40:(b.len||(b.big?22:20))*2.4*(b.pf?1.3:1))*g;
       const bb=ART.bm[n],tk=bb?(bb.width+2*Math.round(bb.height*.35))/bb.width:1;   // W329: tracer = glow + streak in one picture, drawn at the scale that keeps the streak where it was
@@ -94,20 +97,20 @@ const PURL=window.PURL={K:90/520,get PK(){return wcv!==cv?2.1:1.3;},   // W215/W
       for(let i=0;i<70;i++){const x=Math.random()*256,y=Math.random()*256,l=10+Math.random()*22;g.strokeStyle=`rgba(${Math.random()<.5?'190,230,255':'255,170,230'},${.08+Math.random()*.12})`;g.lineWidth=Math.random()<.2?1.4:.8;for(const o of[0,-256,256]){g.beginPath();g.moveTo(x+o*.2,y+o);g.lineTo(x-l*.2+o*.2,y+l+o);g.stroke();}}
       const c=R.cv||(R.cv=document.createElement('canvas'));c.width=dw;c.height=dh+256;const q=c.getContext('2d');q.fillStyle=q.createPattern(r,'repeat');q.fillRect(0,0,dw,dh+256);R.w=dw;R.h=dh;}
     const o=Math.floor(t*900)%256,pb=window.PB;if(pb)pb.hud++;ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=false;ctx.drawImage(R.cv,0,256-o,dw,dh,0,0,dw,dh);ctx.restore();if(pb)pb.hud--;},   // then copied 1:1 at a whole-pixel offset each frame (a pattern fill per frame cost ~25% of the phone frame rate)
-  draw(t,dt){const PT=wcv!==cv;this.DN=PT?[-1,0]:[0,1];for(const c of[vctx,wctx]){c.imageSmoothingEnabled=true;c.imageSmoothingQuality='medium';}
-    if(PT){ctx=vctx;ctx.setTransform(VS,0,0,VS,0,0);this.bg(true,G.scroll);ctx=wctx;ctx.setTransform(S,0,0,S,0,0);ctx.clearRect(0,0,W,H);}
-    else{ctx=vctx;ctx.setTransform(S,0,0,S,0,0);}
+  draw(t,dt){const PT=wcv!==cv,film=FILMV.go();this.DN=PT?[-1,0]:[0,1];for(const c of[vctx,wctx]){c.imageSmoothingEnabled=true;c.imageSmoothingQuality='medium';}
+    if(PT){ctx=vctx;ctx.setTransform(VS,0,0,VS,0,0);if(film)ctx.clearRect(0,0,PW_,PH_);else this.bg(true,G.scroll);ctx=wctx;ctx.setTransform(S,0,0,S,0,0);ctx.clearRect(0,0,W,H);}
+    else{ctx=vctx;ctx.setTransform(S,0,0,S,0,0);if(film)ctx.clearRect(0,0,W,H);}
     ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
-    const sh=G.shake;ctx.save();if(sh)ctx.translate(rnd(-sh,sh)*.5,rnd(-sh,sh)*.5);
-    if(!PT)this.bg(false,G.scroll);
+    const sh=G.shake;if(film)FILMV.draw(t,sh);ctx.save();if(sh)ctx.translate(rnd(-sh,sh)*.5,rnd(-sh,sh)*.5);
+    if(!PT&&!film)this.bg(false,G.scroll);
     PB.pickups(t);   // W302: pickups have one owner, PB.pickups (pureboss.js)
-    FOEART.fr++;for(const e of G.en)if(!this.foe(e,t))drawEnemy(e,t);   // bosses / gate pylons: the old draw (no single sheet here yet)
+    FOEART.fr++;for(const e of G.en)if(!FILMV.has(e)&&!this.foe(e,t))drawEnemy(e,t);   // bosses / gate pylons: the old draw (no single sheet here yet)
     if(ART.gh.length)ART.ghosts();
-    this.shots();PB.ebul();
+    this.shots(film);PB.ebul();
     for(const q of ART.fx)if(!q._h&&/muzzle/.test(q.k)){q.sz*=.5;q._h=1;}   // W219: the player's muzzle burst at half size (render-only fx list)
     ART.fxDraw();
-    this.player(t);
+    if(!FILMV.ship())this.player(t);
     if(G.empT>0)AH.pic('fx-pw-bomb-pulse',(0.6-G.empT)*2800,P.x,P.y,0,Math.min(1,G.empT*2.2));
     ctx.restore();ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
-    if(PT){ctx=vctx;ctx.setTransform(0,-1,1,0,0,cv.height);ctx.imageSmoothingEnabled=false;ctx.drawImage(wcv,0,0);ctx.imageSmoothingEnabled=true;ctx.setTransform(VS,0,0,VS,0,0);this.air(PW_,PH_,t);if(running&&!HUDOFF)drawHUDP(t);}
-    else{this.air(W,H,t);if(running&&!HUDOFF){drawHUD(t);PW.hud(t);}}}};
+    if(PT){ctx=vctx;ctx.setTransform(0,-1,1,0,0,cv.height);ctx.imageSmoothingEnabled=false;ctx.drawImage(wcv,0,0);ctx.imageSmoothingEnabled=true;ctx.setTransform(VS,0,0,VS,0,0);if(!film)this.air(PW_,PH_,t);if(running&&!HUDOFF)drawHUDP(t);}
+    else{if(!film)this.air(W,H,t);if(running&&!HUDOFF){drawHUD(t);PW.hud(t);}}}};
