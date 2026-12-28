@@ -31,10 +31,10 @@ Sources: rule book of the box, its four-page play example, pictures of all cards
 1. Shuffle. Who holds the trophy of the higher round starts; equal or none: a toss.
 2. The starter plays the top card: it stands on the raft. Its effect works, "takes the raft" too.
 3. The other side attacks: play cards one by one. After each: first its effect, then compare. The strengths of all cards of this attack are added up. Equal or more than the raft: stop at once.
-4. Knocked: the card on the raft first does its "knocked off" effect. Then it and all cards under it go to the bench. Then the last card of the attack takes the raft, the others lie under it and count no more, and "takes the raft" effects work (book; the bench step between them: RULING).
+4. Knocked: the card on the raft first does its "knocked off" effect. The last card of the attack takes the raft and its "takes the raft" effect works at once (book, page 4 and picture IV). Then the knocked card and all cards under it go to the bench. The other attackers lie under the new card and count no more.
 5. Now the other side attacks, and so on.
 **Bench:** six places. Cards with the same name share one, start cards and pile cards of the same name too.
-**You lose the match** when you must bench a card and no place is free, or when you must play a card and your deck is empty. The last card's effect still counts first: a card that brings another one onto the deck saves you. If the bench overflows while being knocked, the winner's "takes the raft" effect no longer happens (follows from the order above).
+**You lose the match** when you must bench a card and no place is free, or when you must play a card and your deck is empty. The last card's effect still counts first: a card that brings another one onto the deck saves you. If the bench overflows while being knocked, the winner's "takes the raft" effect has already happened: its fans count (follows from the order above; changed on 28 Dec, before that the bench came first).
 **Home** (exhaust pile): out for this match, face up, no limit. All cards come back after the match.
 **Winner:** takes the trophy of the round. Its fans stay hidden from the others (2 decks: open).
 
