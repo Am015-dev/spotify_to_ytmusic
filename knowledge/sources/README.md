@@ -23,4 +23,15 @@ How far read: **full** = all of it, **part** = some of it, **pictures** = only t
 | 28 Dec | [Picture study of the western](https://imgeself.github.io/posts/2020-06-19-graphics-study-rdr2/) | full | four shadow rings; the mirror holds only things that stand still | [Open world, frames](../3d-look/14-open-world-frames.md) |
 | 28 Dec | [Patent: finding the way in traffic](https://patents.google.com/patent/US11684855B2/en) | part | density by street, every driver with own habits | [Open world, frames](../3d-look/14-open-world-frames.md) |
 
+## How an AI watches a film (owner's method, 28 Dec, tried and works)
+An AI sees no film, but it reads words and pictures. `games-src/scripts/watch-video.py film.mp4` makes both:
+1. **Words:** ffmpeg takes the sound out, Whisper writes down what is said, each line with its time.
+2. **Pictures:** every scene cut is found, one picture of each scene is taken just after the cut (and one every 4 s if a scene is long), eight on a sheet, the time printed on each. Text on the screen can be read.
+3. Read `words.txt`, look at the sheets, put both together by the time: what is said while what is shown.
+4. New lesson: a row in the table above with "Read: words and pictures", the rule on its topic page.
+
+Tried on a clip of 12 s with speech and text on it: 15 s of work, all on-screen words read, the cut found; a robot voice was partly misheard ("asphalt"), so check names and technical words against the text in the picture.
+The film file must be handed over (sent in the chat, or a screen recording from a phone with sound). We do not load films from sites that refuse automatic access. Films stay outside this folder; only our own words go in.
+**To do again with this method:** the eight shorts above marked "pictures".
+
 Back to [start](../START.md).

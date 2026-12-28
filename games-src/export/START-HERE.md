@@ -23,6 +23,7 @@ Add these lines to the project's `CLAUDE.md`:
 
 ## What you should know
 - **The YouTube shorts:** only titles, descriptions and preview pictures could be read, not the films themselves. What we saw there and what is our own reading is marked in `wiki/3d-look/12-words.md`. The links are in `wiki/sources/README.md`. Their pictures are not in this package, they belong to their makers.
+- **Your own films:** `code/scripts/watch-video.py film.mp4` turns any film into words with times and picture sheets an AI can read. Needs ffmpeg and `pip install faster-whisper pillow`.
 - **Prompt guides of others** are told in our own words, with links to the originals.
 - **The taxi chase example** (cab-9-chase) is under the MIT licence. If you use `motion.js`, `materials.glsl` or code built on them, keep the licence file and name it in your credits.
 - **Speeds** in the wiki were nearly all measured on a computer without a graphics card. Compare them with each other, do not trust them as real numbers.
