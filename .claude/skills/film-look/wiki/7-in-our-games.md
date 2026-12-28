@@ -13,6 +13,15 @@ Example: 1080p, 64 rays, 1.5 to 2 s a picture on a strong card with ray tracing.
 | octaves / rain / mirrors | 3 / shader stripes / kept picture | 5 / same / kept picture + own rays |
 | memory of kept pictures | under 60 MB | under 150 MB |
 Measure on the device itself (first 3 pictures), then choose; let the player switch it. A machine that is too slow gets the drawn look, never a stutter.
+## Which way (after eight trials)
+| The camera ... | Way |
+|---|---|
+| flies or drives, or the world has no end | code, live |
+| stands still, player may zoom in | code, kept picture that gets finer at rest |
+| never moves, world full of small handmade things | Blender set, poses baked where they stand (a view 0.2 to 0.4 MB, a whole game about 3 MB a size) |
+Do not mix in one view: a baked set with live pieces needs the lamps as a list and masks for what stands in front.
+## Real sizes (software, to compare with, not to promise)
+Nightrun full screen: city 67,000 to 98,000 triangles, 14 enemies and 120 shots about 200,000, 40 draw calls beside the city's 106. Overdrive street 1.0 to 1.45 million: too much for weak phones, mirror and far studs go first. Rumpus 26,000. Kept set about 1 s once.
 ## Which game wants what
 | Game | From the example | Leave out |
 |---|---|---|
