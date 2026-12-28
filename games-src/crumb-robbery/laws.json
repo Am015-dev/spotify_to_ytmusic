@@ -1,27 +1,27 @@
 {
  "slug": "crumb-robbery",
- "commit": "test page, 28 Dec",
+ "commit": "test page, 28 Dec, calm table round 3",
  "eye": {
   "laptop": {
-   "touches": 52,
-   "median": 91,
+   "touches": 46,
+   "median": 83,
    "far": 0,
-   "most": 164
+   "most": 486
   },
   "phone": {
-   "touches": 49,
-   "median": 58,
+   "touches": 53,
+   "median": 60,
    "far": 0,
-   "most": 148
+   "most": 295
   },
   "note": "own tool (tools/play.js), whole first game on the live table, 402x670 and 1366x768; the shared tool knows only shelf games. Where a car is far from the line, cards below the line offer the same cars; the tool takes those"
  },
  "next": {
-  "pictures": 10,
-  "right": 10,
+  "pictures": 12,
+  "right": 12,
   "waits": 0,
   "silent": 0,
-  "who": "fresh helper, ten phone pictures only, 28 Dec: 10 right, 2 of them unsure (reversed turn; roofs called cars, wording changed since). Waits and silent waits were not counted by a tool"
+  "who": "fresh helper, twelve phone pictures only, 28 Dec, round 3 of the calm table. Waits and silent waits were not counted by a tool"
  },
  "random": {
   "games": 40,

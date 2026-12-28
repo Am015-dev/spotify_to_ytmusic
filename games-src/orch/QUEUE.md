@@ -43,3 +43,6 @@ Status: ready, running, look (coordinator looks), owner (waits for his yes), blo
 | 45 | tables-calm: Dome Sweet Dome and Crumb Robbery as calm as Pancake Derby (Rumpus is row 40) | running | proof/calm/round-1.jpg about 23:10 |
 | 32, 34 | nightrun-hits, redline-clutter | done 22:40 | on the test pages |
 | 43 | drawn figures `?men=drawn` | playable 22:41, seen on laptop and phone, link sent; worker still polishing (pale halo round the figures too strong) | owner chooses: his drawings or 3D bodies (41, 42) |
+| 43, 40, 37 | drawn figures (judges 4 to 7), Rumpus aim, Nebula missing ship (cause proven, 0 of 62,757 missing) | done 22:57 | on the test pages |
+| 46 | Nebula: computer against computer often ends without the win screen (`xw/proof/missing-ship/REPORT.md` 5) | ready after 36 | Sonnet |
+| 47 | `SET` never reaches the 3D street: "less movement" and "flash" have no effect there (figures/REPORT-C.md 5) | ready after 31 | Sonnet |

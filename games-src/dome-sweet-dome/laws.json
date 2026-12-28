@@ -1,21 +1,21 @@
 {
  "slug": "dome-sweet-dome",
- "commit": "cc29a574d",
+ "commit": "e5bb1f4a",
  "eye": {
   "laptop": {
    "touches": 35,
-   "median": 272,
+   "median": 264,
    "far": 0,
-   "worst": 570,
-   "jumps": 45,
+   "worst": 583,
+   "jumps": 60,
    "scrolled": 0
   },
   "phone": {
    "touches": 35,
-   "median": 156,
+   "median": 147,
    "far": 0,
-   "worst": 298,
-   "jumps": 48,
+   "worst": 291,
+   "jumps": 59,
    "scrolled": 0
   }
  },
