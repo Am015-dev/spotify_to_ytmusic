@@ -61,7 +61,8 @@ if(DIET.on){
   /* ---- 7. the lean HUD (Settings > HUD Minimal): score, hull, boss bar + the DASH / EMP / pause buttons ---- */
   const LOG=()=>Object.assign(HUDLOG,{score:String(G.score).padStart(8,'0'),mult:'×'+G.mult.toFixed(1),best:String(Math.max(best.score,G.score)).padStart(8,'0'),hp:P.hp,hpMax:P.max,neon:SH.neon,heat:Math.round(P.heat),emp:P.emp,wl:P.wl,combo:C.n,tier:tierOf(C.n),
     district:DISTRICTS[G.di].name+(G.loop?' +'+G.loop:''),story:ST.on?ST.n:0,goal:ST.on?ST.label():'',boss:!!G.boss,bossHp:G.boss?Math.round(G.boss.hp):0,beat:((Math.floor(G.bp)%4)+4)%4,frame:HUDLOG.frame+1,lean:1});
-  const pips=(x,y,hw,hh,gap)=>{for(let i=0;i<P.max;i++){ctx.fillStyle=i<P.hp?(P.hp<=1?'#ff3040':'#3dffb0'):'#ffffff1a';ctx.fillRect(x+i*(hw+gap),y,hw,hh);}};
+  const pips=(x,y,hw,hh,gap)=>{const V=window.FILMV&&FILMV.up()&&!AVENUE.OLD,a=V?G.t-FILMV.hurt:9,hot=a>=0&&a<.5,low=V&&P.hp<=2,j=hot?Math.sin(a*42)*hh*.6*Math.exp(-a*7):0,b=low?.5+.5*Math.sin(G.t*(P.hp<=1?12:8)):0;
+    for(let i=0;i<P.max;i++){const lost=hot&&i===P.hp,g=lost?hh*.7*(1-a/.5):i<P.hp?b*hh*.22:0;ctx.fillStyle=lost?(a<.12?'#ffffff':'rgba(255,48,64,'+(1-a/.5)+')'):i<P.hp?(P.hp<=1||low?'#ff3040':'#3dffb0'):'#ffffff1a';ctx.fillRect(x+i*(hw+gap)-g/2,y+j-g,hw+g,hh+g*2);}};   // ?sky=avenue: the bar jumps when it loses a block, the last two points beat
   const banner=(t,w,h,k)=>{if(!(G.banner.t>0))return;if(window.CALM&&CALM.small(G.banner)){CALM.draw(G.banner,w,h,k);return;}const kk=G.banner.t,m=G.banner.m,a=Math.min(1,kk*2,(m-kk)*4),D=DISTRICTS[G.di];ctx.globalAlpha=Math.max(0,a);ctx.textAlign='center';
     if(G.banner.pic!=null)ART.portrait(G.banner.pic,w/2,h/2-58*k-100*k,92*k,Math.max(0,a));
     if(G.banner.ev)ART.pic(G.banner.ev,Math.min(256*k,w*.7),w/2,h/2-58*k-40*k,0,Math.max(0,a));ctx.globalAlpha=Math.max(0,a);

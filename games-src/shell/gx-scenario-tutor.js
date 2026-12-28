@@ -3,7 +3,8 @@
 // objective card never dims and never blocks taps. Needs gx-scenario-tutor.css. ES5, no dependencies. Docs: shell/GXST.md.
 // (Global is GXST because GXS is already the ?scn= test registry in gx-scenario.js.)
 //   GXST.init({game, scenarios:[...], storageKey?, settled?:()=>bool, keepClear?:[selectors], qParent?, phoneSlot?:{after,before,avoid:[selectors]}|fn()->rect|selector, keepPlace?:bool, goalAlways?:bool,
-//              dock?:'top'|'bottom' (opt-in: card docks to that edge and the game area moves aside, see LAYOUT-API.md), dockMax?:px})   GXST.picker() GXST.start(id) GXST.retry()
+//              dock?:'top'|'bottom' (opt-in: card docks to that edge and the game area moves aside, see LAYOUT-API.md), dockMax?:px,
+//              overBar?:bool (with dock 'top': the card takes the top bar's place, one row while playing; the game rests, dimmed and inert, on picker, win and fail)})   GXST.picker() GXST.start(id) GXST.retry()
 //   GXST.next() GXST.hint() GXST.close() GXST.state()      events: window 'gxst' CustomEvent, detail.type =
 //   picker | start | hint | win | fail | retry | close
 //   scenario: {id, title, rule, goal, setup(), success()->bool, fail()->false|'message', par?, moves?()->n, hints:[nudge, {say, target}],
@@ -66,16 +67,28 @@
     Q.setAttribute('data-pos', JSON.stringify(best.c)); Q.style.left = Math.round(best.c[0]) + 'px'; Q.style.top = Math.round(best.c[1]) + 'px'; Q.style.bottom = 'auto';
   }
   // ------------------------------------------------------------ the card: picker | play | win | fail
+  function over() { return C.dock === 'top' && !!C.overBar; }
+  // overBar: the card stands in the top bar's place, and the game rests whenever the card asks something (picker, win, fail): one voice at a time
+  function rest() {
+    if (!C.overBar) return; var on = S.open && over(), r = on && S.phase !== 'play', de = D.documentElement, app = $('.gx-app');
+    de.classList.toggle('gxst-over-bar', on); de.classList.toggle('gxst-rest', r); if (app) app.inert = r;
+  }
   function render() {
+    rest();
     if (!S.open) { if (W) { W.remove(); W = null; } if (C.dock) reserve(null); ring(); return; }
     if (!W) { W = mk('div', 'gxst-card'); W.setAttribute('role', 'dialog'); W.setAttribute('aria-label', 'Lesson'); D.body.appendChild(W); wireDrag(); }
     W.innerHTML = ''; W.className = 'gxst-card gxst-' + S.phase + (S.min ? ' gxst-min' : '');
     var s = cur();
     if (S.min) { W.appendChild(btn('gxst-chip', s && S.phase === 'play' ? s.title + ': ' + txt(s.goal) : 'Lessons', 'Open lesson card', function () { S.min = false; render(); })); place(); return; }
+    if (over() && S.phase === 'play') {   // one row: goal, hint, restart, close
+      var row = mk('div', 'gxst-row'); row.appendChild(mk('p', 'gxst-goal', txt(s.goal))); row.appendChild(hintBtn(s));
+      row.appendChild(btn('gxst-btn gxst-re', '↻', 'Restart', function () { GXST.retry(); })); row.appendChild(btn('gxst-ib', '×', 'Close', function () { GXST.close(); }));
+      W.appendChild(row); if (S.hint) W.appendChild(hintP(s)); return place();
+    }
     var hd = mk('div', 'gxst-hd');
     hd.appendChild(mk('b', null, S.phase === 'picker' ? 'Learn by playing' : (S.i + 1) + '/' + C.scenarios.length + ' ' + s.title));
     hd.appendChild(mk('span', 'gxst-sp'));
-    hd.appendChild(btn('gxst-ib', '–', 'Minimise', function () { S.min = true; render(); }));
+    if (!over()) hd.appendChild(btn('gxst-ib', '–', 'Minimise', function () { S.min = true; render(); }));
     hd.appendChild(btn('gxst-ib', '×', 'Close', function () { GXST.close(); }));
     W.appendChild(hd);
     var ft = mk('div', 'gxst-ft');
@@ -90,10 +103,8 @@
       W.appendChild(ol);
     } else if (S.phase === 'play') {
       W.appendChild(mk('p', 'gxst-goal', txt(s.goal)));
-      if (S.hint) { var h = s.hints[S.hint - 1]; W.appendChild(mk('p', 'gxst-hint', typeof h === 'string' ? h : h.say)); }
-      var hb = btn('gxst-btn gxst-bulb', S.hint ? (S.hint < s.hints.length ? 'Show me' : 'Hint shown') : 'Hint', 'Hint', function () { GXST.hint(); });
-      if (S.hint >= s.hints.length) hb.disabled = true;
-      ft.appendChild(hb); ft.appendChild(mk('span', 'gxst-sp'));
+      if (S.hint) W.appendChild(hintP(s));
+      ft.appendChild(hintBtn(s)); ft.appendChild(mk('span', 'gxst-sp'));
       ft.appendChild(btn('gxst-btn', 'Restart', null, function () { GXST.retry(); }));
     } else if (S.phase === 'win') {
       if (C.goalAlways) W.appendChild(mk('p', 'gxst-goal', txt(s.goal)));
@@ -112,6 +123,8 @@
     if (ft.children.length) W.appendChild(ft);
     place();
   }
+  function hintP(s) { var h = s.hints[S.hint - 1]; return mk('p', 'gxst-hint', typeof h === 'string' ? h : h.say); }
+  function hintBtn(s) { var hb = btn('gxst-btn gxst-bulb', S.hint ? (S.hint < s.hints.length ? 'Show me' : 'Hint shown') : 'Hint', 'Hint', function () { GXST.hint(); }); if (S.hint >= s.hints.length) hb.disabled = true; return hb; }
   function hintTarget() { var s = cur(); if (!s || S.phase !== 'play' || S.hint < 2) return null; var h = s.hints[S.hint - 1]; return h && typeof h === 'object' ? vis(find(h.target)) : null; }
   // keep the card off the hinted target and the keepClear areas; a dragged position is kept unless it covers the hinted target
   // opt-in dock (GXST.init({dock:'top'|'bottom'})): the card is a full-width band under the top bar (or above the bottom edge), never
@@ -127,12 +140,13 @@
   }
   function dock() {
     var vw = innerWidth, vh = innerHeight, side = C.dock === 'bottom' ? 'bottom' : 'top', top = 0, bar = $('.gx-bar');
-    if (bar) { var br = bar.getBoundingClientRect(); if (br.top < 4 && br.height < 120) top = br.bottom; }
+    if (over()) top = parseFloat(getComputedStyle(D.documentElement).getPropertyValue('--sat')) || 0;
+    else if (bar) { var br = bar.getBoundingClientRect(); if (br.top < 4 && br.height < 120) top = br.bottom; }
     var sab = parseFloat(getComputedStyle(D.documentElement).getPropertyValue('--sab')) || 0, w = Math.min(vw - 12, C.dockMax || 600);
     W.classList.add('gxst-docked', 'gxst-dock-' + side); W.classList.remove('gxst-inslot'); W.style.maxHeight = '';
     W.style.width = S.min ? '' : Math.round(w) + 'px';
     var bw = W.offsetWidth, bh = W.offsetHeight, x = S.min ? 6 : Math.round((vw - bw) / 2), y = side === 'top' ? top + 4 : vh - bh - 4 - sab;
-    put([x, y]); reserve(side, bh + 8);
+    put([x, y]); reserve(side, over() && S.phase === 'picker' ? 60 : bh + 8);   // the picker is a window over a resting game: the board keeps its size
     var t = hintTarget(); W.classList.toggle('gxst-arrow', !!t && !S.min);
     if (t) W.style.setProperty('--gxst-ax', Math.round(Math.max(18, Math.min(bw - 18, t.left + t.width / 2 - x))) + 'px');
   }
