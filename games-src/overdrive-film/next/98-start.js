@@ -1,3 +1,18 @@
-/* test pages: how long did the start take on this device (fault box) */
-if (window.__T) { const s = t => (t / 1000).toFixed(1) + ' s'; const iv = setInterval(() => { if (booted && !window.__T.note.menu) window.__T.note.menu = s(performance.now()); }, 100);
-  roamLoad = (f => async function () { const t = performance.now(); try { return await f.apply(this, arguments); } finally { clearInterval(iv); const D = DREV; window.__T.note.city = `${s(performance.now() - t)}, wait ${D.gateMs}, link ${D.prewMs}, settle ${D.settleMs}, ${renderer.info.programs.length} surfaces${D.hard ? ', limit hit' : ''}`; } })(roamLoad); }
+/* START (28 Dec, owner's laptop: 15.4 s until the menu, and he waits again at 80 %). The game built one surface program, asked "done?" (which blocks everything until it is), then the next.
+   Now: all of them are handed to the browser at once, it builds them side by side on its own threads, we look now and then without blocking, and only then go through the list as before. ?side=0 = as before */
+const SIDE = window.SIDE = { n: 0, ms: 0, runs: 0 };
+if (new URLSearchParams(location.search).get('side') !== '0') LKG_step = (f => function (cam, bud) {
+  const q = LKG.q; if (!q || q.sideDone) return f.apply(this, arguments);
+  const R = renderer, P = R.info.programs, t0 = performance.now(); if (q.sideAt === undefined) { q.sideAt = LKG.i; q.side0 = t0; q.sideP = P.length; }
+  if (q.sideAt < q.length) { const rt = R.getRenderTarget(), a = R.getActiveCubeFace(), b = R.getActiveMipmapLevel(); R.setRenderTarget(composer.readBuffer);
+    try { while (q.sideAt < q.length && performance.now() - t0 < Math.max(bud, 24)) { const o = q[q.sideAt++]; if (typeof o === 'function') continue; const v = o.visible; o.visible = true; try { R.compile(o, cam, o.userData.lkp ? LKG.es || (LKG.es = new THREE.Scene()) : LKG.ts); } catch (e) { } finally { o.visible = v; } } } finally { R.setRenderTarget(rt, a, b); } return false; }
+  if (t0 - q.side0 < 20000 && P.some(p => !p.isReady())) return false;
+  q.sideDone = 1; SIDE.runs++; SIDE.n += P.length - q.sideP; SIDE.ms += t0 - q.side0; return f.apply(this, arguments); })(LKG_step);
+/* the menu: its first picture asked for about 60 programs one after the other, each one a stop. Now it waits for them without blocking */
+if (new URLSearchParams(location.search).get('side') !== '0') frame = (f => { let t0 = 0, ok = 0; return function (now) { if (ok) return f(now); if (!t0) { t0 = performance.now(); try { P2_compile(scene, camera); } catch (e) { } }
+  if (performance.now() - t0 < 12000 && renderer.info.programs.some(p => !p.isReady())) return requestAnimationFrame(frame); ok = 1; SIDE.menu = Math.round(performance.now() - t0); return f(now); }; })(frame);
+/* test pages: where does the start time go on this device (fault box; the plain times are in test-report.js and count for the old look too) */
+if (window.__T) { const s = t => (t / 1000).toFixed(1), stops = (a, b) => LKG.lt.filter(l => l[0] >= a && l[0] < b && l[1] > 400).sort((x, y) => y[1] - x[1]).slice(0, 5).sort((x, y) => x[0] - y[0]).map(l => s(l[0]) + 's:' + l[1]).join(' ') || 'none', N = window.__T.note, code = performance.now(); let m = 0;
+  const iv = setInterval(() => { if (!booted) return; if (!m) m = performance.now(); if (performance.now() - m < 2500) return; clearInterval(iv); const n = performance.getEntriesByType('navigation')[0] || {}, r = performance.getEntriesByType('resource').filter(e => e.responseEnd < code), k = (window.__bmk || []).filter(b => b[0] < m + 50);
+    N.start = `page ${s(n.responseEnd || 0)}, ${r.length} files ${s(Math.max(0, ...r.map(e => e.responseEnd)))}, code read ${s(code)}, ${k.map(b => b[1] + ' ' + s(b[0])).slice(-7).join(', ')}, ready ${s(m)}, programs ${SIDE.menu}; stops ${stops(0, m + 2500)}`; }, 100);
+  roamLoad = (f => async function () { const t = performance.now(); try { return await f.apply(this, arguments); } finally { const D = DREV, K = (window.__bmk || []).filter(b => b[0] >= t && !/^(hub|xc|frame)/.test(b[1])); N.go = `wait ${D.gateMs}, link ${D.prewMs}, settle ${D.settleMs}, ${renderer.info.programs.length} surfaces${D.hard ? ', limit hit' : ''}; side by side ${SIDE.n} in ${Math.round(SIDE.ms)}; stops ${stops(t, 1e12)}`; } })(roamLoad); }

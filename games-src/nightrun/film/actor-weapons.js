@@ -1,7 +1,7 @@
 /* Nightrun film look: the shots of every weapon, what the weapons leave in the air, pick-ups, shield, dash and EMP. All of it is ONE draw call: a quad each, the shape is worked out in the shader.
    Load after actor-fleet.js; it wraps ACTORS.make. Row: {kind: 'arm', s: shape name, x, y, dx, dy, a, b, c, k, al, z}: middle, direction, half length, half width (view pixels), colour, free number, strength, depth.
    ACTORS.arms(env, t, push, L, wall) turns the game's own lists into rows (called by parts/render/film.js; it only reads the game).
-   Colour rule: own shots are cold and bright (cyan, ice, blue, mint, violet), pick-ups stand on warm gold, pink belongs to the enemy alone. Each weapon is known by its SHAPE first. */
+   Colour rule: own shots are cold and bright (cyan, ice, blue, mint, violet), pick-ups are pale, cool and without glow, warm light belongs to my ship, pink to the enemy alone. Each weapon is known by its SHAPE first. */
 (function (ACTORS) { 'use strict';
   var N = 520, SH = {}; ['pulse', 'laser', 'swarm', 'beat', 'bolt', 'blade', 'disc', 'mine', 'frost', 'flame', 'wave', 'shell', 'shard', 'drone', 'echo', 'well', 'rail', 'charge', 'storm', 'heavy', 'ghost', 'ring', 'shield', 'neon', 'stand', 'dash', 'bubble', 'ice'].forEach(function (n, i) { SH[n] = i; });
   var ROUND = ['well', 'storm', 'ring', 'bubble', 'charge', 'stand', 'wave', 'mine', 'disc', 'blade', 'ice'].reduce(function (m, k) { return m | 1 << SH[k]; }, 0);   // these need a square
@@ -62,10 +62,10 @@
     + 'else if(M==21){float n=.75+.3*sin(g*5.+K*9.),d1=r-S.x;w=2.+S.y*K;e+=(C*exp(-pow(max(d1,0.)/3.,2.))*exp(min(d1,0.)/w)*n*.8+W*.9*exp(-d1*d1/(1.+w*.35)))*K;for(int i=1;i<4;i++){float z=d1+float(i)*w*.9;e+=C*K*.35*exp(-z*z/2.);}}'
     // shield: a glass skin, strongest at its edge
     + 'else if(M==22){float q=length(p/S);vec2 v=p/7.;v.x+=.5*step(.5,fract(v.y*.5))*0.;float hx=abs(sin(v.x*1.8)+sin(v.x*-.9+v.y*1.56)+sin(v.x*-.9-v.y*1.56));e+=C*step(q,1.02)*(.07+.55*pow(q,9.)*(.7+.3*sin(g*2.+T*3.))+.10*smoothstep(.35,.0,hx));}'
-    // neon: a cut crystal that turns
-    + 'else if(M==23){float c=cos(K),wd=S.x*(.35+.65*abs(c));d=(abs(p.x)/wd+y/S.y-1.)*wd*.8;e+=C*.6*exp(-max(d,0.)/6.);ov(INK,.9*(1.-smoothstep(.8,2.,d)));float s=step(0.,p.x*sign(c)-wd*.25),u=step(p.y,-S.y*.2);ov(C*mix(.62,1.05,s)*mix(.8,1.2,u)+L*.15,in_(d));ov(W,in_(max((abs(p.x+wd*.3)/2.+y/S.y*1.6-1.)*1.6,d+.5))*.9);}'
-    // stand of a pick-up: warm ring with four marks and a soft pillar of light, so that nobody takes it for a shot
-    + 'else if(M==24){float an=mod(g+T*.9,1.5708)-.7854;e+=C*(.30*exp(-pow((r-S.x*.3)/(S.x*.55),2.))+.95*exp(-pow((r-S.x)/1.1,2.))+1.1*exp(-pow((r-S.x*.94)/2.,2.))*smoothstep(.34,.26,abs(an)));}'
+    // neon: a cut crystal that turns: dark glass with a thin pale edge, no glow
+    + 'else if(M==23){float c=cos(K),wd=S.x*(.35+.65*abs(c));d=(abs(p.x)/wd+y/S.y-1.)*wd*.8;ov(INK,.9*(1.-smoothstep(.8,2.,d)));float s=step(0.,p.x*sign(c)-wd*.25),u=step(p.y,-S.y*.2);ov(C*mix(.34,.62,s)*mix(.8,1.2,u),in_(d));ov(C,in_(abs(d+1.)-.7));}'
+    // stand of a pick-up: thin quiet ring with four marks, so that nobody takes it for a shot or for me
+    + 'else if(M==24){float an=mod(g+T*.9,1.5708)-.7854;e+=C*(.10*exp(-pow((r-S.x*.3)/(S.x*.55),2.))+.5*exp(-pow((r-S.x)/1.1,2.))+.6*exp(-pow((r-S.x*.94)/2.,2.))*smoothstep(.34,.26,abs(an)));}'
     // dash: cold lines behind the ship, thick at the ship, thin at the back; with age (fract K) their ends run after the ship and they get thinner. floor(K) = the dice of this dash
     + 'else if(M==25){float t=fract(K),q=(p.y/S.y*.5+.5)*11.,l=clamp(floor(q),0.,10.),h=h1(l+floor(K)*13.),k=h1(l+floor(K)*7.+40.),u=(x+1.)*.5,hd=1.-.034*abs(l-5.)-.08*k,tl=.45*h+t*(.35+.45*k);w=(1.4+2.4*k*k)*(1.-.7*t)*smoothstep(tl-.02,hd,u);d=abs(q-l-.5)*S.y*2./11.-w;float m=smoothstep(tl,tl+.12,u)*smoothstep(hd,hd-.07,u)*step(y,S.y);e+=C*.55*exp(-max(d,0.)/3.)*m;ov(INK,.6*(1.-smoothstep(.5,2.,d))*m);ov(C,in_(d)*m);ov(W,in_(d+.8)*m*smoothstep(.15,.7,u));}'
     // ice on a slowed enemy: claws of ice round it, pale film over it, open in the middle. K = 1: only slowed with the whole world, three short bows
@@ -92,7 +92,7 @@
   var W_ = ACTORS.WEAPONS = {
     pulse: ['pulse', 11, 5, [.5, .55, 1]], laser: ['laser', 40, 3.4, [.16, 1, .72]], swarm: ['swarm', 19, 6, [.2, .8, 1]], beat: ['beat', 19, 11, [.3, .75, 1]], arc: ['bolt', 14, 5, [.35, .9, 1]], orbit: ['blade', 13, 13, [.35, 1, .55]], disc: ['disc', 12, 12, [.25, .95, 1]], mine: ['mine', 14, 14, [.8, .58, 1.25]],
     frost: ['frost', 31, 6.5, [.55, .88, 1]], flame: ['flame', 60, 40, [.2, .62, 1]], wave: ['wave', 14, 16, [.22, .5, 1]], shell: ['shell', 15, 7.5, [.4, 1, .9]], drone: ['echo', 13, 7, [.68, .5, 1]], well: ['well', 90, 10, [.5, .3, 1]], rail: ['rail', 400, 6, [.6, .85, 1]], storm: ['storm', 70, 5, [.3, 1, .95]] };
-  var ICE = [.3, .85, 1], VIO = [.62, .5, 1], GOLD = [1, .72, .2], PICK = { hp: [.2, 1, .55], emp: [1, .7, .15], up: [.7, .5, 1] };
+  var ICE = [.3, .85, 1], VIO = [.62, .5, 1], PALE = [.62, .74, .8], PICK = { hp: [.3, .85, .55] };
   var trail = null, seen = typeof WeakSet === 'undefined' ? null : new WeakSet(), lastWall = -9;
   // e = {G, P, WP, WS, AX, SH, TP, PW, ABIL, PURL, W, U, port}: read only
   ACTORS.arms = function (e, t, push, L, wall) { var G = e.G, P = e.P, U = e.U, g = e.port ? 1.4 : 1, i, b, live = !G.dead,
@@ -109,7 +109,7 @@
       else if (b.pl || b.pn && b.len > 40) add('laser', b.x, b.y, b.vx, b.vy, 30 * g, 4 * g, ICE, 0, al);
       else if (al > .3) L.push(push({ kind: 'shot', big: !!b.big }, b.x, b.y, b.vx || 1, b.vy || 0)); }
     for (i = 0; i < e.AX.arcs.length; i++) { b = e.AX.arcs[i]; line(b.x1, b.y1, b.x2, b.y2, Math.min(1, b.l * 6), i); }
-    for (i = 0; i < G.pk.length; i++) { b = G.pk[i]; var y = b.y + Math.sin(b.bob) * 3; if (b.t === 'shard') { var q = push({ kind: 'arm', s: 'neon', a: 6.5 * U * g, b: 10.5 * U * g, c: [.34, 1.25, 1.2], k: t * 3 + b.bob, z: .91 }, b.x, y); q.dx = 1; q.dy = 0; L.push(q); } else add('stand', b.x, y, 1, 0, 20 * (e.port ? 1.1 : 1), 20, PICK[b.t] || GOLD, 0, 1, .9); }
+    for (i = 0; i < G.pk.length; i++) { b = G.pk[i]; var y = b.y + Math.sin(b.bob) * 3; if (b.t === 'shard') { var q = push({ kind: 'arm', s: 'neon', a: 6.5 * U * g, b: 10.5 * U * g, c: [.2, .85, .72], k: t * 3 + b.bob, z: .91 }, b.x, y); q.dx = 1; q.dy = 0; L.push(q); } else add('stand', b.x, y, 1, 0, 20 * (e.port ? 1.1 : 1), 20, PICK[b.t] || PALE, 0, 1, .9); }
     var S = G.ab; if (S) { S.rings.forEach(function (r) { if (r.r > 4) { var q = Math.max(0, 1 - r.t * r.t * 4); add('ring', r.x, r.y, 1, 0, r.r, 80, [.35, .85, 1], q, 1, .1); add('ring', r.x, r.y, 1, 0, r.r * .97, 46, [.6, .95, 1], q, 1, .1); if (r.r > 40) add('ring', r.x, r.y, 1, 0, r.r * .74, 40, [.25, .55, 1], q * .8, 1, .1); } if (seen && !seen.has(r)) { seen.add(r); if (Math.abs(t - lastWall) > ACTORS.FLASH_GAP) { lastWall = t; var f = push({}, r.x, r.y); wall(f.x, f.y, [.35, .75, 1], 1.4, t); } } });
       S.arcs.forEach(function (r, j) { line(r.x0, r.y0, r.x1, r.y1, Math.min(1, r.t * 4), j); }); if (S.bub) add('bubble', S.bub.x, S.bub.y, 1, 0, S.bub.r, 1, [.1, .9, .8], 0, Math.min(1, S.bub.t * 2), .1); if (S.dec) add('drone', S.dec.x, S.dec.y, 1, 0, 17, 13, ICE, 0, .55); for (i = 1; i < S.trail.length; i++) { var c0 = S.trail[i - 1], c1 = S.trail[i], cl = Math.hypot(c1.x - c0.x, c1.y - c0.y); if (cl > 1 && cl < 90) add('flame', (c0.x + c1.x) / 2, (c0.y + c1.y) / 2, c0.x - c1.x, c0.y - c1.y, cl, 14, W_.flame[3], .12, c1.t, .3); } }
     G.en.forEach(function (o) { if (o.type === 'boss' || o.type === 'gate') return; var cold = o.chl > 0; if (cold || e.PW.wk < .97) add('ice', o.x, o.y, 1, 0, (o.r + 8) * (cold ? 1.25 : 1.35), 1, cold ? W_.frost[3] : [.3, .9, .8], cold ? 0 : 1, cold ? Math.min(1, o.chl * 5) : .6, .8); });   // what is slowed shows it (gates and bosses are never slowed)
