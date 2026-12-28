@@ -41,6 +41,7 @@
 | a bracket lost when two helpers' work was merged | the whole game did not start | `node --check` on every file you touched AFTER the merge, then open the page |
 | session closed while it still worked | pictures nearly lost | close only when every file of the report is on the branch |
 | page judged itself too slow and went back to the old look | on machines without a graphics card | `?film=0..3` pins a step; say in Settings why |
+| a sign edit in `city-glsl.js` switched the whole 3D street off for hours, nobody saw it (28 Dec, Nightrun) | `street.js` patches the city shader by text: after every edit there run `qa/film-street-test.js`, a silent fallback looks like "works" |
 | publish refused four times for one new game | own font unknown, title words overlap, heading 6 px from the edge | run the menu check alone at four sizes first |
 ## Second wave (28 Dec afternoon; numbers from the workers' reports, software drawing, no real device)
 **Laying a look over a finished game**

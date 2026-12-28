@@ -12,6 +12,7 @@ let q='';try{q=location.search||''}catch(e){}
 X.on=/[?&]look=film\b/.test(q)&&typeof THREE!=='undefined';
 X.fan=1;X.flash=X.flash||function(){};X.light=()=>({r:.1,g:.1,b:.12});X.ink=c=>c;X.env=null;
 if(!X.on)return;
+X.opt=k=>!new RegExp('[?&]'+k+'=0').test(q);/* to compare: ?ao=0 without dark corners, ?haze=0 without shapes in the haze, ?deep=0 without the black and teal of the phone */
 const C=h=>new THREE.Color(h),V=(x,y,z)=>new THREE.Vector3(x,y,z),MID=45.7;
 // ---- four moods. ramp = shadow, body, lit, core of the clouds (read from the owner's cover); gas = the cool second cloud; at = where the glow stands in the first view (right, up)
 const MOODS={
@@ -33,17 +34,17 @@ const NOISE=`float h3(vec3 p){p=fract(p*.3183099+vec3(.1,.17,.13));p*=17.;return
   float vn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
   float fb(vec3 p,int n){float a=.5,s=0.;for(int i=0;i<7;i++){if(i>=n)break;s+=a*vn(p);p=p*2.03+vec3(1.7,9.2,3.1);a*=.5;}return s;}
   float bil(vec3 p,int n){float a=.5,s=0.;for(int i=0;i<7;i++){if(i>=n)break;s+=a*(1.-abs(vn(p)*2.-1.));p=p*2.07+vec3(5.1,1.3,7.7);a*=.5;}return s;}`;
-const bakeMat=()=>new THREE.ShaderMaterial({depthTest:false,depthWrite:false,toneMapped:false,blending:THREE.NoBlending,uniforms:{lay:{value:0},r0:{value:C(0)},r1:{value:C(0)},r2:{value:C(0)},r3:{value:C(0)},gas:{value:C(0)},far:{value:C(0)},sky:{value:C(0)},core:{value:V(0,-1,0)},cool:{value:V(0,-1,0)},seed:{value:0},cov:{value:.5}},
-  vertexShader:PQV,fragmentShader:`varying vec2 vUv;uniform float lay,seed,cov;uniform vec3 r0,r1,r2,r3,gas,far,sky,core,cool;${NOISE}
+const bakeMat=()=>new THREE.ShaderMaterial({depthTest:false,depthWrite:false,toneMapped:false,blending:THREE.NoBlending,uniforms:{lay:{value:0},deep:{value:0},r0:{value:C(0)},r1:{value:C(0)},r2:{value:C(0)},r3:{value:C(0)},gas:{value:C(0)},far:{value:C(0)},sky:{value:C(0)},core:{value:V(0,-1,0)},cool:{value:V(0,-1,0)},seed:{value:0},cov:{value:.5}},
+  vertexShader:PQV,fragmentShader:`varying vec2 vUv;uniform float lay,seed,cov,deep;uniform vec3 r0,r1,r2,r3,gas,far,sky,core,cool;${NOISE}
   // billowing cloud: a soft field bent by another one, with cauliflower edges
   float den(vec3 p,float f){vec3 w=vec3(fb(p*f*.6+seed,3),fb(p*f*.6+seed+31.,3),fb(p*f*.6+seed+57.,3))-.47;vec3 u=p*f+w*2.3+seed*1.7;return fb(u*.62,3)*.62+bil(u*1.25,6)*.42;}
   void main(){vec2 e=(vUv-.5)/.5033;float r=min(length(e),.9999);float th=min(3.14159,-log(1.-r)/1.6);vec2 h=e/max(1e-5,length(e));vec3 d=vec3(h.x*sin(th),-cos(th),h.y*sin(th));
-    float near=1.-smoothstep(.0,.52,acos(clamp(dot(d,core),-1.,1.)));vec3 L=normalize(core-d*dot(core,d)+1e-4);vec4 o;float cd=1.-smoothstep(.03,.25,acos(clamp(dot(d,cool),-1.,1.)));
+    float near=1.-smoothstep(.0,.52,acos(clamp(dot(d,core),-1.,1.)));vec3 L=normalize(core-d*dot(core,d)+1e-4);vec4 o;float cd=1.-smoothstep(.03,.25-.02*deep,acos(clamp(dot(d,cool),-1.,1.)));
     if(lay<.5){// far: night, cool gas, a warm breath round the core
       float g=smoothstep(.38,.95,fb(d*3.1+seed*2.,5)+near*.16);float g2=smoothstep(.45,.9,fb(d*6.3+seed*3.,5));
       // the cold side: a teal bank opposite the glow, black gulfs between
       float cold=(cd*1.5+.25*(1.-near))*smoothstep(.26,.66,fb(d*8.+seed*4.+fb(d*13.,3)*1.2,6));float gulf=smoothstep(.30,.56,fb(d*4.1+seed*5.,4));
-      vec3 c=sky*.6+far*(cold*.68+g2*.08)*mix(gulf,1.,cd*.6)+gas*g*.22*gulf+r2*pow(near,3.)*.30+r3*pow(near,7.)*.34;o=vec4(c,1.);}
+      vec3 c=sky*.6+far*(cold*.68+g2*.08)*mix(gulf,1.,cd*.6)+gas*g*.22*gulf+r2*pow(near,3.)*.30+r3*pow(near,7.)*.34;c+=far*deep*cd*1.9*smoothstep(.3,.7,fb(d*8.+seed*4.,5));o=vec4(c,1.);}
     else{float f=lay<1.5?9.:13.,s=lay<1.5?0.:19.;vec3 p=d+s;float a=den(p,f),b=den(p+L*(lay<1.5?.018:.013),f),b2=den(p+L*.05,f);
       float lim=lay<1.5?.80-cov*.62+cd*.13:.885-cov*.62+cd*.12;float al=smoothstep(lim,lim+(lay<1.5?.11:.08),a);
       float thick=smoothstep(lim,lim+.42,a);float rim=clamp((a-b)*5.5+.18,0.,1.)*clamp((a-b2)*2.6+.42,0.,1.);
@@ -69,13 +70,14 @@ let bg,stars,dust,under,rts=[],size=0,baked='',shadowPl=null;
 function bake(){const M=MOODS[X.mood],S=V3.q==='low'?512:V3.q==='medium'?1024:1536,up=V3.camera.aspect<.9,key=X.mood+S+up;if(baked===key)return;baked=key;
   if(size!==S){rts.forEach(t=>t.dispose());rts=[0,1,2].map(()=>new THREE.WebGLRenderTarget(S,S,{depthBuffer:false}));size=S}
   const m=bakeMat(),u=m.uniforms,cam=new THREE.OrthographicCamera(-1,1,1,-1,0,1),sc=new THREE.Scene(),pl=new THREE.Mesh(new THREE.PlaneGeometry(2,2),m);pl.frustumCulled=false;sc.add(pl);
-  M.ramp.forEach((h,i)=>u['r'+i].value.set(h));u.gas.value.set(M.gas);u.far.value.set(M.far);u.sky.value.set(M.sky);u.seed.value=M.seed;u.cov.value=M.cover;
+  M.ramp.forEach((h,i)=>u['r'+i].value.set(h));u.gas.value.set(M.gas);u.far.value.set(M.far);u.sky.value.set(M.sky);u.seed.value=M.seed;u.cov.value=M.cover;const deep=up&&X.opt('deep');u.deep.value=+deep;
   const at=up?[M.at[0]*.75,M.at[1]*1.05]:M.at;/* upright phone: glow and cold side move into the narrow view */
   u.core.value.copy(V(0,-.909,-.418).addScaledVector(V(0,.418,-.909),at[1]).addScaledVector(V(1,0,0),at[0])).normalize();X.core=u.core.value.clone();
-  u.cool.value.copy(V(0,-.909,-.418).addScaledVector(V(0,.418,-.909),-at[1]*(up?.35:.75)).addScaledVector(V(1,0,0),-at[0]*(up?.8:.62))).normalize();
+  u.cool.value.copy(V(0,-.909,-.418).addScaledVector(V(0,.418,-.909),-at[1]*(deep?.3:up?.35:.75)).addScaledVector(V(1,0,0),-at[0]*(deep?.95:up?.8:.62))).normalize();
   const r=V3.r,ot=r.getRenderTarget();rts.forEach((t,i)=>{u.lay.value=i;r.setRenderTarget(t);r.render(sc,cam)});r.setRenderTarget(ot);m.dispose();pl.geometry.dispose();
   const b=bg.material.uniforms;b.a.value=rts[0].texture;b.b.value=rts[1].texture;b.c.value=rts[2].texture;
   X.sun.color.set(M.sun);V3.key.color.set(M.sun);V3.hemi.color.set(M.cold);V3.hemi.groundColor.set(M.ramp[1]);if(X.L){X.L.cold.color.set(M.cold);X.L.warm.color.set(M.ramp[2])}
+  if(shapes)placeShapes(M,up);
   if(V3.gridMat)V3.gridMat.uniforms.ice.value.set(M.plate);X.makeEnv()}
 // ---- reflections: the same nebula all round, plus the sun as a hard warm lamp and one cold window opposite
 X.makeEnv=function(){if(!rts.length)return;const es=new THREE.Scene(),m=bgMat();m.uniforms.mid.value.set(0,0,0);['a','b','c'].forEach((k,i)=>m.uniforms[k].value=rts[i].texture);m.uniforms.k.value=1.5;
@@ -84,6 +86,24 @@ X.makeEnv=function(){if(!rts.length)return;const es=new THREE.Scene(),m=bgMat();
   lamp(MOODS[X.mood].sun,16,12,8,X.sun.dir.clone().multiplyScalar(40));lamp(MOODS[X.mood].cold,1.5,10,34,V(32,16,16));lamp(MOODS[X.mood].cold,.5,40,16,V(0,40,8));
   const pm=new THREE.PMREMGenerator(V3.r),old=X.rt;X.rt=pm.fromScene(es,.02,.5,200);pm.dispose();if(old)old.dispose();es.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()});
   V3.env=X.env=X.rt.texture;V3.scene.environment=V3.q==='low'?null:V3.env};
+// ---- shapes in the haze: a dead hull and two rocks far below the plate, one behind the other, the further the paler and softer, a bank of mist behind each. Lit sides stand out of the haze, sides away from the sun are lost in it.
+// One mesh, colours worked out once, one draw call. They stand still in the world, so they slide against plate and nebula when the camera moves
+let shapes=null;
+// far to near: right and up in the first view (-1..1), distance from the camera, half size as a part of the view, turn, how much of the lit side comes through
+const HAZE={up:[[.10,.80,900,.16,.4,.5],[.40,.68,600,.13,1.9,.62],[.62,.44,400,.19,-.5,.62]],wide:[[.50,.80,800,.17,.4,.5],[.60,.44,520,.16,1.9,.62],[.53,.06,330,.22,-.5,.62]]};
+function placeShapes(M,up){const p=[],k=[],D=up?207:131,right=V(1,0,0),f=V(0,-.909,-.418),u=V(0,.418,-.909),eye=V(47.3,0,up?69.3:50.9).addScaledVector(f,-D),as=up?.64:1.89,pale=C(M.cold).lerp(C(M.plate),.5),mist=C(M.far).lerp(C(M.gas),.4),n=V(0,0,0),R=rng(63);
+  HAZE[up?'up':'wide'].forEach(([x,y,d,s,turn,thru],i)=>{const h=d*.231/* half the opening of the start camera */,o=eye.clone().addScaledVector(f,d).addScaledVector(u,y*h).addScaledVector(right,x*h*as),w=s*h,m=new THREE.Matrix4(),q=new THREE.Quaternion().setFromEuler(new THREE.Euler(.35,turn,.25));
+    // mist: soft round bank, thickest in the middle
+    const ring=[[0,.17],[.45,.12],[.75,.045],[1,0]],pt=(r,a)=>o.clone().addScaledVector(f,w).addScaledVector(right,Math.cos(a)*r*w*2.6).addScaledVector(u,Math.sin(a)*r*w*1.7);
+    for(let j=0;j<20;j++){const a=j/20*6.2832,b=(j+1)/20*6.2832;for(let e=0;e<3;e++){const [r0,a0]=ring[e],[r1,a1]=ring[e+1];for(const [r,g,al] of [[r0,a,a0],[r1,a,a1],[r1,b,a1],[r0,a,a0],[r1,b,a1],[r0,b,a0]]){const v=pt(r,g);p.push(v.x,v.y,v.z);k.push(mist.r,mist.g,mist.b,al)}}}
+    const solid=(g,mm)=>{if(g.index&&i<2)g.computeVertexNormals();g=g.index?g.toNonIndexed():g;g.applyMatrix4(mm);const P=g.attributes.position,N=g.attributes.normal;for(let j=0;j<P.count;j++){n.fromBufferAttribute(N,j);const l=Math.max(0,n.dot(X.sun.dir)),t=(.10+.90*l)*thru;p.push(P.getX(j),P.getY(j),P.getZ(j));k.push(pale.r*(.35+.65*l),pale.g*(.35+.65*l),pale.b*(.35+.65*l),t)}g.dispose()};
+    m.compose(o,q,V(w,w,w));
+    if(i<2)return solid(rockGeo(1,31+i*8,9,null),m);
+    // the dead hull: plates, ribs in the gap where it broke, tower, engine block
+    const box=(x,y,z,a,b,c,rx,ry,rz)=>solid(new THREE.BoxGeometry(a,b,c),m.clone().multiply(new THREE.Matrix4().compose(V(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(rx||0,ry||0,rz||0)),V(1,1,1))));
+    for(let j=0;j<13;j++){const t=-1.2+j*.2;if(t>-.05&&t<.4){for(const e of [-.06,.04])box(t+e,-.02,0,.025,.22,.42-R()*.16,0,R()*.3-.15,0);continue}const wd=t<0?.16+.34*Math.min(1,(t+1.25)*1.1):.46;for(const z of [-1,1])if(R()>.1)box(t,R()*.02,z*wd*.26,.194,.2+R()*.04,wd*.51,z*.18,0,0);for(let e=0;e<3;e++)box(t+R()*.12-.06,.13,(R()-.5)*wd*.8,.05+R()*.09,.05+R()*.07,.04+R()*.1)}
+    box(.17,-.02,0,.5,.04,.05);box(.72,.24,.03,.26,.22,.16);box(.78,.38,.03,.1,.12,.08);box(1.38,0,0,.2,.34,.56);for(const z of [-.17,.17])box(1.5,0,z,.16,.2,.2);box(.2,.14,.36,.26,.02,.13,.5,.8,.3);box(.02,-.1,-.4,.16,.02,.2,1,.3,.6)});
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('color',new THREE.Float32BufferAttribute(k,4));shapes.geometry.dispose();shapes.geometry=g}
 // ---- stars on three shells, dust between plate and camera, far rocks under the plate
 function points(n,mk,fs,extra){const p=[],k=[],R=rng(911+n);for(let i=0;i<n;i++){const a=mk(R,i);p.push(a[0],a[1],a[2]);k.push(a[3],a[4],a[5],a[6])}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('k',new THREE.Float32BufferAttribute(k,4));
   const o=new THREE.Points(g,new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{pr:{value:1},t:{value:0},sun:{value:C(0xffd3a0)}},...extra,fragmentShader:fs}));o.frustumCulled=false;return o}
@@ -168,10 +188,10 @@ X.light=function(x,z,t){const M=MOODS[X.mood],l=Math.hypot(...M.at),w=Math.max(0
   for(const f of FL){const k=fade(f,t);if(k)a.add(f.c.clone().multiplyScalar(k/(1+((x-f.x)**2+(z-f.z)**2)*.03)))}return {r:a.r,g:a.g,b:a.b}};
 // ---- hooks called from three3d.js
 X.begin=function(sc,rim,rim2){V3.r.setClearColor(0x05070f,1);V3.r.toneMappingExposure=1.05;V3.key.intensity=X.sun.power;rim.intensity=.55;rim.position.set(MID-40,-30,MID-60);rim2.intensity=3.4;rim2.position.set(MID+90,62,MID+40);X.L={warm:rim,cold:rim2};
-  bg=new THREE.Mesh(new THREE.SphereGeometry(4000,24,16),bgMat());bg.position.set(MID,0,MID);bg.frustumCulled=false;bg.renderOrder=-10;sc.add(bg);stars=makeStars();stars.renderOrder=-9;sc.add(stars);dust=makeDust(70);dust.renderOrder=4;sc.add(dust);
+  bg=new THREE.Mesh(new THREE.SphereGeometry(4000,24,16),bgMat());bg.position.set(MID,0,MID);bg.frustumCulled=false;bg.renderOrder=-10;sc.add(bg);stars=makeStars();stars.renderOrder=-9;sc.add(stars);dust=makeDust(70);dust.renderOrder=4;sc.add(dust);if(X.opt('haze')){shapes=new THREE.Mesh(new THREE.BufferGeometry(),new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,toneMapped:false}));shapes.frustumCulled=false;shapes.renderOrder=-8;sc.add(shapes)}
   const im=under=new THREE.InstancedMesh(rockGeo(1,5,2,null),new THREE.MeshStandardMaterial({color:0x3a3230,roughness:1,metalness:0,envMapIntensity:.25,flatShading:true}),64),R=rng(77),o=new THREE.Object3D();
   for(let i=0;i<64;i++){const y=-30-R()*110,s=.12+R()*R()*.5;o.position.set(MID+(R()-.5)*(190-y),y,MID+(R()-.5)*(150-y));o.rotation.set(R()*6,R()*6,R()*6);o.scale.set(s,s*(.6+R()*.4),s*(.7+R()*.5));o.updateMatrix();im.setMatrixAt(i,o.matrix)}im.frustumCulled=false;sc.add(im);X.aim()};
-X.quality=function(ql){X.fan=V3.post?.8:2;X.dm.set(V3.post?1.1:.43,V3.post?.7:.5);const lo=ql==='low';V3.hemi.intensity=lo?1.5:.6;bg.material.uniforms.two.value=lo?0:1;bg.material.uniforms.sat.value=V3.post?1.08:1.22;bg.material.uniforms.toe.value=V3.post?.035:.1;bg.material.uniforms.k.value=V3.post?1:.9;dust.visible=!lo;shadowPl&&(shadowPl.visible=!lo);const pr=V3.r.getPixelRatio();stars.material.uniforms.pr.value=dust.material.uniforms.pr.value=pr;X.mood=moodNow();bake()};
+X.quality=function(ql){X.fan=V3.post?.8:2;X.dm.set(V3.post?1.1:.43,V3.post?.7:.5);const lo=ql==='low';V3.hemi.intensity=lo?1.5:.6;bg.material.uniforms.two.value=lo?0:1;bg.material.uniforms.sat.value=V3.post?1.08:1.22;bg.material.uniforms.toe.value=V3.post?.035:.1;bg.material.uniforms.k.value=V3.post?1:.9;if(!V3.post&&X.opt('deep')){bg.material.uniforms.toe.value=.3;bg.material.uniforms.k.value=.83}dust.visible=!lo;shadowPl&&(shadowPl.visible=!lo);const pr=V3.r.getPixelRatio();stars.material.uniforms.pr.value=dust.material.uniforms.pr.value=pr;X.mood=moodNow();bake()};
 X.tick=function(t,reduce){if(!X.print&&V3.mat)for(const o of V3.mat.children)if(o!==V3.plate&&o.material&&o.material.isMeshBasicMaterial&&o.material.map){X.print=o;o.material.blending=THREE.AdditiveBlending;o.material.opacity=.02}/* the owner's floor painting stays: a breath of light on the sheet */
   const m=moodNow();X.mood=m;bake();/* works only when mood, level or upright/wide changed */
   if(V3.gid!==gid&&G)places();

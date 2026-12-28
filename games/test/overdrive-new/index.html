@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta name="robots" content="noindex"><script>{const p="test:",s=Storage.prototype,g=s.getItem,t=s.setItem,r=s.removeItem;s.getItem=function(k){return g.call(this,p+k)};s.setItem=function(k,v){return t.call(this,p+k,v)};s.removeItem=function(k){return r.call(this,p+k)}}</script><script>/* Fault box of the test pages (28 Dec: the owner's iPhone did what no machine here did). Small dot = all well; a fault opens it by itself with the real reason. Tap = open or close. Only on games/test/. */
-(()=>{const T=window.__T={L:[],note:{},mem:0,max:0,lost:0,open:/overdrive|nebula/.test(location.pathname)?1:0,t0:performance.now()},P=[],sz=new WeakMap(),say=s=>{s=String(s).replace(/https?:\S*\//g,'').slice(0,230);if(T.L.some(l=>l.s===s))return;T.L.push({t:((performance.now()-T.t0)/1000).toFixed(0),s});if(T.L.length>7)T.L.splice(1,1);T.open=1;draw()};
+(()=>{const T=window.__T={L:[],note:{},mem:0,max:0,lost:0,open:/overdrive/.test(location.pathname)?1:0,t0:performance.now()},P=[],sz=new WeakMap(),say=s=>{s=String(s).replace(/https?:\S*\//g,'').slice(0,230);if(T.L.some(l=>l.s===s))return;T.L.push({t:((performance.now()-T.t0)/1000).toFixed(0),s});if(T.L.length>7)T.L.splice(1,1);T.open=1;draw()};
 addEventListener('error',e=>say('error: '+(e.message||(e.target&&(e.target.src||e.target.href)?'not loaded '+(e.target.src||e.target.href):e.type))),true);addEventListener('unhandledrejection',e=>say('promise: '+(e.reason&&e.reason.message||e.reason)));
 for(const k of['warn','error']){const f=console[k];console[k]=function(...a){try{const s=a.map(x=>x&&x.message||String(x)).join(' ');if(!/resized|deprecated|AudioContext|autoplay|preload/i.test(s))say(s)}catch(e){}return f.apply(this,a)}}
 const B=(f,t)=>({6408:4,6407:4,34842:8,34843:8,34836:16,35898:4,33321:1,33323:2,36012:4,33190:4,35056:4,33189:2,33325:2,33327:4,33326:4,33328:8}[f]||4);
@@ -7,10 +7,12 @@ const gc=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getC
  this.addEventListener('webglcontextlost',()=>{if(T.mem<2e6)return;T.lost++;say('3D LOST (memory about '+Math.round(T.mem/1e6)+' MB, most '+Math.round(T.max/1e6)+')')},true);
  const w=(n,f)=>{const o=g[n];if(o)g[n]=function(...x){const r=o.apply(g,x);try{f(x,r)}catch(e){}return r}},put=(o,b)=>{if(!o)return;T.mem+=b-(sz.get(o)||0);sz.set(o,b);T.max=Math.max(T.max,T.mem)};
  let tx=null,rb=null,bf={};w('bindTexture',x=>tx=x[1]);w('bindRenderbuffer',x=>rb=x[1]);w('bindBuffer',x=>bf[x[0]]=x[1]);w('texStorage2D',x=>put(tx,x[3]*x[4]*B(x[2])*(x[1]>1?1.33:1)));w('texImage2D',x=>{if(x.length>=8&&x[1]===0)put(tx,x[3]*x[4]*B(x[2]))});w('renderbufferStorage',x=>put(rb,x[2]*x[3]*B(x[1])));w('renderbufferStorageMultisample',x=>put(rb,Math.max(1,x[1])*x[3]*x[4]*B(x[2])));w('bufferData',x=>put(bf[x[0]],x[1]&&x[1].byteLength||+x[1]||0));for(const n of['deleteTexture','deleteRenderbuffer','deleteBuffer'])w(n,x=>{if(x[0]&&sz.has(x[0])){T.mem-=sz.get(x[0]);sz.delete(x[0])}});w('linkProgram',x=>P.push([g,x[0]]));return g};
-setInterval(()=>{for(let i=0;i<12&&P.length;i++){const[g,p]=P.shift();try{if(!g.isContextLost()&&g.isProgram(p)&&!g.getProgramParameter(p,g.LINK_STATUS)){const s=g.getAttachedShaders(p)||[];say('surface refused: '+(g.getProgramInfoLog(p)||'')+' '+s.map(q=>g.getShaderInfoLog(q)||'').join(' '))}}catch(e){}}if(T.g&&!T.g.isContextLost()&&!P.length){const e=T.g.getError();if(e)say('gl error '+e)}draw()},1500);
+setInterval(()=>{for(let i=0;i<12&&P.length;i++){const[g,p]=P.shift();try{/* never ask about an unfinished program: that stops the page until it is built */const x=g.__x===undefined?g.__x=g.getExtension('KHR_parallel_shader_compile'):g.__x;if(x&&!g.isContextLost()&&g.isProgram(p)&&!g.getProgramParameter(p,x.COMPLETION_STATUS_KHR)){P.push([g,p]);continue}if(!g.isContextLost()&&g.isProgram(p)&&!g.getProgramParameter(p,g.LINK_STATUS)){const s=g.getAttachedShaders(p)||[];say('surface refused: '+(g.getProgramInfoLog(p)||'')+' '+s.map(q=>g.getShaderInfoLog(q)||'').join(' '))}}catch(e){}}if(T.g&&!T.g.isContextLost()&&!P.length){const e=T.g.getError();if(e)say('gl error '+e)}draw()},1500);
 let box;function draw(){if(!document.body)return;if(!box){box=document.createElement('div');box.style.cssText='position:fixed;z-index:2147483000;left:6px;bottom:34%;max-width:92vw;background:#000d;color:#fff;font:600 13px/1.35 system-ui;border-radius:9px;white-space:pre-wrap;word-break:break-word';box.onclick=e=>{e.stopPropagation();T.open=!T.open;draw()};document.body.append(box)}
  const g=T.g;box.style.padding=T.open?'9px 11px':'5px 7px';box.textContent=!T.open?(T.L.length?'! ':'')+'test':['Send me this box:',...T.L.map(l=>l.t+' s  '+l.s),...Object.entries(T.note).map(([k,v])=>k+': '+v),g?'3D '+T.n+', lost '+T.lost+', memory '+Math.round(T.mem/1e6)+' of '+Math.round(T.max/1e6)+' MB, limits '+[g.MAX_VARYING_VECTORS,g.MAX_TEXTURE_IMAGE_UNITS,g.MAX_TEXTURE_SIZE].map(k=>g.getParameter(k)).join(' ')+', '+innerWidth+'x'+innerHeight+' @'+devicePixelRatio:'no 3D'].join('\n')}
 })();
+/* overdrive: start times, old and new look alike */
+if(window.__T&&/overdrive-new/.test(location.pathname)){const N=window.__T.note,s=()=>(performance.now()/1000).toFixed(1)+' s';let a=0,iv=setInterval(()=>{const l=document.querySelector('#loading'),c=document.querySelector('#ld2');if(!l||!c)return;if(!N.menu&&l.hidden)N.menu=s();const d=!c.hidden&&!c.classList.contains('out');if(d&&!a)a=performance.now();if(a&&!d){N.city=((performance.now()-a)/1000).toFixed(1)+' s'+(/film=0/.test(location.search)?' (old look)':'');clearInterval(iv)}},60)}
 </script><base href="../../mainhattan-overdrive/"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><!-- hot-1: fetch three.js + its addons while the 1.4 MB page is still arriving (they used to start only after it was parsed, ~2 s later on Fast 4G); same URLs as the importmap in 02_data_json.html -->
 <!-- importmap before the modulepreloads (asset-2): a preloaded addon that imports "three" before the map is parsed fails with "Failed to resolve module specifier three" (flaky boot) --><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"}}</script><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/postprocessing/EffectComposer.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/postprocessing/RenderPass.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/postprocessing/UnrealBloomPass.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/postprocessing/ShaderPass.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/postprocessing/OutputPass.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/objects/Reflector.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/utils/BufferGeometryUtils.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/postprocessing/Pass.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/shaders/CopyShader.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/postprocessing/MaskPass.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/shaders/LuminosityHighPassShader.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/shaders/OutputShader.js">
 <title>Mainhattan Overdrive</title>
@@ -18300,7 +18302,9 @@ if(FILM.on)try{
      FILM.light                      { sun: Vector3 to the sun, night: 0..1, wet: 0..1 } of this picture, read only
    How: the changes sit in the shader library's own pieces, so every material of the game gets them, also those that patch themselves.
    Shared numbers are Float32Arrays: the library clones vectors for each material but hands arrays on as they are, so one write reaches all. */
-const FILM_U = new Float32Array([1, .5, 1, 1]);   // quality, wet, sun in the haze, far blur
+const FILM_PH = matchMedia('(pointer:coarse)').matches && !/[?&]fq=[01]/.test(location.search);   // a phone never shows steps 0 and 1: their code is not even built there (start time)
+FILM.x = FILM_PH ? '2.' : 'uFilm.x';   // the step as the shaders read it
+const FILM_U = new Float32Array([FILM_PH ? 2 : 1, .5, 1, 1]);   // quality, wet, sun in the haze, far blur
 for (const k of ['physical', 'basic', 'lambert', 'phong']) THREE.ShaderLib[k].uniforms.uFilm = { value: FILM_U };
 {
   const C = THREE.ShaderChunk;
@@ -18317,7 +18321,13 @@ vFilm = vFilm * vec3(length(instanceMatrix[0].xyz), length(instanceMatrix[1].xyz
 #endif`;
   C.fog_pars_fragment += `
 #ifdef STANDARD
-varying vec3 vFilm; uniform vec4 uFilm; vec3 fmLaid=vec3(0.);   // tilt of this brick, slope at its edges along the wall and up; set where the game draws the joints
+varying vec3 vFilm; uniform vec4 uFilm;
+#if defined( FILM_FINE ) || defined( FILM_ROAD )
+#define FMX ${FILM.x}
+#else
+#define FMX 2.
+#endif
+vec3 fmLaid=vec3(0.);   // tilt of this brick, slope at its edges along the wall and up; set where the game draws the joints
 float fmH(vec2 p){p=fract(p*vec2(.1031,.1030)+.013);p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*1.7+p.y);}
 float fmN(vec2 p){vec2 i=floor(p),f=p-i;f=f*f*(3.-2.*f);return mix(mix(fmH(i),fmH(i+vec2(1,0)),f.x),mix(fmH(i+vec2(0,1)),fmH(i+vec2(1,1)),f.x),f.y);}
 /* moulded plastic seen close: slow waves, hair scratches, a finger mark here and there. u in studs; fades out before it can shimmer */
@@ -18331,7 +18341,7 @@ uniform sampler2D tFilmPrev; uniform mat4 mFilmPrev; uniform float uFilmMir; flo
 float fmFbm(vec2 p){return fmN(p)*.5+fmN(p*2.13+7.)*.28+fmN(p*4.7+3.)*.15+fmN(p*9.9)*.07;}
 float fmTwo(vec2 p){return fmN(p)*.58+fmN(p*2.13+7.)*.42;}   // two waves instead of four, from step 2 on
 /* what a puddle shows: the last picture, looked up where the mirror ray stands 45 m out. Outside of that picture the reflection cube stays */
-vec3 fmMirror(vec3 e){ if(uFilmMir<.5||fmPud<.01)return e; vec3 V=(vec4(-vViewPosition,0.)*viewMatrix).xyz,d=normalize(V); vec3 n=normalize(vec3(fmN(vFilm.xz*2.3)-.5,34.,fmN(vFilm.xz*2.3+9.)-.5)); vec4 q=mFilmPrev*vec4(cameraPosition+V+reflect(d,n)*45.,1.); if(q.w<=0.)return e; vec2 s=q.xy/q.w*.5+.5; vec2 k=smoothstep(vec2(0.),vec2(.08),s)*smoothstep(vec2(0.),vec2(.08),1.-s); return mix(e,min(texture2D(tFilmPrev,s).rgb,vec3(6.)),k.x*k.y*fmPud); }
+vec3 fmMirror(vec3 e){ if(uFilmMir<.5||fmPud<.01)return e; vec3 V=(vec4(-vViewPosition,0.)*viewMatrix).xyz,d=normalize(V); vec3 n=normalize(vec3(fmN(vFilm.xz*2.3)-.5,34.,fmN(vFilm.xz*2.3+9.)-.5)); vec4 q=mFilmPrev*vec4(cameraPosition+V+reflect(d,n)*45.,1.); if(q.w<=0.)return e; vec2 s=q.xy/q.w*.5+.5; vec2 k=smoothstep(vec2(0.),vec2(.08),s)*smoothstep(vec2(0.),vec2(.08),1.-s); return mix(e,min(texture2DLodEXT(tFilmPrev,s,0.).rgb,vec3(6.)),k.x*k.y*fmPud); }
 #endif
 #endif`;
   /* haze: thin near, thick far, warm towards the sun. Alpha of solid things carries how far away they are, for the far blur */
@@ -18360,12 +18370,12 @@ vec3 fmMirror(vec3 e){ if(uFilmMir<.5||fmPud<.01)return e; vec3 V=(vec4(-vViewPo
   C.normal_fragment_maps += `
 #if defined( STANDARD ) && defined( FILM_ROAD )
 /* road: worn dark tiles of 4 studs, the game's own lines rubbed off in places, water where the ground is low */
-{ vec3 fmP=cameraPosition+(vec4(-vViewPosition,0.)*viewMatrix).xyz,fmUp=(vec4(normal,0.)*viewMatrix).xyz; vec2 w=fmP.xz/.32,s=vec2(4.),id=floor(w/s),q=w-id*s-s*.5,d=s*.5-abs(q); float px=max(length(dFdx(w)),length(dFdy(w))),f=smoothstep(.9,.15,px),k=fmH(id),big=uFilm.x<1.5?fmFbm(w*.045+3.):fmTwo(w*.045+3.),mid=uFilm.x<1.5?fmFbm(w*.8):.5;
-  vec3 c=diffuseColor.rgb; float hi=max(c.r,max(c.g,c.b)),paint=smoothstep(.22,.42,hi)*(uFilm.x<1.5||hi>.22?smoothstep(.80,.45,fmN(w*1.7+11.)*.6+mid*.5):1.);
+{ vec3 fmP=cameraPosition+(vec4(-vViewPosition,0.)*viewMatrix).xyz,fmUp=(vec4(normal,0.)*viewMatrix).xyz; vec2 w=fmP.xz/.32,s=vec2(4.),id=floor(w/s),q=w-id*s-s*.5,d=s*.5-abs(q); float px=max(length(dFdx(w)),length(dFdy(w))),f=smoothstep(.9,.15,px),k=fmH(id),big=FMX<1.5?fmFbm(w*.045+3.):fmTwo(w*.045+3.),mid=FMX<1.5?fmFbm(w*.8):.5;
+  vec3 c=diffuseColor.rgb; float hi=max(c.r,max(c.g,c.b)),paint=smoothstep(.22,.42,hi)*(FMX<1.5||hi>.22?smoothstep(.80,.45,fmN(w*1.7+11.)*.6+mid*.5):1.);
   vec3 tar=min(c,vec3(.17))*vec3(1.02,.99,.97)*(.72+.42*k)*(.72+.56*mid)*(.8+.4*big); if(k>.95)tar*=1.35; tar*=1.-smoothstep(.06+px*.6,0.,min(d.x,d.y))*.6*mix(.35,1.,f);
   diffuseColor.rgb=mix(tar,c*(.8+.3*mid),paint); roughnessFactor=mix(.42+.18*mid,.34,paint); metalnessFactor=0.;
-  vec2 b=(vec2(fmH(id+3.),fmH(id+6.))-.5)*.04; float fmW=0.; if(uFilm.x<.5&&px<.5)fmSkin(w,px,b,roughnessFactor,fmW); b+=sign(q)*smoothstep(.14,0.,d)*.5*smoothstep(.16,.05,px);
-  float flat_=smoothstep(.985,.996,fmUp.y),wat=big+(k-.5)*.04+(uFilm.x<1.5?(fmN(w*.9)-.5)*.10:0.),t=mix(.70,.47,uFilm.y)+step(uFilm.y,.01); fmPud=smoothstep(t,t+.025,wat)*flat_; float damp=smoothstep(t-.13,t+.01,wat)*flat_;
+  vec2 b=(vec2(fmH(id+3.),fmH(id+6.))-.5)*.04; float fmW=0.; if(FMX<.5&&px<.5)fmSkin(w,px,b,roughnessFactor,fmW); b+=sign(q)*smoothstep(.14,0.,d)*.5*smoothstep(.16,.05,px);
+  float flat_=smoothstep(.985,.996,fmUp.y),wat=big+(k-.5)*.04+(FMX<1.5?(fmN(w*.9)-.5)*.10:0.),t=mix(.70,.47,uFilm.y)+step(uFilm.y,.01); fmPud=smoothstep(t,t+.025,wat)*flat_; float damp=smoothstep(t-.13,t+.01,wat)*flat_;
   diffuseColor.rgb*=(1.-.4*damp)*(1.-.45*fmPud); roughnessFactor=mix(mix(roughnessFactor,.2,damp*.7),.04,fmPud); normal=normalize(mix(normal+(viewMatrix*vec4(b.x,0.,b.y,0.)).xyz,normal,fmPud)); }
 #endif
 #if defined( STANDARD ) && defined( USE_FOG ) && defined( OPAQUE ) && ! defined( FILM_ROAD )
@@ -18375,7 +18385,7 @@ vec3 fmMirror(vec3 e){ if(uFilmMir<.5||fmPud<.01)return e; vec3 V=(vec4(-vViewPo
     roughnessFactor=min(roughnessFactor,fmUp.y>.9?.62:.40);
   #endif
   if(fmLaid!=vec3(0.)){ vec3 fmS=normalize(cross(vec3(0.,1.,0.),fmUp)+vec3(1e-5,0.,0.)); normal=normalize(normal+(viewMatrix*vec4(fmS*(fmLaid.x*.09+fmLaid.y)+vec3(0.,fmLaid.z,0.),0.)).xyz); roughnessFactor=min(roughnessFactor,.30); }
-  if(uFilm.x<1.5&&fmPx<.5){ vec2 fmB=vec2(0.); float fmW=0.; fmSkin(fmu,fmPx,fmB,roughnessFactor,fmW); diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*.8+.13,min(fmW,1.)*.30);
+  if(FMX<1.5&&fmPx<.5){ vec2 fmB=vec2(0.); float fmW=0.; fmSkin(fmu,fmPx,fmB,roughnessFactor,fmW); diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*.8+.13,min(fmW,1.)*.30);
     vec2 fmX=dFdx(fmu),fmY=dFdy(fmu); vec3 fmPX=dFdx(-vViewPosition),fmPY=dFdy(-vViewPosition); float fmDet=fmX.x*fmY.y-fmX.y*fmY.x; vec3 fmT=(fmPX*fmY.y-fmPY*fmX.y)*sign(fmDet),fmBt=(fmPY*fmX.x-fmPX*fmY.x)*sign(fmDet);
     if(dot(fmT,fmT)>1e-20&&dot(fmBt,fmBt)>1e-20)normal=normalize(normal+normalize(fmT)*fmB.x+normalize(fmBt)*fmB.y); }
 }
@@ -18384,6 +18394,8 @@ vec3 fmMirror(vec3 e){ if(uFilmMir<.5||fmPud<.01)return e; vec3 V=(vec4(-vViewPo
   C.lights_fragment_maps = C.lights_fragment_maps.replace(/iblIrradiance \+= (getIBLIrradiance\([^;]*\));/, 'iblIrradiance += .3 * $1;')
     .replace('#ifdef USE_CLEARCOAT', '#ifdef FILM_ROAD\n\t\tradiance = fmMirror(radiance);\n\t#endif\n\t#ifdef USE_CLEARCOAT');
 }
+/* scratches and finger marks only on the own car and the road (28 Dec: every wall carried their code, about 200 programs to build, the owner's strong Windows laptop stood still at the start) */
+GB_MAT.defines = Object.assign(GB_MAT.defines || {}, { FILM_FINE: '' }); GB_MAT.needsUpdate = true;
 FILM.mat = function (m, o) {
   const k = 'FILM_' + o.kind.toUpperCase(), r = { brick: [.19, 0], road: [.45, 0], metal: [.22, 1], glass: [.05, 0], rubber: [.62, 0] }[o.kind];
   if (!r) throw Error('FILM.mat: unknown kind ' + o.kind);
@@ -18423,12 +18435,12 @@ function FILM_apply() {
   U.uTop.value.copy(L.top); U.uMid.value.copy(L.mid); U.uHor.value.copy(L.fog); U.uGround.value.copy(L.fog).multiplyScalar(.8); U.uSun.value.copy(L.glow); U.uCloud.value = grey; U.uBand.value = n * .3; U.uStar.value = n; U.uMoon.value = n;
   scene.fog.color.setRGB(L.fog.x, L.fog.y, L.fog.z, THREE.LinearSRGBColorSpace); scene.fog.density = L.far * (own ? clamp(MOOD.fogD / .0004, 1, 4) : 1); scene.environmentIntensity = L.env; bloom.strength = L.bloom; bloom.radius = .45; FX.uniforms.uExp.value = L.exp;
   FILM.light.sun.copy(moonL.position).sub(moonL.target.position).normalize(); FILM.light.night = n; FILM.light.wet = FILM_U[1] = .5 + .45 * Math.min(1, MOOD.wet || 0); FILM_U[2] = 1 - n * .5;
-  FILM.q = FILM_Q >= 0 ? FILM_Q : FILM_step(); FILM_U[0] = FILM.q;
+  FILM.q = FILM_Q >= 0 ? FILM_Q : Math.max(FILM_PH ? 2 : 0, FILM_step()); FILM_U[0] = FILM.q;
 }
 /* the game's speed control steps shadows, distance and size; 3 is for a machine that is still slower than 22 pictures a second at its lowest step */
 let FILM_slow = 0, FILM_last = 0;
 function FILM_step() { const t = performance.now(), d = t - FILM_last, l = LK_LV.indexOf(LK_lvl()); FILM_last = t; if (l < 3) FILM_slow = 0; else if (d < 1000) FILM_slow = clamp(FILM_slow + (d > 45 ? d : -d / 4), 0, 6000); return l < 3 ? l : FILM_slow > 3000 ? 3 : 2; }
-const FILM_Q = +(new URLSearchParams(location.search).get('fq') ?? -1); FILM.q = 1;
+const FILM_Q = +(new URLSearchParams(location.search).get('fq') ?? -1); FILM.q = FILM_PH ? 2 : 1;
 Object.defineProperty(bloom, 'threshold', { configurable: true, get() { return FILM_L.thr; }, set() {} });
 skyMat.fragmentShader = skyMat.fragmentShader.replace('gl_FragColor=vec4(c,1.)', 'gl_FragColor=vec4(c,0.)'); skyMat.needsUpdate = true;   // the sky is as far as it gets
 
@@ -18445,6 +18457,8 @@ skyMat.fragmentShader = skyMat.fragmentShader.replace('gl_FragColor=vec4(c,1.)',
 const FILM_VS = 'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}';
 const FILM_quad = { sc: new THREE.Scene(), cam: new THREE.Camera(), me: new THREE.Mesh(new THREE.PlaneGeometry(2, 2)) }; FILM_quad.me.frustumCulled = false; FILM_quad.sc.add(FILM_quad.me);
 const FILM_pass = (fs, u) => new THREE.ShaderMaterial({ vertexShader: FILM_VS, fragmentShader: fs, uniforms: Object.fromEntries(u.map(k => [k, { value: null }])), depthTest: false, depthWrite: false, toneMapped: false });
+/* a full-screen pass is built in the background while the city loads, not in the middle of the first picture, where everything waits for it */
+FILM.warm = (ms, rt) => { const old = renderer.getRenderTarget(), tm = renderer.toneMapping; renderer.setRenderTarget(rt); for (const k of [THREE.ACESFilmicToneMapping, tm]) { renderer.toneMapping = k; for (const m of ms) { FILM_quad.me.material = m; renderer.compile(FILM_quad.sc, FILM_quad.cam); } } renderer.toneMapping = tm; renderer.setRenderTarget(old); };   // city and menu use different colour curves, each needs its own
 const FILM_FAR = {
   enabled: true, needsSwap: true, clear: false, renderToScreen: false, w: 0, h: 0, px: new THREE.Vector2(),
   rt: [2, 4, 4].map(d => { const t = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, depthBuffer: false }); t.div = d; return t; }),
@@ -18467,6 +18481,7 @@ FX.uniforms.uExp = { value: .82 };
     col=max(col,0.)*uExp;col=mix(col*vec3(.97,1.,1.05),col,smoothstep(0.,.25,dot(col,vec3(.33))));col=clamp((col*(2.51*col+.03))/(col*(2.43*col+.59)+.14),0.,1.);float fl=dot(col,vec3(.3,.59,.11));
     col=pow(max(mix(vec3(fl),col,1.16),0.),vec3(1./2.2));gl_FragColor=vec4(col+(h(vUv*vec2(1733.,997.)+uTime)-.5)*.022*(1.2-fl),1.);`); m.needsUpdate = true;
   if (!m.fragmentShader.includes('float fl=')) throw Error('the game\'s last pass has changed'); }
+setTimeout(() => FILM.warm([FILM_FAR.down, FILM_FAR.blur, FILM_FAR.mix], FILM_FAR.rt[0]), 0);
 composer.passes[composer.passes.indexOf(SCRUB)] = FILM_FAR; GFX_GRADE.enabled = false; composer.passes[composer.passes.length - 1].enabled = false; RZ.w = 0; resize();
 composer.render = (f => function () { FILM_apply(); return f.apply(this, arguments); })(composer.render);
 
@@ -19619,7 +19634,7 @@ if (LAD.step > 0) {
 #if defined( STANDARD ) && defined( USE_FOG ) && defined( OPAQUE ) && ! defined( FILM_GLASS )
 if(uLad.x>1.5){
 #ifdef FILM_ROAD
-  vec2 w=(cameraPosition+(vec4(-vViewPosition,0.)*viewMatrix).xyz).xz; float dry=1.-fmPud; vec2 c=floor(w/vec2(3.84,5.12)); float h=fmH(c+7.),b,e; if(uFilm.x<1.5){ b=fmFbm(w*.31+17.); e=fmFbm(w*.17+41.); }else{ b=fmN(w*.26+17.)*.74+.13; e=1.-b; }
+  vec2 w=(cameraPosition+(vec4(-vViewPosition,0.)*viewMatrix).xyz).xz; float dry=1.-fmPud; vec2 c=floor(w/vec2(3.84,5.12)); float h=fmH(c+7.),b,e; if(FMX<1.5){ b=fmFbm(w*.31+17.); e=fmFbm(w*.17+41.); }else{ b=fmN(w*.26+17.)*.74+.13; e=1.-b; }
   float slab=h>.84?1.5:h<.15?.62:1.,oil=smoothstep(.57,.63,b),dust=smoothstep(.50,.66,e);
   diffuseColor.rgb*=mix(1.,slab,dry); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.27,.225,.165),dust*.42*dry); diffuseColor.rgb*=1.-dry*oil*.52;
   roughnessFactor=mix(roughnessFactor,mix(mix(roughnessFactor,.78,dust*.8),.20,oil*.8),dry);
@@ -19627,8 +19642,8 @@ if(uLad.x>1.5){
   #ifdef LADDER
   if(vLad.z<.5)
   #endif
-  { vec3 dx=dFdx(vFilm),dy=dFdy(vFilm),a=abs(cross(dx,dy)),up=(vec4(normal,0.)*viewMatrix).xyz; vec2 u=a.y>a.x&&a.y>a.z?vFilm.xz:a.x>a.z?vFilm.zy:vFilm.xy; float px=max(length(dFdx(u)),length(dFdy(u))),f=uFilm.x<1.5?smoothstep(.9,.2,px):smoothstep(.4,.15,px),wall=step(abs(up.y),.4); if(f>.01){
-    bool fine=uFilm.x<1.5; float big=fine?fmN(u*.31+3.)*.62+fmN(u*1.05+9.)*.38:fmN(u*.42+3.)*.85+.08,run=wall<.5?.5:fine?fmN(vec2(u.x*2.1,u.y*.13)+5.)*.6+fmN(vec2(u.x*5.3,u.y*.42))*.4:fmN(vec2(u.x*2.6,u.y*.16)+5.)*.85+.08,pale=smoothstep(.57,.61,big)*mix(.3,1.,wall),dirt=smoothstep(.55,.63,mix(1.-big,run,wall*.7))*mix(.6,1.,wall),l=dot(diffuseColor.rgb,vec3(.3,.59,.11)),br=fmH(floor(u/vec2(1.92,.96))+3.);
+  { vec3 dx=dFdx(vFilm),dy=dFdy(vFilm),a=abs(cross(dx,dy)),up=(vec4(normal,0.)*viewMatrix).xyz; vec2 u=a.y>a.x&&a.y>a.z?vFilm.xz:a.x>a.z?vFilm.zy:vFilm.xy; float px=max(length(dFdx(u)),length(dFdy(u))),f=FMX<1.5?smoothstep(.9,.2,px):smoothstep(.4,.15,px),wall=step(abs(up.y),.4); if(f>.01){
+    bool fine=FMX<1.5; float big=fine?fmN(u*.31+3.)*.62+fmN(u*1.05+9.)*.38:fmN(u*.42+3.)*.85+.08,run=wall<.5?.5:fine?fmN(vec2(u.x*2.1,u.y*.13)+5.)*.6+fmN(vec2(u.x*5.3,u.y*.42))*.4:fmN(vec2(u.x*2.6,u.y*.16)+5.)*.85+.08,pale=smoothstep(.57,.61,big)*mix(.3,1.,wall),dirt=smoothstep(.55,.63,mix(1.-big,run,wall*.7))*mix(.6,1.,wall),l=dot(diffuseColor.rgb,vec3(.3,.59,.11)),br=fmH(floor(u/vec2(1.92,.96))+3.);
     #ifdef LAD_CAR
     pale*=.25; dirt*=.6;   // the own car stays the cleanest and warmest thing
     #endif
@@ -19652,7 +19667,7 @@ if(uLad.x>4.5){
 #endif
 }
 #endif`;
-  C.normal_fragment_maps = C.normal_fragment_maps.replace('big=fmFbm(w*.045+3.)', 'big=uFilm.x<1.5?fmFbm(w*.045+3.):fmN(w*.045+3.)*.62+fmN(w*.13+7.)*.38').replace('(fmN(w*.9)-.5)*.10', '(uFilm.x<1.5?(fmN(w*.9)-.5)*.10:0.)').replace('fmN(w*1.7+11.)*.6', '(uFilm.x<1.5?fmN(w*1.7+11.):fmH(floor(w)))*.6');   // BASE's puddles in two sizes instead of four at quality 2 and 3: pays for the wear
+  C.normal_fragment_maps = C.normal_fragment_maps.replace('big=fmFbm(w*.045+3.)', 'big=FMX<1.5?fmFbm(w*.045+3.):fmN(w*.045+3.)*.62+fmN(w*.13+7.)*.38').replace('(fmN(w*.9)-.5)*.10', '(FMX<1.5?(fmN(w*.9)-.5)*.10:0.)').replace('fmN(w*1.7+11.)*.6', '(FMX<1.5?fmN(w*1.7+11.):fmH(floor(w)))*.6');   // BASE's puddles in two sizes instead of four at quality 2 and 3: pays for the wear
   C.lights_fragment_maps += `
 #if defined( RE_IndirectSpecular ) && defined( STANDARD ) && defined( USE_FOG ) && defined( OPAQUE )
   radiance*=ladEnv;
@@ -19842,7 +19857,7 @@ const LAD_POST = {
   half: LAD_fs(`varying vec2 vUv; uniform sampler2D tD; uniform mat4 uInv,uCam; uniform vec2 uPrj,px; uniform vec3 uSunV,uSun; uniform float uStep,uT,uGround;
 float H(vec2 p){p=fract(p*vec2(.1031,.1030)+.013);p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*1.7+p.y);}
 float N(vec2 p){vec2 i=floor(p),f=p-i;f=f*f*(3.-2.*f);return mix(mix(H(i),H(i+vec2(1,0)),f.x),mix(H(i+vec2(0,1)),H(i+vec2(1,1)),f.x),f.y);}
-vec3 P(vec2 uv){vec4 q=uInv*vec4(vec3(uv,texture2D(tD,uv).r)*2.-1.,1.);return q.xyz/q.w;}
+vec3 P(vec2 uv){vec4 q=uInv*vec4(vec3(uv,texture2DLodEXT(tD,uv,0.).r)*2.-1.,1.);return q.xyz/q.w;}
 void main(){ vec3 p=P(vUv); float z=-p.z,ao=1.,ray=0.,dust=0.,j=(mod((mod(floor(gl_FragCoord.x),4.)+4.*mod(floor(gl_FragCoord.y),4.))*7.,16.)+.5)/16.;   // sixteen places in a square of four: the blur below takes them out again
   if(z<95.){ 
 #if TAPS > 5
@@ -19854,7 +19869,7 @@ void main(){ vec3 p=P(vUv); float z=-p.z,ao=1.,ray=0.,dust=0.,j=(mod((mod(floor(
     for(int i=0;i<TAPS;i++){ float k=(float(i)+.5+j*.5)/float(TAPS),g=(float(i)*2.4+j*6.283); float R=mix(.25,2.6,k*k); vec2 s=vec2(cos(g),sin(g))*min(R/z*uPrj*.5,vec2(.16)); vec3 v=P(vUv+s)-p; float l=length(v); o+=max(0.,dot(n,v)/(l+.05)-.08)*smoothstep(4.,1.2,l); }
     ao=1.-min(1.,o/float(TAPS)*5.2)*smoothstep(95.,50.,z); }
   if(uStep>3.5){ vec3 w=(uCam*vec4(p,1.)).xyz,e=uCam[3].xyz,v=w-e; float L=min(length(v),95.); v=normalize(v); vec3 A=normalize(cross(uSun,vec3(0.,1.,0.))),B=cross(A,uSun);
-    if(uSunV.z<0.){ vec2 s=uSunV.xy/-uSunV.z*uPrj*.5+.5,q=(s-vUv); q*=min(1.,.75/max(length(q),1e-4)); float m=0.; for(int i=0;i<RAYS;i++){ float k=(float(i)+j)/float(RAYS); vec2 t=vUv+q*k; m+=step(.99995,texture2D(tD,clamp(t,0.,1.)).r)*(1.-k*.6); } ray=m/float(RAYS)*pow(max(dot(v,uSun),0.),3.); }
+    if(uSunV.z<0.){ vec2 s=uSunV.xy/-uSunV.z*uPrj*.5+.5,q=(s-vUv); q*=min(1.,.75/max(length(q),1e-4)); float m=0.; for(int i=0;i<RAYS;i++){ float k=(float(i)+j)/float(RAYS); vec2 t=vUv+q*k; m+=step(.99995,texture2DLodEXT(tD,clamp(t,0.,1.),0.).r)*(1.-k*.6); } ray=m/float(RAYS)*pow(max(dot(v,uSun),0.),3.); }
     for(int i=0;i<DUST;i++){ float t=L*(float(i)+j)/float(DUST); vec3 q=e+v*t; vec2 b=vec2(dot(q,A),dot(q,B)); dust+=smoothstep(26.,2.,q.y-uGround)*smoothstep(.53,.62,BEAM)*smoothstep(13.,36.,t); } dust*=(.25+.75*L/95.)/float(DUST)*(.8+1.4*pow(max(dot(v,uSun),0.),2.)); }   // the pattern lies across the sunlight, so it stands in the air as beams
   gl_FragColor=vec4(ao,ray,dust,1.); }`, ['tD', 'uInv', 'uCam', 'uPrj', 'px', 'uSunV', 'uSun', 'uStep', 'uT', 'uGround']),
   full: LAD_fs(`varying vec2 vUv; uniform sampler2D tH; uniform vec2 px; uniform vec3 uC; uniform float uStep,uK;
@@ -19862,8 +19877,9 @@ void main(){ vec2 u=(floor(vUv/px-.5)+1.)*px; vec3 h=(texture2D(tH,u-px).rgb+tex
   float a=mix(.10,1.,h.r); vec3 c=vec3(.004,.004,.012)*(1.-h.r); if(uStep>3.5){ float b=min(.7,h.b*1.9)*.55*uK; a*=1.-b; c+=uC*(b*.62+h.g*.5*uK); } gl_FragColor=vec4(c,a); }`, ['tH', 'px', 'uC', 'uStep', 'uK']),
   setSize(w, h) { this.rt.setSize(Math.max(1, w >> 1), Math.max(1, h >> 1)); this.px.set(1 / Math.max(1, w >> 1), 1 / Math.max(1, h >> 1)); },
   go(R, m, to, u) { for (const k in u) m.uniforms[k].value = u[k]; this.me.material = m; R.setRenderTarget(to); R.render(this.sc, this.cam); },
+  fit() { const q = FILM.q > 1 ? 5 : 8, d = this.half.defines; if (d.TAPS !== q) { d.TAPS = q; d.RAYS = q; d.DUST = q > 5 ? 4 : 3; d.BEAM = q > 5 ? 'N(b*.15+uT*.02)*.75+N(b*.5-uT*.03)*.25' : 'N(b*.15+uT*.02)*.86+.07'; this.half.needsUpdate = true; } },
   render(R, write, read) {
-    const q = FILM.q > 1 ? 5 : FILM.q > 0 ? 8 : 12, d = this.half.defines; if (d.TAPS !== q) { d.TAPS = q; d.RAYS = q; d.DUST = q > 5 ? 4 : 3; d.BEAM = q > 5 ? 'N(b*.15+uT*.02)*.75+N(b*.5-uT*.03)*.25' : 'N(b*.15+uT*.02)*.86+.07'; this.half.needsUpdate = true; }
+    this.fit();
     const e = camera.projectionMatrix.elements, s = this.sun.copy(FILM.light.sun).transformDirection(camera.matrixWorldInverse), L = moonL.color, k = moonL.intensity * .16;
     this.go(R, this.half, this.rt, { tD: read.depthTexture, uInv: camera.projectionMatrixInverse, uCam: camera.matrixWorld, uPrj: new THREE.Vector2(e[0], e[5]), px: this.px, uSunV: s, uSun: FILM.light.sun, uStep: LAD.step, uT: this.t = performance.now() / 1000 % 1000, uGround: RO.on ? RO.y : camera.position.y - 4 });
     const ac = R.autoClear; R.autoClear = false; this.go(R, this.full, read, { tH: this.rt.texture, px: this.px, uC: new THREE.Vector3(L.r * k, L.g * k, L.b * k), uStep: LAD.step, uK: state === 'roam' ? 1 : .45 }); R.autoClear = ac;   // a race: the next corner comes first
@@ -19877,6 +19893,7 @@ function LAD_finish() {   // depth as a picture: only while the step is on
   for (const t of [composer.renderTarget1, composer.renderTarget2]) { if (t.depthTexture) t.depthTexture.dispose(); t.depthTexture = on ? new THREE.DepthTexture(t.width, t.height, THREE.UnsignedInt248Type, undefined, undefined, undefined, undefined, undefined, undefined, THREE.DepthStencilFormat) : null; t.dispose(); }
 }
 const FILM_split = () => typeof SP_S !== 'undefined' && SP_S.on;
+if (LAD.step >= 3) setTimeout(() => { LAD_POST.fit(); FILM.warm([LAD_POST.half, LAD_POST.full], LAD_POST.rt); }, 0);
 if (LAD.step > 0) { composer.passes.splice(1, 0, LAD_POST); RZ.w = 0; resize(); }
 
 /* dust behind the wheels: 40 soft spots, one draw call */
@@ -20053,6 +20070,43 @@ shipMesh = (f => function (team) { const B = team && team.gbB, m = B ? LD_brMiss
   LD_need(m).then(() => { if (LD_brMiss(B).length) return; try { GB_attach(g, B, team.gbF, true, team.gbP); if (team.gbP) CR_attachV(g); SC_ship(g, pl && pl.mesh === g); } catch (e) { console.warn('GB late', e); } }); return g; })(shipMesh);
 
 }catch(e){console.error('film 97-carload.js',e)}
+
+/* 98-start.js */
+if(FILM.on)try{
+/* START (28 Dec, owner's laptop: 15.4 s until the menu, and he waits again at 80 %). The game built one surface program, asked "done?" (which blocks everything until it is), then the next.
+   Now: all of them are handed to the browser at once, it builds them side by side on its own threads, we look now and then without blocking, and only then go through the list as before. ?side=0 = as before */
+const SIDE = window.SIDE = { n: 0, ms: 0, runs: 0 };
+if (new URLSearchParams(location.search).get('side') !== '0') LKG_step = (f => function (cam, bud) {
+  const q = LKG.q; if (!q || q.sideDone) return f.apply(this, arguments);
+  const R = renderer, P = R.info.programs, t0 = performance.now(); if (q.sideAt === undefined) { q.sideAt = LKG.i; q.side0 = t0; q.sideP = P.length; }
+  if (q.sideAt < q.length) { const rt = R.getRenderTarget(), a = R.getActiveCubeFace(), b = R.getActiveMipmapLevel(); R.setRenderTarget(composer.readBuffer);
+    try { while (q.sideAt < q.length && performance.now() - t0 < Math.max(bud, 24)) { const o = q[q.sideAt++]; if (typeof o === 'function') continue; const v = o.visible; o.visible = true; try { R.compile(o, cam, o.userData.lkp ? LKG.es || (LKG.es = new THREE.Scene()) : LKG.ts); } catch (e) { } finally { o.visible = v; } } } finally { R.setRenderTarget(rt, a, b); } return false; }
+  if (t0 - q.side0 < 20000 && P.some(p => !p.isReady())) return false;
+  q.sideDone = 1; SIDE.runs++; SIDE.n += P.length - q.sideP; SIDE.ms += t0 - q.side0; return f.apply(this, arguments); })(LKG_step);
+/* the menu: its first picture asked for about 60 programs one after the other, each one a stop (10.6 s in one piece on the owner's laptop). Now trial pictures come first: the game does everything for a picture,
+   but nothing is drawn, only the programs it would need are handed out; when all are built, side by side, the real pictures begin */
+if (new URLSearchParams(location.search).get('side') !== '0') frame = (f => { let t0 = 0, ok = 0, tries = 0; const ids = () => new Set(renderer.info.programs.map(p => p.id));
+  const trial = now => { const had = ids(), cr = composer.render, own = Object.prototype.hasOwnProperty.call(composer, 'render'); composer.render = () => { try { P2_compile(scene, camera); if (LKG.on) { const Q = [], R = renderer, rt = R.getRenderTarget(); LKG_passQ(Q); R.setRenderTarget(composer.readBuffer); for (const o of Q) if (typeof o !== 'function') R.compile(o, camera, LKG.es || (LKG.es = new THREE.Scene())); R.setRenderTarget(rt); } } catch (e) { console.warn('trial picture', e.message); } };
+    try { f(now); } finally { if (own) composer.render = cr; else delete composer.render; } return renderer.info.programs.some(p => !had.has(p.id)); };
+  return function (now) { if (ok) return f(now); if (!t0) t0 = performance.now(); const late = performance.now() - t0 > 15000;
+    if (!late && renderer.info.programs.some(p => !p.isReady())) return requestAnimationFrame(frame);
+    if (!late && tries++ < 4 && trial(now)) return;   // f has asked for the next picture itself
+    ok = 1; SIDE.menu = Math.round(performance.now() - t0); const had = ids(), a = performance.now(); try { return f(now); } finally { SIDE.first = Math.round(performance.now() - a); SIDE.late = renderer.info.programs.filter(p => !had.has(p.id)).map(p => p.type.replace('Material', '') + ':' + p.name + '#' + p.id); } }; })(frame);
+/* the city, the same rule: behind the loading curtain no picture is drawn while programs are being built */
+if (new URLSearchParams(location.search).get('side') !== '0') composer.render = (f => { let last = 0; SIDE.skip = 0; return function () { const e = document.querySelector('#ld2');
+  if (LD.busy && e && !e.hidden && !e.classList.contains('out') && !renderer.getScissorTest()) { const n = performance.now(); if (n - last > 400) { try { P2_compile(scene, camera); } catch (x) { } last = performance.now(); } if (renderer.info.programs.some(p => !p.isReady())) { SIDE.skip++; return; } }
+  return f.apply(this, arguments); }; })(composer.render);
+/* the loader works 12 ms, then waits for the next picture of the screen, some hundred times. While the graphics driver builds programs these pictures come late (owner's laptop: 128 s to the city, no long stop in it).
+   Behind the loading curtain it now goes on at once; one real picture every 80 ms keeps the bar moving */
+if (new URLSearchParams(location.search).get('pace') !== '0') { const real = window.requestAnimationFrame.bind(window), ch = new MessageChannel(), Q = []; let last = 0; ch.port1.onmessage = () => { const c = Q.shift(); if (c) c(performance.now()); };
+  window.requestAnimationFrame = c => { const e = document.querySelector('#ld2'), n = performance.now(); if (LD.on && c !== frame && e && !e.hidden && n - last < 80) { Q.push(c); ch.port2.postMessage(0); return 0; } if (LD.on && c !== frame) last = n; return real(c); }; }
+/* test pages: where does the start time go on this device (fault box; the plain times are in test-report.js and count for the old look too) */
+if (window.__T) { const s = t => (t / 1000).toFixed(1), stops = (a, b) => LKG.lt.filter(l => l[0] >= a && l[0] < b && l[1] > 400).sort((x, y) => y[1] - x[1]).slice(0, 5).sort((x, y) => x[0] - y[0]).map(l => s(l[0]) + 's:' + l[1]).join(' ') || 'none', N = window.__T.note, code = performance.now(); let m = 0;
+  const iv = setInterval(() => { if (!booted) return; if (!m) m = performance.now(); if (performance.now() - m < 2500) return; clearInterval(iv); const n = performance.getEntriesByType('navigation')[0] || {}, r = performance.getEntriesByType('resource').filter(e => e.responseEnd < code), k = (window.__bmk || []).filter(b => b[0] < m + 50);
+    N.start = `page ${s(n.responseEnd || 0)}, ${r.length} files ${s(Math.max(0, ...r.map(e => e.responseEnd)))}, code read ${s(code)}, ${k.map(b => b[1] + ' ' + s(b[0])).slice(-7).join(', ')}, ready ${s(m)}, programs ${SIDE.menu}, first picture ${SIDE.first} with ${(SIDE.late || []).length} late; stops ${stops(0, m + 2500)}`; }, 100);
+  roamLoad = (f => async function () { const t = performance.now(); try { return await f.apply(this, arguments); } finally { const D = DREV, K = (window.__bmk || []).filter(b => b[0] >= t && !/^(hub|xc|frame)/.test(b[1])); N.go = `wait ${D.gateMs}, link ${D.prewMs}, settle ${D.settleMs}, ${renderer.info.programs.length} surfaces${D.hard ? ', limit hit' : ''}; side by side ${SIDE.n} in ${Math.round(SIDE.ms)}, ${SIDE.skip} pictures skipped; stops ${stops(t, 1e12)}`; } })(roamLoad); }
+
+}catch(e){console.error('film 98-start.js',e)}
 
 /* 99-carcheck.js */
 if(FILM.on)try{

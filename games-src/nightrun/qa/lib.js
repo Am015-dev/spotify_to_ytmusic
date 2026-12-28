@@ -21,7 +21,7 @@ async function open(br, base, W, H, query, seed, touch, init) {
   await p.addInitScript(s => { if (!sessionStorage.getItem('__qa')) { sessionStorage.setItem('__qa', '1'); try { localStorage.setItem('mnr_tipdone', 'true'); localStorage.setItem('mnr_fscard', '99'); if (s) for (const k in s) localStorage.setItem(k, s[k]); } catch (e) { } } }, seed || null);
   if (init) await p.addInitScript(init);
   await p.goto(base + (query || ''), { waitUntil: 'domcontentloaded' });
-  await p.waitForFunction(() => window.__mnr, null, { timeout: 15000 });
+  await p.waitForFunction(() => window.__mnr, null, { timeout: +(process.env.WAIT || 15000) });
   await p.waitForFunction(() => document.documentElement.classList.contains('rdy'), null, { timeout: 15000 }).catch(() => { });
   await sleep(500); return p;
 }

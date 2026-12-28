@@ -1,8 +1,22 @@
 [
  {
   "date": "2026-12-28",
+  "game": "hoardbreakers",
+  "title": "The gate no longer hides spaces",
+  "items": [
+   "The dungeon now lies in candle light. Settings, Look brings the bright paper back.",
+   "On the phone only what this moment needs is on the screen; five cards lie side by side.",
+   "Your goal: touch the line. Your hearts and things: touch your portrait.",
+   "The mouth of the cave stands lower and smaller: every space is free.",
+   "Figures and walls stand on the ground with a soft shadow.",
+   "Laptop: long card texts are no longer cut off."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-28",
   "game": "mainhattan-nightrun",
-  "title": "Your colours, clearer buttons",
+  "title": "Your ship stands out, the 3D street is back",
   "items": [
    "Frankfurt and Athens are now real 3D cities in rain and neon, in flight and on foot.",
    "Ships, enemies and bosses are built new after the old pictures. Rules and scores are the same.",
@@ -13,7 +27,11 @@
    "Bought ship colours now paint the new ships too.",
    "The dash leaves a long trail, slowed enemies wear ice, and the signs in the city are calmer on a phone.",
    "A button that cannot fire says so: red ring and the time left. On foot, a press during a hit is no longer lost.",
-   "Street: new parked vehicles, steam and lanterns, and shots light up the walls."
+   "Street: new parked vehicles, steam and lanterns, and shots light up the walls.",
+   "A warm line runs round your ship; crystals and pick-ups are quieter.",
+   "Calmer flying lane on the phone.",
+   "On foot: the new 3D street starts again.",
+   "Slow devices get a lighter version of the new look first."
   ],
   "check": ""
  },

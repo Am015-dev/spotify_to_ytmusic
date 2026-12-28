@@ -37,6 +37,7 @@ ITEMS = [('nightrun-new/?fps=1', 'Mainhattan Nightrun, new look', 'Play it, Flig
          ('hoardbreakers-new/?look=film', 'Hoardbreakers, candle light and a calm screen', 'Play it: fewer things on the screen, five cards side by side, brighter monsters.'),
          ('nebula-new/?look=film', 'Nebula Aces, in space', 'Play it: first version. New space, new ships, new flight and shots.'),
          ('overdrive-new/', 'Mainhattan Overdrive, new look', 'Play it: drive the city, race to the podium, open the garage. On a phone the cars are plain.'),
+         ('overdrive-new/?film=0', 'Overdrive, old look, to compare the start', 'Only for the start time: same black box, old look.'),
          ('overdrive-new/?cars=1&amp;carcheck=1', 'Overdrive, car test', 'On your phone: tell me what the black box says and if you see your car.'),
          ('overdrive-street/?fps=1', 'Overdrive, the crash', 'Tap Drift for the crash, Evening for the lamps.'),
          ('redline-night/?fps=1', 'Redline Rally, night in the rain', 'Tap Overtake. One move, no cards yet.'),

@@ -7,9 +7,10 @@
 (() => { 'use strict';
   const X = window.XWF = window.XWF || {}; if (X.on == null) X.on = /[?&]look=film\b/.test(location.search);
   X.DANGER = X.DANGER || 0xff3fc8;   // plasma magenta: torn, burning metal, and whatever ACT aims at me. Not a side (blue, red, green), not a mark of the game (yellow), not the nebula (orange, teal)
+  const opt = X.opt || (() => true);
   const SIDE = [{ paint: 0x1a55cf, glow: 0x3f8cff }, { paint: 0xb91a24, glow: 0xff3a30 }, { paint: 0x1a9a50, glow: 0x4dff9a }], C3 = h => new THREE.Color(h);
   // paint of a fleet: P main plates, Q second plates, S bare steel
-  const PAL = { compact: [0xb8a98a, 0x857a66, 0x67645f], armada: [0x68727f, 0x464e5a, 0x3f454f], outlaw: [0x85714d, 0x585246, 0x4d4a45], steel: [0x6f7a84, 0x4c545d, 0x4a4f55], pale: [0x8f969c, 0x4a525c, 0x41474f] };
+  const PAL = { compact: [0xb8a98a, 0x857a66, 0x67645f], armada: [0x68727f, 0x464e5a, 0x3f454f], outlaw: [0x85714d, 0x585246, 0x4d4a45], steel: [0xb4c0cc, 0x8492a0, 0x5e666f], pale: [0x8f969c, 0x4a525c, 0x41474f] };
 
   // ---------- the cutter: flat areas -> plates with gaps, bent rims and a wear number at each corner ----------
   let D = 1, A0 = .2, R = rng(1), buf;   // D 1 near, 0 far; A0 largest plate
@@ -136,7 +137,16 @@
       if (layer === 0) return out(.75, .5, 0, 0, c.setHex(0x1b1e25)); if (cell > 1 || key === 'metal' || layer === 2) return out(.34 + t * .15, .9, 0, 0, c.copy(P[2]).multiplyScalar(.75 + t * .5));
       if (key === 'trim') return out(.5 + t * .1, .08, 1, 0, c.setScalar(.85 + t * .3)); const band = key === 'hull' ? z > zm * K.tip || K.side && Math.abs(u - .3) < .035 + K.side * .1 && t < .75 : 0; if (band) return out(.52, .08, 1, 0, c.setScalar(.9 + t * .2));
       const h2 = key === 'hull2', v = .82 + t * .34; if (t > .9) return out(.36, .85, 0, 0, c.copy(P[2])); return out((h2 ? .46 : .54) + t * .12, h2 ? .5 : .25, 0, 0, c.copy((h2 ? t < .8 : t > .76) ? P[1] : P[0]).multiplyScalar(v)); }
+    if (opt('ao')) corners0(pos, nor, col, E, n);
+    // pale plates paler on top, dark steel stays dark: hulls stand off from the black ground. shortcut: worked out for the quality at the first sight of a class, not again when the player changes it
+    if (opt('deep')) for (let i = 0; i < n; i++) if (!E[i * 4 + 3]) { const j = i * 3, l = Math.min(1, Math.max(0, (col[j] * .3 + col[j + 1] * .6 + col[j + 2] * .1 - .12) / .28)), k = 1 + (V3.post ? 1 : 1.8) * Math.max(0, nor[j + 1]) * l; for (let c = 0; c < 3; c++) col[j + c] *= k; }
     const g = new THREE.BufferGeometry(); for (const [k, a, s] of [['position', pos, 3], ['normal', nor, 3], ['color', col, 3], ['aM', M, 4], ['aE', E, 4], ['uv', uv, 2]]) g.setAttribute(k, new THREE.BufferAttribute(a, s)); g.scale(k0, k0, k0); g.userData = { part, parts }; g.computeBoundingSphere(); g.computeBoundingBox(); return g; }
+  // dark corners, worked out once per class: the ship as a grid of 40 cells, from every corner short rays into the open half; what is shut in (wing roots, under engines, cabin rims) gets darker paint
+  function corners0(pos, nor, col, E, n) { let L = 0; for (let i = 0; i < n * 3; i++) L = Math.max(L, Math.abs(pos[i])); const N = 44, c = 2 * L / 40, at = (x, y, z) => (Math.floor(x / c + 22) * N + Math.floor(y / c + 22)) * N + Math.floor(z / c + 22), full = new Uint8Array(N * N * N);
+    for (let i = 0; i < n * 3; i += 9) { const e = k => Math.max(...[0, 1, 2].map(j => Math.abs(pos[i + (k + 3) % 9 + j] - pos[i + k + j]))), m = Math.min(60, Math.ceil(Math.max(e(0), e(3), e(6)) / c * 1.5) + 1); for (let a = 0; a <= m; a++) for (let b = 0; b <= m - a; b++) { const u = a / m, v = b / m, w = 1 - u - v, q = j => pos[i + j] * w + pos[i + 3 + j] * u + pos[i + 6 + j] * v; full[at(q(0), q(1), q(2))] = 1; } }
+    const rays = []; for (let x = -1; x < 2; x++) for (let y = -1; y < 2; y++) for (let z = -1; z < 2; z++) if (x || y || z) { const l = Math.hypot(x, y, z); rays.push([x / l, y / l, z / l]); }
+    for (let i = 0; i < n; i++) { if (E[i * 4 + 3]) continue; /* light and glass */ const j = i * 3, nx = nor[j], ny = nor[j + 1], nz = nor[j + 2]; let shut = 0, all = 0; for (const [x, y, z] of rays) { const w = x * nx + y * ny + z * nz; if (w < .2) continue; all += w; for (let t = .8; t < 13; t++) { const px = pos[j] + (nx * 1.5 + x * t) * c, py = pos[j + 1] + (ny * 1.5 + y * t) * c, pz = pos[j + 2] + (nz * 1.5 + z * t) * c; if (Math.max(Math.abs(px), Math.abs(py), Math.abs(pz)) >= 21 * c) break; if (full[at(px, py, pz)]) { shut += w * (1 - t / 15); break; } } }
+      const k = Math.min(1, shut / (all || 1) / .3), dark = 1.12 * (1 - .97 * k * (1.6 - .6 * k)); col[j] *= dark; col[j + 1] *= dark; col[j + 2] *= dark; } }
   // light of a ship in one mesh: plumes, halos, lamps
   function fxGeo(K, k0) { const p = [], off = [], uv = [], k = []; const v = (a, o, u, kk) => { p.push(...a.map(q => q * k0)); off.push(...o.map(q => q * k0)); uv.push(...u); k.push(...kk); }, card = (a, s, kind, ph) => { for (const [x, y] of [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]]) v(a, [x * s, y * s, 0], [x, y], [kind, ph]); };
     K.eng_.forEach((e, i) => { const a = [e.p[0] - e.r * .5, e.p[1], e.p[2]]; for (const [r, l, kind] of [[e.r * .86, e.r * 5.2, 0], [e.r * .5, e.r * 2.7, 1]]) for (let j = 0; j < 10; j++) { const A = j / 10 * PI * 2, B = (j + 1) / 10 * PI * 2, q = (t, s) => [s ? -l : 0, Math.cos(t) * r * (s ? .12 : 1), Math.sin(t) * r * (s ? .12 : 1)]; for (const [t, s] of [[A, 0], [B, 0], [B, 1], [A, 0], [B, 1], [A, 1]]) v(a, q(t, s), [0, s], [kind, i * 1.7]); } card([a[0] - e.r * .5, a[1], a[2]], e.r * 1.6, 2, i * 1.7); });
@@ -145,10 +155,10 @@
   // ---------- the material ----------
   const TIME = { value: 0 };
   function metal(side) { const H = hullMaps(), m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, metalness: 1, normalMap: H.nor, normalScale: new THREE.Vector2(.35, .35), envMapIntensity: .75 });
-    const u = m.userData.u = { uSide: { value: C3(SIDE[side].paint) }, uGlow: { value: C3(SIDE[side].glow) }, uDanger: { value: C3(X.DANGER) }, uPow: { value: 1 }, uHot: { value: 0 }, uMet: { value: 1 }, uHit: { value: [0, 1, 2].map(() => new THREE.Vector4(0, 0, 0, -1)) } };
+    const u = m.userData.u = { uSide: { value: C3(SIDE[side].paint) }, uGlow: { value: C3(SIDE[side].glow) }, uDanger: { value: C3(X.DANGER) }, uPow: { value: 1 }, uRim: { value: 0 }, uHot: { value: 0 }, uMet: { value: 1 }, uHit: { value: [0, 1, 2].map(() => new THREE.Vector4(0, 0, 0, -1)) } };
     m.onBeforeCompile = sh => { Object.assign(sh.uniforms, u);
       sh.vertexShader = 'attribute vec4 aM,aE;varying vec4 vM,vE;varying vec3 vO;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvM=aM;vE=aE;vO=position;');
-      sh.fragmentShader = `uniform vec3 uSide,uGlow,uDanger;uniform float uPow,uHot,uMet;uniform vec4 uHit[3];varying vec4 vM,vE;varying vec3 vO;float fBurn,fChip,fEmb;
+      sh.fragmentShader = `uniform vec3 uSide,uGlow,uDanger;uniform float uPow,uHot,uMet,uRim;uniform vec4 uHit[3];varying vec4 vM,vE;varying vec3 vO;float fBurn,fChip,fEmb;
         float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
         float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}\n` + sh.fragmentShader
         .replace('#include <color_fragment>', `
@@ -173,6 +183,8 @@
         totalEmissiveRadiance+=uGlow*vE.x*uPow*(vE.w<.5?.95:0.);
         if(vE.w>.5&&vE.w<1.5)totalEmissiveRadiance+=mix(uGlow,vec3(1.),.55)*2.6*uPow;
         if(vE.w>1.5){totalEmissiveRadiance+=vec3(.012,.03,.036);}
+        // cold light from the nebula on every edge that turns away from the eye, in the side's colour: lifts the hull out of the orange cloud
+        {float e1=1.-abs(dot(normal,normalize(vViewPosition)));totalEmissiveRadiance+=mix(uGlow,vec3(.75,.88,1.),.3)*uRim*(smoothstep(.12,.75,e1)+.35*smoothstep(.55,.95,vM.z)*step(vE.w,.5))*(1.-fBurn);}
         totalEmissiveRadiance+=mix(uDanger,vec3(1.),smoothstep(.5,1.1,fEmb)*.6)*fEmb*uHot;`); };
     m.customProgramCacheKey = () => 'xwf-ship'; return m; }
   function lightMat(side, u) { return new THREE.ShaderMaterial({ uniforms: { uGlow: u.uGlow, uPow: u.uPow, t: V3.tU || TIME }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
@@ -195,7 +207,7 @@
   X.ship = (id, o = {}) => { const S = shape(id); if (!S) return null; const side = o.side || 0, g = new THREE.Group(), mat = metal(side), u = mat.userData.u, lod = new THREE.LOD(), mk = q => { const m = new THREE.Mesh(q, mat); m.castShadow = m.receiveShadow = true; return m; }, near = mk(S.near), far = mk(S.far), glow = new THREE.Mesh(S.fx, lightMat(side, u)); let pinned = null, state = 0, parts = null; glow.userData.light = true; glow.renderOrder = 4;
     lod.addLevel(near, 0); lod.addLevel(far, 90); const show = k => { near.visible = !k; far.visible = !!k; }, V = new THREE.Vector3(), W3 = new THREE.Vector3();
     // near or far by the size on the screen, not by the distance: today's loop makes ships larger when the camera is far away
-    lod.update = cam => { u.uMet.value = V3.q === 'low' ? .2 : 1; /* Low has no reflections: metal would be black */ if (pinned != null) return show(pinned); V.setFromMatrixPosition(lod.matrixWorld); const px = S.near.boundingSphere.radius * lod.getWorldScale(W3).x * cam.projectionMatrix.elements[5] * (V3.h || innerHeight) * V3.r.getPixelRatio() / Math.max(.1, V.distanceTo(cam.getWorldPosition(W3))); show(px < (near.visible ? 150 : 175)); };
+    lod.update = cam => { u.uRim.value = opt('rim') ? (V3.post ? .18 : .4) : 0; u.uMet.value = V3.q === 'low' ? .2 : 1; /* Low has no reflections: metal would be black */ if (pinned != null) return show(pinned); V.setFromMatrixPosition(lod.matrixWorld); const px = S.near.boundingSphere.radius * lod.getWorldScale(W3).x * cam.projectionMatrix.elements[5] * (V3.h || innerHeight) * V3.r.getPixelRatio() / Math.max(.1, V.distanceTo(cam.getWorldPosition(W3))); show(px < (near.visible ? 150 : 175)); };
     g.add(lod, glow); g.name = id; g.info = S.info; g.pin = k => { pinned = k; show(k || 0); };
     const spot = (n, name) => { const b = S.near.userData.parts[n], a = new THREE.Object3D(); a.name = name; a.userData.part = +n; if (b) b.getCenter(a.position).multiplyScalar(S.k0); g.add(a); return a; };
     g.hull = spot(0, 'hull'); g.wings = [1, 2].filter(n => S.near.userData.parts[n]).map(n => spot(n, 'wing')); g.cockpit = spot(3, 'cockpit'); g.engines = S.eng.map((e, i) => { const a = spot(21 + i, 'engine'); a.position.set(...e.p).multiplyScalar(S.k0); a.userData.r = e.r * S.k0; return a; }); g.guns = Object.keys(S.near.userData.parts).filter(n => n > 40).map(n => { const a = spot(n, 'gun'), b = S.near.userData.parts[n]; a.userData.muzzle = new THREE.Vector3(b.max.x * S.k0, a.position.y, a.position.z); return a; });
@@ -207,5 +219,8 @@
     g.userData.eng = [{ ph: Math.random() * 6, pl: { scale: { set: x => g.power(x) } }, s: { material: {} }, s2: { material: {} } }]; g.userData.lamps = []; g.damage(0); return g; };
   X.ready = id => !!shape(id);
   // the lit edge of a base (b = width of the base in units): lies on the base's own rim, never outside of it
-  X.baseEdge = (b, side) => { const q = (s, r) => { const p = [], h = b / 2 - s; for (const [x, y, a] of [[1, -1, -PI / 2], [1, 1, 0], [-1, 1, PI / 2], [-1, -1, PI]]) for (let i = 0; i <= 4; i++) p.push(new THREE.Vector2(x * (h - r) + Math.cos(a + i * PI / 8) * r, y * (h - r) + Math.sin(a + i * PI / 8) * r)); return p; }, sh = new THREE.Shape(q(0, .45)); sh.holes.push(new THREE.Path(q(.24, .3))); const m = new THREE.Mesh(new THREE.ShapeGeometry(sh), new THREE.MeshBasicMaterial({ color: C3(SIDE[side || 0].glow).multiplyScalar(1.7) })); m.rotation.x = -PI / 2; m.position.y = .535; m.name = 'edge'; return m; };
+  X.baseEdge = (b, side) => { const q = (s, r) => { const p = [], h = b / 2 - s; for (const [x, y, a] of [[1, -1, -PI / 2], [1, 1, 0], [-1, 1, PI / 2], [-1, -1, PI]]) for (let i = 0; i <= 4; i++) p.push(new THREE.Vector2(x * (h - r) + Math.cos(a + i * PI / 8) * r, y * (h - r) + Math.sin(a + i * PI / 8) * r)); return p; }, sh = new THREE.Shape(q(0, .45)); sh.holes.push(new THREE.Path(q(.24, .3))); const m = new THREE.Mesh(new THREE.ShapeGeometry(sh), new THREE.MeshBasicMaterial({ color: C3(SIDE[side || 0].glow).multiplyScalar(1.7) })); m.rotation.x = -PI / 2; m.position.y = .535; m.name = 'edge'; if (opt('ao')) m.add(contact(b)); return m; };
+  // soft dark contact on the plane of light, round the base (which hides its middle); below arcs and paths
+  let soft = null; const contact = b => { if (!soft) { const N = 48, d = new Uint8Array(N * N * 4); for (let i = 0; i < N * N; i++) { const x = Math.abs((i % N + .5) / N * 2 - 1), y = Math.abs((Math.floor(i / N) + .5) / N * 2 - 1), r = Math.hypot(Math.max(0, x - .3), Math.max(0, y - .3)) / .7, k = Math.max(0, 1 - r); d[i * 4 + 3] = 255 * k * k * (3 - 2 * k); } soft = new THREE.DataTexture(d, N, N); soft.magFilter = soft.minFilter = THREE.LinearFilter; soft.needsUpdate = true; }
+    const c = new THREE.Mesh(new THREE.PlaneGeometry(b * 3, b * 3), new THREE.MeshBasicMaterial({ map: soft, color: 0x000000, transparent: true, depthWrite: false })); c.position.z = -.475; c.renderOrder = -1; c.name = 'contact'; return c; };
 })();

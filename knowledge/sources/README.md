@@ -3,6 +3,7 @@ How far read: **full** = all of it, **part** = some of it, **pictures** = only t
 | Date | Source | Read | What we learned | Used in |
 |---|---|---|---|---|
 | 28 Dec | [Taxi chase, all by code](https://github.com/ezjones/cab-9-chase) (MIT, from the owner) | code full, longest lines part | everything as a function of time; four rounds; wear; one warm hero | [3D look](../3d-look/README.md) 1 to 9; Nightrun, Redline, Overdrive test, Crumb train |
+| 28 Dec | [Directing a space battle](https://ezjones.github.io/posts/directing-a-space-battle/) (owner) | article full, its films and code not | 58 notes in 36 hours; say what is wrong, not how; smoke first, fire in the cracks; large = slow; one battle, many cameras | [Directing](../3d-look/16-directing.md); next: Nebula Aces |
 | 28 Dec | [Say these 12 things instead of "make it realistic"](https://www.youtube.com/shorts/FGpDUv2Lark) (owner) | pictures | name the technique, say what it does and where | [Words](../3d-look/12-words.md) |
 | 28 Dec | ["Make it realistic" won't fix your AI game](https://www.youtube.com/shorts/3ZQkfsEGhiQ) (owner) | pictures | geometry alone is not the end; wet road; calm middle | [Words](../3d-look/12-words.md) |
 | 28 Dec | [Flying game, six prompts apart](https://www.youtube.com/shorts/yX46otdY6KE) (owner) | pictures | one prompt, one thing; the largest surface decides | [Words](../3d-look/12-words.md) |

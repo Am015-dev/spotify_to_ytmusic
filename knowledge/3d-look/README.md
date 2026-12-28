@@ -17,5 +17,7 @@
 | [12 Words](12-words.md) | words instead of "realistic", the ladder |
 | [13 Step prompts](13-step-prompts.md) | two complete ladders, a whole game |
 | [14 Open world, frames](14-open-world-frames.md) | what the big open worlds do for speed and life, what we take, where Overdrive's time goes |
+| [15 Rules met?](15-rules-met.md) | audit of the four test pages, rule by rule, with the gaps a player sees first |
+| [16 Directing](16-directing.md) | how notes, grey drafts and taking things back make the film; fire, size, swarms, cuts |
 
 Working code: `.claude/skills/film-look/code/`. The skill `film-look` reads these same pages (its folder `wiki` points here). Short way through: `games-src/PLAYBOOK-FILM-LOOK.md`; prompts: `games-src/PROMPTS-FILM-LOOK.md`. Back to [start](../START.md).
