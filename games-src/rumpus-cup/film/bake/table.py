@@ -4,7 +4,7 @@ import numpy as np
 from lampkit import K, M, Kit, lin, fbm, empty, link, clay, water, biscuit, cut, G
 P2 = math.pi / 2
 PITCH, DIST, TARGET = math.radians(21), 13., (0, .3, .1)     # the lens looks at the middle of the raft where feet stand
-SHOT = dict(tall=dict(size=(804, 1780), unit=88 * 2, at=(402, 922)), figs=dict(size=(804, 1340), unit=88 * 2, at=(402, 702)), wide=dict(size=(2048, 1152), unit=126 * 1.5, at=(1024, 650)))   # unit: pixels of one unit at the raft; at: where TARGET lies in the picture
+SHOT = dict(tall=dict(size=(804, 1780), unit=88 * 2, at=(402, 922)), figs=dict(size=(804, 1340), unit=88 * 2, at=(402, 702)), wide=dict(size=(2048, 1152), unit=131 * 1.5, at=(1024, 616)))   # unit: pixels of one unit at the raft; at: where TARGET lies in the picture
 RAFT, MINE, HIS = .30, .34, .95
 SEAT = lambda s, n: ((-1.5 + n * .60, MINE, 2.95) if s == 0 else (-2.45 + n * .98, HIS, -4.6))
 def cam(which):
@@ -44,9 +44,9 @@ def pressed(amp, k, seed=0): return lambda p: amp * fbm(p * k + seed, 4)
 
 def pond():
     nx, nz = 420, 420; X = np.linspace(-11, 11, nx); Z = np.linspace(-7.6, 4.7, nz); x, z = np.meshgrid(X, Z); P = np.stack([x.ravel(), 0 * x.ravel(), z.ravel()], 1)
-    warp = .85 * fbm(P * (.16, 1, .30) + 4, 4) + .22 * fbm(P * (.55, 1, .8) + 9, 3); ph = P[:, 2] * 1.9 + warp * 3.1; band = np.floor(ph); t = ph - band; h = .21 * np.sqrt(np.clip(np.sin(t * math.pi), 0, 1)) + .09 * fbm(P * (1.3, 1, 1.5), 3)
+    warp = .85 * fbm(P * (.16, 1, .30) + 4, 4) + .22 * fbm(P * (.55, 1, .8) + 9, 3); ph = P[:, 2] * 2.05 + warp * 2.3; band = np.floor(ph); t = ph - band; h = .20 * np.clip(np.sin(t * math.pi), 0, 1) ** .42 + .10 * fbm(P * (1.1, 1, 1.3), 2)
     R = np.random.RandomState(3); pick = R.randint(0, 6, 80); pal = np.array([lin(q) for q in ('#2068b4', '#2b7fcf', '#3f97de', '#1c5da6', '#5cb0e8', '#2873c0')]); c = pal[pick[(band.astype(int)) % 80]]; foam = (R.rand(80) > .87)[band.astype(int) % 80] & (np.abs(t - .5) < .26 + .2 * fbm(P * (.7, 1, 1), 3)); c[foam] = lin('#a9d8ee')
-    near = np.clip(1 - np.maximum(np.abs(P[:, 0]) - 2.2, 0) ** 2 - np.maximum(np.abs(P[:, 2]) - 1.0, 0) ** 2 * 1.5, 0, 1); c = c * (1 + .25 * near[:, None])
+    near = np.clip(1 - np.maximum(np.abs(P[:, 0]) - 2.2, 0) ** 2 - np.maximum(np.abs(P[:, 2]) - 1.0, 0) ** 2 * 1.5, 0, 1); c = c * .80 * (1 + .25 * near[:, None])
     # the shore: a hand pressed bend, water goes down under it
     P[:, 1] = h - .12; k = Kit(); f = [(j * nx + i, (j + 1) * nx + i, (j + 1) * nx + i + 1, j * nx + i + 1) for j in range(nz - 1) for i in range(nx - 1)]; k.raw(P, f, water()); o = k.obj('water'); a = np.ones((len(P), 4), np.float32); a[:, :3] = c; o.data.color_attributes.new('Col', 'FLOAT_COLOR', 'POINT').data.foreach_set('color', a.ravel()); return o
 def shore():
@@ -144,7 +144,7 @@ def studio():
     for x, z, r, c in ((-7.4, 5.9, .55, '#2fae96'), (-8.4, 6.9, .42, '#e58aa0'), (7.0, 5.9, .62, '#d8321f'), (8.0, 6.7, .5, '#f0ac20'), (6.3, 6.9, .34, '#6d3a86'), (2.7, 6.6, .24, '#efe0bd'), (-1.9, 6.5, .2, '#d8321f')): b.lump(x, -.47 + r * .8, z, r, r * .84, r, clay(c, 1.6, name='lump'), .10, 5, 1.3, x)
     b.obj('studio')
     # the desk lamp that makes the light, left of the raft; a paper boat and buttons on the right (only the laptop sees them)
-    b = Kit(); en = M.paint('#b8321f', .28, .8, .3); br = M.brass(); hx, hy, hz = -4.25, 2.25, -2.3; ax = (-.55, 0, .80); b.tube([(-8.6, -.2, -3), (-8.4, 2.6, -2.8), (-6.4, 3.7, -2.5), (hx - .5, hy + .60, hz)], .075, br, 12); b.ball(hx - .5, hy + .6, hz, .14, .14, .14, br)
+    b = Kit(); en = M.paint('#b8321f', .28, .8, .3); br = M.brass(); hx, hy, hz = -3.95, 2.05, -2.5; ax = (-.55, 0, .80); b.tube([(-8.6, -.2, -3), (-8.4, 2.6, -2.8), (-6.4, 3.7, -2.5), (hx - .5, hy + .60, hz)], .075, br, 12); b.ball(hx - .5, hy + .6, hz, .14, .14, .14, br)
     b.lathe(hx, hy, hz, [(.88, -.42), (.9, -.40), (.72, .06), (.36, .48), (.22, .60), (.18, .84), (0, .86)], en, ax, 40); b.lathe(hx, hy, hz, [(.865, -.41), (.68, .05), (.32, .44), (0, .5)], M.paint('#f4ead2', .3, 0, 0), ax, 40); bu = K.rot(*ax) @ K.Vector((0, -.22, 0)); b.ball(hx + bu.x, hy + bu.y, hz + bu.z, .27, .27, .27, M.glow('#ffc070', 60.)); b.obj('desklamp')
     b = Kit(); pw = M.paper('#e9e2d0'); v = [(-1, .62, 0), (1, .62, 0), (0, 0, .0), (-.62, 0, .0), (.62, 0, 0), (0, .36, .42), (0, .36, -.42), (0, 1.15, 0), (-.45, .42, 0), (.45, .42, 0)]
     b.raw(v, [(0, 3, 5), (3, 4, 5), (4, 1, 5), (0, 6, 3), (3, 6, 4), (4, 6, 1), (8, 5, 7), (5, 9, 7), (8, 7, 6), (6, 7, 9)], pw, K.mat4((5.1, .08, -1.4), (0, .5, .04), (.95, .95, .95)), smooth=False); b.obj('boat')

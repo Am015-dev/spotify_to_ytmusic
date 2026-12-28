@@ -23,7 +23,7 @@ def tin(atlas):
     g = M.G('tin'); im = bpy.data.images.load(atlas, check_existing=True); print_ = g.X('ShaderNodeTexImage', {0: g.X('ShaderNodeUVMap', uv_map='uv')}); g.t.nodes['Image Texture'].image = im
     col = g.mix(1., print_, g.X('ShaderNodeAttribute', attribute_name='Col'), 'MULTIPLY'); sep = lambda q: g.X('ShaderNodeSeparateXYZ', {0: g.X('ShaderNodeAttribute', attribute_name='mr', out=1)}, out=q); mr, ro, thin = sep(0), sep(1), sep(2)
     if not on(1): return g.done(g.X('ShaderNodeEmission', {0: col, 1: 1.}))
-    col0 = col; R, G_, B = [g.X('ShaderNodeSeparateColor', {0: col}, out=q) for q in range(3)]; win = g.math('MULTIPLY', g.ramp(R, .93, .98), g.math('MULTIPLY', g.ramp(B, .12, .16), g.ramp(B, .40, .32))); bulb = g.math('MULTIPLY', g.ramp(R, .93, .98), g.math('MULTIPLY', g.ramp(G_, .60, .66), g.ramp(B, .11, .08))); em = g.math('ADD', g.math('MULTIPLY', win, .55), g.math('MULTIPLY', bulb, .7)) if on(12) else 0.   # lamp yellow: windows, bulbs
+    col0 = col; R, G_, B = [g.X('ShaderNodeSeparateColor', {0: col}, out=q) for q in range(3)]; win = g.math('MULTIPLY', g.ramp(R, .93, .98), g.math('MULTIPLY', g.ramp(B, .12, .16), g.ramp(B, .40, .32))); bulb = g.math('MULTIPLY', g.ramp(R, .93, .98), g.math('MULTIPLY', g.ramp(G_, .60, .66), g.ramp(B, .11, .08))); em = g.math('ADD', g.math('MULTIPLY', win, 2.2), g.math('MULTIPLY', bulb, 1.8)) if on(12) else 0.   # lamp yellow: windows, bulbs
     big = g.noise(k=2.6, d=3); fine = g.noise(k=16, d=7, rough=.7); chip = 0.; h = 0.
     col = g.X('ShaderNodeGamma', {0: col, 1: 1.3})
     if on(2):   # noise in three sizes, stretched scratches, chips to rust at play size
@@ -34,7 +34,7 @@ def tin(atlas):
     if on(3): h = g.math('SUBTRACT', g.math('ADD', g.math('MULTIPLY', g.noise(k=3.1, d=2), 2.6), g.math('MULTIPLY', fine, .10)), g.math('MULTIPLY', chip, .35)); nrm = g.bump(h, .6, .05, g.X('ShaderNodeBevel', {'Radius': .03}, samples=3))   # dents, soft edges
     met = g.math('MAXIMUM', mr, g.math('MULTIPLY', chip, .8)) if on(4) else 0.; r = g.math('ADD', g.math('MULTIPLY', ro, .58), g.math('ADD', g.ramp(big, .3, .8, .0, .2), g.math('MULTIPLY', chip, .25))) if on(4) else .6
     sh = g.bsdf(col, r, met, nrm, Coat_Weight=.9 if on(4) else 0., Coat_Roughness=.09, Emission_Color=col0, Emission_Strength=em)
-    if on(7): sh = g.X('ShaderNodeMixShader', {0: g.math('MULTIPLY', thin, .5), 1: sh, 2: g.X('ShaderNodeBsdfTranslucent', {0: g.X('ShaderNodeGamma', {0: col0, 1: 1.15})})})
+    if on(7): sh = g.X('ShaderNodeMixShader', {0: g.math('MULTIPLY', thin, .7), 1: sh, 2: g.X('ShaderNodeBsdfTranslucent', {0: g.X('ShaderNodeGamma', {0: col0, 1: 1.15})})})
     return g.done(sh)
 @M.memo
 def dust(a='#6f6686', b='#38304c'):
@@ -90,7 +90,7 @@ def globe(s):
             v.append((x, ground(x, z), z))
     v = np.array(v); h = .07 * fbm(v * 1.4, 4) + .035 * fbm(v * 5 + 9, 3)
     for cx, cz, r in ((-1.9, .5, .30), (.35, 1.75, .26), (2.15, .25, .24), (-.75, -2.2, .34), (1.25, -1.6, .3), (-2.2, -.9, .2), (-1.0, 1.9, .16), (1.7, 1.4, .15), (.1, -.7, .2)):
-        d = np.hypot(v[:, 0] - cx, v[:, 2] - cz) / r; h += np.where(d < 1, -.15 * r / .3 * (1 - d ** 2.5), 0) + .075 * r / .3 * np.exp(-((d - 1.08) / .22) ** 2)
+        d = np.hypot(v[:, 0] - cx, v[:, 2] - cz) / r; h += np.where(d < 1, -.20 * r / .3 * (1 - d ** 2.5), 0) + .075 * r / .3 * np.exp(-((d - 1.08) / .22) ** 2)
     v[:, 1] += h; f = [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for j in range(60) for i in range(n)]
     k = Kit(); k.raw(v, [q[::-1] for q in f], dust())
     for i in range(46):   # pebbles, more at the edge where nobody stands
@@ -161,8 +161,11 @@ def room(s, tall, atlas, font):
     if not tall:   # an enamel mug, a paint tin with its brush: somebody works here
         mg = M.paint('#d9cfb8', .3, 1., .4, .3); k.lathe(-6.1, DESK, .9, [(.62, 0), (.70, .05), (.72, 1.35), (.76, 1.4), (.72, 1.42), (.66, 1.36), (.64, .1), (0, .08)], mg, n=64); k.tube([(-5.45, DESK + 1.1, 1.0), (-4.95, DESK + 1.05, 1.15), (-4.95, DESK + .5, 1.15), (-5.45, DESK + .35, 1.0)], .08, mg); k.lathe(-6.1, DESK, .9, [(.0, 1.1), (.67, 1.1)], M.G('tea').done(M.G('tea2').m and M.G('tea').X('ShaderNodeBsdfPrincipled')) if 0 else M.candy('#3a1606'), n=48)
     xs = -4.3 if tall else -4.0
-    for x, z, a in ((xs, 3.6, .5), (xs - .5, 4.3, 2.2), (xs + .7, 4.6, 3.9), (3.9, 4.7, 1.), (5.2, 4.1, 2.6)): screw(k, x, DESK, z, a, st if a < 2 else br)
-    bx, bz = (-5.0, 5.0) if tall else (6.2, 4.3); k.can(bx, DESK + .09, bz, .085, .085, 4.2, M.wood('#a8321f', 'x', .3, .8, .5, .2, .5), (0, .28, P2), 6); s.stuff = k.obj('stuff')
+    for x, z, a in () if tall else ((xs, 3.6, .5), (xs - .5, 4.3, 2.2), (xs + .7, 4.6, 3.9), (3.9, 4.7, 1.), (5.2, 4.1, 2.6)): screw(k, x, DESK, z, a, st if a < 2 else br)
+    bx, bz = (6.2, 4.3); tall or k.can(bx, DESK + .09, bz, .085, .085, 4.2, M.wood('#a8321f', 'x', .3, .8, .5, .2, .5), (0, .28, P2), 6); s.stuff = k.obj('stuff') if k.v else None
+    if not tall:   # a box of spare people, waiting: something to find in the lower right
+        D = load(s.geo); o, d = toy('box', D['crate'], atlas, True, 1.75); o.location = (7.1, DESK, .6); o.rotation_euler = (0, -.35, 0); s.box = [o]
+        for i, (x, y, z, r, n) in enumerate(((6.55, 1.0, .75, .3, 'm0e'), (7.15, 1.15, .5, -.2, 'm2b'), (7.7, .95, .7, -.6, 'm3a'), (5.3, 0, 1.9, .5, 'm1f'))): o, d = toy('spare', D[n], atlas, False, 2.1); o.location = (x, DESK + y, z); o.rotation_euler = (0, r, 0); s.box.append(o)
     # the window far behind: night, a town, strings of small lamps; only seen out of focus
     k = Kit(); R = random.Random(2)
     if not tall or True:
@@ -181,7 +184,7 @@ def lamp(s, tall):
 def lights(s, tall):
     sc = bpy.context.scene; w = sc.world = bpy.data.worlds.new('w'); w.use_nodes = True; bg = w.node_tree.nodes.get('Background') or w.node_tree.nodes.new('ShaderNodeBackground'); bg.inputs[0].default_value = (.13, .20, .42, 1); bg.inputs[1].default_value = .16
     def area(n, p, size, e, col, to, spread=math.pi): l = bpy.data.lights.new(n, 'AREA'); l.shape = 'DISK'; l.size = size; l.energy = e; l.color = col; l.spread = spread; o = link(bpy.data.objects.new(n, l)); o.location = p; o.rotation_euler = (Vector(p) - Vector(to)).to_track_quat('Z', 'Y').to_euler(); return o
-    s.key = area('key', (-8.2, 10.5, 8.5), 1.7, 1750, (1, .74, .46), (.3, -1.2, .3), .95); s.cool = area('cool', (8, 6, -10), 6., 1300, (.36, .54, 1), (0, 0, 0)); s.front = area('front', (6, 5, 16), 9., 300, (.55, .70, 1), (1, -1, 0)); s.key.visible_glossy = False
+    s.key = area('key', (-8.2, 10.5, 8.5), 1.7, 2050, (1, .72, .43), (.1, -1.2, .3), .86); s.desk = area('desk', (-1 if tall else 6.5, 9, 13), 3., 620, (1, .66, .36), (-1 if tall else 6.8, DESK, 6 if tall else 1.5), .8); s.desk.visible_camera = s.desk.visible_glossy = False; s.cool = area('cool', (8, 6, -10), 6., 1300, (.36, .54, 1), (0, 0, 0)); s.front = area('front', (6, 5, 16), 9., 300, (.55, .70, 1), (1, -1, 0)); s.key.visible_glossy = False
     s.shelfl = area('shelfl', (-1.5 if tall else 5.8, s.shelf + 5.5, 1.5), 1.6, 330, (1, .74, .46), (-2.2 if tall else 5.8, s.shelf + .6, BACKZ), 1.5); s.shelfl.visible_camera = s.shelfl.visible_glossy = False
     b = bpy.data.lights.new('in', 'POINT'); b.energy = 10; b.color = (1, .72, .42); b.shadow_soft_size = .5; s.inn = link(bpy.data.objects.new('in', b)); s.inn.location = (-.6, 2.1, .9); s.inn.visible_glossy = s.inn.visible_camera = s.inn.visible_transmission = False; s.key.visible_camera = False
     s.key.data.use_shadow = on(6); s.key.data.color = (1, .74, .46) if on(1) else (1, 1, 1)
@@ -197,8 +200,8 @@ def haze(s):   # only the air in the lamp's beam, all else black; the page's pic
 def rim(s):
     if not on(10): return
     def spot(n, p, e, col): l = bpy.data.lights.new(n, 'AREA'); l.shape = 'DISK'; l.size = 2.4; l.energy = e; l.color = col; l.spread = 1.; o = link(bpy.data.objects.new(n, l)); o.location = p; o.rotation_euler = (Vector(p) - Vector((0, .1, 0))).to_track_quat('Z', 'Y').to_euler(); o.visible_camera = False
-    spot('rimc', (6.5, 4.2, -8.5), 1900, (.34, .55, 1)); spot('rimw', (-6.5, 3.4, -8), 700, (1, .62, .30))
+    spot('rimc', (6.5, 4.2, -8.5), 5200, (.34, .55, 1)); spot('rimw', (-6.5, 3.4, -8), 2600, (1, .62, .30))
 def build(tall, geo, ppu=None, bare=False):
-    K.reset(); s = S(); s.tall = tall; V = VIEW['tall' if tall else 'wide']; s.V = V; s.shelf = V['shelf']; font = geo + '/litho.ttf'; atlas = geo + '/atlas.png'; s.font, s.atlas = font, atlas; globe(s); plate(s, font); room(s, tall, atlas, font); lamp(s, tall); lights(s, tall); s.cam = camera(V['box'], ppu or V['ppu']); return s
+    K.reset(); s = S(); s.tall = tall; V = VIEW['tall' if tall else 'wide']; s.V = V; s.shelf = V['shelf']; s.geo = geo; font = geo + '/litho.ttf'; atlas = geo + '/atlas.png'; s.font, s.atlas = font, atlas; globe(s); plate(s, font); room(s, tall, atlas, font); lamp(s, tall); lights(s, tall); s.cam = camera(V['box'], ppu or V['ppu']); return s
 def setup(sp=96, pc=100, film=True):
     import scene as crumb; crumb.setup(sp, True, pc); cy = bpy.context.scene.cycles; cy.max_bounces = 9; cy.transmission_bounces = 7; cy.glossy_bounces = 4; cy.adaptive_threshold = .025; bpy.context.scene.render.threads_mode = 'AUTO'
