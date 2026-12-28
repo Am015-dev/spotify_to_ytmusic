@@ -12,7 +12,7 @@ var TT_TEST = {};
   function fillArt(root) { root.querySelectorAll('.art[data-s]').forEach(function (el) { TTA.fill(el, el.dataset.s); }); }
   function bgSlot(el, stem) { var u = TTA.url(stem); if (u && el) { el.style.backgroundImage = 'url("' + u + '")'; } }
   function delay() { return typeof window.AIDELAY === 'number' ? window.AIDELAY : 850; }
-  function stg() { return U.first ? U.first.stage : 0; }   // first game (first-ui.js): the age that is explained, 1 to 3, else 0
+  function stg() { return U.first ? U.first.stage : 0; }   // first game (first-ui.js): the stage, 1 to 4, else 0
   function tell(c) {   // the first game: which card the link comes from, and guilds in fewer words
     var t = describe(c); if (!stg()) return t;
     if (c.guild && c.guild.coin && !c.guild.per3 && c.guild.cols[0] !== 'wonder') return '1 point and 1 coin per ' + colList(c.guild.cols) + ' card in the city that has more';
@@ -91,7 +91,7 @@ var TT_TEST = {};
       var o = 1 - p, og = G.players[o].coins - snap.coins[o] + evs.reduce(function (n, e) { return n + (e.t === 'loot' && e.p === o ? e.n : 0); }, 0);
       if (og > 0) add(o, who(o) + verb(o, ' collect ', ' collects ') + plural(og, 'coin') + ' of that payment.', function () { flyCoins($('coins' + p), $('coins' + o), og); setCoins(o, G.players[o].coins); popNum('+' + og, $('coins' + o)); setPts(); }, 1600);
       var sw = act.t === 'wonder' && BY[act.w].steal; if (sw && og < 0) add(o, who(o) + verb(o, ' lose ', ' loses ') + plural(-og, 'coin') + ' to ' + BY[act.w].nm + '.', function () { setCoins(o, G.players[o].coins); popNum(String(og), $('coins' + o)); }, 1600);
-      var pdn = G.pend[0]; if (pdn && pdn.type === 'token' && pdn.from !== 'lib') add(pdn.pl, 'A science pair! ' + (isAI(pdn.pl) ? who(pdn.pl) + ' picks' : 'Pick') + ' a progress token.');
+      var pdn = G.pend[0]; if (pdn && pdn.type === 'token' && pdn.from !== 'lib') add(pdn.pl, 'A science pair! ' + (isAI(pdn.pl) ? who(pdn.pl) + ' picks' : 'Pick') + ' a bonus token.');
     }
     var ages = evs.filter(function (e) { return e.t === 'age'; });
     if (U.flips && U.flips.length && !ages.length) it.push({ tag: 'Cards', kind: 'info', text: U.flips.length > 1 ? plural(U.flips.length, 'new card') + ' turn face up.' : 'A new card turns face up.', fn: function () { var f = U.flips; U.flips = null; renderPyr(f); }, ms: 1400 });
@@ -109,7 +109,7 @@ var TT_TEST = {};
     var tg = name(p);
     if (m.t === 'pick') return tg + ' chooses ' + BY[m.w].nm + '.';
     if (m.t === 'first') return tg + ' decides who starts the age.';
-    if (m.t === 'token') return tg + ' studies the progress tokens.';
+    if (m.t === 'token') return tg + ' studies the bonus tokens.';
     if (m.t === 'destroy') return tg + ' will throw away one of your cards.';
     if (/^(ans|god|plot|prep|lead)$/.test(m.t)) return TT_BOXUI.intent(G, p, m, tg);
     if (m.t === 'revive') return tg + ' looks through the thrown-away cards.';
@@ -217,7 +217,7 @@ var TT_TEST = {};
       var d = BY[w.id], wc = !w.card && G.built < E.cap(G) && G.phase === 'play' && !isAI(p) ? E.wonderInfo(G, p, w.id).coins : -1; h += '<button class="wt' + (w.card ? ' built' : G.built >= E.cap(G) ? ' dead' : '') + '" data-wonder="' + w.id + '" aria-label="Wonder: ' + esc(d.nm) + (w.card ? ' (built)' : '') + '">' + slot(d.stem) + '<span class="wn">' + esc(d.nm) + '</span><span class="wx">' + esc(cap(wtx(d.text))) + '</span><span class="ws" aria-hidden="true">' + wsigns(d) + '</span>' + (wc >= 0 ? '<span class="wc' + (wc > P.coins ? ' no' : '') + '">' + (wc ? tkn('coin', wc) : '<span class="fr">Free</span>') + '</span>' : '') + '</button>';
     });
     for (var k = P.wonders.length; k < (G.lead && p ? 2 : 4); k++) h += '<span class="wt empty"></span>'; h += '</div>'; }
-    if (p === 0 && stg() && !U.first.quiet) h += '<span class="fgst">Age ' + stg() + '<br>of 3</span><button class="btn alt fgk" data-know="1">No more tips</button>';
+    if (p === 0 && stg() && !U.first.quiet) h += '<button class="btn alt fgk" data-know="1">I know this</button>';
     h += '</div>';
     // the city: every built card lies there itself, sorted by colour (brown and grey, the goods, share a column)
     var cc = function (id, col, inner) { return '<span class="cc" data-id="' + id + '" data-col="' + col + '">' + inner + '</span>'; };
@@ -383,7 +383,7 @@ var TT_TEST = {};
       msg.textContent = 'Age ' + AGE[G.age] + ': who starts?'; instr(p, U.first ? TT_FG.line() : 'Choose who plays first in this age.');
       acts.innerHTML = '<button class="btn' + hc(p) + '" data-first="' + p + '">I start</button><button class="btn alt' + hc(1 - p) + '" data-first="' + (1 - p) + '">Rival starts</button>';
     } else if (pd && pd.type === 'token') {
-      msg.textContent = 'Progress token'; instr(p, 'Pick a progress token: a bonus you keep for the whole game.'); var l = pd.from === 'lib' ? pd.list : G.tokensUp;
+      msg.textContent = 'Bonus token'; instr(p, 'Pick a bonus token: you keep it for the whole game.'); var l = pd.from === 'lib' ? pd.list : G.tokensUp;
       acts.innerHTML = '<div class="picker">' + l.map(function (t) { var d = BY[t]; return '<button class="tk' + (U.tokArm === t ? ' arm' : '') + hc(t) + '" data-token="' + t + '">' + slot(d.stem) + '<b>' + esc(d.nm) + '</b><small class="ds">' + esc(d.text) + '</small>' + (U.tokArm === t ? '<small class="go">Tap again to take it</small>' : '') + '</button>'; }).join('') + '</div>'; fillArt(acts);
     } else if (pd && pd.type === 'destroy') {
       msg.textContent = 'Discard a rival card'; instr(p, 'Pick one rival card to throw away.');
@@ -442,7 +442,7 @@ var TT_TEST = {};
     var h = '<div class="lift" title="' + esc(cap(describe(c)) + '. ' + why) + '" style="left:' + tr.left + 'px;top:' + tr.top + 'px;width:' + tr.width + 'px;height:' + tr.height + 'px">';
     if (U.ppick) h += TT_BOXUI.plotPick(cell.i) + '</div>';
     else if (U.wpick && wok.length > 1) {
-      h += '<div class="zhd"><b>Which wonder?</b></div><div class="zw">' + wok.map(function (q) { var n = E.wonderInfo(G, p, q.m.w).coins; return '<button class="zwb' + (hm && hm.w === q.m.w ? ' hint' : '') + '" data-a="wonder" data-w="' + q.m.w + '">' + slot(BY[q.m.w].stem) + '<b>' + esc(BY[q.m.w].nm) + '</b>' + (n ? tkn('coin', n) : '<span class="fr">Free</span>') + '</button>'; }).join('') + '</div></div>';
+      h += '<div class="zhd"><b>Which wonder?</b></div><div class="zw">' + wok.map(function (q) { var n = E.wonderInfo(G, p, q.m.w).coins; return '<button class="zwb' + (hm && hm.w === q.m.w ? ' hint' : '') + '" data-a="wonder" data-w="' + q.m.w + '">' + (U.first ? '<small>' + esc(wtx(BY[q.m.w].text).split(',')[0] + (/,/.test(BY[q.m.w].text) ? ' +' : '')) + '</small>' : '') + slot(BY[q.m.w].stem) + '<b>' + esc(BY[q.m.w].nm) + '</b>' + (n ? tkn('coin', n) : '<span class="fr">Free</span>') + '</button>'; }).join('') + '</div></div>';
     } else {
       var w0 = wok[0], wi = w0 && E.wonderInfo(G, p, w0.m.w).coins;
       h += '<div class="zhd" style="--cc:var(--c-' + c.col + ')">' + (U.first ? '<span class="zone' + ((c.nm + tell(c) + why).length > 70 ? ' long' : '') + '"><b>' + esc(c.nm) + '.</b> ' + esc(cap(says(tell(c)))) + '. ' + esc(why) + '</span>' : '<b>' + esc(c.nm) + '</b><span>' + esc(cap(says(describe(c)))) + '</span>') + '<div class="zcard"><span class="pay' + (free ? ' fr' : okB ? '' : ' no') + '">' + (free ? 'Free' : tkn('coin', bi.coins)) + '</span></div></div><div class="zb3">';
@@ -461,7 +461,7 @@ var TT_TEST = {};
   function render(flips) {
     var G = U.G; if (!G) return; setClean();
     strip(0); strip(1); renderMil(); renderTokens(); renderScore();
-    $('bd').classList.toggle('drafting', G.phase === 'draft' && !playView() || U.hold === 'draft'); $('bd').classList.toggle('fgcalm', stg() === 1 && !U.first.quiet);   // explained in the next age: a little quieter
+    $('bd').classList.toggle('drafting', G.phase === 'draft' && !playView() || U.hold === 'draft'); $('bd').classList.toggle('fgcalm', stg() === 1 && !U.first.quiet);   // explained in the next stage: a little quieter
     if (G.phase === 'draft' && !playView()) renderDraft(); else renderPyr(flips);
     dock(); logRender(); drawMarks();
     SND.sync(); if (G.over && !U.narr) showResult();
@@ -607,12 +607,12 @@ var TT_TEST = {};
     dropReplay(); var s = $('start'); if (window.TT_TUTOR && TT_TUTOR.cancel) TT_TUTOR.cancel(); clearRest(); clearTimeout(U.aiTimer); U.busy = true; U.camp = null; U.first = null; TT_FG.ring(); $('res').hidden = true; s.hidden = false; bgSlot(s, 'table-wood'); $('zoom').hidden = true;
     var lv = U.lvl, prog = '';
     if (window.TT_JOURNEY) prog = TT_JOURNEY.line();
-    var sv = TT_FG.saved(), fd = TT_FG.done(), sub = sv ? 'Continue: age ' + sv.stage + ' of 3' : 'A whole game, explained as you play';
+    var sv = TT_FG.saved(), fd = TT_FG.done(), sub = sv ? 'Continue: stage ' + sv.stage + ' of 4' : 'A whole game, explained as you play';
     var seg = '<div class="seg" id="lvls">' + ['easy', 'medium', 'normal', 'hard'].map(function (l) { return '<button class="btn alt' + (l === lv ? ' on' : '') + '" data-lvl="' + l + '" aria-pressed="' + (l === lv) + '">' + l + '</button>'; }).join('') + '</div>';
     s.innerHTML = '<div class="lid" id="lid"><h1>Twin Thrones</h1></div><p>Build the better city. Most points wins.</p>' +
-      (fd ? '' : '<button class="btn go big fgo" data-first-go="1" data-a="learn">First game<small>' + sub + '</small></button>') +
+      (fd ? '' : '<button class="btn go big fgo" data-first-go="1" data-a="learn">First game: learn in 4 stages<small>' + sub + '</small></button>') +
       '<button class="btn big ' + (fd ? 'go' : 'alt') + '" data-start="1" data-a="play">Play<small class="boxl">' + esc(TT_BOXUI.label()) + '</small></button>' + seg +
-      '<div class="tgrid"><button class="btn alt sm" data-story="1"><b>Journey</b><span>' + esc(prog) + '</span></button>' + (fd ? '<button class="btn alt sm" data-first-go="1"><b>First game</b><span>' + sub + '</span></button>' : '') + '<button class="btn alt sm" data-start="2">Two players</button><button class="btn alt sm" data-solo="1"><b>Play alone</b><span>A very hard paper leader</span></button><button class="btn alt sm" data-start="0">Watch</button><button class="btn alt sm" data-a="boxes"><b>Boxes and cards</b><span class="boxl">' + esc(TT_BOXUI.label()) + '</span></button><button class="btn alt sm" data-gx="rulesd">How to play</button><button class="btn alt sm" data-practise="1">Practise one rule</button><button class="btn alt sm snd" data-snd="1" aria-label="Sound">' + sndLabel() + '</button></div>';
+      '<div class="tgrid"><button class="btn alt sm" data-story="1"><b>Journey</b><span>' + esc(prog) + '</span></button>' + (fd ? '<button class="btn alt sm" data-first-go="1"><b>First game: learn in 4 stages</b><span>' + sub + '</span></button>' : '') + '<button class="btn alt sm" data-start="2">Two players</button><button class="btn alt sm" data-solo="1"><b>Play alone</b><span>A very hard paper leader</span></button><button class="btn alt sm" data-start="0">Watch</button><button class="btn alt sm" data-a="boxes"><b>Boxes and cards</b><span class="boxl">' + esc(TT_BOXUI.label()) + '</span></button><button class="btn alt sm" data-gx="rulesd">How to play</button><button class="btn alt sm" data-practise="1">Practise one rule</button><button class="btn alt sm snd" data-snd="1" aria-label="Sound">' + sndLabel() + '</button></div>';
     U.tut = false; SND.sync(); bgSlot($('lid'), 'title-bg');
   }
   function sndLabel() { return 'Sound: ' + (SND.isOn() ? 'on' : 'off'); }
@@ -670,12 +670,12 @@ var TT_TEST = {};
     var a = G.final ? G.final[0] : E.score(G, 0), b = G.final ? G.final[1] : E.score(G, 1), wp = G.winner < 0 ? 0 : G.winner;
     // W492: the winner's city first (their board, portrait and best cards), one short reason, the full table folded below
     var top = G.players[wp].cards.map(function (id) { return BY[id]; }).filter(function (c) { return c.col !== 'brown' && c.col !== 'grey'; }).slice(-4).concat(G.players[wp].wonders.filter(function (w) { return w.card; }).map(function (w) { return BY[w.id]; }).slice(0, 2)).slice(-5);
-    var h = '<div class="rbx"><div class="rcity" id="rcity"><span class="rpt">' + slot('portrait-p' + (wp + 1)) + '</span><div class="rcards">' + top.map(function (c) { return '<span class="rc">' + slot(c.stem) + '</span>'; }).join('') + '</div></div><h2>' + esc(head) + '</h2><p class="rwhy">' + esc(shortWhy(G, a, b)) + '</p>';
-    h += '<details class="rtab"' + (U.tut ? ' open' : '') + '><summary>Full score</summary><table><tr><th></th><th>' + esc(U.mode === 'cpu' ? 'You' : name(0)) + '</th><th>' + esc(name(1)) + '</th></tr>';
-    [['Civic cards', 'blue'], ['Science', 'green'], ['Trade cards', 'yellow'], [G.x && G.x.x3 ? 'Great shrines' : 'Guilds', 'guild'], ['Gods', 'gods'], ['Halls', 'halls'], ['Leader', 'leader'], ['Wonders', 'wonder'], ['Science bonus', 'token'], ['Coins', 'coins'], ['War', 'mil']].forEach(function (k) { if (!a[k[1]] && !b[k[1]]) return; h += '<tr><td>' + k[0] + '</td><td class="cu" data-n="' + a[k[1]] + '">0</td><td class="cu" data-n="' + b[k[1]] + '">0</td></tr>'; });
+    var h = '<div class="rbx"><div class="rcity" id="rcity"><span class="rpt">' + slot('portrait-p' + (wp + 1)) + '</span><div class="rcards">' + top.map(function (c) { return '<span class="rc">' + slot(c.stem) + '</span>'; }).join('') + '</div></div><h2>' + esc(head) + '</h2>' + (U.first ? '<p class="sm">' + (/^(military|science)$/.test(G.reason) ? 'The game ended early' : 'Stage 4 of 4 done') + '</p>' : '') + '<p class="rwhy">' + esc(shortWhy(G, a, b)) + '</p>';
+    h += '<details class="rtab"' + (U.tut || U.first ? ' open' : '') + '><summary>Full score</summary><table><tr><th></th><th>' + esc(U.mode === 'cpu' ? 'You' : name(0)) + '</th><th>' + esc(name(1)) + '</th></tr>';
+    [['Civic cards', 'blue'], ['Science', 'green'], ['Trade cards', 'yellow'], [G.x && G.x.x3 ? 'Great shrines' : 'Guilds', 'guild'], ['Gods', 'gods'], ['Halls', 'halls'], ['Leader', 'leader'], ['Wonders', 'wonder'], ['Science bonus', 'token'], ['Coins', 'coins'], ['War', 'mil']].forEach(function (k) { if (!a[k[1]] && !b[k[1]]) return; h += '<tr><td>' + k[0] + (U.first ? '<small class="rwhyrow">' + TT_FG.row(k[1]) + '</small>' : '') + '</td><td class="cu" data-n="' + a[k[1]] + '">0</td><td class="cu" data-n="' + b[k[1]] + '">0</td></tr>'; });
     h += '<tr class="tot"><td>Points</td><td class="cu" data-n="' + a.total + '">0</td><td class="cu" data-n="' + b.total + '">0</td></tr></table></details>' + (G.reason === 'military' || G.reason === 'science' || G.reason === 'halls' ? '<p class="sm">An early ' + ({ military: 'war', science: 'science', halls: 'Assembly' }[G.reason]) + ' win: points do not decide this game.</p>' : G.winner < 0 ? '<p class="sm">A tie: same points and same civic points, so nobody wins.</p>' : '');
     var nudge = ''; if (U.first) TT_FG.finished(); if (!U.tut && !U.camp && !U.first && !U.solo && U.mode === 'cpu' && (U.lvl === 'easy' || U.lvl === 'medium')) { var nx = U.lvl === 'easy' ? 'medium' : 'normal', nk = 'tt_w_' + U.lvl, ew = 0; try { ew = G.winner === 0 ? (+localStorage.getItem(nk) || 0) + 1 : 0; localStorage.setItem(nk, ew); } catch (e) { ew = G.winner === 0 ? 1 : 0; } if (ew >= 2) nudge = '<p class="sm">You beat ' + U.lvl[0].toUpperCase() + U.lvl.slice(1) + ' ' + ew + ' times in a row. Try ' + nx[0].toUpperCase() + nx.slice(1) + '?</p><button class="btn alt" data-trylvl="' + nx + '">Play ' + nx[0].toUpperCase() + nx.slice(1) + '</button>'; }
-    h += nudge + '<p class="line">' + esc(resultLine(G)) + '</p>' + (U.first ? '<button class="btn" data-start="1">Play: a new full game</button><button class="btn alt" data-again="1">First game again</button>' : '<button class="btn" data-again="1">Play again</button>') + '<button class="btn alt" data-title="1">Title</button></div>'; r.innerHTML = h; bgSlot($('rcity'), 'city-board-p' + (wp + 1)); fillArt(r); countUp(r); if (U.tut && window.TT_TUTOR && TT_TUTOR.onResult) TT_TUTOR.onResult(G);
+    h += nudge + '<p class="line">' + esc(resultLine(G)) + '</p>' + (U.first ? '<div class="firstacts"><button class="btn" data-start="1">Play the full game</button></div><button class="btn alt" data-again="1">First game again</button>' : '<button class="btn" data-again="1">Play again</button>') + '<button class="btn alt" data-title="1">Title</button></div>'; r.innerHTML = h; bgSlot($('rcity'), 'city-board-p' + (wp + 1)); fillArt(r); countUp(r); if (U.tut && window.TT_TUTOR && TT_TUTOR.onResult) TT_TUTOR.onResult(G);
   }
 
   // ---------- drawers

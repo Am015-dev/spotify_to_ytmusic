@@ -1,0 +1,16 @@
+{
+ "what": "5 board tiles with 2 faces, 6 x 6 spaces each. . free, R G B Y rune, P repair pad, O oil, # rock, L lava. spikes: spiked side of a rock [row, column, side] seen from the free space beside it. gates: rune gate on the edge [row, column, side, colour].",
+ "count": 10,
+ "faces": {
+  "meadowA": {"rows": ["......", ".Y..B.", "G.P.Y.", ".....O", ".RB.GO", ".....R"], "spikes": [], "gates": [], "source": "photo"},
+  "meadowB": {"rows": ["......", "GP...R", "Y.OO.Y", "..OOG.", "...R..", ".B...."], "spikes": [], "gates": [], "source": "photo"},
+  "meadowC": {"rows": ["G....G", "......", "......", "..RR..", ".B..B.", "...Y.."], "spikes": [], "gates": [], "source": "photo"},
+  "meadowD": {"rows": [".GO...", "R.O...", "..OOY.", "..BOG.", "..P...", "Y...R."], "spikes": [], "gates": [], "source": "photo"},
+  "meadowE": {"rows": ["...OOO", ".B...P", "OOYG..", "OOGY..", "OOO.B.", "ROO..."], "spikes": [], "gates": [], "source": "photo"},
+  "caveA": {"rows": ["RY...G", "..P.B.", "..###L", "..###L", "...G..", "YB..R."], "spikes": [[1, 2, "S"], [1, 3, "S"], [1, 4, "S"], [4, 2, "N"], [4, 3, "N"], [4, 4, "N"]], "gates": [[2, 0, "S", "Y"], [2, 1, "S", "Y"]], "source": "photo"},
+  "caveB": {"rows": ["G....Y", ".RP.B.", ".#LL#.", ".#LL#.", ".G..Y.", "R....B"], "spikes": [[1, 1, "S"], [1, 4, "S"], [4, 1, "N"], [4, 4, "N"]], "gates": [[2, 0, "S", "R"], [2, 5, "S", "Y"]], "source": "photo"},
+  "caveC": {"rows": ["....Y.", "..P.Y.", "LL####", "BB####", "GG..R.", "....R."], "spikes": [], "gates": [], "source": "photo"},
+  "caveD": {"rows": ["..####", "B.####", ".YLLRP", ".RBGY.", "####.G", "####.."], "spikes": [[3, 2, "S"], [3, 3, "S"]], "gates": [[1, 0, "S", "B"], [1, 1, "S", "B"], [3, 4, "S", "G"], [3, 5, "S", "G"]], "source": "photo"},
+  "caveE": {"rows": ["R....G", "......", "##GR##", "##YB##", "......", "Y.P..B"], "spikes": [], "gates": [[0, 1, "E", "G"], [1, 1, "E", "G"], [0, 3, "E", "R"], [1, 3, "E", "R"], [4, 1, "E", "B"], [5, 1, "E", "B"], [4, 3, "E", "Y"], [5, 3, "E", "Y"]], "source": "photo"}
+ }
+}

@@ -1142,6 +1142,11 @@ html:not(.desk) #rivals .many .rv .rv-k{width:20px!important;height:30px!importa
 .ovwhy .bdh{display:none}
 html.desk body .gx-main #act .autc{flex:0 1 auto;justify-content:center;flex-wrap:wrap}
 html.desk body .gx-main #act .autc .btn{flex:0 1 auto}
+/* pick lists: Skip and "Choose none" stay in view; the two Autumn buttons lie over the hand so the board keeps its size */
+#main .opt[data-k="skip"],#main .selfoot{position:sticky;bottom:-8px;z-index:2;box-shadow:0 -10px 12px rgba(60,30,10,.3)}
+#main .selfoot{display:flex;justify-content:center;padding:6px 0;background:#f0dfb2}
+html:not(.bf-w) #act:has(.autc){position:relative;z-index:6;overflow:visible;flex-wrap:nowrap;padding:1px 8px}
+html:not(.bf-w) #act .autc{position:absolute;top:100%;left:8px;right:8px}
 /* ===== GX campaign styles: chapter map, story scenes, boss card, result. Theme with the --gxc-* variables. ===== */
 :root{--gxc-bg:#1b1410;--gxc-paper:#efe0bd;--gxc-paper2:#e2cc9b;--gxc-ink:#2a1d10;--gxc-dim:rgba(42,29,16,.68);--gxc-line:rgba(60,38,14,.28);
   --gxc-go:#c9662a;--gxc-go-ink:#fff8ec;--gxc-gold:#f2b93b;--gxc-a1:#4f8a4b;--gxc-a2:#c07a2c;--gxc-a3:#8e3b46;--gxc-road:#b98a52;--gxc-radius:16px;
@@ -10476,12 +10481,13 @@ var TBSTORY={
     occupier:'Pick a weak card to give up.\nIt lies under your new road card.',
     applause:'Pick your turn slot.',
     discardPick:'Tap a card to discard.',
+    tie:'Tap a card to break the tie, or Pass.\nBoth sides are level.',
     menu:'Use a power now, or go on.',
     menuSpring:()=>'Send Supporters to a region, or go on.\nEach adds +1, then is lost. '+tbThreat(),
     menuDay:()=>'Use a power, or count the Clash.\n'+TBSTORY.ask.dayScore(),
     dayScore:()=>{const P=preview(),m=vs();if(!P||P.tot[m]==null)return '';const mate=(P.pairs||[]).find(p=>p.includes(m))||[m],o=Math.max(0,...Object.keys(P.tot).filter(s=>!mate.includes(+s)).map(s=>P.tot[s])),w=tbBest(m,P.r);
-      return (mate.length>1?'With your ally: ':'')+(P.tot[m]>o?'You lead '+P.tot[m]+' to '+o:P.tot[m]===o?'It is level at '+o:'You are behind '+P.tot[m]+' to '+o)+'. A win pays +'+w+'.'},
-    menuAutumn:()=>taught('lore')||taught('govern')?'Tap a lit card, or end the round.\nIt can still earn Lore or votes.':visibleActs(TB.moves(G,vs())).some(m=>m.t==='act')?'Use a power, or end the round.':'Nothing to do yet.\nEnd the round.',
+      return (mate.length>1?'With your ally: ':'')+(P.tot[m]>o?'You lead '+P.tot[m]+' to '+o:P.tot[m]===o?'It is level at '+o:'You are behind '+P.tot[m]+' to '+o)+'. '+(tbChange(P,m)||'A win pays +'+w+'.')},
+    menuAutumn:()=>taught('lore')||taught('govern')?'Tap a lit card, or end the round.\nJourney: Lore to buy cards. Council: a bonus.':visibleActs(TB.moves(G,vs())).some(m=>m.t==='act')?'Use a power, or end the round.':'Nothing to do yet.\nEnd the round.',
     menuAutumnCard:'Choose what this card does.'},
   // Kingdom Cards: what each one does, in one short line (the full text is one tap away)
   kc:{1:'Lore from played cards',2:'In a Council: +1',3:'Followers: 1-2 votes',4:'Saves hand size, once',5:'+5 to your bids',6:'Burn a Tactic: 3 Lore',7:'A free card of yours',8:'1-Lore cards: +1 Lore',9:'+3 to steal a card',10:'Votes from one region',11:'Claims there pay you +1',12:'Pathfinders pay +1',13:'No Lore: +1 Influence',14:'Take a used card',15:'Favour without disc',16:'Votes for hand size +1',17:'Hand size +1',18:'Council cards return',19:'New hands for anyone',20:'Take a laid card back',21:'Send equal cards home',22:'Move your Supporters',23:'Peek, then swap yours',24:'Push out Council cards',25:'Swap for a lost card',26:'Trade for 2 road cards',27:'You set the turn order',28:'Borrow a rival\u2019s Favour',29:'Copy any lost card',30:'Move any Heralds, once',31:'Lost cards come back',32:'Take a played card',33:'Removed cards return',34:'See 2 more cards',35:'Heirs remove cards',36:'A Follower comes back',37:'Engines stay on map',38:'Big card wins a place',39:'Your Heir can move',40:'Swap in a laid card',41:'Your Heir stays on',42:'2 Supporters return',43:'Halve rivals once',44:'Leave a lost Clash',45:'Add a hidden card',46:'+5 in one Clash, once',47:'One region: no powers',48:'A Tactic works again',49:'Rival cards lose powers',50:'One card removes all',51:'Survive one Clash'},
@@ -10490,6 +10496,11 @@ var TBSTORY={
 
 // Influence seat s gets for claiming location l now: the place, +1 for his own Herald there, +1 from every rival Herald on it
 function tbPays(s,l){const h=G.pl[s].herald===l;return DD.LOCS[LK(l)][2]+(h?1+G.pl.filter(p=>p.seat!==s&&p.herald===l&&p.inf>0).length:0)}
+// what makes a total differ from the cards on the table, in a few words
+function tbChange(P,m){const who=s=>s===m?'your ':sideName(s)+'\u2019s ';const d=P.dead.slice().sort((a,b)=>(((b.id/100)|0)===m)-(((a.id/100)|0)===m))[0];
+  if(d){const n=who((d.id/100)|0)+TB.cardName(G,d.id);return n.charAt(0).toUpperCase()+n.slice(1)+' falls at Night: not counted.'}
+  const x=[];for(const s in P.brk)for(const b of P.brk[s])if(b.k)x.push(who(+s)+(b.k==='sup'?b.l:b.l.replace(/:.*| \(.*/g,''))+(b.k==='half'?'':' +'+b.n));
+  return x.length?'Counted: '+x.slice(0,2).join(', ')+'.':''}
 function tbBest(s,r){return Math.max(tbPays(s,2*r),tbPays(s,2*r+1))}
 // what the strongest rival is after: his Herald is public, and a win there pays him; a very short phone has no room for it
 function tbThreat(){if(innerHeight<620)return '';const me=vs(),R=G.pl.filter(p=>p.seat!==me&&p.herald>=0&&!G.reg[p.herald>>1].done).sort((a,b)=>tbPays(b.seat,b.herald)-tbPays(a.seat,a.herald))[0];if(!R)return '';
@@ -10811,8 +10822,8 @@ const flipNow=r=>{const c=UI.card,x=c&&c.kind==='news'&&c.items&&c.items[0];retu
 // the picture of the seat's strongest face-up card in this region (its art key), or undefined
 function strongestImg(R,s){let best=null,bs=-1;for(const id of R.up)if(ownerOf(id)===s){const v=TB.cardInfo(G,id).strength;if(v>bs){bs=v;best=id}}return best==null?undefined:cardSpec(best).img}
 function slotState(V,r,s){const R=V.reg[r],fv=flipNow(r);if(fv&&fv[s]&&fv[s].length)return {count:fv[s].length,value:fv[s].reduce((a,b)=>a+b,0),faceDown:false,img:strongestImg(R,s)};const up=R.up.filter(id=>ownerOf(id)===s),down=R.down.filter(id=>ownerOf(id)===s);
-  const rs=UI.clashRes[r];
-  if(up.length){let tot=0;for(const id of up)tot+=TB.cardInfo(G,id).strength;const st={count:up.length,value:tot,faceDown:false,img:strongestImg(R,s)};
+  const live=G.clash&&G.clash.r===r&&['day','night'].includes(G.step)?preview(V):null,rs=live?null:UI.clashRes[r];
+  if(up.length){let tot=0;for(const id of up)tot+=TB.cardInfo(G,id).strength;const T=live?live.tot:rs&&rs.tot;if(T&&T[s]!=null)tot=T[s];const st={count:up.length,value:tot,faceDown:false,img:strongestImg(R,s)};
     if(rs&&rs.winner!=null){if(rs.winner===s)st.winner=true;else if(rs.winner>=0)st.loser=true}return st}
   if(down.length){const st={count:down.length,faceDown:true};const mine=down.find(id=>id>=0);if(mine!=null&&s===vs()){st.card=cardSpec(mine);st.mineId=mine}return st}
   return null}
@@ -10888,7 +10899,7 @@ function mapResetReveal(r){try{MAP.m&&MAP.m.resetReveal(LOCID[2*r])}catch(e){}MA
 // strength chips per region: what you know of each side (your hidden cards, revealed cards, Supporters; a rival's hidden card is "?"),
 // the live preview during a Clash, and the final totals (crown = winner) once it is fought
 function regionChips(f){MAP.pills=[[],[],[]];if(!G||!UI.V||G.phase==='setup')return;const V=UI.V,me=vs();const live=G.clash&&['day','night','tally'].includes(G.step)?preview(V):null;
-  for(let r=0;r<3;r++){const R=V.reg[r];const res=UI.clashRes[r];const anySup=V.pl.some(p=>p.supp.r[r]);if(!R.down.length&&!R.up.length&&!anySup&&!res)continue;if(R.done&&!res&&!flipNow(r))continue;
+  for(let r=0;r<3;r++){const R=V.reg[r];const res=live&&live.r===r&&G.step!=='tally'?null:UI.clashRes[r];const anySup=V.pl.some(p=>p.supp.r[r]);if(!R.down.length&&!R.up.length&&!anySup&&!res)continue;if(R.done&&!res&&!flipNow(r))continue;
     const seats=youFirst(V.pl.map(p=>p.seat));const pills=MAP.pills[r]=[];
     const fv=flipNow(r);
     for(const s of seats){let txt,win=false;
@@ -10909,9 +10920,7 @@ function renderCouncils(){const el=$('#cstrip');if(!el)return;const V=UI.V;if(!V
   const n=DD.COUNCILS.reduce((a,c)=>a+V.council[c].length,0);const all='<button class="cs-c cs-f" data-a="road4" aria-label="Councils and Favour"><b>Councils</b><span>'+(n?n+(n>1?' cards':' card'):'empty')+'</span></button>';
   let tac='';if(me>=0){const P=V.pl[me];const left=P.tac.filter(t=>!t.ex&&!t.burn).length;tac='<button class="cs-c cs-t" data-a="rival" data-s="'+me+'" aria-label="Your Tactics"><b>Tactics</b><span>'+left+' left</span></button>'}
   const h=(taught('council')?all:'')+(taught('tactic')?tac:'');if(el._h!==h){el._h=h;el.innerHTML=h}}
-// ?look=3d: the kingdom as a landscape (kingdom3d.js, a trial, off by default). One extra file, fetched only then; no WebGL, no file: this map stays
-(function(){if(new URLSearchParams(location.search).get('look')!=='3d')return;try{const g=document.createElement('canvas').getContext('webgl2');if(!g)return;const x=g.getExtension('WEBGL_lose_context');if(x)x.loseContext()}catch(e){return}
-  addEventListener('load',()=>{const s=document.createElement('script');s.src='models/kingdom3d.js?v=f66c07de';s.async=true;document.head.appendChild(s)})})();
+
 // ===================== part 3: the dock (round roadmap, the one decision to make now) =====================
 const ROAD=['Bids','Heralds','Cards','Spring','Clashes','Autumn','Winter'];
 function roadIdx(){const st=G.step,ph=G.phase;if(ph==='over')return 6;if(ph==='winter')return 6;
@@ -11141,7 +11150,7 @@ function menuHTML(s,mv,rm,pulse){let h='';const ph=menuPhase(G.q),day=ph==='Day'
 function selHTML(s,mv,rm,q,pulse){const items=mv.filter(m=>m.t==='sel'),dn=mv.find(m=>m.t==='seldone');let h='',f='';
   const ch=(q.chosen||[]).map(v=>chipFor(v));h+=(ch.length?'<p class="chosen">Chosen: '+ch.join(' ')+'</p>':'')+(q.max!=null&&q.max<items.length+ch.length?'<p class="pp-note">Choose '+(q.min===q.max?'':'up to ')+q.max+(q.min&&q.min<q.max?' (at least '+q.min+')':'')+'.</p>':'');
   h+='<div class="opts">'+items.map(m=>optBtn(m,'',typeof m.v==='number'&&m.v<10000&&ownerOf(m.v)===s?'<span class="th" data-owner="'+s+'" data-up="1">'+cardEl(m.v,44).outerHTML+'</span>':'')).join('')+'</div>';
-  if(dn)f+='<button class="btn'+(rm&&rm.k===dn.k?' pri'+(pulse?' pulse':''):'')+'" data-a="mv" data-k="'+esc(dn.k)+'">'+esc(dn.label)+'</button>';
+  if(dn)h+='<div class="selfoot"><button class="btn'+(rm&&rm.k===dn.k?' pri'+(pulse?' pulse':''):'')+'" data-a="mv" data-k="'+esc(dn.k)+'">'+esc(dn.label)+'</button></div>';
   if(rm&&rm.t==='sel')f+=pbtn(rm,recBtnText(rm),pulse);
   return {h,f}}
 function cardOwnerOK(id){const o=ownerOf(id);return o===vs()||G.pl[o]&&(G.reg.some(R=>R.up.includes(id)))}
@@ -11307,13 +11316,16 @@ function popBramble(s){const V=UI.V,P=V.pl[s],S=V.sim,W=S.cw>=0?TB.SOLO.WILL[S.c
   const ks=P.ks.filter(T=>T);h+='<p class="lc-h"><b>Kingdom Cards:</b></p><div class="rv-kc">'+(ks.length?ks.map(T=>'<span class="kcs">'+esc(TB.kingdomInfo(T.kc).name)+' <small>'+esc(SUIT_N[TB.kingdomInfo(T.kc).suit])+'<br>seed '+seedNo(T.occ)+'</small></span>').join(''):'<em>none</em>')+'</div>';
   h+='<p class="hint">Its Kingdom Cards have no text, only their suit counts.</p>';
   return popShell(esc(P.name),h,'rv-b')}
+// one short line, the whole rule one tap below it
+function tbShortTac(txt){const all=txt.replace(/^SETUP[^.]*\.\s*/,''),one=all.split(/(?<=\.)\s+/)[0];return one===all?gloss(all):gloss(one)+'<details><summary>All of it</summary>'+gloss(all)+'</details>'}
 function popRival(s){if(G&&G.sim&&G.sim.s===s&&UI.V.sim)return popBramble(s);const V=UI.V,P=V.pl[s],f=TBKit.FACTIONS[FK[P.fac]];let h='';
   h+='<div class="rv-top" style="--fc:'+f.main+'"><span>'+emb(s,40)+'</span><div><b>'+esc(f.name)+'</b><br><small>'+esc(DD.FBLURB[P.fac])+'</small></div></div>';
   h+='<ul class="kv"><li class="ki ki-influence"><b>Influence</b> '+P.inf+'</li><li><b>Cards in hand</b> '+P.hand.length+' (limit '+P.hs+')</li><li><b>Deck / Discard / Lost</b> '+P.deck.length+' / '+P.disc.length+' / '+V.lost.filter(id=>ownerOf(id)===s).length+'</li><li class="ki ki-lore"><b>Lore</b> '+P.lore+'</li><li class="ki ki-supporter"><b>Supporters</b> '+P.supp.b+' at home, '+(P.supp.r.reduce((a,b)=>a+b,0)+P.supp.x.reduce((a,b)=>a+b,0))+' on the map, '+P.supp.l+' lost</li>'+(V.fav.h===s?'<li><b>Kingdom\'s Favour</b> '+V.fav.u+' uses left</li>':'')+'</ul>';
   const ks=P.ks.map((T,j)=>T?'<button class="lk" data-a="kc" data-n="'+T.kc+'">'+esc(TB.kingdomInfo(T.kc).name)+'</button>':'').filter(Boolean).concat(P.sup.map(n=>'<button class="lk" data-a="kc" data-n="'+n+'">'+esc(TB.kingdomInfo(n).name)+' (Supply)</button>'));
   h+='<p class="lc-h"><b>Kingdom Cards:</b> '+(ks.join(', ')||'<em>none</em>')+'</p>';
   h+=xRival(s);h+='<p class="lc-h ki ki-pledge"><b>Councils (votes):</b> '+DD.COUNCILS.map(c=>SUIT_N[c]+' '+TB.votes(G,s,c)).join(' · ')+'</p>';
-  h+='<p class="lc-h"><b>'+gloss('Tactics')+':</b></p><ul class="tacl">'+TB.tacs(G,s).map((t,i)=>P.tac[i].gone?'':'<li class="tac'+(P.tac[i].burn?' burn':P.tac[i].ex?' ex':'')+'"><b>'+esc(t.nm)+'</b> <small>'+(P.tac[i].burn?'burned':P.tac[i].ex?'used up':t.mk>0?P.tac[i].mk+' use'+(P.tac[i].mk===1?'':'s')+' left, once a round':'once per game')+'</small><br>'+gloss(t.txt.replace(/^SETUP[^.]*\.\s*/,''))+'</li>').join('')+'</ul>';
+  const top=h.length;h+='<p class="lc-h"><b>'+gloss('Tactics')+':</b></p><ul class="tacl">'+TB.tacs(G,s).map((t,i)=>P.tac[i].gone?'':'<li class="tac'+(P.tac[i].burn?' burn':P.tac[i].ex?' ex':'')+'"><b>'+esc(t.nm)+'</b> <small>'+(P.tac[i].burn?'burned':P.tac[i].ex?'used up':t.mk>0?P.tac[i].mk+' use'+(P.tac[i].mk===1?'':'s')+' left, once a round':'once per game')+'</small><br>'+(s===vs()?tbShortTac(t.txt):gloss(t.txt.replace(/^SETUP[^.]*\.\s*/,'')))+'</li>').join('')+'</ul>';
+  if(s===vs()){const tac=h.slice(top);h=tac+h.slice(0,top)}
   h+='<p class="lc-h"><b>Site of Power:</b> '+(P.site.length?P.site.map(id=>esc(TB.cardName(G,id))+' ('+cinfo(id).cost+')').join(', '):'<em>empty</em>')+(P.hq.length?'. HQ: '+P.hq.map(id=>esc(TB.cardName(G,id))).join(', '):'')+'</p>';
   h+='<p class="lc-h"><b>'+gloss('Favour')+' power:</b> '+esc(DD.FAVOUR[P.fac].nm)+': '+gloss(DD.FAVOUR[P.fac].txt)+'</p>';
   return popShell(esc(P.name),h,'rv-b')}
@@ -11345,7 +11357,7 @@ function renderCard(){const el=$('#pc');if(!el)return;const c=UI.card;
   let h='';
   if(c.kind==='pass'){const s=c.seat;h='<div class="cd cd-pass" style="--fc:'+fcol(s)+'"><div class="cd-sc"><div class="cd-e">'+emb(s,56)+'</div><h3>Pass the device to '+esc(nameOf(s))+'</h3><p>Everyone else look away.</p></div><div class="cd-ft"><button class="btn pri big" data-a="take" data-s="'+s+'">I am '+esc(shortName(s))+': show my cards</button></div></div>'}
   else if(c.kind==='over'){h=overHTML()}
-  el.innerHTML=h;
+  el.innerHTML=h;el.style.overflowAnchor='none';for(const x of [el,...el.querySelectorAll('*')])x.scrollTop=0;
   const b=el.querySelector('.btn.pri');if(b)try{b.focus({preventScroll:true})}catch(e){}}
 function cdWrap(cls,body,foot){return '<div class="cd '+cls+'"><div class="cd-sc">'+body+'</div><div class="cd-ft">'+foot+'</div></div>'}
 function bidWhy(b){const pr=cinfo(b.id).strength;if(b.str===pr)return '';const ed=G.log.filter(e=>e.r===G.round&&/Royal Audit/.test(e.t)&&/plays/.test(e.t));
@@ -12314,9 +12326,10 @@ function clashLine(ev){const me=vs(),w=ev.winner,reg=REG[ev.r],al=(G.x&&G.x.al)|
 function elimLine(ev){const d=ev.dead||{};const me=vs();const o=Object.keys(d).map(Number).filter(s=>d[s]&&d[s].length);if(!o.length)return '';const s=o.sort((a,b)=>(b===me)-(a===me))[0];const n=d[s].length;
   return (s===me?'You lose ':sideName(s)+' loses ')+n+' card'+(n>1?'s':'')}
 function bfClash(c){const ev=c.ev;UI.noAnim=true;UI.clashBrk=UI.clashBrk||{};UI.clashBrk[ev.r]={tot:ev.tot,brk:ev.brk,parts:ev.parts};
-  const fin=()=>{if(UI.card!==c)return;UI.clashRes[ev.r]={winner:ev.winner,tot:ev.tot};try{drawOverlay()}catch(e){}const why=elimWhyLine(ev);UI._clashLine=why||clashLine(ev);renderBar();if(window.tbPaint)tbPaint();if(typeof sfx==='function')sfx(ev.winner<0?'tie':'win');
+  const fin=()=>{if(UI.card!==c)return;UI.clashRes[ev.r]={winner:ev.winner,tot:ev.tot};try{drawOverlay()}catch(e){}const why=elimWhyLine(ev),mine=!!(ANIM&&why&&ev.dead&&ev.dead[vs()]);UI._clashLine=mine?why+' Tap to go on.':why||clashLine(ev);renderBar();if(window.tbPaint)tbPaint();if(typeof sfx==='function')sfx(ev.winner<0?'tie':'win');
     try{bfClashHit(ev.r,ev.winner<0?'#c8c0d8':fcol(ev.winner),ev.winner<0)}catch(x){}
     const hold=why?3600:2000;
+    if(mine){clearTimeout(UI._evT);return}
     if(why)setTimeout(()=>{if(UI.card===c){UI._clashLine=clashLine(ev);renderBar();if(window.tbPaint)tbPaint()}},1900/spd());
     bfAuto(c,hold)};
   UI._clashLine='';renderBar();try{evMark()}catch(e){}
@@ -13092,7 +13105,7 @@ function capWhole(it){try{const x=plain(String(it&&it.text||'')),m=it&&it.m||{};
   if((a=x.match(/^(.+?)(?:'s|\u2019s)? ([^'\u2019]+?)(?: \([^)]*\))? (?:goes|moves) to the (Lost|Discard) Pile/))&&!/eliminat|under/i.test(x))return (a[1]==='Your'?'Your':nm(a[1])+'\u2019s')+' '+a[2]+' leaves for the '+a[3]+' Pile.';
 }catch(e){}return null}
 // the reason a card left a Clash, said before the result
-function elimWhyLine(ev){try{const e=(ev.elims||[]).find(x=>x.k==='elim');if(!e)return '';const id=e.ids[0],s=(id/100)|0,who=(s===vs()?'Your ':sideName(s)+'\u2019s ')+TB.cardName(G,id),more=ev.elims.filter(x=>x.k==='elim').length-1,tail=more>0?' (+'+more+' more)':'';
+function elimWhyLine(ev){try{const all=(ev.elims||[]).filter(x=>x.k==='elim'),e=all.find(x=>((x.ids[0]/100)|0)===vs())||all[0];if(!e)return '';const id=e.ids[0],s=(id/100)|0,who=(s===vs()?'Your ':sideName(s)+'\u2019s ')+TB.cardName(G,id),more=ev.elims.filter(x=>x.k==='elim').length-1,tail=more>0?' (+'+more+' more)':'';
   const by=e.by&&e.by[0]!=null&&e.by[0]!==id?TB.cardName(G,e.by[0]):'';
   const why={Deadly:(by||'A Deadly card')+' is Deadly',drawback:'a rival '+(/Heir joins/.test(e.t||'')?'Heir':'Follower')+' is there','Blast Charge':'Blast Charge hits it','Night Blades':'its own Night Blades'}[e.why]||'it was eliminated';
   return who+' leaves: '+why+tail+'.'}catch(x){return ''}}
@@ -13985,6 +13998,106 @@ const BXP = (() => {
 
 </script>
 <script>
+/* Shared choice of the 3D look for the games, decided once after the title by start().
+   The 3D file is fetched only when this says so; until then, and whenever 3D is not right, the flat table stays.
+   on: true, false, or 'laptop' (3D only from 1000 px width).
+   Flat at once: ?look=flat, the game has 3D off, or a slow machine was remembered within the last 7 days.
+   Flat later: no WebGL, a software renderer, a missing or late file, a lost context (lost()), or pictures that stay too slow (frame()).
+   ?look=3d tries 3D even where the machine is slow and ignores the memory.
+   The lazy 3D file asks may() first, hands over run(stop, busy), and calls frame() after each picture it draws. */
+(function () { 'use strict';
+  var m = /[?&]look=([^&#]*)/.exec(location.search || ''), Q = m ? m[1] : '';
+  var KEY = 'gx_flat3_', WEEK = 7 * 864e5;
+  var G = { state: 'idle', why: '', start: start, may: may, run: run, frame: frame, lost: lost };
+  var opts = {}, stopFn = null, busyFn = null, timer = 0, open = false, tiring = false, slow = 16, bad = 0, vis = 0;
+  window.GXL3 = G;
+  document.addEventListener('visibilitychange', function () { vis++; });
+
+  function quiet(why) { G.state = 'flat'; G.why = why; return false; }
+  function call(f, a) { try { if (typeof f === 'function') f(a); } catch (e) { } }
+  function mem() { try { var t = +localStorage.getItem(KEY + opts.id); return !!t && Date.now() - t < WEEK; } catch (e) { return false; } }
+
+  function start(o) {
+    opts = o || {}; G.state = 'idle'; G.why = '';
+    if (Q === 'flat') return quiet('asked');
+    var on = opts.on === 'laptop' ? innerWidth >= 1000 && innerHeight >= 600 : opts.on;   // 'laptop': the phone keeps the flat table
+    if (!on && Q !== '3d') return quiet('off');
+    if (Q !== '3d' && mem()) return quiet('slow before');
+    G.state = 'loading';
+    var go = function () { setTimeout(poll, 250); };
+    if (document.readyState === 'complete') go(); else addEventListener('load', go);
+    return true;
+  }
+  function poll() {
+    if (G.state !== 'loading') return;
+    var ok = false; try { ok = !opts.when || !!opts.when(); } catch (e) { ok = false; }
+    if (ok) checkGL(); else setTimeout(poll, 40);
+  }
+  function checkGL() {
+    var c = null, chip = '', x = null;
+    try { c = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: Q !== '3d' }); } catch (e) { c = null; }
+    if (!c) return flat('no webgl');
+    try { var d = c.getExtension('WEBGL_debug_renderer_info'); chip = String(c.getParameter(d ? d.UNMASKED_RENDERER_WEBGL : c.RENDERER)); } catch (e) { chip = ''; }
+    try { x = c.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch (e) { }
+    if (Q !== '3d' && /swiftshader|llvmpipe|softpipe|software|basic render/i.test(chip)) return flat('software');
+    fetch3d();
+  }
+  function fetch3d() {
+    var s = document.createElement('script');
+    s.src = opts.src; s.async = true;
+    s.onload = function () { clearTimeout(timer); if (G.state === 'loading') { G.state = 'ready'; call(opts.ready); } };
+    s.onerror = function () { flat('missing'); };
+    timer = setTimeout(function () { flat('late'); }, Q === '3d' ? 60000 : 6000);
+    document.head.appendChild(s);
+  }
+  function flat(why) { if (G.state === 'flat') return; G.state = 'flat'; G.why = why; call(opts.flat, why); }
+  function may() { return G.state !== 'flat'; }
+  function run(stop, busy) { stopFn = stop; busyFn = busy; }
+  function lost() { if (G.state === 'flat') return; G.state = 'flat'; G.why = 'lost'; }
+
+  function frame() {
+    if (Q === '3d' || G.state !== 'ready' || open || tiring) return;
+    open = true;
+    var t0 = performance.now(), v = vis, hid = document.hidden, done = false;
+    var end = function () { done = true; open = false; };
+    try {
+      requestAnimationFrame(function () {
+        if (done) return;
+        var gap = performance.now() - t0; end();
+        if (!hid && !document.hidden && v === vis) sample(gap);
+      });
+    } catch (e) { end(); return; }
+    setTimeout(function () { if (done) return; end(); if (!hid && !document.hidden && v === vis) sample(900); }, 900);   // slower than one picture a second counts too
+  }
+  function sample(gap) {
+    slow = slow * .85 + gap * .15;
+    if (slow > 80) bad++; else bad = Math.max(0, bad - 2);
+    if (bad > 45) tire();
+  }
+  function tire() {
+    tiring = true;
+    try { localStorage.setItem(KEY + opts.id, String(Date.now())); } catch (e) { }
+    settle();
+  }
+  function settle() {
+    var b = false;
+    try { b = typeof busyFn === 'function' && !!busyFn(); } catch (e) { b = false; }
+    if (b) { setTimeout(settle, 200); return; }
+    if (G.state !== 'ready') return;
+    G.state = 'flat'; G.why = 'slow';
+    try { if (typeof stopFn === 'function') stopFn(); } catch (e) { }
+  }
+})();
+
+/* 3D is the normal look: the kingdom as a landscape at dusk, on laptops (from 1000 px). The shared decision and all ways out stand in shell/gx-look3d.js; DEFAULT_3D = false makes it a trial behind ?look=3d again.
+   This little piece is all that every player loads: models/kingdom3d.js (three + realm3d.js + kingdom3d.js, joined by build.py) is fetched through GXL3. */
+(function () { 'use strict';
+  var DEFAULT_3D = 'laptop';
+  GXL3.start({ id: 'thornbound', on: DEFAULT_3D, src: 'models/kingdom3d.js?v=70b65f82' });
+})();
+
+</script>
+<script>
 /* Thornbound game state for the dev bug notes (shell/gx-devreport.js). Dev builds only (?dev=1); returns at once otherwise. */
 (function () {
   var q = new URLSearchParams(location.search);
@@ -14024,7 +14137,7 @@ const BXP = (() => {
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  var BUILD = 'fd7294f99637c8015cb753f7736536fd', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
+  var BUILD = 'a08395bd322f470aedc9866d594e4ca6', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
   var SKIP = '[data-gxdev]';
 
   window.__devState = function () {

@@ -1,20 +1,23 @@
-# First game: one whole real game, explained age by age (playbook chapter 2; changed 22 Dec 2026)
+# First game: one whole real game in 4 named stages (playbook chapter 2; stages made visible 27 Dec 2026)
 
-The big button starts a complete normal game against the easy rival: 7 coins each, all 20 cards of every age, war track, five science bonuses,
-wonders of both cities, selling, links and guilds from the first second. Nothing is hidden, locked, stacked or rigged. Two things differ from Play:
-both cities get four fixed wonders instead of the draft, and I begin Age I.
+The big button "First game: learn in 4 stages" starts a complete normal game against the easy rival: 7 coins each, all 20 cards of every age, war track, five
+bonus tokens, wonders of both cities, selling, links and guilds from the first second. Nothing is hidden or locked. Three things differ from Play:
+both cities get four fixed wonders instead of the draft, I begin Age I, and the deal has a goods card and a blue card free that I can pay for.
 
-| Age | Explained, when it first matters | A little quieter |
-|---|---|---|
-| I | first line: the aim, with everything that gives points or wins ringed in gold; then goods, blue cards, selling, coins | war track and science bonuses (a tap says in one line what they are) |
-| II | war, science | nothing |
-| III | purple guilds | nothing |
-| any | nothing to pay for: sell; wonder (when I can build one); link (when one is free) | |
+| Stage | When | Explained, when it first matters | Goal |
+|---|---|---|---|
+| 1 Age 1, goods and points | Age I | aim, goods, the bank's price, wonders, blue cards, selling, coins | 2 goods and 2 blue cards |
+| 2 Age 2, war and science | Age II | war, coins on the track, six symbols, bonus tokens | a bonus token or 3 steps |
+| 3 Age 3, the guilds | Age III | purple guilds | a guild or 2 wonders |
+| 4 The last cards | 6 cards left, my turn | goods are worth nothing now, where my points come from | more points than the rival |
+| any | | nothing to pay for: sell; wonder; link; a pair of symbols; dearer through the rival; cheaper through a yellow card | |
 
-The first text: "Most points win. Nine war steps or six symbols win outright."
+The bar names the stage all the time (laptop: in the head; phone: first line of the message box). Each stage opens with a card (what is new, my goal) and ends with
+one (my numbers, who leads and why, the next stage). The result gives a reason for every row. War track and bonus tokens are a little quieter in stage 1.
+Texts and stage limits: src/stages.js. Tips: due() in src/first-ui.js. The first line: "Most points win. Nine war steps or six symbols win outright."
 Free choice among all legal moves; one red ring per new rule, once; the star after 8 idle seconds; Undo takes back my last move and the rival's answer;
-closing keeps the exact table. After Age I and II a window says who leads and why, and what is new. After Age III: the normal result, then "Play".
-"I know this" only stops the explaining; nothing is played for me. On a phone it shares its place with Undo (Undo comes after my first move of an age).
+closing keeps the exact table and stage.
+"I know this" stops the explaining of one stage; nothing is played for me, and the next stage explains again. On a phone it shares its place with Undo.
 Wonders: mine Sky Tomb, Stone Riddle, Moon Grove, Terraced Orchard; the rival's Merchant Road, Grand Arena, Beacon Isle, Bronze Titan.
 choice-test.js: I can pay for two or more things as often as in a normal drafted game, in every age.
 
