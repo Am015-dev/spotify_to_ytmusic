@@ -9,7 +9,11 @@ bridge = os.path.join(S, 'stage3d.js'); has3d = os.path.exists(os.path.join(L, '
 for d in ('models', 'media'): os.makedirs(os.path.join(OUT, d), exist_ok=True)
 if has3d:
     three = rd(os.path.join(L, 'vendor', 'three.min.js')); three = '!' + three[three.index('),') + 2:]
-    lazy = '\n;\n'.join([three] + [rd(os.path.join(L, f)) for f in ['clay.js', 'figures.js'] + figs + ['set.js', 'stage.js']] + [rd(bridge)]) + '\n'
+    film = rd(os.path.join(L, 'film.js'))   # the look page's own film; four seams for our page (see src/stage3d.js). A change there that moves a seam stops the build
+    for a, b in (("$ = function (s) { return document.querySelector(s); }", "$ = RCV.el"), ("tall ? [16, 4, foot, 4] : [40, 30, foot, 30]", "RCV.pad(tall)"), ("stage(); plaque();", "stage();"), ("return { start: start,", "return { cam: function () { return cam; }, start: start,")):
+        assert film.count(a) == 1, 'look/film.js changed, seam not found: ' + a
+        film = film.replace(a, b)
+    lazy = '\n;\n'.join([three] + [rd(os.path.join(L, f)) for f in ['clay.js', 'figures.js'] + figs + ['set.js', 'still.js', 'sound.js', 'knocks.js', 'stage.js', 'adapter.js']] + [rd(bridge), film]) + '\n'
     open(os.path.join(OUT, 'models', 'stage3d.js'), 'w', encoding='utf-8').write(lazy)
 pics = sorted(glob.glob(os.path.join(D, 'media', '*.webp'))); mv = hashlib.md5(b''.join(open(p, 'rb').read() for p in pics)).hexdigest()[:8]
 for p in pics: shutil.copyfile(p, os.path.join(OUT, 'media', os.path.basename(p)))

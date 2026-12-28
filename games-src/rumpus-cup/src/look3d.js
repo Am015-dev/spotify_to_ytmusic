@@ -3,6 +3,6 @@ window.RCLook = (function () { 'use strict';
 var DEFAULT_3D = @HAS3D@, drv = null;
 function up() { try { drv = drv || RCStage3D(); RCMatch.look(drv); GXL3.run(down, function () { return RCMatch.busy; }); } catch (e) { GXL3.lost(); down(); } }
 function down() { drv = null; RCMatch.look(RCFlat); }
-function start(ask) { if (!DEFAULT_3D) return; GXL3.start({ id: 'rumpus-cup', on: ask || !RCTitle.prefs.flat, src: 'models/stage3d.js?v=@V@', ready: up }); }
-return { start: start, set: function (b) { if (!b) RCMatch.look(RCFlat); else if (drv) RCMatch.look(drv); else start(true); }, flat: function () { return !DEFAULT_3D || RCTitle.prefs.flat || GXL3.state === 'flat'; } };
+function start(ask) { if (!DEFAULT_3D) return; GXL3.start({ id: 'rumpus-cup', on: ask || !RCTitle.prefs.flat && !document.body.classList.contains('calm'), src: 'models/stage3d.js?v=@V@', ready: up }); }
+return { start: start, set: function (b) { if (!b) RCMatch.look(RCFlat); else if (drv) RCMatch.look(drv); else start(true); }, calm: function () { this.set(!RCTitle.prefs.flat && !document.body.classList.contains('calm')); }, flat: function () { return !DEFAULT_3D || RCTitle.prefs.flat || GXL3.state === 'flat'; } };
 })();

@@ -919,5 +919,29 @@
    "ms": 120000,
    "note": "The game prints no hint; the stand-in for a hint is the partner's own thinking in my seat."
   }
+ },
+ "rumpus-cup": {
+   "play": "Play: eight decks, Normal; line, lit and go are marked by the page itself (data-law). Law 3: only my seat plays at random; won = champion",
+   "start": [
+     "[data-t=play]"
+   ],
+   "pri": ".go",
+   "skip": "^(menu|undo|keep|swap|watch again|last standings|to the title|close|pause|1x|2x|how to|boxes)",
+   "mine": "!!RCGame.S&&(/^(draft|cup|after)$/.test(RCGame.S.scr)||RCGame.S.scr==='rival'&&RCGame.S.ready||!!RCMatch.ask)",
+   "move": "RCGame.S?[RCGame.S.G.round,RCGame.S.scr].join():0",
+   "over": "!!RCGame.S&&RCGame.S.scr==='champ'",
+   "state": "RCGame.S?[RCGame.S.scr,RCGame.S.sel,RCGame.S.G.p[0].deck.length,RCGame.S.undo.length,RCGame.S.evi].join():null",
+   "sim": {
+     "init": "return {G:RCEngine.newGame({seats:8,seed:seed}),n:seed,i:0,level:level}",
+     "mine": "RCEngine.toAct(S.G)[0]===0",
+     "legal": "return RCEngine.legal(S.G,0)",
+     "rival": "[RCEngine.toAct(S.G)[0],RCAi.choose(RCEngine.view(S.G,RCEngine.toAct(S.G)[0]),S.level,S.n*1000+(++S.i))]",
+     "hint": "RCAi.choose(RCEngine.view(S.G,0),'normal',S.n*1000+(++S.i))",
+     "apply": "if(Array.isArray(m))RCEngine.act(S.G,m[0],m[1]);else RCEngine.act(S.G,0,m);return 0",
+     "over": "S.G.phase==='over'",
+     "won": "S.G.champ===0",
+     "ms": 600000,
+     "note": "The game prints no hint; the stand-in for a hint is the Normal rival's own thinking in my seat."
+   }
  }
 }

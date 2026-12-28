@@ -29,10 +29,10 @@
 
   // ---- one line per event. R: name of the side above; me: false when two others play (L: name of the side below)
   function words(ev, i, id, R, L) {
-    const e = ev[i], me = e.side === 0 && !L, W = e.side === 0 ? (L || 'You') : R, n = c => K[id(c)].name, my = me ? 'Your' : W + (/s$/.test(W) ? '’' : '’s'), v = (a, b) => W + ' ' + (me ? a : b), x = e.c != null ? n(e.c) : '';
+    const e = ev[i], me = e.side === 0 && !L, W = e.side === 0 ? (L || 'You') : R, n = c => K[id(c)].name, my = me ? 'Your' : W + (/s$/.test(W) ? '’' : '’s'), v = (a, b) => W + ' ' + (me || W !== 'Driftwood' ? a : b), x = e.c != null ? n(e.c) : '';
     const by = w => { const k = K[w]; return k ? k.name : ''; };
     switch (e.e) {
-      case 'start': return e.why === 'toss' ? `A toss decides: ${me ? 'you begin' : W + ' begins'}.` : `${v('hold', 'holds')} the later trophy and ${me ? 'begin' : 'begins'}.`;
+      case 'start': return e.why === 'toss' ? `A toss decides: ${me ? 'you begin' : v('begin', 'begins')}.` : `${v('hold', 'holds')} the later trophy and ${me || W !== 'Driftwood' ? 'begin' : 'begins'}.`;
       case 'play': return e.how === 'open' ? `${my} ${x} stands on the raft first.` : `${my} ${x} attacks.`;
       case 'turn': return `${v('attack', 'attacks')}. The raft holds ${e.need}.`;
       case 'bonus': return `${x} ${e.n > 0 ? '+' + e.n : e.n}: ${short(K[id(e.c)].text)}`;
