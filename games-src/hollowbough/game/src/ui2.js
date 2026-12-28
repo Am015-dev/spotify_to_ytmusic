@@ -990,19 +990,19 @@ function pvRender() {
   // whole cards side by side, never overlapping (every name readable); more than fit -> the row scrolls sideways
   // phone: when not all fit, a whole number k of cards fills the row exactly (no card half off the edge); the row snaps card by card
   const HD = lap ? Math.floor((W - 56) * 2 / (big ? 3.25 : 2.86)) + 14 : W;   // the room the hand has: laptop = under the map and the meadow
-  const HW = 104, gapH = 6, fits = lap || nH * ((tall ? HW : 118) + gapH) <= W - 16, rows4 = strip && tall && !fits, kFit = Math.max(1, Math.floor((W - 8) / (HW + gapH)));   // R10: 96+ wide so 14px names fit whole
+  const HW = 104, gapH = 6, fits = lap || nH * ((tall ? HW : 118) + gapH) <= W - 16, asked = strip && tall && H < 660 && !!G.q && G.q.kind === 'power', rows4 = strip && tall && (!fits || asked), kFit = Math.max(1, Math.floor((W - 8) / (HW + gapH)));   // R10: 96+ wide so 14px names fit whole
   const mini = (tiny && !UI.handOpen) || room > 0, hx = tiny ? 64 : 0;   // mini: name-only cards, 48 px high, after a Hand toggle on the left
   const wideW = Math.max(104, Math.min(big ? Math.min(206, Math.round(H * .2)) : Math.max(124, Math.min(170, Math.round(H * .2))), Math.floor(HD / (lap ? 7 : 8)) - gapH));   // laptop: as large as the height allows; eight cards overlap a little, like a held fan
   const cw = short ? 112 : mini ? 124 : !tall ? wideW : fits ? Math.max(HW, Math.min(124, Math.floor((W - 16) / Math.max(1, nH)) - gapH)) : Math.ceil((W - 8) / kFit) - gapH; let ch = tall ? Math.round(Math.min(cw, 86) * 1.5) + (H >= 600 ? 34 : 0) : big ? Math.min(286, Math.round(H * .28)) : Math.round(cw * 1.16) + 8;
   const step = lap ? Math.min(cw + 14, big ? 133 : 999, (HD - cw - 64) / Math.max(1, nH - 1)) : cw + gapH;
   if (mini) ch = 48;
-  const gw = Math.floor((W - 8 - 3 * gapH) / 4), two = nH > 4, wide9 = G.np > 4 && rows4 && nH > 8, perRow = wide9 ? Math.ceil(nH / 2) : 4;   // 5 or 6 seats: a 9th card (a power raised the limit) lengthens the two rows, it never covers the tabs
+  const gw = Math.floor((W - 8 - 3 * gapH) / 4), two = nH > 4 || asked, wide9 = rows4 && (nH > 8 || asked), perRow = asked ? nH : wide9 ? Math.ceil(nH / 2) : 4;   // a 9th card (a power can raise the limit) lengthens the two rows, it never covers the tabs; on a low phone the tall power pick folds them into one row, so the places keep a whole row
   const lowH = strip && tall && G.np > 4 && H < 780 ? 24 : 0; if (strip && tall) ch = rows4 && two ? 94 - lowH : 186 - 2 * lowH;   /* lowH: the row of 5 or 6 seats takes its height from the hand, not from the board */   // phone: the whole hand in sight, rows of four, nothing to swipe
-  if (strip && tall) hs.style.height = 208 - 2 * lowH + 'px'; else if (!short) hs.style.height = (ch + (mini ? 8 : tall ? 22 : lap ? 24 : 30)) + 'px';
+  if (strip && tall) hs.style.height = (asked ? ch + 22 : 208 - 2 * lowH) + 'px'; else if (!short) hs.style.height = (ch + (mini ? 8 : tall ? 22 : lap ? 24 : 30)) + 'px';
   if (tiny) { hs.classList.add(mini ? 'mini' : 'open'); hs.appendChild(h('button.scount.hs-tg', { type: 'button', 'aria-expanded': mini ? 'false' : 'true', 'aria-label': (mini ? 'Show' : 'Hide') + ' hand cards' }, h('span', 'Hand'), h('b', held.length + '/8 ' + (mini ? '▴' : '▾'))));
     hs.lastChild.addEventListener('click', e => { e.stopPropagation(); UI.handOpen = mini ? G.logN : 0; renderBoard(); }); }
   else if (room) hs.classList.add('mini');   // a lesson: name cards only, all in one row (hold one to read it)
-  else hs.appendChild(h('span.scount', v >= 0 ? 'Hand ' + held.length + '/' + (G.np > 4 ? HB._.withG(G, () => HB._.lim(v)) : 8) + (fits || (rows4 && !wide9) ? '' : ' ›') : ''));
+  else hs.appendChild(h('span.scount', v >= 0 ? 'Hand ' + held.length + '/' + HB._.withG(G, () => HB._.lim(v)) + (fits || (rows4 && !wide9) ? '' : ' ›') : ''));
   if (hs.lastChild) { const sc = hs.querySelector('.scount'); const keep = () => { if (sc) sc.style.transform = 'translateX(' + hs.scrollLeft + 'px)'; }; hs.addEventListener('scroll', keep, { passive: true }); requestAnimationFrame(keep); }   // the Hand label stays put while the cards scroll
   const x0 = hx || (lap ? (HD - cw - (nH - 1) * step) / 2 : fits ? Math.max(4, (W - nH * (cw + gapH) + gapH) / 2) : 8);
   if (wide9) hs.classList.add('wide9'); const hin = h('div.hin'); hin.style.cssText = short ? `position:relative;width:100%;height:${24 + nH * (ch + gapH)}px` : `position:relative;width:${tiny ? hx + nH * (cw + gapH) + 4 : wide9 ? 8 + perRow * (gw + gapH) : fits || rows4 ? HD - 4 : x0 * 2 + nH * (cw + gapH)}px;height:100%`; hs.appendChild(hin);
