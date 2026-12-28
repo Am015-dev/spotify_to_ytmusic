@@ -6,7 +6,7 @@ face = lambda w: "@font-face{font-family:'Alegreya Sans';font-weight:%d;font-dis
 h = rd(os.path.join(S, 'head.html')).replace('/*CSS*/', face(400) + face(700) + rd(os.path.join(S, 'table.css')) + rd(os.path.join(SH, 'gx-rules.css')) + rd(os.path.join(SH, 'gx-boxes.css')) + rd(os.path.join(S, 'boxpage.css')))
 body = re.sub(r'<script src="([^"]+)"></script>', lambda m: '<script>\n' + rd(os.path.join(SH if m[1].startswith('gx-') else S, m[1])).replace('</script', '<\\/script') + '\n</script>', rd(os.path.join(S, 'body.html')))
 # ?look=3d: three + the two 3D files go into games/hoardbreakers/models/look3d.js, fetched only on demand (src/look3d.js)
-look = re.sub(r"^console\.warn\([^)]*\),", '!', rd(os.path.join(D, '..', 'node_modules', 'three', 'build', 'three.min.js')), count=1).strip() + '\n;\n' + rd(os.path.join(S, 'dungeon3d.js')) + '\n;\n' + rd(os.path.join(S, 'figures3d.js'))
+look = re.sub(r"^console\.warn\([^)]*\),", '!', rd(os.path.join(D, '..', 'node_modules', 'three', 'build', 'three.min.js')), count=1).strip() + '\n;\n' + rd(os.path.join(S, 'dungeon3d.js')) + '\n;\n' + rd(os.path.join(S, 'figures3d.js')) + '\n;\n' + rd(os.path.join(D, '..', '..', '.claude', 'skills', 'film-look', 'code', 'motion.js')) + '\n;\n' + rd(os.path.join(S, 'moments3d.js'))
 M = os.path.join(D, '..', '..', 'games', 'hoardbreakers', 'models'); os.makedirs(M, exist_ok=True); open(os.path.join(M, 'look3d.js'), 'w', encoding='utf-8').write(look)
 body = body.replace('@V@', hashlib.md5(look.encode()).hexdigest()[:8])
 out = h + body
