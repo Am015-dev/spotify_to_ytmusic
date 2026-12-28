@@ -1913,6 +1913,16 @@ html.ph #bftop .mat{gap:3px;padding-left:4px;padding-right:4px;min-width:0}html.
 .na-crit{position:fixed;z-index:120;left:50%;top:34%;transform:translate(-50%,-50%);width:min(340px,92vw);display:grid;gap:8px;text-align:center;padding:16px;border-radius:16px;border:2px solid #ffc86b;background:#140a12f2;color:#fff;font:600 16px/1.35 "Exo 2",sans-serif}
 .na-crit b{color:#ffc86b;font-size:20px}
 #bftop .mat b,#bftop .mat i[data-v]{display:inline-block;vertical-align:middle}
+/* ---- one strip (28 Dec): on a big table the dial's line stands where every other line stands; its moves lie beside it ---- */
+html.bf-wide #bfdial{left:0;right:0;bottom:0;width:auto;height:0;transform:none;z-index:9}/* above the empty strip */
+html.bf-wide #bfdial .dface{position:absolute;bottom:8px;left:max(16.5% + 8px,50% - 660px);width:min(330px,calc(33.5% - 186px))}
+html.bf-wide #bfdial .dwin{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:340px;min-height:100px;box-sizing:border-box;padding:6px 10px 8px;border:0;border-radius:14px 14px 0 0;background:rgba(5,4,15,.9);box-shadow:none;pointer-events:auto;justify-content:flex-end}
+html.bf-wide #bfdial .dwin::after{display:none}
+html.bf-wide #bfdial .dwd{height:auto;flex:0 0 auto;text-align:center}html.bf-wide #bfdial .dwd>b{display:block;color:#ffe2a8;font-size:18px}
+html.bf-wide #bfdial.rt .dface{left:auto;right:max(16.5% + 8px,50% - 660px)}
+html.bf-wide #bfbtns:has(.btn:nth-child(7)) .btn{flex:0 1 166px;max-width:166px;min-height:44px;font-size:16px;padding:2px 4px;border-width:8px}
+html.bf #bftap .bfgo{flex:0 0 260px}
+#bfside .scard small{white-space:nowrap}
 
 
 /* ---- Boxes and cards (gx-boxes.js; the game sets the --bx colours): the boxes left, their cards right; on the phone one after the other ---- */
@@ -8089,6 +8099,7 @@ let q='';try{q=location.search||''}catch(e){}
 X.on=/[?&]look=film\b/.test(q)&&typeof THREE!=='undefined';
 X.fan=1;X.flash=X.flash||function(){};X.light=()=>({r:.1,g:.1,b:.12});X.ink=c=>c;X.env=null;
 if(!X.on)return;
+X.opt=k=>!new RegExp('[?&]'+k+'=0').test(q);/* to compare: ?ao=0 without dark corners, ?haze=0 without shapes in the haze, ?deep=0 without the black and teal of the phone */
 const C=h=>new THREE.Color(h),V=(x,y,z)=>new THREE.Vector3(x,y,z),MID=45.7;
 // ---- four moods. ramp = shadow, body, lit, core of the clouds (read from the owner's cover); gas = the cool second cloud; at = where the glow stands in the first view (right, up)
 const MOODS={
@@ -8110,17 +8121,17 @@ const NOISE=`float h3(vec3 p){p=fract(p*.3183099+vec3(.1,.17,.13));p*=17.;return
   float vn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
   float fb(vec3 p,int n){float a=.5,s=0.;for(int i=0;i<7;i++){if(i>=n)break;s+=a*vn(p);p=p*2.03+vec3(1.7,9.2,3.1);a*=.5;}return s;}
   float bil(vec3 p,int n){float a=.5,s=0.;for(int i=0;i<7;i++){if(i>=n)break;s+=a*(1.-abs(vn(p)*2.-1.));p=p*2.07+vec3(5.1,1.3,7.7);a*=.5;}return s;}`;
-const bakeMat=()=>new THREE.ShaderMaterial({depthTest:false,depthWrite:false,toneMapped:false,blending:THREE.NoBlending,uniforms:{lay:{value:0},r0:{value:C(0)},r1:{value:C(0)},r2:{value:C(0)},r3:{value:C(0)},gas:{value:C(0)},far:{value:C(0)},sky:{value:C(0)},core:{value:V(0,-1,0)},cool:{value:V(0,-1,0)},seed:{value:0},cov:{value:.5}},
-  vertexShader:PQV,fragmentShader:`varying vec2 vUv;uniform float lay,seed,cov;uniform vec3 r0,r1,r2,r3,gas,far,sky,core,cool;${NOISE}
+const bakeMat=()=>new THREE.ShaderMaterial({depthTest:false,depthWrite:false,toneMapped:false,blending:THREE.NoBlending,uniforms:{lay:{value:0},deep:{value:0},r0:{value:C(0)},r1:{value:C(0)},r2:{value:C(0)},r3:{value:C(0)},gas:{value:C(0)},far:{value:C(0)},sky:{value:C(0)},core:{value:V(0,-1,0)},cool:{value:V(0,-1,0)},seed:{value:0},cov:{value:.5}},
+  vertexShader:PQV,fragmentShader:`varying vec2 vUv;uniform float lay,seed,cov,deep;uniform vec3 r0,r1,r2,r3,gas,far,sky,core,cool;${NOISE}
   // billowing cloud: a soft field bent by another one, with cauliflower edges
   float den(vec3 p,float f){vec3 w=vec3(fb(p*f*.6+seed,3),fb(p*f*.6+seed+31.,3),fb(p*f*.6+seed+57.,3))-.47;vec3 u=p*f+w*2.3+seed*1.7;return fb(u*.62,3)*.62+bil(u*1.25,6)*.42;}
   void main(){vec2 e=(vUv-.5)/.5033;float r=min(length(e),.9999);float th=min(3.14159,-log(1.-r)/1.6);vec2 h=e/max(1e-5,length(e));vec3 d=vec3(h.x*sin(th),-cos(th),h.y*sin(th));
-    float near=1.-smoothstep(.0,.52,acos(clamp(dot(d,core),-1.,1.)));vec3 L=normalize(core-d*dot(core,d)+1e-4);vec4 o;float cd=1.-smoothstep(.03,.25,acos(clamp(dot(d,cool),-1.,1.)));
+    float near=1.-smoothstep(.0,.52,acos(clamp(dot(d,core),-1.,1.)));vec3 L=normalize(core-d*dot(core,d)+1e-4);vec4 o;float cd=1.-smoothstep(.03,.25-.02*deep,acos(clamp(dot(d,cool),-1.,1.)));
     if(lay<.5){// far: night, cool gas, a warm breath round the core
       float g=smoothstep(.38,.95,fb(d*3.1+seed*2.,5)+near*.16);float g2=smoothstep(.45,.9,fb(d*6.3+seed*3.,5));
       // the cold side: a teal bank opposite the glow, black gulfs between
       float cold=(cd*1.5+.25*(1.-near))*smoothstep(.26,.66,fb(d*8.+seed*4.+fb(d*13.,3)*1.2,6));float gulf=smoothstep(.30,.56,fb(d*4.1+seed*5.,4));
-      vec3 c=sky*.6+far*(cold*.68+g2*.08)*mix(gulf,1.,cd*.6)+gas*g*.22*gulf+r2*pow(near,3.)*.30+r3*pow(near,7.)*.34;o=vec4(c,1.);}
+      vec3 c=sky*.6+far*(cold*.68+g2*.08)*mix(gulf,1.,cd*.6)+gas*g*.22*gulf+r2*pow(near,3.)*.30+r3*pow(near,7.)*.34;c+=far*deep*cd*1.9*smoothstep(.3,.7,fb(d*8.+seed*4.,5));o=vec4(c,1.);}
     else{float f=lay<1.5?9.:13.,s=lay<1.5?0.:19.;vec3 p=d+s;float a=den(p,f),b=den(p+L*(lay<1.5?.018:.013),f),b2=den(p+L*.05,f);
       float lim=lay<1.5?.80-cov*.62+cd*.13:.885-cov*.62+cd*.12;float al=smoothstep(lim,lim+(lay<1.5?.11:.08),a);
       float thick=smoothstep(lim,lim+.42,a);float rim=clamp((a-b)*5.5+.18,0.,1.)*clamp((a-b2)*2.6+.42,0.,1.);
@@ -8146,13 +8157,14 @@ let bg,stars,dust,under,rts=[],size=0,baked='',shadowPl=null;
 function bake(){const M=MOODS[X.mood],S=V3.q==='low'?512:V3.q==='medium'?1024:1536,up=V3.camera.aspect<.9,key=X.mood+S+up;if(baked===key)return;baked=key;
   if(size!==S){rts.forEach(t=>t.dispose());rts=[0,1,2].map(()=>new THREE.WebGLRenderTarget(S,S,{depthBuffer:false}));size=S}
   const m=bakeMat(),u=m.uniforms,cam=new THREE.OrthographicCamera(-1,1,1,-1,0,1),sc=new THREE.Scene(),pl=new THREE.Mesh(new THREE.PlaneGeometry(2,2),m);pl.frustumCulled=false;sc.add(pl);
-  M.ramp.forEach((h,i)=>u['r'+i].value.set(h));u.gas.value.set(M.gas);u.far.value.set(M.far);u.sky.value.set(M.sky);u.seed.value=M.seed;u.cov.value=M.cover;
+  M.ramp.forEach((h,i)=>u['r'+i].value.set(h));u.gas.value.set(M.gas);u.far.value.set(M.far);u.sky.value.set(M.sky);u.seed.value=M.seed;u.cov.value=M.cover;const deep=up&&X.opt('deep');u.deep.value=+deep;
   const at=up?[M.at[0]*.75,M.at[1]*1.05]:M.at;/* upright phone: glow and cold side move into the narrow view */
   u.core.value.copy(V(0,-.909,-.418).addScaledVector(V(0,.418,-.909),at[1]).addScaledVector(V(1,0,0),at[0])).normalize();X.core=u.core.value.clone();
-  u.cool.value.copy(V(0,-.909,-.418).addScaledVector(V(0,.418,-.909),-at[1]*(up?.35:.75)).addScaledVector(V(1,0,0),-at[0]*(up?.8:.62))).normalize();
+  u.cool.value.copy(V(0,-.909,-.418).addScaledVector(V(0,.418,-.909),-at[1]*(deep?.3:up?.35:.75)).addScaledVector(V(1,0,0),-at[0]*(deep?.95:up?.8:.62))).normalize();
   const r=V3.r,ot=r.getRenderTarget();rts.forEach((t,i)=>{u.lay.value=i;r.setRenderTarget(t);r.render(sc,cam)});r.setRenderTarget(ot);m.dispose();pl.geometry.dispose();
   const b=bg.material.uniforms;b.a.value=rts[0].texture;b.b.value=rts[1].texture;b.c.value=rts[2].texture;
   X.sun.color.set(M.sun);V3.key.color.set(M.sun);V3.hemi.color.set(M.cold);V3.hemi.groundColor.set(M.ramp[1]);if(X.L){X.L.cold.color.set(M.cold);X.L.warm.color.set(M.ramp[2])}
+  if(shapes)placeShapes(M,up);
   if(V3.gridMat)V3.gridMat.uniforms.ice.value.set(M.plate);X.makeEnv()}
 // ---- reflections: the same nebula all round, plus the sun as a hard warm lamp and one cold window opposite
 X.makeEnv=function(){if(!rts.length)return;const es=new THREE.Scene(),m=bgMat();m.uniforms.mid.value.set(0,0,0);['a','b','c'].forEach((k,i)=>m.uniforms[k].value=rts[i].texture);m.uniforms.k.value=1.5;
@@ -8161,6 +8173,24 @@ X.makeEnv=function(){if(!rts.length)return;const es=new THREE.Scene(),m=bgMat();
   lamp(MOODS[X.mood].sun,16,12,8,X.sun.dir.clone().multiplyScalar(40));lamp(MOODS[X.mood].cold,1.5,10,34,V(32,16,16));lamp(MOODS[X.mood].cold,.5,40,16,V(0,40,8));
   const pm=new THREE.PMREMGenerator(V3.r),old=X.rt;X.rt=pm.fromScene(es,.02,.5,200);pm.dispose();if(old)old.dispose();es.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()});
   V3.env=X.env=X.rt.texture;V3.scene.environment=V3.q==='low'?null:V3.env};
+// ---- shapes in the haze: a dead hull and two rocks far below the plate, one behind the other, the further the paler and softer, a bank of mist behind each. Lit sides stand out of the haze, sides away from the sun are lost in it.
+// One mesh, colours worked out once, one draw call. They stand still in the world, so they slide against plate and nebula when the camera moves
+let shapes=null;
+// far to near: right and up in the first view (-1..1), distance from the camera, half size as a part of the view, turn, how much of the lit side comes through
+const HAZE={up:[[.10,.80,900,.16,.4,.5],[.40,.68,600,.13,1.9,.62],[.62,.44,400,.19,-.5,.62]],wide:[[.50,.80,800,.17,.4,.5],[.60,.44,520,.16,1.9,.62],[.53,.06,330,.22,-.5,.62]]};
+function placeShapes(M,up){const p=[],k=[],D=up?207:131,right=V(1,0,0),f=V(0,-.909,-.418),u=V(0,.418,-.909),eye=V(47.3,0,up?69.3:50.9).addScaledVector(f,-D),as=up?.64:1.89,pale=C(M.cold).lerp(C(M.plate),.5),mist=C(M.far).lerp(C(M.gas),.4),n=V(0,0,0),R=rng(63);
+  HAZE[up?'up':'wide'].forEach(([x,y,d,s,turn,thru],i)=>{const h=d*.231/* half the opening of the start camera */,o=eye.clone().addScaledVector(f,d).addScaledVector(u,y*h).addScaledVector(right,x*h*as),w=s*h,m=new THREE.Matrix4(),q=new THREE.Quaternion().setFromEuler(new THREE.Euler(.35,turn,.25));
+    // mist: soft round bank, thickest in the middle
+    const ring=[[0,.17],[.45,.12],[.75,.045],[1,0]],pt=(r,a)=>o.clone().addScaledVector(f,w).addScaledVector(right,Math.cos(a)*r*w*2.6).addScaledVector(u,Math.sin(a)*r*w*1.7);
+    for(let j=0;j<20;j++){const a=j/20*6.2832,b=(j+1)/20*6.2832;for(let e=0;e<3;e++){const [r0,a0]=ring[e],[r1,a1]=ring[e+1];for(const [r,g,al] of [[r0,a,a0],[r1,a,a1],[r1,b,a1],[r0,a,a0],[r1,b,a1],[r0,b,a0]]){const v=pt(r,g);p.push(v.x,v.y,v.z);k.push(mist.r,mist.g,mist.b,al)}}}
+    const solid=(g,mm)=>{if(g.index&&i<2)g.computeVertexNormals();g=g.index?g.toNonIndexed():g;g.applyMatrix4(mm);const P=g.attributes.position,N=g.attributes.normal;for(let j=0;j<P.count;j++){n.fromBufferAttribute(N,j);const l=Math.max(0,n.dot(X.sun.dir)),t=(.10+.90*l)*thru;p.push(P.getX(j),P.getY(j),P.getZ(j));k.push(pale.r*(.35+.65*l),pale.g*(.35+.65*l),pale.b*(.35+.65*l),t)}g.dispose()};
+    m.compose(o,q,V(w,w,w));
+    if(i<2)return solid(rockGeo(1,31+i*8,9,null),m);
+    // the dead hull: plates, ribs in the gap where it broke, tower, engine block
+    const box=(x,y,z,a,b,c,rx,ry,rz)=>solid(new THREE.BoxGeometry(a,b,c),m.clone().multiply(new THREE.Matrix4().compose(V(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(rx||0,ry||0,rz||0)),V(1,1,1))));
+    for(let j=0;j<13;j++){const t=-1.2+j*.2;if(t>-.05&&t<.4){for(const e of [-.06,.04])box(t+e,-.02,0,.025,.22,.42-R()*.16,0,R()*.3-.15,0);continue}const wd=t<0?.16+.34*Math.min(1,(t+1.25)*1.1):.46;for(const z of [-1,1])if(R()>.1)box(t,R()*.02,z*wd*.26,.194,.2+R()*.04,wd*.51,z*.18,0,0);for(let e=0;e<3;e++)box(t+R()*.12-.06,.13,(R()-.5)*wd*.8,.05+R()*.09,.05+R()*.07,.04+R()*.1)}
+    box(.17,-.02,0,.5,.04,.05);box(.72,.24,.03,.26,.22,.16);box(.78,.38,.03,.1,.12,.08);box(1.38,0,0,.2,.34,.56);for(const z of [-.17,.17])box(1.5,0,z,.16,.2,.2);box(.2,.14,.36,.26,.02,.13,.5,.8,.3);box(.02,-.1,-.4,.16,.02,.2,1,.3,.6)});
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('color',new THREE.Float32BufferAttribute(k,4));shapes.geometry.dispose();shapes.geometry=g}
 // ---- stars on three shells, dust between plate and camera, far rocks under the plate
 function points(n,mk,fs,extra){const p=[],k=[],R=rng(911+n);for(let i=0;i<n;i++){const a=mk(R,i);p.push(a[0],a[1],a[2]);k.push(a[3],a[4],a[5],a[6])}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('k',new THREE.Float32BufferAttribute(k,4));
   const o=new THREE.Points(g,new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{pr:{value:1},t:{value:0},sun:{value:C(0xffd3a0)}},...extra,fragmentShader:fs}));o.frustumCulled=false;return o}
@@ -8245,10 +8275,10 @@ X.light=function(x,z,t){const M=MOODS[X.mood],l=Math.hypot(...M.at),w=Math.max(0
   for(const f of FL){const k=fade(f,t);if(k)a.add(f.c.clone().multiplyScalar(k/(1+((x-f.x)**2+(z-f.z)**2)*.03)))}return {r:a.r,g:a.g,b:a.b}};
 // ---- hooks called from three3d.js
 X.begin=function(sc,rim,rim2){V3.r.setClearColor(0x05070f,1);V3.r.toneMappingExposure=1.05;V3.key.intensity=X.sun.power;rim.intensity=.55;rim.position.set(MID-40,-30,MID-60);rim2.intensity=3.4;rim2.position.set(MID+90,62,MID+40);X.L={warm:rim,cold:rim2};
-  bg=new THREE.Mesh(new THREE.SphereGeometry(4000,24,16),bgMat());bg.position.set(MID,0,MID);bg.frustumCulled=false;bg.renderOrder=-10;sc.add(bg);stars=makeStars();stars.renderOrder=-9;sc.add(stars);dust=makeDust(70);dust.renderOrder=4;sc.add(dust);
+  bg=new THREE.Mesh(new THREE.SphereGeometry(4000,24,16),bgMat());bg.position.set(MID,0,MID);bg.frustumCulled=false;bg.renderOrder=-10;sc.add(bg);stars=makeStars();stars.renderOrder=-9;sc.add(stars);dust=makeDust(70);dust.renderOrder=4;sc.add(dust);if(X.opt('haze')){shapes=new THREE.Mesh(new THREE.BufferGeometry(),new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,toneMapped:false}));shapes.frustumCulled=false;shapes.renderOrder=-8;sc.add(shapes)}
   const im=under=new THREE.InstancedMesh(rockGeo(1,5,2,null),new THREE.MeshStandardMaterial({color:0x3a3230,roughness:1,metalness:0,envMapIntensity:.25,flatShading:true}),64),R=rng(77),o=new THREE.Object3D();
   for(let i=0;i<64;i++){const y=-30-R()*110,s=.12+R()*R()*.5;o.position.set(MID+(R()-.5)*(190-y),y,MID+(R()-.5)*(150-y));o.rotation.set(R()*6,R()*6,R()*6);o.scale.set(s,s*(.6+R()*.4),s*(.7+R()*.5));o.updateMatrix();im.setMatrixAt(i,o.matrix)}im.frustumCulled=false;sc.add(im);X.aim()};
-X.quality=function(ql){X.fan=V3.post?.8:2;X.dm.set(V3.post?1.1:.43,V3.post?.7:.5);const lo=ql==='low';V3.hemi.intensity=lo?1.5:.6;bg.material.uniforms.two.value=lo?0:1;bg.material.uniforms.sat.value=V3.post?1.08:1.22;bg.material.uniforms.toe.value=V3.post?.035:.1;bg.material.uniforms.k.value=V3.post?1:.9;dust.visible=!lo;shadowPl&&(shadowPl.visible=!lo);const pr=V3.r.getPixelRatio();stars.material.uniforms.pr.value=dust.material.uniforms.pr.value=pr;X.mood=moodNow();bake()};
+X.quality=function(ql){X.fan=V3.post?.8:2;X.dm.set(V3.post?1.1:.43,V3.post?.7:.5);const lo=ql==='low';V3.hemi.intensity=lo?1.5:.6;bg.material.uniforms.two.value=lo?0:1;bg.material.uniforms.sat.value=V3.post?1.08:1.22;bg.material.uniforms.toe.value=V3.post?.035:.1;bg.material.uniforms.k.value=V3.post?1:.9;if(!V3.post&&X.opt('deep')){bg.material.uniforms.toe.value=.3;bg.material.uniforms.k.value=.83}dust.visible=!lo;shadowPl&&(shadowPl.visible=!lo);const pr=V3.r.getPixelRatio();stars.material.uniforms.pr.value=dust.material.uniforms.pr.value=pr;X.mood=moodNow();bake()};
 X.tick=function(t,reduce){if(!X.print&&V3.mat)for(const o of V3.mat.children)if(o!==V3.plate&&o.material&&o.material.isMeshBasicMaterial&&o.material.map){X.print=o;o.material.blending=THREE.AdditiveBlending;o.material.opacity=.02}/* the owner's floor painting stays: a breath of light on the sheet */
   const m=moodNow();X.mood=m;bake();/* works only when mood, level or upright/wide changed */
   if(V3.gid!==gid&&G)places();
@@ -9114,6 +9144,7 @@ for(const k in DESIGN)if(!MODELS[k])MODELS[k]=modelOf(k);
 (() => { 'use strict';
   const X = window.XWF = window.XWF || {}; if (X.on == null) X.on = /[?&]look=film\b/.test(location.search);
   X.DANGER = X.DANGER || 0xff3fc8;   // plasma magenta: torn, burning metal, and whatever ACT aims at me. Not a side (blue, red, green), not a mark of the game (yellow), not the nebula (orange, teal)
+  const opt = X.opt || (() => true);
   const SIDE = [{ paint: 0x1a55cf, glow: 0x3f8cff }, { paint: 0xb91a24, glow: 0xff3a30 }, { paint: 0x1a9a50, glow: 0x4dff9a }], C3 = h => new THREE.Color(h);
   // paint of a fleet: P main plates, Q second plates, S bare steel
   const PAL = { compact: [0xb8a98a, 0x857a66, 0x67645f], armada: [0x68727f, 0x464e5a, 0x3f454f], outlaw: [0x85714d, 0x585246, 0x4d4a45], steel: [0x6f7a84, 0x4c545d, 0x4a4f55], pale: [0x8f969c, 0x4a525c, 0x41474f] };
@@ -9243,7 +9274,16 @@ for(const k in DESIGN)if(!MODELS[k])MODELS[k]=modelOf(k);
       if (layer === 0) return out(.75, .5, 0, 0, c.setHex(0x1b1e25)); if (cell > 1 || key === 'metal' || layer === 2) return out(.34 + t * .15, .9, 0, 0, c.copy(P[2]).multiplyScalar(.75 + t * .5));
       if (key === 'trim') return out(.5 + t * .1, .08, 1, 0, c.setScalar(.85 + t * .3)); const band = key === 'hull' ? z > zm * K.tip || K.side && Math.abs(u - .3) < .035 + K.side * .1 && t < .75 : 0; if (band) return out(.52, .08, 1, 0, c.setScalar(.9 + t * .2));
       const h2 = key === 'hull2', v = .82 + t * .34; if (t > .9) return out(.36, .85, 0, 0, c.copy(P[2])); return out((h2 ? .46 : .54) + t * .12, h2 ? .5 : .25, 0, 0, c.copy((h2 ? t < .8 : t > .76) ? P[1] : P[0]).multiplyScalar(v)); }
+    if (opt('ao')) corners0(pos, nor, col, E, n);
+    // pale plates paler on top, dark steel stays dark: hulls stand off from the black ground. shortcut: worked out for the quality at the first sight of a class, not again when the player changes it
+    if (opt('deep')) for (let i = 0; i < n; i++) if (!E[i * 4 + 3]) { const j = i * 3, l = Math.min(1, Math.max(0, (col[j] * .3 + col[j + 1] * .6 + col[j + 2] * .1 - .12) / .28)), k = 1 + (V3.post ? .5 : 1.8) * Math.max(0, nor[j + 1]) * l; for (let c = 0; c < 3; c++) col[j + c] *= k; }
     const g = new THREE.BufferGeometry(); for (const [k, a, s] of [['position', pos, 3], ['normal', nor, 3], ['color', col, 3], ['aM', M, 4], ['aE', E, 4], ['uv', uv, 2]]) g.setAttribute(k, new THREE.BufferAttribute(a, s)); g.scale(k0, k0, k0); g.userData = { part, parts }; g.computeBoundingSphere(); g.computeBoundingBox(); return g; }
+  // dark corners, worked out once per class: the ship as a grid of 40 cells, from every corner short rays into the open half; what is shut in (wing roots, under engines, cabin rims) gets darker paint
+  function corners0(pos, nor, col, E, n) { let L = 0; for (let i = 0; i < n * 3; i++) L = Math.max(L, Math.abs(pos[i])); const N = 44, c = 2 * L / 40, at = (x, y, z) => (Math.floor(x / c + 22) * N + Math.floor(y / c + 22)) * N + Math.floor(z / c + 22), full = new Uint8Array(N * N * N);
+    for (let i = 0; i < n * 3; i += 9) { const e = k => Math.max(...[0, 1, 2].map(j => Math.abs(pos[i + (k + 3) % 9 + j] - pos[i + k + j]))), m = Math.min(60, Math.ceil(Math.max(e(0), e(3), e(6)) / c * 1.5) + 1); for (let a = 0; a <= m; a++) for (let b = 0; b <= m - a; b++) { const u = a / m, v = b / m, w = 1 - u - v, q = j => pos[i + j] * w + pos[i + 3 + j] * u + pos[i + 6 + j] * v; full[at(q(0), q(1), q(2))] = 1; } }
+    const rays = []; for (let x = -1; x < 2; x++) for (let y = -1; y < 2; y++) for (let z = -1; z < 2; z++) if (x || y || z) { const l = Math.hypot(x, y, z); rays.push([x / l, y / l, z / l]); }
+    for (let i = 0; i < n; i++) { if (E[i * 4 + 3]) continue; /* light and glass */ const j = i * 3, nx = nor[j], ny = nor[j + 1], nz = nor[j + 2]; let shut = 0, all = 0; for (const [x, y, z] of rays) { const w = x * nx + y * ny + z * nz; if (w < .2) continue; all += w; for (let t = .8; t < 13; t++) { const px = pos[j] + (nx * 1.5 + x * t) * c, py = pos[j + 1] + (ny * 1.5 + y * t) * c, pz = pos[j + 2] + (nz * 1.5 + z * t) * c; if (Math.max(Math.abs(px), Math.abs(py), Math.abs(pz)) >= 21 * c) break; if (full[at(px, py, pz)]) { shut += w * (1 - t / 15); break; } } }
+      const k = Math.min(1, shut / (all || 1) / .3), dark = 1.12 * (1 - .97 * k * (1.6 - .6 * k)); col[j] *= dark; col[j + 1] *= dark; col[j + 2] *= dark; } }
   // light of a ship in one mesh: plumes, halos, lamps
   function fxGeo(K, k0) { const p = [], off = [], uv = [], k = []; const v = (a, o, u, kk) => { p.push(...a.map(q => q * k0)); off.push(...o.map(q => q * k0)); uv.push(...u); k.push(...kk); }, card = (a, s, kind, ph) => { for (const [x, y] of [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]]) v(a, [x * s, y * s, 0], [x, y], [kind, ph]); };
     K.eng_.forEach((e, i) => { const a = [e.p[0] - e.r * .5, e.p[1], e.p[2]]; for (const [r, l, kind] of [[e.r * .86, e.r * 5.2, 0], [e.r * .5, e.r * 2.7, 1]]) for (let j = 0; j < 10; j++) { const A = j / 10 * PI * 2, B = (j + 1) / 10 * PI * 2, q = (t, s) => [s ? -l : 0, Math.cos(t) * r * (s ? .12 : 1), Math.sin(t) * r * (s ? .12 : 1)]; for (const [t, s] of [[A, 0], [B, 0], [B, 1], [A, 0], [B, 1], [A, 1]]) v(a, q(t, s), [0, s], [kind, i * 1.7]); } card([a[0] - e.r * .5, a[1], a[2]], e.r * 1.6, 2, i * 1.7); });
@@ -9314,7 +9354,10 @@ for(const k in DESIGN)if(!MODELS[k])MODELS[k]=modelOf(k);
     g.userData.eng = [{ ph: Math.random() * 6, pl: { scale: { set: x => g.power(x) } }, s: { material: {} }, s2: { material: {} } }]; g.userData.lamps = []; g.damage(0); return g; };
   X.ready = id => !!shape(id);
   // the lit edge of a base (b = width of the base in units): lies on the base's own rim, never outside of it
-  X.baseEdge = (b, side) => { const q = (s, r) => { const p = [], h = b / 2 - s; for (const [x, y, a] of [[1, -1, -PI / 2], [1, 1, 0], [-1, 1, PI / 2], [-1, -1, PI]]) for (let i = 0; i <= 4; i++) p.push(new THREE.Vector2(x * (h - r) + Math.cos(a + i * PI / 8) * r, y * (h - r) + Math.sin(a + i * PI / 8) * r)); return p; }, sh = new THREE.Shape(q(0, .45)); sh.holes.push(new THREE.Path(q(.24, .3))); const m = new THREE.Mesh(new THREE.ShapeGeometry(sh), new THREE.MeshBasicMaterial({ color: C3(SIDE[side || 0].glow).multiplyScalar(1.7) })); m.rotation.x = -PI / 2; m.position.y = .535; m.name = 'edge'; return m; };
+  X.baseEdge = (b, side) => { const q = (s, r) => { const p = [], h = b / 2 - s; for (const [x, y, a] of [[1, -1, -PI / 2], [1, 1, 0], [-1, 1, PI / 2], [-1, -1, PI]]) for (let i = 0; i <= 4; i++) p.push(new THREE.Vector2(x * (h - r) + Math.cos(a + i * PI / 8) * r, y * (h - r) + Math.sin(a + i * PI / 8) * r)); return p; }, sh = new THREE.Shape(q(0, .45)); sh.holes.push(new THREE.Path(q(.24, .3))); const m = new THREE.Mesh(new THREE.ShapeGeometry(sh), new THREE.MeshBasicMaterial({ color: C3(SIDE[side || 0].glow).multiplyScalar(1.7) })); m.rotation.x = -PI / 2; m.position.y = .535; m.name = 'edge'; if (opt('ao')) m.add(contact(b)); return m; };
+  // soft dark contact on the plane of light, round the base (which hides its middle); below arcs and paths
+  let soft = null; const contact = b => { if (!soft) { const N = 48, d = new Uint8Array(N * N * 4); for (let i = 0; i < N * N; i++) { const x = Math.abs((i % N + .5) / N * 2 - 1), y = Math.abs((Math.floor(i / N) + .5) / N * 2 - 1), r = Math.hypot(Math.max(0, x - .3), Math.max(0, y - .3)) / .7, k = Math.max(0, 1 - r); d[i * 4 + 3] = 255 * k * k * (3 - 2 * k); } soft = new THREE.DataTexture(d, N, N); soft.magFilter = soft.minFilter = THREE.LinearFilter; soft.needsUpdate = true; }
+    const c = new THREE.Mesh(new THREE.PlaneGeometry(b * 3, b * 3), new THREE.MeshBasicMaterial({ map: soft, color: 0x000000, transparent: true, depthWrite: false })); c.position.z = -.475; c.renderOrder = -1; c.name = 'contact'; return c; };
 })();
 
 </script>
@@ -13057,7 +13100,7 @@ function shownXY(s){const m=V3.ships[s.id];if(!m)return {x:s.x,y:s.y};return {x:
 function rayGround(sx,sy){const c=V3.r.domElement;const v=new THREE.Vector2(sx/c.clientWidth*2-1,-(sy/c.clientHeight)*2+1);const rc=new THREE.Raycaster();rc.setFromCamera(v,V3.camera);const p=new THREE.Vector3();return rc.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),0),p)?p:null}
 // the part of the screen the mat gets: the same through a whole battle, whatever the tray, the dial or the caption need right now
 const rows=s=>{const v=dialOf(s).map(m=>m.s);return Math.max(...v)-Math.min(...v)+1};
-function reserve(){if(WIDE())return 104;const my=alive().filter(mineS);return Math.max(256,104+47*Math.max(1,...my.map(rows)))}
+function reserve(){if(WIDE())return 150;const my=alive().filter(mineS);return Math.max(256,104+47*Math.max(1,...my.map(rows)))}
 // phone: the tray under the board. Its line and buttons stand at its top edge, right under the board, always in the same place; cards and dice lie below them
 const tray=()=>Math.min(reserve(),ov.clientHeight*.5);
 const barH=()=>{const e=[...btns.children].pop()||hint;return bar.hidden?0:Math.max(0,e.getBoundingClientRect().bottom-bar.getBoundingClientRect().top)};
@@ -13161,7 +13204,7 @@ function forget(){BF.hg=G;BF.hist=[];BF.chg=[]}
 function replay(){if(BF.wave||BF.hg!==G||!BF.hist.length)return;BF.sel=null;BF.skipAll=false;const held={};
   for(const h of BF.hist){if(h.path&&!held[h.a]){held[h.a]=1;holdAt(h.a,h.path[0])}Q.push(Object.assign({},h,{fx:h.path?[{k:'move',id:h.a,path:h.path,dur:1}]:[],replay:1,g:G,n:++stepN,ms:Math.max(h.ms,ms1(1500))}))}nextStep();render()}
 function holdAt(id,p){V3.anim[id]={path:[p,p],t0:performance.now(),dur:1e9}}
-function tapOn(on){let el=$('bftap');if(el)el.remove();if(!on||!btns)return;el=document.createElement('div');el.id='bftap';el.innerHTML='<span>Tap to go on</span><button type="button">Skip to my turn</button>';btns.appendChild(el);if(btns._h!=null)btns._h=null;el.querySelector('button').addEventListener('click',e=>{e.stopPropagation();BF.skipAll=true;if(UI.hold)releaseHold();if(BF.wave)done()})}
+function tapOn(on){let el=$('bftap');if(el)el.remove();if(!on||!btns)return;el=document.createElement('div');el.id='bftap';el.innerHTML='<button type="button" class="btn primary bfgo">Tap to go on ▶</button><button type="button" class="bfsk">Skip to my turn</button>';btns.appendChild(el);if(btns._h!=null)btns._h=null;el.querySelector('.bfsk').addEventListener('click',e=>{e.stopPropagation();BF.skipAll=true;if(UI.hold)releaseHold();if(BF.wave)done()})}
 function done(){tapOn(false);clearTimeout(stepT);const s=BF.wave;if(s&&!s.gone)s.go();if(s&&s.path&&V3.anim[s.a]&&V3.anim[s.a].path){delete V3.anim[s.a]}if(s&&s.replay&&s.path){const nx=Q.find(x=>x.path&&x.a===s.a);if(nx)holdAt(s.a,nx.path[0])}nextStep();render()}
 BF.skip=()=>{const s=BF.wave;if(!s||performance.now()-s.t0<300)return false;done();return true};   // a tap: this step is over, the next one starts
 function flush(){while(BF.wave||Q.length){const s=BF.wave;if(s&&!s.gone)s.go();if(s&&s.a)delete V3.anim[s.a];clearTimeout(stepT);nextStep()}}
@@ -13182,7 +13225,7 @@ function banner(h,ms){if(!ban)return;const now=performance.now();if(!ban.hidden&
   BF.banT=setTimeout(()=>{ban.hidden=true;BF.banUntil=0;const n=(BF.banQ||[]).shift();if(n)setTimeout(()=>banner(n[0],n[1]),250)},ms);ban.dataset.py='';placeBan()}
 // keep the timed banner off the ships and fully on screen: it sits low (above the bottom bar) when it can, else the first free height; it only moves when it would cover a ship
 function placeBan(){// the opening card stays above the button bar, so it never covers Start
-  if(ban&&!ban.hidden&&(ban.querySelector('.na-goal')||!WIDE()&&G&&G.winner&&!BF.wave)){const bt=bar&&!bar.hidden?bar.getBoundingClientRect().top-ov.getBoundingClientRect().top:ov.clientHeight;ban.style.left=ban.style.maxWidth='';ban.style.transition='none';ban.style.transform='translate(-50%,0)';ban.style.top=Math.max(8,(bt-ban.offsetHeight)/2)+'px';clearTimeout(BF.placeT);BF.placeT=setTimeout(placeBan,260);return}
+  if(ban&&!ban.hidden&&(ban.querySelector('.na-goal')||!WIDE()&&G&&G.winner&&!BF.wave)){const bt=bar&&!bar.hidden?bar.getBoundingClientRect().top-ov.getBoundingClientRect().top:ov.clientHeight;ban.style.left=ban.style.maxWidth='';ban.style.transition='none';ban.style.transform='translate(-50%,0)';ban.style.top=Math.max(8,ban.querySelector('.na-goal')?bt-ban.offsetHeight-8:(bt-ban.offsetHeight)/2)+'px';clearTimeout(BF.placeT);BF.placeT=setTimeout(placeBan,260);return}
   if(!ban||ban.hidden||ban.querySelector('[data-keep]')){if(ban){ban.style.left=ban.style.top=ban.style.transform=ban.style.transition=ban.style.maxWidth=''}return}
   if(!(typeof v3==='function'&&v3()&&G))return;const o=ov.getBoundingClientRect(),c=V3.r.domElement.getBoundingClientRect(),dx=c.left-o.left,dy=c.top-o.top,Wd=o.width,Ht=o.height;if(!(Wd>0))return;
   const m=8,bt=bar&&!bar.hidden?bar.getBoundingClientRect().top-o.top:Ht;ban.style.transition='none';ban.style.maxWidth=(Wd-2*m)+'px';ban.style.transform='none';ban.style.left='0px';const w=ban.offsetWidth,h=ban.offsetHeight;
@@ -13231,7 +13274,7 @@ function ghost3D(){const want=BF.g3w||[];BF.g3w=[];const key=want.map(g=>g.id+':
 function sideCol(s){return s.side===me()?'mine':'foe'}
 function bfRender(){dropOld();const on=want();if(on!==BF.on){BF.on=on;R.classList.toggle('bf',on);if(!on){R.classList.remove('bf-play','bf-sheet');if(ov)ov.hidden=true;flush()}requestAnimationFrame(()=>{try{resize3D()}catch(e){}BF.key='';BF.fkey='';if(BF.on)bfRender()})}
   if(!on)return;build();if(!ov)return;ov.hidden=false;if(G&&G.winner){if(BF.overG!==G){BF.overG=G;BF.wantStats=false}if(UI.stats&&!BF.wantStats){UI.stats=false;setTimeout(render,0)}}const play=playing();R.classList.toggle('bf-play',play);
-  if(!play){R.classList.remove('bf-sheet','bf-wide');if($('bfside'))$('bfside').hidden=true;clear();BF.key='';bar.hidden=true;again.hidden=true;top.innerHTML='';top._h='';fing.hidden=true;msBar(ov,'');return}bar.hidden=ctx()==='plan'&&!!BF.sel&&dialOn();/* the dial has its own Lock button: the mat gets the bar's height */
+  if(!play){R.classList.remove('bf-sheet','bf-wide');if($('bfside'))$('bfside').hidden=true;clear();BF.key='';bar.hidden=true;again.hidden=true;top.innerHTML='';top._h='';fing.hidden=true;msBar(ov,'');return}bar.hidden=ctx()==='plan'&&!!BF.sel&&dialOn()&&!WIDE();/* the dial has its own Lock button: the mat gets the bar's height */
   // my ship had nobody to shoot: say so on the board, with the fix
   {const N=(UI.notes&&UI.notes[G.round])||[];for(const n of N){if(n.kind==='noshot'&&!n.bf){n.bf=1;const s=ship(n.id);if(s&&ANIM&&!UI.hold)Q.push({fx:[],a:s.id,g:G,n:++stepN,ms:ms1(1700),h:`<span data-keep>${nmS(s)}: ${esc(noShotWhy(s,s))}</span>`})}}if(Q.length&&!BF.wave)nextStep()}
   // the round summary between rounds is a board banner here, not a page of text
@@ -13241,14 +13284,14 @@ function bfRender(){dropOld();const on=want();if(on!==BF.on){BF.on=on;R.classLis
   if(k==='res'||k==='note')autoHold(k);
   const s=G.cur&&ship(G.cur);
   const key=[k,G.round,G.phase,G.cur,G.q&&G.q.kid,BF.sel,BF.sub&&BF.sub.a,k==='plan'?JSON.stringify(UI.draft):'',G.atk&&[G.atk.step,(G.atk.dice||[]).join(),(G.atk.def||[]).join(),G.atk.rr&&JSON.stringify(G.atk.rr)].join('/'),UI.hold&&UI.hold.kind,alive().length,PHN.pop&&PHN.pop.kind,BF.wave&&BF.wave.n].join('|');
-  const sheet=k==='ask'&&G.q.key!=='envoy'&&!WIDE()||(!!PHN.pop&&PHN.pop.kind==='info');R.classList.toggle('bf-sheet',sheet);
+  const sheet=k==='ask'&&G.q.key!=='envoy'&&!WIDE()&&!inStrip(G.q)||(!!PHN.pop&&PHN.pop.kind==='info');R.classList.toggle('bf-sheet',sheet);
   topLine(k);
   {const dh=dockTop();if(BF.dhS!==G.seed){BF.dhS=G.seed;BF.dh=0}if(dh>(BF.dh||0)+12)BF.dh=dh;const fk=[G.seed,G.ships.length,G.round<1,BF.dh].join('|');if(fk!==BF.fkey){BF.fkey=fk;roundFrame(G.round<1&&!les())}}
   if(key===BF.key)return;BF.key=key;clear();dice.hidden=true;
   BF.fingT=null;if(G.ms){for(const t of satsLeft()){const c=satPoly(t);pathW(c.concat([c[0]]),'bfsat')}for(const t of (G.toks||[]).filter(t=>!t.on)){const c=tokPoly(t);pathW(c.concat([c[0]]),'bfsat'+(t.own==null?'':sideOf(t.own)===me()?' own':' foe'))}
     if(MX()&&MX().out&&G.round>0){const c=MX().out(),x=c.x>MATX/2?-1:1,y=c.y>MAT/2?-1:1,P=[V(c.x,c.y)];for(let i=0;i<=8;i++){const a=i*Math.PI/16;P.push(V(c.x+x*2*RANGE*Math.cos(a),c.y+y*2*RANGE*Math.sin(a)))}pathW(P.concat([P[0]]),'bfsat out');item('EXIT','bfexit',{x:c.x+x*80,y:c.y+y*80,tag:'div'})}}
   UI.plDraw=null;if(k==='brief')briefUI();else if(k==='setup')setupUI();else if(k==='plan')planUI();else if(k==='action'||k==='sub')actionUI(s);else if(k==='target')targetUI(s);
-  else if(k==='dice')diceUI();else if(k==='res')resUI();else if(k==='note')noteUI();else if(k==='over')overUI();else if(k==='ask')askUI();else if(k==='fly')stepUI();else watchUI(s);if(k==='res'||k==='note')autoHold(k);/* again: drawing the screen cleared the buttons, the 'Tap to go on' one too */trails(k);try{ghost3D()}catch(e){console.error(e)}}
+  else if(k==='dice')diceUI();else if(k==='res')resUI();else if(k==='note')noteUI();else if(k==='over')overUI();else if(k==='ask')askUI();else if(k==='fly')stepUI();else watchUI(s);if(k==='res'||k==='note')autoHold(k);/* again: drawing the screen cleared the buttons, the 'Tap to go on' one too */trails(k);if(BF.wave&&BF.wave.wait&&!$('bftap'))tapOn(true);try{ghost3D()}catch(e){console.error(e)}}
 function trails(k){if(BF.hg!==G)forget();for(const c of BF.chg){if(BF.wave&&BF.wave.a===c.id||!ship(c.id).alive)continue;const p0=c.path[0],q=corners(p0,B(ship(c.id))*.5);pathW(c.path,'bfp trail');pathW(q.concat([q[0]]),'bfp trail st');if(!BF.mark[c.id])BF.mark[c.id]='#e0304a'}
   again.hidden=!(BF.hist.length&&!BF.wave&&!UI.hold&&!BF.sel&&(k==='plan'||k==='action'||k==='target'||k==='dice'&&WIDE()&&humanTurn()));again.style.top=WIDE()?'':(ov.clientHeight-tray()+barH()+2)+'px'}
 // wide screens: each player's mat lies beside the board with a card per ship (picture, hull, shields, dice, tokens); tap a card for the full one
@@ -13308,29 +13351,31 @@ function dialPlan(s){const b=B(s),L=dialList(s),pick=UI.draft[s.id];const el=dia
   if(BF.dkey!==key){BF.dkey=key;/* loops sit at the outer ends, left and right; the K-turn shares the right end */const lp=L.some(o=>'LH'.includes(o.m.t)),dcol=m=>m.t==='V'?(lp?1:0)+3+m.d:'LH'.includes(m.t)?(m.d<0?1:7):(lp?1:0)+(m.t==='K'?6:m.t==='S'?3:m.t==='B'?(m.d<0?2:4):(m.d<0?1:5));const top=Math.max(...L.map(x=>x.m.s));face.innerHTML=L.map((o,k)=>{const m=o.m,rk=rockHits(s,m)||offMat(s,m),aim=!rk&&inArcOf(s,finalPose(s,b,m)).length;
       return `<div class="ditem ${exColor(s,m).c}${rk?' danger':''}${o.no?' no':''}" role="button" data-k="${k}" aria-label="${esc(mvWords(m)+': '+mvReason(s,m).map(r=>r[1]).join(', '))}" style="grid-column:${dcol(m)};grid-row:${1+top-(m.t==='V'?-m.s:m.s)}">${mvLabel(m)}${m.hg?`<small class="den">⚡${m.e}</small>`:''}${offMat(s,m)?'<em class="rk om">out</em>':rk?'<em class="rk">!</em>':aim?`<em class="aim">${AIM}</em>`:''}</div>`}).join('');face.classList.toggle('six',!lp&&L.some(o=>o.m.t==='K'));face.classList.toggle('seven',lp)}
   face.querySelectorAll('.ditem').forEach(it=>it.classList.toggle('on',L[+it.dataset.k].i===pick));
+  el.classList.toggle('rt',px(s.x,s.y)[0]>ov.clientWidth/2);/* a big table: the moves lie on the side of the ship that is planned */
   el.hidden=false;const m=pick!=null&&dialOf(s)[pick];
+  if(WIDE()){const q=px(s.x,s.y),c=V3.r.domElement.getBoundingClientRect(),f=face.getBoundingClientRect(),x=q[0]+c.left,y=q[1]+c.top;if(x>f.left-30&&x<f.right+30&&y>f.top-30)el.classList.toggle('rt')}/* never over that very ship */
   el.querySelector('.dwin').innerHTML=`<button class="dback" type="button" data-bf="dclose" aria-label="Back">◀</button><div class="dwd">${m?`<b>Set ${esc(mvWords(m).replace(/^./,c=>c.toLowerCase()))}?</b>`+mvReason(s,m).map(r=>`<span class="${r[0]}">${esc(r[1])}</span>`).join(''):`<b>Tap a move for ${esc(shortName(s))}</b><span class="dkey"><em class="aim">${AIM}</em> shot ahead <em class="rk">!</em> rock <em class="rk om">out</em> lost${s.huge?' ⚡ energy':''}</span><span>${s.stress?'Stressed: only green moves clear it':Math.abs(shipDeg(s))>45?'Left and right as the pilot sees them':'The rivals will move too'}</span>`}</div><button class="btn primary" type="button" data-bf="dlock" ${m?'':'disabled'}>Set ✓</button>`;
   if(m){const p=finalPose(s,b,m);pathW(tplPoints(s,b,m,4),'bfp on '+exColor(s,m).c);ghostW(s,m,exColor(s,m).c+' on',true);if(!offMat(s,m))inArcOf(s,p).forEach(x=>BF.mark[x.e.id]=GOLD)}
   BF.mark[s.id]=GOLD;setHint('');setBtns('');finger(null)}
 function actionUI(s){if(!s)return;BF.mark[s.id]=GOLD;const acts=actionsFor(s);const rec=recAct(s);
   if(BF.sub){const a=BF.sub;const AW=ACT_W[a.a]||String(a.l||a.a).split(/[ :]/)[0],own=(a.opts||[]).map((o,i)=>({o,i})).filter(x=>!x.o.p&&!x.o.m&&x.o.sh==null);setHint(a.a==='TL'?'Tap the enemy to lock on':a.targets?`${esc(AW)}: tap a ship`:own.length?`${esc(AW)}: choose`:a.a==='RI'||a.a==='RF'||a.a==='RA'?`${esc(AW)}: tap a side`:/^M_/.test(a.a)?`${esc(a.l)}: tap one`:'Tap where to go');
-    if(a.targets)a.targets.forEach(id=>{const t=ship(id);const it=item(`<span>${a.a==='TL'?tok('lock'):ACT_ICO[a.a]||'★'}</span><i>${esc(AW)}</i>`,'bftgt lock',{ship:id,data:{bfarg:id},label:a.a==='TL'?'Lock onto '+t.name:`${a.l||AW}: ${t.name}`});finger(it.el)});
+    const wd=WIDE(),row=[];if(a.targets)a.targets.forEach(id=>{const t=ship(id);if(wd)row.push(`<button class="btn" data-bfarg="${esc(id)}">${esc(AW)} ${esc(shortName(t))}</button>`);const it=item(`<span>${a.a==='TL'?tok('lock'):ACT_ICO[a.a]||'★'}</span><i>${esc(AW)}</i>`,'bftgt lock',{tag:wd?'div':'',ship:id,data:{bfarg:id},label:a.a==='TL'?'Lock onto '+t.name:`${a.l||AW}: ${t.name}`});finger(wd?null:it.el)});
     if(a.opts&&a.opts[0]&&a.opts[0].sh!=null){const r=rollUI(kit,s,a.opts,o=>{const i=a.opts.indexOf(o);BF.sub=null;forget();uiAct({act:'action',a2:a.a,arg:i})});setBtns(`<button class="btn" data-bf="back">◀ Back</button>`+r.html);r.on();return}
-    if(a.opts)a.opts.forEach((o,i)=>{const p=o.p||(o.m?finalPose(s,B(s),o.m):null);if(!p)return;pathW(corners(p,B(s)).concat([corners(p,B(s))[0]]),'bfp ghost');const it=item(a.a==='BR'||a.a==='EH'?(o.dir<0?'⇠':'⇢'):a.a==='SA'?mvLabel(o.m):o.m||a.a==='BO'?'⇑':'◎','bfm '+(a.a==='SA'?exColor(s,o.m).c:'w'),{x:p.x,y:p.y,data:{bfarg:i},label:actLabel(a,o),relax:true});if(i===0)finger(it.el)});
-    setBtns(`<button class="btn" data-bf="back">◀ Back</button>`+own.map(x=>`<button class="btn" data-bfarg="${x.i}">${esc(x.o.l||'Option '+(x.i+1))}</button>`).join(''));return}
+    if(a.opts)a.opts.forEach((o,i)=>{const p=o.p||(o.m?finalPose(s,B(s),o.m):null);if(!p)return;pathW(corners(p,B(s)).concat([corners(p,B(s))[0]]),'bfp ghost');const it=item(a.a==='BR'||a.a==='EH'?(o.dir<0?'⇠':'⇢'):a.a==='SA'?mvLabel(o.m):o.m||a.a==='BO'?'⇑':'◎','bfm '+(a.a==='SA'?exColor(s,o.m).c:'w'),{tag:wd?'div':'',x:p.x,y:p.y,data:{bfarg:i},label:actLabel(a,o),relax:true});if(wd)row.push(`<button class="btn" data-bfarg="${i}">${esc(actLabel(a,o))}</button>`);if(i===0)finger(it.el)});
+    setBtns(`<button class="btn" data-bf="back">◀ Back</button>`+row.join('')+own.map(x=>`<button class="btn" data-bfarg="${x.i}">${esc(x.o.l||'Option '+(x.i+1))}</button>`).join(''));return}
   setHint(`${esc(teamTag(s.side,s))}Pick an action for ${esc(shortName(s))}`);
   setBtns(acts.concat({a:'skip',l:'Skip'}).map(a=>{const ic=ACT_ICO[a.a]||(/^RP\d/.test(a.a)?tok('hull'):'★'),w=ACT_W[a.a]||(/^RP\d/.test(a.a)?'Repair':/^M_/.test(a.a)?a.l:String(a.l||a.a).split(/[ :]/)[0]),rp=/^RP\d/.test(a.a)&&s.dmg[+a.a.slice(2)],g=a.a==='F'?'eyes → hits or dodges':rp?`${DAMAGE[rp.c].fix==='any'?'clear':'try to clear'} ${DAMAGE[rp.c].n}`:ACT_G[a.a]||'';
     return `<button type="button" class="bfact${a.a===rec?' rec':''}${a.a==='skip'?' skip':''}" data-bfa="${esc(a.a)}" aria-label="${esc((a.l||a.a)+(a.d?': '+a.d:''))}"><span>${ic}</span><i>${esc(w)}</i>${g?`<small>${g}</small>`:''}</button>`}).join(''));finger(btns.querySelector('.bfact.rec'))}
 // range ruler: bands 1, 2 and 3 measured from the attacker's base edge, like laying the ruler on the table
 function rangeBands(s){const b=B(s);for(let k=1;k<=3;k++){const p=add(add(s,mul(fwd(s.h),(b/2+RANGE*(k-.5))*.8)),mul(leftOf(s.h),(b/2+RANGE*(k-.5))*.55));item(String(k),'bfrlab',{x:p.x,y:p.y,tag:'div'})}}
 function targetUI(s){if(!s)return;BF.mark[s.id]=GOLD;try{rangeBands(s)}catch(e){console.error(e)}const ws=weaponsFor(s);const opts=[];for(const w of ws)for(const t of w.targets){const d=ship(t.id);const sd=shotDice(s,w,t,d);opts.push({w,t,d,n:sd.atk,m:sd.def,e:expDmg(sd.atk,sd.def,s.focus>0||s.tl===d.id,d.focus>0)})}
-  const best=opts.slice().sort((a,b)=>b.e-a.e)[0];const per={};
+  const best=opts.slice().sort((a,b)=>b.e-a.e)[0];const per={},wd=WIDE(),row=[];
   for(const o of opts){const j=per[o.d.id]=(per[o.d.id]||0)+1;
-    const it=item(`<span>Shoot</span><i>${o.n}${die('hit','atk')}<small>vs</small>${o.m}${die('evade','def')}</i>${o.w.k!=='P'?`<em>${esc(o.w.n.split(' ')[0])}</em>`:''}`,'bftgt'+(o===best?' rec':''),{ship:o.d.id,dy:-1.35-1.05*(j-1),data:{bfw:o.w.k,bft:o.d.id},label:`Shoot ${o.d.name}: ${o.n} attack dice against ${o.m} defence`});if(o===best)finger(it.el)}
-  const sc=G.ms?scanTargets(s):[];for(const id of sc){const t=msSpot(id),w=MX()?MX().word||'Mark':'Scan',it=item(`<span>${w}</span><i><small>${t.sym!=null?'target '+SYM[t.sym]:MX()&&MX().wordFor||'satellite'}</small></i>`,'bftgt rec',{x:t.x,y:t.y,data:{bfw:'scan',bft:id},label:w+' it instead of shooting'});finger(it.el)}
-  const fd=feedTargets(s);for(const id of fd){const j=per[id]=(per[id]||0)+1;item('<span>Feedback</span><i><small>1 damage each</small></i>','bftgt',{ship:id,dy:-1.35-1.05*(j-1),data:{bfw:'feedback',bft:id},label:`Feedback Rig: ${ship(id).name} and this ship suffer 1 damage each`})}
-  setHint(esc(teamTag(s.side,s))+(!opts.length&&fd.length?'Burn it with the rig, or hold':sc.length?(MX()?MX().wordHint||`${MX().word||'Mark'} it, or shoot`:'Scan the satellite, or shoot'):opts.length?`${esc(shortName(s))}: tap a glowing enemy to shoot`:'No enemy in your arc'));
-  setBtns(`<button class="btn" data-act="fire" data-w="skip">Hold fire</button>`)}
+    const it=item(`<span>Shoot</span><i>${o.n}${die('hit','atk')}<small>vs</small>${o.m}${die('evade','def')}</i>${o.w.k!=='P'?`<em>${esc(o.w.n.split(' ')[0])}</em>`:''}`,'bftgt'+(o===best?' rec':''),{tag:wd?'div':'',ship:o.d.id,dy:-1.35-1.05*(j-1),data:{bfw:o.w.k,bft:o.d.id},label:`Shoot ${o.d.name}: ${o.n} attack dice against ${o.m} defence`});if(wd)row.push(`<button class="btn${o===best?' primary':''}" data-bfw="${esc(o.w.k)}" data-bft="${esc(o.d.id)}">Shoot ${esc(shortName(o.d))}<small class="msub">${o.n} vs ${o.m} dice${o.w.k!=='P'?' · '+esc(o.w.n.split(' ')[0]):''}</small></button>`);else if(o===best)finger(it.el)}
+  const sc=G.ms?scanTargets(s):[];for(const id of sc){const t=msSpot(id),w=MX()?MX().word||'Mark':'Scan',it=item(`<span>${w}</span><i><small>${t.sym!=null?'target '+SYM[t.sym]:MX()&&MX().wordFor||'satellite'}</small></i>`,'bftgt rec',{x:t.x,y:t.y,data:{bfw:'scan',bft:id},label:w+' it instead of shooting',tag:wd?'div':''});if(wd)row.push(`<button class="btn primary" data-bfw="scan" data-bft="${esc(id)}">${esc(w)} it</button>`);else finger(it.el)}
+  const fd=feedTargets(s);for(const id of fd){const j=per[id]=(per[id]||0)+1;if(wd)row.push(`<button class="btn" data-bfw="feedback" data-bft="${esc(id)}">Feedback ${esc(shortName(ship(id)))}</button>`);item('<span>Feedback</span><i><small>1 damage each</small></i>','bftgt',{tag:wd?'div':'',ship:id,dy:-1.35-1.05*(j-1),data:{bfw:'feedback',bft:id},label:`Feedback Rig: ${ship(id).name} and this ship suffer 1 damage each`})}
+  setHint(esc(teamTag(s.side,s))+(!opts.length&&fd.length?'Burn it with the rig, or hold':sc.length?(MX()?MX().wordHint||`${MX().word||'Mark'} it, or shoot`:'Scan the satellite, or shoot'):opts.length?`${esc(shortName(s))}: ${wd?'pick who to shoot':'tap a glowing enemy to shoot'}`:'No enemy in your arc'));
+  setBtns(row.join('')+`<button class="btn" data-act="fire" data-w="skip">Hold fire</button>`);if(wd)finger(btns.querySelector('.primary'))}
 // the dice tray: a die tumbles only when it is rolled (or rerolled), then rests; the sum under it appears once the dice are still
 const DW={hit:'hit',crit:'crit',focus:'eye',evade:'dodge'};
 function rollRow(faces,k,key){const P=BF.seen&&BF.seen.key===key?BF.seen:(BF.seen={key,atk:[],def:[]});const h=faces.map((f,i)=>{const o=P[k][i],roll=o==null||(G.atk&&((k==='atk'?G.atk.rr:G.atk.rrd)||[])[i]&&o!==f);return (die(f,k).replace('class="die',`style="--i:${i}" class="die${roll?' roll':o!==f?' turned':''}`)).replace(/^/,'<span class="dw">')+`<em>${DW[f]||'blank'}</em></span>`}).join('');
@@ -13346,7 +13391,7 @@ function diceBox(A,res){const a=ship(A.a),d=ship(A.d);const r=res?{hits:0,crits:
 // on a wide table the tray stands in the middle, or the nearest free place when the shooter or the target stands there; it keeps its place for the whole shot
 function placeDice(a,d){if(!WIDE()){dice.style.top=dice.style.left='';return}const k=[G.round,a.id,d.id].join(),h=320,w=720,Wd=ov.clientWidth,Ht=ov.clientHeight-136,x0=Wd*.165+10;
   if(BF.dpK!==k){BF.dpK=k;const hit=(x,y)=>[a,d].reduce((n,s)=>{const p=shownXY(s),q=px(p.x,p.y,2),r=Math.max(70,shipR(s)*1.6+26);return n+Math.max(0,r-Math.hypot(q[0]-Math.max(x,Math.min(x+w,q[0])),q[1]-Math.max(y,Math.min(y+h,q[1]))))},0),all=[];
-    for(const x of [(Wd-w)/2,x0,Wd-x0-w,(Wd-w)/2-160,(Wd-w)/2+160])for(const y of [(Ht-h)/2,Ht-h-8,10,(Ht-h)*.25,(Ht-h)*.75])all.push([hit(x,y),x,y]);BF.dpY=all.reduce((m,c)=>c[0]<m[0]?c:m)}dice.style.left=BF.dpY[1]+'px';dice.style.top=BF.dpY[2]+'px'}
+    for(const x of [(Wd-w)/2,x0,Wd-x0-w,(Wd-w)/2-160,(Wd-w)/2+160])for(const y of [Ht-h-8,(Ht-h)*.75,(Ht-h)/2])all.push([hit(x,y),x,y]);BF.dpY=all.reduce((m,c)=>c[0]<m[0]?c:m)}dice.style.left=BF.dpY[1]+'px';dice.style.top=BF.dpY[2]+'px'}
 function shotLine(aId,dId){const a=ship(aId),d=ship(dId);if(!a||!d)return;BF.shot=[shownXY(a),shownXY(d)];pathW(BF.shot,'bfshot fire',2.5)}
 function diceUI(){const A=G.atk;if(!A)return watchUI();const a=ship(A.a),d=ship(A.d);shotLine(A.a,A.d);if(mineS(a))G.myShot=G.round;marks(A.a,A.d);dice.innerHTML=diceBox(A);dice.hidden=false;dice.className='';placeDice(a,d);
   if(BF.wave){setHint(BF.wave.h,capSide());setBtns(skipB());return}
@@ -13387,10 +13432,11 @@ function overUI(){const w=winLine();setHint('');
   const k0=me();const won=G.winner==='P'+(k0+1);{const Q=G.ms?LORE.mission:LORE.quick,pick=a=>a[(((G.seed|0)%a.length)+a.length)%a.length]||a[0];const line=G.winner==='draw'?Q.draw:won?pick(Q.win):pick(Q.lose);banner(`<div data-keep><b>${won?'VICTORY!':G.winner==='draw'?'DRAW':'DEFEAT'}</b><span>${line}</span><span>${esc(w)}</span><span>Round ${G.round}. Ships left: you ${alive().filter(s=>s.side===k0).length}, rival ${alive().filter(s=>s.side!==k0).length}.</span></div>`,1e9)};}
 // what it is about, then the question itself
 function askHint(q){const L=askLine(q);setHint((L[0]?`<small class="bfabout" data-keep>${esc(L[0].replace(/[^.!?:]$/,'$&:'))}</small>`:'')+esc(teamTag(q.side)+L[1]))}
+const inStrip=q=>q.opts.length<=3&&!q.opts.some(o=>o.p||o.sh!=null);
 function askUI(){const q=G.q;setHint(esc(teamTag(q.side)+q.title));let any=false;const rolls=q.opts.filter(o=>o.sh!=null),me=rolls.length&&ship(G.cur);let rr=null;if(rolls.length){const own=G.ships.find(s=>s.alive&&rollOptions(s).some(o=>o.p.x===rolls[0].p.x&&o.p.y===rolls[0].p.y))||me;rr=rollUI(kit,own,rolls,o=>uiAct({act:'ask',k:o.k}))}
   q.opts.forEach((o,i)=>{if(!o.p||o.sh!=null)return;any=true;item(q.key==='envoy'?mvLabel(dialOf(envoy())[+o.k]):(/ (\d+)$/.exec(o.l||'')||[])[1]||'◎','bfm w',{x:o.p.x,y:o.p.y,data:{bfq:o.k},label:o.l,relax:true})});if(q.key==='envoy'){const e=envoy(),b=B(e);BF.mark[e.id]=GOLD;for(const m of dialOf(e)){pathW(tplPoints(e,b,m,4),'bfp w');ghostW(e,m,'w')}setHint('Tap where the shuttle flies');setBtns('<button class="btn" data-bfq="-">Stay here</button>');return}
   // a big table asks in the bar, under the ships: what it is about, then the question itself, right above its answers
-  if(WIDE()&&!rr){askHint(q);setBtns(q.opts.map((o,i)=>`<button class="btn${(q.opts.some(x=>x.pri)?o.pri:i===0)?' primary':''}" data-bfq="${esc(o.k)}">${esc(o.l)}</button>`).join(''));return}
+  if((WIDE()||inStrip(q))&&!rr){askHint(q);setBtns(q.opts.map((o,i)=>`<button class="btn${(q.opts.some(x=>x.pri)?o.pri:i===0)?' primary':''}" data-bfq="${esc(o.k)}">${esc(o.l)}</button>`).join(''));return}
   if(rr)askHint(q);/* the question, and every answer that has no place on the mat: a "may" can be refused */setBtns(rr?rr.html+q.opts.filter(o=>!o.p).map(o=>`<button class="btn" data-bfq="${esc(o.k)}">${esc(o.l)}</button>`).join(''):'');if(rr)rr.on()}
 function watchUI(s){if(performance.now()-(BF.flyUntil||0)<1500&&hint.innerHTML&&!UI.paused){setBtns('');return}/* the last caption stays up in the short gap before the next step */
   let t='';if(G.phase==='plan')t=SIDES().every(planDone)?'All moves are locked in':'Waiting for the other player';else if(s&&!mineS(s))t=`${nmS(s)}${G.fac.length>2?` (${esc(sideName(s.side))})`:''} ${G.step===3?'picks a target':'picks an action'}`;
@@ -13441,7 +13487,22 @@ function beside(Wd,Ht){const S=alive().map(s=>{const p=XY(s),q=px(p.x,p.y,1);ret
     it.sx=best[1];it.sy=best[2];it.hw=w/2;got.push([best[1],best[2],w,h])}
   const tags=[...document.querySelectorAll('#tags .tag')].filter(e=>e.offsetWidth).map(e=>e.getBoundingClientRect()),o=ov.getBoundingClientRect();
   for(const it of BF.items){if(it.sx==null||!/bfrlab/.test(it.el.className))continue;const x=it.sx+o.left,y=it.sy+o.top;it.el.style.opacity=on(it.sx,it.sy,18,18)||got.some(g=>Math.abs(it.sx-g[0])<g[2]/2+9&&Math.abs(it.sy-g[1])<g[3]/2+9)||tags.some(r=>x>r.left-10&&x<r.right+10&&y>r.top-10&&y<r.bottom+10)?'0':''}}
-function loop(){requestAnimationFrame(loop);if(!BF.on||!ov||ov.hidden||!v3()||!G)return;if(typeof NCH!=='undefined'&&NCH.cur&&BF.fing&&BF.fing.offsetParent)(NCH.fs=NCH.fs||{})[NCH.cur]=1;V3.camera.updateMatrixWorld();BF.g3&&BF.g3.forEach(g=>{const sm=g.userData.src&&g.userData.src.userData.mdl;if(sm&&g.children[0])g.children[0].scale.copy(sm.scale)});const c=V3.r.domElement,Wd=c.clientWidth,Ht=c.clientHeight;
+// the ship as it is drawn (the model stands taller than its base): its box on the screen
+function shipBox(s,c){const m=V3.ships[s.id],p=shownXY(s),q=px(p.x,p.y,1),r=shipR(s),x=q[0]+c.left,y=q[1]+c.top;let b=[x-r,y-r,x+r,y+r];
+  if(m){const B3=new THREE.Box3().setFromObject(m),v=new THREE.Vector3();let l=1e9,t=1e9,rt=-1e9,bt=-1e9;if(!B3.isEmpty()){for(let i=0;i<8;i++){v.set(i&1?B3.max.x:B3.min.x,i&2?B3.max.y:B3.min.y,i&4?B3.max.z:B3.min.z).project(V3.camera);const X=(v.x+1)/2*c.width+c.left,Y=(1-v.y)/2*c.height+c.top;l=Math.min(l,X);rt=Math.max(rt,X);t=Math.min(t,Y);bt=Math.max(bt,Y)}
+    if(rt-l<r*5&&bt-t<r*5)b=[Math.min(b[0],l),Math.min(b[1],t),Math.max(b[2],rt),Math.max(b[3],bt)]/* a glow far out is not the hull */}}return b}
+function fanTags(){const L=V3.labels;if(!L)return;V3.camera.updateMatrixWorld();const o=ov.getBoundingClientRect(),c=V3.r.domElement.getBoundingClientRect(),low=bar&&!bar.hidden?bar.getBoundingClientRect().top:o.bottom,high=Math.max(o.top,...[top,$('bfms')].filter(e=>e&&!e.hidden&&e.offsetHeight).map(e=>e.getBoundingClientRect().bottom));/* below the score bar */
+  const S=alive().map(s=>({el:L[s.id],b:shipBox(s,c)})),got=S.map(a=>a.b);
+  for(const e of document.querySelectorAll('#bfl>:not(.bfring):not(.bfspot):not(.bfrlab),#bfdial:not([hidden]) .dwin,#bfdial:not([hidden]) .dface')){const q=e.getBoundingClientRect();if(q.width)got.push([q.left,q.top,q.right,q.bottom])}
+  const T=S.filter(a=>a.el&&a.el.offsetWidth).map(a=>({a,el:a.el,q:a.el.getBoundingClientRect()})).sort((m,n)=>n.a.b[3]-m.a.b[3]);
+  for(const {a,el,q} of T){const w=q.width,h=q.height,x=q.left-(el._dx||0),y=q.top-(el._dy||0),[l0,t0,r0,b0]=a.b,mx=(l0+r0-w)/2,my=(t0+b0-h)/2;
+    // only places that touch this ship, so a plate is never taken for another ship's
+    const cand=[[mx,b0+1],[mx,t0-h-1],[r0+1,my],[l0-w-1,my],[r0-6,b0],[l0-w+6,b0],[r0-6,t0-h],[l0-w+6,t0-h],[mx-w*.5,b0+1],[mx+w*.5,b0+1],[mx-w*.5,t0-h-1],[mx+w*.5,t0-h-1],[mx,b0+h+2],[mx,t0-2*h-2]];
+    if(el._k!=null&&cand[el._k])cand.unshift(cand[el._k]);let best=null;
+    cand.forEach(([l,t],i)=>{if(best&&!best[0])return;let v=got.reduce((s,b)=>s+Math.max(0,Math.min(l+w,b[2])-Math.max(l,b[0]))*Math.max(0,Math.min(t+h,b[3])-Math.max(t,b[1])),0);
+      v+=(Math.max(0,o.left-l)+Math.max(0,l+w-o.right)+Math.max(0,high-t)+Math.max(0,t+h-low))*200;if(!best||v<best[0])best=[v,l,t,el._k!=null?(i?i-1:el._k):i]});
+    const [,l,t,k]=best,dx=Math.round(l-x),dy=Math.round(t-y);el._k=k;if(dx!==el._dx||dy!==el._dy){el._dx=dx;el._dy=dy;el.style.marginLeft=dx+'px';el.style.marginTop=dy+'px'}got.push([l-1,t-1,l+w+1,t+h+1])}}
+function loop(){requestAnimationFrame(loop);if(!BF.on||!ov||ov.hidden||!v3()||!G)return;fanTags();if(typeof NCH!=='undefined'&&NCH.cur&&BF.fing&&BF.fing.offsetParent)(NCH.fs=NCH.fs||{})[NCH.cur]=1;V3.camera.updateMatrixWorld();BF.g3&&BF.g3.forEach(g=>{const sm=g.userData.src&&g.userData.src.userData.mdl;if(sm&&g.children[0])g.children[0].scale.copy(sm.scale)});const c=V3.r.domElement,Wd=c.clientWidth,Ht=c.clientHeight;
   // tappable chips sit where they will END from their first frame: projected with the camera's target (not the glide in progress) and the ship's real
   // pose (not the mesh still flying), so a quick tap never lands where a chip used to be. Paths and rings below still follow what is drawn.
   const cam=V3.camera,glide=!!(V3.ez&&!V3.debugCam);let sp0,sq0;if(glide){sp0=cam.position.clone();sq0=cam.quaternion.clone();placeCam(0,0,V3.cam);cam.updateMatrixWorld()}
@@ -13468,7 +13529,7 @@ const _sync=sync3D;sync3D=function(){try{if(BF.on&&ANIM&&G)capture()}catch(e){co
 const _render=render;render=function(){_render();try{bfRender()}catch(e){console.error(e)}};
 const _tap=PHN.tap;PHN.tap=function(e){if(BF.on)return PHN.tapBF(e)||(G&&G.phase==='ask'&&G.q&&humanTurn()?false:_tap(e));return _tap(e)};
 // a waiting rival step: a tap anywhere (not on the menus) moves on
-document.addEventListener('pointerdown',e=>{if(!BF.on||e.target.closest('.gx-bar,#more,#modal,.gx-dock,#bftap button'))return;const w=BF.wave&&BF.wave.wait;if(!w&&!$('bftap'))return;tapOn(false);BF.pdSup=performance.now();if(w)done()},true);
+document.addEventListener('pointerdown',e=>{if(!BF.on||e.target.closest('.gx-bar,#more,#modal,.gx-dock,#bftap .bfsk'))return;const w=BF.wave&&BF.wave.wait;if(!w&&!$('bftap'))return;tapOn(false);BF.pdSup=performance.now();if(w)done()},true);
 // tap anywhere on a result to move on at once
 document.addEventListener('pointerdown',e=>{if(!BF.on||!UI.hold||!G)return;if(typeof tutOn==='function'&&tutOn())return;if(e.target.closest('.gx-bar,#more,#modal,.gx-dock'))return;if(BF.holdT){clearTimeout(BF.holdT);BF.holdT=0}setTimeout(()=>{if(UI.hold)releaseHold();BF.skip()},0)},true);
 const _rs=resize3D;resize3D=function(){const w=V3.w,h=V3.h;const r=_rs.apply(this,arguments);if(BF.on&&(V3.w!==w||V3.h!==h)){BF.fkey='';BF.key='';requestAnimationFrame(()=>{try{bfRender()}catch(e){}})}return r};
