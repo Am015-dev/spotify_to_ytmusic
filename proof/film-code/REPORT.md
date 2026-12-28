@@ -7,5 +7,5 @@
 6. How it decides: it traces a small piece of the real picture and takes HIGH below 90 ms a round. Small touch screens always get NORMAL. If driving gets slow, the rays go off. At rest NORMAL draws nothing (checked); HIGH stops after its rounds.
 7. What a phone must do: once the town (in six strips), then only cars, spray and the road near them over the kept picture. Mirrors are a second small picture. Honest difference to the brief: car shadows on the phone are soft boxes by formula; the one shadow map is only for the light from the sky.
 8. Pictures: laptop still, close-up and film are HIGH; phone still and steps are NORMAL. The close-up is posed for the picture. The film is the live path, saved picture by picture.
-9. Weak points: white speckles round head lamps in movement, plain shop interiors, one car shape for all six, crowd stiff. Compared with the game: no cards, no rules, one move only.
+9. Weak points: plain shop interiors, one car shape for all six, crowd stiff. Compared with the game: no cards, no rules, one move only.
 10. For our other games: the kept set with live pieces over it (all 3D tables), the cleaning of traced light with the cheap picture, wet ground, rooms behind windows and glass letters (every night town), motion.js (anything that must have weight).
