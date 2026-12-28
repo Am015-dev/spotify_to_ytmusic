@@ -11,6 +11,41 @@ Pictures stay in your scratch folder, never in the repo (public; other people's 
 | R4 PEOPLE | the owner's own frames, games-src/anims/mainhattan-nightrun/sheets | in the repo |
 | R5 puddle at night: "DFC 0505 Neon-lit city street at night reflected in a rain puddle" (CC BY-SA 4.0) | the ground: mostly black, the mirror is torn, never a grey sheen | commons.wikimedia.org |
 
+## Real games of the same kind (owner, 28 Dec 23:15: "find similar video games and take screenshots of the gameplay")
+Load them, never into a repository: `python3 games-src/scripts/look-refs.py load <folder outside the repo>`; measure any picture with `look-refs.py measure`. The file knows only store page numbers; names of games stay out of repo and site. Stills of a store can be posed; the clips `G1-moving`, `G2-moving` are the real thing.
+**The owner chose G1 for Nightrun on foot (28 Dec 23:20).**
+
+| Set | What it fixes |
+|---|---|
+| **G1 fight, still and moving = TARGET FOR THE PLAY VIEW** | camera at chest height close behind the hero, who stands large at one third (60 to 80 % of the height when it fights near, about 45 % in a jump or a crowd); foes stay readable as dark shapes on a lighter ground; the WHOLE scene in two colours (blue and pink; orange and black; green); long shadows on the ground; people are SIMPLE: clean planes, strong outline, no small drawing on the cloth |
+| G2 side street, still and moving | our drawn people in a lit 3D street seen from the side (`men=drawn`): people almost black against light, one beam of light through haze, black foreground that the camera passes |
+| G3 street | wet ground and shops in ONE red, one green accent, light only where a lamp is |
+| G4 rain city | far city lost in pale rain, near things sharp |
+| G5 shot | a shot lights face, arm and room; case and smoke in the air; the hit man flies |
+Colour strength: G1 .74 to .76 (one picture .34), G2 .50 to .67, G3 .53 to .57, **ours .23**. That is the one number that really separates us, and few colours at once, not more lamps.
+**What this changes:** the target is not more detail. Less in the picture, larger people, two colours, one light, haze between the depths. This is within reach of code in a browser.
+
+## Real games for the flight (owner, 28 Dec 23:24)
+`python3 games-src/scripts/look-refs.py load <folder outside the repo> flight`
+| Set | What it fixes |
+|---|---|
+| **F1 speed, still and moving = TARGET** | camera low behind the ship, ship in the lower third, the point where all lines meet stands in the middle of the picture; ground and walls are smeared into lines that run to that point, only the ship is sharp; two or three strong colours a stretch; long bright engine trails; the picture stretches and shakes in a dash |
+| F2 city, still and moving | a night city out of simple blocks: mass in haze, whole walls dark, a few strong lamps in one colour; layers above and below, other ships as lamps; a cone of light before the ship |
+| F3 fight | a kill fills a third of the picture for a moment: white core, orange fire, pieces, blue smoke; shots as long beams; each battle has ONE colour |
+| F4 forward shooter | smoke trails that draw the way of each missile, a sight before the ship, foes read as black shapes on a bright sky |
+| F5 tall shooter | the same on a narrow picture: hits, beams and gems glow, the ground stays calm and dark |
+Our flight, 22:37 on the phone: colour strength .37 (F1 .58 to .77, F3 .55 to .80, city F2 .32 to .48). Seen: we look steeply DOWN on the street, the horizon lies at the upper edge, so speed cannot be seen; every window is sharp; kills are small orange clouds; engine flames are two thin lines; yellow, blue, orange, red all at once.
+
+## Real games for the race (28 Dec 23:30)
+`python3 games-src/scripts/look-refs.py load <folder outside the repo> race`
+| Set | What it fixes |
+|---|---|
+| **D1 drive, still and moving = TARGET for the drive** | bright, simple shapes like ours, and still alive: the car stands ACROSS the road in a slide, smoke in lumps behind the wheels, black skid marks that stay, camera low, swinging out and rolling, rivals beside the car |
+| **D2 toy cars** | our cars: small toys photographed close; deep colour, clear coat, thick tyres, blurred near and far ground |
+| D3 light | low warm sun, long shadows, cool shade; crowd and trees as calm masses |
+| D4 slide | smoke, light trails, smeared walls |
+Overdrive 23:03: median .60 to .65, **.50 to .72 of the picture brighter than .6; the games .27 to .51 and .03 to .32**. Ours is washed out: that is a measured fault, first to be repaired. Seen: the car always stands straight behind a level camera; no smoke, no marks, no lean; roadsides full of small things of the same brightness.
+
 ## What the measuring said (480x270, mean of frames)
 | | median | black under .06 | bright over .6 | colour strength |
 |---|---|---|---|---|

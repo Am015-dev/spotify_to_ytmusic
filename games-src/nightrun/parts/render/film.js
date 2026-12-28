@@ -53,7 +53,7 @@ const FILMV=window.FILMV=(()=>{
   // is this picture drawn in the new look? (called once a picture by PURL.draw)
   F.go=()=>{const l=F.live=go();if(l!==F.skin){F.skin=l;applyTheme();}return l;};   // the new ships wear the bought colour themselves: no filter over the canvas, it would tint the enemy shots
   // STREET (film/street-game.js): on foot the one canvas lies behind #footC; the city keeps no pictures meanwhile and gets the canvas back with the next flight picture
-  F.pin=PIN;F.tooSlow=ms=>slow(ms,36);F.lend=L=>{if(!F.on&&!F.away&&F.want()&&!lost&&!F.why)boot();if(!F.on)return null;const f=L.cv,w=f.width,h=f.height;if(!F.lent){if(F.busy())return null;F.lent=1;lay();c.hidden=false;c.width=c.height=2;F.menu=false;F.C.size(tall?H*U:W*U,tall?W*U:H*U);f.before(c);}
+  F.pin=PIN;F.tooSlow=ms=>slow(ms,36);F.lend=L=>{if(!F.on&&!booting&&!F.away&&F.want()&&!lost&&!F.why)boot();if(!F.on)return null;const f=L.cv,w=f.width,h=f.height;if(!F.lent){if(F.busy())return null;F.lent=1;lay();c.hidden=false;c.width=c.height=2;F.menu=false;F.C.size(tall?H*U:W*U,tall?W*U:H*U);f.before(c);}
     size(w,h,false);const s=f.style,k=[s.left,s.top,s.width,s.height].join();if(F.lk!==k){F.lk=k;c.style.cssText='position:absolute;left:'+s.left+';top:'+s.top+';width:'+s.width+';height:'+s.height;}return{gl,c,q:F.q};};
   const unlend=()=>{F.lent=0;F.lk='';if(window.STREET)STREET.free();if(window.AVST)AVST.free();lay();F.menu=undefined;cv.after(c);};
   const go=()=>{if(F.away)return false;if(!F.on){if(!booting&&!lost&&F.want()&&!F.why){booting=1;if(AVE)setTimeout(()=>requestAnimationFrame(()=>setTimeout(boot,0)),running||PRELOAD.veil?0:300);else setTimeout(boot,running?0:300);}return false;}
