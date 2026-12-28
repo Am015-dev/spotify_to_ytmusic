@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-27",
+  "game": "fireside-rings",
+  "title": "New on the shelf: Fireside Rings",
+  "items": [
+   "Flick wooden discs over a round board against five regulars of a mountain inn.",
+   "A first game in 4 stages shows how to shoot, when you must hit and how to win a round.",
+   "The Twelfth Disc: a story of ten winter evenings."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-27",
   "game": "eternal-decks",
   "title": "First game in four stages",
   "items": [
