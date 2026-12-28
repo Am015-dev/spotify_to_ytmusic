@@ -1291,7 +1291,7 @@ const pFov=f=>{const a=camera.aspect;return a<.9?Math.min(100,f*(1+.5*Math.min(1
 const DPR2=()=>Math.min(devicePixelRatio||1,2);
 const DRES={s:1,t:0,n:0,sum:0,sq:0,skip:0};function dresStep(ms){if(SET.qm==='auto'||SET.dres!=='on'||paused||document.hidden||!(state==='roam'||state==='race'||state==='countdown')||ms>150||ms<=0){DRES.t=DRES.n=DRES.sum=DRES.sq=0;return}DRES.t+=ms;DRES.sum+=ms;DRES.sq+=ms*ms;DRES.n++;if(DRES.t<2000)return;const a=DRES.sum/DRES.n,sd=Math.sqrt(Math.max(0,DRES.sq/DRES.n-a*a)),cap30=Math.abs(a-33.3)<3&&sd<4;DRES.t=DRES.n=DRES.sum=DRES.sq=0;if(DRES.skip>0){DRES.skip--;return}
   const s=a>22&&!cap30?Math.max(.6,DRES.s-.15):a<15||cap30&&DRES.s<1?Math.min(1,DRES.s+.1):DRES.s;if(s!==DRES.s){const p0=renderer.getPixelRatio();DRES.s=s;resize();if(renderer.getPixelRatio()===p0&&a>22)DRES.s=s+.15;DRES.skip=1}}
-function resize(){const w=innerWidth,h=innerHeight;const cap=Math.min(LOWMEM?1.5:3,{std:1.5,sharp:2,max:3}[SET.res]||{low:1,med:1.5,high:2}[SET.q]),bud=window.__BUD||(lowGfx?3.4e6:2.8e6);let pr=Math.min(devicePixelRatio||1,cap);if(w*h*pr*pr>bud)pr=Math.sqrt(bud/(w*h));if(SET.qm==='auto'&&lowGfx)pr=Math.min(pr,1.5);if(SET.qm==='auto'&&DRES.s<1)pr=Math.max(.5,pr*DRES.s);else if(SET.dres==='on'&&DRES.s<1)pr=Math.max(Math.min(pr,1),pr*DRES.s);   /* scale-1: Auto graphics scales below 1 css px too (98qg_qgov.js) */if(lowGfx)pr=Math.min(pr,SET.q==='low'?1:2);RZ.n++;
+function resize(){const w=innerWidth,h=innerHeight;const cap=Math.min(LOWMEM?1.5:3,{std:1.5,sharp:2,max:3}[SET.res]||{low:1,med:1.5,high:2}[SET.q]),bud=window.__BUD||(lowGfx?3.4e6:2.8e6);let pr=Math.min(devicePixelRatio||1,cap);if(w*h*pr*pr>bud)pr=Math.sqrt(bud/(w*h));if(SET.qm==='auto'&&lowGfx)pr=Math.min(pr,1.5);if(SET.qm==='auto'&&DRES.s<1)pr=Math.max(.5,pr*DRES.s);else if(SET.dres==='on'&&DRES.s<1)pr=Math.max(Math.min(pr,1),pr*DRES.s);   /* scale-1: Auto graphics scales below 1 css px too (98qg_qgov.js) */if(lowGfx)pr=Math.min(pr,SET.q==='low'?1:2);if(window.__PR)pr=Math.min(devicePixelRatio||1,window.__PR,Math.sqrt(3.4e6/(w*h)));RZ.n++;
   if(w!==RZ.w||h!==RZ.h||pr!==RZ.pr||renderer.getPixelRatio()!==pr||composer._width!==w||composer._height!==h||composer._pixelRatio!==pr){RZ.w=w;RZ.h=h;RZ.pr=pr;RZ.re++;renderer.setDrawingBufferSize(w,h,pr);composer._pixelRatio=pr;composer.setSize(w,h);bloom.resolution.set(w*pr/2,h*pr/2)}
   SPRSCALE.value=h*pr*.5/Math.tan(THREE.MathUtils.degToRad(34));camera.aspect=w/h;camera.updateProjectionMatrix()}
 const RZ={n:0,re:0,req:0,w:0,h:0,pr:0,tm:0,t:0};function RZ_req(){RZ.req++;RZ.t=performance.now();clearTimeout(RZ.tm);RZ.tm=setTimeout(()=>resize(),250)}
@@ -18498,7 +18498,7 @@ const FILM_MOODS = {
 const FILM_L = {}; for (const k in FILM_MOODS.day) { const v = FILM_MOODS.day[k]; FILM_L[k] = v.isVector3 ? v.clone() : v; }
 FILM.light = { sun: new THREE.Vector3(0, 1, 0), night: 0, wet: 0 };
 let FILM_name = null;
-FILM.mood = function (name) { if (name !== undefined) { if (name && !FILM_MOODS[name]) throw Error('FILM.mood: unknown mood ' + name); FILM_name = name; ENVC.clear(); ENVD = true; } return FILM_name || (FILM.light.night > .5 ? 'evening' : 'day'); };
+FILM.mood = function (name) { if (name !== undefined) { if (name && !FILM_MOODS[name]) throw Error('FILM.mood: unknown mood ' + name); FILM_name = name; ENV_old.push(...ENVC.values()); ENVC.clear(); ENVD = true; } return FILM_name || (FILM.light.night > .5 ? 'evening' : 'day'); };
 /* wet only where the place itself is about rain: the storm races and the rain track. The city is always dry */
 let FILM_rain = false;
 function FILM_wet() { const w = !!WORLD && !RO.on && state !== 'roam' && (MOOD.id === 'storm' || TRK.id === 'nord'); if (w === FILM_rain) return; FILM_rain = w; if (WORLD) WORLD.traverse(o => { if (o.isMesh) for (const m of [].concat(o.material)) if (m && m.defines && 'FILM_ROAD' in m.defines) { if (w) m.defines.FILM_WET = ''; else delete m.defines.FILM_WET; m.needsUpdate = true; } }); }
@@ -18527,7 +18527,7 @@ skyMat.fragmentShader = skyMat.fragmentShader.replace('gl_FragColor=vec4(c,1.)',
   const lit = (c, k) => new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k) }), cols = ['#c8442e', '#e8b23a', '#4f8fd0', '#e9e4d8', '#4c9a4e', '#d9843a'];
   const g = new THREE.Mesh(new THREE.CircleGeometry(95, 32), lit('#8d8a80', .8)); g.rotation.x = -Math.PI / 2; g.position.y = -6; ENVSC.add(g);
   for (let i = 0; i < 26; i++) { const a = (i + .5) / 26 * Math.PI * 2; if (Math.abs(Math.sin(a)) < .2) continue; const h = 10 + (i * 7 % 5) * 5, b = new THREE.Mesh(new THREE.PlaneGeometry(16, h), lit(cols[i % 6], 1.1)); b.position.set(Math.cos(a) * 70, h / 2 - 6, Math.sin(a) * 70); b.lookAt(0, b.position.y, 0); ENVSC.add(b); }
-  buildEnv = (f => function () { FILM_apply(); return f.apply(this, arguments); })(buildEnv); GFX_room = () => scene.environment; ENVC.clear(); ENVD = true;
+  buildEnv = (f => function () { FILM_apply(); return f.apply(this, arguments); })(buildEnv); GFX_room = () => scene.environment; ENV_old.push(...ENVC.values()); ENVC.clear(); ENVD = true;
 }
 
 /* finish: bad numbers cleaned first, film curve last (in place of grade and output) */
@@ -18541,10 +18541,10 @@ const FILM_FAR = {
   rt: [2].map(d => { const t = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, depthBuffer: false }); t.div = d; return t; }),
   down: FILM_pass('varying vec2 vUv;uniform sampler2D t;uniform vec2 px;vec4 g(vec2 o){vec4 c=texture2D(t,vUv+o*px);float ok=c.r>=0.&&c.g>=0.&&c.b>=0.?1.:0.;return vec4(min(c.rgb,vec3(20.))*ok,clamp(c.a,0.,1.));}void main(){gl_FragColor=(g(vec2(-.5,-.5))+g(vec2(.5,-.5))+g(vec2(-.5,.5))+g(vec2(.5,.5)))*.25;}', ['t', 'px']),
   mix: FILM_pass('varying vec2 vUv;uniform sampler2D t;void main(){vec4 c=texture2D(t,vUv);c.rgb=vec3(c.r>=0.?min(c.r,256.):0.,c.g>=0.?min(c.g,256.):0.,c.b>=0.?min(c.b,256.):0.);gl_FragColor=vec4(c.rgb,1.);}', ['t']),
-  setSize(w, h) { this.w = w; this.h = h; for (const t of this.rt) t.setSize(Math.max(1, w / t.div | 0), Math.max(1, h / t.div | 0)); },
+  setSize(w, h) { this.w = w; this.h = h; const no = FILM_PH && !(FILM_rain || FILM.night); /* a phone has the small copy only while something mirrors it */ for (const t of this.rt) t.setSize(no ? 1 : Math.max(1, w / t.div | 0), no ? 1 : Math.max(1, h / t.div | 0)); },
   go(R, m, to, u) { for (const k in u) m.uniforms[k].value = u[k]; FILM_quad.me.material = m; R.setRenderTarget(to); R.render(FILM_quad.sc, FILM_quad.cam); },
   render(R, write, read) {   // cleans bad numbers, nothing else: no far blur (owner, 28 Dec: sharp). The small copy of the picture is made only where something mirrors it
-    const half = this.rt[0], on = FILM.q < 3 && (FILM_rain || !!FILM.night) && !SP_S.on; if (on) this.go(R, this.down, half, { t: read.texture, px: this.px.set(1 / this.w, 1 / this.h) });
+    const half = this.rt[0], on = FILM.q < 3 && (FILM_rain || !!FILM.night) && !SP_S.on; if (on && half.width < 2) this.setSize(this.w, this.h); if (on) this.go(R, this.down, half, { t: read.texture, px: this.px.set(1 / this.w, 1 / this.h) });
     this.go(R, this.mix, this.renderToScreen ? null : write, { t: read.texture });
     FILM_MIR.uFilmMir.value = on ? 1 : 0; if (on) { FILM_MIR.tFilmPrev.value = half.texture; FILM_MIR.mFilmPrev.value.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); }
   },
@@ -19132,10 +19132,11 @@ if (!/[?&]rivals=0/.test(location.search)) {
 
   /* ---------- every step: hands and feet ---------- */
   physAI = (f => function (s) { if (!TRACKS_ON() || human(s) || s.eliminated) return f.apply(this, arguments); const t0 = performance.now(), D = brain(s); try { drive(s, D); } catch (e) { if (!RV.err) { RV.err = 1; console.error('film rivals', e); } return f.apply(this, arguments); } finally { RV.ms += performance.now() - t0; } waterStep(s); airStep(s); })(physAI);
-  function drive(s, D) { const st = s.stats, mul = cls.mul; D.n++; if (D.n % 4 === 0) think(s, D, H * 4); const o = lines(TD), L = o[D.kind], sk = s.skill * D.pace * D.K.brave * D.nerve * RV.top; frameAt(TD, s.dist, F); const k = F.k, px = s.x;
+  const at1 = i => { const t = RV.track[TRK.id]; return t ? t[i] : 1; };
+  function drive(s, D) { const st = s.stats, mul = cls.mul; D.n++; if (D.n % 4 === 0) think(s, D, H * 4); const o = lines(TD), L = o[D.kind], sk = s.skill * D.pace * D.K.brave * D.nerve * RV.top * at1(0); frameAt(TD, s.dist, F); const k = F.k, px = s.x;
     if (s.nitro) D.en = Math.max(0, D.en - 27 * H); else D.en = Math.min(100, D.en + 8.5 * H);
     const top = st.top * sk * (s.turbo > 0 ? 1.2 : 1) * (s.boost > 0 ? 1.12 : 1) * (s.nitro ? 1.24 : 1) * (1 + .07 * D.tow) * (s.r15k || 1);
-    if (D.n % 4 === 1 || D.vb == null) { /* the braking point: from every bit of the bend ahead and what this driver dares */ const slip = D.err > 0 ? 1.32 : D.brave > 0 ? 1.1 : 1, lat = C26_muRace(s) * .84 * (.9 + .1 * sk) * D.pace * D.pace * RV.grip * slip, br = AI_BRK * mul * .92 * D.K.late * (D.err > 0 ? 1.25 : D.brave > 0 ? 1.25 : 1); let m = 1e6; const off = clamp(Math.abs(s.x - on(o, L.x, s.dist)) / 12, 0, 1); /* away from the line the bend is as tight as the road */
+    if (D.n % 4 === 1 || D.vb == null) { /* the braking point: from every bit of the bend ahead and what this driver dares */ const slip = D.err > 0 ? 1.32 : D.brave > 0 ? 1.1 : 1, lat = C26_muRace(s) * .84 * (.9 + .1 * sk) * D.pace * D.pace * RV.grip * at1(1) * slip, br = AI_BRK * mul * .92 * D.K.late * (D.err > 0 ? 1.25 : D.brave > 0 ? 1.25 : 1); let m = 1e6; const off = clamp(Math.abs(s.x - on(o, L.x, s.dist)) / 12, 0, 1); /* away from the line the bend is as tight as the road */
       const look = Math.max(80, s.v * 1.9); for (let q = 0; q < look; q += q < 40 ? 6 : 12) { const kr = kAt(TD, s.dist + q), kk = lerp(on(o, L.kap, s.dist + q), Math.abs(kr) / Math.max(.4, 1 - kr * s.x), q < 60 ? off : off * .5); m = Math.min(m, lat / Math.max(kk, 1e-5) + 2 * br * Math.max(0, q - 7)); } D.vb = Math.sqrt(m); }
     D.tp = top; let vmax = Math.min(top, D.vb, D.cap); if (raceT < D.react && state === 'race') vmax = 0;
     if (D.spin) { /* round once, slower and slower, then off again */ const p = D.spin; p.t += H; const u = Math.min(1, p.t / p.d); s.v = Math.max(5, s.v - 17 * H); s.x = clamp(s.x + p.dx * (1 - u) * H, ...R15_b(s, px)); s.beta *= 1 - 3 * H; s.yaw = s.beta + p.dir * Math.PI * 2 * u * u * (3 - 2 * u); s.yawRate = 0; s.dist += s.v * H / Math.max(.35, 1 - k * s.x); s.latV = (s.x - px) / H; s.bkA = .8; s.thA = 0; D.xs = s.x; if (u >= 1) { D.spin = null; s.yaw = s.beta = 0; s.bkA = 0; } return; }
@@ -19146,7 +19147,7 @@ if (!/[?&]rivals=0/.test(location.search)) {
     target = C26_raceYaw(s, target, H); s.yawRate += (target - s.yawRate) * Math.min(1, H * 11); s.yaw += s.yawRate * H; C26_raceBeta(s, 12 * st.han * (s.boatMode ? (s.r15w ? .9 : .62) : s.dirtMode ? .75 : 1), H, false);
     const sl = Math.sin(s.yaw - s.beta); s.v -= s.v * sl * sl * 3 * H; const ds = s.v * Math.cos(s.beta) * H / Math.max(.35, 1 - k * s.x); s.x += s.v * Math.sin(s.beta) * H; s.dist += ds; s.yaw = clamp(s.yaw - k * ds, -1.2, 1.2); s.beta = clamp(s.beta - k * ds, -1.2, 1.2);
     const b = R15_b(s, px); if (s.x > b[1] || s.x < b[0]) { const sg = s.x > b[1] ? 1 : -1; s.x = sg > 0 ? b[1] : b[0]; if (Math.sin(s.beta) * sg > 0) { s.v *= 1 - Math.min(.5, Math.abs(Math.sin(s.beta)) * 1.5); s.beta *= .3; s.yaw *= .4; s.yawRate *= .3; } } s.latV = (s.x - px) / H; }
-  RV.grip = 1.2; RV.top = 1.03; RV.brainOf = s => B.get(s); RV.lineX = s => { const o = lines(TD); return at(o, o[brain(s).kind].x, s.dist); };
+  RV.grip = 1.2; RV.top = 1.03; RV.track = { nord: [.935, .88] };   /* top and grip of one track alone: on nord a middling driver never won */ RV.brainOf = s => B.get(s); RV.lineX = s => { const o = lines(TD); return at(o, o[brain(s).kind].x, s.dist); };
   function spin(s, dir, dx) { const D = brain(s); if (D.spin || s.air || s.shield > 0 || raceT < (D.spun || 0)) return; D.spin = { t: 0, d: own(1.1, 1.5), dir, dx }; D.spun = raceT + 8; D.pass = D.def = null; hit('spin'); }
   /* a weapon turns a car round, not every time */
   hitShip = (f => function (s, dmg, slow, sp) { const h = s.hull, r = f.apply(this, arguments); if (TRACKS_ON() && !human(s) && s.hull < h && !gone(s) && own() < (dmg >= 20 ? .55 : .15)) spin(s, Math.sign(sp) || 1, own(-4, 4)); return r; })(hitShip);
@@ -19360,7 +19361,9 @@ if (!/[?&]drive=0/.test(location.search)) {
     const ox = (-a1.x * C.back[0] + X * C.side[0]) * k + C.kx[0], oy = C.y[0] * k, oz = (-a1.z * C.back[0] + Z * C.side[0]) * k + C.kz[0], p = camera.position; let g = 1;
     if (r) { /* never through a wall: the way from the old place to the new one, and a step further, must be free */ for (; g > 0; g -= .25) if (!roamHit(p.x + ox * g, p.z + oz * g, .55, p.y)) break; g = Math.max(0, g); }
     p.x += ox * g; p.y += oy * g; p.z += oz * g;
-    if (r) p.y = Math.max(p.y, groundAt(p.x, p.z, p.y + 2) + .75); else { const al2 = a2.copy(p).sub(fr.p).dot(fr.t), f = frameAt(TD, pl.dist + al2, fr), x = a2.copy(p).sub(f.p).dot(f.r), m = HALF + (Math.abs(pl.x) > HALF ? 14 : -.5); if (Math.abs(x) > m) p.addScaledVector(f.r, clamp(x, -m, m) - x); const h = a2.copy(p).sub(f.p).dot(f.u); if (h < .9) p.addScaledVector(f.u, .9 - h); }
+    if (r) { /* over a crest the ground between camera and car is higher than under the camera (28 Dec: lawn and kerb filled the lower part of the picture): the whole way must be free, near the camera more. Up at once, down softly */
+      let need = 0; for (const q of [0, .2, .45, .7]) { const x = p.x + (RO.x - p.x) * q, z = p.z + (RO.z - p.z) * q, y = p.y + (RO.y + 1.2 - p.y) * q, g2 = groundAt(x, z, Math.max(p.y, RO.y) + 2); if (g2 < RO.y + 6) need = Math.max(need, (g2 + 2 - 1.3 * q - y) / (1 - q)); }
+      C.up = Math.max(need, (C.up || 0) * Math.exp(-dt * 3)); p.y += Math.min(C.up, 5); } else { const al2 = a2.copy(p).sub(fr.p).dot(fr.t), f = frameAt(TD, pl.dist + al2, fr), x = a2.copy(p).sub(f.p).dot(f.r), m = HALF + (Math.abs(pl.x) > HALF ? 14 : -.5); if (Math.abs(x) > m) p.addScaledVector(f.r, clamp(x, -m, m) - x); const h = a2.copy(p).sub(f.p).dot(f.u); if (h < .9) p.addScaledVector(f.u, .9 - h); }
     camera.rotateY(C.look[0] * k); camera.rotateZ(C.roll[0] * k); return vr; }
   /* the angle of view belongs to one place. The game added 3 degrees at every picture of a boost and never took them back: 163 degrees, a fish eye */
   function lens(dt, want) { C.fov = C.fov == null ? want : C.fov + (want - C.fov) * Math.min(1, dt * (want > C.fov ? 4.5 : 2.6)); camera.fov = C.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld(); }
@@ -19759,7 +19762,7 @@ if(FILM.on)try{
 /* CARS: every car, traffic car and boat of the game in real plastic. The owner's shapes stay: only surfaces, lamps and the way the body rides on its wheels change.
    All vehicles wear the game's few shared materials, so one shader patch reaches them all. Each vertex learns which brick it belongs to (fP place in the brick, fH half size):
    seams, bevels, tint, dents and loose bricks follow the true bricks. Speeds, grip and hit boxes are never touched. */
-const FC = FILM.cars = { off: /[?&]cars=0/.test(location.search) || !/[?&]cars=1/.test(location.search) && matchMedia('(pointer:coarse)').matches /* plain surfaces. Owner's iPhone, 28 Dec: his own car was not drawn at all with these surfaces; phones stay plain until ?cars=1 has been seen working there (99-carcheck.js looks at every material and repairs) */, hits: [], ships: new Set(), mats: new Set(), t: 0, geo: new WeakSet(), stat: { tris: 0, ms: 0 } };
+const FC = FILM.cars = { off: /[?&]cars=0/.test(location.search) /* phones too: the owner's missing car of 28 Dec was a brick file that came too late (97-carload.js), not these surfaces; 99-carcheck.js still looks after them */, hits: [], ships: new Set(), mats: new Set(), t: 0, geo: new WeakSet(), stat: { tris: 0, ms: 0 } };
 FC.lite = () => (FILM.q != null ? FILM.q >= 2 : SET.q === 'low' || lowGfx || !!LOWMEM);
 /* ---------- the plastic ---------- */
 FC.vp = `
@@ -19795,6 +19798,8 @@ FC.fp = `
 varying vec3 vFP,vFO,vFN,vFR; flat varying vec4 vFH; flat varying mat3 vFM; flat varying vec4 vFC; flat varying float vFK; uniform vec4 uFC; uniform float uFK;
 float fch(vec2 p){p=fract(p*vec2(.1031,.1030)+.013);p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*1.7+p.y);}
 float fcn(vec2 p){vec2 i=floor(p),f=p-i;f=f*f*(3.-2.*f);return mix(mix(fch(i),fch(i+vec2(1,0)),f.x),mix(fch(i+vec2(0,1)),fch(i+vec2(1,1)),f.x),f.y);}
+/* a lamp is a bowl behind ribbed glass: dark rim, mirror facets, the bulb deeper inside, so it wanders when seen from the side */
+float fcLens(vec2 q,vec3 d){ vec2 s=d.xy/max(abs(d.z),.35)*.42; vec2 in1=q+s; float r=length(q),b=length(in1),a=atan(in1.y,in1.x); float bowl=.42+.40*smoothstep(1.1,.2,b)+.20*step(0.,sin(a*14.))*smoothstep(.25,.45,b),bulb=1.5*exp(-b*b*16.),lip=smoothstep(.80,.94,max(r,max(abs(q.x),abs(q.y)))); return (bowl*(.86+.14*sin(q.x*26.))+bulb)*(1.-.75*lip); }
 `;
 /* what the eye sees through the panes of a traffic car: seats, a driver, a dashboard; three planes and two balls instead of geometry */
 FC.room = `
@@ -19812,7 +19817,8 @@ float fcKeep=1.,fcCoat=0.; if(vFH.w!=0.){ float S=abs(vFH.w); vec3 fo=normalize(
   { vec3 g=raw; float m=min(min(distance(g,vec3(.584,.617,.672)),distance(g,vec3(.686,.723,.775))),min(min(distance(g,vec3(.397,.434,.479)),distance(g,vec3(.738,.768,.807))),min(distance(g,vec3(.254,.275,.318)),distance(g,vec3(.485,.527,.578))))); metal=step(m,.006); }
   diffuseColor.rgb=fcBase; roughnessFactor=fcRough;   // walls get streaks and faded spots, vehicles stay clean
   bool lamp=hi>1.05&&uFK<1.5;
-  if(lamp){ vec3 c=raw/hi; float red=step(c.g*2.,c.r)*step(c.b*2.,c.r); vec2 q=vFP.xy/max(vFH.xy,vec2(.02)); totalEmissiveRadiance+=c*(red>.5?mix(1.1,4.5,vFC.z):.95)*(.35+.75*exp(-dot(q,q)*3.)); diffuseColor.rgb=c*.12; roughnessFactor=.12; }
+  if(lamp){ vec3 c=raw/hi; float red=step(c.g*2.,c.r)*step(c.b*2.,c.r); vec2 q=vFP.xy/max(vFH.xy,vec2(.02)); totalEmissiveRadiance+=c*(red>.5?mix(1.1,4.5,vFC.z):.95)*(.35+.75*exp(-dot(q,q)*3.)); diffuseColor.rgb=c*.12; roughnessFactor=.12;
+    if(vFH.x>0.){ vec3 ld=normalize(-vViewPosition)*vFM; totalEmissiveRadiance*=fcLens(q,ld); } }
   else if(uFK==2.&&hi>.05&&metal<.5){ /* pane of a traffic car */
 #ifndef FC_LITE
     vec3 rd=normalize((-normalize(vViewPosition))*vFM); if(vFH.x>0.){ vec3 rm=fcRoom(clamp(vFP,-vFH.xyz,vFH.xyz)*.999,rd,vFH.xyz,fract(vFC.w)); diffuseColor.rgb=rm*.45; totalEmissiveRadiance+=rm*.16; }
@@ -19829,7 +19835,7 @@ float fcKeep=1.,fcCoat=0.; if(vFH.w!=0.){ float S=abs(vFH.w); vec3 fo=normalize(
     else { if(roughnessFactor<.5)roughnessFactor=min(roughnessFactor,.22); if(roughnessFactor<.5)fcCoat=1.; diffuseColor.rgb*=.97+.06*fract(vFC.w*7.31+.17)+.10*vFC.x; diffuseColor.rgb*=mix(.74,1.10,smoothstep(.1,2.2,vFO.y)); }   /* light above, deeper below */
     if(vFH.x>0.&&rubber<.5){ /* the true brick: joint, rounded edge, light and shade round a stud */
       vec3 d3=vFH.xyz-abs(vFP); d3+=step(.6,an)*9.; float dm=min(d3.x,min(d3.y,d3.z)); vec3 ax=step(d3,vec3(dm+1e-5))*sign(vFP); float f=smoothstep(.30,.05,px);
-      float jo=smoothstep(.014+px*.9,.002,abs(dm))*step(max(vFH.x,max(vFH.y,vFH.z)),20.); diffuseColor.rgb*=1.-.45*jo*mix(.4,1.,f); roughnessFactor=mix(roughnessFactor,.75,jo*f); fcKeep*=1.-.8*jo*f;
+      float jo=smoothstep(.014+px*.9,.002,abs(dm))*step(max(vFH.x,max(vFH.y,vFH.z)),20.); diffuseColor.rgb*=1.-(.45+.25*vFC.x)*jo*mix(.4,1.,f); { float be=smoothstep(.10+px,.03,dm)*(1.-jo)*vFC.x*fcCoat*f; float up=dot(ax,vec3(0.,1.,0.)); diffuseColor.rgb=mix(diffuseColor.rgb,up<-.5?diffuseColor.rgb*.45:diffuseColor.rgb*1.35+.05,be*(up>.5?.9:.55)); } /* the own car: a light rim along the upper edges, a dark one below */ roughnessFactor=mix(roughnessFactor,.75,jo*f); fcKeep*=1.-.8*jo*f;
       bn+=ax*smoothstep(.075,.018,dm)*(1.-jo)*.55*f;
       if(vFH.w<0.&&fo.y>.97&&abs(vFP.y-vFH.y)<.03&&f>0.){ vec2 q=(fract((vFP.xz+vFH.xz)/.6)-.5)*.6; float r=length(q); diffuseColor.rgb*=1.-.45*smoothstep(.29,.175,r)*step(.17,r)*f; } }
 #if ! defined( FC_LITE ) && ! defined( FC_BASE )
@@ -19843,6 +19849,11 @@ float fcKeep=1.,fcCoat=0.; if(vFH.w!=0.){ float S=abs(vFH.w); vec3 fo=normalize(
     clearcoatNormal=normal;
 #endif
   }
+  if(uFK<.5&&vFC.x>.5&&fcCoat>.5){ /* clear coat of the own car: sky over a skyline of houses stands in it, with bright clouds; both glide past while one drives and turns */
+    vec3 V=normalize(vViewPosition),R=(vec4(reflect(-V,normal),0.)*viewMatrix).xyz; vec2 w=cameraPosition.xz*.06; float az=atan(R.x,R.z),F=.05+.95*pow(1.-max(dot(V,normal),0.),5.);
+    float line=.10+.07*sin(az*5.+w.x)+.05*sin(az*13.-w.y),sky=smoothstep(line-.015,line+.03,R.y),c=sin(R.x*6.+R.y*5.+w.x*1.4)*sin(R.z*5.-R.y*3.-w.y*1.2); c=smoothstep(.25,.75,c);
+    float wall=1.-smoothstep(.3,.8,an.y),road=smoothstep(-.75,-.05,R.y),k=sin(R.x*9.+w.x*2.)*sin(R.y*8.+w.y*2.); vec3 gr=mix(vec3(.05),vec3(.62,.59,.54),road*road)+vec3(1.1)*smoothstep(.35,.8,k)*road; /* an upright panel mirrors the road: dark at its foot, lighter towards the horizon */
+    diffuseColor.rgb*=.84*mix(1.,mix(.66,1.10,smoothstep(-1.,1.,vFP.y/max(vFH.y,.05))),wall*step(.001,vFH.x)); totalEmissiveRadiance+=mix(gr*(1.+wall*.6),vec3(.50,.62,.78)+vec3(2.6,2.4,2.1)*c,sky)*(F*.9+.035)*clamp(fcKeep,0.,1.)*(.12+.88*min(uFilm.z,1.)); }
   ${FILM.pass >= 10 ? 'if(uFK<1.5){ float r=1.-abs(dot(normal,normalize(vViewPosition))); r*=r*r*r*(1.-smoothstep(.35,.8,(vec4(normal,0.)*viewMatrix).y)); totalEmissiveRadiance+=vec3(.55,.76,1.)*r*(.40+.20*vFC.x)*(.15+.85*min(uFilm.z,1.)); }   /* sky along the edges: the car stands off from the road */' : ''} }
 `;
 /* the second skin: rubber and joints have none, clean plastic mirrors a little more */
@@ -19865,8 +19876,8 @@ FC.patch = function (m, kind, own) {
   const ob = m.onBeforeCompile, pk = m.customProgramCacheKey;
   m.onBeforeCompile = function (sh, r) { if (ob) ob.call(this, sh, r); if (FC.off) return; Object.assign(sh.uniforms, FC.U.get(this) || U); const need = (s, a, b) => { if (!s.includes(a)) console.error('film cars: no ' + a); return s.replace(a, a + b); };
     let v = need(sh.vertexShader, '#include <common>', '\n' + FC.vp);
-    if (lamp) { v = need(v, '#include <begin_vertex>', '\nvec3 fcq=vec3(0.,0.,1.); fcp=position; fcPose(fcp,fcq); transformed=fcp; vFM=mat3(1.); vFK=uFK;'); sh.vertexShader = v; let f = need(sh.fragmentShader, '#include <common>', '\n' + FC.fp);
-      sh.fragmentShader = need(f, '#include <color_fragment>', `\n{ float hi=max(vColor.r,max(vColor.g,vColor.b)); vec3 c=vColor.rgb/max(hi,.01); float red=step(c.g*2.,c.r)*step(c.b*2.,c.r),wh=step(.5,c.b); vec2 q=vFP.xy/max(vFH.xy,vec2(.02)); float r2=vFH.x>0.?dot(q,q):0.; float ribs=.88+.12*sin(vFP.x*70.); if(hi>1.05&&vFH.w!=0.){ diffuseColor.rgb=c*(red>.5?mix(.62,3.2,vFC.z)*(.40+.85*exp(-r2*2.2)):hi*(.34+.95*exp(-r2*3.2)))*ribs; } }`); return; }
+    if (lamp) { v = need(v, '#include <begin_vertex>', '\nvec3 fcq=vec3(0.,0.,1.); fcp=position; fcPose(fcp,fcq); transformed=fcp; vFM=mat3(1.); vFK=uFK;\n#ifndef USE_INSTANCING\nvFN=position-(inverse(modelViewMatrix)*vec4(0.,0.,0.,1.)).xyz;\n#else\nvFN=vec3(0.,0.,1.);\n#endif\n'); sh.vertexShader = v; let f = need(sh.fragmentShader, '#include <common>', '\n' + FC.fp);
+      sh.fragmentShader = need(f, '#include <color_fragment>', `\n{ float hi=max(vColor.r,max(vColor.g,vColor.b)); vec3 c=vColor.rgb/max(hi,.01); float red=step(c.g*2.,c.r)*step(c.b*2.,c.r),wh=step(.5,c.b); vec2 q=vFP.xy/max(vFH.xy,vec2(.02)); float r2=vFH.x>0.?dot(q,q):0.; float ribs=.88+.12*sin(vFP.x*70.); if(hi>1.05&&vFH.w!=0.){ diffuseColor.rgb=c*(red>.5?mix(.62,3.2,vFC.z)*(.40+.85*exp(-r2*2.2)):hi*(.34+.95*exp(-r2*3.2)))*(vFH.x>0.?fcLens(q,vFN):ribs); } }`); return; }
     v = need(v, '#include <beginnormal_vertex>', '\nfcp=position; fcPose(fcp,objectNormal); vFK=uFK;'); v = need(v, '#include <begin_vertex>', `\ntransformed=fcp;
 #ifdef USE_INSTANCING
 vFM=normalMatrix*mat3(instanceMatrix);
@@ -19956,22 +19967,33 @@ composer.render = (f => function () { try { const t = performance.now(), dt = Ma
 
 /* 60-frames.js */
 if(FILM.on)try{
-/* FRAMES: the 3D picture is drawn at 0.7 of its width and height (half the points), then enlarged by an edge-keeping filter inside the game's own last pass.
-   No extra pass; HUD and menus are not touched. The game's own speed control goes on working below it.
-     A computer with a mouse always keeps the window's own points. When it is slower than 45 pictures a second, FILM.save gives up other things, one step every half second (see below).
+/* FRAMES: how many points the 3D picture has. HUD and menus are not touched.
+     A computer with a mouse always keeps the window's own points.
+     A phone (owner, 28 Dec: "Very bad resolution even on iPhone 17", it was 281 x 612) draws 1.9 points for each point of the page, edges smoothed: 764 x 1661 (2 would pass 350 MB). A weaker one starts at 1.4. Nobody goes below 1.25.
+     A smaller picture is enlarged by an edge-keeping filter inside the game's own last pass (no extra pass).
+     Slower than 45 pictures a second: FILM.save gives up other things first, one step every half second (see below); on a phone the size is the very last step.
      ?frames=0       off, as before          ?frames=.6 .. 1   another size, to compare
      FILM.frames.k   may be changed while the game runs. Two players on one screen, garage and menus stay at full size. */
 {
-  const q = new URLSearchParams(location.search).get('frames'), MOUSE = matchMedia('(pointer:fine)').matches, CARD = PB_gpu(), STRONG = MOUSE && /NVIDIA|GeForce|RTX|Radeon (RX|Pro W)|Apple M/i.test(CARD), want = q === null ? MOUSE ? 1 : .7 : +q;
+  const q = new URLSearchParams(location.search).get('frames'), MOUSE = matchMedia('(pointer:fine)').matches, CARD = PB_gpu(), PHONE = !MOUSE, STRONG = PHONE ? /Apple/i.test(CARD) && (navigator.hardwareConcurrency || 0) >= 4 /* six cores; Safari may round the number down */ : /NVIDIA|GeForce|RTX|Radeon (RX|Pro W)|Apple M/i.test(CARD), want = q === null ? MOUSE || STRONG ? 1 : .75 : +q;
   /* a computer with a mouse gets every point (owner, 28 Dec: "horrible resolution": 1565 x 876 points stretched over 2560 x 1432). Only when the game's own control has gone down does the picture shrink there.
-     Half the points stays the rule for phones. A strong graphics card may also draw the full size of a large screen */
-  if (STRONG) window.__BUD = 5.2e6;
+     A strong graphics card may also draw the full size of a large screen */
+  if (MOUSE && STRONG) window.__BUD = 5.2e6;
   if (MOUSE && store.get('mho_film_gov', 0) !== 2) { store.set('mho_film_gov', 2); GOV.s = 1; GOV.d = 0; if (GOV.on) GOV_apply(1); }   // quality saved while the picture loop ran twice
   /* both of the game's own controls begin by making the picture coarser (28 Dec, owner's laptop: 2048 x 1146 on a screen of 2560 x 1432), and with quality "high" the second one then waits for a size the first never reaches: nothing else was given up at 15 pictures a second */
   if (MOUSE) { GOV_S.length = 1; const s = GOV.s; GOV.s = 1; Object.defineProperty(DRES, 's', { get: () => 1, set() { } }); if (GOV.on && s !== 1) GOV_apply(1); resize(); }
+  /* every touch device started at the game's lowest level (GOV_touchBoot: size .7, level 3), quality "low" allowed one point for a point of the page, and a steady 30 pictures a second counted as "leave it alone": no way up again */
+  if (PHONE) { window.__PR = SET.res === 'std' ? 1.5 : 1.9; GOV_S.length = 1; Object.defineProperty(DRES, 's', { get: () => 1, set() { } }); GOV.s = 1; GOV.d = STRONG ? 2 : 3;
+    if (!store.get('mho_film_ph', 0)) { store.set('mho_film_ph', 1); if (SET.qm === 'low' || SET.qm !== 'auto' && SET.q === 'low') { SET.qm = 'auto'; saveSet(); GOV_set(true); } }   // a "low" kept from earlier is thrown away once
+    applyQuality = (f => function () { const r = f.apply(this, arguments); for (const t of [composer.renderTarget1, composer.renderTarget2]) if (t.samples !== 2) { t.samples = 2; t.dispose(); } return r; })(applyQuality);
+    if (GOV.on) GOV_apply(1); else applyQuality();
+    /* memory: two samples a point (four: 32 MB more, hardly seen at three screen points for two of ours); glow is off at quality "low", its eleven pictures shrink to nothing; the second buffer only ever gets finished squares and needs no depth */
+    const bs = bloom.setSize; let big = true; bloom.setSize = function (w, h) { big = bloom.enabled; return big ? bs.call(this, w, h) : bs.call(this, 8, 8); };
+    composer.render = (f => function () { const A = composer.renderTarget1, B = composer.renderTarget2, two = typeof SP_S !== 'undefined' && SP_S.on; if (bloom.enabled && !big) bloom.setSize(B.width, B.height);
+      if (A.depthBuffer === !two) { A.depthBuffer = A.stencilBuffer = two; if (!two && A.depthTexture) { A.depthTexture.dispose(); A.depthTexture = null; } A.dispose(); } return f.apply(this, arguments); })(composer.render); }
   if (STRONG) resize();
   if (want > 0) {
-    const F = FILM.frames = { k: clamp(want, .5, 1), now: 1 }, PT = new Float32Array([1]), src = { value: new THREE.Vector2(1, 1) }, amt = { value: 0 };
+    const F = FILM.frames = { k: clamp(want, .5, 1), now: 1, least: () => Math.min(1, (PHONE ? 1.25 : .6) / renderer.getPixelRatio()) }, PT = new Float32Array([1]), src = { value: new THREE.Vector2(1, 1) }, amt = { value: 0 };
     /* drops of light are sized in points of the picture: they shrink with it */
     THREE.ShaderLib.points.uniforms.uFrK = { value: PT };
     THREE.ShaderLib.points.vertexShader = THREE.ShaderLib.points.vertexShader.replace('void main() {', 'uniform float uFrK[1];\nvoid main() {').replace('gl_PointSize = size;', 'gl_PointSize = size * uFrK[0];');
@@ -19988,30 +20010,34 @@ if(FILM.on)try{
   void main(){`).replace(probe, 'col/=float(TAPS);}\n    { float fk=uFrA*(1.-smoothstep(.0004,.006,k*length(d)));if(fk>0.)col=max(col+(frUp(vUv)-texture2D(tDiffuse,vUv).rgb)*fk,0.); }');
     m.needsUpdate = true;
     const size = k => { const pr = renderer.getPixelRatio(); composer._pixelRatio = pr * k; composer.setSize(innerWidth, innerHeight); bloom.resolution.set(innerWidth * pr * k / 2, innerHeight * pr * k / 2); SPRSCALE.value = innerHeight * pr * k * .5 / Math.tan(THREE.MathUtils.degToRad(34)); PT[0] = k; F.now = k; amt.value = k < .999 ? 1 : 0; src.value.set(Math.floor(composer.renderTarget1.width), Math.floor(composer.renderTarget1.height)); };
-    /* never under .6 points for a point of the page: the game's own control may already have made the picture small */
-    const goal = () => (typeof SP_S !== 'undefined' && SP_S.on) || !(state === 'roam' || state === 'race' || state === 'countdown') ? 1 : Math.min(1, Math.max(F.k, .6 / renderer.getPixelRatio()));
+    /* never under .6 points for a point of the page, on a phone 1.25 */
+    const goal = () => (typeof SP_S !== 'undefined' && SP_S.on) || !(state === 'roam' || state === 'race' || state === 'countdown') ? 1 : Math.min(1, Math.max(F.k, q !== null ? 0 : F.least()));
     /* the game compares sizes before it renews its buffers: show it the ones it knows, then put ours back only if it renewed them */
     resize = (f => function () { const k = F.now, re = RZ.re; if (k !== 1) composer._pixelRatio = renderer.getPixelRatio(); const r = f.apply(this, arguments);
       if (k !== 1) { if (RZ.re !== re) size(k); else { composer._pixelRatio = renderer.getPixelRatio() * k; SPRSCALE.value *= k; } } return r; })(resize);
     composer.render = (f => function () { const k = goal(); if (k !== F.now) size(k); return f.apply(this, arguments); })(composer.render);
   }
 }
-/* SAVE: what a computer gives up when it is slow, in this order; every step only changes a number, no program is built, no stop
+/* SAVE: what is given up when it is slow, in this order; every step only changes a number, no program is built, no stop
      1 river mirror half the size, every second picture   2 half the steps of haze and sun rays   3 dark corners from 5 looks instead of 12   4 sun shadow 1024 instead of 2048 (races have none: left out there)   5 far things under about 8 points
+     then, phones only: the size, from 1.9 points for each point of the page down to 1.25 in steps of .14; it is also the first thing to come back
+     A steady 30 a second may be the phone's own limit (iOS saving power): then steps cannot help. If all five changed nothing, everything is given back, the full size too (cap)
      FILM.save.n the step now    FILM.save.hold = 0..5 fixes it (?save=)    FILM.save.log what happened */
 const SAVE = FILM.save = { n: 0, max: 5, hold: +(new URLSearchParams(location.search).get('save') ?? -1), log: [], ms: 0 };
-if (matchMedia('(pointer:fine)').matches) {
-  let last = 0, t = 0, n = 0, top = 0, good = 0, wait = 5000, up = -1e9, was = '';
-  const go = (d, now) => { let k = clamp(SAVE.n + d, 0, SAVE.max); if (k === 4 && state !== 'roam') k += Math.sign(d); if (k === SAVE.n) return; SAVE.n = k; SAVE.log.push([Math.round(now), k, +SAVE.ms.toFixed(1), state]); if (SAVE.log.length > 40) SAVE.log.shift(); if (state === 'roam') GFX.t = 0; };
+{ const FR = matchMedia('(pointer:fine)').matches ? null : FILM.frames, kLow = () => FR.k <= FR.least() + .001;
+  let last = 0, t = 0, n = 0, top = 0, low = 1e9, good = 0, wait = 5000, up = -1e9, was = '', same = 0;
+  const go = (d, now) => { if (FR && (d > 0 ? SAVE.n >= SAVE.max : FR.k < 1)) { const k = clamp(FR.k - Math.sign(d) * .075, FR.least(), 1); if (k !== FR.k) { FR.k = k; SAVE.log.push([Math.round(now), SAVE.n, +SAVE.ms.toFixed(1), state, k]); if (SAVE.log.length > 40) SAVE.log.shift(); } return; } let k = clamp(SAVE.n + d, 0, SAVE.max); if (k === 4 && (state !== 'roam' || !renderer.shadowMap.enabled)) k += Math.sign(d); if (k === SAVE.n) return; SAVE.n = k; SAVE.log.push([Math.round(now), k, +SAVE.ms.toFixed(1), state]); if (SAVE.log.length > 40) SAVE.log.shift(); if (state === 'roam') GFX.t = 0; };
   SAVE.tick = now => {
     const d = now - last; last = now; if (d <= 0) return; if (SAVE.hold >= 0) { SAVE.n = SAVE.hold; return; }
-    if (paused || document.hidden || LD.on || LD.busy || !(state === 'roam' || state === 'race') || d > 400) { t = d > 400 && was === state ? 0 : -500; n = top = 0; was = state; return; }   // half a second to settle after a start; one long stop is not slowness
-    was = state; if (t < 0) { t = Math.min(0, t + d); return; } t += d; n++; top = Math.max(top, d); if (t < 500 || n < 4) return;
-    SAVE.ms = (t - top) / (n - 1); t = n = top = 0;   // without the longest one
+    if (paused || document.hidden || LD.on || LD.busy || !(state === 'roam' || state === 'race') || d > 400) { t = d > 400 && was === state ? 0 : -500; n = top = 0; low = 1e9; was = state; return; }   // half a second to settle after a start; one long stop is not slowness
+    was = state; if (t < 0) { t = Math.min(0, t + d); return; } t += d; n++; top = Math.max(top, d); low = Math.min(low, d); if (t < 500 || n < 4) return;
+    SAVE.ms = (t - top) / (n - 1); const even = !!FR && Math.abs(SAVE.ms - 33.3) < 1.5 && top - low < 5; t = n = top = 0; low = 1e9;   // without the longest one
+    if (SAVE.cap) { if (even || SAVE.ms > 25 && SAVE.ms < 36) return; SAVE.cap = false; if (SAVE.ms >= 36) SAVE.noCap = true; }   // it was slowness after all: not concluded a second time
+    if (even && SAVE.n >= SAVE.max) { if (!SAVE.noCap && ++same > 2) { SAVE.cap = true; SAVE.n = same = 0; FR.k = 1; SAVE.log.push([Math.round(now), 0, +SAVE.ms.toFixed(1), 'cap']); } return; } same = 0;
     if (SAVE.ms > 1000 / 45) { good = 0; if (now - up < 12000) { wait = Math.min(80000, wait * 2); up = -1e9; } go(SAVE.ms > 33 ? 2 : 1, now); }
-    else if (SAVE.ms < 18.5) { if ((good += 500) >= wait && SAVE.n) { good = 0; up = now; go(-1, now); } } else good = 0; };
+    else if (SAVE.ms < 18.5) { if ((good += 500) >= wait && (SAVE.n || FR && FR.k < 1)) { good = 0; up = now; go(-1, now); } } else good = 0; };
   frame = (f => function (now) { SAVE.tick(now); return f.apply(this, arguments); })(frame);
-  GOV_feed = (f => function () { if (SAVE.n < SAVE.max && !GOV.d) return; return f.apply(this, arguments); })(GOV_feed);   // "Auto": the game's levels (distance, shadows off) only when all of this was not enough
+  GOV_feed = (f => function () { if (FR) { if (SAVE.n < SAVE.max || !kLow() || SAVE.ms < 22 && GOV.d <= 2) { GOV.good = 0; if (SAVE.n || FR.k < 1 || GOV.d <= 2) return; } } else if (SAVE.n < SAVE.max && !GOV.d) return; return f.apply(this, arguments); })(GOV_feed);   // "Auto": the game's levels (distance, shadows off) only when all of this was not enough
   GFX_shadow = (f => function () { const s = moonL.shadow.mapSize, r = f.apply(this, arguments); if (SAVE.n >= 4 && s.x > 1024) { s.set(1024, 1024); if (moonL.shadow.map) { moonL.shadow.map.dispose(); moonL.shadow.map = null; } } return r; })(GFX_shadow);
 }
 
@@ -21124,9 +21150,11 @@ if (FILM.ladder && FILM.ladder.step > 0 && FILM.pass >= 1) { const C = THREE.Sha
   F.mix.fragmentShader = need(need(F.mix.fragmentShader, 'mix(.25,1.,h.r)', FILM.pass < 5 ? '1.' : 'mix(.42,1.,h.r)'), 'vec3(.004,.004,.012)*(1.-h.r)', FILM.pass < 5 ? 'vec3(0.)' : 'vec3(.010,.016,.034)*(1.-h.r)').replace('if(uStep>3.5)', 'if(uStep>9.)'); L.half.needsUpdate = F.mix.needsUpdate = true;
   let puff = 0; composer.render = (f => function () { if (!puff) scene.traverse(o => { if (o.name === 'ladder' && o.isInstancedMesh && o.material.uniforms && o.material.uniforms.c) { o.count = 0; puff = 1; } }); return f.apply(this, arguments); })(composer.render);   // brown puffs behind the wheels of a car on clean asphalt
 }
-/* the game draws every car a second time, pressed flat, as its shadow. Where a car also throws a real sun shadow (rivals of a city race do not) that is a double: grey stubs beside the blue shadow, and dozens of drawings a picture */
-{ let L = [], n = 0, off = false; composer.render = (f => function () { const now = RO.shadowOn && moonL.castShadow && state === 'roam' && !(typeof SP_S !== 'undefined' && SP_S.on);
-  if (now || off) { if (n++ % 30 === 0 || now !== off) { for (const o of L) o.visible = true; L = []; const add = o => { if (o.userData.a8s && o.parent && o.parent.castShadow) L.push(o); }; ART8.ims.forEach(add); for (const s of ART8.cars) if (s.mesh) s.mesh.traverse(add); } for (const o of L) o.visible = !now; off = now; } return f.apply(this, arguments); })(composer.render); }
+/* the game draws every car a second time, pressed flat, as its shadow. Where a car also throws a real sun shadow that is a double: grey stubs beside the blue shadow, and dozens of drawings a picture */
+{ /* rivals of a city race floated: the game locks castShadow of their parts to "false" with a getter (ART6_noCast), so writing true did nothing. The lock goes, body and wheels throw a shadow */
+  const free = o => { if (!o.isMesh || !o.userData.art6c || o.userData.neCast || [].concat(o.material).some(m => m.transparent || m.isMeshBasicMaterial || m.isShaderMaterial)) return; o.userData.neCast = 1; delete o.castShadow; o.castShadow = true; };
+  let L = [], n = 0, off = false; composer.render = (f => function () { const now = RO.shadowOn && moonL.castShadow && state === 'roam' && !(typeof SP_S !== 'undefined' && SP_S.on);
+  if (now || off) { if (n++ % 30 === 0 || now !== off) { if (now && RO.sp && !RO.sp.done && RO.sp.ai) for (const a of RO.sp.ai) a.g.traverse(free); for (const o of L) o.visible = true; L = []; const add = o => { if (o.userData.a8s && o.parent && o.parent.castShadow) L.push(o); }; ART8.ims.forEach(add); for (const s of ART8.cars) if (s.mesh) s.mesh.traverse(add); } for (const o of L) o.visible = !now; off = now; } return f.apply(this, arguments); })(composer.render); }
 
 }catch(e){console.error('film 80-near.js',e)}
 
@@ -21430,7 +21458,7 @@ if (window.__T) { const s = t => (t / 1000).toFixed(1), stops = (a, b) => LKG.lt
     N.start = `page ${s(n.responseEnd || 0)}, ${r.length} files ${s(Math.max(0, ...r.map(e => e.responseEnd)))}, code read ${s(code)}, ${k.map(b => b[1] + ' ' + s(b[0])).slice(-7).join(', ')}, ready ${s(m)}, programs ${SIDE.menu}, first picture ${SIDE.first} with ${(SIDE.late || []).length} late; stops ${stops(0, m + 2500)}`; }, 100);
   roamLoad = (f => async function () { const t = performance.now(); try { return await f.apply(this, arguments); } finally { const D = DREV, K = (window.__bmk || []).filter(b => b[0] >= t && !/^(hub|xc|frame)/.test(b[1])); N.go = `wait ${D.gateMs}, link ${D.prewMs}, settle ${D.settleMs}, ${renderer.info.programs.length} surfaces${D.hard ? ', limit hit' : ''}; side by side ${SIDE.n} in ${Math.round(SIDE.ms)}, ${SIDE.skip} pictures skipped; ${LATE.st ? `list ${LATE.st.used} of ${LATE.st.list}, ${LATE.st.other} others;` : 'no list;'} stops ${stops(t, 1e12)}`; } })(roamLoad); }
 /* test pages: how fast while playing */
-if (window.__T) { let n = 0, ms = 0, same = 0, last = -1, t0 = performance.now(); frame = (f => function (now) { const a = performance.now(); try { return f(now); } finally { n++; ms += performance.now() - a; if (now === last) same++; last = now; if (a - t0 > 2000) { window.__T.note.speed = `${(n / (a - t0) * 1000).toFixed(0)} pictures a second, script ${(ms / n).toFixed(1)} ms, ${renderer.info.render.calls} calls, ${SET.q}, drawn at ${renderer.domElement.width}x${renderer.domElement.height}${FILM.save ? ', saving step ' + FILM.save.n : ''}${same ? ', TWICE ' + same : ''}`; n = ms = same = 0; t0 = a; } } })(frame); }
+if (window.__T) { let n = 0, ms = 0, same = 0, last = -1, t0 = performance.now(); frame = (f => function (now) { const a = performance.now(); try { return f(now); } finally { n++; ms += performance.now() - a; if (now === last) same++; last = now; if (a - t0 > 2000) { window.__T.note.speed = `${(n / (a - t0) * 1000).toFixed(0)} pictures a second, script ${(ms / n).toFixed(1)} ms, ${renderer.info.render.calls} calls, ${SET.q}, drawn at ${Math.round(composer.renderTarget1.width)}x${Math.round(composer.renderTarget1.height)} on ${renderer.domElement.width}x${renderer.domElement.height}${FILM.save ? (matchMedia('(pointer:fine)').matches ? ', saving step ' : ', phone step ') + FILM.save.n + (FILM.save.cap ? ', the phone itself stops at 30' : '') : ''}${same ? ', TWICE ' + same : ''}`; n = ms = same = 0; t0 = a; } } })(frame); }
 
 }catch(e){console.error('film 98-start.js',e)}
 

@@ -14,10 +14,11 @@ const SCN={
  turn:{k:'kai',t0:1.95,dt:.06,d:t=>({v:t<2?RUN:-RUN,f:t<2?1:-1,q:go(RUN)})},
  turnstand:{k:'kai',t0:.95,dt:.06,d:t=>({v:0,f:t<1?1:-1,q:go(0)})},
  aimrun:{k:'kai',t0:2.0,dt:.77/12,d:t=>({v:RUN,q:{st:'aim',sp:30,freeR:0,freeL:0},shot:(t*5|0)!==((t-1/60)*5|0)})},
- hit:{k:'rusher',t0:.97,dt:.055,d:t=>({v:0,q:t>1&&t<1.2?{st:'hurt',sp:38,freeR:0,freeL:1}:{st:'k_idle',sp:13,freeR:0,freeL:1},hit:Math.abs(t-1)<.0084})},
- herohit:{k:'kai',t0:.97,dt:.06,d:t=>({v:t>1&&t<1.35?-150/67.5:0,q:t>1&&t<1.35?{st:'hurt',sp:30,freeR:0,freeL:0}:go(0)})},
+ hit:{k:'rusher',t0:.97,dt:.085,d:t=>({v:0,q:t>1&&t<1.2?{st:'hurt',sp:38,freeR:0,freeL:1}:{st:'k_idle',sp:13,freeR:0,freeL:1},hit:Math.abs(t-1)<.0084})},
+ herohit:{k:'kai',t0:.97,dt:.06,d:t=>({y:t>1&&t<1.35?4*(t-1)/.35*(1-(t-1)/.35)*.24:0,v:t>1&&t<1.35?-150/67.5:0,q:t>1&&t<1.35?{st:'hurt',sp:30,freeR:0,freeL:0}:go(0)})},
  fall:{k:'gunner',k_:86,cx:-.35,t0:.97,dt:.085,d:t=>({v:0,q:t>1?{st:'limp',sp:10,fallen:t-1,dir:-1,far:.5}:{st:'g_aim',sp:16,freeR:0,freeL:0}})},
- fallrun:{k:'rusher',k_:86,cx:.5,t0:.97,dt:.085,d:t=>({v:t>1?0:3.1,q:t>1?{st:'limp',sp:10,fallen:t-1,dir:1,far:.6}:{st:'k_run',sp:13,freeR:0,freeL:1}})},
+ fallrun:{k:'rusher',k_:74,cx:.8,t0:.97,dt:.085,d:t=>({v:t>1?0:3.1,q:t>1?{st:'limp',sp:10,fallen:t-1,dir:1,far:.6}:{st:'k_run',sp:13,freeR:0,freeL:1}})},
+ dog:{k:'shound',t0:2,dt:.05,sc:1.18,d:t=>t<2.4?{v:3.6,q:{st:'run',sp:12}}:{v:0,q:{st:'run',sp:12,fallen:t-2.4,dir:-1}}},
  idle:{k:'kai',t0:1,dt:.6,d:()=>({v:0,q:go(0)})},
  rusher:{k:'rusher',t0:2,dt:.77/12,d:()=>({v:3.1,q:{st:'k_run',sp:13,freeR:0,freeL:1}})},
  gunner:{k:'gunner',t0:2,dt:.09,d:()=>({v:1.1,q:{st:'g_idle',sp:9,...free}})},
@@ -49,12 +50,12 @@ function strip(out,s,before){const casts=[...(before?[load([before])]:[]),NEW()]
     for(let Y=I.y0;Y<I.y1;Y++)for(let q=0;q<3;q++)I.c[(Y*w+I.x0)*3+q]=.75;figure(I,M,O,m,sc,cam);}n++;});});
  for(let X=0;X<I.w*3;X++)for(let q=0;q<2;q++)if(casts.length>1)I.c[(HH*2-q)*I.w*3+X]=X%3?.1:.8;png(I,out);}
 // ---------- numbers: how far a carrying foot slides (heel or ball, taken from the drawn bone itself), time in the air, knee at landing and push-off, NaN, time a figure
-function check(){const C=NEW(),out=[];let bad=0;for(const s in SCN){const S=SCN[s];let worst=0,sum=0,steps=0,air=0,n=0,lost=0,nan=0,ko=[],kf=[],jump=0,pk=null,hy=null,hd=0,jk=0;const was=[null,null];drive(C,s,(O,m,t,M,sc,q)=>{if(O.some(x=>!isFinite(x))){nan++;return;}if(q.fallen>=0||t<.05)return;n++;{const y=m.hip[1];if(hy!==null){jk=Math.max(jk,Math.abs(y-hy-hd));hd=y-hy;}hy=y;}   /* the street gives the size after the first picture: that one snap is no slide */const B=m.B,c=Math.cos(m.fa),sn=Math.sin(m.fa),G=M.rig;if(!B.F[0].pl&&!B.F[1].pl&&!q.air)air++;
+function check(){const C=NEW(),out=[];let bad=0;for(const s in SCN){const S=SCN[s];let worst=0,sum=0,steps=0,air=0,n=0,lost=0,nan=0,ko=[],kf=[],jump=0,pk=null,hy=null,hd=0,jk=0;const was=[null,null];drive(C,s,(O,m,t,M,sc,q)=>{if(O.some(x=>!isFinite(x))){nan++;return;}if(M.dog)return;if(q.fallen>=0||t<.05)return;n++;{const y=m.hip[1];if(hy!==null){jk=Math.max(jk,Math.abs(y-hy-hd));hd=y-hy;}hy=y;}   /* the street gives the size after the first picture: that one snap is no slide */const B=m.B,c=Math.cos(m.fa),sn=Math.sin(m.fa),G=M.rig;if(!B.F[0].pl&&!B.F[1].pl&&!q.air)air++;
   const kn=[9,12].map(b=>{const a=O.subarray(b*12,b*12+12),e=O.subarray(b*12+12,b*12+24),ux=G.K[0]-G.J[0],uy=G.K[1]-G.J[1],wx=G.A[0]-G.K[0],wy=G.A[1]-G.K[1],d=[0,4,8].map(k=>a[k]*ux+a[k+1]*uy),g=[0,4,8].map(k=>e[k]*wx+e[k+1]*wy);return Math.acos(clamp((d[0]*g[0]+d[1]*g[1]+d[2]*g[2])/(Math.hypot(...d)*Math.hypot(...g)),-1,1))*57.3;});
   for(const i of[0,1]){const f=B.F[i],o=O.subarray((i?14:11)*12),z=(i?-1:1)*G.A[2],at=x=>{const p=[0,4,8].map(k=>o[k]*x+o[k+2]*z+o[k+3]);return[m.x+(p[0]*c+p[2]*sn)*sc,m.z+(-p[0]*sn+p[2]*c)*sc];};const B_=B.res[i][3],r=B_>0?-.06:.13+.07*(x=>x*x*(3-2*x))(clamp((-B_-.2)/.8,0,1)),now={pl:f.pl&&!q.air,r,p:at(r)},w=was[i];
    if(w&&w.pl&&now.pl){const e=at(w.r),d=Math.hypot(e[0]-w.p[0],e[1]-w.p[1])*100;/* the point of the sole he stood on a moment ago */now.s=(w.s||0)+d;worst=Math.max(worst,now.s);}if(w&&!w.pl&&now.pl){steps++;ko.push(kn[i]);}if(w&&w.pl&&!now.pl){sum+=w.s||0;lost++;kf.push(pk?pk[i]:kn[i]);}was[i]=now;}
   if(pk)jump=Math.max(jump,Math.abs(kn[0]-pk[0]),Math.abs(kn[1]-pk[1]));pk=kn;});const av=a=>a.length?Math.round(a.slice(-6).reduce((x,y)=>x+y,0)/Math.min(6,a.length)):'-';if(nan||worst>1)bad++;
-  console.log(s.padEnd(10),'slide worst',worst.toFixed(2),'cm  mean',(sum/Math.max(1,lost)).toFixed(2),'cm | steps',steps,'| both feet off',Math.round(air/n*100)+' %','| knee at landing',av(ko),'push-off',av(kf),'| most a knee turns in 1/60 s',Math.round(jump),'| hip jolt',(jk*100).toFixed(1),'cm',nan?'| NaN '+nan:'');}
+  console.log(s.padEnd(10),'slide worst',worst.toFixed(2),'cm  mean',(sum/Math.max(1,lost)).toFixed(2),'cm | steps',steps,'| both feet off',Math.round(air/(n||1)*100)+' %','| knee at landing',av(ko),'push-off',av(kf),'| most a knee turns in 1/60 s',Math.round(jump),'| hip jolt',(jk*100).toFixed(1),'cm',nan?'| NaN '+nan:'');}
  const M=C.build('kai'),m={x:0,z:0,fa:0,seed:.2},t0=process.hrtime.bigint();for(let i=0;i<30000;i++){m.x+=RUN/60;C.pose(M,m,{st:'run',sp:12,vx:RUN,vz:0,t:i/60,face:1,freeR:1,freeL:1},1/60);}console.log('time a figure',(Number(process.hrtime.bigint()-t0)/3e10).toFixed(4),'ms',bad?'FAIL '+bad:'PASS');process.exitCode=bad?1:0;}
 // joint angles of the drawn bones over the last step cycle, for qa/walk-curves.py: thigh and foot from upright, knee
 function angles(s){const C=NEW(),o=[];drive(C,s,(O,m,t,M)=>{const G=M.rig,d=(b,p,q)=>{const a=O.subarray(b*12),x=p[0]-q[0],y=p[1]-q[1],z=p[2]-q[2];return[a[0]*x+a[1]*y+a[2]*z,a[4]*x+a[5]*y+a[6]*z];},T=d(9,G.K,G.J),S=d(10,G.A,G.K),F=d(11,[1,0,0],[0,0,0]),g=v=>Math.atan2(v[0],-v[1])*57.2958;o.push([m.B.ph,g(T),g(T)-g(S),Math.atan2(F[1],F[0])*57.2958]);});return o.slice(-46);}

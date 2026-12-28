@@ -126,7 +126,7 @@ artfix|4|wiring fixes for painted art: flat backgrounds keyed out at |artfix,art
 athens2|11|NOT BUILT since 22 Oct 2026 (C5: procedural Athens fallback |-
 bossfix|2|boss arena textures tiled at native size (not one 128 px pic|bossfix,bossfix
 cleanlook|2|the picture looks painted, not pasted: no light discs behind|clean,clean
-film|15|the film look (owner, 28 Dec 2026: "Nightrun replace with th|-
+film|20|the film look (owner, 28 Dec 2026: "Nightrun replace with th|-
 flysfx|11|flight sound set (player shots by weapon type and level, ene|flysfx,flysfx
 focus|5|FOCUS MODE: the title offers FLIGHT, ON FOOT, SETTINGS only |focus,focus
 footlab|21|LAB > ON FOOT: the Zeil street stage in a sandbox (jump to a|footlab,footlab,footlab
@@ -139,10 +139,11 @@ lab3|32|SHEET TESTER in the Lab (both viewers): try your own sprite |lab3,lab3
 lazyart|2|pictures load when the game first needs them, not all at onc|lazyart,lazyart,preload
 library|4|the owner's whole music library is used: one song per story |library,library
 multhud|4|R3, the score multiplier is on screen in HUD Minimal (flight|multhud
+people-new|19|PEOPLE of the new street (STREET-PLAN.md): who am I, who is |-
 preload|6|a flight stage does not start until its ship sheets, backdro|preload,preload
 pure|20|?pure=1: the flight frame is only the owner's pictures drawn|purelook,purelook,pure
 pureboss|13|?pure=1 bosses, gate pylons and enemy shots from the owner's|purelook,pure
-purefoot|20|the street drawn with the owner's art only: painted backdrop|footmove,footmove,footmove
+purefoot|21|the street drawn with the owner's art only: painted backdrop|footmove,footmove,footmove
 puremusic|14|the song plays clean, nothing filters, ducks, cuts or covers|pure,pure
 slice|8|stages 1-3 (Normal story) play a hand-authored, bar-timed sc|slice,slice
 snappy|1|your shots fly fast: every player bullet leaves at 1.8x spee|snappy,snappy
@@ -163,3 +164,5 @@ streethard|8|Street hard: the one street stage becomes a fight to think a|street
 streetmelee|3|Street knife combo: KNIFE again within 0.35 s of a swing cha|combo,combo
 streetreach|4|Street melee reach: a melee hit lands only when the attacker|reach,reach
 ui2|8|one menu style: one plate shape (rounded rectangle), one fon|ui2,ui2
+way-new|26|the new "zeil" street, WAY part: goal line, distance + arrow|-
+world-new|26|the new Zeil street (STREET-PLAN.md, WORLD): one layout for |-

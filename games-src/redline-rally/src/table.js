@@ -238,7 +238,7 @@ function drawTags() {
   list.forEach(function (t, k) {
     var e = box.children[k], w = e.offsetWidth, hh = e.offsetHeight, r = 38 * ks + 7, sx = 0, sy = t.dy || 0, up = t.side ? -62 * ks : 0; if (t.side) { if (Math.abs(t.side[0]) > Math.abs(t.side[1])) sx = (r + w / 2) * Math.sign(t.side[0]); else sy = (r + hh / 2) * Math.sign(t.side[1]); }
     var x = (t.x - c.x) * c.s + MAP.W / 2 + sx - w / 2, y = (t.y - c.y) * c.s + MAP.H / 2 + up + sy - hh / 2;
-    if (sx && Math.max(side - x, x + w - MAP.W + side) > r) y -= r + hh / 2;   /* no room beside the sign: over it */
+    if (sx && Math.max(side - x, x + w - MAP.W + side) > (isWide() ? r : 4)) y -= r + hh / 2;   /* no room beside the sign: over it */
     x = Math.max(side, Math.min(MAP.W - w - side, x)); y = Math.max(top, Math.min(MAP.H - hh - low, y));
     for (var g = 0; g < 6; g++) { var o = put.filter(function (r) { return x < r.x + r.w + 4 && x + w > r.x - 4 && y < r.y + r.h + 3 && y + hh > r.y - 3; })[0]; if (!o) break; y = o.y + o.h + 4; if (y + hh > MAP.H - low) y = o.y - hh - 4; }
     put.push({ x: x, y: y, w: w, h: hh }); e.style.translate = Math.round(x) + 'px ' + Math.round(y) + 'px'; e.style.visibility = (t.x - c.x) * c.s + MAP.W / 2 < -260 || (t.x - c.x) * c.s > MAP.W / 2 + 260 || (t.y - c.y) * c.s + MAP.H / 2 < -260 || (t.y - c.y) * c.s > MAP.H / 2 + 260 ? 'hidden' : '';

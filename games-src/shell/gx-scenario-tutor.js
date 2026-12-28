@@ -70,7 +70,7 @@
   function over() { return C.dock === 'top' && !!C.overBar; }
   // overBar: the card stands in the top bar's place, and the game rests whenever the card asks something (picker, win, fail): one voice at a time
   function rest() {
-    if (!C.overBar) return; var on = S.open && over(), r = on && S.phase !== 'play', de = D.documentElement, app = $('.gx-app');
+    if (!C.overBar) return; var on = S.open && over(), r = S.open && S.phase !== 'play', de = D.documentElement, app = $('.gx-app');
     de.classList.toggle('gxst-over-bar', on); de.classList.toggle('gxst-rest', r); if (app) app.inert = r;
   }
   function render() {
@@ -88,7 +88,7 @@
     var hd = mk('div', 'gxst-hd');
     hd.appendChild(mk('b', null, S.phase === 'picker' ? 'Learn by playing' : (S.i + 1) + '/' + C.scenarios.length + ' ' + s.title));
     hd.appendChild(mk('span', 'gxst-sp'));
-    if (!over()) hd.appendChild(btn('gxst-ib', '–', 'Minimise', function () { S.min = true; render(); }));
+    if (!C.overBar || S.phase === 'play') hd.appendChild(btn('gxst-ib', '–', 'Minimise', function () { S.min = true; render(); }));
     hd.appendChild(btn('gxst-ib', '×', 'Close', function () { GXST.close(); }));
     W.appendChild(hd);
     var ft = mk('div', 'gxst-ft');
