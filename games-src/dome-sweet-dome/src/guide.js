@@ -24,7 +24,7 @@ function topic(S, q) { // the first thing on the table that was not met yet
   switch (q.k) {
     case 'mix': return one('mix', '#btns .go', 'Turnip Field: meals pay for missing coins.');
     case 'work': return one('plans', '#plates .lit', 'Coins build plans. Their people move in.') || one('buttons', '#btns .go', 'Or do one thing. Buildings help.') || (S.G.mishap || F.stage > 1 ? one('meals', '[data-g=meals]', 'Dinner: one meal for every building.') : null) || (S.G.deck.length > 4 && S.G.mishap > 1 ? one('pile', '#pile', 'All these come again. Tap to look.') : null) || (p.b.length > 3 ? one('rival', '.riv', 'Tap a rival to look inside.') : null);
-    case 'place': return one('crate', '#plates .lit', $('#plates em') ? 'Marked ones can use a crate.' : 'Keep it. Some cards pay for crates.'); case 'raze': return one('raze', '#plates .lit', 'Its people come out. Then some leave.'); case 'favour': return one('favour', '#btns .go', 'It comes back every round, for you.');
+    case 'place': return one('crate', '#plates .lit', $('#plates em') ? 'Marked ones can use a crate.' : 'Any will do. Some cards pay for crates.'); case 'raze': return one('raze', '#plates .lit', 'Its people come out. Then some leave.'); case 'favour': return one('favour', '#btns .go', 'It comes back every round, for you.');
     case 'may': return one('may', '#btns .go', 'You may. You do not have to.'); case 'discard': return one('discard', '#plates .lit', 'Thrown away plans may come back.');
   } return null;
 }

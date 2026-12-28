@@ -57,7 +57,7 @@ function rivals() {
 }
 function goods(hot) {
   var p = shown.p[0], v = { coins: p.coins, meals: p.meals, plans: p.n, crates: crates(p), people: p.people };
-  $('#goods').innerHTML = ['coins', 'meals', 'crates', 'people'].map(function (k) { return '<button type="button" class="chip' + (hot === k ? ' hot' : '') + '" data-g="' + k + '" >' + icon(k) + '<b>' + v[k] + '</b>' + '<small>' + (k === 'people' ? 'go first' : v[k] === 1 ? k.slice(0, -1) : k) + '</small></button>'; }).join('') + (window.DSDHand ? DSDHand.drawer() : '');
+  $('#goods').innerHTML = ['coins', 'meals', 'crates', 'people'].map(function (k) { return '<button type="button" class="chip' + (hot === k ? ' hot' : '') + '" data-g="' + k + '" >' + icon(k) + '<b>' + v[k] + '</b>' + '<small>' + (k === 'people' ? 'leave first' : v[k] === 1 ? k.slice(0, -1) : k) + '</small></button>'; }).join('') + (window.DSDHand ? DSDHand.drawer() : '');
   $('#flat .num').textContent = total(p); $('#pile b').textContent = shown.deck; $('#pile span').textContent = shown.deck === 1 ? 'card left' : 'cards left'; aim(); recap();
 }
 var since = []; // what the cards did to my people since my last answer; stays in the sky of my globe until I answer
