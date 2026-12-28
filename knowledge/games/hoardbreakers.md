@@ -13,6 +13,8 @@ Paper craft, 3D behind ?look=. Why: owner: "Yes, paper craft" 22 Dec.
 - 22 Dec 18:22: "plays well ... include now all the expansions". 22 Dec: inventory "not a spreadsheet".
 - 27 Dec: "I like the current 3js implemented". 28 Dec: "can get the advantage of 3d".
 
+- 28 Dec, candle light on his iPhone: "Very cluttered" (about 14 groups of things on the screen at once).
+
 ## What works
 - Plays well; box E added 28 Dec, off by default.
 

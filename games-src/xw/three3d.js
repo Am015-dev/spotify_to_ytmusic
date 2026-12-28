@@ -379,6 +379,7 @@ function rockGeo(R,seed,det,prof){const g=mergeVerts(new THREE.IcosahedronGeomet
   const U=new Float32Array(P.count*2);for(let i=0;i<P.count;i++){v.fromBufferAttribute(P,i).normalize();U[i*2]=Math.atan2(v.z,v.x)/(2*PI)+.5;U[i*2+1]=v.y*.5+.5}g.setAttribute('uv',new THREE.BufferAttribute(U,2));return g}
 function rockMat(){if(V3.rockM)return V3.rockM;const R=rockMaps();V3.rockM=new THREE.MeshStandardMaterial({color:0x9a8c80,vertexColors:true,roughness:.93,metalness:.04,envMapIntensity:.4});return V3.rockM}
 function rockMesh(o,idx){const seed=Math.round(o.x*7+o.y*13)+idx*101;const gr=glbOn()&&V3.glbR['rock'+(idx%3)];let m;if(gr){m=gr.clone(true);m.scale.setScalar(S3(o.r)*1.05)}else{const geo=rockGeo(S3(o.r)*1.05,seed,V3.q==='low'?3:5,o);m=new THREE.Mesh(geo,rockMat());m.castShadow=true;m.receiveShadow=true}
+  if(XWF.on)return XWF.rock(m,o);
   // flat like the cardboard rock it stands for: always lower than any hull, so it can never cover a ship
   const hh=new THREE.Box3().setFromObject(m);m.scale.y*=1.4/Math.max(.1,hh.max.y-hh.min.y);m.position.copy(W(o.x,o.y,.75));return m}
 // the engine hum (GA sample 'engine_loop') plays while any ship flies a maneuver; one copy at most, faded in and out
@@ -464,7 +465,7 @@ function arcFan(s,arc,rmax,col){col=XWF.ink(col);const g=new THREE.Group();if(/^
   const span=arc==='T'?Math.PI:arc==='H'?Math.PI/2:Math.PI/4;
   for(let r=3;r>=1;r--){if(r>rmax)continue;const pts=mk(r,span,s.h);const v=[],uv=[];for(let i=1;i<pts.length-1;i++){v.push(pts[0].x,pts[0].y,pts[0].z,pts[i].x,pts[i].y,pts[i].z,pts[i+1].x,pts[i+1].y,pts[i+1].z);uv.push(0,0,1,0,1,0)}
     const shp=new THREE.BufferGeometry();shp.setAttribute('position',new THREE.Float32BufferAttribute(v,3));shp.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
-    g.add(new THREE.Mesh(shp,new THREE.ShaderMaterial({uniforms:{col:{value:new THREE.Color(col)},op:{value:.05+.05*(4-r)}},transparent:true,depthWrite:false,side:THREE.DoubleSide,vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    g.add(new THREE.Mesh(shp,new THREE.ShaderMaterial({uniforms:{col:{value:new THREE.Color(col)},op:{value:(.05+.05*(4-r))*XWF.fan}},transparent:true,depthWrite:false,side:THREE.DoubleSide,vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
       fragmentShader:'uniform vec3 col;uniform float op;varying vec2 vUv;void main(){float a=op*(.5+.5*vUv.x)+pow(vUv.x,40.)*.12;gl_FragColor=vec4(col,a);\n#include <colorspace_fragment>\n}'})));
     g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts.slice(1)),new THREE.LineBasicMaterial({color:col,transparent:true,opacity:.55,depthWrite:false})))}
   const e=mk(3,span,s.h);g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([e[1],e[0],e[e.length-1]]),new THREE.LineBasicMaterial({color:col,transparent:true,opacity:.8,depthWrite:false})));return g}
