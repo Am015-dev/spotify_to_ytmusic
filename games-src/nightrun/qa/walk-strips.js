@@ -29,7 +29,7 @@ const SCN={
  punch:{k:'kai',t0:.97,dt:.045,d:t=>{const u=(t-1)%.3,s=Math.floor((t-1)/.3)&1;return{v:0,q:t<1||t>1.6?go(0):{st:u<.04?'k_wind':(s?'punchL':'punchR'),sp:u<.2?46:18,freeR:0,freeL:0}};}},
  charge:{k:'heavy',t0:.8,dt:.09,sc:1.31,d:t=>t<1?{v:0,q:{st:'h_wind',sp:9,freeR:0,freeL:0}}:t<1.6?{v:5,q:{st:'h_charge',sp:22,freeR:0,freeL:1}}:{v:0,q:{st:'h_open',sp:9,freeR:1,freeL:1}}},
  jump:{k:'kai',t0:.9,dt:.075,k_:78,d:t=>{const u=(t-1)/.55;return{v:RUN,y:u>0&&u<1?4*u*(1-u)*1.1:0,q:u>0&&u<1?{st:u<.5?'rise':'fall',sp:16,freeR:0,freeL:0,legs:u<.5?[[.30,.36,-.25],[-.30,.10,-.9]]:[[.20,.16,.15],[-.20,.12,-.4]]}:go(RUN)};}}};
-function drive(C,s,each){const S=SCN[s],M=C.build(S.k),m={x:0,z:0,vx:0,vz:0,fa:0,yy:0,seed:.37,off:0},dt=1/60;let t=0,x=0,air=0,was=0;const end=S.t0+S.dt*12+.02;
+function drive(C,s,each){const S=SCN[s],M=C.build(S.k),m={k:S.k,x:0,z:0,vx:0,vz:0,fa:0,yy:0,seed:.37,off:0},dt=1/60;let t=0,x=0,air=0,was=0;const end=S.t0+S.dt*12+.02;
  for(;t<end;t+=dt){const d=S.d(t),f=d.f||1,sc=S.sc||1;x+=d.v*dt;const k=1-Math.exp(-dt*22);m.vx=mix(m.vx,clamp((x-m.x)/dt,-13,13),k);m.x=x;m.face=f;m.fa+=((f<0?-Math.PI:0)-m.fa)*(1-Math.exp(-dt*15));m.yy=d.y||0;
   const q=Object.assign({vx:m.vx*f,vz:0,t,face:f},d.q);if(q.fallen>=0)q.vx=0;const up=(d.y||0)>0;air=mix(air,up?1:0,1-Math.exp(-dt*(up?26:18)));q.air=air<.02?0:air;if(was&&!up)q.land=2.6;was=up;
   m.rec=(m.rec||0)*Math.exp(-dt*16);if(d.shot)m.rec=1;q.rec=m.rec;if(d.hit){m.hit=t;m.hd=-f;m.vy=(m.vy||0)-.9;}

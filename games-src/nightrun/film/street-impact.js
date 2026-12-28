@@ -14,16 +14,16 @@ window.STREETIMPACT=function(K){const{S,ME,LI,PT,OUT,last,now,dt,light,part,spla
  const kick=k=>{if(!still){last.kick=now;last.kp=k;}};
  const drops=(x,y,z,dir,n,v,c,w=.013)=>{for(let i=0;i<n;i++)part('d',x,y,z,dir*R(.25,1)*v+R(-.6,.6),R(-.1,.75)*v*.7,R(-.5,.5)*v*.6,R(.25,.6),c,w);};
  const smoke=(x,y,z,vx,n,w,c)=>{if(!clear(x,y))return;for(let i=0;i<n;i++)part('m',x+R(-.03,.03),y,z,vx*R(.3,1),R(.15,.5),R(-.2,.2),R(.5,1.0),c,w*R(.7,1.2),-.3);};
- for(const p of PT)if(!p.i){p.i=1;if(p.k==='c'){p.w=.008;p.c=[2.2,1.35,.38];}else if(p.k==='s')p.w*=.55;else if(p.k==='f'&&p.l<.08)p.l=0;}for(const f of OUT)f.hit*=.3;
+ for(const p of PT)if(!p.i){p.i=1;if(p.k==='c'){p.w=.008;p.c=[2.2,1.35,.38];}else if(p.k==='s')p.w*=.36;else if(p.k==='f'&&p.l<.08)p.l=0;}for(const f of OUT)f.hit*=.08;
  // two who fight stand apart and beside each other, so that one sees who hits whom: the drawing gives way, place and reach stay the game's
  if(hero)for(const f of OUT){const m=f.m;if(!m||f.hero||!f.M.m.rig||f.M.m.dog)continue;let g=GAP.get(m);if(!g)GAP.set(m,g={x:0,z:0});if(!BOD.some(b=>b.m===m)){const d=m.x-hero.x,near=Math.max(0,1-Math.max(0,abs(d)-.9)/1.1)*(abs(m.z-hero.z)<1.2?1:0),k=last.gap?1:1-Math.exp(-dt*9),s=d<0?-1:1;g.x+=(near*s*Math.max(0,1.12-abs(d))-g.x)*k;g.z+=(near*.34-g.z)*k;}f.x+=g.x;f.z+=g.z;if(m.muz&&!BOD.some(b=>b.m===m)){m.muz[0]+=g.x;m.muz[2]+=g.z;}}   // so near, sparks and cases are thin
  for(const l of LI)if(l.t===now&&!l.i){l.i=1;if(l.p===14||l.p===13)l.p*=.16;}   // the old white hit light hid the body that bends
  // a shot: for two pictures it is the lamp of the room, then case and smoke
- const muzzle=(h,d,c,big)=>{light(h[0]+d*.15,h[1]+.05,h[2]+.30,c,(big?30:21),.05);FX.push({k:'m',x:h[0]+d*.05,y:h[1],z:h[2],d,c,t:now,l:.042,a:R(0,6),b:big?1.25:1});smoke(h[0]+d*.25,h[1]+.03,h[2],d*1.2,big?3:2,.09,[.075,.07,.075]);};
+ const muzzle=(h,d,c,big)=>{light(h[0]+d*.15,h[1]+.05,h[2]+.30,c,(big?30:21),.05);light(h[0]+d*2.4,h[1]+.25,h[2]+.5,c,big?13:9,.05);FX.push({k:'m',x:h[0]+d*.05,y:h[1],z:h[2],d,c,t:now,l:.042,a:R(0,6),b:big?1.25:1});smoke(h[0]+d*.25,h[1]+.03,h[2],d*1.2,big?3:2,.09,[.075,.07,.075]);};
  if(last.lst!==lst){lst=last.lst;if(hero&&hero.muz&&lst===now){muzzle(hero.muz,S.P.facing<0?-1:1,[1,.50,.16],S.P.w!=='pistol');}}
  for(const e of S.E){const m=ME.get(e);if(!m)continue;const r=m.rec||0;if(r>(rec.get(m)||0)+.4&&m.muz&&!e.dead)muzzle(m.muz,e.facing<0?-1:1,[1,.30,.12],0);rec.set(m,r);
   // a blow: white spikes at the point, water flies off the coat, he folds round it (cast)
-  const h=e._a3;if(m.hit===now&&h&&!last.gap){const G=GAP.get(m)||{x:0,z:0},y=h.mel?1.22:1.28,x=m.x+G.x-h.dir*.14,mz=m.z+G.z;drops(x+h.dir*.2,y,mz,h.dir,h.mel?16:10,h.mel?6:4,[.55,.62,.78],.0055);drops(x+h.dir*.2,y+.15,mz,h.dir,h.mel?8:9,4.2,[.60,.035,.03],.008);FX.push({k:'b',x,y,z:mz+.22,d:h.dir,t:now,l:h.mel?.075:.05,a:R(0,6),b:h.mel?1:.55});if(h.mel){kick(.085);const B=m.B;if(B&&B.fov!==undefined&&abs(B.fov)<8)B.fov=(B.blow||-1)*13;splash(m.x-h.dir*.1,m.z,.9,6);}}}
+  const h=e._a3;if(m.hit===now&&h&&!last.gap){const G=GAP.get(m)||{x:0,z:0},y=h.mel?1.22:1.28,x=m.x+G.x-h.dir*.14,mz=m.z+G.z;drops(x+h.dir*.2,y,mz,h.dir,h.mel?16:10,h.mel?6:4,[.55,.62,.78],.0055);drops(x+h.dir*.2,y+.15,mz,h.dir,h.mel?8:9,4.2,[.60,.035,.03],.008);FX.push({k:'b',x,y,z:mz+.22,d:h.dir,t:now,l:h.mel?.045:.035,a:R(0,6),b:h.mel?.62:.45});if(h.mel){kick(.085);const B=m.B;if(B&&B.fov!==undefined&&abs(B.fov)<8)B.fov=(B.blow||-1)*13;splash(m.x-h.dir*.1,m.z,.9,6);}}}
  // a shot that ends: on a man (above), on a parked car behind him, else it rips up the wet road
  for(const b of pb)if(S.pb.indexOf(b)<0&&!last.gap){const x=X(b.x),y=Y(b.y),z=Z(b.z),d=sgn(b.vx);if(S.E.some(e=>e._a3&&abs(e._a3.t-S.time)<.05&&abs(X(e.x)-x)<1.2))continue;
   const c=W.cars.find(c=>!c.siren&&abs(c.x-x)<.85&&c.z>-9);
@@ -31,7 +31,7 @@ window.STREETIMPACT=function(K){const{S,ME,LI,PT,OUT,last,now,dt,light,part,spla
   else{for(let i=0;i<10;i++)part('s',x,.03,z,d*R(1,6),R(.6,3.6),R(-1.6,1.6),R(.12,.4),[9,4.6,1.3],R(.009,.016));splash(x,z,1.1,10);smoke(x,.10,z,d*.6,2,.13,[.05,.052,.06]);}}
  pb=S.pb.slice();
  // steps: a low crown, thrown back by the run
- for(const f of FEET){if(f.t<=foot||f.t!==now)continue;for(let i=0,n=Math.round(9*f.k);i<n;i++){const a=R(0,6.283),v=R(.5,1.5)*f.k;part('d',f.x+Math.cos(a)*.07,.03,f.z+Math.sin(a)*.07,Math.cos(a)*v-(hero&&abs(hero.x-f.x)<1.2?hero.vx*.22:0),R(1.0,2.7)*f.k,Math.sin(a)*v,R(.2,.42),[.62,.70,.84],.010);}FX.push({k:'r',x:f.x,z:f.z,t:now,l:.55,b:f.k});}
+ for(const f of FEET){if(f.t<=foot||f.t!==now)continue;for(let i=0,n=Math.round(9*f.k);i<n;i++){const a=R(0,6.283),v=R(.5,1.5)*f.k;part('d',f.x+Math.cos(a)*.07,.03,f.z+Math.sin(a)*.07,Math.cos(a)*v-(hero&&abs(hero.x-f.x)<1.2?hero.vx*.22:0),R(1.0,2.7)*f.k,Math.sin(a)*v,R(.2,.42),[.62,.70,.84],.010);}f.k*=.6;}   // water, not a mark: the drops tell the step, the ring stays faint
  foot=now;
  // a man goes down: the road answers
  for(const b of BOD)if(b.hitg&&!fell.has(b)){fell.add(b);if(last.gap)continue;const G=GAP.get(b.m)||{x:0,z:0},x=b.x+G.x+b.dir*b.f*(.5+Math.min(b.far||0,1.6)*1.6),z=b.z+G.z;kick(.06);smoke(x,.12,z,b.dir*b.f,3,.26,[.05,.055,.07]);for(let i=0;i<44;i++){const a=R(0,6.283),v=R(1,3);part('d',x+R(-.7,.7),.03,z+R(-.25,.25),Math.cos(a)*v*1.2,R(1.2,3.8),Math.sin(a)*v*.7,R(.25,.5),[.62,.70,.84],.012);}FX.push({k:'r',x,z,t:now,l:.7,b:2.2});}
