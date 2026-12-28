@@ -57,3 +57,8 @@ Status: ready, running, look (coordinator looks), owner (waits for his yes), blo
 | 52 | Nightrun: ON FOOT pressed before loading ended restarted the loading for ever (stuck at 25 %, old drawing stayed) | done 23:26, shown old against new page (`!booting` in F.lend, film.js) | - |
 | 53 | nightrun-flight-shot: first 25 s of the flight beside real games (F1, F3), `?shot=1` | running | proof/flight-shot/cameras.jpg about 23:55 |
 | 54, 55 | overdrive-alive: part 1 drive (slide, smoke, marks, camera, rivals), part 2 picture (washed out, faults of FINISH-REPORT 5) | running | proof/alive/ about 23:58 |
+| 56 | nightrun-shots: owner 23:35 "Bullets make no sense they are everywhere"; straight lines from a seen shooter, truth, order (`?shots=2`) | running | proof/flight-shots about 00:10 |
+| 57 | overdrive-cull: owner 23:33 "Very bad rendering": road, ground, houses missing on the iPhone; repeated here, module off since 23:39, page renewed | running | cause about 00:05 |
+| 58 | nightrun-weapons: owner 23:37 "Weapons and upgrade not doing anything"; first a measured table, then each one seen | running | TABLE.md about 00:08 |
+| 48 | seen 23:43 as an iPhone: on the phone the story text and GO RIGHT lie over the hero (head behind the text), the full-screen note covers the buttons for 14 s and more; the picture ends at 600 of 874 | tell part 1 at the hand-over, else a small job | - |
+| 53 | seen 23:43: steps 1 to 3 very good on the phone; on the test page with `&shot=1`, link given to the owner without a score | judge number about 00:10 | - |

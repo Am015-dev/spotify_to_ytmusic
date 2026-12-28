@@ -8,7 +8,7 @@ const PL0=STREETPLACE,GS=STREETGLSL,{HW,FP,BK,FK,LANE,WORDS}=PL0;
 // one line a stretch: cold, warm, haze (linear light), at most two words
 const STRETCH=[
  {co:[.10,.36,1.0],wa:[1,.42,.08],hz:[.010,.050,.130],w:['HOTEL','BAR']},
- {co:[.62,.05,.07],wa:[1,.16,.05],hz:[.120,.010,.014],w:['GARAGE']},
+ {co:[.30,.25,.36],wa:[1,.13,.05],hz:[.085,.008,.012],w:['GARAGE']},
  {co:[.16,.22,1.0],wa:[1,.16,.46],hz:[.030,.030,.140],w:['KINO','RADIO']},
  {co:[.50,.20,.07],wa:[1,.50,.10],hz:[.120,.045,.010],w:['NUDELN']},
  {co:[.05,.62,.55],wa:[.86,1,.80],hz:[.008,.085,.075],w:['APOTHEKE']},
@@ -17,7 +17,7 @@ const mix=(a,b,k)=>a+(b-a)*k,mx=(a,b,k)=>a.map((v,i)=>mix(v,b[i],k)),clamp=(v,a,
 let PP=[0],FIRE=null;
 const at=x=>{let i=0;PP.forEach((p,k)=>{if(x>=p)i=k;});const a=STRETCH[i],b=STRETCH[Math.min(i+1,5)],n=PP[i+1],k=n===undefined?0:clamp((x-n+6)/6,0,1);return{co:mx(a.co,b.co,k),wa:mx(a.wa,b.wa,k),hz:mx(a.hz,b.hz,k)};};
 // called once a picture: all light, haze and signs take their two colours from here; the fire is drawn here too
-function light(U,cx,spr){const c=at(cx);U.CO=c.co;U.WA=c.wa;U.HZ=c.hz;U.TINT=c.co.map(v=>v*.8+.06);U.AM=c.co.map(v=>v*.085+.012);U.KC=c.wa.map(v=>(v*.8+.2)*2.6);
+function light(U,cx,spr){const c=at(cx);U.CO=c.co;U.WA=c.wa;U.HZ=c.hz;U.TINT=c.co.map(v=>v*.8+.06);U.AM=c.co.map(v=>v*.085+.012);U.KC=c.co.map((v,i)=>mix(v*.75+.25,c.wa[i]*.8+.2,.38)*2.1);
  if(FIRE&&Math.abs(FIRE.x-cx)<40){const T=U.T,f=FIRE,fr=x=>x-Math.floor(x);for(let i=0;i<26;i++){const u=fr(T*(.9+.35*fr(i*.37))+i*.381),s=i*2.4,w=.36*(1-u)*(.7+.6*fr(i*.71)),x=f.x+(fr(i*.618)-.5)*1.5*(1-.6*u)+.10*Math.sin(T*6+s),k=(1-u)*Math.min(1,u*7);spr([x,f.y+u*1.5,f.z+(fr(i*.31)-.5)*.8],0,w+.12,[2.4*k,(.95*(1-u)+.12)*k,.16*(1-u)*k],0);}
   for(let i=0;i<7;i++){const u=fr(T*.22+i/7);spr([f.x+u*1.6+.2*Math.sin(i*3+T),f.y+1.2+u*4.2,f.z],0,.5+u*1.5,c.hz.map(v=>v*.55*(1-u)+.004),2,.3+i*.11);}
   for(let i=0;i<12;i++){const u=fr(T*.55+i*.377),x=f.x+(fr(i*.53)-.5)*1.4+u*u*1.8+.15*Math.sin(T*5+i),y=f.y+.5+u*3.2;spr([x,y,f.z],[x+.05,y+.09,f.z],.012,[5*(1-u),1.8*(1-u),.3*(1-u)],1);}
@@ -42,11 +42,13 @@ function build(s,o){let sd=77;const r=()=>{sd=(Math.imul(sd,1664525)+1013904223)
   sign(gx-gw/2-1.1,5.2,HW+.75,K.w[0],K.w[0].length<7);if(K.w[1])sign(gx+gw/2+3.4,3.2,HW+.35,K.w[1],false);
   for(const q of[.22,.80]){const x=x0+(x1-x0)*q;if(Math.abs(x-gx)>gw/2)post(x,FP-.45,1);}});
  row(L+26,L+66,5);
+ // the near side of the street: dark outlines far behind the camera's back, so that the street has two sides in the depth
+ for(let x=-30,i=0;x<L+60;i++){const w=R(11,17);b(x+w/2,0,21+(i%3)*1.5,11,w,R(12,26),12,.16,0,0,[.06,i]);x+=w+(i%3===1?6:.4);}
  for(let x=-22;x<L+34;x+=6)for(const[z,v]of[[BK-.15,.62],[FP-.15,.5],[FK+.15,.5]])b(x+3,-.14,z,0,5.97,.16,.30,v);
  // black shapes that pass at the edge of the picture: a post, then a low railing
  for(let x=12,i=0;x<o.goal/s;x+=17,i++){if(i%2)b(x,0,3.75,0,.16,3.6,.16,.01);else{for(const q of[-1,0,1])b(x+q*1.1,0,3.7,0,.06,.86,.06,.01);b(x,.82,3.7,0,2.5,.06,.07,.01);b(x,.40,3.7,0,2.5,.04,.05,.01);}}
  // the first fight has its lamp: a burning car at the kerb
- {const x=P[0]+9;FIRE={x:x+1.35,y:.95,z:-4.35};cars.push({x,z:-4.45,yaw:.22,k:0,c:0});lamp(x+1.2,1.7,-3.5,[1,.40,.08],52);}
+ {const x=P[0]+14;FIRE={x:x+1.35,y:.95,z:-4.35};cars.push({x,z:-4.45,yaw:.22,k:0,c:0});lamp(x+1.2,1.7,-3.5,[1,.40,.08],52);}
  // what one has to jump: same place and size as ever (avenue-street-world.js), striped warm and pale
  const BAR=o.lean/s;for(const q of o.bars){const x=q/s,X=z=>x-(((z+LANE)/(2*LANE))-.5)*BAR,an=Math.atan2(BAR,2*LANE),n=9;for(const z of[-LANE-.35,-.8,.8,LANE+.35]){for(const d of[-1,1])b(X(z)+d*.17,0,z,0,.06,.80,.06,.10,0,0,undefined,-an);b(X(z),.40,z,0,.42,.05,.05,.10,0,0,undefined,-an);}
   for(const[y,h]of[[.56,.20],[.24,.14]])for(let k=0;k<n;k++){const z=((k+.5)/n-.5)*(2*LANE+1);b(X(z),y,z,0,.055,h,(2*LANE+1)/n/Math.cos(an)+.004,k%2?.75:.85,k%2?1:.35,0,undefined,-an);}
@@ -90,7 +92,7 @@ void main(){if(flip<0.&&P.y<-.02)discard;vec3 V=normalize(eye-P),N=normalize(Nn)
  vec3 r=c*D*mix(1.12,.82,smoothstep(0.,16.,P.y))*mix(.6,1.,smoothstep(0.,.9,P.y+an.y));if(min(sz.x,sz.y)>.12)r*=1.+.55*smoothstep(.05,.0,ed)*smoothstep(30.,8.,length(eye-P));
  o=vec4(haze(min(r+em,vec3(24)),P),1);}`;
 const CARF=head(GS.CARF,'in vec3 P,N,Q;')+TWO+`in vec3 P,N,Q;flat in vec4 col;flat in float m;flat in vec3 U3,W3;out vec4 o;uniform float flip;
-void main(){if(flip<0.&&P.y<-.02)discard;vec3 V=normalize(eye-P),n=normalize(N),em=vec3(0);vec3 q=vec3(Q.x,Q.y-.14,Q.z);bool van=col.a>32.,taxi=col.r>.5;float s=max(abs(n.z),0.),v=taxi?.62:.10+.9*dot(col.rgb,vec3(.33));vec3 c=two(vec2(v,taxi?.9:0.));float gls=0.,hi=0.;
+void main(){if(flip<0.&&P.y<-.02)discard;vec3 V=normalize(eye-P),n=normalize(N),em=vec3(0);vec3 q=vec3(Q.x,Q.y-.14,Q.z);bool van=col.a>32.,taxi=col.r>.5;float s=max(abs(n.z),0.),v=taxi?.55:.05+.7*dot(col.rgb,vec3(.33));vec3 c=two(vec2(v,taxi?.9:0.));float gls=0.,hi=0.;
  if(m<.5){float r=min(length(q.xy-vec2(1.40,.33)),length(q.xy-vec2(-1.42,.33)));if(q.y<.72&&s>.3)c*=mix(.04,1.,smoothstep(.385,.41,r));c*=mix(.25,1.,smoothstep(.26,.46,q.y));float j=min(abs(q.x-.92),min(abs(q.x+.12),abs(q.x+1.12)));if(s>.6&&q.y>.36)c*=mix(.45,1.,smoothstep(.006,.016,j));
   if(van){float w=max(max(q.x-.95+(q.y-1.3)*.25,.25-q.x),max(1.22-q.y,q.y-1.80));gls=s>.55?step(w,0.):step(1.12,q.x)*step(1.18,q.y)*step(abs(q.z),.80);}
   hi=exp(-pow((n.y-.55)/.16,2.))*smoothstep(.15,.5,s)*(1.-gls);}
@@ -107,7 +109,7 @@ GNDF=sub(GNDF,'vec3 N=vec3(0,1,0);','pud*=smoothstep(.50,.58,nz(q*.037+.61).y);v
 GNDF=sub(GNDF,'*(lane?.34:.5)+AM;','*(lane?.34:.42)+CO*.34+.05;');
 GNDF=sub(GNDF,'*m*F*mix(.62,1.,pud)'.slice(1),'m*F*mix(.10,1.,pud)');
 GNDF=sub(GNDF,'fog(min(r','haze(min(r');
-let SKYF=head(GS.SKYF,'in vec2 v;')+TWO+cut(GS.SKYF,'in vec2 v;').replace(/\bfog\(/g,'haze(');SKYF=sub(SKYF,'mix(vec3(1.,.62,.28),vec3(.45,.68,1.),step(.6,r.y))','WA');
+let SKYF=head(GS.SKYF,'in vec2 v;')+TWO+cut(GS.SKYF,'in vec2 v;').replace(/\bfog\(/g,'haze(');SKYF=sub(SKYF,'mix(vec3(1.,.62,.28),vec3(.45,.68,1.),step(.6,r.y))','WA*.4');
 let FIGF=GS.FIGF;if(FIGF.includes('fog(min(r')&&FIGF.includes('centroid in vec3 P,N,Q;'))FIGF=FIGF.replace('centroid in vec3 P,N,Q;',()=>TWO+'centroid in vec3 P,N,Q;').replace(/fog\(min\(r/g,'haze(min(r');   // people sink into the same air
 window.STREETPLACE={...PL0,build,car,light,STRETCH};window.STREETGLSL={...GS,BOXF,CARF,GNDF,SKYF,FIGF};
 })();
