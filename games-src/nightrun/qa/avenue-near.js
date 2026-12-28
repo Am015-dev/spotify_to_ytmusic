@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // How long is an enemy shot SEEN in the near camera of ?sky=avenue before it can hit? One flight by code, nothing drawn. For every shot that comes within 60 units of me: seconds it was inside the picture (not under the top line) before.
-// Also: my ship is always whole in the picture, and how large it is. GAME_DIR=build [STEPS=9000] node qa/avenue-near.js      goal: 1.2 s; the old camera (another GAME_DIR) is the comparison, the shots themselves are the game's
+// Also: my ship is always whole in the picture, and how large it is. GAME_DIR=build [STEPS=9000] [Q='&shot=1'] [PH=874] node qa/avenue-near.js      goal: 1.2 s; the old camera (another GAME_DIR) is the comparison, the shots themselves are the game's
 const L = require('./lib.js'), { SETUP } = require('./avenue-row.js'), N = +(process.env.STEPS || 9000);
 (async () => { const b = await L.boot(['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']); let bad = 0;
-  await Promise.all([['phone', 402, 670, true, .13], ['laptop', 1366, 768, false, .12]].map(async ([n, w, h, t, top]) => { const p = await L.open(b.br, b.base, w, h, '?nomusic=1&sim=1&film=3&sky=avenue', null, t); await p.evaluate(SETUP);
+  await Promise.all([['phone', 402, +(process.env.PH || 670), true, .13], ['laptop', 1366, 768, false, .12]].map(async ([n, w, h, t, top]) => { const p = await L.open(b.br, b.base, w, h, '?nomusic=1&sim=1&film=3&sky=avenue' + (process.env.Q || ''), null, t); await p.evaluate(SETUP);
     const r = await p.evaluate(([N, top]) => { __mnr.render(__mnr.G.t, 0); const A = AVENUE, seen = new Map(), o = [], me = [1, 0, 1, 0]; let gone = 0;
       go(N, (i, G, P) => { if (A.follow) A.follow(P.x, P.y, 1 / 60); const m = A.field(P.x, P.y); me[0] = Math.min(me[0], m[0]); me[1] = Math.max(me[1], m[0]); me[2] = Math.min(me[2], m[1]); me[3] = Math.max(me[3], m[1]);
         const near = new Set(); for (const e of G.eb) { near.add(e); let s = seen.get(e); if (!s) seen.set(e, s = { t: 0, d: Math.hypot(e.x - P.x, e.y - P.y), k: e.k || '-' }); const q = A.field(e.x, e.y), on = q[0] > 0 && q[0] < 1 && q[1] > top && q[1] < 1, d = Math.hypot(e.x - P.x, e.y - P.y); if (!s.done && d < 60) { s.done = 1; o.push([s.t, s.d, s.k]); if (!on) gone++; } if (on) s.t += 1 / 60; } for (const e of seen.keys()) if (!near.has(e)) seen.delete(e); });

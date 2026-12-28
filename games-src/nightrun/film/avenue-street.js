@@ -60,15 +60,17 @@ function size(q,w,h){const o=S3,k=q.px+'|'+q.aa+q.mir+q.sh+w+'x'+h;if(o.key===k)
 /* ---------- the camera: low, near, behind the hero's shoulder, so that the street runs into the depth. It draws only: S.camX, the borders and all places stay the game's ----------
    It turns to the side the foes are on (both sides: from the side, farther away), pulls back in a big fight, leans into the run, gives a short kick on a hit. SET.reduce: no lean, no kick, slower turns. */
 const CM={},CAMS={wide:{yaw:50,back:14,pit:7,fov:40,H:4.55,u:-.36,fy:-.70},tall:{yaw:60,back:20,pit:8,fov:50,H:4.9,u:-.42,fy:-.70}};AV.cams=CAMS;
-function camera(S,asp,port){const q=Math.PI/180,K=port?CAMS.tall:CAMS.wide,still=typeof SET!=='undefined'&&SET&&SET.reduce,hx=X(S.P.x),hz=Z(S.P.z);
+const SHOTS={A:{wide:{yaw:84,back:20,pit:4,fov:50,H:3.0,u:-.34,fy:-.86,roll:1.5},tall:{yaw:86,back:20,pit:5,fov:58,H:3.5,u:-.22,fy:-.50,roll:1.5}},B:{wide:{yaw:60,back:16,pit:3,fov:44,H:2.75,u:-.36,fy:-.92,roll:2.5},tall:{yaw:76,back:20,pit:4,fov:54,H:3.5,u:-.30,fy:-.52,roll:2}},C:{wide:{yaw:8,back:8,pit:1,fov:18,H:3.6,u:-.28,fy:-.82,roll:2},tall:{yaw:30,back:14,pit:2,fov:24,H:3.8,u:-.30,fy:-.50,roll:2}},D:{wide:{yaw:72,back:16,pit:0,fov:60,H:2.8,u:-.42,fy:-.96,roll:4},tall:{yaw:82,back:18,pit:2,fov:64,H:3.4,u:-.30,fy:-.55,roll:3}}};AV.shots=SHOTS;
+const shotCam=(Q.get('cam')||'').toUpperCase();AV.shot=Q.get('shot')==='1'?(SHOTS[shotCam]?shotCam:'B'):'';   // ?shot=1&cam=A..D: the near cameras; read at every picture, so tests may change AVST.shot
+function camera(S,asp,port){const q=Math.PI/180,K=(AV.shot?SHOTS[AV.shot]:CAMS)[port?'tall':'wide'],still=typeof SET!=='undefined'&&SET&&SET.reduce,hx=X(S.P.x),hz=Z(S.P.z);
  let L=0,R=0,n=0,big=0;for(const e of S.E){if(e.dead||!e.seen)continue;const d=X(e.x)-hx;if(abs(d)>13)continue;n++;if(e.boss)big=1;if(d<-.6)L=Math.max(L,ss(12,7,-d));else R=1;}
  const sd=L>0?(R?1-(port?.6:1.05)*L:1-2*L):1,pull=clamp((n-2)/3,0,1)*.24+big*.30+(L>0&&R?.70*L:0),bo=L>0&&R?L:0,g=last.gap||CM.S!==S,k=r=>g?1:1-Math.exp(-dt*r);CM.S=S;
  CM.sd=mix(CM.sd||0,sd,k(still?1.6:3.2));CM.pl=mix(CM.pl||0,pull,k(1.8));{let m=0;if(V&&!g)for(const e of S.E){const d=X(e.x)-hx;if(e.dead||!e.seen||abs(d)>6)continue;const p=sub([X(e.x),1,Z(e.z)],V.eye),w=dot(V.fw,p);m=Math.max(m,w<.3?1.6:abs(dot(V.rt,p))/w/V.tx);}CM.ft=g?0:clamp((CM.ft||0)+(m>.74?dt*4.2*Math.min(1,m-.62):m<.62?-dt*.22:0),0,.55);}   // whoever is near stays inside the picture
  CM.bo=mix(CM.bo||0,bo,k(3));CM.x=mix(CM.x||0,hx,k(13));CM.z=mix(CM.z||0,hz,k(7));CM.y=mix(CM.y||0,J(S.P.y),k(6));CM.v=mix(CM.v||0,still?0:clamp(S.P.vx/SC/4,-1,1),k(3));
  const kt=now-Math.max(last.kick||-9,-9),kick=still||kt>.24?0:Math.sin(kt*52)*(1-kt/.24)*(last.kp||.05),w=CM.sd,yaw=(w>0?mix(K.back,K.yaw,w):mix(K.back,-K.yaw*.8,-w))*q+(AV.turn||0),pit=(K.pit+CM.pl*9)*q,ty=Math.tan(K.fov*q/2),tx=ty*asp,H=K.H*(1+CM.pl+CM.ft),D=H/2/ty,c={tx,ty};
  c.fw=[Math.sin(yaw)*Math.cos(pit),-Math.sin(pit),-Math.cos(yaw)*Math.cos(pit)];c.rt=nrm(cross(c.fw,[0,1,0]));c.up=cross(c.rt,c.fw);
- const u=K.u*clamp(w*1.4,-1,1)*(1-CM.bo)-CM.v*.05,F=[CM.x,CM.y*.55,CM.z*.8];c.eye=[0,1,2].map(i=>F[i]-c.fw[i]*D-c.rt[i]*u*tx*D-c.up[i]*K.fy*ty*D);c.eye[1]=Math.max(.7,c.eye[1])+kick*.5;c.eye[2]=Math.max(c.eye[2],-1.2);
- const rl=(CM.v*1.1*sgn(w)+kick*9)*q;{const a=c.rt,b=c.up,C=Math.cos(rl),Sn=Math.sin(rl);c.rt=a.map((v,i)=>v*C-b[i]*Sn);c.up=b.map((v,i)=>v*C+a[i]*Sn);}
+ const u=K.u*clamp(w*1.4,-1,1)*(1-CM.bo)-CM.v*.05,F=[CM.x,CM.y*.55,CM.z*.8];c.eye=[0,1,2].map(i=>F[i]-c.fw[i]*D-c.rt[i]*u*tx*D-c.up[i]*K.fy*ty*D);c.eye[1]=Math.max(AV.shot?.45:.7,c.eye[1])+kick*.5;c.eye[2]=Math.max(c.eye[2],-1.2);
+ const rl=(CM.v*1.1*sgn(w)+kick*9+(still?0:(K.roll||0)*clamp(abs(S.P.vx/SC)/3,0,1)*sgn(w)))*q;{const a=c.rt,b=c.up,C=Math.cos(rl),Sn=Math.sin(rl);c.rt=a.map((v,i)=>v*C-b[i]*Sn);c.up=b.map((v,i)=>v*C+a[i]*Sn);}
  if(AV.near){const T=AV.near.slice(0,3),d=AV.near[3]/2/ty;c.eye=T.map((v,i)=>v-c.fw[i]*d);}   // AVST.near = [x, y, z, metres of picture height]: close looks for the tests
  const nn=.8,f=300,A=(f+nn)/(nn-f),B=2*f*nn/(nn-f),M=c.VP=new Float32Array(16),row=(i,a,b)=>{for(let k=0;k<3;k++)M[k*4+i]=a[k];M[12+i]=b;};
  row(0,c.rt.map(k=>k/tx),-dot(c.rt,c.eye)/tx);row(1,c.up.map(k=>k/ty),-dot(c.up,c.eye)/ty);row(2,c.fw.map(k=>-k*A),dot(c.fw,c.eye)*A+B);row(3,c.fw,-dot(c.fw,c.eye));c.nf=[nn,f];c.hx=hx;
@@ -184,7 +186,9 @@ function render(S,L){const o=S3,q=QUAL[AV.q],c2=gl.canvas,P=o.P;size(q,c2.width,
  sync(S);const cx=X(S.P.x)+3;if(S.shake>(last.sk||0)+1){last.kick=now;last.kp=clamp(S.shake*.012,.03,.14);}last.sk=S.shake||0;if(now-(last.quake||-9)<.02){last.kick=now;last.kp=.05;}V=camera(S,asp,port);AV.V=V;
  const pl=placeAt(cx+1),k=last.n<2?1:1-Math.exp(-dt*2);tint=tint.map((v,i)=>mix(v,HUE[pl][i],k));
  const OUT=[],DG=[];last.dl=null;o.goal=X(S.st.boss.x+o.vw/2-50);const G=o.ga;let gn=0;const spr=(a,b,w,c,t,sd=0)=>{if(gn>=o.GN)return;G.set([a[0],a[1],a[2],w,...(b||a),sd,c[0],c[1],c[2],t],gn++*12);};
- me(S,OUT);them(S,OUT,DG);things(S,OUT);if(AV.dry)return;   // tests: movement goes on, nothing is sent to the card
+ me(S,OUT);them(S,OUT,DG);things(S,OUT);
+ if(window.STREETIMPACT)STREETIMPACT({S,ME,LI,PT,OUT,last,now,light,part,splash,spr,FEET,BOD,X,Y,Z,W});   // ?shot=1: what shots, blows, steps and falls do (street-impact.js)
+ if(AV.dry)return;   // tests: movement goes on, nothing is sent to the card
  const CR=[];traffic(cx,spr,CR);
  // lamps nearest to the fight; the fight's own flashes
  const calm=typeof SET!=='undefined'&&SET&&(SET.reduce||SET.flash===0),SI=[];   // police lamps: red and blue in turn, under one and a half a second; still when the player wants no flashing
