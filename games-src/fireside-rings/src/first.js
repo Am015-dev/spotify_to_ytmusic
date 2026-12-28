@@ -36,11 +36,11 @@ const FR1 = (() => {
     const r = e.r;
     if (r.foul) { // the table goes back as it was; after three misses it gets easier
       miss++; const T = THREE[part]; let G = e.before, why = e.text + ' Try again.';
-      if (miss === 3) { easy = true; if (now.stage === 1) { G = pos([[-34, 60, 0], [0, 70, 0], [34, 60, 0]]); why = 'Three red discs stand behind the hole now. They stop a hard shot.'; } else if (now.stage === 2) { G = pos([[0, -190, 1]]); why = 'Korbin moves his disc closer, straight ahead of you.'; } else { if (T.easy) G = pos(T.easy); why = T.why; } }
+      if (miss === 3) { easy = true; if (now.stage === 1) { G = pos([[-34, 60, 0], [0, 70, 0], [34, 60, 0]], e.before.twenties); why = 'Three red discs stand behind the hole now. They stop a hard shot.'; } else if (now.stage === 2) { G = pos([[0, -190, 1]], e.before.twenties); why = 'Korbin moves his disc closer, straight ahead of you.'; } else { if (T.easy) G = pos(T.easy); why = T.why; } }
       again(G, why); return 'stop';
     }
     const m = r.discs.find(d => d.id === r.id), p = r.facts.some(f => f.type === 'twenty' && f.disc === r.id) ? 20 : m ? E.ptsAt(m.x, m.y) : 0;
-    if (now.stage === 1) { last = e.G; last.left = [8, 8]; done([(p === 20 ? 'Your disc fell into the <b>hole: 20</b>.' : p === 15 ? 'Your disc lies in the <b>inner circle: 15</b>.' : p === 10 ? 'Your disc touches the inner circle. That is allowed, and <b>on a line the lower number counts: 10</b>.' : 'Your shot pushed a red disc to the inner circle. That counts too.')], worth()); return 'stop'; }
+    if (now.stage === 1) { last = e.G; last.left = [8, 8]; done([(p === 20 ? 'Your disc fell into the <b>hole: 20</b>.' : p === 15 ? 'Your disc lies in the <b>inner circle: 15</b>.' : p === 10 ? 'Your disc touches the inner circle. That is allowed, and <b>on a line the lower number counts: 10</b>.' : 'Your shot pushed a red disc to the inner circle. That counts too.'), 'When all discs are shot, <b>the most points on the table win the round</b>.'], worth()); return 'stop'; }
     if (now.stage === 2) { done(['You hit it' + (miss ? '' : ' at once') + ': <b>everything stays where it stops</b>' + (p ? '. Yours lies on ' + p : '') + '.', 'Miss, and <b>your disc goes out</b>, with every red disc it moved.', 'No blue disc on the board: reach the inner circle, or your disc goes out.']); return 'stop'; }
     const T = THREE[part], good = T.want(r, e.before); got[part] = good;
     if (part === 2) { said3 = good ? T.yes : T.no; return; }   // now Korbin answers
