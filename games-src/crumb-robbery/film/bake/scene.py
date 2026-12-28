@@ -9,7 +9,8 @@ L, D, FLOOR, ROOF = 3.1, 1.5, .5, 2.2
 PLAN = {
   'tall': dict(C=[(-1.72, 5, -4), (1.72, 5, -4), (1.72, 2.5, -2), (-1.72, 2.5, -2), (-1.72, 0, 0)], dir=(0, .3, 1), fov=20, size=(804, 1640), pad=(196, 372), fit=[(-3.5, 0, 1), (3.5, 0, 1), (-3.4, 9.55, -4), (3.4, 9.55, -4)]),
   'wide': dict(C=[(-6.8, 0, 0), (-3.4, 0, 0), (0, 0, 0), (3.4, 0, 0), (6.8, 0, 0)], dir=(0, .2, 1), fov=22, size=(2048, 1152), pad=(20, 330), fit=[(-9.0, 0, 1), (9.0, 0, 1), (-8.4, 5.6, 0), (8.4, 5.6, 0)])}
-SKIN = [('#23694a', '#a8332a'), ('#a3263f', '#6a2434'), ('#2468a4', '#23476f'), ('#cc6a20', '#7d4420'), ('#5d8f35', '#36582a')]
+SKIN = [('#23694a', '#a8332a'), ('#a3263f', '#6a2434'), ('#2468a4', '#23476f'), ('#cc6a20', '#7d4420'), ('#5d8f35', '#36582a'), ('#2a8f8a', '#1d5654'), ('#7a56a6', '#48306b')]
+LOOK = [0, 1, 2, 3, 4, 3, 1]   # the 6th and 7th car: crates and sofas again, in other tin
 class S: pass
 
 def place(P, car, up=0, slot=0): c = P['C'][car]; return (c[0] + (slot * .92 if car else .72 + slot * .5), c[1] + (ROOF + .02 if up else FLOOR + .03), c[2] + .33)
@@ -35,27 +36,27 @@ def window(s, x, y, z, w, h, curtain=None):
             b.raw(v, [(i * 7 + j, i * 7 + j + 1, i * 7 + j + 8, i * 7 + j + 7) for i in range(n - 1) for j in range(6)], M.cloth(curtain))
         b.can(x, y + h / 2 + .07, z + .1, .012, .012, w + .3, M.brass(), (0, 0, P2), 8)
 def wagon(s, c, i, x0, x1):
-    X, Y, Z = c; w = x1 - x0; m = X + (x0 + x1) / 2; R = random.Random(i + 3); b = s.k; f = s.f; tin = M.paint(SKIN[i][0]); rf = M.paint(SKIN[i][1], .5, 1.1, .9); br = M.brass(); ir = M.iron(); zb = Z - D / 2
+    X, Y, Z = c; w = x1 - x0; m = X + (x0 + x1) / 2; R = random.Random(i + 3); j = LOOK[i]; b = s.k; f = s.f; tin = M.paint(SKIN[i][0]); rf = M.paint(SKIN[i][1], .5, 1.1, .9); br = M.brass(); ir = M.iron(); zb = Z - D / 2
     # underframe
     b.box(m, Y + .36, Z, w - .1, .16, D - .25, ir); b.box(m, Y + .455, Z, w + .04, .1, D + .06, tin); b.box(m, Y + .455, Z + D / 2 + .034, w - .12, .016, .008, br, b=0)
     for k in range(int(w / .155)): b.ball(m - w / 2 + .09 + k * .155, Y + .488, Z + D / 2 + .03, .013, .013, .01, br, n=2); b.ball(m - w / 2 + .09 + k * .155, Y + .423, Z + D / 2 + .03, .013, .013, .01, br, n=2)
     for q in (-1, 1):
         cx = m + q * (w / 2 - .62); b.box(cx, Y + .27, Z + .66, .78, .06, .07, ir); b.box(cx, Y + .33, Z + .68, .2, .12, .06, ir)
         for o in (-.27, .27): wheel(b, cx + o, Y + .235, Z + .6, .2, '#5a1c17', 8); b.box(cx + o, Y + .25, Z + .70, .11, .11, .05, ir); b.ball(cx + o, Y + .25, Z + .73, .03, .03, .02, br, n=2)
-        for j in range(4): b.ring(cx + q * -.0 + (j - 1.5) * .035, Y + .33, Z + .72, .03, .008, ir, (0, P2, 0), n=12, k=5)
+        for o in range(4): b.ring(cx + q * -.0 + (o - 1.5) * .035, Y + .33, Z + .72, .03, .008, ir, (0, P2, 0), n=12, k=5)
         b.can(m + q * (w / 2 + .09), Y + .40, Z + .45, .07, .07, .035, M.iron('#5b5852'), (0, 0, P2), 16); b.can(m + q * (w / 2 + .05), Y + .40, Z + .45, .035, .035, .1, ir, (0, 0, P2), 10)
     b.tube([(m - w * .22, Y + .3, Z + .6), (m - w * .1, Y + .19, Z + .62), (m + w * .1, Y + .19, Z + .62), (m + w * .22, Y + .3, Z + .6)], .014, ir, 6)
     # floor boards, one by one
     n = 21; bw = (w - .08) / n
     for k in range(n): b.box(m - w / 2 + .04 + (k + .5) * bw, Y + .515 + R.uniform(-.004, .004), Z, bw - .008, .035, D - .06, M.wood(R.choice(['#a5713f', '#8f5f33', '#b07c48']), 'z', wear=.3), (0, 0, R.uniform(-.01, .01)))
     # back wall round its windows
-    win = [] if i in (0, 3) else [-.75, .75]; ww, wh, wy = .74, .5, Y + 1.56; y0, y1 = Y + .53, Y + 2.06; edges = [-w / 2] + sum([[a - ww / 2, a + ww / 2] for a in win], []) + [w / 2]; wall = M.paper(['#d8b981', '#c98f7e', '#b9c4bb', '#c7a06a', '#c9bd8a'][i])
+    win = [] if j in (0, 3) else [-.75, .75]; ww, wh, wy = .74, .5, Y + 1.56; y0, y1 = Y + .53, Y + 2.06; edges = [-w / 2] + sum([[a - ww / 2, a + ww / 2] for a in win], []) + [w / 2]; wall = M.paper(['#d8b981', '#c98f7e', '#b9c4bb', '#c7a06a', '#c9bd8a'][j])
     def panel(a, e, lo, hi): b.box(m + (a + e) / 2, (lo + hi) / 2, zb + .03, e - a, hi - lo, .05, wall, b=0); b.box(m + (a + e) / 2, (lo + hi) / 2, zb - .02, e - a, hi - lo, .05, tin, b=0)
     for k in range(0, len(edges), 2): panel(edges[k], edges[k + 1], y0, y1)
-    for a in win: panel(a - ww / 2, a + ww / 2, y0, wy - wh / 2); panel(a - ww / 2, a + ww / 2, wy + wh / 2, y1); window(s, m + a, wy, zb + .03, ww, wh, {1: '#7a1626', 4: '#8c7a3c'}.get(i))
-    wc = {0: '#5b3a20', 1: '#5a2a1c', 2: '#2e5f74', 3: '#8a5a2e', 4: '#4c5a2c'}[i]; hh = 1.45 if i == 3 else .62; n = 20
+    for a in win: panel(a - ww / 2, a + ww / 2, y0, wy - wh / 2); panel(a - ww / 2, a + ww / 2, wy + wh / 2, y1); window(s, m + a, wy, zb + .03, ww, wh, {1: '#7a1626', 4: '#8c7a3c'}.get(j))
+    wc = {0: '#5b3a20', 1: '#5a2a1c', 2: '#2e5f74', 3: '#8a5a2e', 4: '#4c5a2c'}[j]; hh = 1.45 if j == 3 else .62; n = 20
     for k in range(int(w / .15)): q = w / int(w / .15); b.box(m - w / 2 + (k + .5) * q, y0 + hh / 2, zb + .07, q - .012, hh, .03, M.wood(wc, 'y', .5, wear=.35), b=.01)
-    if i != 3: b.box(m, y0 + hh + .015, zb + .085, w - .1, .05, .07, M.wood('#5e3519')); 
+    if j != 3: b.box(m, y0 + hh + .015, zb + .085, w - .1, .05, .07, M.wood('#5e3519')); 
     b.box(m, y0 + .035, zb + .1, w - .1, .07, .04, M.wood('#4a2a16'))
     # ends: wall, doorway, front post with the bare cut edge
     for q in (-1, 1):
@@ -94,7 +95,7 @@ def cheese(b, x, y, z, k):
         return d
     o = melt(g, .014, 6, dent, None, m, b.par, 'cheese'); o.location = Vector((x, y, z)) - b.org; o.scale = (k,) * 3
 def inside(s, C):
-    b = s.k; i = s.i; X, Y, Z = C[i]; z = Z - .6; br = M.brass(); W = M.wood
+    b = s.k; i = LOOK[s.i]; X, Y, Z = C[s.i]; z = Z - .6; br = M.brass(); W = M.wood
     if i == 0:
         b.box(X + .75, Y + .86, Z - .42, .86, .66, .52, M.iron('#39404c', .25)); b.box(X + .75, Y + .87, Z - .15, .70, .52, .04, M.iron('#565d68', .2)); b.ring(X + 1.0, Y + .87, Z - .115, .075, .014, br); b.can(X + 1.0, Y + .87, Z - .115, .03, .03, .04, br, (P2, 0, 0), 12)
         for k in range(3): b.box(X + 1.0, Y + .87, Z - .10, .15, .014, .014, br, (0, 0, k * 1.05))
@@ -179,13 +180,14 @@ def coupling(b, a, e):
 
 # ---------------------------------------------------------------- the land
 def ground(s, P, tall):
-    C = P['C']; W = 9. if tall else 14.
+    C = P['C']; W = 9. if tall else 14. + 2 * P.get('long', 0); up = P.get('up', 0)
     prof = [(2.05, 0), (1.2, 0), (-.92, 0), (-1.0, .4), (-1.12, 1.2), (-1.16, 2.3), (-1.24, 2.5), (-2.92, 2.5), (-3.0, 2.9), (-3.12, 3.7), (-3.16, 4.8), (-3.24, 5), (-5.2, 5), (-6.4, 5.4), (-8.5, 6.2), (-9.5, 5.6)] if tall else [(2.65, 0), (1.4, 0), (-1.5, 0), (-2.6, .12), (-4.2, .65), (-6, 1.0), (-7.4, .9), (-8.6, .2)]
+    if up: prof = prof[:6] + [(z - 2, y + 2.5) for z, y in prof[:6]][2:6] + [(z - 2, y + 2.5) for z, y in prof[6:]]
     pts = []
     for (z0, y0), (z1, y1) in zip(prof, prof[1:]):
         n = max(1, int(math.hypot(z1 - z0, y1 - y0) / .045)); pts += [(z0 + (z1 - z0) * k / n, y0 + (y1 - y0) * k / n, abs(y1 - y0) > abs(z1 - z0) * 1.3) for k in range(n)]
     pts = np.array(pts, float); xs = np.arange(-W, W, .045); nx = len(xs); ny = len(pts); x = np.tile(xs, ny); z = np.repeat(pts[:, 0], nx); y = np.repeat(pts[:, 1], nx); st = np.repeat(pts[:, 2], nx); w = np.convolve(pts[:, 2], np.ones(9) / 9, 'same'); w = np.repeat(w, nx)
-    p = np.stack([x, y * 1.0, z], 1); rock = fbm(p * (.9, 1.5, .9), 6, True); lay = np.sin(y * 9 + 3 * fbm(p * .7, 3)) * .035; far = np.clip((-z - (5.2 if tall else 1.8)) / 1.5, 0, 1)
+    p = np.stack([x, y * 1.0, z], 1); rock = fbm(p * (.9, 1.5, .9), 6, True); lay = np.sin(y * 9 + 3 * fbm(p * .7, 3)) * .035; far = np.clip((-z - (5.2 + 2 * up if tall else 1.8)) / 1.5, 0, 1)
     z = z + w * ((rock - .45) * .42 + lay); y = y + .035 * fbm(p * 1.3, 4) + far * .5 * fbm(p * .5, 4)
     near = np.min([np.abs(z - c[2]) + 9 * (abs(np.repeat(pts[:, 1], nx) - c[1]) > .35) for c in C], 0); y = np.where(near < .85, np.repeat(pts[:, 1], nx), y)
     b = Kit(); v = np.stack([x, y, z], 1); q = [[], []]
@@ -194,7 +196,7 @@ def ground(s, P, tall):
     b.raw(v, q[0] + q[1], M.earth()); 
     if M.plaster() not in b.mats: b.mats.append(M.plaster())
     b.m = [0] * len(q[0]) + [1] * len(q[1]); b.obj('land')
-    G = lambda k: (x[k], y[k], z[k]); R = random.Random(8); flat = np.nonzero((w < .12) & (near > .66) & (np.abs(x) < W - .3) & (z > (-9 if tall else -7)))[0]; dens = fbm(p * .8 + 40, 4)
+    G = lambda k: (x[k], y[k], z[k]); R = random.Random(8); flat = np.nonzero((w < .12) & (near > .66) & (np.abs(x) < W - .3) & (z > (-9 - 2 * up if tall else -7)))[0]; dens = fbm(p * .8 + 40, 4)
     # static grass: tufts of real blades, bald spots left
     rs = np.random.RandomState(2); T = []
     pal = [('#7f9c3a', '#5a7d2c', '#b0ae52'), ('#688c36', '#90a344', '#c4b264'), ('#9c9d4a', '#75903a', '#cdbb70')]
@@ -235,7 +237,7 @@ def ground(s, P, tall):
     b = Kit(); z0 = prof[0][0]
     for k in range(7): b.box(0, -.045 - k * .085, z0 - .3 + (k % 2) * .006, 2 * W + 3, .084, .7, M.wood('#b98d58' if k % 2 else '#7f5830', 'x', .7, .8, dust=.1), b=.004)
     for k in range(-3, 4): b.box(k * 4.4, -.655, 18, 4.38, .06, 60, M.wood('#6a3f22', 'z', .42, .30, wear=.2, dust=.25, coat=.35), b=.01) if False else None
-    for k in range(16): b.box(0, -.66, 9.5 - k * 2.6, 60, .06, 2.585, M.wood(['#6f4425', '#5f381e', '#7a4c2a'][k % 3], 'x', .4, .42, wear=.3, dust=.3, coat=.3), b=.012)
+    for k in range(-5 if P.get('up') or P.get('long') else 0, 16): b.box(0, -.66, 9.5 - k * 2.6, 60, .06, 2.585, M.wood(['#6f4425', '#5f381e', '#7a4c2a'][k % 3], 'x', .4, .42, wear=.3, dust=.3, coat=.3), b=.012)
     b.obj('table'); return G, flat, y, nx
 def tree_mesh(kind, seed):
     R = np.random.RandomState(seed); b = Kit(); bark = M.wood('#4a3524', 'y', .9)
@@ -273,22 +275,22 @@ def tunnel(b, tx, ty, tz, ry, k=1.):
 def hill(x, y, z, rx, ry, rz, seed=0, n=6, mat=None):
     v, f = K._ico(n); d = 1 + .34 * (fbm(v * 1.6 + seed, 6, True) - .55) + .10 * fbm(v * (2, 7, 2) + seed, 4); b = Kit(); b.raw(v * d[:, None] * (rx, ry, rz), f, mat or M.plaster(), K.mat4((x, y, z))); return b.obj('hill')
 def giants(s, P, tall):
-    b = Kit(); R = random.Random(11); mx, my, mz = (3.0, 4.3, -12.) if tall else (6.0, -.6, -11.)
+    b = Kit(); R = random.Random(11); mx, my, mz = (3.0, 4.3 + 2.5 * P.get('up', 0), -12. - 2 * P.get('up', 0)) if tall else (6.0, -.6, -11.)
     red = M.paint('#a8231b', .16, .25, .3, .3, '#d8cfb8'); wh = M.paint('#d8cfb8', .16, .25, .3, .3)
     if tall: b.box(0, my - .3, mz - 1, 40, .5, 8, M.wood('#5f381e'))   # a shelf board carries it behind the hill
     b.lathe(mx, my, mz, [(1.75, 0), (1.95, .12), (2.0, .5), (2.0, 1.2)], red, n=56); b.lathe(mx, my, mz, [(2.0, 1.2), (2.0, 1.75)], wh, n=56); b.lathe(mx, my, mz, [(2.0, 1.75), (2.0, 2.05)], red, n=56); b.lathe(mx, my, mz, [(2.0, 2.05), (2.0, 2.3)], wh, n=56); b.lathe(mx, my, mz, [(2.0, 2.3), (2.02, 4.4), (2.0, 4.5), (1.9, 4.42), (1.88, 3.9), (0, 3.85)], red, n=56)
     b.tube([(mx - 1.95, my + 3.7, mz + .2), (mx - 2.9, my + 3.6, mz + .4), (mx - 3.15, my + 2.4, mz + .45), (mx - 2.7, my + 1.3, mz + .4), (mx - 1.95, my + 1.1, mz + .2)], .26, red, 14)
     # shelf and jars at the wall, all lost in blur
     wz = -30.; b.box(0, 8, wz - 2, 120, 90, .5, M.paint('#26324a', .9, 0, .1, .4), b=0)
-    for yy in ((4.4,) if tall else (3.2,)):
+    for yy in ((4.4 + 2.5 * P.get('up', 0),) if tall else (3.2,)):
         b.box(0, yy, wz, 60, .4, 4, M.wood('#4f3018')); x = -26
         while x < 26: h = R.uniform(1.4, 3.6); w = R.uniform(.9, 2.2); m = M.paint(R.choice(['#7a2f22', '#2f5a55', '#8a6a2a', '#5d5a52', '#30466e', '#a08a5c', '#6b3a4a']), .5, .2); b.can(x, yy + .2 + h / 2, wz + .4, w / 2, w / 2, h, m) if R.random() < .5 else b.box(x, yy + .2 + h / 2, wz + .4, w, h, 1.6, m); x += w + R.uniform(.2, 1.6)
     # string of lights
     cols = ['#ffae4a', '#ff7a3c', '#ffd08a', '#ff5a3a', '#ffb765', '#8fc0ff']; n = 24; f = Kit()
-    for i in range(n): x = (-17 + i * 34 / (n - 1)) * (.62 if tall else 1.); y = (7.5 if tall else 6.3) - 1.0 * abs(math.sin(i * .41 + .4)); f.ball(x, y, -19., .11, .15, .11, M.glow(cols[(i * 5) % 6], 90. if (i * 5) % 6 != 5 else 45.), n=2)
+    for i in range(n): x = (-17 + i * 34 / (n - 1)) * (.62 if tall else 1.); y = P.get('string', 7.5 if tall else 6.3) - 1.0 * abs(math.sin(i * .41 + .4)); f.ball(x, y, -19., .11, .15, .11, M.glow(cols[(i * 5) % 6], 90. if (i * 5) % 6 != 5 else 45.), n=2)
     f.obj('string')
     # the desk lamp that is the moon
-    lx, ly, lz = (-2.5, 8.75, -8.) if tall else (-6.3, 5.5, -6.5); te = .75; ax = Vector((.42, -math.cos(te), math.sin(te))).normalized(); q = ax.to_track_quat('-Y', 'Z'); g = Kit(); en = M.paint('#2f6f68', .22, .4)
+    lx, ly, lz = P.get('lamp', (-2.5, 8.75, -8.) if tall else (-6.3, 5.5, -6.5)); te = .75; ax = Vector((.42, -math.cos(te), math.sin(te))).normalized(); q = ax.to_track_quat('-Y', 'Z'); g = Kit(); en = M.paint('#2f6f68', .22, .4)
     g.lathe(0, 0, 0, [(1.5, -.55), (1.52, -.5), (1.45, -.2), (1.1, .35), (.62, .75), (.5, .9), (.48, 1.5), (.3, 1.62), (0, 1.64)], en, n=56); g.lathe(0, 0, 0, [(1.48, -.54), (1.40, -.2), (1.05, .3), (.5, .7), (0, .72)], M.paint('#e6e0d0', .3, 0, 0), n=56); g.ball(0, -.02, 0, .55, .58, .55, M.glow('#e9efff', 26.)); o = g.obj('lamp'); o.location = (lx, ly, lz); o.scale = (.72 if tall else 1.,) * 3; o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = q
     b.tube([Vector((lx, ly, lz)) - ax * (.9 if tall else 1.3), (lx - 1.6, ly + .9, lz - 1.2), (lx - 5.5, ly - 3, lz - 2.2), (lx - 5.0, ly - 9, lz - 2)], .13, en, 10); b.ball(*(Vector((lx, ly, lz)) - ax * (1.05 if tall else 1.45)), .3, .3, .3, M.brass())
     l = bpy.data.lights.new('moon', 'SPOT'); l.energy = 6500 if tall else 9000; l.color = (.70, .82, 1); l.spot_size = 2.0; l.spot_blend = .7; l.shadow_soft_size = .7; o = link(bpy.data.objects.new('moon', l)); o.location = Vector((lx, ly, lz)) + ax * .7; o.rotation_euler = (-ax).to_track_quat('Z', 'Y').to_euler(); s.moon = o
@@ -300,19 +302,24 @@ def giants(s, P, tall):
 def dress(s, P, tall, G, flat, ys, nx):
     random.seed(4); b = Kit(); T = {k: [tree_mesh(k, i + 7 * j) for i in range(2)] for j, k in enumerate(('oak', 'pale', 'rust', 'fir'))}
     trees = [(3.3, 5.05, -5.9, 1.15, 'oak'), (2.0, 5.15, -6.6, 1.5, 'fir'), (-3.3, 5.1, -5.9, 1.05, 'fir'), (-1.9, 5.2, -6.4, 1.1, 'rust'), (.2, 5.2, -6.3, 1.0, 'pale'), (3.35, 1.9, -.1, .62, 'fir'), (2.6, 2.05, -.35, .55, 'oak'), (.6, 2.5, -2.95, .0, 'fir'), (-3.62, 0, 1.35, .5, 'pale')] if tall else [(9.6, 2.9, -.3, .85, 'oak'), (8.75, 2.5, -1.0, .7, 'rust'), (-9.3, 0, -2.1, 1.45, 'oak'), (-8.1, .2, -3.4, 1.9, 'fir'), (-6.9, .3, -3.6, 1.3, 'rust'), (-5.3, .6, -4.2, 1.55, 'pale'), (-4.3, .6, -4.7, 2.1, 'fir'), (-1.9, .5, -4, 1.5, 'rust'), (-.9, .6, -5, 2.0, 'fir'), (1.9, .5, -4.2, 1.65, 'oak'), (3.1, .6, -5, 1.9, 'fir'), (5.3, .5, -3.7, 1.5, 'pale'), (6.3, .5, -4.5, 2.0, 'fir'), (7.7, .4, -3.2, 1.4, 'oak'), (-9.0, 0, 1.75, .62, 'pale'), (-9.4, 0, 2.1, .7, 'fir'), (9.35, .1, 2.2, .5, 'fir')]
+    U = P.get('up', 0); LG = P.get('long', 0); bare = len(P['C']) == 6 and tall; mx = -1 if U else 1   # bare: a car stands where the tunnel was; mx: the tunnel on the other side
+    lift = lambda q: (q[0], q[1] + 2.5 * U, q[2] - 2 * U, *q[3:]) if tall and q[1] > 4.9 else (q[0] + math.copysign(1.7 * LG, q[0]), *q[1:]) if not tall and abs(q[0]) > 8.5 else q
+    trees = [lift(t) for t in trees if not (tall and t[1] < 3 and t[0] > 2 and (bare or U))]
     for i, (x, y, z, k, t) in enumerate(trees):
         if k: o = link(bpy.data.objects.new('tree', T[t][i % 2])); o.location = (x, y - .03, z); o.scale = (k,) * 3; o.rotation_euler = (0, i * 1.7, random.uniform(-.05, .05)); s.trees.append(o)
-    for h in ([(-.75, 5.25, -7.2, 1.15, '#a58c62', '#6e2c22', .2), (1.3, 5.3, -8., 1.1, '#8f9a94', '#3b465c', -.3)] if tall else [(-3.1, .75, -5.6, 1.45, '#a58c62', '#6e2c22', .25), (.5, .8, -5.8, 1.35, '#8f9a94', '#3b465c', -.2), (4.4, .75, -5.5, 1.4, '#a8756a', '#33503c', .3), (-6.4, .8, -5.8, 1.4, '#8f8aa0', '#5e3440', -.1)]): house(b, *h)
-    for q in ([(-3.75, 2.5, -1.0), (.0, 0, 1.15), (.0, 5, -5.15)] if tall else [(-9.0, 0, .98), (-5.1, 0, -1.35), (-1.7, 0, -1.35), (1.7, 0, -1.35), (5.1, 0, -1.35)]): post(s, b, *q)
-    if tall:
+    for h in ([(-.75, 5.25, -7.2, 1.15, '#a58c62', '#6e2c22', .2), (1.3, 5.3, -8., 1.1, '#8f9a94', '#3b465c', -.3)] if tall else [(-3.1, .75, -5.6, 1.45, '#a58c62', '#6e2c22', .25), (.5, .8, -5.8, 1.35, '#8f9a94', '#3b465c', -.2), (4.4, .75, -5.5, 1.4, '#a8756a', '#33503c', .3), (-6.4, .8, -5.8, 1.4, '#8f8aa0', '#5e3440', -.1)]): house(b, *lift(h))
+    for q in ([(-3.75, 2.5, -1.0), (.0, 0, 1.15), (.0, 5, -5.15)] if tall else [(-9.0, 0, .98), (-5.1, 0, -1.35), (-1.7, 0, -1.35), (1.7, 0, -1.35), (5.1, 0, -1.35)]): post(s, b, *lift(q))
+    if bare: pass
+    elif tall and U: hill(-3.25, -.5, -.6, 2.3, 2.75, 1.25, 3); hill(-.55, -.2, -.95, 1.1, 1.55, .7, 9, 5); tunnel(b, -1.55, .06, .78, .12, .92); hill(-4.0, -.4, .75, .95, 1.5, .8, 5, 5)
+    elif tall:
         hill(3.25, -.5, -.6, 2.3, 2.75, 1.25, 3); hill(.55, -.2, -.95, 1.1, 1.55, .7, 9, 5); tunnel(b, 1.55, .06, .78, -.12, .92); hill(4.0, -.4, .75, .95, 1.5, .8, 5, 5)
     else:
-        hill(11.0, -.7, -.7, 2.9, 3.6, 2.3, 3); hill(9.75, -.4, -1.6, 1.6, 2.9, 1.5, 8, 5); tunnel(b, 8.98, .06, .72, -.5, .95); hill(11.2, -.5, 2.0, 1.5, 1.7, 1.2, 5, 5)
+        g = 1.7 * LG; hill(11.0 + g, -.7, -.7, 2.9, 3.6, 2.3, 3); hill(9.75 + g, -.4, -1.6, 1.6, 2.9, 1.5, 8, 5); tunnel(b, 8.98 + g, .06, .72, -.5, .95); hill(11.2 + g, -.5, 2.0, 1.5, 1.7, 1.2, 5, 5)
     # a fence, a stack of sleepers, two milk cans: what a builder adds on winter evenings
     fw = M.wood('#b9ad95', 'y', .8, wear=.6)
     for k in range(11 if tall else 0): x = -.9 + k * .2; b.box(x, .2, 1.55, .035, .34, .03, fw, (0, 0, random.uniform(-.06, .06)))
     if tall: b.box(.1, .28, 1.53, 2.1, .035, .02, fw); b.box(.1, .15, 1.53, 2.1, .035, .02, fw)
-    fx, fz = (-3.1, 1.45) if tall else (-5.4, 1.75)
+    fx, fz = (3.1 if U else -3.1, 1.45) if tall else (-5.4, 1.75)
     for r in range(3):
         for k in range(4 - r): b.box(fx, .07 + r * .1, fz + (k + r * .5) * .17, .95, .09, .14, M.wood('#4b3423', 'x', .85), (0, random.uniform(-.05, .05), 0))
     fx, fz = (-1.8, 1.4) if tall else (4.6, 1.7); zn = M.iron('#8d8a82', .25)
@@ -336,7 +343,7 @@ def build(tall):
             for q in (-.72, .72): bulb(s, m + q, c[1] + 1.9, c[2] + .46, 1.1, i)
             ladder(s.f, c[0] + 1.33, c[1], c[2] + .9)
         else: bulb(s, m, c[1] + 1.9, c[2] + .46, 1.3, 0); engine(s, c)
-        if i < 4: coupling(s.f if abs(C[i + 1][1] - c[1]) > .1 else s.k, c, C[i + 1])
+        if i < len(C) - 1: coupling(s.f if abs(C[i + 1][1] - c[1]) > .1 else s.k, c, C[i + 1])
         for k, n in ((s.k, 'car%d' % i), (s.f, 'front%d' % i)): o = k.obj(n, s.cars[i]); o.location = -s.piv[i]; (s.front.append(o) if k is s.f else 0)
     g = ground(s, P, tall); dress(s, P, tall, *g); giants(s, P, tall); lights(s, P); return s
 def lights(s, P):
