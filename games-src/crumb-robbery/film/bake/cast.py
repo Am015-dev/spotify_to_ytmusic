@@ -21,7 +21,7 @@ class Fig:
         # legs with boots
         s.legs = []
         for q in (-1, 1):
-            j = empty((q * .11 * w, .22, .0), s.stand); b = Kit(); b.ball(0, -.03, 0, .085, .11, .085, m); b.ball(0, -.12, .035, .085, .055, .125, m); part(b, j, lambda p: np.where((p[:, 1] < -.065)[:, None], DARK * 1.3 if not cat else lin('#e9e2d2'), lin('#33323f') if not cat else col)); s.legs.append(j)
+            j = empty((q * .11 * w, .172, .0), s.stand); b = Kit(); b.ball(0, -.03, 0, .085, .11, .085, m); b.ball(0, -.12, .035, .085, .055, .125, m); part(b, j, lambda p: np.where((p[:, 1] < -.065)[:, None], DARK * 1.3 if not cat else lin('#e9e2d2'), lin('#33323f') if not cat else col)); s.legs.append(j)
         # body: a knitted jumper with painted stripes that are not quite straight
         b = Kit(); y0 = .12; b.ball(0, y0 + bh * .5, 0, .262 * w, bh * .62, bd, m); b.ball(0, y0 + bh * .30, .01, .272 * w, bh * .42, bd * 1.03, m)
         if not cat: b.ring(0, y0 + bh * .02, 0, .19 * w, .035, m, (P2, 0, 0), sy=bd / .27 / w); b.ring(0, y0 + bh * .98, 0, .13, .04, m, (P2, 0, 0))
@@ -138,7 +138,7 @@ class Fig:
         q = {**POSE, **q}; s.q = q; s.root.location = (q['x'], q['y'], q['z']); s.root.scale = (s.big,) * 3; E = lambda o, x=0, y=0, z=0: setattr(o, 'rotation_euler', K.rot(x, y, z).to_euler())
         o = s.root; o.rotation_euler = (K.rot(0, q['face'], 0) @ K.rot(q['rx'], 0, q['rz'])).to_euler(); sy = q['sy']; wd = sy ** -.45; sit = q['sit']
         s.stand.location = (0, .06, 0); s.body.location = (0, .04 - sit * .17, -.03 * sit); s.body.scale = (wd, sy, wd); s.headj.scale = (1 / wd, 1 / sy, 1 / wd); E(s.body, -.18 * sit + .10 * max(0, q['ll'] - q['lr'] if q['ll'] * q['lr'] < 0 else 0)); E(s.headj, q['nod'] + .1 * sit, q['head'], q['tilt'])
-        for j, a in zip(s.legs, (q['ll'], q['lr'])): E(j, -a * (1 - sit) - 1.42 * sit, 0, 0); j.location.y = .22 - .10 * sit
+        for j, a in zip(s.legs, (q['ll'], q['lr'])): E(j, -a * (1 - sit) - 1.42 * sit, 0, 0); j.location.y = .172 - .05 * sit
         s.legs[0].rotation_euler.y = -.28 * sit; s.legs[1].rotation_euler.y = .28 * sit
         for (j, e, h), sd, up, fw, el in zip(s.arms, (-1, 1), (q['al'], q['ar']), (q['fl'], q['fr']), (q['el'], q['er'])): E(j, -fw, 0, sd * up); E(e, -el, 0, 0)
         E(s.tail, 0, 0, q['tail']); z = lambda o, k: setattr(o, 'scale', (max(k, 1e-4),) * 3)

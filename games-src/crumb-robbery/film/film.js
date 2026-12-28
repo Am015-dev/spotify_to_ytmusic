@@ -37,13 +37,13 @@ var FILM = (function () { 'use strict';
     var q = t - e[0] - (o.h ? o.d || 0 : 0); if (!o.grow && !o.spin && id !== 'door' && id !== 'cork' && (c.length < 2 || o.h) && e[0] > 0 && q >= 0 && q < .34) sy *= 1 - .15 * Math.exp(-9 * q) * Math.cos(q * 24);   // it lands, gives way, and settles
     return { s: c[Math.floor(dt * (o.r || 1) + 1e-6) % c.length], p: add(p, 0, y, z), sy: sy, rz: rz, a: a, k: k };
   }
-  function stamp(q) {
-    var s = A.s[q.s], a = eye(s.p), b = eye(q.p), k = b[2] / a[2] * q.k, w = Math.pow(q.sy, -.5); ctx.save(); ctx.globalAlpha = q.a; ctx.translate(b[0], b[1]); if (q.rz) ctx.rotate(q.rz); ctx.scale(k * w, k * q.sy); ctx.drawImage(atlas, s.r[0], s.r[1], s.r[2], s.r[3], s.b[0] - a[0], s.b[1] - a[1], s.r[2], s.r[3]); ctx.restore();
+  function stamp(q, sh) {
+    var s = A.s[q.s], R = sh ? s.sr : s.r, B = sh ? s.sb : s.b; if (!R) return; var a = eye(s.p), b = eye(q.p), lift = sh ? Math.max(0, q.p[1] - s.p[1]) : 0, k = b[2] / a[2] * q.k, w = Math.pow(q.sy, -.5); ctx.save(); ctx.globalAlpha = q.a * Math.max(0, 1 - lift * 1.6); ctx.translate(b[0], b[1] + lift * b[2]); if (q.rz) ctx.rotate(q.rz); ctx.scale(k * w, k * q.sy); ctx.drawImage(atlas, R[0], R[1], R[2], R[3], B[0] - a[0], B[1] - a[1], R[2], R[3]); ctx.restore();
   }
   function paint(t) {
-    var mo = tall && useVid && t >= MO[0] && t < MO[1], ids = ['door', 'cat', 'dumpling', 'hattie', 'sackville', 'toots', 'lank', 'pip', 'bag', 'puff', 'cork', 'down'], L = [], v = A.box; ctx.clearRect(0, 0, A.cam.w, A.cam.ht); draws++;
+    var mo = tall && useVid && t >= MO[0] && t < MO[1], ids = ['door', 'cat', 'sackville', 'dumpling', 'hattie', 'toots', 'lank', 'pip', 'bag', 'puff', 'cork', 'down'], L = [], v = A.box; ctx.clearRect(0, 0, A.cam.w, A.cam.ht); draws++;
     ids.forEach(function (id) { if (mo && /hattie|dump|sack|cat|bag/.test(id)) return; var q = state(id, t); if (q) { q.f = A.s[q.s].f || q.p[2] - A.C[2][2] > .85; L.push(q); } }); if (!tall && t > 20.4) L.sort(function (a, b) { return a.p[2] - b.p[2]; });
-    L.forEach(function (q) { if (!q.f) stamp(q); }); ctx.drawImage(front, 0, 0); if (mo) ctx.clearRect(v[0] + 8, v[1] + 8, v[2] - v[0], v[3] - v[1] - 16); L.forEach(function (q) { if (q.f) stamp(q); }); vid.style.opacity = mo ? 1 : 0;
+    L.forEach(function (q) { if (!q.f) stamp(q, 1); }); L.forEach(function (q) { if (!q.f) stamp(q); }); ctx.drawImage(front, 0, 0); if (mo) ctx.clearRect(v[0] + 8, v[1] + 8, v[2] - v[0], v[3] - v[1] - 16); L.forEach(function (q) { if (q.f) stamp(q, 1); }); L.forEach(function (q) { if (q.f) stamp(q); }); vid.style.opacity = mo ? 1 : 0;
     var y; says.forEach(function (x) { if (t >= x[0] - 1e-6) y = x[1]; }); if ($('#say').textContent !== y) $('#say').textContent = y;
     document.querySelectorAll('.card').forEach(function (e, j) { var a = PLAN[j][2], f = clamp((t - a) / .4), on = t >= a && t < (PLAN[j + 1] ? PLAN[j + 1][2] : LEN), z = on ? 1 : 0; if (reduce) f = t >= a ? 1 : 0; e.classList.toggle('up', f > .5); e.classList.toggle('done', t >= a && !on); e.style.transform = 'translateY(' + (-z * 5 - 14 * Math.sin(f * 3.1416)) + '%) scale(' + Math.max(.03, Math.abs(Math.cos(f * 3.1416))) * (1 + .06 * z) + ',' + (1 + .06 * z) + ')'; e.style.zIndex = z; });
     var g = $('#tag'), show = t > 11.8 && t < 13.5; g.style.display = show ? 'block' : 'none'; if (show) { var s = eye([A.s.s_stand.p[0], A.C[2][1] + 2.12, A.C[2][2] + .8]), w = A.cam.w / (tall ? 402 : 2048); g.style.left = s[0] / w + 'px'; g.style.top = s[1] / w + 'px'; }
@@ -52,7 +52,7 @@ var FILM = (function () { 'use strict';
   function tick(now) {
     if (document.hidden) { t0 = 0; return; } if (!t0) t0 = now - cur * 1000; cur = (now - t0) / 1000; if (cur >= LEN) { cur = 0; t0 = now; }
     if (reduce) { var c = 0; CUTS.forEach(function (x, i) { if (cur >= x) c = i; }); if (c !== last) { last = c; paint(CUTS[c]); } requestAnimationFrame(tick); return; }
-    if (tall && useVid) { var on = cur >= MO[0] && cur < MO[1]; if (on && vid.paused && !vid.ended) { vid.currentTime = cur - MO[0]; vid.play().catch(function () { useVid = false; }); } if (!on && (vid.currentTime > 0 || !vid.paused)) { vid.pause(); vid.currentTime = 0; } }
+    if (tall && useVid) { var on = cur >= MO[0] && cur < MO[1]; if (on && vid.paused && !vid.ended && vid.readyState > 2) { vid.currentTime = cur - MO[0]; vid.play().catch(function () { useVid = false; }); } if (!on && (vid.currentTime > 0 || !vid.paused)) { vid.pause(); vid.currentTime = 0; } }
     var n = Math.floor(cur * FPS); if (n !== last) { last = n; paint(n / FPS); } requestAnimationFrame(tick);
   }
   function fit() { var w = A.cam.w / (tall ? 2 : 1), h = A.cam.ht / (tall ? 2 : 1), k = Math.max(innerWidth / w, innerHeight / h); $('#stage').style.cssText = 'width:' + w + 'px;height:' + h + 'px;transform:translateX(-50%) scale(' + k + ')'; $('#ui').style.cssText = 'width:' + Math.min(w, innerWidth / k) + 'px;transform:translateX(-50%) scale(' + k + ')'; }
@@ -61,7 +61,8 @@ var FILM = (function () { 'use strict';
     tall = innerWidth < innerHeight * 1.05; var d = 'art/' + (tall ? 'phone' : 'laptop'); document.body.className = tall ? 'tall' : 'wide'; last = -1;
     return Promise.all([fetch(d + '.json').then(function (r) { return r.json(); }), img(d + '-set.webp'), img(d + '-figures.webp'), img(d + '-front.webp')]).then(function (r) {
       A = r[0]; $('#set').src = d + '-set.webp'; atlas = r[2]; front = r[3]; var c = $('#film'); c.width = A.cam.w; c.height = A.cam.ht; ctx = c.getContext('2d'); script(); fit();
-      if (tall && A.box && !reduce && !Q.has('novideo')) { var b = A.box; MO[1] = MO[0] + A.frames / FPS; vid.style.cssText = 'left:' + b[0] / 2 + 'px;top:' + b[1] / 2 + 'px;width:' + (b[2] - b[0]) / 2 + 'px;height:' + (b[3] - b[1]) / 2 + 'px'; useVid = true; vid.addEventListener('error', function () { useVid = false; }, true); if (!vid.currentSrc) vid.load(); }
+      if (tall && A.box && !reduce && !Q.has('novideo')) { var b = A.box; MO[1] = MO[0] + A.frames / FPS; vid.style.cssText = 'left:' + b[0] / 2 + 'px;top:' + b[1] / 2 + 'px;width:' + (b[2] - b[0]) / 2 + 'px;height:' + (b[3] - b[1]) / 2 + 'px'; if (!vid.src) fetch('art/moment.' + (vid.canPlayType('video/mp4; codecs="avc1.64001f"') ? 'mp4' : 'webm')).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) { vid.src = URL.createObjectURL(b); vid.oncanplay = function () { useVid = true; }; }).catch(function () {}); }   // one piece in memory: jumps to any picture on any server; until it is there the poses play the scene
+     
       paint(reduce ? 0 : +(Q.get('t') || 0));
     });
   }

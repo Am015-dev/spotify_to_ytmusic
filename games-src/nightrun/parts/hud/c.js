@@ -180,7 +180,7 @@ const SCHEMA=[
     {k:'sync',l:'Latency',s:[-150,150,5],f:v=>(v>0?'+':'')+v+' ms',tap:1}]},
   {g:'Audio',rows:[{k:'master',l:'Master',s:[0,100,5],p:1},{k:'music',l:'Music volume',s:[0,100,5],p:1},{k:'sfx',l:'Effects volume',s:[0,100,5],p:1},{k:'mixr',l:'Reduce repetitive sounds',o:[[true,'On'],[false,'Off']]},{k:'duck',l:'Ducking',o:[[true,'On'],[false,'Off']]},{k:'keepmus',l:'Keep music playing when paused',o:[[true,'On'],[false,'Off']]},{k:'react',l:'Music reacts',o:OFFON},{k:'mus',l:'Music mix',o:[['mix','Mix'],['classic','Classic only'],['new','New only']]},{k:'mute',l:'Mute all',o:OFFON}]},
   {g:'Visuals',rows:[{k:'part',l:'Particles',o:[[0,'Off'],[1,'Low'],[2,'Full']]},{k:'shake',l:'Screen shake',o:[[0,'Off'],[1,'Low'],[2,'Full']]},{k:'flash',l:'Flashing',o:[[0,'Off'],[1,'Reduced'],[2,'Full']]},
-    {k:'q',l:'Quality',o:[['L','Low'],['M','Medium'],['H','High']]},{k:'fps',l:'FPS cap',o:[[30,'30'],[60,'60']]},{k:"pal",l:"Colour theme",o:[['neon','Neon'],['cb','Blue-orange'],['term','Terminal']]},{k:'fpsc',l:'FPS counter',o:OFFON}]},
+    {k:'look',l:'Look',o:[['new','New'],['classic','Classic']]},{k:'q',l:'Quality',o:[['L','Low'],['M','Medium'],['H','High']]},{k:'fps',l:'FPS cap',o:[[30,'30'],[60,'60']]},{k:"pal",l:"Colour theme",o:[['neon','Neon'],['cb','Blue-orange'],['term','Terminal']]},{k:'fpsc',l:'FPS counter',o:OFFON}]},
   {g:'Accessibility',rows:[{k:'rm',l:'Reduced motion',o:OFFON},{k:'hc',l:'High-contrast bullets',o:OFFON}]}];
 if(window.RET&&RET.assistSchema)RET.assistSchema(SCHEMA);
 if(window.COM)COM.schema(SCHEMA);   // comfort.js: the Comfort group
@@ -193,7 +193,7 @@ function applySet(){if(window.COM)COM.apply();if(window.RET&&RET.assistApply)RET
   stage.classList.toggle('ds-S',SET.dsize==='S');stage.classList.toggle('ds-L',SET.dsize==='L');document.documentElement.classList.toggle('hc',!!SET.hc);
   $('fpsEl').hidden=!FPSOK();fit();
   if(typeof diffDraw==='function')diffDraw();}
-function setVal(k,v){SET[k]=v;if(window.COM)COM.onSet(k,v);saveSet();applySet();syncSet();}
+function setVal(k,v){SET[k]=v;if(k==='look')FILMV.set(v);if(window.COM)COM.onSet(k,v);saveSet();applySet();syncSet();}
 const setRows={};
 function buildSettings(){const body=$('setBody');
   for(const grp of SCHEMA){const h=document.createElement('h3');h.textContent=grp.g;body.appendChild(h);
@@ -206,7 +206,7 @@ function buildSettings(){const body=$('setBody');
       body.appendChild(row);
       if(r.tap){const cb=document.createElement('div');cb.id='calBox';cb.innerHTML='<div id="calInfo">Tap the pad on every click. 8 taps.</div><button id="calPad" type="button">TAP TO THE CLICK</button><div id="calPips">'+'<i></i>'.repeat(8)+'</div>';body.appendChild(cb);
         $('calPad').addEventListener('pointerdown',e=>{e.preventDefault();doCalTap(e.timeStamp);});}}}}
-function syncSet(){for(const grp of SCHEMA)for(const r of grp.rows){const row=setRows[r.k];if(!row)continue;
+function syncSet(){{const r=setRows.look;if(r){let n=r.nextElementSibling;if(!n||n.id!=='lookNote'){n=document.createElement('p');n.className='stat';n.id='lookNote';r.after(n);}n.textContent=FILMV.note();n.hidden=!n.textContent;}}for(const grp of SCHEMA)for(const r of grp.rows){const row=setRows[r.k];if(!row)continue;
     if(r.o)row.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(SET[r.k]===r.o[i][0])));
     else{const inp=row.querySelector('input'),v=r.p?Math.round(SET[r.k]*100):SET[r.k];inp.value=v;row.querySelector('output').textContent=r.f?r.f(v):v+'%';}}}
 let setFrom='title';
@@ -226,7 +226,8 @@ function calFrame(){const pad=$('calPad');if(!pad||setEl.hidden||!CAL.on)return;
 $('setBack').addEventListener('click',closeSettings);
 $('setBtn').addEventListener('click',()=>openSettings('title'));
 $('pSetBtn').addEventListener('click',()=>openSettings('pause'));
-buildSettings();if(setRows.fpsc&&!FPSOK0())setRows.fpsc.hidden=true;   // the counter only draws on a PC or with ?test=1 (FPSOK): a phone must not be offered a switch that does nothing
+buildSettings();{const d=document.createElement('details');d.id='filmCred';d.className='stat';d.innerHTML='<summary style="min-height:44px;line-height:44px;cursor:pointer">Credits and licence</summary>';const p=document.createElement('p');p.style.cssText='white-space:pre-line;user-select:text;-webkit-user-select:text';p.textContent=__LICENCE__;d.append(p);$('setBody').append(d);}
+if(setRows.fpsc&&!FPSOK0())setRows.fpsc.hidden=true;   // the counter only draws on a PC or with ?test=1 (FPSOK): a phone must not be offered a switch that does nothing
 if(window.RET&&RET.assistBuild)RET.assistBuild();if(window.RET&&RET.stampX)RET.stampX.build();
 function setPause(on){if(!running||on===paused)return;if(!on&&window.NRF&&NRF.holdResume())return;paused=on;pauseEl.hidden=!on;
   if(on){const v=HUDX.vals();$('pStats').textContent=`Hull ${v.hp}/${v.max} · Shield ×${v.sh} · Dash ${v.dash}/${v.dashMax}`+(v.rev?` · Revive ×${v.rev}`:'')+(v.drones?` · Drones ×${v.drones}`:'');}   // the counters the phone HUD hides while you play (owner 22 Oct: perks/upgrades jargon dropped)

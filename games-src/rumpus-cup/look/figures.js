@@ -42,13 +42,43 @@ var RCF = (function (RC) { 'use strict';
       body: function (b, c) { b.ball(0, .82, 0, .6, .64, .52, c, { dents: 7 }); legs(b, .26, .3, .13, c, '#b5445c'); b.ball(0, 1.04, .54, .19, .14, .12, '#ffb3bd'); b.ball(-.07, 1.05, .65, .035, .05, .02, '#7e2438', { rough: 0 }); b.ball(.07, 1.05, .65, .035, .05, .02, '#7e2438', { rough: 0 }); [-1, 1].forEach(function (s) { b.ball(s * .36, 1.46, .1, .16, .2, .07, '#e2647e', { rot: [.4, 0, -s * .6] }); }); grin(b, 0, .85, .53, .13, .04); },
       extra: function (b) { for (var k = 0; k < 8; k++) { var R = []; for (var i = 0; i <= 3; i++) { var a = (k + i / 3) * .7854; R.push([Math.cos(a) * .66, .54, Math.sin(a) * .6]); } b.roll(R, .17, k % 2 ? CREAM : '#3f7fd0', { n: 8, m: 9 }); } }, extraAt: [0, .54, 0] }
   };
+  /* eyes: nobody shares a pair of eyes with a neighbour. wide, high: shape of the ball; pupil: its size, long: how much wider than high (sheep, crab); lid: how far it hangs, tilt: cross or sad;
+     bead: a black bead without white; iris: a coloured ring. The ten of the start decks by hand, everybody else from the letters of the name */
+  var LOOKS = {
+    toaster: { wide: 1.08, high: .86, pupil: .36, lid: .5, tilt: -.4 }, teapot: { wide: .82, high: 1.22, pupil: .4 }, auntie: { wide: 1, high: 1, pupil: .22 }, bucket: { wide: 1.05, high: 1.05, pupil: .52, odd: .62 },
+    crab: { wide: .84, high: 1.12, pupil: .3, long: 2.1 }, cod: { wide: 1.08, high: 1.08, pupil: .36, iris: '#f0b23a' }, major: { wide: .9, high: .9, pupil: .34, iris: '#5fa3c9', odd: 1.12 }, intern: { wide: 1, high: 1.1, pupil: .66 }, sheep: { wide: 1.02, high: .95, pupil: .3, long: 1.9 }, pig: { bead: 1, wide: .56, high: .64 }
+  };
+  function looks(id) { if (LOOKS[id]) return LOOKS[id]; var n = 7, k; id.split('').forEach(function (c) { n = (n * 31 + c.charCodeAt(0)) % 99991; }); k = n % 7; return (LOOKS[id] = [{ wide: 1, high: 1, pupil: .4 }, { wide: .84, high: 1.18, pupil: .44 }, { wide: 1.12, high: .84, pupil: .36, lid: .4, tilt: n % 2 ? .22 : -.25 }, { wide: 1, high: 1, pupil: .6 }, { wide: 1, high: .94, pupil: .34, lid: .26 }, { wide: 1, high: 1.06, pupil: .34, iris: ['#d98a3a', '#5fa3c9', '#8a9f4a'][n % 3] }, { wide: .92, high: 1.04, pupil: .46, odd: .74 }][k]); }
+  function socket(L, id, e, i) {   // the thumb pressed a hole and the eye into it: a rim of the clay that was there. Returns that clay's colour, for the lid
+    var P = L.p, best = 9, at = 0, k, w = looks(id), R = e[3] * (w.odd && i ? w.odd : 1), z = e[2] - e[3] * .25; for (k = 0; k < P.length; k += 3) { var d = Math.hypot(P[k] - e[0], P[k + 1] - e[1], P[k + 2] - z); if (d < best) { best = d; at = k; } }
+    var col = '#' + new T.Color(L.c[at], L.c[at + 1], L.c[at + 2]).getHexString(), O = []; if (best > e[3] * .9) return col; for (k = 0; k < 10; k++) O.push([e[0] + Math.cos(k * .628) * R * (w.wide || 1) * 1.02, e[1] + Math.sin(k * .628) * R * (w.high || 1) * 1.02, e[2] - e[3] * .1 - Math.abs(Math.cos(k * .628)) * e[3] * .16]); L.roll(O, R * .19, col, { closed: true, n: 24, m: 7, rough: .008 }); return col;
+  }
+  function eye(id, e, i, q, l, col) {
+    var w = looks(id), b = new RC.Lump(3 + i, q), r = e[3] * (w.odd && i ? w.odd : 1), a = r * w.wide, h = r * w.high, p; b.clean = 1;
+    if (w.bead) { b.ball(0, 0, r * .3, a, h, r * .62, '#1b1210', { rough: 0, dents: 0, d: 5 }); b.ball(a * .34, h * .4, r * .78, a * .24, a * .24, a * .14, '#fff', { rough: 0, d: 2 }); return b; }
+    b.ball(0, 0, 0, a, h, r * .92, '#fffaf0', { rough: r * .05, dents: 0, d: l ? 7 : 6 }); p = r * w.pupil * (i ? 1.08 : .94); var lg = w.long || 1; if (w.iris) { b.ball(0, 0, r * .78, p * 1.55, p * 1.55, p * .5, w.iris, { rough: .004, d: 4 }); } b.ball(0, 0, r * (w.iris ? .88 : .86) - (w.pupil > .5 ? r * .1 : 0), p * lg, p, p * .46, '#1b1210', { rough: 0, d: 4 }); b.ball(p * .35 * lg, p * .42, r * .86 + p * .32 - (w.pupil > .5 ? r * .06 : 0), p * .28, p * .28, p * .2, '#fff', { rough: 0, d: 2 });
+    if (w.lid) b.ball(0, h * (1.2 - w.lid), r * .1, a * 1.12, h * .74, r * 1.06, col, { rough: .008, dents: 0, d: 5, rot: [0, 0, (i ? -1 : 1) * (w.tilt || 0)] }); return b;
+  }
+  /* what everybody does while nothing happens to them: t in seconds, returns what changes in the pose. Only at rest, so it never disturbs a knock */
+  var S = Math.sin, burst = function (t, every, long) { var u = t % every; return u < long ? u / long : -1; };
+  var HABIT = {
+    toaster: function (t) { var u = burst(t, 2.6, .34); return { rx: .06, fl: -.35, fr: -.35, ex: u < 0 ? 0 : .16 * S(u * 3.14), sy: u < 0 ? 1 : 1 + .04 * S(u * 9), rz: .015 * (Math.floor(t * 3) % 2) }; },   // grumbles until its toast rattles
+    teapot: function (t) { return { rz: -.1 + .05 * S(t * 1.7), fl: 1.15, fr: .15 }; }, auntie: function (t) { return { rz: .075 * S(t * 1.5), y: .05 + .05 * S(t * 2.1), fl: .6 + .3 * S(t * 1.5), fr: .6 - .3 * S(t * 1.5) }; },
+    bucket: function (t) { var u = t % 2.4; return { ex: u < 2 ? -.17 * u / 2 : -.17 * (2.4 - u) / .4, fl: u < 2 ? .1 : 1.9, fr: u < 2 ? .1 : 1.9, rz: -.05 }; },   // the bucket slips, is pushed up again
+    crab: function (t) { var k = Math.floor(t * 1.4) % 4; return { x: [0, .08, 0, -.08][k], y: t * 1.4 % 1 < .25 ? .06 : 0, fl: k % 2 ? .35 : 0, fr: k % 2 ? 0 : .45, rz: [0, -.05, 0, .05][k] }; }, cod: function (t) { var u = burst(t, 2.2, .8); return { fl: u < 0 ? .1 : .5 + .5 * S(u * 25), fr: u < 0 ? .1 : .5 - .5 * S(u * 25), sy: u < 0 ? 1 : 1.05, rx: -.06 }; },
+    major: function (t) { var u = burst(t + 1, 3.6, 1.1); return { rx: -.1, rz: -.04, fl: .25, fr: u < 0 ? .25 : 2.25 }; }, intern: function (t) { return { y: .13 * Math.abs(S(t * 5)), fl: 1.6 + .5 * S(t * 10), fr: .4, sy: 1 - .06 * (Math.abs(S(t * 5)) < .3) }; },
+    sheep: function (t) { var u = burst(t, 1.9, .7); return { rz: u < 0 ? .05 : .05 + .035 * (Math.floor(t * 12) % 2 ? 1 : -1), rx: .07, sy: .97 }; }, pig: function (t) { return { sy: 1 + .045 * S(t * 3.2), rx: -.05, fl: .75 + .12 * S(t * 3.2), fr: .75 + .12 * S(t * 3.2) }; }
+  };
+  var COMMON = [function (t) { return { rz: .06 * S(t * 1.3), fl: .3, fr: .1 }; }, function (t) { return { sy: 1 + .035 * S(t * 2.6), fl: .12, fr: .5 }; }, function (t) { return { rx: -.06, fl: .5 + .1 * S(t * 2), fr: .5 }; }, function (t) { var u = burst(t, 2.3, .4); return { rz: -.05, fl: u < 0 ? .1 : 1.2 * S(u * 3.14), fr: .1 }; }, function (t) { var u = burst(t, 1.7, .3); return { y: u < 0 ? 0 : .1 * S(u * 3.14), rx: .05, fr: .3 }; }];
+  function habit(id, q, t) { if (q.fl || q.fr || q.rz || q.rx || q.ex || q.mid || q.wet || q.to || q.sy !== 1 || q.sx !== 1 || q.y < 0) return q; var h = HABIT[id] || COMMON[(id.length * 5 + id.charCodeAt(0)) % 5], o = Object.assign({}, q), d = h(t); Object.keys(d).forEach(function (k) { o[k] = k === 'x' || k === 'y' ? q[k] + d[k] * q.k : d[k]; }); return o; }
+  function blink(id, t) { var n = id.length * 1.37 + id.charCodeAt(id.length - 1) * .11; return (t + n) % (2.4 + n % 1.7) < .12; }
   /* the shapes of a figure, made once per fineness: .62 on the raft, .3 on the bench and for every shadow */
   var FINE = [.62, .3], made = {};
   function shapes(id, l) {
     var key = id + l; if (made[key]) return made[key]; var d = F[id], c = TEAMS[d.team].col, q = FINE[l], L = new RC.Lump(id.length * 31 + d.str * 7 + id.charCodeAt(0), q), o = {}, geo = function (b) { return b.mesh(null).geometry; };
-    d.body(L, c); o.body = geo(L); o.arms = [-1, 1].map(function (s) { var a = new RC.Lump(9 + s, q); d.arm(a, s, c); return geo(a); });
+    d.body(L, c); var skins = d.eyes.map(function (e, i) { return socket(L, id, e, i); }); o.body = geo(L); o.arms = [-1, 1].map(function (s) { var a = new RC.Lump(9 + s, q); d.arm(a, s, c); return geo(a); });
     if (d.extra) { var x = new RC.Lump(5, q); d.extra(x); o.extra = geo(x); if (d.extraAt) o.extra.translate(-d.extraAt[0], -d.extraAt[1], -d.extraAt[2]); }
-    o.eyes = d.eyes.map(function (e, i) { var b = new RC.Lump(3 + i, q); b.ball(0, 0, 0, e[3], e[3], e[3] * .92, '#fffaf0', { rough: e[3] * .05, dents: 0, d: l ? 7 : 6 }); var p = e[3] * (i ? .42 : .36); b.ball(0, 0, e[3] * .84, p, p, p * .5, '#1b1210', { rough: 0, d: 4 }); b.ball(p * .35, p * .4, e[3] * .84 + p * .42, p * .28, p * .28, p * .2, '#ffffff', { rough: 0, d: 2 }); return geo(b); });
+    o.eyes = d.eyes.map(function (e, i) { return geo(eye(id, e, i, q, l, skins[i])); });
     return (made[key] = o);
   }
   function build(id, mat) {
@@ -60,5 +90,5 @@ var RCF = (function (RC) { 'use strict';
   }
   function detail(f, fine) { if (f.fine !== fine) { f.fine = fine; f.all.forEach(function (m) { m.geometry = fine ? m.userData.hi : m.userData.lo; }); } }
   function forget(keep) { Object.keys(made).forEach(function (k) { if (keep && keep.indexOf(k.slice(0, -1)) >= 0) return; var o = made[k]; [o.body, o.extra].concat(o.arms, o.eyes).forEach(function (g) { if (g) g.dispose(); }); delete made[k]; }); }   // all, or all but these
-  return { F: F, TEAMS: TEAMS, build: build, shapes: shapes, detail: detail, forget: forget, has: function (id) { return !!made[id + 1]; }, INK: INK, CREAM: CREAM };
+  return { habit: habit, blink: blink, looks: looks, F: F, TEAMS: TEAMS, build: build, shapes: shapes, detail: detail, forget: forget, has: function (id) { return !!made[id + 1]; }, INK: INK, CREAM: CREAM };
 })(RC);
