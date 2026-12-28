@@ -29,7 +29,7 @@ ANIM=_anim()
 # draw patches
 # the film look (../film): plain scripts of their own before the game; FLEET's actor-models-*.js go in before actor.js, its other actor-*.js after it
 _FD=_ROOT+'games-src/nightrun/film/';_fs=sorted(f for f in os.listdir(_FD) if f.endswith('.js'))
-_FT={'actor-film.js','actor-shoot.js','actor-shots.js','actor-stand.js','actor-test.js','city-check.js'}   # stand-ins and tests stay out
+_FT={'actor-film.js','actor-shoot.js','actor-shots.js','actor-stand.js','actor-test.js','actor-fleet-sheet.js','actor-fleet-shoot.js','city-check.js'}   # stand-ins and tests stay out
 _FF=['city-glsl.js','city-build.js','city.js','actor-motion.js','actor-models.js'];_FF+=[f for f in _fs if f.startswith('actor-models-')]+['actor.js'];_FF+=[f for f in _fs if f not in _FF and f not in _FT]
 FILMJS='<script>\n'+''.join(open(_FD+f,encoding='utf8').read()+'\n' for f in _FF)+'</script>\n'
 assert FILMJS.count('</script')==1
