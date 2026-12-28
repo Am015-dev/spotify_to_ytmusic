@@ -31,3 +31,7 @@ button:focus-visible{outline-color:#ffd977}
 @keyframes up{from{transform:translateY(10px)}}
 body:not(.tall) .many:not(.tiny) .plate u{top:.5rem;left:auto;right:.35rem;text-align:right;font-size:1.15rem}
 .tall .many .plate u{right:.12rem;font-size:1rem}.tall .plate{padding-top:1.42rem}.tall .plate>b{line-height:.86}
+/* sentences in the plain narrow face: shorter panels, nothing covered that is needed */
+#detail p,#detail .note,#card.big p,#card:not(.big) p,#bubble,.sheet p{font-family:litho,sans-serif;font-weight:900;letter-spacing:.012em}#detail p{font-size:1rem;line-height:1.16}#detail .have{font:900 .94rem/1 litho;letter-spacing:0}.tall #detail{padding:.6rem .7rem .55rem}.tall #detail h3{font-size:1.2rem}#bubble{font-size:1.02rem;line-height:1.2;padding:.5rem .7rem}.tall #title .tl,.menu>p,#title .tl{font:900 1.05rem/1.1 litho;letter-spacing:.01em}
+@media(min-width:900px){.plate{flex-basis:7.5rem}.plate .pic:not(.ic){width:6.6rem}}
+#card p,#detail p{text-wrap:balance}

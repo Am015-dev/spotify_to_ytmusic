@@ -27,8 +27,9 @@ if job == 'front':   # what the glass throws back
 if job == 'toys':
     i, n = map(int, arg.split('/')); names = [k for k in D if k not in ('coin', 'meal', 'plan', 'person', 'leave', 'agenda', 'favour', 'rule', 'idea')]; s.shell.hide_render = s.skin.hide_render = True; s.motes.hide_render = True
     film = lambda on: (setattr(sc.view_settings, 'view_transform', 'AgX' if on else 'Standard'), setattr(sc.view_settings, 'look', 'AgX - Medium High Contrast' if on else 'None'), setattr(sc.view_settings, 'exposure', 0 if on else EV)); EV = float(os.environ.get('EV', -1.))   # the room's soft curve makes small red things pink: the pieces get the plain one, darker
+    rim(s)
     for name in sorted([k for k in names if not os.environ.get('ONLY') or k in os.environ['ONLY'].split(',')], key=lambda k: (k[0] != 'm' and k[:5] != 'robot' and k != 'crate', k))[i::n]:
-        man = name[0] == 'm' and name[1:2].isdigit(); o, d = toy(name, D[name], s.atlas, not man, .95 if man else .47 if name == 'crate' else 1.); at = (0, ground(0, .1), .1); o.location = at; o.rotation_euler = (0, .2 if man and name[2] in 'bd' else 0, 0); bpy.context.view_layer.update()
+        man = name[0] == 'm' and name[1:2].isdigit(); o, d = toy(name, D[name], s.atlas, not man, .95 if man else .47 if name == 'crate' else 1.); at = (0, ground(0, .1), .1); o.location = at; o.rotation_euler = (0, {'b': .2, 'd': .35, 'e': -.75, 'f': .7, 'g': 2.5}.get(name[2], 0) if man else 0, 0); bpy.context.view_layer.update()
         C = corners(o); sh = [(q[0] + (q[1] - at[1]) * .62, ground(q[0], q[2]), q[2] - (q[1] - at[1]) * .5) for q in C] + [(q[0], ground(q[0], q[2]), q[2]) for q in C]; bx = frame(C, .03); bs = frame(sh, .12)
         only([o]); view(bx); sc.cycles.samples = sp; film(0); shoot(name); film(1); info[name] = dict(b=bx, h=float(d[1]), w=float(d[0]))
         if name[-1] != 'p' or not man:
