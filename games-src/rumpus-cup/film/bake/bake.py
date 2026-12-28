@@ -21,7 +21,7 @@ if __name__ == '__main__':
             for o in setobj: o.visible_camera = False
             g = L.Kit(); wg = L.G('white'); g.box(0, T.RAFT, 0, 9, .008, 7, wg.done(wg.bsdf((.6, .6, .6), .9)), b=0); fl = g.obj('floor'); f = L.Fig(id, geo); info = {}; W, H = c['w'], c['ht']; r.use_border = r.use_crop_to_border = True
             def border(bx): r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = bx[0] / W, bx[2] / W, 1 - bx[3] / H, 1 - bx[1] / H
-            def floor(on): fl.hide_render = not on; [setattr(o, 'visible_camera', not on) for o in f.objs]; bpy.context.scene.cycles.samples = 16 if on else sp; r.resolution_percentage = 50 if on else 100
+            def floor(on): fl.hide_render = not on; [setattr(o, 'visible_camera', not on) for o in f.objs]; bpy.context.scene.cycles.samples = 10 if on else sp; r.resolution_percentage = 50 if on else 100
             if not os.path.exists(f'{out}/_floor.png'): f.show(False); floor(True); border([0, 0, W, H]); shoot(f'{out}/_floor.png'); f.show(True)
             for pn, q in POSES.items():
                 for s in (0, 1):   # 0 mine looks right (the same lump, mirrored as a body, never as a picture: the lamp stays where it is), 1 the rival's looks left
