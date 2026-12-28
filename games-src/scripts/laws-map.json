@@ -946,5 +946,28 @@
      "ms": 600000,
      "note": "The game prints no hint; the stand-in for a hint is the Normal rival's own thinking in my seat."
    }
+ },
+ "dome-sweet-dome": {
+  "play": "Play: you and 3 rivals on Normal; line, lit and go are marked by the page itself (data-law)",
+  "start": [
+   "[data-t=quick]"
+  ],
+  "after": "DSDGame.fast(true)",
+  "pri": ".main",
+  "skip": "^(menu|you lead|you are|mishap)",
+  "mine": "!!(DSDGame.S&&DSDHand.spec&&!DSDShow.busy)",
+  "move": "DSDGame.S?DSDGame.S.G.turn+':'+DSDGame.S.G.rng+':'+JSON.stringify([DSDGame.S.G.p[0].b,DSDGame.S.G.p[0].hand,DSDGame.S.G.p[0].coins,DSDGame.S.G.p[0].meals,(DSDGame.S.G.p[0].ask||{}).k]):0",
+  "over": "!!(DSDGame.S&&DSDGame.S.G.over)",
+  "sim": {
+   "init": "return {G:DSDEngine.newGame({seats:4,seed:seed,rules:'simple'}),n:seed,i:0,level:level}",
+   "mine": "DSDEngine.asked(S.G)[0]===0",
+   "legal": "return DSDEngine.legal(S.G,0)",
+   "rival": "[DSDEngine.asked(S.G)[0],DSDAi.choose(DSDEngine.view(S.G,DSDEngine.asked(S.G)[0]),S.level,S.n*1000+(++S.i))]",
+   "hint": "DSDAi.choose(DSDEngine.view(S.G,0),'normal',S.n*1000+(++S.i))",
+   "apply": "if(Array.isArray(m))DSDEngine.act(S.G,m[0],m[1]);else DSDEngine.act(S.G,0,m);return 0",
+   "over": "!!S.G.over",
+   "won": "S.G.over.win.indexOf(0)>=0&&S.G.over.win.length===1",
+   "note": "The game prints no hint; the stand-in is the Normal rival's own thinking in my seat."
+  }
  }
 }
