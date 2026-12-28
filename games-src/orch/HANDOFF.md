@@ -37,7 +37,7 @@ Panel: https://claude.ai/artifact/Uvk8A1d35KLNScFd8zogcs
 - Max 7 workers at once, Sonnet by default, 35-40 min hard stop each, don't waste tokens, do only what the owner asks.
 - Target device: owner's iPhone 17 (402x874 CSS px, touch). Every brief: a full game must finish by touch at 402x874.
 - Owner asked to deploy everything live: deploy a game's fix as soon as its worker reports and --quick passes.
-- Hard rules: commit as am015-dev <alexandrosk21@gmail.com>, no AI attribution, never force-push, git add explicit paths, never edit Mainhattan/deep-signal (revert any build-all writes there before committing), squash-merge perch and wildmark (they contain a commit with AI attribution).
+- Hard rules: commit as am015-dev (address not written here: public repo), no AI attribution, never force-push, git add explicit paths, never edit Mainhattan/deep-signal (revert any build-all writes there before committing), squash-merge perch and wildmark (they contain a commit with AI attribution).
 - Stop hook asking to re-author as Claude/noreply: always decline.
 
 ## Deploy one game

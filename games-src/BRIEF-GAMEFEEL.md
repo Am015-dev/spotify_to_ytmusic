@@ -8,7 +8,7 @@ need help, search the web first, never ask me."
 
 ## Rules for you (no exceptions)
 - Read CLAUDE.md first. No original game, publisher or designer names. No AI attribution in commits. Commit as
-  am015-dev <alexandrosk21@gmail.com>. Never force-push. `git add` explicit paths.
+  am015-dev (address not written here: public repo). Never force-push. `git add` explicit paths.
 - Never ask the owner or the orchestrator anything; decide, note why in one line, continue. Search the web when stuck.
 - Never run a command that needs approval. Never run `build-all.py --deploy` (the orchestrator deploys). Use
   `build-all.py --quick <slug>` and the game's own tests.

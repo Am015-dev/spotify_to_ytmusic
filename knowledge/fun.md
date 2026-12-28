@@ -33,7 +33,7 @@ Short names used below: [PM](../games-src/PLAYBOOK-MISTAKES.md) = mistakes playb
 - No hidden head start for anybody; hard means the rival plays better, not that it gets gifts ([PM 3.10](../games-src/PLAYBOOK-MISTAKES.md)).
 
 ### Story
-- Owner: "All games require a narrative to make them interesting, even the tutorial" ([playable brief](../games-src/BRIEF-PLAYABLE.md)).
+- Owner: "All games require a narrative to make them interesting, even the tutorial" ([playable brief](archive/briefs/BRIEF-PLAYABLE.md)).
 - A story is people who want something, one open question, a twist and an ending. Owner: "No story telling at all" ([PM 3.9](../games-src/PLAYBOOK-MISTAKES.md), [story standard](../games-src/STORY-BIBLE-STANDARD.md)).
 - A journey is about 20 full games, one new thing per stop, Easy / Medium / Hard ([PM 3.9](../games-src/PLAYBOOK-MISTAKES.md)).
 - Content nobody can see does not exist: open several scenarios from the start, make no two places alike ([PM 3.14, 3.15](../games-src/PLAYBOOK-MISTAKES.md)).
@@ -56,9 +56,9 @@ Short names used below: [PM](../games-src/PLAYBOOK-MISTAKES.md) = mistakes playb
 | Vale of Banners | "the gameplay is very boring" | same |
 | Several games | "a spreadsheet, not a fun game" | same |
 | Long lessons | "one step actions make the user annoyed" | same |
-| All tutorials | "click there, click this, highlight: boring" | [playable brief](../games-src/BRIEF-PLAYABLE.md) |
+| All tutorials | "click there, click this, highlight: boring" | [playable brief](archive/briefs/BRIEF-PLAYABLE.md) |
 | Hollowbough, Twin Thrones | "unplayable and not fun" after passing strict review | [old handoff](archive/HANDOFF-OLD.md) |
-| Cut-down rules | "Simplified versions were called boring every time" | [2D brief](../games-src/BRIEF-2d-games.md) |
+| Cut-down rules | "Simplified versions were called boring every time" | [2D brief](archive/briefs/BRIEF-2d-games.md) |
 | Nightrun | "one long flat swarm", read as boring | [industry notes](../games-src/nightrun/INDUSTRY-PLAYBOOK.md) |
 | Rumpus Cup | "mostly a film" (two test players) | [ten](3d-look/10-what-we-learned.md) |
 

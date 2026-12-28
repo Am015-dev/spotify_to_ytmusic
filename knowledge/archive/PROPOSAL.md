@@ -1,4 +1,4 @@
-# Proposal: second tidy-up (28 Dec, not done yet)
+# Second tidy-up (28 Dec): done where it says archive, except orch, W briefs, BOARD-FEEL, ART-PROMPTS-3D and test pages; deletes wait for the owner
 A proposal, not a rule. Back to [start](../START.md). Sizes are tracked files; "who refers" is a text search of the whole repo (code and notes), so a name built at run time could be missed.
 
 ## Already moved (nothing outside the archive referred to them)
