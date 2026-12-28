@@ -22,7 +22,7 @@ if(!RET.streetnew||!window.FOOT||!FOOT.S3||!FOOT.SH||!FOOT.GD||!FOOT.SB||!FOOT._
 const F=FOOT,IN=F._in,I=IN.I,ST=F.STAGES.zeil,FL=470,abs=Math.abs,sgn=v=>v<0?-1:1,clamp=(v,a,b)=>v<a?a:v>b?b:v,FE=window.FOOT_ENEMIES;
 const on=()=>F.S&&F.S.st===ST,END=ST.boss.x,PXM=34;   // PXM: road units in a metre (Kai is 64 = 1.8 m)
 /* the road: x = where Kai is when it starts; e = foes [id, seconds later, from the left]; bar = a barrier to jump; pk = lies there from the start */
-const BEATS=[{x:0,e:[['rusher',1.2]],easy:1},{x:820,bar:1010},{x:1220,e:[['rusher',0],['rusher',1.1]],hold:1},{x:1900,e:[['gunner',0]],hold:1},{x:2450,e:[['guard',0]],hold:1},
+const BEATS=[{x:0,e:[['rusher',1.2]],easy:1},{x:820,bar:975},{x:1220,e:[['rusher',0],['rusher',1.1]],hold:1},{x:1900,e:[['gunner',0]],hold:1},{x:2450,e:[['guard',0]],hold:1},
   {x:2950,bar:3130},{x:3180,e:[['gunner',0],['gunner',.8]],hold:1},{x:3950,e:[['gunner',0],['gunner',.2],['gunner',.4]],pack:1,hold:1},{x:4650,e:[['heavy',0]],hold:1},
   {x:5350,e:[['guard',0],['rusher',2.5]],hold:1},{x:5800,bar:5980},{x:6120,e:[['gunner',0],['gunner',.2],['gunner',.4],['rusher',2.5]],pack:1,hold:1},{x:6750,e:[['heavy',0],['gunner',3]],hold:1}];
 const PK=[[2750,'heal'],[3600,'bomb'],[3680,'bomb'],[5000,'w_hmg'],[5120,'heal'],[5700,'bomb'],[7120,'heal']];
@@ -57,16 +57,17 @@ ST.hook.step=function(S,dt,env){const pr=S.pr;if(S.way)S.pr=pr.filter(solid);   
   /* the next beat: only when the last fight is over, so there is always one thing at a time */
   const b=BEATS[W.next];
   if(b&&P.x>=b.x&&(b.bar||free())){W.next++;W.log.t.push([W.next-1,+S.time.toFixed(1)]);
-    if(b.e){for(const [id,t,left] of b.e)W.q.push({id,at:S.time+t,left,b});if(b.hold)S.lock=W.lock={id:'boss',cam:Math.min(S.camX+vw*.06,END-vw/2)};}}   // id 'boss': foot.js leaves the lock alone, this file opens it
-  else if(b&&P.x>=b.x&&!S.lock)S.lock=W.lock={id:'boss',cam:S.camX};   // nobody runs past a fight
+    if(b.e){for(const [id,t,left] of b.e)W.q.push({id,at:S.time+t,left,b});if(b.hold)W.lock={cam:Math.min(vw<500?Math.max(S.camX,P.x-vw*.2):S.camX+vw*.06,END-vw/2)};}}
+  else if(b&&P.x>=b.x&&!W.lock)W.lock={cam:S.camX};   // nobody runs past a fight
   if(W.q.length&&!S.bossOn)for(const q of W.q.slice())if(S.time>=q.at){W.q.splice(W.q.indexOf(q),1);foe(S,W,q.id,q.left,q.b);}
-  if(W.lock&&free()){W.lock=S.lock=null;W.go=S.time;}
+  if(W.lock&&free()){W.lock=null;W.go=S.time;}
+  if(vw<500&&W.lock&&(W.q.length||S.E.some(e=>!e.dead&&!e.seen)))P.x=Math.min(P.x,Math.max(W.lock.cam+vw*.3,P.x-5));   // narrow phone: he waits on the left while they walk in
   /* barrier: nobody walks through it */
   const y=P.y;for(const q of W.bar){q.x=q.x0-(P.z-.5)*SL;const m=q.w/2+13,d=P.x-q.x;if(q.side==null)q.side=sgn(d);
     if(y<=FL-q.h+4&&abs(d)<m)q.over=1;
     if(y>FL-q.h+4&&abs(d)<m){if(q.over){q.side=P.facing;q.over=0;}P.x=q.x+q.side*m;if(q.side<0&&P.vx>5){W.stuck+=dt;}}
     else if(abs(d)>=m){q.over=0;if(q.side<0&&d>0){learnt(W,'jump');W.log.bars++;W.stuck=0;}q.side=sgn(d);}}
-  if(W.stuck>4&&!S.lock&&free()){W.stuck=1;S.behind={until:S.time+1};W.q.push({id:'rusher',at:S.time+1,left:1,b:{}});}   // leaning on a barrier: a runner comes from behind
+  if(W.stuck>4&&!W.lock&&free()){W.stuck=1;S.behind={until:S.time+1};W.q.push({id:'rusher',at:S.time+1,left:1,b:{}});}   // leaning on a barrier: a runner comes from behind
   /* lines: runners, shield men and big men step into Kai's line; his shots drift into the line of the foe they fly at */
   for(const e of S.E){if(e.dead||e.boss||e.id==='gunner'||e.z==null||abs(e.x-P.x)>320)continue;e.z+=clamp(P.z-e.z,-2.5*dt,2.5*dt);if(e._cirZ!=null)e._cirZ=e.z;}
   for(const s of S.pb){let t=null,bd=1e9;for(const e of S.E){const dx=(e.x-s.x)*sgn(s.vx);if(!e.dead&&IN.hittable(e)&&dx>-10&&dx<bd){bd=dx;t=e;}}if(!t)for(const q of S.pr){const dx=(q.x-s.x)*sgn(s.vx);if(solid(q)&&q.hp>0&&dx>-10&&dx<Math.min(bd,420)){bd=dx;t=q;}}
@@ -86,7 +87,7 @@ ST.hook.step=function(S,dt,env){const pr=S.pr;if(S.way)S.pr=pr.filter(solid);   
     if(e.id==='heavy'){const far=Math.min(300,vw*.52),d=abs(P.x-e.x),s=sgn(P.x-e.x);
       if(e.state==='stun'&&!e._thru){e.state='walk';e.sT=0;e.cd=1.4;}   // the edge of the picture does not open him
       if(e.state!=='stun')e._thru=0;
-      if(e.state==='walk'&&d<far&&e.x!==e._x0)e.x+=clamp((d<far-20?-s:0)*120*dt,-9,9);
+      if(e.seen&&e.state==='walk'&&d<far&&e.x!==e._x0)e.x+=clamp((d<far-20?-s:0)*120*dt,-9,9);
       if(e.state==='charge'){if(e._s==null)e._s=s;if(s!==e._s){e._s=s;if(P.dash>0||P.dashIF>0){e._thru=1;e.state='stun';e.stun=2.4;e.sT=0;e.facing=s;e._run=.3;W.log.open++;learnt(W,'dash');IN.hitstop(70);IN.sfx('big');}}}else e._s=null;}}
   for(const e of S.E)if(e._run>0&&!e.dead){e._run-=dt;e.x-=e.facing*300*dt;}   // he stumbles on past Kai, so there is room to shoot
   if(S.zmiss)learnt(W,'step');if(S.kills)learnt(W,'shoot');
@@ -96,6 +97,8 @@ ST.hook.step=function(S,dt,env){const pr=S.pr;if(S.way)S.pr=pr.filter(solid);   
   /* arrival: the big man is down, the door is open: walk in */
   if(S.win>0&&!W.key){W.exit=W.exit||S.time;if(P.x>W.goal.x-46||S.time-W.exit>12){W.key=S.time;S.win=2.4;IN.sfx('up');}else S.win=1.8;}
   return r;};
+/* a fight holds the camera here, not with foot.js's S.lock: on a portrait phone that lock pins Kai at one place (menus/tidy.js) and a dash goes nowhere */
+const bk0=F.look.back;F.look.back=function(S){const w=bk0.apply(this,arguments);return on()&&S.way&&S.way.lock?S.way.lock.cam:w;};
 const gh0=F.guardHit;F.guardHit=function(n,fromX,src){const r=gh0.apply(this,arguments),S=F.S;if(r&&on()&&src==='mel:guard'&&S.way){const e=S.E.filter(q=>!q.dead&&q.id==='guard').sort((a,b)=>abs(a.x-S.P.x)-abs(b.x-S.P.x))[0];
     if(e&&!e.open){e.open=1;e.openT=S.time+3;S.gd.m=1;S.way.log.block++;learnt(S.way,'guard');IN.hitstop(70);IN.sfx('big');}}return r;};
 const hf0=F.hitFeel;F.hitFeel=function(e,d,src){if(hf0)hf0.apply(this,arguments);const S=F.S;if(!on()||!S.way||!src)return;if(!src.melee&&src.pierce&&d>=7&&(e.id==='rusher'||e.id==='gunner'))e.hp=0;if(e.open&&e.id==='guard'||e.state==='stun'&&e.id==='heavy')S.way.hn=(S.way.hn|0)+1;if(S.way.hn>5)learnt(S.way,'hit');if(src.melee&&e.id==='rusher'){e.hp=0;S.way.log.stab++;learnt(S.way,'knife');}};
@@ -128,14 +131,16 @@ function wayDraw(c,o){const S=F.S,W=S&&S.way,L=IN.L();if(!W||!L)return;const u=o
   c.save();c.textAlign='center';c.textBaseline='alphabetic';
   const headY=(x,y,z,h)=>{const k=o.K*(RET.footmove?.85+.15*z:.9+.1*z);return o.my(y)-(1-z)*o.band-h*k*1.04;};
   if(m){const [k,w,x,y,z,h]=m,px=Math.max(22,touch?22:26)*u,s=touch||!KEY[k]?w:w+' ['+KEY[k]+']';c.font='900 '+px+'px monospace';const tw=c.measureText(s).width/2+8*u;
-    txt(c,s,clamp(x,cam+tw,cam+vw-tw),Math.max(o.t0+Math.max(150*u,(o.hudB||0)+26*u),headY(x,y,z==null?1:z,h)-12*u)+Math.sin(t*7)*3*u,px,'#fff');W.word=s;}else W.word='';
+    txt(c,s,clamp(x,cam+tw,cam+vw-tw),Math.max(o.t0+Math.max(150*u,(o.hudB||0)+26*u),headY(x,y,z==null?1:z,h)-(window.PEOPLE&&/guard|dash|hit|knife|bomb/.test(k)?24*o.K+6*u:12*u))+Math.sin(t*7)*3*u,px,'#fff');W.word=s;}else W.word='';
   if(!window.PEOPLE)for(const e of S.E)if(!e.dead&&(e.id==='guard'&&e.open||e.id==='heavy'&&e.state==='stun'))txt(c,'OPEN',e.x,Math.max(o.t0+140*u,headY(e.x,e.y,e.z==null?1:e.z,e.h)-10*u),22*u,'#7dff8a');
   /* the way: DOOR, metres, arrow, bar */
   const hb=L.hud&&L.hud.hud||[],pn=hb[0]||{x:0,y:0,w:0,h:0},l=pn.x+pn.w+12*u,wide=vw-l>430*u,x0=cam+(wide?Math.max(l,vw/2-150*u):l),x1=cam+(wide?Math.min(vw-150*u,vw/2+190*u):vw-10*u),y0=o.t0+(wide?12:62)*u,w=x1-x0,big=wide?1.3:1,h=36*u*big;
-  const gx=W.goal.x-30,left=Math.max(0,Math.ceil((gx-P.x)/PXM)),hold=!!S.lock&&!(S.win>0),open=!hold&&t-(W.go||0)<2.5;
+  const gx=W.goal.x-30,left=Math.max(0,Math.ceil((gx-P.x)/PXM)),hold=!!(W.lock||S.lock)&&!(S.win>0),open=!hold&&t-(W.go||0)<2.5;
   c.fillStyle='rgba(5,3,12,.8)';c.fillRect(x0,y0,w,h);c.fillStyle='#ffffff2a';c.fillRect(x0+6*u,y0+h-9*u,w-12*u,4*u);c.fillStyle='#ffd23a';c.fillRect(x0+6*u,y0+h-9*u,(w-12*u)*clamp(P.x/gx,0,1),4*u);
-  c.font='900 '+15*u*big+'px monospace';c.textAlign='left';c.fillStyle='#fff';c.fillText(W.key?'KEY FOUND':'STATION DOOR '+left+' m',x0+8*u,y0+20*u*big);
-  if(!W.key){const ax=x1-26*u+(open?Math.sin(t*10)*5*u:0),ay=y0+14*u*big;c.globalAlpha=hold?.3:1;c.fillStyle='#ffd23a';c.beginPath();c.moveTo(ax-9*u,ay-4*u);c.lineTo(ax+2*u,ay-4*u);c.lineTo(ax+2*u,ay-10*u);c.lineTo(ax+15*u,ay);c.lineTo(ax+2*u,ay+10*u);c.lineTo(ax+2*u,ay+4*u);c.lineTo(ax-9*u,ay+4*u);c.fill();c.globalAlpha=1;}
+  c.font='900 '+15*u*big+'px monospace';c.textAlign='left';c.fillStyle='#fff';c.fillText(W.key?'KEY FOUND':S.win>0?'DOOR OPEN':S.bossOn?'BEAT HIM':'STATION DOOR '+left+' m',x0+8*u,y0+20*u*big);
+  if(!W.key&&(!S.bossOn||S.win>0)){const ax=x1-26*u+(open?Math.sin(t*10)*5*u:0),ay=y0+14*u*big;c.globalAlpha=hold?.3:1;c.fillStyle='#ffd23a';c.beginPath();c.moveTo(ax-9*u,ay-4*u);c.lineTo(ax+2*u,ay-4*u);c.lineTo(ax+2*u,ay-10*u);c.lineTo(ax+15*u,ay);c.lineTo(ax+2*u,ay+10*u);c.lineTo(ax+2*u,ay+4*u);c.lineTo(ax-9*u,ay+4*u);c.fill();c.globalAlpha=1;}
+  /* the goal itself: an arrow over the door as soon as one sees it */
+  if(!W.key&&W.goal.x<cam+vw+30&&W.goal.x>cam){const y=headY(W.goal.x,FL,.05,84)-16*u+Math.sin(t*6)*5*u,x=W.goal.x;c.fillStyle='#ffd23a';c.strokeStyle='rgba(5,3,12,.92)';c.lineWidth=4*u;c.lineJoin='round';c.beginPath();for(const [a,b] of [[-7,-30],[7,-30],[7,-14],[17,-14],[0,4],[-17,-14],[-7,-14]])c.lineTo(x+a*u,y+b*u);c.closePath();c.stroke();c.fill();}
   /* one line: the start, the open door, the key */
   const s=t<4.5&&!S.bres?LINE:W.key?'YOU HAVE THE KEY.':S.win>0?'THE DOOR IS OPEN. WALK IN.':'';
   if(s){const f=(touch&&vw<600?17:20)*u,mw=Math.min(vw-24*u,560*u);c.font='900 '+f+'px monospace';c.textAlign='center';const ls=[''];for(const q of s.split(' ')){const n=ls[ls.length-1]?ls[ls.length-1]+' '+q:q;if(c.measureText(n).width<=mw-20*u)ls[ls.length-1]=n;else ls.push(q);}
