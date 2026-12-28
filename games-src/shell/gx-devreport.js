@@ -9,7 +9,7 @@
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
   var BUILD = '__GX_BUILD_MD5__', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
-  var SKIP = '[data-gxdev]';
+  var SKIP = '[data-gxdev]', starting = false, nextFrame = window.requestAnimationFrame.bind(window);
 
   window.__devState = function () {
     var s = { url: location.href, scn: q.get('scn') || null, build: BUILD, t: new Date().toISOString(),
@@ -18,23 +18,102 @@
     return s;
   };
 
-  /* ---------- capture: freeze synchronously, render later ---------- */
-  function freeze() {
-    var live = D.documentElement, c = live.cloneNode(true);
-    var lc = live.querySelectorAll('canvas'), cc = c.querySelectorAll('canvas');
-    for (var i = 0; i < lc.length; i++) { try { var im = D.createElement('img'); im.src = lc[i].toDataURL(); im.style.cssText = lc[i].style.cssText; im.className = lc[i].className;
-      im.width = lc[i].clientWidth || lc[i].width; im.height = lc[i].clientHeight || lc[i].height; cc[i].parentNode.replaceChild(im, cc[i]); } catch (e) { } }
-    var li = live.querySelectorAll('input,textarea,select'), ci = c.querySelectorAll('input,textarea,select');
-    for (i = 0; i < li.length; i++) { if (li[i].tagName === 'TEXTAREA') ci[i].textContent = li[i].value; else if (li[i].tagName === 'SELECT') { if (ci[i].options[li[i].selectedIndex]) ci[i].options[li[i].selectedIndex].setAttribute('selected', ''); }
-      else { ci[i].setAttribute('value', li[i].value); if (li[i].checked) ci[i].setAttribute('checked', ''); } }
-    [].forEach.call(c.querySelectorAll('script,noscript,' + SKIP), function (e) { e.parentNode.removeChild(e); });
-    var scrolled = [];   // keep scrolled panels where they were
-    [].forEach.call(live.querySelectorAll('*'), function (e) { if (e.scrollTop || e.scrollLeft) scrolled.push(e); });
-    scrolled.forEach(function (e) { var p = pathOf(e), t = byPath(c, p); if (t) { t.setAttribute('data-gxdev-st', e.scrollTop); t.setAttribute('data-gxdev-sl', e.scrollLeft); } });
-    return { el: c, w: innerWidth, h: innerHeight, sx: scrollX, sy: scrollY, state: window.__devState() };
+  /* ---------- capture: freeze synchronously, render later ----------
+     Safari draws canvases, blur and shadows wrongly (or not at all) inside an SVG page copy. So three layers: (1) the page copy
+     with canvas/img/video hidden, (2) those pictures drawn straight onto the output, (3) a second page copy with only what
+     is painted ABOVE them. */
+  var BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+  var WEBKIT = /AppleWebKit/.test(navigator.userAgent) && !/Chrome\/|Chromium|Edg\//.test(navigator.userAgent);
+  var all = function (root) { return [].slice.call(root.querySelectorAll('*')); };
+
+  function seen(e) {   // rect and opacity of a picture element that is really on screen, else null
+    var r = e.getBoundingClientRect(), cs = getComputedStyle(e);
+    if (cs.visibility !== 'visible' || r.width < 1 || r.height < 1 || r.right <= 0 || r.bottom <= 0 || r.left >= innerWidth || r.top >= innerHeight) return null;
+    var op = 1, clip = [0, 0, innerWidth, innerHeight], turned = false;
+    for (var a = e; a && a.nodeType === 1; a = a.parentElement) {
+      var s = getComputedStyle(a), m = /^matrix\(([^)]+)\)/.exec(s.transform); op *= +s.opacity;
+      if (/matrix3d/.test(s.transform) || (m && Math.abs(+m[1].split(',')[1]) > 0.01) || (s.rotate && s.rotate !== 'none')) turned = true;
+      if (a !== e && a !== D.body && a !== D.documentElement && s.overflow !== 'visible') { var q = a.getBoundingClientRect();
+        clip = [Math.max(clip[0], q.left), Math.max(clip[1], q.top), Math.min(clip[2], q.right), Math.min(clip[3], q.bottom)]; }
+    }
+    return op > 0.01 && clip[2] > clip[0] && clip[3] > clip[1] ? { r: r, cs: cs, op: op, clip: clip, turned: turned } : null;
   }
-  function pathOf(e) { var p = []; while (e && e !== D.documentElement) { var i = 0, s = e; while ((s = s.previousElementSibling)) i++; p.unshift(i); e = e.parentElement; } return p; }
-  function byPath(root, p) { var e = root; for (var i = 0; i < p.length && e; i++) e = e.children[p[i]]; return e; }
+  function pos(v, free) { return /%$/.test(v) ? free * parseFloat(v) / 100 : parseFloat(v) || 0; }
+  function snap(e, v) {   // copy the pixels NOW (same frame) and remember where they sit
+    var iw = e.videoWidth || e.naturalWidth || e.width, ih = e.videoHeight || e.naturalHeight || e.height;
+    if (!iw || !ih) return null;
+    var cs = v.cs, px = function (k) { return parseFloat(cs[k]) || 0; };
+    var bx = v.r.left + px('borderLeftWidth') + px('paddingLeft'), by = v.r.top + px('borderTopWidth') + px('paddingTop');
+    var bw = v.r.width - px('borderLeftWidth') - px('paddingLeft') - px('borderRightWidth') - px('paddingRight');
+    var bh = v.r.height - px('borderTopWidth') - px('paddingTop') - px('borderBottomWidth') - px('paddingBottom');
+    var fit = cs.objectFit, sc = Math.min(bw / iw, bh / ih), dw = bw, dh = bh;
+    if (fit === 'cover') sc = Math.max(bw / iw, bh / ih); else if (fit === 'none') sc = 1; else if (fit === 'scale-down') sc = Math.min(1, sc);
+    if (fit !== 'fill' && fit) { dw = iw * sc; dh = ih * sc; }
+    var at = (cs.objectPosition || '50% 50%').split(' ');
+    try {
+      var c = D.createElement('canvas'), k = Math.min(1, 1600 / Math.max(iw, ih)); c.width = Math.max(1, Math.round(iw * k)); c.height = Math.max(1, Math.round(ih * k));
+      var x = c.getContext('2d'); x.drawImage(e, 0, 0, c.width, c.height); x.getImageData(0, 0, 1, 1);   // throws on a cross-origin picture
+      return { pic: c, x: bx + pos(at[0], bw - dw), y: by + pos(at[1] || '50%', bh - dh), w: dw, h: dh, op: v.op, bg: cs.backgroundColor, box: [bx, by, bw, bh], clip: v.clip };
+    } catch (err) { return null; }
+  }
+  function stacking(media) {   // hit test a grid: which pictures lie under which, and which other elements are painted above them
+    var st = D.createElement('style'); st.setAttribute('data-gxdev', ''); st.textContent = '*{pointer-events:auto!important}'; D.head.appendChild(st);
+    var els = media.map(function (m) { return m.el; }), above = new Set();
+    media.forEach(function (m) {
+      var r = m.el.getBoundingClientRect(), under = new Set();
+      for (var i = 0; i < 9; i++) for (var j = 0; j < 9; j++) {
+        var x = r.left + r.width * (i + 0.5) / 9, y = r.top + r.height * (j + 0.5) / 9, stack = D.elementsFromPoint(x, y), at = stack.indexOf(m.el);
+        if (at < 0) at = stack.length;   // an inert page behind a menu is not hit at all: what is hit lies above
+        for (var k = 0; k < at; k++) { var e = stack[k], n = els.indexOf(e); if (n >= 0) under.add(n); else if (!e.closest(SKIP)) above.add(e); }
+      }
+      m.over = under;   // pictures painted over this one
+    });
+    st.remove();
+    var parents = new Set(); els.forEach(function (e) { for (var a = e.parentElement; a; a = a.parentElement) parents.add(a); });
+    var over = new Set();
+    above.forEach(function (e) { if (parents.has(e)) return; [e].concat(all(e)).forEach(function (d) { if (!parents.has(d) && els.indexOf(d) < 0 && getComputedStyle(d).visibility === 'visible') over.add(d); }); });
+    return over;
+  }
+  function visibleList() {   // what was on screen, so the moment can be rebuilt
+    var out = [], els = all(D.body);
+    for (var i = 0; i < els.length && out.length < 60; i++) {
+      var e = els[i], t = '';
+      for (var n = e.firstChild; n; n = n.nextSibling) if (n.nodeType === 3) t += n.nodeValue;
+      t = t.replace(/\s+/g, ' ').trim();
+      if (!t || /^(SCRIPT|STYLE|NOSCRIPT)$/i.test(e.tagName) || e.closest(SKIP) || !seen(e)) continue;
+      var r = e.getBoundingClientRect();
+      out.push({ text: t.slice(0, 60), el: e.tagName.toLowerCase() + (e.id ? '#' + e.id : ''), x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) });
+    }
+    return out;
+  }
+  function freeze() {
+    var live = D.documentElement, c = live.cloneNode(true), la = all(live), ca = all(c), media = [];   // same order: index = twin
+    la.forEach(function (e, i) {
+      var tag = e.tagName.toLowerCase(); if (!/^(canvas|img|video)$/.test(tag) || e.closest(SKIP)) return;
+      var v = seen(e), m = v && !(tag === 'img' && v.turned) ? snap(e, v) : null;
+      if (m) { m.el = e; m.i = i; media.push(m); ca[i].setAttribute('data-gxdev-media', ''); }
+      if (tag === 'img') return;
+      var t = D.createElement('img'), s = getComputedStyle(e);   // keeps id, class and place: CSS by id must still match
+      [].forEach.call(ca[i].attributes, function (a) { t.setAttribute(a.name, a.value); });
+      t.setAttribute('src', BLANK);
+      ['position', 'left', 'top', 'right', 'bottom', 'display', 'margin'].forEach(function (k) { t.style[k] = s[k]; });
+      if (e.offsetWidth) { t.style.width = e.offsetWidth + 'px'; t.style.height = e.offsetHeight + 'px'; }
+      ca[i].parentNode.replaceChild(t, ca[i]); ca[i] = t;
+    });
+    var over = stacking(media);
+    media.sort(function (a, b) { return b.over.size - a.over.size; });   // lowest first
+    la.forEach(function (e, i) {
+      if (over.has(e)) ca[i].setAttribute('data-gxdev-over', '');
+      var now = getComputedStyle(e);   // the copy restarts CSS animations (a fade-in starts invisible): pin what is shown now
+      if (now.animationName !== 'none' && ca[i].style) { ca[i].style.setProperty('animation', 'none', 'important'); ca[i].style.opacity = now.opacity; ca[i].style.transform = now.transform; }
+      if (e.tagName === 'TEXTAREA') ca[i].textContent = e.value; else if (e.tagName === 'SELECT') { if (ca[i].options[e.selectedIndex]) ca[i].options[e.selectedIndex].setAttribute('selected', ''); }
+      else if (e.tagName === 'INPUT') { ca[i].setAttribute('value', e.value); if (e.checked) ca[i].setAttribute('checked', ''); }
+      if (e.scrollTop || e.scrollLeft) [].forEach.call(ca[i].children, function (kid) { kid.style.translate = (-e.scrollLeft) + 'px ' + (-e.scrollTop) + 'px'; });   // no scroll in an SVG image
+    });
+    [].forEach.call(c.querySelectorAll('script,noscript,' + SKIP), function (e) { e.parentNode.removeChild(e); });
+    var state = window.__devState(); state.visible = visibleList();
+    return { el: c, w: innerWidth, h: innerHeight, sx: scrollX, sy: scrollY, state: state, media: media, over: over.size };
+  }
 
   function toData(u) {
     if (cache[u]) return cache[u];
@@ -45,7 +124,7 @@
   function inlineCss(txt) {
     var us = [], m; URLRE.lastIndex = 0;
     while ((m = URLRE.exec(txt))) if (!/^(data:|#)/.test(m[2])) us.push(m[2]);
-    return Promise.all(us.map(function (u) { return toData(new URL(u, location.href).href); })).then(function (ds) {
+    return Promise.all(us.map(function (u) { return toData(new URL(u, D.baseURI).href); })).then(function (ds) {
       var k = 0; return txt.replace(URLRE, function (all, qq, u) { if (/^(data:|#)/.test(u)) return all; var d = ds[k++]; return d ? 'url("' + d + '")' : 'none'; }); });
   }
   function render(f) {
@@ -53,32 +132,51 @@
     [].forEach.call(c.querySelectorAll('style'), function (s) { jobs.push(inlineCss(s.textContent).then(function (t) { s.textContent = t; })); });
     [].forEach.call(c.querySelectorAll('[style*="url("]'), function (e) { jobs.push(inlineCss(e.getAttribute('style')).then(function (t) { e.setAttribute('style', t); })); });
     [].forEach.call(c.querySelectorAll('img[src]'), function (e) { var s = e.getAttribute('src'); e.removeAttribute('srcset'); e.removeAttribute('loading');
-      if (!/^data:/.test(s)) jobs.push(toData(e.src || new URL(s, location.href).href).then(function (d) { e.setAttribute('src', d || 'data:,'); })); });
-    [].forEach.call(c.querySelectorAll('image'), function (e) { var s = e.getAttribute('href') || e.getAttribute('xlink:href'); if (s && !/^data:|^#/.test(s)) jobs.push(toData(new URL(s, location.href).href).then(function (d) { e.setAttribute('href', d); e.removeAttribute('xlink:href'); })); });
+      if (!/^data:/.test(s)) jobs.push(toData(e.src || new URL(s, D.baseURI).href).then(function (d) { e.setAttribute('src', d || 'data:,'); })); });
+    [].forEach.call(c.querySelectorAll('image'), function (e) { var s = e.getAttribute('href') || e.getAttribute('xlink:href'); if (s && !/^data:|^#/.test(s)) jobs.push(toData(new URL(s, D.baseURI).href).then(function (d) { e.setAttribute('href', d); e.removeAttribute('xlink:href'); })); });
     [].forEach.call(c.querySelectorAll('link'), function (e) { e.parentNode.removeChild(e); });
     return Promise.all(jobs).then(function () {
-      var head = c.querySelector('head'), st = D.createElement('style');   // scrolled panels: shift their content (no scroll in an SVG image)
-      st.textContent = 'html{width:' + f.w + 'px;height:' + f.h + 'px;overflow:hidden}';
-      head && head.appendChild(st);
-      [].forEach.call(c.querySelectorAll('[data-gxdev-st]'), function (e) { var y = +e.getAttribute('data-gxdev-st'), x = +e.getAttribute('data-gxdev-sl'), first = e.firstElementChild;
-        if (first) first.style.transform = 'translate(' + (-x) + 'px,' + (-y) + 'px)'; });
-      if (f.sy || f.sx) { var b = c.querySelector('body'); if (b) b.style.transform = 'translate(' + (-f.sx) + 'px,' + (-f.sy) + 'px)'; }
-      var xml = new XMLSerializer().serializeToString(c);
-      var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + f.w + '" height="' + f.h + '" viewBox="0 0 ' + f.w + ' ' + f.h + '"><foreignObject x="0" y="0" width="100%" height="100%">' + xml + '</foreignObject></svg>';
-      var url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-      return new Promise(function (res) {
-        var im = new Image();
-        im.onload = function () {
-          var k = Math.min(2, devicePixelRatio || 1), cv = D.createElement('canvas'); cv.width = Math.round(f.w * k); cv.height = Math.round(f.h * k);
-          var x = cv.getContext('2d'); x.fillStyle = getComputedStyle(D.body).backgroundColor || '#fff'; x.fillRect(0, 0, cv.width, cv.height); x.scale(k, k);
-          var n = 0, bg = x.fillStyle;
+      var head = c.querySelector('head') || c, st = D.createElement('style');
+      head.appendChild(st);
+      if (f.sy || f.sx) { var body = c.querySelector('body'); if (body) body.style.translate = (-f.sx) + 'px ' + (-f.sy) + 'px'; }
+      var base = 'html{width:' + f.w + 'px;height:' + f.h + 'px;overflow:hidden}' + (WEBKIT ? '*,*::before,*::after{box-shadow:none!important;text-shadow:none!important;filter:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}' : '');
+      function page(extra) {
+        st.textContent = base + extra;
+        var xml = new XMLSerializer().serializeToString(c);
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="' + f.w + '" height="' + f.h + '" viewBox="0 0 ' + f.w + ' ' + f.h + '"><foreignObject x="0" y="0" width="100%" height="100%">' + xml + '</foreignObject></svg>');
+      }
+      var under = page('[data-gxdev-media]{visibility:hidden!important}');
+      var top = f.media.length && f.over ? page('html,body{background:transparent!important}html,html *{visibility:hidden!important}html [data-gxdev-over]{visibility:visible!important}') : null;
+      var load = function (u) { return new Promise(function (res) { if (!u) return res(null); var im = new Image(); im.onload = function () { res(im); }; im.onerror = function () { res(null); }; im.src = u; }); };
+      return Promise.all([load(under), load(top)]).then(function (ims) {
+        var k = f.w <= 600 ? 1000 / f.w : Math.min(2, devicePixelRatio || 1), bg = getComputedStyle(D.body).backgroundColor;
+        if (!bg || /^rgba\(.*, 0\)$|^transparent$/.test(bg)) bg = '#fff';
+        function compose(below, above) {
+          var cv = D.createElement('canvas'); cv.width = Math.round(f.w * k); cv.height = Math.round(f.h * k);
+          var x = cv.getContext('2d'); x.scale(k, k); x.fillStyle = bg; x.fillRect(0, 0, f.w, f.h);
+          if (below) x.drawImage(below, 0, 0, f.w, f.h);
+          if (above !== false) f.media.forEach(function (m) {
+            x.save(); x.beginPath(); x.rect(m.clip[0], m.clip[1], m.clip[2] - m.clip[0], m.clip[3] - m.clip[1]); x.clip();
+            x.beginPath(); x.rect(m.box[0], m.box[1], m.box[2], m.box[3]); x.clip();
+            x.globalAlpha = m.op; x.fillStyle = m.bg; x.fillRect(m.box[0], m.box[1], m.box[2], m.box[3]); x.drawImage(m.pic, m.x, m.y, m.w, m.h); x.restore();
+          });
+          if (above) x.drawImage(above, 0, 0, f.w, f.h);
+          return cv.toDataURL('image/png');
+        }
+        return new Promise(function (res) {
+          var n = 0;
           (function draw() {   // WebKit decodes the images inside a foreignObject late: redraw a few times, keep the last
-            try { x.fillStyle = bg; x.fillRect(0, 0, f.w, f.h); x.drawImage(im, 0, 0, f.w, f.h); if (++n < 4) return setTimeout(draw, 200); res({ png: cv.toDataURL('image/png') }); }
-            catch (e) { res({ svg: url }); }   // tainted canvas: keep the SVG itself
+            var out = null;
+            try { if (ims[0]) out = { png: compose(ims[0], ims[1]) }; } catch (e) { }   // tainted or refused
+            if (out && ++n < 4) return setTimeout(draw, 200);
+            try {
+              var alone = compose(null);
+              if (!out) out = { png: alone, err: 'page copy failed', extra: [], svg: under };
+              if (WEBKIT && !out.err) out.extra = [{ name: 'canvases', png: alone }, { name: 'page', png: compose(ims[0], false) }];
+            } catch (e) { out = out || { svg: under, err: String(e && e.message) }; }
+            res(out);
           })();
-        };
-        im.onerror = function () { res({ svg: url, err: 'svg image failed to load' }); };
-        im.src = url;
+        });
       });
     });
   }
@@ -107,8 +205,11 @@
   function safe(p) { return new Promise(function (res) { var t = setTimeout(function () { res(NOSHOT); }, 12000); p.then(function (v) { clearTimeout(t); res(v); }, function () { clearTimeout(t); res(NOSHOT); }); }); }
   var pending = null;   // the frame frozen at F1 / Bug tap, rendering in the background
   function startNote() {
-    if (box) return;
-    closeAll();
+    if (box || starting) return;
+    closeAll(); starting = true;
+    nextFrame(function () { starting = false; openNote(); });   // right after the game drew its frame
+  }
+  function openNote() {
     var f = freeze(); f.shot = safe(render(f));   // frozen before the box exists
     box = el('div', 'gxdev-box'); box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Bug note');
     var h = el('h3', '', 'Bug note #' + (queue.length + 1)), ta = el('textarea'), row = el('div', 'gxdev-row'), add = el('button', '', 'Add'), sendNow = el('button', 'gxdev-pri', 'Add + Send'), cancel = el('button', '', 'Cancel');
@@ -141,13 +242,25 @@
   }
   function batch() {
     return Promise.all(queue.map(function (it) { return it.shot ? it.shot : new Promise(function (res) { var t = setInterval(function () { if (it.shot) { clearInterval(t); res(it.shot); } }, 50); }); })).then(function () {
-      return { build: BUILD, sent: new Date().toISOString(), page: location.pathname, items: queue.map(function (it, i) { return { n: i + 1, note: it.note, png: it.shot.png || null, svg: it.shot.png ? null : it.shot.svg, state: it.state }; }) };
+      return { build: BUILD, sent: new Date().toISOString(), page: location.pathname, items: queue.map(function (it, i) { return { n: i + 1, note: it.note, png: it.shot.png || null, svg: it.shot.png ? null : it.shot.svg, extra: it.shot.extra || [], err: it.shot.err, state: it.state }; }) };
     });
   }
-  function shrink(u) {   // png data URL -> small jpeg, so a GET-chunk upload stays short
+  function shrink(u, w, max) {   // png data URL -> jpeg of at most `max` characters, so a GET-chunk upload stays short
     return new Promise(function (res) { if (!u || !/^data:image\/png/.test(u)) return res(u);
-      var im = new Image(); im.onload = function () { var k = Math.min(1, 720 / im.width), cv = D.createElement('canvas'); cv.width = Math.round(im.width * k); cv.height = Math.round(im.height * k);
-        cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); res(cv.toDataURL('image/jpeg', 0.5)); }; im.onerror = function () { res(null); }; im.src = u; });
+      var im = new Image(); im.onload = function () {
+        var out, q = 0.6, k = Math.min(1, w / im.width);
+        for (var n = 0; n < 8; n++) {
+          var cv = D.createElement('canvas'); cv.width = Math.round(im.width * k); cv.height = Math.round(im.height * k);
+          cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); out = cv.toDataURL('image/jpeg', q);
+          if (out.length <= max) break;
+          if (q > 0.35) q -= 0.12; else k *= 0.82;
+        }
+        res(out); }; im.onerror = function () { res(null); }; im.src = u; });
+  }
+  function small(it) {   // 1000 points wide for phones; a whole note stays near 320 KB of pictures
+    var w = it.state.viewport.w <= 600 ? 1000 : 720;
+    return Promise.all([shrink(it.png, w, 220000)].concat((it.extra || []).map(function (e) { return shrink(e.png, 500, 50000).then(function (j) { return { name: e.name, png: j }; }); })))
+      .then(function (r) { return Object.assign({}, it, { png: r[0], svg: null, extra: r.slice(1) }); });
   }
   /* Endpoint candidates, tried in order (first that answers wins): works top-level, in the shelf iframe and behind a path-prefix proxy.
      All are resolved against the page URL, so a prefix like /p/8780/ is kept. */
@@ -162,7 +275,7 @@
       return get(u + '?ping=1').then(function () { return (epBase = u); }, function (e) { errs.push(why(e, u)); throw 0; }); }); }, Promise.reject()).catch(function () { throw new Error(errs.join(' ; ')); });
   }
   function postChunks(b) {   // small GETs: some preview proxies drop POST bodies
-    return Promise.all(b.items.map(function (it) { return shrink(it.png).then(function (j) { return Object.assign({}, it, { png: j, svg: null }); }); })).then(function (items) {
+    return Promise.all(b.items.map(small)).then(function (items) {
       var txt = JSON.stringify(Object.assign({}, b, { items: items })), enc = btoa(unescape(encodeURIComponent(txt))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''),
         id = Date.now().toString(36), N = 1800, n = Math.ceil(enc.length / N), i = 0, last = null;
       return findBase().then(function (base) {

@@ -43,7 +43,7 @@ def soft(col, sss=.3, rough=.5, coat=0., bump=.15, k=9.):   # butter, cream, dou
 def bread():
     g = G('bread'); c = g.X('ShaderNodeAttribute', attribute_name='Col'); n = g.noise(k=16, d=7, rough=.72); fine = g.noise(k=48, d=3, rough=.6); c = g.mix(g.ramp(n, .42, .66, 0, .5), c, g.mix(1., c, (.62, .48, .36), 'MULTIPLY')); return g.done(g.bsdf(c, .82, 0., g.bump(g.math('ADD', g.math('MULTIPLY', n, .5), g.math('MULTIPLY', fine, .6)), .40, .018), Subsurface_Weight=.12, Subsurface_Radius=(.5, .25, .1), Subsurface_Scale=.05, Sheen_Weight=.15))
 @memo
-def linen(base='#d6c8ae', band='#2f618c'):
+def linen(base='#475a78', band='#3f516d'):   # dark, one colour: the racers are the bright things (before: '#d6c8ae' with '#2f618c' checks)
     """woven cloth: single threads, crossing bands (where two bands cross it is darkest), slubs"""
     g = G('linen'); X = g.X('ShaderNodeSeparateXYZ', {0: g.tc.outputs['Object']}, out=0); Z = g.X('ShaderNodeSeparateXYZ', {0: g.tc.outputs['Object']}, out=2); K = 150.
     def stripes(v):
@@ -81,7 +81,7 @@ def slice_(x, z, yaw, num, seed, w=1.32, d=1.34, h=.27, parent=None):
     p = np.c_[U, V, 0 * U + seed * 3.1]; big, mid = fbm(p * 1.6, 4), fbm(p * 5, 5); cell = noise(p * 13) + .7 * noise(p * 29); pore = sm(cell, .34, .72); Y = Y + top * (.012 * mid - .028 * pore * sm(1 - T, .02, .12) + .02 * big)
     q = math.cos(yaw), math.sin(yaw); wx, wz = U * q[0] + V * q[1], -U * q[1] + V * q[0]   # as it lies on the table
     brown = np.clip((.30, .52, .40, .20)[(seed * 7) % 4] + 1.05 * big + .30 * mid + .30 * (R.rand() - .5) * (U + V * R.choice((-1, 1))) + .62 * sm(T, .74, .99) - .28 * R.rand(), 0, 1.25); C = [lin(k) for k in ('#f6d28c', '#e2a044', '#a8581a', '#38170a')]; col = C[0] + (C[1] - C[0]) * sm(brown, .0, .40)[:, None]; col = col + (C[2] - col) * sm(brown, .42, .86)[:, None]; col = col + (C[3] - col) * (.85 * sm(brown, .86, 1.2))[:, None]
-    col = np.where(top[:, None], col, (lin('#96561f') * (1 - sm(mid, -.2, .5))[:, None] + lin('#55290d') * sm(mid, -.2, .5)[:, None])); col = col * (1 - .28 * pore * top)[:, None]
+    col = np.where(top[:, None], col, (lin('#96561f') * (1 - sm(mid, -.2, .5))[:, None] + lin('#55290d') * sm(mid, -.2, .5)[:, None])); col = col * (1 - .28 * pore * top)[:, None] * np.array((.62, .61, .66))   # quieter than the racers
     if num:
         S, Q, N0 = .80, 1.0, .41; k = pick(stamp(str(num), size=170 if num > 9 else 200, blur=1.5), (wx + S / 2) / S, (wz - N0 + Q / 2) / Q) * top * ((np.abs(wx) < S / 2) & (np.abs(wz - N0) < Q / 2)); k = np.clip(k * 1.15 - .12 * sm(mid, .1, .5), 0, 1); col = col + (lin('#1c0903') - col) * (k * .98)[:, None]; Y = Y - .014 * k
     ob = skin('toast', np.c_[wx + x, Y, wz + z], polar(n, m), bread(), col, parent); return ob
