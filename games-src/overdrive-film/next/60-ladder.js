@@ -233,12 +233,13 @@ function LAD_tick() {
   if (G.job) { while (performance.now() - t0 < lim) if (G.job.next().done) { G.job = null; G.t = performance.now(); LAD_pack(); break; } const d = performance.now() - t0; LAD.st.ms = LAD.st.ms * .95 + d * .05; LAD.st.max = Math.max(LAD.st.max, d); }
 }
 
-/* ---- 3 and 4: one picture of half size holds the dark corners (r), the rays towards the sun (g) and the low dust (b); one blended square lays them over the scene, before BASE's far blur ---- */
+/* ---- 3 and 4: one picture of half size holds the dark corners (r), the rays towards the sun (g) and the low dust (b); BASE's own full size pass (far blur) lays them over the scene: a square of their own cost the size of the screen three times (four samples a point, then two copies) ---- */
 const LAD_VS = 'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}';
 const LAD_fs = (fs, u) => new THREE.ShaderMaterial({ vertexShader: LAD_VS, fragmentShader: fs, uniforms: Object.fromEntries(u.map(k => [k, { value: null }])), depthTest: false, depthWrite: false, toneMapped: false });
+const LAD_FAR = composer.passes.find(p => p.mix && p.down).mix;   // BASE's far blur, its full size square
 const LAD_POST = {
-  enabled: false, needsSwap: false, clear: false, renderToScreen: false, sc: new THREE.Scene(), cam: new THREE.Camera(), me: new THREE.Mesh(new THREE.PlaneGeometry(2, 2)), rt: new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, depthBuffer: false }), px: new THREE.Vector2(), sun: new THREE.Vector3(), t: 0,
-  half: LAD_fs(`varying vec2 vUv; uniform sampler2D tD; uniform mat4 uInv,uCam; uniform vec2 uPrj,px; uniform vec3 uSunV,uSun; uniform float uStep,uT,uGround;
+  enabled: false, needsSwap: false, clear: false, renderToScreen: false, sc: new THREE.Scene(), cam: new THREE.Camera(), me: new THREE.Mesh(new THREE.PlaneGeometry(2, 2)), rt: new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, depthBuffer: false }), px: new THREE.Vector2(), sun: new THREE.Vector3(), n: new THREE.Vector3(12, 8, 4), c: new THREE.Vector3(), t: 0,
+  half: LAD_fs(`varying vec2 vUv; uniform sampler2D tD; uniform mat4 uInv,uCam; uniform vec2 uPrj,px; uniform vec3 uSunV,uSun; uniform float uStep,uT,uGround; uniform vec3 uN;
 float H(vec2 p){p=fract(p*vec2(.1031,.1030)+.013);p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*1.7+p.y);}
 float N(vec2 p){vec2 i=floor(p),f=p-i;f=f*f*(3.-2.*f);return mix(mix(H(i),H(i+vec2(1,0)),f.x),mix(H(i+vec2(0,1)),H(i+vec2(1,1)),f.x),f.y);}
 vec3 P(vec2 uv){vec4 q=uInv*vec4(vec3(uv,texture2DLodEXT(tD,uv,0.).r)*2.-1.,1.);return q.xyz/q.w;}
@@ -250,36 +251,38 @@ void main(){ vec3 p=P(vUv); float z=-p.z,ao=1.,ray=0.,dust=0.,j=(mod((mod(floor(
     vec3 n=normalize(cross(P(vUv+vec2(px.x,0.))-p,P(vUv+vec2(0.,px.y))-p));
 #endif
     float o=0.;
-    for(int i=0;i<TAPS;i++){ float k=(float(i)+.5+j*.5)/float(TAPS),g=(float(i)*2.4+j*6.283); float R=mix(.12,1.3,k*k); vec2 s=vec2(cos(g),sin(g))*min(R/z*uPrj*.5,vec2(.045)); vec3 v=P(vUv+s)-p; float l=length(v); o+=max(0.,dot(n,v)/(l+.05)-.08)*smoothstep(1.7,.6,l); }
-    ao=1.-min(1.,o/float(TAPS)*5.2)*smoothstep(95.,50.,z); }
+    for(int i=0;i<TAPS;i++){ if(float(i)>=uN.x)break; float k=(float(i)+.5+j*.5)/uN.x,g=(float(i)*2.4+j*6.283); float R=mix(.12,1.3,k*k); vec2 s=vec2(cos(g),sin(g))*min(R/z*uPrj*.5,vec2(.045)); vec3 v=P(vUv+s)-p; float l=length(v); o+=max(0.,dot(n,v)/(l+.05)-.08)*smoothstep(1.7,.6,l); }
+    ao=1.-min(1.,o/uN.x*5.2)*smoothstep(95.,50.,z); }
   if(uStep>3.5){ vec3 w=(uCam*vec4(p,1.)).xyz,e=uCam[3].xyz,v=w-e; float L=min(length(v),95.); v=normalize(v); vec3 A=normalize(cross(uSun,vec3(0.,1.,0.))),B=cross(A,uSun);
-    if(uSunV.z<0.){ vec2 s=uSunV.xy/-uSunV.z*uPrj*.5+.5,q=(s-vUv); q*=min(1.,.75/max(length(q),1e-4)); float m=0.; for(int i=0;i<RAYS;i++){ float k=(float(i)+j)/float(RAYS); vec2 t=vUv+q*k; m+=step(.99995,texture2DLodEXT(tD,clamp(t,0.,1.),0.).r)*(1.-k*.6); } ray=m/float(RAYS)*pow(max(dot(v,uSun),0.),3.); }
-    for(int i=0;i<DUST;i++){ float t=L*(float(i)+j)/float(DUST); vec3 q=e+v*t; vec2 b=vec2(dot(q,A),dot(q,B)); dust+=smoothstep(26.,2.,q.y-uGround)*smoothstep(.53,.62,BEAM)*smoothstep(13.,36.,t); } dust*=(.25+.75*L/95.)/float(DUST)*(.8+1.4*pow(max(dot(v,uSun),0.),2.)); }   // the pattern lies across the sunlight, so it stands in the air as beams
-  gl_FragColor=vec4(ao,ray,dust,1.); }`, ['tD', 'uInv', 'uCam', 'uPrj', 'px', 'uSunV', 'uSun', 'uStep', 'uT', 'uGround']),
-  full: LAD_fs(`varying vec2 vUv; uniform sampler2D tH; uniform vec2 px; uniform vec3 uC; uniform float uStep,uK;
-void main(){ vec2 u=(floor(vUv/px-.5)+1.)*px; vec3 h=(texture2D(tH,u-px).rgb+texture2D(tH,u+px*vec2(1.,-1.)).rgb+texture2D(tH,u+px*vec2(-1.,1.)).rgb+texture2D(tH,u+px).rgb)*.25;
-  float a=mix(.25,1.,h.r); vec3 c=vec3(.004,.004,.012)*(1.-h.r); if(uStep>3.5){ float b=min(.7,h.b*1.9)*.55*uK; a*=1.-b; c+=uC*(b*.62+h.g*.5*uK); } gl_FragColor=vec4(c,a); }`, ['tH', 'px', 'uC', 'uStep', 'uK']),
+    if(uSunV.z<0.){ vec2 s=uSunV.xy/-uSunV.z*uPrj*.5+.5,q=(s-vUv); q*=min(1.,.75/max(length(q),1e-4)); float m=0.; for(int i=0;i<RAYS;i++){ if(float(i)>=uN.y)break; float k=(float(i)+j)/uN.y; vec2 t=vUv+q*k; m+=step(.99995,texture2DLodEXT(tD,clamp(t,0.,1.),0.).r)*(1.-k*.6); } ray=m/uN.y*pow(max(dot(v,uSun),0.),3.); }
+    for(int i=0;i<DUST;i++){ if(float(i)>=uN.z)break; float t=L*(float(i)+j)/uN.z; vec3 q=e+v*t; vec2 b=vec2(dot(q,A),dot(q,B)); dust+=smoothstep(26.,2.,q.y-uGround)*smoothstep(.53,.62,BEAM)*smoothstep(13.,36.,t); } dust*=(.25+.75*L/95.)/uN.z*(.8+1.4*pow(max(dot(v,uSun),0.),2.)); }   // the pattern lies across the sunlight, so it stands in the air as beams
+  gl_FragColor=vec4(ao,ray,dust,1.); }`, ['tD', 'uInv', 'uCam', 'uPrj', 'px', 'uSunV', 'uSun', 'uStep', 'uT', 'uGround', 'uN']),
   setSize(w, h) { this.rt.setSize(Math.max(1, w >> 1), Math.max(1, h >> 1)); this.px.set(1 / Math.max(1, w >> 1), 1 / Math.max(1, h >> 1)); },
   go(R, m, to, u) { for (const k in u) m.uniforms[k].value = u[k]; this.me.material = m; R.setRenderTarget(to); R.render(this.sc, this.cam); },
   fit() { const q = FILM.q > 1 ? 5 : 12, d = this.half.defines; if (d.TAPS !== q) { d.TAPS = q; d.RAYS = Math.min(q, 8); d.DUST = q > 5 ? 4 : 3; d.BEAM = q > 5 ? 'N(b*.15+uT*.02)*.75+N(b*.5-uT*.03)*.25' : 'N(b*.15+uT*.02)*.86+.07'; this.half.needsUpdate = true; } },
   render(R, write, read) {
     this.fit();
-    const e = camera.projectionMatrix.elements, s = this.sun.copy(FILM.light.sun).transformDirection(camera.matrixWorldInverse), L = moonL.color, k = moonL.intensity * .16;
-    this.go(R, this.half, this.rt, { tD: read.depthTexture, uInv: camera.projectionMatrixInverse, uCam: camera.matrixWorld, uPrj: new THREE.Vector2(e[0], e[5]), px: this.px, uSunV: s, uSun: FILM.light.sun, uStep: LAD.step, uT: this.t = performance.now() / 1000 % 1000, uGround: RO.on ? RO.y : camera.position.y - 4 });
-    const ac = R.autoClear; R.autoClear = false; this.go(R, this.full, read, { tH: this.rt.texture, px: this.px, uC: new THREE.Vector3(L.r * k, L.g * k, L.b * k), uStep: LAD.step, uK: state === 'roam' ? 1 : .45 }); R.autoClear = ac;   // a race: the next corner comes first
+    const d = this.half.defines, e = camera.projectionMatrix.elements, s = this.sun.copy(FILM.light.sun).transformDirection(camera.matrixWorldInverse), L = moonL.color, k = moonL.intensity * .16;
+    this.go(R, this.half, this.rt, { tD: read.depthTexture, uInv: camera.projectionMatrixInverse, uCam: camera.matrixWorld, uPrj: new THREE.Vector2(e[0], e[5]), px: this.px, uSunV: s, uSun: FILM.light.sun, uStep: LAD.step, uT: this.t = performance.now() / 1000 % 1000, uGround: RO.on ? RO.y : camera.position.y - 4, uN: this.n.set(FILM.save.n >= 3 ? 5 : d.TAPS, FILM.save.n >= 2 ? Math.min(4, d.RAYS) : d.RAYS, FILM.save.n >= 2 ? 2 : d.DUST) });
+const u = LAD_FAR.uniforms; u.tH.value = this.rt.texture; u.px.value = this.px; u.uC.value = this.c.set(L.r * k, L.g * k, L.b * k); u.uStep.value = LAD.step; u.uK.value = state === 'roam' ? 1 : .45;   // a race: the next corner comes first
   },
   dispose() { this.rt.dispose(); },
 };
-Object.assign(LAD_POST.full, { transparent: true, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.SrcAlphaFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor });   // light over the scene, darker by its alpha; the scene's own alpha (distance for the far blur) stays
+if (LAD.step > 0) { const m = LAD_FAR, was = m.fragmentShader; for (const [k, v] of Object.entries({ tH: null, px: LAD_POST.px, uC: new THREE.Vector3(), uStep: 0, uK: 1, uOn: 0 })) m.uniforms[k] = { value: v };
+  m.fragmentShader = 'uniform sampler2D tH;uniform vec2 px;uniform vec3 uC;uniform float uStep,uK,uOn;\n' + was.replace('gl_FragColor=vec4(c.rgb,1.);', `if(uOn>.5){ vec2 u=(floor(vUv/px-.5)+1.)*px; vec3 h=(texture2D(tH,u-px).rgb+texture2D(tH,u+px*vec2(1.,-1.)).rgb+texture2D(tH,u+px*vec2(-1.,1.)).rgb+texture2D(tH,u+px).rgb)*.25;
+  float a=mix(.25,1.,h.r); vec3 l=vec3(.004,.004,.012)*(1.-h.r); if(uStep>3.5){ float b=min(.7,h.b*1.9)*.55*uK; a*=1.-b; l+=uC*(b*.62+h.g*.5*uK); } c.rgb=c.rgb*a+l; } gl_FragColor=vec4(c.rgb,1.);`); if (m.fragmentShader.length < was.length + 200) throw Error('BASE\'s far pass has changed'); m.needsUpdate = true; }
 /* near and small only: samples far from the point drew every edge several times, streaks over trees and walls (owner, 28 Dec: "horrible resolution") */
 LAD_POST.half.defines = { TAPS: 12, RAYS: 8, DUST: 4, BEAM: 'N(b*.15+uT*.02)' }; LAD_POST.me.frustumCulled = false; LAD_POST.sc.add(LAD_POST.me);
 function LAD_finish() {   // depth as a picture: only while the step is on
-  const on = LAD.step >= 3 && !FILM_split(); if (on === LAD_POST.enabled) return; LAD_POST.enabled = on;
+  const on = LAD.step >= 3 && !FILM_split(); if (on === LAD_POST.enabled) return; LAD_POST.enabled = on; if (LAD_FAR.uniforms.uOn) LAD_FAR.uniforms.uOn.value = on ? 1 : 0;
   for (const t of [composer.renderTarget1, composer.renderTarget2]) { if (t.depthTexture) t.depthTexture.dispose(); t.depthTexture = on ? new THREE.DepthTexture(t.width, t.height, THREE.UnsignedInt248Type, undefined, undefined, undefined, undefined, undefined, undefined, THREE.DepthStencilFormat) : null; t.dispose(); }
 }
 const FILM_split = () => typeof SP_S !== 'undefined' && SP_S.on;
-if (LAD.step >= 3) setTimeout(() => { LAD_POST.fit(); FILM.warm([LAD_POST.half, LAD_POST.full], LAD_POST.rt); }, 0);
+if (LAD.step >= 3) setTimeout(() => { LAD_POST.fit(); FILM.warm([LAD_POST.half], LAD_POST.rt); }, 0);
 if (LAD.step > 0) { composer.passes.splice(1, 0, LAD_POST); RZ.w = 0; resize(); }
+/* only the buffer the scene is drawn into needs four samples a point; the other one gets finished squares (far blur, glow), each cost four times the writing and one more copy */
+{ let S = -1; const f = composer.render; composer.render = function () { const A = composer.renderTarget1, B = composer.renderTarget2; if (S < 0) S = Math.max(A.samples, B.samples);
+  if (S > 0 && !FILM_split()) { if (B !== composer.readBuffer) composer.swapBuffers(); if (A.samples) { A.samples = 0; A.dispose(); } } else if (S > 0 && !A.samples) { A.samples = S; A.dispose(); } return f.apply(this, arguments); }; }
 
 /* dust behind the wheels: 40 soft spots, one draw call */
 const LAD_D = { n: 40, i: 0, a: 0, L: [], im: null };
