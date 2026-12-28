@@ -1,0 +1,139 @@
+/* BASE: light, sky, haze, film curve, far blur, plastic surface. For the other files:
+     FILM.q                          0 best .. 3 weakest; follows the game's own speed control (?fq=0..3 holds it)
+     FILM.mat(material, {kind})      'brick' | 'road' | 'metal' | 'glass' | 'rubber'; returns the material. Untagged materials are plain plastic already
+     FILM.mood(name)                 'day' | 'evening' | null = as the game's own clock and race say; returns the mood in use
+     FILM.light                      { sun: Vector3 to the sun, night: 0..1, wet: 0..1 } of this picture, read only
+   How: the changes sit in the shader library's own pieces, so every material of the game gets them, also those that patch themselves.
+   Shared numbers are Float32Arrays: the library clones vectors for each material but hands arrays on as they are, so one write reaches all. */
+const FILM_U = new Float32Array([1, .5, 1, 1]);   // quality, wet, sun in the haze, far blur
+for (const k of ['physical', 'basic', 'lambert', 'phong']) THREE.ShaderLib[k].uniforms.uFilm = { value: FILM_U };
+{
+  const C = THREE.ShaderChunk;
+  C.fog_pars_vertex += `
+#ifdef STANDARD
+varying vec3 vFilm;
+#endif`;
+  C.fog_vertex += `
+#ifdef STANDARD
+vFilm = transformed;
+#ifdef USE_INSTANCING
+vFilm = vFilm * vec3(length(instanceMatrix[0].xyz), length(instanceMatrix[1].xyz), length(instanceMatrix[2].xyz)) + fract(instanceMatrix[3].zxy * .371) * 9.;
+#endif
+#endif`;
+  C.fog_pars_fragment += `
+#ifdef STANDARD
+varying vec3 vFilm; uniform vec4 uFilm;
+float fmH(vec2 p){p=fract(p*vec2(.1031,.1030)+.013);p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*1.7+p.y);}
+float fmN(vec2 p){vec2 i=floor(p),f=p-i;f=f*f*(3.-2.*f);return mix(mix(fmH(i),fmH(i+vec2(1,0)),f.x),mix(fmH(i+vec2(0,1)),fmH(i+vec2(1,1)),f.x),f.y);}
+/* moulded plastic seen close: slow waves, hair scratches, a finger mark here and there. u in studs; fades out before it can shimmer */
+void fmSkin(vec2 u,float px,inout vec2 b,inout float r,inout float wear){
+  float f0=smoothstep(.5,.1,px); vec2 e=vec2(.22,0.); float a=fmN(u*1.3); b+=vec2(fmN((u+e)*1.3)-a,fmN((u+e.yx)*1.3)-a)*.10*f0;
+  float f=smoothstep(.09,.015,px); if(f<=0.)return;
+  for(int i=0;i<3;i++){ float t=float(i)*1.17+.35; mat2 m=mat2(cos(t),sin(t),-sin(t),cos(t)); vec2 q=m*u; float s=fmN(vec2(q.x*.9+float(i)*31.,q.y*26.)),g=smoothstep(.86,.93,s)*smoothstep(.45,.7,fmN(q*vec2(.7,1.9)+float(i)*9.)); r+=g*.34*f; wear+=g*f; b+=m[1]*g*.05*f; }
+  vec2 c=floor(u/2.6),l=fract(u/2.6)-.5; float k=fmH(c+3.7); if(k>.72){ l=(l-(vec2(fmH(c),fmH(c+9.))-.5)*.5)*2.6; float d=length(l*vec2(1.,.72)),w=smoothstep(.40,.26,d)*(.55+.45*sin(d*78.+3.*fmN(l*5.))); r+=w*.26*f; wear+=w*.35*f; } }
+#endif`;
+  /* haze: thin near, thick far, warm towards the sun. Alpha of solid things carries how far away they are, for the far blur */
+  C.fog_fragment = `#ifdef USE_FOG
+	#ifdef FOG_EXP2
+	{ float fmD=vFogDepth; vec3 fmC=fogColor;
+	#if defined( STANDARD )
+		fmD=length(vViewPosition);
+		#if NUM_DIR_LIGHTS > 0
+			fmC+=directionalLights[0].color*(.075*uFilm.z*pow(max(dot(-vViewPosition/fmD,directionalLights[0].direction),0.),6.));
+		#endif
+	#endif
+	gl_FragColor.rgb=mix(gl_FragColor.rgb,fmC,(1.-exp(-fogDensity*fmD))*.94);
+	#ifdef OPAQUE
+		gl_FragColor.a=1.-clamp((fmD-70.)/420.,0.,1.);
+	#endif
+	}
+	#else
+		float fogFactor=smoothstep(fogNear,fogFar,vFogDepth); gl_FragColor.rgb=mix(gl_FragColor.rgb,fogColor,fogFactor);
+	#endif
+#endif`;
+  /* surface: runs after colour, roughness and normal are known, before the light */
+  C.normal_fragment_maps += `
+#if defined( STANDARD ) && defined( USE_FOG ) && defined( OPAQUE ) && ! defined( FILM_ROAD )
+{ vec3 fmDx=dFdx(vFilm),fmDy=dFdy(vFilm),fmA=abs(cross(fmDx,fmDy)); vec2 fmu=fmA.y>fmA.x&&fmA.y>fmA.z?vFilm.xz:fmA.x>fmA.z?vFilm.zy:vFilm.xy; fmu/=.32;
+  float fmPx=max(length(dFdx(fmu)),length(dFdy(fmu))); vec3 fmUp=(vec4(normal,0.)*viewMatrix).xyz;
+  #if ! defined( FILM_RUBBER ) && ! defined( FILM_GLASS ) && ! defined( FILM_METAL )
+    roughnessFactor=min(roughnessFactor,fmUp.y>.9?.62:.40);
+  #endif
+  if(uFilm.x<1.5&&fmPx<.5){ vec2 fmB=vec2(0.); float fmW=0.; fmSkin(fmu,fmPx,fmB,roughnessFactor,fmW); diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*.8+.13,min(fmW,1.)*.30);
+    vec2 fmX=dFdx(fmu),fmY=dFdy(fmu); vec3 fmPX=dFdx(-vViewPosition),fmPY=dFdy(-vViewPosition); float fmDet=fmX.x*fmY.y-fmX.y*fmY.x; vec3 fmT=(fmPX*fmY.y-fmPY*fmX.y)*sign(fmDet),fmBt=(fmPY*fmX.x-fmPX*fmY.x)*sign(fmDet);
+    if(dot(fmT,fmT)>1e-20&&dot(fmBt,fmBt)>1e-20)normal=normalize(normal+normalize(fmT)*fmB.x+normalize(fmBt)*fmB.y); }
+}
+#endif`;
+  /* the sky in the reflection is wanted, its flat fill is not: the two-colour light does that */
+  C.lights_fragment_maps = C.lights_fragment_maps.replace(/iblIrradiance \+= (getIBLIrradiance\([^;]*\));/, 'iblIrradiance += .3 * $1;');
+}
+FILM.mat = function (m, o) {
+  const k = 'FILM_' + o.kind.toUpperCase(), r = { brick: [.19, 0], road: [.45, 0], metal: [.22, 1], glass: [.05, 0], rubber: [.62, 0] }[o.kind];
+  if (!r) throw Error('FILM.mat: unknown kind ' + o.kind);
+  if (!m || m.defines && k in m.defines) return m;
+  for (const d in m.defines) if (d.startsWith('FILM_')) delete m.defines[d];
+  m.defines = Object.assign(m.defines || {}, { [k]: '' }); m.roughness = r[0]; m.metalness = r[1]; m.needsUpdate = true; return m;
+};
+
+/* light. Numbers of the trial; the library divides by pi, the trial did not */
+const FILM_V = (a, k = 1) => new THREE.Vector3(a[0] * k, a[1] * k, a[2] * k);
+const FILM_MOODS = {
+  day: { sunC: FILM_V([1, .75, .44], 4.1 * Math.PI), skyC: FILM_V([.48, .70, 1], .80 * Math.PI), gndC: FILM_V([.62, .50, .36], .5 * Math.PI), fog: FILM_V([.80, .86, .92], .95), mid: FILM_V([.30, .56, .95], .95), top: FILM_V([.05, .21, .68], .95), glow: FILM_V([1, .75, .44], .22), far: .0011, exp: .82, env: .9, bloom: .16, thr: 4.5, n: 0 },
+  evening: { sunC: FILM_V([1, .42, .30], .9 * Math.PI), skyC: FILM_V([.34, .36, .85], .40 * Math.PI), gndC: FILM_V([.50, .32, .36], .20 * Math.PI), fog: FILM_V([.62, .30, .34], .42), mid: FILM_V([.30, .20, .46], .42), top: FILM_V([.045, .06, .22], .5), glow: FILM_V([1, .42, .30], .16), far: .0015, exp: 1.25, env: .9, bloom: .30, thr: 1.1, n: 1 },
+};
+const FILM_L = {}; for (const k in FILM_MOODS.day) { const v = FILM_MOODS.day[k]; FILM_L[k] = v.isVector3 ? v.clone() : v; }
+FILM.light = { sun: new THREE.Vector3(0, 1, 0), night: 0, wet: .5 };
+let FILM_name = null;
+FILM.mood = function (name) { if (name !== undefined) { if (name && !FILM_MOODS[name]) throw Error('FILM.mood: unknown mood ' + name); FILM_name = name; ENVC.clear(); ENVD = true; } return FILM_name || (FILM.light.night > .5 ? 'evening' : 'day'); };
+/* every part of the game that owns light writes its own numbers at its own time, so the film's are written last, before each picture */
+function FILM_apply() {
+  const n = FILM_name ? FILM_MOODS[FILM_name].n : RO.on ? Math.min(1, FL.n || 0) : Math.min(1, MOOD.lamps || 0), A = FILM_MOODS.day, B = FILM_MOODS.evening, L = FILM_L, U = SKYU;
+  for (const k in L) if (L[k].isVector3) L[k].lerpVectors(A[k], B[k], n); else L[k] = A[k] + (B[k] - A[k]) * n;
+  const set = (c, i, v) => { const m = Math.max(v.x, v.y, v.z); c.setRGB(v.x / m, v.y / m, v.z / m, THREE.LinearSRGBColorSpace); return m; };
+  moonL.intensity = set(moonL.color, 0, L.sunC); hemi.intensity = set(hemi.color, 0, L.skyC); hemi.groundColor.setRGB(L.gndC.x / hemi.intensity, L.gndC.y / hemi.intensity, L.gndC.z / hemi.intensity, THREE.LinearSRGBColorSpace);
+  U.uTop.value.copy(L.top); U.uMid.value.copy(L.mid); U.uHor.value.copy(L.fog); U.uGround.value.copy(L.fog).multiplyScalar(.8); U.uSun.value.copy(L.glow); U.uCloud.value = 0; U.uBand.value = n * .3; U.uStar.value = n; U.uMoon.value = n;
+  scene.fog.color.setRGB(L.fog.x, L.fog.y, L.fog.z, THREE.LinearSRGBColorSpace); scene.fog.density = L.far; scene.environmentIntensity = L.env; bloom.strength = L.bloom; bloom.radius = .45; FILM_FIN.uniforms.uExp.value = L.exp;
+  FILM.light.sun.copy(moonL.position).sub(moonL.target.position).normalize(); FILM.light.night = n; FILM.light.wet = FILM_U[1] = MOOD.wet > 0 ? 1 : .5; FILM_U[2] = 1 - n * .5;
+  FILM.q = FILM_Q >= 0 ? FILM_Q : LK_LV.indexOf(LK_lvl()); FILM_U[0] = FILM.q;
+}
+const FILM_Q = +(new URLSearchParams(location.search).get('fq') ?? -1); FILM.q = 1;
+Object.defineProperty(bloom, 'threshold', { configurable: true, get() { return FILM_L.thr; }, set() {} });
+skyMat.fragmentShader = skyMat.fragmentShader.replace('gl_FragColor=vec4(c,1.)', 'gl_FragColor=vec4(c,0.)'); skyMat.needsUpdate = true;   // the sky is as far as it gets
+
+/* one reflection picture for everything: the film's sky over a street of coloured blocks */
+{
+  ENVSC.traverse(o => { if (o.isMesh && o.geometry.type === 'BoxGeometry') o.visible = false; });
+  const lit = (c, k) => new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k) }), cols = ['#c8442e', '#e8b23a', '#4f8fd0', '#e9e4d8', '#4c9a4e', '#d9843a'];
+  const g = new THREE.Mesh(new THREE.CircleGeometry(95, 32), lit('#8d8a80', .8)); g.rotation.x = -Math.PI / 2; g.position.y = -6; ENVSC.add(g);
+  for (let i = 0; i < 26; i++) { const a = (i + .5) / 26 * Math.PI * 2; if (Math.abs(Math.sin(a)) < .2) continue; const h = 10 + (i * 7 % 5) * 5, b = new THREE.Mesh(new THREE.PlaneGeometry(16, h), lit(cols[i % 6], 1.1)); b.position.set(Math.cos(a) * 70, h / 2 - 6, Math.sin(a) * 70); b.lookAt(0, b.position.y, 0); ENVSC.add(b); }
+  buildEnv = (f => function () { FILM_apply(); return f.apply(this, arguments); })(buildEnv); GFX_room = () => scene.environment; ENVC.clear(); ENVD = true;
+}
+
+/* finish: far blur first (in place of the pass that only cleaned bad numbers), film curve last (in place of grade and output) */
+const FILM_VS = 'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}';
+const FILM_quad = { sc: new THREE.Scene(), cam: new THREE.Camera(), me: new THREE.Mesh(new THREE.PlaneGeometry(2, 2)) }; FILM_quad.me.frustumCulled = false; FILM_quad.sc.add(FILM_quad.me);
+const FILM_pass = (fs, u) => new THREE.ShaderMaterial({ vertexShader: FILM_VS, fragmentShader: fs, uniforms: Object.fromEntries(u.map(k => [k, { value: null }])), depthTest: false, depthWrite: false, toneMapped: false });
+const FILM_FAR = {
+  enabled: true, needsSwap: true, clear: false, renderToScreen: false, w: 0, h: 0, px: new THREE.Vector2(),
+  rt: [2, 4, 4].map(d => { const t = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, depthBuffer: false }); t.div = d; return t; }),
+  down: FILM_pass('varying vec2 vUv;uniform sampler2D t;uniform vec2 px;vec4 g(vec2 o){vec4 c=texture2D(t,vUv+o*px);float ok=c.r>=0.&&c.g>=0.&&c.b>=0.?1.:0.;return vec4(min(c.rgb,vec3(20.))*ok,clamp(c.a,0.,1.));}void main(){gl_FragColor=(g(vec2(-.5,-.5))+g(vec2(.5,-.5))+g(vec2(-.5,.5))+g(vec2(.5,.5)))*.25;}', ['t', 'px']),
+  blur: FILM_pass('varying vec2 vUv;uniform sampler2D t;uniform vec2 px;uniform float first;vec4 g(vec2 o){vec4 c=texture2D(t,vUv+o*px);if(first>.5){float w=1.-c.a;return vec4(c.rgb*w,w);}return c;}void main(){gl_FragColor=g(vec2(0.))*.227+(g(vec2(1.385))+g(vec2(-1.385)))*.316+(g(vec2(3.231))+g(vec2(-3.231)))*.0703;}', ['t', 'px', 'first']),
+  mix: FILM_pass('varying vec2 vUv;uniform sampler2D t,far;uniform float k;void main(){vec4 c=texture2D(t,vUv);c.rgb=vec3(c.r>=0.?min(c.r,256.):0.,c.g>=0.?min(c.g,256.):0.,c.b>=0.?min(c.b,256.):0.);if(k>0.){vec4 f=texture2D(far,vUv);float a=1.-clamp(c.a,0.,1.);c.rgb=mix(c.rgb,f.rgb/max(f.a,1e-3),smoothstep(.03,.6,a)*k*step(1e-3,f.a));}gl_FragColor=vec4(c.rgb,1.);}', ['t', 'far', 'k']),
+  setSize(w, h) { this.w = w; this.h = h; for (const t of this.rt) t.setSize(Math.max(1, w / t.div | 0), Math.max(1, h / t.div | 0)); },
+  go(R, m, to, u) { for (const k in u) m.uniforms[k].value = u[k]; FILM_quad.me.material = m; R.setRenderTarget(to); R.render(FILM_quad.sc, FILM_quad.cam); },
+  render(R, write, read) {
+    const [half, a, b] = this.rt, on = FILM.q < 3;
+    if (on) { this.go(R, this.down, half, { t: read.texture, px: this.px.set(1 / this.w, 1 / this.h) }); this.go(R, this.blur, a, { t: half.texture, px: this.px.set(3 / this.w, 0), first: 1 }); this.go(R, this.blur, b, { t: a.texture, px: this.px.set(0, 3 / this.h), first: 0 }); }
+    this.go(R, this.mix, this.renderToScreen ? null : write, { t: read.texture, far: b.texture, k: on ? .8 : 0 });
+  },
+  dispose() { for (const t of this.rt) t.dispose(); },
+};
+const FILM_FIN = new ShaderPass({ uniforms: { tDiffuse: { value: null }, uExp: { value: .82 }, uTime: FX.uniforms.uTime }, vertexShader: FILM_VS,
+  fragmentShader: `varying vec2 vUv;uniform sampler2D tDiffuse;uniform float uExp,uTime;
+vec3 film(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
+void main(){vec3 c=max(texture2D(tDiffuse,vUv).rgb,0.)*uExp;c=mix(c*vec3(.97,1.,1.05),c,smoothstep(0.,.25,dot(c,vec3(.33))));c=film(c);float l=dot(c,vec3(.3,.59,.11));c=pow(max(mix(vec3(l),c,1.16),0.),vec3(1./2.2));
+c+=(fract(sin(dot(gl_FragCoord.xy+fract(uTime)*61.,vec2(12.9898,78.233)))*43758.5453)-.5)*.022*(1.2-l);gl_FragColor=vec4(c,1.);}` });
+FILM_FIN.uniforms.uTime = FX.uniforms.uTime; FILM_FIN.material.uniforms.uTime = FX.uniforms.uTime; FILM_FIN.material.toneMapped = false;
+FX.material.fragmentShader = FX.material.fragmentShader.replace('col=grade(col);', '').replace('col+=(h(vUv*vec2(1733.,997.)+uTime)-.5)*.018;', ''); FX.material.needsUpdate = true;
+composer.passes[composer.passes.indexOf(SCRUB)] = FILM_FAR; GFX_GRADE.enabled = false; composer.passes[composer.passes.length - 1].enabled = false; composer.addPass(FILM_FIN); RZ.w = 0; resize();
+composer.render = (f => function () { FILM_apply(); return f.apply(this, arguments); })(composer.render);
