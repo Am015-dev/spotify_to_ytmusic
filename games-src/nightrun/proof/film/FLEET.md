@@ -27,7 +27,7 @@ Test page and shooter live in `film/actor-fleet-test/` (the game build packs eve
 | `carrier`, `zdrn` | 19 | ship-ecarrier (own tint), ship-ezdrone | yes | fleet-5 (warmer paint), fleet-6 |
 | `minelayer` | 22 | ship-eminelayer | yes | fleet-6 |
 | `ecruiser` | 22 | ship-ecruiser | yes, its three guns where the game fires from | fleet-6 |
-| boss `tresor-wart` | 5 | spr-boss-tresor-wart | at work: BOSS-A | |
+| boss `tresor-wart` | 5 | spr-boss-tresor-wart | yes | boss-a-tresor-wart, boss-a-tresor-wart-game |
 | boss `sek-adler` | 8 | spr-boss-sek-adler | at work: BOSS-A | |
 | boss `bruecken-waechter` | 13 | spr-boss-bruecken-waechter | at work: BOSS-A | |
 | boss `flusskrake` | 16 | spr-boss-flusskrake | at work: BOSS-A | |

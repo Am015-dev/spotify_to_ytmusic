@@ -28,7 +28,7 @@ const FILMV=window.FILMV=(()=>{
     if(PIN>=0||F.dts.length<45||G.en.length||G.eb.length)return;   // never in the middle of a fight
     const m=F.dts.slice().sort((a,b)=>a-b)[F.dts.length>>1],want=port||SET.fps===30?33.4:16.8;if(m>want*1.2&&F.q<3)step();else if(F.q>=3&&m>36)slow();}
   const X=(x,y)=>port?y*U:x*U,Y=(x,y)=>port?(W-x)*U:y*U,push=(o,x,y,dx,dy)=>{o.x=X(x,y);o.y=Y(x,y);if(dx!==undefined){o.dx=port?dy:dx;o.dy=port?-dx:dy;}return o;};
-  F.has=e=>{if(!F.live)return'';const n=e.type==='boss'?ART.bossN[ART.artK(e)]:e.type==='gate'?'gate':FOEART.id(e);return ACTORS.has(n)?n:'';};   // the model's name (actor-fleet.js), or '' = the owner's sprite
+  F.has=e=>{if(!F.live)return'';const n=e.type==='boss'?'boss-'+ART.bossN[ART.artK(e)]:e.type==='gate'?'gate':FOEART.id(e);return ACTORS.has(n)?n:'';};   // the model's name (actor-fleet.js), or '' = the owner's sprite
   // is this picture drawn in the new look? (called once a picture by PURL.draw)
   F.go=()=>F.live=go();
   const go=()=>{if(!F.on){if(!booting&&!lost&&F.want()&&!F.why){booting=1;setTimeout(boot,running?0:300);}return false;}
@@ -38,7 +38,7 @@ const FILMV=window.FILMV=(()=>{
     if(F.di!==G.di){F.di=G.di;CITY.mood(MOOD[G.di]);}return true;};
   const wall=(x,y,k,p,t)=>{if(SET.flash)CITY.flash(x,y,k,SET.flash===2?p:p*.4,t);};   // Settings > Flash intensity
   // the rows of one enemy, as actor-fleet.js wants them; a gate is two pylons
-  const rows=(e,k,id,t,end)=>{const o={id,kind:k,end,arm:!!e.arm,ldr:!!e.ldr,ph:e.ph||1};
+  const rows=(e,k,id,t,end)=>{const o={id,kind:k,end,arm:!!e.arm,ldr:!!e.ldr,ph:e.ph||1,open:e.type==='boss'&&BPL.k(e)>=1};
     if(k==='gate')return[-1,1].map(s=>push(Object.assign({},o,{id:id+(s<0?'u':'d'),up:s<0,len:ACTORS.bodyLen(k,ENEMY_ART.gate.h*U)}),e.x,e.gy+s*e.gap/2));
     const q=e.type==='boss'?{w:e._dw||e.r*4,m:{}}:PURL.foeLen(e);o.len=ACTORS.bodyLen(k,q.w*U*(e.type==='boss'?1:1.15));o.rot=q.m.rot?q.m.rot(e,t):0;return[push(o,e.x,e.y)];};
   F.draw=(t,sh)=>{if(t<F.last){F.hits=[];F.n=0;}F.last=t;const L=F.rows;L.length=0;

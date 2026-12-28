@@ -135,7 +135,7 @@ var MODELS = (function (FILM) { 'use strict';
 
   function build(kind, q) { var K = new Kit(q || 1), info = KINDS[kind](K), out = K.out, C = [], n = [], i; occlude(out);
     var clear = [], solid = []; for (i = 0; i < out.length; i += 3) (out[i][6] === M.GLASS || out[i][6] === M.DISC ? clear : solid).push(out[i], out[i + 1], out[i + 2]);
-    for (i = 0; i < 10; i++) { C[i] = [0, 0, 0]; n[i] = 0; } out.forEach(function (v) { for (var k = 0; k < 3; k++) C[v[7]][k] += v[k]; n[v[7]]++; }); C = C.map(function (c, i) { return c.map(function (v) { return v / (n[i] || 1); }); }); if (kind === 'drone') { C[1] = [.25, 1.3, 0]; C[2] = [-1.75, 1.3, 0]; }
+    for (i = 0; i < Math.max(10, info.parts || 0); i++) { C[i] = [0, 0, 0]; n[i] = 0; } out.forEach(function (v) { for (var k = 0; k < 3; k++) C[v[7]][k] += v[k]; n[v[7]]++; }); C = C.map(function (c, i) { return c.map(function (v) { return v / (n[i] || 1); }); }); if (kind === 'drone') { C[1] = [.25, 1.3, 0]; C[2] = [-1.75, 1.3, 0]; }
     var all = solid.concat(clear), v = new Float32Array(all.length * 9); all.forEach(function (a, i) { v.set(a, i * 9); }); info.v = v; info.solid = [0, solid.length]; info.glass = [solid.length, clear.length]; info.C = C; info.tris = all.length / 3; return info; }
   return { M: M, build: build, KINDS: KINDS, bend: bend };   // KINDS: actor-models-fleet.js and actor-models-boss.js add theirs
 })(typeof FILM === 'undefined' ? require('./actor-motion.js') : FILM);
