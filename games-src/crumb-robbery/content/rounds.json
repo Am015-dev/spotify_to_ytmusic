@@ -1,0 +1,34 @@
+{
+ "what": "The 17 round cards. signs: one letter per turn. O open, T tunnel (face down), D double (two goes in a row each), R reverse (the other way round, from the first player). event: what happens after the plans have run.",
+ "signs": { "O": "Open", "T": "Tunnel", "D": "Double", "R": "Reverse" },
+ "events": {
+  "inspector": "Raccoons on the Inspector's roof get a ticket each. Then the Inspector walks one car towards the tail.",
+  "branch": "Everybody on a roof is swept to the roof of the last car.",
+  "brake": "Everybody on a roof slides one car towards the engine.",
+  "tin": "The second Cake Tin appears in the Inspector's car.",
+  "uproar": "Everybody inside the train gets a ticket.",
+  "alone": "Whoever is alone in a spot picks up one Crumb Bag lying there.",
+  "fine": "Everybody on the Inspector's roof loses their smallest Crumb Bag.",
+  "tip": "Everybody in or on the engine gets 250 crumbs."
+ },
+ "cards": [
+  { "id": "s-inspector", "set": "2-4", "name": "The Cross Inspector", "signs": "OOTR", "event": "inspector" },
+  { "id": "s-branch", "set": "2-4", "name": "The Low Lamp", "signs": "OTOO", "event": "branch" },
+  { "id": "s-brake", "set": "2-4", "name": "Cat on the Line", "signs": "OOOO", "event": "brake" },
+  { "id": "s-tin", "set": "2-4", "name": "The Second Tin", "signs": "OTDO", "event": "tin" },
+  { "id": "s-uproar", "set": "2-4", "name": "Everybody Wakes Up", "signs": "OOTOO", "event": "uproar" },
+  { "id": "s-tunnels", "set": "2-4", "name": "Under the Sofa", "signs": "OTOTO", "event": null },
+  { "id": "s-bridge", "set": "2-4", "name": "The Book Bridge", "signs": "ODO", "event": null },
+  { "id": "b-inspector", "set": "5-6", "name": "The Cross Inspector", "signs": "OOR", "event": "inspector" },
+  { "id": "b-branch", "set": "5-6", "name": "The Low Lamp", "signs": "OTO", "event": "branch" },
+  { "id": "b-brake", "set": "5-6", "name": "Cat on the Line", "signs": "OTOO", "event": "brake" },
+  { "id": "b-tin", "set": "5-6", "name": "The Second Tin", "signs": "ODR", "event": "tin" },
+  { "id": "b-uproar", "set": "5-6", "name": "Everybody Wakes Up", "signs": "OTOR", "event": "uproar" },
+  { "id": "b-tunnels", "set": "5-6", "name": "Under the Sofa", "signs": "OTOT", "event": null },
+  { "id": "b-bridge", "set": "5-6", "name": "The Book Bridge", "signs": "OD", "event": null },
+  { "id": "e-alone", "set": "station", "name": "Station: Nobody Looking", "signs": "OOTO", "event": "alone" },
+  { "id": "e-fine", "set": "station", "name": "Station: The Fine", "signs": "OOTO", "event": "fine" },
+  { "id": "e-tip", "set": "station", "name": "Station: The Driver's Tip", "signs": "OOTO", "event": "tip" }
+ ],
+ "source": "photo, second photo, rule book: all three agree"
+}
