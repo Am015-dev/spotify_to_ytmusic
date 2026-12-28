@@ -78,7 +78,7 @@ var RCS = (function (RC) { 'use strict';
     // scoreboard: posts, slab, two side marks
     var bx = P.board[0], bz = P.board[1], up = P.board[2]; [-1, 1].forEach(function (s) { b.roll([[bx + s * 1.1, 0, bz - .1], [bx + s * 1.1, 1, bz - .1], [bx + s * 1.08, 2.5 + up, bz - .1]], .13, DARK); });
     b.ball(bx, 1.75 + up, bz - .02, 1.66, .9, .13, ['#d79a4e', '#c98a40'], { sq: .3, d: 11, dents: 4 }); for (i = 0; i < 30; i++) { a = i / 30 * 6.283; var bu = Math.cos(a), bv = Math.sin(a), f = Math.pow(Math.pow(Math.abs(bu), 6) + Math.pow(Math.abs(bv), 6), -1 / 6); b.ball(bx + bu * f * 1.62, 1.75 + up + bv * f * .86, bz, .13, .13, .11, i % 4 ? '#cf9147' : '#bf7f38', { d: 3, dents: 0, rough: .02 }); }   // a butter biscuit with a chocolate middle
-    b.ball(bx, 1.75 + up, bz + .07, 1.44, .7, .1, '#3d261e', { sq: .3, d: 9, dents: 5 });
+    b.ball(bx, 1.75 + up, bz + .09, 1.44, .7, .11, '#3d261e', { sq: .3, d: 9, dents: 5 });
     b.ball(bx, 1.88 + up, bz + .2, .07, .07, .05, '#fbeed0'); b.ball(bx, 1.58 + up, bz + .2, .07, .07, .05, '#fbeed0'); b.ball(bx - 1.17, 1.75 + up, bz + .17, .15, .15, .06, '#f6e6bd'); b.ball(bx + 1.17, 1.75 + up, bz + .17, .15, .15, .06, '#8a4c9b');
     if (!tall) {   // what the modeller left lying in front: a wooden tool, spare clay
       b.roll([[-6.6, .3, 5.0], [-5.6, .33, 4.7], [-4.5, .3, 4.5]], [.09, .13], '#d9a566', { n: 14 }); b.ball(-6.75, .3, 5.05, .3, .05, .13, '#ecc48c', { rot: [0, .28, 0], d: 4 });
@@ -106,7 +106,7 @@ var RCS = (function (RC) { 'use strict';
     return b;
   }
   /* crumbs that jump off where one lump hits another, three shapes */
-  function crumbs(b, k) { for (var i = 0; i < 11; i++) { var a = i * .571 + .3, q = (.32 + .34 * k) * (.7 + .5 * (i * 3 % 4) / 3), z = .07 * (1 - k * .2) * (.7 + (i % 3) * .3); b.ball(Math.cos(a) * q, Math.sin(a) * q - .12 * k * k, .12 * Math.sin(i * 2.1), z, z * .8, z, ['#fbeed0', '#f7a90f', '#fff6df'][i % 3], { d: 2 }); if (k < 2 && i % 2) b.roll([[Math.cos(a) * q * .55, Math.sin(a) * q * .55, 0], [Math.cos(a) * q * .95, Math.sin(a) * q * .95, 0]], [.03, .055], '#fbeed0', { m: 5, n: 5, rough: .01 }); } return b; }
+  function crumbs(b, k) { for (var i = 0; i < 11; i++) { var a = i * .571 + .3, q = (.32 + .34 * k) * (.7 + .5 * (i * 3 % 4) / 3), z = .07 * (1 - k * .2) * (.7 + (i % 3) * .3); b.ball(Math.cos(a) * q, Math.sin(a) * q - .12 * k * k, .12 * Math.sin(i * 2.1), z, z * .8, z, ['#fbeed0', '#f7a90f', '#fff6df'][i % 3], { d: 2 }); } return b; }
   function drips(b) { [[-.35, .75, .42], [.3, .95, .45], [.05, .5, .52], [-.15, 1.15, .46], [.42, .45, .35]].forEach(function (p) { b.ball(p[0], p[1], p[2], .07, .12, .06, '#6fb9ee', { d: 3 }); b.ball(p[0], p[1] + .13, p[2] - .01, .03, .07, .03, '#6fb9ee', { d: 2 }); }); [[-.4, .06, .3, .3], [.1, .05, .5, .38], [.5, .05, .25, .22]].forEach(function (p) { b.ball(p[0], p[1], p[2], p[3], .04, p[3] * .6, '#4397dd', { d: 4 }); }); return b; }
   /* the loose things of the knocks, made when a knock first needs them */
   var LOOSE = {

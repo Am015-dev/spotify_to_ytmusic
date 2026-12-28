@@ -76,7 +76,8 @@ var LOOK = (function (RC, RCF, RCS) { 'use strict';
     if (Q.has('measure')) r.getContext().readPixels(0, 0, 1, 1, 6408, 5121, new Uint8Array(4)); cost.push(performance.now() - a); if (cost.length > 60) cost.shift();
   }
   var beat = 0, late = 0;   // a weak machine: pictures come later than 8 a second for two seconds -> a coarser picture once, never under 1.5
-  function pace() { var n = performance.now(); late = n - beat > 125 && n - beat < 3000 ? late + 1 : 0; beat = n; if (late > 15 && r.getPixelRatio() > 1.5) { small = true; r.setPixelRatio(1.5); r.setSize(W, H, false); keep(); } }
+  function pace() { var n = performance.now(); late = n - beat > 125 && n - beat < 3000 ? late + 1 : 0; beat = n; if (late > 15 && r.getPixelRatio() > 1.5) { small = true; r.setPixelRatio(1.5); r.setSize(W, H, false); keep(); refine(); } }
+  function refine() { if (!r || scene !== 'match') return; if (RC.keep.more()) requestAnimationFrame(refine); else st.redraw(); }   // after a new window size: the set gets finer while the match goes on
 
   /* ---- camera: stands still. It is set once so that every point in the list is inside the free part of the window ---- */
   function frame(dir, pts, fov, pad) {
@@ -133,8 +134,8 @@ var LOOK = (function (RC, RCF, RCS) { 'use strict';
       Object.keys(figs).forEach(function (id) { S.remove(figs[id].g, figs[id].badge); }); figs = {}; THINGS.forEach(function (k) { if (props[k]) { S.remove(props[k]); props[k].geometry.dispose(); delete props[k]; } });
       Object.keys(discs).forEach(function (k) { discs[k].dispose(); }); discs = {}; RCF.forget(kinds); todo = []; ready = [];
     }
-    todo = todo.concat(kinds.filter(function (k) { return todo.indexOf(k) < 0 && !RCF.has(k); })); ready = [done]; if (!todo.length) { done(); return false; }
-    var me = ++turnOn, step = function () { if (me !== turnOn || !r) return; if (todo.length) { make(todo[0]); todo.shift(); } if (todo.length) requestAnimationFrame(step); else { var f = ready; ready = []; f.forEach(function (x) { x(); }); } }; requestAnimationFrame(step); return true;
+    todo = todo.concat(kinds.filter(function (k) { return todo.indexOf(k) < 0 && !RCF.has(k); })); ready = [done]; if (!todo.length && !(fresh && RC.keep.unfinished())) { done(); return false; }
+    var me = ++turnOn, step = function () { if (me !== turnOn || !r) return; if (todo.length) { make(todo[0]); todo.shift(); } if (RC.keep.more() || todo.length) requestAnimationFrame(step); else { st.redraw(); var f = ready; ready = []; f.forEach(function (x) { x(); }); } }; requestAnimationFrame(step); return true;
   }
   function keep() { if (scene === 'match' && !Q.has('plain')) RC.keep.make({ r: r, S: S, cam: cam, key: key, set: set, mats: [clay, skinMat, wave], lake: [P().lake[0] + .9, P().lake[1] + .8], lens: tall ? .19 : .3, n: +Q.get('n') || 24, ms: +Q.get('ms') || 900 }); }
   function clear() { RC.keep.drop(); if (S) S.traverse(function (o) { if (o.geometry) o.geometry.dispose(); }); Object.keys(discs).forEach(function (k) { discs[k].dispose(); }); Object.keys(tallies).forEach(function (k) { tallies[k].dispose(); }); discs = {}; tallies = {}; figs = {}; props = {}; }
@@ -161,9 +162,9 @@ var LOOK = (function (RC, RCF, RCS) { 'use strict';
     o = o || {}; var demo = !o.events && scene === 'match', still = Q.has('still') || Q.has('t'); stage(); plaque();
     if (scene === 'match') {
       if (demo) { o.score = [1, 1]; o.onEnd = function () { if (!still) setTimeout(function () { $('#cut').className = reduce ? '' : 'on'; setTimeout(function () { $('#cut').className = ''; st.play(FILM); }, reduce ? 0 : 300); }, 1500); }; }
-      st.open({ plan: P, tall: function () { return tall; }, reduced: function () { return reduce; }, paint: paint, pace: pace, load: load, busy: function () { return todo.length > 0; } }, o); if (still) o.held = true; st.play(o.events || FILM); if (still) { st.pause(); if (Q.has('t')) st.seek(+Q.get('t')); }
+      st.open({ plan: P, tall: function () { return tall; }, reduced: function () { return reduce; }, paint: paint, pace: pace, load: load, busy: function () { return todo.length > 0 || RC.keep.unfinished(); } }, o); if (still) o.held = true; st.play(o.events || FILM); if (still) { st.pause(); if (Q.has('t')) st.seek(+Q.get('t')); }
     } else tick();
-    var w, again = function () { clearTimeout(w); w = setTimeout(function () { stage(); if (scene === 'match') st.redraw(); else tick(); }, 150); }; addEventListener('resize', again); $('#film').addEventListener('webglcontextlost', function (e) { e.preventDefault(); }); $('#film').addEventListener('webglcontextrestored', again);
+    var w, again = function () { clearTimeout(w); w = setTimeout(function () { stage(); if (scene === 'match') { st.redraw(); if (!todo.length) refine(); } else tick(); }, 150); }; addEventListener('resize', again); $('#film').addEventListener('webglcontextlost', function (e) { e.preventDefault(); }); $('#film').addEventListener('webglcontextrestored', again);
     LOOK.close = function () { removeEventListener('resize', again); clearTimeout(w); st.close(); clear(); RCF.forget(); todo = []; ready = []; r.dispose(); r = S = null; };
   }
   function plaque() {   // the text strip is pressed from the same clay: the skin, lit from the lamp's side
