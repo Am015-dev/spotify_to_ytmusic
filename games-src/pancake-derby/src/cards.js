@@ -5,15 +5,15 @@ window.PDC = (function () { 'use strict';
   function shut(v) { if (box.hidden) return; box.hidden = true; box.innerHTML = ''; var f = done; done = null; if (f) f(v); }
   box.addEventListener('click', function (e) { var b = e.target.closest('[data-w]'); if (b) { PDS.play('tap'); shut(b.dataset.w); } else if (e.target === box && !box.must) shut('x'); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.must) shut('x'); });
-  function pod(rank, got) { return '<div class="pod">' + rank.map(function (c, i) { return '<div>' + W.img(c) + W.PL[i + 1] + (got ? '<b class="' + cls(got[c]) + '">' + (got[c] == null ? '' : W.signed(got[c])) + '</b>' : '') + '</div>'; }).join('') + '</div>'; }
+  function pod(rank, got) { return '<div class="pod">' + rank.map(function (c, i) { return '<div>' + W.img(c) + W.PL[i + 1] + (got ? '<b class="' + cls(got[c]) + '">' + (got[c] == null ? '' : '<small>your bet</small>' + W.signed(got[c])) + '</b>' : '') + '</div>'; }).join('') + '</div>'; }
   var fold = function (t, h) { return '<details><summary>' + t + '</summary>' + h + '</details>'; };
   var cls = function (n) { return n < 0 ? 'neg' : 'pos'; };
   function sums(pays, G, nap) { return '<div class="sum">' + G.p.map(function (p, s) { var e = pays.find(function (e) { return e.seat === s; }), it = e ? e.parts.map(function (q) { return '<span class="' + cls(q.n) + '">' + (q.why === 'shakes' ? '<i class="c1" style="background:#8a5a14;box-shadow:none"></i>shook ' : q.why === 'partner' ? W.P(q.from) + ' ' : W.img(q.c)) + W.signed(q.n) + '</span>'; }).join('') : nap[s] ? '' : 'no bets'; if (nap[s]) it += '<span class="pos">napkin +' + nap[s] + '</span>';
     return '<div class="r' + (s ? '' : ' me') + '"><i style="background:' + W.SEAT[s].c + '">' + W.P(s)[0] + '</i>' + W.P(s) + '<div class="it">' + it + '</div><div class="t"><small>has</small><i class="c1"></i>' + (e ? e.coins : p.coins) + '</div></div>'; }).join('') + '</div>'; }
   function leg(ev, G, o) { var L = ev.find(function (e) { return e.e === 'legend'; }), pays = ev.filter(function (e) { return e.e === 'pay' && e.why === 'leg'; }), me = pays.find(function (e) { return e.seat === 0; }), n = (me ? me.n : 0) + o.nap[0];
     var t = n > 0 ? 'You earn ' + W.coin(n) + ' this leg' : n < 0 ? 'You lose ' + W.coin(n) + ' this leg' : me || o.nap[0] ? 'You earn nothing this leg' : 'You had no bets this leg';
-    var got = {}, rest = []; (me ? me.parts : []).forEach(function (q) { if (q.c != null) got[q.c] = (got[q.c] || 0) + q.n; else rest.push((q.why === 'shakes' ? 'Shakes ' : W.P(q.from) + ' ') + W.signed(q.n)); }); if (o.nap[0]) rest.push('Napkin +' + o.nap[0]);
-    return win({ t: t, b: pod(L.rank, got) + (rest.length ? '<p class="rest">' + rest.join(', ') + '</p>' : '') + (o.more || '') + fold('Everybody\u2019s coins', sums(pays, G, o.nap)), f: [['go', o.go]] }); }
+    var got = {}, rest = []; (me ? me.parts : []).forEach(function (q) { if (q.c != null) got[q.c] = (got[q.c] || 0) + q.n; else rest.push((q.why === 'shakes' ? 'You shook the cup: ' : W.P(q.from) + ' shares: ') + W.signed(q.n)); }); if (o.nap[0]) rest.push('Your napkin: +' + o.nap[0]);
+    return win({ t: t, b: pod(L.rank, got) + (rest.length ? '<p class="rest">' + rest.join('<br>') + '</p>' : '') + (o.more || '') + fold('Everybody\u2019s coins', sums(pays, G, o.nap)), f: [['go', o.go]] }); }
   // the finish cards, one after the other, in the order they were laid
   async function open(ev, G, tell) {
     for (var on of ['first', 'last']) { var i0 = ev.findIndex(function (e) { return e.e === 'open' && e.on === on; }), c = ev[i0].c, list = []; for (var i = i0 + 1; ev[i] && ev[i].e === 'pay' && ev[i].why === 'bet'; i++) list.push(ev[i]);
