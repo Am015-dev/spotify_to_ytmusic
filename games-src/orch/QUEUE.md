@@ -10,6 +10,7 @@ Status: ready, running, look (coordinator looks), owner (waits for his yes), blo
 | 6 | Overdrive live | owner | - | 0 | question 1 |
 | 7 | Contact sheets of held back games, one deploy | ready | Sonnet | 0 | free place |
 | 8 | The avenue behind the real Nightrun flight, `?sky=avenue` | running since 18:56 | Opus | 0 | look, test page, owner |
-| 9 | Overdrive: Frankfurt circuit fault, red beam in "nord" | running since 18:56 | Sonnet | 0 | test page |
+| 9 | Overdrive: circuit fault and beam repaired 19:07 (not on the test page yet) | look | - | 0 | with row 12 on the test page |
 | 10 | Hoardbreakers: box E to a win, cut heroes, cut button | running since 18:56 | Sonnet | 0 | look, publish |
 | 11 | Clockwork Cadets: show my line, larger spaces | running since 18:56 | Sonnet | 0 | look, publish |
+| 12 | Overdrive: start list may be recorded without real textures, so "23 s" may not hold for players | running since 19:09 | Opus | 0 | drive-check, test page |
