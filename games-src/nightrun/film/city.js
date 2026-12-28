@@ -12,7 +12,7 @@ const DYN=1100,CY={};let st=null;
 const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
 const fract=x=>x-Math.floor(x),h1=(a,b)=>fract(Math.sin(a*127.1+b*311.7)*43758.5453);
 // camera numbers are shared with the checks: play plane = D metres before the eye
-CY.view=(w,h,portrait)=>{const v=portrait?{eye:[0,95,0],pitch:-34,fov:72,D:40,yaw:1}:{eye:[0,46,96],pitch:-6.5,fov:44,D:56,yaw:0},a=v.pitch*Math.PI/180,c=Math.cos(a),s=Math.sin(a);
+CY.view=(w,h,portrait)=>{const v=portrait?{eye:[0,95,0],pitch:-34,fov:72,D:36,yaw:1}:{eye:[0,46,96],pitch:-6.5,fov:44,D:56,yaw:0},a=v.pitch*Math.PI/180,c=Math.cos(a),s=Math.sin(a);
  v.fw=v.yaw?[c,s,0]:[0,s,-c];v.rt=v.yaw?[0,0,1]:[1,0,0];v.up=cross(v.rt,v.fw);v.ty=Math.tan(v.fov*Math.PI/360);v.tx=v.ty*w/h;v.mpp=2*v.D*v.ty/h;v.w=w;v.h=h;
  v.at=(x,y)=>{const X=(x-w/2)*v.mpp,Y=(h/2-y)*v.mpp;return[0,1,2].map(i=>v.eye[i]+v.fw[i]*v.D+v.rt[i]*X+v.up[i]*Y);};return v;};
 CY.make=(host,o={})=>{
@@ -57,10 +57,11 @@ function targets(S){const gl=S.gl,q=STEPS[S.q];for(const f of S.fbs||[]){gl.dele
  S.bl=[];for(let i=1,w=W>>1,h=H>>1;i<=6&&Math.min(w,h)>3;i++,w>>=1,h>>=1){const f=S.fb(w,h);S.bl.push(f);S.fbs.push(f);}gl.bindFramebuffer(gl.FRAMEBUFFER,null);}
 // which chunks are in the picture: [row, from, to] in metres before and behind the camera
 function ranges(S){const v=S.v;if(S.portrait)return[['near',-40,640],['mid',10,820],['far',120,1150],['sky',900,2300]];const k=v.tx,f=(r,z)=>[r,-(96+z)*k-55,(96+z)*k+55];return[f('near',45),f('mid',205),f('far',560),f('sky',2100)];}
-function ensure(S,cx,all){const gl=S.gl,now=performance.now();let budget=all?1e9:1;const vis=[];
- for(const[row,a,b]of ranges(S)){const L=B_.ROW[row].len;for(let i=Math.floor((cx+a)/L);i<=Math.floor((cx+b+(all?0:L))/L);i++){const key=row+i;let c=S.chunks.get(key);const inside=i*L<=cx+b;
+const skyX=(S,cx)=>S.portrait?cx*.08:cx;
+function ensure(S,cx0,all){const gl=S.gl,now=performance.now();let budget=all?1e9:1;const vis=[];
+ for(const[row,a,b]of ranges(S)){const cx=row==='sky'?skyX(S,cx0):cx0,L=B_.ROW[row].len;for(let i=Math.floor((cx+a)/L);i<=Math.floor((cx+b+(all?0:L))/L);i++){const key=row+i;let c=S.chunks.get(key);const inside=i*L<=cx+b;
    if(!c&&(budget>0||inside)){budget--;const d=B_.chunk(S.seed,row,i,S.mood,S.portrait);c=S.slot();c.x0=d.x0;c.row=row;c.L=L;c.nBox=d.box.length/16;c.nBig=d.nBig;c.nCyl=d.cyl.length/16;c.cBig=d.cBig;c.nGlow=d.glow.length/10;c.gl=d.glow;for(const k of['box','cyl','glow']){gl.bindBuffer(gl.ARRAY_BUFFER,c[k].b);gl.bufferData(gl.ARRAY_BUFFER,d[k],gl.STATIC_DRAW);}S.chunks.set(key,c);S.stat.built++;}
-   if(c){c.seen=S.fr;if(inside)vis.push(c);}}}
+   if(c){c.ox=c.x0-cx;c.seen=S.fr;if(inside)vis.push(c);}}}
  for(const[k,c]of S.chunks)if(S.fr-c.seen>2){S.chunks.delete(k);S.free.push(c);}
  const ms=performance.now()-now;S.stat.stepMs=ms;if(!all)S.stat.buildMs=Math.max(S.stat.buildMs,ms);return vis;}
 // Traffic: a pure function of t and place, so the same moment is the same picture. Returns [boxes, glows]
@@ -98,16 +99,16 @@ CY.draw=(t,scroll,o={})=>{const S=st;if(!S)return;const gl=S.gl,v=S.v,q=STEPS[S.
  const lx=S.portrait?[-20,1/420]:[-150,1/300],acc=new Float32Array(15);M.neon.forEach((c,i)=>acc.set(c,i*3));const bind=(i,t)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t);};for(let i=0;i<8;i++)gl.bindSampler(i,null);
  gl.disable(gl.SCISSOR_TEST);gl.disable(gl.STENCIL_TEST);gl.disable(gl.POLYGON_OFFSET_FILL);gl.colorMask(true,true,true,true);gl.blendEquation(gl.FUNC_ADD);gl.frontFace(gl.CCW);gl.disable(gl.DITHER);
  const inst=(va,verts,cnt)=>{if(!cnt)return;gl.bindVertexArray(va.v);gl.drawArraysInstanced(gl.TRIANGLES,0,verts,cnt);S.stat.draws++;S.stat.tris+=verts/3*cnt;};
- const glow=(mode,extra)=>{P.glow.use({VP,eye:e,rt:x,upv:y,T:t,flip:1,mode,lx:[lx[0],lx[1],0,0],...extra});for(const c of vis){if(mode&&c.row!=='near')continue;P.glow.set({off:[c.x0-cx,0,0,0]});inst(c.glow,6,c.nGlow);}P.glow.set({off:[0,0,0,0]});inst(S.dyn.glow,6,ng);};
+ const glow=(mode,extra)=>{P.glow.use({gain:S.portrait?1.7:1,VP,eye:e,rt:x,upv:y,T:t,flip:1,mode,lx:[lx[0],lx[1],0,0],...extra});for(const c of vis){if(mode&&c.row!=='near')continue;P.glow.set({off:[c.ox,0,0,0]});inst(c.glow,6,c.nGlow);}P.glow.set({off:[0,0,0,0]});inst(S.dyn.glow,6,ng);};
  const full=()=>{gl.bindVertexArray(S.tri);gl.drawArrays(gl.TRIANGLES,0,3);S.stat.draws++;S.stat.tris++;};
  // 1 light on walls and ground, from one list
  gl.disable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.bindFramebuffer(gl.FRAMEBUFFER,S.lm.f);gl.viewport(0,0,512,192);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);
  for(const m of S.portrait?[1,2,3]:[1,3]){gl.viewport(0,(m-1)*64,512,64);glow(m);}gl.disable(gl.BLEND);
  // 2 the mirror picture for wet ground and river, 3 the city
- const scene=(pr,flip,w,h,mir)=>{gl.viewport(0,0,w,h);gl.clear(gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.depthFunc(gl.LEQUAL);gl.enable(gl.CULL_FACE);gl.cullFace(flip<0?gl.FRONT:gl.BACK);
+ const scene=(pr,flip,w,h,mir)=>{gl.viewport(0,0,w,h);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.clearDepth(1);gl.clear(gl.DEPTH_BUFFER_BIT);gl.depthFunc(gl.LEQUAL);gl.enable(gl.CULL_FACE);gl.cullFace(flip<0?gl.FRONT:gl.BACK);
   bind(0,S.nz);bind(1,S.gt);bind(2,S.lm.t);bind(3,mir?S.nz:S.mir.t);
   pr.use({VP,flip,eye:flip<0?e:e,T:t,NZ:0,GL:1,LM:2,MR:3,lx:[lx[0],lx[1],0,0],fogLo:M.fogLo,fogHi:M.fogHi,amb:M.amb,low:M.low,dens:M.dens*(S.portrait?.8:1),cx,wet:1,litK:M.lit,R:[w,h],river:[r1,r2,r3,r4],acc});
-  for(const c of vis){const d=S.portrait?c.x0-cx:0,few=(S.portrait&&c.row==='near'&&d>q.far)||(mir&&c.row!=='near')||(mir&&d>100);pr.set({off:[c.x0-cx,0,0,0]});inst(c.box,S.nb,few?c.nBig:c.nBox);inst(c.cyl,S.nc,few?c.cBig:c.nCyl);}
+  for(const c of vis){const d=S.portrait?c.ox:0,few=(S.portrait&&c.row==='near'&&d>q.far)||(mir&&c.row!=='near')||(mir&&d>100);pr.set({off:[c.ox,0,0,0]});inst(c.box,S.nb,few?c.nBig:c.nBox);inst(c.cyl,S.nc,few?c.cBig:c.nCyl);}
   pr.set({off:[0,0,0,0]});inst(S.dyn.box,S.nb,nd);if(!mir)inst(S.ground.box,S.nb,1);
   gl.disable(gl.CULL_FACE);gl.depthMask(false);P.sky.use({rx:x.map(k=>k*v.tx),uy:y.map(k=>k*v.ty),fw:z,T:t,cx,flip:1,NZ:0,fogLo:M.fogLo,fogHi:M.fogHi,sky:M.sky});full();};
  gl.bindFramebuffer(gl.FRAMEBUFFER,S.mir.f);scene(P.low,-1,S.mir.w,S.mir.h,true);gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,S.mir.t);gl.generateMipmap(gl.TEXTURE_2D);
@@ -118,7 +119,7 @@ CY.draw=(t,scroll,o={})=>{const S=st;if(!S)return;const gl=S.gl,v=S.v,q=STEPS[S.
  let src=S.main;S.bl.forEach((b,i)=>{gl.bindFramebuffer(gl.FRAMEBUFFER,b.f);gl.viewport(0,0,b.w,b.h);bind(0,src.t);P.down.use({S:0,px:[.5/src.w,.5/src.h],first:i?0:1});full();src=b;});
  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);for(let i=S.bl.length-1;i>0;i--){const a=S.bl[i],b=S.bl[i-1];gl.bindFramebuffer(gl.FRAMEBUFFER,b.f);gl.viewport(0,0,b.w,b.h);bind(0,a.t);P.up.use({S:0,px:[1/a.w,1/a.h],k:.85});full();}gl.disable(gl.BLEND);
  gl.bindFramebuffer(gl.FRAMEBUFFER,o.target||null);gl.viewport(0,0,S.W,S.H);bind(0,S.main.t);bind(1,S.bl[0].t);bind(2,S.nz);const nad=S.portrait?[0,-Math.tan(56*Math.PI/180)/v.ty]:[0,0];
- P.fin.use({S:0,BL:1,NZ:2,R:[S.W,S.H],nad,T:t,flow:cx*.055,expo:o.expo||(CY.expo||2.1),calm:o.calm===undefined?1:o.calm,grey:o.grey?1:0,port:S.portrait?1:0,rain:q.rain,band:S.portrait?[-.2,1.1,0,0]:[.20,1.1,0,0]});full();done(S);};
+ P.fin.use({S:0,BL:1,NZ:2,R:[S.W,S.H],nad,T:t,flow:cx*.055,expo:o.expo||(CY.expo||2.1),calm:o.calm===undefined?1:o.calm,grey:o.grey?1:0,port:S.portrait?1:0,rain:q.rain,band:S.portrait?[-.2,1.2,0,0]:[-.2,1.2,0,0]});full();done(S);};
 const done=S=>{const gl=S.gl;gl.bindVertexArray(null);gl.useProgram(null);gl.activeTexture(gl.TEXTURE0);gl.enable(gl.DITHER);if(S.ren&&S.ren.resetState)S.ren.resetState();};
 CY.front=(t,scroll)=>{const S=st,gl=S.gl;gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,S.W,S.H);gl.disable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);S.P.front.use({R:[S.W,S.H],s:scroll*S.v.mpp*.16,port:S.portrait?1:0});gl.bindVertexArray(S.tri);gl.drawArrays(gl.TRIANGLES,0,3);gl.disable(gl.BLEND);done(S);};
 CY.MOODS=B_.MOODS;if(typeof module!=='undefined')module.exports=CY;else window.CITY=CY;})();
