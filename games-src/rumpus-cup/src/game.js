@@ -111,7 +111,7 @@ function fit() { var l = $('#line'); l.style.fontSize = ''; if (innerWidth >= 90
 new MutationObserver(fit).observe($('#line'), { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class', 'hidden'] });
 
 // ---------- touches ----------
-function read(i, note) { var w = $('#read'); w.innerHTML = '<div class="wb"><div class="slab big">' + A.slab(i, note || '', S && S.G.round) + '</div><button type="button" class="btn go" data-shut="read">Close</button></div>'; w.hidden = false; w.querySelector('.btn').focus({ preventScroll: true }); }
+function read(i, note) { var w = $('#read'); w.innerHTML = '<div class="wb"><div class="slab big">' + A.slab(i, note || '', S && S.G.round) + '</div><p class="then">Read the card, then close it.</p><button type="button" class="btn go" data-shut="read">Close</button></div>'; w.hidden = false; w.querySelector('.btn').focus({ preventScroll: true }); }
 function click(e) { var b = e.target.closest('[data-do]'); if (!b || b.disabled || !S) return; var a = b.dataset.do, n = b.dataset.n, d = me().d, deck = function (n, f) { return me().deck.find(function (c) { return K[id(c)].name === n && (!f || f(c)); }); };
   if (a === 'hint') { RCSound.play('tap'); if (S.scr === 'draft') { S.hint = 1; return draw(); } return RCMatch.hint(); }
   if (a === 'more') { var sh = $('.shelf'); sh.scrollLeft = +b.dataset.way > 0 ? sh.scrollLeft + sh.clientWidth * .7 : 0; return; }
