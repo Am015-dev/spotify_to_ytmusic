@@ -76,3 +76,4 @@ Proof: "eyes jump around is restrictive" (owner, 22 Dec).
 - Card lists with 100 or more cards on a phone (search, filters): idea, not tried.
 
 Back to [start](START.md).
+- **Count the groups on the phone screen.** Owner, 28 Dec, Hoardbreakers: "Very cluttered", and it was 14 at once. Aim: six while I choose, four while I watch. What the moment does not need comes when it is used and goes again; a life is shown once. (Aim: idea, being tried.)

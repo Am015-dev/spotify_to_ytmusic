@@ -15,7 +15,7 @@ const [size, look, out, secs, from] = process.argv.slice(2), FPS = 24, MS = 1000
   await p.evaluate(color => {
     GXH.setEnabled(false); try { boot3D(); } catch (e) { } const r0 = refresh; refresh = () => { }; ANIM = 0; AIDELAY = 0; Object.assign(UI, { mode: 'solo', info: false, hints: false, sel: null, pass: null });
     newGame({ fac: [0, 1], players: [{ human: false, lvl: 'normal' }, { human: false, lvl: 'easy' }], sizeK: 'core', squads: [FIRST_GAME.sq[0].concat({ p: 'kael', u: [] }), FIRST_GAME.sq[1]], ex: { noRocks: false }, seed: SEED });
-    const later = beginActivationLater, start = startRound; startRound = () => { beginActivationLater = () => { }; return start(); };   // round 1 at once, then stop when the dials of round 2 are set
+    const later = beginActivationLater, start = startRound; startRound = () => { if (G.round === RND - 1) beginActivationLater = () => { }; return start(); };   // the rounds before at once, then stop when the dials of round 2 are set
     for (let n = 0; n < 2000 && !(G.round === RND && G.phase === 'plan'); n++) aiStep();
     beginActivationLater = later; startRound = start;
     UI.fx.length = 0; UI.results.length = 0; UI.pending = false; refresh = r0; G.players[0].human = true; ANIM = 1; AIDELAY = 600; BF.seenBrief = PHN.briefSeen = G.seed; resetGuide(); camView('tilt'); try { BF.hideBan(); } catch (e) { } render();
@@ -41,7 +41,7 @@ const [size, look, out, secs, from] = process.argv.slice(2), FPS = 24, MS = 1000
       const s = BF.wave, w = s ? (s.h || (s.R ? 'RESULT' : '')).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ') : G.phase === 'plan' ? 'THE PLAN IS SECRET' : 'PAUSE BEFORE THE NEXT STEP', nm = w.trim().toUpperCase();
       if (!LOG.length || LOG[LOG.length - 1][1] !== nm) LOG.push([+(i / 24).toFixed(2), nm]);
       document.getElementById('FB').textContent = 'PICTURE ' + String(i).padStart(4, '0') + '  ' + (i / 24).toFixed(2) + ' s' + (innerWidth < 900 ? '\n' : '  ') + nm;
-      const g = V3.r.getContext(); if (!SKIP) g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, new Uint8Array(4)); if (!SKIP) TOP = [Math.max(TOP[0], V3.r.info.render.calls), Math.max(TOP[1], V3.r.info.render.triangles)]; return G.round > RND && !BF.wave;
+      const g = V3.r.getContext(); if (!SKIP) g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, new Uint8Array(4)); if (!SKIP) (window.CALLS = window.CALLS || []).push(V3.r.info.render.calls); if (!SKIP) TOP = [Math.max(TOP[0], V3.r.info.render.calls), Math.max(TOP[1], V3.r.info.render.triangles)]; return G.round > RND && !BF.wave;
     }, [i, MS]);
     if (e) end++; if (i >= (+from || 0)) await p.screenshot({ path: path.join(out, String(i).padStart(4, '0') + '.jpg'), type: 'jpeg', quality: 88 });
   }

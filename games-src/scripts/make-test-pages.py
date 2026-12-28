@@ -4,6 +4,7 @@ The live games are not touched. Run again to renew; list what is in ITEMS."""
 import os, pathlib, re, shutil, subprocess
 R = pathlib.Path(__file__).resolve().parents[2]; S = R / 'games-src'; T = R / 'games/test'; LIC = R / '.claude/skills/film-look/code/LICENSE-cab-9-chase'
 HEAD = '<meta name="robots" content="noindex"><script>{const p="test:",s=Storage.prototype,g=s.getItem,t=s.setItem,r=s.removeItem;s.getItem=function(k){return g.call(this,p+k)};s.setItem=function(k,v){return t.call(this,p+k,v)};s.removeItem=function(k){return r.call(this,p+k)}}</script>'
+HEAD += '<script>' + (S / 'scripts/test-report.js').read_text('utf8') + '</script>'   # fault box: tells the reason on the owner's own device
 BACK = '<a href="{}" style="position:fixed;z-index:99999;right:8px;top:calc(56px + env(safe-area-inset-top));background:#000b;color:#fff;font:600 15px/1 system-ui;padding:13px 14px;border-radius:9px;text-decoration:none">Tests</a>'
 def head(h):
     m = re.search(r'<head(\s[^>]*)?>', h) or re.search(r'<meta charset="?utf-8"?>', h, re.I); assert m
@@ -34,7 +35,7 @@ for g, n in (('hoardbreakers', 'hoardbreakers-new'), ('nebula-aces', 'nebula-new
 ITEMS = [('nightrun-new/?fps=1', 'Mainhattan Nightrun, new look', 'Play it, Flight and On foot: new cities, streets, ships, enemies and ten bosses.'),
          ('nightrun-new/?fps=1&amp;film=3', 'Nightrun again, new look forced', 'Only if the first link falls back to the classic look: lightest version, stays on.'),
          ('hoardbreakers-new/?look=film', 'Hoardbreakers, candle light', 'Play it: folded paper figures, torches, a paper die, the villain steps out of the dark.'),
-         ('nebula-new/?look=film', 'Nebula Aces, in space', 'Play it: first version. New space, new ships. The flight and the shots come next.'),
+         ('nebula-new/?look=film', 'Nebula Aces, in space', 'Play it: first version. New space, new ships, new flight and shots.'),
          ('overdrive-new/', 'Mainhattan Overdrive, new look', 'Play it: drive the city, race to the podium, open the garage. On a phone the cars are plain.'),
          ('overdrive-new/?cars=1&amp;carcheck=1', 'Overdrive, car test', 'On your phone: tell me what the black box says and if you see your car.'),
          ('overdrive-street/?fps=1', 'Overdrive, the crash', 'Tap Drift for the crash, Evening for the lamps.'),

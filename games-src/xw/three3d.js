@@ -379,6 +379,7 @@ function rockGeo(R,seed,det,prof){const g=mergeVerts(new THREE.IcosahedronGeomet
   const U=new Float32Array(P.count*2);for(let i=0;i<P.count;i++){v.fromBufferAttribute(P,i).normalize();U[i*2]=Math.atan2(v.z,v.x)/(2*PI)+.5;U[i*2+1]=v.y*.5+.5}g.setAttribute('uv',new THREE.BufferAttribute(U,2));return g}
 function rockMat(){if(V3.rockM)return V3.rockM;const R=rockMaps();V3.rockM=new THREE.MeshStandardMaterial({color:0x9a8c80,vertexColors:true,roughness:.93,metalness:.04,envMapIntensity:.4});return V3.rockM}
 function rockMesh(o,idx){const seed=Math.round(o.x*7+o.y*13)+idx*101;const gr=glbOn()&&V3.glbR['rock'+(idx%3)];let m;if(gr){m=gr.clone(true);m.scale.setScalar(S3(o.r)*1.05)}else{const geo=rockGeo(S3(o.r)*1.05,seed,V3.q==='low'?3:5,o);m=new THREE.Mesh(geo,rockMat());m.castShadow=true;m.receiveShadow=true}
+  if(XWF.on)return XWF.rock(m,o);
   // flat like the cardboard rock it stands for: always lower than any hull, so it can never cover a ship
   const hh=new THREE.Box3().setFromObject(m);m.scale.y*=1.4/Math.max(.1,hh.max.y-hh.min.y);m.position.copy(W(o.x,o.y,.75));return m}
 // the engine hum (GA sample 'engine_loop') plays while any ship flies a maneuver; one copy at most, faded in and out
@@ -390,11 +391,11 @@ function sync3D(){if(!V3.on||!G)return;matFit();if(PH)PH.wake();
   V3.bombs=V3.bombs||{};const live=new Set((G.bombs||[]).map(t=>t.id));for(const id in V3.bombs)if(!live.has(id)){V3.root.remove(V3.bombs[id]);delete V3.bombs[id]}
   for(const t of (G.bombs||[]))if(!V3.bombs[t.id]){V3.bombs[t.id]=bombMesh(t);V3.root.add(V3.bombs[t.id])}
   for(const s of G.ships){let m=V3.ships[s.id];if(!m){m=V3.ships[s.id]=shipMesh(s);V3.root.add(m);m.position.copy(W(s.x,s.y));m.rotation.y=s.h}
-    m.visible=s.alive||(V3.anim[s.id]&&V3.anim[s.id].boom)||!!(V3.keep&&V3.keep[s.id]);if(m.userData.mdl&&m.userData.mdl.damage)at(s.id,()=>{const h=hullDmg(s);m.userData.mdl.damage(!h?0:h*2>=s.hull?2:1)});if(!V3.anim[s.id]){m.position.copy(W(s.x,s.y));m.rotation.y=s.h}}
+    m.visible=s.alive||(V3.anim[s.id]&&V3.anim[s.id].boom)||!!(V3.keep&&V3.keep[s.id]);if(!XWF.act&&m.userData.mdl&&m.userData.mdl.damage)at(s.id,()=>{const h=hullDmg(s);m.userData.mdl.damage(!h?0:h*2>=s.hull?2:1)});if(!V3.anim[s.id]){m.position.copy(W(s.x,s.y));m.rotation.y=s.h}}
   drainFx();drawGuides();tags3D()}
 // hits land when the bolt arrives: effects on a ship that was just shot at are delayed until then
 function at(id,fn){const t=V3.hitAt[id]||0,now=performance.now();if(t>now)V3.later.push({t,fn});else fn()}
-function drainFx(){while(UI.fx.length){const f=UI.fx.shift();const m=V3.ships[f.id];
+function drainFx(){while(UI.fx.length){const f=UI.fx.shift();const m=V3.ships[f.id];if(XWF.act&&XWF.act.fx(f,m))continue;
     if(f.k==='move'&&m){V3.anim[f.id]={path:f.path,t0:performance.now(),dur:Math.max(1,f.dur)};sfx(f.roll?'roll':'engine')}
     else if(f.k==='shot'){const a=V3.ships[f.a],d=V3.ships[f.d];if(a&&d)bolt(a,d,f.ion?'I':f.w,f.d);}
     else if(f.k==='shield'&&m){sfx('shield');at(f.id,()=>{const u=m.userData.shield.material.uniforms;u.amp.value=.6;const src=V3.lastFrom&&V3.lastFrom[f.id];if(src){const l=m.worldToLocal(src.clone());l.y-=3.6;u.hit.value.copy(l.lengthSq()?l.normalize():new THREE.Vector3(1,0,0))}})}
@@ -464,7 +465,7 @@ function arcFan(s,arc,rmax,col){col=XWF.ink(col);const g=new THREE.Group();if(/^
   const span=arc==='T'?Math.PI:arc==='H'?Math.PI/2:Math.PI/4;
   for(let r=3;r>=1;r--){if(r>rmax)continue;const pts=mk(r,span,s.h);const v=[],uv=[];for(let i=1;i<pts.length-1;i++){v.push(pts[0].x,pts[0].y,pts[0].z,pts[i].x,pts[i].y,pts[i].z,pts[i+1].x,pts[i+1].y,pts[i+1].z);uv.push(0,0,1,0,1,0)}
     const shp=new THREE.BufferGeometry();shp.setAttribute('position',new THREE.Float32BufferAttribute(v,3));shp.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
-    g.add(new THREE.Mesh(shp,new THREE.ShaderMaterial({uniforms:{col:{value:new THREE.Color(col)},op:{value:.05+.05*(4-r)}},transparent:true,depthWrite:false,side:THREE.DoubleSide,vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    g.add(new THREE.Mesh(shp,new THREE.ShaderMaterial({uniforms:{col:{value:new THREE.Color(col)},op:{value:(.05+.05*(4-r))*XWF.fan}},transparent:true,depthWrite:false,side:THREE.DoubleSide,vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
       fragmentShader:'uniform vec3 col;uniform float op;varying vec2 vUv;void main(){float a=op*(.5+.5*vUv.x)+pow(vUv.x,40.)*.12;gl_FragColor=vec4(col,a);\n#include <colorspace_fragment>\n}'})));
     g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts.slice(1)),new THREE.LineBasicMaterial({color:col,transparent:true,opacity:.55,depthWrite:false})))}
   const e=mk(3,span,s.h);g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([e[1],e[0],e[e.length-1]]),new THREE.LineBasicMaterial({color:col,transparent:true,opacity:.8,depthWrite:false})));return g}
@@ -630,11 +631,11 @@ function loop3D(now){(PH?PH.raf:requestAnimationFrame)(loop3D);if(!V3.on)return;
   if(V3.debugCam){V3.camera.position.copy(V3.debugCam.pos);V3.camera.lookAt(V3.debugCam.look)}
   else if(V3.ez){const e=V3.ez,k=Math.min(1,(now-e.t0)/e.dur),q=ease(k);const C={};for(const n of ['yaw','pitch','dist','tx','tz'])C[n]=e.from[n]+(V3.cam[n]-e.from[n])*q;placeCam(sx,sy,C);if(k>=1)V3.ez=null}
   else placeCam(sx,sy);
-  if(XWF.on)XWF.tick(t,reduce);
+  if(XWF.act)XWF.act.tick(now,t,reduce);if(XWF.on)XWF.tick(t,reduce);
   renderFrame();
   // what the player should see smoothly: ship moves, bolts and explosions, delayed hits, camera glides and drags, shake, flash, the speed test
   const anyAnim=Object.keys(V3.anim).length>0;
-  V3.busy=!!(anyAnim||easing||V3.fxq.length||V3.later.length||V3.ez||V3.drag||V3.shake>0||V3.flashT>0||PH&&PH.testing);
+  V3.busy=!!(XWF.act&&XWF.act.busy||anyAnim||easing||V3.fxq.length||V3.later.length||V3.ez||V3.drag||V3.shake>0||V3.flashT>0||PH&&PH.testing);
   engineBed(nMove>0);
   const low=document.documentElement.classList.contains('bf')&&V3.view==='top',L=[];
   if(low)placePlates(now);else for(const s of (G?G.ships:[])){const el=V3.labels[s.id],m=V3.ships[s.id];if(el&&m&&s.alive){placeEl(el,m.position.clone().add(new THREE.Vector3(0,8.4,0)));if(el.style.display!=='none')L.push({el,x:parseFloat(el.style.left),y:parseFloat(el.style.top),w:el.offsetWidth,h:el.offsetHeight})}}

@@ -10,7 +10,7 @@ Everything hangs on `XWF.on` (`?look=film`). `film-space.js` stands before `thre
 | `XWF.ink(colour)` | dark guide colour of today -> bright partner for the dark plate |
 | `XWF.mood` | `ember`, `ice`, `rift`, `grave`; try with `?mood=ice` |
 Stills of one staged battle: `node proof/film/space-shot.js <out> look=film phone,laptop arcs` (build first).
-## FLEET wants
+## FLEET wants (all five are in since 28 Dec, 15:15; same game proved with `node proof/film/space-same.js 80`)
 Five small changes; tried together in a private copy of the page (`film-test/fleet-check.js page.html`: 52 classes, same game with and without). Without `?look=film` nothing changes.
 1. `body.html` and the list in `build.py`: `film-ships.js` right behind `hulls-late.js`.
 2. `shipMesh`, after `const T=SHIPS[s.type];`: `const fs=XWF.on&&XWF.ship&&XWF.ship(s.type,{side:sideIx(s.side)});if(fs)g.add(XWF.baseEdge(b,sideIx(s.side)));` and the next `const gk=glbOn()&&...` becomes `const gk=!fs&&glbOn()&&...`
