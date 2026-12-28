@@ -181,4 +181,18 @@ body .gxs-root{--gxs-room:#3a2014;--gxs-paper:#fbeed0;--gxs-ink:#2b1d1a;--gxs-go
  .turns #deck .fa{width:42px;height:42px}.turns #deck .pl{width:26px;height:26px}.turns .bn{gap:5px}}
 @media(max-width:899px) and (max-height:600px){.bin{grid-auto-rows:minmax(84px,auto)}.tile .fi{height:40px}.foe .fa{width:54px;height:54px}.table{gap:3px;padding:6px 10px}.table h3{font-size:15px;margin:0}.seen button{height:40px}.seen .fi{height:38px}.turns #app{grid-template-rows:auto minmax(0,1fr) auto 50px 46px}.pileb .bk{width:62px;height:64px}.turns #app .btn.sd1,.turns #app .btn.sd2{min-height:46px}#line.open{font-size:20px}}
 @media(min-width:900px){.bin{grid-template-columns:repeat(auto-fit,minmax(150px,190px));justify-content:center;grid-auto-rows:minmax(150px,auto);gap:12px}.tile .fi{width:100px;height:92px}.tile .nm{font-size:20px}.tile i{font-size:17px}.table{width:min(860px,100%);align-self:center;padding:20px 28px;gap:10px}.foe .fa{width:130px;height:130px}.foe .nm{font-size:30px}.seen button{height:84px}.seen .fi{height:78px}.road b{font-size:28px}.road .fa{width:54px;height:54px}.turns #acts{align-items:end}.pileb{order:1}.pileb .bk{width:92px;height:100px}.offer .sel{padding-right:calc(1.1*var(--u))}.take{top:auto;bottom:10px;right:10px;transform:none}#line.open{font-size:max(28px,calc(3.4*var(--u)))}[data-scr=draft]:is([data-step=pile],[data-step=trim]) #acts{display:flex}[data-scr=draft]:is([data-step=pile],[data-step=trim]) #acts .btn{width:auto;flex:0 1 270px;max-width:270px}.foe .co{font-size:21px}.foe .rec,.pos,.favs{font-size:20px}.table h3{font-size:21px}.road small{font-size:17px}#deck h2{gap:34px}}
-#line.open:not(.long){white-space:nowrap}@media(max-width:899px){#line.open{font-size:21px}#line.open.wide{font-size:18px}}
+#line.open:not(.long,.wide){white-space:nowrap}@media(max-width:899px){#line.open{font-size:21px}#line.open.wide{font-size:18px}}
+/* The strip stands at one height on every screen with a wait (law 2): the two rows under it are fixed, whatever lies in them. --au buttons, --du deck. */
+body{--au:54px;--du:112px}
+body:is([data-scr=draft],[data-scr=rival]) #app{grid-template-rows:auto minmax(0,1fr) auto var(--au) var(--du)}
+@media(max-width:899px){body[data-scr=match] #app,body[data-scr=match].turns #app{grid-template-rows:auto minmax(0,1fr) auto var(--du) var(--au)}
+ body:is([data-scr=draft],[data-scr=rival],[data-scr=match]) #deck{align-self:start;min-height:0}body:is([data-scr=draft],[data-scr=rival]) .shelf{height:84px}}
+@media(max-width:899px) and (max-height:600px){body{--au:46px;--du:104px}}
+@media(min-width:900px){body{--au:calc(6.8*var(--u,min(1vh,.62vw)));--du:calc(11*var(--u,min(1vh,.62vw)) + 76px)}
+ #app{--au:calc(6.8*var(--u));--du:calc(11*var(--u) + 76px)}
+ body[data-scr=match] #app{grid-template-rows:auto minmax(0,1fr) auto var(--au) var(--du)}body[data-scr=match] #acts{grid-row:4;align-self:start}
+ body:is([data-scr=draft],[data-scr=rival]) :is(#acts,#deck){align-self:start}
+ /* a narrow row: from one card to the next is never more than 700 px (law 1) */
+ .offer,.offer.few{width:min(100%,840px);gap:10px}.offer .nm{white-space:normal;font-size:max(18px,calc(1.75*var(--u)))}.offer .mt,.offer .fx{font-size:max(16px,calc(1.6*var(--u)))}
+ .bin{width:min(100%,840px);align-self:center;margin-inline:auto}}
+@media(min-width:900px) and (max-height:800px){.table{padding:10px 24px;gap:5px}.table .foe .fa{width:84px;height:84px}.table .road .fa{width:38px;height:38px}}

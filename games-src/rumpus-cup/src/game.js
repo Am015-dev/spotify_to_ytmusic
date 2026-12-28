@@ -106,6 +106,10 @@ function dChamp() { var G = S.G, c = G.champ, t = TM.get(S.ids[c]), ids = group(
   put('#main', '<div class="champ"><div class="rain">' + Array(18).join('<i></i>') + '</div><div class="crew">' + ids.map(function (g) { return A.fig(g.id); }).join('') + '</div><div class="hero">' + A.cup() + A.face(t.id) + '</div><div class="slab end"><h2><span>' + (c === 0 ? 'Champion: you!' : 'Champion: ' + esc(t.name)) + '</span></h2><p class="why">' + (two() ? (G.early ? 'Eleven fans ahead after round ' + played_() + '.' : 'Most fans after seven rounds.') + ' ' + worth(c)[0] + ' against ' + worth(1 - c)[0] + '.' : c === 0 ? 'Seven rounds and a final, and nobody pushed you off.' : (G.final.indexOf(0) > -1 ? 'You lost the final and take second place.' : 'You finished in place ' + pos + ' of ' + standing().length + '.')) + '</p></div></div>');
   put('#deck', ''); put('#acts', btn('board', 'Last standings') + btn('title', 'To the title', '') + btn('new', 'New cup', 'go')); }
 
+// on a narrow screen the strip has a fixed height: a long line gets smaller letters, never cut
+function fit() { var l = $('#line'); l.style.fontSize = ''; if (innerWidth >= 900) return; for (var s = parseFloat(getComputedStyle(l).fontSize); s > 15 && (l.scrollHeight > l.clientHeight + 1 || l.scrollWidth > l.clientWidth + 1); ) l.style.fontSize = --s + 'px'; }
+new MutationObserver(fit).observe($('#line'), { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class', 'hidden'] });
+
 // ---------- touches ----------
 function read(i, note) { var w = $('#read'); w.innerHTML = '<div class="wb"><div class="slab big">' + A.slab(i, note || '', S && S.G.round) + '</div><button type="button" class="btn go" data-shut="read">Close</button></div>'; w.hidden = false; w.querySelector('.btn').focus({ preventScroll: true }); }
 function click(e) { var b = e.target.closest('[data-do]'); if (!b || b.disabled || !S) return; var a = b.dataset.do, n = b.dataset.n, d = me().d, deck = function (n, f) { return me().deck.find(function (c) { return K[id(c)].name === n && (!f || f(c)); }); };
