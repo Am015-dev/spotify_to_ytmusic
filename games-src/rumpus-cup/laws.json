@@ -1,20 +1,20 @@
 {
  "slug": "rumpus-cup",
- "commit": "e5959e81",
+ "commit": "2d72b2df",
  "eye": {
   "laptop": {
    "touches": 35,
    "median": 329,
-   "far": 4,
-   "worst": 1003,
+   "far": 0,
+   "worst": 680,
    "jumps": 60,
    "scrolled": 0
   },
   "phone": {
    "touches": 35,
-   "median": 147,
+   "median": 142,
    "far": 0,
-   "worst": 349,
+   "worst": 337,
    "jumps": 61,
    "scrolled": 0
   }
@@ -22,9 +22,11 @@
  "next": {
   "pictures": 10,
   "waits": 70,
-  "silent": 12
+  "silent": 0,
+  "right": 10,
+  "who": "fresh helper (sonnet tier), ten pictures only, 28 Dec, second round; first round 9 of 10, the film moment with a joke had no sign to wait"
  },
- "emptyTouch": 31.4,
+ "emptyTouch": 27.1,
  "random": {
   "games": 40,
   "unfinished": 0,
