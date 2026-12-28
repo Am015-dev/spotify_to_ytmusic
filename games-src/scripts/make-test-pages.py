@@ -4,6 +4,7 @@ The live games are not touched. Run again to renew; list what is in ITEMS."""
 import os, pathlib, re, shutil, subprocess
 R = pathlib.Path(__file__).resolve().parents[2]; S = R / 'games-src'; T = R / 'games/test'; LIC = R / '.claude/skills/film-look/code/LICENSE-cab-9-chase'
 HEAD = '<meta name="robots" content="noindex"><script>{const p="test:",s=Storage.prototype,g=s.getItem,t=s.setItem,r=s.removeItem;s.getItem=function(k){return g.call(this,p+k)};s.setItem=function(k,v){return t.call(this,p+k,v)};s.removeItem=function(k){return r.call(this,p+k)}}</script>'
+HEAD += '<script>' + (S / 'scripts/test-report.js').read_text('utf8') + '</script>'   # fault box: tells the reason on the owner's own device
 BACK = '<a href="{}" style="position:fixed;z-index:99999;right:8px;top:calc(56px + env(safe-area-inset-top));background:#000b;color:#fff;font:600 15px/1 system-ui;padding:13px 14px;border-radius:9px;text-decoration:none">Tests</a>'
 def head(h):
     m = re.search(r'<head(\s[^>]*)?>', h) or re.search(r'<meta charset="?utf-8"?>', h, re.I); assert m
