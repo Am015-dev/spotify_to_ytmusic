@@ -11,6 +11,18 @@ Pictures stay in your scratch folder, never in the repo (public; other people's 
 | R4 PEOPLE | the owner's own frames, games-src/anims/mainhattan-nightrun/sheets | in the repo |
 | R5 puddle at night: "DFC 0505 Neon-lit city street at night reflected in a rain puddle" (CC BY-SA 4.0) | the ground: mostly black, the mirror is torn, never a grey sheen | commons.wikimedia.org |
 
+## Real games of the same kind (owner, 28 Dec 23:15: "find similar video games and take screenshots of the gameplay")
+Load them, never into a repository: `python3 games-src/scripts/look-refs.py load <folder outside the repo>`; measure any picture with `look-refs.py measure`. The file knows only store page numbers; names of games stay out of repo and site. Stills of a store can be posed; the clips `G1-moving`, `G2-moving` are the real thing.
+| Set | What it fixes |
+|---|---|
+| **G1 fight, still and moving = TARGET FOR THE PLAY VIEW** | camera at chest height close behind the hero, who stands large at one third (60 to 80 % of the height when it fights near, about 45 % in a jump or a crowd); foes stay readable as dark shapes on a lighter ground; the WHOLE scene in two colours (blue and pink; orange and black; green); long shadows on the ground; people are SIMPLE: clean planes, strong outline, no small drawing on the cloth |
+| G2 side street, still and moving | our drawn people in a lit 3D street seen from the side (`men=drawn`): people almost black against light, one beam of light through haze, black foreground that the camera passes |
+| G3 street | wet ground and shops in ONE red, one green accent, light only where a lamp is |
+| G4 rain city | far city lost in pale rain, near things sharp |
+| G5 shot | a shot lights face, arm and room; case and smoke in the air; the hit man flies |
+Colour strength: G1 .74 to .76 (one picture .34), G2 .50 to .67, G3 .53 to .57, **ours .23**. That is the one number that really separates us, and few colours at once, not more lamps.
+**What this changes:** the target is not more detail. Less in the picture, larger people, two colours, one light, haze between the depths. This is within reach of code in a browser.
+
 ## What the measuring said (480x270, mean of frames)
 | | median | black under .06 | bright over .6 | colour strength |
 |---|---|---|---|---|
