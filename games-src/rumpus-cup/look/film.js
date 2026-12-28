@@ -20,13 +20,13 @@ var LOOK = (function (RC, RCF, RCS) { 'use strict';
   function now(list, t) { var a = null; list.forEach(function (x) { if (t >= x[0] - 1e-6 && (!a || x[0] >= a[0])) a = x; }); return a; }
   var E = new T.Euler(), V = new T.Vector3(), V2 = new T.Vector3();
   function wear(f, q, at, n, i) {   // put a pose on a figure
-    f.g.visible = !!q.on; if (!q.on) return; RCF.detail(f, q.k >= .8); var br = 1 + .012 * Math.sin(n * .5 + i * 1.7), sy = q.sy * br, sx = q.sx * (q.sy === 1 ? 1 : Math.pow(q.sy, -.28)), ax = Math.abs(sx), sz = q.sz * ax;   // sx below 0: the figure mirrored
+    f.g.visible = !!q.on; if (!q.on) return; var shut = !reduce && !q.mid && q.ep === 1 && RCF.blink(f.id, n / FPS + i * .4); q = RCF.habit(f.id, q, n / FPS + i * .7); RCF.detail(f, q.k >= .8); var br = 1 + .012 * Math.sin(n * .5 + i * 1.7), sy = q.sy * br, sx = q.sx * (q.sy === 1 ? 1 : Math.pow(q.sy, -.28)), ax = Math.abs(sx), sz = q.sz * ax;   // sx below 0: the figure mirrored
     f.sq.scale.set(sx, sy, sz); f.g.scale.setScalar(q.k); f.g.rotation.set(q.rx, q.face, q.rz, 'YXZ'); f.g.position.set(q.x, q.y, q.z);
     if (q.mid) { V.set(0, .8 * q.k, 0).applyEuler(f.g.rotation); f.g.position.sub(V); f.g.position.y += .8 * q.k; }
     f.arms[0].rotation.set(-q.fl * .35, 0, -q.fl); f.arms[1].rotation.set(-q.fr * .35, 0, q.fr); f.arms.forEach(function (a) { a.scale.set(1 / ax, sy < .4 ? 1 : 1 / sy, 1 / Math.max(.4, sz)); if (sy < .4) a.rotation.set(0, 0, a === f.arms[0] ? -1.5 : 1.5); }); f.body.receiveShadow = sy > .4;
     if (f.extra) { f.extra.visible = q.ex > -5; f.extra.position.copy(f.extra.userData.home); f.extra.position.y += Math.max(-5, q.ex); f.extra.scale.setScalar(q.es); if (f.id === 'sheep' && q.es > 1) f.extra.position.z -= (q.es - 1) * .1; }
     f.eyes.forEach(function (e, j) {
-      var d = f.d.eyes[j]; e.position.set(d[0] * sx, d[1] * sy + (q.sy < .4 ? d[3] * .6 : 0), d[2] * sz + (sz < .6 ? .12 : 0) + q.ez); e.scale.setScalar(q.ep * (1 + .02 * Math.sin(n + j)));
+      var d = f.d.eyes[j]; e.position.set(d[0] * sx, d[1] * sy + (q.sy < .4 ? d[3] * .6 : 0), d[2] * sz + (sz < .6 ? .12 : 0) + q.ez); e.scale.setScalar(q.ep * (1 + .02 * Math.sin(n + j))); if (shut) e.scale.y *= .14;
       V.set(d[0], d[1], d[2]).applyEuler(f.g.rotation).add(f.g.position); V2.copy(at).sub(V); var yaw = Math.atan2(V2.x, V2.z) - q.face, pit = -Math.atan2(V2.y, Math.hypot(V2.x, V2.z)); while (yaw > 3.15) yaw -= 6.283; while (yaw < -3.15) yaw += 6.283;
       e.rotation.set(clamp(pit, -.6, .6) + (j ? .1 : -.06), clamp(yaw, -.72, .72) + (j ? -.16 : .1), 0, 'YXZ'); 
     });
@@ -57,7 +57,8 @@ var LOOK = (function (RC, RCF, RCS) { 'use strict';
       var hi = (f.d.badge + (p.badge ? .7 : 0)) * p.k * Math.max(1, p.sy), wide = 1.05 * p.k * Math.max(1, Math.abs(p.sx), p.es * .5) + (p.rz ? .4 : 0); boxes.push([p.x, p.y - .2 - (p.mid ? .4 : 0), p.y + hi, p.z, wide, p.y, .62 * p.k * Math.max(.8, Math.abs(p.sx))]);
     });
     // splashes, drops, the loose things, counters, the sum, the scoreboard
-    for (var c = 0; c < 3; c++) { var w = st.pose(X, 'crown' + c, t); props.crowns[c].forEach(function (m, k) { m.visible = !!w.on && w.f === k; m.position.set(w.x, w.y, w.z); m.scale.setScalar(w.k); shade(m); }); if (w.on) boxes.push([w.x, -.4, 1.7, w.z, 1.5]); }
+    for (var c = 0; c < 3; c++) { var w = st.pose(X, 'crown' + c, t); props.crowns[c].forEach(function (m, k) { m.visible = !!w.on && w.f === k; m.position.set(w.x, w.y, w.z); m.scale.setScalar(w.k); shade(m); }); if (w.on) boxes.push([w.x, -.4, 1.9, w.z, 1.9]); }
+    var bit = st.pose(X, 'crumbs', t); props.crumbs.forEach(function (m, k) { m.visible = !!bit.on && bit.f === k; m.position.set(bit.x, bit.y, bit.z); m.quaternion.copy(cam.quaternion); });
     var drip = 0; ids.forEach(function (id) { if (!q[id] || !q[id].wet || drip > 1) return; var m = props.drips[drip++]; m.visible = true; m.position.set(q[id].x, q[id].y - .06 * (n % 4), q[id].z); m.scale.setScalar(q[id].k); }); for (; drip < 2; drip++) props.drips[drip].visible = false;
     THINGS.forEach(function (k) {
       var p = X.tracks['p:' + k] ? st.pose(X, 'p:' + k, t) : blank(); if (!p.on || p.to && !q[p.to]) { if (props[k]) props[k].visible = false; return; } var m = thing(k), z = p.to && q[p.to]; m.visible = true; m.rotation.set(p.rx, p.face, p.rz, 'YXZ'); m.scale.set(p.sx * p.k, p.sy * p.k, p.sz * p.k);
@@ -143,7 +144,7 @@ var LOOK = (function (RC, RCF, RCS) { 'use strict';
     S = new T.Scene(); $('#over').innerHTML = ''; key = RCS.lights(S, tall, W > 900 ? 2048 : 1024); var foot = $('#line').offsetHeight + (tall ? 26 : 40);
     set = RCS.build(tall, clay, wave); S.add(set);
     if (scene === 'match') {
-      var crowns = [.35, .8, 1.25].map(function (k, i) { return RCS.crown(new RC.Lump(40 + i, .6), k).mesh(null).geometry; }); props.crowns = [0, 1, 2].map(function () { return crowns.map(function (g) { var m = add(g, skinMat); m.userData.lo = g; return m; }); });
+      var crowns = [0, 1, 2, 3, 4].map(function (k) { return RCS.crown(new RC.Lump(40 + k, .6), k).mesh(null).geometry; }); props.crumbs = [0, 1, 2].map(function (k) { return add(RCS.crumbs(new RC.Lump(50 + k, .8), k).mesh(null).geometry, skinMat, false); }); props.crowns = [0, 1, 2].map(function () { return crowns.map(function (g) { var m = add(g, skinMat); m.userData.lo = g; return m; }); });
       var dr = RCS.drips(new RC.Lump(8, .6)).mesh(null).geometry; props.drips = [0, 1].map(function () { return add(dr, skinMat, false); }); props.sum = add(new T.BufferGeometry(), clay, false); props.me = add(tally(1), clay, false); props.he = add(tally(1), clay, false); props.tags = []; for (var g = 0; g < 12; g++) props.tags.push(add(new T.BufferGeometry(), clay, false));
       frame(set.plan.dir, tall ? [[-2.95, 0, 5], [2.55, 0, 5], [3.05, 1, -4.4], [-2.95, 0, 0], [-1.85, 2.7, -6.9], [0, 0, 5.2]] : [[-7.75, 0, 1.4], [7.75, 0, 1.4], [0, 2.75, -4.9], [0, 0, 2.2]], tall ? 24 : 22, tall ? [16, 4, foot, 4] : [40, 30, foot, 30]); keep();
     } else if (scene === 'choose') { S.remove(set); set = RCS.build(false, clay, wave); set.position.set(5.7, 0, -.1); S.add(set); cards(); var k = new RC.Lump(9); for (var i = 0; i < 5; i++) k.ball(0, .12, -.7 + i * .52, 4.6, .12, .25, ['#b9783f', '#c98a4b', '#a96a35', '#d29a5c', '#b9783f'][i], { sq: .3, d: 14, dents: 7, rough: .05 }); if (tall) k.ball(.9, 7.4, set.plan.wall + .3, 1, 1, .3, '#ffd95c', { d: 7 }); S.add(k.mesh(clay)); [-.55, .55].forEach(function (x) { var m = add(tally(1), clay); m.visible = true; m.position.set(5.7 + x, 1.74 + set.plan.board[2], set.plan.board[1] + .1); });
