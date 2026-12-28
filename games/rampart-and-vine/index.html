@@ -1281,6 +1281,18 @@ html body #sheet.co{height:auto;padding:0!important}
 .bxrow{display:flex;gap:8px;align-self:stretch;justify-content:center}#modal .bxrow .btn{flex:1 1 0;padding-inline:0;min-width:0;margin-top:0;margin-bottom:0}
 @media (max-width:759px){#modal .bxrow{gap:4px}#modal .bxrow .btn{flex:1 1 34%;font-size:16px;white-space:nowrap}#modal .bxrow .btn+.btn{flex:1 1 58%}}
 @media (max-width:759px){#gxBoxes .bpc .bpp{align-self:start;height:116px}}   /* the picture stays at the top of a long card */
+/* the first game in four stages (stages.js): the stage inside the order plate, the cards, Undo */
+#status .stg{grid-column:1/-1;display:flex;justify-content:space-between;gap:10px;margin-top:6px;padding-top:5px;border-top:1px solid rgba(255,226,166,.28);font:700 14px/1.25 var(--ff);color:#ffe2a6}
+#status .stg i{font-style:normal;color:#fff3dc;text-align:right}#status .stg i.ok{color:#b6e08f}
+.stagec{text-align:left}.stagec h2{text-align:center}.stagec ul{margin:4px 0;padding-left:20px;font:600 16px/1.35 var(--ff);color:#2a1608}.stagec li{margin:7px 0}
+.stagec p{margin:6px 0;font:600 16px/1.35 var(--ff);color:#2a1608}.stagec .goal{padding:9px 12px;border-radius:10px;background:#f3df9d}
+.stagec .stpic{width:84px;height:84px;margin:2px auto;border-radius:6px;overflow:hidden;box-shadow:0 2px 6px rgba(42,22,8,.35)}.stagec .stpic svg{width:100%;height:100%;display:block}
+.stagec .restab th small{display:block;font:600 14px/1.25 var(--ff);color:#5a4326}
+.fglow.soft:not(.hintspot){opacity:.62;animation:none}
+#hundo{min-width:64px;max-width:92px;min-height:48px;padding:0 12px;border-radius:12px;border:2px solid #8a6a3c;background:#f6ead2;color:#2a1608;font:700 16px/1.15 var(--ff);cursor:pointer}
+.stagec .resbtns .btn{flex:1 1 auto;min-width:0;padding-left:8px;padding-right:8px}
+.glow.hintspot .pvb:not(.good){display:none}
+#modal .card .btn[data-a=first]{font-size:17px;padding-left:4px;padding-right:4px}
 
 :root{--gxh-btn:#b5532f;--gxh-accent:#e0a83a;--gxh-bg:#f6ead2;--gxh-font:var(--ff)}</style>
 <style>
@@ -6536,7 +6548,7 @@ function legalPlacements(t){const o=[];const sym=symRots(t);for(const k in G.fro
 const SYMR=TT.map((d,t)=>{const seen=new Set(),o=[];for(let r=0;r<4;r++){const sig=JSON.stringify(TSEG[t].map(s=>s.e?s.e.map(e=>(e+r)%4).sort():s.h?s.h.map(h=>(h+2*r)%8).sort():'M'))+JSON.stringify([0,1,2,3].map(s=>edgeT(t,r,s)));if(d.V.length||!seen.has(sig)){seen.add(sig);o.push(r)}}return o});
 function symRots(t){return SYMR[t]}
 // ---------- turns ----------
-function drawNext(){if(G.mk&&G.mk.nx!=null){const t=G.mk.nx;G.mk.nx=null;return t}if(G.rstack.length&&!G.normT)return G.rstack.shift();if(G.lake!=null){const t=G.lake;G.lake=null;return t}if(G.stack.length)return G.stack.shift();return null}
+function drawNext(){if(typeof FG!=='undefined')FG.deal();if(G.mk&&G.mk.nx!=null){const t=G.mk.nx;G.mk.nx=null;return t}if(G.rstack.length&&!G.normT)return G.rstack.shift();if(G.lake!=null){const t=G.lake;G.lake=null;return t}if(G.stack.length)return G.stack.shift();return null}
 function nextTile(){if(G.rstack.length&&!G.normT)return G.rstack[0];if(G.lake!=null)return G.lake;if(G.stack.length)return G.stack[0];return null}
 function tilesLeft(){return G.stack.length+G.rstack.length+(G.lake!=null?1:0)+(G.wyr?G.wyr.aside.length:0)+bazHeld().length}
 function nextPlayer(first){if(G.mk){G.mk.asked=0;G.mk.hid=null}const p=first?G.first||0:(G.cur.p+1)%(G.co?G.co.n:G.np);startTurn(p,false)}
@@ -9100,7 +9112,7 @@ const HP={
 };
 function hpics(items){return '<div class="gxh-pics">'+items.map(it=>it==='>'?'<span class="gxh-ar">&rarr;</span>':'<figure>'+(HP[it[0]]?HP[it[0]](it[2]):'')+(it[1]?'<figcaption>'+it[1]+'</figcaption>':'')+'</figure>').join('')+'</div>'}
 // ---------------------------------------------------------------- the phase (null when the player has nothing to decide)
-function hlpPhase(){try{if(!hintsOn()||!G||G.over||UI.sim||UI.tut||UI.coach||!G.cur||!myTurn())return null;if(document.querySelector('#modal .scrim,.gxc,#menu'))return null;
+function hlpPhase(){try{if(!hintsOn()||UI.stg||!G||G.over||UI.sim||UI.tut||UI.coach||!G.cur||!myTurn())return null;if(document.querySelector('#modal .scrim,.gxc,#menu'))return null;
   if(G.step==='place')return G.cur.bonus?'bonus':isRiver(G.cur.t)?'river':'place';
   if(G.step==='fig'){const ms=figMoves(G.cur.p).filter(m=>m.act==='fig'&&!m.pr&&!m.ab);if(!ms.length)return 'nofig';return ms.some(m=>m.k==='bld'||m.k==='pig')?'figx':'fig'}}catch(e){}return null}
 // ---------------------------------------------------------------- where each bubble points
@@ -9449,7 +9461,7 @@ function tutLeave(){UI.tut=false;UI.tutHold=false;UI.tutAuto=0;UI.aiT&&clearTime
 // Learn to play (owner, 8 Nov: gameplay first): a guided first game that teaches every core rule in order, one sentence + one highlighted tap
 // per step (shell/gx-tutor.js), then a real game. The coached free game (coach.js) is no longer launched from here.
 const TUT_RULES=['goal','turn','place1','fig_road','computer','claimed','place2','fig_priory','road_done','place3','fig_town','town_done','pennant','place4','fig_farmer','majority','tie','place5','discard','place6','skip','priory_done','final','winner'];
-function tutStart(o){if(window.__RVL&&window.__RVL.open){try{GXC.close()}catch(e){}closeMenu();$('#modal').innerHTML='';window.__RVL.open();return}   // scenario lessons (lessons.js) replace the old forced-tap tutorial; the code below is retired
+function tutStart(o){if(typeof FG!=='undefined'){FG.go();return}   // the first game in four stages (stages.js) replaces the old forced-tap tutorial; the code below is retired
   const pro=!!(o&&o.prologue);if(typeof GXT==='undefined'){coachStart(o);return}
   try{GXC.close()}catch(e){}closeMenu();$('#modal').innerHTML='';
   GXT.start({game:TUT_GAME,story:true,setup:tutSetup,steps:tutSteps(),endTitle:STORY.tutEndTitle,endText:pro?STORY.tutEndStory:STORY.tutEndText,
@@ -9609,10 +9621,10 @@ function prevCalc(x, y, r) {
     const hl = best.hl;
     if (best.k === 'close' && best.mine) out = { badge: '+' + best.pts, line: 'Finishes your ' + best.name + ': +' + best.pts + ' for you.', hl, pts: best.pts, kind: 'good' };
     else if (best.k === 'close') out = { badge: nm(best.rv[0]) + ' +' + best.pts, line: 'Finishes ' + nm(best.rv[0]) + '’s ' + best.name + ': +' + best.pts + ' for them.', hl, pts: -best.pts, kind: 'bad' };
-    else if (best.k === 'closefree') out = { badge: 'closes', line: 'Closes a ' + best.name + ' nobody holds: no points.', hl, pts: 0 };
+    else if (best.k === 'closefree') out = UI.stg && P(me).sup.f ? { badge: '+' + best.pts + ' if claimed', line: 'Finishes a ' + best.name + '. Claim it for +' + best.pts + '.', hl, pts: 0 } : { badge: 'closes', line: 'Closes a ' + best.name + ' nobody holds: no points.', hl, pts: 0 };
     else if (best.k === 'grow') out = { badge: 'grows', line: 'Grows your ' + best.name + ' to ' + best.n + ' tiles: +' + best.pts + ' when finished.', hl, pts: 0, kind: 'good' };
-    else out = { badge: 'helps them', line: 'Grows ' + nm(best.rv[0]) + '’s ' + best.name + ' to ' + best.n + ' tiles.', hl, pts: 0, kind: 'bad' };
-  }
+    else out = { badge: UI.stg ? 'helps ' + nm(best.rv[0]) : 'helps them', line: 'Grows ' + nm(best.rv[0]) + '’s ' + best.name + ' to ' + best.n + ' tiles.', hl, pts: 0, kind: 'bad' };
+  } else if (UI.stg && FG.besideMine(x, y)) out = { badge: '+1 priory', line: 'One more tile beside your priory.', hl: [k], pts: 0, kind: 'good' };
   UI.pvc[ck] = out; return out;
 }
 // the plain label for a follower spot: what it is and what it is worth
@@ -9621,7 +9633,7 @@ function prevFig(l) {
   const nm = PV_TY[F.ty];
   if (F.ty === 'F') return 'farmer';
   if (isRing(F) && ghName(F)) return ghName(F);
-  if (isRing(F)) return PV_TY[F.ty] + ' 9';
+  if (isRing(F)) return PV_TY[F.ty] + (UI.stg ? ', up to 9' : ' 9');
   const done = F.oe && F.oe.length === 0;
   if (done) return nm + ' +' + featPoints(F, true) + ' now';
   return nm + ' +' + featPoints(F, true);
@@ -9792,6 +9804,232 @@ document.addEventListener('click',e=>{const p=e.target.closest('#ov .mp');if(!p|
 
 </script>
 <script>
+// ---------- the first game in four stages: one real game on one growing valley (brief: briefs/staged-first-game.md) ----------
+// Real rules, real base tiles, one gentle rival. A stage is 8 tiles (4 of mine, 4 of Hob's) and says what is new: roads, towns, priories, fields and the end.
+// UI.stg = {s:stage 1..4, n:my turns done in it, card:'open'|'done'|null, told:{key:turn}, ev:[scores], sc0:[my, his points at its start]}. bf.js calls FG while UI.stg is set.
+// The deal only changes the ORDER of my own tiles inside a stage, so that the move a stage explains is possible. Texts: TX.
+var FG = (function () {
+  const KEY = 'rv_first4', N = 4, TURNS = 4, SLICE = 2 * TURNS, TY = { R: 'road', C: 'town', M: 'priory', F: 'field' }, OPENS = { R: 1, C: 2, M: 3, F: 4 };
+  // tile ids (index into TT), mine and his in turn; every tile is in the base box often enough
+  const DECK = [28, 29, 28, 31, 31, 29, 29, 31, /* towns */ 7, 18, 21, 29, 13, 31, 28, 21, /* priories */ 0, 31, 9, 1, 21, 29, 29, 13, /* fields */ 31, 18, 21, 29, 28, 20, 21, 31];
+  const TX = {
+    name: [0, 'Roads', 'Towns', 'Priories', 'Fields and the end'], pic: [0, 31, 7, 0, 21],
+    goal: [0, 'Finish a road', 'Finish a town', 'Claim a priory', 'Beat Hob'],
+    goalLong: [0, 'finish a road with your follower on it.', 'finish a town with your follower in it.', 'put a follower on a priory.', 'have more points than Hob after the last tile.'],
+    news: [0,
+      ['Most points when the last tile is laid wins.', 'On your turn, lay one tile. Every side must match its neighbour.', 'Then you may put a follower on it. A finished road gives you 1 point a tile.'],
+      ['A finished town gives 2 points a tile, and 2 more for each banner.', 'You have 7 followers. They come home when their road or town is finished.', 'A road or town with a follower on it is taken. Nobody can add another.'],
+      ['A priory gives 1 point, and 1 for each tile around it. All eight: 9 points.', 'Its follower comes home only when all eight are there.', 'Two claimed towns can join. The player with more followers there gets all the points. If equal, both do.'],
+      ['A follower in a field is a farmer. It stays there to the end.', 'At the end it gives 3 points for each finished town beside its field.', 'After the last tile, open roads, towns and priories still give 1 point a tile.']],
+    later: { C: 'A town pays double. Stage 2 explains it.', M: 'A priory wants eight neighbours. Stage 3 explains it.', F: 'A farmer stays to the end. Stage 4 explains it.' },
+    row: { road: '1 a tile', town: '2 a tile and banner, 1 if open', priory: '1, and 1 a tile around it', field: '3 a finished town beside the field' }
+  };
+  let undoS = [];
+  const st = () => UI.stg, hold = g => pvHolders(g.figs), mineTop = g => hold(g).includes(0);
+  const pl = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+  const put = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { } };
+  function saved() { try { const o = JSON.parse(localStorage.getItem(KEY)); return o && o.G && o.G.v === 1 && !o.G.over && o.st.s >= 1 && o.st.s <= N ? o : null; } catch (e) { return null; } }
+  const done = () => { try { return localStorage.getItem(KEY + '_done') === '1'; } catch (e) { return false; } };
+  const clear = () => { put(KEY, null); put(KEY + '_done', '1'); };
+  function save() { if (!st().boot && G && !G.over) put(KEY, JSON.stringify({ st: st(), G })); }
+  const fresh = s => ({ s, n: 0, card: 'open', told: {}, ev: [], sc0: G && G.pl ? G.pl.map(p => p.score) : [0, 0] });
+
+  // ---- what a tile can do for me here: the best spot for one of the taught moves, or null. l = the follower's place on the tile
+  function find1(kind, t) {
+    let best = null; const ty = kind[0], act = kind.slice(1);
+    if (act !== 'close' && G.pl[0].sup.f < 1) return null;
+    for (const q of legalPlacements(t)) {
+      const pr = probe(t, q.r, q.x, q.y);
+      for (const g of pr.groups) {
+        if (g.ty !== ty) continue; let v = 0, l = g.segs[0];
+        if (act === 'close') { if (!g.done || !mineTop(g)) continue; v = 50 + g.tiles + (g.pen || 0); l = null; }
+        else { if (g.figs.length) continue;
+          if (ty === 'M') v = 1 + g.nb;
+          else if (ty === 'F') { const n = g.cityRoots.filter(r => G.fd[r].done).length + g.localCities.filter(c => { const h = pr.groups[pr.segGroup[segC(t, c)]]; return h && h.done && !h.roots.length; }).length; if (!n) continue; v = 2 * n; }
+          else { if (g.done) continue; v = (g.roots.length ? 10 : 2) + 2 * g.tiles + (g.pen || 0) - 4 * g.oe.length; } }
+        const n = v; if (ty !== 'M' && pr.groups.some(h => h !== g && h.ty !== 'F' && h.roots.length && hold(h).length && !mineTop(h))) v -= 1;   // rather not one that helps the rival
+        if (!best || v > best.v) best = { x: q.x, y: q.y, r: q.r, l, v, n, kind };
+      }
+    }
+    return best;
+  }
+  const segC = (t, c) => { let n = 0; for (let i = 0; i < TSEG[t].length; i++) if (TSEG[t][i].ty === 'C' && n++ === c) return i; return -1; };
+  const met = (s, S) => s === 1 ? S.ev.some(e => e.me && e.ty === 'R') : s === 2 ? S.ev.some(e => e.me && e.ty === 'C') : s === 3 ? !!S.priory : G.pl[0].score > G.pl[1].score;
+  const wants = (s, S) => s === 4 ? (S.farmer ? [] : ['Fclaim']) : met(s, S) ? [] : s === 3 ? ['Mclaim'] : s === 1 ? ['Rclose', 'Rclaim'] : ['Cclose', 'Cclaim'];
+  function taught(t, s, S) { for (const k of wants(s, S)) { const m = find1(k, t); if (m) return m; } return null; }
+
+  // ---- the deal: my next tile is one of my own tiles of this stage, the one that fits what is being explained (called by drawNext, engine.js)
+  function deal() {
+    const S = st(); if (!S || UI.sim || !G.cur || S.boot || (G.cur.p + 1) % G.np !== 0) return;
+    const over = S.n >= TURNS && S.s < N, s = over ? S.s + 1 : S.s; dealFor(s, over ? fresh(s) : S);
+  }
+  function dealFor(s, S) {
+    const n = G.stack.length - SLICE * (N - s);
+    for (const k of wants(s, S)) { let b = null; for (let i = 0; i < n; i += 2) { const m = find1(k, G.stack[i]); if (m && (!b || m.v > b.v)) b = { i, v: m.v }; }
+      if (b) { const t = G.stack[0]; G.stack[0] = G.stack[b.i]; G.stack[b.i] = t; return; } }
+  }
+
+  // ---- the rival: a plain, legal move that leaves my lesson alone and claims only what has been explained
+  function rival(s) {
+    const S = st(); if (G.step !== 'place' && G.step !== 'fig') return aiMove(s);
+    if (G.step === 'fig') { const m = S.plan; if (m && m.k === G.cur.k && m.fig && isLegal(m.fig, s)) return m.fig; return { act: 'skip' }; }
+    const t = G.cur.t, L = [], need = wants(S.s, S), left = G.stack.slice(0, Math.max(0, G.stack.length - SLICE * (N - S.s))).filter((q, i) => i % 2 === 0);
+    legalPlacements(t).forEach((q, i) => {
+      const pr = probe(t, q.r, q.x, q.y); let v = ((G.turn * 7 + i * 13) % 10) / 10, fig = null, fv = 0;
+      for (const g of pr.groups) {
+        const own = hold(g).includes(s), me = mineTop(g);
+        if (g.ty !== 'F') { if (g.done && own && !me) v += 6 + g.tiles; else if (me && !own) v -= g.done ? 9 : 7; else if (own) v += 2; if (g.done && !g.figs.length && g.roots.length && S.s === 1) v -= 3; }
+        if (g.ty === 'C' && S.s < 2 && g.roots.length) v -= 12;   // the town at the start stays open for stage 2
+        if (g.figs.length || OPENS[g.ty] > S.s || G.pl[s].sup.f < 3) continue;
+        const w = g.ty === 'M' ? 5 : g.ty === 'F' ? (g.cityRoots.some(r => G.fd[r].done) && !G.figs.some(f => f.p === s && G.fd[find(f.s)].ty === 'F') ? 2 : 0) : (g.ty === 'C' ? 3 : 2) + (g.done ? 2 : 0);
+        if (w > fv) { fv = w; fig = { act: 'fig', k: 'f', l: g.segs[0] }; }
+      }
+      if (S.s > 2) { const F = G.figs.find(f => f.p === 0 && G.fd[find(f.s)].ty === 'M'); if (F) { const M = G.fd[find(F.s)]; if (Math.max(Math.abs(M.x - q.x), Math.abs(M.y - q.y)) === 1) v += 2; } }
+      L.push({ q, v: v + fv * .8, fig: G.turn % 4 === 0 && fv < 5 ? null : fig });
+    });
+    L.sort((a, b) => b.v - a.v); let c = L[0];
+    if (need.length && left.length) for (const o of L.slice(0, 8)) if (leaves(o, need, left)) { c = o; break; }
+    S.plan = { k: key(c.q.x, c.q.y), fig: c.fig }; return { act: 'place', x: c.q.x, y: c.q.y, r: c.q.r };
+  }
+  // would I still have the move that is being explained, after this one?
+  function leaves(o, need, left) {
+    const snap = JSON.stringify(G), sim = UI.sim; UI.sim = 1;
+    try { place(G.cur.t, o.q.r, o.q.x, o.q.y); if (o.fig) G.figs.push({ p: 1, k: 'f', s: G.tiles[key(o.q.x, o.q.y)].s0 + o.fig.l }); return left.some(t => find1(need[0], t)) || !left.some(t => find1(need[0], t)) && need[1] && left.some(t => find1(need[1], t)); }
+    finally { G = JSON.parse(snap); UI.sim = sim; }
+  }
+
+  // ---- start, go on, full game, leave
+  function start() {
+    try { GXC.close(); } catch (e) { } closeMenu(); undoS = []; UI.coach = UI.tut = false;
+    beginGame({ np: 2, seats: ['human', 'ai'], lv: ['normal', 'easy'], ex: {}, seed: 7, stack: DECK.slice(), stg: Object.assign(fresh(1), { boot: 1, sc0: [0, 0] }) });
+    G.pl[1].nm = STORY.rival.name; delete st().boot; render(); tick();
+  }
+  function go() {
+    const o = saved(); if (!o) return start();
+    try { GXC.close(); } catch (e) { } closeMenu(); $('#modal').innerHTML = ''; undoS = []; restore(o); if (!tick()) schedAI();
+  }
+  function restore(o) { resetUI(); G = fixSave(o.G); UI.stg = o.st; UI.camp = null; UI.lesson = false; render(); refit(false); UI.stepKey = ''; render(); }
+  function full() { clear(); UI.stg = null; try { GXT.markDone(TUT_GAME); } catch (e) { } beginGame({ np: 2, seats: ['human', 'ai'], lv: ['normal', 'easy'], names: { 1: STORY.rival.name }, ex: {}, draw: true }); }
+  function leave() { UI.stg = null; undoS = []; tutLeave(); }
+
+  // ---- after every settled move: the undo copy, then the cards between two stages. true = a card is up
+  function tick() {
+    const S = st(); if (!S || S.boot || !G || G.over || !myTurn('place')) return false;
+    if (S.n >= TURNS && S.s < N && !S.card) S.card = 'done';
+    if (S.card) { save(); if (S.card === 'done') doneCard(); else openCard(); return true; }
+    const top = undoS[undoS.length - 1]; if (!top || top.turn !== G.turn) undoS.push({ turn: G.turn, j: JSON.stringify({ st: S, G }) });
+    return false;
+  }
+  const placed = () => { st().n++; };   // my tile is laid: one more turn of this stage
+  function claimed(m) { const ty = TSEG[G.cur.t][m.l].ty; if (ty === 'M') st().priory = 1; if (ty === 'F') st().farmer = 1; }
+  function fx(f) {
+    if (f.t !== 'score') return; const d = f.x, F = G.fd[d.r]; if (!F || !TY[F.ty]) return;
+    st().ev.push({ ty: F.ty, n: (F.tiles || []).length, pen: F.pen || 0, pts: d.pts, me: d.win.includes(0), him: d.win.includes(1) });
+  }
+  function canUndo() { if (!myTurn() || !undoS.length) return false; return G.step === 'fig' || undoS.length > 1; }
+  function undo() {
+    if (!canUndo()) return; if (G.step === 'place') undoS.pop(); const o = JSON.parse(undoS.pop().j); sfx('click');
+    const v = UI.view; resetUI(); G = o.G; UI.stg = o.st; UI.view = v; render(); save(); tick();
+  }
+
+  // ---- the one line, and the ring on the thing it talks about
+  function due() {
+    const S = st(); if (!myTurn() || S.card || UI.why) return null;
+    const say = (t, el) => ({ t, el }), once = (k, t, el) => { if (S.told[k] == null) S.told[k] = G.turn; return S.told[k] === G.turn ? say(t, el) : null; };
+    if (UI.ask && UI.ask.turn === G.turn && G.step === 'fig') return say(UI.ask.t, null);
+    if (G.step === 'place') {
+      const ck = G.turn + ':' + S.s; if (UI.fgK !== ck) { UI.fgK = ck; UI.fgM = taught(G.cur.t, S.s, S); if (UI.fgM && G.order.length === 1) { UI.rot = UI.fgM.r; UI.deg = UI.rot * 90; UI.fgRot = 1; } }
+      const m = UI.fgM;
+      if (m) {
+        if (UI.rot !== m.r) return UI.sel ? null : say('Turn your tile: its sides must match the land.', () => $('#hturn'));
+        if (UI.sel) return UI.sel.x === m.x && UI.sel.y === m.y ? say('It fits. Place it here.', () => $('#hplace')) : null;
+        return say({ Rclaim: 'Lay it on the white square: road meets road.', Rclose: 'Finish your road here: 1 point for each tile.', Cclaim: 'Lay it here: this town becomes yours.', Cclose: 'Finish your town here: 2 points for each tile.',
+          Mclaim: 'Lay the priory here: ' + pl(m.n - 2, 'tile') + ' beside it already.', Fclaim: 'Lay it here: this field touches a finished town.' }[m.kind], () => glow(m));
+      }
+      if (UI.sel) return null;
+      const good = r => UI.legal.some(g => g.r === r && prevCalc(g.x, g.y, r).pts > 0);
+      if (!good(UI.rot) && UI.rots.some(good)) return say('Turn your tile: turned, it finishes something of yours.', () => $('#hturn'));
+      if (S.s === N && S.n === TURNS - 1) return say('Your last tile. Open roads and towns still give 1 a tile.');
+      if (S.s === 3 && S.priory) { const q = once('ring', 'Each tile beside your priory gives it 1 more point.'); if (q) return q; }
+      if (S.s === 1 && !met(1, S)) return say('Your move: make your road longer, or finish it.');
+      return once('free' + S.s, 'Your move: any yellow square. Finish things for points.');
+    }
+    if (G.step === 'fig') {
+      const m = UI.fgM, claim = m && m.l != null && UI.fgK === G.turn + ':' + S.s && G.cur.k === key(m.x, m.y) && G.tiles[G.cur.k].r === m.r && spot(m.l);
+      if (claim) return say({ R: 'Tap the road. Your follower makes its points yours.', C: 'Tap the town. Your follower makes its points yours.', M: 'Tap the priory: a follower there scores it.', F: `Tap the field: ${pl(m.n / 2, 'finished town')} beside it, ${m.n / 2 * 3} points so far.` }[m.kind[0]], () => spot(m.l));
+      const T = G.tiles[G.cur.k], o = TSEG[T.t].map((q, i) => ({ ty: q.ty, f: figsIn(find(T.s0 + i))[0] })).find(q => (q.ty === 'R' || q.ty === 'C') && q.f);
+      if (o) { const q = once(o.f.p ? 'his' : 'mine', (o.f.p ? 'Hob holds this ' + TY[o.ty] : 'This ' + TY[o.ty] + ' is yours already') + '. Claim something else, or Skip.'); if (q) return q; }
+      if (S.s < 3) { const q = once('skip', 'Claim something, or Skip and keep your follower.'); if (q) return q; }
+    }
+    return null;
+  }
+  const glow = m => document.querySelector(`#world .glow[data-x="${m.x}"][data-y="${m.y}"]`), spot = l => (UI.figs || []).find(b => b.isConnected && b._m.l === l && b._m.k === 'f') || null;
+  let now = null;
+  function line() { now = due(); return now ? now.t : null; }
+  function dress(el) {   // the stage and its goal stand inside the order plate, on every turn
+    const S = st(), ok = S.s < N && met(S.s, S); el.insertAdjacentHTML('beforeend', `<span class="stg"><b>Stage ${S.s} of ${N}: ${TX.name[S.s]}</b><i class="${ok ? 'ok' : ''}">${ok ? '✓' : 'Goal:'} ${TX.goal[S.s]}</i></span>`);
+    for (const e of document.querySelectorAll('.hintspot')) e.classList.remove('hintspot'); if (!myTurn()) return;
+    const p = now && now.el && now.el(), m = UI.fgM; if (p) p.classList.add('hintspot');
+    if (p && p.classList.contains('glow') && p.style.visibility === 'hidden' && UI.fgCam !== UI.fgK) setTimeout(() => { if (st() && myTurn('place') && UI.fgM === m && !UI.sel && p.style.visibility === 'hidden') { UI.fgCam = UI.fgK; camSpot(m.x, m.y); } }, 700);   // the square the line talks about comes into view
+    for (const b of UI.figs || []) b.classList.toggle('soft', b._m.l != null && G.step === 'fig' && OPENS[TSEG[G.tiles[G.cur.k].t][b._m.l].ty] > S.s);
+  }
+  // a thing that a later stage explains: the first touch says what it is, the second one uses it
+  function ask(m) {
+    const S = st(), ty = TSEG[G.tiles[G.cur.k].t][m.l].ty; if (OPENS[ty] <= S.s || UI.ask && UI.ask.l === m.l && UI.ask.turn === G.turn) { UI.ask = null; return false; }
+    UI.ask = { l: m.l, turn: G.turn, t: TX.later[ty] + ' Tap again.' }; sfx('click'); renderStatus(); return true;
+  }
+  function tools() {   // Undo, in the tray
+    const h = $('#hand'); let b = $('#hundo'); if (!canUndo()) { if (b) b.remove(); return; }
+    if (b) b.remove(); b = document.createElement('button'); b.id = 'hundo'; b.type = 'button'; b.textContent = G.step === 'fig' ? 'Undo' : 'Undo last turn'; b.onclick = undo; h.appendChild(b);
+  }
+
+  // ---- the cards
+  function card(label, body, btns) {
+    UI.ask = null; $('#modal').innerHTML = `<div class="scrim"><div class="card stagec" role="dialog" aria-label="${label}"><h2>${label}</h2>${body}<div class="resbtns">${btns.map((b, i) => `<button type="button" class="btn ${i ? 'alt' : 'big'}" data-fg="${i}">${b[0]}</button>`).join('')}</div></div></div>`;
+    const g = G; document.querySelectorAll('#modal [data-fg]').forEach(b => b.onclick = () => { if (G !== g) return; $('#modal').innerHTML = ''; sfx('click'); btns[+b.dataset.fg][1](); });
+  }
+  const ul = L => '<ul>' + L.map(t => `<li>${esc(t)}</li>`).join('') + '</ul>';
+  function play() { st().card = null; UI.stepKey = ''; UI.fgK = null; render(); save(); if (!tick()) schedAI(); }
+  function openCard() {
+    const s = st().s; card(`Stage ${s} of ${N}: ${TX.name[s]}`, `<div class="stpic">${tileSvg(TX.pic[s], 0)}</div>` + ul(TX.news[s]) + `<p class="goal"><b>Your goal:</b> ${TX.goalLong[s]}</p>`,
+      [['Start', play]].concat(s < N ? [['I know this, skip it', skip]] : []));
+  }
+  // "I know this": the tiles of this stage leave the bag, the valley and the points stay
+  function skip() {
+    const s = st().s + 1, n = G.stack.length - SLICE * (N - s + 1); G.stack.splice(0, n); undoS = []; UI.stg = fresh(s); dealFor(s, st());
+    G.total -= n + 1; G.cur.t = G.stack.shift(); if (!legalPlacements(G.cur.t).length) { const i = G.stack.findIndex(t => legalPlacements(t).length); const t = G.cur.t; G.cur.t = G.stack[i]; G.stack[i] = t; }
+    UI.handKey = null; UI.stepKey = ''; render(); save(); openCard();
+  }
+  function verdict() {
+    const a = G.pl[0], b = G.pl[1], d = a.score - b.score; if (!d) return `You both have ${a.score}.`;
+    const k = ['road', 'town', 'priory'].sort((x, y) => (d > 0 ? 1 : -1) * ((a.sc[y] - b.sc[y]) - (a.sc[x] - b.sc[x])))[0], w = Math.abs(a.sc[k] - b.sc[k]);
+    return (d > 0 ? `You lead ${a.score} to ${b.score}` : `Hob leads ${b.score} to ${a.score}`) + `. The biggest gap so far: ${{ road: 'roads', town: 'towns', priory: 'priories' }[k]} (+${w}).`;
+  }
+  function doneCard() {
+    const S = st(), s = S.s, L = [], say = e => e.ty === 'M' ? `priory: ${pl(e.pts, 'point')}` : `${TY[e.ty]} of ${pl(e.n, 'tile')}${e.pen ? ' and ' + pl(e.pen, 'banner') : ''}: ${pl(e.pts, 'point')}`;
+    const mine = S.ev.filter(e => e.me), his = S.ev.filter(e => e.him && !e.me); mine.slice(0, 3).forEach(e => L.push('You finished a ' + say(e) + '.')); if (his.length) L.push('Hob finished a ' + say(his[0]) + '.');
+    if (s === 3) L.push(S.priory ? `Your priory has ${priTiles()} of 8 tiles around it.` : 'No priory of yours yet. You still can.');
+    else if (!met(s, S)) L.unshift(`No ${s === 1 ? 'road' : 'town'} of yours is finished yet. You still can.`);
+    const out = G.pl[0].sup.f; L.push(`You have ${pl(out, 'follower')} in hand.`);
+    card(`Stage ${s} done`, ul(L) + `<p class="goal"><b>${esc(verdict())}</b></p><p>Next: <b>Stage ${s + 1} of ${N}: ${TX.name[s + 1]}</b>. The valley stays.</p>`, [['Go on', () => { undoS = []; UI.stg = fresh(s + 1); save(); openCard(); }]]); sfx('goods');
+  }
+  function priTiles() { let n = 0; for (const f of G.figs) if (f.p === 0) { const F = G.fd[find(f.s)]; if (F.ty === 'M') n = Math.max(n, nbrCount(F.x, F.y) - 1); } return n || 8; }
+  // the last tile is laid and the open things are counted on the map (finishUp): the points, row by row
+  function end() {
+    if (!st() || !G || !G.over) return; clear(); const a = G.pl[0], b = G.pl[1], d = a.score - b.score, v = (p, k) => p.sc[k] + p.end[k];
+    const rows = [['road', 'Roads'], ['town', 'Towns'], ['priory', 'Priories'], ['field', 'Farmers']].map(([k, n]) => `<tr><th>${n}<small>${TX.row[k]}</small></th><td>${v(a, k)}</td><td>${v(b, k)}</td></tr>`).join('');
+    card(d > 0 ? `You win ${a.score} to ${b.score}` : d < 0 ? `Hob wins ${b.score} to ${a.score}` : `A tie at ${a.score}`, `<p>The last tile is laid, so the game is over.</p><table class="restab"><thead><tr><th></th><th style="--c:${PCOL[0]}"><i></i>You</th><th style="--c:${PCOL[1]}"><i></i>Hob</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><th>Total</th><td>${a.score}</td><td>${b.score}</td></tr></tfoot></table><p>The full game: same rules, 72 tiles, no extras.</p>`,
+      [['Play the full game', full], ['Menu', () => showStart()]]);
+  }
+  // a free square beside a priory of mine
+  const besideMine = (x, y) => G.figs.some(f => { if (f.p) return false; const F = G.fd[find(f.s)]; return F.ty === 'M' && Math.max(Math.abs(F.x - x), Math.abs(F.y - y)) === 1; });
+  const btn = () => { const o = saved(); return `<button class="btn ${done() && !o ? 'alt' : 'big'}" data-a="first">${o ? `First game: go on with stage ${o.st.s} of ${N}` : 'First game: learn in 4 stages'}</button>`; };
+  const practise = () => { closeMenu(); $('#modal').innerHTML = ''; window.__RVL.open(); };
+  return { DECK, deal, start, go, saved, done, btn, practise, save, leave, tick, fx, placed, claimed, line, dress, ask, tools, rival, end, undo, taught, besideMine };
+})();
+
+</script>
+<script>
 // ---------- Board-first UI: the valley is the screen. Tap glowing squares, tap the tile to turn it, tap glowing spots for followers. ----------
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -9860,12 +10098,12 @@ Object.assign(UI,{rot:0,deg:0,turn:-1,stepKey:'',user:false,hint:null,aiT:0,tl:{
 try{UI.first=localStorage.getItem('rv_seen')!=='1';UI.speed=localStorage.getItem('rv_fast')==='1'?3:1}catch(e){}
 const human=()=>G&&G.pl.some(p=>p.human);
 // Addendum 7: PLAY is clean; HINTS (top-bar toggle, off by default) turns on previews, badges, ratings and the bulb; the coached game always teaches
-function hintsOn(){return !!(UI.coach||UI.tut||UI.hints)}
+function hintsOn(){return !!(UI.coach||UI.tut||UI.hints||UI.stg)}
 function setHints(on){UI.hints=!!on;try{localStorage.setItem('rv_hints',on?'1':'0')}catch(e){}document.documentElement.classList.toggle('hints',hintsOn());const b=$('#hintsbtn');if(b){b.setAttribute('aria-pressed',String(!!on));b.querySelector('span').textContent=on?'Hints on':'Hints'}if(G){UI.pvc={};render()}}
 const myTurn=step=>{if(!G||G.over||!G.cur||UI.show)return false;const s=sideToAct();return s>=0&&P(s).human&&(!step||G.step===step)};
 const seatName=p=>p.human&&G.pl.filter(q=>q.human).length===1?'You':p.nm;
 function say(t,tn,rc){const el=$('#status');const p=UI.step&&!myTurn()?P(UI.step.p):G&&G.cur&&!G.over?P(sideToAct()):null;el.style.setProperty('--c',p?PCOL[p.i]:'#e0a83a');
-  el.innerHTML=(tn?`<b class="tn">${p?fi('meeple',p.i):'<i class="tdot"></i>'}${esc(tn)}</b>`:'')+`<span class="ins">${esc(t)}</span>`+(rc?`<span class="rc">${esc(rc)}</span>`:'');el.classList.toggle('mine',myTurn());{const sr=$('#srlive'),tx=(tn&&!(UI.step&&!myTurn())?tn+'. ':'')+t;if(sr&&sr.textContent!==tx)sr.textContent=tx}if(G)try{spreadFigs();keepPops();layoutTags();layoutFlabs()}catch(e){}}
+  el.innerHTML=(tn?`<b class="tn">${p?fi('meeple',p.i):'<i class="tdot"></i>'}${esc(tn)}</b>`:'')+`<span class="ins">${esc(t)}</span>`+(rc?`<span class="rc">${esc(rc)}</span>`:'');el.classList.toggle('mine',myTurn());if(UI.stg&&G)FG.dress(el);{const sr=$('#srlive'),tx=(tn&&!(UI.step&&!myTurn())?tn+'. ':'')+t;if(sr&&sr.textContent!==tx)sr.textContent=tx}if(G)try{spreadFigs();keepPops();layoutTags();layoutFlabs()}catch(e){}}
 // rival steps: a short caption per step (what it drew, where it put it, what it claimed, what it scored), shown ~1.4 s each
 function lastFig(){for(const e of G.log.slice(0,8)){const m=e.t.match(/^(.+?) (?:sets|puts) an? .*on the (\w+)\.$/);if(m)return {nm:m[1],ty:m[2],p:G.pl.findIndex(p=>p.nm===m[1])}}return null}
 function readMs(t){return 4000+Math.ceil(String(t).split(/\s+/).length/10)*1000}
@@ -10132,7 +10370,7 @@ function capSpotsIn(){
       xpGlowBtn(m,s,wx,wy,xpSvg('meeple'),'Farmer','Send a farmer to this field',()=>performMove(m,s))}}
   placeOverlay()}
 // ---------- the buttons of a step lie at the tile they belong to: Turn and Place here at the chosen square, Skip under the new tile ----------
-function renderHand(){const b=$('#spotbar'),h=$('#hand');if(b){const t=$('#hturn'),p=$('#hplace');if(t&&b.contains(t))$('#htile')?$('#htile').after(t):t.remove();if(p&&b.contains(p))h.appendChild(p);b.innerHTML=''}handInner();spotBar()}
+function renderHand(){const b=$('#spotbar'),h=$('#hand');if(b){const t=$('#hturn'),p=$('#hplace');if(t&&b.contains(t))$('#htile')?$('#htile').after(t):t.remove();if(p&&b.contains(p))h.appendChild(p);b.innerHTML=''}handInner();spotBar();if(UI.stg)FG.tools()}
 function spotBar(){let b=$('#spotbar');if(!b){b=document.createElement('div');b.id='spotbar';boardEl().appendChild(b)}if(!plateTop()||!G||G.over||UI.show)return;
   if(myTurn('place')&&UI.sel){b._k=[UI.sel.x,UI.sel.y];for(const id of ['#hturn','#hplace']){const e=$(id);if(e)b.appendChild(e)}}
   else if(myTurn('fig')){b._k=unkey(G.cur.k);const e=$('#hskip');if(e)b.appendChild(e)}
@@ -10257,6 +10495,7 @@ function renderStatus(){let t='',tn='';const c=capNow(),sc=c&&UI.cap.score;
     else if(me&&G.step==='fig'&&figMoves(G.cur.p).some(m=>m.act==='gate'&&m.k===UI.figK))t='Add it here, or anywhere through the gate.';
     else if(me)t=!UI.figs.length?'Call your abbot home, or Skip.':UI.figK==='abb'?'Add your abbot, or Skip.':`Add a ${FIGN[UI.figK]||'follower'}, or Skip${canTrade()?' to trade markers':''}.`;
     else t=c||shortName(p.i)+' is choosing.'}
+  if(UI.stg&&G&&!G.over)t=FG.line()||t;
   say(t,tn,'')}
 // ---------- turn bookkeeping ----------
 function syncTurn(){if(!G||G.over||!G.cur||UI.show)return;const key=G.turn+':'+G.step+(G.step==='wyrm'?G.wyr.mv.left:'')+(G.step==='wplag'?G.wq[0]:'')+(G.step==='ghost'?G.cur.ghq.join(''):'')+(G.step==='bet'?':b'+G.cur.betQ.length:'')+(G.fair&&['fairk','throw','swapw','toss','grab'].includes(G.step)?G.step+'@'+G.fair.q.length:'')+(G.step==='capout'&&G.cur.coq?':'+G.cur.coq.length:'')+(G.step==='mkt'&&G.cur.mq?':'+G.cur.mq.length:'')+(G.step==='capend'&&G.cap.eq?':'+G.cap.eq.length:'')+(G.ex.sp&&G.step==='fig'?':'+(G.cur.br||[]).length:'')+(G.ex.sp&&G.step==='baz'&&G.baz?':'+bazKey():'')+(G.cur.esc?':esc':'')+(G.cur.ph?':ph':'')+(G.cur.askN?':q'+G.cur.askN:'')+(G.step==='sign'&&G.sq?':'+G.sq.add+':'+G.sq.ask.length:'');if(key===UI.stepKey)return;UI.stepKey=key;UI.gateR=null;UI.prot=false;UI.tun=false;UI.crown=false;UI.giftOpen=false;UI.fleeOpen=false;UI.fleeS=null;
@@ -10293,32 +10532,32 @@ function syncTurn(){if(!G||G.over||!G.cur||UI.show)return;const key=G.turn+':'+G
   else{UI.legal=[];UI.hint=null;UI.hintFig=null;UI.sel=null}}
 // ---------- the main render ----------
 function render(){if(!G)return;syncTurn();slingSync();renderTop();renderTiles();renderGlows();renderMeeples();renderNeutrals();renderMapChips();renderTolls();renderCo();renderFigSpots();wyrmSpots();renderHand();ferryRing();renderStatus();bazPanel();robPanel();fairPanel();betPanel();capoutPanel();marketPanel();fruitPanel();giftPanel();msgPanel();renderSheet();if(UI.camDue){const f=UI.camDue;UI.camDue=null;f()}updateGhost();placeOverlay();ensureGlowVisible();setTimeout(ensureGlowVisible,500);hlpAfter()}
-function save(){if(UI.tut||UI.coach||UI.lesson)return;try{if(G&&!G.over&&G.pl.some(p=>p.human)&&!UI.camp)localStorage.setItem(SAVE,JSON.stringify(G));else localStorage.removeItem(SAVE)}catch(e){}}
+function save(){if(UI.stg){FG.save();return}if(UI.tut||UI.coach||UI.lesson)return;try{if(G&&!G.over&&G.pl.some(p=>p.human)&&!UI.camp)localStorage.setItem(SAVE,JSON.stringify(G));else localStorage.removeItem(SAVE)}catch(e){}}
 function refresh(){if(UI.sim||!G)return;const mv=UI.mv,ev=UI.fx.slice(UI.fxSeen),keep=UI.step;UI.mv=null;const fl=UI.flown;stopShow();UI.flown=fl;UI.step=keep;const L=showOn()?showSteps(ev,mv):[];
   if(!L.length){settle();return}
   for(const f of ev)if(f.t==='score')for(const w of f.x.win)UI.owe[w]=(UI.owe[w]||0)+f.x.pts;if(G.over)for(const p of G.pl)UI.owe[p.i]=(UI.owe[p.i]||0)+Object.values(p.end).reduce((a,b)=>a+b,0);
   UI.show=true;UI.legal=[];render();save();playFx();runSteps(L,()=>{if(!G.over)UI.owe={};settle()})}
 // nothing left to show: draw the real state and open the next turn
-function settle(){if(!G.over&&P(sideToAct()).human)UI.step=null;render();save();playFx();if(UI.coach)try{coachTick()}catch(e){console.error(e)}if(G.over)finishUp();else schedAI()}
+function settle(){if(!G.over&&P(sideToAct()).human)UI.step=null;render();save();playFx();if(UI.coach)try{coachTick()}catch(e){console.error(e)}if(UI.stg&&FG.tick())return;if(G.over)finishUp();else schedAI()}
 // ---------- actions ----------
 function rotate(){if(!myTurn('place')||UI.rots.length<2){return}if(!tutGate({what:'rotate'}))return;const i=UI.rots.indexOf(UI.rot),n=UI.rots[(i+1)%UI.rots.length];UI.deg+=((n-UI.rot+4)%4||4)*90;UI.rot=n;sfx('click');if(UI.sel){if(UI.legal.some(g=>g.r===n&&g.x===UI.sel.x&&g.y===UI.sel.y))UI.sel.r=n;else UI.sel=null}renderGlows();renderHand();renderStatus();if(UI.sel){try{pvHighlight(prevCalc(UI.sel.x,UI.sel.y,n).hl)}catch(e){}}else{pvHighlight(null);camAim(350)}updateGhost();placeOverlay();ensureGlowVisible();const b=$('#htile');if(b)b.querySelector('.spin').style.transform=`rotate(${UI.deg}deg)`}
 function onGlow(x,y){if(UI.moved||!myTurn('place'))return;if(!isLegal(placeMove(x,y,UI.rot),sideToAct()))return;
   if((UI.lastPT==='touch'||UI.lastPT==='pen')&&!UI.tut&&!(UI.sel&&UI.sel.x===x&&UI.sel.y===y&&UI.sel.r===UI.rot)){selSpot(x,y);return}placeAt(x,y)}
-function placeAt(x,y){if(!myTurn('place'))return;{const gc=$('#goal');if(gc)gc.remove()}const m=placeMove(x,y,UI.rot);if(!isLegal(m,sideToAct()))return;if(!tutGate({what:'place',x,y}))return;UI.sel=null;UI.hint=null;UI.humanTurns++;pvHide();buzz(14);ratingBegin(x,y,UI.rot);performMove(m,sideToAct())}
-function onFig(m){if(UI.moved||!myTurn('fig'))return;if(!tutGate({what:'fig',k:m.k,l:m.l}))return;UI.hintFig=null;ratingFig(m);buzz(10);const k=G.cur.k;performMove(m,sideToAct());ratingEnd();markSeen();camArea(k)}
+function placeAt(x,y){if(!myTurn('place'))return;{const gc=$('#goal');if(gc)gc.remove()}const m=placeMove(x,y,UI.rot);if(!isLegal(m,sideToAct()))return;if(!tutGate({what:'place',x,y}))return;if(UI.stg)FG.placed();UI.sel=null;UI.hint=null;UI.humanTurns++;pvHide();buzz(14);ratingBegin(x,y,UI.rot);performMove(m,sideToAct())}
+function onFig(m){if(UI.moved||!myTurn('fig'))return;if(UI.stg){if(FG.ask(m))return;FG.claimed(m)}if(!tutGate({what:'fig',k:m.k,l:m.l}))return;UI.hintFig=null;ratingFig(m);buzz(10);const k=G.cur.k;performMove(m,sideToAct());ratingEnd();markSeen();camArea(k)}
 function onSkip(){if(!myTurn('fig'))return;if(!tutGate({what:'skip'}))return;UI.hintFig=null;ratingFig(null);const k=G.cur.k;performMove({act:'skip'},sideToAct());ratingEnd();markSeen();camArea(k)}
 function onAbbot(){if(!myTurn('fig'))return;UI.hintFig=null;ratingFig(null);const k=G.cur.k;performMove({act:'abb'},sideToAct());ratingEnd();markSeen();camArea(k)}   // my abbot comes home early and scores what stands around him
 function buzz(ms){try{if(navigator.vibrate&&!UI.sim)navigator.vibrate(ms)}catch(e){}}
 function markSeen(){if(UI.first&&UI.humanTurns>=2){UI.first=false;try{localStorage.setItem('rv_seen','1')}catch(e){}}}
 // ---------- computer turns: show its tile, then place, then the follower, each about half a second ----------
-function aiAct(){UI.aiT=0;if(!G||G.over||UI.aiFly)return;const s=sideToAct();if(s<0||P(s).human)return;const m=aiMove(s);if(!m)return;
+function aiAct(){UI.aiT=0;if(!G||G.over||UI.aiFly)return;const s=sideToAct();if(s<0||P(s).human)return;const m=UI.stg?FG.rival(s):aiMove(s);if(!m)return;
   if(showOn()){showAI(m,s);return}
   const r=performMove(m,s);if(!r.success)console.error('ai move failed',r.error)}
 function schedAI(){if(UI.aiT||!G||G.over||window.GXR&&GXR.isOpen())return;const s=sideToAct();if(s<0||P(s).human)return;const on=showOn();if(on&&G.step==='place')showCap(s,G.turn===1&&G.log.some(l=>/drawn to start/.test(l.t))?`${who(s)} was drawn to start.`:`${who(s)} draws a tile.`);UI.aiT=setTimeout(aiAct,on?pace(1300):Math.max((G.step==='place'?AIDELAY:AIDELAY*1.1)/UI.speed,capRemain()))}
 function aiNow(){if(hurry())return;if(UI.capQ&&UI.capQ.length)UI.capQ.length=0;if(UI.aiT){clearTimeout(UI.aiT);aiAct()}}
 // ---------- effects: scores light up the feature and fly to the seat chip ----------
 function playFx(){const list=UI.fx.slice(UI.fxSeen);UI.fxSeen=UI.fx.length;let n=0;
-  for(const f of list){if(UI.coach)try{coachFx(f)}catch(e){console.error(e)}if(f.t==='fig'){const lf=lastFig();if(lf&&lf.p>=0&&!P(lf.p).human)UI.recap=`${lf.nm} took a ${lf.ty}.`}else if(f.t==='turn'&&!P(f.x).human)UI.recap='';try{rvTrack(f)}catch(e){console.error(e)}}
+  for(const f of list){if(UI.coach)try{coachFx(f)}catch(e){console.error(e)}if(UI.stg)FG.fx(f);if(f.t==='fig'){const lf=lastFig();if(lf&&lf.p>=0&&!P(lf.p).human)UI.recap=`${lf.nm} took a ${lf.ty}.`}else if(f.t==='turn'&&!P(f.x).human)UI.recap='';try{rvTrack(f)}catch(e){console.error(e)}}
   if(G&&G.over)try{rvFlush()}catch(e){}
 
   for(const f of list){if(UI.show&&/^(score|home|goods|discard|turn)$/.test(f.t))continue;if(f.t==='place'){sfx('place');try{thud(f.x)}catch(e){}buzz(18)}else if(f.t==='fig')sfx('fig');else if(f.t==='home')sfx('home');else if(f.t==='goods')sfx('goods');else if(f.t==='discard')sfx('bad');else if(f.t==='turn'&&!P(f.x).human)sfx('turn');
@@ -10352,7 +10591,7 @@ function finalPops(){if(G.co)return 0;const fs=finalScores();let n=0;const dets=
   for(const d of dets){const pts=d.ty==='F'?d.ptsBy[d.win[0]]:d.pts;if(!pts)continue;setTimeout(()=>scorePop({r:d.r,pts,win:d.win},true),FINAL0+n*FINALSTEP);n++}
   return n}
 function tutFinalPops(){if(UI.tut){if(showOn())finalShow(()=>{});else finalPops()}}
-function finishUp(){if(UI.endShown)return;UI.endShown=true;UI.aiT&&clearTimeout(UI.aiT);UI.aiT=0;if(UI.coach){if(showOn()){finalShow(()=>{try{coachEnd()}catch(e){console.error(e)}});return}const n=finalPops();setTimeout(()=>{try{coachEnd()}catch(e){console.error(e)}},Math.min(8000,1400+n*700));return}if(UI.tut)return;if(UI.lesson){try{endView()}catch(e){}if(showOn())finalShow(()=>{});else finalPops();return}sfx('win');
+function finishUp(){if(UI.endShown)return;UI.endShown=true;UI.aiT&&clearTimeout(UI.aiT);UI.aiT=0;if(UI.coach){if(showOn()){finalShow(()=>{try{coachEnd()}catch(e){console.error(e)}});return}const n=finalPops();setTimeout(()=>{try{coachEnd()}catch(e){console.error(e)}},Math.min(8000,1400+n*700));return}if(UI.tut)return;if(UI.stg){try{endView()}catch(e){}if(showOn())finalShow(()=>beat(900,()=>FG.end()));else{const n=finalPops();setTimeout(()=>FG.end(),1400+n*FINALSTEP)}return}if(UI.lesson){try{endView()}catch(e){}if(showOn())finalShow(()=>{});else finalPops();return}sfx('win');
   try{endView()}catch(e){}const on=showOn(),n=on?0:finalPops();
   const wait=Math.min(3400,FINAL0+n*FINALSTEP+1300);let gone=false;
   const plate=document.createElement('div');plate.id='endplate';plate.setAttribute('role','status');plate.innerHTML='<b>Final count</b><small>Tap to skip</small>';$('#app').appendChild(plate);
@@ -10379,26 +10618,26 @@ const xOn=o=>Object.keys(XTRA).filter(k=>o[k]);
 const xLine=o=>{if(o.co)return `Together against the fog, level ${o.co}`;const n=xOn(o).length;return n?`With ${n} extra${n>1?'s':''}`+(n>8?'. Tap one below to switch it off.':': '+xOn(o).map(k=>k==='mp'?'the map '+MAPS[o.map-1].nm:XTRA[k]).join(', ')):'Base box only'};
 function setExtras(all){const o=UI.setup;o.co=0;for(const k in XTRA)o[k]=all&&XDONE.includes(k);setupSave()}
 function setupClamp(){const o=UI.setup;if(!MAPS[o.map-1])o.map=1;if(!VILS[o.vil])o.vil=0;const co=o.co,cap=o.ic&&!co?6:5;if(o.r3)o.river=true;if(o.river||o.r2)startPick(o,o.river?'river':'r2');else{const k=XSTART.find(q=>o[q]);if(k)startPick(o,k)}if(!o.mp)o.mk=false;o.co=co;o.people=Math.max(1,Math.min(cap,o.people));o.rivals=Math.max(o.people>1||o.co?0:1,Math.min(cap-o.people,o.rivals))}
-function showStart(){setupClamp();closeMenu();UI.endShown=false;const o=UI.setup,sv=savedGame();
+function showStart(){if(UI.stg)FG.leave();setupClamp();closeMenu();UI.endShown=false;const o=UI.setup,sv=savedGame();
   const chips=(k,vals)=>vals.map(v=>`<button class="opt" data-k="${k}" data-v="${v[0]}" aria-pressed="${o[k]===v[0]}">${v[1]}</button>`).join('');
   const tg=(k,t)=>`<button class="opt" data-t="${k}" aria-pressed="${!!o[k]}">${t}</button>`;
   const rivalVals=(o.co?[[0,'Alone'],[1,'1 helper'],[2,'2 helpers'],[3,'3 helpers']]:[[1,'1 rival'],[2,'2 rivals'],[3,'3 rivals']]).filter(v=>v[0]<=(o.ic?6:5)-o.people);
   const moreOn=[...(o.people>1?[o.people+' people']:[]),...(o.rivals>3?[o.rivals+' rivals']:[]),...XPBOX.filter(q=>q.r&&o[q.k]).map(q=>q.l)].join(', ');
-  $('#modal').innerHTML=`<div class="scrim"><div class="card" role="dialog" aria-label="Start"><h1>Rampart &amp; Vine</h1><p class="sub">${STORY.quickTitle}</p>${tutFirst()?tutBtn('btn alt'):''}<button class="btn big" data-a="play">${o.co?'Together, level '+o.co:o.rivals===0?'Play together':'Play vs computer'}${xOn(o).length&&!o.co?', '+xOn(o).length+' extra'+(xOn(o).length>1?'s':''):''}</button>
-    <div class="bxrow"><button class="btn alt" data-a="story">Journey</button><button class="btn alt" data-a="boxes">Boxes and cards</button></div>${sv?`<button class="btn alt" data-a="cont">Continue game</button>`:''}${tutFirst()?'':tutBtn('btn alt')}
+  $('#modal').innerHTML=`<div class="scrim"><div class="card" role="dialog" aria-label="Start"><h1>Rampart &amp; Vine</h1><p class="sub">${STORY.quickTitle}</p>${FG.done()&&!FG.saved()?'':FG.btn()}<button class="btn ${FG.done()&&!FG.saved()?'big':'alt'}" data-a="play">${o.co?'Together, level '+o.co:o.rivals===0?'Play together':'Play vs computer'}${xOn(o).length&&!o.co?', '+xOn(o).length+' extra'+(xOn(o).length>1?'s':''):''}</button>
+    <div class="bxrow"><button class="btn alt" data-a="story">Journey</button><button class="btn alt" data-a="boxes">Boxes and cards</button></div>${sv?`<button class="btn alt" data-a="cont">Continue game</button>`:''}${FG.done()&&!FG.saved()?FG.btn():''}
     <div class="opts">${chips('rivals',rivalVals)}</div>${o.co?'':`<div class="opts">${chips('lv',[['easy','Easy'],['normal','Normal'],['hard','Hard']])}</div>`}
     <div class="opts">${tg('abb','Abbot')}${tg('river','River')}${tg('ic','Taverns')}${tg('tb','Merchants')}</div>
     <button class="btn alt" data-a="more">Extras and more players${moreOn?`<small>${esc(moreOn)}</small>`:''}</button></div></div>`;
   const m=$('#modal');m.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(b.dataset.k)o[b.dataset.k]=isNaN(+b.dataset.v)?b.dataset.v:+b.dataset.v;else{o[b.dataset.t]=!o[b.dataset.t];startPick(o,b.dataset.t)}setupSave();showStart()});
-  m.querySelector('[data-a=play]').onclick=()=>{if(tutOffer())showOffer();else beginGame()};m.querySelector('[data-a=story]').onclick=()=>{if(typeof campOpen==='function')campOpen()};m.querySelector('[data-a=more]').onclick=()=>showMore();
+  m.querySelector('[data-a=first]').onclick=()=>FG.go();m.querySelector('[data-a=play]').onclick=()=>beginGame();m.querySelector('[data-a=story]').onclick=()=>{if(typeof campOpen==='function')campOpen()};m.querySelector('[data-a=more]').onclick=()=>showMore();
   const c=m.querySelector('[data-a=cont]');if(c)c.onclick=loadSaved}
 // two pages: the short menu, and behind it every switch (page==='set')
 function openMenu(page){const set=page==='set',was=$('#menu');if(was){if(!set)return closeMenu();was.remove();document.removeEventListener('pointerdown',menuAway,true)}
   const d=document.createElement('div');d.id='menu';d.className='menu'+(set?' mset':'');d.setAttribute('role','dialog');d.setAttribute('aria-label',set?'Settings':'Menu');
-  if(set)d.innerHTML=`<button class="opt" data-a="back">Back to the menu</button><button data-a="hints">Hints: ${UI.hints?'on':'off'}</button><button data-a="fit">Show the whole valley</button><button data-a="snd">Sound: ${SND.on?'on':'off'}</button><button data-a="mus">Music: ${SND.music?'on':'off'}</button><button data-a="musicp">Choose music</button><button data-a="paint">Pictures: ${PAINT_ON?'painted':'simple'}</button><button data-a="spd">Computer speed: ${UI.speed>1?'fast':'normal'}</button><button data-a="story">Journey</button>${tutBtn('')}${typeof GXH!=='undefined'?GXH.settingsHTML({rowClass:'srow',btnClass:'opt'}):''}`;
-  else d.appendChild(GXM.menuList([['How to play','rules'],['Boxes and cards','bx'],['Diary','log'],['New game','new']].concat(UI.coach?[['Leave tutorial','leave']]:[]),()=>openMenu('set'),closeMenu));
+  if(set)d.innerHTML=`<button class="opt" data-a="back">Back to the menu</button><button data-a="hints">Hints: ${UI.hints?'on':'off'}</button><button data-a="fit">Show the whole valley</button><button data-a="snd">Sound: ${SND.on?'on':'off'}</button><button data-a="mus">Music: ${SND.music?'on':'off'}</button><button data-a="musicp">Choose music</button><button data-a="paint">Pictures: ${PAINT_ON?'painted':'simple'}</button><button data-a="spd">Computer speed: ${UI.speed>1?'fast':'normal'}</button><button data-a="story">Journey</button>${typeof GXH!=='undefined'?GXH.settingsHTML({rowClass:'srow',btnClass:'opt'}):''}`;
+  else d.appendChild(GXM.menuList([['How to play','rules'],['Practise one rule','prac'],['Boxes and cards','bx'],['Diary','log'],['New game','new']].concat(UI.coach?[['Leave tutorial','leave']]:[]),()=>openMenu('set'),closeMenu));
   document.body.appendChild(d);d.onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.gxh||b.hasAttribute('data-gxt-open')||!b.dataset.a)return;const a=b.dataset.a;closeMenu();if(a==='back')return openMenu();
-    if(a==='leave')coachLeave();else if(a==='fit')refit(true);else if(a==='rules')showRules();else if(a==='bx')BXP.open();else if(a==='log')showLog();else if(a==='hints')setHints(!UI.hints);else if(a==='snd')toggleSound();else if(a==='mus')toggleMusic();else if(a==='musicp')musicOpen();else if(a==='paint')paintToggle();else if(a==='spd'){UI.speed=UI.speed>1?1:3;try{localStorage.setItem('rv_fast',UI.speed>1?'1':'0')}catch(e){}}
+    if(a==='leave')coachLeave();else if(a==='fit')refit(true);else if(a==='rules')showRules();else if(a==='prac')FG.practise();else if(a==='bx')BXP.open();else if(a==='log')showLog();else if(a==='hints')setHints(!UI.hints);else if(a==='snd')toggleSound();else if(a==='mus')toggleMusic();else if(a==='musicp')musicOpen();else if(a==='paint')paintToggle();else if(a==='spd'){UI.speed=UI.speed>1?1:3;try{localStorage.setItem('rv_fast',UI.speed>1?'1':'0')}catch(e){}}
     else if(a==='story'&&typeof campOpen==='function')campOpen();else if(a==='new'){UI.camp=null;showStart()};
     if(/^(hints|snd|mus|paint|spd)$/.test(a))openMenu('set')};
   setTimeout(()=>document.addEventListener('pointerdown',menuAway,true),0)}
@@ -10410,14 +10649,14 @@ function showRules(){closeMenu();closeWin();GXR.open()}   // the book: rules.js
 function youSay(t){const p=G.pl.filter(q=>q.human);if(p.length!==1)return t;const n=p[0].nm;return t.replace(new RegExp(n+' (draw|place|put|score|take|win)s\\b','g'),'You $1').replace(new RegExp('(^|\\. )'+n+'’s','g'),'$1Your').split(n).join('You')}
 function showLog(){const L=(G&&G.log||[]).slice(0,40);openWin('Diary',L.length?`<ul class="dlog">${L.map(e=>{const p=G.pl.find(q=>e.t.startsWith(q.nm));return `<li>${p?fi('meeple',p.i):'<i></i>'}<span>${esc(youSay(e.t))}</span></li>`}).join('')}</ul>`:'<p class="raim">Nothing has happened yet.</p>')}
 // ---------- new game / continue ----------
-function beginGame(o){UI.lesson=!!(o&&o.lesson);UI.camp=o&&o.camp?o.camp:null;if(o&&!o.camp||!o)o=o||setupOpts();UI.lastOpts=UI.lesson?setupOpts():o;resetUI();DEFSEED=o.seed!=null?o.seed:null;newGame(o);$('#modal').innerHTML='';UI.humanTurns=0;refit(false);showGoal();}
+function beginGame(o){UI.stg=o&&o.stg||null;UI.lesson=!!(o&&o.lesson);UI.camp=o&&o.camp?o.camp:null;if(o&&!o.camp||!o)o=o||setupOpts();UI.lastOpts=UI.lesson?setupOpts():o;resetUI();DEFSEED=o.seed!=null?o.seed:null;newGame(o);$('#modal').innerHTML='';UI.humanTurns=0;refit(false);showGoal();}
 function showGoal(){const o=$('#goal');if(o)o.remove();return;if(UI.coach||UI.tut||UI.sim||!G||!human()||/[?&]scn=/.test(location.search))return;const d=document.createElement('section');d.id='goal';d.setAttribute('aria-label','Goal');
   d.innerHTML='<h2>How you win</h2><p class="gwin">Have the most points when the last tile is laid.</p><ul><li>Put a follower on a road, town or priory.</li><li>Finish it, and you score. Towns pay double.</li><li>Farmers in fields score at the very end.</li></ul><button type="button" id="goalok">Got it, start</button>';
   $('#app').appendChild(d);$('#goalok').addEventListener('click',()=>d.remove())}
 function setupOpts(){setupClamp();   // co: together against the fog, its own tiles only
   const s=UI.setup,np=s.people+s.rivals,seats=[];for(let i=0;i<np;i++)seats.push(i<s.people?'human':'ai');return {np,seats,lv:seats.map(()=>s.co?'hard':s.lv),draw:true,ex:s.co?{co:s.co}:Object.assign({river:s.river,ic:s.ic,tb:s.tb,abb:s.abb},Object.fromEntries(XPBOX.filter(q=>!q.r).map(q=>[q.k,!!s[q.k]])),s.mp?{map:s.map,...(s.vil?{vil:s.vil}:{})}:{}),...(XPBOX.some(q=>q.r&&s[q.k])?{rules:Object.fromEntries(XPBOX.filter(q=>q.r&&s[q.k]).map(q=>[q.k,true]))}:{})}}
 function resetUI(){stopShow();UI.mv=null;{const pi=$('#pinfo');if(pi)pi.remove()}UI.recap="";UI.rv=null;UI.rvLine="";UI.capQ=[];UI.cap=null;UI.capCur=0;clearTimeout(UI.capT);UI.fx.length=0;UI.fxSeen=0;UI.turn=-1;UI.stepKey='';UI.endShown=false;UI.handKey=null;UI.aiT&&clearTimeout(UI.aiT);UI.aiT=0;for(const k in UI.tl)UI.tl[k].remove();UI.tl={};for(const k in UI.mp)UI.mp[k].remove();UI.mp={};$('#ov').innerHTML='';UI.seenInit=false;UI.legal=[];UI.hint=null;UI.hintFig=null;closeMenu()}
-function loadSaved(){const g=savedGame();if(!g)return;resetUI();G=fixSave(g);UI.camp=null;UI.fxSeen=0;UI.fx.length=0;$('#modal').innerHTML='';UI.lastOpts=setupOpts();render();refit(false);if(G.step!=='place'&&G.step!=='fig'){UI.stepKey='';render()}schedAI()}
+function loadSaved(){const g=savedGame();if(!g)return;UI.stg=null;resetUI();G=fixSave(g);UI.camp=null;UI.fxSeen=0;UI.fx.length=0;$('#modal').innerHTML='';UI.lastOpts=setupOpts();render();refit(false);if(G.step!=='place'&&G.step!=='fig'){UI.stepKey='';render()}schedAI()}
 // ---------- gestures: drag to move, pinch / wheel to zoom, tap during a computer turn to speed it up ----------
 function initGestures(){const b=boardEl(),pt=new Map();let last=null;
   const dist=()=>{const a=[...pt.values()];return Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)};
@@ -12618,19 +12857,110 @@ if(document.readyState==='complete')setTimeout(assetsWarm,1200);else addEventLis
 
 </script>
 <script>
-/* ?look=3d: the valley as real country in 3D (trial, off by default). This little piece is all that every player loads: it fetches models/land3d.js
-   (country3d.js + land3d.js, joined by build.py; three.js is in the page already) only when the address asks for it. No WebGL, or the file does not come: today's table stays. */
+/* Shared choice of the 3D look for the games, decided once after the title by start().
+   The 3D file is fetched only when this says so; until then, and whenever 3D is not right, the flat table stays.
+   on: true, false, or 'laptop' (3D only from 1000 px width).
+   Flat at once: ?look=flat, the game has 3D off, or a slow machine was remembered within the last 7 days.
+   Flat later: no WebGL, a software renderer, a missing or late file, a lost context (lost()), or pictures that stay too slow (frame()).
+   ?look=3d tries 3D even where the machine is slow and ignores the memory.
+   The lazy 3D file asks may() first, hands over run(stop, busy), and calls frame() after each picture it draws. */
 (function () { 'use strict';
-  if (new URLSearchParams(location.search).get('look') !== '3d' || typeof THREE === 'undefined') return;
-  try { var gl = document.createElement('canvas').getContext('webgl2'); if (!gl) return; var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch (e) { return; }
-  var s = document.createElement('script'); s.src = 'models/land3d.js?v=3c86a5f0'; s.async = true; document.head.appendChild(s);
+  var m = /[?&]look=([^&#]*)/.exec(location.search || ''), Q = m ? m[1] : '';
+  var KEY = 'gx_flat3_', WEEK = 7 * 864e5;
+  var G = { state: 'idle', why: '', start: start, may: may, run: run, frame: frame, lost: lost };
+  var opts = {}, stopFn = null, busyFn = null, timer = 0, open = false, tiring = false, slow = 16, bad = 0, vis = 0;
+  window.GXL3 = G;
+  document.addEventListener('visibilitychange', function () { vis++; });
+
+  function quiet(why) { G.state = 'flat'; G.why = why; return false; }
+  function call(f, a) { try { if (typeof f === 'function') f(a); } catch (e) { } }
+  function mem() { try { var t = +localStorage.getItem(KEY + opts.id); return !!t && Date.now() - t < WEEK; } catch (e) { return false; } }
+
+  function start(o) {
+    opts = o || {}; G.state = 'idle'; G.why = '';
+    if (Q === 'flat') return quiet('asked');
+    var on = opts.on === 'laptop' ? innerWidth >= 1000 && innerHeight >= 600 : opts.on;   // 'laptop': the phone keeps the flat table
+    if (!on && Q !== '3d') return quiet('off');
+    if (Q !== '3d' && mem()) return quiet('slow before');
+    G.state = 'loading';
+    var go = function () { setTimeout(poll, 250); };
+    if (document.readyState === 'complete') go(); else addEventListener('load', go);
+    return true;
+  }
+  function poll() {
+    if (G.state !== 'loading') return;
+    var ok = false; try { ok = !opts.when || !!opts.when(); } catch (e) { ok = false; }
+    if (ok) checkGL(); else setTimeout(poll, 40);
+  }
+  function checkGL() {
+    var c = null, chip = '', x = null;
+    try { c = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: Q !== '3d' }); } catch (e) { c = null; }
+    if (!c) return flat('no webgl');
+    try { var d = c.getExtension('WEBGL_debug_renderer_info'); chip = String(c.getParameter(d ? d.UNMASKED_RENDERER_WEBGL : c.RENDERER)); } catch (e) { chip = ''; }
+    try { x = c.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch (e) { }
+    if (Q !== '3d' && /swiftshader|llvmpipe|softpipe|software|basic render/i.test(chip)) return flat('software');
+    fetch3d();
+  }
+  function fetch3d() {
+    var s = document.createElement('script');
+    s.src = opts.src; s.async = true;
+    s.onload = function () { clearTimeout(timer); if (G.state === 'loading') { G.state = 'ready'; call(opts.ready); } };
+    s.onerror = function () { flat('missing'); };
+    timer = setTimeout(function () { flat('late'); }, Q === '3d' ? 60000 : 6000);
+    document.head.appendChild(s);
+  }
+  function flat(why) { if (G.state === 'flat') return; G.state = 'flat'; G.why = why; call(opts.flat, why); }
+  function may() { return G.state !== 'flat'; }
+  function run(stop, busy) { stopFn = stop; busyFn = busy; }
+  function lost() { if (G.state === 'flat') return; G.state = 'flat'; G.why = 'lost'; }
+
+  function frame() {
+    if (Q === '3d' || G.state !== 'ready' || open || tiring) return;
+    open = true;
+    var t0 = performance.now(), v = vis, hid = document.hidden, done = false;
+    var end = function () { done = true; open = false; };
+    try {
+      requestAnimationFrame(function () {
+        if (done) return;
+        var gap = performance.now() - t0; end();
+        if (!hid && !document.hidden && v === vis) sample(gap);
+      });
+    } catch (e) { end(); return; }
+    setTimeout(function () { if (done) return; end(); if (!hid && !document.hidden && v === vis) sample(900); }, 900);   // slower than one picture a second counts too
+  }
+  function sample(gap) {
+    slow = slow * .85 + gap * .15;
+    if (slow > 80) bad++; else bad = Math.max(0, bad - 2);
+    if (bad > 45) tire();
+  }
+  function tire() {
+    tiring = true;
+    try { localStorage.setItem(KEY + opts.id, String(Date.now())); } catch (e) { }
+    settle();
+  }
+  function settle() {
+    var b = false;
+    try { b = typeof busyFn === 'function' && !!busyFn(); } catch (e) { b = false; }
+    if (b) { setTimeout(settle, 200); return; }
+    if (G.state !== 'ready') return;
+    G.state = 'flat'; G.why = 'slow';
+    try { if (typeof stopFn === 'function') stopFn(); } catch (e) { }
+  }
+})();
+
+/* 3D is the normal look: the valley as real country in 3D. The shared decision and all ways out stand in shell/gx-look3d.js; DEFAULT_3D = false makes it a trial behind ?look=3d again.
+   This little piece is all that every player loads: models/land3d.js (country3d.js + land3d.js, joined by build.py; three.js is in the page already) is fetched through GXL3. */
+(function () { 'use strict';
+  if (typeof THREE === 'undefined') return;
+  var DEFAULT_3D = true;
+  GXL3.start({ id: 'rampart-and-vine', on: DEFAULT_3D, src: 'models/land3d.js?v=e7dc4115' });
 })();
 
 </script>
 <script>
 // Rampart & Vine: scenario tutorials on the shared engine (shell/gx-scenario-tutor.js, docs shell/GXST.md, spec orch/TUTORIAL-SPEC.md).
 // Each lesson builds a small real position (pre-placed tiles and followers), gives the player one tile, one goal, and judges the real game.
-// The old forced-tap tutorial (tutor.js) is retired: tutStart() now opens this picker. Nothing here is ever saved over a real game.
+// The way in is the first game in four stages (stages.js); this picker is "Practise one rule" in the menu. Nothing here is ever saved over a real game.
 // Rules and the lesson that teaches each (the rest of the rules sit in the Help cards, see hlp.js HLP_RULES):
 //   match edges, turn the tile ........ fit        one follower per turn, claim before you finish ... claim
 //   finished town 2 a tile, banner +2 .. town       priory 9 when eight tiles ring it ................ priory
@@ -13464,7 +13794,7 @@ const BXP = (() => {
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
-  var BUILD = '05d5be4a78bf03c71f1510b90116a1c5', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
+  var BUILD = 'cfc733d242eef946e7726281233c4d72', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
   var SKIP = '[data-gxdev]';
 
   window.__devState = function () {

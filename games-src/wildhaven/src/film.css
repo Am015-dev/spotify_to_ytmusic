@@ -1,0 +1,27 @@
+/* The two short films (film.js): the button on the title, the panel, the player */
+#wh-film { box-sizing: border-box; width: min(760px, 94vw); max-width: none; max-height: 96dvh; padding: 0; border: 6px solid #e9b777; border-radius: 26px; background: #fffaf0; color: var(--ink); overflow: hidden; flex-direction: column; }
+#wh-film[open] { display: flex; }
+#wh-film::backdrop { background: rgba(74, 53, 64, .6); }
+.whv-hd { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 8px 4px 20px; }
+.whv-hd h2 { margin: 0; font: 400 var(--t4)/1.2 var(--head); color: #2f7642; }
+.whv-x { flex: none; width: 48px; height: 48px; border: 0; border-radius: 50%; background: #fdeed6; color: inherit; font-size: 30px; line-height: 1; cursor: pointer; }
+.whv-body { flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 14px; padding: 8px 16px 16px; overflow: auto; }
+.whv-row { flex: none; display: flex; align-items: center; gap: 18px; padding: 10px; border: 0; border-radius: 20px; background: #fdeed6; box-shadow: 0 5px 0 #ecd3ae; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.whv-row img { flex: none; width: 45%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; background: #d9efc4; }
+.whv-row b { display: block; font: 400 var(--t4)/1.2 var(--head); }
+.whv-row small { display: block; margin-top: 6px; font-size: var(--t2); }
+.whv-film { flex: 0 1 auto; min-height: 0; width: 100%; background: #fffaf0; border-radius: 12px; object-fit: contain; }
+.whv-film[hidden] { display: none; }
+.whv-end { flex: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.whv-end[hidden] { display: none; }
+.whv-end p { flex: 1 0 100%; margin: 20px 0; font-size: var(--t3); text-align: center; }
+.whv-end button { flex: 1 1 140px; min-height: 52px; font-size: var(--t3); }
+#wh-film:has(video:not([hidden])) { width: min(1180px, 96vw); }
+.wh-start .wh-big.wh-watch { min-height: 54px; }
+@media (max-width: 899px) {
+  #wh-film, #wh-film:has(video:not([hidden])) { width: 100vw; height: 100dvh; max-height: none; margin: 0; border: 0; border-radius: 0; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+  .whv-body { flex: 1 1 auto; } .whv-body:has(video) { padding: 0 0 8px; gap: 8px; } .whv-film { flex: 1 1 0; border-radius: 0; } .whv-end { padding: 0 12px; }
+  .whv-row { flex-direction: column; align-items: stretch; gap: 8px; } .whv-row img { width: 100%; }
+}
+@media (max-width: 899px) and (max-height: 669px) { .wh-start .wh-tile { min-height: 80px; padding-block: 6px; gap: 2px; } .wh-start .wh-tic { width: 26px; height: 26px; } .wh-start .wh-tbox, .wh-start .wh-bigs { gap: 9px; } .wh-start .wh-big.wh-watch { min-height: 48px; padding-block: 2px; } }
+@media (max-width: 899px) and (max-height: 600px) { .wh-start .wh-big.wh-pulse { min-height: 56px; } .wh-start .wh-bigs { flex-flow: row wrap; } .wh-start .wh-big { flex: 1 1 100%; } .wh-start .wh-big.wh-watch, .wh-start .wh-watch + .wh-big { flex: 1 1 40%; min-width: 0; min-height: 60px; padding-inline: 6px; } }

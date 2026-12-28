@@ -735,10 +735,10 @@ function showTitle() {
   st.innerHTML = '<div class="tcard"><div class="tban">' + titleTiles() + '</div><h1 class="logo">Wildmark</h1><p class="tag">Grow a wild valley. Settle its animals.</p>' +
     '<div class="tbot">' +
     (sv ? '<button type="button" class="big" id="resumeB">Resume game</button>' : '') +
-    (UI.prefs.first ? '' : '<button type="button" class="' + (sv ? 'ab wide tplay' : 'big') + '" id="firstB">First game<small>learn while you play, in 4 stages</small></button>') +
+    (UI.prefs.first ? '' : '<button type="button" class="' + (sv ? 'ab wide tplay' : 'big') + '" id="firstB">First game: learn in 4 stages</button>') +
     '<button type="button" class="' + (sv || !UI.prefs.first ? 'ab wide tplay' : 'big') + '" id="playB">Play<small>' + (tb === 1 ? 'solo: beat your best valley' : 'against ' + (tb - 1) + ' computer ranger' + (tb > 2 ? 's' : '')) + (c.cards === 'scen' ? '' : ', ' + xWord(c)) + '</small></button>' +
     (window.GXT ? GXT.menuHTML({ game: 'wildmark', first: !UI.prefs.played, sub: false, cls: 'ab wide tnew', launch: function () { tutStart(); } }) : '') +
-    '<div class="trow">' + (UI.prefs.first ? '<button type="button" class="ab" id="firstB">First game<small>in 4 stages</small></button>' : '') + '<button type="button" class="ab tstory" id="storyB">Journey<small>' + (n ? n + ' of ' + CAMPAIGN.chapters.length + ' stops' : 'Where did they all go?') + '</small></button><button type="button" class="ab" data-act="trail">Trail<small>' + WM.trail(trailData()).base.n + ' of 50 steps</small></button><button type="button" class="ab" id="howB">How to play</button></div>' +
+    '<div class="trow">' + (UI.prefs.first ? '<button type="button" class="ab" id="firstB">First game: learn in 4 stages</button>' : '') + '<button type="button" class="ab tstory" id="storyB">Journey<small>' + (n ? n + ' of ' + CAMPAIGN.chapters.length + ' stops' : 'Where did they all go?') + '</small></button><button type="button" class="ab" data-act="trail">Trail<small>' + WM.trail(trailData()).base.n + ' of 50 steps</small></button><button type="button" class="ab" id="howB">How to play</button></div>' +
     '<div class="tlinks"><button type="button" class="tlink" id="quickB">Game options: ' + rv + ' \u25BE</button><button type="button" class="tlink" data-bx-open>Boxes and cards</button></div></div></div>';
 }
 // the title shows the game's own pieces: a few land tiles with their animals, on the wooden table

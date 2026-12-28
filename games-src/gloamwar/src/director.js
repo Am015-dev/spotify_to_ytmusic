@@ -270,7 +270,7 @@ DIR.stage = function (m, byAI, auto) {
     DIR.push({ kind: 'roll', roll: 1, side: T2.me(), cap: 'Your dice. They stay here until you use them', rids: [], dur: 1100 });
     DIR.push({ kind: 'roll', roll: 2, side: other(T2.me()), cap: foe, rids: [], dur: 1100 }); return true;
   }
-  if (byAI && SIMPLE.skip) return false;   // Skip to my turn: the rest is applied at once
+  if (byAI && SIMPLE.skip) { if (p.cap && p.pri >= 4) DIR.turnShots.push({ rids: p.rids, cap: p.cap, moves: p.moves, kind: p.moves.length ? 'march' : 'event' }); return false; }   // Skip to my turn: the rest is applied at once, and still told by the banner
   if (p.round && p.round.B) {   // a battle round: 2 shots on the region (both sides roll / the losses)
     var to = p.round.to || (G.pend && G.pend.d && G.pend.d.to), B = p.round.B, as = p.round.as || (G.pend && G.pend.d && G.pend.d.as) || side, from = p.round.from || G.pend && G.pend.d && G.pend.d.from;
     var me = T2.me(), bb = T2.sceneB(null, { to: to, from: from, as: as, B: B }), ba = bb && bArmies(G, bb), cap2 = function (n, a) { return n == null || !a ? n : Math.min(n, units(a)); }, tA = cap2(B.takenA, ba && ba.att), tD = cap2(B.takenD, ba && ba.def), myLoss = as === me ? tA : tD, foeLoss = as === me ? tD : tA, nm = rn(to);
@@ -280,7 +280,7 @@ DIR.stage = function (m, byAI, auto) {
     return true;
   }
   if (byAI && m.t === 'die' && !p.cap && /^(draw|skip)$/.test(m.a)) {   // his small moves are seen too: which die, and what he did with it
-    DIR.push({ kind: 'event', side: side, cap: T2.rival() + (m.a === 'draw' ? ' draws a card' : ' gives a die away'), rids: [], m: m, byAI: byAI, auto: auto, dur: 250, note: '', die: p.die, moves: [] }); return true;
+    DIR.push({ kind: 'event', side: side, cap: T2.rival() + (m.a === 'draw' ? ' draws a card' : ' sets a die aside, unused'), rids: [], m: m, byAI: byAI, auto: auto, dur: 250, note: '', die: p.die, moves: [] }); return true;
   }
   var silent = !p.cap || (!p.rids.length && p.pri < 5) || p.battle && !byAI && T2.bs && T2.bs.threw;   // my attack: the field of battle is open already
   if (silent) {   // a die choice or a step nobody needs to watch: it starts the next shot (its actor joins that frame)

@@ -85,7 +85,7 @@ TN.whyTo = function (from, to) {
 };
 TN.why = function (rid) {
   var me = T2.me(), up = T2.sel >= 0 ? G.dice[me][T2.sel] : null, mine = armyAt(G, rid, me), foe = armyAt(G, rid, other(me)), w = up && DICE.word(up), n = REG[rid].nat;
-  if (foe) { var near = adj(rid).filter(function (r) { return armyAt(G, r, me); }); return near.length ? near.some(function (r) { return canAttackFrom(G, me, r); }) ? 'Touch your army next to it first, then this one' : TN.the(natsIn(G.A[near[0]])[0]) + ' stand next to it, but they are not at war' : ''; }
+  if (foe) { var near = adj(rid).filter(function (r) { return armyAt(G, r, me); }); return near.length ? near.some(function (r) { return canAttackFrom(G, me, r); }) ? 'Touch your army next to it first, then this one' : TN.the(natsIn(G.A[near[0]])[0]) + ' stand next to it, but they are not at war' : TW.mine() ? 'No army of yours stands next to it' : ''; }
   var cap = Object.keys(G.pol).filter(function (q) { return natSide(q) === me && T2.capOf(q) === rid && G.pol[q].s; })[0];
   if ((up === 'M' || up === 'X') && cap && !G.pol[cap].a && G.pol[cap].s === 1) return TN.the(cap) + ' still sleeps, one step from war. A hero who comes here wakes it, or an attack';
   if (mine) {
@@ -135,10 +135,10 @@ TN.aim = function (line) {
 // ---------------------------------------------------------------- the six phases of a round, always on the table
 TN.PH = ['Cards', 'Relic', 'Watch', 'Roll', 'Actions', 'Victory'];
 TN.strip = function () {
-  var sh = document.getElementById('phSheet'); if (!sh) return; var e = T2.el('dkPhase', 'button', sh), s = DIR.cur, i = s && s.ph != null ? s.ph : s && s.roll ? 3 : T2.phase().i, h = '<b>Round ' + G.turn + '</b>' + TN.PH.map(function (w, k) { return '<i class="' + (k === i ? 'now' : k < i ? 'past' : '') + '">' + w + '</i>'; }).join('');
+  var sh = document.getElementById('phSheet'); if (!sh) return; var fs = FG.bar(), e = T2.el('dkPhase', 'button', sh), s = DIR.cur, i = s && s.ph != null ? s.ph : s && s.roll ? 3 : T2.phase().i, h = fs + '<b>Round ' + G.turn + '</b>' + TN.PH.map(function (w, k) { return '<i class="' + (k === i ? 'now' : k < i ? 'past' : '') + '">' + w + '</i>'; }).join('');
   h += SEATS.strip();
-  e.type = 'button'; e.hidden = !TN.on(); if (e._h !== h) { e._h = h; e.innerHTML = h; e.setAttribute('aria-label', 'Round ' + G.turn + ', phase ' + TN.PH[i] + '. Tap for the rules of a round'); }
-  e.onclick = function (ev) { ev.stopPropagation(); if (DIR.busy() || G.pend || SIMPLE.pending) return; if (window.BOOK) BOOK.open(T2.PAGE[T2.STEPS[i][0]] || 'turn'); };
+  e.type = 'button'; e.classList.toggle('fst', !!fs); e.hidden = !TN.on(); if (e._h !== h) { e._h = h; e.innerHTML = h; e.setAttribute('aria-label', 'Round ' + G.turn + ', phase ' + TN.PH[i] + '. Tap for the rules of a round'); }
+  e.onclick = function (ev) { ev.stopPropagation(); if (ev.target.closest('.stg') && !DIR.busy() && !G.pend) return FG.show('open'); if (DIR.busy() || G.pend || SIMPLE.pending) return; if (window.BOOK) BOOK.open(T2.PAGE[T2.STEPS[i][0]] || 'turn'); };
 };
 TN.round = function () {   // the end of a round and the start of the next one are seen: who holds how many points, then the new cards
   if (!TN.on() || UI.fast) return; var id = G.rs0 || G.seed, k = G.turn; if (k === 1) { TN.id = id; TN.t = 1; return; } if (TN.id !== id || k < TN.t) { TN.id = id; TN.t = k; return; } if (k === TN.t) return; TN.t = k;
