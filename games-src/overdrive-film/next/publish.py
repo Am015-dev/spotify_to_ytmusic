@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Coordinator only (owner's yes, 28 Dec): builds next/*.js onto the original and puts it live in games/mainhattan-overdrive/index.html.
-Way back: copy ../original/index.html and offline.json over the live ones. usage: python3 games-src/overdrive-film/next/publish.py [--write]"""
+Way back: copy ../vendor/original/index.html and offline.json over the live ones. usage: python3 games-src/overdrive-film/next/publish.py [--write]"""
 import pathlib, subprocess, sys
 H = pathlib.Path(__file__).resolve().parent; R = H.parents[2]; ST = R / 'games-src/.staging/overdrive-next/index.html'
 subprocess.run([sys.executable, H / 'build.py'], check=True)
