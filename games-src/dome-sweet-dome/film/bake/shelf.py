@@ -21,12 +21,13 @@ def tin(atlas):
     """printed sheet metal: the game's own print, lacquer on top, chipped at the edges, small dents, grime in the seams"""
     g = M.G('tin'); im = bpy.data.images.load(atlas, check_existing=True); print_ = g.X('ShaderNodeTexImage', {0: g.X('ShaderNodeUVMap', uv_map='uv')}); g.t.nodes['Image Texture'].image = im
     col = g.mix(1., print_, g.X('ShaderNodeAttribute', attribute_name='Col'), 'MULTIPLY'); mr = g.X('ShaderNodeSeparateXYZ', {0: g.X('ShaderNodeAttribute', attribute_name='mr', out=1)}, out=0); ro = g.X('ShaderNodeSeparateXYZ', {0: g.X('ShaderNodeAttribute', attribute_name='mr', out=1)}, out=1)
+    col0 = col; rgb = [g.X('ShaderNodeSeparateColor', {0: col}, out=q) for q in (0, 2)]; win = g.math('MULTIPLY', g.ramp(rgb[0], .93, .98), g.math('MULTIPLY', g.ramp(rgb[1], .12, .16), g.ramp(rgb[1], .40, .32)))   # the lamp yellow of the windows: somebody is at home
     big = g.noise(k=2.6, d=3); fine = g.noise(k=16, d=7, rough=.7); col = g.mix(1., col, g.mix(g.ramp(big, .3, .7), (.72, .69, .66), (1.02, 1., .97)), 'MULTIPLY'); col = g.mix(g.ramp(g.ao(.13), .15, .85), g.mix(1., col, (.16, .11, .09), 'MULTIPLY'), col)
-    col = g.X('ShaderNodeGamma', {0: col, 1: 1.3})   # the film curve takes colour out: give it back here
-    chip = g.math('MULTIPLY', g.edge(.026), g.ramp(g.noise(k=11, d=6, rough=.7), .50, .56)); spot = g.ramp(g.noise(k=7, d=9, rough=.75), .715, .725); chip = g.math('MAXIMUM', chip, spot); rust = g.ramp(fine, .5, .62)
-    col = g.mix(chip, col, g.mix(rust, (.34, .30, .26), (.15, .06, .025))); scr = g.ramp(g.noise((50, 3, 24), 2.2, 3, .3), .70, .74, 0, .35); col = g.mix(scr, col, (.55, .50, .42)); col = g.mix(g.math('MULTIPLY', g.up(), g.ramp(big, .3, .75, .04, .20)), col, M.DUST)
+    col = g.X('ShaderNodeGamma', {0: col, 1: 1.45})   # the film curve takes colour out: give it back here
+    chip = g.math('MULTIPLY', g.edge(.045), g.ramp(g.noise(k=6, d=6, rough=.7), .47, .52)); spot = g.ramp(g.noise(k=3.2, d=9, rough=.72), .665, .675); chip = g.math('MAXIMUM', chip, spot); rust = g.ramp(fine, .5, .62)
+    col = g.mix(chip, col, g.mix(rust, (.34, .30, .26), (.15, .06, .025))); scr = g.ramp(g.noise((50, 3, 24), 2.2, 3, .3), .70, .74, 0, .35); col = g.mix(scr, col, (.55, .50, .42)); col = g.mix(g.math('MULTIPLY', g.up(), g.ramp(big, .3, .75, .02, .12)), col, M.DUST)
     met = g.math('MAXIMUM', mr, g.math('MULTIPLY', chip, .8)); r = g.math('ADD', g.math('MULTIPLY', ro, .62), g.ramp(big, .3, .8, .0, .16)); dent = g.noise(k=3.1, d=2); h = g.math('SUBTRACT', g.math('MULTIPLY', dent, 1.6), g.math('MULTIPLY', chip, .25))
-    return g.done(g.bsdf(col, r, met, g.bump(h, .5, .05, g.X('ShaderNodeBevel', {'Radius': .014}, samples=2)), Coat_Weight=.55, Coat_Roughness=.13))
+    return g.done(g.bsdf(col, r, met, g.bump(h, .5, .05, g.X('ShaderNodeBevel', {'Radius': .03}, samples=3)), Coat_Weight=.9, Coat_Roughness=.09, Emission_Color=col0, Emission_Strength=g.math('MULTIPLY', win, 2.6)))
 @M.memo
 def dust(a='#6f6686', b='#38304c'):
     """moon dust: flocked, a little glitter"""
@@ -37,8 +38,8 @@ def shellglass():
     g = M.G('shell'); return g.done(g.X('ShaderNodeBsdfRefraction', {0: (.985, .995, 1.), 1: 0., 'IOR': 1.45}))
 @M.memo
 def mirror():   # only what the glass throws back; laid over the pieces by the page
-    g = M.G('mirror'); sm = g.ramp(g.noise(k=1.3, d=7, dist=1.2, rough=.7), .52, .78, .0, .10)
-    return g.done(g.X('ShaderNodeMixShader', {0: g.X('ShaderNodeFresnel', {0: 1.42}), 1: g.X('ShaderNodeBsdfTransparent'), 2: g.X('ShaderNodeAddShader', {0: g.X('ShaderNodeBsdfGlossy', {0: (1, 1, 1), 1: .012}), 1: g.X('ShaderNodeBsdfGlossy', {0: g.mix(sm, (0, 0, 0), (1, 1, 1)), 1: .32})})}))
+    g = M.G('mirror'); f = g.math('MULTIPLY', g.X('ShaderNodeFresnel', {0: 1.42}), g.math('SUBTRACT', 1., g.geo.outputs['Backfacing']))   # the near wall only
+    return g.done(g.X('ShaderNodeMixShader', {0: f, 1: g.X('ShaderNodeBsdfTransparent'), 2: g.X('ShaderNodeBsdfGlossy', {0: (1, 1, 1, 1), 1: .012})}))
 @M.memo
 def turned(col='#b8842f', rough=.2):
     """turned brass: fine rings from the lathe, tarnish in the hollows, rubbed bright on the edges, a few stains"""
@@ -164,9 +165,9 @@ def lamp(s, tall):
 def lights(s, tall):
     sc = bpy.context.scene; w = sc.world = bpy.data.worlds.new('w'); w.use_nodes = True; bg = w.node_tree.nodes.get('Background') or w.node_tree.nodes.new('ShaderNodeBackground'); bg.inputs[0].default_value = (.13, .20, .42, 1); bg.inputs[1].default_value = .16
     def area(n, p, size, e, col, to, spread=math.pi): l = bpy.data.lights.new(n, 'AREA'); l.shape = 'DISK'; l.size = size; l.energy = e; l.color = col; l.spread = spread; o = link(bpy.data.objects.new(n, l)); o.location = p; o.rotation_euler = (Vector(p) - Vector(to)).to_track_quat('Z', 'Y').to_euler(); return o
-    s.key = area('key', (-8.2, 10.5, 8.5), 1.7, 2350, (1, .74, .46), (.3, -1.2, .3), .95); s.cool = area('cool', (8, 6, -10), 6., 1300, (.36, .54, 1), (0, 0, 0)); s.front = area('front', (6, 5, 16), 9., 300, (.55, .70, 1), (1, -1, 0)); s.key.visible_glossy = False
+    s.key = area('key', (-8.2, 10.5, 8.5), 1.7, 1750, (1, .74, .46), (.3, -1.2, .3), .95); s.cool = area('cool', (8, 6, -10), 6., 1300, (.36, .54, 1), (0, 0, 0)); s.front = area('front', (6, 5, 16), 9., 300, (.55, .70, 1), (1, -1, 0)); s.key.visible_glossy = False
     s.shelfl = area('shelfl', (-1.5 if tall else 5.8, s.shelf + 5.5, 1.5), 1.6, 330, (1, .74, .46), (-2.2 if tall else 5.8, s.shelf + .6, BACKZ), 1.5); s.shelfl.visible_camera = s.shelfl.visible_glossy = False
-    b = bpy.data.lights.new('in', 'POINT'); b.energy = 20; b.color = (1, .72, .42); b.shadow_soft_size = .5; s.inn = link(bpy.data.objects.new('in', b)); s.inn.location = (-.6, 2.1, .9); s.inn.visible_glossy = s.inn.visible_camera = s.inn.visible_transmission = False; s.key.visible_camera = False
+    b = bpy.data.lights.new('in', 'POINT'); b.energy = 10; b.color = (1, .72, .42); b.shadow_soft_size = .5; s.inn = link(bpy.data.objects.new('in', b)); s.inn.location = (-.6, 2.1, .9); s.inn.visible_glossy = s.inn.visible_camera = s.inn.visible_transmission = False; s.key.visible_camera = False
     k = Kit(); g = M.G('pane'); e = g.done(g.X('ShaderNodeEmission', {0: (.62, .78, 1, 1), 1: 5.})); [k.box(-9.5 + x * 1.75, 8.2 + y * 2.3, 15 - x * .5, 1.6, 2.1, .05, e, (.5, .55, 0), b=0) for x in (0, 1) for y in (0, 1)]; w1 = g2 = M.G('card1'); w1 = g2.done(g2.X('ShaderNodeEmission', {0: (1, .62, .30, 1), 1: 5.5})); g3 = M.G('card2'); w2 = g3.done(g3.X('ShaderNodeEmission', {0: (.40, .56, 1, 1), 1: 2.2}))
     k.box(-15, 1.5, 7, .1, 11, 5, w1, (0, .1, 0), b=0); k.box(-4, -1.5, 23, 3.2, 9, .1, w1, (0, .3, 0), b=0); k.box(14, 3, 6, .1, 12, 3, w2, (0, -.3, 0), b=0); s.pane = k.obj('pane'); s.pane.visible_camera = s.pane.visible_diffuse = s.pane.visible_shadow = False   # a window behind us: seen only in glass and brass
 def haze(s):   # only the air in the lamp's beam, all else black; the page's picture gets it added in light
