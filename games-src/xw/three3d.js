@@ -385,12 +385,15 @@ function rockMesh(o,idx){const seed=Math.round(o.x*7+o.y*13)+idx*101;const gr=gl
 // the engine hum (GA sample 'engine_loop') plays while any ship flies a maneuver; one copy at most, faded in and out
 function engineBed(on){if(on===!!V3.engOn)return;V3.engOn=on;if(typeof sndEngine==='function')sndEngine(on)}
 // ---- sync the scene with G ----
+// the guard, once per change of the game: why a ship that lives has no model to see ('' = it has one). What it put back stands in the bug note (dev.js)
+function lostModel(s,m){const U=m.userData,a=V3.anim[s.id];return U.spent?'its hull had come apart':a&&a.boom?'its end was still playing':!U.mdl.visible?'its hull was hidden':m.parent!==V3.root?'it was out of the scene':''}
 function sync3D(){if(!V3.on||!G)return;matFit();if(PH)PH.wake();
-  const gid=G.seed+':'+G.ships.length+':'+G.rocks.length+(G.turned?':t':'')+(G.ms&&G.ms.rk||'');if(V3.gid!==gid){V3.gid=gid;V3.keep={};for(const k in V3.ships)V3.root.remove(V3.ships[k]);V3.ships={};V3.rocks.forEach(r=>V3.root.remove(r));V3.rocks=[];V3.anim={};V3.later=[];setMatColors();
+  const gid=G.seed+':'+G.ships.length+':'+G.rocks.length+(G.turned?':t':'')+(G.ms&&G.ms.rk||'');/* another game object is another battle, also with the same dice (Retry of a lesson, a loaded round): a hull that broke apart there must not come back. Only an online guest gets a new object for the same battle */if(V3.gid!==gid||V3.g!==G&&!(typeof NET!=='undefined'&&NET.role==='client')){V3.gid=gid;V3.keep={};V3.hitAt={};for(const k in V3.ships)V3.root.remove(V3.ships[k]);V3.ships={};V3.rocks.forEach(r=>V3.root.remove(r));V3.rocks=[];V3.anim={};V3.later=[];if(XWF.act)XWF.act.reset();setMatColors();
     G.rocks.forEach((o,i)=>{const m=o.sat?new THREE.Group():o.wreck?wreckMesh(o):o.deb?debrisMesh(o):rockMesh(o,i);V3.root.add(m);V3.rocks.push(m)})}
-  V3.bombs=V3.bombs||{};const live=new Set((G.bombs||[]).map(t=>t.id));for(const id in V3.bombs)if(!live.has(id)){V3.root.remove(V3.bombs[id]);delete V3.bombs[id]}
+  V3.g=G;V3.bombs=V3.bombs||{};const live=new Set((G.bombs||[]).map(t=>t.id));for(const id in V3.bombs)if(!live.has(id)){V3.root.remove(V3.bombs[id]);delete V3.bombs[id]}
   for(const t of (G.bombs||[]))if(!V3.bombs[t.id]){V3.bombs[t.id]=bombMesh(t);V3.root.add(V3.bombs[t.id])}
-  for(const s of G.ships){let m=V3.ships[s.id];if(!m){m=V3.ships[s.id]=shipMesh(s);V3.root.add(m);m.position.copy(W(s.x,s.y));m.rotation.y=s.h}
+  for(const s of G.ships){let m=V3.ships[s.id];const why=m&&s.alive&&lostModel(s,m);if(why){if(XWF.act)XWF.act.reset(s.id);V3.root.remove(m);delete V3.anim[s.id];m=null;V3.back=(V3.back||0)+1;(V3.backLog=V3.backLog||[]).push(`round ${G.round} ${G.phase}: ${s.id} ${s.name} put back, ${why}`);if(V3.backLog.length>10)V3.backLog.shift()}
+    if(!m){m=V3.ships[s.id]=shipMesh(s);V3.root.add(m);m.position.copy(W(s.x,s.y));m.rotation.y=s.h}
     m.visible=s.alive||(V3.anim[s.id]&&V3.anim[s.id].boom)||!!(V3.keep&&V3.keep[s.id]);if(!XWF.act&&m.userData.mdl&&m.userData.mdl.damage)at(s.id,()=>{const h=hullDmg(s);m.userData.mdl.damage(!h?0:h*2>=s.hull?2:1)});if(!V3.anim[s.id]){m.position.copy(W(s.x,s.y));m.rotation.y=s.h}}
   drainFx();drawGuides();tags3D()}
 // hits land when the bolt arrives: effects on a ship that was just shot at are delayed until then
