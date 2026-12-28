@@ -49,7 +49,8 @@ Good only if the first and the last picture really match and nothing in the set 
 - Open, look it up at Google before a game with such a clip is SOLD: the commercial terms of the owner's plan. Several sites say every clip carries an invisible mark; a visible mark may have to be switched off.
 
 ## 5. What we already know
-- The example film (path traced taxi chase) needs 1.5 to 2 s a picture on a strong PC: never live. Our way out is the still camera.
+- The example film uses NO Blender, no models, no textures: city, cars, materials and its own path tracer are written in code (about 2,200 lines, C++ and Vulkan, on a graphics card that can trace rays). It needs 1.5 to 2 s a picture there: never live.
+  Our machines have no graphics card, so Blender's Cycles is only our stand-in for its renderer. Second way on trial since 28 Dec: our own renderer in the page (`redline-rally/film-code/`), which uses the player's graphics card.
 - Blender 5.3 as a Python module runs on the workers' machines: 8 s for a simple 804x1340 picture on 4 cores. A film of 4 s at 24 pictures a second is about 100 pictures: a quarter of an hour if the scene stays that simple, much longer with fog and glass (?).
 - What made the look trials of 28 Dec good: one material seen at first sight, one joke in every figure, one line of text, the camera still, a second worker for the rules.
 - Weak points each time: tall or many figures hide numbers; the picture and the line say different things; nobody tried a real phone.
