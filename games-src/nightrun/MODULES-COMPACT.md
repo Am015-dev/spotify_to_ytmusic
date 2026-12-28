@@ -29,7 +29,7 @@ arthooks|9|literal id table for fx/fg/wpmount/wp/rule/rx/ui pictures pl|-
 flavor|25|run-and-gun flavour for the shooter|flavor,flavor
 footart|20|ON-FOOT ART: window.FA (the street stage's pictures). Inert |-
 footen|29|on-foot street stage enemies + boss library (W3). Pure data |-
-foot|73|on-foot street stage engine|foot,foot
+foot|74|on-foot street stage engine|foot,foot
 footstage|24|the old on-foot stage (7 sections, Warden gate; runs only wi|footstage,footstage
 streetlook|31|on-foot street look on phones: one world scale, portrait lay|streetlook,streetlook
 footq|7|on-foot quality: sprites preloaded before the run starts, no|-
@@ -65,13 +65,13 @@ choices|9|build pressure and real choices (default OFF)|build2,build2
 bossmoves|42|boss movesets: verbs (vd), telegraphs, per-boss lists|bossmoves,bossmoves
 bossvis|15|bosses look different in each phase|bossvis,bossvis,first30+
 powlevels|19|power-up levels + five new shooter power-ups|pw3,pw3
-abilities|13|DASH charges and EMP as abilities (beat bonus, refund)|abil,abil
+abilities|15|DASH charges and EMP as abilities (beat bonus, refund)|abil,abil
 forge|21|weapon forge: combine, sockets, presets (data, actions)|forge,forge
 inventory|14|inventory + loadout screen (Garage FORGE tab)|forge,forge
 forgeui|25|forge screen, step by step|forgeui,forgeui
 forgeone|28|one-screen phone forge: bench + ship slot bar + swipe strip,|forge2,forge2
 counter|12|threats that make DASH and EMP the answer|-
-timing|12|DASH/EMP as beat-and-window decisions|timing,timing
+timing|11|DASH/EMP as beat-and-window decisions|timing,timing
 visible|3|enemies live long enough to be seen and fought|vis,vis
 grit|10|slower EMP meter, tougher varied enemies|grit,grit,gritBoss
 density|6|per-stage budget of enemy bullets on screen|density,density
@@ -119,13 +119,14 @@ explain|26|every fly-stage visual is explained: first-appearance captio|explain,
 calm|6|a calm playfield: rule banners small in the top band, thin s|-
 waves|21|stages 1-6 play named waves with one idea each, a breather b|gold
 nocaps|9|no caption, hint bubble or info box while a stage is played;|nocaps,nocaps
-c|35|the hint bubble: wraps to two lines and stays inside the scr|-
+c|36|the hint bubble: wraps to two lines and stays inside the scr|-
 sw|7|Mainhattan Nightrun service worker (B30). Built by parts/bui|-
 alive|8|wave foes act: fast swoop in, weave and reposition, slide to|alive,alive
 artfix|4|wiring fixes for painted art: flat backgrounds keyed out at |artfix,artfix
 athens2|11|NOT BUILT since 22 Oct 2026 (C5: procedural Athens fallback |-
 bossfix|2|boss arena textures tiled at native size (not one 128 px pic|bossfix,bossfix
 cleanlook|2|the picture looks painted, not pasted: no light discs behind|clean,clean
+film|15|the film look (owner, 28 Dec 2026: "Nightrun replace with th|-
 flysfx|11|flight sound set (player shots by weapon type and level, ene|flysfx,flysfx
 focus|5|FOCUS MODE: the title offers FLIGHT, ON FOOT, SETTINGS only |focus,focus
 footlab|21|LAB > ON FOOT: the Zeil street stage in a sandbox (jump to a|footlab,footlab,footlab
@@ -139,8 +140,8 @@ lazyart|2|pictures load when the game first needs them, not all at onc|lazyart,l
 library|4|the owner's whole music library is used: one song per story |library,library
 multhud|4|R3, the score multiplier is on screen in HUD Minimal (flight|multhud
 preload|6|a flight stage does not start until its ship sheets, backdro|preload,preload
-pure|19|?pure=1: the flight frame is only the owner's pictures drawn|purelook,purelook,pure
-pureboss|11|?pure=1 bosses, gate pylons and enemy shots from the owner's|purelook,pure
+pure|20|?pure=1: the flight frame is only the owner's pictures drawn|purelook,purelook,pure
+pureboss|13|?pure=1 bosses, gate pylons and enemy shots from the owner's|purelook,pure
 purefoot|20|the street drawn with the owner's art only: painted backdrop|footmove,footmove,footmove
 puremusic|14|the song plays clean, nothing filters, ducks, cuts or covers|pure,pure
 slice|8|stages 1-3 (Normal story) play a hand-authored, bar-timed sc|slice,slice

@@ -34,6 +34,7 @@ void fmSkin(vec2 u,float px,inout vec2 b,inout float r,inout float wear){
 #ifdef FILM_ROAD
 uniform sampler2D tFilmPrev; uniform mat4 mFilmPrev; uniform float uFilmMir; float fmPud=0.;
 float fmFbm(vec2 p){return fmN(p)*.5+fmN(p*2.13+7.)*.28+fmN(p*4.7+3.)*.15+fmN(p*9.9)*.07;}
+float fmTwo(vec2 p){return fmN(p)*.58+fmN(p*2.13+7.)*.42;}   // two waves instead of four, from step 2 on
 /* what a puddle shows: the last picture, looked up where the mirror ray stands 45 m out. Outside of that picture the reflection cube stays */
 vec3 fmMirror(vec3 e){ if(uFilmMir<.5||fmPud<.01)return e; vec3 V=(vec4(-vViewPosition,0.)*viewMatrix).xyz,d=normalize(V); vec3 n=normalize(vec3(fmN(vFilm.xz*2.3)-.5,34.,fmN(vFilm.xz*2.3+9.)-.5)); vec4 q=mFilmPrev*vec4(cameraPosition+V+reflect(d,n)*45.,1.); if(q.w<=0.)return e; vec2 s=q.xy/q.w*.5+.5; vec2 k=smoothstep(vec2(0.),vec2(.08),s)*smoothstep(vec2(0.),vec2(.08),1.-s); return mix(e,min(texture2D(tFilmPrev,s).rgb,vec3(6.)),k.x*k.y*fmPud); }
 #endif
@@ -64,12 +65,12 @@ vec3 fmMirror(vec3 e){ if(uFilmMir<.5||fmPud<.01)return e; vec3 V=(vec4(-vViewPo
   C.normal_fragment_maps += `
 #if defined( STANDARD ) && defined( FILM_ROAD )
 /* road: worn dark tiles of 4 studs, the game's own lines rubbed off in places, water where the ground is low */
-{ vec3 fmP=cameraPosition+(vec4(-vViewPosition,0.)*viewMatrix).xyz,fmUp=(vec4(normal,0.)*viewMatrix).xyz; vec2 w=fmP.xz/.32,s=vec2(4.),id=floor(w/s),q=w-id*s-s*.5,d=s*.5-abs(q); float px=max(length(dFdx(w)),length(dFdy(w))),f=smoothstep(.9,.15,px),k=fmH(id),big=fmFbm(w*.045+3.),mid=uFilm.x<1.5?fmFbm(w*.8):.5;
-  vec3 c=diffuseColor.rgb; float hi=max(c.r,max(c.g,c.b)),paint=smoothstep(.22,.42,hi)*smoothstep(.80,.45,fmN(w*1.7+11.)*.6+mid*.5);
+{ vec3 fmP=cameraPosition+(vec4(-vViewPosition,0.)*viewMatrix).xyz,fmUp=(vec4(normal,0.)*viewMatrix).xyz; vec2 w=fmP.xz/.32,s=vec2(4.),id=floor(w/s),q=w-id*s-s*.5,d=s*.5-abs(q); float px=max(length(dFdx(w)),length(dFdy(w))),f=smoothstep(.9,.15,px),k=fmH(id),big=uFilm.x<1.5?fmFbm(w*.045+3.):fmTwo(w*.045+3.),mid=uFilm.x<1.5?fmFbm(w*.8):.5;
+  vec3 c=diffuseColor.rgb; float hi=max(c.r,max(c.g,c.b)),paint=smoothstep(.22,.42,hi)*(uFilm.x<1.5||hi>.22?smoothstep(.80,.45,fmN(w*1.7+11.)*.6+mid*.5):1.);
   vec3 tar=min(c,vec3(.17))*vec3(1.02,.99,.97)*(.72+.42*k)*(.72+.56*mid)*(.8+.4*big); if(k>.95)tar*=1.35; tar*=1.-smoothstep(.06+px*.6,0.,min(d.x,d.y))*.6*mix(.35,1.,f);
   diffuseColor.rgb=mix(tar,c*(.8+.3*mid),paint); roughnessFactor=mix(.42+.18*mid,.34,paint); metalnessFactor=0.;
   vec2 b=(vec2(fmH(id+3.),fmH(id+6.))-.5)*.04; float fmW=0.; if(uFilm.x<.5&&px<.5)fmSkin(w,px,b,roughnessFactor,fmW); b+=sign(q)*smoothstep(.14,0.,d)*.5*smoothstep(.16,.05,px);
-  float flat_=smoothstep(.985,.996,fmUp.y),wat=big+(k-.5)*.04+(fmN(w*.9)-.5)*.10,t=mix(.70,.47,uFilm.y)+step(uFilm.y,.01); fmPud=smoothstep(t,t+.025,wat)*flat_; float damp=smoothstep(t-.13,t+.01,wat)*flat_;
+  float flat_=smoothstep(.985,.996,fmUp.y),wat=big+(k-.5)*.04+(uFilm.x<1.5?(fmN(w*.9)-.5)*.10:0.),t=mix(.70,.47,uFilm.y)+step(uFilm.y,.01); fmPud=smoothstep(t,t+.025,wat)*flat_; float damp=smoothstep(t-.13,t+.01,wat)*flat_;
   diffuseColor.rgb*=(1.-.4*damp)*(1.-.45*fmPud); roughnessFactor=mix(mix(roughnessFactor,.2,damp*.7),.04,fmPud); normal=normalize(mix(normal+(viewMatrix*vec4(b.x,0.,b.y,0.)).xyz,normal,fmPud)); }
 #endif
 #if defined( STANDARD ) && defined( USE_FOG ) && defined( OPAQUE ) && ! defined( FILM_ROAD )

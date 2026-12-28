@@ -81,3 +81,7 @@ The other pictures are reused repo art, resized to 512 px or less (webp). Per so
 - `inn.mp3`: the owner's own track, the same file as `games/cauldron-fair/music/tavern-short-b.mp3`.
 - Fonts: Cinzel, Alegreya Sans (SIL OFL 1.1, `shell/fonts`). 3D: three.js (MIT).
 - Our own: the people (`src/folk3d.js`, and the portraits `face-*.webp` rendered from them), board, discs, room, knocks, slide and fanfare.
+
+## cab-9-chase (movement with weight)
+- Copyright (c) 2026 Ez Jones, MIT (text: `../.claude/skills/film-look/code/LICENSE-cab-9-chase`)
+- Used in `xw/film-act.js` (spring, knock, wobble, sparks as a function of time; rewritten for the browser), behind `?look=film`. A line in the game's credits is still to be written when the look is turned on.
