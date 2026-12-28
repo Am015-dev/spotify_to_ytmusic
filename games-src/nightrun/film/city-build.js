@@ -6,6 +6,9 @@ const CY=[.05,.62,1],VI=[.42,.16,1],AM=[1,.46,.07],TE=[.03,.85,.62],IC=[.55,.78,
 const MOODS={
  bank:{name:'bank',neon:[CY,VI,AM,TE,BU],lamp:[1,.60,.26],styles:[0,0,1,2,3,4,1],h:[14,47],open:.42,lit:1,signs:1,clutter:1,marks:['pencil','twins','mast','round'],fogLo:[.050,.037,.056],fogHi:[.015,.028,.064],sky:[.007,.011,.026],amb:[.085,.105,.17],low:[.24,.16,.165],dens:.0024,wall:[[.23,.23,.25],[.17,.19,.23],[.28,.24,.21],[.22,.12,.09],[.19,.17,.21]],cars:46,fly:40},
  docks:{name:'docks',neon:[AM,OR,TE,GN,CY],lamp:[1,.44,.12],styles:[5,3,5,1,3],h:[9,30],open:.46,lit:.72,signs:.55,clutter:1.5,marks:['stack','crane','round'],fogLo:[.074,.041,.019],fogHi:[.034,.030,.025],sky:[.010,.009,.009],amb:[.13,.115,.105],low:[.32,.175,.075],dens:.0031,wall:[[.24,.12,.07],[.20,.19,.16],[.13,.17,.16],[.28,.17,.08]],cars:30,fly:18}};
+// two more places of the game: the river bank (cold blue, amber lamps, low old houses between towers) and the fair (hot orange and gold, tall slabs)
+MOODS.ufer=Object.assign({},MOODS.bank,{name:'ufer',neon:[CY,AM,BU,TE,CY],lamp:[1,.66,.30],styles:[0,1,3,1,2,3],h:[10,30],open:.56,signs:.8,marks:['twins','round','pencil'],fogLo:[.026,.052,.072],fogHi:[.010,.034,.070],sky:[.004,.014,.030],amb:[.07,.115,.175],low:[.17,.17,.18],dens:.0029,cars:34,fly:30});
+MOODS.messe=Object.assign({},MOODS.bank,{name:'messe',neon:[OR,AM,VI,AM,CY],lamp:[1,.52,.18],styles:[2,0,4,1,2],h:[20,52],signs:1,marks:['pencil','mast','round'],fogLo:[.078,.034,.026],fogHi:[.036,.019,.034],sky:[.013,.006,.012],amb:[.125,.095,.115],low:[.31,.155,.09]});
 const WORDS='NUDELOX ZOMBRIK KLYRRA TAUNOX FLUMMO QWERFT MOKKULA DROHNIX NEBBIX VRUMMEL GLIMMO SOSSKA APFLUX RUMSA ZIPPEL OZOLU KNIRPA BRIZZ'.split(' ');
 const ROW={ // len = chunk length, z = band of depth
  near:{len:72},mid:{len:120},far:{len:300},sky:{len:1200}};
