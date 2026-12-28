@@ -1,33 +1,33 @@
 {
  "slug": "nebula-aces",
  "owner_yes": "\"Publish all now\" (owner, 23 Dec 04:25 UTC), after he was told at 04:22 UTC that most games still break some laws and would go out with their numbers",
- "commit": "f20b6e79",
+ "commit": "f9ddf495c",
  "eye": {
   "laptop": {
    "touches": 35,
-   "median": 270,
-   "far": 3,
-   "worst": 861,
-   "jumps": 56,
+   "median": 162,
+   "far": 0,
+   "worst": 487,
+   "jumps": 58,
    "scrolled": 0
   },
   "phone": {
    "touches": 35,
-   "median": 166,
-   "far": 1,
-   "worst": 406,
-   "jumps": 65,
+   "median": 119,
+   "far": 0,
+   "worst": 316,
+   "jumps": 58,
    "scrolled": 0
   }
  },
  "next": {
   "pictures": 10,
   "waits": 70,
-  "silent": 1,
+  "silent": 0,
   "right": 10,
-  "who": "a small model that saw only the ten pictures; the next step was right in all ten, in three it hesitated only over which option to pick"
+  "who": "a small model that saw only the ten pictures; whose turn and the next step were right in all ten; it named plates over ships in setup and panels over ships, partly fixed afterwards"
  },
- "emptyTouch": 5.7,
+ "emptyTouch": 8.6,
  "random": {
   "games": 40,
   "unfinished": 0,
@@ -36,5 +36,44 @@
   "hint": 40,
   "empty": 15.3,
   "decisions": 582
+ },
+ "own": {
+  "owner_yes": "\"Publish all now\" (owner, 23 Dec 04:25 UTC), after he was told at 04:22 UTC that most games still break some laws and would go out with their numbers",
+  "commit": "f20b6e79",
+  "eye": {
+   "laptop": {
+    "touches": 35,
+    "median": 270,
+    "far": 3,
+    "worst": 861,
+    "jumps": 56,
+    "scrolled": 0
+   },
+   "phone": {
+    "touches": 35,
+    "median": 166,
+    "far": 1,
+    "worst": 406,
+    "jumps": 65,
+    "scrolled": 0
+   }
+  },
+  "next": {
+   "pictures": 10,
+   "waits": 70,
+   "silent": 1,
+   "right": 10,
+   "who": "a small model that saw only the ten pictures; the next step was right in all ten, in three it hesitated only over which option to pick"
+  },
+  "emptyTouch": 5.7,
+  "random": {
+   "games": 40,
+   "unfinished": 0,
+   "normal": 0,
+   "easy": 0,
+   "hint": 40,
+   "empty": 15.3,
+   "decisions": 582
+  }
  }
 }
