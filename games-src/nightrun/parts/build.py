@@ -4,6 +4,9 @@ import re,sys,os
 P=_ROOT+'games-src/nightrun/parts/'
 IDX={f:r for r,_,fs in os.walk(P) for f in fs}   # basename -> folder (parts/<module>/<file>); names are unique across folders, build order below is unchanged
 rd=lambda n:open(os.path.join(IDX[n],n),encoding='utf8').read()
+import json as _json
+_LIC=_json.dumps('Motion code: cab-9-chase, Ez Jones, MIT\n\n'+open(_ROOT+'.claude/skills/film-look/code/LICENSE-cab-9-chase',encoding='utf8').read().replace('\n\n','\0').replace('\n',' ').replace('\0','\n\n'))
+_rd0=rd;rd=lambda n:_rd0(n).replace('__LICENCE__',_LIC) if n=='c.js' else _rd0(n)
 def rep(s,a,b,cnt=1):
     assert s.count(a)>=1,('missing',a[:60])
     return s.replace(a,b) if cnt==0 else s.replace(a,b,cnt)
@@ -26,7 +29,7 @@ ANIM=_anim()
 # draw patches
 # the film look (../film): plain scripts of their own before the game; FLEET's actor-models-*.js go in before actor.js, its other actor-*.js after it
 _FD=_ROOT+'games-src/nightrun/film/';_fs=sorted(f for f in os.listdir(_FD) if f.endswith('.js'))
-_FT={'actor-film.js','actor-shoot.js','actor-shots.js','actor-stand.js','actor-test.js','city-check.js'}   # stand-ins and tests stay out
+_FT={'actor-film.js','actor-shoot.js','actor-shots.js','actor-stand.js','actor-test.js','actor-fleet-sheet.js','actor-fleet-shoot.js','city-check.js'}   # stand-ins and tests stay out
 _FF=['city-glsl.js','city-build.js','city.js','actor-motion.js','actor-models.js'];_FF+=[f for f in _fs if f.startswith('actor-models-')]+['actor.js'];_FF+=[f for f in _fs if f not in _FF and f not in _FT]
 FILMJS='<script>\n'+''.join(open(_FD+f,encoding='utf8').read()+'\n' for f in _FF)+'</script>\n'
 assert FILMJS.count('</script')==1

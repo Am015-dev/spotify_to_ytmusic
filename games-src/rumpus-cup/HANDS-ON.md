@@ -13,3 +13,5 @@
 Four laws; phone 402x670 first; first game and journey teach the new way (stage 1: turn cards yourself); `src/style.css` type rules: `--read` for sentences, `--show` for names and numbers, nothing under 15 px, no texture behind text. Another worker renews the 3D (`look/`, `src/stage3d.js`, `src/look3d.js`, media pictures): do not edit those.
 ## Hand in
 A first playable planning table and hand-turned match within 40 minutes, pushed. At the end: film of one whole round on the phone, measure: touches with a real choice per round and seconds without one, before and after; two fresh players (pictures only) say in one sentence why they won or lost; tests, `proof/hands-on/REPORT.md` of 10 lines. Not published by the worker.
+## From the rules check (28 Dec 12:46, `proof/rules-check/REPORT.md`): six sentences to correct in this task
+`rules.js` lines 5, 6, 8, `practise.js` lines 13, 14, `first.js` line 36: the report says what is wrong and why. The engine is confirmed; do not change it.
