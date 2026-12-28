@@ -8,6 +8,7 @@
      up    gate only: one row per pylon, x, y = the edge of the gap, up true = the upper pylon
      foot  road units: pixels from y down to the road (e.r in view pixels); without it the middle of the body sits at y
      open  boss only: true while its shield is down: the weak point flares (a lamp row with 3 at the end)
+     act, to, sh   what it does, what it looks at, when it fired (actor-act.js; only with opt.act)
      ph    boss phase 1..3: a plate flies off at 2 and at 3, on the game's own plate places
    The player's ship, shots, hits, sparks and smoke stay with actor.js. Enemies keep their OWN colour: a lamp of the city gives brightness and an edge, at most a third of its tint. */
 (function (ACTORS, MODELS, FILM) { 'use strict';
@@ -56,7 +57,7 @@
     + 'if(vM==29){c+=B*(.25+.75*pow(1.-nv,2.))*.8;c+=vec3(.35,.6,.7)*pow(1.-nv,3.);E*=.5+.9*vn(vP*3.+T*.3);}if(vM==22)E=vOwn*(.35+.5*vn(vec3(atan(vP.y,vP.z)*7.,vP.x*3.,T*9.)))+vec3(.5,.2,.1);if(vM==31){float n1=fb(vP*5.);B=vec3(.02);c*=.35;E=vec3(2.6,.62,.07)*(.05+smoothstep(.55,.85,n1+.07*sin(T*2.+vSeed)));}'
     + 'if(vM==8||vM==13)E*=.35+.65*smoothstep(-.2,.4,sin((T*1.1+vSeed+(vM==13?.5:0.))*6.283));else if(panel<.5&&vM!=22&&vM!=31)E*=(.3+.42*nv)*(1.+uRead*.25)*(1.+vF.w*.9);'
     + 'if(vBrk>0.){float ch=smoothstep(0.,.35,vBrk),n1=fb(vP*3.+vSeed*9.);E*=1.-ch;c=mix(c,c*vec3(.16,.14,.14),ch*.9);c+=vec3(1.9,.48,.06)*smoothstep(.56,.8,n1+.25*exp(-vBrk*2.))*exp(-vBrk*1.3);if(in_)c=vec3(.03,.025,.03)+vec3(3.2,1.,.18)*exp(-vBrk*1.6)*(.3+n1);}else if(in_)c*=.3;'
-    + 'c+=E;if(uGrey>.5)c=vec3(max(N.y*.45+N.x*.2+.5,.12)*ao*.42);c+=vHit*(vec3(1.,.9,.75)*.34+B);o=vec4(tone(c),1);}';
+    + 'c+=E;if(uGrey>.5){o=vec4(vec3(.03+.13*clamp(N.y*.45+N.z*.25+.45,0.,1.)*ao+vHit*.3),1);return;}c+=vHit*(vec3(1.,.9,.75)*.34+B);o=vec4(tone(c),1);}';
   // halo and engine flame, the same two stripes as in actor.js
   var VF = 'layout(location=0)in vec2 p;layout(location=1)in vec4 i0;layout(location=2)in vec4 i1;layout(location=3)in vec4 i2;uniform vec2 R,J;out vec2 q;flat out float L,ty,sd;flat out vec3 c;void main(){vec2 a=i0.xy,d=i0.zw-a;float l=length(d),w=i1.x;d=l>1e-3?d/l:vec2(1,0);L=l/w;q=vec2(mix(-1.,L+1.,p.x),p.y*2.-1.);vec2 x=a+d*q.x*w+vec2(-d.y,d.x)*q.y*w;ty=i1.z;sd=i1.w;c=i2.xyz;x=(x+J)/R*2.-1.;gl_Position=vec4(x.x,-x.y,1.-i1.y*2.,1);}';
   var FF = NOISE + TONE + 'in vec2 q;flat in float L,ty,sd;flat in vec3 c;uniform float T;out vec4 o;void main(){vec3 e;if(ty<.5){float g=max(1.-length(q),0.);e=c*g*g*g;}else{float s=q.x/max(L,.001);float w=mix(1.,.1,pow(clamp(s,0.,1.),.8));w*=.72+.5*vn(vec3(s*3.-T*22.,q.y*2.,sd*9.));float y=abs(q.y)/w,b=smoothstep(1.,.0,y)*smoothstep(-.6/L,.03,s)*pow(clamp(1.-s,0.,1.),1.15);e=c*b*b*2.6+vec3(1.3,1.25,1.2)*smoothstep(.5,.0,y)*smoothstep(.55,.0,s)*b*1.6;}if(uLin<.5)e=pow(1.-exp(-e*1.1),vec3(.8));o=vec4(e,0);}';
@@ -82,6 +83,8 @@
         else if (!D.still) { roll += .035 * calm * FILM.noise1(t * .9 + sd * 50, 3); nose += .02 * calm * FILM.noise1(t * .7 + sd * 90, 4); }
         (byId[r.id] || []).forEach(function (h) { var a = t - h.t, pw = (h.power || .3) / ms, dl = Math.hypot(h.dx, h.dy) || 1, k = FILM.knock(a) - FILM.knock(0) * Math.exp(-a * 30), wb = FILM.wobble(a), arm = (side ? h.y - r.y : h.x - r.x) / len; if (h.end) { hl = [(h.x - r.x) / sc, -(h.y - r.y) / sc, 0]; return; }
           ox += h.dx / dl * k * pw * 15; oy += h.dy / dl * k * pw * 15; roll += wb * pw * .3 * (arm >= 0 ? 1 : -1); nose += wb * pw * .12; if (a < .1 && (h.t - b.hot >= ACTORS.FLASH_GAP || h.t === b.hot)) { b.hot = h.t; glow = Math.max(glow, (1 - a / .1) * (D.boss ? .1 : .6)); } });
+        var act = opt.act && ACTORS.pose(b, r, byId[r.id] || [], t, { side: side, len: len, boss: D.boss, still: D.still });   // actor-act.js: what it wants, wind-up, recoil, thrown
+        if (act) { roll = act.roll + (D.still ? 0 : .035 * calm * FILM.noise1(t * .9 + sd * 50, 3)); nose = act.nose; tail = act.tail; ox = act.ox; oy = act.oy; turn += act.turn; brk = act.brk; sc *= 1 - Math.min(.5, act.sink); }
         var R0 = mul(mul(ry(Math.PI), ry(tail)), mul(rz(nose), rx((side ? -roll : roll) - (side ? D.base : (D.baseP || 0))))), R = mul(opt.still ? mul(opt.still.view, side ? SIDE : TOP) : side ? SIDE : TOP, R0), z = D.boss ? .12 : .2 + (i % 20) * .028, d = len * .55; if (turn) R = mul(rz(-turn), R); x += ox; y += oy; if (r.foot != null) y += r.foot - m.box[1] / 2 * sc;
         if (brk) hl = app([R[0], R[3], R[6], R[1], R[4], R[7], R[2], R[5], R[8]], hl);
         var l0 = lamp(x + d, y), l1 = lamp(x - d, y), l2 = lamp(x, y - d), l3 = lamp(x, y + d), g = r.kind + (r.ldr ? '*' : ''); (groups[g] = groups[g] || []).push([x, y, z, sc, R[0], R[1], R[2], sd, R[3], R[4], R[5], Math.min(glow, .9) + (r.arm ? 2 : 0), R[6], R[7], R[8], brk, l0[0], l0[1], l0[2], l3[0], l1[0], l1[1], l1[2], l3[1], l2[0], l2[1], l2[2], l3[2], hl[0], hl[1], hl[2], b.ph + clamp((t - b.pt) / 2, 0, .99)]);
