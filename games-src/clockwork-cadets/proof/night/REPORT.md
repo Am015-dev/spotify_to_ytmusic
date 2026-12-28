@@ -1,0 +1,18 @@
+# Clockwork Cadets by night (28 Dec)
+The real game in live 3D, only behind `?look=night`. Not published, nothing built into `games/`.
+
+## Open it
+```
+cd games-src && npm install            # once: three 0.158
+python3 clockwork-cadets/tools/night-build.py
+node clockwork-cadets/tools/night-serve.js     # then http://localhost:8123/?look=night
+```
+`&fps=1` read-out, `&q=0..3` pins the picture step (3 best), `&mission=1` straight into mission 1.
+To publish later: `night-build.py`'s `night3d.js` has to go beside `yard3d.js` in `games/clockwork-cadets/models/`; until then the switch on the live page finds no file and the usual yard stays.
+
+## Files
+New: `src/night-glsl.js` (light, stones, water, rain), `night-set.js` (town), `night-cast.js` (figures), `night.js` (motion, passes, safety), `night.css` (panels). One hook in `src/look3d.js`. `board.js`, `flat.js`, engine, words, partners untouched.
+
+## Round 1
+Pictures: `round-1.jpg` (choose, plan, move, hit, danger, win; laptop above, phone below).
+Seen by me: sparks and heart too white, puddle at the right too bright, beetles very shiny, phone board small.
