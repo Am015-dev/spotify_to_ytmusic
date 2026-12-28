@@ -6,9 +6,9 @@ const FIRST = (() => {
     { name: 'The Inspector', goal: 'Take no ticket this round', test: F => !F.tix, show: F => F.tix ? `You took ${F.tix} ticket${F.tix === 1 ? '' : 's'}.` : 'You took no ticket.', miss: 'Tickets and corks fill your hand with cards you cannot lay.' },
     { name: 'Two rounds on your own', goal: 'Most crumbs after round 5' }];
   const INTRO = [
-    '<p>You are <b>Quickpaw</b> in red. Five rounds. <b>Most crumbs wins.</b></p><p>All raccoons lay plan cards on one pile. Then the pile runs, card by card. By then the train looks different.</p>',
+    '<p>You are <b>Quickpaw</b> in red. Five rounds. <b>Most crumbs wins.</b></p><p>All raccoons lay plan cards on one pile. Then the pile runs, card by card. By then the train looks different.</p><p class="leg">' + ART.S.bag + '250 to 500' + ART.S.cherry + '500' + ART.S.tin + '1000</p>',
     '<p><b>Pop</b> puts your cork into a rival\'s cards. It is a dead card for the rest of the game.</p><p>Fire the most corks and you win <b>1000 crumbs</b> as Top Popper.</p><p>In a <b>tunnel</b> turn, plans go face down.</p>',
-    '<p>The <b>Inspector</b> sends everybody in his car to the roof, with a ticket: a dead card.</p><p><b>Whistle</b> moves him one car. The Cake Tin, 1000, lies where he starts.</p>',
+    '<p>The <b>Inspector</b> sends everybody in his car to the roof, with a ticket: a dead card.</p><p><b>Whistle</b> moves him one car. After this run he also gives a ticket to everybody on his roof, then walks on.</p>',
     '<p>You know it all now. Watch the sign at the top: something happens <b>after</b> each run.</p><p>At the end count loot and the Top Popper prize.</p>'];
   const fresh = st => ({ st, tip: '', turns: 0, hits: 0, tix: 0, lost: 0, seen: {} });
   const card = (n, done) => `${done || ''}<h2>Stage ${n + 1} of 4: ${ST[n].name}</h2>${INTRO[n]}<p>Goal: <b>${ST[n].goal}</b>.</p><div class="col"><button class="btn main" data-v="go">Start stage ${n + 1}</button>${n && n < 3 ? '<button class="btn" data-v="skip">I know this, play on without help</button>' : ''}</div>`;
@@ -24,5 +24,5 @@ const FIRST = (() => {
     if (F.st === 2) return point('whistle', 'Whistle can send the Inspector to a rival.') || (q.sign === 'R' ? 'Reversed: the last player goes first now.' : '');
     return '';
   }
-  return { start() { GAME.start({ seats: 4, seed: 29, who: ['quickpaw', 'ledger', 'dimple', 'upshot'], level: 'easy', first: fresh(0), fix: { expert: false, cars: ['mail', 'fruit', 'tea', 'parlour'], rounds: ['s-bridge', 's-tunnels', 's-inspector', 's-tin', 'e-tip'] } }); }, round, see, turn, tag: F => F.st > 2 ? 'Stage 4 of 4: most crumbs wins' : `Stage ${F.st + 1} of 4: ${ST[F.st].goal}` };
+  return { start() { GAME.start({ seats: 4, seed: 29, who: ['quickpaw', 'ledger', 'dimple', 'upshot'], level: 'easy', first: fresh(0), fix: { expert: false, cars: ['mail', 'fruit', 'tea', 'parlour'], rounds: ['s-bridge', 's-tunnels', 's-inspector', 's-tin', 'e-tip'] } }); }, round, see, turn, tag: F => F.st > 2 ? null : [`Stage ${F.st + 1} of 4, goal:`, ST[F.st].goal] };
 })();
