@@ -29,3 +29,4 @@ Good: the plate is gone, grid, arc and names read better than today on the lapto
 3. The sun must show on the ships: bright edge on its side, black on the other. Today's soft light still wins.
 4. The grid is as strong everywhere; let it fade towards the edges and glow a little round the ship whose turn it is.
 5. Yellow base ring and hand stay as they are: they say what to do.
+## Coordinator, 15:10: FLEET is done and wired in (five lines in three3d.js, body.html, build.py). SPACE: do not add them again. The owner's iPhone drew nothing where a new surface was too much for the chip (Overdrive, see knowledge/3d-look/10): every new material here gets a self test at the start (one piece into 32x32, read back; nothing there = simple material), fewer than 12 values from corner to surface, no matrix among them.
