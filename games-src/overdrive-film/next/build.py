@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Overdrive, test version in the film look. READS the published page (games/mainhattan-overdrive, locked: never written) and puts next/*.js,
+"""Overdrive, test version in the film look. READS the game as it was before the look (../original/index.html) and puts next/*.js,
 in the order of their names, at the end of its module script: same scope, so a function of the game can be replaced (`updateCam = ...`) or wrapped.
-Result: games-src/.staging/overdrive-next/ (not in the repo, not published). Serve that folder; `?film=0` = the game as it is.
+Result: games-src/.staging/overdrive-next/ (not in the repo). `publish.py` (coordinator only) puts it live. Serve that folder; `?film=0` = the game as it is.
 usage: python3 games-src/overdrive-film/next/build.py [only-these-files ...]"""
 import pathlib, sys
 HERE = pathlib.Path(__file__).resolve().parent; SRC = HERE.parents[1]; LIVE = SRC.parent / 'games/mainhattan-overdrive'; OUT = SRC / '.staging/overdrive-next'
-page = (LIVE / 'index.html').read_text(encoding='utf8'); start = page.rindex('<script type="module">'); end = page.index('</script>', start)
+ORIG = HERE.parent / 'original/index.html'   # the game of 19 Dec: always built from here, the live page already contains next/*.js since 28 Dec
+page = ORIG.read_text(encoding='utf8'); start = page.rindex('<script type="module">'); end = page.index('</script>', start)
 files = [f for f in sorted(HERE.glob('*.js')) if not sys.argv[1:] or f.name in sys.argv[1:]]
 code = ''.join(f"\n/* {f.name} */\nif(FILM.on)try{{\n{f.read_text(encoding='utf8')}\n}}catch(e){{console.error('film {f.name}',e)}}\n" for f in files)
 assert '</script' not in code

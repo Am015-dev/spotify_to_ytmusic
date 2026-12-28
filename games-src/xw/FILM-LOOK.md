@@ -22,3 +22,11 @@ Border: SPACE gives `XWF.sun`, `XWF.light(x,z,t)`, `XWF.flash(x,z,colour,power,t
 - Our names only. No original names in files or commits.
 ## Hand in, one after the other
 1. First still, phone and laptop, beside today's, within 30 minutes. 2. Grey film (ACT). 3. The rest. `proof/film/<worker>-REPORT.md`, 10 lines, weakest point first. Behind `?look=film` until the coordinator turns it on. Not published by a worker.
+## Coordinator's look at the first still (28 Dec, 14:50)
+Good: the plate is gone, grid, arc and names read better than today on the laptop.
+1. **Phone (402x670): brown and flat.** The cover is orange AND teal with near-black between. Give the phone picture at least one cold teal area, one glowing orange edge and real black; measure: darkest tenth under grey 8, brightest hundredth of the ground 45 to 55.
+2. The nebula lies under the ships like a carpet. Three depths that shift against each other when the camera or a ship moves; a few stars IN FRONT of the cloud.
+3. The sun must show on the ships: bright edge on its side, black on the other. Today's soft light still wins.
+4. The grid is as strong everywhere; let it fade towards the edges and glow a little round the ship whose turn it is.
+5. Yellow base ring and hand stay as they are: they say what to do.
+## Coordinator, 15:10: FLEET is done and wired in (five lines in three3d.js, body.html, build.py). SPACE: do not add them again. The owner's iPhone drew nothing where a new surface was too much for the chip (Overdrive, see knowledge/3d-look/10): every new material here gets a self test at the start (one piece into 32x32, read back; nothing there = simple material), fewer than 12 values from corner to surface, no matrix among them.

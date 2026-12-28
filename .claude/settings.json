@@ -32,8 +32,6 @@
       "mcp__Claude_Code_Remote__get_trigger"
     ],
     "deny": [
-      "Edit(games/mainhattan-overdrive/**)",
-      "Write(games/mainhattan-overdrive/**)",
       "Bash(git push --force:*)",
       "Bash(git push -f:*)"
     ]
