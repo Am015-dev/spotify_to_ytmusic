@@ -1,0 +1,11 @@
+# DARK, 28 Dec (`?look=film`; not published). Weakest point first. Sheet: `dark-steps.jpg`
+1. **Kael still stands off less than today:** lightness distance on the phone 15.7 (today 17.8). Black and teal cost him 1.7: his dark steel sinks into the black. A hull 3.5 times paler gave only 16.9 (trial before the last tuning). Next: paler plates for him in FLEET's paint. The other three beat today on the phone: Iron 24.5 (23.3), Slate 23.5 (16.3), Prime 25.0 (16.6).
+2. **Laptop hulls stay behind today:** Kael 14.3 (21.6), Iron 16.1 (27.0), Slate 19.5 (22.8); only Prime 23.6 (19.7) is better. Step 3 changes little there: black and teal are for the upright phone, the laptop only gets slightly paler plates (brightest hundredth of its ground 63).
+3. **Dark corners are the quietest step:** seen at Iron's wing roots and as a dark rim round the bases, hardly on Prime. The great ships keep today's model and get none.
+4. **Phone ground, first mood:** darkest tenth 0 (wanted under 8), brightest hundredth 54.5 (wanted 45 to 55; was 57), half of it 8.8 (was 18.8). Other moods: ice 48, grave 47, rift 58 (a little too bright). Teal: lower right, larger than before.
+5. **Haze:** two rocks and a broken hull. Camera 10 units aside: far rock 15 points, near rock 22, hull 33, plate 63. They stand still in the world, so a ship or name can come to lie over them; names have their own dark box, squares 8.2 (8.6 before), arcs 15.5 (11.9).
+6. **Switches:** `?ao=0` dark corners, `?haze=0` shapes, `?deep=0` black, teal and paler plates. All on by default in the film look.
+7. **Cost, SOFTWARE drawing, one run each, no real device:** phone 128 -> 130 ms, 74 -> 79 calls, 40,000 -> 45,000 triangles; laptop 349 -> 404 ms, 82 -> 87 calls. One call more per ship, one for the haze, no extra full-screen pass. First sight of a class now takes 33 to 61 ms in all.
+8. **Same game:** `space-same.js 80` OK (3 battles, rules and places SAME), `film-act-test.js` 28 of 28. Ship size code untouched.
+9. **Surfaces:** ships got no new value from corner to surface (all baked into the paint); contact and haze are plain library materials with 2 and 4. No own self test for these two.
+10. **Not checked:** iPhone, wreck and double-width maps, top view, 2048x1085, changing quality in the middle of a battle (paler plates keep the strength of the first sight).

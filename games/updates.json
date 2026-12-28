@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-28",
+  "game": "hoardbreakers",
+  "title": "Candle light and a calm screen",
+  "items": [
+   "The dungeon now lies in candle light. Settings, Look brings the bright paper back.",
+   "On the phone only what this moment needs is on the screen; five cards lie side by side.",
+   "Your goal: touch the line. Your hearts and things: touch your portrait."
+  ],
+  "check": ""
+ },
+ {
+  "date": "2026-12-28",
   "game": "mainhattan-nightrun",
   "title": "Your colours, clearer buttons",
   "items": [

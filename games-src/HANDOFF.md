@@ -1,4 +1,8 @@
 # HANDOFF 28 Dec, 14:00 UTC (newest first)
+## 28 Dec, 16:00 UTC (read first)
+- Overdrive, owner's missing car: cause found (car built before its own brick file was there), fix `overdrive-film/next/97-carload.js`, on the test page; waits for the owner's look. Not in the test page: 65-cull, 75-hours. Live game unchanged. `50-cars.js` still keeps cars plain on phones: that was the wrong cause, can go back on after his yes.
+- Nebula: ships 50 points instead of 84, map wider, badge fixed, test page renewed. 3D works on his phone.
+- Workers: rules audit (`knowledge/3d-look/15-rules-met.md`), Nebula dark corners, Overdrive `80-near.js`, Hoardbreakers calm phone, Nebula eye (laptop).
 - **Nightrun is live in the new look.** 13:56: DASH and EMP repaired (`parts/powers/timing.js`: every press works, one charge; before, off the beat burned all charges silently). At work: buttons and tips, balance, open look points, street cars. `?look=classic` = old look.
 - **Test pages** `games/test/` (`games-src/scripts/make-test-pages.py`): Overdrive copy with new streets, races, garage. The real Overdrive stays locked until the owner lifts it.
 - **Overdrive** `games-src/overdrive-film/NEXT.md`: base, track, race, garage handed in; cars (boats), ladder, join, race feel at work.
