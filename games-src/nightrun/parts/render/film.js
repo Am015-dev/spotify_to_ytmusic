@@ -67,7 +67,7 @@ const FILMV=window.FILMV=(()=>{
     for(let i=ART.fx.length-1;i>=0;i--){const q=ART.fx[i];if(/muzzle/.test(q.k)?F.ship():/hit/.test(q.k)&&G.en.some(e=>F.has(e)&&Math.hypot(e.x-q.x,e.y-q.y)<e.r+40))ART.fx.splice(i,1);}   // models have their own sparks; the painted ones are partly pink
     F.hits=F.hits.filter(h=>t-h.t<2.6);for(const h of F.hits)if(F.act||!h.act)L.push(h);
     const s=G.scroll*U*(port?6.5:4.5);CITY.draw(t,s,{still:1,grey:F.grey});if(!F.grey)CITY.front(t,s);
-    gl.clear(gl.DEPTH_BUFFER_BIT);F.A.opt.scroll=s*.004;F.A.opt.grey=F.grey?1:0;F.A.opt.act=F.act;F.A.opt.warm=WARM;F.A.opt.jx=sh?rnd(-sh,sh)*.4:0;F.A.opt.jy=sh?rnd(-sh,sh)*.4:0;F.A.draw(L,t,CITY.light,wall);feed();};
+    gl.clear(gl.DEPTH_BUFFER_BIT);F.A.opt.scroll=s*.004;F.A.opt.grey=F.grey?1:0;F.A.opt.act=F.act;F.A.opt.warm=WARM;F.A.opt.skin=GA.theme;F.A.opt.jx=sh?rnd(-sh,sh)*.4:0;F.A.opt.jy=sh?rnd(-sh,sh)*.4:0;F.A.draw(L,t,CITY.light,wall);feed();};
   // ?grey=1: the film to talk about. Own shots thin white lines, enemy shots black lines, telegraphs dashed; a letter on every enemy; number, second and name of the moment on a black bar
   const SAY=[['dive','DIVES AT ME',6],['aim','PICKS ITS LINE',5],['open','OPENS ITS PLATE',7],['wind','DRAWS BACK TO FIRE',3],['fire','FIRES',3],['flee','IS HIT AND TURNS AWAY',4],['cover','COVERS THE OTHERS',2],['dodge','DODGES',2],['back','FALLS BACK',2],['in','COMES IN',1],['out','LEAVES',1]];
   F.moment=t=>{let b=['FLIGHT',0,-9];for(const e of G.en){const m=K.get(e);if(!m||!m.now||e.type==='gate')continue;const s=SAY.find(q=>q[0]===m.act),n=m.L=m.L||(e.type==='boss'?'BOSS':String.fromCharCode(65+(F.li=((F.li===undefined?-1:F.li)+1)%26)));

@@ -96,9 +96,19 @@ Ideas (world, light, material, faces), title films, and great moments between tw
 
 - Never "realistic" or "film quality" in a brief: name the technique, one at a time, same view before and after (`wiki/12-words.md`, the ladder).
 
+**Added 28 Dec, afternoon (second wave, details `wiki/10`):**
+- Several workers on one game: one file each, one of them owns the light, a joiner at the end who plays it all together. Border pieces are written down before the start.
+- Look over a finished game: change the shared shader pieces once (Overdrive: about +5 % for the whole city).
+- Hand-in of every look job: before beside after at 402x670, speed before and after, a test with the same dice, list of the owner's props that must still be there, the weakest point first.
+- Press every action and look at .05, .15 and .3 s: wave, shield, trail must be seen.
+- One landmark a place; the way to go louder than the scenery; light of the fight on walls and ground.
+- **Page 13** has two complete six-step ladders and the way a whole game was made (grey first, chaser that watches the player, one moment at the end): every new look brief names its step from there.
+- Before a sale: look for real makers and protected names in models.
+
 ## 9. Next steps, in this order
-1. Owner's numbers from `games/test/` -> budgets in `wiki/7`.
-2. Grey films with numbers: Nightrun (a wave, a boss), Overdrive (a race start, a bend, a wreck), Rumpus Cup (one knock), Redline (one overtaking). His notes, then the weight round.
-3. Nightrun: my ship becomes the warmest thing; the far city may smear, nothing in the play may.
-4. Entrances and ends of 3 to 6 s: boss, podium, champion.
-5. Wear that is seen at play size.
+1. Owner's numbers from `games/test/` (`?fps=1`) -> budgets in `wiki/7`. Still missing; every speed so far is software only.
+2. Owner's notes on Nightrun's grey film by picture number; yes or no to the warm ship (`warm.jpg`) and the new movement (`?act=1`).
+3. Grey films: Overdrive race (in work), Hoardbreakers (first one there), Rumpus Cup (one knock), Redline (one overtaking).
+4. Overdrive: all parts together (in work). Hoardbreakers: join cave, figures, movement, moments.
+5. The ladder (`wiki/12`) for ambient occlusion where it is missing: Overdrive, Rumpus Cup, Hoardbreakers.
+6. Wear that is seen at play size; entrances and ends of 3 to 6 s.
