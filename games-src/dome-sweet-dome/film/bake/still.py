@@ -3,7 +3,7 @@ import sys, time; from shelf import *
 which, geo, out, pc, sp = sys.argv[1:4] + [int(q) for q in sys.argv[4:6]]; t = time.time(); s = build(which == 'tall', geo); setup(sp, pc); D = load(geo)
 def put(n, x, z, k, ry=0.): o, d = toy(n, D[n], s.atlas, True, k); o.location = (x, ground(x, z), z); o.rotation_euler = (0, ry - x * .13, 0); return o
 def man(n, x, z, ry=0., k=.95): o, d = toy(n, D[n], s.atlas, False, k); o.location = (x, ground(x, z), z); o.rotation_euler = (0, ry, 0); return o
-for n, x, z in (('soup', -1.5, -1.3), ('cabbages', 0, -1.6), ('stargazer', 1.5, -1.3), ('seconddome', -.86, .1), ('hamsters', .66, .1)): put(n, x, z, 1.)
+for n, x, z in (('bigear', -1.55, -1.45), ('cabbages', 0, -1.75), ('brickoven', 1.55, -1.45), ('viewinn', -.82, -.1), ('swapshop', .72, -.1)): put(n, x, z, .84)
 put('robot', 1.72, .95, .9, -.1); R = random.Random(3)
 for i, (x, z) in enumerate(((-2.0, 1.0), (-1.55, 1.45), (-1.1, 1.15), (-.75, 1.7), (-.35, 1.25), (0, 1.8), (.3, 1.3), (.7, 1.75), (-1.75, .55), (.95, 1.25), (-.2, .9), (-2.1, .4))): man('m%d%s' % (i % 5, 'aabacaab'[i % 8]), x, z, R.uniform(-.5, .5))
 [digit(s, i, n, s.font) for i, n in ((0, 3), (1, 4))]

@@ -31,7 +31,7 @@
     if (t - lastDraw > (moving ? 15 : still ? 1e9 : 110)) { draw(); lastDraw = t; }
     if (moving || jobs.length || !still && performance.now() < idleTo) raf = requestAnimationFrame(tick);
   }
-  document.addEventListener('visibilitychange', function () { if (!document.hidden && TB.ready) wake(jobs.length || go ? 0 : .3); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && TB.ready) { stage(TB.box); wake(jobs.length || go ? 0 : .3); } });
 
   /* ---- stacks ---- */
   function cur(a) { return still ? a.y : lerp(a.y0, a.y, ease((now - a.T) / .26)); }
@@ -69,6 +69,7 @@
     /* shadows: every outline into one mask, then the picture without sun shows through it */
     m.setTransform(1, 0, 0, 1, 0, 0); m.clearRect(0, 0, mask.width, mask.height); var yr = P.top * .6;
     L.forEach(function (o) { shadow(m, 's' + (o.id > 4 ? 5 : 0) + '-' + o.p, o.x + o.dx, o.y, o.z, yr); }); shadow(m, 's-cup', P.cup[0] + cup.x, cup.y, P.cup[1], 0); D().forEach(function (d) { shadow(m, 's-die', d.x, d.y, d.z, 0, d.s); });
+    var ma = at(P.steam[0] - .54, P.steam[1] - .10, P.steam[2]), mb = at(P.steam[0] + .54, .1, P.steam[2]); m.setTransform(1, 0, 0, 1, 0, 0); m.globalCompositeOperation = 'destination-out'; m.beginPath(); m.roundRect(ma[0], ma[1] - 4, mb[0] - ma[0], mb[1] - ma[1] + 6, 8); m.fill(); m.globalCompositeOperation = 'source-over';   // the mug stands up: a shadow on the cloth does not climb it
     var q = tmp.getContext('2d'); q.globalCompositeOperation = 'copy'; q.drawImage(mask, 0, 0, tmp.width, tmp.height); q.globalCompositeOperation = 'source-in'; q.drawImage(dark, 0, 0); c.drawImage(tmp, 0, 0);
     glow.forEach(lit); for (var k in naps) nap(naps[k]);
     var S = [];
@@ -82,15 +83,19 @@
     var L = out.map(function (o, i) { return { x: P.out[i][0], z: P.out[i][1], y: 0, s: .84, pic: face(o) }; }); if (die) L.push({ x: die.x, y: die.y, z: die.z, s: die.s, top: 1, pic: die.spin >= 0 ? 't' + die.d + '-' + (die.spin | 0) % 5 : face(die) }); return L;
   }
   function face(o) { return 'd' + (o.d < 5 ? o.d : o.light ? 6 : 5) + '-' + o.n; }
+  function light(col, u) { return '#' + [1, 3, 5].map(function (i) { return Math.round(lerp(parseInt(col.substr(i, 2), 16), 255, u)).toString(16).padStart(2, '0'); }).join(''); }
   function dye(name, col) {   // white cloth or paper in the colour of its owner
-    var key = name + col; if (tint[key]) return tint[key]; var r = SH[name], k = document.createElement('canvas'), x = k.getContext('2d'); k.width = r[2]; k.height = r[3]; x.drawImage(IMG.props, r[0], r[1], r[2], r[3], 0, 0, r[2], r[3]); x.globalCompositeOperation = 'multiply'; x.fillStyle = col; x.fillRect(0, 0, r[2], r[3]); x.globalCompositeOperation = 'soft-light'; x.fillStyle = 'rgba(255,240,210,.55)'; x.fillRect(0, 0, r[2], r[3]); x.globalCompositeOperation = 'destination-in'; x.drawImage(IMG.props, r[0], r[1], r[2], r[3], 0, 0, r[2], r[3]); return tint[key] = k;
+    var key = name + col; if (tint[key]) return tint[key]; var r = SH[name], k = document.createElement('canvas'), x = k.getContext('2d'); k.width = r[2]; k.height = r[3]; x.drawImage(IMG.props, r[0], r[1], r[2], r[3], 0, 0, r[2], r[3]); x.globalCompositeOperation = 'color-dodge'; x.fillStyle = '#484848'; x.fillRect(0, 0, r[2], r[3]); x.globalCompositeOperation = 'multiply'; x.fillStyle = light(col, .26); x.fillRect(0, 0, r[2], r[3]); x.globalCompositeOperation = 'destination-in'; x.drawImage(IMG.props, r[0], r[1], r[2], r[3], 0, 0, r[2], r[3]); return tint[key] = k;
   }
   function card(s) { return dye('card', W.SEAT[s].c); }
   function sprite2(img, p, name, r) { var q = SH[name], k = p[2] / A0.px; c.setTransform(dpr * k, 0, 0, dpr * k, dpr * p[0], dpr * p[1]); if (r) { c.scale(1, .62); c.rotate(r); c.scale(1, 1 / .62); } c.drawImage(img, -q[4], -q[5]); }
-  function nap(n) { var p = pos(n.at), y = P.top + (n.lift || 0), q = at(p.x, y, p.z); blot(p.x, P.top, p.z, .78, .4 * (1 - clamp(n.lift || 0))); sprite2(dye('nap', W.SEAT[n.s].c), q, 'nap'); sprite('props', n.side, q); }
-  function lit(s) { var p = pos(s), i, j, a = Math.cos(p.yaw), b = Math.sin(p.yaw), w = 1 + .05 * Math.sin(now * 4); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.beginPath(); for (i = 0; i <= 40; i++) { var q = i / 40 * TAU, x = Math.cos(q), z = Math.sin(q), e = Math.pow(Math.pow(Math.abs(x), 4) + Math.pow(Math.abs(z), 4), -.25) * .70 * w, u = x * e, l = z * e; j = at(p.x + u * a + l * b, P.top + .02, p.z - u * b + l * a); i ? c.lineTo(j[0], j[1]) : c.moveTo(j[0], j[1]); } c.closePath(); c.fillStyle = 'rgba(255,214,70,.30)'; c.fill(); c.lineJoin = 'round'; c.strokeStyle = 'rgba(70,30,0,.75)'; c.lineWidth = 6; c.stroke(); c.strokeStyle = '#ffd43b'; c.lineWidth = 3.5; c.stroke(); }
+  function nap(n) { var p = pos(n.at), y = P.top + (n.lift || 0), q = at(p.x, y, p.z); blot(p.x, P.top, p.z, .78, .4 * (1 - clamp(n.lift || 0))); sprite2(dye('nap', W.SEAT[n.s].c), q, 'nap'); sprite('props', n.side, q);
+    /* whose it is and what it does, lying on the cloth */
+    var o = at(p.x, y + .09, p.z), g = n.side === 'syrup', u = dpr * o[2] / 100; c.setTransform(u, 0, 0, u * .6, dpr * o[0], dpr * o[1]); c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.strokeStyle = 'rgba(255,250,235,.75)'; c.lineWidth = 2.5; c.strokeRect(-41, -40, 82, 80); c.fillStyle = 'rgba(40,16,4,.45)'; c.beginPath(); c.roundRect(-33, -10, 70, 58, 16); c.fill(); c.fillStyle = '#fff6df'; c.beginPath(); c.roundRect(-35, -14, 70, 58, 16); c.fill(); c.fillStyle = g ? '#1c6b2c' : '#b3200c'; c.font = '56px Lilita'; c.fillText(g ? '+1' : '\u22121', 0, 18); c.fillStyle = '#fff'; c.font = '34px Lilita'; c.fillText(W.P(n.s)[0], 0, -31); }
+  function lit(s) { var p = pos(s), i, j, a = Math.cos(p.yaw), b = Math.sin(p.yaw), w = 1 + .05 * Math.sin(now * 4); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.beginPath(); for (i = 0; i <= 40; i++) { var q = i / 40 * TAU, x = Math.cos(q), z = Math.sin(q), e = Math.pow(Math.pow(Math.abs(x), 4) + Math.pow(Math.abs(z), 4), -.25) * .70 * w, u = x * e, l = z * e; j = at(p.x + u * a + l * b, P.top + .02, p.z - u * b + l * a); i ? c.lineTo(j[0], j[1]) : c.moveTo(j[0], j[1]); } c.closePath(); c.fillStyle = 'rgba(255,214,70,.13)'; c.fill(); c.lineJoin = 'round'; c.strokeStyle = 'rgba(70,30,0,.75)'; c.lineWidth = 6; c.stroke(); c.strokeStyle = '#ffd43b'; c.lineWidth = 3.5; c.stroke(); }
   function steam() { if (still) return frameOf(5, .8); var t = now * 9, i = Math.floor(t), u = t - i; frameOf(i, 1 - u); frameOf(i + 1, u); }
-  function frameOf(i, a) { var F = A0.steam, p = at(P.steam[0], P.steam[1], P.steam[2]), n = ((i % F.n) + F.n) % F.n, h = 2.5 * p[2], w = h * F.w / F.h; c.globalAlpha = a * .8; c.setTransform(dpr, 0, 0, dpr, dpr * p[0], dpr * p[1]); c.drawImage(IMG.steam, (n % F.c) * F.w, Math.floor(n / F.c) * F.h, F.w, F.h, -w / 2, -h * .97, w, h); c.globalAlpha = 1; }
+  function frameOf(i, a) { var F = A0.steam, p = at(P.steam[0], P.steam[1], P.steam[2]), n = ((i % F.n) + F.n) % F.n, h = 2.5 * p[2], w = h * F.w / F.h; c.globalAlpha = a; c.setTransform(dpr, 0, 0, dpr, dpr * p[0], dpr * p[1]); c.drawImage(IMG.steam, (n % F.c) * F.w, Math.floor(n / F.c) * F.h, F.w, F.h, -w / 2, -h * .97, w, h); c.globalAlpha = 1; }
   function strands() {   // syrup holds the feet for a moment
     if (!(fx.strand > .03) || !go) return; var f = spot(fx.at), g = spot(go.slot), i; c.setTransform(dpr, 0, 0, dpr, 0, 0); c.lineCap = 'round';
     for (i = 0; i < 4; i++) { var a = at(f[0] + (i - 1.5) * .22, P.top + .1, f[2] + (i % 2) * .2), b = at(g[0] + (i - 1.5) * .12, g[1] + go.y + .05, g[2] + .1), w = a[2] * .07 * fx.strand; c.beginPath(); c.moveTo(a[0], a[1]); c.quadraticCurveTo((a[0] + b[0]) / 2, Math.max(a[1], b[1]) + 4, b[0], b[1]); c.strokeStyle = '#7a3205'; c.lineWidth = w * 1.5; c.stroke(); c.strokeStyle = 'rgba(255,176,70,.85)'; c.lineWidth = w * .45; c.stroke(); }
