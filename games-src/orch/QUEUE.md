@@ -16,4 +16,4 @@ Status: ready, running, look (coordinator looks), owner (waits for his yes), blo
 | 15 | Crumb Robbery, Pancake Derby, Dome Sweet Dome: rules were done, no table; now playable tables on `games/test/<slug>/` | running since 19:29 | Opus x3 | 0 | Nightrun freeze repair live 19:41 (`nightrun/proof/exit-REPORT.md`); not proven on a real card | owner | - | 0 | his word |
 | 16 | Overdrive new version live (`next/publish.py --write`) | waits for 12 | - | 0 | Nightrun freeze repair live 19:41 (`nightrun/proof/exit-REPORT.md`); not proven on a real card | owner | - | 0 | his word |
 | 17 | Overdrive by night `?night=1`, same recipe | running since 19:46 | Opus | 0 | test page |
-| 18 | Crumb Robbery table in the night look (`night/`), old paper look rejected by the owner 19:41 | running since 19:42 | Opus | 0 | joined with row 15 |
+| 18 | Crumb Robbery, Dome Sweet Dome, Pancake Derby, Rumpus Cup: tables in the quality of `games/test/crumb-train/` (path traced set and poses); the flat ones are rejected (owner 19:49) | running since 19:51 | Opus x4 | 1 | still after 35 min, then playable |
