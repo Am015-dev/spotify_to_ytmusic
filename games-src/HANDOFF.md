@@ -7,6 +7,12 @@
 - **Knowledge**: pages 15 (rules met), 16 (directing), 17 (twelve passes with values). Export: `scripts/export-playbook.py`, sent to the owner 18:28. YouTube refuses the server: no tricks, he sends files.
 - Open from the audit: Overdrive long shadows, Hoardbreakers light through paper.
 
+## Questions for the owner (numbered, he answers "1 yes, 3 no"; recommendation first; nobody waits for them)
+1. Overdrive test page on the NVIDIA laptop: sharp and smooth now? What does the "speed:" line say? (recommend: publish if yes)
+2. Nebula test page: runs better? (recommend: loosened battery brake into all games)
+3. Hourly check by schedule while jobs are open, off when the list is empty? (recommend: yes, trial of 2 hours)
+Open jobs: `orch/QUEUE.md`.
+
 ## 28 Dec, 16:00 UTC
 - Overdrive, owner's missing car: cause found (car built before its own brick file was there), fix `overdrive-film/next/97-carload.js`, on the test page; waits for the owner's look. Not in the test page: 65-cull, 75-hours. Live game unchanged. `50-cars.js` still keeps cars plain on phones: that was the wrong cause, can go back on after his yes.
 - Nebula: ships 50 points instead of 84, map wider, badge fixed, test page renewed. 3D works on his phone.

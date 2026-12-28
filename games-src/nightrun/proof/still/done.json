@@ -1,0 +1,20 @@
+[
+{"id":1,"see":"my ship is the biggest single thing in the picture, a fifth to a third of the width","check":"measure on round-N laptop picture","ok":false},
+{"id":2,"see":"picture is not black: mean brightness 60 to 90 of 255, less than a third below 40","check":"numbers script","ok":false},
+{"id":3,"see":"the street below is full of cars, white lamps coming, red lamps going, to the vanishing point","check":"stranger names it","ok":false},
+{"id":4,"see":"head lamps throw pools of light on the wet road","check":"zoom","ok":false},
+{"id":5,"see":"signs are large glowing boards in strong colours whose words can be read","check":"stranger reads two words","ok":false},
+{"id":6,"see":"the wall beside a sign has the sign's colour","check":"zoom","ok":false},
+{"id":7,"see":"the hull has the colour of the sign it passes, on the side of the sign","check":"two moments compared","ok":false},
+{"id":8,"see":"hull is worn: chipped paint, rust, dirt, seams, visible at play size","check":"stranger's words","ok":false},
+{"id":9,"see":"hull is wet: sharp light streaks on it, beads","check":"zoom","ok":false},
+{"id":10,"see":"houses fade into coloured haze, at least four layers of depth","check":"judge: depth","ok":false},
+{"id":11,"see":"near houses smear with speed, my ship and enemies are sharp","check":"zoom","ok":false},
+{"id":12,"see":"near windows show rooms, curtains, lamps, not flat squares","check":"zoom","ok":false},
+{"id":13,"see":"rain is thin, slanted, lit by what is behind it","check":"judge","ok":false},
+{"id":14,"see":"engines burn warm and light up the tail","check":"zoom","ok":false},
+{"id":15,"see":"me, enemies and shots stand out in a squint test although the city is bright","check":"small grey copy","ok":false},
+{"id":16,"see":"ships lean into their turns, the camera leans a little","check":"three moments","ok":false},
+{"id":17,"see":"one landmark of Frankfurt at the end of the avenue","check":"stranger","ok":false},
+{"id":18,"see":"phone picture shows the same scene from behind, readable at 402x670","check":"phone picture","ok":false}
+]
