@@ -39,7 +39,7 @@ Complete = every released card, piece with a rule, and rule is playable. Cardboa
 | Rampart & Vine | longer river variant (count unclear), village variants, later promo tiles (not found), a few capital combinations (not re-tested), 1 magazine printing |
 | Short Fuse | Big crowd job (12-30 players) not built. Upright kit: 10 of 11 jobs not found, 1 only half |
 | Hoardbreakers | box E and expansion G not built; 4 Allies and 4 Adventures of the third box off; 5 level-4 hero values not found |
-| Hollowbough ✔ (station box) | 5 and 6 players and the jubilee solo variants not built; spider solo with the two small card sets (prices not found); table pieces drawn on screen |
+| Hollowbough ✔ (station box) | 5 and 6 players and the 5 jubilee solo variants are in (28 Dec); spider solo with the two small card sets (prices not found); table pieces drawn on screen |
 
 On the shelf: 35 board games, 14 complete, 21 with something missing (several only promos or looks).
 

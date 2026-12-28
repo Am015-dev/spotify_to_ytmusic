@@ -647,3 +647,4 @@ html #bd.pv.ord #acts .btn.prep.dis :is(span,b,small){color:#6b5636!important}ht
 #bd.pv.tall .pv-board-s.five .pv-nm{width:74px;font-size:13px;letter-spacing:-.5px;line-height:1}#bd.pv.tall .pv-board-s.five .tile.pv-place .pv-tin{width:74px!important}
 #bd.pv.tall .pv-board-s.five .pv-sw b,#bd.pv.tall .pv-board-s.five .pv-sw b .pv-it{font-size:13px!important;line-height:1;letter-spacing:-.5px}
 #bd.pv.tall .pv-board-s.five .tile.pv-place .pv-shtag{bottom:27px;font-size:12px;line-height:13px}#bd.pv.tall .pv-board-s.five .tile.pv-place .pw{bottom:24px}
+#bd.pv.tall.ord .strip.hand.hscroll.wide9{overflow-x:auto;overflow-y:hidden}

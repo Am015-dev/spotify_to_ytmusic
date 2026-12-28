@@ -996,21 +996,22 @@ function pvRender() {
   const cw = short ? 112 : mini ? 124 : !tall ? wideW : fits ? Math.max(HW, Math.min(124, Math.floor((W - 16) / Math.max(1, nH)) - gapH)) : Math.ceil((W - 8) / kFit) - gapH; let ch = tall ? Math.round(Math.min(cw, 86) * 1.5) + (H >= 600 ? 34 : 0) : big ? Math.min(286, Math.round(H * .28)) : Math.round(cw * 1.16) + 8;
   const step = lap ? Math.min(cw + 14, big ? 133 : 999, (HD - cw - 64) / Math.max(1, nH - 1)) : cw + gapH;
   if (mini) ch = 48;
-  const gw = Math.floor((W - 8 - 3 * gapH) / 4), two = nH > 4; const lowH = strip && tall && G.np > 4 && H < 780 ? 24 : 0; if (strip && tall) ch = rows4 && two ? 94 - lowH : 186 - 2 * lowH;   /* lowH: the row of 5 or 6 seats takes its height from the hand, not from the board */   // phone: the whole hand in sight, rows of four, nothing to swipe
+  const gw = Math.floor((W - 8 - 3 * gapH) / 4), two = nH > 4, wide9 = G.np > 4 && rows4 && nH > 8, perRow = wide9 ? Math.ceil(nH / 2) : 4;   // 5 or 6 seats: a 9th card (a power raised the limit) lengthens the two rows, it never covers the tabs
+  const lowH = strip && tall && G.np > 4 && H < 780 ? 24 : 0; if (strip && tall) ch = rows4 && two ? 94 - lowH : 186 - 2 * lowH;   /* lowH: the row of 5 or 6 seats takes its height from the hand, not from the board */   // phone: the whole hand in sight, rows of four, nothing to swipe
   if (strip && tall) hs.style.height = 208 - 2 * lowH + 'px'; else if (!short) hs.style.height = (ch + (mini ? 8 : tall ? 22 : lap ? 24 : 30)) + 'px';
   if (tiny) { hs.classList.add(mini ? 'mini' : 'open'); hs.appendChild(h('button.scount.hs-tg', { type: 'button', 'aria-expanded': mini ? 'false' : 'true', 'aria-label': (mini ? 'Show' : 'Hide') + ' hand cards' }, h('span', 'Hand'), h('b', held.length + '/8 ' + (mini ? '▴' : '▾'))));
     hs.lastChild.addEventListener('click', e => { e.stopPropagation(); UI.handOpen = mini ? G.logN : 0; renderBoard(); }); }
   else if (room) hs.classList.add('mini');   // a lesson: name cards only, all in one row (hold one to read it)
-  else hs.appendChild(h('span.scount', v >= 0 ? 'Hand ' + held.length + '/' + (G.np > 4 ? HB._.withG(G, () => HB._.lim(v)) : 8) + (fits || rows4 ? '' : ' ›') : ''));
+  else hs.appendChild(h('span.scount', v >= 0 ? 'Hand ' + held.length + '/' + (G.np > 4 ? HB._.withG(G, () => HB._.lim(v)) : 8) + (fits || (rows4 && !wide9) ? '' : ' ›') : ''));
   if (hs.lastChild) { const sc = hs.querySelector('.scount'); const keep = () => { if (sc) sc.style.transform = 'translateX(' + hs.scrollLeft + 'px)'; }; hs.addEventListener('scroll', keep, { passive: true }); requestAnimationFrame(keep); }   // the Hand label stays put while the cards scroll
   const x0 = hx || (lap ? (HD - cw - (nH - 1) * step) / 2 : fits ? Math.max(4, (W - nH * (cw + gapH) + gapH) / 2) : 8);
-  const hin = h('div.hin'); hin.style.cssText = short ? `position:relative;width:100%;height:${24 + nH * (ch + gapH)}px` : `position:relative;width:${tiny ? hx + nH * (cw + gapH) + 4 : fits || rows4 ? HD - 4 : x0 * 2 + nH * (cw + gapH)}px;height:100%`; hs.appendChild(hin);
+  if (wide9) hs.classList.add('wide9'); const hin = h('div.hin'); hin.style.cssText = short ? `position:relative;width:100%;height:${24 + nH * (ch + gapH)}px` : `position:relative;width:${tiny ? hx + nH * (cw + gapH) + 4 : wide9 ? 8 + perRow * (gw + gapH) : fits || rows4 ? HD - 4 : x0 * 2 + nH * (cw + gapH)}px;height:100%`; hs.appendChild(hin);
   hand.forEach((id, i) => {
     if (!held.includes(id)) return;
     const tg = 'p:hand:' + id, off = i - (nH - 1) / 2;
     const b = h('button.sc.hc', { 'data-zoom': 'card:' + id, 'data-id': id, type: 'button', 'aria-label': cname(id) + ' (in hand)' }, pvFace(id, { small: true }));
     b.style.cssText = short ? `left:0;top:${20 + i * (ch + gapH)}px;width:${cw}px;height:${ch}px;--dy:0px;z-index:${i + 2}` : `left:${x0 + i * step}px;width:${cw}px;height:${ch}px;${lap ? '--z:' + (i + 2) + ';--ro:' + (off * 1.5).toFixed(2) + 'deg;--ov:' + Math.max(0, Math.round(cw - step - 4)) + 'px;' : ''}--dy:${lap ? -Math.round(((nH - 1) ** 2 / 4 - off * off) * 1.3 + Math.abs(off) * 2) : fits && tall && !mini && !tiny ? Math.round(off * off * 1.6) : 0}px;z-index:${i + 2}`;
-    if (rows4) { b.classList.add(two ? 'g4' : 'g1'); b.style.cssText = `left:${4 + (i % 4) * (gw + gapH)}px;top:${16 + (i >> 2) * (ch + 4)}px;bottom:auto;width:${gw}px;height:${ch}px;--dy:0px;z-index:${i + 2}`; }
+    if (rows4) { b.classList.add(two ? 'g4' : 'g1'); b.style.cssText = `left:${4 + (i % perRow) * (gw + gapH)}px;top:${16 + Math.floor(i / perRow) * (ch + 4)}px;bottom:auto;width:${gw}px;height:${ch}px;--dy:0px;z-index:${i + 2}`; }
     if (okp.has(tg)) { b.classList.add('glow'); regTg(tg, b); }
     else if (qCard.has(id)) { b.classList.add('glow'); regTg('q:' + qCard.get(id), b); qShown.add(qCard.get(id)); }
     else { b.setAttribute('data-a', 't'); b.setAttribute('data-t', 'x:h' + id); }
@@ -1137,16 +1138,16 @@ function pvRing(r, cls) {
 }
 // short phones: when the places need more rows than the board has, it shows whole rows only and a button says how many places are further down
 function pvRows(sp) {
-  const cells = [...sp.children], rows = Math.ceil(cells.length / 4), H = sp.clientHeight, k = Math.max(1, Math.floor((H - 26) / 80));
-  if (rows * 80 <= H || rows <= k) return;
+  const cells = [...sp.children], nc = sp.classList.contains('five') ? 5 : 4, th = nc > 4 ? 69 : 80, rows = Math.ceil(cells.length / nc), H = sp.clientHeight, k = Math.max(1, Math.floor((H - 26) / th));
+  if (rows * th <= H || rows <= k) return;
   const rh = Math.floor((H - 26) / k); sp.classList.add('pv-rows'); sp.style.setProperty('height', k * rh + 'px', 'important');
-  cells.forEach((c, i) => { c.style.top = Math.floor(i / 4) * rh + 'px'; c.style.height = rh + 'px'; });
-  const b = h('button.pv-morerows', { type: 'button' }), below = () => cells.length - Math.min(cells.length, (Math.round(sp.scrollTop / rh) + k) * 4);
+  cells.forEach((c, i) => { c.style.top = Math.floor(i / nc) * rh + 'px'; c.style.height = rh + 'px'; });
+  const b = h('button.pv-morerows', { type: 'button' }), below = () => cells.length - Math.min(cells.length, (Math.round(sp.scrollTop / rh) + k) * nc);
   const say = () => { const n = below(); b.textContent = n ? '\u25BE ' + n + ' more ' + (n === 1 ? 'place' : 'places') : '\u25B4 first places'; };
   b.addEventListener('click', e => { e.stopPropagation(); sp.scrollTo({ top: below() ? sp.scrollTop + rh : 0, behavior: 'smooth' }); });
   sp.addEventListener('scroll', () => { UI.pvPy = sp.scrollTop; say(); }, { passive: true }); sp.after(b);
   sp.scrollTop = UI.pvPy || 0;
-  const glow = cells.map((c, i) => c.querySelector('.glow') ? Math.floor(i / 4) : -1).filter(r => r >= 0), top = Math.round(sp.scrollTop / rh);
+  const glow = cells.map((c, i) => c.querySelector('.glow') ? Math.floor(i / nc) : -1).filter(r => r >= 0), top = Math.round(sp.scrollTop / rh);
   if (glow.length && !glow.some(r => r >= top && r < top + k)) sp.scrollTop = glow[0] * rh;   // what can be tapped is in view
   say();
 }

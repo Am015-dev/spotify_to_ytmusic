@@ -494,8 +494,8 @@
 | Player power cards | 15 | 15 | in: test: jubilee-test.js "one test per power" | BOOK |
 | Any-good tokens | 8 | 8 | in: test: jubilee-test.js "Pool Newt" | BOOK |
 | Old schemer marker | 1 | 1 | in: test: jubilee-test.js "Sharp Whiskers" | BOOK |
-| Extra critter figures (2 new colours, 6 each) | 12 | 0 | ours: not in: figures for seats 5 and 6 and for the river box, neither is in the game | BOOK |
-| Frog ambassadors for the river box | 2 | 0 | ours: not in: figures for seats 5 and 6 and for the river box, neither is in the game | BOOK |
+| Extra critter figures (2 new colours, 6 each) | 12 | 12 | in: two seat colours of their own, plum and bark, drawn on the screen | BOOK |
+| Frog ambassadors for the river box | 2 | 2 | in: every seat has its own frog in the river box, drawn on the screen | BOOK |
 | Ribbon: most green cards: 6 first, 3 second | 1 | 1 | in: test: jubilee-test.js "Green Fields / Good Neighbours / Stout Walls Ribbon" | BOOK |
 | Ribbon: most buildings: 6 / 3 | 1 | 1 | in: test: jubilee-test.js "Green Fields / Good Neighbours / Stout Walls Ribbon" | BOOK |
 | Ribbon: most critters: 6 / 3 | 1 | 1 | in: test: jubilee-test.js "Green Fields / Good Neighbours / Stout Walls Ribbon" | BOOK |
@@ -542,18 +542,18 @@
 | 4 basic events | adds: a fifth: one card of each colour, 4 pts | in | test: jubilee-test.js "Five Colours Bunting" |
 | No set awards | adds: draw 1 ribbon tile at setup; at end most cards of the type 6, second 3; ties both get the full value; need at least 1 such card | in | test: jubilee-test.js "Ribbon tests" |
 | Haven and places only | adds: market: worker spot, one of yours at a time; gain: take a token on the gain side (goods and cards) and move it to the trade side; or trade: pay the goods and discard the cards of a trade-side token for 3 point tokens + 2 any goods, token back to gain; all 4 start on gain | in | test: jubilee-test.js "Stall: take it, later trade it back" |
-| 2 to 4 players | adds: 5 and 6 players allowed | ours: not in: the game seats 2 to 4; rules for 5 and 6 players are not built |  |
-| Spring Prepare gives +1 worker | removes: 5-6 players: no spring worker | ours: not in: the game seats 2 to 4; rules for 5 and 6 players are not built |  |
-| 4 special events | replaces: 5 players 5 events, 6 players 6 | ours: not in: the game seats 2 to 4; rules for 5 and 6 players are not built |  |
-| Hand limit 8 | replaces: 5-6 players: 7 | ours: not in: the game seats 2 to 4; rules for 5 and 6 players are not built |  |
-| Start hands 5/6/7/8 | replaces: 5-6 players: 5,5,6,6,7,7 | ours: not in: the game seats 2 to 4; rules for 5 and 6 players are not built |  |
-| Hand kept at end | adds: 5-6 players: after passing discard your hand | ours: not in: the game seats 2 to 4; rules for 5 and 6 players are not built |  |
-| Empty deck: reshuffle discard | adds: 5-6: if both are empty draw from the Meadow; if that is empty no more draws until cards are discarded | ours: not in: the game seats 2 to 4; rules for 5 and 6 players are not built |  |
+| 2 to 4 players | adds: 5 and 6 players allowed | in | six-test.js "2 to 6 players, never 7" |
+| Spring Prepare gives +1 worker | removes: 5-6 players: no spring worker | in | six-test.js "no new worker in spring, 1 in summer, 2 in autumn" |
+| 4 special events | replaces: 5 players 5 events, 6 players 6 | in | six-test.js "5 special events with 5 players, 6 with 6" |
+| Hand limit 8 | replaces: 5-6 players: 7 | in | six-test.js "hand limit 7, 8 with up to 4" |
+| Start hands 5/6/7/8 | replaces: 5-6 players: 5,5,6,6,7,7 | in | six-test.js "start hands 5 5 6 6 7 7" |
+| Hand kept at end | adds: 5-6 players: after passing discard your hand | in | six-test.js "who passes discards the hand" |
+| Empty deck: reshuffle discard | adds: 5-6: if both are empty draw from the Meadow; if that is empty no more draws until cards are discarded | in | six-test.js "deck and discards empty: cards come from the meadow" |
 | All players alike | adds: player powers: deal 2, keep 1; they add to the rules, are not card-playing abilities | in | test: jubilee-test.js "one test per power" |
 | Spring Prepare gives +1 worker | removes: with player powers nobody gets it (solo rival still gets all his workers) | in | test: jubilee-test.js "on: ... no spring worker" |
 | Solo | exception: no Rat power; rival scores 4 for the flower feast; powers: add at least one hard variant | in | test: jubilee-test.js "20 computer games"; Sharp Whiskers is not offered in solo; the rival scores 4 for the fifth event |
-| Solo optional variants | adds: purple 5 pts to him; 2 pts per empty space in your city; takes leftmost special event each Prepare; same die roll twice gives him 1 token; a roll of 8 makes you discard 1 random card | in: on the title under More, each with its own button | renown-test.js: solo made harder |
-| Great beasts of the mountain box | combination: player powers do not combine with them | ours: not in: the mountain box with its great beasts is not in the printed form here |  |
+| Solo optional variants | adds: purple 5 pts to him; 2 pts per empty space in your city; takes leftmost special event each Prepare; same die roll twice gives him 1 token; a roll of 8 makes you discard 1 random card | in: on the title under More, each with its own button | six-test.js, one test each: Cranky, Glitzy, Hasty, Lucky, Squatty |
+| Great beasts of the mountain box | combination: player powers do not combine with them | in | six-test.js "a great beast gets nothing from a power" |
 | Ours: set-up: 4 contests, everybody keeps 1 of 2 talents |  | ours: our own rule | fair-test.js: off by default; on |
 | Ours: entering 1 hand card is a turn: its worth counts, the gift comes at once |  | ours: our own rule | fair-test.js: entering is a turn |
 | Ours: a card that counts nothing cannot be entered |  | ours: our own rule | fair-test.js: a card that counts nothing |
@@ -562,6 +562,8 @@
 | Ours: each talent does what it says |  | ours: our own rule | fair-test.js: Forager; Tinkerer; Show-off; Early Riser; Old Favourite; Collector; Crowd Pleaser |
 | Ours: solo rival adds 1 to 3 at every contest at each Prepare and takes prizes |  | ours: our own rule | fair-test.js: solo |
 | Ours: may be mixed with the other extra boxes |  | ours: our own rule | fair-test.js: 9 computer games with all boxes |
+| 4 forest places from 3 players on, 2 workers on each from 4 on | combination: the same with 5 and 6 players | in: collected rule book | six-test.js "4 forest places, 2 workers on each" |
+| Other boxes with 5 and 6 players | combination: any; a set of legends has 5 of each kind, so 6 players use both sets | in: collected rule book; both sets for 6 is our reading of the number of cards | six-test.js "6 with legends use both sets"; whole games with each box |
 
 ### The mountain box (2020, off by default (The Mountain Trail: the printed content in our own words; one of river, station, mountain at a time)): incomplete
 

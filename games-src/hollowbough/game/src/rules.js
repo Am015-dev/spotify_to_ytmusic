@@ -70,7 +70,7 @@ const PAGES = () => [
     ['row', cardPic('glowworm_playhouse'), 'Purple, Prosperity', 'Bonus points at the end.']], size: CARD },
   { id: 'seasons', title: 'Seasons', blocks: [
     ['line', 'Everyone starts in Winter with 2 workers. When all are out, <b>Prepare</b>: they come home.'],
-    ['row', Se(1), 'Spring', '+1 worker. Green cards produce.'],
+    ['row', Se(1), 'Spring', (G && G.x && G.x.jubilee ? 'No new worker with powers.' : '+1 worker.') + ' Green cards produce.'],
     ['row', Se(2), 'Summer', '+1 worker. Take up to 2 meadow cards. No production.'],
     ['row', Se(3), 'Autumn', '+2 workers. Green cards produce again.'],
     ['note', 'Each player moves through seasons alone. Workers on the Long Road, the Glade and the Cloister stay.']] },
