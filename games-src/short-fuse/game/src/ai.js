@@ -286,6 +286,7 @@ function mainDecision(K,rnd,L){const lg2=K.legal;const held=heldCounts(K);const 
         const short=lo.filter(x=>x>ox+pay).length/lo.length;c.ev-=short*sc1*.9;
         // and keep enough for my own next turn if nobody is likely to refill me
         if(pay&&me.ox-pay<1)c.ev-=.15}}}
+  if(ms.crowd&&!me.human)crPeople(K,cand,rnd);
   cand.sort((a,b)=>b.ev-a.ev);
   // a "certain" single cut is checked once more: look for a consistent deal in which that wire is NOT the value; if one exists the
   // sampler missed a mode, and the cut is only likely

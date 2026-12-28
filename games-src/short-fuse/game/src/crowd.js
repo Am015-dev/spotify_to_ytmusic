@@ -68,6 +68,19 @@ function crCost(d,s){const n=d+s,e=Math.max(CR_BACK,Math.min(CR_END,n));return (
 const crMissCost=K=>1+crCost(K.ms.crowd.dial,1);
 function crBonus(K,v,n){const C=K.ms.crowd,f=C.fuse[v];if(!f||f.done)return 0;const last=(K.tot[v]||0)-(K.cut[v]||0)<=(n||2);
   return f.t===C.t?(last?.8-crCost(C.dial,-1):.4):last?-crCost(C.dial,1):0}
+// the crews play as ordinary people do, not as calculators. No rule, no wire is touched: only which legal cut looks best to them this turn.
+//   look: a cut that cannot fail is overlooked now and then (one with its number on a token far less often)   hunch: how far a fair guess is misjudged
+//   fair: nobody guesses below these odds while something better is there   mine: guesses at a person's wires are left to that person   fuse: how often they forget whose fuse a number is
+//   care: the more tables hang on one dial, the harder everybody looks (all lapses times (3/tables)^care)
+const CR_FOLK={look:.4,seen:.15,hunch:.5,fair:.3,mine:1,fuse:.4,care:1.6};
+function crPeople(K,cand,rnd){const F=CR_FOLK,few=(3/K.ms.crowd.n)**F.care,forgot={};
+  for(const c of cand){const m=c.m;if(m.a!=='dual'&&m.a!=='solo')continue;
+    if(forgot[m.v]==null)forgot[m.v]=rnd()<F.fuse*few;if(forgot[m.v])c.ev-=c.p*crBonus(K,m.v,m.a==='solo'?m.n:0);
+    if(c.p>=.985){const x=m.a==='dual'&&K.stands[m.st].slots[m.ks[0]];if(rnd()<(x&&x.tok.some(t=>t.t==='n')?F.seen:F.look)*few)c.lost=1}
+    else if(c.p>=F.fair){c.ev+=(rnd()-.5)*2*F.hunch*few;if(m.a==='dual'&&K.seats[K.stands[m.st].owner].human)c.ev-=F.mine}}
+  if(!cand.some(c=>!c.lost&&c.p>=F.fair))return;
+  // an overlooked cut comes last, not never: whoever fears a red at the guess looks again and finds it
+  const left=cand.filter(c=>c.m.a!=='dual'||c.p>=F.fair);for(const c of left)if(c.lost)c.ev-=20;cand.length=0;cand.push(...left)}
 function crOffTurn(K){const d=K.ms.crowd.dial,s=d>=3?-1:d<=-1?1:0;return s&&K.off.find(m=>m.a==='shift'&&m.d===s)||null}
 // the opening token: a number the others hold; with the special cards on the table first (level 1) rather one of this table's own fuses
 function crToken(K,rnd,held,pick){const C=K.ms.crowd;if(!C.dealt)return null;return pick(d=>{for(const st of K.stands){const k=st.slots.findIndex(x=>x.u===d.u);if(k<0)continue;const v=st.slots[k].v,f=C.fuse[v];
