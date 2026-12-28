@@ -101,7 +101,7 @@ AV.field=(x,y)=>{const c=S?S.v:null;if(!c)return[.5,.5];const p=[(y-GH/2)*M,HF,-
 AV.game=(u,v)=>{const c=S.v,X=(u*2-1)*c.tx,Y=(1-v*2)*c.ty,r=[0,1,2].map(i=>c.fw[i]+c.rt[i]*X+c.up[i]*Y),t=(HF-c.eye[1])/Math.min(r[1],-.05);return[-(c.eye[2]+r[2]*t)/M,(c.eye[0]+r[0]*t)/M+GH/2];};   // the finger: where on the field it points
 AV.make=(gl,o)=>{const B=STILLWORLD.build,K=STILLGLSL,old={FINF:K.FINF,BOXF:K.BOXF,CARF:K.CARF,GNDF:K.GNDF};let s;try{STILLWORLD.build=n=>quiet(B(n));Object.assign(K,city());s=STILL.make(gl,{w:o.w,h:o.h,portrait:true,seed:23,bg:1});}finally{STILLWORLD.build=B;Object.assign(K,old);}if(!s)return null;
  S={gl,s,q:clamp(o.quality|0,0,AV.LAST),near:[],fl:{t:-9,k:0,p:[0,HF,0],c:[0,0,0]},blur:{},hulls:[],hits:[],shots:[],arms:[],env:null,seen:new Map(),lean:[0,0],go:[AT,0],lt:-1,v0:0,vs:36,ic:new Map()};
- S.veil=s.mk('veil',K.FSV,VEIL);S.hull=s.mk('ghull',cen(HV),cen(HF_()));S.shad=s.mk('gshad',HV,K.SHF);S.top=s.mk('gtop',HV,HEAD+'out vec4 o;void main(){o=vec4(1);}');S.prop=s.mk('prop',PV,PF);S.puff=s.mk('puff',SV,SF);const H3='#version 300 es\nprecision highp float;precision highp int;\n';S.flat=s.mk('flat',H3+flatV(),H3+flatF());
+ S.veil=s.mk('veil',K.FSV,VEIL);S.hull=s.mk('ghull',cen(HV),cen(HF_()));S.plated=s.mk('plated',PLATED.VS,PLATED.FS);for(const k of PLATED.KINDS)PLATED.get(gl,k);S.shad=s.mk('gshad',HV,K.SHF);S.top=s.mk('gtop',HV,HEAD+'out vec4 o;void main(){o=vec4(1);}');S.prop=s.mk('prop',PV,PF);S.puff=s.mk('puff',SV,SF);const H3='#version 300 es\nprecision highp float;precision highp int;\n';S.flat=s.mk('flat',H3+flatV(),H3+flatF());
  for(const n of new Set(STEPS.map(q=>q.n)))S.blur[n]=s.mk('blur'+n,K.FSV,BLUR.replace(/\bN\b/g,n));
  S.sm=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,S.sm);gl.texStorage2D(gl.TEXTURE_2D,1,gl.DEPTH_COMPONENT24,TILE*4,TILE*4);for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);S.sf=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,S.sf);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,S.sm,0);
  const one=(...c)=>{const x=tex2(1,1);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(c));return x;};S.grey=one(128,128,128,128);S.black=one(0,0,0,255);S.lb=lobes();if(!has(1))S.raw=s.mk('raw',K.FSV,FSQ+'void main(){o=vec4(pow(clamp(texture(S,v*.5+.5).rgb,0.,1.),vec3(1./2.2)),1);}');S.tp=s.fb(160,360,true);S.fld=new Uint8Array(40*90*4);S.ft=tex2(40,90);S.ia=document.createElement('canvas');S.ia.width=1024;S.ia.height=512;S.ix=S.ia.getContext('2d');S.it=tex2(1024,512);bodiesOf();S.v=camera(gl.canvas.width,gl.canvas.height,0);targets();return AV;};
@@ -137,7 +137,8 @@ const glowOf=t=>{const a=t-S.fl.t;return a<0||a>.4?0:S.fl.k*(1-a/.4)**2;};
 AV.flash=(x,y,c,k,t)=>{const f=S.fl;if(t-f.t<.36&&t>=f.t)return;S.fl={t,k,c,p:pos(x,y)};};   // never three a second
 AV.light=()=>[.2,.2,.2,1];   // the bodies take their light in the world itself
 // lists of one picture, filled before draw: hulls (actor.js, actor-fleet.js), hits and simple shots (actor.js), weapon rows (actor-weapons.js), the game itself (film.js)
-AV.hull=a=>{S.hulls.push(a);};AV.fx=(hits,shots)=>{S.hits=hits.slice();S.shots=shots.slice();};AV.arm=l=>{S.arms=l;};AV.env=e=>{S.env=e;};
+AV.hull=a=>{S.hulls.push(PLATED.row(S.gl,a.D?{...a,kind:a.D.m}:a));};   // plated-ships.js has my ship, dart, drone and gunship; all others keep their model
+AV.fx=(hits,shots)=>{S.hits=hits.slice();S.shots=shots.slice();};AV.arm=l=>{S.arms=l;};AV.env=e=>{S.env=e;};
 // models with their nose down the street, seen as they lie in the world: view right = right, view up = down the street, towards the reader = up
 AV.view=[0,1,0,0,0,1,1,0,0];
 // a boss shows its broad side: turned across the street and leaned back towards the eye, as far as its body is thin
@@ -169,7 +170,7 @@ function gather(t,o){const{gl,s}=S,G=s.ga,B={ball:[],gem:[],puck:[]},F=[],D=[],e
    // it falls burning, its smoke stays in the air it fell through
    for(let k=0;k<14;k++){const g=f-k*.055;if(g<0)break;const u=k*.055,at=[a0(a.x)+side*g,HF-2.2*g-6.2*g*g+u*1.5,(a.y-VH)*MP+Math.min(air*.45,18)*g*g*.55+air*.35*u];puff(at,.5+z*m.len*.07+u*2.,hsh(k,a.sd*7),u/.8,Math.max(0,1-u*2.6),.95*(1-u/.8));}
    lamp(p,[1,.45,.12],1.5*Math.exp(-f),7);}
-  const P=a.me?mine(m,o.skin):{pt:boss?calm(MODELS.paint(a.D,a.ldr)):slate(MODELS.paint(a.D,a.ldr)),fc:m.fcol[2]>m.fcol[1]*1.4?[2.3,.8,.16]:m.fcol};L.push({a,m,p,z,M:Mx,P,boss,brk,i});});
+  const sk=a.me&&m.plated&&(ACTORS.SKINS||{})[o.skin],P=a.me?mine(m,o.skin):{pt:boss?calm(MODELS.paint(a.D,a.ldr)):slate(MODELS.paint(a.D,a.ldr)),fc:m.fcol[2]>m.fcol[1]*1.4?[2.3,.8,.16]:m.fcol};L.push({a,m,p,z,M:Mx,P,boss,brk,i,own:sk?{c0:sk.pal.slice(0,3),g0:sk.pal.slice(4,7),c2:sk.pal.slice(12,15),g1:sk.fcol}:null});});
  for(const[k,b]of S.seen)if(t-b.t>4||t<b.t0)S.seen.delete(k);
  for(const a of L){const{m,p,z,P,boss,brk}=a,sd=a.a.sd,w=q=>add(p,app(a.M,q,z));if(brk>0)continue;const ph=Math.floor(a.a.ph||1),me=a.a.me;let fk=0;
   for(const[k,f]of m.flames.entries()){if(f[6]&&ph<f[6])continue;const d=f[5]||[-1,0,0],l=f[4]*(me?1.5:1.1)*a.a.thr*(.9+.2*hsh(Math.floor(t*24),k+sd)),c=f[6]?[1.7,.55,.1]:P.fc.map(x=>x*1.25),q=w([f[0]-d[0]*.3,f[1]-d[1]*.3,f[2]-d[2]*.3]),r=w([f[0]+d[0]*l,f[1]+d[1]*l,f[2]+d[2]*l]);put(q,r,f[3]*z*1.15,c,1,k*.3+sd);put(q,q,f[3]*z*2.6,c.map(x=>x*.14),0);if(!fk++)lamp(r,P.fc.map(x=>Math.min(1,x*.5)),me?1.1:.45,me?5:3.5);}
@@ -185,8 +186,8 @@ function gather(t,o){const{gl,s}=S,G=s.ga,B={ball:[],gem:[],puck:[]},F=[],D=[],e
  for(const h of S.hits){const a=t-h.t,pw=h.power||.3,p=pos(h.x,h.y),sd=Math.round(h.t*997)%1009,dl=Math.hypot(h.dx,h.dy)||1;if(a<0||a>2.6)continue;
   if(h.end){const r=1.5+1.5*Math.sqrt(pw);if(a<.10)put(add(p,[0,1,0]),add(p,[0,1,0]),r*2.1*(1-a*3),[3,2,1.1].map(c=>c*(1-a/.10)),0);lamp(p,[1,.52,.16],4.2*Math.sqrt(pw)*Math.exp(-a*3.8),14);
    if(a>.02&&a<1)for(let k=0;k<13;k++){const g=hsh(k,sd)*6.283,u=hsh(k,sd+3),f=r*(.35+1.1*u)*(1-Math.exp(-a*6)),life=.55+.42*hsh(k,sd+7),q=a/life;if(q>=1)continue;puff([p[0]+Math.cos(g)*f,p[1]-1.1-2*q+(hsh(k,sd+1)-.5)*r*.7,p[2]+Math.sin(g)*f+air*.30*a*a],r*(.42+.45*u)*(.55+1.3*(1-Math.exp(-a*2.4))),hsh(k,sd+2),q,Math.max(0,1.25-a*(.9+.8*u)),Math.min(1,(1-q)*2.6));}}
-  else if(a<.14)put(add(p,[0,.6,0]),add(p,[0,.6,0]),(.5+.5*pw)*1.3,[1.8,1.3,.7].map(c=>c*(1-a/.14)),0);
-  if(a<1.3)for(const q of FILM.sparks({n:h.end?56:6,at:[0,0,0],vel:[h.dx/dl*4,1,h.dy/dl*4+4],out:h.end?[0,.5,0]:[-h.dx/dl*.9,.4,-h.dy/dl*.9],power:h.end?Math.min(1.4,pw):1,scale:h.end?1.5:.9,scrape:h.end?.1:.03,seed:sd},a,1/40)){const c=FILM.heatColor(q[6]);put(add(p,[q[0],q[1],q[2]]),add(p,[q[3],q[4],q[5]]),.030+.035*q[7],c.map(v=>v*.22),3);}}
+  else if(a<.14)put(add(p,[0,.6,0]),add(p,[0,.6,0]),(.5+.5*pw)*1.3,[2.6,1.7,.8].map(c=>c*(1-a/.14)),0);
+  if(a<1.3)for(const q of FILM.sparks({n:h.end?70:h.id==='me'?48:13,at:[0,0,0],vel:[h.dx/dl*4,1,h.dy/dl*4+4],out:h.end?[0,.5,0]:[-h.dx/dl*.9,.4,-h.dy/dl*.9],power:h.end?Math.min(1.4,pw):1,scale:h.end?1.5:.9,scrape:h.end?.1:.03,seed:sd},a,1/26)){const c=FILM.heatColor(q[6]);put(add(p,[q[0],q[1],q[2]]),add(p,[q[3],q[4],q[5]]),.032+.034*q[7],c.map(v=>v*.42),3);}}
  // my shots: long white bolts with a cold skin, one shape per weapon. All of them solid
  const bolt=(r,a,b,c,al=1)=>{const l=Math.hypot(r.dx,r.dy)||1,d=[r.dx/l,0,r.dy/l],p=pos(r.x,r.y);body('ball',p,d,b,b,Math.max(a,b*1.01),c,1);put(add(p,d,-a*2.6),p,b*1.5,c.map(v=>v*.55*al),2);D.push([p,c,.30,3]);};
  for(const r of S.shots)bolt(r,r.big?.95:.8,r.big?.15:.12,[.10,.62,1.5]);
@@ -255,7 +256,7 @@ AV.draw=(t,scroll,o={})=>{const{gl,s}=S,P=s.P;if(S.W!==gl.canvas.width||S.H!==gl
  gl.disable(gl.BLEND);gl.disable(gl.CULL_FACE);gl.disable(gl.SCISSOR_TEST);gl.disable(gl.DITHER);gl.colorMask(true,true,true,true);gl.blendEquation(gl.FUNC_ADD);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.depthFunc(gl.LEQUAL);gl.clearDepth(1);
  // the shape of all hulls from above
  gl.disable(gl.DEPTH_TEST);to(S.tp);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);for(const a of L){S.top({...a.u,VP:TOPM,T:t,scale:a.u.scale*1.45});tri(a.m,a.m.solid);}things(X,v,t,1);bind(9,S.tp.t);gl.generateMipmap(gl.TEXTURE_2D);gl.enable(gl.DEPTH_TEST);gl.clearColor(.06,.05,.08,1);
- to(S.mir);bind(4,s.nz);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);if(q.mir&&has(8))cityDraw('low',-1);if(q.mir&&has(8)&&S.q<2&&L.length){gl.disable(gl.CULL_FACE);bind(7,S.sm);const V=new Float32Array(v.VP);for(let i=4;i<8;i++)V[i]=-V[i];for(const a of L){S.hull({...airU,R:[S.mir.w,S.mir.h],SH:7,...a.u,VP:V,lift:a.u.lift*1.6,glass:0});tri(a.m,a.m.solid);}}bind(4,S.mir.t);gl.generateMipmap(gl.TEXTURE_2D);
+ to(S.mir);bind(4,s.nz);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);if(q.mir&&has(8))cityDraw('low',-1);if(q.mir&&has(8)&&S.q<2&&L.length){gl.disable(gl.CULL_FACE);bind(7,S.sm);const V=new Float32Array(v.VP);for(let i=4;i<8;i++)V[i]=-V[i];for(const a of L){(a.m.plated?S.plated:S.hull)({...airU,R:[S.mir.w,S.mir.h],SH:7,...a.u,...a.m.look,...a.own,kd:PLATED.KD,VP:V,lift:a.u.lift*1.6,glass:0});tri(a.m,a.m.solid);}}bind(4,S.mir.t);gl.generateMipmap(gl.TEXTURE_2D);
  to(A);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);cityDraw(q.low?'low':'box',1);P.gnd(airU);inst(s.sq,6,1);P.sky({...airU,...rays});gl.depthMask(false);full();gl.disable(gl.DEPTH_TEST);
  to(S.B);bind(6,A.t);S.blur[q.n]({S:6,amt:.26,...rays,eye:v.eye,VP:v.VP,R});full();
  const F={...airU,R:RF,SH:7};gl.enable(gl.DEPTH_TEST);gl.depthMask(true);bind(7,s.nz);gl.bindFramebuffer(gl.FRAMEBUFFER,S.sf);gl.viewport(0,0,TILE*4,TILE*4);gl.clear(gl.DEPTH_BUFFER_BIT);if(q.sh&&has(6)&&L.length){st.passes++;L.forEach((a,i)=>{if(i>=q.sh)return;const[x,y]=a.u.tile;gl.viewport(x*TILE,y*TILE,TILE,TILE);S.shad({...F,...a.u,VP:a.u.LVP});tri(a.m,a.m.solid);});}
@@ -267,7 +268,7 @@ AV.draw=(t,scroll,o={})=>{const{gl,s}=S,P=s.P;if(S.W!==gl.canvas.width||S.H!==gl
  gl.depthMask(false);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
  if(X.F.length){const l=X.F.sort((a,b)=>(b[0]-a[0])*v.fw[0]+(b[1]-a[1])*v.fw[1]+(b[2]-a[2])*v.fw[2]).slice(0,q.puff);l.forEach((r,i)=>S.sq.d.set(r,i*12));gl.bindBuffer(gl.ARRAY_BUFFER,S.sq.b);gl.bufferSubData(gl.ARRAY_BUFFER,0,S.sq.d,0,l.length*12);S.puff({VP:v.VP,rt:v.rt,up:v.up,LB:6,FLD:8});bind(6,S.lb);gl.bindVertexArray(S.sq.a);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,l.length);st.draws++;}
  gl.disable(gl.BLEND);gl.depthMask(true);
- bind(7,S.sm);if(!AV.bare)for(const a of L){S.hull({...F,...a.u,glass:0});tri(a.m,a.m.solid);}
+ bind(7,S.sm);if(!AV.bare)for(const a of L){(a.m.plated?S.plated:S.hull)({...F,...a.u,...a.m.look,...a.own,kd:PLATED.KD,glass:0});tri(a.m,a.m.solid);}
  things(X,v,t,0);
  // smoke, glass, light
  gl.depthMask(false);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
