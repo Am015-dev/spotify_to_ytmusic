@@ -67,3 +67,4 @@ html.gxst-rest .gx-board{opacity:.4}
 .gxst-row .gxst-goal{flex:1;min-width:0;margin:0;font-size:15px;line-height:1.3}
 .gxst-row .gxst-btn,.gxst-row .gxst-ib{flex:none;min-width:44px;min-height:44px}
 .gxst-row .gxst-ib{color:var(--gxst-ink)}.gxst-row .gxst-re{font-size:20px;padding:0}
+.gxst-picker .gxst-hd b{white-space:normal}   /* a narrow slot: the title takes two lines instead of dots */
