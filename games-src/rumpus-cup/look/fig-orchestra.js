@@ -1,7 +1,9 @@
-/* Rumpus Cup figures: the Orchestra (chocolate), eleven. Needs fig-shore.js first: RCF.bench, the limits and the meaning of "knock" stand there.
-   Puts its own parts into RCF.kit.slim (fixed small triangle counts); fig-toybox.js uses them, so this file loads before that one. */
+/* Rumpus Cup figures: the Orchestra (chocolate), eleven. Needs figures.js; may stand before or after the other sets, but before fig-toybox.js, which uses the parts in RCF.orch.
+   RCF.bench(id, mat): the same figure in coarse clay for the bench.
+   knock: { say, d seconds, fly: [height, spin], me(u, q, s), it(u, q, s) }, the form of fig-shore.js: u runs 0 to 1, me knocks, it gets knocked, s = 1 or -1 is the way from me to it.
+   q is a film.js pose that already holds the figure's place: the functions add to it. When d is over: fly() with these two numbers, then bath(). */
 (function (RC, RCF) { 'use strict';
-  var T = RC.T, INK = RCF.INK, CREAM = RCF.CREAM, low = false;
+  var T = RC.T, INK = RCF.INK, CREAM = RCF.CREAM, LP = RC.Lump.prototype, low = false;
   function legs(b, w, h, r, col, shoe, z) { [-1, 1].forEach(function (s) { b.roll([[s * w, h, 0], [s * w * 1.1, h * .5, .02], [s * w, .1, 0]], r, col, { n: 6 }); b.ball(s * w * 1.05, .1, .1 + (z || 0), r * 1.5, .11, r * 2.1, shoe, { rough: .02, d: 2 }); }); }
   function arm(col, r, l, hand, hr) { return function (a, s) { a.roll([[0, 0, 0], [s * l * .45, -l * .35, .05], [s * l * .55, -l, .12]], r, col, { n: 8 }); hr = hr || r * 1.5; a.ball(s * l * .55, -l, .13, hr, hr, hr, hand || col, { d: 2 }); }; }
   // an arm to a given hand; more(a, hand) puts something into it
@@ -16,12 +18,18 @@
     return b.add(P, I, col, o.rough == null ? .03 : o.rough);
   }
   function ring(b, x, y, z, rx, ry, r, col, up, o) { var R = []; for (var i = 0; i < 10; i++) { var a = i * .6283, u = Math.cos(a) * rx, v = Math.sin(a) * ry; R.push(up ? [x + u, y, z + v] : [x + u, y + v, z]); } return b.roll(R, r, col, Object.assign({ closed: true, n: 20, m: 6 }, o)); }
-  var coarse = RCF.bench; RCF.bench = function (id, mat) { low = true; try { return coarse(id, mat); } finally { low = false; } };   // turned parts get coarser too
+  function bench(id, mat) {
+    var ball = LP.ball, roll = LP.roll, ZERO = new Number(0); low = true;   // ZERO: a plain 0 would read as "no d given" in clay.js
+    LP.ball = function (x, y, z, a, b, c, col, o) { var g = Math.max(a, b, c), d = o && o.d || (g > .4 ? 7 : g > .2 ? 4 : g > .09 ? 3 : 2); return ball.call(this, x, y, z, a, b, c, col, Object.assign({}, o, { d: d > 5 ? 3 : d > 4 ? 2 : d > 1 ? 1 : ZERO })); };
+    LP.roll = function (p, r, col, o) { o = o || {}; return roll.call(this, p, r, col, Object.assign({}, o, { n: Math.max(4, Math.round((o.n || Math.max(6, p.length * 4)) * .5)), m: 5 })); };
+    try { return RCF.build(id, mat); } finally { LP.ball = ball; LP.roll = roll; low = false; }
+  }
+  var before = RCF.bench; RCF.bench = function (id, mat) { return !before || /^(orchestra|toybox)$/.test(RCF.F[id].team) ? bench(id, mat) : before(id, mat); };
   // part of the time: 0 before a, 1 after b
   function part(u, a, b) { return Math.max(0, Math.min(1, (u - a) / (b - a))); }
   function arc(u) { return 4 * u * (1 - u); }
   function shake(u, n) { return u > 0 && u < 1 ? (Math.round(u * n) % 2 ? 1 : -1) : 0; }
-  RCF.kit.slim = { legs: legs, arm: arm, reach: reach, grin: grin, turn: turn, ring: ring, part: part, arc: arc, shake: shake };
+  RCF.orch = { legs: legs, arm: arm, reach: reach, grin: grin, turn: turn, ring: ring, part: part, arc: arc, shake: shake };
 
   RCF.TEAMS.orchestra = { name: 'The Orchestra', col: '#7a4527' };
   var DARK = '#4a2817', GOLD = '#e6a532', RED = '#cf3529', SKIN = '#f2b08a', WHITE = '#fff7e2';

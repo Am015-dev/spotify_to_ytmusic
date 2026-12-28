@@ -1,6 +1,6 @@
-/* Rumpus Cup figures: the Toy Box (yellow), eleven. Needs fig-shore.js (RCF.bench, limits, what "knock" means) and then fig-orchestra.js (the parts in RCF.kit.slim) first. */
+/* Rumpus Cup figures: the Toy Box (yellow), eleven. Needs figures.js and fig-orchestra.js first: the parts (RCF.orch), RCF.bench and what a knock is stand there. */
 (function (RC, RCF) { 'use strict';
-  var K = RCF.kit.slim, legs = K.legs, arm = K.arm, reach = K.reach, grin = K.grin, turn = K.turn, ring = K.ring, part = K.part, arc = K.arc, shake = K.shake;
+  var K = RCF.orch, legs = K.legs, arm = K.arm, reach = K.reach, grin = K.grin, turn = K.turn, ring = K.ring, part = K.part, arc = K.arc, shake = K.shake;
   var INK = RCF.INK, CREAM = RCF.CREAM, Y = '#f7a90f', DEEP = '#cf7f0a', RED = '#d8321f', PLUM = '#7b3f97', PINK = '#ee7f9b', TEAL = '#1f9d8b', WOOD = '#b9713a', WHITE = '#fff7e2', SKIN = '#f6bd97';
   RCF.TEAMS.toybox = { name: 'The Toy Box', col: Y };
   Object.assign(RCF.F, {
