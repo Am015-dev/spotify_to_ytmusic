@@ -64,6 +64,10 @@ reviews while assistants, free actions and an aim were missing. Work in the orde
 | M33 | New 3D went live without a limit on the graphics card: 20 size changes asked for 4.3 GB at once | "on exit freezes machines even powerful ones" | 6.15 before any 3D goes live |
 | M34 | "Both workers have the new order" written before the messages were sent; both were refused | - | WrapUp and answer only after the last action has succeeded |
 | M35 | Reports, playbooks and tables while he waited for something to play | "NO deliverables or anything to test ???" | 6.14: a link comes before a text |
+| M36 | Tested like a human: waits of 3 to 25 seconds, clicking through menus in real time, "by real taps" in every order of 28 Dec, although turbo.js and the rule of 24 Nov were there | "did not i tell you use the code based approach !!! what is the point playing like a human ???" | games are driven by code at machine speed: `scripts/quick-shots.js` (steps, taps sent by code that also find covered buttons, pictures only at the shots). A sleep in a test is a fault |
+| M37 | The twelve passes were written down at 18:23 and then left out of the orders for Clockwork Cadets, Redline, Nebula, Overdrive and the four tables | "al your work have not follow the make it realistic playbook" | every 3D order carries the table of page 17; JUDGE.md asks for all twelve; no sheet per pass, no round |
+| M38 | The coordinator praised a flight because its background looked like the film and sent the link; enemies and shots were flat, see-through things on another plane | "photoshop layers there is no reality of a game" | look at what one PLAYS with first, enlarged; JUDGE.md "one world" before any other mark |
+| M39 | Overdrive, 28 Dec 20:15: the coordinator sent "by night" without having seen that page (the night file did not run, the owner got the black wet DAY); the film look was copied as wet road onto every sunny street; the passes were ticked because they were in the code; rivals "with a will" only leaned, their driving was never changed | Send a link only after a photograph of exactly that link. Dry is normal, wet is a place's own weather. A pass counts when a stranger sees it. "Looks only" work on rivals or cars is not a finished job: measure what they DO. Never make the picture coarser on a computer to win speed |
 
 ## BEFORE I ANSWER (22 Dec; for the coordinator and every worker report)
 One cause behind all false answers: an old note was repeated as if it had just been checked. So:
@@ -429,7 +433,8 @@ At most 10 minutes apart while a job runs, at most 5 minutes long, always in thi
 2. Its next job starts at once (`orch/QUEUE.md`), or the row says why not.
 3. `python3 games-src/scripts/facts.py` and the queue: whatever is handed in and plays goes online now, live behind a switch or on `games/test/`. Several things in ONE push: each push to `games/` takes 2 to 3 minutes, and a waiting one is dropped when the next comes.
 4. A look is shown to him only when the coordinator has put it beside its target picture (taxi film, `test/crumb-train`) and it is not clearly worse; else it goes back to work without a link (owner 28 Dec 19:52: "all look extremely ugly this is why i gave you the cab example"). The owner gets the link as soon as the page is proven online, one line what is new, one line what is still bad. Then only longer texts.
-5. The next check is planned before the turn ends. Anything over 5 minutes of reading, writing or testing goes to a worker.
+5. While he tests: the local app runs (`python3 -u games-src/scripts/devserve.py --port 8810`, log watched for REPORT), its link is in every answer with something to test; a bug note goes to a worker at once with its picture, he gets "fixed, reload" back (owner 28 Dec 20:06: "use the local web app so I can send you bugs directly").
+6. The next check is planned before the turn ends. Anything over 5 minutes of reading, writing or testing goes to a worker.
 The coordinator cannot give a running worker a new order: the brief must be right; if the owner changes his mind, let the round end and start a new worker.
 
 ### 6.15 Before any 3D goes live

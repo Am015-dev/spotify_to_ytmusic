@@ -82,6 +82,10 @@ class H(SimpleHTTPRequestHandler):
             # RELATIVE Location: an absolute '/slug/' loses a preview proxy's path prefix (/p/8780/) and 404s
             base = '' if u.path.endswith('/') else ('./' if len(pp) == 2 else pp[0] + '/')
             self.send_response(302); self.send_header('Location', base + '?' + (u.query + '&' if u.query else '') + 'dev=1'); self.end_headers(); return
+        if u.path in ('', '/', '/index.html') and self.directory.rstrip('/').endswith('games'): return self.work_list()
+        f = os.path.join(self.directory, *pp) if pp else ''
+        if f and os.path.isdir(f) and u.path.endswith('/'): f = os.path.join(f, 'index.html')
+        if f.endswith('.html') and os.path.isfile(f) and not (self.src or self.builds): return self.with_bug(f)
         if u.path.rstrip('/') == '/status':   # /status: REVIEWS/status.html, regenerated (fast mode, no shots) when older than 10 minutes
             f = os.path.join(SP, 'REVIEWS', 'status.html')
             if not os.path.isfile(f) or time.time() - os.path.getmtime(f) > 600:
@@ -131,6 +135,27 @@ class H(SimpleHTTPRequestHandler):
             b = open(f, 'rb').read()
             self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(b))); self.end_headers(); self.wfile.write(b); return
         super().do_GET()
+
+    PRE = ("<script>/* local app only: bug button on, 3D pictures can be photographed */(()=>{const u=new URL(location.href);if(u.searchParams.get('dev')!=='1'&&!u.searchParams.has('scn')){u.searchParams.set('dev','1');history.replaceState(null,'',u)}"
+           "const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(k,o){return/webgl/.test(k)?g.call(this,k,Object.assign({},o,{preserveDrawingBuffer:true})):g.apply(this,arguments)};"
+           "for(const k of ['keydown','keyup','keypress'])addEventListener(k,e=>{if(e.key!=='Escape'&&!(e.key==='Enter'&&(e.ctrlKey||e.metaKey))&&e.target.closest&&e.target.closest('.gxdev-box'))e.stopImmediatePropagation()},true)})()</script>")   # first listener of the page: a note is typed without the game taking the space bar
+
+    def html(self, s):
+        b = s.encode('utf-8'); self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(b))); self.end_headers(); self.wfile.write(b)
+
+    def with_bug(self, f):   # every page gets the bug button, also Nightrun, Overdrive and the test pages that are built without it (owner, 28 Dec: "use the local web app so I can send you bugs directly")
+        import re
+        h = open(f, encoding='utf-8', errors='replace').read(); m = re.search(r'<head(\s[^>]*)?>', h) or re.search(r'<!doctype[^>]*>', h, re.I); i = m.end() if m else 0
+        tool = '' if '/__report' in h else '<script>' + open(os.path.join(SP, 'shell', 'gx-devreport.js'), encoding='utf-8').read() + '</script>'
+        h = h[:i] + self.PRE + h[i:]; j = h.rfind('</body>'); self.html(h[:j] + tool + h[j:] if j > 0 else h + tool)
+
+    TEST_NOW = [('test/crumb-robbery/', 'Crumb Robbery', 'the lamp-lit train, now a real game'), ('test/clockwork-night/?look=night&mission=1', 'Clockwork Cadets by night', 'mission 1')]   # only what the coordinator has photographed and played (owner, 28 Dec 20:24: "I do not know what to see")
+    IN_WORK = ['Overdrive', 'Nightrun flight', 'Nightrun on foot', 'Dome Sweet Dome', 'Pancake Derby', 'Rumpus Cup', 'Redline Rally by night', 'Nebula Aces']
+
+    def work_list(self):   # the first page: what to test now, large; what is not ready, without links; then every live game
+        rows = ''.join('<a class="now" href="%s">%s<i>%s</i></a>' % t for t in self.TEST_NOW)
+        rest = ''.join('<a href="%s/">%s</a>' % (d, d.replace('-', ' ').title()) for d in sorted(os.listdir(self.directory)) if d != 'test' and os.path.isfile(os.path.join(self.directory, d, 'index.html')))
+        self.html('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Local app</title><style>body{font:18px/1.4 system-ui;background:#14110f;color:#f6ecd9;margin:0 auto;padding:20px;max-width:760px}h1{margin:0 0 6px}h2{margin:28px 0 8px}a{display:block;color:#fff;background:#2c241d;border-radius:10px;padding:12px 14px;margin:8px 0;text-decoration:none}a.now{background:#b3261e;font-size:24px;font-weight:700;padding:20px}i{display:block;font:16px/1.3 system-ui}p{margin:6px 0}</style></head><body><h1>Test now</h1><p>Found something? Press F1 or Bug, write one line, press Add + Send.</p>' + rows + '<h2>Not ready, being rebuilt</h2><p>' + ', '.join(self.IN_WORK) + '</p><h2>Games that are online</h2>' + rest + '</body></html>')
 
     def page_md5(self):
         ref = urllib.parse.urlparse(self.headers.get('Referer') or '').path

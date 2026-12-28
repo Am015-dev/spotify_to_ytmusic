@@ -13,6 +13,7 @@ three = '\n;\n'.join(rd(*p) for p in ((L, 'tin.js'), (L, 'toys.js'), (S, 'toys45
 JS = [('data-pure', 'const DSD_CARDS=%s;' % mini(D, 'content', 'cards.json')), ('data-pure', rd(D, 'engine.js')), ('data-pure', rd(D, 'ai.js')), ('', 'window.DSD_TOYS=%s;' % toys)] + [('', rd(S, f)) for f in ('layout.js', 'words.js', 'sound.js', 'brain.js', 'show.js', 'hand.js', 'game.js', 'title.js', 'guide.js') if os.path.exists(os.path.join(S, f))]
 esc = lambda j: j.replace('</script', '<\\/script'); tags = ''.join('<script %s>\n%s\n</script>\n' % (a, esc(j)) for a, j in JS) + '<script type="text/plain" id="three-src">\n%s\n</script>\n<script>\n%s\n</script>' % (esc(three), esc(rd(S, 'main.js')))
 body = rd(S, 'body.html'); tag = '<script src="lib.js"></script>'; assert tag in body
+if all(os.path.exists(os.path.join(D, 'film', 'art', f)) for f in ('phone-set.webp', 'laptop-set.webp', 'glass.webp')): import film.hook as F; css, tags = F.dress(D, OUT, css, tags, JS, esc)   # the shelf at night: baked table instead of the 3D one (film/)
 out = rd(S, 'head.html').replace('/*CSS*/', css) + body.replace(tag, tags)
 open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(out); open(os.path.join(D, 'x.js'), 'w', encoding='utf-8').write('\n;\n'.join(j for _, j in JS) + '\n;\n' + three + '\n;\n' + rd(S, 'main.js'))
 print('index.html', len(out.encode()), 'bytes; pictures', toys != 'null', '; 3D', os.path.exists(os.path.join(S, 'stage.js')))
