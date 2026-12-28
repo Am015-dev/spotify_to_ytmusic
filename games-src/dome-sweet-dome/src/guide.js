@@ -1,7 +1,7 @@
 // guide.js: the first game in four stages (DSDGuide). A whole real game; only the deal is a kept one. One bubble when something is met for the first time.
 window.DSDGuide = (function () { 'use strict';
 var H = DSDShow, W = DSDWords, SEED = 15248, RULES = ['present', 'whipround'], $ = function (s) { return document.querySelector(s); }, kept = {}, press = null, AIM = { 1: 42, 3: 40 };
-var ST = { 1: ['Fill the dome', 'Three Shifts. Get 42 people under your dome.', 'Everybody starts with 30. Most people at the end wins.'], 2: ['Dinner is served', 'Lose nobody at Dinner Time.', 'Dinner costs one meal for every building you have.'], 3: ['Help arrives', 'Still have 40 people after the first helper.', 'Helpers mean well. Everybody loses people. Nobody knows which one comes.'], 4: ['Last one standing', 'Win the game.', 'The Agenda gets longer and worse. Tap the red pile to see what is in it.'] };
+var ST = { 1: ['Fill the dome', 'You have three turns. Get 42 people under your dome.', 'Everybody starts with 30. Most people at the end wins.'], 2: ['Dinner is served', 'Lose nobody at Dinner Time.', 'Dinner costs one meal for every building you have.'], 3: ['Help arrives', 'Still have 40 people after the first helper.', 'Helpers mean well. Everybody loses people. Nobody knows which one comes.'], 4: ['Last one standing', 'Win the game.', 'The red pile gets longer and worse. Tap it to see what is in it.'] };
 function start() { DSDGame.start({ seats: 4, level: 'easy', seed: SEED, rules: RULES, first: { stage: 1, seen: {}, ate: 0 } }); }
 function sheet(html, ok) { return new Promise(function (go) { DSDTitle.win(html, 'stagew'); press = function (v) { press = null; DSDTitle.shut(1); go(v); }; if (H.isFast) press(ok); }); }
 function intro(n) { return sheet('<p>Stage ' + n + ' of 4</p><h2>' + ST[n][0] + '</h2><p class="aim">' + ST[n][1] + '</p><p>' + ST[n][2] + '</p><button type="button" class="go main" data-guide="go"><b>' + (n === 1 ? 'Open the dome' : 'Go on') + '</b></button>', 'go'); }
@@ -14,15 +14,17 @@ function hook(S) {
   var f = async function (e) { var n = due(e), me = H.total(H.shown.p[0]);
     if (n === 1) await end(S, 1, me >= AIM[1], me + ' people live under your dome.' + (me >= AIM[1] ? ' It was 30.' : ' Buildings with a high number at the upper right bring more.'));
     if (n === 2) { var l = S.tale.lost.dinner || 0; await end(S, 2, !l, l ? W.n(l, 'people') + ' left hungry. One meal for every building next time.' : 'All fed. Two more moved in for the food.'); }
-    if (n === 3) await end(S, 3, me >= AIM[3], me + ' people are left.' + (me >= AIM[3] ? ' Dinner and helpers come again.' : ' More buildings before the trouble, and it hurts less.'));
-    if (e.e === 'flip' && S === DSDGame.S) { if (e.id === 'dinner' && !F.ate) F.ate = 1; if (DSDEngine.K[e.id].kind === 'helper' && F.stage >= 3 && !F.help) F.help = 1; } };
+    if (n === 3) await end(S, 3, me >= AIM[3], me + ' people are left.' + (me >= AIM[3] ? ' ' + F.who + ' cost everybody people. Nothing stops a helper: have enough of them.' : ' ' + F.who + ' cost everybody people. Nothing stops a helper, only more buildings before it comes.'));
+    if (e.e === 'flip' && S === DSDGame.S) { if (e.id === 'dinner' && !F.ate) F.ate = 1; if (DSDEngine.K[e.id].kind === 'helper' && F.stage >= 3 && !F.help) { F.help = 1; F.who = DSDEngine.K[e.id].name; } } };
   f.stops = function (e) { return due(e) > 0; }; f.mine = function (e) { if (e.e === 'crate') F.crate = 1; }; return f;
 }
 function topic(S, q) { // the first thing on the table that was not met yet
   var F = S.first, s = F.seen, p = S.G.p[0], one = function (k, sel, t) { return s[k] ? null : [k, sel, t]; };
+  if (/^(work|may)$/.test(q.k) && Object.keys(S.tale.lost).length) { var l = one('loss', '[data-g=people]', 'These go first when people must leave.') || (p.people < 14 && p.b.length ? one('beds', '[data-g=people]', 'At 0 here you must close a building.') : null); if (l) return l; }
   switch (q.k) {
-    case 'work': return one('plans', '#plates .lit', 'Coins build plans. Their people move in.') || one('buttons', '#btns .go', 'Or do one thing. Buildings help.') || (S.G.mishap || F.stage > 1 ? one('meals', '[data-g=meals]', 'Dinner: one meal for every building.') : null) || (S.G.deck.length > 4 && S.G.mishap > 1 ? one('pile', '#pile', 'All these come again. Tap to look.') : null) || (p.people < 14 && p.b.length ? one('beds', '[data-g=people]', 'At 0 here you must close a building.') : null) || (p.b.length > 3 ? one('rival', '.riv', 'Tap a rival to look inside.') : null);
-    case 'place': return one('crate', '#plates .lit', 'A crate only pays where it is spent.'); case 'raze': return one('raze', '#plates .lit', 'Its people lose their beds. Then some leave.'); case 'favour': return one('favour', '#btns .go', 'It comes back every round, for you.');
+    case 'mix': return one('mix', '#btns .go', 'Turnip Field: meals pay for missing coins.');
+    case 'work': return one('plans', '#plates .lit', 'Coins build plans. Their people move in.') || one('buttons', '#btns .go', 'Or do one thing. Buildings help.') || (S.G.mishap || F.stage > 1 ? one('meals', '[data-g=meals]', 'Dinner: one meal for every building.') : null) || (S.G.deck.length > 4 && S.G.mishap > 1 ? one('pile', '#pile', 'All these come again. Tap to look.') : null) || (p.b.length > 3 ? one('rival', '.riv', 'Tap a rival to look inside.') : null);
+    case 'place': return one('crate', '#plates .lit', $('#plates em') ? 'Marked ones can use a crate.' : 'Any will do. Some cards pay for crates.'); case 'raze': return one('raze', '#plates .lit', 'Its people come out. Then some leave.'); case 'favour': return one('favour', '#btns .go', 'It comes back every round, for you.');
     case 'may': return one('may', '#btns .go', 'You may. You do not have to.'); case 'discard': return one('discard', '#plates .lit', 'Thrown away plans may come back.');
   } return null;
 }

@@ -16,9 +16,9 @@ if (new URLSearchParams(location.search).get('hours') !== '0' && FILM.light) {
     // h     sun                    sky                     ground                 fog                 mid                 top                   glow round the sun  far    exp  env  bloom thr  el   turn stars haze to the sun
     [4.6, [.36, .34, .40], [.34, .33, .48], [.22, .17, .13], [.075, .085, .16], [.030, .042, .12], [.008, .013, .05], [0, 0, 0], .0011, 1.3, .30, .30, 1.1, .75, .3, 1, 0],
     [6.2, [1.9, 1.0, .72], [.52, .56, .92], [.42, .34, .32], [.74, .52, .46], [.40, .42, .64], [.07, .13, .38], [.5, .26, .14], .0014, 1.0, .6, .22, 2, .16, .8, 0, 1],
-    [8.0, [12.0, 9.2, 5.9], [1.25, 1.75, 2.5], [1.0, .80, .60], [.78, .84, .90], [.29, .53, .90], [.05, .20, .65], [.24, .18, .10], .0009, .82, .9, .16, 4.5, .46, 1, 0, 1],
-    [10, [12.88, 9.66, 5.67], [1.21, 1.76, 2.51], [.97, .79, .57], [.76, .817, .874], [.285, .532, .90], [.048, .20, .646], [.22, .165, .097], .0008, .82, .9, .16, 4.5, .6, 1, 0, 1],
-    [15, [12.88, 9.66, 5.67], [1.21, 1.76, 2.51], [.97, .79, .57], [.76, .817, .874], [.285, .532, .90], [.048, .20, .646], [.22, .165, .097], .0008, .82, .9, .16, 4.5, .6, 1, 0, 1],
+    [8.0, [12.2, 10.0, 7.0], [2.0, 2.7, 3.9], [1.4, 1.24, 1.04], [.70, .82, .94], [.27, .54, .95], [.045, .21, .70], [.24, .19, .12], .00055, .80, .9, .16, 4.5, .50, .62, 0, 1],
+    [10, [14.0, 11.8, 8.6], [1.9, 2.75, 4.1], [1.4, 1.27, 1.1], [.63, .78, .92], [.256, .532, .93], [.043, .21, .70], [.22, .19, .136], .00045, .78, .9, .16, 4.5, .66, .62, 0, 1],
+    [15, [14.0, 11.8, 8.6], [1.9, 2.75, 4.1], [1.4, 1.27, 1.1], [.63, .78, .92], [.256, .532, .93], [.043, .21, .70], [.22, .19, .136], .00045, .78, .9, .16, 4.5, .66, .62, 0, 1],
     [17, [17.5, 9.4, 3.5], [1.40, 1.42, 1.85], [1.15, .80, .50], [1.06, .71, .37], [.66, .64, .62], [.06, .21, .60], [.90, .46, .15], .0013, .84, .85, .20, 3.2, .27, .13, 0, 2.6],
     [18.4, [8.0, 3.1, 1.15], [1.05, .86, 1.30], [.72, .44, .36], [.88, .40, .19], [.56, .33, .33], [.085, .12, .36], [.80, .30, .10], .0014, .95, .7, .26, 1.8, .16, .11, 0, 2.6],
     [19.5, [.80, .50, .32], [.74, .72, 1.08], [.42, .31, .24], [.44, .22, .14], [.085, .13, .30], [.012, .040, .16], [.34, .13, .04], .0012, 1.2, .5, .32, 1.1, .3, .11, .25, 1],
@@ -61,7 +61,7 @@ if(uHr.x>.002){ vec3 hrV=(vec4(-vViewPosition,0.)*viewMatrix).xyz,hrP=cameraPosi
   #endif
   float hrD=dot(hrV,hrV);
   if(hrD<8100.){ vec3 hrE=vec3(0.),hrG=vec3(0.); float hrY=hrP.y-uHrG.y;
-    #ifdef FILM_ROAD
+    #ifdef FILM_WET
       vec3 hrR=normalize(hrV); hrR.y=abs(hrR.y); float hrW=.10+.9*max(fmPud,smoothstep(.40,.2,roughnessFactor)*.6);
     #endif
     if(hrY<11.){
@@ -69,8 +69,8 @@ if(uHr.x>.002){ vec3 hrV=(vec4(-vViewPosition,0.)*viewMatrix).xyz,hrP=cameraPosi
     for ( int i = 0; i < ${N}; i ++ ) {
       if(uHrL[ i ].w>.01){ vec3 d=uHrL[ i ].xyz-hrP; float q=dot(d,d);
         if(q<700.)hrE+=uHrC[ i ].rgb*(uHrL[ i ].w*max(dot(hrN,d)*inversesqrt(q+.01)*.8+.2,0.)*(1.-q/700.)/(1.+q*uHrC[ i ].a));
-        #ifdef FILM_ROAD
-          float s=dot(d,hrR); if(s>0.){ vec3 e=d-hrR*s; float k=(dot(e.xz,e.xz)+e.y*e.y*.10)/(.035+s*s*.0006); if(k<5.)hrG+=uHrC[ i ].rgb*(uHrL[ i ].w*exp(-k)); }   // the lamp stands in the wet tiles, drawn out upright
+        #ifdef FILM_WET
+          float s=dot(d,hrR); if(s>0.){ vec3 e=d-hrR*s; float k=(dot(e.xz,e.xz)+e.y*e.y*.10)/(.035+s*s*.0006); if(k<5.)hrG+=uHrC[ i ].rgb*(uHrL[ i ].w*exp(-k)); }   // rain only: the lamp stands in the wet road, drawn out upright; a dry one just takes its light
         #endif
       }
     }
@@ -79,7 +79,7 @@ if(uHr.x>.002){ vec3 hrV=(vec4(-vViewPosition,0.)*viewMatrix).xyz,hrP=cameraPosi
     vec2 a=hrP.xz-uHrG.xz,w=vec2(sin(uHrG.w),cos(uHrG.w)); float f=dot(a,w),l=a.x*w.y-a.y*w.x; if(f>2.&&f<52.)hrE+=vec3(1.,.88,.68)*(uHr.z*smoothstep(2.,8.,f)*smoothstep(52.,12.,f)*exp(-l*l/(3.+f*f*.06)-hrY*hrY*.12));
     if(abs(hrN.y)<.5)hrE+=vec3(1.,.60,.28)*(uHr.x*.30*exp(-max(hrY,0.)*.38)*step(.4,hrH(floor(hrP.xz/7.))));   // shop fronts and doors warm the foot of the walls
     totalEmissiveRadiance+=diffuseColor.rgb*hrE;
-    #ifdef FILM_ROAD
+    #ifdef FILM_WET
       totalEmissiveRadiance+=hrG*hrW*.55;
     #endif
   } }

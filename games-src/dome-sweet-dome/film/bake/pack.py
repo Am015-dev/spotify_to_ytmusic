@@ -4,11 +4,12 @@ import numpy as np, post; from PIL import Image, ImageEnhance, ImageFilter
 from shelf import VIEW, screen, ground
 src, art = sys.argv[1:3]; os.makedirs(art, exist_ok=True); T = [int(255 * (i / 255) ** .86 + .5) for i in range(256)]; T4 = T * 3 + list(range(256)); have = lambda n: os.path.exists(f'{src}/{n}')
 def save(im, n, q, **k): im.save(f'{art}/{n}', quality=q, method=6, **k)
+HAZE = .32
 def png(n):   # the film curve takes colour out of small bright things: a little of it back
     im = Image.open(f'{src}/{n}.png').convert('RGBA').point(T4); a = im.getchannel('A'); im = ImageEnhance.Color(im.convert('RGB')).enhance(1.18); im.putalpha(a); return im
 for which, name in (('tall', 'phone'), ('wide', 'laptop')):
     if not have(f'set-{which}.exr') or 'pieces' in sys.argv: continue
-    a = post.load(f'{src}/set-{which}.exr'); h, w = a.shape[:2]; hz = post.load(f'{src}/haze-{which}.exr') if have(f'haze-{which}.exr') else np.zeros((8, 8, 4), np.float32); a[..., :3] = (a[..., :3] + post.glowmap(a, hz) * 1.) * post.vig(w, h); a[..., 3] = 1; post.curve(a, f'{src}/set-{which}.png'); save(Image.open(f'{src}/set-{which}.png').convert('RGB'), f'{name}-set.webp', 88)
+    a = post.load(f'{src}/set-{which}.exr'); h, w = a.shape[:2]; hz = post.load(f'{src}/haze-{which}.exr') if have(f'haze-{which}.exr') else np.zeros((8, 8, 4), np.float32); a[..., :3] = (a[..., :3] + post.glowmap(a, hz * HAZE)) * post.vig(w, h); a[..., 3] = 1; post.curve(a, f'{src}/set-{which}.png'); save(Image.open(f'{src}/set-{which}.png').convert('RGB'), f'{name}-set.webp', 94)
 def light(n):   # light only, on black: the page adds it
     a = post.load(f'{src}/{n}.exr'); a[..., :3] += .5 * post.blur(np.clip(a[..., :3], 0, 6) * (a[..., :3].max(2, keepdims=True) > .9), 9); a[..., 3] = 1; post.curve(a, f'{src}/{n}.png'); b = np.asarray(Image.open(f'{src}/{n}.png').convert('RGB'), float); return Image.fromarray(np.clip((b - 5) * 1.02, 0, 255).astype(np.uint8))
 if have('front.exr'): save(light('front'), 'glass.webp', 84)
@@ -22,7 +23,7 @@ for n, i in info.items():
             for q in (0, 1): c = p.crop((p.width * q // 2, 0, p.width * (q + 1) // 2, p.height)); b = c.getchannel('A').getbbox(); pics[f'd{d}{q}'] = (c.crop((b[0], 0, b[2], p.height)), 140); 
         out['digit'] = dict(b=i['b']); continue
     if n == 'rivalshadow': pics[n] = (shadow('rival'), 70); out[n] = dict(b=i['b']); continue
-    pics[n] = (png(n), 140); o = out[n] = dict(b=i['b']); [o.__setitem__(k, i[k]) for k in ('foot', 'at', 'name', 'num') if k in i]
+    pics[n] = (png(n), 140); o = out[n] = dict(b=i['b']); [o.__setitem__(k, i[k]) for k in ('foot', 'at', 'name', 'num', 'h') if k in i]
     if 's' in i: pics[n + '~'] = (shadow(n), 70); o['s'] = i['s']
 def sheet(name, ppu, SW):
     R = {}; x = y = rh = 0; im = Image.new('RGBA', (SW, 7000)); L = {n: p.resize((max(1, round(p.width * ppu / q * (.5 if '~' in n or 'shadow' in n else 1))), max(1, round(p.height * ppu / q * (.5 if '~' in n or 'shadow' in n else 1)))), Image.LANCZOS) for n, (p, q) in pics.items()}
