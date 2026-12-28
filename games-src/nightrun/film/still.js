@@ -4,14 +4,14 @@
    Order: baked light (once) | small mirrored city | city, cars, road, sky | smear | ships, flames, shots | glow | rain | film curve.
    Colour curve, bloom weights, rain, room, rust: after cab-9-chase (MIT, (c) 2026 Ez Jones). */
 (function(){
-const Gs=STILLGLSL,CG=CITYGLSL,SPEED=36,PLANE=15,LOOP=10,GLOWS=700;
+const Gs=STILLGLSL,CG=CITYGLSL,SPEED=36,PLANE=15,LOOP=10,GLOWS=900;
 const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],add=(a,b,k=1)=>[a[0]+b[0]*k,a[1]+b[1]*k,a[2]+b[2]*k];
 const fr=x=>x-Math.floor(x),hsh=(a,b=0)=>fr(Math.sin(a*127.1+b*311.7)*43758.5453),clamp=(v,a,b)=>v<a?a:v>b?b:v,ss=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x);};
 // x, y, speed, filled. Right lanes go with us (red lamps), left lanes come (white lamps); the last four fly
 const LANES=[[1.9,.02,13,.93],[5.35,.02,11,.95],[8.9,.02,6,.9],[-1.9,.02,-12,.95],[-5.35,.02,-10,.95],[-8.9,.02,-6,.9],[7,26,20,.2],[-10,30,-22,.42],[-12,52,16,.34],[10,60,-18,.2]];
 const wave=(t,a)=>{let v=0;for(const[k,f,p]of a)v+=k*Math.sin(t*f*6.28318/LOOP+p);return v;};   // whole turns in LOOP: the film closes
 // where the three are, in shares of the picture; body leans follow from the real movement
-const PATH={wide:{ship:[.385,.565,[[.045,1,0],[.02,2,1]],[[.13,1,.6],[.05,3,.4]]],drone:[.725,.265,[[.035,1,2],[.02,3,0]],[[.05,2,.5],[.02,3,1]]],gunship:[.815,.66,[[.03,1,4],[.01,2,1]],[[.06,1,3.4],[.02,2,0]]]},
+const PATH={wide:{ship:[.385,.565,[[.045,1,0],[.02,2,1]],[[.13,1,.6],[.05,3,.4]]],drone:[.69,.245,[[.035,1,2],[.02,3,0]],[[.05,2,.5],[.02,3,1]]],gunship:[.80,.665,[[.03,1,4],[.01,2,1]],[[.06,1,3.4],[.02,2,0]]]},
  tall:{ship:[.50,.70,[[.17,1,.4],[.06,2,1]],[[.035,1,0],[.02,3,1]]],drone:[.26,.30,[[.07,1,2],[.04,2,1]],[[.03,2,.5]]],gunship:[.72,.42,[[.05,1,4]],[[.035,1,3.4]]]}};
 const HIT=[2.2,4.9,7.26];   // seconds at which my shots reach the drone
 
@@ -27,7 +27,7 @@ function make(gl,o){
  const vao=(...sets)=>{const v=gl.createVertexArray();gl.bindVertexArray(v);let l=0;for(const[b,sizes,inst]of sets){gl.bindBuffer(gl.ARRAY_BUFFER,b);const st=sizes.reduce((a,c)=>a+c,0)*4;let of=0;for(const n of sizes){gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,n,gl.FLOAT,false,st,of);if(inst)gl.vertexAttribDivisor(l,1);of+=n*4;l++;}}gl.bindVertexArray(null);return v;};
  // --- shapes
  const bx=[];for(const[n,a,b]of[[[0,0,1],[1,0,0],[0,1,0]],[[0,0,-1],[-1,0,0],[0,1,0]],[[1,0,0],[0,0,-1],[0,1,0]],[[-1,0,0],[0,0,1],[0,1,0]],[[0,1,0],[1,0,0],[0,0,-1]],[[0,-1,0],[1,0,0],[0,0,1]]])for(const[i,j]of[[-1,-1],[1,-1],[1,1],[-1,-1],[1,1],[-1,1]])bx.push(...[0,1,2].map(k=>(n[k]+a[k]*i+b[k]*j)/2),...n);
- const wd=STILLWORLD.build(o.seed||7);S.lamps=wd.lamps;S.nBox=wd.n;S.city=vao([buf(new Float32Array(bx)),[3,3]],[buf(wd.box),[4,4,4,4],1]);
+ const wd=STILLWORLD.build(o.seed||23);S.lamps=wd.lamps;S.nBox=wd.n;S.city=vao([buf(new Float32Array(bx)),[3,3]],[buf(wd.box),[4,4,4,4],1]);
  const car=[];{const q=(a,b,c,d,m)=>{const n=cross(sub(b,a),sub(d,a)),l=Math.hypot(...n)||1;for(const p of[a,b,c,a,c,d])car.push(...p,n[0]/l,n[1]/l,n[2]/l,m);};
   const pr=[[-2.05,.34,.86],[-2.12,.6,.88],[-2.04,.78,.86],[-.95,.96,.84],[-.3,1.42,.66],[.8,1.42,.66],[1.5,1.02,.82],[2.04,.95,.86],[2.12,.62,.88],[2.05,.34,.86]],mt=[0,0,0,1,0,1,0,0,0];
   for(let i=0;i<9;i++){const[a,y,w]=pr[i],[b,z,v]=pr[i+1];q([-w,y,a],[w,y,a],[v,z,b],[-v,z,b],mt[i]);}
@@ -75,7 +75,7 @@ function view(S,t){const p=S.portrait,q=Math.PI/180,bank=pose(S,0,t).bank;
 function pose(S,i,t){const a=PATH[S.portrait?'tall':'wide'][['ship','drone','gunship'][i]],X=t=>a[0]+wave(t,a[2]),Y=t=>a[1]+wave(t,a[3]),e=.05,vx=(X(t+e)-X(t-e))/2/e,vy=(Y(t+e)-Y(t-e))/2/e,ax=(X(t+e)+X(t-e)-2*X(t))/e/e,ay=(Y(t+e)+Y(t-e)-2*Y(t))/e/e;
  return{x:X(t),y:Y(t),vx,vy,bank:S.portrait?clamp(vx*1.7+ax*.5,-.75,.75):clamp(vy*1.6+ay*.35,-.6,.6),nose:S.portrait?0:clamp(-vy*.75,-.3,.3)};}
 function body(S,i,t){const p=pose(S,i,t),q=Math.PI/180;let yaw,roll,nose;
- if(S.portrait){yaw=[0,196,158][i]*q+p.bank*.25;roll=(i?-.6:1)*p.bank;nose=[-.02,.12,.10][i];}else{yaw=[41,-140,-136][i]*q;roll=[.52,-.16,-.22][i]+p.bank*[1,-.5,-.35][i];nose=[.02,.05,.05][i]+p.nose*(i?-.5:1);}
+ if(S.portrait){yaw=[0,196,158][i]*q+p.bank*.25;roll=(i?-.6:1)*p.bank;nose=[-.02,.12,.10][i];}else{yaw=[41,-140,-136][i]*q;roll=[.62,-.22,-.26][i]+p.bank*[1,-.5,-.35][i];nose=[.02,.05,.05][i]+p.nose*(i?-.5:1);}
  const cy=Math.cos(yaw),sy=Math.sin(yaw),cn=Math.cos(nose),sn=Math.sin(nose),cr=Math.cos(roll),sr=Math.sin(roll),X=[sy*cn,sn,-cy*cn],Z0=[cy,0,sy],Y0=cross(Z0,X),Y=Y0.map((v,k)=>v*cr+Z0[k]*sr),Z=Z0.map((v,k)=>v*cr-Y0[k]*sr);return{p,M:[...X,...Y,...Z]};}
 const app=(m,p,s)=>[0,1,2].map(k=>(m[k]*p[0]+m[3+k]*p[1]+m[6+k]*p[2])*s);
 
@@ -97,23 +97,24 @@ function draw(S,t){
  const bod=S.act.map((A,i)=>{const b=body(S,i,t);b.pos=v.at(b.p.x,b.p.y);return b;});
  const hitAge=Math.min(...HIT.map(h=>fr((t-h)/LOOP)*LOOP)),hitP=add(bod[1].pos,app(bod[1].M,[1.6,.2,-.5],S.act[1].sc));
  S.act.forEach((A,i)=>{const b=bod[i],L=[];for(const l of S.lamps){if(l.p<20||l.y<9)continue;const dz=((l.d-s+60)%800+800)%800-60;if(dz>110)continue;const d=[l.x,l.y,-dz],q=sub(d,b.pos),d2=dot(q,q);L.push([l.p/(d2+30),d,l.c,l.p]);}
-  L.sort((a,b)=>b[0]-a[0]);const LP=[],LC=[],LS=[],base=L[6]?L[6][0]:0;for(let k=0;k<6;k++){const l=L[k]||[0,[0,99,0],[0,0,0],0],e=l[0]?(1-base/l[0])*l[3]*(i?3.6:4.6):0;LP.push(...l[1]);LC.push(...l[2].map((c,j)=>(i?c*.86+.12:[c*.62+.10,c*.70+.20,c*.80+.12][j])*e));LS.push(1.2,5,1.2);}
+  L.sort((a,b)=>b[0]-a[0]);const LP=[],LC=[],LS=[],base=L[6]?L[6][0]:0;for(let k=0;k<6;k++){const l=L[k]||[0,[0,99,0],[0,0,0],0],e=l[0]?(1-base/l[0])*l[3]*(i?3.6:4.6):0;LP.push(...l[1]);LC.push(...l[2].map((c,j)=>(c*.9+.06+(!i&&j===1&&l[2][1]<.2&&l[2][0]>.8?.26:0))*e));LS.push(1.2,5,1.2);}
   if(i===1&&hitAge<.35){const k=(1-hitAge/.35);LP.splice(15,3,...add(hitP,[0,.6,1]));LC.splice(15,3,34*k,17*k,5*k);}
-  const m=A.m,OC=Array.from(m.OC);if(!i)for(let k=0;k<3;k++){OC[k]=[5.5,2.0,.42][k];}
-  if(i===1){const f=k=>ss(-.2,.4,Math.sin((t*1.1+A.seed+k*.5)*6.28318));for(let k=0;k<3;k++){OC[3+k]=[5,.10,.05][k]*f(0);OC[6+k]=[.12,.42,5.5][k]*f(1);}}   // my engines burn warm and light the tail
+  const m=A.m,OC=Array.from(m.OC);if(!i)for(let k=0;k<3;k++){OC[k]=[11,4.2,.9][k];}
+  if(i===1){const f=k=>ss(-.2,.4,Math.sin((t*1.1+A.seed+k*.5)*6.28318));for(let k=0;k<3;k++){OC[3+k]=[9,.18,.06][k]*f(0);OC[6+k]=[.25,.95,8.5][k]*f(1);}}   // my engines burn warm and light the tail
   const u={...air,M:b.M,pos:b.pos,scale:A.sc,OP:m.OP,OC,uB:A.pt.B,uE:A.pt.E,uJ:m.J,uK:m.K,uA:m.A,LP,LC,LS,seed:A.seed,hero:i?0:1,hit:i===1?Math.max(0,1-hitAge/.09)*.35:0,key:i?[.03,.035,.05]:[.30,.215,.15]};
   {const D=[0,0,0];for(let k=0;k<6;k++){const l=L[k];if(!l)continue;const d=sub(l[1],b.pos),n=Math.hypot(...d),e=(l[0]-base)**2;for(let j=0;j<3;j++)D[j]+=d[j]/n*e;}const ln=Math.hypot(...D)||1,z=D.map(x=>x/ln);if(ln<1e-9)z[1]=1;let x=cross([0,1,0],z);const xl=Math.hypot(...x)||1;x=x.map(v=>v/xl);const y=cross(z,x),h=6.6,m=new Float32Array(16),m2=new Float32Array(16);[x,y,z].forEach((a,r)=>{const o=-dot(a,b.pos),sg=r===2?-1:1;for(let j=0;j<3;j++){m[j*4+r]=sg*a[j]/h;}m[12+r]=sg*o/h;});m[15]=1;
    m2.set(m);for(let c=0;c<4;c++){m2[c*4]=m[c*4]*.5/3;m2[c*4+1]=m[c*4+1]*.5;m2[c*4+2]=m[c*4+2]*.5;}m2[12]+=(i+.5)/3;m2[13]+=.5;m2[14]+=.5;u.SVP=m2;
    gl.bindFramebuffer(gl.FRAMEBUFFER,S.shf);gl.viewport(i*1024,0,1024,1024);if(!i)gl.clear(gl.DEPTH_BUFFER_BIT);P.shad({...u,VP:m});gl.bindVertexArray(A.v);gl.drawArrays(gl.TRIANGLES,0,A.m.solid[1]);S.stat.draws++;gl.bindFramebuffer(gl.FRAMEBUFFER,S.ms.f);gl.viewport(0,0,W,H);}
   bind(7,S.sh);gl.enable(gl.CULL_FACE);P.hull({...u,SH:7,glass:0});gl.bindVertexArray(A.v);gl.drawArrays(gl.TRIANGLES,0,m.solid[1]);gl.disable(gl.CULL_FACE);S.stat.draws++;S.stat.tris+=m.v.length/27;A.u=u;
-  const fc=i?m.fcol.map(c=>c*1.6):[2.4,.85,.16];for(const[k,f]of m.flames.entries()){const p=add(b.pos,app(b.M,f.slice(0,3),A.sc)),e=add(b.pos,app(b.M,[f[0]-f[4]*(i?1:1.15)*(.9+.2*hsh(Math.floor(t*24),k)),f[1],f[2]],A.sc));put(p,e,f[3]*A.sc*.95,fc,1,k*.3+i);put(p,p,f[3]*A.sc*3.6,fc.map(c=>c*.16),0);}
-  for(const l of m.lamps){const on=l[7]?ss(-.2,.4,Math.sin((t*1.1+A.seed+(l[7]>1?.5:0))*6.28318)):1,p=add(b.pos,app(b.M,l.slice(0,3),A.sc));put(p,p,l[6]*A.sc*(l[7]?1.9:1.1),l.slice(3,6).map(c=>c*(l[7]?1.5:.55)*on),0);}
+  const fc=i?m.fcol.map(c=>c*1.6):[2.4,.85,.16];for(const[k,f]of m.flames.entries()){const p=add(b.pos,app(b.M,[f[0]+.3,f[1],f[2]],A.sc)),e=add(b.pos,app(b.M,[f[0]-f[4]*(i?1:1.15)*(.9+.2*hsh(Math.floor(t*24),k)),f[1],f[2]],A.sc));put(p,e,f[3]*A.sc*.95,fc,1,k*.3+i);put(p,p,f[3]*A.sc*3.6,fc.map(c=>c*.16),0);}
+  for(const l of m.lamps){const on=l[7]?ss(-.2,.4,Math.sin((t*1.1+A.seed+(l[7]>1?.5:0))*6.28318)):1,p=add(b.pos,app(b.M,l.slice(0,3),A.sc));put(p,p,l[6]*A.sc*(l[7]?1.9:1.1),l.slice(3,6).map(c=>c*(l[7]?1.1:.55)*on),0);}
   if(i){const e=[1.2,1.05,.8],f=add(b.pos,app(b.M,i===1?[2.7,-.1,0]:[4.2,.1,0],A.sc));put(f,f,.32,e.map(c=>c*1.5),0);}});
+ for(const[i,A]of S.act.entries()){const b=bod[i],B=A.m.box;for(let k=0;k<(i?45:110);k++){const life=.10+.22*hsh(k,11+i),u=t/life+hsh(k,12),a=fr(u)*life,g=Math.floor(u)%997,o=[(hsh(k,g)-.5)*B[0]*.8,B[1]*.12,(hsh(k,g+3)-.5)*B[2]*.75*(1-.6*Math.max(0,hsh(k,g)*2-1))],q=add(b.pos,app(b.M,o,A.sc)),at=a=>[q[0]+(hsh(k,g+5)-.5)*5*a,q[1]+(1+3.5*hsh(k,g+6))*a-5*a*a,q[2]+(6+20*hsh(k,g+7))*a+50*a*a],c=(1-a/life)*.55;put(at(a),at(a+.013),.008,[.42*c,.46*c,.62*c],3);}}
  // my shots: bursts that leave the nose and reach the drone at HIT; sparks where they land
  const from=t=>{const b=body(S,0,t),w=v.at(b.p.x,b.p.y);return add(w,app(b.M,[4.4,-.3,0],1));};
  for(const h of HIT)for(let k=0;k<9;k++)for(const z of[-.35,.35]){const t0=h-.42+k*.055-.16,a=t-t0;if(a<0||a>.42)continue;const A=from(t0),d=sub(hitP,A),u=a/.42,e=Math.min(1,u+.10),q=add(A,d,u),r=add(A,d,e);q[1]+=z*(1-u);r[1]+=z*(1-u);put(q,r,.13,[.25,1.3,2.2],2);if(a<.05)put(A,A,1.1,[.3,.9,1.3],0);}
  if(hitAge<1.1){put(hitP,hitP,2.6*(1-hitAge/1.1),[3,1.6,.6].map(c=>c*Math.max(0,1-hitAge/.16)),0);
-  for(let k=0;k<150;k++){const life=.15+.6*hsh(k,3)**2,a=hitAge-.12*hsh(k,8);if(a<0||a>life)continue;const th=hsh(k,1)*6.283,z=hsh(k,2)*2-1,sp=3+22*hsh(k,4)**2,dir=[Math.cos(th)*Math.sqrt(1-z*z)*.8+.55,z*.8+.25,Math.sin(th)*Math.sqrt(1-z*z)*.6+.35],at=a=>[0,1,2].map(j=>hitP[j]+dir[j]*sp*(1-Math.exp(-2.2*a))/2.2+(j===1?-4.9*a*a:j===2?9*a*a:0)),c=1-a/life;put(at(a),at(a+.012+.05*hsh(k,6)),.016+.022*hsh(k,5),[7*c+1,3.4*c+.4,1.1*c],3);}}
+  for(let k=0;k<85;k++){const life=.15+.6*hsh(k,3)**2,a=hitAge-.12*hsh(k,8);if(a<0||a>life)continue;const th=hsh(k,1)*6.283,z=hsh(k,2)*2-1,sp=3+22*hsh(k,4)**2,dir=[Math.cos(th)*Math.sqrt(1-z*z)*.8+.55,z*.8+.25,Math.sin(th)*Math.sqrt(1-z*z)*.6+.35],at=a=>[0,1,2].map(j=>hitP[j]+dir[j]*sp*(1-Math.exp(-2.2*a))/2.2+(j===1?-4.9*a*a:j===2?9*a*a:0)),c=1-a/life;put(at(a),at(a+.012+.05*hsh(k,6)),.016+.022*hsh(k,5),[7*c+1,3.4*c+.4,1.1*c],3);}}
  gl.bindBuffer(gl.ARRAY_BUFFER,S.gb);gl.bufferSubData(gl.ARRAY_BUFFER,0,G.subarray(0,n*12));
  gl.depthMask(false);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);for(const A of S.act)if(A.m.glass[1]){P.hull({...A.u,SH:7,glass:1});gl.bindVertexArray(A.v);gl.drawArrays(gl.TRIANGLES,...A.m.glass);S.stat.draws++;}
  gl.blendFunc(gl.ONE,gl.ONE);P.glow({...air,VPs:1/v.ty});inst(S.glow,6,n);gl.disable(gl.BLEND);gl.disable(gl.DEPTH_TEST);

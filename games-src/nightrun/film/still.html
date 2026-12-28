@@ -5,8 +5,8 @@
 // runs by itself. ?t=3.2 one still, ?fps=1 read-out, ?px=.75 share of the pixels
 {const Q=new URLSearchParams(location.search),c=document.getElementById('c'),r=document.getElementById('r'),still=Q.has('t')||matchMedia('(prefers-reduced-motion: reduce)').matches,gl=c.getContext('webgl2',{antialias:false,alpha:false,preserveDrawingBuffer:Q.has('t'),powerPreference:'high-performance'});
 const fit=()=>{const d=Math.min(devicePixelRatio||1,Q.has('t')?3:1.5);c.width=innerWidth*d;c.height=innerHeight*d;};fit();
-try{const S=STILL.make(gl,{w:innerWidth,h:innerHeight,portrait:innerHeight>innerWidth,px:+(Q.get('px')||1),fine:Q.has('fine')});window.S=S;
- if(!S)r.textContent='This scene needs WebGL2.';else if(still){S.draw(+(Q.get('t')||3));document.title='done';onresize=()=>{fit();S.size();S.draw(3);};}
+try{const S=STILL.make(gl,{w:innerWidth,h:innerHeight,portrait:innerHeight>innerWidth,seed:+(Q.get('seed')||23),px:+(Q.get('px')||1),fine:Q.has('fine')});window.S=S;
+ if(!S)r.textContent='This scene needs WebGL2.';else if(still){S.draw(+(Q.get('t')||5.4));document.title='done';onresize=()=>{fit();S.size();S.draw(5.4);};}
  else{let t0,k=0,f0=0;onresize=()=>{fit();S.portrait=innerHeight>innerWidth;S.size();};const go=n=>{t0??=n;S.draw((n-t0)/1000);if(Q.has('fps')&&++k%30===0){r.textContent=(30000/(n-f0)).toFixed(1)+' pictures a second\n'+S.stat.draws+' draw calls, '+(S.stat.tris/1000|0)+'k triangles';f0=n;}requestAnimationFrame(go);};requestAnimationFrame(go);}
 }catch(e){r.textContent=e.message;document.title='error';console.error(e.message);}}
 </script></html>
