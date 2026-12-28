@@ -33,7 +33,8 @@ In brackets: without the cap. Round 3 won nothing over round 2 in the marks.
 - **Day look:** the 3D picture is the same bit for bit, old and new (one place, phone and laptop).
 - **Rules:** golden (60 races), logic, turn, content, shop, rivals: green in full. Rules (120 games) green; exp, full and extras: one quarter each, green. A whole seeded race in flat, 3D and film: 28 states of 28 equal. No rule file was touched.
 - **My car always in the picture while choosing:** every space of six circuits, four window sizes: 0 outside. The tap test had found three on the lagoon circuit, phone (spaces 30 to 32), caused by the lower camera; repaired after round 3, so no judge saw that state.
-- **Clicks:** `table-test` with real taps green on the flat table. In the film look: still running when this was pushed.
+- **Clicks:** `table-test` with real taps green on the flat table. In the film look green too, all four parts, phone 402 and laptop 1366 (the night report could not finish this one). On the way it found that the touch area of a near car had grown to 340 px on the phone; it is now as wide as the car one sees.
+- **The test page `games/test/redline-near/` (a0d060a9, 21:23) still shows round 2:** it has the lagoon fault and the large touch areas. Build it again from here before the owner tries it. Not done here: this job may not write to `games/`.
 - **Switch and safety:** `night-check` green (its words changed: the button says "Night", as it no longer always rains).
 - **Reading**, phone, six circuits, lightness distance to the road, day -> film (weakest fifth): spaces 44 -> 55 (29 -> 32), corner line 30 -> 51 (15 -> 30), my stop 49 -> 64 (44 -> 45), my way 42 -> 66 (**39 -> 20, worse in the weakest places**). Laptop not measured.
 
