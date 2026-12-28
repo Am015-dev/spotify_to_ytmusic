@@ -1,0 +1,9 @@
+// aim.js: what the cup is about (RCAim): four pictures in a row, the window with them, and the short line "round, my fans, trophy" for the match.
+window.RCAim = (function () { 'use strict';
+var A = RCArt, two = function () { var S = RCGame.S; return !!S && S.G.p.length === 2; };
+function strip() { var L = [['<span class="fs">' + ['goose', 'beginner', 'captain'].map(function (i) { return A.fig(i); }).join('') + '</span>', 'Choose your team'], ['<span class="vsf">' + A.fig('captain') + A.fig('beginner') + '</span>', 'Win the match'], [A.cup(), 'Its trophy brings fans'], ['<span class="fcs">' + A.face('you') + A.cup() + '</span>', two() ? 'Most fans win the cup' : 'The best two play for the cup']];
+  return '<ol class="aim">' + L.map(function (x, i) { return '<li><i>' + (i + 1) + '</i><span class="ap">' + x[0] + '</span><b>' + x[1] + '</b></li>'; }).join('') + '</ol>'; }
+function now() { var f = RCGame.facts(); return f.fin ? 'The final: the winner takes the cup.' : 'Round ' + f.r + ' of 7. You have ' + f.fans + '. This trophy: ' + f.prize + ' fans.'; }
+function open() { RCTitle.win('The aim', strip() + '<p class="aimt">' + (two() ? 'Win matches and get their trophies: they bring fans. Eleven fans ahead wins at once.' : 'Win matches and get their trophies: they bring fans. After 7 rounds the two teams with the most fans play the final for the cup.') + '</p><p class="aimn">' + now() + '</p>'); }
+return { strip: strip, now: now, open: open };
+})();
