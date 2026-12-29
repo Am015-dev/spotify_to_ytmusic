@@ -7,9 +7,10 @@ function pads() {   /* how much of the picture lies under my panel and under the
   $('#game').style.setProperty('--pb', MAP.pb + 'px'); paintDash();
 }
 function drawRace() {   /* the race as one line, start to finish: every face stands where its car is, its number is its place. Faces that would cover each other step apart, their order stays */
-  var b = $('#race'); if (!G || !phone()) return; var rank = seenRank(), end = total(G), n = rank.length, key = UI.rtok0 + ':' + UI.seat, me = rank.indexOf(UI.seat) + 1;
+  var b = $('#race'); if (!G || !phone()) return; var rank = seenRank(), end = total(G), n = rank.length, key = UI.rtok0 + ':' + UI.seat + ':' + (MAP.flagAt || 0), me = rank.indexOf(UI.seat) + 1;
   if (b._k !== key) {
     b._k = key; var tk = T(G), c = ''; for (var l = 0; l < G.laps; l++) tk.list.forEach(function (q) { c += '<i style="left:' + ((l * tk.N + q.idx) / end * 100).toFixed(1) + '%"></i>'; });
+    if (MAP.flagAt) c += '<i class="yf" style="left:' + (MAP.flagAt / end * 100).toFixed(1) + '%"></i>';
     b.innerHTML = '<b class="rme"></b><span class="rl">' + c + G.cars.map(function (c) { var hex = COLS[c.col].hex; return '<span class="rf' + (c.i === UI.seat ? ' mine' : '') + '" data-f="' + c.i + '" style="--cc:' + hex + '"><span>' + (c.i === UI.seat ? 'You' : face(c.drv, hex)) + '</span><em></em></span>'; }).join('') + '</span>'; b.classList.toggle('many', n > 6);
   }
   b.querySelector('.rme').textContent = ord(me); b.setAttribute('aria-label', 'You are ' + ord(me) + ' of ' + n + '. Show the race');

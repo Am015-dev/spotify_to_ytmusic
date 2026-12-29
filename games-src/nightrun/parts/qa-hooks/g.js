@@ -300,7 +300,7 @@ const WP={eq:['pulse',null],lv:{},xp:{},pl:{pulse:1},vc:0,open:false,bl:[],mn:[]
         for(const e of G.en){if(!this.tgt(e)||G.t-(e.ob||-9)<.28)continue;if(Math.hypot(e.x-b.x,e.y-b.y)<e.r+12){e.ob=G.t;this.hurtE(e,dm,'orbit');burst(b.x,b.y,WPD.orbit.c,2,120,.2);}}}}
     else this.bl.length=0;
     if(!ids.includes('mine'))this.mn.length=0;
-    for(let i=this.mn.length-1;i>=0;i--){const m=this.mn[i],q=window.GUNS&&GUNS.on&&GUNS.near(m.y);m.t+=dt;m.x+=m.vx*dt;if(q){m.y+=clamp((q.y-m.y)*4,-160,160)*dt;m.x=Math.min(m.x,q.x-(q.r||14)-58);}let go=m.t>7||m.x>W+20;if(m.f&&G.t-m.f>.4)go=2;   /* new flight view: it lies before the nose for .4 s, then it blasts */
+    for(let i=this.mn.length-1;i>=0;i--){const m=this.mn[i],q=window.GUNS&&GUNS.on&&GUNS.near(m.y);m.t+=dt;m.x+=m.vx*dt;if(q){m.y+=clamp((q.y-m.y)*4,-160,160)*dt;m.x=Math.min(m.x,q.x-(q.r||14)-58*(1-Math.pow(m.f?Math.min(1,(G.t-m.f)/.4):0,2)));}let go=m.t>7||m.x>W+20;if(m.f&&G.t-m.f>.4)go=2;   /* new flight view: it lies before the nose for .4 s, then it blasts */
       if(!go&&!m.f&&m.t>.35)for(const e of G.en){if(this.tgt(e)&&Math.hypot(e.x-m.x,e.y-m.y)<e.r+(window.GUNS&&GUNS.on?62:16)){if(window.GUNS&&GUNS.on)m.f=G.t;else go=2;break;}}
       if(go){this.mn.splice(i,1);if(go===2)this.boom(m);}}},
   drawWorld(t){if(!G||!G.live||G.dead)return;const c=ctx;

@@ -200,3 +200,15 @@ Newest OPEN.md under `xw/proof` (or where round 3 put it), from the top; newcome
 The look rests on the circuits (3 of 10 four times: more tuning does not lift it). Owner: "races are not fun at all compared to similar games", "I can win without clicking anything". One circuit (nord), first race of a new player: what does the thumb do in every second, and why? Measure with the robots: doing nothing, gas only, steering without boost and box, everything: places and time gaps; doing nothing must be last, gas only in the last two, each skill (line, slide, jump, box, slipstream) worth at least 1.5 s a lap and SEEN on the screen the moment it pays. Then a fresh judge plays by strips of 8: "what do I do now, what did it bring?". Repair what fails, roll out to all circuits, all robots again. Then the open points of `proof/game/OPEN.md` that a player notices (buttons, what a sign means), not surfaces. Report `proof/game/REPORT-fun.md`.
 ## PART DOME-7 (dome-sweet-dome, test page only)
 `dome-sweet-dome/proof/faults/OPEN.md` from the top. Newcomers as in the eighth set.
+
+# Sixteenth set, 07:55 UTC. Same rules as before. Three judges at most; not better after two tries = another way, not another number.
+## PART NR-FIGHTS-4 (nightrun on foot, source files only)
+`nightrun/proof/foot-shot/OPEN.md` R (ram: a recorded shove as goal of Kai's muscles; the camera waits .3 s so that his way back is SEEN; the barrier dissolves), W (weapon leaves the hand of a man out cold and lies on the road), K (a second and third recorded fall, free licence), C; then `nightrun/proof/distance/OPEN-fights.md` 1 (his line seen, the control lit), 2 (ring that closes round the GUARD button), 3. Test `hunt-foot`: "seconds of words about a foe nobody sees" was red once (.9, limit .5): cause. NR-MEN-5 works on the shield man in the same files: fetch before every push.
+## PART CRUMB-6 (crumb-robbery, test page only)
+`crumb-robbery/proof/light/OPEN.md` and `REPORT-5.md`: laugh is 5, 5, 4. What makes one laugh is what goes wrong BECAUSE of the plans: name the five funniest things the rules can bring about (shot at nobody, robbed the empty car, two jump on one roof, hit by the own friend, the guard comes where all hide) and give each its own short scene of 1.5 s with set-up, beat, face; the rest of the round gets faster. Rules unchanged. Then 5, 6, 7, 8.
+## PART PANCAKE-5 (pancake-derby, test page only)
+`pancake-derby/proof/live/OPEN.md` 1, 5, 2 (look 2: stacked bodies .60), 4, 7, 3, 6, 8, 9, 10; then look 1 (bodies, eyes and shoes from Blender, matt eyes, shade at the feet).
+## PART NEBULA-5 (nebula-aces, test page only)
+`xw/proof/live/OPEN.md` 17 and what newcomers named in REPORT-5.md first, then 4, 15, 13, 7. Page weight not above 5.3 MB.
+## PART RUMPUS-7 (rumpus-cup, page rumpus-lamp)
+`rumpus-cup/proof/newcomer/OPEN.md` 2 (the two piles: show, not say), 4 and 5 (rounds 6, 7 and the final before a fresh judge), 3, 6, 9, 10, 7, 8, 11. 1 stays a switch, OFF.
