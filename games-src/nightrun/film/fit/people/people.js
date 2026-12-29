@@ -27,33 +27,33 @@ const MEN={
  kai(M){const NAVY=rgb(40,54,68),PANT=rgb(66,68,60),DARK=rgb(34,36,42),RIB=rgb(25,32,39),R=M.rig;
   W.trousers(M,{c:PANT,wide:1.0,blouse:.011,end:.315,seed:2});W.boots(M,{c:DARK,top:.345,lace:rgb(60,62,66)});knees(M,rgb(52,60,70));
   const sp=s=>[[.115*s,1.12],[.085*s,1.25],[.092*s,1.36],[.13*s,1.44]];
-  W.jacket(M,{c:NAVY,rib:RIB,ease:.004,seed:1,open:.020,yoke:1,press:[1,-1].map(s=>[[.165*s,1.10],[.105*s,1.22],[.100*s,1.34],[.125*s,1.43],[.20*s,1.47]])});
+  W.jacket(M,{c:NAVY,rib:RIB,ease:0,seed:1,open:.020,yoke:1,press:[1,-1].map(s=>[[.165*s,1.10],[.105*s,1.22],[.100*s,1.34],[.125*s,1.43],[.20*s,1.47]])});
   W.collar(M,{c:NAVY,h:.078,open:.62,flare:.34});W.hood(M,{c:rgb(35,47,58),seed:5});
   W.hands(M,{skin:rgb(196,148,120),glove:rgb(30,32,37),right:'gun',left:'open'});
-  head(M,{skin:[.45,.27,.185],hair:[.012,.011,.013],iris:[.05,.10,.09],age:.1,brow:1.15,browy:-.001,hill:{3:-.06,5:.10,10:.08},own:[[.35,-.62,.16,.12,0,-.0025],[0,-.80,.20,.12,0,.0015]],bald:0},46,42);
+  head(M,{skin:[.45,.27,.185],hair:[.012,.011,.013],iris:[.05,.10,.09],age:.1,brow:1.15,browy:-.001,ear:.72,hill:{3:-.06,5:.10,10:.08},own:[[.35,-.62,.16,.12,0,-.0025],[0,-.80,.20,.12,0,.0015]]},46,42);
   pack(M);for(const s of[1,-1]){straps(M,[[(s>0?.155:.845),1.10],[(s>0?.105:.895),1.22],[(s>0?.098:.902),1.34],[(s>0?.125:.875),1.44],[(s>0?.25:.75),1.482],[(s>0?.36:.64),1.45],[(s>0?.40:.60),1.40]],.021,{n:26});const[q]=onTrunk(M,[[s>0?.100:.900,1.28],[s>0?.100:.900,1.27]],1,.007);plate(M,q[0],q[1],Y,[.026,.0125,.004],{c:STEEL,m:METAL,w:ch});}
   // his piping
   zip(M,0,.925,1.43,TEAL);for(const s of[1,-1]){piping(M,s,.23,-.035,.495,TEAL);piping(M,s,.29,-.03,.495,TEAL);const Q=onTrunk(M,[[s>0?.075:.925,1.045],[s>0?.098:.902,1.085],[s>0?.125:.875,1.125]],8);band(M,Q,.003,.003,{c:TEAL,m:LIGHT,w:ch,n:8});
    const r2=[];for(let i=0;i<=22;i++){const a=i/22*2*PI,Zo=nrm(cross(R.a,X)),Z=Zo[2]>0?Zo:lm(Zo,-1),n=add(lm(X,cos(a)),Z,sin(a));r2.push([add(add(R.S,R.a,.508),n,.0445),n]);}band(M,r2,.0026,.0024,{c:TEAL,m:LIGHT,w:()=>s>0?[FR,FR,1]:[FL,FL,1],mirror:s<0,n:22});}
-  {const Q=[];for(let i=0;i<=44;i++){const a=i/44*2*PI,q=C.ring(a,.1375,.1455,.1855,2.3);Q.push([[.002+q[0],.912,q[1]],nrm([q[0],0,q[1]])]);}band(M,Q,.0032,.003,{c:TEAL,m:LIGHT,w:()=>[HIP,CH,.75],n:44});const Z=[];for(let i=0;i<=30;i++)Z.push(M.collar(i/30));band(M,Z,.0030,.003,{c:TEAL,m:LIGHT,w:ch,n:30});}
+  {const Q=[];for(let i=0;i<=44;i++){const a=i/44*2*PI,q=C.ring(a,.1262,.1332,.1692,2.3);Q.push([[.002+q[0],.912,q[1]],nrm([q[0],0,q[1]])]);}band(M,Q,.0032,.003,{c:TEAL,m:LIGHT,w:()=>[HIP,CH,.75],n:44});const Z=[];for(let i=0;i<=30;i++)Z.push(M.collar(i/30));band(M,Z,.0030,.003,{c:TEAL,m:LIGHT,w:ch,n:30});}
   // holster on two thigh straps
   {const J=R.J,w=()=>[TR,TR,1];for(const y of[.80,.715]){const Q=[];for(let i=0;i<=20;i++){let[p,N]=on(M.leg[0],i/20,M.legV(y+.010*cos(i/20*2*PI)));if(dot(N,sub(p,[J[0],p[1],J[2]]))<0)N=lm(N,-1);Q.push([add(p,N,.002),N]);}band(M,Q,.0135,.0042,{c:rgb(28,30,34),m:LEATHER,w,flat:1,n:22});}
    const S=pillow([.004,.775,J[2]+.112],[.038,.088,.020],[[.998,.06,0],[-.06,.998,0],[0,0,1]],.42);M.net(22,14,(u,v)=>{const p=S(u,v),n=sub(p,[.004,.775,J[2]+.112]);return{p,o:n,c:rgb(38,41,47),m:LEATHER,w:w(),e:.6*g2(v-.2,.04)+.5*g2(v-.85,.05),g:.4*ss(.1,0,v)};});}
  },
  rusher(M){const GREEN=rgb(92,128,66),PANT=rgb(58,63,62),WEB=rgb(34,36,39);W.trousers(M,{c:PANT,wide:1.02,blouse:.013,end:.245,seed:12});W.boots(M,{c:rgb(50,54,56),top:.255,lace:rgb(98,100,98),g:1.04});knees(M,rgb(84,102,108));
-  W.jacket(M,{c:GREEN,rib:rgb(62,88,46),ease:.007,hem:.905,seed:13,fold:1.1});W.hoodDown(M,{c:lm(GREEN,.95),seed:14});W.hands(M,{skin:rgb(196,150,124),right:'stick',left:'open'});
+  W.jacket(M,{c:GREEN,rib:rgb(62,88,46),ease:.003,hem:.905,seed:13,fold:1.1});W.hoodDown(M,{c:lm(GREEN,.95),seed:14});W.hands(M,{skin:rgb(196,150,124),right:'stick',left:'open'});
   head(M,{skin:[.47,.29,.21],hair:[.17,.115,.055],iris:[.08,.14,.11],age:.25,beard:.15,brow:.9,mouth:.95,hill:{3:.10,5:-.10},own:[[.62,-.45,.22,.20,0,-.0050],[.55,-.12,.16,.10,0,.0022],[0,-.82,.16,.12,0,.003]]},58,52);
   // pocket on the belly, cords
   patch(M,(u,v)=>M.trunk((u+1)%1,v),1,0,M.trunkV(1.02),.095,.125,.007,{c:lm(GREEN,.92),m:CLOTH,w:W.trunkW(M),n:18,k:12,round:.5,wave:.008,stitch:1});for(const s of[1,-1]){band(M,onTrunk(M,[[s>0?.03:.97,1.47],[s>0?.034:.966,1.38],[s>0?.032:.968,1.27+.02*s]],12,.002),.0028,.0032,{c:rgb(190,190,172),m:CLOTH,w:ch,n:12});}
   straps(M,[[.155,1.08],[.105,1.20],[.100,1.34],[.128,1.44],[.25,1.480],[.36,1.44],[.45,1.35],[.52,1.265]],.020,{c:WEB,n:32});straps(M,[[.155,1.08],[.27,1.12],[.42,1.20],[.55,1.27],[.70,1.27],[.86,1.20],[.97,1.17],[1.10,1.19]],.015,{c:WEB,n:40});
   for(const y of[1.33,1.24]){const[q]=onTrunk(M,[[.101,y],[.101,y-.01]],1,.008);plate(M,q[0],q[1],Y,[.024,.014,.004],{c:STEEL,m:METAL,w:ch});}
-  band_(M,rgb(62,104,98),rgb(118,152,146));spikes(M,110,[rgb(170,144,98),rgb(128,106,68),rgb(196,172,122),rgb(98,80,52)],.062,8);},
+  band_(M,rgb(62,104,98),rgb(118,152,146));spikes(M,150,[rgb(170,144,98),rgb(128,106,68),rgb(196,172,122),rgb(98,80,52)],.044,8);},
  grunt(M){const OR_=rgb(178,92,40),PANT=rgb(112,106,78);W.trousers(M,{c:PANT,wide:1.10,blouse:.015,end:.325,seed:22});W.boots(M,{c:rgb(92,66,46),top:.355,lace:rgb(44,34,28),g:1.06});knees(M,rgb(70,82,84));
-  W.jacket(M,{c:OR_,m:LEATHER,rib:rgb(74,48,34),ease:.013,hem:.930,seed:23,fold:1.0,open:.034,yoke:1});W.hoodDown(M,{c:rgb(52,52,56),seed:24});W.collar(M,{c:lm(OR_,.85),m:LEATHER,h:.052,open:.75,flare:.5});W.hands(M,{skin:rgb(176,126,100),right:'stick',left:'open',g:1.08});
+  W.jacket(M,{c:OR_,m:LEATHER,rib:rgb(74,48,34),ease:.006,hem:.930,seed:23,fold:1.0,open:.034,yoke:1});W.hoodDown(M,{c:rgb(52,52,56),seed:24});W.collar(M,{c:lm(OR_,.85),m:LEATHER,h:.052,open:.75,flare:.5});W.hands(M,{skin:rgb(176,126,100),right:'stick',left:'open',g:1.08});
   head(M,{skin:[.37,.215,.15],hair:[.030,.022,.017],iris:[.06,.05,.03],age:1,beard:.95,brow:1.35,browy:-.0015,mouth:1.06,hill:{3:.16},own:[[.80,-.50,.26,.20,0,.0055],[0,-.80,.22,.14,0,.0035],[.32,.27,.20,.07,0,.0024]]},58,52);zip(M,.035,.945,1.36,rgb(130,126,118),{m:METAL,w:.004});
   cap(M,rgb(92,90,66));},
  gunner(M){const RED=rgb(196,54,48),PANT=rgb(54,57,66);W.trousers(M,{c:PANT,wide:1.0,blouse:.012,end:.315,seed:32});W.boots(M,{c:rgb(74,62,54),top:.345,buckle:3,g:1.03});knees(M,rgb(104,92,120));
-  W.jacket(M,{c:RED,m:LEATHER,rib:rgb(34,34,38),ease:.005,hem:.985,seed:33,open:.030,yoke:1});W.collar(M,{c:RED,m:LEATHER,h:.090,open:.80,flare:.42});W.hands(M,{skin:rgb(190,140,112),glove:rgb(34,35,40),right:'gun',left:'open'});
+  W.jacket(M,{c:RED,m:LEATHER,rib:rgb(34,34,38),ease:.001,hem:.985,seed:33,open:.030,yoke:1});W.collar(M,{c:RED,m:LEATHER,h:.090,open:.80,flare:.42});W.hands(M,{skin:rgb(190,140,112),glove:rgb(34,35,40),right:'gun',left:'open'});
   head(M,{skin:[.42,.25,.17],hair:[.014,.013,.017],iris:[.05,.05,.05],age:.35,brow:1.25,browy:-.0022,hill:{3:-.04},own:[[.55,-.12,.18,.10,0,.0025]]},58,52);scarf(M,rgb(150,26,30));band_(M,rgb(52,56,66),rgb(90,150,165));spikes(M,100,[rgb(44,46,54),rgb(30,31,38),rgb(66,70,82)],.046,9);
   straps(M,[[.155,1.08],[.105,1.20],[.100,1.34],[.128,1.44],[.25,1.480],[.36,1.44],[.44,1.34],[.54,1.22],[.66,1.10],[.78,1.03]],.017,{n:34});straps(M,[[.90,1.44],[.95,1.30],[1.03,1.17],[1.15,1.07]],.017,{n:22});},
 
