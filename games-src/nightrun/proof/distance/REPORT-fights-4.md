@@ -28,7 +28,7 @@ The doorman's charge draws him 1.64 m aside so that he does not run through Kai.
 Two commits of the shield man (44e0d55cf, 32f5f7de8) made three test players fail: shots from point blank no longer hurt him, and he winds up from 2.15 m, outside their 130 units. `fights` and `hunt-foot` now press GUARD whenever he winds up or comes; `play-judge` guards from 150 units and until the shield has arrived. No limit was changed. The newcomer of `shield-read` was not touched and wins 3 of 3.
 
 ## Numbers
-Final code: rag-grey check, shield-read, fights (phone), play-judge seed 1 green; blow proof 60 s dice 900 without a red line. One small step earlier (before the weapon was knocked away): hunt-foot green. play-judge seeds 2 and 5 green on the build before the last two steps. Balance: good robot 13 of 14 (6 of 6 final code, 7 of 8 earlier; 15 of 20 in the last report, other dice and an older shield man, so no comparison), random 0 of 3, walking 0 of 3 (earlier build).
+Final code: rag-grey check, shield-read, fights (phone), hunt-foot, play-judge seed 1 green; blow proof 60 s dice 900 without a red line. play-judge seeds 2 and 5 green on the build before the last two steps. Balance: good robot 13 of 14 (6 of 6 final code, 7 of 8 earlier; 15 of 20 in the last report, other dice and an older shield man, so no comparison), random 0 of 3, walking 0 of 3 (earlier build).
 A 35 s run of the blow proof was red once (legs in a fallen man 1.40 %); at 60 s it is .74 %, the same as before the last step.
 Not checked: real phone, sound, cost of a picture, less movement, a woman or man struck from behind in the street.
 
@@ -45,7 +45,7 @@ proof/distance/fights4-when.jpg | guard early, later, now; step aside | 1: panel
 |---|---|---|
 | 1 | no | karpathy-guidelines, ponytail, i-have-adhd read in their first part; fun-game-design not opened |
 | 2 | no | no picture of the owner is in this job; the first point of the list (ram) was done first, same phone |
-| 3 | no | "when" 6 of 10; random presses still beat the shield man alone in 2 of 3 |
+| 3 | no | "when" 6 of 10; random presses still beat the shield man alone, 3 of 3 |
 | 4 | yes | doorman: traced, one condition, .3 s to 0; test players: each commit built alone |
 | 5 | no | who is struck out follows a recorded turn of the pelvis from outside until .5 m; the lost weapon gets a push it would not have |
 | 6 | no | play-judge 61 to 92 s, hunt-foot 60 s, some over the minute; phone 402x874 by code |
