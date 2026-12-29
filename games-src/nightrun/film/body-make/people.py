@@ -77,7 +77,7 @@ def head(m,o,skin,n=2100,hs=.96,c=(.012,1.655,0),brow=(40,30,26),iris=(40,46,50)
         i=H(lambda p,s=s:np.maximum(ball(p,(6.10,.42,3.15*s),1.55),np.hypot(p[:,1]-.46,p[:,2]-(3.05*s))-.62));m.add('iris',i,A(c)+A(.068,-.006,.0305*s-.009)*hs,A(c)+A(.08,.014,.0305*s+.009)*hs,.0016,50,m.one(HD),iris,EYE,shade=False)
         P=[A(7.75,.98,1.75*s),A(8.0,1.12,2.7*s),A(7.5,1.0,3.8*s),A(6.6,.45,4.75*s)];toW=lambda P:[A(c)+q*.01*hs for q in P]
         if lash:m.line(F,toW(P),.0017,m.one(HD),(16,12,12),HAIR,step=.006)
-        b=o.get('browup',0.);bf=H(lambda p,s=s:np.maximum(F0(p)-.28,-U(-path(p,[A(8.6,2.25+b,1.0*s),A(8.6,3.15+b,2.9*s),A(6.4,3.15+b,5.3*s)],[.50,.55,.22]),9.*np.ones(len(p)))) if 0 else np.maximum(F0(p)-.30,path(p,[A(8.6,2.15+b,1.0*s),A(8.6,3.05+b,3.0*s),A(6.4,3.05+b,5.3*s)],[.9,.95,.75])*0+np.abs(p[:,1]-(2.35+b+.42*(np.abs(p[:,2])-1.0)-.13*np.maximum(np.abs(p[:,2])-3.2,0)**2))-.50+.09*np.maximum(np.abs(p[:,2])-2.5,0)))
+        b=o.get('browup',0.);bf=H(lambda p,s=s:np.maximum(F0(p)-.28,-U(-path(p,[A(8.6,2.25+b,1.0*s),A(8.6,3.15+b,2.9*s),A(6.4,3.15+b,5.3*s)],[.50,.55,.22]),9.*np.ones(len(p)))) if 0 else np.maximum(F0(p)-.30,path(p,[A(8.6,2.15+b,1.0*s),A(8.6,3.05+b,3.0*s),A(6.4,3.05+b,5.3*s)],[.9,.95,.75])*0+np.abs(p[:,1]-(2.35+b+.42*(np.abs(p[:,2])-1.0)-.13*np.maximum(np.abs(p[:,2])-3.2,0)**2))-o.get('browt',.50)+.09*np.maximum(np.abs(p[:,2])-2.5,0)))
         bf2=lambda p,s=s,bf=bf:np.maximum(bf(p),np.maximum(-(L(p)[:,2]*s-.75),L(p)[:,2]*s-5.4)*.01);m.add('brow',bf2,A(c)+A(.045,.012,.031*s-.027)*hs,A(c)+A(.10,.05,.031*s+.027)*hs,.0024,110,m.one(HD),brow,HAIR,shade=False)
     return F,H,F0
 def locks(m,H,F0,sp,c,n=1300,name='hair',base=None,k=.55,h=.0055,stuff=HAIR,lo=(-.16,-.10,-.13),hi=(.17,.21,.13),ce=(.012,1.655,0)):
