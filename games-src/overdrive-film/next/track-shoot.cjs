@@ -1,6 +1,7 @@
 /* Pictures and numbers of the race places, from the RUNNING test build (games-src/.staging/overdrive-next), without a graphics card.
    node track-shoot.cjs <outdir> <w>x<h>[@dpr] <film 0|1> <jobs> [frames]
    jobs, comma list: track[:mode[:spot[/spot..]]]   mode = quick|tt|duel|zone|arena|derby|junction   spot = metres from the line, "g" = grid, "r12" = driven for 12 s
+   QUERY='&places=0' adds to the address.
    The game's own clock is driven by hand: 30 steps a second, whatever the machine needs for one picture. */
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
 const R = path.join(__dirname, '../../.staging/overdrive-next'), [out, size, film, jobs, film2] = process.argv.slice(2), [wh, dpr] = size.split('@'), [w, h] = wh.split('x').map(Number);
@@ -16,7 +17,7 @@ srv.listen(0, async () => {
     window.requestAnimationFrame = f => window.__hold ? (q.push(f), ++id) : raf(t => { window.__now = Math.max(window.__now, t); window.__hold ? q.push(f) : f(t); });
     window.__step = ms => { const a = q; q = []; window.__now += ms; for (const f of a) try { f(window.__now); } catch (e) { console.log('film step ' + e.message); } }; });
   const ev = c => p.evaluate(s => window.__xc.ev(s), c), t0 = Date.now();
-  for (let k = 0; ; k++) { await p.goto(`http://localhost:${srv.address().port}/index.html?film=${film}`);
+  for (let k = 0; ; k++) { await p.goto(`http://localhost:${srv.address().port}/index.html?film=${film}${process.env.QUERY || ''}`);
     try { await p.waitForFunction(() => { try { return window.__xc.ev('booted') && !window.__xc.ev('LD.on||!!LD.busy'); } catch (e) { return false; } }, null, { polling: 300, timeout: 30000 }); break; }
     catch (e) { console.log('load hung, state:', await p.evaluate(() => { try { return window.__xc.ev('JSON.stringify([state,LD.on,!!LD.busy,typeof booted])'); } catch (e) { return 'no scope: ' + e.message; } })); if (k) process.exit(1); } }
   console.log('booted', Date.now() - t0);
