@@ -26,3 +26,6 @@ background:radial-gradient(60% 118% at 34% 4%,#ffe2b8 0,#f0b987 26%,#a5786c 58%,
 @media(max-width:899px){.hbw #say,.hbw #piles{z-index:13}.hbw .card.can{z-index:14!important}.hbw .card:not(.can):not(.sel) .fr{filter:brightness(1.4) saturate(.5)}}
 .hbw :is(#say.rule,.aimsign b,.stop b){color:#5c0d09}
 @media(min-width:900px){.hbw :is(#hand,#piles,#mates){z-index:13}.hbw #mates{filter:brightness(.86)}.hbw .card:not(.can):not(.sel) .fr{filter:brightness(calc(.86 - .035*var(--i))) saturate(.75)}}
+/* laptop: room for the words of a card (the next one lies on .28 of it), Show again in the row of the order, never over the floor */
+@media(min-width:900px){.hbw #pack{width:calc(206*var(--u))}.hbw #hand{left:calc(700*var(--u));width:calc(796*var(--u));--w:calc(204*var(--u));--st:calc(148*var(--u))}.hbw #piles{right:calc(134*var(--u))}.hbw #bowl{left:auto;right:calc(8*var(--u));width:calc(136*var(--u))}.hbw .card:not(.sel):not(:last-child) :is(.nm,.tx,.ft){padding-right:calc(58*var(--u))}
+.hbw #acts :is([data-a=undo],[data-a=again]){position:fixed;right:calc(224*var(--u));bottom:calc(328*var(--u))}}
