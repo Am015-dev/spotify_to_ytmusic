@@ -346,7 +346,8 @@ function gather(t,o){const{gl,s}=S,G=s.ga,B={ball:[],gem:[],puck:[]},F=[],D=[],e
  const drawn=AR&&AR.draw({t,e,S,L,put,body,lamp,puff,under,W3:(x,y,h=0)=>[(y-GH/2)*M,HY(-x*MZ)+h,-x*MZ],fw:S.v?S.v.fw:[0,0,-1],port:S.W<S.H,calm:S.calm,icon:(k,p)=>icon(k,p,t),...e.arms});
  if(!drawn)for(const r of S.shots)bolt(r,r.big?.95:.8,r.big?.15:.12,[.10,.62,1.5]);
  const FL=S.flats=[];let muz=0;
- for(const r of S.arms){if(drawn&&AR.own.has(r.s))continue;const a=r.a*MP,b=r.b*MP,p=pos(r.x,r.y),d=way(r.dx*MP,r.dy*MPZ),c=r.c;
+ for(const r of S.arms){if(drawn&&(AR.own.has(r.s)||r.s==='shield'&&window.LIVEGAME))continue;   /* the shield round my ship is drawn by avenue-arms.js (dome): not a second time as a flat shell */
+  const a=r.a*MP,b=r.b*MP,p=pos(r.x,r.y),d=way(r.dx*MP,r.dy*MPZ),c=r.c;
   switch(r.s){case'pulse':case'laser':case'swarm':case'beat':case'frost':case'shell':case'heavy':case'ghost':bolt(r,Math.max(a,.42)*1.1,clamp(b*.42,.10,.24),c,r.al);break;
    case'shard':body('gem',p,d,b*.5,b*.5,a*.9,c.map(v=>v*1.4),3,t*14+r.k*6);break;
    case'disc':case'blade':body('puck',p,[0,1,0],a,a,a*.3,c,2,t*17);lamp(p,c,.25,3);break;case'mine':body('ball',p,[0,1,0],a*.7,a*.7,a*.6,c,2,0,.4+r.k);body('gem',p,[0,1,0],a,a,a*.5,c,2,t*.8);break;
