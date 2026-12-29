@@ -246,7 +246,7 @@ def build_order(slug):
         names = [n for n in re.findall(r"""['"]([\w.\-]+\.js)['"]""", build_text)]
     seen = set()
     for n in names:
-        if n in seen: continue
+        if n in seen or n == "x.js": continue          # x.js is the joined output of build.py, never a source
         seen.add(n)
         if n == "ui.js":
             parts = ui_parts(build_dir, build_text)
