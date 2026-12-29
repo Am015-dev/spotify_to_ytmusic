@@ -21,10 +21,10 @@ if (!/[?&]raced=0/.test(location.search)) {
 
   const fill = (s, n, why, col) => { s.bm = Math.min(100, s.bm + n); if (why) { hit(why); feed(why, Math.round(n * 10), col || '#4ceaff'); } }; RD.fill = fill;
   /* what the push is for, said with what it brings. Same words everywhere */
-  RD.words = { slide1: 'SLIDE', slide2: 'BIG SLIDE', slide3: 'HUGE SLIDE', jump: 'CLEAN LANDING', line: 'INSIDE LINE', tow: 'SLIPSTREAM', hit: 'HIT', block: 'BLOCKED', turbo: 'TURBO', box: 'BOX' };
+  RD.words = { slide1: 'SLIDE', slide2: 'BIG SLIDE', slide3: 'HUGE SLIDE', line: 'INSIDE LINE', tow: 'SLIPSTREAM', hit: 'GOOD HIT', block: 'BLOCKED', turbo: 'TURBO', box: 'BOX' };
   RD.go = (s, k, t, why) => { const b = s.rb || (s.rb = {}), left = b.t || 0, was = b.to || 0; b.t = b.len = t; b.at = 0; b.v0 = s.v; b.to = Math.max(s.v, Math.min(s.stats.top * (1.07 + k), Math.max(s.v * (1 + k), s.v + 78 * k))); b.k = left > 0 ? Math.max(k, b.k) : k; b.why = why; hit(why);
     /* pushes add up in time: before, a small one cut off a larger one that still ran, so a clean landing cost time. Skill after skill = a chain */ if (left > 0) { b.t = b.len = Math.min(4, left + t); b.to = Math.max(b.to, was); }
-    if (s === pl && RD.words[why] && RD.pop) RD.pop(`${RD.words[why]} +${Math.max(5, Math.round((b.to - b.v0) * (SET.units === 'mph' ? 2.237 : 3.6)))} ${SET.units === 'mph' ? 'mph' : 'km/h'}`, '#5dffb0'); };
+    if (s === pl && RD.words[why] && RD.pop && b.to - b.v0 > 3) RD.pop(`${RD.words[why]} +${Math.round((b.to - b.v0) * (SET.units === 'mph' ? 2.237 : 3.6))} ${SET.units === 'mph' ? 'mph' : 'km/h'}`, '#5dffb0'); };
   physPlayer = (f => function (s, c) { if (state !== 'race' || !on() || s !== pl) return f.apply(this, arguments);
     if (CRSM.b) { CRSM.b.age += H; CRSM_try(); } const st = s.stats; frameAt(TD, s.dist, F); const k = F.k, stretch = Math.max(.35, 1 - k * s.x), px = s.x, b = s.rb || (s.rb = { t: 0, at: 9, k: 0 }), vr = Math.min(1.2, s.v / st.top0), wasAir = !!s.air; s.aab = s.asst = 0;
     /* boost */
@@ -52,7 +52,7 @@ if (!/[?&]raced=0/.test(location.search)) {
     /* side ram */
     s.rollCd = Math.max(0, s.rollCd - H); if (s.crSR && s.rollT <= 0) s.crSR = 0; if (pressed.roll && s.rollCd <= 0 && s.rollT <= 0 && !s.air) { s.rollDir = mirror ? -pressed.roll : pressed.roll; s.rollT = ROLL_T; s.rollCd = 1; s.rollHit = false; AU.sfx('roll'); CR_lgFx(s); if (CRSM.b) { CRSM.b = null; CRSM_fired(); } } pressed.roll = 0; if (s.rollT > 0) { s.rollT -= H; if (s.rollT > ROLL_T - .32 && !s.air && !s.crSR) s.x = R15_cx(s, s.x + s.rollDir * CR_LGV * H); } s.holdX = s.x;
     wall(s, st, px); s.latV = (s.x - px) / H; if (Math.cos(s.yaw) < -.1) s.wrong += H; else s.wrong = 0; around(s); if (RD.stacks) RD.stacks(s); const bm = s.bm; waterStep(s); airStep(s);
-    if (s.air) s.bm = bm; else if (wasAir && !(s.dead > 0)) { if (Math.abs(s.yaw) < .14) { fill(s, 66, 'CLEAN LANDING', '#5dffb0'); RD.go(s, .2, .9, 'jump'); if (RD.did) RD.did('jump'); /* two boosts for the tank, to be spent where I like: a long push at once ended in the next bend and brought nothing */ } }
+    if (s.air) s.bm = bm; else if (wasAir && !(s.dead > 0)) { if (Math.abs(s.yaw) < .14) { fill(s, 66, 'CLEAN LANDING', '#5dffb0'); RD.go(s, .2, .9, 'jump'); if (RD.did) RD.did('jump'); if (RD.pop) RD.pop('CLEAN LANDING +2 BOOSTS', '#5dffb0'); /* two boosts for the tank, to be spent where I like: a long push at once ended in the next bend and brought nothing */ } }
     B2K.hopReq = false; })(physPlayer);
 
   /* a wall takes speed and leaves the nose where it is: who does not steer away stays on it */
