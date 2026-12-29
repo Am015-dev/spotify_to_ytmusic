@@ -1,6 +1,6 @@
 # HUNT OD-HUNT-2 (29 Dec): the covered car, the "no finger" line, the garage, jumps, advice, faster hunts
 
-1. **Not met:** `qa/hunt-race.cjs` as a whole takes 117 s, not under a minute (was 144). In three parts each is under a minute (`PART=1/3`, `2/3`, `3/3`), nothing left out. City hunt: see the table.
+1. **Not met:** `qa/hunt-race.cjs` as a whole takes 117 s, not under a minute (was 144). In three parts each is under a minute (`PART=1/3`, `2/3`, `3/3`), nothing left out. City hunt: `ONLY=marks` 65 s, `events` 46, `foot` 55, `hud` 66, as a whole 187 s.
 2. **Not met:** the advice before the beach balls (`ath_akti`) still leads into a ball in 2 of 16 tries. `hunt-advice.cjs` stays red on that line.
 3. **Not judged:** a piece in the way vanishes at once and comes back at once. Seen in still pairs only, not in movement, by no judge, on no real phone. The cost on a real graphics card is not measured.
 4. The new check `qa/hunt-cover.cjs` was wrong three times before it was right (blind in the city, "GREEN" without one point of the car). It is now tried against a wall of known size (free 0, wide wall 1.00, narrow wall 0.72), and a look without car counts as covered. It takes 206 s: 4000 looks, less gives no steady number.
@@ -20,6 +20,8 @@
 
 Garage, one go by finger, 402x874, 43 s: opened, booster bought (600 studs, speed 105 -> 107), car bought (3,000), too poor (says "You need 500 more studs", takes nothing), a brick laid (56 -> 57), saved, raced to the card with these 57 bricks, and from the menu back into the garage: all ok.
 Jumps: 31 (pits and ramps of 12 circuits), each 9 times at 34, 50, 68 m/s from left, middle, right: none lost, every flight landed on the road. The opening bridge of `sky` throws only while it stands open (6 of 9); at the pit `metro` 2 of 9 were not thrown (OPEN 9).
+
+Last run on the merged state, 05:41 UTC: race hunt in three parts 59, 50, 49 s, all green. City hunt one part at a time: marks 65 s (red: 2 people in a wall, OPEN 10), events 46 s, foot 55 s, hud 66 s (these three without a fault); as a whole 187 s, so **"under a minute" is not met for marks and hud either**. feel-touch 11 of 11, three runs, after its limits were loosened back to the old 25 m/s: a merge had changed the wall and the first seconds of the race. Cover check again on the merged state, 05:46: 0.65 % (places), 0.22 % (wild).
 
 Checks: `python3 build.py`, then `node qa/hunt-cover.cjs` | `node qa/hunt-garage.cjs` | `node qa/hunt-advice.cjs` | `node feel-touch.cjs` | `PART=1/3 node qa/hunt-race.cjs` | `node qa/hunt-city.cjs`
 
