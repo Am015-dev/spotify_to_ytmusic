@@ -25,24 +25,24 @@ const AL=window.AL={
   maxX(){return window.HB&&HB.on()?HB.maxX(22):W-50;},
   /* FAR (new view ?shot=1, &dist=0 = off; owner, 29 Dec: "enemies way too close"): a foe comes out of the haze in FIN s instead of .5, the group keeps the shape of its table and sways as one body,
      a ram is told .7 s ahead and flies at half the speed, because the field is now 125 m deep in the picture */
-  FAR:!!(window.AVENUE&&AVENUE.DEEP),FIN:5,TOUGH:1.6,
+  FAR:!!(window.AVENUE&&AVENUE.DEEP),FIN:4.3,TOUGH:1.6,
   init(e,i){const k=this.k(e),v=e.wv;
     e.al={ph:'in',t:0,x0:e.x,y0:e.y,ax:v.sx,ay:v.sy,tx:v.sx,ty:v.sy,dur:k[6]+GR()*.25,arc:(GR()<.5?-1:1)*(40+GR()*50),
       ofs:((i%5)-2)*H*.11,rp:.9+GR()*.6,cd:.6+GR()*1.2,fs:0,ft:0,fn:0,dg:0,dgc:0,cc:1.2+GR()*1.5,w:GR()*6.28};
     if(this.FAR&&v.sx>e.x-700){const a=e.al;this.slot(e);a.ax=v.sx;a.ay=a.y0=v.sy;a.arc=0;a.dur=this.FIN+(i%3)*.25;if((e.r||14)<26&&!e.ldr&&!e.bty){e.hp=Math.ceil(e.hp*this.TOUGH);e.max=e.hp;if(e.hq!=null)e.hq=e.hp;}   // it is under fire on its long way in: tough enough to arrive
       e.x=a.x0=W+150;}},
   /* FAR: two rows one can read: the front row 50 m before me, the back row 80 m, standing in the gaps of the front. A foe takes the free place nearest to that of its table; a big one stands in the back */
-  ROW:[[545,[95,270,445]],[750,[182,357,40,500]]],
+  ROW:[[545,[95,270,445]],[725,[182,357,40,500]]],
   slot(e){const v=e.wv,L=[],big=(e.r||14)>=26,T=WV.st.foes.filter(o=>o!==e&&o.wv&&!o.dead&&o.hp>0&&o.al&&!this.leaving(o));let best=1e9,b=[v.sx,v.sy];
-    this.ROW.forEach(([x,ys],k)=>{if(!(big&&!k))for(const y of big?[270,150,390]:ys)L.push([x,y]);});
-    for(const[x,y]of L){let c=Math.abs(x-v.sx)*.5+Math.abs(y-v.sy);for(const o of T){const dx=Math.abs(o.wv.sx-x),dy=Math.abs(o.wv.sy-y),w=big||(o.r||14)>=26?240:145;if(dx<120&&dy<w)c+=3000;else if(dy<60)c+=300;}
-      for(const o of G.en)if(o.carC&&!o.dead&&Math.abs(x-750)<120)c+=3000;if(c<best){best=c;b=[x,y];}}
+    this.ROW.forEach(([x,ys],k)=>{if(!(big&&!k))for(const y of big?[120,420]:ys)L.push([x,y]);});
+    for(const[x,y]of L){let c=Math.abs(x-v.sx)*.5+Math.abs(y-v.sy);for(const o of T){const dx=Math.abs(o.wv.sx-x),dy=Math.abs(o.wv.sy-y),w=big||(o.r||14)>=26?240:145;if(dx<120&&dy<w)c+=3000;else if(dy<(big||(o.r||14)>=26?225:60))c+=big||(o.r||14)>=26?1200:300;}
+      for(const o of G.en)if(o.carC&&!o.dead&&Math.abs(x-725)<120)c+=3000;if(c<best){best=c;b=[x,y];}}
     v.sx=b[0];v.sy=b[1];},
   /* one foe's gun: tell, then the burst (FAR: it also fires on its way in) */
   gun(e,a,k,dt){
         if(a.fs===0&&k[0]){a.cd-=dt;if(a.cd<=0&&e.x<W-30&&e.x>P.x+90&&Math.hypot(e.x-P.x,e.y-P.y)>140){a.fs=1;a.ft=this.TELL;}}
         if(a.fs===1){e.arm=true;a.ft-=dt;if(a.ft<=0){a.fs=2;a.fn=k[0];a.ft=0;}}
-        if(a.fs===2){e.arm=false;a.ft-=dt;if(a.ft<=0){this.fire(e,a.fn);a.fn--;a.ft=.12;if(a.fn<=0){a.fs=0;a.cd=k[3]*(.85+GR()*.3)*(this.CD[ST.n]||.6);}}}
+        if(a.fs===2){e.arm=false;a.ft-=dt;if(a.ft<=0){this.fire(e,a.fn);a.fn--;a.ft=.12;if(a.fn<=0){a.fs=0;a.cd=k[3]*(.85+GR()*.3)*(this.CD[ST.n]||.6)*(this.FAR?.8:1);}}}
         if(a.fs===0)e.arm=false;},
   /* where the ship will be in s seconds (clamped to the field) */
   lead(s){const p=this.pv;return{x:clamp(P.x+p.vx*s,20,W*.6),y:clamp(P.y+p.vy*s,24,H-24)};},
@@ -56,7 +56,7 @@ const AL=window.AL={
       if(!e.al)this.init(e,i);const a=e.al,k=this.k(e);a.t+=dt;
       e.bf=99;   // the beat shots of b.js are replaced by the tell + burst below
       if(a.ph==='in'){const u=Math.min(1,a.t/a.dur),s=this.FAR?u*(1.6-.6*u):1-Math.pow(1-u,3),dx=a.ax-a.x0,dy=a.ay-a.y0,l=Math.hypot(dx,dy)||1,o=Math.sin(Math.PI*u)*a.arc;
-        e.x=a.x0+dx*s-dy/l*o;e.y=a.y0+dy*s+dx/l*o;if(u>=1){a.ph='on';a.t=0;e.wv.st='on';e.wv.t=0;}e.by=e.y;if(this.FAR&&u>.45)this.gun(e,a,k,dt);continue;}
+        e.x=a.x0+dx*s-dy/l*o;e.y=a.y0+dy*s+dx/l*o;if(u>=1){a.ph='on';a.t=0;e.wv.st='on';e.wv.t=0;}e.by=e.y;if(this.FAR&&u>.5)this.gun(e,a,k,dt);continue;}
       e.wv.st='on';e.aimL=0;
       if(a.ph==='on'){
         a.rp-=dt;if(a.rp<=0){a.rp=.9+GR()*.6;a.tx=clamp(e.wv.sx+(this.FAR?0:(GR()-.5)*W*.16),W*.5,this.FAR?W-50:mx);}   // a new spot every ~1.2 s
@@ -92,6 +92,7 @@ if(RET.alive){   // off: no wrapper at all, the old game runs untouched
 /* FAR: pick-ups come one at a time: the next one waits, nothing is lost. Gems, the gold of the bounty and the power-up before the gun keep their own rules */
 if(AL.FAR){const Q=[];NR.on('runStart',()=>{Q.length=0;});
   NR.on('tick',()=>{if(!running||G.lab||G.tut||!G.pk)return;const free=p=>p.t==='shard'||p.bty||p.slp;let one=G.pk.find(p=>p.t!=='shard'&&(free(p)||p._on)&&!p.dead);
+    if(one&&free(one))for(const p of G.pk)if(p._on&&p.x>P.x+200&&!p.dead){p._on=0;}   // one that keeps its own rules has come: the other goes back into the queue
     for(const p of G.pk)if(!free(p)&&!p._on&&!p.dead){if(!one){one=p;p._on=1;p.vx=Math.min(p.vx,-110);}else{Q.push(p);p._q=1;}}
     if(G.pk.some(p=>p._q))G.pk=G.pk.filter(p=>!p._q);
     if(!one&&Q.length&&!G.pk.some(p=>p.t!=='shard')){const p=Q.shift();p._q=0;p._on=1;p.dead=0;p.x=W-40;p.vx=-130;p.vy=0;p.y=clamp(p.y,80,H-80);G.pk.push(p);}});}
