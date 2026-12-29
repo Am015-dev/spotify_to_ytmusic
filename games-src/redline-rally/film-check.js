@@ -3,7 +3,7 @@
 // node film-check.js same [circuit] = one whole seeded race, flat table, 3D and film: every round must be the same number for number
 // node film-check.js cost = time of a picture today and in the rain (software; run it alone)
 // node film-check.js loop = one picture per refresh, programs and when they are built, script time, at rest and while driving
-const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), [MODE = 'same', ARG] = process.argv.slice(2), M = path.join(__dirname, '../../games/redline-rally/models');
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), [MODE = 'same', ARG] = process.argv.slice(2), M = process.env.RR_MODELS || path.join(__dirname, '../../games/redline-rally/models');
 const VP = { phone: { width: 402, height: 670 }, laptop: { width: 1366, height: 768 }, wide: { width: 2048, height: 1085 } }; let bad = 0; const ok = (c, t) => { console.log(c ? 'ok  ' : 'FAIL', t); if (!c) bad++; };
 async function open(b, look, sz) {
   const p = await b.newPage({ viewport: VP[sz], isMobile: sz === 'phone', hasTouch: sz === 'phone' }); p.on('pageerror', e => ok(false, look + ' page error: ' + e.message)); p.on('console', m => { if (/WebGLProgram|INVALID_/.test(m.text())) ok(false, look + ' ' + m.text().slice(0, 300)); });

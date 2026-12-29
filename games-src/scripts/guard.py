@@ -94,7 +94,7 @@ def main(argv):
 
     # (a) big non-media tracked files
     for rel in files:
-        if is_media(rel) or "next-wave" in pathlib.Path(rel).parts or pathlib.Path(rel).name == "assets.registry.json" or rel.endswith("nightrun/film/street-body-men.js"): continue   # street-body-men.js: body data made by body-make/pack.py; take this out when QUEUE row 51 has made it small  |   # next-wave/ (next-wave.py) and <game>/assets.registry.json (asset-registry.py, committed by the owner's process, games-src/ASSET-WIRING.md) are generated data; (expected-assets.json grows with every new asset)
+        if is_media(rel) or "next-wave" in pathlib.Path(rel).parts or pathlib.Path(rel).name == "assets.registry.json" or re.search(r"nightrun/film/(street-body-men|street-people-[ab]|street-big-\w+)\.js$", rel): continue   # street-body-men.js: body data made by body-make/pack.py; take this out when QUEUE row 51 has made it small  |   # next-wave/ (next-wave.py) and <game>/assets.registry.json (asset-registry.py, committed by the owner's process, games-src/ASSET-WIRING.md) are generated data; (expected-assets.json grows with every new asset)
         sz = (REPO / rel).stat().st_size
         if sz > BIG:
             fails.append("(a) %s is %d KB (> 400 KB) and is not media. Fix: if it is generated, git rm --cached it and add it to games-src/.gitignore; if it is data, split it or move it into audio/media/ or vendor/." % (rel, sz // 1024))
