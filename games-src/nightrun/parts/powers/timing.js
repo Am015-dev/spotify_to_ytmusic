@@ -63,7 +63,7 @@ const TIM=window.TIM={get on(){return!!(RET.timing&&window.ABIL&&ABIL.on);},
       for(const e of G.en){if(e.dead)continue;if(e.el||e.ctw){if(e.sh)e.sh=0;if(e.shl)e.shl=0;e.flash=.3;}}}
     floater(P.x,P.y-30,'EMP x'+n,n>=3?'#ff5fd2':'#ffb020');return{n,M,R:this.ER[n]||0};},
   /* OVERLOAD window: T.ew = {t: telegraph left, x, y} while the prompt shows; T.en = stage time of the next one */
-  ewTick(dt,T){if(G.tut||G.lab||G.dead)return;if(T.en===undefined)T.en=G.t+this.EW0;const busy=G.boss||G.pit||(window.SH&&SH.active);
+  ewTick(dt,T){if(G.tut||G.lab||G.dead)return;if(T.en===undefined)T.en=G.t+this.EW0;const act=window.EVS&&EVS.shut,busy=G.boss||G.pit||act||(window.SH&&SH.active);if(act)T.ew=null;   /* events.js: an act is a scene of its own, no ring closes in on me there */
     if(!T.ew){if(G.t>=T.en){if(busy){T.en=G.t+8;return;}T.ew={t:this.EWT};this.stat.ew++;T.en=G.t+this.EWI*(.85+.3*Math.random());if(P.emp<1&&this.easyT()){P.emp=1;floater(P.x,P.y-44,'EMP +1','#ffb020');}
         this.tip2('OVERLOAD incoming: EMP when the ring closes');}return;}
     T.ew.t-=dt;if(T.ew.t>0)return;T.ew=null;const room=Math.max(0,ebCap()-G.eb.length),n=Math.min(this.EWN,room);if(n<6)return;
