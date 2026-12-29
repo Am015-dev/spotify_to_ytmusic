@@ -1,0 +1,8 @@
+/* The bodies of the street: no number may ever go bad (NaN), however slowly the pictures come. node qa/avenue-pose-nan.js   (1 s, no browser)
+   29 Dec: a man first seen walking, then standing, had NaN bones for good: Kai was gone, and the light of his gun made the picture white. */
+const vm = require('vm'), fs = require('fs'), D = __dirname + '/../film/', ctx = { console, Math, performance, URLSearchParams, location: { search: '?shot=1&street=new&sky=avenue' } }; ctx.window = ctx; vm.createContext(ctx);
+for (const f of ['street-motion-data.js', 'street-blow-data.js', 'avenue-street-cast.js']) vm.runInContext(fs.readFileSync(D + f, 'utf8'), ctx, { filename: f });
+let r = 1; const R = () => (r = r * 16807 % 2147483647) / 2147483647, ST = ['stand', 'stand', 'run', 'aim', 'low', 'guard', 'hurt']; let bad = 0, runs = 0;
+for (const shot of [1, .35, 0]) { ctx.STREETSHOT = shot; const C = ctx.STREETCAST, M = C.build('kai'); for (let s = 1; s < 1200; s++) { r = s * 7919; runs++; const m = { k: 'kai', x: 2, z: R() * 4 - 2, yy: 0, vx: 0, vz: 0, fa: 0, off: 0, seed: .64, face: 1 }; let t = 0;
+  for (let i = 0; i < 12; i++) { const dt = R() < .4 ? 0 : R() < .5 ? .1 : R() * .06; t += dt; if (R() < .3) m.x += R() * .6 - .1; if (R() < .1) m.x += 2; const O = C.pose(M, m, { vx: R() < .5 ? 0 : R() * 8 - 2, vz: R() < .7 ? 0 : R() * 4 - 2, st: ST[Math.floor(R() * ST.length)], sp: 14, freeR: 1, freeL: 1, rec: 0, air: 0, t, face: 1 }, dt); m.sc = 1; if (O.some(v => v !== v)) { bad++; break; } } } }
+console.log((bad ? 'FAIL' : 'PASS') + ' avenue-pose-nan: ' + bad + ' of ' + runs + ' runs with bad numbers'); process.exit(bad ? 1 : 0);

@@ -40,11 +40,13 @@ struct Part { int mat = 0; V col, col2; float seed = 0; float k[6] = {0, 0, 0, 0
 struct Tri { int v[3]; int part; };
 struct Node { V lo, hi; int l, n; };   // n > 0: leaf with triangles l .. l + n
 struct Hit { float t = 1e9f, u = 0, v = 0; int tri = -1; };
+extern float HK;   // coarser skins for the browser
 struct Scene {
     std::vector<V> P, N, Q; std::vector<Tri> F; std::vector<Part> parts; std::vector<Node> nodes; struct Fast { V a, e, f; int part, id; }; std::vector<Fast> fast;
     typedef std::function<float(V)> Fn;
     // a distance function becomes a skin of triangles (surface nets); the vertex keeps its place in the thing's own space for the paint
     void shape(const Fn &f, V lo, V hi, float h, const Part &part, const M4 &m = M4()) {
+        h *= HK;
         int nx = ceilf((hi.x - lo.x) / h) + 2, ny = ceilf((hi.y - lo.y) / h) + 2, nz = ceilf((hi.z - lo.z) / h) + 2; lo = lo - V(h * .5f); std::vector<float> g((size_t)nx * ny * nz, 1); const int B = 6; int pid = parts.size(); parts.push_back(part);
         auto at = [&](int x, int y, int z) -> float & { return g[(size_t)z * nx * ny + y * nx + x]; };
 #pragma omp parallel for collapse(2) schedule(dynamic)
