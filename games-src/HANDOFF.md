@@ -26,6 +26,7 @@ Then one short message to the owner: you have taken over, what is online, what w
 - Pictures taken from a file show the ship black; players do not see that. Use http.
 
 ## State
+- 29 Dec 18:55 Nightrun: sources (passes of the foes, new bodies, shield man rule) are better than online in every measure (15 of 15 stages, street green, distance green) but the independent judge says NO; NOT online. Waits for the owner: online with the faults known, or more work. Six workers about 69 dollars. My ship looks black only in pictures taken from a file.
 - NEW 29 Dec 12:5x, his order "make a playbook per game style": `styles/` (8 pages, one a style), `styles/faults.json` (his words per game: open, unchecked, gone + proof), `scripts/style-gate.py <game>` shows both and stops every publishing road (build-all --deploy, publish-cloud, publish-nr, Overdrive publish). Two workers on Nightrun: foot body, foes fly (`orch/briefs/`).
 - ALL SEVEN ONLINE (facts.py 10:42, 0 newer commits not live): Dome Sweet Dome, Crumb Robbery, Redline Rally, Nebula Aces, Rumpus Cup, Pancake Derby, Hoardbreakers. Shelf boxes, credits, offline lists done. DO NOT publish them again without a new order. Start screens opened online, no full game played there. On a machine without a graphics chip Redline shows the old day look on purpose (`noCard()` in `src/table.js`).
 

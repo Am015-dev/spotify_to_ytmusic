@@ -1,12 +1,12 @@
 {
  "mainhattan-nightrun": [
-  {"said": "The on foot is horrible they move like macaroni (before: spaghetti, walks like an idiot)", "date": "29 Dec", "state": "open", "proof": "sources 29 Dec 14:40: judge says yes to run, turn, shield man; 15:29: also just yes to punch and hit by shots; still no to hit by a fist (REPORT-6); online still the old bodies"},
-  {"said": "Enemies ship fly like idiots", "date": "29 Dec", "state": "open", "proof": "six judges no: they hang in the air while they hold their place (REPORT-2); attack run and break-off yes; next way orch/briefs/foes-fly-3.md waits for his yes to the price"},
-  {"said": "I can win without clicking anything", "date": "28 Dec", "state": "gone", "proof": "sources, shield-read 29 Dec 18:25, 20 fights each: random 0, idle 0, who follows the light 20; flight: parked 0 of 60"},
-  {"said": "Enemies way too close", "date": "29 Dec", "state": "open", "proof": "online version green on stages 1 and 3 (29 Dec 13:55); the NEW flight, not online, is red on stage 1: 32 m"},
-  {"said": "photoshop layers, there is no reality of a game", "date": "28 Dec", "state": "unchecked", "proof": ""},
+  {"said": "The on foot is horrible they move like macaroni (before: spaghetti, walks like an idiot)", "date": "29 Dec", "state": "open", "proof": "combined build 29 Dec 18:55, independent judge: run 7 yes; turn 6, punch 5, man hit 5, shield man hit 5 no (feet in the air in the punch, gunman sways in one pose). Online still the old bodies"},
+  {"said": "Enemies ship fly like idiots", "date": "29 Dec", "state": "open", "proof": "combined build 29 Dec 18:55: the worker's two judges narrowly yes, the independent judge no, 5: the rear ship wobbles on the spot, the pull-up is a flip. Online still the old flight"},
+  {"said": "I can win without clicking anything", "date": "28 Dec", "state": "gone", "proof": "sources, shield-read 29 Dec 18:17, 20 fights each: random 0, idle 0, who follows the light 20; flight parked 0 of 60 (worker)"},
+  {"said": "Enemies way too close", "date": "29 Dec", "state": "gone", "proof": "play-judge flight green on the combined build, stage 1 dice 1 and stage 3 dice 2, 29 Dec 18:49"},
+  {"said": "photoshop layers, there is no reality of a game", "date": "28 Dec", "state": "open", "proof": "independent judge 29 Dec 18:55: on foot one world 7 yes; flight 5 no: pale foes with sharp red and white outlines, my ship a black cut-out, mines and rings flat"},
   {"said": "the enemy bullets do nothing", "date": "28 Dec", "state": "gone", "proof": "guns-answer on the live page, 29 Dec 13:06: each of 5 hits takes hull or shield, is seen and heard"},
-  {"said": "Bullets make no sense they are everywhere", "date": "28 Dec", "state": "unchecked", "proof": "needs a strip of play, not a number"},
+  {"said": "Bullets make no sense they are everywhere", "date": "28 Dec", "state": "open", "proof": "independent judge 29 Dec 18:55: not everywhere any more, but some have no owner one sees (red beam beside an exploding ship, two white lines across the screen, red line on foot), no gap shown"},
   {"said": "Weapons and upgrade not doing anything", "date": "28 Dec", "state": "gone", "proof": "garage-truth on the live page, 29 Dec 13:10: the last 57 lines (weapon levels, all cards) do what their text says; several cards are hardly seen in the picture (under 1 %)"},
   {"said": "on exit freezes machines even powerful ones", "date": "28 Dec", "state": "unchecked", "proof": "asked him, no answer yet"}
  ],
