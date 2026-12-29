@@ -8,15 +8,15 @@ WHO = {
   gear={'pack': (.20, .215, .20), 'pocket': (.155, .175, .175), 'strap': (.10, .105, .105), 'metal': (.55, .57, .58), 'glow': (.16, .95, .78), 'hair': (.060, .050, .052), 'pad': (.17, .19, .20), 'gun': (.10, .11, .12), 'boot': (.135, .12, .11)}),
  # the knife man: green hooded pullover with the hood down, fair spiky hair, band round the brow, goggles at the neck, small pack
  'runner': dict(mix=(('Male_Adult_20', 1.),), hood=0, lines=0, gloves=0, coat=(.215, .305, .150), legs=(.23, .25, .27), leather=0, sleeves='', hair=(1.9, 2.0, 1.75),
-  gear={'pack': (.17, .19, .21), 'pocket': (.13, .15, .17), 'strap': (.11, .115, .12), 'metal': (.55, .57, .58), 'glow': (.95, .10, .05), 'hair': (.46, .40, .24), 'pad': (.30, .33, .36), 'gun': (.30, .52, .48), 'boot': (.15, .15, .16)}, bare=1),
+  gear={'pack': (.17, .19, .21), 'pocket': (.13, .15, .17), 'strap': (.11, .115, .12), 'metal': (.55, .57, .58), 'glow': (.95, .10, .05), 'hair': (.46, .40, .24), 'pad': (.30, .33, .36), 'gun': (.30, .52, .48), 'boot': (.15, .15, .16)}, bare=1, cards=('Male_Adult_05', (.36, .28, .18))),
  # the bat man: orange bomber jacket, spotted cap and trousers, high boots, stubble
- 'grunt': dict(mix=(('Male_Adult_05', 1.),), hood=0, lines=0, gloves=0, coat=(.43, .195, .045), legs=(.33, .335, .22), leather=1, sleeves='Male_Adult_04', hair=(.45, .40, .36), plain=1, camo=((.20, .215, .13), (.40, .385, .25), (.12, .125, .095)), shoe=(.20, .145, .10),
+ 'grunt': dict(cards=('Male_Adult_05', (.085, .070, .058)), mix=(('Male_Adult_05', 1.),), hood=0, lines=0, gloves=0, coat=(.43, .195, .045), legs=(.33, .335, .22), leather=1, sleeves='Male_Adult_04', hair=(.45, .40, .36), plain=1, camo=((.20, .215, .13), (.40, .385, .25), (.12, .125, .095)), shoe=(.20, .145, .10),
   gear={'pack': (.33, .335, .22), 'pocket': (.26, .27, .17), 'strap': (.13, .115, .10), 'metal': (.55, .57, .58), 'glow': (.95, .45, .08), 'coat': (.39, .175, .04), 'pad': (.12, .13, .125), 'gun': (.21, .22, .135), 'boot': (.21, .15, .105)}),
  # the gunman: red jacket with a high collar, red scarf over nose and mouth, black spikes, goggles on the brow
- 'gunner': dict(mix=(('Male_Adult_10', 1.),), hood=0, lines=2, gloves=1, coat=(.48, .062, .070), crease=.35, fold=1., legs=(.17, .18, .21), leather=1, sleeves='Male_Adult_04', hair=(.45, .45, .50), plain=1, shoe=(.13, .13, .14),
+ 'gunner': dict(cards=('Male_Adult_10', (.062, .056, .060)), mix=(('Male_Adult_10', 1.),), hood=0, lines=2, gloves=1, coat=(.48, .062, .070), crease=.35, fold=1., legs=(.17, .18, .21), leather=1, sleeves='Male_Adult_04', hair=(.45, .45, .50), plain=1, shoe=(.13, .13, .14),
   gear={'pocket': (.15, .15, .17), 'strap': (.12, .12, .13), 'metal': (.60, .60, .62), 'glow': (.95, .16, .62), 'coat': (.42, .042, .050), 'hair': (.040, .038, .045), 'pad': (.115, .12, .14), 'gun': (.20, .46, .50), 'boot': (.14, .14, .15)}),
  # the second gunman: brown leather long coat, red collar and scarf hanging open, full beard, knitted cap
- 'gunner2': dict(mix=(('Male_Adult_15', 1.),), hood=0, lines=0, gloves=1, coat=(.33, .285, .235), crease=.5, fold=1., legs=(.21, .19, .165), leather=1, sleeves='Male_Adult_04', hair=(.6, .6, .6), plain=1, shoe=(.13, .13, .14), wide=1.05,
+ 'gunner2': dict(cards=('Male_Adult_07', (.13, .105, .085)), mix=(('Male_Adult_15', 1.),), hood=0, lines=0, gloves=1, coat=(.33, .285, .235), crease=.5, fold=1., legs=(.21, .19, .165), leather=1, sleeves='Male_Adult_04', hair=(.6, .6, .6), plain=1, shoe=(.13, .13, .14), wide=1.05,
   gear={'pocket': (.15, .15, .17), 'strap': (.20, .17, .13), 'metal': (.60, .60, .62), 'glow': (.95, .16, .10), 'coat': (.36, .115, .095), 'hair': (.040, .038, .045), 'pad': (.31, .27, .22), 'gun': (.20, .46, .50), 'boot': (.14, .14, .15), 'pack': (.33, .095, .085)}),
  # the shield man: a whole man of the special police from the library, his own scanned vest, pouches, helmet and hood; hard guards, visor and shield from wear-guard.py; broader than the others
  'guard': dict(mix=(), kit=1, wide=1.13, gear={})}
@@ -100,6 +100,19 @@ def looks(m, V, L):
         if any(q in b for q in ('MJaw', 'MouthBottom', 'MBottomLip', 'MTongue')):   # the jaw turns about its joint
             t = -.34; q = V[ix] - jaw; r = np.stack([q[:, 0] * np.cos(t) - q[:, 1] * np.sin(t), q[:, 0] * np.sin(t) + q[:, 1] * np.cos(t), q[:, 2]], 1) - q; D[1, ix] += w[:, None] * r; D[0, ix] += w[:, None] * r * .05
     print('looks, mm: effort %.1f hurt %.1f' % tuple(np.linalg.norm(D, axis=2).max(1) * 1e3)); return np.clip(np.round(D / .040 * 127), -127, 127)
+# the library's own hair cards (material "opacity"): from himself, or from a man of the same library whose hair is laid on his skull; they lie in the empty square of the head's map, their cover in the fourth number of the slope picture
+ROOM = (786, 657, 218)
+def cards(src, G, V, m, head, me, C, N):
+    who, tint = me['cards']; o = max(bodies(next(f for f in glob.glob(f"{src.rsplit('/', 1)[0]}/{who}/Export/*.fbx") if 'facial' not in f))[0], key=lambda q: len(q['v'])); F = next(iter(o['bones'].values()))[1]; U = (np.c_[o['v'], np.ones(len(o['v']))] @ F.T)[:, :3] @ G.T; h = G @ o['bones']['Bip01 Head'][0][:3, 3]
+    mat = np.array(['opacity' in q for q in o['mats']])[o['mat']]; t = o['tri'][mat]; p = U[o['idx'][t]] - h; k = p[..., 1].mean(1) > .07; t, p = t[k], p[k]; uv = o['uv'][t]; c0 = np.array([.01, .13, 0])   # without the lashes
+    def skull(P, T): q = P[np.unique(m_idx(T))] - c0; l = np.linalg.norm(q, axis=1); return q / l[:, None], l
+    m_idx = lambda T: T.ravel(); a, ra = skull(U - h, o['idx'][o['tri'][heads(o)]]); b, rb = skull(V - head, m['idx'][m['tri'][heads(m)]]); q = p.reshape(-1, 3) - c0; l = np.linalg.norm(q, axis=1); d = q / l[:, None]
+    far = lambda D, R: np.array([(R[i] * w).sum() / w.sum() for e in d for i in [np.argsort(-(D @ e))[:6]] for w in [np.exp(-(1 - D[i] @ e) * 400) + 1e-9]])
+    q = d * (l + np.clip(far(b, rb) - far(a, ra), -.02, .02) + .002)[:, None] + c0; print('hair cards', who, len(t), 'triangles, lifted mm %.1f' % ((np.linalg.norm(q - c0, axis=1) - l).mean() * 1e3))
+    x, y, n = ROOM; im = Image.open(glob.glob(f"{src.rsplit('/', 1)[0]}/{who}/Textures/*opacity_color*")[0]).convert('RGBA'); f = np.asarray(im).astype(float) / 255; al = np.asarray(Image.fromarray((f[..., 3] * 255).astype('u1')).resize((n, n), Image.BOX)) / 255.
+    rgb = np.stack([np.asarray(Image.fromarray(((f[..., i] * f[..., 3]) * 255).astype('u1')).resize((n, n), Image.BOX)) / 255. for i in range(3)], 2) / np.maximum(al, .02)[..., None]; mean = (rgb * al[..., None]).sum((0, 1)) / al.sum(); C[y:y + n, x:x + n] = np.where(al[..., None] > .02, np.clip(lum(rgb)[..., None] / lum(mean), .35, 1.7), 1.) * np.array(tint); N[y:y + n, x:x + n] = (.5, .5, .25)
+    A4 = np.ones(C.shape[:2]); A4[y:y + n, x:x + n] = al; g = np.c_[(x + .5 + uv.reshape(-1, 2)[:, 0].clip(0, 1) * (n - 1)) / len(C), (y + .5 + (1 - uv.reshape(-1, 2)[:, 1].clip(0, 1)) * (n - 1)) / len(C)]; return q + head, nrm_(q - c0), g, A4
+nrm_ = lambda v: v / (np.linalg.norm(v, axis=-1, keepdims=True) + 1e-9)
 # plain colours for the gear: squares in the empty lower right of the head's map
 def swatches(c, L, N, SWATCH):
     n = len(c); N[int(.84 * n):, int(.38 * n):, :2] = .5

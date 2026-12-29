@@ -60,14 +60,16 @@ rec = np.zeros(len(I), np.dtype([('p', '<i2', 3), ('n', 'i1', 3), ('s', 'u1'), (
 # rucksack, straps, pads, hair: made on this body by wear-gear.py (Blender)
 lh = np.zeros((SIZE, SIZE)); spot = KAI.swatches(kc, lh, kn, MAN['gear']); tmp = os.environ['WEAR_TMP'] + f'/{name}-'; np.savez(tmp + 'body.npz', p=P[I], own=W18.argmax(1)[I], head=head, eye=np.repeat(eye, 3) & head, rig=A(rig['sw'], rig['ua'], rig['fa']))
 assert os.system(f"{os.environ['BPY']} {os.path.dirname(os.path.abspath(__file__))}/{'wear-guard' if KIT else 'wear-gear'}.py {tmp} {name}") == 0; q = np.load(tmp + 'gear.npz'); x = np.zeros(len(q['p']), rec.dtype); x['p'] = np.round(q['p'] * 16000); x['n'] = np.round(q['n'] * 127); x['s'] = q['s']; x['uv'] = np.round((q['uv'] if KIT else np.array([spot[k] for k in q['c']])) * 65535); x['b'] = q['b']; x['w'] = q['w']; 
-nb = len(rec); rec = np.r_[rec, x]; near = len(rec)
+nb = len(rec); rec = np.r_[rec, x]; near = len(rec); cover = np.ones((SIZE, SIZE)); hair = near
+if 'cards' in MAN:   # hair cards: only the near body has them
+    q, g, u, cover = KAI.cards(src, G, V / wide, m, L['Bip01 Head'] / wide, MAN, kc, kn); R, p0, p1 = M['Bip01 Head']; x = np.zeros(len(q), rec.dtype); x['p'] = np.round(((q * wide - p0) @ R.T + p1) * 16000); x['n'] = np.round(g * 127); x['s'] = 10; x['uv'] = np.round(u * [.5, 1] * 65535); x['b'] = 2; x['w'] = (255, 0, 0); rec = np.r_[rec, x]; near = len(rec)
 # the light body for shadow, mirror and far away: wear-far.py (Blender)
-np.savez(tmp + 'near.npz', gear=(np.arange(near) >= nb) & (not KIT), **{k: rec[k] for k in rec.dtype.names}); assert os.system(f"{os.environ['BPY']} {os.path.dirname(os.path.abspath(__file__))}/wear-far.py {tmp} {2000 if name == 'kai' else 1600 if name == 'grunt' else 1400}") == 0
+np.savez(tmp + 'near.npz', gear=(np.arange(hair) >= nb) & (not KIT), **{k: rec[k][:hair] for k in rec.dtype.names}); assert os.system(f"{os.environ['BPY']} {os.path.dirname(os.path.abspath(__file__))}/wear-far.py {tmp} {2000 if name == 'kai' else 1600 if name == 'grunt' else 1400}") == 0
 q = np.load(tmp + 'far.npz'); x = np.zeros(len(q['p']), rec.dtype)
 for k in ('p', 'n', 's', 'uv', 'b', 'w'): x[k] = q[k]
 rec = np.r_[rec, x]
 u, ix = np.unique(rec, return_inverse=True); ix = ix.ravel(); assert len(u) < 65536; h = json.dumps(dict(n=len(u), t=len(ix), near=near, s=26, rig=rig)).encode(); h += b' ' * (-len(h) % 4)
 open(here + name + '.bin', 'wb').write(len(h).to_bytes(4, 'little') + h + u.tobytes() + ix.astype('<u2').tobytes())
-im = np.concatenate([np.concatenate([kc, kb], 1), 1 - .6 * np.concatenate([lh, kl], 1)[..., None]], 2); C = Image.fromarray((np.clip(im, 0, 1) * 255).astype('u1'), 'RGBA'); S = Image.fromarray((np.clip(np.concatenate([kn, kbn], 1), 0, 1) * 255).astype('u1')); C.save(here + name + '-c.webp', quality=86, method=6, exact=True)
-S.save(here + name + '-n.webp', quality=88, method=6)
+im = np.concatenate([np.concatenate([kc, kb], 1), 1 - .6 * np.concatenate([lh, kl], 1)[..., None]], 2); C = Image.fromarray((np.clip(im, 0, 1) * 255).astype('u1'), 'RGBA'); S = np.concatenate([kn, kbn], 1); S = Image.fromarray((np.clip(np.concatenate([S, np.concatenate([cover, np.ones_like(cover)], 1)[..., None]], 2) if 'cards' in MAN else S, 0, 1) * 255).astype('u1')); C.save(here + name + '-c.webp', quality=86, method=6, exact=True)
+S.save(here + name + '-n.webp', quality=88, method=6, exact=True)
 print(name, rig, len(u), 'points', near // 3, 'triangles, of them body', nb // 3, 'far', (len(ix) - near) // 3, 'low', P[:, 1].min().round(3), 'high', P[:, 1].max().round(3), 'skin cloth shoe eye', np.bincount(stuff) // 3); os.system(f'ls -l {here}')
