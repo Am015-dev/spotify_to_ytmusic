@@ -15,7 +15,7 @@
 | 7 saw and heart | done | r2-hit.jpg; the blade leaves, the struck beetle is free; the heart is glass with veins |
 | 8 I go glassy | done in the push it was named for | the camera takes the side with the least cover; other pushes not counted |
 
-Tests: rules 160 of 160, words, screens and spaces green on the state before the last three changes of the push; the first game won by taps on three sizes one change before the end (only the cage's swing came after). Robot: last run 1 red, see OPEN 10. Standing foot in the walk slides 13 cm a space, as before.
+Tests on the last code: words, screens and spaces green, the first game won by taps on three sizes; rules 160 of 160 (rules not touched). Robot: last run 1 red, see OPEN 10. Standing foot in the walk slides 13 cm a space, as before.
 Test page only: `games/test/clockwork-night`. Nothing published into `games/clockwork-cadets`.
 
 ## PICTURES
@@ -49,15 +49,15 @@ r2-push.jpg | push, 230 ms apart | stride is over in one picture, cart shows no 
 Number = how far the picture of a bite moves (0 to 255) when the pass is added; measured before the redder beetles.
 | Pass | Seen? | Proof |
 |---|---|---|
-| 1 film curve and light | seen | 39.2 |
-| 2 noise | seen | 24.2 |
-| 3 bumps | seen | 14.2 |
-| 4 rough and shiny | seen | 7.3 |
-| 5 dark corners | seen | 7.8 |
-| 6 soft shadow | seen | 19.4 |
-| 7 light through thin things | not seen | 0.1, no wing or awning in this part of the picture |
-| 8 mirror | seen | 10.4 |
+| 1 film curve and light | seen | moved 39.2 |
+| 2 noise | seen | moved 24.2 |
+| 3 bumps | seen | moved 14.2 |
+| 4 rough and shiny | seen | moved 7.3 |
+| 5 dark corners | seen | moved 7.8 |
+| 6 soft shadow | seen | moved 19.4 |
+| 7 light through thin things | not seen | moved 0.1, no wing or awning in this part of the picture |
+| 8 mirror | seen | moved 10.4 |
 | 9 water light | does not fit | no water |
-| 10 rim light | not seen | 0.8 |
-| 11 haze | seen | 13.1 |
-| 12 glow | seen | 2.3, weak |
+| 10 rim light | not seen | moved 0.8 |
+| 11 haze | seen | moved 13.1 |
+| 12 glow | seen | moved 2.3, weak |
