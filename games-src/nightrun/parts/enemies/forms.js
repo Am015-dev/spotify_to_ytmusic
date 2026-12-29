@@ -10,13 +10,13 @@ const FRM=window.FRM={WAY:1.5,TW:5.4,TF:2.8,REACH:860,is:!/[?&]forms=0/.test(loc
   /* one pass: IN s from the haze (X0) to the line-up (XL), RUN s down to XB, ARC s of pull-up (nearest XB - 153 units = 31 m), UP s straight up out of the picture. V = units a second, less than nothing = at me */
   X0:1230,XL:850,XB:560,IN:3.7,RUN:1.18,ARC:.75,UP:.55,VL:-170,VB:-320,
   /* hi = metres up as it comes out of the haze (over the roofs +, out of the traffic -), amp = how wide it swings, w = half swings on its way in, alt = every second one from the other side, gap = seconds from one to the next */
-  F:[{n:'wedge',hi:9,amp:180,w:1.6,alt:1,gap:1.35},
-     {n:'wall',hi:24,amp:205,w:1.5,alt:1,gap:1.5},
-     {n:'wheel',hi:-9,amp:205,w:1.9,alt:0,gap:1.4},
-     {n:'pincer',hi:16,amp:205,w:1.7,alt:1,gap:1.2},
-     {n:'wave',hi:-10,amp:190,w:1.8,alt:1,gap:1.4,ram:1},
-     {n:'snake',hi:-5,amp:205,w:1.8,alt:0,gap:1.25},
-     {n:'stair',hi:13,amp:190,w:1.6,alt:1,gap:1.5}],
+  F:[{n:'wedge',hi:14,amp:180,w:1.8,alt:1,gap:1.35},
+     {n:'wall',hi:24,amp:205,w:1.7,alt:1,gap:1.5},
+     {n:'wheel',hi:-9,amp:205,w:2.1,alt:0,gap:1.4},
+     {n:'pincer',hi:16,amp:205,w:1.9,alt:1,gap:1.2},
+     {n:'wave',hi:-10,amp:190,w:2.0,alt:1,gap:1.4,ram:1},
+     {n:'snake',hi:-7,amp:205,w:2.0,alt:0,gap:1.25},
+     {n:'stair',hi:14,amp:190,w:1.8,alt:1,gap:1.5}],
   /* a heavy one: a flat eight from wall to wall, near or far lane [x, metres up] */
   LANE:[[655,2],[790,9]],HW:1.2,
   /* a boss fights from three places, one for each third of its hull: over the roofs' edge, in the middle, low over the cars, each a little to another side; which comes first differs from boss to boss. [aside, metres up, sway] */
@@ -54,14 +54,14 @@ const FRM=window.FRM={WAY:1.5,TW:5.4,TF:2.8,REACH:860,is:!/[?&]forms=0/.test(loc
   /* THE WAY: where a foe is T seconds after it left the haze: [x, y, metres up]. a.sd = the side it lines up on, a.ny = where it passes me */
   way(a,T){const I=this.IN,h0=a.hi*(1-clamp(T/I,0,1))**2+(a.lift||0);
     if(a.lane!==undefined){const[x,up]=this.LANE[a.lane],t=T-I,p=this.HW*t,B=26,y=270+a.sd*200*Math.cos(p+a.lane*1.57);return[T<I?this.arc(this.X0,-100,x,-B*2*this.HW,I,T):x-B*Math.sin(2*p),y,h0+up+2.6*Math.sin(2*p+1)*clamp(T/I,0,1)];}
-    const yl=270+a.sd*a.amp;if(T<I)return[this.arc(this.X0,-95,this.XL,this.VL,I,T),270+a.sd*a.amp*Math.cos(Math.PI*a.w*(1-T/I)),h0+4.5*Math.cos(2*Math.PI*a.w*(1-T/I))*clamp(T/1.5,0,1)];
-    const t=T-I,R=this.RUN,A=this.ARC,y=this.arc(yl,0,a.ny,-a.sd*80,R+A,t)-a.sd*80*Math.max(0,t-R-A);const dv=h0+this.arc(4.5,0,0,0,R,t);   /* it climbs at each end of its S and dives into the run */if(t<R)return[this.arc(this.XL,this.VL,this.XB,this.VB,R,t),y,dv];
+    const yl=270+a.sd*a.amp;if(T<I)return[this.arc(this.X0,-95,this.XL,this.VL,I,T),270+a.sd*a.amp*Math.cos(Math.PI*a.w*(1-T/I)),h0+6*Math.cos(2*Math.PI*a.w*(1-T/I))*clamp(T/1.2,0,1)];
+    const t=T-I,R=this.RUN,A=this.ARC,y=this.arc(yl,0,a.ny,-a.sd*80,R+A,t)-a.sd*80*Math.max(0,t-R-A);const dv=h0+this.arc(6,0,0,0,R,t);   /* it climbs at each end of its S and dives into the run */if(t<R)return[this.arc(this.XL,this.VL,this.XB,this.VB,R,t),y,dv];
     const g=Math.PI/2*Math.min(1,(t-R)/A),r=2*A/Math.PI,v=-this.VB*.13;return[this.XB+this.VB*r*Math.sin(g),y,dv+v*r*(1-Math.cos(g))+(v+4)*Math.max(0,t-R-A)];},
   get LONG(){return this.IN+this.RUN+this.ARC+this.UP;},
   passY(a){const l=270+a.sd*a.amp;return clamp(Math.min(a.sd*(l-140*a.sd),a.sd*(P.y-a.sd*60))*a.sd,70,470);},   /* it crosses the street before my nose, at least 140 units to the other side */
   /* may it start to fire: only while the run is long enough for it, so that the glow at its nose always ends in a shot (volley.js asks). One salvo a run; from stage 3 on two, as it lines up and before it breaks off: with one, random taps were hit half as often as by foes that stood */
-  get early(){return ST.n>=3?.35:0;},
-  fires(e){const a=e.al;return!a||a.ph==='on'||/^(in|sweep)$/.test(a.ph)&&a.lane===undefined&&a.T>=this.IN-this.early&&a.T<this.IN+(this.early?.95:.6)&&!(EVS.shut&&!EVS.wait);},
+  get early(){return ST.n>=3?.25:0;},
+  fires(e){const a=e.al;return!a||a.ph==='on'||/^(in|sweep)$/.test(a.ph)&&a.lane===undefined&&a.T>=this.IN-this.early&&a.T<this.IN+(this.early?.75:.6)&&!(EVS.shut&&!EVS.wait);},
   soon(o,s){const a=o.al;if(a&&/^(in|on|sweep|tell)$/.test(a.ph)){const T=a.T+s;if(a.lane===undefined&&T>this.LONG)return null;const q=this.way(a,T);return[q[0]+a.ox*Math.pow(.25,s),q[1]+a.oy*Math.pow(.25,s),0,q[2]];}if(a&&a.ph!=='wait')return s>1.2?null:[o.x,o.y,0,(o.up||0)+20*s*s];const q=o.fly?o.fly(s):[o.x-(o.gnd?80*s:0),o.y];return[q[0],q[1],0,q[2]||0];},
   /* where e will be in s seconds, for its pose (film/avenue-game.js); changes nothing */
   fly(e,s){const a=e.al;if(!a||a.X===undefined||a.ph==='wait')return null;
@@ -106,7 +106,7 @@ const FRM=window.FRM={WAY:1.5,TW:5.4,TF:2.8,REACH:860,is:!/[?&]forms=0/.test(loc
     for(const e of A){const a=e.al,k=AL.k(e);if(a.ph==='wait')continue;if(a.X!==undefined){e.x=a.X;e.y=a.Y;}a.t+=dt;if(AL.K[e.type])e.bf=99;else if(a.ph!=='on')e.bf=Math.max(e.bf,3);e.t=Math.min(e.t,6);
       if(a.ph==='out'){e.arm=false;if(!a.od){[a.ux,a.uy]=a.v||[0,0];a.nr=e.x<430;a.od=Math.abs(a.uy)>40&&Math.abs(e.y-270)<130?Math.sign(a.uy):e.y<270?1:-1;}this.peel(a,a.t,dt,e.y);e.up=a.up0+this.rise(a.t);e.x+=a.ux*dt;e.y=e.by=clamp(e.y+a.uy*dt,45,495);if(e.x>W+240||a.t>2.3)this.back(e);continue;}
       if(a.ph!=='limp'&&this.lame(e)){a.ph='limp';a.t=0;a.fs=0;a.up0=e.up||0;{const n=L.filter(o=>o!==e&&!this.gone(o)).sort((p,q)=>Math.abs(p.y-e.y)-Math.abs(q.y-e.y))[0];a.od=n&&Math.abs(e.y-270)<120?(e.y<n.y?-1:1):e.y<270?1:-1;}/* away from the next one, never into a wall */[a.ux,a.uy]=a.v||[0,0];}
-      if(a.ph==='limp'){e.arm=false;this.slip(a,a.t,dt);e.x+=a.ux*dt;e.y=e.by=clamp(e.y+a.uy*dt,45,495);e.up=a.up0+this.sag(a.t);if(this.guest()&&a.t>.3||a.t>=this.FALL*(this.big(e)?1.4:1)){e.hp=0;e.dead=1;kill(e);}continue;}
+      if(a.ph==='limp'){e.arm=false;this.slip(a,a.t,dt);e.x+=a.ux*dt;e.y=e.by=clamp(e.y+a.uy*dt,45,495);e.up=a.up0+this.sag(a.t);if(this.guest()&&a.t>.1||a.t>=this.FALL*(this.big(e)?1.4:1)){e.hp=0;e.dead=1;kill(e);}continue;}
       if(a.ph==='charge'){if(Math.hypot(P.x-e.x,P.y-e.y)<(e.r||14)+16&&!(P.inv>0)){const h0=P.hp;hurt(2);if(P.hp<h0)AL.rams++;}
         const f=1-Math.exp(-5*dt);a.vx+=(a.tx-a.vx)*f;a.vy+=(a.ty-a.vy)*f;e.x+=a.vx*dt;e.y=e.by=clamp(e.y+a.vy*dt,24,H-24);e.up=(e.up||0)*(1-f);if(e.x<Math.max(8,P.x-90)||a.t>2.4)this.back(e);continue;}   // it missed: it is gone and comes again from the front, never back from behind me
       a.T+=dt;if(e.wv.fr){a.life+=dt;if(a.life>16&&e.wv.st!=='out'){if(a.ph==='on'){e.wv.st='out';away(e);continue;}e.wv.st='out';}}
@@ -121,7 +121,7 @@ const FRM=window.FRM={WAY:1.5,TW:5.4,TF:2.8,REACH:860,is:!/[?&]forms=0/.test(loc
         if(a.T>=this.LONG)this.back(e);}
       else e.arm=EVS.k!=='dark'&&!!(window.VOL&&VOL.q.some(q=>q.e===e));}
     /* every shot is at least WAY s on its way to where I am when it is fired; one from so near that this cannot be is not fired */
-    for(const b of G.eb){if(b.k1)continue;b.k1=1;if(b.src&&b.src.al&&(b.src.al.ph==='out'||b.src.hp<=0)){b.dead=1;continue;}/* who leaves or is gone does not fire; who falls may end the burst it had loaded: silent, it let random taps win */if(!(b.vx<0)||b.dead)continue;const l=b.x-P.x-60,s=l/-b.vx;if(l<130&&!(b.src&&b.src.type==='boss'))b.dead=1;else if(s<this.WAY&&l>0){const k=s/this.WAY;b.vx*=k;b.vy*=k;}}
+    for(const b of G.eb){if(b.k1)continue;b.k1=1;if(b.src&&b.src.al&&(b.src.al.ph==='out'||b.src.hp<=0)){b.dead=1;continue;}/* who leaves or is gone does not fire; who falls may end the burst it had loaded: silent, it let random taps win */if(!(b.vx<0)||b.dead)continue;const l=b.x-P.x-60,s=l/-b.vx;if(l<130&&!(b.src&&b.src.type==='boss'))b.dead=1;else if(s<this.WAY&&l>0){let v=l/this.WAY;const a=b.src&&b.src.al;if(a&&a.ph==='sweep'&&a.v)v=Math.max(v,Math.min(50-a.v[0],l/1.25));/* never slower than the one who fires it: an attacker overtook its own shot */const k=v/-b.vx;b.vx*=k;b.vy*=k;}}
     for(const b of G.eb)if(b.x<P.x-75&&b.vx<0)b.dead=1;   // what has passed me is over: it must not look like a danger any more
     if(!bs)for(const b of G.pb)if(b.x>this.REACH)b.dead=1;   // a group is not shot down in the haze before one has seen its shape
     this.apart(L,dt);for(const e of A)if(e.al.ph!=='wait'){const a=e.al;a.v=a.X===undefined?[0,0]:[clamp((e.x-a.X)/dt,-400,400),clamp((e.y-a.Y)/dt,-300,300)];a.X=e.x;a.Y=e.y;}},   // the place is kept here: waves.js and b.js also move their foes
