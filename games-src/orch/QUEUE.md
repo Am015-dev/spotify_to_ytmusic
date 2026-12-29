@@ -110,3 +110,4 @@ Status: ready, running, look (coordinator looks), owner (waits for his yes), blo
 | 100 | 02:58: judges' faults as lists, brief judge-faults.md: CRUMB, DOME, CADETS, RUMPUS, NR-FOES, NR-WALLS, NR-MEN, NR-BLOWS, OD-CITY; row 99 "wait for the owner" void | running | first pushes 03:30 |
 | 101 | 03:08: published: Nightrun (ship stays before the foes), Overdrive (relay car whole). New: 12 HUNT, NR-MOVE, OD-HUD, OD-FEEL (brief hunt.md) on the owner's "more workers" | running | 04:20 |
 | 102 | 03:12: archived TRACKS, PEOPLE, FUN (Overdrive), BLENDER, PANCAKE, NEBULA; next the same minute: OD-TRACKS, PANCAKE, NEBULA, NR-STREET (judge-faults.md) | running | 04:40 |
+| 103 | 03:16: "npc drivers drive like drunk": sway, dart and shake of 80-near.js off, published; worker OD-DRIVERS for clean lines and city traffic | running | 04:30 |
