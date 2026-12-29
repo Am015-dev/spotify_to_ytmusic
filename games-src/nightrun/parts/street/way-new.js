@@ -185,5 +185,6 @@ const d0=F.SB.draw;F.SB.draw=function(c,o){if(!on())return d0.apply(this,argumen
 NR.on('footStart',()=>{if(!window.PEOPLE||PEOPLE._way)return;PEOPLE._way=1;const ov=PEOPLE.over;PEOPLE.over=function(c,K,at){const S=F.S,W=S.way;if(W&&on()){W.ov=1;for(const p of S.pr)if(p.k==='jumpbar'&&p.z>S.P.z)p.draw(c,K,at);W.ov=0;
   const b=W.bar.find(q=>q.x>S.P.x-10&&q.x-S.P.x<420);if(b&&!S.E.some(e=>!e.dead)){const y=F.look.my(FL)-(1-S.P.z)*(F.look.band||0),r=Math.min(84*K*.8,vwOf()*.2),h=62*K;c.save();c.strokeStyle='#fff';c.fillStyle='#fff';c.lineWidth=2*K;c.setLineDash([5*K,7*K]);c.lineCap='round';c.globalAlpha=.6;c.beginPath();c.moveTo(b.x-r,y-14*K);c.quadraticCurveTo(b.x,y-2*h,b.x+r,y-14*K);c.stroke();c.setLineDash([]);c.beginPath();c.moveTo(b.x+r+3*K,y-3*K);c.lineTo(b.x+r-10*K,y-15*K);c.lineTo(b.x+r+7*K,y-19*K);c.fill();c.restore();}}
   return ov.apply(this,arguments);};});   // people-new.js comes after this file
-NR.on('footEnd',()=>lamp(null));NR.on('footStart',()=>{const L=IN.L();if(L&&L.btn.melee&&on())L.btn.melee.textContent='PUNCH';});   // the owner's drawings are punches: every stranger said so
+NR.on('footEnd',()=>lamp(null));NR.on('footStart',()=>{if(on()&&RET.belt&&F.S.P.z==null)F.S.P.z=.6;   // the depth the first step gives him anyway: without it he was drawn at the front edge and slid 1.7 m sideways
+  const L=IN.L();if(L&&L.btn.melee&&on())L.btn.melee.textContent='PUNCH';});   // the owner's drawings are punches: every stranger said so
 })();

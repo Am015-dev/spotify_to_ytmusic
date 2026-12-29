@@ -3,10 +3,10 @@
 window.AVSHOTS={on:()=>!!(window.VOL&&VOL.yes),
  // one more surface for the things of the street: hot heart, reserved pink skin, k = what the haze leaves of it
  pf:s=>{const a='else{vec3 K=normalize(vec3(-.58,.72,.38));e=vec3(.20,.23,.28)';if(!s.includes(a))throw Error('avenue-shots: text not found');return s.replace(a,'else if(t==5){e=mix(c,vec3(7.,5.2,5.6)*vec3(1.,k,k),smoothstep(.62,.93,f)*smoothstep(.0,.35,k))*k;}else if(t==6)e=c*k;'+a);},
- gather({t,S,HF,M,W3,put,lamp,body,add,sub,air,hulls,FILM,hsh,me}){
+ gather({t,S,HF,M,MZ,W3,put,lamp,body,add,sub,air,hulls,FILM,hsh,me}){
   const PK=[3.6,.07,.52],eye=S.v.eye,hz=p=>Math.exp(-Math.max(0,Math.hypot(p[0]-eye[0],p[1]-eye[1],p[2]-eye[2])-30)*.009),mul=(c,k)=>c.map(v=>v*k);
   // where the nose of a foe is drawn, now
-  const nose=e=>{const x=(e.y-270)*M,z=-e.x*M;let b=null,d=4;for(const a of hulls){if(a.a.me||a.brk)continue;const l=Math.hypot(a.p[0]-x,a.p[2]-z);if(l<d){d=l;b=a;}}const n=W3(e.x-VOL.nose(e),e.y);return b?[b.p[0]+(n[0]-x),b.p[1]+.1,b.p[2]+(n[2]-z)]:n;};
+  const nose=e=>{const x=(e.y-270)*M,z=-e.x*MZ;let b=null,d=4;for(const a of hulls){if(a.a.me||a.brk)continue;const l=Math.hypot(a.p[0]-x,a.p[2]-z);if(l<d){d=l;b=a;}}const n=W3(e.x-VOL.nose(e),e.y);return b?[b.p[0]+(n[0]-x),b.p[1]+.1,b.p[2]+(n[2]-z)]:n;};
   const ray=(a,b,r,c,k)=>{const d=sub(b,a),l=Math.hypot(...d);if(l>.05)body('ball',add(a,d,.5),mul(d,1/l),r,r,l/2,c,6,0,k);};
   const u2=S.W<S.H?1.6:1;   // a phone is small: the warning is drawn larger there
   for(const q of VOL.q){if(q.i||!q.e)continue;const k=Math.min(1,Math.max(0,(t-q.t0)/VOL.TELL)),p=nose(q.e),h=hz(p);put(p,p,(.5+1.5*k)*(1+.12*Math.sin(t*70)),mul(PK,(.12+.5*k*k)*h),0);put(p,p,.25+.45*k,[5*k*h,3.4*k*h,3.8*k*h],0);
@@ -19,7 +19,7 @@ window.AVSHOTS={on:()=>!!(window.VOL&&VOL.yes),
    // on its way to me: one red line from its head to the place on my hull where it ends, like the beam of a sight. Move aside and it is gone, the shot itself turns pale
    if(e){const w=add(W3(...e),[0,.35,0]),f=hz(p);ray(p,w,.055*u2,[2.6,.012,.05],(.8+.2*Math.sin(t*30))*f);put(w,w,.42*u2,[2.6,.10,.16],0);lamp(w,[1,.05,.1],.8,2.2);}
    lamp(p,[1,.07,.20],1.0*o,4.2);if(AVENUE.log)AVENUE.log.push({b,p,q});}
-  for(const w of VOL.walls){const a=t-w.t;if(a<0||a>1.2)continue;const s=Math.sign(w.y-270),x=s*16.2,k=(Math.abs(x)-Math.abs((w.y-270)*M))/Math.max(.2,Math.abs(w.vy*M)),p=[x,HF,-(w.x+w.vx*k)*M+air*a],h=hz(p);if(p[2]>eye[2]-2)continue;
+  for(const w of VOL.walls){const a=t-w.t;if(a<0||a>1.2)continue;const s=Math.sign(w.y-270),x=s*16.2,k=(Math.abs(x)-Math.abs((w.y-270)*M))/Math.max(.2,Math.abs(w.vy*M)),p=[x,HF,-(w.x+w.vx*k)*MZ+air*a],h=hz(p);if(p[2]>eye[2]-2)continue;
    if(a<.12)put(p,p,2.2*(1-a/.12),mul(PK,.7*h),0);put(p,p,.55,[2.6*h*Math.exp(-a*3),.5*h*Math.exp(-a*3),.12*h*Math.exp(-a*3)],0);lamp(p,[1,.35,.2],2*Math.exp(-a*8),6);
    for(const q of FILM.sparks({n:26,at:[0,0,0],vel:[-s*5,2,4],out:[-s*.8,.5,.2],power:.9,scale:1,scrape:.04,seed:w.x|0},a,1/26)){const c=FILM.heatColor(q[6]);put(add(p,[q[0],q[1],q[2]]),add(p,[q[3],q[4],q[5]]),.035+.03*q[7],mul(c,.42*h),3);}}
   // my lamp: light on the road before my ship
