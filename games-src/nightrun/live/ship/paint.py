@@ -27,8 +27,9 @@ wear = np.clip(ss(.40, .60, rim * .42 + a2 * .30 + a3 * .22 + (np.where(wing, ss
 dirt = np.clip(ss(.50, .85, drag * .6 + a1 * .4) * .35 + (1 - ss(.35, .95, AO)) * .55 + ss(.55, .8, a1) * .10, 0, 1); soot = ss(-1.05, -1.75, x + .18 * (drag - .5)) * np.where(eng | fin, 1, .5) * np.where(z > .2, 1, .4)
 band = ((wing & (z > 1.705) & (z < 1.80)) | (fin & (y > .575) & (y < .66)) | (eng & (x > -.985) & (x < -.925) & (y > .1))) & is_('side')
 stripe = hull & is_('side') & (x > 1.72)
-sh = (.84 + .32 * a1) * (.96 + .08 * a2) * np.where(wing & (z > 1.30), .93, 1); main = is_('side') & ~band & ~stripe
-grey = np.select([is_('steel'), is_('gun'), is_('trim'), is_('bronze'), is_('hole')], [.20, .055, .30, .22, .008], .03) * (.85 + .3 * a1); R0 = main * sh * .92; G0 = (band | stripe) * .85 * (.9 + .2 * a2); B0 = np.where(main | band | stripe, 0, grey)
+sh = (.84 + .32 * a1) * (.96 + .08 * a2) * np.where(wing & (z > 1.30), .93, 1); dark = is_('side') & ~band & ((wing & (np.where(z < 1.30, ch < .24, ch < .30))) | (fin & (y < .33)) | (hull & (y < .02 + .02 * x) & (x < 1.02) & (y > -.4)))   # second colour: graphite on flaps, foot of the fins, lower flanks
+main = is_('side') & ~band & ~stripe & ~dark
+grey = np.select([dark, is_('steel'), is_('gun'), is_('trim'), is_('bronze'), is_('hole')], [.075, .20, .055, .30, .22, .008], .03) * (.85 + .3 * a1); R0 = main * sh * .92; G0 = (band | stripe) * .85 * (.9 + .2 * a2); B0 = np.where(main | band | stripe, 0, grey)
 k = (1 - .55 * dirt) * (1 - .72 * soot) * (1 - .80 * seam); R1 = R0 * (1 - wear) * k; G1 = G0 * (1 - wear) * k; B1 = (B0 * (1 - wear) + .42 * (.8 + .4 * fine) * wear) * np.where(is_('trim') | is_('bronze'), 1 - .45 * dirt, k)
 met = np.select([is_('trim') | is_('bronze'), is_('gun'), is_('steel')], [.95, .60, .55], .22); met = np.where(is_('hole'), 0, met * (1 - wear) + .95 * wear) * (1 - .6 * soot)
 rough = np.select([is_('trim') | is_('bronze'), is_('gun'), is_('steel')], [.30, .50, .42], .30) + .10 * (a2 - .5) + .10 * (a1 - .5); rough = np.clip((rough * (1 - wear) + (.26 + .16 * fine) * wear) + .22 * dirt + .30 * soot + .3 * seam, .12, .95)
