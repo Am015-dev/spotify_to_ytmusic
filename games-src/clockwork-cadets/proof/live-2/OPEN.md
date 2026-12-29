@@ -1,20 +1,24 @@
-# Open after 29 Dec 06:05 (start here; third round: REPORT-3.md)
-## Look and movement, NOT PASSED
-1. **Look 5 of 10** (one fresh judge; before 3): "same body and stance, pillow-like armour, even scratches, tube limbs, no driver". Tried: Blender shapes, own baked map for each suit with three materials (`tools/suits-blender.py`, `skin()` in `src/night-glsl.js`).
-   Next way: other bodies and stances for each suit (limbs are shared now), flat hard plates, wear only where hands and ground touch. Beetles and cart still use the shared tin. Floor and contact under the boots: not touched.
-2. **Push 5 of 10** (one judge; before 3). Tried: springs, lean, late start, then the CC0 clip with braced feet. Its end was changed after the judge, not judged. Next: elbow in the arm; a hard camera jump at the start of the push.
-## Understanding
-3. The target drawn one space ahead lies behind my own suit, "You" covers the next one. Next way: name and picture move aside while a card is touched.
-4. The dotted way shows the cards already in the line, not the one in my hand; nothing says so. Next way: show the way with the card in the touched slot. Unclear too: what happens where the way ends on a beetle.
-5. Goal: heart number, beetle, posts and words pile up when the heart stands before it.
-6. Drains and oil are named only in rounds 1 and 2.
-7. While slotting: "level 2", "replaces" lie over the card pictures; partner rows, card, bin and slots at once ("Where do I touch?").
-8. My suit hides the goal in the bite picture, the flash hides what I hit; no picture says how many fell.
-9. Top bar: the gear and its five bars have no name; "×2" on a card and "You −1" are not understood.
-10. Far beetles in round 1 are small and merge with their drain rings: 5 of 8 hard to see (`tools/live-bugs.js`).
-## Found by the robot
-11. Heart's number on the word "Beetles" of the step bar during "Show my line" (m1, SEED=6000), seen before the last changes.
-12. The slot press without an answer (mission 3, "52replaces") did not come back.
-13. SEED=6000: "×2" on the words of a card (m3); a "1" outside the picture after Lock in (m5 on the laptop), cause not looked into; one press without an answer (practice, slot 4).
+# Open after 29 Dec 07:26 (start here; fourth round: REPORT-4.md)
+## First
+1. **Strangers again, on the repaired phone** (`tools/newcomer-play.js`; `tools/hang-test.js night step` first): the whole lesson, stages 1 to 4, then a normal game. Five of seven marks were given with freezes, all of them before the last repairs; stages 2 and 3 were never seen to their end.
+## Understanding (named by the strangers, not repaired)
+2. The heart fell from 3 to 0 in one beetle phase; before Lock in only "−1" stood there. Now a sentence counts the beetles near it; the worst loss itself is not shown.
+3. The camera turns between choices (named by five). While I choose, the yard is straight; during the lines it still swings. Tried: turning only when nearly all is covered.
+4. The way with the card in my hand is drawn only after it is slotted. A touched card shows its reach from where I stand now, not from where that slot will run.
+5. My column: dots, arrow, "You" and the heart's number pile up. Next way: a chalk suit and a chalk heart at the end instead of dots and arrows.
+6. "Show my line" gives its place to Undo after a slot: a tap there takes the card back.
+7. Hits of my line are not drawn when I slot; a trial hit without a target says nothing.
+8. Scrap ("to repair", "to swap"), the key, Spare Drum and Spare Boiler ("Turn left or right" only) are not understood. Lesson, stage 1: card help uses beetle, damage, scrap.
+9. How many cards I pick changes from round to round (2 or 1) without a word before.
+10. The lesson does not make sure that a turning card is there in stage 2 when I pick otherwise than suggested.
+11. Partners seem to do nothing useful ("Fenja walks into the edge").
+12. Saw Throw: what stops it is not said. "What happened" lists the newest round first.
+13. The long sentence covers the partners' slots. Arrows cover my suit at the start. Drains and oil are named only in rounds 1 and 2.
+## Look and movement
+14. Suits: own hulls (flat hard plates) in Blender; only limbs and stances differ now. Beetles and cart use the shared tin. The 7 was given without a real game beside it.
+15. Push 5 of 10 (third round), its new end not judged: elbow in the arm, hard camera jump at the start.
+16. Light through thin things and rim light: not seen.
+## Robot
+17. One press without an answer: practice "Switch off a rune shield", slot 4 right after Start (once in three runs of seed 6000).
 ## Not measured
-14. Speed and loading on a real phone. The look file is 3.7 MB (2.1 before).
+18. Speed and loading on a real phone.
