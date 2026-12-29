@@ -144,7 +144,7 @@ if who in ('grunt', 'gunner', 'guard'):
     arm = V((0, -.766, .643)); S0 = V((0, 1.42, float(np.percentile(P[(own == 3) & (P[:, 1] > 1.36), 2], 50))))
 if who in ('grunt', 'gunner'):
     # the collar stands up and is a little open in front; a hem of ribbed cloth
-    shell(round_(ALL, (ncx, 0), 1.505, 1.565 if who == 'gunner' else 1.550, 28, 332, .25), 26, 4, 4, 'coat', UP, .012, .003, False, .006, fold(5, .010))
+    shell(round_(ALL, (ncx, 0), 1.505, 1.565 if who == 'gunner' else 1.550, 28, 332, .25), 34, 5, 4, 'coat', UP, .020, .003, False, .010, fold(5, .004))
     y = float(np.percentile(P[(own == 0) & (P[:, 1] > .8), 1], 50)); shell(round_(BODY, (0, 0), 1.00, 1.045, 0, 360), 32, 3, 6, 'strap', [(0, 1.)], .010, .004, True, .002, lambda u, v: .003 * math.sin(u * 150))
     for s, U_ in ((1, 3), (-1, 6)):   # a patch on each shoulder
         ax = V((arm.x, arm.y, arm.z * s)); out = V((0, .643, .766 * s)); c = V((S0.x, S0.y, S0.z * s)) + ax * .085; ARM = tree(tri(own == U_)); h = ARM.ray_cast(c + out * .3, -out)[0] or c + out * .06; R = Matrix((ax.cross(out), ax, out)).transposed().to_4x4()
@@ -175,16 +175,16 @@ if who == 'gunner':   # scarf over nose and mouth, band, goggles on the brow, bl
     h = HEAD.ray_cast(V((.5, EY[1] + .05, 0)), V((-1, 0, 0)))[0]
     for s in () if G2 else (1, -1): bag((h.x + .010, EY[1] + .052, s * .033), (.016, .021, .029), .012, 8, 'pad', [(2, 1.)], 0, 0, 0, Matrix.Rotation(-.18, 4, 'Z') @ Matrix.Rotation(-.22 * s, 4, 'Y'), 2); bag((h.x + .026, EY[1] + .050, s * .034), (.003, .014, .021), .002, 8, 'gun', [(2, 1.)], 0, 0, 0, Matrix.Rotation(-.18, 4, 'Z') @ Matrix.Rotation(-.22 * s, 4, 'Y'), 1)
     n = 0
-    for i in range(0 if G2 else 150):
-        a, u = i * 2.39996, 1 - 1.0 * (i + .5) / 150; q = V((math.cos(a) * math.sqrt(max(0, 1 - u * u)), u, math.sin(a) * math.sqrt(max(0, 1 - u * u)))); h = HEAD.ray_cast(c + q * .3, -q)[0]
+    for i in range(0 if G2 else 300):   # many thin short locks: a few thick ones were a hedgehog
+        a, u = i * 2.39996, 1 - 1.0 * (i + .5) / 300; q = V((math.cos(a) * math.sqrt(max(0, 1 - u * u)), u, math.sin(a) * math.sqrt(max(0, 1 - u * u)))); h = HEAD.ray_cast(c + q * .3, -q)[0]
         if h is None or h.y < EY[1] + .058: continue
-        lock(h - q * .008, q * .8 + V((.35, .45, 0)) + noise.noise_vector(h * 22) * .7, rng.uniform(.040, .070), rng.uniform(.012, .019), V((.012, .004, 0)), 4); n += 1
+        lock(h - q * .008, q * .8 + V((.35, .45, 0)) + noise.noise_vector(h * 22) * .7, rng.uniform(.026, .052), rng.uniform(.007, .012), V((.016, .000, 0)), 3); n += 1
     print('spikes', n); ribbon(path([(.14, 1.44, .10), (.15, 1.32, .02), (.13, 1.16, -.10), (0, 1.09, -.19), (-.13, 1.16, -.08), (-.15, 1.32, .03), (-.06, 1.52, .11)], 5), .020, .005, 6, 'strap', UP, BODY, .010)
     for s, T_ in ((1, 9), (-1, 12)):
         for y in (.80, .66): ring(s, y, .012, T_, .008, 6, 'strap')
         h = LEG[s].ray_cast(V((0, .74, .5 * s)), V((0, 0, -s)))[0]; z_ = h.z if h else .17 * s; bag((.0, .735, z_ + .014 * s), (.042, .080, .016), .010, 8, 'pocket', [(T_, 1.)], .003, 1, 0); bag((.0, .765, z_ + .032 * s), (.030, .005, .003), .002, 6, 'glow', [(T_, 1.)], 0, 0, 0, Matrix(), 1)
 if who == 'guard':
-    def armour(at, col, bones, dome=.020, nu=8, nv=8, lift=.010): shell(at, nu, nv, 8, col, bones, lift, dome * .5, False, -.004, lambda u, v: .007 * (max(abs(u), abs(v)) < .72) - .006 * (abs(v) < .10))   # a flat plate with a raised field and a seam, no balloon
+    def armour(at, col, bones, dome=.020, nu=8, nv=8, lift=.010): shell(at, nu + 3, nv + 3, 8, col, bones, lift + .012, dome * .3, False, .006, lambda u, v: .007 * (max(abs(u), abs(v)) < .72) - .006 * (abs(v) < .10))   # a flat plate with a raised field and a seam, no balloon
     armour(front(BODY, (1.33, 0), .165, .125), 'pad', UP, .040); armour(front(BODY, (1.13, 0), .135, .060), 'boot', UP, .026, 8, 5); armour(front(BODY, (1.30, 0), .170, .160, -1), 'pack', UP, .045)
     bx = back(1.30, 0); bag((bx - .085, 1.32, 0), (.050, .150, .120), .030, 8, 'boot', UP, .008, 1); [bag((bx - .138, 1.32, z), (.008, .110, .018), .005, 8, 'strap', UP, 0, 0, 0, Matrix(), 1) for z in (-.06, 0, .06)]
     fx = (BODY.ray_cast(V((.6, 1.36, 0)), V((-1, 0, 0)))[0] or V((.13, 0, 0))).x; bag((fx + .054, 1.36, 0), (.006, .034, .034), .005, 6, 'glow', UP, 0, 0, 0, Matrix.Rotation(.785, 4, 'X'), 1)
@@ -203,9 +203,9 @@ if who == 'guard':
         cz = .115 * s; q = P[(own == T_) & (P[:, 1] > .6) & (P[:, 1] < .8)]; lc = (float(q[:, 0].mean()), float(q[:, 2].mean())); armour(round_(LEG[s], lc, .60, .82, -105 if s < 0 else -60, 60 if s < 0 else 105, .3), 'pad', [(T_, 1.)], .018, 9, 5); q = P[(own == S_) & (P[:, 1] > .2) & (P[:, 1] < .4)]; lc = (float(q[:, 0].mean()), float(q[:, 2].mean())); armour(round_(LEG[s], lc, .16, .43, -100, 100, .3, .07), 'pad', [(S_, 1.)], .020, 8, 6, .018)
     # the helmet: one closed shell, chin piece, dark window with a line of light, crest
     hc = V((EY[0] - .080, EY[1] + .012, 0)); hel = lambda k: lambda u, v: (lambda a, t: (hc + V((math.cos(a) * math.cos(t) * .132, math.sin(t) * (.150 if t > 0 else .150), math.sin(a) * math.cos(t) * .112)) * k, V((math.cos(a) * math.cos(t), math.sin(t), math.sin(a) * math.cos(t)))))(math.pi * u, -1.05 + (math.pi / 2 + 1.05) * (v + 1) / 2)
-    shell(hel(.93), 24, 12, 8, 'boot', [(2, 1.)], 0, .004, True, .0)
+    shell(hel(.93), 24, 12, 8, 'helm', [(2, 1.)], 0, .004, True, .0)
     crest = lambda w: lambda u, v: (lambda a, b: (hc + V((math.cos(b) * .123, math.sin(b) * .140, math.sin(a) * .104 * math.cos(b * .5))), V((math.cos(b), math.sin(b), .6 * math.sin(a))).normalized()))(w * u, .42 + 2.35 * (v + 1) / 2)
-    shell(crest(.95), 8, 12, 8, 'pad', [(2, 1.)], .006, .012); shell(crest(.16), 4, 12, 8, 'boot', [(2, 1.)], .020, .010)
+    shell(crest(.95), 8, 12, 8, 'helm', [(2, 1.)], .006, .012); shell(crest(.16), 4, 12, 8, 'boot', [(2, 1.)], .020, .010)
     vis = lambda y0, y1, w, k: lambda u, v: (lambda a, y: (hc + V((math.cos(a) * .128, y, math.sin(a) * .107)) * k, V((math.cos(a), 0, math.sin(a)))))(w * u, y0 + (y1 - y0) * (v + 1) / 2)
     shell(vis(-.040, .046, 1.30, 1.), 14, 4, 8, 'gun', [(2, 1.)], .004, .005); shell(vis(-.012, .014, 1.12, 1.), 14, 2, 6, 'glow', [(2, 1.)], .013, .002); shell(vis(-.125, -.045, .95, .95), 12, 4, 8, 'pad', [(2, 1.)], .006, .022); shell(vis(-.100, -.070, .22, .95), 4, 2, 8, 'gun', [(2, 1.)], .036, .002)
     for s in (1, -1): bag((hc.x - .01, hc.y - .02, s * .122), (.038, .042, .012), .010, 8, 'boot', [(2, 1.)], .003, 1); bag((hc.x - .01, hc.y - .02, s * .136), (.020, .005, .003), .002, 6, 'glow', [(2, 1.)], 0, 0, 0, Matrix(), 1)

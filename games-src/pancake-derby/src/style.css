@@ -103,7 +103,18 @@ body[data-scr=title] :is(#top,#dock){visibility:hidden}body:not([data-scr=title]
 #seats.many{grid-template-columns:repeat(4,auto)}#seats.many .tok{padding:0 3px;gap:3px}#seats.many .tok .who{width:30px}
 /* hunt: four buttons in one row (partners): the small line wraps instead of leaving the screen */
 #dock .bt small{white-space:normal;line-height:1.05}
+
+/* wide pages: my side stands at the right of the ring, so the ring gets the whole height */
+.duo{display:flex}.duo .f{width:42px;height:42px;margin:0 -3px}
+@media(min-aspect-ratio:5/4){#dock,[data-look=real] #dock{left:auto;right:28px;margin:0;width:min(29vw,400px);bottom:auto;top:50%;transform:translateY(-46%);grid-template-rows:auto 168px 48px;gap:12px}#top{z-index:4}
+ #dock::before,[data-look=real] #dock::before{left:-60px;right:-40px;top:-60vh;bottom:-60vh;background:linear-gradient(90deg,#0f0a0900,#0f0a09a8 90px,#0f0a09c4)!important}
+ #sign{min-height:70px;align-items:end}#dock #say{white-space:normal;text-wrap:balance}#row1{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:79px;align-content:center}#row1:not(:has(>:nth-child(3),>.go)){grid-auto-rows:128px}#row1>:is(.sheet,.pays,.tip,.go){grid-column:1/-1}#row1>.tip{flex-direction:column}
+ #title .tb{width:min(34vw,440px);justify-self:end;align-self:center}.logo{justify-self:end;width:min(40vw,520px)}}
+@media(min-aspect-ratio:5/4) and (min-height:950px){#dock,[data-look=real] #dock{width:min(29vw,560px);grid-template-rows:auto 250px 56px}#row1{grid-auto-rows:119px}#row1:not(:has(>:nth-child(3),>.go)){grid-auto-rows:180px}}
+@media(min-aspect-ratio:5/4) and (max-height:560px){#dock,[data-look=real] #dock{width:min(36vw,330px);right:max(10px,env(safe-area-inset-right));grid-template-rows:auto 158px 44px;gap:6px}#row1,#row1:not(:has(>:nth-child(3),>.go)){grid-auto-rows:76px;gap:6px}#sign{min-height:46px}}
 /* hunt: up to 430 px the score gets exactly the room beside the menu; more than four seats go into two rows */
 @media(max-width:430px){#score{min-width:0;flex:0 1 auto}[data-look] #seats .tok,#seats .tok{min-width:0;padding:0 2px;gap:2px}#seats .tok .who{width:28px}#seats.many,[data-look] #seats.many{display:grid;grid-template-columns:repeat(4,auto)}}
 /* hunt: the order line lets the tap through to a lit slice behind it */
 body:has(#spots .spot) #say{pointer-events:none}
+/* "More moves": a small plate of the griddle's iron (real/blend/props.py plank-2) */
+[data-look=real] #dock .ln{background:url(art/real/plank-2.webp) center/100% 100% no-repeat;box-shadow:none;border-radius:9px;filter:drop-shadow(3px 5px 5px #000a);text-shadow:0 1px 2px #000}

@@ -79,3 +79,27 @@ The open list of "people round 3, end" (commit 8bfd8c127). Bodies, faces, clothe
 `redline-rally/proof/live/OPEN.md`: 11, 12, 20 (what do I do, what does he do) first, then 6, 15, 16, 18, 19 (things that hang or cut the picture: find by number, all circuits), 2, 17. Also the left faults of `proof/hunt/REPORT.md` except the shared shell file. Its sources are ready for the shelf (`orch/reports/SHELF-LOOKS.md`): keep the build and all tests green, publish nothing but the test page.
 ## PART OD-HUNT-2 (overdrive-film/next, source files only)
 1. The camera: beside the road a slab, sign, wall or tree stands between camera and car (seen 04:29: mission "Checkpoint rush", 43 km/h, behind the fence). By number on 40 places in city and circuits and in 5 minutes of wild driving: how long is the car covered more than 30 %? Camera moves in or things in the way go clear; under 1 %. 2. The first line of `feel-touch.cjs` is BAD (kifi, no finger: 19 m/s after 5 s): why. 3. What REPORT-race.md lists as not done: garage opened, bought, built, raced; jumps; advice texts possible and good for me. 4. `qa/hunt-race.cjs` and `qa/hunt-city.cjs` under a minute each. Report `proof/hunt/REPORT-hunt-2.md`.
+
+# Fifth set, 05:05 UTC. Same rules as the third set. Rule against loops: what three judges named three times is not tuned again; another way or left out, said in the first line of the report.
+## PART NR-STEP-2 (nightrun on foot, source files only)
+`nightrun/proof/move/OPEN.md` 1 and 2. Coordinator's decision: the RULES may change his speed over .12 to .18 s in a turn and a stop (not in dash, jump, guard), if the balance runs stay within 5 points and the stick still answers in the same picture (lean, head, foot). Then 3 (recorded pistol shot), 5, 9, 8.
+## PART OD-CITY-4 (overdrive-film/next, source files only)
+`proof/live/OPEN.md` 1, 2, 7, 4, 6, 8 and `proof/hunt/OPEN-hud.md` 1, 2, 7, 8, 9, 3. Also: the button TAP HERE (#rqAsk) stays on the screen while another mission runs (hud-check mission red): gone the moment anything runs.
+## PART HOARD-4 (hoardbreakers, page hoardbreakers-new)
+`hoardbreakers/proof/live/OPEN.md` 3, 5, 6, 7 (playing) first, then 2, 8, 9; 1 and 10 only by another way: scanned faces and cloth, the ten monsters met first.
+## PART CRUMB-3 (crumb-robbery, page of the same name)
+`crumb-robbery/proof/light/OPEN.md` 5, 6, 7, 4 first, then 3; 1 and 2 only by another way: robbers live in 3D in the traced car, one light.
+## PART DOME-4 (dome-sweet-dome, page of the same name)
+`dome-sweet-dome/proof/faults/OPEN.md` 1, 5, 6, 8 (what threatens me, what do I choose) first; then 2 in stages, 3 signs only when asked, 7.
+## PART RUMPUS-3 (rumpus-cup, page rumpus-lamp)
+`rumpus-cup/proof/judge/OPEN.md` 2, 3, 6, 5, 4, 7; first finish the figures of piles B and C in our own light (11 of 56 done, REPORT-2.md says how; in parts, push after every ten).
+
+# Sixth set, 05:18 UTC. Same rules as the third set; loops: see the fifth set. Clone is shallow: `git fetch --deepen=500 origin alex/brave-carson-rbpmlk` before the first merge.
+## PART NR-FOES-4 (nightrun flight, source files only; the street is `?sky=live` from 05:33 on)
+`nightrun/proof/distance/OPEN.md` 1 (targets of another kind: something to protect, to chase through, to shoot open, that shoots back only when I miss), 2 (a hull that reads as a plane from the front at 80 m: nose, two wings, tail, own colours, not orange scraps), 3 (frame colours explained once, by the game itself), 4, 5, 8, 6 (all ten bosses looked at). Nobody comes from behind.
+## PART NR-LIVE-4 (nightrun flight, `?sky=live`, source files only)
+1 before all: START AND COST. What does a phone load before the first picture, in MB and files, what of it before the first shot; the live game must start as fast as with `?sky=avenue` (measure both with a 20 Mbit/s line, processor slowed 4 times): small pictures first, the rest while one flies; when the graphics fail or stay under 25 pictures a second for 5 s, the lighter street comes by itself without a break. Then `nightrun/proof/live/OPEN.md`: 3, 18, near cars, pavements, black walls, ship "pasted on".
+## PART OD-RIVALS-3 (overdrive-film/next: 32-rivals.js, 35-race-feel.js, 47-feel.js, source files only; joins drivers and feel)
+`proof/hunt/OPEN-drivers.md` 1, 2, 3 and `OPEN-feel.md` 1, 2, 3, 4, 6. Six other drivers one can tell apart from behind: own braking point, own lane, own kind of attack; one of them always in the picture; the last 5 s are a duel I can see. One pace table at the end, all circuits. Strips to fresh judges: "another race?" 7.
+## PART CADETS-3 (clockwork-cadets, page clockwork-night)
+`clockwork-cadets/proof/live-2/OPEN.md` 3, 4, 5 and brightness (beetles dark on dark, named by the shelf worker) first; then 1 (own baked map for each suit, three materials) and 2 (recorded human push).

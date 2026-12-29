@@ -25,15 +25,15 @@ inline float ridge(V p, int n = 5) { float a = .5f, s = 0, t = 0; for (int i = 0
 enum Kind { PLAIN, PAINT, WOOD, IRON, BRASS, CLOTH, ROCK, LEAF, STONE, ROOF, GLASS, WATER, EMIT, EARTH, QUILT, SOOT };
 struct Mat { Kind k; V a, b; float rough = .5, metal = 0, trans = 0; V emit; };
 extern vector<Mat> mats;
-struct Obj { int mat; float seed; V g; bool front, ground; float tone; };   // g: the way the grain runs
+struct Obj { int mat; float seed; V g; bool front, ground; float tone; bool roll = false; };   // g: the way the grain runs
 struct Tri { V a, e1, e2, n[3]; int obj; float edge; };
 struct M34 { V x{1, 0, 0}, y{0, 1, 0}, z{0, 0, 1}, t; V p(V v) const { return x * v.x + y * v.y + z * v.z + t; } V d(V v) const { return x * v.x + y * v.y + z * v.z; } };
 inline M34 mul(const M34 &a, const M34 &b) { M34 r; r.x = a.d(b.x); r.y = a.d(b.y); r.z = a.d(b.z); r.t = a.p(b.t); return r; }
 inline M34 at(float x, float y, float z) { M34 m; m.t = {x, y, z}; return m; } inline M34 rot(int ax, float a) { M34 m; float c = cosf(a), s = sinf(a); if (ax == 0) { m.y = {0, c, s}; m.z = {0, -s, c}; } if (ax == 1) { m.x = {c, 0, -s}; m.z = {s, 0, c}; } if (ax == 2) { m.x = {c, s, 0}; m.y = {-s, c, 0}; } return m; }
 
 struct Build {   // the small set of tools: everything in the scene is made of these
-    vector<Tri> T; vector<Obj> O; M34 m; bool front = false, ground = false; Rng R{7}; float tone = 1;
-    int obj(int mat, V g = V(1, 0, 0)) { O.push_back({mat, R() * 100, norm(m.d(g)), front, ground, tone}); return O.size() - 1; }
+    vector<Tri> T; vector<Obj> O; M34 m; bool front = false, ground = false, roll = false; Rng R{7}; float tone = 1;
+    int obj(int mat, V g = V(1, 0, 0)) { O.push_back({mat, R() * 100, norm(m.d(g)), front, ground, tone, roll}); return O.size() - 1; }
     void tri(V a, V b, V c, V na, V nb, V nc, float e = 0) { a = m.p(a); b = m.p(b); c = m.p(c); if (len(cross(b - a, c - a)) < 1e-12f) return; T.push_back({a, b - a, c - a, {norm(m.d(na)), norm(m.d(nb)), norm(m.d(nc))}, (int)O.size() - 1, e}); }
     void flat(V a, V b, V c, float e = 0) { V n = cross(b - a, c - a); tri(a, b, c, n, n, n, e); }
     void quad(V a, V b, V c, V d, float e = 0) { flat(a, b, c, e); flat(a, c, d, e); }
