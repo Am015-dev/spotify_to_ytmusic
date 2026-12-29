@@ -1,4 +1,4 @@
-// look3d.js: 3D is the normal look of the match. The shared decision and all ways out stand in shell/gx-look3d.js; models/stage3d.js (three.js, clay, figures, stage) comes only when it says yes.
+// look3d.js: the match on the lamp-lit table (film/lamp.js) is the normal look; this is Classic: the clay stage in 3D. The shared decision and all ways out stand in shell/gx-look3d.js; models/stage3d.js (three.js, clay, figures, stage) comes only when it says yes.
 window.RCLook = (function () { 'use strict';
 var DEFAULT_3D = @HAS3D@, drv = null;
 function up() { try { drv = drv || RCStage3D(); RCMatch.look(drv); GXL3.run(down, function () { return RCMatch.busy; }); } catch (e) { GXL3.lost(); down(); } }
