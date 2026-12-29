@@ -2,7 +2,7 @@
    HABITS: each of the four drivers of 70-alive.js moves its car about ONE axis of its own, so big that the outline tells who it is: calm hardly moves, a small slow sway, hurried DARTS from side to side, lost SHAKES its head, show-off does WHEELIES. The same four in track races.
    PEOPLE: fewer, larger, in small groups at the kerb of MY road; they wave, and step back if I come near.   DARK: soft dark spots on the ground under and round what stands there: one draw call, no pass over the whole picture. */
 { const q = new URLSearchParams(location.search), has = k => q.get('near') !== '0' && q.get(k) !== '0';
-  const NE = FILM.near = { habit: has('habit'), people: has('people'), dark: has('dark') && FILM.pass >= 5, who: ['SWAYS', 'DARTS', 'SHAKES', 'WHEELIE'], fans: [], ms: 0, n: 0, t: 0 };
+  const NE = FILM.near = { habit: /[?&]habit=1/.test(location.search) /* off since 29 Dec: "npc drivers drive like drunk" (owner) */, people: has('people'), dark: has('dark') && FILM.pass >= 5, who: ['SWAYS', 'DARTS', 'SHAKES', 'WHEELIE'], fans: [], ms: 0, n: 0, t: 0 };
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches ? .3 : 1, soft = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
   const free = () => state === 'roam' && RO.on && !RO.ch && !(RO.sp && !RO.sp.done) && !!HUB.cars && !!HUB.nodes;
   const E3 = new THREE.Euler(), M4 = new THREE.Matrix4(), Q4 = new THREE.Quaternion(), V3 = new THREE.Vector3(), fr = mkF();
