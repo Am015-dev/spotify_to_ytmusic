@@ -36,7 +36,7 @@ HOOK['SH.volley'](vol=>function(x,y,pf){const n0=G.pb.length;vol.call(this,x,y,p
   if(au)S3.au+=v;else S3.man+=v;
   if(boss){if(au)S3.st.bau+=v;else{S3.st.bman+=v;e.s3a=G.t;}}
   if(S3.act()&&au)v*=boss?Math.min(S3.ka,S3.bA):S3.ka;if(au)S3.st.aup+=v;return v;});
- const hu=WP.hurtE;WP.hurtE=function(e,dm){if(S3.ctx){S3.au+=dm;if(e.type==='boss')S3.st.bau+=dm;if(S3.act())dm*=e.type==='boss'?Math.min(S3.ka,S3.bA):S3.ka;}else{S3.man+=dm;if(e.type==='boss'){S3.st.bman+=dm;e.s3a=G.t;}}return hu.call(this,e,dm);};
+ const hu=WP.hurtE;WP.hurtE=function(e,dm,w){if(S3.ctx){S3.au+=dm;if(e.type==='boss')S3.st.bau+=dm;if(S3.act())dm*=e.type==='boss'?Math.min(S3.ka,S3.bA):S3.ka;}else{S3.man+=dm;if(e.type==='boss'){S3.st.bman+=dm;e.s3a=G.t;}}return hu.call(this,e,dm,w);};
  for(const f of['arcZap','leap']){const o=WP[f];WP[f]=function(...a){S3.ctx++;try{return o.apply(this,a);}finally{S3.ctx--;}};}}
 /* A. the damage ceiling on ordinary enemies, applied where DMG.pass books each frame's hull loss */
 HOOK['DMG.pass'](p0=>function(dt){if(this.on){let raw=0;const L=[];
