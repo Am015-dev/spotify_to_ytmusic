@@ -208,7 +208,7 @@ function ftHurt(n,fromX,src,b){const P=S.P;if(P.dashIF>0&&P.inv<=0&&!S.win&&P.hp
   if(P.inv>0||P.dashIF>0||S.win||P.hp<=0||S.time-(P.lastHurt==null?-9:P.lastHurt)<HITGAP)return false;if(F.guardHit){const g=F.guardHit(n,fromX,src,b);if(g)return g>1;}   // streetguard.js: 1 = blocked, 2 = blocked and the shot is spent
 
   if(P.pw.shield&&P.pw.shield.lv>0){P.pw.shield.lv--;if(!P.pw.shield.lv)delete P.pw.shield;P.inv=.6;pop(P.x,P.y-80,'BLOCK','#5ad1ff');if(window.FTX)FTX.ev('block');sfx('graze');return false;}
-  P.hp-=n*S.D.dmg;S.hurts++;(S.hlog=S.hlog||[]).push(src||'?');P.inv=INV;P.lastHurt=S.time;P.hurtT=.35;P.vx=0;P.vy=-200;P.onGround=false;P.kx=(P.x<(fromX==null?P.x+1:fromX)?-1:1)*150;   // W243: >= 1.5 s between hearts lost (HITGAP), 1.5 s of i-frames, knockback 150 x .35 s = 52 units (F4 <= 64)
+  P.hp-=n*S.D.dmg;S.hurts++;(S.hlog=S.hlog||[]).push(src||'?');P.inv=INV;P.lastHurt=S.time;P.hurtT=.35;if(F.swingLag&&/^mel/.test(src||''))P.cd=Math.max(P.cd||0,.5);P.vx=0;P.vy=-200;P.onGround=false;P.kx=(P.x<(fromX==null?P.x+1:fromX)?-1:1)*150;   // ?shot=1 (swingLag): struck by a body he does not fire for half a second. W243: >= 1.5 s between hearts lost (HITGAP), 1.5 s of i-frames, knockback 150 x .35 s = 52 units (F4 <= 64)
   sfx('hurt');ftShake(8);hitstop(40,S.P);ftBurst(P.x,P.y-40,'#ff4060',10);
   if(P.w!=='pistol'){const nl=P.lv-1;if(nl<1){pop(P.x,P.y-96,WEAPONS[P.w].n+' LOST','#ff4060');setW(P,'pistol',1,Infinity,false);}else{setW(P,P.w,nl,P.ammo,false);pop(P.x,P.y-96,WEAPONS[P.w].n+' LV'+nl,'#ff4060');}}
   if(P.hp<=0){P.hp=0;S.dead=1.4;note('DOWN',2);NR.emit('footDown',{stage:S.id});}

@@ -23,13 +23,14 @@ const STILLBOT = ({ n }) => {   // never dodges: sits at one spot, dashes every 
 };
 const SCN = () => {   // one scenario per trait: start a stage, give the power, set the scene, press, step
   const m = window.__mnr, A = window.ABIL, out = {}; let ebMax = 0, vMax = 0, cap = 40;   // ebCap() is at most 35 + 5 in a boss fight
-  const set = (k) => { pin.length = 0; m.startStory(3); m.simOn(true); m.god = true; m.G.en = []; m.G.eb = []; m.G.pk = []; m.G.waveT = 99; m.G.waveWait = 1; if (k) { try { m.PW.give(k); } catch (e) { } } m.P.x = 200; m.P.y = 270; m.P.dx = 1; m.P.dy = 0; };
-  const foe = (x, y, o) => { const e = Object.assign({ type: 'drone', x, y, r: 14, hp: 6, max: 6, hq: 6, flash: 0, t: 0, bf: 99, bn: 0, gr: 0, tin: 0, score: 100, vx: 0, vy: 0, dummy: 1, by: y }, o || {}); m.G.en.push(e); e.px = x; e.py = y; pin.push(e); return e; };
+  const set = (k) => { pin.length = 0; m.startStory(3); m.simOn(true); m.god = true; m.G.en = []; m.G.eb = []; m.G.pk = []; m.G.waveT = 99; m.G.waveWait = 1; if (k) { try { m.PW.give(k); } catch (e) { } } m.P.x = 200; m.P.y = 270; m.P.dx = 1; m.P.dy = 0; m.P.mvT = m.G.t; };   // mvT: it is flying that way now; without it a dash takes the safest of 8 ways (dash-dir-test.js) and leaves the scene
+  const foe = (x, y, o) => { const e = Object.assign({ type: 'drone', x, y, r: 14, hp: 6, max: 6, hq: 6, flash: 0, t: 0, bf: 99, bn: 0, gr: 0, tin: 0, score: 100, vx: 0, vy: 0, dummy: 1, by: y }, o || {}); m.G.en.push(e); e.px = x; e.py = y; e.h0 = e.hp; pin.push(e); return e; };
   const pin = []; const run = (f) => { for (let i = 0; i < f; i++) { for (const e of pin) { e.x = e.px; e.y = e.py; } m.step(1 / 60); ebMax = Math.max(ebMax, m.G.eb.length); for (const b of m.G.eb) vMax = Math.max(vMax, Math.hypot(b.vx, b.vy)); } };
+  const tk0 = A.tick; A.tick = function () { for (const e of pin) { e.x = e.px; e.y = e.py; } return tk0.apply(this, arguments); };   // the game makes room round a dashing ship (the foe stood 50 px aside when the trail was read): the dummy stands where the scene puts it
   const S0 = () => JSON.parse(JSON.stringify(A.stat));
-  const dash = (k, scene, f) => { set(k); scene(); const s0 = S0(); m.press('Dash'); run(f || 30); const s1 = A.stat, d = {}; for (const x in s1) d[x] = s1[x] - s0[x]; m.abort(); return d; };
+  const dash = (k, scene, f) => { set(k); scene(); run(1); for (const e of pin) e.hp = e.max = e.hq = e.h0; /* the game gives a new foe its own hull (40 became 8, shot down before the trail was there) */ m.P.x = 200; m.P.y = 270; m.P.mvT = m.G.t; const s0 = S0(); m.press('Dash'); run(f || 30); const s1 = A.stat, d = {}; for (const x in s1) d[x] = s1[x] - s0[x]; m.abort(); return d; };
   const bullets = () => { for (let i = 0; i < 8; i++) m.G.eb.push({ x: 240 + i * 12, y: 270, vx: -20, vy: 0, r: 5, dmg: 1 }); };
-  out.burn = dash('nova', () => foe(300, 270, { hp: 40, max: 40, hq: 40 }), 40).burn;
+  { set('nova'); const e = foe(700, 100, { hp: 40, max: 40, hq: 40 }); run(1); e.hp = e.max = e.hq = e.h0; m.P.x = 200; m.P.y = 270; m.P.mvT = m.G.t; const b0 = A.stat.burn; m.press('Dash'); run(14); e.px = 260; e.py = 270; run(20); out.burn = A.stat.burn - b0; m.abort(); }   // a foe that CROSSES the path burns; one that stands in it is rammed by the hull before there is a trail
   out.ram = dash('chord', () => { foe(300, 270, { type: 'shielder', sh: 8, el: 1 }); }).ram;
   out.phase = dash('slice', bullets).phase;
   out.decoy = dash('wing', () => { }, 4).decoy;
@@ -41,12 +42,12 @@ const SCN = () => {   // one scenario per trait: start a stage, give the power, 
   out.od = emp('drum').od; out.pull = emp('magb', () => m.G.pk.push({ t: 'shard', x: 800, y: 100, vx: 0, vy: 0, bob: 0 })).mag; out.base = emp('', bullets);
   { set(''); m.P.emp = 0; A.st().m = 0; for (let i = 0; i < 30; i++) {if(window.GRIT)GRIT.g().b=1;A.gain(.035);} out.meter = m.P.emp; m.abort(); }
   // core breaker + boss cap: a boss with cores, EMP + ram spam, measure the boss's worst 1 s loss against its armour cap
-  { set('chord'); m.startStory(8); m.simOn(true); m.god = true; try { m.PW.give('chord'); } catch (e) { } m.spawnBoss({}); run(300); const B = m.G.boss; let worst = 0, capB = 0, core = 0;
+  { set('chord'); m.startStory(8); m.simOn(true); m.god = true; try { m.PW.give('chord'); } catch (e) { } m.spawnBoss({}); run(300); const B = m.G.boss; let worst = 0, capB = 0, core = 0, kMax = 0;
     if (B) { capB = window.B2X ? window.B2X.cap(B) : 0; const hist = [];
       B.cores = B.cores || []; B.cores.push(foe(B.x - 60, B.y, { type: 'turret', hp: 50, max: 50, hq: 50 })); m.P.emp = 3; const c0 = A.stat.core; m.press('Emp'); run(2); core = A.stat.core - c0;
-      for (let i = 0; i < 600; i++) { if (i % 20 === 0) { m.P.emp = 3; m.press('Emp'); } if (i % 10 === 0) { m.P.x = B.x - B.r - 60; m.P.y = B.y; m.press('Dash'); } hist.push([m.G.t, B.hp]); run(1); }
+      for (let i = 0; i < 600; i++) { if (i % 20 === 0) { m.P.emp = 3; m.press('Emp'); } if (i % 10 === 0) { m.P.x = B.x - B.r - 60; m.P.y = B.y; m.press('Dash'); } hist.push([m.G.t, B.hp]); run(1); kMax = Math.max(kMax, window.BPL ? window.BPL.k(B) : 1); }   // an open boss may lose BPL.k times the cap (armour.js: room = cap x BPL.k)
       for (let i = 0; i < hist.length; i++) for (let j = i; j < hist.length && hist[j][0] - hist[i][0] <= 1; j++) worst = Math.max(worst, hist[i][1] - hist[j][1]); }
-    out.boss = { have: !!B, worst: Math.round(worst), cap: Math.round(capB), core }; m.abort(); }
+    out.boss = { have: !!B, worst: Math.round(worst), cap: Math.round(capB * kMax * 10) / 10, core }; m.abort(); }
   out.ebMax = ebMax; out.cap = cap; out.vMax = Math.round(vMax); out.BCAP = m.BCAP; return out;
 };
 const OFF = () => {   // ?abil=0
