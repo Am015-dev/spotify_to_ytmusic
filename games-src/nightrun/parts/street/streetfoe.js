@@ -19,9 +19,10 @@ const age=(e,env)=>e.seenAt2==null?0:env.G.time-e.seenAt2;
 function go(e,s){e.state=s;e.sT=0;}
 function walk(e,env,v,dt){const g=env.G,lo=g.camX+e.w/2,hi=g.camX+g.viewW-e.w/2,nx=e.x+v*dt;if(!e.seen||(nx>=lo&&nx<=hi))e.x=nx;e.vx=v;}
 F.drawX=F.drawX||{};F.drawX.guard=(c,pose,x,y,h,flip,t,col)=>{IN.drawWho(c,'shield',pose,x,y,h,flip,t,col);};
+// onHit, front: point blank the muzzle is already past his middle, then it counts where Kai stands
 FE.guard={hp:5,w:34,h:66,score:300,c:'#8aa0c0',touch:0,drops:['heal','w_shot'],dropP:.3,
   pose:e=>e.state==='dead'?'die':e.flash>0&&e.open?'hit':e.state==='wind'?'crouch':e.state==='bash'?'melee':abs(e.vx)>5?(Math.floor(e.t*5)%2?'run-a':'run-b'):'idle',
-  onHit(e,d,env,hit){if(e.state==='dead'||e.open)return;const front=!hit||hit.x==null||sgn(hit.x-e.x)===e.facing;if(!front)return;
+  onHit(e,d,env,hit){if(e.state==='dead'||e.open)return;const front=!hit||hit.x==null||sgn((abs(hit.x-e.x)<24?env.P.x:hit.x)-e.x)===e.facing;if(!front)return;
     e.hp+=d;e.flash=0;IN.ftBurst&&IN.ftBurst(e.x+e.facing*e.w*.5,e.y-e.h*.55,'#ffffff',4,200);if(G.log)G.log.blocked++;   // the shield stops it: white sparks, no damage
     if(G.log&&!G.log.toldB){G.log.toldB=1;IN.pop(e.x,e.y-e.h-26,'BLOCKED: GET BEHIND IT','#ffffff');}},
   ai(e,dt,env){const P=env.P,dx=P.x-e.x;
