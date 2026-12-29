@@ -187,7 +187,7 @@ function LAD_dress(W, m, base) {
   return { city: HUB.grp, t: 0, x: ox + tx * um, z: oz + tz * um, nx, nz, r: wid / 2, n: N, M: pick(M, 16), D: pick(D, 3), K: pick(K, 2), C: pick(C, 3) };
 }
 /* the game's halls are boxes with painted windows, all in a few big shapes whose numbers it throws away after loading: note place and colour of each box before that */
-const LAD_BOX = [];
+const LAD_BOX = LAD.box = [];
 SM_upload = (f => function () { if (LAD.step > 0 && HUB.grp) HUB.grp.traverse(o => { const k = o.isMesh && !o.isInstancedMesh && HUB.BM && Object.keys(HUB.BM).find(k => HUB.BM[k] === o.material), P = o.geometry && o.geometry.attributes.position; if (!k || k === 'glass' || k === 'roof' || k === 'plain' || !P || !P.array || o.geometry.index || P.count % 36) return;
   const C = o.geometry.attributes.color, p = P.array.slice(), c = C && C.array.slice(); o.updateMatrixWorld();
   for (let i = 0; i < P.count; i += 36) { const q = new THREE.BufferGeometry(); q.setAttribute('position', new THREE.BufferAttribute(p.subarray(i * 3, i * 3 + 108), 3)); if (c) q.setAttribute('color', new THREE.BufferAttribute(c.subarray(i * 3, i * 3 + 108), 3, C.normalized)); q.computeBoundingSphere(); const s = q.boundingSphere.center.clone().applyMatrix4(o.matrixWorld); LAD_BOX.push({ g: q, x: s.x, z: s.z, r: q.boundingSphere.radius, o, w: null }); } }); return f.apply(this, arguments); })(SM_upload);
