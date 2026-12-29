@@ -1,11 +1,14 @@
 # OPEN after OD-CITY round 6. Files: next/89-live-*.js, 91-city-way.js, 84-real-world.js
-Done and measured in round 6: way back beside the road, one direction for all pointers, yellow only for the way, rings, name plate behind walls, place signs over the goal. See REPORT-city-6.md.
+Done and measured in round 6: way back beside the road, one direction for all pointers, yellow only for the way, name plate behind walls, place signs over the goal. See REPORT-city-6.md.
 | fault | tried | next way |
 |---|---|---|
 | 1 look: houses. Walls of the kinds gable, shop and brick still lose their dark panes, as office and grund did | openings with frame, sill and lit rooms by shader (6) | the same for these kinds, each with its own grid: LC_WALL in 89-live-city.js |
 | 2 pictures for judges were taken without the window frames of 60-ladder.js: rounds 1 to 5 judged emptier houses than a player sees | way-shoot.cjs waits for them (6) | the other picture scripts (hud-check SHOTS, feel-*, live-race-shoot) do the same |
 | 3 phone: at most 1,000 blocks for all houses at the lowest quality, used up by 15 walls | - | fewer blocks a window, not more blocks |
-| 4 arrow over the car for "turn round" points at the player and can be read as "down" | smaller, flatter (6), the line says it in words | a bent arrow |
+| 4 the judge at "Turn left now", 103 km/h: no side road seen, arch and open road pull straight on | said 1.8 s ahead, arrows on the road (6) | the arrow over the car also at a near bend, earlier; the painted arrows are too flat for this low camera |
+| 4b green and blue rings on the road without a sign still seen (city6-5-round.jpg) | ring tied to its sign (6), works only in part | who sets ring.visible after 91-city-way.js, or which other part draws rings |
+| 4c a large brick floats in the sky and is yellow (city6-6): read as a goal | - | other colour, or away while there is a goal |
+| 4d "To the yellow light" where no light is seen, beyond 350 m or behind houses | first line says "follow the arrows" (5) | the same words in the standing line |
 | 5 jump ramps are still yellow like the way | crane red, lane lines pale (6) | ramp in white and red |
 | 6 no place sign and no ring while the goal's light is behind them: a garage beside the way may be missed | - | sign moves aside instead of going |
 | 7 tall walls beside the road end bare, seen from the pavement a pillar | pavement narrower (5) | end piece for the wall, 84-real-world.js |
