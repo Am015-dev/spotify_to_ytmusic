@@ -252,8 +252,8 @@ def skull(o):
         e=(q-A(-1.6,-.1,6.9*wi))@rot(-10,-24,0);ea=S(e,(0,0,0),(1.75,3.1,.62));ea=cut(ea,S(e,(.15,.25,.75),(1.15,2.2,.62)),.2);ea=U(ea,path(e,[A(.9,-.9,.35),A(-.5,-1.1,.4),A(-.7,.6,.4),A(.3,1.3,.35)],[.22,.26,.26,.18],.1),.15);d=U(d,ea,.35)                                 # ear with its inner ridge
         d=U(d,path(p,[A(-2.4,-5.,0),A(-3.4,-14.5,0)],[4.9*(.75+.25*jaw),5.7],0),1.8);d=U(d,path(q,[A(-2.4,-3.8,5.1),A(1.4,-13.,1.5)],[.75,.95]),1.8);d=U(d,S(p,(2.2,-10.6,0),(1.0,1.2,.9)),1.2);return d
     return F
-def visage(m,o,skin,n,hs=.96,brow=(40,30,26),iris=(40,46,50),stub=0.,lash=(26,18,16)):
-    F0=skull(o);c=A(.012,1.655,0);H=head_at(hs);F=H(F0);L=lambda v:(v-c)/(.01*hs);g=lambda q,a,r:np.exp(-(((q-A(a))/A(r))**2).sum(1))
+def visage(m,o,skin,n,hs=.96,brow=(40,30,26),iris=(40,46,50),stub=0.,lash=(26,18,16),c=(.012,1.655,0)):
+    F0=skull(o);c=A(c);H=head_at(hs,c);F=H(F0);L=lambda v:(v-c)/(.01*hs);g=lambda q,a,r:np.exp(-(((q-A(a))/A(r))**2).sum(1))
     def paint(v,n_):
         q=side(L(v));k=1-.22*g(q,(7,.4,3.1),(3,1.5,2.0))-.30*g(q,(8,-5.9,0),(3,.8,2.0))-stub*(.75+.5*(lump(L(v),1.1,5)*.5))*ss(-3.4,-5.6,q[:,1])*ss(-1.5,2,q[:,0])*ss(-12.5,-9.8,q[:,1])*(1-.6*g(q,(8,-5.9,0),(3,1.,2.2)));return np.clip(k+.05*lump(L(v),.35,6),.2,1.2)
     m.add('head',F,c+A(-.12,-.20,-.10)*hs,c+A(.13,.135,.10)*hs,.0036,n,lambda v:(HD,CH,ss(1.475,1.535,v[:,1])),skin,SKIN,paint)
@@ -282,3 +282,48 @@ def pistol(m,k,c,n,lamp=None):
     m.add('weapon',fr,lo,hi,.0040,int(n*.45),one(HR),tuple(int(q*.62) for q in c),HARD)
     if lamp is not None:
         for s in(-1,1):m.add('lamp',lambda p,s=s:box(p,at(.085,.040,.0130*s),A(.045,.0028,.0016)*k,R,.001),lo,hi,.0040,30,one(HR),lamp,LIGHT)
+
+# ---------- armour the way the ships are dressed: on every calm place of a plate something small, by chance but always the same
+def dress(m,seed,cols,plates=14,vents=5,bolts=26,gap=.085,only=(HARD,),joints=18):
+    """cols: louvre, joint, bolt. Layers in the paint of the plate they lie on, dark joints that run over the surface and turn once, louvres, bolts; hidden or strongly bent places stay empty"""
+    r=np.random.RandomState(seed);P=[];VV,BB,CC=(np.concatenate(x) for x in(m.V,m.B,m.C));F_=list(m.F)
+    def open_(p):return min([9.]+[float(g(p[None])[0]) for g,lo,hi in F_ if ((p>lo)&(p<hi)).all()])
+    for v0,v1,f,st in list(m.parts):
+        if f is None or st not in only or v1-v0<90:continue
+        V=VV[v0:v1];e=.002;N=np.stack([f(V+np.eye(3)[i]*e)-f(V-np.eye(3)[i]*e) for i in range(3)],1);N/=np.linalg.norm(N,axis=1)[:,None]+1e-9;t=np.cross(N,np.where(np.abs(N[:,1:2])<.9,A(0,1,0),A(1,0,0)));t/=np.linalg.norm(t,axis=1)[:,None]+1e-9;u=np.cross(N,t)
+        bend=lambda R:np.max([np.abs(f(V+(t*np.cos(a)+u*np.sin(a))*R)) for a in np.arange(8)*np.pi/4],0);b1,b2=bend(.014),bend(.042);out=V+N*.024;free=np.full(len(V),9.)
+        for g,lo,hi in F_:
+            I=np.where(((out>lo)&(out<hi)).all(1))[0]
+            if len(I):free[I]=np.minimum(free[I],g(out[I]))
+        for i in np.where((free>.015)&(b1<.0042))[0]:P.append((r.rand(),V[i],N[i],t[i],u[i],b2[i]<.0135,f,BB[v0+i],st,m.pal[CC[v0+i]][0]))
+    P.sort(key=lambda x:x[0]);got=[];n=dict(plate=0,vent=0,bolt=0,joint=0);lim=dict(plate=plates,vent=vents,bolt=bolts)
+    def bolt(o,w,rr=.0055):m.add('bolt',lambda p:egg(p,o,(rr,rr,rr)),o-rr*1.6,o+rr*1.6,rr*.75,18,w,cols[2],METAL)
+    norm=lambda f,p:nrm([float((f((p+d*.002)[None])-f((p-d*.002)[None]))[0]) for d in np.eye(3)])
+    for _,o,N_,t,u,calm,f,B,st,hc_ in P:
+        kind='plate' if calm and n['plate']<plates and (n['plate']<=2*n['vent'] or n['vent']>=vents) else 'vent' if calm and n['vent']<vents else 'bolt'
+        d=min([np.linalg.norm(o-q) for q,_ in got] or [9]);need=dict(plate=gap*1.35,vent=gap*1.1,bolt=gap*.6)[kind]
+        if n[kind]>=lim[kind] or d<need:continue
+        got.append((o,kind));n[kind]+=1;w=lambda v,B=B:(int(B[0]),int(B[1]),float(B[2]));R=np.stack([t,u,N_],1)
+        if kind=='bolt':bolt(o,w);continue
+        a,b=(.044+.016*r.rand(),.030+.012*r.rand()) if kind=='plate' else (.034,.021)
+        if r.rand()<.5:a,b=b,a
+        if kind=='vent':a,b=.034,.021
+        c1,c2=r.rand(2)<.6;mk=lambda p,o=o,R=R,a=a,b=b:(lambda q:np.maximum(np.maximum(np.maximum(np.abs(q[:,0])-a,np.abs(q[:,1])-b),np.maximum((q[:,0]+q[:,1]-a-b+(.026 if c1 else .008))*.7,(-q[:,0]-q[:,1]-a-b+(.026 if c2 else .008))*.7)),np.abs(q[:,2])-.026))((p-o)@R)
+        if kind=='plate':
+            k=.78+.40*r.rand();over(m,f,'subplate',mk,.0062,o-.075,o+.075,.0056,130,w,tuple(int(min(255,q*k)) for q in hc_),st,.003)
+            for x,y in((1,-1),(-1,1)):bolt(on_skin(f,[o+t*(a-.010)*x+u*(b-.010)*y],.0062)[0],w,.0040)
+        else:
+            sf=lambda p,o=o,R=R,mk=mk,f=f:np.maximum(np.maximum(f(p)-.0062+.0075*(np.abs((((p-o)@R)[:,0]+.1)%.0125-.00625)<.0030),-f(p)-.003),mk(p));m.add('vent',sf,o-.055,o+.055,.0040,190,w,cols[0],METAL)
+    used=[]
+    for _,o,N_,t,u,calm,f,B,st,hc_ in P[::-1]:   # joints: walk over the surface from here, turn once, stop where another part begins
+        if n['joint']>=joints:break
+        if min([np.linalg.norm(o-q) for q in used] or [9])<.055:continue
+        L=[o];D=t if r.rand()<.5 else u;turn=r.randint(4,8)
+        for k in range(12):
+            q=on_skin(f,[L[-1]+D*.020])[0];nn=norm(f,q)
+            if open_(q+nn*.012)<.007 or np.linalg.norm(q-L[-1])<.010:break
+            L.append(q);D=nrm(D-nn*(D@nn))
+            if k==turn:D=np.cross(nn,D)*(1 if r.rand()<.5 else -1)
+        if len(L)<5:continue
+        n['joint']+=1;used+=L;m.line(f,L,.0032,lambda v,B=B:(int(B[0]),int(B[1]),float(B[2])),cols[1],RUBBER,.03,.25)
+    return n

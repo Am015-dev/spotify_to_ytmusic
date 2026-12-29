@@ -291,5 +291,5 @@ G.FIGF=G.FIGF.replace(m,`void pane(){vec3 V=normalize(eye-P);float s=Q.y*.8+Q.z,
  o=vec4(fog(col.rgb*(.35+1.3*g+.8*e)*(1.-dim)*1.1+vec3(1.,.08,.03)*dang*.8+hit*.6,P),1);}
 void main(){if(flip<0.&&P.y<0.)discard;if(col.a>1.1&&col.a<1.4){pane();return;}`);
 const M=q=>({J:[q.J[0],q.J[1],-q.J[2]],K:[q.K[0],q.K[1],-q.K[2]],A:[q.A[0],q.A[1],-q.A[2]]}),h={J:[-.225,.705,.135],K:[-.395,.345,.143],A:[-.345,.085,.1485]},f={J:[.225,.715,.165],K:[.205,.415,.168],A:[.295,.085,.1815]};
-for(const k in D)B[k]=lib=>{const v=STREETFIGS.flat(D[k]);for(let i=9;i<v.length;i+=16)if(v[i]===29)v[i]=1.25;const r={v,n:v.length/16,o:{}};if(!D[k].way)r.dog=[h,M(h),f,M(f)];else{r.o=Object.assign({},lib.T[k],D[k].way);r.rig=lib.rigOf(r.o);}return r;};
+for(const k in D)B[k]=lib=>{const v=STREETMARKS(D[k]).v;for(let i=9;i<v.length;i+=16)if(v[i]===29)v[i]=1.25;const r={v,n:v.length/16,o:{}};if(!D[k].way)r.dog=[h,M(h),f,M(f)];else{r.o=Object.assign({},lib.T[k],D[k].way);r.rig=lib.rigOf(r.o);}return r;};
 })();
