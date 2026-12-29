@@ -24,7 +24,7 @@ float noise(vec3 p){ivec3 i=ivec3(floor(p));vec3 f=fract(p);f=f*f*f*(f*(f*6.-15.
 void main(){
  vec3 p=aP.xyz*8.19175,n=aN.xyz; float ao=aN.w; Q=p; alb=aC.rgb*aC.rgb*tint; float rc=floor(aC.a*255.+.5); m=vec4(floor(rc/16.)/15.,mod(rc,16.)/15.,aP.w,1.);
  if(kind==1){ float t=aP.x*32767./4000.,g=aP.y*32767./4000.; vec3 b=B*2.-(A+C)*.5,q=mix(mix(A,b,t),mix(b,C,t),t),d=normalize(mix(b-A,C-b,t)),s=normalize(cross(abs(d.y)<.9?vec3(0,1,0):vec3(1,0,0),d)),r=cross(d,s); n=s*cos(g)+r*sin(g); p=q+n*rad*(1.+.12*noise(q*14.)); Q=p; alb=tint*(.8+.35*noise(p*9.)); m=vec4(.55,.15,.05,1.); ao=mix(.35,1.,smoothstep(0.,.35,t)); }
- if(kind==2){ n=normalize(p); p=n; Q=n; float l=dot(e,e)>.5?smoothstep(-.02,.02,dot(n,e)):0.; p*=1.+.085*l; ao=1.; m=vec4(.25,1.,.08,1.); }
+ if(kind==2){ n=normalize(p); p=n; Q=n; float l=dot(e,e)>.5?smoothstep(-.02,.02,dot(n,e)):0.; p*=1.+.085*l; ao=1.; m=vec4(.42,.42,.08,1.); }
  vec4 x=G*vec4(p,1.); P=x.xyz; N=normalize(mat3(G)*(n*ns));
  float occ=0.; vec3 bo=vec3(0);
  for(int j=0;j<7;j++){ if(j==self||O[j].w==0.)continue; vec3 d=O[j].xyz-P; float F; vec3 dn=normalize(d); float r=abs(O[j].w);

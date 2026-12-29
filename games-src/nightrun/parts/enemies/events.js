@@ -19,7 +19,7 @@ const EVS=window.EVS={ON:!!(window.AVENUE&&AVENUE.DEEP)&&!/[?&](events|forms)=0/
   start(k){this.k=k;this.t0=G.t;this.wait=/hall|pick/.test(k)?1:0;this.w0=G.t;this.log.push([+G.t.toFixed(1),k]);if(!this.wait)this.go();},
   go(){this.wait=0;this.t0=G.t;G.hurtN=G.hurtN||0;this.hp0=G.hurtN;const k=this.k,x=this.TXT[k];banner(x[0],x[1],false,4.2);if(G.banner)G.banner.t=G.banner.m=this.DUR[k]-1.5;try{AU.sfx(k==='dark'?'phase':'warn');}catch(e){}
     const own=this.own;
-    if(this.shut)this.clear(G.en);   // a scene of its own: the others leave
+    if(this.shut){this.clear(G.en);for(const b of G.eb)b.dead=1;}   // a scene of its own: the others leave
     if(k==='run'){const e=this.run=own(()=>en('drone',{x:W+240,y:270,hp:9}));e.ev='run';e.el=0;e.amp=0;e.hp=e.max=e._h=900;e.score=1500;e.bf=99;e.sd=GR()*6;e.noRam=1;e.got=0;this.rings=[];this.rn=0;}
     if(k==='pick'){const T=[WP.canGain()?'up':'pw',P.hp<P.max?'hp':'pw','emp'];this.box=T.map((t,i)=>{const e=own(()=>en('drone',{x:W+260+i*30,y:75+i*195,hp:9}));e.ev='pick';e.noRam=1;e.hy=50;e.look3='crate';e.el=0;e.amp=0;e.i=i;e.bf=99;e.score=300;e.hp=e.max=e._h=this.tough(1.5);e.r=18;e.pk={t,x:e.x,y:e.y,vx:0,vy:0,bob:i*2,slp:1,evh:1};if(t==='pw')e.pk.k=PW.pick();G.pk.push(e.pk);return e;});}
     if(k==='mir'){const e=this.mir=own(()=>en('turret',{x:W+240,y:270,hp:9}));e.ev='mir';e.noRam=1;e.hy=40;e.el=0;e.amp=0;e.bf=99;e.score=1200;e.hp=e.max=e._h=this.tough(3);e.back=0;e.open=0;e.my=270;   /* its own place: other scripts move turrets too */
@@ -29,7 +29,8 @@ const EVS=window.EVS={ON:!!(window.AVENUE&&AVENUE.DEEP)&&!/[?&](events|forms)=0/
   /* how much hull a foe needs to stand s seconds in my fire: the damage I did in the last fights says it (dps), never less than the plain gun does */
   tough(s){return Math.round(Math.max(9,this.dps)*s);},dps:9,
   line(e){return Math.abs(e.y-P.y)<82;},   // a wide gun hits everything: only what stands in my own line gives way
-  own(f){if(window.WV)WV.own++;try{const e=f();e.fp=null;if(e.type!=='gate')e.x=W+240;return e;}finally{if(window.WV)WV.own--;}},   // fp: the paths of formations.js would carry it off
+  own(f){if(window.WV)WV.own++;try{const e=f();e.fp=null;delete e.rx;   /* react.js gave it an ordinary gun as it came: a foe of an event has only the attacks its event names */
+    if(e.type!=='gate')e.x=W+240;return e;}finally{if(window.WV)WV.own--;}},   // fp: the paths of formations.js would carry it off
   gift(x,y){G.pk.push({t:P.hp<P.max?'hp':WP.canGain()?'up':'shard',x,y,vx:-60,vy:0,bob:0});},   // a clean tunnel, a caught runaway: the hull first, then a weapon part
   clear(L){for(const e of L)if(e.al&&e.wv&&!/^(out|wait)$/.test(e.al.ph)){e.wv.st='out';e.wv.hi=1.2;e.arm=false;e.al.ph='out';e.al.t=0;}},   // up and away over the roofs; the stage script alone would call them back
   end(){for(const b of this.box){if(!b.dead)b.dead=1;if(b.pk.evh)b.pk.dead=1;}this.box=[];this.rings=[];if(this.mir&&!this.mir.dead)this.mir.dead=1;this.mir=null;for(const e of this.gf||[])if(!e.dead)e.dead=1;this.gf=[];this.ally=null;for(const g of this.gates)g.dead=1;this.gates=[];if(this.run&&!this.run.dead)this.run.dead=1;this.run=null;if(this.k&&G.banner)G.banner.t=Math.min(G.banner.t,.25);if(this.k&&ST.n>=6&&++this.dc%2===1){this.duel=G.t+.5;this.next=Math.max(this.next,G.t+5.5);}this.k=null;this.wait=0;},
@@ -60,7 +61,7 @@ const EVS=window.EVS={ON:!!(window.AVENUE&&AVENUE.DEEP)&&!/[?&](events|forms)=0/
     if(this.k==='mir'){const e=this.mir;if(!e||e.dead||e.hp<=0){this.mir=null;this.end();this.next=Math.max(this.next,G.t+this.REST);return;}
       const u=Math.min(1,a/1.8),q=u*(2-u),o=a>this.DUR.mir-1?a-this.DUR.mir+1:0,c=(a-1.2)%3.4;e.t=0;e.bf=99;e.arm=false;{const w=e.slip,q=e.open;e.slip=a>1.2&&c>1.45;e.open=a>1.2&&c>1.9?1:0;if(e.open&&!q)for(const b of G.eb)if(b.src===e||b.mir)b.dead=1;   /* green = safe: its shots go out */if(e.slip&&!w)e.ty=P.y+(P.y>270?-1:1)*175;}e.x=W+240-(W+240-590)*q+o*o*420;{const d=(e.slip?e.ty:P.y)-e.my;e.y=e.by=e.my=clamp(e.my+clamp(d,-1,1)*Math.min(Math.abs(d),(e.slip?380:85)*dt),60,480);}   /* shut it looks for my line, then it slips aside and opens: I have to follow */
       if(e.open&&this.line(e)){if(e.hp<e._h)e.hp-=.5*(e._h-e.hp);e._h=e.hp;}else{e.hp=e._h;if(!e.open)
-        for(const b of G.pb)if(!b.dead&&b.x>e.x-62&&b.x<e.x+30&&Math.abs(b.y-e.y)<46){b.dead=1;e.ping=G.t;e.py=b.y;if(G.t-e.back>.42&&a>1.6){e.back=G.t;const d=Math.atan2(P.y-e.y,P.x-e.x);eb.src=e;{const n=G.eb.length;eb(e.x-50,e.y,d,215,'#ff3050');for(let i=n;i<G.eb.length;i++)G.eb[i].mir=1;}eb.src=null;}}}}
+        for(const b of G.pb)if(!b.dead&&b.x>e.x-62&&b.x<e.x+30&&Math.abs(b.y-e.y)<46){b.dead=1;e.ping=G.t;e.py=b.y;if(G.t-e.back>.42&&a>2.3){e.back=G.t;const d=Math.atan2(P.y-e.y,P.x-e.x);eb.src=e;{const n=G.eb.length;eb(e.x-50,e.y,d,215,'#ff3050');for(let i=n;i<G.eb.length;i++)G.eb[i].mir=1;}eb.src=null;}}}}
     if(this.k==='guard'){const A=this.ally,D=this.DUR.guard,o=a>D-.9?a-D+.9:0,Y=t=>270+165*Math.sin(t*1.05);if(!A){this.end();return;}A.x=Math.min(430,-60+a*330)+o*o*600;A.y=Y(a);   /* it swerves; whoever flies in its wake feeds the shield. A shot meant for it takes 1.4 s from the haze and needs no gun of mine */
       const on=Math.abs(P.y-A.y)<72;if(on&&!A.on)try{AU.sfx('up');}catch(_){}A.on=on?1:0;
       if(a>2.5+this.gn*1.5&&this.gn<5){this.gf.push({a0:a,y0:clamp(Y(a+1.4)+(this.gn%2?150:-150),40,500),y1:Y(a+1.4),x:W+60,y:270});this.gn++;try{AU.sfx('warn');}catch(_){}}
