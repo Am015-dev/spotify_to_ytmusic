@@ -20,7 +20,7 @@ const FIRST = (() => {
   function turn(S) {   // what the line says on my turn; one pointed card per new rule, the first time it matters
     const F = S.first, G = S.G, H = G.p[0].hand.map(c => G.c[c].k), q = G.seq[G.at], b = G.b[0]; F.tip = ''; F.turns++; const point = (k, t) => { if (!H.includes(k) || F.seen[k]) return ''; F.seen[k] = 1; F.tip = k; return t; };
     if (F.st === 0) return F.turns === 1 ? point('grab', 'Plan to grab the loot beside you.') : F.turns === 2 ? 'Pick two plans: grab, then dash?' : F.turns === 3 ? '' : 'Pick your last plan.';
-    if (F.st === 1) return (q.sign === 'T' ? '' : point('pop', 'Pop a rival: tap this card.')) || (q.sign === 'T' && !F.seen.T ? (F.seen.T = 1, 'Pick a plan. Nobody will see it.') : '');
+    if (F.st === 1) return (q.sign === 'T' ? '' : point('pop', 'Pop a rival: tap this card.')) || (q.sign === 'T' && !F.seen.T ? (F.seen.T = 1, 'Pick a plan. Rivals cannot see it.') : '');
     if (F.st === 2) return point('whistle', 'Whistle the Inspector away from you.') || (q.sign === 'R' ? '' : '');
     return '';
   }
