@@ -83,7 +83,7 @@ WPX.railFire=(L)=>{const dm=DMG.hit((8+.3*L)*tpDmg()*WP.fk()*(window.SC?SC.lk('r
  const u0=WP.upd;WP.upd=function(dt){u0.call(this,dt);if(!G.live||G.dead||SH.active||P.over)return;WPX.upd(dt);};
  const dw=WP.drawWorld;WP.drawWorld=function(t){dw.call(this,t);if(!G||!G.live||G.dead)return;WPX.draw(t);};}
 WPX.upd=function(dt){const ids=WP.eqIds(),k=WP.fk();
-  if(ids.includes('drone')){const g=window.GUNS&&GUNS.on,tx=g?P.x+6:P.x-34,ty=g?P.y+(P.y<160?112:-112):P.y-36,a=Math.min(1,dt*5);WS.dr.x+=(tx-WS.dr.x)*a;WS.dr.y+=(ty-WS.dr.y)*a;}
+  if(ids.includes('drone')){const g=window.GUNS&&GUNS.on,tx=g?P.x+6:P.x-34,ty=g?P.y+(P.y<160?112:-112):P.y-36,a=Math.min(1,dt*(WP.lvOf('drone')>=3?9:5));WS.dr.x+=(tx-WS.dr.x)*a;WS.dr.y+=(ty-WS.dr.y)*a;}
   // chilled foes move and fire at about half speed
   for(const e of G.en){if(e.chl>0){e.chl-=dt;if(e.type!=='boss'&&e.type!=='gate'&&e.lx!=null){e.x=e.lx+(e.x-e.lx)*.5;e.y=e.ly+(e.y-e.ly)*.5;if(e.bf!=null)e.bf+=dt*.5;}e.lx=e.x;e.ly=e.y;}else e.lx=null;}
   if(ids.includes('wave')){const L=WP.lvOf('wave');for(const b of G.pb){if(!b.gw||b.dead)continue;b.rad=Math.min(b.rm,(b.rad||6)+b.gw*dt);b.th=4+b.rad*.45;

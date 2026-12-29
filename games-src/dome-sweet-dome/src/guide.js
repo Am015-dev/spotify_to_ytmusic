@@ -10,7 +10,7 @@ async function end(S, n, good, text) { DSDSound.play(good ? 'win' : 'bad'); var 
   if (v === 'retry') { DSDGame.back(kept[n]); return; } S.first.stage = n + 1; H.aim(); }
 // what ends a stage, asked before the next card is turned over
 function hook(S) {
-  var F = S.first, due = function (F, e) { return e.e !== 'flip' ? 0 : F.stage === 1 && F.shifts === 3 ? 1 : F.stage === 2 && F.ate === 1 ? 2 : F.stage === 3 && F.help && !F.told ? 25 : F.stage === 3 && F.told && e.id === 'shift' && F.after === 1 ? 3 : 0; };
+  var F = S.first, due = function (F, e) { return e.e !== 'flip' ? 0 : F.stage === 1 && F.shifts === 3 ? 1 : F.stage === 2 && F.ate === 1 ? 2 : F.stage === 3 && F.help && !F.told ? 25 : F.stage === 3 && F.told && F.after === 2 ? 3 : 0; };
   var step = function (F, e) { if (e.e !== 'flip') return; if (e.id === 'shift') { F.shifts = (F.shifts || 0) + 1; if (F.help) F.after = (F.after || 0) + 1; } if (e.id === 'dinner' && !F.ate) F.ate = 1; if (DSDEngine.K[e.id].kind === 'helper' && F.stage >= 3 && !F.help) { F.help = 1; F.id = e.id; F.who = DSDEngine.K[e.id].name; } };
   var f = { end: async function (e) { var n = due(F, e), me = H.total(H.shown.p[0]);
     if (n === 1) await end(S, 1, me >= AIM[1], me + ' people live under your dome.' + (me >= AIM[1] ? ' It was 30.' : ' Buildings with a high number at the upper right bring more.'));

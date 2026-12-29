@@ -27,7 +27,7 @@ for(const [id,n,t,p,ic] of [['up_pc','Piercing Shots','Pit stop: shots pass thro
 /* ----- four new garage perks (permanent levels, same price curve) ----- */
 TP_DEF.push({id:'tdl',n:'Time Dilator',  p:90, max:6,c:'#7dffd8',pri:55,ic:IC.tdl, t:l=>'On-beat dash slows time '+(.4+.3*l).toFixed(1)+' s'},
   {id:'prc',n:'Piercing Rounds',p:110,max:5,c:'#ffffff',pri:58,ic:IC.prc, t:l=>'Shots pierce '+l+' enem'+(l>1?'ies':'y')},
-  {id:'nint',n:'Neon Interest', p:75, max:8,c:'#19e3ff',pri:30,ic:IC.nint,t:l=>'Pit stops pay '+2*l+'% interest'},
+  {id:'nint',n:'Neon Interest', p:75, max:8,c:'#19e3ff',pri:30,ic:IC.nint,t:l=>window.RET&&RET.focus?'A won stage pays '+2*l+'% on the Neon you hold':'Pit stops pay '+2*l+'% interest'},
   {id:'sdc',n:'Side Mounts',    p:150,max:4,c:'#ff8a3d',pri:68,ic:IC.sdc, t:l=>l+' pair'+(l>1?'s':'')+' of wing cannons from the start'});
 for(const d of TP_DEF.slice(-4))TP_BY[d.id]=d;
 /* ----- two new ships with their own rhythm: Swing (long-short pairs) and Syncopator (a 3-2 clave, the shots fall between the beats) ----- */
@@ -50,7 +50,7 @@ HOOK['SH.volley'](vol=>function(x,y,pf){const n0=G.pb.length;vol.call(this,x,y,p
 /* ----- what happens on every shot of the ship ----- */
 NR.on('fire',f=>{
   const sd=lvSide();if(sd){const dm=.55*tpDmg();for(let k=1;k<=sd;k++){const a=k*85;G.pb.push({x:f.x-6,y:f.y-13*k,vx:860,vy:-a,dm,pf:0,sc:1},{x:f.x-6,y:f.y+13*k,vx:860,vy:a,dm,pf:0,sc:1});}}
-  const rg=lvRear();if(rg&&((AX.rgN=(AX.rgN||0)+1)%(rg>=3?1:2)===0)){const dm=.7*tpDmg();G.pb.push({x:f.x-46,y:f.y,vx:-820,vy:0,dm,pf:0,rg:1});if(rg>1){G.pb.push({x:f.x-46,y:f.y-6,vx:-780,vy:-170,dm:dm*.7,pf:0,rg:1},{x:f.x-46,y:f.y+6,vx:-780,vy:170,dm:dm*.7,pf:0,rg:1});}}
+  const rg=lvRear();if(rg&&((AX.rgN=(AX.rgN||0)+1)%(rg>=3?1:2)===0)){const dm=.7*tpDmg();if(window.GUNS&&GUNS.on)GUNS.tail(f,rg,dm);else{G.pb.push({x:f.x-46,y:f.y,vx:-820,vy:0,dm,pf:0,rg:1});if(rg>1){G.pb.push({x:f.x-46,y:f.y-6,vx:-780,vy:-170,dm:dm*.7,pf:0,rg:1},{x:f.x-46,y:f.y+6,vx:-780,vy:170,dm:dm*.7,pf:0,rg:1});}}}
   if(AX.odOn>0){const gs=SH.gridStep();G.delayed.push({t:gs*BT.spb/2,f:()=>{if(G.dead||!running||P.over)return;SH.volley(P.x+22,P.y+2,0);}});}});
 /* ----- overdrive gauge: kills, grazes and on-beat dashes fill it; full = 8 beats of double fire and +40% damage ----- */
 function odGain(v){if(!SH.n('og')||G.dead||AX.odOn>0)return;AX.od=Math.min(100,AX.od+v);
@@ -72,7 +72,9 @@ HOOK.hurt(hu=>function(){const hp0=P.hp,sh0=SH.sh;hu();if(P.hp<hp0&&P.hp<=1&&P.h
 {const add=SH.add;SH.add=function(id){add.call(this,id);if(id==='as')AX.asLeft=SH.n('as');if(id==='wn')AX.sw++;if(id==='ec')P.emp=Math.max(P.emp,3);};}
 NR.on('runStart',()=>{AX.od=0;AX.odOn=0;AX.odBeats=0;AX.sw=SH.n('wn');AX.asLeft=SH.n('as');AX.arcs.length=0;AX.rgN=0;AX.cache=0;G.bt=0;});
 NR.on('pitStart',()=>{AX.asLeft=SH.n('as');if(SH.n('ec'))P.emp=Math.max(P.emp,3);
-  const li=SH.n('ni')+TP.l('nint');if(li){const add=Math.min(12*li,Math.floor(SH.neon*(.04*SH.n('ni')+.02*TP.l('nint'))));if(add>0){SH.neon+=add;SH.earned+=add;floater(P.x,P.y-30,'+'+add+' INTEREST','#19e3ff');SH.draw();}}});
+  if(interest())SH.draw();});
+function interest(up){const li=SH.n('ni')+TP.l('nint'),add=li?Math.min(12*li,Math[up?'ceil':'floor'](SH.neon*(.04*SH.n('ni')+.02*TP.l('nint')))):0;if(add>0){SH.neon+=add;SH.earned+=add;floater(P.x,P.y-30,'+'+add+' INTEREST','#19e3ff');}return add>0;}
+NR.on('stageClear',()=>{if(RET.focus&&SH.live)interest(1);});   // the short game (menus/focus.js) has no pit stop: the perk never paid a single Neon there
 // the score magnet only pulls shards harder; the shard pays more
 NR.on('tick',dt=>{if(!G.live||G.dead)return;const r=SH.smg;if(r)for(const p of G.pk){if(p.t!=='shard')continue;const dx=P.x-p.x,dy=P.y-p.y,l=Math.hypot(dx,dy);if(l<NR.mod.mag+r&&l>1){p.vx+=dx/l*900*dt;p.vy+=dy/l*900*dt;}}
   for(let i=AX.arcs.length-1;i>=0;i--){AX.arcs[i].l-=dt;if(AX.arcs[i].l<=0)AX.arcs.splice(i,1);}});
