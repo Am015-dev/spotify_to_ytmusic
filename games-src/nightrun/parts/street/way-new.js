@@ -67,9 +67,9 @@ ST.hook.step=function(S,dt,env){const pr=S.pr;if(S.way)S.pr=pr.filter(solid);   
   /* the next beat: only when the last fight is over, so there is always one thing at a time */
   const b=BEATS[W.next];
   if(b&&P.x>=b.x&&(b.bar||free())){W.next++;W.log.t.push([W.next-1,+S.time.toFixed(1)]);
-    if(b.e){for(const [id,t,left] of b.e)W.q.push({id,at:S.time+t,left,b});if(b.hold)W.lock={cam:Math.min(vw<500?Math.max(S.camX,P.x-vw*.2):S.camX+(F.ROOM?0:vw*.06),END-vw/2)};}}
+    if(b.e){for(const [id,t,left] of F.ROOM&&b.more?b.e.concat(b.more):b.e)W.q.push({id,at:S.time+t,left,b});if(b.hold)W.lock={cam:Math.min(vw<500?Math.max(S.camX,P.x-vw*.2):S.camX+(F.ROOM?0:vw*.06),END-vw/2)};}}
   else if(b&&P.x>=b.x&&!W.lock)W.lock={cam:S.camX};   // nobody runs past a fight
-  if(W.q.length&&!S.bossOn)for(const q of W.q.slice())if(S.time>=q.at+(F.ROOM&&q.b.x===0?2.6:0)){W.q.splice(W.q.indexOf(q),1);foe(S,W,q.id,q.left,q.b);}
+  if(W.q.length&&!S.bossOn)for(const q of W.q.slice())if(S.time>=q.at+(F.ROOM&&q.b.x===0?2.6:0)&&!(F.ROOM&&(S.E.filter(e=>!e.dead).length>=3||S.kills&&S.time-S._rmD<1))){W.q.splice(W.q.indexOf(q),1);foe(S,W,q.id,q.left,q.b);}
   {const l=S.E.filter(e=>!e.dead&&e.seen)[0];if(l)W.lastX=l.x;}
   if(W.lock&&free()){W.lock=null;W.go=S.time;const w=BEATS[W.next-1]&&BEATS[W.next-1].win;if(w&&!S.bossOn){W.won=S.time;const x=clamp(W.lastX||P.x+120,P.x+70,Math.max(P.x+70,Math.min(S.camX+vw-90,W.goal.x-320)));w.forEach((k,i)=>S.pk.push({k,x:x+i*115,y:FL-16,vy:0,t:0,on:true,fix:1,z:P.z}));IN.sfx('up');}}
   S.fever=0;   // no bar without a use
@@ -83,7 +83,7 @@ ST.hook.step=function(S,dt,env){const pr=S.pr;if(S.way)S.pr=pr.filter(solid);   
     else if(abs(d)>=m){q.over=0;if(q.side<0&&d>0){learnt(W,'jump');W.log.bars++;W.stuck=0;}q.side=sgn(d);}}
   if(W.stuck>4&&!W.lock&&free()){W.stuck=1;S.behind={until:S.time+1};W.q.push({id:'rusher',at:S.time+1,left:1,b:{}});}   // leaning on a barrier: a runner comes from behind
   /* lines: runners, shield men and big men step into Kai's line; his shots drift into the line of the foe they fly at */
-  for(const e of S.E){if(e.dead||e.boss||F.ROOM&&e._rm&&e._rm.ph!=='free'||/^(gunner|shound|sninja)$/.test(e.id)||e.z==null||abs(e.x-P.x)>320)continue;e.z+=clamp(P.z-e.z,-2.5*dt,2.5*dt);if(e._cirZ!=null)e._cirZ=e.z;}
+  for(const e of S.E){if(e.dead||e.boss||F.ROOM&&e._rm&&e._rm.ph!=='free'||/^(gunner|shound|sninja)$/.test(e.id)||e.z==null||abs(e.x-P.x)>320)continue;e.z+=clamp(Math.min(1,P.z+(F.ROOM?F.RM.SIDE*clamp((250-abs(e.x-P.x))/125,0,1):0))-e.z,-2.5*dt,2.5*dt);if(e._cirZ!=null)e._cirZ=e.z;}
   for(const s of S.pb)if(!s._n){s._n=1;const v=sgn(s.vx);for(const e of S.E)if(!e.dead&&(e.x-P.x)*v>0&&(s.x-e.x)*v>0){s.x=e.x-v*4;if(e.z!=null)s.z=e.z;if(e.id==='shound')s.y=e.y-18;}}   // point blank the muzzle was behind him: no shot ever hit, the fight never ended
   for(const s of S.pb){let t=null,bd=1e9;for(const e of S.E){const dx=(e.x-s.x)*sgn(s.vx);if(!e.dead&&IN.hittable(e)&&dx>-10&&dx<bd){bd=dx;t=e;}}if(!t)for(const q of S.pr){const dx=(q.x-s.x)*sgn(s.vx);if(solid(q)&&q.hp>0&&dx>-10&&dx<Math.min(bd,420)){bd=dx;t=q;}}
     if(t&&t.z!=null){const k=Math.min(1,dt*abs(s.vx)/Math.max(30,bd-60));s.z+=(t.z-s.z)*k;if(t.id==='shound')s.y+=(t.y-18-s.y)*k;}}
@@ -119,7 +119,7 @@ const gh0=F.guardHit;F.guardHit=function(n,fromX,src){const r=gh0.apply(this,arg
     if(e&&!e.open){e.open=1;e.openT=S.time+3;S.gd.m=1;S.way.log.block++;learnt(S.way,'guard');IN.hitstop(70);IN.sfx('big');}}return r;};
 const hf0=F.hitFeel;F.hitFeel=function(e,d,src){if(hf0)hf0.apply(this,arguments);const S=F.S;if(!on()||!S.way||!src)return;if(!src.melee&&src.pierce&&d>=7&&(e.id==='rusher'||e.id==='gunner'))e.hp=0;if(e.open&&e.id==='guard'||e.state==='stun'&&e.id==='heavy')S.way.hn=(S.way.hn|0)+1;if(S.way.hn>5)learnt(S.way,'hit');if(src.melee&&e.id==='rusher'){e.hp=0;S.way.log.stab++;learnt(S.way,'knife');}};
 const bo0=F.post;F.post=function(S,dt){if(bo0)bo0.apply(this,arguments);if(!on()||!S.way)return;const P=S.P,W=S.way;S.note.t=0;
-  for(const e of S.E)if(e.id==='gunner'&&!e.dead){if(e.tele>0){if(e._lz==null)e._lz=P.z;e.z+=clamp(e._lz-e.z,-5*dt,5*dt);}else e._lz=null;}   // his line is fixed the moment he aims
+  for(const e of S.E)if(e.id==='gunner'&&!e.dead){if(e.tele>0){if(e._lz==null)e._lz=P.z;if(!(F.ROOM&&e._rm))e.z+=clamp(e._lz-e.z,-5*dt,5*dt);e._la=S.time;}else if(!(S.time-e._la<.7))e._lz=null;}   // his line is fixed the moment he aims
   if(P.dash>0)P.dashIF=Math.max(P.dashIF,.02);
   if(S.bombsL.length){W.bk=S.kills;W.bt=S.time;}else if(W.bt&&S.time-W.bt<.2&&S.kills-W.bk>=2){W.bt=0;W.log.bombs++;learnt(W,'bomb');}};
 /* old tips say other things: silent here; the hand on the stick stays until he walks */
