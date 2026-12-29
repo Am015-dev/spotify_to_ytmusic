@@ -2,7 +2,7 @@
 //   node first-test.js [phone|small|laptop ...] [--part first|journey|rules] [--shots DIR] [--look flat|3d] [--from 2 --to 2] (missions of the journey)     default: all three sizes, first
 const http = require('http'), fs = require('fs'), path = require('path'), { chromium } = (() => { try { return require('playwright'); } catch (e) { return require('../node_modules/playwright'); } })();
 const av = process.argv.slice(2), opt = (k, d) => { const i = av.indexOf('--' + k); return i < 0 ? d : av[i + 1]; }, SHOTS = opt('shots'), PART = opt('part', 'first'), LOOK = opt('look', 'flat'), SEC = +opt('sec', 100), FROM = +opt('from', 1), TO = +opt('to', FROM), BRAIN = opt('brain', 'normal');
-const RUN = { phone: [402, 724, 1], small: [402, 670, 1], laptop: [1366, 768, 0] }; let names = av.filter(a => RUN[a]); if (!names.length) names = Object.keys(RUN);
+const RUN = { phone: [402, 724, 1], small: [402, 670, 1], laptop: [1366, 768, 0], gate: [402, 760, 1], pc: [1280, 720, 0] }; let names = av.filter(a => RUN[a]); if (!names.length) names = ['phone', 'small', 'laptop'];
 const MOD = path.join(__dirname, '../../games/clockwork-cadets/models'), page0 = fs.readFileSync(path.join(__dirname, 'clockwork-cadets.html'));
 const srv = http.createServer((q, r) => { const u = q.url.split('?')[0]; if (u.startsWith('/models/')) { r.setHeader('content-type', 'text/javascript'); return r.end(fs.readFileSync(path.join(MOD, path.basename(u)))); } r.setHeader('content-type', 'text/html; charset=utf-8'); r.end(page0); });
 // what a sensible player touches next: {x, y, w: what it is} | {wait} | {end}
