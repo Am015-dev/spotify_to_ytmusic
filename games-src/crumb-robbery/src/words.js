@@ -39,6 +39,8 @@ const SAY = (() => {
       default: return '';
     }
   }
+  const aim = e => me(e.b) ? `Fire at ${NAME[V.b[e.at].who]}!` : me(e.at) ? `${NAME[V.b[e.b].who]} fires at you!` : `${NAME[V.b[e.b].who]} fires at ${NAME[V.b[e.at].who]}.`;   // while the cork flies; event() says the hit when it lands
+  const two = (x, y) => { const p = e => `${NAME[V.b[e.b].who]} ${e.e === 'dash' ? 'to ' + car(e.to, e.roof) : e.e === 'climb' ? e.roof ? 'climbs up' : 'climbs inside' : e.e === 'grab' ? 'grabs' : 'misses'}`; return `${p(x)}, ${p(y)}.`; };   // two at once, 7 words at most
   const plans = L => L.length === 1 ? L[0].k ? `${NAME[L[0].who]} plans to ${ACT[L[0].k].name.toLowerCase()}.` : `${NAME[L[0].who]} ${L[0].draw ? 'draws cards.' : 'hides a plan.'}` : 'Plans: ' + L.map(x => `${NAME[x.who]} ${x.k ? ACT[x.k].name.toLowerCase() : x.draw ? 'draw' : 'hidden'}`).join(', ') + '.';   // what the rivals laid, in one sentence
-  return { set, event, plans, PLAN, AFTER, NAME, ACT, EVENT };
+  return { set, event, aim, two, plans, PLAN, AFTER, NAME, ACT, EVENT };
 })();
