@@ -25,6 +25,8 @@ for a, b in (("g.position.set(x,0,z);RO.grp.add(g);ch.objs.push({x,z,", "g.posit
              ("b.y=F.gull?s.y+rr(26,40):Math.max(0,groundAt(b.x,b.z,s.y+3))", "if(!F.gull&&groundAt(b.x,b.z,s.y+3)<-1){b.x=s.x;b.z=s.z}b.y=F.gull?s.y+rr(26,40):Math.max(0,groundAt(b.x,b.z,s.y+3))"),
              # pigeons on the ground asked once, when they came; the hill under them may be laid later
              ("*dt*.8;y=b.y;fl=.05}", "*dt*.8;if((LV.fr+b.k)%20===0)b.y=groundAt(b.x,b.z,b.y+2);y=b.y;fl=.05}"),
+             # a car guessed its height for 1.5 m of way and stood .4 m over the top of a steep street: now asked every .5 m (the question itself is 2.6 times quicker, 08-ground.js)
+             ("const HT_GD=1.5;", "const HT_GD=.5;"), ("c.fsb===c.b&&ex*ex+ez*ez<2.25", "c.fsb===c.b&&ex*ex+ez*ez<.25"),
              # what flies about when something of a mission breaks starts and lands on the ground there, not at height 0
              ("debris(V3(o.x,2,o.z),V3(0,8,0)", "debris(V3(o.x,groundY(o.x,o.z)+2,o.z),V3(0,8,0)"), ("debris(V3(S.x,4,S.z)", "debris(V3(S.x,groundY(S.x,S.z)+4,S.z)"), ("debris(V3(o.x,1.5,o.z)", "debris(V3(o.x,groundY(o.x,o.z)+1.5,o.z)"),
              ("debris(V3(S.x,2+k*3,S.z)", "debris(V3(S.x,groundY(S.x,S.z)+2+k*3,S.z)"),
