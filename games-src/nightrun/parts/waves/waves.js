@@ -85,7 +85,7 @@ const WV=window.WV={
   rep(w){if(w[3]&&w[3].rep)return w[3].rep;if(w[3]&&w[3].lead!=null)return 1;const k=ST.def.goal.k;return this.per()>(k==='mini'||k==='boss'?30:21)?3:2;},
   squad(w,t0){const bq=this.bopen(w[2].length);w[2].forEach((f,k)=>this.st.q.push({at:t0+k*.28,f,k,bq,lead:w[3]&&w[3].lead===k&&this.st.sq===1}));},   // W293: each squad carries its bounty clock
   /* ---- W293 the bounty: open one per squad (WV.squad here, SL.beat on the slice stages); settled in bty() every frame ---- */
-  farG(){return!!(window.FRM&&FRM.on());},   // the far view: GOLD is for speed, the clock runs from the moment the first of the group stands in its place
+  farG(){return!!(window.PFAR&&PFAR());},   // the far view: GOLD is for speed, the clock runs from the moment the first of the group stands in its place
   gold(){return!!RET.gold&&this.on();},
   seg(){const k=ST.def.goal.k,end=k==='mini'||k==='boss'?ST.lead:ST.len;return clamp(Math.floor(this.GN*G.dbar/Math.max(1,end)),0,this.GN-1);},
   bopen(k){if(!this.gold()||!this.bt)return null;const sg=this.seg(),q={id:this.bt.m++,k,sg,pay:!this.bt.claim[sg],sp:0,t0:null,s0:G.score,T:this.GT0+this.GT1*k,end:0,gold:0,dead:0,fled:0};this.bt.list.push(q);return q;},

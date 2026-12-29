@@ -6,7 +6,7 @@
 | passer-by | 1.8 | 2.70 | 50 % | 1.80 | 0 % |
 | group at the road | 1.8 | 4.10 | 128 % | 1.80 | 0 % |
 | spectator, circuit | 1.8 | 1.41 | -22 % | 1.80 | 0 % |
-| my car, length | 4.5 | 4.43 | -1 % | 4.43 | -1 % |
+| my car, length | 4.5 | 4.43 | -1 % | 4.44 | -1 % |
 | traffic car, length | 4.4 | 4.22 | -4 % | 4.22 | -4 % |
 | van, height | 2.6 | 3.07 | 18 % | 2.64 | 1 % |
 | truck, height | 2.8 | 1.48 | -47 % | 2.82 | 1 % |
