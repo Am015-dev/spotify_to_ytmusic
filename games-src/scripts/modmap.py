@@ -59,6 +59,9 @@ GAMES = {
     "whisperwood":      ("Whisperwood",      "whisperwood",     "whisperwood"),
     "fireside-rings":   ("Fireside Rings",   "fireside-rings",  "fireside-rings"),
     "rumpus-cup":       ("Rumpus Cup",       "rumpus-cup",      "rumpus-cup"),
+    "dome-sweet-dome": ("Dome Sweet Dome", "dome-sweet-dome", "dome-sweet-dome"),
+    "crumb-robbery": ("The Great Crumb Robbery", "crumb-robbery", "crumb-robbery"),
+    "pancake-derby": ("Pancake Derby", "pancake-derby", "pancake-derby"),
     "mainhattan-nightrun": ("Mainhattan Nightrun", "nightrun/parts", "nightrun"),
 }
 MAP_DIR = {"mainhattan-nightrun": "nightrun"}   # where MODULES.md goes when not the build dir
