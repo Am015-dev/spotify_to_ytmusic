@@ -33,10 +33,11 @@ function circuit3(o, tk, th, rib, veil, kit) {   /* what belongs to the circuit 
   }
 }
 function overwater3(o, tk, kit) {   /* where the road crosses water it runs on stone arches */
+  if (window.FILM3) o.kind = 18;   /* worn stone at night */
   for (var s = 0; s < tk.L; s += 14) [-1, 1].forEach(function (d) {
     var P = function (s, v, y) { var q = tk.at(s); return [q.x - Math.sin(q.a) * v * d, y, q.y + Math.cos(q.a) * v * d]; }, w = P(s, 98, 0), c = P(s, 0, 0), m = P(s, 60, 0); if (kit.dry(w[0], w[2]) && kit.dry(c[0], c[2])) return; o.quad(P(s, 92, SEA3), P(s + 14, 92, SEA3), P(s + 14, 92, .5), P(s, 92, .5), '#c99a6a', m); if (Math.round(s / 14) % 3 < 2) o.quad(P(s, 92.6, SEA3), P(s + 14, 92.6, SEA3), P(s + 14, 92.6, -5), P(s, 92.6, -5), '#4a5670', m);
     o.quad(P(s, 82, 0), P(s + 14, 82, 0), P(s + 14, 82, 9), P(s, 82, 9), '#ffe2ae', P(s, 100, 0)); o.quad(P(s, 82, 9), P(s + 14, 82, 9), P(s + 14, 92, 9), P(s, 92, 9), '#fff2d6', m); o.quad(P(s, 92, 0), P(s + 14, 92, 0), P(s + 14, 92, 9), P(s, 92, 9), '#e0b884', m);
-  });
+  }); o.kind = 0;
 }
 
 /* ---------- this race: road signs of the full race, the yellow lines of automated rivals ---------- */

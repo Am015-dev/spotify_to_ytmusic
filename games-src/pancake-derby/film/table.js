@@ -3,11 +3,12 @@
    Plain 2D drawing, no WebGL. TB.sync(G) lays out any moment; the other calls play one event and give back a promise. */
 (function () {
   'use strict';
-  var QS = new URLSearchParams(location.search), OFF = +QS.get('pass') || 0, REAL = QS.get('look') !== 'film' && !!window.PD_REAL;   // ?look=film: the table before; ?pass=1..12: one pass of the look switched off
+  var QS = new URLSearchParams(location.search), OFF = +QS.get('pass') || 0, REAL = QS.get('look') === 'real' && !!window.PD_REAL;   // ?look=real: the table made by code only (not passed yet, proof/real/REPORT.md); ?pass=1..12: one pass of the look switched off
   var A0 = REAL ? window.PD_REAL : window.PD_FILM, SH = A0.sheet, SW = A0.shadow, clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; }, lerp = function (a, b, u) { return a + (b - a) * u; }, ease = function (u) { u = clamp(u); return u * u * (3 - 2 * u); };
   var BACK = REAL ? .27 : .20, RS = A0.rs || .88, HALF = A0.half || .62, CS = A0.cs || 1, DS = A0.ds || 1, VW = A0.view || [33, 42, 37.5], LAY = .564 * RS, LEG = .3 * RS, TAU = Math.PI * 2, IMG = {}, P, cv, c, WW, HH, dpr = 1, v = { k: 1, x: 0, y: 0 }, bg, dark, mask, tmp, len, raf = 0, last = 0, lastDraw = 0, now = 0, busyTo = 0, idleTo = 0, jobs = [], still = false, frames = 0;
   var A = [], st = {}, go = null, fx = {}, mood = {}, naps = {}, out = [], piles = { first: [], last: [] }, die = null, cup = { x: 0, y: 0, r: 0 }, glow = [], bits = [], puff = null, back = [], cards = 0;   // back: racers I hold a ticket for; cards: the race bets are seen until then
   var TB = window.TB = { speed: 1, on: function () { }, flat: false, ready: false, err: '' };
+  if (REAL) { document.body.dataset.look = 'real'; for (var fi = 0; fi < 7; fi++) PD_ART[fi] = 'art/real/face-' + fi + '.webp?v=' + A0.v; }
   function pic(n) { return IMG[n] ? Promise.resolve(IMG[n]) : new Promise(function (ok, no) { var i = new Image(); i.onload = function () { IMG[n] = i; ok(i); }; i.onerror = function () { no(new Error(n)); }; i.src = 'art/' + (A0.dir || '') + n + '.webp?v=' + A0.v; }); }
   function side() { return innerWidth < innerHeight * 1.05 ? 'phone' : 'laptop'; }
   var OFFS = REAL && OFF && A0.passes && A0.passes[OFF] !== undefined;   // the proof: the table and the runners of my turn without this pass (phone only)
