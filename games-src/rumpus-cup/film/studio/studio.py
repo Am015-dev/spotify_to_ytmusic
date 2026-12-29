@@ -82,7 +82,7 @@ def figs(ids, spp, off=0, poses=ALL, keep=''):   # keep: a folder with finished 
             k = 1 if p in BIG else .72; x, y, w, h, sx, sy, sw, sh = map(int, open(tag(p, s) + '.txt').read().split()); a = np.fromfile(tag(p, s) + '.raw', np.float32).reshape(h, w, 4); al = a[..., 3:]; c = curve(calm(a[..., :3] / np.maximum(al, 1e-3)), off); c = clean(c, al)
             im = Image.fromarray((np.clip(np.dstack([c, al]), 0, 1) * 255 + .5).astype(np.uint8)); n = p + str(s); pics[n] = im; out[n] = [0, 0, w, h, round(x / k - fx, 1), round(y / k - fy, 1), round(1 / k, 3)]
             q = al[:max(4, h // 9), :, 0].sum(0); hx[n] = 0 if p == 'card' else int(round((float((q * np.arange(w)).sum() / q.sum()) + x) / k - fx))
-            if s: hx[n] = -hx[p + '0']   # the rival's pennant is not his head
+            if s and p != 'card': hx[n] = -hx[p + '0']   # the rival's pennant is not his head
             if p == 'stand' and not s: top = max(top, (fy - y / k) / 220 / .956)
             if p not in AIR:
                 q = np.clip(np.fromfile(tag(p, s) + '.sh', np.float32).reshape(sh, sw) * 1.12, 0, .93); X_, Y_ = np.meshgrid(np.arange(sw), np.arange(sh)); e = np.clip(np.minimum(X_, Y_) / 14., 0, 1) * np.clip((sh - 1 - Y_) / 14., 0, 1) * np.clip((sw - 1 - X_) / (.5 * sw), 0, 1)   # the long shadow of the low lamp fades out instead of being cut
