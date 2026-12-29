@@ -132,9 +132,9 @@ const SceneTable = host => {
   function numbers() {   // an enamel plate with its number on every car: the line under the picture says "car 2"
     if (!REAL) return; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); for (let c = 0; c < A.C.length; c++) if (!(glow > 0 && lamp && lamp.some(l => l.car === c && l.up))) plate(c);   // a lit roof carries the number itself
   }
-  function tags() {   // paper price tags on the sill: only for the loot I can reach, while I plan
+  function tags() {   // paper price tags on the sill: only for the loot I can reach and the tins, while I plan
     if (document.body.dataset.mode !== 'plan') return; const near = V.b.filter(b => !b.seat).map(b => key(b.car, b.roof));
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); const px = Math.max(14, Math.min(26, page(A.C[1])[2] * .235)), rows = {}; ctx.font = `${px}px Bree,Georgia,serif`; lay().tags.filter(g => near.includes(g.k)).forEach(g => (rows[g.k] = rows[g.k] || []).push(g));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); const px = Math.max(14, Math.min(26, page(A.C[1])[2] * .235)), rows = {}; ctx.font = `${px}px Bree,Georgia,serif`; lay().tags.filter(g => near.includes(g.k) || /1000/.test(g.t)).forEach(g => (rows[g.k] = rows[g.k] || []).push(g));
     Object.values(rows).forEach(R => { const c = R[0].k >> 1; let right = page([A.C[c][0] + (c ? -1.08 : .3), R[0].y, R[0].z])[0]; const y = page([0, R[0].y, R[0].z])[1], T = R.map(g => { const w = ctx.measureText(g.t).width + px * .8, x = Math.max(page([g.x, g.y, g.z])[0], right + w / 2 + 2); right = x + w / 2; return [g.t, x]; }), over = Math.max(0, right - page([A.C[c][0] + 1.56, R[0].y, R[0].z])[0]); T.forEach(t => label(t[0], t[1] - over, y, px, '#fff3d6', '#2a2030', '#a8324a')); });
   }
   const beside = f => [nowB, hurt].some(i => { const g = figs[i]; if (!g || g === f || !V.b[i].seat || !g.at) return false; const a = page(f.at), b = page(g.at); return Math.abs(a[0] - b[0]) < (W < 900 ? 64 : W * .06) && Math.abs(a[1] - b[1]) < a[2] * 1.5; });   // a named rival stands here: my sign makes room
