@@ -2,11 +2,11 @@
 from real import *
 from people import locks,hands
 def gunner():
-    m=Man();m.q=.315;RED=(120,26,30);PANT=(40,46,56);DARK=(44,42,42);SK=(206,156,128);VIO=(205,70,255);WEB=(32,34,40);ch=one(CH);STEEL=(108,114,126)
+    m=Man();m.q=.305;RED=(120,26,30);PANT=(40,46,56);DARK=(44,42,42);SK=(178,130,104);VIO=(205,70,255);WEB=(32,34,40);ch=one(CH);STEEL=(108,114,126)
     S0=[(-.105,1.43,.100),(-.03,1.505,.105),(.06,1.475,.108),(.120,1.385,.112),(.142,1.28,.115),(.134,1.17,.136),(.06,1.10,.175),(-.05,1.095,.174),(-.135,1.13,.120)]
     TP=lambda y:[m.J*A(1,1,-1)+A(.085*np.cos(t),y+.030*np.cos(t),.082*np.sin(t)) for t in np.linspace(0,2*np.pi,13)]
     breeches(m,PANT,5400,32,1.0,.007,1.05,extra=lambda q:sum(press(q,TP(y),.014,.005) for y in(-.115,-.200))*(q[:,2]<0));cargo(m,(44,50,60),(38,44,54),400,(1,));laced(m,DARK,(26,24,24),1700,.365,1.04,(40,40,42));w2=lambda v:(np.where(v[:,2]>0,SR,SL),)*2+(1.,)
-    kf=lambda p:(lambda q:(lambda e:np.maximum(np.maximum(np.abs(np.hypot(e[:,0]+.058,e[:,2])-.082)-.007+.0,np.abs(e[:,1])*.62+np.abs(e[:,2])*.95-.062),np.abs(e[:,1])-.074)-.004*np.clip(1-np.abs(e[:,2])/.012,0,1))(q-m.K-A(.050,0,0)))(side(p));m.add('pad',kf,(-.02,.39,-.21),(.15,.61,.21),.0056,560,w2,STEEL,METAL)
+    kf=lambda p:(lambda q:(lambda e:np.maximum(np.maximum(np.abs(np.hypot(e[:,0]+.058,e[:,2])-.082)-.007+.0,np.abs(e[:,1])*.62+np.abs(e[:,2])*.95-.062),np.abs(e[:,1])-.074)-.004*np.clip(1-np.abs(e[:,2])/.012,0,1))(q-m.K-A(.050,0,0)))(side(p));m.add('pad',kf,(-.02,.39,-.21),(.15,.61,.21),.0056,560,w2,(64,68,78),HARD)
     for dy in(.042,.0,-.042):over(m,m.fP0,'kneestrap',lambda p,dy=dy:np.maximum(np.abs(p[:,1]-m.K[1]-dy)-.0120,p[:,0]-.045),.0060,(-.12,m.K[1]+dy-.02,-.23),(.09,m.K[1]+dy+.02,.23),.0070,230,w2,(92,48,96) if dy else WEB,LEATHER)
     bw=lambda v:(np.where(v[:,2]>0,OR,OL),np.where(v[:,2]>0,SR,SL),1-ss(.09,.17,v[:,1]))
     for y in(.130,.215,.290):   # three broad boot straps, each with its buckle plate
@@ -34,14 +34,14 @@ def gunner():
     cl=lambda p:colr(p)+lump(p,15,35)*.0012;m.add('collar',cl,(-.17,1.42,-.17),(.16,1.59,.17),.0066,1300,ch,RED,LEATHER);ct=np.linspace(.74,2*np.pi-.74,30)
     for dy,cc,rr in((-.001,(52,34,40),.0062),(.016,(62,14,18),.0024)):m.line(cl,[A(-.010+.121*np.cos(t),1.440+.104+.014*np.cos(t)-dy,.121*np.sin(t)) for t in ct],rr,ch,cc,LEATHER,.02,.9)
     for s in(1,-1):g=on_skin(cl,[A(.075,1.50,.088*s)],.003)[0];m.add('stud',lambda p,g=g:ball(p,g,.0068),g-.015,g+.015,.0045,40,ch,(70,255,235),LIGHT)
-    f,HH,FH=visage(m,dict(jaw=.94,chin=.95,nose=.92),SK,3400,1.03,brow=(24,22,26),iris=(70,60,80));C=hc(0,0,0,1.03)
+    f,HH,FH=visage(m,dict(jaw=.94,chin=.95,nose=.92,squint=.10,heavybrow=.12,dirt=.35,seed=7),SK,3400,1.03,brow=(24,22,26),iris=(70,60,80));C=hc(0,0,0,1.03)
     def mask(p):   # the cloth over nose and mouth: it hangs from the ears to the knot, falls in folds to a point
         d=U(FH(p)-.55,egg(p,(3.2,-5.6,0),(8.0,6.2,6.6)),1.);d=U(d,path(p,[A(5.,-9.,0),A(9.2,-19.,0)],[5.2,.7]),1.5)
         for P,h in(([(9.8,-2.6,0),(8.5,-3.8,3.5),(3,-3.4,6.6),(-4,-2.8,6.8)],.40),([(9.6,-4.6,-.6),(7.6,-6.4,-3.6),(2,-5.6,-6.8),(-4,-4,-6.8)],.42),([(9.4,-6.2,.6),(6.5,-8.4,4.2),(1,-7.6,6.8)],.40),([(9.2,-7.6,-.8),(6.5,-10.2,-4.0),(1,-9.6,-6.2)],.40),([(9.0,-9.4,.5),(7.5,-12.,3.2),(3.5,-12.5,5.)],.38),([(8.9,-11.2,0),(8.6,-14.,-1.6),(6.5,-14.8,-3.6)],.34),([(8.6,-2.2,-3.),(4,-1.8,-6.2),(-2,-1.8,-7.2)],.34)):d+=tuck(p,P,(0,-.95,0),.55,h)
         return np.maximum(d,np.maximum(p[:,1]-(-1.0-.12*np.abs(p[:,2])-.10*np.maximum(-p[:,0],0)+.25*np.maximum(p[:,0]-7,0)),-19-p[:,1]+.9*np.maximum(5-p[:,0],0)))
-    SC=(142,24,28);m.add('scarf',HH(mask),C+A(-.14,-.225,-.11),C+A(.14,.01,.11),.0062,1900,lambda v:(HD,CH,ss(1.47,1.55,v[:,1])),SC,CLOTH)
+    SC=(98,20,22);m.add('scarf',HH(mask),C+A(-.14,-.225,-.11),C+A(.14,.01,.11),.0062,1900,lambda v:(HD,CH,ss(1.47,1.55,v[:,1])),SC,CLOTH)
     kn=HH(lambda p:np.minimum(egg(p,(-9.8,-2.6,0),(1.5,1.4,1.7)),U(cone(p,(-10,-2.8,.5),(-15.6,-1.0,3.4),.6,1.3),cone(p,(-10,-3,-.5),(-14.6,-7.0,-2.4),.6,1.3),.3))+lump(p,.35,36)*.18);m.add('scarf',kn,C+A(-.19,-.10,-.06),C+A(-.07,.03,.07),.0052,380,one(HD),SC,CLOTH)
-    locks(m,HH,FH,tufts(3,150,3.4,6.6,lambda d:(.55*d[0]+.35,.55+.45*d[1],.85*d[2]) if d[1]>.12 else (-.45,-.8,.35*d[2]),.98,lambda d:d[1]<.30 and d[0]>-.30,.9),(34,36,42),3000,base=SCALP,k=.18,h=.0040)
+    under(m,HH,(20,21,26));strands(m,3,190,((34,36,44),(24,25,31),(46,49,60),(28,30,36)),lambda d:(.50+.5*d[0],.80+.3*d[1],.75*d[2]) if d[1]>.10 else (-.35,-.9,.3*d[2]),(3.6,7.6),1.03,.72,lambda d:d[1]<.34 and d[0]>-.30,lift=1.4)
     bf=lambda p:egg(p,(-.75,3.0,0),(10.6,10.2,8.35));m.add('band',HH(lambda p:np.maximum(bf(p),np.abs(p[:,1]-5.3-.09*p[:,0])-1.05)),C+A(-.13,.01,-.10),C+A(.12,.10,.10),.0058,420,one(HD),(40,42,50),LEATHER)
     gb=lambda p:np.maximum(egg(p,(-.4,4.6,0),(11.7,8.0,8.8)),np.maximum(np.abs(p[:,1]-6.3)-1.95+.35*np.exp(-(p[:,2]/1.)**2),np.maximum(4.6-p[:,0],np.abs(p[:,2])-6.0)));hole=lambda p:np.maximum(np.abs(np.abs(p[:,2])-2.9)-2.15,np.abs(p[:,1]-6.3)-1.25);m.add('goggle',HH(lambda p:cut(gb(p),np.maximum(hole(p),-(egg(p,(-.4,4.6,0),(11.0,7.5,8.2)))),.15)),C+A(.03,.03,-.075),C+A(.13,.10,.075),.0044,560,one(HD),(58,62,72),HARD)
     m.add('glass',HH(lambda p:np.maximum(egg(p,(-.4,4.6,0),(11.25,7.7,8.4)),np.maximum(hole(p)-.1,4.8-p[:,0]))),C+A(.03,.03,-.075),C+A(.13,.10,.075),.0048,200,one(HD),(58,120,140),EYE)

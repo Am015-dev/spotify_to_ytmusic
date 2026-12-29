@@ -31,7 +31,7 @@ open(os.path.join(D, 'rumpus-cup.html'), 'w', encoding='utf-8').write(out)
 open(os.path.join(D, 'x.js'), 'w', encoding='utf-8').write('\n'.join(re.findall(r'<script[^>]*>(.*?)</script>', out, re.S)))
 # the lamp-lit table (film/, ?look=lamp): a test page of its own, games/rumpus-cup/ knows nothing of it. python3 build.py --lamp
 if '--lamp' in sys.argv:
-    F = os.path.join(D, 'film'); T = os.path.join(SP, '..', 'games', 'test', 'rumpus-lamp'); AR = os.path.join(T, 'lamp');   # the pictures live only there: film/bake/pack.py writes them
+    F = os.path.join(D, 'film'); T = os.path.join(SP, '..', 'games', 'test', 'rumpus-lamp'); AR = os.path.join(T, 'lamp');   # the pictures live only there: film/studio/studio.py makes the table and the figures by code, film/bake/title.py made the title
     art = sorted(glob.glob(os.path.join(AR, '*.webp'))); d = json.load(open(os.path.join(AR, 'lamp.json'))); d['fx'] = json.load(open(os.path.join(AR, 'fx.json')))
     d['v'] = hashlib.md5(b''.join(open(p, 'rb').read() for p in art)).hexdigest()[:8]; same = dict(beginner='pig', regular='cod', lookout='crab', oven='toaster', cousin='auntie'); d['c'] = {i: same.get(i, i) for i in {c['id'].removesuffix('S') for c in json.loads(rd(os.path.join(D, 'content/cards.json')))['cards']} if same.get(i, i) in d['f']}
     q = out.replace('media/', '../../rumpus-cup/media/').replace("'models/", "'../../rumpus-cup/models/"); a = "<script>if(!/[?&]look=/.test(location.search))location.replace('?look=lamp'+location.search.replace('?','&'));window.RC_LAMP=/[?&]look=lamp/.test(location.search)?%s:null;if(window.RC_LAMP)document.documentElement.className='lamp'</script>" % json.dumps(d, separators=(',', ':'))
