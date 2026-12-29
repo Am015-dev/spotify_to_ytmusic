@@ -39,7 +39,7 @@
 .lamp .offer .slab{min-height:120px;align-self:start}.lamp .offer .pic .fi{width:112%;margin-left:-6%}.lamp .offer .tx{min-height:34px;display:grid;place-items:center}.lamp .offer .nm{font-size:15px;line-height:.95}.lamp .offer .disc{top:10px;width:30px;height:30px;font-size:20px}
 .lamp [data-step=pick] .knw,.lamp [data-step=pay] .knw{position:absolute;left:6px;right:6px;bottom:calc(100% - var(--ty) - 417*var(--u));top:auto;background:none;box-shadow:none;margin:0;padding:0;gap:0;align-items:flex-end;justify-content:center}.lamp :is([data-step=pick],[data-step=pay]) .knw>.fa{display:none}.lamp :is([data-step=pick],[data-step=pay]) .knw>b{position:absolute;left:0;right:0;bottom:calc(100% + 2px);width:auto;text-align:center;color:#ecd2ff;font-size:17px;text-shadow:0 1px 3px #000}.lamp :is([data-step=pick],[data-step=pay]) .knw button{width:64px;flex:0 1 64px;height:66px}.lamp :is([data-step=pick],[data-step=pay]) .knw .disc{width:24px;height:24px;font-size:16px;background:#7a4a9a;color:#fff1cf;box-shadow:0 1px 3px #000a}
 }
-@media(max-width:899px) and (max-height:760px){.lamp body[data-scr=draft]{--ty:-6px}.lamp .pi{min-height:96px}}
+@media(max-width:899px) and (max-height:799px){.lamp body[data-scr=draft]{--ty:-6px}.lamp .pi{min-height:96px}}
 @media(min-width:900px){.lamp .offer{max-height:calc(40*var(--u))}.lamp .offer .slab{min-height:0}.lamp .offer .pic{flex:1 1 0;display:grid;place-items:end center}.lamp .offer .pic .fi{height:100%;width:100%;object-fit:contain;object-position:50% 100%}.lamp .offer .tx{align-self:center;padding:6px 18px 3px;min-width:60%}.lamp .offer .nm{font-size:24px}.lamp .offer .disc{left:12%;top:20%}.lamp #main>.pi{width:min(620px,100%);align-self:center;min-height:92px;flex:none}.lamp .pi .btn{min-height:46px}}
 .lamp [data-scr=match] #top .places .pl.on{background:#cdb2ea}
 @media(max-width:899px){.lamp body[data-scr=match]:not(.turns){--du:58px}}
@@ -50,7 +50,7 @@
 .lamp .offer .tx{background:none}.lamp .offer .nm{color:#fff1cf;text-shadow:0 2px 0 #2a1208,0 0 5px #000,0 0 9px #000c}.lamp .offer .sel .tx{background:var(--gold)}.lamp .offer .sel .nm{color:var(--ink);text-shadow:none}
 @media(max-width:899px){.lamp .fig .fi{width:54px;height:54px;position:absolute;top:0;left:50%;margin-left:-27px}.lamp .fig span{top:52px;min-height:29px;display:grid;place-items:center;padding-top:2px}}
 .lamp .offer{background:linear-gradient(#0000 calc(100% - 38px),#24130bf0 0);border-radius:12px}.lamp [data-step=pick] #app:has(.pi.on) #deck h2{visibility:hidden}
-@media(max-width:899px) and (min-height:761px){.lamp [data-step=pick] .offer,.lamp [data-step=pay] .offer{bottom:calc(100% - var(--ty) - 1078*var(--u))}}
+@media(max-width:899px) and (min-height:800px){.lamp [data-step=pick] .offer,.lamp [data-step=pay] .offer{bottom:calc(100% - var(--ty) - 1078*var(--u))}}
 /* after a match the window lies low: the winners cheer on the raft above it */
 @media(max-width:899px){.lamp body[data-scr=after] #win:has(.gd){place-items:end center;padding-bottom:26px;background:linear-gradient(#34122600 45%,#1a0a14e6 62%)}}
 .lamp .own{position:absolute;left:0;right:0;top:-30px;font-size:14px;line-height:1.05;text-align:center;color:#cfe8a0;text-shadow:0 1px 3px #000,0 0 6px #000}
@@ -85,9 +85,9 @@
 /* what the number means, once on my shelf too */
 .lamp .shelf:not(.packed) .fig:first-child .disc::before{content:"strength";position:absolute;left:0;bottom:calc(100% + 1px);font:700 13px/1 var(--read);color:#fff1cf;text-shadow:0 1px 3px #000,0 0 6px #000}}
 
-/* a card is touched, phone: its sentence stands in its own panel, over the button, and the strip below gives its place; the rival's row comes only now, those it beats lie down */
+/* a card is touched, phone: the line below says what it does (never hidden, never said twice); the rival's row comes only now, those it beats lie down */
 .lamp .pi .sy{display:none}.lamp .knw .down .fi{rotate:98deg;translate:0 13px;filter:brightness(.55)}.lamp .knw .down .disc{opacity:.6}
-@media(max-width:899px){.lamp .pi .sy{display:block;font-size:17px}.lamp [data-step=pick] #main{overflow:visible}.lamp [data-step=pick] .pi.on{margin-bottom:-51px;position:relative}.lamp [data-step=pick] #app:has(.pi.on) #line{opacity:0}.lamp [data-step=pick] #app:has(.pi.on) .hb{visibility:hidden}.lamp [data-step=pick] #app:not(:has(.pi.on)) .knw{visibility:hidden}}
+@media(max-width:899px){.lamp [data-step=pick] #app:not(:has(.pi.on)) .knw{visibility:hidden}}
 
 /* newcomers: a star = this card has an effect; the number of copies stands with the name; "strength" never over the count of names */
 .star{color:#c23a1c;font-family:var(--read);font-weight:700}.lamp .offer .pic .star,.lamp .tile .star{position:absolute;z-index:1;display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#c23a1c;color:#ffe9a0;font-size:16px;line-height:1;box-shadow:0 1px 3px #000a}.lamp .tile .star{right:3px;top:3px}.lamp .offer .pic .star{left:3px;top:42px}
@@ -99,7 +99,7 @@
 @media(min-width:900px){.lamp .shelf[data-over]::after{top:auto;bottom:-24px}}
 /* small phones: the five stand higher, the panel keeps only what decides */
 @media(max-width:899px) and (max-height:690px){.lamp body[data-scr=draft]{--ty:-44px}.lamp .pi.on p:first-child{display:none}.lamp .pi .sy,.lamp .pi .fx{font-size:16px;line-height:1.05}}
-@media(max-width:899px) and (max-height:600px){.lamp body[data-scr=draft]{--ty:-81px}.lamp [data-step=pick] .knw,.lamp [data-step=pay] .knw{display:none}.lamp .pi{padding:5px 10px 4px}.lamp .pi .btn{min-height:40px;padding:4px 8px 2px;margin-top:3px}.lamp [data-step=pick] .pi.on{margin-bottom:-39px;min-height:0}.lamp .pi .sy,.lamp .pi .fx{font-size:15px}.lamp .offer .own{font-size:12px}}
+@media(max-width:899px) and (max-height:600px){.lamp body[data-scr=draft]{--ty:-93px}.lamp [data-step=pick] .knw,.lamp [data-step=pay] .knw{display:none}.lamp .pi{padding:5px 10px 4px}.lamp .pi .btn{min-height:40px;padding:4px 8px 2px;margin-top:3px}.lamp [data-step=pick] .pi.on{min-height:0}.lamp .pi .sy,.lamp .pi .fx{font-size:15px}.lamp .offer .own{font-size:12px}}
 @media(max-width:899px) and (min-height:691px) and (max-height:760px){.lamp [data-step=pick] .knw{display:flex}}
 
 .lamp :is([data-step=pick],[data-step=pay]) .knw>b{white-space:nowrap}
