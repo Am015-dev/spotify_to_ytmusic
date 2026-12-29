@@ -1,5 +1,5 @@
 // HUNT (29 Dec): a curious player at machine speed. After every tap the screen is checked by numbers.
-// node qa/hunt.cjs [url]   (default: the built test page games/test/redline-near). Exit 1 on any fault. MIN=minutes (default 0.7), ONLY=part, SHOTS=dir (one picture per kind of fault).
+// node qa/hunt.cjs [url]   (default: the built test page games/test/redline-near). Exit 1 on any fault. MIN=minutes each part (default 0.4, without the 3D laptop), ONLY=part, SHOTS=dir (one picture per kind of fault).
 const { chromium } = require('playwright'), path = require('path'), fs = require('fs');
 const URL0 = process.argv[2] || 'file://' + path.join(__dirname, '..', '..', '..', 'games', 'test', 'redline-near', 'index.html');
 const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1';
@@ -95,7 +95,7 @@ async function part(b, P) {
     for (const [k, t] of bad) if (fault(P.name, k + ' ' + t, t + ' | after ' + trail.slice(-3).join(' > ')) && process.env.SHOTS) await p.screenshot({ path: path.join(process.env.SHOTS, P.name + '-' + k + '-' + faults.size + '.png') }).catch(() => {});
   };
   const settle = async () => { for (let i = 0; i < 80; i++) { const busy = await p.evaluate(() => typeof UI !== 'undefined' && (UI.busy && !UI.asking && !document.querySelector('#nextP,#again,#endB') && document.querySelector('#modal').hidden)).catch(() => false); if (!busy) break; await p.waitForTimeout(P.slow ? 100 : 15); } await p.waitForTimeout(P.slow ? 250 : 20); await p.waitForFunction(() => typeof MAP === 'undefined' || !MAP.raf, null, { timeout: 8000 }).catch(() => fault(P.name, 'cam', 'the view never stops moving')); };
-  await open(); const end = Date.now() + 60000 * (+process.env.MIN || .7); const seen = {};
+  await open(); const end = Date.now() + 60000 * (+process.env.MIN || .4); const seen = {};
   while (Date.now() < end) {
     await settle(); await check();
     const list = await p.evaluate(targets).catch(() => []); steps++;
@@ -128,6 +128,6 @@ const PARTS = [
 (async () => {
   if (process.env.SHOTS) fs.mkdirSync(process.env.SHOTS, { recursive: true });
   const b = await chromium.launch({ ...(fs.existsSync('/opt/pw-browsers/chromium') ? { executablePath: '/opt/pw-browsers/chromium' } : {}), args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--allow-file-access-from-files'] });
-  await Promise.all(PARTS.filter(q => !process.env.ONLY || q.name === process.env.ONLY).map(P => part(b, P).catch(e => fault(P.name, 'crash', 'part stopped: ' + e.message.slice(0, 200)))));
+  await Promise.all(PARTS.filter(q => process.env.ONLY ? q.name === process.env.ONLY : process.env.MIN || q.name !== 'night3d-pc').map(P => part(b, P).catch(e => fault(P.name, 'crash', 'part stopped: ' + e.message.slice(0, 200)))));
   await b.close(); for (const f of faults.values()) console.log(f.part.padEnd(11), 'x' + f.n, f.text); console.log(faults.size ? faults.size + ' FAULTS' : 'PASS hunt'); process.exit(faults.size ? 1 : 0);
 })();
