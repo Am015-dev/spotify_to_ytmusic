@@ -49,8 +49,10 @@ const ps=F.post;F.post=function(S,dt){ps.apply(this,arguments);if(!on())return;c
     else if(e._fx!=null){e.x=e._fx;e.vx=0;e.z=m.cz=0;}
     else if(e._st){e._up=stairUp(e.x);e._sd=.45*ss(0,.5,e._up);if(e._up>0)e.z=m.cz=0;else if(e.x<FG.STAIR.x-20){e._st=0;e._sd=e._up=0;}}
     else if(m.b0!=null&&e._sd>0)e._sd=1.7*(1-ss(0,1,S.time-m.b0));
-    if(m.tag&&!e._hid){e._left=tall()&&!m.nr&&m.ph!=='free';if(e._left){const z=leftZ(e);e.z=m.cz=e.z+clamp(z-e.z,-1.4*dt,1.4*dt);}}   // who broke out at the side stays on that side until his first blow
-    if(e.id==='shound'&&tall()){e._left=m.ph!=='round';if(e._left&&m.ph!=='free')e.z=m.cz=e.z+clamp(leftZ(e)-e.z,-1.4*dt,1.4*dt);}   // it leaps from the houses' side: it waits there too, else it crosses behind Kai in the dark just before the leap
+    if(e.id==='guard'&&!m.split&&m.tag&&!m.nr&&tall()&&e.state==='wind')e.z=m.cz=e.z+clamp(P.z-.22-e.z,-.5*dt,.5*dt);
+    else if(e.id==='guard'&&!m.split&&(m.nr||!m.tag||!tall())&&(/^(wait|near|hold)$/.test(m.ph)||e.state==='wind')){const z=P.z>.72?P.z-.42:P.z+.28;e._left=false;e.z=m.cz=e.z+clamp(z-e.z,-1.2*dt,1.2*dt);}   // from his second blow on the shield man shows it at Kai's free side: at the left, so near, he stood half outside the picture
+    else if(m.tag&&!e._hid){e._left=tall()&&!m.nr&&m.ph!=='free';if(e._left){const z=leftZ(e);e.z=m.cz=e.z+clamp(z-e.z,-1.4*dt,1.4*dt);}}   // who broke out at the side stays on that side until his first blow
+    if(e.id==='shound'&&tall()){e._left=m.ph!=='round';if(e._left&&m.ph!=='free')e.z=m.cz=e.z+clamp(leftZ(e)+.10-e.z,-1.4*dt,1.4*dt);}   // it leaps from the houses' side: it waits there too, else it crosses behind Kai in the dark just before the leap
     if(m.split&&m.ph!=='free')e._left=m.split<0,e.z=m.cz=clamp(e.z+clamp((m.split<0?tall()?leftZ(e):.42:.98)-e.z,-1.4*dt,1.4*dt),0,1);}
   /* a shot from above comes down to where he stands, his own goes up */
   for(const b of S.eb)if(b.src==='gunner'){if(b._g===undefined){b._g=S.E.find(e=>!e.dead&&e._fx!=null&&abs(e.x-b.x)<90)||null;b._d=Math.max(60,abs(b.x-P.x));b._gx=b.x;}

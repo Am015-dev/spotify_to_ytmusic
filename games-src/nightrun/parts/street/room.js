@@ -14,11 +14,11 @@ const R=F.RM={WIDE:22.5*M,FAR:15.3*M,COME:3,THREAT:.8,RANGE:8*M,THROW:1.35,SLOW:
   EYE:3.95,OFF:.97,SIDE:.09,OUT:6,FAN:[-6.2,-.2,4.6,-11]};   // the eye stands EYE metres behind him and OFF to his right; each man walks on his own ray of that fan (degrees), so nobody hides behind Kai or another man
 // a phone held upright has room for the attacker and one more beside Kai; the group for the bomb stands behind, all three fit
 R.max=()=>{const L=F._in.L();return L&&L.mode==='port'?2:3;};R.FAN2=[-6.2,2.2,4.6,-11];R.FAN3=[-6.2,-1.7,4.6,-11];
-F.BRAKE=Q.get('brake')==='0'?0:[.18,.18];   // .15 to stop: 139 of 160 good robots arrive, .18: 149, none: 144
-  // seconds to stop from a run and to turn round in it (foot.js brakes); ?brake=0 = in one picture, as before
+F.BRAKE=Q.get('brake')==='1'?[.18,.18]:0;   // ?brake=1: seconds to stop from a run and to turn round in it (foot.js brakes). Off: play-judge is red with it (proof/move/OPEN.md 1). Good robots arriving of 160: .15 to stop 139, .18: 149, off 144
 const Pz=()=>F.S.P.z==null?.6:F.S.P.z;
 // his lane (0 = houses, 1 = front, 4.2 m wide) from his ray and his distance
-const NEAR={rusher:2.7,guard:2.6,heavy:4.3,shound:4.2,sninja:3.4},SLOWV=95,HOLD=.8,FG=()=>F.FG&&F.ROOM;   // fights.js: he walks up slowly, stands and shows the blow for .8 s with a sound, only then his own ai strikes
+const NEAR={rusher:2.7,guard:2.6,heavy:4.3,shound:4.2,sninja:3.4},SLOWV=95,HOLD=.8,REEL=2.8*M,CREEP=1.95*M,first=m=>m.tag&&!m.nr&&R.max()<3,FG=()=>F.FG&&F.ROOM;   // REEL: the shield man goes back that far after his blow, blocked or not, so he stands beside Kai in the picture and not behind him; CREEP: so near he comes behind the shield while he winds up; first = his first blow out of the garage, on a phone: he shows it from 3.6 m, where one sees all of him at the left, and comes on faster
+  // fights.js: he walks up slowly, stands and shows the blow for .8 s with a sound, only then his own ai strikes
 const lane=(m,d)=>clamp(Pz()+(Math.tan((m.pack?R.FAN3:R.max()>2?R.FAN:R.FAN2)[Math.min(3,m.r||0)]*Math.PI/180)*(d/M+R.EYE)+R.OFF)/4.2,0,1);
 // with room he can shoot longer before they are there: more of them, not nearer ones [beat, foe, seconds later]
 const MORE=[[2,'rusher',.5],[2,'rusher',1.6],[4,'rusher',1.2],[6,'rusher',1.4],[10,'rusher',1],[10,'rusher',3.4],[13,'rusher',1.5]];for(const[i,id,t]of MORE)F.WAY.BEATS[i].more=(F.WAY.BEATS[i].more||[]).concat([[id,t]]);
@@ -51,15 +51,16 @@ for(const id in R.RING){const d=FE[id];if(!d||d._room)continue;d._room=1;const a
   if(m.ph==='come'){if(!m.v)m.v=clamp((d-m.ring)/R.COME,120,270);v=-s*m.v;if(d<=m.ring){m.ph='threat';m.t=0;e._thr=S.time+R.THREAT;}}
   else if(m.ph==='threat'){if(m.t>=R.THREAT){m.ph=id==='gunner'?'shoot':'wait';m.w=S.time;m.t=0;}}
   else if(m.ph==='hid'){if(m.t>=F.FG.HID||d<3.8*M)F.FG.burst(e,m);}
-  else if(m.ph==='near'){const to=NEAR[id]*M,vm=d<to?170:SLOWV,h=S.time-(m.nt||0)<.2?S.time-m.nt:dt;if(m.t<=dt*1.5)m.nx=e.x;m.nt=S.time;m.nx+=clamp((P.x+s*to-m.nx)*4,-vm,vm)*h;e.x=m.nx;e.vx=-s*vm;   // he walks into the fire: hits shake him, they do not hold him off for ever
+  else if(m.ph==='near'){const to=(id==='guard'&&first(m)?3.6:NEAR[id])*M,vm=d<to?170:SLOWV,h=S.time-(m.nt||0)<.2?S.time-m.nt:dt;if(m.t<=dt*1.5)m.nx=e.x;m.nt=S.time;m.nx+=clamp((P.x+s*to-m.nx)*4,-vm,vm)*h;e.x=m.nx;e.vx=-s*vm;   // he walks into the fire: hits shake him, they do not hold him off for ever
     if(abs(d-to)<14||m.t>4){m.ph='hold';m.t=0;m.h0=S.time;e._thr=S.time+HOLD;if(window.FTX)FTX.play('threat');}return;}
-  else if(m.ph==='hold'){if(S.time-m.h0>=HOLD){m.ph='free';m.f0=S.time;}}
+  else if(m.ph==='hold'){if(S.time-m.h0>=HOLD){m.ph='free';m.f0=S.time;if(id==='guard'){e.state='wind';e.sT=0;e.facing=-s;e.cd=0;}}}
   else if(m.ph==='round'){v=s*250;if(dx*s>0&&d>=m.ring*.8||m.t>3){m.ph='wait';m.w=S.time;}}
   else{sway(e,m,dt);const w=P.x+s*(m.ring+m.rx)-e.x;v=clamp(w*1.6,d<3.6*M?-230:-120,d<3.6*M?230:120);if(abs(w)<6)v=0;}
   const lo=S.camX+e.w/2,hi=S.camX+F.ROOM-e.w/2;e.x=clamp(e.x+v*dt,Math.min(lo,e.x),Math.max(hi,e.x));e.vx=v;};}
 function sway(e,m,dt){m.rt-=dt;if(m.rt<=0){m.rt=rnd(1,2);m.rx=rnd(-.35,.35)*M;}}
 const ps=F.post;F.post=function(S,dt){if(ps)ps.apply(this,arguments);if(F.ROOM&&!alive())F.ROOM=0;if(!on())return;const P=S.P;if(S.kills!==S._rmK){S._rmK=S.kills;S._rmD=S.time;}
-  for(const e of S.E){const m=e._rm;if(m&&!e.dead&&m.ph!=='free'){const z0=m.cz==null?e.z:m.cz,rd=m.ph==='round'&&abs(e.x-P.x)<2.6*M,z=rd?(Pz()>.5?Pz()-.5:Pz()+.5):lane(m,near(e)),k=(rd?1.1:.55)*dt;e.z=m.cz=z0+clamp(z-z0,-k,k);}else if(m){m.cz=e.z;const d=e.x-P.x;if(!e.dead&&!busy(e)&&abs(d)<(R.OFF_[e.id]||62))e.x+=sgn(d)*Math.min((R.OFF_[e.id]||62)-abs(d),170*dt);}   // between blows nobody stands inside Kai
+  for(const e of S.E){const m=e._rm;if(m&&!e.dead&&m.ph!=='free'){const z0=m.cz==null?e.z:m.cz,rd=m.ph==='round'&&abs(e.x-P.x)<2.6*M,z=rd?(Pz()>.5?Pz()-.5:Pz()+.5):lane(m,near(e)),k=(rd?1.1:.55)*dt;e.z=m.cz=z0+clamp(z-z0,-k,k);}else if(m){m.cz=e.z;const d=e.x-P.x,g=e.id==='guard'&&FG(),back=g&&(e.open||e.state==='rest'),o=back?REEL:R.OFF_[e.id]||62;if(!e.dead&&!busy(e)&&abs(d)<o)e.x+=sgn(d)*Math.min(o-abs(d),(back?e.open?300:190:170)*dt);
+      if(g&&!e.dead&&e.state==='wind'&&abs(d)>CREEP)e.x-=sgn(d)*Math.min(abs(d)-CREEP,(first(m)?210:90)*dt);}   // between blows nobody stands inside Kai
     
     if(e.boss&&!e.dead&&/^(in|walk)$/.test(e.state)&&abs(e.x-P.x)>5.2*M)e.x+=sgn(P.x-e.x)*130*dt;}   // the doorman crosses the same 14 m on his feet, not in 8 s
   for(const b of S.pb){if(b._x0==null){b._x0=b.x;if(b.kind==='bul'&&F.FG)b.life=Math.max(b.life,R.RANGE/Math.max(1,abs(b.vx))+.05);}   // the ball died of its age at 6 m

@@ -69,7 +69,8 @@ ST.hook.step=function(S,dt,env){const pr=S.pr;if(S.way)S.pr=pr.filter(solid);   
   if(b&&P.x>=b.x&&(b.bar||free())){W.next++;W.log.t.push([W.next-1,+S.time.toFixed(1)]);
     if(b.e){for(const [i,[id,t,left]] of (F.ROOM&&b.more?b.e.concat(b.more):b.e).entries())W.q.push({id,at:S.time+t,left,b,how:F.FG&&F.ROOM&&b.how&&b.how[i]});if(b.hold)W.lock={cam:Math.min(vw<500?Math.max(S.camX,P.x-vw*.2):S.camX+(F.ROOM?0:vw*.06),END-vw/2)};}}
   else if(b&&P.x>=b.x&&!W.lock)W.lock={cam:S.camX};   // nobody runs past a fight
-  if(W.q.length&&!S.bossOn)for(const q of W.q.slice())if(S.time>=q.at+(F.ROOM&&q.b.x===0?2.6:0)&&!(F.ROOM&&(S.E.filter(e=>!e.dead).length>=(q.b.pack&&q.id==='gunner'?3:F.RM.max())||S.kills&&S.time-S._rmD<1))){W.q.splice(W.q.indexOf(q),1);const e=foe(S,W,q.id,q.left,q.b);if(e&&q.how)F.FG.place(e,q.how,q.b);}
+  if(W.q.length&&!S.bossOn)for(const q of W.q.slice())if(S.time>=q.at+(F.ROOM&&q.b.x===0?2.6:0)&&!(F.ROOM&&(S.E.filter(e=>!e.dead).length>=(q.b.pack&&q.id==='gunner'?3:F.RM.max())||q.how!=='booth'&&S.kills&&S.time-S._rmD<1))){W.q.splice(W.q.indexOf(q),1);const e=foe(S,W,q.id,q.left,q.b);if(e&&q.how)F.FG.place(e,q.how,q.b);}
+  // who hides in the kiosk is there already: a second's wait let Kai run up to it, and he broke out at the edge of the picture
   {const l=S.E.filter(e=>!e.dead&&e.seen)[0];if(l)W.lastX=l.x;}
   if(W.lock&&free()){W.lock=null;W.go=S.time;const w=BEATS[W.next-1]&&BEATS[W.next-1].win;if(w&&!S.bossOn){W.won=S.time;const x=clamp(W.lastX||P.x+120,P.x+70,Math.max(P.x+70,Math.min(S.camX+vw-90,W.goal.x-320)));w.forEach((k,i)=>S.pk.push({k,x:x+i*115,y:FL-16,vy:0,t:0,on:true,fix:1,z:P.z}));IN.sfx('up');}}
   S.fever=0;   // no bar without a use
@@ -83,13 +84,13 @@ ST.hook.step=function(S,dt,env){const pr=S.pr;if(S.way)S.pr=pr.filter(solid);   
     else if(abs(d)>=m){q.over=0;if(q.side<0&&d>0){learnt(W,'jump');W.log.bars++;W.stuck=0;}q.side=sgn(d);}}
   if(W.stuck>4&&!W.lock&&free()){W.stuck=1;S.behind={until:S.time+1};W.q.push({id:'rusher',at:S.time+1,left:1,b:{}});}   // leaning on a barrier: a runner comes from behind
   /* lines: runners, shield men and big men step into Kai's line; his shots drift into the line of the foe they fly at */
-  for(const e of S.E){if(e.dead||e.boss||F.ROOM&&e._rm&&e._rm.ph!=='free'||/^(gunner|shound|sninja)$/.test(e.id)||e.z==null||abs(e.x-P.x)>320)continue;e.z+=clamp(Math.min(1,P.z+(F.ROOM?F.RM.SIDE*clamp((300-abs(e.x-P.x))/120,0,1):0))-e.z,-2.5*dt,2.5*dt);if(e._cirZ!=null)e._cirZ=e.z;}
+  for(const e of S.E){if(e.dead||e.boss||F.ROOM&&e._rm&&e._rm.ph!=='free'||F.FG&&F.ROOM&&e.id==='guard'&&e.state==='wind'||/^(gunner|shound|sninja)$/.test(e.id)||e.z==null||abs(e.x-P.x)>320)continue;e.z+=clamp(Math.min(1,P.z+(F.ROOM?F.RM.SIDE*clamp((300-abs(e.x-P.x))/120,0,1):0))-e.z,-2.5*dt,2.5*dt);if(e._cirZ!=null)e._cirZ=e.z;}
   for(const s of S.pb)if(!s._n){s._n=1;const v=sgn(s.vx);for(const e of S.E)if(!e.dead&&(e.x-P.x)*v>0&&(s.x-e.x)*v>0){s.x=e.x-v*4;if(e.z!=null)s.z=e.z;if(e.id==='shound')s.y=e.y-18;}}   // point blank the muzzle was behind him: no shot ever hit, the fight never ended
   for(const s of S.pb){let t=null,bd=1e9;for(const e of S.E){const dx=(e.x-s.x)*sgn(s.vx);if(!e.dead&&IN.hittable(e)&&dx>-10&&dx<bd){bd=dx;t=e;}}if(!t)for(const q of S.pr){const dx=(q.x-s.x)*sgn(s.vx);if(solid(q)&&q.hp>0&&dx>-10&&dx<Math.min(bd,420)){bd=dx;t=q;}}
     if(t&&t.z!=null){const k=Math.min(1,dt*abs(s.vx)/Math.max(30,bd-60));s.z+=(t.z-s.z)*k;if(t.id==='shound')s.y+=(t.y-18-s.y)*k;}}
   for(const p of S.pk)if(abs(p.x-P.x)<90)p.z=P.z;
-  /* guard holds as long as the key does (1.5 s at most) */
-  const g=S.gd;if(g){g.cap=1;if(!g.on)g._h=null;else{if(g._h==null)g._h=S.time;if(I.guard&&S.time-g._h<1.5)g.t0=Math.max(g.t0,S.time-.3);}}
+  /* guard holds as long as the key does (1.5 s at most; before the shield man until his blow has come: who raised it when the line said so stood bare again when it landed) */
+  const g=S.gd;if(g){g.cap=1;if(!g.on)g._h=null;else{if(g._h==null)g._h=S.time;if(I.guard&&(S.time-g._h<1.5||F.ROOM&&S.E.some(e=>e.id==='guard'&&!e.dead&&!e.open&&(e._rm&&e._rm.ph==='hold'||/^(wind|bash)$/.test(e.state)))))g.t0=Math.max(g.t0,S.time-.3);}}
   /* the knife carries him to the foe in front of him (up to 90) */
   if(P.mel>(W.pm||0)+1e-6){W.kn=S.E.filter(e=>!e.dead&&!e.boss&&IN.hittable(e)&&(e.x-P.x)*P.facing>0&&abs(e.x-P.x)<125).sort((a,b)=>abs(a.x-P.x)-abs(b.x-P.x))[0]||null;}W.pm=P.mel;
   if(W.kn&&P.mel>0&&!W.kn.dead){const d=(W.kn.x-P.x)*P.facing-30;if(d>0)P.x+=P.facing*Math.min(d,700*dt);}
