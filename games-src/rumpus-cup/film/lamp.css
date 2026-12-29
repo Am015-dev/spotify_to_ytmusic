@@ -57,3 +57,5 @@
 /* a card is touched: only its own words stay, my shelf and the rival's line are pictures */
 @media(max-width:899px){.lamp [data-step=pick] #app:has(.pi.on) .fig span,.lamp [data-step=pick] #app:has(.pi.on) .knw.none{visibility:hidden}}
 .lamp .fig.mate span{background:#fbeed0}
+/* hunt: a long name stays inside its place on the shelf */
+.lamp .offer .nm.long{font-size:12.5px;letter-spacing:-.04em}.lamp .own{font-size:12.5px}
