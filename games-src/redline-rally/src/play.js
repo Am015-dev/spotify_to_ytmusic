@@ -226,8 +226,9 @@ async function rivalSteps(i, ev, off, pan) {
 async function playLoud(ev, line, off) {
   var i = ev[0].car, v = UI.vis[i], from = Math.round(v.p), over = / passes /.test(line);
   UI.turn = -1; UI.act = i; UI.hurry = false; ringCar(i); setTags([carTag(i, nameOf(i), 'name')]); if (UI.turnB) $('#againB').hidden = !!UI.skip;
-  showCards(ev.filter(function (e) { return e.t === 'play' || e.t === 'shift' || e.t === 'stall'; })); sfx('card'); drawRivals(); say(nameOf(i) + cardsLine(ev)); await Promise.all([lookAt(from, ev.reduce(function (m, e) { return e.to > m ? e.to : m; }, from)), wait(700)]); if (off()) return;
-  await rivalSteps(i, ev, off, true); if (off()) return; say(line, 'warn');
+  showCards(ev.filter(function (e) { return e.t === 'play' || e.t === 'shift' || e.t === 'stall'; })); sfx('card'); drawRivals(); say(nameOf(i) + cardsLine(ev)); v.soon = ev.reduce(function (m, e) { return e.to > m ? e.to : m; }, from); if (v.soon - from < .5) delete v.soon;   /* the 3D lens goes to him before he drives, and his stopping place is marked */
+  await Promise.all([lookAt(from, ev.reduce(function (m, e) { return e.to > m ? e.to : m; }, from)), wait(700)]); if (off()) return;
+  await rivalSteps(i, ev, off, true); delete v.soon; if (off()) return; say(line, 'warn');
   if (over) { v.mood = 'grin'; drawRivals(); cheer(.8); sfx('cheer'); }
   await payOwed(i); if (off()) return; trail(i, from, Math.round(v.p)); await wait(1500); if (off()) return;
   visSync(i); placeCar(i); setTags([]); drawRivals(); where(); UI.act = -1; await tapToGo();

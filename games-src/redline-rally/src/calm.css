@@ -63,3 +63,4 @@
 #mat.fresh .gb.lit{box-shadow:inset 0 0 0 4px #ffb81f,0 0 14px 3px #ffd35a;animation:gbl 1s ease-in-out infinite alternate}@keyframes gbl{to{box-shadow:inset 0 0 0 4px #ffd35a,0 0 4px #ffd35a}}@media (prefers-reduced-motion:reduce){#mat.fresh .gb.lit{animation:none}}
 @media not all and (min-width:900px) and (min-aspect-ratio:5/4){#mat.fresh .gate{width:142px;height:104px}#mat.fresh .gw{padding-left:6px}}
 @media (min-width:900px) and (min-aspect-ratio:5/4){#mat.fresh .gate{transform:scale(1.42);transform-origin:100% 78%}#mat.fresh .gw::before{left:-46px;top:-36px}#hand.later::before{left:-6px;top:-14px}}
+#mat.fresh .gate:has(.gb.on.lit) .knob{box-shadow:0 0 0 3px #ffd35a,0 3px 6px #0008}   /* staying in this gear is a choice too */
