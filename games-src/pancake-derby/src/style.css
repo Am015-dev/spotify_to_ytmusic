@@ -82,3 +82,10 @@ body[data-scr=title] :is(#top,#dock){visibility:hidden}body:not([data-scr=title]
 [data-look=real] .logo h1{font-size:46px;color:#fff3dc;-webkit-text-stroke:9px #a02414;text-shadow:0 1px 0 #fff,0 2px 0 #e2c79c;filter:drop-shadow(0 3px 0 #6d150a) drop-shadow(0 8px 9px #0009)}[data-look=real] .logo h1 span{display:inline}[data-look=real] .logo h1 span+span{margin-left:.22em}
 [data-look=real] .logo p{margin-top:6px;background:none;box-shadow:none;padding:0;color:#fff0d2;text-shadow:0 1px 3px #000,0 0 10px #000a}
 [data-look=real] :is(.took,.pop,.fly:not(.nap)){background:var(--fibre),#f0dfba;background-blend-mode:multiply;box-shadow:inset 0 0 0 1px #8a5a2c55,0 4px 12px #0008}
+
+/* hunt: on the shortest phone a lit slice lies under the score; the score gives way while a slice is chosen */
+#top{transition:opacity .2s}body:has(#spots .spot) #score{opacity:.3}
+/* hunt: eight seats: my own place is wider than the others by the word "You" */
+#seats.many{grid-template-columns:repeat(4,auto)}#seats.many .tok{padding:0 3px;gap:3px}#seats.many .tok .who{width:30px}
+/* hunt: four buttons in one row (partners): the small line wraps instead of leaving the screen */
+#dock .bt small{white-space:normal;line-height:1.05}
