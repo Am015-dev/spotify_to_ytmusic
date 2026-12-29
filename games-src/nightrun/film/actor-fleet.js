@@ -74,7 +74,7 @@
     var seedOf = function (id) { return FILM.hash(typeof id === 'number' ? id : String(id).split('').reduce(function (a, c) { return a * 31 + c.charCodeAt(0) | 0; }, 7), 5); };
 
     // ?shot=1: plates, soot, torn pieces (actor-fleet-plated.js); far = 1 where it comes out of the haze at the end of the street
-    var plate = function (a, b, hits) { return opt.world && typeof FOES !== 'undefined' && FOES.on ? FOES.row(gl, a, b, last, hits || [], clamp((.42 - a.y / 715) * 2.4, 0, 1)) : a; };
+    var plate = function (a, b, hits) { return opt.world && typeof FOES !== 'undefined' && FOES.on ? FOES.row(gl, a, b, last, hits || [], clamp((.55 - a.y / 715) * 1.7, 0, 1)) : a; };
     function draw(list, t, light, flash) { var mine = [], rest = [], hits = [], byId = {}, groups = {}, t0 = performance.now(), calls = 0, tris = 0; fn = 0; if (t < last) bodies = {}; last = t;
       list.forEach(function (r) { if (r.kind !== 'ship' && find(r.kind)) return mine.push(r); rest.push(r); if (r.kind === 'hit' && t >= r.t && t - r.t < 3) { hits.push(r); (byId[r.id] = byId[r.id] || []).push(r); } });
       var lamp = function (x, y) { var c = light(x, y, t), k = c[3] == null ? 1 : c[3], r = [c[0] * k, c[1] * k, c[2] * k]; hits.forEach(function (h) { var a = t - h.t; if (a > .9) return; var d = Math.hypot(x - h.x, y - h.y), s = h.end ? (h.full ? 3.2 : .8) * (h.power || 1) * Math.exp(-a * 5) * 26000 / (26000 + d * d) : .5 * Math.exp(-a * 14) * 3000 / (3000 + d * d); r[0] += s; r[1] += s * .5; r[2] += s * .16; }); var mx = Math.max(r[0], r[1], r[2]), lim = 1.05 / (1 + .62 * mx); return opt.lin ? r : [r[0] * lim, r[1] * lim, r[2] * lim]; };

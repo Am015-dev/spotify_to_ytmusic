@@ -1,0 +1,390 @@
+65s city 0 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 114 | off calls,ktri,ms 244 917 11 | on 234 711 15 | keep=1 234 711 11 
+83s city 1 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 137 | off calls,ktri,ms 269 1044 10 | on 263 850 11 | keep=1 263 850 10 
+94s city 2 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 130 | off calls,ktri,ms 233 914 12 | on 227 799 14 | keep=1 227 799 8 
+105s city 3 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 107 | off calls,ktri,ms 204 775 8 | on 200 640 10 | keep=1 200 640 9 
+113s city 4 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 82 | off calls,ktri,ms 177 524 11 | on 172 452 10 | keep=1 172 452 8 
+123s city 5 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 116 | off calls,ktri,ms 234 896 9 | on 231 770 8 | keep=1 231 770 10 
+131s city 6 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 94 | off calls,ktri,ms 185 542 6 | on 183 435 6 | keep=1 183 435 8 
+141s city 7 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 116 | off calls,ktri,ms 241 1046 7 | on 236 902 8 | keep=1 236 902 9 
+150s city 8 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 101 | off calls,ktri,ms 187 695 9 | on 183 595 8 | keep=1 183 595 6 
+159s city 9 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 111 | off calls,ktri,ms 228 964 7 | on 215 846 9 | keep=1 215 846 10 
+161s watchman looks: same
+161s watchman {"on":true,"dead":"","times":12,"diff":0,"ms":1964.7999999998137}
+161s ok phone city 0..9 after 5 s 
+exit 0 phone city from=0 to=10 at=5
+67s city 10 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 81 | off calls,ktri,ms 220 843 7 | on 217 736 7 | keep=1 217 736 8 
+82s city 11 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 81 | off calls,ktri,ms 156 543 9 | on 151 441 6 | keep=1 151 441 6 
+94s city 12 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 122 | off calls,ktri,ms 314 1150 15 | on 303 956 12 | keep=1 303 956 14 
+104s city 13 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 137 | off calls,ktri,ms 293 1064 6 | on 288 861 11 | keep=1 288 861 10 
+114s city 14 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 137 | off calls,ktri,ms 260 967 9 | on 252 822 9 | keep=1 252 822 10 
+123s city 15 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 140 | off calls,ktri,ms 262 1020 7 | on 249 829 9 | keep=1 249 829 10 
+132s city 16 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 131 | off calls,ktri,ms 314 1015 7 | on 314 860 8 | keep=1 314 860 9 
+142s city 17 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 131 | off calls,ktri,ms 307 1140 9 | on 302 939 9 | keep=1 302 939 6 
+151s city 18 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 131 | off calls,ktri,ms 309 1223 10 | on 306 998 8 | keep=1 306 998 9 
+161s city 19 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 128 | off calls,ktri,ms 276 1028 11 | on 267 828 9 | keep=1 267 828 10 
+163s watchman looks: same
+163s watchman {"on":true,"dead":"","times":12,"diff":0,"ms":2246.8000000002794}
+163s ok phone city 10..19 after 5 s 
+exit 0 phone city from=10 to=20 at=5
+70s city 20 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 120 | off calls,ktri,ms 253 990 11 | on 242 733 11 | keep=1 242 733 13 
+92s city 21 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 123 | off calls,ktri,ms 311 1590 9 | on 306 1333 11 | keep=1 306 1333 14 
+102s city 22 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 123 | off calls,ktri,ms 301 1129 11 | on 296 970 10 | keep=1 296 970 11 
+114s city 23 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 114 | off calls,ktri,ms 239 949 10 | on 236 752 11 | keep=1 236 752 14 
+123s city 24 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 99 | off calls,ktri,ms 160 407 8 | on 152 316 9 | keep=1 152 316 11 
+133s city 25 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 112 | off calls,ktri,ms 266 1093 9 | on 260 951 8 | keep=1 260 951 8 
+142s city 26 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 122 | off calls,ktri,ms 250 1014 8 | on 246 847 5 | keep=1 246 847 8 
+151s city 27 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 123 | off calls,ktri,ms 235 793 9 | on 229 632 8 | keep=1 229 632 7 
+160s city 28 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 121 | off calls,ktri,ms 241 799 8 | on 238 692 10 | keep=1 238 692 8 
+169s city 29 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 118 | off calls,ktri,ms 217 787 7 | on 213 682 9 | keep=1 213 682 9 
+171s watchman looks: same
+171s watchman {"on":true,"dead":"","times":12,"diff":0,"ms":1713.3999999999069}
+171s ok phone city 20..29 after 5 s 
+exit 0 phone city from=20 to=30 at=5
+67s city 30 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 83 | off calls,ktri,ms 216 715 6 | on 212 626 8 | keep=1 212 626 7 
+77s city 31 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 83 | off calls,ktri,ms 151 448 12 | on 147 325 11 | keep=1 147 325 10 
+88s city 32 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 113 | off calls,ktri,ms 228 881 8 | on 226 753 9 | keep=1 226 753 11 
+98s city 33 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 113 | off calls,ktri,ms 190 646 9 | on 189 544 5 | keep=1 189 544 10 
+106s city 34 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 95 | off calls,ktri,ms 157 467 7 | on 150 387 9 | keep=1 150 387 8 
+116s city 35 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 113 | off calls,ktri,ms 257 1082 10 | on 254 961 12 | keep=1 254 961 8 
+125s city 36 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 107 | off calls,ktri,ms 194 587 11 | on 190 505 8 | keep=1 190 505 13 
+136s city 37 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 115 | off calls,ktri,ms 254 1010 8 | on 246 864 10 | keep=1 246 864 9 
+145s city 38 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 115 | off calls,ktri,ms 215 862 8 | on 210 717 11 | keep=1 210 717 5 
+156s city 39 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 102 | off calls,ktri,ms 202 650 13 | on 189 554 13 | keep=1 189 554 7 
+158s watchman looks: same
+158s watchman {"on":true,"dead":"","times":12,"diff":0,"ms":14.600000000093132}
+158s ok phone city 30..39 after 5 s 
+exit 0 phone city from=30 to=40 at=5
+68s city 40 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 65 | off calls,ktri,ms 202 571 8 | on 192 468 9 | keep=1 192 468 9 
+77s city 41 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 59 | off calls,ktri,ms 145 346 5 | on 142 314 7 | keep=1 142 314 7 
+88s city 42 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 68 | off calls,ktri,ms 231 818 11 | on 226 715 6 | keep=1 226 715 8 
+96s city 43 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 70 | off calls,ktri,ms 181 575 10 | on 177 506 12 | keep=1 177 506 8 
+107s city 44 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 98 | off calls,ktri,ms 247 1041 8 | on 237 891 7 | keep=1 237 891 11 
+116s city 45 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 101 | off calls,ktri,ms 231 814 12 | on 225 693 10 | keep=1 225 693 9 
+126s city 46 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 118 | off calls,ktri,ms 255 936 7 | on 247 751 10 | keep=1 247 751 6 
+135s city 47 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 110 | off calls,ktri,ms 255 803 10 | on 249 668 9 | keep=1 249 668 10 
+145s city 48 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 99 | off calls,ktri,ms 235 779 9 | on 233 714 10 | keep=1 233 714 16 
+154s city 49 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 110 | off calls,ktri,ms 227 845 8 | on 222 737 9 | keep=1 222 737 10 
+156s watchman looks: same
+156s watchman {"on":true,"dead":"","times":12,"diff":0,"ms":2054.1999999997206}
+156s ok phone city 40..49 after 5 s 
+exit 0 phone city from=40 to=50 at=5
+69s city 50 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 95 | off calls,ktri,ms 218 806 7 | on 213 591 10 | keep=1 213 591 10 
+81s city 51 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 89 | off calls,ktri,ms 203 801 19 | on 189 670 31 | keep=1 189 670 6 
+89s city 52 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 89 | off calls,ktri,ms 192 603 5 | on 184 519 8 | keep=1 184 519 9 
+98s city 53 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 89 | off calls,ktri,ms 198 722 7 | on 198 637 15 | keep=1 198 637 6 
+108s city 54 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 88 | off calls,ktri,ms 214 668 8 | on 211 558 6 | keep=1 211 558 8 
+119s city 55 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 108 | off calls,ktri,ms 253 894 6 | on 247 759 9 | keep=1 247 759 10 
+129s city 56 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 121 | off calls,ktri,ms 282 979 7 | on 272 777 12 | keep=1 272 777 8 
+138s city 57 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 130 | off calls,ktri,ms 228 809 10 | on 220 657 10 | keep=1 220 657 11 
+148s city 58 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 124 | off calls,ktri,ms 318 1172 9 | on 315 1019 10 | keep=1 315 1019 7 
+157s city 59 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 124 | off calls,ktri,ms 253 889 7 | on 248 750 11 | keep=1 248 750 11 
+160s watchman looks: same
+160s watchman {"on":true,"dead":"","times":12,"diff":0,"ms":25.899999999906868}
+160s ok phone city 50..59 after 5 s 
+exit 0 phone city from=50 to=60 at=5
+61s city 3 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 86 | off calls,ktri,ms 213 870 10 | on 210 674 9 | keep=1 210 674 8 
+77s city 3 at 30 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 86 | off calls,ktri,ms 219 911 11 | on 215 776 11 | keep=1 215 776 5 
+136s city 3 at 90 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 86 | off calls,ktri,ms 203 797 9 | on 199 662 9 | keep=1 199 662 8 
+141s watchman looks: same
+141s watchman {"on":true,"dead":"","times":16,"diff":0,"ms":16.40000000037253}
+141s ok phone city 3..3 after 5 s 
+exit 0 phone city from=3 to=4 at=5,30,90
+63s city 23 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 87 | off calls,ktri,ms 261 1000 5 | on 258 678 5 | keep=1 258 678 10 
+78s city 23 at 30 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 87 | off calls,ktri,ms 266 1102 6 | on 263 781 8 | keep=1 263 781 9 
+139s city 23 at 90 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 87 | off calls,ktri,ms 282 1410 10 | on 280 1217 6 | keep=1 280 1217 10 
+141s watchman looks: same
+141s watchman {"on":true,"dead":"","times":12,"diff":0,"ms":16.700000000186265}
+141s ok phone city 23..23 after 5 s 
+exit 0 phone city from=23 to=24 at=5,30,90
+67s city 43 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 58 | off calls,ktri,ms 226 734 12 | on 221 613 15 | keep=1 221 613 6 
+78s city 43 at 30 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 58 | off calls,ktri,ms 228 826 12 | on 225 753 9 | keep=1 225 753 15 
+136s city 43 at 90 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 58 | off calls,ktri,ms 193 607 9 | on 189 529 6 | keep=1 189 529 7 
+138s watchman looks: same
+138s watchman {"on":true,"dead":"","times":12,"diff":0,"ms":2018.2000000001863}
+138s ok phone city 43..43 after 5 s 
+exit 0 phone city from=43 to=44 at=5,30,90
+30s track grand at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 324 1263 5 | on 255 556 5 | keep=1 255 556 6 
+46s track grand at 30 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 218 1003 4 | on 179 433 3 | keep=1 179 433 7 
+106s track grand at 90 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 195 984 3 | on 129 356 1 | keep=1 129 356 2 
+106s watchman looks: same
+106s watchman {"on":true,"dead":"","times":17,"diff":0,"ms":498.8000000002794}
+106s ok phone track grand after 5 s 
+exit 0 phone track track=grand at=5,30,90
+33s track hafen at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 371 1277 5 | on 301 619 7 | keep=1 301 619 5 
+49s track hafen at 30 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 325 1259 3 | on 258 533 4 | keep=1 258 533 4 
+108s track hafen at 90 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 193 971 5 | on 129 351 2 | keep=1 129 351 5 
+109s watchman looks: same
+109s watchman {"on":true,"dead":"","times":17,"diff":0,"ms":550}
+109s ok phone track hafen after 5 s 
+exit 0 phone track track=hafen at=5,30,90
+32s track fraport at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 269 1219 3 | on 202 550 3 | keep=1 202 550 1 
+49s track fraport at 30 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 225 1067 3 | on 159 440 4 | keep=1 159 440 4 
+108s track fraport at 90 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 146 791 3 | on 87 180 2 | keep=1 87 180 2 
+108s watchman looks: same
+108s watchman {"on":true,"dead":"","times":17,"diff":0,"ms":678.6000000000931}
+108s ok phone track fraport after 5 s 
+exit 0 phone track track=fraport at=5,30,90
+29s track sky at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 207 1042 4 | on 140 392 1 | keep=1 140 392 1 
+47s track sky at 30 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 126 837 2 | on 107 307 2 | keep=1 107 307 3 
+109s track sky at 90 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 167 905 2 | on 114 297 1 | keep=1 114 297 2 
+109s watchman looks: same
+109s watchman {"on":true,"dead":"","times":17,"diff":0,"ms":797}
+109s ok phone track sky after 5 s 
+exit 0 phone track track=sky at=5,30,90
+31s track nord at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 287 1225 3 | on 220 541 6 | keep=1 220 541 2 
+48s track nord at 30 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 241 1071 5 | on 175 434 1 | keep=1 175 434 1 
+108s track nord at 90 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 193 967 2 | on 127 339 3 | keep=1 127 339 1 
+109s watchman looks: same
+109s watchman {"on":true,"dead":"","times":18,"diff":0,"ms":12.700000000186265}
+109s ok phone track nord after 5 s 
+exit 0 phone track track=nord at=5,30,90
+29s track sachs at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 230 1179 4 | on 162 498 2 | keep=1 162 498 3 
+48s track sachs at 30 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 158 972 3 | on 90 331 1 | keep=1 90 331 2 
+109s track sachs at 90 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 207 1090 3 | on 152 448 2 | keep=1 152 448 5 
+110s watchman looks: same
+110s watchman {"on":true,"dead":"","times":19,"diff":0,"ms":14.700000000186265}
+110s ok phone track sachs after 5 s 
+exit 0 phone track track=sachs at=5,30,90
+29s track akro at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 297 1388 5 | on 233 721 2 | keep=1 233 721 2 
+48s track akro at 30 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 270 1288 4 | on 206 643 3 | keep=1 206 643 2 
+109s track akro at 90 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 144 1079 4 | on 82 450 6 | keep=1 82 450 5 
+110s watchman looks: same
+110s watchman {"on":true,"dead":"","times":19,"diff":0,"ms":21.299999999813735}
+110s ok phone track akro after 5 s 
+exit 0 phone track track=akro at=5,30,90
+71s city 0 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.194 % shadow moved half a point 0.002 )  % gl 0 stuck 143 | off calls,ktri,ms 739 3678 14 | on 729 2901 8 | keep=1 579 1614 7 
+88s city 1 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.093 % shadow moved half a point 0.017 )  % gl 0 stuck 171 | off calls,ktri,ms 651 3415 8 | on 648 3012 6 | keep=1 572 2380 8 
+106s city 2 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.5 % shadow moved half a point 0.01 )  % gl 0 stuck 158 | off calls,ktri,ms 575 2798 7 | on 572 2495 10 | keep=1 522 2056 21 
+120s city 3 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 1.167 % shadow moved half a point 0.003 )  % gl 0 stuck 134 | off calls,ktri,ms 458 2420 11 | on 451 2089 10 | keep=1 400 1687 15 
+132s city 4 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.086 % shadow moved half a point 0.013 )  % gl 0 stuck 110 | off calls,ktri,ms 367 1434 9 | on 358 1168 14 | keep=1 322 922 16 
+148s city 5 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.185 % shadow moved half a point 0.03 )  % gl 0 stuck 134 | off calls,ktri,ms 533 2756 21 | on 530 2426 13 | keep=1 467 1963 19 
+161s city 6 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.284 % shadow moved half a point 0.014 )  % gl 0 stuck 116 | off calls,ktri,ms 416 1945 9 | on 410 1596 12 | keep=1 355 1193 11 
+177s city 7 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.093 % shadow moved half a point 0.006 )  % gl 0 stuck 163 | off calls,ktri,ms 505 2932 10 | on 494 2583 6 | keep=1 441 2247 15 
+190s city 8 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.07 % shadow moved half a point 0.005 )  % gl 0 stuck 141 | off calls,ktri,ms 367 2012 10 | on 359 1720 11 | keep=1 327 1466 12 
+208s city 9 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.185 % shadow moved half a point 0.023 )  % gl 0 stuck 147 | off calls,ktri,ms 563 3066 11 | on 552 2707 14 | keep=1 505 2361 18 
+211s watchman looks: same
+211s watchman {"on":true,"dead":"","times":13,"diff":0,"ms":21.800000000279397}
+211s ok laptop city 0..9 after 5 s 
+exit 0 laptop city from=0 to=10 at=5
+61s city 10 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.068 % shadow moved half a point 0.036 )  % gl 0 stuck 112 | off calls,ktri,ms 390 1928 5 | on 381 1579 11 | keep=1 297 945 6 
+79s city 11 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.043 % shadow moved half a point 0.049 )  % gl 0 stuck 112 | off calls,ktri,ms 330 1751 6 | on 323 1447 5 | keep=1 281 1071 10 
+99s city 12 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.098 % shadow moved half a point 0.032 )  % gl 0 stuck 152 | off calls,ktri,ms 776 3615 25 | on 773 3293 15 | keep=1 693 2760 19 
+116s city 13 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.148 % shadow moved half a point 0.003 )  % gl 0 stuck 161 | off calls,ktri,ms 687 3306 14 | on 677 2913 11 | keep=1 613 2401 19 
+132s city 14 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.023 % shadow moved half a point 0.008 )  % gl 0 stuck 172 | off calls,ktri,ms 696 3433 13 | on 684 2982 17 | keep=1 610 2425 16 
+148s city 15 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.441 % shadow moved half a point 0.015 )  % gl 0 stuck 179 | off calls,ktri,ms 661 3524 12 | on 655 3034 12 | keep=1 590 2525 16 
+164s city 16 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.134 % shadow moved half a point 0.01 )  % gl 0 stuck 175 | off calls,ktri,ms 707 3255 11 | on 706 2980 14 | keep=1 655 2535 16 
+181s city 17 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.02 % shadow moved half a point 0.014 )  % gl 0 stuck 175 | off calls,ktri,ms 722 3341 12 | on 720 2961 14 | keep=1 669 2523 20 
+197s city 18 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.018 % shadow moved half a point 0.018 )  % gl 0 stuck 175 | off calls,ktri,ms 743 3650 13 | on 739 3200 14 | keep=1 665 2619 18 
+214s city 19 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.2 % shadow moved half a point 0.02 )  % gl 0 stuck 172 | off calls,ktri,ms 711 3393 15 | on 705 2889 14 | keep=1 625 2319 15 
+218s watchman looks: same
+218s watchman {"on":true,"dead":"","times":13,"diff":0,"ms":20.5}
+218s ok laptop city 10..19 after 5 s 
+exit 0 laptop city from=10 to=20 at=5
+65s city 20 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.306 % shadow moved half a point 0.012 )  % gl 0 stuck 154 | off calls,ktri,ms 635 3470 6 | on 625 2938 6 | keep=1 492 1853 7 
+89s city 21 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.038 % shadow moved half a point 0.004 )  % gl 0 stuck 161 | off calls,ktri,ms 696 3768 14 | on 687 3366 7 | keep=1 619 2851 9 
+107s city 22 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.067 % shadow moved half a point 0.016 )  % gl 0 stuck 161 | off calls,ktri,ms 646 3313 13 | on 643 2945 10 | keep=1 579 2439 14 
+122s city 23 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.037 % shadow moved half a point 0.004 )  % gl 0 stuck 160 | off calls,ktri,ms 494 2766 13 | on 492 2337 9 | keep=1 421 1846 15 
+133s city 24 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.034 % shadow moved half a point 0.002 )  % gl 0 stuck 140 | off calls,ktri,ms 336 1513 11 | on 321 1179 11 | keep=1 289 793 11 
+149s city 25 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.106 % shadow moved half a point 0.03 )  % gl 0 stuck 164 | off calls,ktri,ms 686 3489 10 | on 676 3165 13 | keep=1 609 2678 14 
+166s city 26 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.776 % shadow moved half a point 0.005 )  % gl 0 stuck 173 | off calls,ktri,ms 628 3196 13 | on 620 2804 11 | keep=1 560 2327 16 
+180s city 27 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 1.258 % shadow moved half a point 0.011 )  % gl 0 stuck 170 | off calls,ktri,ms 572 2790 13 | on 563 2404 11 | keep=1 501 1880 16 
+195s city 28 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.131 % shadow moved half a point 0.029 )  % gl 0 stuck 144 | off calls,ktri,ms 535 2474 13 | on 530 2130 10 | keep=1 481 1720 16 
+210s city 29 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.099 % shadow moved half a point 0.016 )  % gl 0 stuck 138 | off calls,ktri,ms 497 2505 10 | on 492 2176 12 | keep=1 450 1784 19 
+213s watchman looks: same
+214s watchman {"on":true,"dead":"","times":13,"diff":0,"ms":22.299999999813735}
+214s ok laptop city 20..29 after 5 s 
+exit 0 laptop city from=20 to=30 at=5
+66s city 30 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.072 % shadow moved half a point 0.005 )  % gl 0 stuck 110 | off calls,ktri,ms 324 1503 7 | on 316 1133 9 | keep=1 238 623 12 
+83s city 31 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.046 % shadow moved half a point 0.016 )  % gl 0 stuck 110 | off calls,ktri,ms 316 1396 8 | on 309 1032 11 | keep=1 268 675 13 
+98s city 32 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.04 % shadow moved half a point 0.011 )  % gl 0 stuck 155 | off calls,ktri,ms 524 2968 8 | on 520 2619 17 | keep=1 467 2240 19 
+113s city 33 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.186 % shadow moved half a point 0.011 )  % gl 0 stuck 146 | off calls,ktri,ms 403 2037 10 | on 395 1699 12 | keep=1 349 1376 22 
+125s city 34 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.293 % shadow moved half a point 0.023 )  % gl 0 stuck 119 | off calls,ktri,ms 307 1410 15 | on 293 1144 11 | keep=1 262 819 11 
+140s city 35 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.06 % shadow moved half a point 0.018 )  % gl 0 stuck 134 | off calls,ktri,ms 537 2751 13 | on 534 2429 11 | keep=1 483 2073 17 
+154s city 36 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.106 % shadow moved half a point 0.049 )  % gl 0 stuck 131 | off calls,ktri,ms 445 2032 7 | on 436 1747 16 | keep=1 394 1350 18 
+173s city 37 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.006 % shadow moved half a point 0.004 )  % gl 0 stuck 166 | off calls,ktri,ms 558 3122 26 | on 553 2780 18 | keep=1 479 2293 20 
+188s city 38 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.211 % shadow moved half a point 0.013 )  % gl 0 stuck 165 | off calls,ktri,ms 496 3044 11 | on 486 2656 11 | keep=1 429 2194 14 
+204s city 39 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.052 % shadow moved half a point 0.003 )  % gl 0 stuck 142 | off calls,ktri,ms 471 2096 18 | on 462 1821 25 | keep=1 412 1441 13 
+208s watchman looks: same
+209s watchman {"on":true,"dead":"","times":13,"diff":0,"ms":42.5}
+209s ok laptop city 30..39 after 5 s 
+exit 0 laptop city from=30 to=40 at=5
+71s city 40 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.01 % shadow moved half a point 0.002 )  % gl 0 stuck 80 | off calls,ktri,ms 321 1422 12 | on 311 1026 8 | keep=1 230 482 11 
+81s city 41 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.002 % shadow moved half a point 0.001 )  % gl 0 stuck 74 | off calls,ktri,ms 213 814 12 | on 205 608 10 | keep=1 183 436 9 
+98s city 42 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.055 % shadow moved half a point 0.004 )  % gl 0 stuck 95 | off calls,ktri,ms 408 2011 17 | on 399 1687 9 | keep=1 361 1400 15 
+110s city 43 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.161 % shadow moved half a point 0.019 )  % gl 0 stuck 92 | off calls,ktri,ms 332 1466 6 | on 327 1205 8 | keep=1 287 911 5 
+126s city 44 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.086 % shadow moved half a point 0.009 )  % gl 0 stuck 125 | off calls,ktri,ms 497 2672 9 | on 482 2292 11 | keep=1 423 1828 16 
+145s city 45 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.088 % shadow moved half a point 0.011 )  % gl 0 stuck 125 | off calls,ktri,ms 502 2412 12 | on 495 2111 10 | keep=1 439 1758 13 
+161s city 46 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.058 % shadow moved half a point 0.013 )  % gl 0 stuck 151 | off calls,ktri,ms 601 2924 11 | on 594 2528 12 | keep=1 542 2055 15 
+176s city 47 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.029 % shadow moved half a point 0.01 )  % gl 0 stuck 136 | off calls,ktri,ms 521 2203 11 | on 517 1888 11 | keep=1 459 1456 16 
+192s city 48 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.007 % shadow moved half a point 0.005 )  % gl 0 stuck 138 | off calls,ktri,ms 557 2438 13 | on 552 2226 10 | keep=1 504 1862 17 
+207s city 49 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.084 % shadow moved half a point 0.005 )  % gl 0 stuck 154 | off calls,ktri,ms 549 2942 14 | on 548 2654 10 | keep=1 501 2325 15 
+211s watchman looks: same
+211s watchman {"on":true,"dead":"","times":13,"diff":0,"ms":3566.100000000093}
+211s ok laptop city 40..49 after 5 s 
+exit 0 laptop city from=40 to=50 at=5
+86s city 50 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.058 % shadow moved half a point 0.006 )  % gl 0 stuck 118 | off calls,ktri,ms 541 2760 37 | on 538 2295 39 | keep=1 443 1462 27 
+101s city 51 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.064 % shadow moved half a point 0.011 )  % gl 0 stuck 136 | off calls,ktri,ms 460 2333 12 | on 456 2000 10 | keep=1 401 1605 15 
+114s city 52 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.033 % shadow moved half a point 0.042 )  % gl 0 stuck 136 | off calls,ktri,ms 434 1802 10 | on 427 1465 10 | keep=1 385 1072 6 
+129s city 53 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.037 % shadow moved half a point 0.009 )  % gl 0 stuck 124 | off calls,ktri,ms 575 2430 14 | on 573 2226 13 | keep=1 537 1897 17 
+143s city 54 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.055 % shadow moved half a point 0.011 )  % gl 0 stuck 124 | off calls,ktri,ms 603 2584 13 | on 601 2270 14 | keep=1 561 1971 9 
+160s city 55 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.008 % shadow moved half a point 0.008 )  % gl 0 stuck 149 | off calls,ktri,ms 709 3334 16 | on 700 3070 18 | keep=1 634 2577 19 
+177s city 56 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.044 % shadow moved half a point 0.002 )  % gl 0 stuck 166 | off calls,ktri,ms 699 3487 15 | on 694 2994 15 | keep=1 613 2446 17 
+191s city 57 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.089 % shadow moved half a point 0.003 )  % gl 0 stuck 163 | off calls,ktri,ms 568 2544 15 | on 564 2178 11 | keep=1 512 1760 8 
+208s city 58 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.516 % shadow moved half a point 0.013 )  % gl 0 stuck 173 | off calls,ktri,ms 760 3567 12 | on 756 3199 13 | keep=1 701 2701 17 
+224s city 59 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.123 % shadow moved half a point 0.013 )  % gl 0 stuck 171 | off calls,ktri,ms 626 3146 10 | on 621 2726 13 | keep=1 565 2302 17 
+228s watchman looks: same
+228s watchman {"on":true,"dead":"","times":14,"diff":0,"ms":18.399999999906868}
+228s ok laptop city 50..59 after 5 s 
+exit 0 laptop city from=50 to=60 at=5
+83s city 3 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 1.123 % shadow moved half a point 0.005 )  % gl 0 stuck 113 | off calls,ktri,ms 448 2377 17 | on 440 2005 23 | keep=1 342 1138 19 
+92s city 3 at 30 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 1.118 % shadow moved half a point 0.005 )  % gl 0 stuck 113 | off calls,ktri,ms 440 2371 14 | on 430 1935 11 | keep=1 356 1141 21 
+146s city 3 at 90 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 1.266 % shadow moved half a point 0.005 )  % gl 0 stuck 113 | off calls,ktri,ms 465 2408 12 | on 456 2080 11 | keep=1 395 1625 13 
+150s watchman looks: same
+150s watchman {"on":true,"dead":"","times":12,"diff":0,"ms":18.600000000093132}
+150s ok laptop city 3..3 after 5 s 
+exit 0 laptop city from=3 to=4 at=5,30,90
+80s city 23 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.118 % shadow moved half a point 0.028 )  % gl 0 stuck 69 | off calls,ktri,ms 563 3080 9 | on 554 2319 14 | keep=1 424 1292 15 
+91s city 23 at 30 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.118 % shadow moved half a point 0.028 )  % gl 0 stuck 69 | off calls,ktri,ms 555 3073 10 | on 546 2313 11 | keep=1 402 1269 13 
+150s city 23 at 90 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.016 % shadow moved half a point 0.009 )  % gl 0 stuck 122 | off calls,ktri,ms 524 3178 14 | on 522 2752 9 | keep=1 453 2267 14 
+154s watchman looks: same
+154s watchman {"on":true,"dead":"","times":12,"diff":0,"ms":3739.899999999907}
+154s ok laptop city 23..23 after 5 s 
+exit 0 laptop city from=23 to=24 at=5,30,90
+74s city 43 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.14 % shadow moved half a point 0.043 )  % gl 0 stuck 79 | off calls,ktri,ms 401 1595 22 | on 394 1261 8 | keep=1 309 713 13 
+81s city 43 at 30 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.144 % shadow moved half a point 0.042 )  % gl 0 stuck 79 | off calls,ktri,ms 390 1584 11 | on 384 1255 11 | keep=1 307 730 12 
+142s city 43 at 90 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0.195 % shadow moved half a point 0.018 )  % gl 0 stuck 79 | off calls,ktri,ms 410 1679 12 | on 405 1416 10 | keep=1 360 1118 12 
+145s watchman looks: same
+145s watchman {"on":true,"dead":"","times":13,"diff":0,"ms":23.5}
+145s ok laptop city 43..43 after 5 s 
+exit 0 laptop city from=43 to=44 at=5,30,90
+31s track grand at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 382 1285 4 | on 314 597 2 | keep=1 314 597 4 
+48s track grand at 30 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 271 1097 6 | on 224 502 5 | keep=1 224 502 3 
+108s track grand at 90 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 239 1007 5 | on 172 375 6 | keep=1 172 375 1 
+108s watchman looks: same
+108s watchman {"on":true,"dead":"","times":17,"diff":0,"ms":568.7999999998137}
+108s ok laptop track grand after 5 s 
+exit 0 laptop track track=grand at=5,30,90
+32s track hafen at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 429 1334 3 | on 359 691 4 | keep=1 359 691 2 
+49s track hafen at 30 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 395 1306 6 | on 328 579 3 | keep=1 328 579 6 
+109s track hafen at 90 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 260 1141 3 | on 196 488 2 | keep=1 196 488 2 
+109s watchman looks: same
+109s watchman {"on":true,"dead":"","times":18,"diff":0,"ms":12.600000000093132}
+109s ok laptop track hafen after 5 s 
+exit 0 laptop track track=hafen at=5,30,90
+31s track fraport at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 311 1239 4 | on 247 585 4 | keep=1 247 585 3 
+48s track fraport at 30 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 268 1110 4 | on 202 484 4 | keep=1 202 484 4 
+107s track fraport at 90 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 199 921 2 | on 132 291 3 | keep=1 132 291 2 
+108s watchman looks: same
+108s watchman {"on":true,"dead":"","times":17,"diff":0,"ms":611.6000000000931}
+108s ok laptop track fraport after 5 s 
+exit 0 laptop track track=fraport at=5,30,90
+29s track sky at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 253 1091 4 | on 186 452 2 | keep=1 186 452 2 
+50s track sky at 30 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 242 1021 3 | on 210 466 4 | keep=1 210 466 3 
+108s track sky at 90 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 244 1032 2 | on 206 454 5 | keep=1 206 454 2 
+109s watchman looks: same
+109s watchman {"on":true,"dead":"","times":17,"diff":0,"ms":23.800000000279397}
+109s ok laptop track sky after 5 s 
+exit 0 laptop track track=sky at=5,30,90
+30s track nord at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 336 1243 3 | on 269 572 4 | keep=1 269 572 2 
+48s track nord at 30 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 288 1111 9 | on 222 479 8 | keep=1 222 479 4 
+107s track nord at 90 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 309 1052 2 | on 242 418 4 | keep=1 242 418 4 
+108s watchman looks: same
+108s watchman {"on":true,"dead":"","times":18,"diff":0,"ms":10.199999999720603}
+108s ok laptop track nord after 5 s 
+exit 0 laptop track track=nord at=5,30,90
+29s track sachs at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 277 1235 2 | on 210 566 9 | keep=1 210 566 3 
+48s track sachs at 30 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 197 1006 9 | on 130 361 1 | keep=1 130 361 5 
+108s track sachs at 90 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 247 1178 2 | on 202 554 2 | keep=1 202 554 2 
+109s watchman looks: same
+109s watchman {"on":true,"dead":"","times":18,"diff":0,"ms":430.20000000018626}
+109s ok laptop track sachs after 5 s 
+exit 0 laptop track track=sachs at=5,30,90
+32s track akro at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 418 1447 5 | on 354 802 5 | keep=1 354 802 2 
+51s track akro at 30 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 391 1348 9 | on 327 708 7 | keep=1 327 708 6 
+109s track akro at 90 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 191 1112 2 | on 125 470 2 | keep=1 125 470 1 
+109s watchman looks: same
+109s watchman {"on":true,"dead":"","times":17,"diff":0,"ms":535.1999999997206}
+109s ok laptop track akro after 5 s 
+exit 0 laptop track track=akro at=5,30,90
+23s track ath_akti at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 211 958 3 | on 146 339 1 | keep=1 146 339 3 
+44s track ath_akti at 30 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 142 753 1 | on 112 215 1 | keep=1 112 215 1 
+105s track ath_akti at 90 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 130 763 4 | on 80 182 2 | keep=1 80 182 2 
+106s watchman looks: same
+106s watchman {"on":true,"dead":"","times":18,"diff":0,"ms":810.0999999996275}
+106s ok laptop track ath_akti after 5 s 
+exit 0 laptop track track=ath_akti at=5,30,90
+25s track fra_ufer at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 215 1000 2 | on 147 340 2 | keep=1 147 340 2 
+47s track fra_ufer at 30 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 197 905 4 | on 130 275 2 | keep=1 130 275 1 
+107s track fra_ufer at 90 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 145 775 3 | on 107 217 2 | keep=1 107 217 2 
+108s watchman looks: same
+108s watchman {"on":true,"dead":"","times":19,"diff":0,"ms":1031.1999999997206}
+108s ok laptop track fra_ufer after 5 s 
+exit 0 laptop track track=fra_ufer at=5,30,90
+34s track kifi at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 588 1503 4 | on 522 856 6 | keep=1 522 856 4 
+52s track kifi at 30 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 549 1456 3 | on 484 837 3 | keep=1 484 837 5 
+112s track kifi at 90 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 306 1431 5 | on 242 814 9 | keep=1 242 814 3 
+113s watchman looks: same
+113s watchman {"on":true,"dead":"","times":17,"diff":0,"ms":637.6000000000931}
+113s ok laptop track kifi after 5 s 
+exit 0 laptop track track=kifi at=5,30,90
+34s track pana at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 444 1489 6 | on 380 849 3 | keep=1 380 849 3 
+51s track pana at 30 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 386 1448 5 | on 322 811 2 | keep=1 322 811 6 
+112s track pana at 90 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 352 1319 2 | on 288 670 7 | keep=1 288 670 5 
+113s watchman looks: same
+113s watchman {"on":true,"dead":"","times":17,"diff":0,"ms":14.5}
+113s ok laptop track pana after 5 s 
+exit 0 laptop track track=pana at=5,30,90
+32s track synt at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 432 1428 4 | on 368 801 3 | keep=1 368 801 3 
+51s track synt at 30 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 358 1310 3 | on 294 686 3 | keep=1 294 686 4 
+111s track synt at 90 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 182 1121 6 | on 115 451 4 | keep=1 115 451 4 
+112s watchman looks: same
+112s watchman {"on":true,"dead":"","times":18,"diff":0,"ms":15}
+112s ok laptop track synt after 5 s 
+exit 0 laptop track track=synt at=5,30,90
+27s track ath_akti at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 186 932 6 | on 118 282 1 | keep=1 118 282 2 
+47s track ath_akti at 30 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 144 796 2 | on 97 209 4 | keep=1 97 209 2 
+107s track ath_akti at 90 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 114 763 1 | on 68 180 2 | keep=1 68 180 2 
+108s watchman looks: same
+108s watchman {"on":true,"dead":"","times":19,"diff":0,"ms":590}
+108s ok phone track ath_akti after 5 s 
+exit 0 phone track track=ath_akti at=5,30,90
+28s track fra_ufer at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 188 974 5 | on 121 304 1 | keep=1 121 304 2 
+48s track fra_ufer at 30 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 160 851 3 | on 94 225 1 | keep=1 94 225 2 
+108s track fra_ufer at 90 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 126 777 2 | on 80 193 1 | keep=1 80 193 2 
+108s watchman looks: same
+108s watchman {"on":true,"dead":"","times":18,"diff":0,"ms":493.29999999981374}
+108s ok phone track fra_ufer after 5 s 
+exit 0 phone track track=fra_ufer at=5,30,90
+34s track kifi at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 465 1402 5 | on 399 750 7 | keep=1 399 750 3 
+53s track kifi at 30 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 498 1442 5 | on 433 823 7 | keep=1 433 823 5 
+111s track kifi at 90 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 248 1399 4 | on 184 780 2 | keep=1 184 780 3 
+112s watchman looks: same
+112s watchman {"on":true,"dead":"","times":17,"diff":0,"ms":17.300000000279397}
+112s ok phone track kifi after 5 s 
+exit 0 phone track track=kifi at=5,30,90
+33s track pana at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 360 1407 4 | on 290 723 3 | keep=1 290 723 5 
+51s track pana at 30 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 196 1255 3 | on 128 592 5 | keep=1 128 592 5 
+111s track pana at 90 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 257 1283 3 | on 188 624 3 | keep=1 188 624 2 
+111s watchman looks: same
+111s watchman {"on":true,"dead":"","times":17,"diff":0,"ms":561.3999999999069}
+111s ok phone track pana after 5 s 
+exit 0 phone track track=pana at=5,30,90
+32s track synt at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 399 1405 7 | on 335 760 6 | keep=1 335 760 3 
+50s track synt at 30 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 305 1282 4 | on 241 660 9 | keep=1 241 660 5 
+109s track synt at 90 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 159 1089 2 | on 86 414 2 | keep=1 86 414 2 
+109s watchman looks: same
+109s watchman {"on":true,"dead":"","times":17,"diff":0,"ms":609.8999999999069}
+109s ok phone track synt after 5 s 
+exit 0 phone track track=synt at=5,30,90
+17s garage 0 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 49 135 1 | on 49 135 1 | keep=1 49 135 1 
+37s garage 0 at 30 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 49 135 0 | on 49 135 0 | keep=1 49 135 0 
+97s garage 0 at 90 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 49 135 0 | on 49 135 0 | keep=1 49 135 0 
+97s watchman {"on":true,"dead":""}
+97s ok phone garage 0..0 after 5 s
+exit 0 phone garage at=5,30,90
+18s garage 0 at 5 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 54 135 0 | on 54 135 1 | keep=1 54 135 1 
+38s garage 0 at 30 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 54 135 0 | on 54 135 0 | keep=1 54 135 0 
+98s garage 0 at 90 s same pieces 0 % (against the one after 0 ) game alone 0 % | (with ?keep=1: 0 % shadow moved half a point 0 )  % gl 0 stuck 0 | off calls,ktri,ms 54 135 0 | on 54 135 0 | keep=1 54 135 0 
+98s watchman {"on":true,"dead":""}
+98s ok laptop garage 0..0 after 5 s
+exit 0 laptop garage at=5,30,90
