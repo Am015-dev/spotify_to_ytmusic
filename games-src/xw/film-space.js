@@ -74,7 +74,7 @@ const bgMat=()=>new THREE.ShaderMaterial({side:THREE.BackSide,depthTest:false,de
     if(wr>0.){float x=acos(clamp(dot(r,wc),-1.,1.))/wr,fw=fwidth(x),side=dot(normalize(r-wc*dot(r,wc)),normalize(core-wc*dot(core,wc)));float near=smoothstep(.55,1.,side),ins=smoothstep(fw,-fw,x-1.),h=max(0.,x-1.)*wr;
       vec3 n=r*9.;float land=smoothstep(.46,.58,fb(n*.9+4.,4)),cl=smoothstep(.42,.80,fb(vec3(n.x*2.2,n.y,n.z*3.4)+fb(n*2.+9.,2)*1.6,5)),dep=(1.-min(x,1.))*wr;
       float day=exp(-dep*(15.-6.*near))*(.08+.92*near);vec3 g=mix(vec3(.0016,.0042,.012),vec3(.0040,.0052,.0075),land)+airC*.004;g+=mix(starC,airC,.45+.3*(1.-near))*cl*(day*.34+.003);
-      vec2 tp=n.xz*26.,ti=floor(tp),tj=vec2(h3(vec3(ti,1.)),h3(vec3(ti,2.)))*.6+.2,td=(fract(tp)-tj)/max(1.,fwidth(tp.x)*1.6);float tb=h3(vec3(ti,3.)),town=smoothstep(.74,.98,vn(n*5.3+20.)*.75+vn(n*13.)*.35+.10*land)*(1.-.75*cl)*(exp(-dot(td,td)*70.)*step(.3,tb)*tb+.07)*(1.-smoothstep(.0,.4,day));g+=vec3(1.,.52,.20)*town*.55;
+      vec2 tp=n.xz*26.,ti=floor(tp),tj=vec2(h3(vec3(ti,1.)),h3(vec3(ti,2.)))*.6+.2,td=(fract(tp)-tj)/max(1.,fwidth(tp.x)*1.6);float tb=h3(vec3(ti,3.)),town=smoothstep(.74,.98,vn(n*5.3+20.)*.75+vn(n*13.)*.35+.10*land)*(1.-.75*cl)*(exp(-dot(td,td)*70.)*step(.3,tb)*tb+.07)*(1.-smoothstep(.0,.4,day));g+=vec3(1.,.60,.30)*town*.16;
       g+=airC*(exp(-dep*30.)*.60+exp(-dep*9.)*.075)*(.16+.84*near);if(tight>1.5)g*=.72;col=mix(col,g,ins);if(tight>1.5){/* the upright phone draws without the wide range: a thin, deep blue line instead of a white band */col+=(airC*exp(-h*75.)*.30+mix(airC,starC,.35)*exp(-h*420.)*.55)*(1.-ins)*(.10+.90*near*near);}else col+=(airC*exp(-h*60.)*.75+mix(airC,starC,.6)*exp(-h*240.)*1.2)*(1.-ins)*(.10+.90*near*near);}float sa=acos(clamp(dot(r,core),-1.,1.));float hid=wr>0.?mix(1.,.30,smoothstep(1.002,.985,acos(clamp(dot(r,wc),-1.,1.))/wr)):1.;col+=starC*hid*((tight>1.5?5.*exp(-sa*sa*52000.):9.*exp(-sa*sa*9000.))+(tight>1.5?1.6*exp(-sa*150.)+.10*exp(-sa*34.):1.1*exp(-sa*34.*tight))+(tight>1.5?.03:.20)*exp(-sa*10.*tight));gl_FragColor=vec4(col,1.);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
@@ -181,7 +181,7 @@ X.wreck=function(old,o){const H=hullMaps(),g=new THREE.Group(),R=rng(5),L=S3(WRE
   for(let i=0;i<4;i++){const s=glow(i%2?0xff4a18:0xff9a3a,1.3+R()*1.6,.6);s.position.set((R()-.5)*L*.7,.7,(R()-.5)*w);g.add(s)}
   const t=new THREE.Group();t.add(g);g.rotation.y=o.rot;t.position.copy(W(o.x,o.y,.05));return t};
 // the owner's rocks keep their form and their colour picture; craters in two sizes with a raised rim, grit, broken edges, pale dust on top and in the bowls are worked out in the stone itself
-const ST2=new Map();function stone(m){if(!ST2.has(m)){const c=m.clone(),P=n=>X.pass(n)?'1.':'0.';c.normalMap=null;c.roughnessMap=c.metalnessMap=c.aoMap=null;c.metalness=0;c.roughness=1;c.envMapIntensity=X.pass(8)?.10:0;if(c.color)c.color.multiplyScalar(1.5);
+const ST2=new Map();function stone(m){if(!ST2.has(m)){const c=m.clone(),P=n=>X.pass(n)?'1.':'0.';c.normalMap=null;c.roughnessMap=c.metalnessMap=c.aoMap=null;c.metalness=0;c.roughness=1;c.envMapIntensity=X.pass(8)?.10:0;if(c.color)c.color.multiplyScalar(1.2);
   c.onBeforeCompile=h=>{h.vertexShader='varying vec3 vRo,vUp;\n'+h.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvRo=position+modelMatrix[3].xyz*.37;vUp=normal;');
    h.fragmentShader='varying vec3 vRo,vUp;vec2 rG;float rBowl,rFine;'+NOISE.replace('float h3(','float h3(')+`
    // bowls: the nearest place in every cell of a grid, x = height, y = how deep inside
@@ -192,13 +192,13 @@ const ST2=new Map();function stone(m){if(!ST2.has(m)){const c=m.clone(),P=n=>X.p
    float h0=RH(vRo,fw);rG=vec2(RH(vRo+dFdx(vRo),fw)-h0,RH(vRo+dFdy(vRo),fw)-h0);
    float lum=dot(diffuseColor.rgb,vec3(.3,.6,.1));vec3 s=mix(vec3(.105,.088,.078),vec3(.215,.165,.125),smoothstep(.32,.66,n1));s=mix(s,vec3(.075,.082,.098),smoothstep(.5,.72,vn(vRo*.8+30.)));s*=.80+.8*n2*n4;
    diffuseColor.rgb=mix(vec3(.15,.125,.108),mix(s,diffuseColor.rgb*.42,.45)*(.80+.5*min(lum,.6))*(1.-.30*ck),${P(2)});
-   float du=smoothstep(.35,.95,vUp.y*.75+rBowl*.35+(n2-.5)*.7);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.235,.205,.18)*(.8+.4*n4),du*.5*${P(2)});diffuseColor.rgb*=1.-.40*rBowl*(1.-du*.5)*${P(5)};}`)
+   float du=smoothstep(.35,.95,vUp.y*.75+rBowl*.35+(n2-.5)*.7);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.235,.205,.18)*(.8+.4*n4),du*.5*${P(2)});diffuseColor.rgb=mix(diffuseColor.rgb,vec3(dot(diffuseColor.rgb,vec3(.3,.6,.1)))*vec3(1.05,1.,.95),.6);diffuseColor.rgb*=1.-.40*rBowl*(1.-du*.5)*${P(5)};}`)
    .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
-   {vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),r1=cross(sy,normal),r2=cross(normal,sx);float det=dot(sx,r1);vec3 gr=sign(det)*(rG.x*r1+rG.y*r2);normal=normalize(abs(det)*normal-gr*.72*${P(3)});}`)
+   {vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),r1=cross(sy,normal),r2=cross(normal,sx);float det=dot(sx,r1);vec3 gr=sign(det)*(rG.x*r1+rG.y*r2);normal=normalize(abs(det)*normal-gr*.46*${P(3)});}`)
    .replace('#include <roughnessmap_fragment>',`float roughnessFactor=mix(.6,.80+.2*rFine,${P(4)});`)
    .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
    {float e=1.-abs(dot(normal,normalize(vViewPosition)));totalEmissiveRadiance+=diffuseColor.rgb*vec3(.24,.32,.44)*.30+diffuseColor.rgb*vec3(.5,.8,1.2)*smoothstep(.45,1.,e)*1.3*${P(10)};}`)};
-  c.customProgramCacheKey=()=>'xwf-stone2';ST2.set(m,X.lit(c))}return ST2.get(m)}
+  c.customProgramCacheKey=()=>'xwf-stone2';ST2.set(m,X.lit(c,'.6'))}return ST2.get(m)}
 let peb=null,gid=null,line=null,lid=null;
 function places(){gid=V3.gid;const R=rng(41),P=(G&&G.rocks||[]).filter(o=>!o.sat);
   // a dark lid inside every rock: no arc or line on the sheet can shine through its cracks

@@ -9,7 +9,7 @@ def light(a, e=1., cap=1.):   # light and coverage in one picture: laid on with 
 fade = lambda h, w, n=8: np.clip(np.minimum.reduce([*np.broadcast_arrays(np.arange(h)[:, None], np.arange(h)[::-1][:, None], np.arange(w)[None], np.arange(w)[::-1][None])]) / n, 0, 1)
 for n in ('phone', 'laptop'):
     if have('set-' + n):
-        a = load(f'{src}/set-{n}.f4')[..., :3]; h, w = a.shape[:2]; a = glow(clean(a)); rng = np.random.default_rng(3); c = curve(a) + rng.normal(0, .004, (h, w, 1)) ; save(u8(c), n + '-set', 74)
+        a = load(f'{src}/set-{n}.f4')[..., :3]; h, w = a.shape[:2]; a = clean(a, 2); v = dict(phone=(-6.9, 6.2), laptop=(-7.6, 5.6))[n]; pp = 132 if n == 'phone' else 150; pp *= w / (1399 if n == 'phone' else 2730); uu = (np.arange(w) / pp + v[0])[None]; vv = (v[1] - np.arange(h) / pp)[:, None]; far = ((np.hypot(uu, vv) > 3.2) & ((vv > -1.2) | (np.abs(uu) > 4.1)) & (vv > -3.2)).astype(np.float32); far = blur(far, 6)[..., None]; a = a * (1 - far) + blur(a, 3.0) * far; a = glow(a); rng = np.random.default_rng(3); c = curve(a) + rng.normal(0, .004, (h, w, 1)) ; save(u8(c), n + '-set', 74)
 if have('glass'): save(light(blur(load(src + '/glass.f4'), .7)), 'glass', 76, alpha_quality=80)
 if have('smallglass'): save(light(load(src + '/smallglass.f4')), 'smallglass', 86, alpha_quality=90)
 for k in (0, 1):   # wooden buttons: the groove round them fades into the table
@@ -27,8 +27,8 @@ for n, i in info.items():
             for q in (0, 1): pics[f'd{d}{q}'] = p.crop((p.width * q // 2, 0, p.width * (q + 1) // 2, p.height))
         continue
     pics[n] = paint(load(f'{src}/{n}.f4'))
-    if have(n + '~'): s = blur(load(f'{src}/{n}~.f4')[..., 3:], 1.)[..., 0]; s = np.clip(s - .03, 0, .88) * fade(*s.shape); pics[n + '~'] = u8(np.dstack([0 * s + .035, 0 * s + .03, 0 * s + .10, s]))
-    if have(n + '+'): a = blur(load(f'{src}/{n}+.f4'), 6); a[..., 3] = 0; q = np.minimum(*[np.sin(np.linspace(0, np.pi, k)).reshape(v) ** 1.3 for k, v in ((a.shape[0], (-1, 1)), (a.shape[1], (1, -1)))]); a[..., :3] *= q[..., None]; pics[n + '+'] = light(a, 2.6)
+    if have(n + '~'): s = blur(load(f'{src}/{n}~.f4')[..., 3:], 1.)[..., 0]; s = np.clip((s - .03) * 1.35, 0, .90) * fade(*s.shape); pics[n + '~'] = u8(np.dstack([0 * s + .035, 0 * s + .03, 0 * s + .10, s]))
+    if have(n + '+'): a = blur(load(f'{src}/{n}+.f4'), 6); a[..., 3] = 0; q = np.minimum(*[np.sin(np.linspace(0, np.pi, k)).reshape(v) ** 1.3 for k, v in ((a.shape[0], (-1, 1)), (a.shape[1], (1, -1)))]); a[..., :3] *= q[..., None]; pics[n + '+'] = light(a, 5.5)
     a = load(f'{src}/{n}.f4'); m = (a[..., :3].max(2) > 1.2) & (a[..., 0] > a[..., 2] * 6) & (a[..., 3] > .6)
     if '"' + n + '"' not in '"robot" "robot-mad" "crate"' and not n[1:2].isdigit() and n[:5] != 'rival' and m.sum() > 50: z = np.pad(np.where(m[..., None], np.minimum(a[..., :3], 3), 0), ((52, 52), (52, 52), (0, 0))); g = blur(z, 5) * .10 + blur(z, 16) * .26; pics[n + '*'] = light(np.dstack([g, 0 * g[..., 0]])).resize((z.shape[1] // 2, z.shape[0] // 2), Image.BOX)   # halo of its lamps
 if pics:

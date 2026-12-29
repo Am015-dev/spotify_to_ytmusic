@@ -15,3 +15,7 @@
 .real #say:before,.real #pile:before,.real #now:before{border-width:12px;border-image-width:12px}
 .real .sheet .go:before,.real .sheet .plate:before{clip-path:inset(4px round 10px)}
 .real .p-jobs .go em,.real .go em,.real #detail .nums,.real .see span:last-child:not(.pic){color:#5a2502}.real .go .have,.real #detail .have{color:#463006}.real #detail .note{color:#33260f}
+.real .go:before,.real .plate:before,.real #back:before{filter:drop-shadow(4px 6px 5px #000000b0)}
+.real #bubble{background:none;box-shadow:none;border:0;color:#2a1408;text-shadow:0 1px 0 #ffeec4b0;isolation:isolate}.real #bubble:before{content:"";position:absolute;inset:-4px;z-index:-1;border-style:solid;border-width:11px;border-image:url(real/board0.webp?v=VER) 38 fill/11px stretch;border-radius:14px}
+/* the result leaves the winning globe in view */
+.real #win.result{background:linear-gradient(#0a050500 30%,#0a0505b0 62%)}.real .tall #win.result{align-items:end;padding-bottom:1.6rem}.real #win.result .sheet{max-height:55vh}
