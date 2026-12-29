@@ -303,3 +303,6 @@ html:has(#bfban:not([hidden]) [data-keep]) #tags{visibility:hidden}
 @media (max-width:419px){html.ph #bftop .mat{gap:2px;padding-left:2px;padding-right:2px}html.ph #bftop .mat .tok{width:18px;height:18px;margin-left:2px}}
 /* laptop: the View buttons open over the mat, not over the rival's panel and not on Show again */
 html.bf-wide .ph-ctl{right:auto!important;left:calc(16.5% + 12px)}
+/* near camera (film-near.js): what is drawn on the table belongs to the high view only */
+.xnear #bfsvg,.xnear #bfl,.xnear #tags>:not(.pop){visibility:hidden}
+.xnear.bf-wide #bfdice{left:calc(16.5% + 10px)!important;right:auto!important}
