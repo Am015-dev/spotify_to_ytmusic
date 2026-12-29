@@ -125,7 +125,7 @@ const VARY=window.VARY={S:VSCRIPT,M:VMUT,st:null,log:[],kinds:{},pg0:window.LEAK
   enter(i,m){if(m.sig){const nm=this.st.s.sig[0];G.note={t:4,txt:'★ '+nm};floater(W*.62,H*.2,'★ '+nm,'#ffe14d');this.st.sigOn=1;NR.emit('setPiece',{n:this.st.n,name:nm});}},
   theme(){if(!this.active())return;const m=this.mom();DIR.thName=m.br?'breath':DIR.thName==='breath'?'ranks':DIR.thName;if(window.LEAK)LEAK.pg=m.g&&!this.hard()?.55:this.pg0;},
   /* ---- the rule change ---- */
-  mutOn(){return this.active()&&!!this.st.mut&&!G.boss&&!G.dead&&!ST.over&&running;},
+  mutOn(){return!(window.EVS&&EVS.shut)/* an act is a scene of its own */&&this.active()&&!!this.st.mut&&!G.boss&&!G.dead&&!ST.over&&running;},
   mk(){return SET.diff==='easy'?.65:1;},                        // Easy: every rule change is gentler
   tick(dt){if(!this.active())return;const st=this.st;
     if(st.card&&G.t>=st.card){st.card=0;const M=VMUT[st.mut];banner('RULE · '+M.n,M.t,false,2.5);}
