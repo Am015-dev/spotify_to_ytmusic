@@ -1,8 +1,10 @@
-# Open after 29 Dec, second list, in this order (REPORT-2.md beside this file)
-1. **"Only watching?": the match has no decision of mine.** Every judge of both lists. Needs the owner's word, because no rule may be invented. In the game already: Settings, "My cards: I turn them". Next: that as the normal way on this page, and ask a fresh judge.
-2. **Eight plates while the words say six seats.** Tried: the seats too many in red (three judges: "already chosen"), all plates in one colour (judge 4: "draw six seats, two figures standing outside"). Next: six seats, names stand in a loose row in front of them, nobody on a seat before the match.
-3. **Numbers unexplained while choosing.** Tried: "attacks: 3 / holds: 1" in the match, no "x3". The word "strength" stands once at the first of the five since 04:51, not judged. Next: show a fresh judge; then the same on my shelf.
-4. **Goose, Cod and Captain are all green.** Next: another ground colour for one of them in look/fig-shore.js, then `film/bake/export.js`, `studio.py geo`, `studio.py figs` for that one figure.
-5. **Weight:** the raft does not dip under blow and landing, and the last hop is short. Next: raft and figures 6 points down for .2 s at the blow; hop .55 s instead of .4 s.
-6. **Both teams shown twice on the phone (table and bar), my bench tight on the laptop.** Next: pictures out of the bar, only "2 seats free"; laptop seats .56 apart instead of .50.
-7. **World:** light and figures look cut out: no figure mirrors in the water, thin things are opaque. Next: mirrored, darkened sheet under figures at the water's edge.
+# Open after 29 Dec, third list, in this order (REPORT-3.md beside this file)
+1. **"Only watching?": the match has no decision of mine.** Every judge of all three lists. Needs the owner's word, because no rule may be invented. In the game already: Settings, "My cards: I turn them". Next: that as the normal way on this page, and ask a fresh judge.
+2. **Choosing on the phone is crowded:** three rows of figures, panel, hint, button. Next: the hint's sentence inside the card's panel, the rival's row only on touch.
+3. **My names while choosing hang under their seats.** Tried: red plates, plates in one colour, six seats at the back with the names loose in front (sum is read right now). Next: names stand on a drawn plank in front, 8 points higher.
+4. **Phone: figures look pasted on.** Tried: dark contact under the feet on the benches, mirror image (seen on the laptop only). Next: the five on offer stand on the raft with the baked shadow of their sheet, not as small pictures.
+5. **From the water to the seat the thrown rival is not followed on the phone.** My own is. Next: the same stop on the raft's edge for the rival, then up to the shelf.
+6. **Brown figures blend (cello and the other wooden ones), drum and Paper Fortune when small.** Next: other ground colour in `film/bake/export.js` (`own`), then `studio.py geo` and `figs` for that one.
+7. **The holder hides the trophy; a waiting copy stands beside its big double.** Next: trophy further left in studio/set.h, new table picture; copies not on the raft but behind the fighter. The helper Gusts covers the Wheelbarrow by .47.
+8. **"strength" is small and stands once.** Next: a small fist in every disc instead of the word.
+9. **World:** thin things opaque, no water light on raft and figures. Next: flag as PAPER in studio/figure.h; costs a new render of every figure (about 50 s each).

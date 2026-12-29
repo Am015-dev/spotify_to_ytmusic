@@ -18,10 +18,9 @@ WHO = {
  # the second gunman: brown leather long coat, red collar and scarf hanging open, full beard, knitted cap
  'gunner2': dict(mix=(('Male_Adult_15', 1.),), hood=0, lines=0, gloves=1, coat=(.33, .285, .235), crease=.5, fold=1., legs=(.21, .19, .165), leather=1, sleeves='Male_Adult_04', hair=(.6, .6, .6), plain=1, shoe=(.13, .13, .14), wide=1.05,
   gear={'pocket': (.15, .15, .17), 'strap': (.20, .17, .13), 'metal': (.60, .60, .62), 'glow': (.95, .16, .10), 'coat': (.56, .17, .14), 'hair': (.040, .038, .045), 'pad': (.31, .27, .22), 'gun': (.20, .46, .50), 'boot': (.14, .14, .15), 'pack': (.52, .13, .11)}),
- # the shield man: blue plates over a padded suit, a closed helmet with a lit slit; broader than the others
- 'guard': dict(mix=(('Male_Adult_05', 1.),), hood=0, lines=0, gloves=1, coat=(.085, .09, .105), legs=(.075, .08, .095), leather=0, sleeves='', hair=(.3, .3, .3), plain=1, shoe=(.12, .15, .22), wide=1.13, shut=1,
-  gear={'pack': (.12, .20, .40), 'pocket': (.11, .14, .21), 'strap': (.10, .115, .15), 'metal': (.52, .60, .70), 'glow': (.16, .85, 1.), 'pad': (.25, .36, .57), 'gun': (.06, .075, .10), 'boot': (.12, .19, .37), 'helm': (.36, .44, .56)})}
-def solid(m): k = np.array([('head' in q) or ('body' in q) for q in m['mats']])[m['mat']]; m['tri'] = m['tri'][k]; m['mat'] = m['mat'][k]; return m   # without lashes and hair cards
+ # the shield man: a whole man of the special police from the library, his own scanned vest, pouches, helmet and hood; hard guards, visor, baton and shield from wear-guard.py; broader than the others
+ 'guard': dict(mix=(), kit=1, wide=1.13, gear={})}
+def solid(m, more=()): k = np.array([any(p in q for p in ('head', 'body') + more) for q in m['mats']])[m['mat']]; m['tri'] = m['tri'][k]; m['mat'] = m['mat'][k]; return m   # without lashes and hair cards
 ss = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1)); lum = lambda c: c @ np.array([.3, .59, .11])
 def load(d, G):
     m = max(bodies(next(f for f in glob.glob(d + '/Export/*.fbx') if 'facial' not in f))[0], key=lambda q: len(q['v'])); solid(m); F = next(iter(m['bones'].values()))[1]
@@ -106,3 +105,35 @@ def swatches(c, L, N, SWATCH):
     n = len(c); N[int(.84 * n):, int(.38 * n):, :2] = .5
     for i, (k, v) in enumerate(SWATCH.items()): x = int((.40 + .062 * i) * n); y = int(.86 * n); c[y:y + n // 16, x:x + n // 16] = v; L[y:y + n // 16, x:x + n // 16] = k == 'glow'
     return {k: ((.40 + .062 * i + .031) * .5, .86 + .031) for i, k in enumerate(SWATCH)}
+# ---------- a man who keeps his own kit (Police_Male_02): head, helmet and pouches share the left half of the map. (part, take from the top of its map, place u0 v0 u1 v1 on the left half)
+KIT = (('head', .5, (0, 0, 1, .5)), ('helmet', 1., (0, .5, .5, 1)), ('equipment', .575, (.5, .5, 1, .7875)))
+def kit_uv(m):
+    """goggles and their band go (the visor hangs there); every part finds its place on the left half"""
+    part = np.array([next((i for i, k in enumerate(KIT) if k[0] in q), -1) for q in m['mats']])[m['mat']]; v = 1 - m['uv'][m['tri']][..., 1]; keep = ~((part == 1) & (v.max(1) < .40)); m['tri'] = m['tri'][keep]; m['mat'] = m['mat'][keep]; part = part[keep]; uv = m['uv'].copy()
+    for i, (_, h, (a, b, c, d)) in enumerate(KIT): k = np.unique(m['tri'][part == i]); assert not np.isin(k, m['tri'][part != i]).any(); q = m['uv'][k]; uv[k] = np.c_[a + q[:, 0] * (c - a), 1 - (b + (1 - q[:, 1]) / h * (d - b))]
+    m['uv'] = uv; return part >= 0
+def worn(n, rng, base, chip, dust, lines=60, edge=.05, drip=0):
+    """a painted piece of hard plastic n = (h, w): blotches, rubbed edges, long scratches, runs of dirt -> colour, slopes, gloss"""
+    from PIL import ImageDraw
+    h, w = n; no = lambda a, b=None: np.asarray(Image.fromarray(rng.standard_normal((max(2, h // a), max(2, w // (b or a)))).astype('f4')).resize((w, h), Image.BICUBIC)); y, x = np.mgrid[0:h, 0:w]; e = np.minimum(np.minimum(x / w, 1 - x / w), np.minimum(y / h, 1 - y / h)); f = .55 * no(40) + .35 * no(12) + .2 * no(4); S = Image.new('L', (w, h)); d = ImageDraw.Draw(S)
+    for _ in range(lines): p = rng.uniform(0, 1, 2) * (w, h); a = rng.normal(.6, .7); l = rng.uniform(.03, .28) * h; d.line([tuple(p), tuple(p + l * np.array([np.cos(a), np.sin(a)]))], fill=int(rng.uniform(60, 255)), width=1)
+    sc = np.asarray(S.filter(ImageFilter.GaussianBlur(.5))).astype(float) / 255; rub = ss(.55, 1.2, (.25 * no(26) + .30 * no(5) + .25 * no(2)) + 1.15 * np.exp(-e / edge) * (1 + .5 * no(8))); c = np.array(base) * (.92 + .09 * f)[..., None]; c = c + (np.array(dust) - c) * (.30 * ss(.2, 1.2, no(60) + .4 * no(9)))[..., None]; c = c + (np.array(chip) - c) * np.clip(.75 * rub + .8 * sc, 0, 1)[..., None]
+    if drip: r = ss(.6, 1.6, no(h // 3, 5)) * ss(0, .4, y / h); c = c * (1 - drip * r)[..., None]
+    H = f * .15 - sc * .5 - rub * .3; gy, gx = np.gradient(H); return np.clip(c, 0, 1), np.stack([.5 - gx * .5, .5 + gy * .5, np.clip(.16 + .25 * rub + .1 * f, 0, 1)], -1)
+def kit(src, m, V, SIZE):
+    pic = lambda part, kind, s=SIZE: np.asarray(Image.open(glob.glob(f'{src}/Textures/*_{part}_{kind}.tga')[0]).convert('RGB').resize((s, s), Image.LANCZOS)).astype(float) / 255; rng = np.random.default_rng(5); n = SIZE; c = np.zeros((n, n, 3)); N = np.zeros((n, n, 3)) + [.5, .5, .12]; K = np.full((n, n), 8)
+    for part, h, (a, b, e, d) in KIT:
+        x0, x1, y0, y1 = [round(q * n) for q in (a, e, b, d)]; s = lambda k: np.asarray(Image.fromarray((pic(part, k, 2 * n)[:round(2 * n * h)] * 255).astype('u1')).resize((x1 - x0, y1 - y0), Image.LANCZOS)).astype(float) / 255; q = s('color'); l = lum(q)[..., None]; g = s('normal'); g[..., 2] = s('specular').max(2); v, u = np.mgrid[0:y1 - y0, 0:x1 - x0] / [[[y1 - y0]], [[x1 - x0]]]; skin = q[..., 0] - q[..., 2] > .10
+        if part == 'head': k = np.where(skin, 0, 1); k[np.hypot(u - .5, v - .12) < .055] = 3; q = np.where(skin[..., None], q, l * np.array([.95, 1., 1.06]) * 1.35)
+        elif part == 'helmet':   # his shell: worn pale paint over black, the straps stay dark
+            k = np.where((v > .565) | (v < .075), 8, 6); pw, pn, = worn(l.shape[:2], rng, (.56, .575, .56), (.16, .16, .16), (.40, .37, .30), 90, .012, .35); q = np.where((k == 8)[..., None], pw * np.clip(l / .17, .55, 1.35), l * 1.5 * np.array([1, 1, 1.02])); g[..., :2] += np.where((k == 8)[..., None], pn[..., :2] - .5, 0); g[..., 2] = np.where(k == 8, pn[..., 2], g[..., 2])
+        else: k = np.full(u.shape, 6); q = l * 1.55 * np.array([1.02, 1, .93]); r = (u < .20) & (v < .20); q[r] = np.minimum(q[r], .16)   # no letters on the radio
+        c[y0:y1, x0:x1] = q; N[y0:y1, x0:x1] = g; K[y0:y1, x0:x1] = k
+    for (a, b, e, d), base, chip, dust, lines, ed, dr in (((.50, .79, .705, 1), (.255, .265, .275), (.50, .50, .48), (.31, .285, .235), 70, .030, .25), ((.705, .79, .83, 1), (.66, .66, .62), (.20, .20, .20), (.44, .39, .30), 60, .02, .45), ((.83, .79, 1, .895), (.095, .095, .095), (.24, .235, .22), (.20, .18, .15), 40, .03, 0), ((.83, .895, 1, 1), (.035, .042, .050), (.15, .16, .17), (.07, .068, .06), 40, .02, 0)):
+        x0, x1, y0, y1 = [round(q * n) for q in (a, e, b, d)]; q, g = worn((y1 - y0, x1 - x0), rng, base, chip, dust, lines, ed, dr); c[y0:y1, x0:x1] = q; N[y0:y1, x0:x1] = g
+    # the body: his cloth faded and lighter than his vest, so that the parts of him are read apart at 25 pixels; letters on breast and back painted over
+    b = pic('body', 'color'); nb = pic('body', 'normal'); g = pic('body', 'specular').max(2); v, u = np.mgrid[0:n, 0:n] / n
+    for u0, v0, u1, v1 in ((.395, .418, .482, .475), (.432, .250, .562, .315)): r = (u > u0) & (u < u1) & (v > v0) & (v < v1); b[r] = .135 + .02 * rng.standard_normal((int(r.sum()), 1)); nb[r] = [.5, .5, 1]; g[r] = .05
+    t = m['tri'][np.array(['body' in q for q in m['mats']])[m['mat']]]; at, cov = raster(m['uv'][t], V[m['idx'][t]], n); y, z = at[..., 1], abs(at[..., 2]); l = lum(b); skin = (b[..., 0] - b[..., 2] > .12) & (v > .82); boot = cov & (y < .22) & (z < .5); vest = cov & ~boot & (z < .23) & (y > .93); hand = cov & (v > .835) & ((u < .22) | (u > .78)) & ~skin
+    C = np.clip(l[..., None] / .145, .3, 2.6) ** 1.15 * np.array([.225, .245, .270]); C[vest] = (np.clip(l[..., None] / .13, .35, 3.2) ** 1.1 * np.array([.150, .150, .138]))[vest]; C[boot] = (np.clip(l[..., None] / .13, .4, 3) * np.array([.125, .118, .110]))[boot]; C[hand] = (l[..., None] * 1.2)[hand]; C[skin] = b[skin]; kind = np.ones((n, n), int); kind[vest] = 6; kind[boot] = 2; kind[hand] = 5; kind[skin] = 0; nb[..., 2] = g
+    return np.clip(c, 0, 1), np.clip(N, 0, 1), np.clip(C, 0, 1), nb, np.zeros((n, n)), kind, K

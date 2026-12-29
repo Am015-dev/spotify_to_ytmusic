@@ -76,7 +76,7 @@ WPX.shell=(x,y,L,b)=>{const n=4+Math.floor(L/2)+(L>=10),wide=.9+.03*L,k=WP.fk();
   G.rings.push({x,y,l:.3,m:.3,c:'#ffa94d'});burst(x,y,'#ffa94d',8,220,.35);AU.sfx('hit');if(b)b.dead=1;};
 WPX.railFire=(L)=>{const dm=DMG.hit((8+.3*L)*tpDmg()*WP.fk()*(window.SC?SC.lk('rail',L):1)),w=10+.6*L;let n=0;
   for(const e of G.en){if(!WP.tgt(e)||e.x<P.x||Math.abs(e.y-P.y)>e.r+w)continue;WP.hurtE(e,dm,'rail');n++;burst(e.x,e.y,WPD.rail.c,4,160,.25);}
-  WS.rf={x:P.x,y:P.y,w,l:.3,m:.3};AU.sfx('shot');return n;};
+  {const l=window.GUNS&&GUNS.on?.5:.3;WS.rf={x:P.x,y:P.y,w,l,m:l};}AU.sfx('shot');return n;};
 {const bt=WP.beat;WP.beat=function(){bt.call(this);if(!G.live||G.dead||SH.active||P.over||!this.eq.includes('rail'))return;
   const L=this.lvOf('rail'),need=L>=6?2:3;if(++WS.rc>=need){WS.rc=0;WPX.railFire(L);}};
  const rs=WP.reset;WP.reset=function(){rs.call(this);WPX.reset();};
