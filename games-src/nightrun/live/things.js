@@ -11,7 +11,7 @@ function spots(){let s=77;const R=()=>(s=Math.imul(s,1664525)+1013904223>>>0)/42
  for(const d of[-1,1])for(let z=14;z<120;z+=31)put('hydrant',d*(ROAD+.62),z+d*3,d>0?Math.PI/2:-Math.PI/2,.055,1.15);
  for(let i=0;i<19;i++){const z=55+i*1.62;put('barrier',(R()-.5)*.10,z,Math.PI/2+(R()-.5)*.07,.05);}
  return o;}
-L.things=async w=>{const H=(await Promise.all(['../film/scan-ground/props.bin','data/barrier.bin'].map(open))).flat(),M=FILE.map(n=>H.find(h=>h.n===n)),at=SC.names.indexOf('props1'),asph=L.LAYERS.indexOf('asphalt'),slab=L.LAYERS.indexOf('slabs'),all=[...spots(),...w.spots||[]];
+L.things=async w=>{const H=(await Promise.all([(L.GROUND||'../film/scan-ground/')+'props.bin',(L.DIR||'')+'data/barrier.bin'].map(open))).flat(),M=FILE.map(n=>H.find(h=>h.n===n)),at=SC.names.indexOf('props1'),asph=L.LAYERS.indexOf('asphalt'),slab=L.LAYERS.indexOf('slabs'),all=[...spots(),...w.spots||[]];
  // the place in the atlas of the ground under it
  const flat=w.charts.filter(c=>Math.abs(c.n[1])>.99&&Math.abs(c.o[1])<.3&&c.w*c.h>200),light=(x,z)=>{for(const c of flat){const u=(x-c.o[0])/c.U[0],v=(z-c.o[2])/c.V[2];if(u>=0&&u<=1&&v>=0&&v<=1)return[-(c.x+.5+u*(c.w-1))/w.atlas,(c.y+.5+v*(c.h-1))/w.atlas];}return null;};
  for(let cell=0;cell<4;cell++)for(let lod=0;lod<2;lod++){const Q=all.filter(q=>Math.max(0,Math.min(3,Math.floor(q.p[2]/30)))===cell&&(!lod||!/bag|card|crate|box|hydrant|air/.test(q.k))),A={pos:[],nor:[],tan:[],uv:[],uv2:[],layer:[],tint:[],emit:[]},idx=[],lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9];

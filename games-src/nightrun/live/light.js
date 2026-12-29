@@ -1,12 +1,12 @@
 /* Nightrun live, light. LIVE.light(gl, world): loads what bake.cpp worked out once (light.webp, light-way.webp, air.webp), gives { sum, way, air, cubes }.
-   The mirror cubes are drawn here at the start, by draw.js, from the lit street itself: one every 40 m, nothing to load. */
+   mirrors.webp (bake-blender.py cubes): what a shiny thing sees every 40 m, three times six sides; ?cubes=live = drawn at the start by draw.js instead, without the wet road. */
 (function () {
   const L = window.LIVE;
   const pic = async f => { const r = await fetch(f); if (!r.ok) throw Error(f + ' ' + r.status); return createImageBitmap(await r.blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }); };
   const set = (gl, t, min, mag = min, s = gl.CLAMP_TO_EDGE) => { gl.texParameteri(t, gl.TEXTURE_MIN_FILTER, min); gl.texParameteri(t, gl.TEXTURE_MAG_FILTER, mag); gl.texParameteri(t, gl.TEXTURE_WRAP_S, s); gl.texParameteri(t, gl.TEXTURE_WRAP_T, s); };
   L.NX = 18; L.NY = 28;
   L.light = async (gl, world, dir = '') => {
-    const [a, b, c] = await Promise.all(['light.webp', 'light-way.webp', 'air.webp'].map(f => pic(dir + f))), nz = Math.round(world.len / 3), flat = i => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB8, gl.RGB, gl.UNSIGNED_BYTE, i); set(gl, gl.TEXTURE_2D, gl.LINEAR); return t; };
+    const [a, b, c, mirrors] = await Promise.all([...['light.webp', 'light-way.webp', 'air.webp'].map(f => pic(dir + f)), new URLSearchParams(location.search).get('cubes') === 'live' ? null : pic(dir + 'mirrors.webp')]), nz = Math.round(world.len / 3), flat = i => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB8, gl.RGB, gl.UNSIGNED_BYTE, i); set(gl, gl.TEXTURE_2D, gl.LINEAR); return t; };
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
     // seven blocks beside each other: six directions and their mean (for the haze)
     const cv = document.createElement('canvas'); cv.width = c.width; cv.height = c.height; const x = cv.getContext('2d', { willReadFrequently: true }); x.drawImage(c, 0, 0); const d = x.getImageData(0, 0, c.width, c.height).data, { NX, NY } = L, W = NX * 7, o = new Uint8Array(W * NY * nz * 3);
@@ -15,6 +15,8 @@
     const air = gl.createTexture(); gl.bindTexture(gl.TEXTURE_3D, air); gl.texImage3D(gl.TEXTURE_3D, 0, gl.RGB8, W, NY, nz, 0, gl.RGB, gl.UNSIGNED_BYTE, o); set(gl, gl.TEXTURE_3D, gl.LINEAR); gl.texParameteri(gl.TEXTURE_3D, gl.TEXTURE_WRAP_R, gl.CLAMP_TO_EDGE);
     // the mean light at a place, for the page (which cube, how open the lens is)
     const at = p => { const t = Math.floor(p[2] / world.len), l = [p[0], p[1], p[2] - t * world.len]; if (t & 1) { l[0] = -l[0]; l[2] = world.len - l[2] - .01; } const i = Math.max(0, Math.min(NX - 1, Math.round((l[0] + 17) / 2))), j = Math.max(0, Math.min(NY - 1, Math.round((p[1] - .6) / 2))), z = Math.floor(l[2] / 3), q = ((z * NY + j) * W + 6 * NX + i) * 3; return [0, 1, 2].map(k => (o[q + k] / 255) ** 3 * 24); };
-    return { sum: flat(a), way: flat(b), air, at, cubes: [] };
+    // sides of the mirror pictures as numbers: range 24, third root
+    let sides = null; if (mirrors) { const n = mirrors.width / 6, q = document.createElement('canvas'); q.width = mirrors.width; q.height = mirrors.height; const g = q.getContext('2d', { willReadFrequently: true }); g.drawImage(mirrors, 0, 0); sides = { n, of: (i, k) => { const p = g.getImageData(k * n, i * n, n, n).data, o = new Float32Array(n * n * 4); for (let j = 0; j < o.length; j++) o[j] = j % 4 === 3 ? 1 : (p[j] / 255) ** 3 * 24; return o; } }; }
+    return { sum: flat(a), way: flat(b), air, at, sides, cubes: [] };
   };
 })();
