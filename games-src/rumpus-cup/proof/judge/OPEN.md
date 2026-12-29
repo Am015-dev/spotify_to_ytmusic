@@ -1,4 +1,4 @@
-# Open after 29 Dec 04:05, in this order (REPORT.md beside this file)
+# Open after 29 Dec 04:02, in this order (REPORT.md beside this file)
 1. **8 "only watching?": the match shows what MY pick does at the moment it does it, big and slow; speed button.** Tried: slow and near moment with gold line, names "holds / attacks", speed in three steps. Every judge: "one real decision per match". Next: needs the owner's word, because no rule may be invented. In the game already: Settings, "My cards: I turn them" (my hand turns each card). Try it as the normal way on this page and ask a fresh judge.
 2. **7 panels hide the world while choosing: half the text.** Tried: figures on the raft, words only for the touched one, one sentence in the strip, count line and names of my shelf hidden. Round 1 is bearable, round 4 not. Next: with more than six names show six seats and the ones too many in red instead of the sentence.
 3. New (rest of fault 5): nothing in the match says what a full bench does. Tried: "full: 7th loses" in the bar and "A seventh name loses" in the strip, not in any judged picture. Next: show a judge the moment with six taken.

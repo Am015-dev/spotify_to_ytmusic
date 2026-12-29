@@ -14,7 +14,7 @@ fault | ticked / open | proof
 1. **Not judged:** the final mix (landing in open water and helpers in front as judge 8 saw them, tint as judges 4 to 7 saw it) was not judged as one. No strip against real recorded movement. No real game beside ours, so the look marks are without a reference.
 2. **Rules, numbers, computer players:** engine.js, ai.js, teams.js untouched. Changed words also reach the normal game at its next build ("seat" instead of "place", "Without it you would have lost"), and so do two card texts.
 3. **Tests on this page:** rules-test 138 ok; tale-test 0 failed in 1039 matches; first-test phone and laptop, play-test, journey-test no faults on the final code; the first four before the tint went back (pictures only), journey-test, rules-test and the page without the lamp look after it. `RC_LOOK=lamp` is new in four tests. look.js no longer counts hidden text as spilled.
-4. **Stopped after 75 of 90 minutes:** the first open line needs the owner's word; the others were tried twice, next ways in OPEN.md.
+4. **Stopped after 70 of 90 minutes:** the first open line needs the owner's word; the others were tried twice, next ways in OPEN.md.
 
 ## PICTURES
 1-start.jpg | start of round 1 | upper half is empty, my team small above a dark strip
