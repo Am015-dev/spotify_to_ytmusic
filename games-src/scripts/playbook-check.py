@@ -4,7 +4,8 @@ playbook-check.py <REPORT.md> [--look]      the hand-in has all 15 rules (and th
 import re, sys
 a = sys.argv[1:]
 if len(a) == 2 and a[0] == 'brief':
-    ok = 'WORKER-PLAYBOOK.md' in open(a[1]).read()[:1500]; print('ok' if ok else 'MISSING: the first lines must send the worker to games-src/orch/WORKER-PLAYBOOK.md'); sys.exit(not ok)
+    t = open(a[1]).read()[:1500]; miss = [w for w, k in (('games-src/orch/WORKER-PLAYBOOK.md', 'WORKER-PLAYBOOK.md'), ('the style page of the game, games-src/styles/<style>.md', 'styles/')) if k not in t]
+    print('ok' if not miss else 'MISSING in the first lines: ' + '; '.join(miss)); sys.exit(bool(miss))
 if not a: sys.exit(__doc__)
 rows = [[c.strip() for c in l.strip().strip('|').split('|')] for l in open(a[0]) if l.count('|') >= 2]
 def table(n, words, title):

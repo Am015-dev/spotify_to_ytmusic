@@ -5,6 +5,7 @@ PLAYBOOK-MISTAKES.md holds the rules. This page is only the routine. Where they 
 1. CLAUDE.md, THE MISTAKES and THE GATES in the playbook, newest section of HANDOFF.md.
 2. `cd games-src && python3 scripts/facts.py`: what is live, newer than live, saved on side branches, which servers run. **A summary or a note is a hint, not a fact:** anything
    in it about live, blocked, ready, included or waiting is checked before it is used or repeated.
+2b. Before any work, brief, report or publishing on a game: `python3 scripts/style-gate.py <game>`: its ONE style page and every fault he named. A new complaint goes into `styles/faults.json` in his words THE SAME MINUTE, state open.
 3. Owner notes first, then finished workers, then new work.
 
 ## Each check

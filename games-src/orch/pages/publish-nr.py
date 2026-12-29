@@ -4,6 +4,7 @@ Settings > Look > Classic still gives the drawn game; ?live=0 = the drawn game o
 import os, pathlib, re, shutil, subprocess, sys
 R = pathlib.Path(__file__).resolve().parents[3]; L = R / 'games/mainhattan-nightrun'; out = pathlib.Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else L / 'index.html'
 KEEP = R / 'games-src/nightrun/last-live'
+if out == L / 'index.html' and subprocess.run([sys.executable, R / 'games-src/scripts/style-gate.py', '--publish', 'mainhattan-nightrun']).returncode: sys.exit(1)   # his faults first
 if out == L / 'index.html' and not (KEEP / 'index.html').exists():
     KEEP.mkdir(exist_ok=True)
     for f in ('index.html', 'sw.js', 'offline.json'): shutil.copy(L / f, KEEP / f)
