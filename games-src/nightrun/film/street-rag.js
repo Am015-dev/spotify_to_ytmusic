@@ -34,7 +34,8 @@ function start(M,m,O,t){const P=read(M,m,O),S=shape(M),sc=m.sc||1,k=sc*sc*sc*(M.
  for(const i of[0,1]){const b=i?12:9,p=add(P.x[b],qr(P.q[b],sub(ball(S,i),S.com[b])),sc);L.f.push({pin:p[1]<.10*sc?1:0,p:[p[0],0,p[2]],y0:p[1],sw:null});}L.ex=JN.map((_,i)=>over(S,L,i).slice(1));L.M=L.m.reduce((a,b)=>a+b,0);const c=mass(L);L.hh=c.c[1];return L;}
 function mass(L){let c=[0,0,0],v=[0,0,0];for(let i=0;i<13;i++){c=add(c,L.x[i],L.m[i]/L.M);v=add(v,L.v[i],L.m[i]/L.M);}return{c,v};}
 function hit(M,m,O,h){const L=m.rag||start(M,m,O,h.t);L.out=0;L.th=h.t;const head=h.p[1]>1.46*L.sc,d=nrm(h.d),J=h.J*L.k*(h.ko?1:clamp(1-dot(mass(L).v,d)/1.1,.22,1));   // who moves away already takes less of it
- L.head=head;L.J=h.J;L.steps=0;if(h.ko)L.ko=L.ko||1;L.hits=(L.hits||0)+1;
+ L.head=head;L.J=h.J;L.steps=0;if(h.ko&&!L.ko){L.ko=1;L.want=rel(L.q);}   // knocked out, the legs hold where they are, then go slack
+ L.hits=(L.hits||0)+1;
  const push=(b,p,j)=>{L.v[b]=add(L.v[b],d,j/L.m[b]);L.w[b]=add(L.w[b],cross(sub(p,L.x[b]),d),j/L.I[b]);},c=add(L.x[1],[0,.10*L.sc,0]);
  if(head){const a=h.ko?.17:.32;push(2,h.p,J*a);push(1,[L.x[1][0],L.x[1][1]+.16*L.sc,h.p[2]*.6+L.x[1][2]*.4],J*(.80-a));push(0,L.x[0],J*.20);}else{push(1,[L.x[1][0],h.p[1]-.04,h.p[2]],J*.42);push(0,add(L.x[0],[0,.06,0]),J*.58);}
  // the muscles let go, most of all beside the place that was struck
@@ -45,13 +46,14 @@ function tick(S,L,t){const u=t-L.th,sc=L.sc,h=H,x0=L.x.map(v=>v.slice()),q0=L.q.
  if(L.ko){const wait=L.head?.03:.10;L.leg=u<wait?.90:Math.max(0,L.leg-h/(L.head?.20:.26));const lo=.030;for(let i=0;i<12;i++)L.tone[i]+=(lo-L.tone[i])*(1-Math.exp(-h/(/waist|hip|knee/.test(JN[i][2])?.13:.25)));}
  else{L.leg=1;for(let i=0;i<12;i++)L.tone[i]+=(1-L.tone[i])*(1-Math.exp(-h/.22));}
  // ---------- balance: the feet can push the weight only from where they stand; the place he would come to rest over (cp) must stay between them, else a foot steps there
- const f=L.f,cp=[c[0]+v[0]/w0,c[2]+v[2]/w0],on=f.filter(a=>a.pin);let F=[0,0,0];L.cp=cp;
+ const f=L.f;if(!L.ko)f.forEach((a,i)=>{if(a.pin||a.sw)return;const b=i?12:9,p=add(L.x[b],qr(L.q[b],sub(ball(S,i),S.com[b])),sc);if(p[1]<.06*sc){a.pin=1;a.p=[p[0],0,p[2]];}});   // a foot that comes down out of a run stands where it lands
+ const cp=[c[0]+v[0]/w0,c[2]+v[2]/w0],on=f.filter(a=>a.pin);let F=[0,0,0];L.cp=cp;
  if(L.leg>.02&&on.length){const a=on[0].p,b=(on[1]||on[0]).p,ab=[b[0]-a[0],b[2]-a[2]],l2=ab[0]**2+ab[1]**2,want=[cp[0]+(cp[0]-L.home[0])*(L.ko?0:.8),cp[1]+(cp[1]-L.home[1])*(L.ko?0:.8)],k=l2>1e-6?clamp(((want[0]-a[0])*ab[0]+(want[1]-a[2])*ab[1])/l2,0,1):0,n=[a[0]+ab[0]*k,a[2]+ab[1]*k],e=[want[0]-n[0],want[1]-n[1]],el=hyp(...e),r=.075*sc,z=el>r?r/el:1,co=[n[0]+e[0]*z,n[1]+e[1]*z];L.off=Math.max(0,hyp(cp[0]-n[0],cp[1]-n[1])-r);
-  const up=clamp(G+(L.hh*(L.ko?.97:1-.09*Math.exp(-u*2.2)*ss(0,.06,u))-c[1])*130-v[1]*16,0,G*2.0)*L.leg;F=[(c[0]-co[0])*up/Math.max(.5,c[1]),up,(c[2]-co[1])*up/Math.max(.5,c[1])];
+  const up=clamp(G+(L.hh*(L.ko?.97:1-.09*Math.exp(-u*2.2)*ss(0,.06,u))-c[1])*130-v[1]*16,0,L.ko?G*.98:G*2.0)*L.leg;F=[(c[0]-co[0])*up/Math.max(.5,c[1]),up,(c[2]-co[1])*up/Math.max(.5,c[1])];
   const sw=f.find(a=>a.sw),far=i=>{const a=f[i];return a.pin&&len(sub(a.p,add(L.x[0],qr(L.q[0],sub(S.at[i?9:6],S.com[0])),sc)))>(M_leg(S)+.10)*sc;},st=far(0)?0:far(1)?1:-1;if(st>=0&&L.ko&&!sw)f[st].pin=0;if(st>=0&&sw)sw.sw.T=Math.max(.11,Math.min(sw.sw.T,sw.sw.t+.03));   // a leg is only so long
-  if(!sw&&(L.off>.03*sc||st>=0||on.length<2)&&u>.03&&L.leg>.45&&L.steps<24){   // the foot that is left behind goes, past the other one
+  if(!sw&&(L.off>.03*sc||st>=0||on.length<2)&&u>.03&&!(L.ko&&L.head)&&L.leg>.45&&L.steps<24){   // the foot that is left behind goes, past the other one
    let d=[cp[0]-c[0],cp[1]-c[2]],dl=hyp(...d)||1;d=d.map(k=>k/dl);const lag=a=>a.p[0]*d[0]+a.p[2]*d[1],i=on.length<2?f.findIndex(a=>!a.pin):st>=0?st:lag(f[0])<=lag(f[1])?0:1,T=.17,gr=Math.exp(w0*T),o=f[1-i].p,to=[o[0]+(cp[0]-o[0])*Math.min(gr,2.2)+d[0]*.05,o[2]+(cp[1]-o[2])*Math.min(gr,2.2)+d[1]*.05];if(!L.ko){to[0]+=(c[0]-L.home[0])*.30;to[1]+=(c[2]-L.home[1])*.30;}const s=i?-1:1,side=qr(L.q[0],[0,0,1]);to[0]+=side[0]*s*.10*sc;to[1]+=side[2]*s*.10*sc;const e=[to[0]-c[0],to[1]-c[2]],el=hyp(...e),mx=.94*sc*Math.sqrt(Math.max(.05,(M_leg(S)+.10)**2-(L.x[0][1]/sc-.05)**2));if(el>mx){to[0]=c[0]+e[0]*mx/el;to[1]=c[2]+e[1]*mx/el;}const fp=add(L.x[i?12:9],qr(L.q[i?12:9],sub(ball(S,i),S.com[i?12:9])),sc);f[i].sw={t:0,T,a:fp,b:[to[0],0,to[1]],y:Math.max(0,fp[1]-.03*sc)};f[i].pin=0;L.steps++;}}
- for(const a of f)if(a.sw){const s=a.sw;s.t+=h;const k=clamp(s.t/s.T,0,1),e=ss(0,1,k);a.p=[s.a[0]+(s.b[0]-s.a[0])*e,s.y*(1-e)+Math.sin(PI*Math.pow(k,.6))*.10*sc,s.a[2]+(s.b[2]-s.a[2])*e];if(k>=1){a.sw=null;a.pin=1;a.p[1]=0;}if(L.leg<.35){a.sw=null;}}else if(L.leg<.30)a.pin=0;
+ for(const a of f)if(a.sw){const s=a.sw;s.t+=h;const k=clamp(s.t/s.T,0,1),e=ss(0,1,k);a.p=[s.a[0]+(s.b[0]-s.a[0])*e,s.y*(1-e)+Math.sin(PI*Math.pow(k,.6))*.10*sc,s.a[2]+(s.b[2]-s.a[2])*e];if(k>=1){a.sw=null;a.pin=1;a.p[1]=0;}if(L.leg<.35){a.sw=null;}}
  for(let i=0;i<13;i++){const a=L.v[i];a[1]-=G*h;const s=1-.10*h;a[0]*=s;a[2]*=s;}
  {const b=[.55,.45];for(const i of[0,1])L.v[i]=add(L.v[i],F,h*L.M*b[i]/L.m[i]);}
  for(let i=0;i<13;i++){L.x[i]=add(L.x[i],L.v[i],h);L.q[i]=spin(L.q[i],[L.w[i][0]*h,L.w[i][1]*h,L.w[i][2]*h]);}
@@ -66,10 +68,11 @@ function tick(S,L,t){const u=t-L.th,sc=L.sc,h=H,x0=L.x.map(v=>v.slice()),q0=L.q.
  for(const[a,pa,r1,b,pb,r2]of S.self||(S.self=(()=>{const R=S.at,o=[];for(const s of[0,1]){const w=add(S.com[s?6:4],[0,0,0]);o.push([1,[.0,1.27,0],.15,s?6:4,w,.05],[0,[0,.98,0],.14,s?6:4,w,.05]);}o.push([7,R[7],.065,10,R[10],.065],[8,R[8],.055,11,R[11],.055]);return o;})())){const ra=qr(L.q[a],sub(pa,S.com[a])).map(k=>k*sc),rb=qr(L.q[b],sub(pb,S.com[b])).map(k=>k*sc),d=sub(add(L.x[b],rb),add(L.x[a],ra)),l=len(d),g=(r1+r2)*sc-l;if(g>0&&l>1e-6)point(L,a,ra,b,rb,d.map(k=>-k/l*g*.5));}
  // ---------- the road
  const load=[0,0];
- for(const i of[0,1]){const a=f[i];if(!(a.pin||a.sw))continue;const b=i?12:9,r=qr(L.q[b],sub(ball(S,i),S.com[b])).map(k=>k*sc),p=add(L.x[b],r),e=[a.p[0]-p[0],a.p[1]+.030*sc-p[1],a.p[2]-p[2]];const pw=point(L,-1,0,b,r,e.map(k=>-k));if(a.sw)L.x[0]=add(L.x[0],nrm(e),-pw/L.m[0]);if(a.pin)load[i]+=L.leg*L.M*G/on.length;}
+ for(const i of[0,1]){const a=f[i];if(!(a.pin||a.sw))continue;const b=i?12:9,r=qr(L.q[b],sub(ball(S,i),S.com[b])).map(k=>k*sc),p=add(L.x[b],r),e=[a.p[0]-p[0],a.p[1]+.030*sc-p[1],a.p[2]-p[2]];if(L.ko&&a.pin&&(e[1]<-.0005*sc||L.x[0][1]<.36*sc)){a.pin=0;continue;}   // out cold: the foot stays under him until it lifts by itself
+  const pw=point(L,-1,0,b,r,e.map(k=>-k));if(a.sw)L.x[0]=add(L.x[0],nrm(e),-pw/L.m[0]);if(a.pin)load[i]+=L.leg*L.M*G/on.length;}
  for(let i=0;i<12;i++)limit(S,L,i,turn);for(let i=0;i<12;i++){const[a,b]=JN[i],ra=qr(L.q[a],sub(S.at[i],S.com[a])).map(k=>k*sc),rb=qr(L.q[b],sub(S.at[i],S.com[b])).map(k=>k*sc);point(L,a,ra,b,rb,sub(add(L.x[b],rb),add(L.x[a],ra)));}
  for(const[b,p,r]of S.T){if((b===9||b===12)&&f[b===12?1:0].sw)continue;const o=qr(L.q[b],sub(p,S.com[b])).map(k=>k*sc),y=L.x[b][1]+o[1]-r*sc;if(y>=0)continue;const o0=qr(q0[b],sub(p,S.com[b])).map(k=>k*sc),lam=point(L,-1,0,b,o,[0,y,0]);if(b===9||b===12)load[b===12?1:0]+=lam/(h*h);
-  const o1=qr(L.q[b],sub(p,S.com[b])).map(k=>k*sc),dx=L.x[b][0]+o1[0]-x0[b][0]-o0[0],dz=L.x[b][2]+o1[2]-x0[b][2]-o0[2],l=hyp(dx,dz);if(l>1e-9){const mu=b===9||b===12?1.5:.62,W=1/L.m[b]+(o1[0]**2+o1[1]**2+o1[2]**2)/L.I[b]*.6,k=Math.min(1,mu*lam*W/l);point(L,-1,0,b,o1,[dx*k,0,dz*k]);}}
+  const o1=qr(L.q[b],sub(p,S.com[b])).map(k=>k*sc),dx=L.x[b][0]+o1[0]-x0[b][0]-o0[0],dz=L.x[b][2]+o1[2]-x0[b][2]-o0[2],l=hyp(dx,dz);if(l>1e-9){const mu=b===9||b===12?2.2:.62,W=1/L.m[b]+(o1[0]**2+o1[1]**2+o1[2]**2)/L.I[b]*.6,k=Math.min(1,mu*lam*W/l);point(L,-1,0,b,o1,[dx*k,0,dz*k]);}}
  L.load=load;for(let i=0;i<12;i++)limit(S,L,i,turn);
  for(let i=0;i<13;i++){L.v[i]=sub(L.x[i],x0[i]).map(k=>k/h);const e=qv(qm(L.q[i],qc(q0[i])));L.w[i]=e.map(k=>k/h);const s=len(L.w[i]);if(s>26)L.w[i]=L.w[i].map(k=>k*26/s);}
  for(let i=0;i<12;i++){const[a,b,,,,cc]=JN[i],z=1/L.I[a]+1/L.I[b],k=(1-Math.exp(-cc*L.k*(.30+.70*L.tone[i])*z*h))/z,d=sub(L.w[b],L.w[a]);L.w[b]=add(L.w[b],d,-k/L.I[b]);L.w[a]=add(L.w[a],d,k/L.I[a]);}
