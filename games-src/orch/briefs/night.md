@@ -182,3 +182,21 @@ Newest OPEN.md under `xw/proof` (or where round 3 put it), from the top; newcome
 `hoardbreakers/proof/live/OPEN.md` 2 by the way not tried (push neighbours apart when drawing, fade what stands before a figure), 3, 5, 7, 6, 8, 9, 12 (at most 70 drawings a picture). 4: rules stay, warn when the companion is low. 1 rests. Run touch.js after every change of the camera.
 ## PART NR-FOES-6 (nightrun flight, source files only)
 `nightrun/proof/distance/OPEN.md` from the top, newest report REPORT-flight-5.md. First what the PLAYER does in a stage: three stages in a row must ask for three different answers of the thumb (dodge, wait, stand in the way, fly through, chase), shown in strips of 8 with no words in the picture to a fresh judge: "what must I do now?". Not another tuning of foe size.
+
+# Fourteenth set, 07:32 UTC. Same rules as before. Three judges at most; not better after two tries = another way, not another number.
+## PART NR-STAGE5 (nightrun flight, source files only). FIRST OF ALL
+**Stage 5 is cleared by NO robot: 0 of 66 flights.** Find out in the first 15 minutes whether a person can clear it: fly it with a robot that knows everything, then step by step without hull loss; when does the end come, does the boss open, can his lamp be reached, does the clock end? Repair the cause (game or robot, say which, with proof). Then the same for all fifteen stages on Easy, Normal, Hard, once each with a plain ship: a table "stage | cleared | what stops it". No stage that cannot be won may stay. Then stage 4 (100 % for all) and 7 (plain 42 %).
+## PART NR-GUNS-5 (nightrun flight, source files only)
+`nightrun/proof/live/OPEN-guns.md` 1 (big foes: my own rockets hide the wound; torn wing from Blender), 7, 3, 2, 5, 8, 11. Stage numbers belong to NR-STAGE5.
+## PART NR-MEN-5 (nightrun on foot, source files only)
+`nightrun/proof/scan/OPEN.md` 1, 2 together with the street code (NR-FIGHTS-3 works in the same files: fetch before every push, touch only the shield man's way to his blow), 5 (foot shadows for everybody), 3, 7, 8, 9 (cloth simulated in Blender), 10.
+## PART OD-RIVALS-5 (overdrive-film/next, source files only)
+`overdrive-film/next/proof/hunt/OPEN-drivers.md` a by the mirror strip at the upper edge in the last kilometre (phone: does not touch the numbers), b (one rival, one name until the line), c, d (turns back at most 1 per 10 s, worst rival 1.5), e, f. Owner: "drivers drive like drunk".
+## PART REDLINE-7 (redline-rally, page redline-near only)
+`redline-rally/proof/live/OPEN.md` 41 (at most 10 s from Ready to my next choice in the first rounds: rivals move together, one line), 34, 35, 39, 40, 42, 43, 44, 45, 36. Rules unchanged.
+
+# Fifteenth set, 07:40 UTC. Same rules as before.
+## PART OD-FUN (overdrive-film/next, source files only)
+The look rests on the circuits (3 of 10 four times: more tuning does not lift it). Owner: "races are not fun at all compared to similar games", "I can win without clicking anything". One circuit (nord), first race of a new player: what does the thumb do in every second, and why? Measure with the robots: doing nothing, gas only, steering without boost and box, everything: places and time gaps; doing nothing must be last, gas only in the last two, each skill (line, slide, jump, box, slipstream) worth at least 1.5 s a lap and SEEN on the screen the moment it pays. Then a fresh judge plays by strips of 8: "what do I do now, what did it bring?". Repair what fails, roll out to all circuits, all robots again. Then the open points of `proof/game/OPEN.md` that a player notices (buttons, what a sign means), not surfaces. Report `proof/game/REPORT-fun.md`.
+## PART DOME-7 (dome-sweet-dome, test page only)
+`dome-sweet-dome/proof/faults/OPEN.md` from the top. Newcomers as in the eighth set.

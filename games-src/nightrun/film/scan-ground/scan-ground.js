@@ -46,7 +46,9 @@ B=sub(B,'else if(k==7){','else if(k==7&&ph>.5){float J=.75-abs(fract(P.x/1.5)-.5
 B=sub(B,'sheet(s,F,p,N,pc,strip?.27:.34,edge*(strip?1.:.8),strip?.5:low);','if(ph>.5)sheetP(s,F,q,pc,strip?.27:.34,edge*(strip?1.:.8),strip?.5:low);else sheet(s,F,p,N,pc,strip?.27:.34,edge*(strip?1.:.8),strip?.5:low);');
 G=sub(G,'// painted marks',LITTER);GS.GNDF=G;GS.BOXF=B;}catch(e){console.warn(e.message);window.SCANGROUND={ready:Promise.resolve(e.message),on:0,why:e.message};return;}   // the street then keeps the old surfaces; the picture test prints this line
 /* ---------- loading: fetched and unpacked beside the title, written to the card in the first picture of the street (or one a picture if they come later) ---------- */
-const DIR=window.SCANDIR||'scan-ground/',IM=Object.assign([],{fit:!!FIT}),get=async f=>{const r=await fetch(DIR+f);if(!r.ok)throw Error(f+' '+r.status);const b=await r.blob();try{return await createImageBitmap(b,{colorSpaceConversion:'none',premultiplyAlpha:'none'});}catch(e){return createImageBitmap(b);}};
+const DIR=window.SCANDIR||'scan-ground/',IM=Object.assign([],{fit:!!FIT}),
+ // with ?sky=live the photos of the street on foot do not stand before the first shot of the flight: they come 6 s after take-off, or at once when the street on foot opens
+ go=window.LIVEGAME?new Promise(ok=>{let n=0;const i=setInterval(()=>{if(typeof FOOT!=='undefined'&&FOOT.on||window.AVENUE&&AVENUE.run&&++n>30){clearInterval(i);ok();}},200);}):null,get=async f=>{await go;const r=await fetch(DIR+f);if(!r.ok)throw Error(f+' '+r.status);const b=await r.blob();try{return await createImageBitmap(b,{colorSpaceConversion:'none',premultiplyAlpha:'none'});}catch(e){return createImageBitmap(b);}};
 const A=window.SCANGROUND={LAYERS,on:0,why:'',get,DIR,start:(...a)=>start(...a),layer:(...a)=>layer(...a)};
 A.ready=Promise.all(LAYERS.map(async([n],i)=>{IM[i]=made(i)?[]:await Promise.all([get(n+'-c.webp'),get(n+'-n.webp')]);})).then(()=>'photos ready',e=>{A.why=e.message;console.warn('scan ground: '+e.message);return'photos: '+e.message;});
 const PACK=`#version 300 es

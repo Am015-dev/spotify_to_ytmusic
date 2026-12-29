@@ -8,6 +8,7 @@ Split 29 Dec: the old 45-race-town.js (121 KB) is now two files; they share name
 | 05-start-order.js | 9 | START ORDER (28 Dec, owner's laptop: 129 s to the city) |
 | 08-ground.js | 5 | ONE GROUND. `?ground=0` = without this file |
 | 10-base.js | 21 | BASE: light, sky, haze, film curve, DRY road, plastic surface |
+| 12-ramp.js | 4 | RAMP: the one brick ramp of the circuits, used by 43-race-fun.js and 47-feel.js |
 | 20-track-marks.js | 18 | TRACK: one unmistakable landmark per circuit, all from the same few pieces |
 | 20-track.js | 47 | TRACK: the race places as brick film sets |
 | 30-race.js | 53 | How a race feels, from the grid to the podium: camera with weight, passes one can feel, wrecks out of the car's own bricks, last lap, finish, podium, result card, small race HUD. Two kinds o |
@@ -56,9 +57,10 @@ Split 29 Dec: the old 45-race-town.js (121 KB) is now two files; they share name
 | 90-calm.js | 4 | CALM: less beside the road, so that road, cars and next corner are read first |
 | 91-city-way.js | 13 | THE WAY in the city, seen on the road and not only read |
 | 92-see-car.js | 5 | SEE MY CAR: in the city nothing that is only drawn stands between camera and car |
+| 93-tracks-near.js | 8 | TRACKS NEAR: a rival melts before the lens and keeps clear of the buttons, shadow of a car in the air, teeth of the kerb |
 | 95-wheels.js | 6 | WHEELS: no car without wheels (29 Dec, the owner's Charger seemed to drive without its rear ones: they stood flush with the body, far before the end of a long tail) |
 | 97-carload.js | 1 | CARLOAD (28 Dec, the owner's iPhone: no own car at all) |
 | 98-start.js | 11 | START (28 Dec, owner's laptop: 15.4 s until the menu, and he waits again at 80 %) |
 | 99-carcheck.js | 6 | CARCHECK (28 Dec: on the owner's iPhone his own car was not drawn, no error; no machine here did that) |
 
-Tools: town-shoot.cjs (pictures at a metre of the lap), feel-strip.cjs (8 pictures while driving: straight, slide, start ...), town-check.cjs (laps by robot, houses in the way, cost), town-tris.cjs (triangles by name), live-race-same.cjs (rules untouched).
+Tools: town-shoot.cjs (pictures at a metre of the lap), feel-strip.cjs (8 pictures while driving: straight, slide, start ...), town-check.cjs (laps by robot, houses in the way, cost), town-tris.cjs (triangles by name), near-buttons.cjs (rivals under a button), live-race-same.cjs (rules untouched).
