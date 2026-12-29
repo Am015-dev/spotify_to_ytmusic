@@ -102,3 +102,17 @@
 @media(max-height:620px) and (orientation:portrait){.stretchw .others small{display:none}.stretchw .sheet{gap:.3rem;padding:.6rem .8rem}.stretchw li .art{height:2.1rem}.stretchw .go{min-height:2.75rem}}
 .result .paid{display:none}@media(min-height:840px) and (max-width:899px),(min-width:900px) and (min-height:600px){.result .paid{display:block;font-size:1rem!important;line-height:1.1!important}.result .paidin,.result .sheet:has(details[open]) .paid{display:none}.result .sheet:has(details[open]) .paidin{display:block}}
 @media(min-height:840px) and (max-width:899px){.real.real body.three #win.result .sheet{top:auto;bottom:calc(100% - var(--t) - var(--h));height:auto;max-height:90%;padding-bottom:1.3rem}}   /* the line about houses and crates needs its room: the board grows upwards */
+/* what my choice does to the coming loss; each mishap its own picture; the cards to come as names */
+.soon .you{color:#ffe7a8}.soon .you b{font-size:1.25em}.soon>.wide{flex:1 0 100%;justify-content:center;text-align:center}
+#detail .then{font:900 1rem/1.1 litho;color:#7a2a06}.stretchw .turned{text-align:right;font:900 1rem/1.1 litho!important;color:#1c6a4b}
+.plate s{position:absolute;left:0;right:0;top:1.5rem;z-index:2;text-decoration:none;font:900 .8rem/1.25 litho;text-align:center;color:#fff;background:#a01a10}
+.pic.fallen{transform:rotate(96deg) scale(.9)}.pic.tipped{transform:rotate(24deg) scale(.9)}.pic.dead{filter:grayscale(1) brightness(.42)}
+.stretchw .dense ul{grid-template-columns:1fr 1fr;gap:.15rem .5rem}.stretchw .dense .turn{grid-column:1/-1;min-height:1.4rem}.stretchw .dense li{grid-template-columns:1.7rem 1fr auto;gap:.3rem;min-height:1.9rem;padding-left:.2rem}.stretchw .dense li .art,.stretchw .dense li .art .pic{height:1.7rem;width:1.7rem}.stretchw .dense li b{font-size:.98rem}.stretchw .dense li small{font-size:.86rem}.stretchw .dense li small:not(.mine){display:none}.stretchw .dense em{font-size:1.25rem}.stretchw .dense .turn small{display:block!important}
+.bill{list-style:none;margin:0;padding:0;font:900 1.1rem/1.15 litho}.bill li{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.22rem 0;border-bottom:1px solid #b99b62}.bill small{font:900 .92rem/1.1 litho;color:#5c4a22}.bill b{font-size:1.35rem}.bill .bad{color:#a01a10}.bill .end{border:0;border-top:3px solid #23130c}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}.names>*{min-height:44px;display:flex;flex-wrap:wrap;align-items:center;gap:0 .4rem;padding:.2rem .5rem;border:0;border-left:.3rem solid var(--k,#8d6b3a);border-radius:4px;background:#e0cb9a;color:#23130c;font:900 1.02rem/1.05 litho;text-align:left}.names>span{background:none}.names i{font-style:normal;color:#7a3c06;font-size:.92rem}
+@media(min-width:900px){.names{grid-template-columns:repeat(3,1fr)}}
+@media(max-height:600px) and (orientation:landscape){.soon>.wide:not(.you){display:none!important}.real .p-top .go .pic{display:none}}
+@media(max-height:620px) and (orientation:portrait){#detail .nums{display:none}.soon .you{display:flex!important}}
+.real .p-top:has(.soon>.wide:not(.you)) .go .pic{display:none!important}
+@media(min-width:900px) and (min-height:600px){.real body:not(.tall) .p-top:has(.soon>.wide) .go .pic{width:3.1rem}}
+@media(max-width:899px) and (orientation:portrait){.real .tall .p-top:has(.soon>.wide) .go .pic{width:1.9rem;margin:0}}

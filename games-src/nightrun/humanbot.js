@@ -79,6 +79,9 @@ const BOT = (o) => {
     if (gt && (bgT || !bg || !bg.up)) { aimY = gt.y; PULL = 2; }
     if (bgT && bg.m === 'emp') { if (P.emp > 0) gEmp = true; else if (P.dashCd <= 0) { aimY = G.boss.y; tx = PMAXX(); PULL = 2; XW = 1; gDash = P.x > PMAXX() - 55 && Math.abs(P.y - G.boss.y) < 60; } }
     if (bgT && bg.m === 'parry' && bg.orb && !bg.orb.back && Math.hypot(bg.orb.x - P.x, bg.orb.y - P.y) < 100) gDash = P.dashCd <= 0 && rnd() < .4;
+    // an act of the stage (enemies/events.js), played as its word says: through the rings, beside my ally's attacker, out of the shut mirror's line and into the open one's
+    const A = gates && !G.boss && window.EVS && EVS.k && !EVS.wait ? EVS : null;
+    if (A) { const o = A.rings.filter(q => !q.got && !q.miss).sort((p, q) => p.x - q.x)[0], M = A.mir, y = o ? o.y : A.ally ? A.ally.y : M ? M.open ? M.y : P.y > M.y && M.y < 380 || M.y < 160 ? M.y + 120 : M.y - 120 : null; if (y != null) { aimY = y; PULL = 2; } }
     const md = push ? 1 : 0; if (md !== mode) { if (mode >= 0) sw++; mode = md; }
     const cur = B && (B.live || B.now); if (cur) { const c = sqm.get(cur.id) || [0, 0]; c[md]++; sqm.set(cur.id, c); }
     const hk = pickHp(); if (hk) { tx = hk.x; aimY = hk.y; PULL = 1.2; XW = .6; } let bc = 1e18, bx = P.x, by = P.y, c0 = 0;
