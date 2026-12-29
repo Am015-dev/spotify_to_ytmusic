@@ -1,7 +1,9 @@
-# Open after two rounds (second judge, worst first)
-1. Red gunship of the transport act: low far off it hangs on one spot for a second, then rises like a lift (it comes in 38 m low so that it does not cover the group that leaves). Better: a real way in from the side.
-2. A foe that breaks off rolls into its turn within .25 s and drifts against its bank for a moment. The roll is at the limit of 109 degrees a second: only an earlier word from the rules ("leave in .5 s") would help.
-3. A foe that has lost parts keeps its place and goes on firing; it does not sag (avenue-parts.js draws the damage, the rules keep the place).
-4. Two that come in together lean at the same moment and look like one object: give each its own moment.
-5. Our transport comes down with level wings, "as on a rope", to the right of the mark SHIELD IT HERE.
-6. The cargo lifters (event PICK) and the bosses keep the old pose.
+# Open after the second job (third judge, worst first)
+1. A foe in its place hangs: the turret and the gunship of the transport act show no weave one can see in 2 s, though the rules give 4 m to each side. First measure how far it really moves in the PICTURE in 2 s (foes-path measures only nose and bank, both green), then let it come and go in depth as well, or attack and leave instead of holding.
+2. In the entry the roll is seen, the way to the side is not: the bow is too small for the distance (about 4 m at 120 m). Fewer, wider bows, nearer to me.
+3. The attack run slows at its nearest point: the curve (forms.js, a.c, 1.35 s) ends at 20 m/s; it must be fastest there and go straight on into the climb.
+4. The white glow of an attacker must end in a shot one sees, or not be there.
+5. Transport act: rockets start behind our transport when gunship and transport lie on one line; the transport crosses wrecks.
+6. foes-path: two lean to the same side on stage 1; hulls cover each other .6 to .7 s on stages 8 and 12. play-judge: overlap 8 and 15 %.
+7. "Enemies way too close", stage 1: 32 m at the nearest, as before this job.
+8. events-test: 7 lines "least time of a shot" (before 6). The beam of h.js across the street has no owner one can see.
