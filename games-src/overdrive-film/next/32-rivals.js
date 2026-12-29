@@ -15,7 +15,7 @@ if (!/[?&]rivals=0/.test(location.search)) {
   const B = new WeakMap(), human = o => o.isPlayer || o.SP_p2, gone = o => o.dead > 0 || o.eliminated;
   const TRACKS_ON = () => !RV.off && C26.on && !!RC && (RC.type === 'race' || RC.type === 'elim') && (state === 'race' || state === 'finished');
   function brain(s) { let D = B.get(s); if (!D || D.at > raceT + .5) { const i = Math.max(0, ships.indexOf(s)), kind = byStyle[s.style] || kinds[i % 3]; if (!D || i === 0) seed = 11 + Math.floor(Math.abs(s.laneBias || 0) * 1e6) % 1e6 + i;
-      D = { i, kind, K: KIND[kind], off: own(-.9, .9), nerve: own(.96, 1.04), react: own(.04, .3), en: own(20, 60), pace: 1, tow: 0, xt: s.x, xs: s.x, cap: 999, lat: 1, brk: 1, rage: 0, pass: null, def: null, defCd: 0, err: 0, errX: 0, bend: 0, spin: null, held: 0, wob: own(0, 9), near: null, n: i }; B.set(s, D); } D.at = raceT; return D; }
+      D = { i, kind, K: KIND[kind], off: own(-.9, .9), nerve: own(.96, 1.04), react: own(.04, .3), en: own(20, 60), pace: 1, tow: 0, xt: s.x, xs: s.x, cap: 999, lat: 1, brk: 1, rage: 0, pass: null, def: null, defCd: 0, err: 0, errX: 0, bend: 0, spin: null, held: 0, wob: own(0, 9), near: null, n: i, o: null, os: 0, ov: 0, dir: 0, mv: 0, free: 0, errLap: -1 }; B.set(s, D); } D.at = raceT; return D; }
   RV.kind = s => s.g ? cityBrain(s).kind : brain(s).kind;
 
   /* ---------- the racing line: the least bent way through the course inside its borders, solved coarse to fine; once per course and kind ---------- */
@@ -23,9 +23,9 @@ if (!/[?&]rivals=0/.test(location.search)) {
   function lines(td) { let o = LINES.get(td); if (!o) LINES.set(td, o = { half: 0 }); const lim = TRK.open ? 5.5 : MARGIN - 1.2; if (o.half === lim) return o; o.half = lim;
     return Object.assign(o, solve(td.L, 6, d => (kAt(td, d - 2) + kAt(td, d) + kAt(td, d + 2)) / 3, () => [-lim, lim])); }
   function solve(L, h, kf, edge) { const n = Math.round(L / h / 8) * 8, st = L / n, o = { n, st }, k = new Float64Array(n), E = []; for (let i = 0; i < n; i++) { k[i] = kf(i * st); E.push(edge(i)); }
-    const wideK = new Float64Array(n), wd = Math.round(24 / h); for (let i = 0; i < n; i++) { let a = 0; for (let j = -wd; j <= wd; j++) a += k[(i + j + n) % n]; wideK[i] = a / (2 * wd + 1); } o.k = wideK; const lk = h < 6 ? 1 / 90 : 1 / 420;
+    const wideK = new Float64Array(n), wd = Math.round(24 / h); for (let i = 0; i < n; i++) { let a = 0; for (let j = -wd; j <= wd; j++) a += k[(i + j + n) % n]; wideK[i] = a / (2 * wd + 1); } o.k = wideK; const lk = h < 6 ? 1 / 90 : 1 / 420; /* a gentle curve that is driven flat out asks for no line of its own: there he runs along the road, or he would cross it for nothing */ const bent = wideK.map(q => { const u = clamp((Math.abs(q) * (h < 6 ? 90 : 420) - (h < 6 ? .5 : .9)) / .9, 0, 1); return u * u * (3 - 2 * u); });
     for (const kind of kinds) { let x = null; for (const c of [8, 4, 2, 1]) { const m = n / c, hh = st * c, X = new Float64Array(m), K = new Float64Array(m), lo = new Float64Array(m), hi = new Float64Array(m);
-        for (let i = 0; i < m; i++) { let a = 0, w = 0, l = -99, u = 99; for (let j = 0; j < c; j++) { const q = i * c + j; a += k[q]; w += wideK[q]; l = Math.max(l, E[q][0]); u = Math.min(u, E[q][1]); } K[i] = a / c; w /= c; const b = clamp((Math.abs(w) - lk) / lk, 0, 1), sg = Math.sign(w), wide = kind === 'outside' ? u * .87 : u, low = kind === 'outside' ? l * .87 : l; lo[i] = low; hi[i] = wide;
+        for (let i = 0; i < m; i++) { let a = 0, w = 0, l = -99, u = 99; for (let j = 0; j < c; j++) { const q = i * c + j; a += k[q] * bent[q]; w += wideK[q]; l = Math.max(l, E[q][0]); u = Math.min(u, E[q][1]); } K[i] = a / c; w /= c; const b = clamp((Math.abs(w) - lk) / lk, 0, 1), sg = Math.sign(w), wide = kind === 'outside' ? u * .87 : u, low = kind === 'outside' ? l * .87 : l; lo[i] = low; hi[i] = wide;
           if (kind === 'outside') sg > 0 ? hi[i] = lerp(wide, 0, b) : lo[i] = lerp(low, 0, b); if (kind === 'blocks') sg > 0 ? lo[i] = lerp(l, u * .3, b) : hi[i] = lerp(u, l * .3, b);
           X[i] = x ? (x[(i >> 1) % x.length] + x[((i + 1) >> 1) % x.length]) / 2 : 0; }
         const C = i => K[(i + m) % m] + (X[(i - 1 + m) % m] - 2 * X[(i + m) % m] + X[(i + 1) % m]) / hh / hh; for (let it = 0; it < 160; it++) for (let i = 0; i < m; i++) X[i] = clamp(X[i] - 1.5 * (C(i - 1) - 2 * C(i) + C(i + 1)) * hh * hh / 6, lo[i], hi[i]); x = X; }
@@ -35,20 +35,26 @@ if (!/[?&]rivals=0/.test(location.search)) {
   RV.lines = lines;
   const at = (o, a, d) => { const f = mod(d, TD.L) / o.st, i = Math.floor(f) % o.n; return lerp(a[i], a[(i + 1) % o.n], f - Math.floor(f)); }, on = (o, a, d) => a[Math.floor(mod(d, TD.L) / o.st) % o.n];
 
+  /* ---------- a sober driver: o = metres beside his own line. One clear move, then it stands for two seconds; only what stands in the way (must) moves him earlier ---------- */
+  const STAND = 2.2, steady = (D, t, base, want, must) => { const e = want - base - D.o; if (must ? Math.abs(e) > .05 : Math.abs(e) > 1.3 && (t > D.free || e * D.dir > 0 && t < D.mv)) { D.dir = Math.sign(e); if (!must) D.mv = t + .7; D.free = Math.max(D.free, t + STAND + Math.abs(e) / 5); D.o = want - base; } return base + D.o; };
+  /* the hands: the offset runs like a mass on a soft spring, so a move begins and ends softly */
+  const glide = (D, dt, w) => { D.ov += (w * w * (D.o - D.os) - 2 * w * D.ov) * dt; D.os += D.ov * dt; };
+
   /* ---------- thirty times a second: look, decide ---------- */
-  function think(s, D, dt) { const o = lines(TD), L = o[D.kind], K = D.K, v = s.v, d = s.dist, B0 = R15_b(s, s.x), lim = Math.min(MARGIN - .4, o.half + 1); let cap = 999, x = at(o, L.x, d + v * .8) + D.off + Math.sin(raceT * .6 + D.wob) * .5, urgent = false;
+  function think(s, D, dt) { const o = lines(TD), L = o[D.kind], K = D.K, v = s.v, d = s.dist, B0 = R15_b(s, s.x), lim = Math.min(MARGIN - .4, o.half + 1); const base = at(o, L.x, d + v * .8); if (D.o == null) D.o = D.os = s.x - base; const path = clamp(base + D.o, -lim, lim); let cap = 999, x = base + D.off, why = false, urgent = false;
     /* the next bend: how far, which side */
     let bend = 0, bd = 999; for (let q = 0; q < 190; q += 12) { const k = on(o, o.k, d + q); if (Math.abs(k) > 1 / 330) { bend = Math.sign(k); bd = q; break; } } const straight = bd > v * 1.7;
-    if (bd > 60) D.fresh = true; else if (D.fresh && bd < 45 && v > 24) { D.fresh = false; let press = 0; for (const q of ships) if (q !== s && !gone(q)) { const a = tdd(q.dist, d); if (a < -6 && a > -24) press = 1; } if (own() < K.err * (1 + press * 1.3) && raceT > 6) { D.err = own(1.5, 2.3); D.errX = -bend * own(4, 8); hit('wide'); } }
-    D.err = Math.max(0, D.err - dt); D.rage = Math.max(0, D.rage - dt); D.defCd -= dt; D.brave = Math.max(0, (D.brave || 0) - dt); if (D.err > 0) x = clamp(x + D.errX * Math.min(1, D.err), -lim, lim);
+    if (bd > 60) D.fresh = true; else if (D.fresh && bd < 45 && v > 24) { D.fresh = false; let press = 0; for (const q of ships) if (q !== s && !gone(q)) { const a = tdd(q.dist, d); if (a < -6 && a > -24) press = 1; } if (D.errLap !== s.lap && own() < K.err * (1 + press * 1.3) && raceT > 6) { D.errLap = s.lap; D.err = own(1.5, 2.3); D.errX = -bend * own(4, 8); hit('wide'); } }
+    D.err = Math.max(0, D.err - dt); D.rage = Math.max(0, D.rage - dt); D.defCd -= dt; D.brave = Math.max(0, (D.brave || 0) - dt);
     /* a brick or a push plate close to the way */
-    if (!D.pass) for (const p of pads) { if (p.type === 'item' && (s.item || p.cd > 0)) continue; const a = tdd(p.s, d); if (a > 4 && a < 85 && Math.abs(p.x - x) < 4.6) { x = lerp(x, p.x, clamp(1.4 - a / 85, 0, 1)); break; } }
-    for (const m of mines) { const a = tdd(m.dist, d); if (a > 0 && a < 70 && m.owner !== s && Math.abs(m.x - s.x) < (m.w || 3) + 2.2) { const w = (m.w || 3) + 3; x = m.x + (m.x > 0 ? -w : w); urgent = true; } }
+    if (!D.pass) for (const p of pads) { if (p.type === 'item' && (s.item || p.cd > 0)) continue; const a = tdd(p.s, d); if (a > 12 && a < 85 && Math.abs(p.x - path) < 4.6) { x = p.x; why = true; break; } }
+    const clear = x => { for (const m of mines) { const a = tdd(m.dist, d), w = (m.w || 3) + 2.4; if (a > 0 && a < 80 && m.owner !== s && Math.abs(m.x - x) < w) { let g = x > m.x ? 1 : -1; if (Math.abs(m.x + g * w) > lim) g = -g; x = m.x + g * (w + .2); } }
+      for (const c of traffic) { if (c.wreck) continue; const a = tdd(c.dist, d), w = c.wid / 2 + 3; if (a > 0 && a < (v - c.v) * 1.9 + 25 && Math.abs(c.x - x) < w) { let g = x > c.x ? 1 : -1; if (Math.abs(c.x + g * w) > lim) g = -g; x = c.x + g * (w + .2); } } return RV.way ? RV.way(s, x) : x; };
     /* cars */
     let lo = Math.max(B0[0], -99), hi = B0[1], lead = null, ld = 999, chase = null, cd = -999, alone = true; const N = [];
     for (const q of ships) { if (q === s || gone(q) || q.air) continue; const a = tdd(q.dist, d); if (a > 130 || a < -40) continue; N.push([q, a]); if (Math.abs(a) < 30) alone = false; const cl = v - q.v;
       if (a < LEN + 1.4 + Math.max(0, cl) * .35 && a > -LEN - 1.4 - Math.max(0, -cl) * .35) { if (q.x > s.x) hi = Math.min(hi, q.x - ROOM); else lo = Math.max(lo, q.x + ROOM); }
-      if (a > 0 && a < 16 + Math.max(0, cl) * 1.7 + 14 && a < ld && (Math.abs(q.x - s.x) < WID + .2 || Math.abs(q.x - x) < WID)) { lead = q; ld = a; }
+      if (a > 0 && a < 16 + Math.max(0, cl) * 1.7 + 14 && a < ld && (Math.abs(q.x - s.x) < WID + .2 || Math.abs(q.x - path) < WID)) { lead = q; ld = a; }
       if (a < -LEN - 1 && a > -30 && a > cd && q.v > v - 2) { chase = q; cd = a; } }
     /* the tow behind another car */
     let tow = false; for (const [q, a] of N) if (a > LEN && a < 36 && v > 24 && Math.abs(q.x - s.x) < 2.7) tow = true; D.tow = clamp(D.tow + (tow ? dt / 1.1 : -dt / 1.6), 0, 1); if (D.tow > .98 && !D.towed) { D.towed = 1; hit('tow'); } if (D.tow < .1) D.towed = 0;
@@ -57,22 +63,24 @@ if (!/[?&]rivals=0/.test(location.search)) {
     if (!D.pass && lead && raceT > (D.wait || 0) && raceT > 2 && (v - lead.v > -.5 || D.tow > .5 || D.rage > 0)) { let best = null, bc = 9; const dive = !straight && bend && ld < 26 && K.dive && own() < K.dive * .4;
       for (const sd of [-1, 1]) { const px = lead.x + sd * (ROOM + .1); if (px < Math.max(B0[0], -lim) || px > Math.min(B0[1], lim)) continue; let c = Math.abs(px - s.x) * .1 + Math.abs(px - x) * .07 + own(0, .5); for (const [q, a] of N) if (q !== lead && a > -LEN - 2 && a < ld + 14 && Math.abs(q.x - px) < ROOM - .3) c += 9; if (bend) c -= sd * bend * K.side * (bd < 140 ? .8 : .3); if (c < bc) { bc = c; best = sd; } }
       if (best) { D.pass = { o: lead, sd: best, t: 0 }; if (dive && best === bend) { D.brave = 2.4; hit(human(lead) ? 'diveMe' : 'dive'); } } else D.wait = raceT + .35; }
-    if (D.pass) { const p = D.pass, a = tdd(p.o.dist, d); if (a < 20 + Math.max(0, v - p.o.v) * 1.4 && a > -LEN) x = p.o.x + p.sd * (ROOM + .1); }
-    else if (lead && ld > 11 && ld < 34 && straight) x = lerp(x, lead.x, .75);
+    if (D.pass) { const p = D.pass, a = tdd(p.o.dist, d); if (a < 20 + Math.max(0, v - p.o.v) * 1.4 && a > -LEN) { x = p.o.x + p.sd * (ROOM + .1); why = true; } }
+    else if (lead && ld > 11 && ld < 34 && straight) { x = lead.x; why = true; }
     /* defend: one move, then it stays there */
     if (D.def && (D.def.t -= dt) <= 0) { D.def = null; D.defCd = own(1.6, 3); }
     if (!D.def && D.defCd <= 0 && chase && !D.pass && cd > -26 && raceT > 6) { D.defCd = .5; if (own() < K.defend * (human(chase) ? 1 : .35)) { const go = bend && bd < 150 ? bend * lim * .62 : clamp(chase.x, -lim * .8, lim * .8); if (Math.abs(chase.x - s.x) < 9) { D.def = { x: go, t: own(2, 3.2) }; hit(human(chase) ? 'defendMe' : 'defend'); } } }
-    if (D.def) x = lerp(x, D.def.x, .8);
+    if (D.def) { x = D.def.x; why = true; }
     /* lean on the player: rare as in the game before, sure after a ram */
     const ag = (RC.aggr || 0) + (s.aggrB || 0); s.attackT = Math.max(0, s.attackT - dt); s.aggrCd -= dt; if (pl && !gone(pl) && !pl.air && state === 'race' && s.attackT <= 0) { const a = tdd(pl.dist, d), side = Math.abs(a) < 5.5 && Math.abs(pl.x - s.x) < 8; if (side && (D.rage > 0 && raceT > (D.leanAt || 0) || s.aggrCd <= 0 && raceT > 5 && own() < (ag * 3 + .04) * K.lean * dt * 1.2)) { hit(D.rage > 0 ? 'revenge' : 'lean'); s.attackT = 1; s.aggrCd = own(5, 9); D.rage = 0; D.leanAt = raceT + 9; } }
-    if (s.attackT > 0) { const sd = Math.sign(s.x - pl.x) || 1; x = pl.x + sd * (WID - .5); if (sd > 0) lo = Math.min(lo, x); else hi = Math.max(hi, x); urgent = true; }
+    if (s.attackT > 0) { const sd = Math.sign(s.x - pl.x) || 1; x = pl.x + sd * (WID - .5); why = 2; if (sd > 0) lo = Math.min(lo, x); else hi = Math.max(hi, x); urgent = true; }
     /* room for whoever is beside; in between two cars: lift */
-    if (lo > hi) { x = (lo + hi) / 2; for (const [q, a] of N) if (a > .5 && a < LEN + 1.4) cap = Math.min(cap, q.v - 1.5); } else { const y = clamp(x, lo, hi); if (Math.abs(y - x) > .3) urgent = true; x = y; }
+    if (lo > hi) for (const [q, a] of N) if (a > .5 && a < LEN + 1.4) cap = Math.min(cap, q.v - 1.5);
+    const room = x => lo > hi ? (lo + hi) / 2 : clamp(x, lo, hi), turnIn = bd < v * 2.4; /* back to the line only for a bend, never for its own sake */
+    x = why || turnIn ? steady(D, raceT, base, room(clear(clamp(x, -lim, lim))), why === 2) : path; { const p = clamp(base + D.o, -lim, lim), y = room(clear(p)); if (Math.abs(y - p) > .25) { steady(D, raceT, base, y, true); urgent = Math.abs(y - s.x) > .8; } x = Math.abs(y - p) > .25 ? y : p; }
     /* never into the car ahead */
     for (const [q, a] of N) if (a > 0 && a < 95 && Math.abs(q.x - s.x) < WID + .25) { const free = a - LEN - .3; cap = Math.min(cap, free < 0 ? q.v - 1 : Math.sqrt(q.v * q.v + 2 * 12 * cls.mul * free)); }
-    for (const c of traffic) { if (c.wreck) continue; const a = tdd(c.dist, d); if (a > 0 && a < (v - c.v) * 1.6 + 25 && Math.abs(c.x - x) < c.wid / 2 + 3) { const l = c.x - c.wid / 2 - 3.4, r = c.x + c.wid / 2 + 3.4; x = (Math.abs(l - s.x) < Math.abs(r - s.x) && l > -MARGIN) || r > MARGIN ? l : r; urgent = true; if (a < 14 && Math.abs(c.x - s.x) < c.wid / 2 + 2.2) cap = Math.min(cap, c.v); } }
-    const was = x; x = R15_aiXt(s, x); if (x !== was) { D.pass = D.def = null; x = lo > hi ? x : clamp(x, lo, hi); }
-    if (RV.way) { const w = RV.way(s, x); if (Math.abs(w - x) > .3) urgent = true; x = w; } /* 43-race-fun.js: things on the road */ D.xt = clamp(x, B0[0] + .2, B0[1] - .2); D.cap = Math.max(cap, 6); /* never both waiting for each other */ D.urgent = urgent;
+    for (const c of traffic) { const a = tdd(c.dist, d); if (!c.wreck && a > 0 && a < 14 && Math.abs(c.x - s.x) < c.wid / 2 + 2.2) cap = Math.min(cap, c.v); }
+    const was = x; x = R15_aiXt(s, x); D.cut = x !== was; if (D.cut) { D.pass = D.def = null; x = lo > hi ? x : clamp(x, lo, hi); D.o = x - base; }
+    if (RV.way && D.cut) x = RV.way(s, x); D.lo = B0[0] + .2; D.hi = B0[1] - .2; D.cap = Math.max(cap, 6); /* never both waiting for each other */ D.urgent = urgent;
     /* nobody waits: at most 2 percent slower when more than 60 m ahead, never faster */
     if (pl && !pl.finished) { const want = 1 - .02 * clamp((d - pl.dist - 60) / 150, 0, 1); D.pace += clamp(want - D.pace, -.01 * dt, .01 * dt); }
     /* boost: a full tank is spent on a straight, for a pass, to answer one, or when it is brim full */
@@ -97,13 +105,13 @@ if (!/[?&]rivals=0/.test(location.search)) {
     if (D.spin) { /* round once, slower and slower, then off again */ const p = D.spin; p.t += H; const u = Math.min(1, p.t / p.d); s.v = Math.max(5, s.v - 17 * H); s.x = clamp(s.x + p.dx * (1 - u) * H, ...R15_b(s, px)); s.beta *= 1 - 3 * H; s.yaw = s.beta + p.dir * Math.PI * 2 * u * u * (3 - 2 * u); s.yawRate = 0; s.dist += s.v * H / Math.max(.35, 1 - k * s.x); s.latV = (s.x - px) / H; s.bkA = .8; s.thA = 0; D.xs = s.x; if (u >= 1) { D.spin = null; s.yaw = s.beta = 0; s.bkA = 0; } return; }
     const c = { thr: s.v < vmax - .4 ? 1 : s.v < vmax ? .4 : 0, brk: s.v > vmax + .6 ? clamp((s.v - vmax) / 3, .25, 1) : 0 }; C26_ramp(s, c, H);
     if (!s.air) { const t = top * 1.05; let a = s.thA * (st.acc * sk * Math.max(.15, 1 - s.v / t) + (s.boost > 0 ? 5 : 0) + (s.nitro ? 7.5 * mul : 0) + D.tow * 1.5) - s.bkA * Math.max(st.brake, AI_BRK * mul); if (s.v > t) a -= (s.v - t) * 1.2; s.v = Math.max(0, s.v + a * H); } else s.v -= .004 * s.v * H;
-    if (Math.abs(D.xs - s.x) > 14) D.xs = s.x; D.xs += (D.xt - D.xs) * Math.min(1, H * (D.urgent ? 8 : 3.4));
+    glide(D, H, D.urgent ? 6 : D.cut ? 4 : 2.6); D.xs = clamp(at(o, L.x, s.dist + s.v * .7) + D.os + (D.err > 0 ? D.errX * Math.min(1, D.err) : 0), D.lo ?? -MARGIN, D.hi ?? MARGIN);
     const sp = Math.max(4, s.v), vr = Math.min(1, s.v / st.top0), Rm = (1.32 - .52 * vr) * st.han, des = clamp(Math.atan2((D.xs - s.x) * (D.urgent ? 2.3 : 1.7), sp), -.24, .24); let target = clamp(k * s.v / Math.max(.35, 1 - k * s.x) + (des - s.beta) * 5.5, -Rm, Rm);
     target = C26_raceYaw(s, target, H); s.yawRate += (target - s.yawRate) * Math.min(1, H * 11); s.yaw += s.yawRate * H; C26_raceBeta(s, 12 * st.han * (s.boatMode ? (s.r15w ? .9 : .62) : s.dirtMode ? .75 : 1), H, false);
     const sl = Math.sin(s.yaw - s.beta); s.v -= s.v * sl * sl * 3 * H; const ds = s.v * Math.cos(s.beta) * H / Math.max(.35, 1 - k * s.x); s.x += s.v * Math.sin(s.beta) * H; s.dist += ds; s.yaw = clamp(s.yaw - k * ds, -1.2, 1.2); s.beta = clamp(s.beta - k * ds, -1.2, 1.2);
     const b = R15_b(s, px); if (s.x > b[1] || s.x < b[0]) { const sg = s.x > b[1] ? 1 : -1; s.x = sg > 0 ? b[1] : b[0]; if (Math.sin(s.beta) * sg > 0) { s.v *= 1 - Math.min(.5, Math.abs(Math.sin(s.beta)) * 1.5); s.beta *= .3; s.yaw *= .4; s.yawRate *= .3; } } s.latV = (s.x - px) / H; }
   RV.grip = 1.28; RV.top = 1.078; RV.track = { nord: [0.935, 0.874], sachs: [1.08, 1.29], pana: [1.05, 1.06], hafen: [1.03, 1.061], akro: [1.03, 1.05], synt: [1.03, 1.061], kifi: [0.99, 0.98], grand: [0.975, 0.951], sky: [0.93, 0.865], fraport: [0.96, 0.93], fra_ufer: [0.93, 0.865], ath_akti: [0.95, 0.9] };   /* top and grip of one track alone, so that on each the middling robot comes 2nd to 5th and the good one wins about 6 of 10 (robots.cjs) */ RV.brainOf = s => B.get(s); RV.lineX = s => { const o = lines(TD); return at(o, o[brain(s).kind].x, s.dist); };
-  function spin(s, dir, dx) { const D = brain(s); if (D.spin || s.air || s.shield > 0 || raceT < (D.spun || 0)) return; D.spin = { t: 0, d: own(1.1, 1.5), dir, dx }; D.spun = raceT + 8; D.pass = D.def = null; hit('spin'); }
+  function spin(s, dir, dx) { const D = brain(s); if (D.spin || s.air || s.shield > 0 || raceT < (D.spun || 0)) return; D.spin = { t: 0, d: own(1.1, 1.5), dir, dx }; D.errLap = s.lap; D.o = null; D.spun = raceT + 8; D.pass = D.def = null; hit('spin'); }
   /* a weapon turns a car round, not every time */
   hitShip = (f => function (s, dmg, slow, sp) { const h = s.hull, r = f.apply(this, arguments); if (TRACKS_ON() && !human(s) && s.hull < h && !gone(s) && own() < (dmg >= 20 ? .55 : .15)) spin(s, Math.sign(sp) || 1, own(-4, 4)); return r; })(hitShip);
 

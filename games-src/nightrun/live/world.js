@@ -160,6 +160,7 @@ function above(){const R=rng(99),W=2*X,B=(z,y,h,d)=>{const F=frame([X+1,y,z],[0,
   for(const x of[-9,0,9])F.box(X+1-x-.3,X+1-x+.3,-.14,-.02,-d/2-.3,-d/2+.3,{l:LAY.sign,uv:WHITE1,e:[6,8,9],d:3},'flrbk');lamps.push({kind:'bridge',p:[0,y-.4,z+d/2],rgb:[5,7,8],w:20,h:.4});};
  B(41.2,20.5,3.8,3.2);
  {const z=88,y=26,m={...RUST,d:2};for(const[yy,zz]of[[y,z],[y,z+1.8],[y+2,z],[y+2,z+1.8]])bar([-X-1,yy,zz],[X+1,yy,zz],.10,lod?3:5,m);for(let i=0;i<14;i++){const x=-X+i*2.43,k=i%2;for(const zz of[z,z+1.8])bar([x,y+2*k,zz],[x+2.43,y+2-2*k,zz],.05,3,m);if(!lod)bar([x,y,z],[x,y,z+1.8],.05,3,m);}for(const[zz,r]of[[.45,.28],[1.2,.36]])bar([-X-1,y+.4,z+zz],[X+1,y+.4,z+zz],r,lod?5:10,{l:LAY.paint,t:.8,d:2});}
+ group='wire';   // cables: a group of their own, the game leaves them out (they lie where the foes fly)
  for(let i=0;i<22;i++){const z=3+R()*112,y=17+R()*16,q=z+(R()-.5)*9,far=lod&&i%3;(far?()=>{R();R();}:wire)([-X-.3,y,z],[X+.3,y+(R()-.5)*5,Math.min(119,Math.max(1,q))],1+1.6*R(),lod?.07:.022,{...DARK,d:1},lod?6:14);}}
 
 // second depth: towers behind the first row; third: the far city, simple blocks (group far, stands still around the camera)
