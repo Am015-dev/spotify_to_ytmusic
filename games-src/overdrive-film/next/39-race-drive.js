@@ -20,15 +20,19 @@ if (!/[?&]raced=0/.test(location.search)) {
   function CTL_pad() { const p = navigator.getGamepads ? [...navigator.getGamepads()].find(g => g && g.connected) : null; if (!p) return {}; const a = p.axes[0] || 0; return { x: Math.abs(a) > .12 ? a : 0, g: p.buttons[7]?.value > .2, b: p.buttons[6]?.value > .2, n: p.buttons[1]?.pressed }; }
 
   const fill = (s, n, why, col) => { s.bm = Math.min(100, s.bm + n); if (why) { hit(why); feed(why, Math.round(n * 10), col || '#4ceaff'); } }; RD.fill = fill;
-  RD.go = (s, k, t, why) => { const b = s.rb || (s.rb = {}); b.t = b.len = t; b.at = 0; b.v0 = s.v; b.to = Math.max(s.v, Math.min(s.stats.top * (1.07 + k), Math.max(s.v * (1 + k), s.v + 78 * k))); b.k = k; b.why = why; hit(why); };
+  /* what the push is for, said with what it brings. Same words everywhere */
+  RD.words = { slide1: 'SLIDE', slide2: 'BIG SLIDE', slide3: 'HUGE SLIDE', jump: 'CLEAN LANDING', line: 'INSIDE LINE', tow: 'SLIPSTREAM', hit: 'HIT', block: 'BLOCKED', turbo: 'TURBO' };
+  RD.go = (s, k, t, why) => { const b = s.rb || (s.rb = {}), left = b.t || 0, was = b.to || 0; b.t = b.len = t; b.at = 0; b.v0 = s.v; b.to = Math.max(s.v, Math.min(s.stats.top * (1.07 + k), Math.max(s.v * (1 + k), s.v + 78 * k))); b.k = left > 0 ? Math.max(k, b.k) : k; b.why = why; hit(why);
+    /* pushes add up in time: before, a small one cut off a larger one that still ran, so a clean landing cost time. Skill after skill = a chain */ if (left > 0) { b.t = b.len = Math.min(4, left + t); b.to = Math.max(b.to, was); }
+    if (s === pl && RD.words[why] && RD.pop) RD.pop(`${RD.words[why]} +${Math.max(5, Math.round((b.to - b.v0) * (SET.units === 'mph' ? 2.237 : 3.6)))} ${SET.units === 'mph' ? 'mph' : 'km/h'}`, '#5dffb0'); };
   physPlayer = (f => function (s, c) { if (state !== 'race' || !on() || s !== pl) return f.apply(this, arguments);
     if (CRSM.b) { CRSM.b.age += H; CRSM_try(); } const st = s.stats; frameAt(TD, s.dist, F); const k = F.k, stretch = Math.max(.35, 1 - k * s.x), px = s.x, b = s.rb || (s.rb = { t: 0, at: 9, k: 0 }), vr = Math.min(1.2, s.v / st.top0), wasAir = !!s.air; s.aab = s.asst = 0;
     /* boost */
     if (c.boost && !s.bPrev && !s.air) { if (s.bm >= RD.cost) { s.bm -= RD.cost; RD.go(s, RD.up, RD.len, 'boost'); AU.sfx('nitro'); } else { hit('empty'); RD.empty = raceT; } } s.bPrev = !!c.boost;
-    b.t = Math.max(0, b.t - H); b.at += H; if (c.brk && !c.raw) b.t = 0; s.nitro = b.t > 0; s.wasNitro = s.nitro;
+    if (!s.air) b.t = Math.max(0, b.t - H); /* a push waits while the car flies: in the air nothing pushes */ b.at += H; if (c.brk && !c.raw) b.t = 0; s.nitro = b.t > 0; s.wasNitro = s.nitro;
     /* slide: brake and turn together; let go of the brake = the boost it earned, at once */
     const want = (c.brk || c.hb) && !s.air && s.v > st.top0 * .3; if (!c.brk && !c.hb) s.slLock = 0; if (want && !s.hbDir && !s.slLock && Math.abs(c.raw) > .3) { s.hbDir = Math.sign(c.raw); s.hbT = 0; s.tier = 0; AU.sfx('roll'); hit('slide'); }
-    if (s.hbDir) { s.tier = RD.tiers.filter(t => s.hbT > t).length; if (!want) { const t = s.tier; if (t && !s.air) { RD.go(s, [0, .14, .2, .28][t], [0, .6, .95, 1.4][t], 'slide' + t); AU.sfx('boost'); if (RD.pop) RD.pop(['', 'SLIDE BOOST', 'BIG SLIDE BOOST', 'HUGE SLIDE BOOST'][t], ['', '#4ceaff', '#ff9a3c', '#c46bff'][t]); s.style += 250 * t * t; } s.hbDir = 0; s.hbT = 0; s.tier = 0; } }
+    if (s.hbDir) { s.tier = RD.tiers.filter(t => s.hbT > t).length; if (!want) { const t = s.tier; if (t && !s.air) { RD.go(s, [0, .14, .2, .28][t], [0, .6, .95, 1.4][t], 'slide' + t); AU.sfx('boost'); s.style += 250 * t * t; } s.hbDir = 0; s.hbT = 0; s.tier = 0; } }
     /* turning: the way of the car turns, the nose shows it. The tyres hold so much sideways and no more: the faster, the wider */
     const into = s.hbDir ? clamp(c.steer * s.hbDir, -1, 1) : 0, g = RD.grip(s); let w = s.air ? c.steer * .22 : s.hbDir ? s.hbDir * Math.min(1.7, g * RD.slideAt(into) / Math.max(1, s.v)) : c.steer * RD.turn(s);
     if (s.v < 6) w *= s.v / 6; if (RD.help() && !s.hbDir && !s.air) w += clamp(k * s.v / stretch, -g / Math.max(8, s.v), g / Math.max(8, s.v)) * .6;
@@ -48,7 +52,7 @@ if (!/[?&]raced=0/.test(location.search)) {
     /* side ram */
     s.rollCd = Math.max(0, s.rollCd - H); if (s.crSR && s.rollT <= 0) s.crSR = 0; if (pressed.roll && s.rollCd <= 0 && s.rollT <= 0 && !s.air) { s.rollDir = mirror ? -pressed.roll : pressed.roll; s.rollT = ROLL_T; s.rollCd = 1; s.rollHit = false; AU.sfx('roll'); CR_lgFx(s); if (CRSM.b) { CRSM.b = null; CRSM_fired(); } } pressed.roll = 0; if (s.rollT > 0) { s.rollT -= H; if (s.rollT > ROLL_T - .32 && !s.air && !s.crSR) s.x = R15_cx(s, s.x + s.rollDir * CR_LGV * H); } s.holdX = s.x;
     wall(s, st, px); s.latV = (s.x - px) / H; if (Math.cos(s.yaw) < -.1) s.wrong += H; else s.wrong = 0; around(s); if (RD.stacks) RD.stacks(s); const bm = s.bm; waterStep(s); airStep(s);
-    if (s.air) s.bm = bm; else if (wasAir && !(s.dead > 0)) { if (Math.abs(s.yaw) < .14) { fill(s, 12, 'CLEAN LANDING', '#5dffb0'); RD.go(s, .1, .6, 'jump'); } }
+    if (s.air) s.bm = bm; else if (wasAir && !(s.dead > 0)) { if (Math.abs(s.yaw) < .14) { fill(s, 66, 'CLEAN LANDING', '#5dffb0'); RD.go(s, .2, .9, 'jump'); /* two boosts for the tank, to be spent where I like: a long push at once ended in the next bend and brought nothing */ } }
     B2K.hopReq = false; })(physPlayer);
 
   /* a wall takes speed and leaves the nose where it is: who does not steer away stays on it */
