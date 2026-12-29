@@ -31,7 +31,7 @@ function read(M,m,O){const S=shape(M),sc=m.sc||1,Y=yawq(m.fa),x=[],q=[];for(let 
 const rel=q=>JN.map(j=>qm(qc(q[j[0]]),q[j[1]]));
 const ball=(S,i)=>add(S.com[i?12:9],[.080,-.015,0]);
 function start(M,m,O,t){const P=read(M,m,O),S=shape(M),sc=m.sc||1,k=sc*sc*sc*(M.o&&M.o.g>1.2?1.25:1),L=m.rag={x:P.x,q:P.q,v:P.x.map(()=>[clamp(m.vx||0,-2.6,2.6)*.7,0,clamp(m.vz||0,-.4,.4)]),w:P.x.map(()=>[0,0,0]),m:MASS.map(v=>v*k),I:INER.map(v=>v*k*sc*sc),n:0,t0:t,t:t,th:t,ko:0,leg:1,tone:JN.map(()=>1),load:[0,0],steps:0,want:rel(P.q),root:P.q[0],home:[m.x,m.z],hh:0,f:[],sc,k,first:P,out:0,peak:0};
- for(const i of[0,1]){const b=i?12:9,p=add(P.x[b],qr(P.q[b],sub(ball(S,i),S.com[b])),sc);L.f.push({pin:p[1]<.10*sc?1:0,p:[p[0],0,p[2]],y0:p[1],sw:null});}L.ex=JN.map((_,i)=>over(S,L,i).slice(1));L.M=L.m.reduce((a,b)=>a+b,0);const c=mass(L);L.hh=c.c[1];return L;}
+ for(const i of[0,1]){const b=i?12:9,p=add(P.x[b],qr(P.q[b],sub(ball(S,i),S.com[b])),sc);L.f.push({pin:p[1]<.10*sc?1:0,p:[p[0],0,p[2]],y0:p[1],sw:null});}L.ex=JN.map(([a,b],i)=>{const e=over(S,L,i).slice(1);if(S.ax[i])e[1]=Math.acos(clamp(dot(qr(L.q[a],S.ax[i]),qr(L.q[b],S.ax[i])),-1,1));return e;});L.M=L.m.reduce((a,b)=>a+b,0);const c=mass(L);L.hh=c.c[1];return L;}
 function mass(L){let c=[0,0,0],v=[0,0,0];for(let i=0;i<13;i++){c=add(c,L.x[i],L.m[i]/L.M);v=add(v,L.v[i],L.m[i]/L.M);}return{c,v};}
 function hit(M,m,O,h){const L=m.rag||start(M,m,O,h.t);L.out=0;L.th=h.t;const head=!h.wide&&h.p[1]>L.x[1][1]*.45+L.x[2][1]*.55-.02,d=nrm(h.d),J=h.J*L.k*(h.ko?1:clamp(1-dot(mass(L).v,d)/1.1,.22,1));   // who moves away already takes less of it
  L.head=head;L.J=h.J;L.steps=0;L.v0=mass(L).v;if(h.ko&&!L.ko){L.ko=1;L.want=rel(L.q);}   // knocked out, the legs hold where they are, then go slack
@@ -88,7 +88,7 @@ const mirS=i=>i===4||i===5||i>8?-1:1,twist=(q,a)=>{const d=q[0]*a[0]+q[1]*a[1]+q
 function over(S,L,i){const[a,b,n]=JN[i],l=LIM[n],r=qm(qc(L.q[a]),L.q[b]);if(l.lo!==undefined){const g=twist(r,S.ax[i]);return[n,Math.max(0,g-l.hi*DEG,l.lo*DEG-g),0];}const c=nrm([l.c[0],l.c[1],l.c[2]*mirS(i)]),d=qr(r,S.dir[i]),an=Math.acos(clamp(dot(c,d),-1,1));return[n,Math.max(0,an-l.a*DEG),Math.max(0,abs(twist(r,S.dir[i]))-l.tw*DEG)];}
 const INS=2.5*DEG;   // the solver stops a joint this much before its limit
 function limit(S,L,i,turn){const[a,b,n]=JN[i],l=LIM[n],ex=L.ex[i];let r=qm(qc(L.q[a]),L.q[b]);
- if(l.lo!==undefined){const ax=S.ax[i],A=qr(L.q[a],ax),B=qr(L.q[b],ax);turn(a,b,cross(B,A),0);const g=twist(qm(qc(L.q[a]),L.q[b]),ax),o=g>l.hi*DEG-INS+ex[0]?l.hi*DEG-INS+ex[0]-g:g<l.lo*DEG+INS-ex[0]?l.lo*DEG+INS-ex[0]-g:0;if(o)turn(a,b,qr(L.q[a],ax).map(k=>k*o),0);return;}
+ if(l.lo!==undefined){const ax=S.ax[i],A=qr(L.q[a],ax),B=qr(L.q[b],ax);{const x=cross(B,A),s=len(x),g=Math.atan2(s,dot(A,B))-ex[1];if(g>0&&s>1e-9)turn(a,b,x.map(v=>v/s*g),0);}const g=twist(qm(qc(L.q[a]),L.q[b]),ax),o=g>l.hi*DEG-INS+ex[0]?l.hi*DEG-INS+ex[0]-g:g<l.lo*DEG+INS-ex[0]?l.lo*DEG+INS-ex[0]-g:0;if(o)turn(a,b,qr(L.q[a],ax).map(k=>k*o),0);return;}
  const c=nrm([l.c[0],l.c[1],l.c[2]*mirS(i)]),d=qr(r,S.dir[i]),an=Math.acos(clamp(dot(c,d),-1,1)),o=an-l.a*DEG+INS-ex[0];if(o>0){const x=cross(d,c),k=len(x);if(k>1e-6)turn(a,b,qr(L.q[a],x.map(v=>v/k*o)),0);r=qm(qc(L.q[a]),L.q[b]);}
  const tw=twist(r,S.dir[i]),e=abs(tw)-l.tw*DEG+INS-ex[1];if(e>0)turn(a,b,qr(L.q[b],S.dir[i]).map(k=>-k*Math.sign(tw)*e),0);}
 const M_leg=S=>S.leg||(S.leg=len(sub(S.at[6],S.at[7]))+len(sub(S.at[7],S.at[8])));
