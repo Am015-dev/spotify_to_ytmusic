@@ -51,3 +51,9 @@ body{--k:112px;--h:var(--k);--w:calc(var(--h)*.76)}@media(max-width:899px) and (
 body[data-mode=title] #desk:before{display:none}body[data-mode=title] #top{visibility:hidden}
 .seat b small.more{font-size:12px;line-height:1;color:#ffe9c4}@media(min-width:900px){.seat b small.more{font-size:15px}}.you{line-height:1.15}
 .you small{display:block;font-size:13px}@media(min-width:900px){.you small{font-size:15px}}.you.under small{text-align:left}
+.card{container-type:inline-size}.card b{font-size:min(1em,27cqw)}   /* many cards share the row: the name shrinks with its card */
+@media(max-width:899px) and (max-height:640px){.fresh h2{margin-bottom:4px;font-size:22px}.fresh h3{margin:4px 0 2px;font-size:16px}.fresh>div,dialog>.fresh{padding:10px 16px 16px}.fresh .who img{height:34px;width:auto;margin:-3px auto}.fresh .seg button{min-height:40px}.fresh p{font-size:15px;line-height:1.15}}   /* short phone: my raccoon's power stood hidden under Play */
+@media(max-width:899px) and (max-height:640px){.info{gap:6px;padding-right:6px}.info p{font-size:13px;line-height:1.1}.info p b{font-size:16px;margin:0}.info .card{flex-basis:54px}.lays{flex-basis:80px}}   /* short phone: what a card does was cut mid-sentence */
+@media(max-width:420px){dialog table{font-size:14px}dialog td img{width:30px;margin:-4px -3px -4px -5px}dialog td:last-child{font-size:15px}dialog th svg{width:20px;height:20px}dialog td,dialog th{padding:4px 1px}}   /* small phone: "where the crumbs came from" ran off the screen */
+.card b{font-size:max(11.5px,min(1em,27cqw))}
+#hand:has(>.card:nth-child(8)){gap:3px}#hand:has(>.card:nth-child(8)) .card b{letter-spacing:-.3px}   /* a two-seat hand of nine: "Whistle" was cut */
