@@ -95,9 +95,10 @@ if(vColor.b<.0004){ vec3 lc=vec3(vColor.rg,.28*min(vColor.r,vColor.g)),lw=camera
   if (use('house')) {
     /* towers and houses: one size of brick, and the rain streaks of the towers down to a third: a judge took them for a smeared photo */
     { const a = C.normal_fragment_maps.indexOf('#ifdef RW_TOWER'), b = C.normal_fragment_maps.indexOf('#endif', a); let t = C.normal_fragment_maps.slice(a, b); if (a < 0 || t.split('vec2(1.92,.96)').length !== 3) throw Error('live city: the towers have changed'); t = swap(t.split('vec2(1.92,.96)').join('vec2(2.88,1.2)').split('floor(q.y/.96)').join('floor(q.y/1.2)'), 'uRW[2]*.42*smoothstep(.45,.72,run)', 'uRW[2]*.15*smoothstep(.45,.72,run)'); C.normal_fragment_maps = C.normal_fragment_maps.slice(0, a) + t + C.normal_fragment_maps.slice(b); }
+    /* the light list of these houses marks a whole ground floor as one pane: in the evening it was a blank white wall. Light only in the fields that have a room behind */ C.fog_pars_fragment += '\n#ifdef LC_HOUSE\nfloat lcPane=1.;\n#endif'; C.emissivemap_fragment = swap(C.emissivemap_fragment, 'totalEmissiveRadiance *= emissiveColor.rgb;', 'totalEmissiveRadiance *= emissiveColor.rgb;\n#ifdef LC_HOUSE\ntotalEmissiveRadiance*=lcPane;\n#endif');
     C.normal_fragment_maps += `
 #ifdef LC_HOUSE
-{ vec3 up=(vec4(normal,0.)*viewMatrix).xyz,W=cameraPosition+(vec4(-vViewPosition,0.)*viewMatrix).xyz,c=diffuseColor.rgb; float hi=max(c.r,max(c.g,c.b));
+{ vec3 up=(vec4(normalize(vNormal)*(gl_FrontFacing?1.:-1.),0.)*viewMatrix).xyz, /* the wall itself, not its bumps: 600 m from the middle of the map a bump moved the joints by metres and every wall was a noise */ W=cameraPosition+(vec4(-vViewPosition,0.)*viewMatrix).xyz,c=diffuseColor.rgb; float hi=max(c.r,max(c.g,c.b));
   
   #ifdef USE_EMISSIVEMAP
   float pane=step(.25,max(texture2D(emissiveMap,vEmissiveMapUv).r,texture2D(emissiveMap,vEmissiveMapUv).g));
@@ -116,7 +117,7 @@ if(vColor.b<.0004){ vec3 lc=vec3(vColor.rg,.28*min(vColor.r,vColor.g)),lw=camera
     float run=fmN(vec2(q.x*1.1,q.y*.045))*.6+fmN(vec2(q.x*3.1,q.y*.10+5.))*.4; wall*=1.-.16*smoothstep(.45,.72,run); wall*=.90+.20*fmN(q*.07+9.); wall=mix(wall,wall*1.45+.02,smoothstep(.70,.80,fmN(q*vec2(.9,1.3)+23.))*near*.5);
     vec3 V=normalize((vec4(-vViewPosition,0.)*viewMatrix).xyz),R=reflect(V,up); vec3 glass=mix(vec3(.10,.058,.034),vec3(.012,.024,.055),smoothstep(-.05,.45,R.y))*(.5+.8*fmN(q*.4));
     /* a whole ground floor of one mirror looked as if the house stood on nothing: bars every 2.2 m, each field its own tone, some with a room behind */
-    { vec2 pg=q/vec2(2.2,1.7),pi=floor(pg),pe=fract(pg),pw=w/vec2(2.2,1.7),pj=smoothstep(vec2(.075,.09)+pw,vec2(.05,.06),min(pe,1.-pe)); float bar=max(pj.x,pj.y)*smoothstep(.9,.3,max(w.x,w.y)),room=step(.62,fmH(pi+3.)); glass=mix(glass*(.55+.9*fmH(pi)),vec3(.23,.125,.05)*(.5+.8*pe.y)*(.7+.6*fmN(q*2.3)),room*.75); glass=mix(glass,vec3(.27,.24,.21),bar); pane*=1.-.8*bar; diffuseColor.rgb=mix(wall,glass,clamp(pane*5.,0.,1.)); }
+    { vec2 pg=q/vec2(2.2,1.7),pi=floor(pg),pe=fract(pg),pw=w/vec2(2.2,1.7),pj=smoothstep(vec2(.075,.09)+pw,vec2(.05,.06),min(pe,1.-pe)); float bar=max(pj.x,pj.y)*smoothstep(.9,.3,max(w.x,w.y)),room=step(.62,fmH(pi+3.)); glass=mix(glass*(.55+.9*fmH(pi)),vec3(.23,.125,.05)*(.5+.8*pe.y)*(.7+.6*fmN(q*2.3)),room*.75); glass=mix(glass,vec3(.27,.24,.21),bar); lcPane=mix(1.,(room>.5?.55+.45*pe.y:.05)*(1.-bar),pane); pane*=1.-.8*bar; diffuseColor.rgb=mix(wall,glass,clamp(pane*5.,0.,1.)); }
     roughnessFactor=mix(mix(.88,.70,h),.12,pane); metalnessFactor=0.; normal=normalize(normal+(viewMatrix*vec4(vec3(t.x,0.,t.y)*(fmH(i+5.)-.5)*.16+vec3(0.,(e.y>.5?1.:-1.)*j.y*.55,0.),0.)).xyz*near*(1.-pane)); }
   else { diffuseColor.rgb=mix(stone*.75,c,.30)*(.6+.6*fmN(W.xz*.5))*(.8+.4*fmN(W.xz*3.1)); roughnessFactor=.92; } }
 #endif`;
@@ -178,7 +179,10 @@ if(vColor.b<.0004){ vec3 lc=vec3(vColor.rg,.28*min(vColor.r,vColor.g)),lw=camera
   /* lit arrows were 3.4 times white: with the glow of a computer they flooded the evening */
   C.normal_fragment_maps = swap(C.normal_fragment_maps, 'vec3(3.4,1.75,.22)*uRW[12]', 'vec3(.85,.45,.05)*uRW[12]');
   /* a dark wall of 84-real-world.js on the very place of a tree: its crown came through the plates. There the wall stays away */
+  /* the tall walls beside the road were all of the same orange brick: five kinds, one for each 60 m, so a wall stays one wall */
+  const WALL = [[.86, .98, 1.02], [1.22, 1.62, 1.80], [.58, .98, 1.32], [.72, .46, .44], [.98, 1.34, 1.18]].map(c => new THREE.Color(...c)), high = use('walls') && FILM.world.im && FILM.world.im.high; if (high) for (let i = 0; i < high.instanceMatrix.count; i++) high.setColorAt(i, WALL[0]);
   let filled = -1; const clear = () => { const w = FILM.world.im && FILM.world.im.high; if (!w || !HUB.pgrid || w.instanceMatrix.version === filled) return; const a = w.instanceMatrix.array; let n = 0;
+    if (high) { for (let i = 0; i < w.count; i++) { const h = Math.sin(Math.round(a[i * 16 + 12] / 60) * 127.1 + Math.round(a[i * 16 + 14] / 60) * 311.7) * 43758.5; high.setColorAt(i, WALL[Math.floor((h - Math.floor(h)) * 5)]); } high.instanceColor.needsUpdate = true; }
     for (let i = 0; i < w.count; i++) { const o = i * 16, x = a[o + 12], z = a[o + 14], kx = Math.floor(x / 16), kz = Math.floor(z / 16); let hit = false; for (let p = -1; p < 2 && !hit; p++) for (let q = -1; q < 2 && !hit; q++) hit = (HUB.pgrid.get((kx + p) * 10000 + kz + q) || []).some(t => /^tree/.test(t.t) && Math.hypot(t.x - x, t.z - z) < 5.2); if (hit) { a.fill(0, o, o + 15); n++; } }
     if (n) w.instanceMatrix.needsUpdate = true; filled = w.instanceMatrix.version; LC.st.walls = n; };
 
@@ -187,7 +191,7 @@ if(vColor.b<.0004){ vec3 lc=vec3(vColor.rg,.28*min(vColor.r,vColor.g)),lw=camera
 
   /* the load of the building crane hung over my lane and filled the top of a phone: the hook has moved to the end of the arm, beside the road */
   let hook = false; const crane = () => { const w = FILM.world.im && FILM.world.im.crane; if (hook || !w) return; hook = true; const a = w.geometry.attributes.position; let n = 0; for (let i = 0; i < a.count; i++) { const x = a.getX(i), y = a.getY(i); if (x < -9.31 || x > -4.69 || y < 9.7 || y > 17.71 || y > 12.8 && Math.abs(x + 7) > .07) continue; a.setX(i, x - 9.6); n++; } a.needsUpdate = true; w.geometry.computeBoundingSphere(); LC.st.hook = n;
-    if (use('turf')) for (const k of ['tuft', 'bloom']) { const g = FILM.world.im[k].geometry; g.scale(.4, .3, .4); g.computeBoundingSphere(); } /* blades as tall as people */ };
+    /* loose blades beside brick trees and studded lawn were a second style */ if (use('turf')) for (const k of ['tuft', 'bloom']) FILM.world.im[k].geometry.setDrawRange(0, 0); };
 
   /* ---------- GOAL: nothing said what to do. The first event that lies ahead becomes the way point: the game draws its arrows on the road and the line on the map, 46-hud.js names it in its one line. A pin of the player's own or an event ends it ---------- */
   const GO = LC.goal = { m: null, d: 1e9, near: 0, was: null, no: new Set(), wait: 1, n: 0 }, tell = t => FILM.hud && FILM.hud.news ? FILM.hud.news(t, 3, 6000) : feed(t, 0, '#ffd12c');
