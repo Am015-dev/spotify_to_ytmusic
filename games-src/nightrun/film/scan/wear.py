@@ -18,7 +18,7 @@ WHO = {
  # the second gunman: brown leather long coat, red collar and scarf hanging open, full beard, knitted cap
  'gunner2': dict(mix=(('Male_Adult_15', 1.),), hood=0, lines=0, gloves=1, coat=(.33, .285, .235), crease=.5, fold=1., legs=(.21, .19, .165), leather=1, sleeves='Male_Adult_04', hair=(.6, .6, .6), plain=1, shoe=(.13, .13, .14), wide=1.05,
   gear={'pocket': (.15, .15, .17), 'strap': (.20, .17, .13), 'metal': (.60, .60, .62), 'glow': (.95, .16, .10), 'coat': (.36, .115, .095), 'hair': (.040, .038, .045), 'pad': (.31, .27, .22), 'gun': (.20, .46, .50), 'boot': (.14, .14, .15), 'pack': (.33, .095, .085)}),
- # the shield man: a whole man of the special police from the library, his own scanned vest, pouches, helmet and hood; hard guards, visor, baton and shield from wear-guard.py; broader than the others
+ # the shield man: a whole man of the special police from the library, his own scanned vest, pouches, helmet and hood; hard guards, visor and shield from wear-guard.py; broader than the others
  'guard': dict(mix=(), kit=1, wide=1.13, gear={})}
 def solid(m, more=()): k = np.array([any(p in q for p in ('head', 'body') + more) for q in m['mats']])[m['mat']]; m['tri'] = m['tri'][k]; m['mat'] = m['mat'][k]; return m   # without lashes and hair cards
 ss = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1)); lum = lambda c: c @ np.array([.3, .59, .11])
@@ -95,10 +95,10 @@ def looks(m, V, L):
         elif 'MUpperLip' in b or 'Upperlip' in b: e1, e2 = (0, .0055, 0), (0, .0025, 0)
         elif 'Caninus' in b or 'Cheek' in b: e1, e2 = (.001, .004, .001 * s), (0, .003, 0)
         elif 'MouthBottom' in b or 'MBottomLip' in b: e1 = (0, -.0065, 0)
-        if e1: D[0, ix] += w[:, None] * np.array(e1) * 1.6
+        if e1: D[0, ix] += w[:, None] * np.array(e1) * .8
         if e2: D[1, ix] += w[:, None] * np.array(e2)
         if any(q in b for q in ('MJaw', 'MouthBottom', 'MBottomLip', 'MTongue')):   # the jaw turns about its joint
-            t = -.34; q = V[ix] - jaw; r = np.stack([q[:, 0] * np.cos(t) - q[:, 1] * np.sin(t), q[:, 0] * np.sin(t) + q[:, 1] * np.cos(t), q[:, 2]], 1) - q; D[1, ix] += w[:, None] * r; D[0, ix] += w[:, None] * r * .14
+            t = -.34; q = V[ix] - jaw; r = np.stack([q[:, 0] * np.cos(t) - q[:, 1] * np.sin(t), q[:, 0] * np.sin(t) + q[:, 1] * np.cos(t), q[:, 2]], 1) - q; D[1, ix] += w[:, None] * r; D[0, ix] += w[:, None] * r * .05
     print('looks, mm: effort %.1f hurt %.1f' % tuple(np.linalg.norm(D, axis=2).max(1) * 1e3)); return np.clip(np.round(D / .040 * 127), -127, 127)
 # plain colours for the gear: squares in the empty lower right of the head's map
 def swatches(c, L, N, SWATCH):
@@ -135,6 +135,6 @@ def kit(src, m, V, SIZE):
     b = pic('body', 'color'); nb = pic('body', 'normal'); g = pic('body', 'specular').max(2); v, u = np.mgrid[0:n, 0:n] / n
     for u0, v0, u1, v1 in ((.395, .418, .482, .475), (.432, .250, .562, .315)): r = (u > u0) & (u < u1) & (v > v0) & (v < v1); b[r] = .135 + .02 * rng.standard_normal((int(r.sum()), 1)); nb[r] = [.5, .5, 1]; g[r] = .05
     t = m['tri'][np.array(['body' in q for q in m['mats']])[m['mat']]]; at, cov = raster(m['uv'][t], V[m['idx'][t]], n); y, z = at[..., 1], abs(at[..., 2]); l = lum(b); skin = (b[..., 0] - b[..., 2] > .12) & (v > .82); boot = cov & (y < .22) & (z < .5); vest = cov & ~boot & (z < .23) & (y > .93); hand = cov & (v > .835) & ((u < .22) | (u > .78)) & ~skin
-    C = np.clip(l[..., None] / .145, .3, 2.6) ** 1.15 * np.array([.160, .200, .250]); C[vest] = (np.clip(l[..., None] / .13, .35, 3.2) ** 1.1 * np.array([.150, .150, .138]))[vest]; C[boot] = (np.clip(l[..., None] / .13, .4, 3) * np.array([.125, .118, .110]))[boot]; C[hand] = (l[..., None] * 1.2)[hand]; C[skin] = (l[..., None] * np.array([.27, .26, .25]))[skin];   # his finger tips are gloved too: bare ones glowed like embers
+    C = np.clip(l[..., None] / .145, .3, 2.6) ** 1.15 * np.array([.105, .125, .150]); C[vest] = (np.clip(l[..., None] / .13, .35, 3.2) ** 1.1 * np.array([.150, .150, .138]))[vest]; C[boot] = (np.clip(l[..., None] / .13, .4, 3) * np.array([.125, .118, .110]))[boot]; C[hand] = (l[..., None] * 1.2)[hand]; C[skin] = (l[..., None] * np.array([.27, .26, .25]))[skin];   # his finger tips are gloved too: bare ones glowed like embers
     kind = np.ones((n, n), int); kind[vest] = 6; kind[boot] = 2; kind[hand | skin] = 5; nb[..., 2] = g
     return np.clip(c, 0, 1), np.clip(N, 0, 1), np.clip(C, 0, 1), nb, np.zeros((n, n)), kind, K

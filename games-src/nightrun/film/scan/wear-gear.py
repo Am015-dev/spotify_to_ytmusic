@@ -147,17 +147,7 @@ if who in ('grunt', 'gunner'):
     for s in (1, -1): bag(tuple((BODY.ray_cast(V((.5, 1.30, s * .095)), V((-1, 0, 0)))[0] or V((.13, 1.30, s * .095))) + V((.006, 0, 0))), (.010, .045, .042), .008, 6, 'pocket', UP, .004, 1, .002)   # breast pockets
     bag((float((BODY.ray_cast(V((.5, 1.022, 0)), V((-1, 0, 0)))[0] or V((.12, 0, 0))).x) + .016, 1.022, 0), (.006, .020, .028), .004, 8, 'metal', [(0, 1.)], 0, 0, 0, Matrix(), 1)
 c = V((EY[0] - .085, EY[1] + .035, 0))
-if who == 'grunt' or G2:   # a soft cap with a peak; the second gunman's is knitted, without
-    def dome(u, v):
-        a = math.pi * u; t = math.pi / 2 * (v + 1) / 2; d = V((math.cos(a) * math.cos(t), math.sin(t), math.sin(a) * math.cos(t))); h = [HEAD.ray_cast(c + V((0, .012, 0)) + V((math.cos(a + q) * math.cos(t), math.sin(t), math.sin(a + q) * math.cos(t))) * .4, -V((math.cos(a + q) * math.cos(t), math.sin(t), math.sin(a + q) * math.cos(t))))[0] for q in (-.35, 0, .35)]; r = [(p - c).length for p in h if p]; return c + V((-.012, 0, 0)) * G2 + d * (1 / V((d.x / .106, d.y / .106, d.z / .080)).length if G2 else max(r) if r else .11), d
-    shell(dome, 28, 8, 1, 'pack', [(2, 1.)], .010, .006, True, .012, (lambda u, v: .0022 * math.sin(u * 60) + (.009 if v < -.55 else .006 * noise.noise(V((u * 3, v * 3, 1))))) if G2 else lambda u, v: .004 * math.exp(-((abs(u * 3 % 1 - .5)) / .04) ** 2) + (.004 if v < -.80 else 0))
-if who == 'grunt':
-    fr = HEAD.ray_cast(V((.5, c.y + .012, 0)), V((-1, 0, 0)))[0]; bm = bmesh.new(); R = []
-    for k in range(5): R.append([bm.verts.new((fr.x + .012 - .055 * (abs(z) / .072) ** 2.2 + (.074 * (1 - (abs(z) / .080) ** 3)) * k / 4, c.y + .016 - .020 * (k / 4) ** 1.4 - .016 * (abs(z) / .072) ** 2, z)) for z in np.linspace(-.072, .072, 11)])
-    for A, B in zip(R, R[1:]):
-        for i in range(10): bm.faces.new((A[i], A[i + 1], B[i + 1], B[i]))
-    q = bmesh.ops.extrude_face_region(bm, geom=bm.faces[:]); [setattr(v, 'co', v.co - V((0, .006, 0))) for v in q['geom'] if isinstance(v, bmesh.types.BMVert)]; emit(bm, 1, 'gun', [(2, 1.)])
-    bag((fr.x + .012, c.y + .050, 0), (.004, .011, .014), .003, 8, 'metal', [(2, 1.)], 0, 0, 0, Matrix(), 1)
+# no caps: shells laid over the skull were a cone and a swollen beret to every judge; bat man and second gunman wear their own scanned hair
 if who == 'gunner':   # scarf over nose and mouth, band, goggles on the brow, his own scanned hair
     if not G2: MASK = round_(HEAD, (EY[0] - .085, 0), EY[1] - .125, EY[1] - .026, -118, 118, .3); shell(MASK, 26, 8, 1, 'coat', [(2, 1.)], .008, .004, False, .001, fold(6, .008))
     shell(round_(ALL, (ncx, 0), 1.500, 1.550, 0, 360, .25), 26, 5, 1, 'coat', [(1, .5), (2, .5)], .008, .014, True, .002, fold(7, .016))
