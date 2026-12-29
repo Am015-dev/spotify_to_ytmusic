@@ -3,7 +3,7 @@
 // All sizes in metres. Colour is only in the light: walls, metal and road are grey, brown and dirty.
 (function(){
 const R={};
-R.STRETCH=[{len:400,rule:'b',a:[1,.36,.09],b:[.10,.40,1],fog:[[.034,.036,.050],[.013,.016,.030]]},{len:400,rule:'b',a:[1,.15,.06],b:[.24,.72,.92],fog:[[.036,.038,.048],[.014,.017,.030]]}];
+R.STRETCH=[{len:400,rule:'b',a:[1,.36,.09],b:[.10,.40,1],fog:[[.034,.036,.050],[.013,.016,.030]]},{len:400,rule:'b',a:[1,.15,.06],b:[.09,.50,.80],fog:[[.036,.038,.048],[.014,.017,.030]]}];
 // ---- boxes. K: kind, seed, strength; X: kind 0 (style, share lit, 0, 0), kind 1 (metal, 1 = round pipe, 2 = slatted, 3 = cloth), 3 sign, 4 screen, 6 tube; ax = the box's own x (the street bends, W.x does not say the side)
 R.WALL=`
 float lum(vec3 c){return dot(c,vec3(.3,.55,.15));}
@@ -72,15 +72,15 @@ void main(){vec3 V=W-eye;float dist=length(V);V/=dist;vec3 n=N,c=vec3(0);int k=i
  else if(k==3){bool txt=X.y>.5?abs(n.z)>.5:face;vec2 f=vec2(u/wd,L.y/S.y);if(X.y<.5&&n.x>0.)f.x=1.-f.x;else if(X.y>.5&&n.z<0.)f.x=1.-f.x;bc=vec3(.075,.072,.070);
   if(txt){vec2 g=X.y>.5?vec2((X.x+clamp(f.x,.01,.99))*113./2048.,(1024.+(1.-f.y)*143.*X.w)/2048.):vec2((mod(X.x,4.)+f.x)*.25,(floor(X.x/4.)+1.-f.y)*200./2048.);vec2 t=texture(WD,g).rg;vec3 lh=hash32(vec2(X.y>.5?floor(f.y*X.w):floor(f.x*6.),3.),sd);
    vec2 e=min(f,1.-f)*vec2(wd,S.y);float ed=min(e.x,e.y),dirt=mix(.30,1.,smoothstep(.30,.60,run+.12*fine))*(.65+.6*mid),bad=lh.x<.13?.05:lh.x>.95?.3+.7*step(.45,nz(vec2(T*.9,lh.y)).x):1.;
-   if(X.z>.5){float tb=.60+.40*pow(abs(sin(f.y*S.y*3.1416/.62)),.5);E=mix(mix(col,vec3(1.),.10)*K.z*.80*tb,vec3(.02),smoothstep(.35,.65,t.r))*dirt*mix(1.,.12,step(lh.z,.10));if(ed<.09){E*=.03;bc=vec3(.10);nb=n;}}   // box of dirty plastic, tubes behind it seen as bands, one dead
+   if(X.z>.5){float tb=.60+.40*pow(abs(sin(f.y*S.y*3.1416/.62)),.5);E=mix(mix(col,vec3(1.),.05)*K.z*.46*tb,vec3(.02),smoothstep(.35,.65,t.r))*dirt*mix(1.,.12,step(lh.z,.10));if(ed<.09){E*=.03;bc=vec3(.10);nb=n;}}   // box of dirty plastic, tubes behind it seen as bands, one dead
    else{float o2=smoothstep(.20,.45,t.r)*(1.-smoothstep(.62,.86,t.g)),wall=t.g;bc=mix(vec3(.05,.05,.052),vec3(.16,.15,.14),smoothstep(.4,.7,t.r))*(.5+.7*mid);E=(mix(col,vec3(1.),.55*o2)*o2*K.z*2.1+col*wall*K.z*.16)*bad*(.8+.3*dirt);float fr=smoothstep(.030+px,.010,abs(ed-.13));E+=mix(col,vec3(1.),.35)*fr*K.z*.9*step(.12,hash32(vec2(floor(f.y*S.y/1.4),face?1.:2.),sd).x)*step(K.y,.62);}}   // glass tubes round each letter, some dead, a frame that is broken here and there
   else{vec2 b=vec2(u,L.y)/.6;bc*=(.6+.8*mid)*(max(abs(fract(b.x)-.5),abs(fract(b.y)-.5))>.47?.5:1.);bc=mix(bc,vec3(.20,.08,.03),smoothstep(.5,.7,run)*.6);E=col*(X.z>.5?.05:.012);}}
  else if(k==4){vec2 z=vec2(u/wd,L.y/S.y),pc=(z-.5)*vec2(wd/S.y,1.);if(n.x>0.)pc.x=-pc.x;vec3 c2=mix(col.brg,vec3(.6),.5);int m=int(K.y*3.);float r=length(pc);
-  if(m==0){vec2 e=pc*vec2(1.,1.4);float lid=.30-.55*pc.x*pc.x;E=col*.16;if(abs(pc.y)<lid){E=vec3(.72,.74,.76)*(.6+.5*z.y);if(r<.25)E=col*(.35+.9*nz(vec2(atan(pc.y,pc.x)*.6,r)).y);if(r<.11)E=vec3(.01);if(length(pc-vec2(.07,.08))<.03)E=vec3(1.4);}}
-  else if(m==1){float a=nz(pc*.23+vec2(T*.010,0.)).x;E=mix(col*.10,mix(col,vec3(1.),.35)*.9,smoothstep(.42,.66,a+.25*pc.y));E*=1.-.8*smoothstep(.15,.13,length((pc-vec2(.2,-.12))*vec2(1.,.8)))*1.;if(pc.y<-.28)E=vec3(.7)*step(.35,hash32(vec2(floor(pc.x*13.),floor(pc.y*16.)),sd).x)*step(.25,fract(pc.y*16.));}
-  else{float s=length(pc-vec2(0,.05));E=mix(col*.20,c2*.5,z.y);E=mix(E,vec3(1.3,1.05,.7),smoothstep(.27,.26,s));if(z.y<.30)E=mix(vec3(.01),col*.6,step(.9,fract(.35/(.34-z.y)+T*.4)));}
+  if(m==0){vec2 e=pc*vec2(1.,1.4);float lid=.30-.55*pc.x*pc.x;E=col*.16;if(abs(pc.y)<lid){E=mix(col,vec3(.8),.35)*.42*(.5+.6*z.y);if(r<.25)E=col*(.35+.9*nz(vec2(atan(pc.y,pc.x)*.6,r)).y);if(r<.11)E=vec3(.01);if(length(pc-vec2(.07,.08))<.03)E=vec3(1.4);}}
+  else if(m==1){float a=nz(pc*.23+vec2(T*.010,0.)).x;E=mix(col*.10,mix(col,vec3(1.),.18)*.62,smoothstep(.42,.66,a+.25*pc.y));E*=1.-.8*smoothstep(.15,.13,length((pc-vec2(.2,-.12))*vec2(1.,.8)))*1.;if(pc.y<-.28)E=vec3(.40)*step(.35,hash32(vec2(floor(pc.x*13.),floor(pc.y*16.)),sd).x)*step(.25,fract(pc.y*16.));}
+  else{float s=length(pc-vec2(0,.05));E=mix(col*.20,c2*.5,z.y);E=mix(E,vec3(.9,.62,.34),smoothstep(.27,.26,s));if(z.y<.30)E=mix(vec3(.01),col*.6,step(.9,fract(.35/(.34-z.y)+T*.4)));}
   vec2 p2=vec2(u,L.y),px2=abs(fract(p2/.16)-.5);E*=mix(1.,1.7*step(max(px2.x,px2.y),.36),1.-smoothstep(.04,.10,px));vec2 md=p2/1.25;vec3 mh=hash32(md,sd);E*=.8+.3*mh.x;if(mh.y<.035)E*=.03;E*=smoothstep(.0,.03,min(fract(md.x),fract(md.y)))*.35+.65;   // panels of 1.25 m, one is dead
-  vec2 e=min(p2,vec2(wd,S.y)-p2);if(min(e.x,e.y)<.22||!face){E=vec3(0);bc=vec3(.05);}E*=K.z;}
+  vec2 e=min(p2,vec2(wd,S.y)-p2);if(min(e.x,e.y)<.22||!face){E=vec3(0);bc=vec3(.05);}E*=K.z*.62;}
  else if(k==6){vec3 a=(L-vec3(0,S.y*.5,0))/max(S,vec3(.01));bool up=S.y>max(S.x,S.z);float al=up?W.y:S.z>S.x?W.z-S_:W.x,ac=up?(face?a.z:a.x):flatY?(S.z>S.x?a.x:a.z):a.y,sg=al/2.4,sf=fract(sg);vec3 hh=hash32(vec2(floor(sg),K.y*91.),6u);
   float on=hh.x<.13?.0:hh.x>.95?step(.4,nz(vec2(T*1.1,hh.y)).x):1.,gp=smoothstep(.03,.045,sf)*smoothstep(.97,.955,sf);bc=vec3(.09)*(.5+mid);E=mix(col,vec3(1.),.45)*K.z*1.9*smoothstep(.17,.10,abs(ac))*on*gp+col*K.z*.13*on;}   // glass tube of 2.4 m in a tray, holders between, some dead
  else if(!flatY||k!=0){ // ledges, pipes, vents, balconies, posts
@@ -116,7 +116,7 @@ R.world=(wd,HF,stretch)=>{const o=[],nr=[],W=17,b=wd.box;let q=0,to=nr;const r=(
  for(let i=0;i<b.length;i+=16){const k=b[i+3],x=b[i],ax=Math.abs(x),y=b[i+1],v=Array.from(b.slice(i,i+16)),h=hsh(i,9);
   if(k===3){if(h<.30)continue;if(ax<17){const up=v[13]>.5,f=up?Math.min(1.3,v[4])*(.62+.38*hsh(i,2))/v[4]:.80;if(up){v[4]*=f;v[5]*=f;v[6]=.34;v[0]=Math.sign(x)*(W-v[4]/2-.45);}else{v[5]*=f;v[6]*=f;}v[11]*=.80;}}
   if(k===6){if(h<.45&&ax<18)continue;v[4]=v[6]=Math.min(.24,v[4]);v[11]=3.6;}
-  if(k===4){v[7]=hsh(i,4);v[11]*=.8;}
+  if(k===4){v[7]=hsh(i,4);v[11]*=.5;}
   if(k===1&&ax>12.3&&ax<15.7&&y===0&&v[5]<1.9&&h<.5)continue;
   if(k===0){v[13]=ax<46?[.10,.20,.30,.16][i/16&3]+.10*hsh(i,3):.14;if(ax<46&&v[1]===0)houses.push(v);v[8]=v[8]*.55+.10;v[9]=v[9]*.55+.095;v[10]=v[10]*.55+.088;}
   o.push(...v);}
@@ -146,7 +146,7 @@ R.world=(wd,HF,stretch)=>{const o=[],nr=[],W=17,b=wd.box;let q=0,to=nr;const r=(
   else if(k===4){for(const e of[0,2.2]){box(0,y+e,d,1,34,.22,.30,MET,0,ONE);box(0,y+e,d+1.6,1,34,.22,.30,MET,0,ONE);}to=nr;for(let x=-16;x<16;x+=2.2)for(const e of[0,1.6])box(x,y,d+e,1,.10,2.3,.12,RST,0,ONE);}
   else{to=nr;for(let j=0;j<4;j++)for(let x=-6;x<6;x++){const f=q=>((q/6)**2-1)*(1.2+.5*j);box((x+.5)*17/6,y+j*.9+(f(x)+f(x+1))/2,d+j*1.9,1,17/6+.05,.06,.06,[.025,.025,.03],0,PIPE);}}}
  to=o;for(let i=0,d=60;d<770;i++,d+=52){const s=hsh(i,11)<.5?-1:1,sd=16+14*hsh(i,12),w=5+5*hsh(i,13),y=27+9*hsh(i,14),t=9+16*hsh(i,15);if(d%100<8||hsh(i,16)<.25)continue;box(s*(17-w/2),y,d,0,w,t,sd,[.17,.165,.16],0,[1+Math.floor(hsh(i,17)*2),.24,0,0]);box(s*(17-w/2),y-.5,d,1,w+.5,.5,sd+.5,CON);for(let j=0;j<4;j++)box(s*(17-w/2),y-.9,d+(j-1.5)*sd/4,1,w,.4,.35,MET,0,ONE);}
- for(let i=0,d=40;d<780;i++,d+=88){const s=i%2?1:-1,sd=13+5*hsh(i,4);if(d%100+sd/2>94||d%100<sd/2+6)continue;const y=14+4*hsh(i,2),t=7+3*hsh(i,5);box(s*16.5,y,d,4,.5,t,sd,[1,1,1],.9);lamp(s*14.6,y+t/2,d-3,'S',90);lamp(s*14.6,y+t/2,d+3,'S',90);to=nr;for(let e=0;e<5;e++)box(s*16.75,y-.6,d+(e-2)*sd/5,1,.5,t+1.2,.16,DK,0,ONE);box(s*16.1,y-.75,d,1,1.4,.08,sd,DK,0,ONE);to=o;}
+ for(let i=0,d=40;d<780;i++,d+=88){const s=i%2?1:-1,sd=13+5*hsh(i,4);if(d%100+sd/2>94||d%100<sd/2+6)continue;const y=14+4*hsh(i,2),t=7+3*hsh(i,5);box(s*16.5,y,d,4,.5,t,sd,[1,1,1],.72);lamp(s*14.6,y+t/2,d-3,'S',60);lamp(s*14.6,y+t/2,d+3,'S',60);to=nr;for(let e=0;e<5;e++)box(s*16.75,y-.6,d+(e-2)*sd/5,1,.5,t+1.2,.16,DK,0,ONE);box(s*16.1,y-.75,d,1,1.4,.08,sd,DK,0,ONE);to=o;}
  // light: two colours a stretch for signs, tubes and screens; lamps and windows stay the white of real lamps, warm or cold
  const two=(c,d)=>{const z=stretch(d);return hsh(Math.round(d*3),7)<.62?z[z.rule]:z[z.rule==='a'?'b':'a'];};
  for(let i=0;i<o.length;i+=16){const k=o[i+3];if(k===3||k===4||k===6){const c=two(0,o[i+2]);o[i+8]=c[0];o[i+9]=c[1];o[i+10]=c[2];}else if(k===2&&Math.abs(o[i])>9){const c=hsh(i,8)<.5?warm:cold;o[i+8]=c[0];o[i+9]=c[1];o[i+10]=c[2];}}
@@ -229,11 +229,12 @@ vec3 env(vec3 r,float ro){float sx=r.x<0.?-17.:17.,t=(sx-W.x)/(abs(r.x)<.03?.03*
  return c;}
 vec3 env0(vec3 r,float ro){`],
  ['col*=mix(1.,.58+.80*id.x,1.-.45*far)','col=mix(col,vec3(dot(col,vec3(.33)))*vec3(1.05,1.,1.08),hero*.30)*mix(1.,.40,hero);col*=mix(1.,.58+.80*id.x,1.-.45*far)'],
+ ['base=mix(base,tmp,.45*hot);','base=mix(base,tmp,.45*hot);base*=mix(1.,.50,hero);'],
  ['vec3 r=reflect(-V,n);float F1',`vec3 lw=LMs(-1.,W+vec3(0,2.,0),3.5),rw0=LMs(1.,W+vec3(0,2.,0),3.5);lw*=lw/(lw+.22)*1.5;rw0*=rw0/(rw0+.22)*1.5;c*=mix(1.,.42+.58*smoothstep(-.1,.9,n.y),hero);{float z=abs(fract((-W.z+S_-20.)/33.+.5)-.5)*33.;c+=df*vec3(.75,.88,1.)*1.1*smoothstep(6.5,.5,z)*max(n.y,0.)*aa;}c+=(df*2.6+f0*.65)*(lw*max(-n.x*.75+.25,0.)+rw0*max(n.x*.75+.25,0.))*aa;
  vec3 nw=n;float be=0.;if(m!=5&&m!=6&&m!=7){vec3 a=vn(vec3(P.x*2.6+T*7.,P.yz*19.))-.5,b2=vn(vec3(P.x*.8+T*2.4,P.yz*7.)+5.)-.5;be=smoothstep(.12,.34,a.r)*fine;nw=normalize(n+M*(a*.42*fine*step(.02,a.r)+b2*.16));}
- vec3 rw=reflect(-V,nw);for(int i=0;i<4;i++){vec3 l=LP[i]-W;float q=dot(l,l);c+=LC[i]/(q+10.)*(pow(max(dot(rw,l/sqrt(q)),0.),90.)*2.6+pow(max(dot(rw,l/sqrt(q)),0.),12.)*.10)*aa*(m==9?.2:1.);}
+ vec3 rw=reflect(-V,nw);for(int i=0;i<4;i++){vec3 l=LP[i]-W;float q=dot(l,l);c+=LC[i]/(q+10.)*(pow(max(dot(rw,l/sqrt(q)),0.),110.)*5.5*(.4+.6*hero)+pow(max(dot(rw,l/sqrt(q)),0.),14.)*.14)*aa*(m==9?.2:1.);}
  vec3 r=reflect(-V,n);float F1`],
- ['env(r,cr)*co*(.05+.95*F1)*.8*aa','env(rw,cr*.45)*max(co,.40*hero)*(.055+.945*pow(1.-max(dot(nw,V),.04),5.))*mix(1.,1.9,hero)*aa+env(rw,.04)*be*.10*hero'],
+ ['env(r,cr)*co*(.05+.95*F1)*.8*aa','env(rw,cr*.45)*max(co,.55*hero)*(mix(.055,.125,hero)+.875*pow(1.-max(dot(nw,V),.04),5.))*mix(1.,3.1,hero)*aa*mix(1.,.3+.7*smoothstep(.0,.5,B.g*.6+A.b*.5),hero)+env(rw,.04)*be*.22*hero'],
  ['vec3(.50,.68,1.),hero)*rim*(.42+.3*hero)','vec3(.62,.74,.95),hero)*rim*mix(.62,.14,hero)']];
 /* ---- smoke and fire: lobes that turn over, dark outside, fire only where the skin tears open. b: seed, age, heat, density ---- */
 R.SF=`void main(){float r=length(q),a0=b.x*6.283+b.y*.7,ca=cos(a0),sa=sin(a0);vec2 u=mat2(ca,sa,-sa,ca)*q;vec2 o0=b.x*vec2(3.7,7.1);vec4 k=texture(LB,u*(.17+.09*fract(b.x*17.3))*(1.-.18*b.y)+o0),k2=texture(LB,u*.47+o0.yx+k.yz*.05-vec2(0.,b.y*.10));vec2 g=mat2(ca,-sa,sa,ca)*((k.yz*2.-1.)+.6*(k2.yz*2.-1.));float H=k.x*.66+k2.x*.34;
@@ -246,8 +247,8 @@ R.puffF=t=>{const i=t.indexOf('void main(){');return t.slice(0,i)+R.SF;};
 R.blast=({a,pw,p,q0,r,sd,rc,fl,go,put,lamp,puff,air,S,add,FILM})=>{const h=k=>j=>hsh(k,sd+j);
  if(a<.11){const f=(1-a/.11)*fl;put(q0,q0,r*(1.5+a*9),[2.6*f,1.5*f,.7*f],0);put(q0,q0,r*.55,[6*f,5.2*f,4.2*f],0);for(let k=0;k<7;k++){const g=h(k)(0)*6.283,l=r*(.8+1.5*h(k)(1))*(.5+a*7);put(q0,[q0[0]+Math.cos(g)*l,q0[1]+Math.sin(g)*l*.7,q0[2]],.09,[2.6*f,1.5*f,.6*f],3);}}
  const L=5.6*Math.sqrt(pw)*fl;lamp(q0,[1,.34,.07],L*(Math.exp(-a*4.5)+.22*Math.exp(-a*1.2)),17);if(a<.5)for(const s of[-1,1])lamp([q0[0]*.6,p[1],p[2]+s*(6+a*70)],[1,.40,.10],L*.35*(1-a/.5),11);   // the light runs along the street
- const n=S.q<2?34:20;for(let k=0;k<n;k++){const u=h(k)(3),g=h(k)(0)*6.283,e=Math.asin(2*h(k)(9)-1),late=k%4===0,life=(late?1.2:.70)+1.0*h(k)(7)*h(k)(7),q=a/life;if(q>=1)continue;const f=r*(.12+1.05*u)*(1-Math.exp(-a*(late?3.2:7.5))),R0=r*(.26+.30*h(k)(5))*(.45+1.35*(1-Math.exp(-a*3.4)));
-  puff([q0[0]+Math.cos(g)*Math.cos(e)*f,q0[1]+Math.sin(e)*f*.72+a*(1.1+1.8*u),q0[2]+Math.sin(g)*Math.cos(e)*f],R0,h(k)(2),q,Math.max(0,1.62*Math.exp(-a*(1.7+2.6*u))-.10),Math.min(1,(1-q)*1.9)*Math.min(1,.5+a*9),[.6+rc[0],.6+rc[1],.7+rc[2]]);}
+ const n=S.q<2?34:20;for(let k=0;k<n;k++){const u=h(k)(3),g=h(k)(0)*6.283,e=Math.asin(2*h(k)(9)-1),late=k%4===0,life=(late?1.0:.55)+.75*h(k)(7)*h(k)(7),q=a/life;if(q>=1)continue;const f=r*(.12+1.05*u)*(1-Math.exp(-a*(late?3.2:7.5))),R0=r*(.26+.30*h(k)(5))*(.45+1.35*(1-Math.exp(-a*3.4)));
+  puff([q0[0]+Math.cos(g)*Math.cos(e)*f,q0[1]+Math.sin(e)*f*.72+a*(1.1+1.8*u),q0[2]+Math.sin(g)*Math.cos(e)*f],R0,h(k)(2),q,Math.max(0,1.70*Math.exp(-a*(1.15+2.7*u))-.12),Math.min(1,(1-q)*1.35)*Math.min(1,.5+a*9)*Math.min(1,Math.max(0,(S.v.eye[2]-14-q0[2])/12))*(1-.45*q),[.6+rc[0],.6+rc[1],.7+rc[2]]);}
  for(let k=0;k<11;k++){const g=h(k)(20)*6.283,v=9+15*h(k)(21),vx=Math.cos(g)*v,vy=2+8*h(k)(22),vz=Math.sin(g)*v*.6,Wl=16.1,at=t=>{let x=p[0]+vx*t*(1-.18*t),y=p[1]+vy*t-11*t*t,hit=0;if(Math.abs(x)>Wl){x=Math.sign(x)*(Wl-(Math.abs(x)-Wl)*.22);hit=1;}if(y<.25){y=.25;hit=2;}return[x,y,p[2]+vz*t+air*.42*t*t/(t+.25),hit];};
   const A=at(a),B=at(Math.max(0,a-.05)),f=Math.max(0,1-a/1.7),d=[hsh(k,1)-.5,hsh(k,2)-.5,hsh(k,3)-.5],w=A[3]===2?a*2:a*(9+9*hsh(k,4));if(a<2){S.bits.push([A.slice(0,3),[Math.cos(w)+d[0],Math.sin(w),d[1]],(.20+.40*hsh(k,5))*Math.sqrt(pw)*1.1,f*.30,w]);
    if(A[3]!==2)put(B.slice(0,3),A.slice(0,3),.07,[2.1*f,.55*f,.07*f],3);
