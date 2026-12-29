@@ -1,4 +1,4 @@
-# [NIGHTRUN] FOES-FLY 3: nobody holds a place any more (NOT STARTED: waits for the owner's yes to the price)
+# [NIGHTRUN] FOES-FLY 3: nobody holds a place any more
 BINDING, read first: games-src/orch/WORKER-PLAYBOOK.md and games-src/styles/flight.md. Then Skills karpathy-guidelines, ponytail (full), i-have-adhd, fun-game-design. Model: OPUS.
 Owner, 29 Dec: "Enemies ship fly like idiots"; "you have to use judge and you do the work". Six judges in two jobs said no, always to the same thing: "they hang in the air", "like a fixed turret". The attack run and the break upwards got a yes.
 Read `nightrun/proof/flight-foes-3/REPORT-2.md` and `OPEN.md`; look at `r3-holding.jpg` (wrong) and `r3-attack.jpg` (right).
@@ -9,4 +9,4 @@ First measure what the judges see: way of a hull in the PICTURE in 2 s, in width
 - Nearest foe 45 m except for the one on its run (30 m at most .5 s); small foe .12 to .4 of my ship while it is not on a run: `orch/play-judge.cjs` flight green, stages 1 and 3, seeds 1 and 2 ("Enemies way too close").
 - The white glow always ends in a shot one sees; the beam across the street has a foe one can see, or goes (h.js).
 - stages.cjs 1 to 15 none under 3 of 4; random not over 13 of 120; parked 0.
-Two rounds with one fresh judge each. Stop at 350k tokens. The rest as in `orch/briefs/foes-fly-2.md` (files, push after every step, no games/, no attribution, report REPORT-3.md with the table).
+Owner's yes to the price: 29 Dec, "Start both workers" (about 13 dollars; stop there). Two rounds with one fresh judge each. Stop at 350k tokens. The rest as in `orch/briefs/foes-fly-2.md` (files, push after every step, no games/, no attribution, report REPORT-3.md with the table).
