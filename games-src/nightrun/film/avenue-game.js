@@ -246,8 +246,8 @@ const PINK=[2.7,.07,.30],Z96=new Float32Array(96),big=()=>S.W<S.H?LOW?1.5:1.22:L
 const FEEL={me:LOW?[6.6,.27,.011,.005]:[7.5,.36,.010,.006],foe:[5,.30,.034,.016],big:[3.4,.34,.010,.008]};
 // the low camera sees a bank much stronger and a raised wing hides the field ahead: my hull leans half as far
 // ?shots=2: my nose keeps pointing down the street (a tenth of the turn is left), so that the hull one sees and the core that counts lie in the same place; it still rolls
-// DEEP: true sizes. A small foe spans 10 to 11 m (coordinator, 29 Dec: up to 40 % of my ship in the picture by a larger hull, never by coming nearer), a big one 15 to 16, a boss 26 to 28 (the street 34, my ship 9); long thin ones are measured by their length. Returns the factor on a.sc*MP
-const wide=()=>S.W<S.H?1:.86,span=(a,m)=>{const r=(a.hr||14*U)/U,w=(r>=26?(22.5+(r-30)*.05)*(S.W<S.H?1:1.04):(9.4+r*.09)*wide());return Math.min(w/m.box[2],w*1.35/m.box[0],w*.66/m.box[1])/(a.sc*MP);};
+// DEEP: true sizes. A small foe spans 12 to 13 m on the phone, 9 on a laptop (coordinator, 29 Dec: up to 40 % of my ship in the picture by a larger hull, never by coming nearer), a big one 15 to 16, a boss 26 to 28 (the street 34, my ship 9); long thin ones are measured by their length. Returns the factor on a.sc*MP
+const wide=()=>S.W<S.H?1:.86,span=(a,m)=>{const r=(a.hr||14*U)/U,w=(r>=26?(22.5+(r-30)*.05)*(S.W<S.H?1:1.04):((S.W<S.H?11:9.4)+r*.09)*wide());return Math.min(w/m.box[2],w*1.35/m.box[0],w*.66/m.box[1])/(a.sc*MP);};
 const S2=()=>window.AVSHOTS&&AVSHOTS.on();
 function ahead(R){if(!S2())return R;const g=Math.atan2(R[0],R[1])*.9,c=Math.cos(g),s=Math.sin(g),q=R.slice();for(let i=0;i<9;i+=3){q[i]=R[i]*c-R[i+1]*s;q[i+1]=R[i]*s+R[i+1]*c;}return q;}
 // and it rolls 20 degrees at most: further over, its wings would leave the place that counts

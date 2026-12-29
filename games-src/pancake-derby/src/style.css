@@ -132,3 +132,23 @@ body:has(#spots .spot) #say{pointer-events:none}
 [data-look] #dock .ln.now{box-shadow:0 0 0 3px #ffcf4a,0 0 16px #ffb400!important}#dock .pays small{white-space:normal;line-height:1}
 [data-look] #dock .bt em{display:inline-flex;align-items:center;vertical-align:-4px}.bt em .f{width:25px;height:25px}.stay .f{display:inline-block}.stay .f{width:22px;height:22px;vertical-align:-6px}.tip{line-height:1.2}
 #dock .pays span{white-space:nowrap}
+
+/* what everybody did since my turn, in the place of my buttons */
+.did{flex:1;display:flex;gap:6px;align-self:stretch;grid-column:1/-1}.did>div{flex:1;min-width:0;display:grid;justify-items:center;align-content:center;gap:1px;border-radius:11px;background:#171412b8;color:#ffe9c4;font-size:19px}.did>.wait{opacity:.45}.did .who{width:30px;height:30px}.did b{font-weight:400;font-size:15px;color:#ffcf8a}.did>div>div{display:flex;align-items:center;gap:3px;min-height:28px;white-space:nowrap}.did .f{width:30px;height:30px}.did>div>div .who{width:26px;height:26px}
+.did.many{gap:2px}.did.many>div{font-size:15px}.did.many b{font-size:12px}.did.many .f{width:22px;height:22px}
+/* bets under the score: big enough to read; the little arrow says that a head opens */
+#seats .tok s{gap:0;align-items:center;min-height:16px;padding:1px 4px}#seats .tok s .f{width:25px;height:25px;margin:0 -1px}#seats .tok s.n3 .f+.f{margin-left:-11px}#seats .tok s.n4 .f+.f,#seats .tok s:not(.n0,.n1,.n2,.n3) .f+.f{margin-left:-14px}#seats .tok s svg{width:11px;height:8px;flex:none;margin-left:2px;fill:none;stroke:#ffcf8a;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+/* the napkin: who may stop where, and where each side sends them */
+.spot{display:flex;flex-wrap:wrap;place-content:center;align-items:center}.spot .f{width:26px;height:26px;margin:-2px;filter:drop-shadow(0 1px 2px #000)}
+#order .ways{position:absolute;left:0;top:0;overflow:visible}#order .way{z-index:3;transform:translate(-50%,-50%);padding:4px 8px;font-size:18px;white-space:nowrap;background:#171412ea}.way span{display:flex;align-items:center;gap:2px}#order .way .f{width:26px;height:26px}
+.to{display:inline-flex;align-items:center;gap:1px;white-space:pre}.to .f{width:24px;height:24px}#dock .bt small:has(.to){display:grid;justify-items:center}
+.pop{max-width:164px;text-align:center}.nap{font-size:17px}
+[data-look] #seats:not(.many) .tok{min-width:min(74px,(100vw - 86px)/4)}
+/* wide pages: the coins stand over my side, so the ring keeps its first slices, and the race as it stands lies under it */
+#now{display:none}
+@media(min-aspect-ratio:5/4){#top{left:auto;width:min(29vw,400px);right:28px;gap:6px}#score{flex:1;min-width:0;padding:0 4px}[data-look] #seats:not(.many){justify-content:space-between}[data-look] #seats .tok,[data-look] #seats:not(.many) .tok{min-width:0;padding:0 3px;gap:3px;height:46px;font-size:15px}#seats .tok .who{width:32px}#seats .tok b{font-size:20px}#seats.many{display:grid;grid-template-columns:repeat(4,auto)}body:has(#spots .spot) #score{opacity:1}#menub{width:46px;height:46px}}
+@media(min-aspect-ratio:5/4) and (max-height:560px){#top{width:min(36vw,330px);right:max(10px,env(safe-area-inset-right))}#seats.many .tok{height:36px}}
+@media(min-aspect-ratio:5/4) and (min-height:640px){#dock,[data-look=real] #dock{grid-template-rows:auto 200px 52px 104px;transform:translateY(-42%)}#row1:not(:has(>:nth-child(3),>.go)){grid-auto-rows:150px}#dock #row2 .ln{height:48px;font-size:18px}#row2 .ln small{font-size:14px}.bt{font-size:30px}
+ #now{display:flex;gap:4px;border-radius:11px;background:#171412b8;padding:4px;align-self:end;height:92px}#now div{flex:1;display:grid;justify-items:center;align-content:center;color:#ffe9c4;font-size:16px;border-radius:9px}#now .mine{box-shadow:inset 0 0 0 2px #ffcf4a}#now small{font-size:14px;color:#ffcf8a}#now .f{width:38px;height:38px}}
+@media(min-aspect-ratio:5/4) and (min-height:950px){#top{width:min(29vw,560px)}#dock,[data-look=real] #dock{grid-template-rows:auto 250px 56px 130px}#now{height:116px}#now .f{width:54px;height:54px}[data-look] #seats .tok,[data-look] #seats:not(.many) .tok{height:58px}}
+@media(min-aspect-ratio:5/4){[data-look] #seats:not(.many) .tok{flex:1}}
