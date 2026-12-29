@@ -81,7 +81,7 @@ ${DEEP?' {float z=max(-r.z,.05),e=smoothstep(75.,210.,a.a)*exp(-abs(r.y/z-.03)*4
 ${DEEP?HALL:''} vec3 d=P-fl.xyz;c+=fc*fl.w*(.25+c*3.)*40./(40.+dot(d,d));
  vec4 z=VP*vec4(P,1.);gl_FragDepth=${LG?'abs(P.x)<16.&&P.y>2.?.999999:':''}clamp(z.z/z.w*.5+.5,0.,.999999);o=vec4(c,1);}`;
 // a hit on my hull: burnt plates round the point, glowing at first
-const SCOR=c=>`{float q=smoothstep(1.45,.25,length((W-SCO.xyz)*vec3(1.,.3,1.))+(fract(sin(dot(floor(P*9.),vec3(12.9,78.2,37.7)))*43758.5)-.5)*.35);c=mix(c,c*vec3(.07,.055,.05),q*SCO.w);c+=vec3(3.2,.62,.06)*q*q*SCE;}c+=${c==='E'?'E+':''}hit*(mix(vec3(1.,.8,.55),vec3(2.1,.34,.20),hero)*.9+`;
+const SCOR=c=>`{float q=smoothstep(1.45,.25,length((W-SCO.xyz)*vec3(1.,.3,1.))+(fract(sin(dot(floor(P*9.),vec3(12.9,78.2,37.7)))*43758.5)-.5)*.35);c=mix(c,c*vec3(.07,.055,.05),q*SCO.w);c+=vec3(3.2,.62,.06)*q*q*SCE;}c+=${c==='E'?'E+':''}hit*mix(1.,.10+1.5*exp(-dot((W-SCO.xyz)*vec3(1.,.4,1.),(W-SCO.xyz)*vec3(1.,.4,1.))*.38),hero)*(mix(vec3(1.,.8,.55),vec3(2.1,.80,.20),hero)*.9+`;
 /* ---- hulls: shader of the still scene for every model of the game: turning, swinging and waving parts, plates lost by a boss, lamps that flare before a shot, breaking up ---- */
 const HV=swap(STILLGLSL.HULLV,[['uniform mat4 VP;','uniform mat4 VP;uniform vec3 Cc[24];uniform float ph,arm,sd,brk;'],['vE=uE[m];','vE=uE[m];vE.rgb*=(1.+arm*.9)*(1.-min(brk*3.,1.));'],
  [/if\(j\.w>\.5&&j\.w<1\.5\)\{.*?k=rot\(k,uA\[pt\]\.xyz,g\);\}/,`vec4 kk=uK[pt];vec3 ax=uA[pt].xyz;if(j.w>.5){float s=T*kk.x+kk.z+sd*6.283;if(j.w<2.5){float g=j.w<1.5?s:kk.y*sin(s);q=j.xyz+rot(q-j.xyz,ax,g);k=rot(k,ax,g);}else{float d=length(q-j.xyz);q+=ax*kk.y*d*sin(s-d*uA[pt].w+dot(p,vec3(2.1,0.,1.7)));}}
