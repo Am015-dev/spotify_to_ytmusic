@@ -1,0 +1,1 @@
+- Seen in one run on the merged page (402x874, after "Do a job"): the number "= 4" lay under another number. Three later runs clean; not repaired.

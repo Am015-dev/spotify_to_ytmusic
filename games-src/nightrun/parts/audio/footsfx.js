@@ -11,7 +11,8 @@ const FTX=window.FTX=(()=>{
   // id: [Lab row text, minimum gap s, bus level]; every id is also the name used by FTX.ev / FTX.play
   const T={pistol:['Pistol shot',.08,.9],smg:['Machine gun shot',.065,.7],shotgun:['Shotgun blast',.18,1],rocket:['Rocket launch',.3,1],
     swish:['Knife swish',.1,.8],knifehit:['Knife hit (thud)',.05,.9],finisher:['Combo finisher (crack)',.2,1],impact:['Kick and punch hit',.07,.9],
-    foehurt:['Foe is hit (grunt noise)',.07,.6],foedeath:['Foe goes down',.09,.8],kaihurt:['Kai is hit',.25,1],block:['Block or guard clang',.12,.8],pickup:['Pick-up chime',.1,.6]};
+    foehurt:['Foe is hit (grunt noise)',.07,.6],foedeath:['Foe goes down',.09,.8],kaihurt:['Kai is hit',.25,1],block:['Block or guard clang',.12,.8],pickup:['Pick-up chime',.1,.6],
+    threat:['Foe gets ready (scrape and growl)',.25,1],glass:['Shop window breaks',.3,1],lights:['The light goes out',.5,1]};
   const CAP=8,BUSG=.12,vox=[],last={},lastV={},nbs=new WeakMap();
   const noiseBuf=c=>{let b=nbs.get(c);if(!b){b=c.createBuffer(1,c.sampleRate,c.sampleRate);const d=b.getChannelData(0);let s=12345;for(let i=0;i<d.length;i++){s=(s*1664525+1013904223)>>>0;d[i]=s/2147483648-1;}nbs.set(c,b);}return b;};   // fixed noise, so a variant sounds the same each time it is rendered
   // helpers: every source is recorded in rec so a stolen voice can be stopped; dest is the voice gain
@@ -34,7 +35,10 @@ const FTX=window.FTX=(()=>{
     foedeath:(c,d,r,t,v)=>{const p=[1,.75,1.3][v];noise(c,d,r,t,'bandpass',900*p,250*p,.36,.5,1.1);osc(c,d,r,t,'sawtooth',210*p,50*p,.36,.35,700);},
     kaihurt:(c,d,r,t,v)=>{const p=[1,.8,1.25][v];noise(c,d,r,t,'bandpass',950*p,350*p,.26,.55,1);osc(c,d,r,t,'sawtooth',340*p,90*p,.26,.38,1500);osc(c,d,r,t,'sine',90*p,40,.2,.5);},
     block:(c,d,r,t,v)=>{const p=[1,.8,1.35][v];osc(c,d,r,t,'square',1200*p,0,.18,.16,5000);osc(c,d,r,t,'triangle',1870*p,0,.2,.2);noise(c,d,r,t,'highpass',4000,0,.03,.3);},
-    pickup:(c,d,r,t,v)=>{const p=[1,.89,1.26][v];osc(c,d,r,t,'triangle',880*p,0,.1,.22);osc(c,d,r,t+.06,'triangle',1320*p,0,.14,.2);}};
+    pickup:(c,d,r,t,v)=>{const p=[1,.89,1.26][v];osc(c,d,r,t,'triangle',880*p,0,.1,.22);osc(c,d,r,t+.06,'triangle',1320*p,0,.14,.2);},
+    threat:(c,d,r,t,v)=>{const p=[1,.85,1.15][v];osc(c,d,r,t,'sawtooth',95*p,150*p,.42,.5,650);noise(c,d,r,t+.05,'bandpass',1900*p,3600*p,.30,.32,3);},
+    glass:(c,d,r,t,v)=>{const p=[1,.88,1.12][v];noise(c,d,r,t,'highpass',2600*p,0,.10,.8);for(let i=0;i<7;i++)osc(c,d,r,t+.03+i*.055,'triangle',(2300+((i*7+v*3)%5)*620)*p,0,.10,.16);noise(c,d,r,t+.08,'highpass',5200*p,0,.45,.28);},
+    lights:(c,d,r,t,v)=>{const p=[1,.9,1.1][v];noise(c,d,r,t,'highpass',3000,0,.05,.5);osc(c,d,r,t+.04,'sawtooth',220*p,32,.6,.45,700);}};
   const F={T,S,CAP,vox,stat:{played:0,gap:0,steal:0,off:0},bus:null,
     has:id=>!!T[id],
     // true while the old on-foot sound of that name is replaced by this set
