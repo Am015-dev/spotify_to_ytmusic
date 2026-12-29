@@ -8,7 +8,7 @@ window.PDW = (function () {
     { n: 'Honey', fig: 'sid', c: '#946200', sugar: '#ffdc4a', num: '#4a3000' },
     { n: 'Plum', fig: 'cocoa', c: '#6f2a94', sugar: '#c08ade', num: '#33094a', skin: { rim: '#b77fd6', top: '#9257b8', brown: '#5f2c80', sauce: '#4a1768', limb: '#5a2378', ink: '#6f2a94' } },
     { n: 'Cocoa', fig: 'rita', c: '#5a2f16', sugar: '#7a4524', num: '#fff1d8', skin: { rim: '#94593a', top: '#6e3e22', limb: '#4a2413' } },
-    { n: 'Cream', fig: 'bert', c: '#7d5b1c', sugar: '#fbe9c0', num: '#5a3a08', skin: { rim: '#f8e2ae', top: '#ecc987', limb: '#b98a45' } }];
+    { n: 'Butter', fig: 'bert', c: '#7d5b1c', sugar: '#fbe9c0', num: '#5a3a08', skin: { rim: '#f8e2ae', top: '#ecc987', limb: '#b98a45' } }];
   var SEAT = [{ n: 'You', c: '#0f716d' }, { n: 'Dot', c: '#b9480d' }, { n: 'Baz', c: '#3a3842' }, { n: 'Nell', c: '#7c5a33' }, { n: 'Theo', c: '#4b6b78' }, { n: 'Mim', c: '#8d3b2c' }, { n: 'Gus', c: '#5d6a1f' }, { n: 'Ivy', c: '#84406b' }];
   var R = function (i) { return RACER[i].n; }, P = function (i) { return SEAT[i].n; }, PL = ['', '1st', '2nd', '3rd', '4th', '5th'], coin = function (n) { return Math.abs(n) + (Math.abs(n) === 1 ? ' coin' : ' coins'); };
   // one line, at most 7 words, a verb first; what I did or what to look at
@@ -21,9 +21,9 @@ window.PDW = (function () {
       case 'partner': return me || !e.with ? 'Share this leg with ' + P(e.seat || e.with) + '.' : w + ' team up with ' + P(e.with) + '.';
       case 'cup': return me ? 'Watch the cup.' : w + ' shake the cup.';
       case 'shake': return 'Watch ' + (e.die === 5 ? 'a waffle' : R(e.die)) + ' run ' + e.n + '.';
-      case 'waffle': return 'Watch ' + R(e.who) + (e.why === 'carries' ? ' run: it has riders.' : e.why === 'on top' ? ' run: it lies on top.' : ' run back.');
+      case 'waffle': return e.why !== 'colour' && e.who !== (e.face === 'light' ? 6 : 5) ? 'Watch ' + R(11 - e.who) + '\u2019s die: ' + R(e.who) + (e.why === 'carries' ? ' has riders.' : ' lies on top.') : 'Watch ' + R(e.who) + ' run back.';
       case 'carry': return 'Watch ' + R(e.who) + ' carry ' + (e.carries.length > 1 ? e.carries.length + ' riders' : R(e.carries[0])) + '.';
-      case 'napkin': return e.back ? 'Watch: ' + (e.side === 'syrup' ? 'syrup sends waffles one further back.' : 'crumbs send waffles one on.') : 'Watch the ' + (e.side === 'syrup' ? 'syrup push it one further.' : 'crumbs pull it one back.');
+      case 'napkin': return e.back ? e.side === 'syrup' ? 'Watch waffles slide one further back.' : 'Watch crumbs send waffles one on.' : e.side === 'syrup' ? 'Watch the syrup push it one further.' : 'Watch crumbs pull it back, below.';
       case 'cross': return 'Watch ' + R(e.who) + (e.way === 'finish' ? ' cross the finish!' : ' run back over it!');
     } return '';
   }

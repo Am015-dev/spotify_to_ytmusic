@@ -1,5 +1,5 @@
 # FLIGHT, TARGETS OF ANOTHER KIND (PART NR-FOES-4): NOT PASSED (29 Dec, 05:17 to 06:10)
-1. **Three fresh judges, phone and laptop strips, goal 7. Last one: see what comes 4, whom to hit first 5, room 4, moments differ 5, foes read as aircraft 4, signs understood 4, want to play on 4.** First: 4 5 4 6 5 4 4. Second: 4 5 4 5 3 4 4. No better mark in three rounds: stopped by the loop rule. (The judge of NR-FOES-3 gave 5 to 7 on another scale, stills of another street.)
+1. **Three fresh judges, phone and laptop strips, goal 7. Last one: see what comes 4, whom to hit first 5, room 4, moments differ 5, foes read as aircraft 4, signs understood 4, want to play on 4.** First: 4 5 4 6 5 4 4. Second: 4 5 4 5 3 4 4. No better mark in three rounds: stopped by the loop rule. (The last judge of NR-FOES-3 gave 5 to 7, on other pictures; not comparable.)
 2. **Judges count two or three kinds of action, not four:** cargo and transport both end in "line up and shoot"; for the mirror nobody sees how to hold fire (the gun fires by itself: one has to leave the line).
 3. **Easier than before for the robot in the later stages:** hits 9: 4.5 -> 2.2, 11: 4.0 -> 2.5, 7: 4.0 -> 2.2. Cause: the laser walls of counter.js no longer come in any event, and they were most of its hits. Making the waves fire 1.45 and 2.3 times as often did not change it; left at 1.3 from stage 6 on.
 4. **play-judge red:** last phone run 4 numbers of 12 (width of small foes 8 % outside, metres, first sight to place, seen before its danger 31 % under 1.5 s); laptop stage 7, one build earlier, 2.
@@ -43,6 +43,7 @@ foes4-tunnel-dark-boss.jpg | first group, tunnel, dark, boss | dark: BOUNTY prin
 foes4-laptop.jpg | laptop: mirror, tunnel, transport | the hit flash covers my nose
 foes4-bosses.jpg | ten bosses in one place | same yellow lamp on all; pale; three pairs too alike
 
+## The 15 rules
 | rule | kept | proof |
 |---|---|---|
 | 1 skills first | no | karpathy-guidelines, ponytail, i-have-adhd read; fun-game-design not opened |
