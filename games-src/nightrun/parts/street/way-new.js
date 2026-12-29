@@ -57,19 +57,19 @@ function init(S){const W=S.way={done:{},next:0,bar:[],q:[],stuck:0,say:0,fr:0,lo
   W.goal=prop(S,'goal',END+vwOf()/2-50,.05,drawGoal);W.goal.y=FL-3;
   S.pk=[];
   if(S.bres)W.next=BEATS.length;else S.P.bombs=0;}
-function foe(S,W,id,left,b){const vw=vwOf(),e=F.env.spawn(id,left?S.camX-40:S.camX+vw+40,null);if(!e)return null;e._b=b;if(b.easy)e.hp=e.max=e.maxHp=e.mhp=3;if(b.pack&&id==='gunner')e._pack=1;return e;}
+function foe(S,W,id,left,b){const vw=F.ROOM||vwOf();W.packing=b.pack;const e=F.env.spawn(id,left?S.camX-40:S.camX+vw+40,null);W.packing=0;if(!e)return null;e._b=b;if(b.easy)e.hp=e.max=e.maxHp=e.mhp=3;if(b.pack&&id==='gunner')e._pack=1;return e;}
 const learnt=(W,k)=>{W.done[k]=1;};
 const solid=p=>p.k==='barrel'||p.k==='gold',h0=ST.hook.step;
 ST.hook.step=function(S,dt,env){const pr=S.pr;if(S.way)S.pr=pr.filter(solid);   // things by the wall do not stop a shot in the middle of the road
-  let r;try{r=h0.apply(this,arguments);}finally{if(S.way)S.pr=pr;}if(!S.s3)return r;const W=S.way||(init(S),S.way),P=S.P,vw=vwOf();
+  let r;try{r=h0.apply(this,arguments);}finally{if(S.way)S.pr=pr;}if(!S.s3)return r;const W=S.way||(init(S),S.way),P=S.P,vw=F.ROOM||vwOf();
   S.s3.lastHeal=S.time;S.s3.bh=1;
   const free=()=>!S.E.some(e=>!e.dead&&!e.boss)&&!W.q.length;
   /* the next beat: only when the last fight is over, so there is always one thing at a time */
   const b=BEATS[W.next];
   if(b&&P.x>=b.x&&(b.bar||free())){W.next++;W.log.t.push([W.next-1,+S.time.toFixed(1)]);
-    if(b.e){for(const [id,t,left] of b.e)W.q.push({id,at:S.time+t,left,b});if(b.hold)W.lock={cam:Math.min(vw<500?Math.max(S.camX,P.x-vw*.2):S.camX+vw*.06,END-vw/2)};}}
+    if(b.e){for(const [id,t,left] of b.e)W.q.push({id,at:S.time+t,left,b});if(b.hold)W.lock={cam:Math.min(vw<500?Math.max(S.camX,P.x-vw*.2):S.camX+(F.ROOM?0:vw*.06),END-vw/2)};}}
   else if(b&&P.x>=b.x&&!W.lock)W.lock={cam:S.camX};   // nobody runs past a fight
-  if(W.q.length&&!S.bossOn)for(const q of W.q.slice())if(S.time>=q.at){W.q.splice(W.q.indexOf(q),1);foe(S,W,q.id,q.left,q.b);}
+  if(W.q.length&&!S.bossOn)for(const q of W.q.slice())if(S.time>=q.at+(F.ROOM&&q.b.x===0?2.6:0)){W.q.splice(W.q.indexOf(q),1);foe(S,W,q.id,q.left,q.b);}
   {const l=S.E.filter(e=>!e.dead&&e.seen)[0];if(l)W.lastX=l.x;}
   if(W.lock&&free()){W.lock=null;W.go=S.time;const w=BEATS[W.next-1]&&BEATS[W.next-1].win;if(w&&!S.bossOn){W.won=S.time;const x=clamp(W.lastX||P.x+120,P.x+70,Math.max(P.x+70,Math.min(S.camX+vw-90,W.goal.x-320)));w.forEach((k,i)=>S.pk.push({k,x:x+i*115,y:FL-16,vy:0,t:0,on:true,fix:1,z:P.z}));IN.sfx('up');}}
   S.fever=0;   // no bar without a use
@@ -83,7 +83,7 @@ ST.hook.step=function(S,dt,env){const pr=S.pr;if(S.way)S.pr=pr.filter(solid);   
     else if(abs(d)>=m){q.over=0;if(q.side<0&&d>0){learnt(W,'jump');W.log.bars++;W.stuck=0;}q.side=sgn(d);}}
   if(W.stuck>4&&!W.lock&&free()){W.stuck=1;S.behind={until:S.time+1};W.q.push({id:'rusher',at:S.time+1,left:1,b:{}});}   // leaning on a barrier: a runner comes from behind
   /* lines: runners, shield men and big men step into Kai's line; his shots drift into the line of the foe they fly at */
-  for(const e of S.E){if(e.dead||e.boss||/^(gunner|shound|sninja)$/.test(e.id)||e.z==null||abs(e.x-P.x)>320)continue;e.z+=clamp(P.z-e.z,-2.5*dt,2.5*dt);if(e._cirZ!=null)e._cirZ=e.z;}
+  for(const e of S.E){if(e.dead||e.boss||F.ROOM&&e._rm&&e._rm.ph!=='free'||/^(gunner|shound|sninja)$/.test(e.id)||e.z==null||abs(e.x-P.x)>320)continue;e.z+=clamp(P.z-e.z,-2.5*dt,2.5*dt);if(e._cirZ!=null)e._cirZ=e.z;}
   for(const s of S.pb)if(!s._n){s._n=1;const v=sgn(s.vx);for(const e of S.E)if(!e.dead&&(e.x-P.x)*v>0&&(s.x-e.x)*v>0){s.x=e.x-v*4;if(e.z!=null)s.z=e.z;if(e.id==='shound')s.y=e.y-18;}}   // point blank the muzzle was behind him: no shot ever hit, the fight never ended
   for(const s of S.pb){let t=null,bd=1e9;for(const e of S.E){const dx=(e.x-s.x)*sgn(s.vx);if(!e.dead&&IN.hittable(e)&&dx>-10&&dx<bd){bd=dx;t=e;}}if(!t)for(const q of S.pr){const dx=(q.x-s.x)*sgn(s.vx);if(solid(q)&&q.hp>0&&dx>-10&&dx<Math.min(bd,420)){bd=dx;t=q;}}
     if(t&&t.z!=null){const k=Math.min(1,dt*abs(s.vx)/Math.max(30,bd-60));s.z+=(t.z-s.z)*k;if(t.id==='shound')s.y+=(t.y-18-s.y)*k;}}
@@ -185,5 +185,6 @@ const d0=F.SB.draw;F.SB.draw=function(c,o){if(!on())return d0.apply(this,argumen
 NR.on('footStart',()=>{if(!window.PEOPLE||PEOPLE._way)return;PEOPLE._way=1;const ov=PEOPLE.over;PEOPLE.over=function(c,K,at){const S=F.S,W=S.way;if(W&&on()){W.ov=1;for(const p of S.pr)if(p.k==='jumpbar'&&p.z>S.P.z)p.draw(c,K,at);W.ov=0;
   const b=W.bar.find(q=>q.x>S.P.x-10&&q.x-S.P.x<420);if(b&&!S.E.some(e=>!e.dead)){const y=F.look.my(FL)-(1-S.P.z)*(F.look.band||0),r=Math.min(84*K*.8,vwOf()*.2),h=62*K;c.save();c.strokeStyle='#fff';c.fillStyle='#fff';c.lineWidth=2*K;c.setLineDash([5*K,7*K]);c.lineCap='round';c.globalAlpha=.6;c.beginPath();c.moveTo(b.x-r,y-14*K);c.quadraticCurveTo(b.x,y-2*h,b.x+r,y-14*K);c.stroke();c.setLineDash([]);c.beginPath();c.moveTo(b.x+r+3*K,y-3*K);c.lineTo(b.x+r-10*K,y-15*K);c.lineTo(b.x+r+7*K,y-19*K);c.fill();c.restore();}}
   return ov.apply(this,arguments);};});   // people-new.js comes after this file
-NR.on('footEnd',()=>lamp(null));NR.on('footStart',()=>{const L=IN.L();if(L&&L.btn.melee&&on())L.btn.melee.textContent='PUNCH';});   // the owner's drawings are punches: every stranger said so
+NR.on('footEnd',()=>lamp(null));NR.on('footStart',()=>{if(on()&&RET.belt&&F.S.P.z==null)F.S.P.z=.6;   // the depth the first step gives him anyway: without it he was drawn at the front edge and slid 1.7 m sideways
+  const L=IN.L();if(L&&L.btn.melee&&on())L.btn.melee.textContent='PUNCH';});   // the owner's drawings are punches: every stranger said so
 })();
