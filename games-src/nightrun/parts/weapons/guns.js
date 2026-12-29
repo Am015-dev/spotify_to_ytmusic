@@ -12,7 +12,7 @@
    6. A slow weapon keeps its pace until its next blow (HOLD): with .9 s for all, most of a mine or a disc was lost and its levels gave 0 to 5 %.
    7. Reach: near() is the first foe ahead; blades, well, storm, disc and mines go to it, ARC reaches the back row. FLAME alone stays short: strongest of all, but I have to fly close. ---------- */
 if(RET.guns===undefined)RET.guns=!/[?&]guns=0/.test(location.search);
-const GUNS=window.GUNS={get on(){return!!RET.guns&&!!(window.PFAR&&PFAR())&&!(G&&G.tut);},NOSE:.85,Q:.3,RUN:.22,LV:1.7,PERK:.52,BOSS:1.4,KEEP:.38,LULL:2.2,BASE:.8,x:1,av:0,
+const GUNS=window.GUNS={get on(){return!!RET.guns&&!!(window.PFAR&&PFAR())&&!(G&&G.tut);},NOSE:.85,Q:.3,RUN:.22,LV:1.7,PERK:.52,BOSS:1.4,KEEP:.38,LULL:2.2,BASE:.5,x:1,av:0,
   HOLD:{swarm:1.6,mine:2.6,disc:1.8,rail:1.8,well:1.8,shell:1.4,storm:1.2},
   C:{pulse:[1,1],laser:[.95,1.25],swarm:[1.1,.9],beat:[.9,1.35],arc:[1.25,.85],orbit:[1.5,1.25],disc:[1.15,1],mine:[1.3,1.3],frost:[1,1.05],flame:[1.45,1.2],wave:[1.05,1],shell:[1.25,.9],drone:[1.05,1.05],well:[1.2,1],rail:[.9,1.5],storm:[1.3,1.1]},   // against small, against large (r 20 and more)
   K:{swarm:3,arc:4,orbit:5,disc:4,mine:3.6,frost:3,flame:4,wave:3,drone:5,well:5,rail:6,storm:5},
@@ -28,7 +28,8 @@ const GUNS=window.GUNS={get on(){return!!RET.guns&&!!(window.PFAR&&PFAR())&&!(G&
   count(dt){let d=0;for(const b of G.pb){if(b.gn)continue;b.gn=1;if(!b.wid&&b.vx>-1)d+=b.dm*(b.pf?SH.sharp:1);}const sp=SH.gridStep()*BT.spb,n0=(SH.ship==='hv'?14:2*SH.dmk())/sp;this.av+=(d/Math.max(dt,1e-3)-this.av)*Math.min(1,dt/1.2);this.x=this.av/n0;}};
 {const life=VIS.life;VIS.life=function(e){const l=life.call(this,e);return GUNS.on&&l>0?l/GUNS.s(e):l;};
   HOOK['DMG.hit'](h0=>function(d,b,e){const v=h0.apply(this,arguments);if(!GUNS.on||!b||!e||e.type==='boss'||!b.wid)return v;GUNS.mark(e,b.wid);return v*(GUNS.K[b.wid]||1);});
-  const hu=WP.hurtE;WP.hurtE=function(e,dm,w){if(GUNS.on&&w&&e.type!=='boss'){GUNS.mark(e,w);dm*=GUNS.K[w]||1;}return hu.call(this,e,dm,w);};
+  const hu=WP.hurtE;WP.hurtE=function(e,dm,w){if(GUNS.on&&w&&e.type!=='boss'){GUNS.mark(e,w);dm*=GUNS.K[w]||1;e.dw=w;}   /* dw: for the picture (film.js), so that a blow without a shot is not taken for one of the nose guns */
+   return hu.call(this,e,dm,w);};
   HOOK['DMG.pass'](p0=>function(dt){if(GUNS.on){GUNS.count(dt);for(const e of G.en){if(e.dead||e.gr||e.hq==null||GUNS.free(e))continue;const q=Math.min(e.hq,e.max),l=q-e.hp,T=VIS.life(e);if(!(T>0))continue;
     const c=e.max/(T*GUNS.Q);e.gb=Math.min(c*.12,(e.gb==null?c*.12:e.gb)+c*dt);if(l>e.gb)e.hp=q-e.gb;e.gb-=Math.max(0,q-e.hp);}}return p0.call(this,dt);});
   const cap=B2X.cap;B2X.cap=function(e){return cap.call(this,e)*(GUNS.on?clamp(1+(GUNS.str()-1)*.6,1,GUNS.BOSS):1);};
