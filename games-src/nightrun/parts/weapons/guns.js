@@ -9,7 +9,7 @@
    3. Weapons that did 2 to 8 damage a second beside 32 of the nose guns do K times as much, so that they can break a hull by themselves; blades and storm cells reach the front row (g.js, wpx.js).
    4. Bosses: a stronger ship breaks them up to BOSS faster. ---------- */
 if(RET.guns===undefined)RET.guns=!/[?&]guns=0/.test(location.search);
-const GUNS=window.GUNS={get on(){return!!RET.guns&&!!(window.PFAR&&PFAR())&&!(G&&G.tut);},NOSE:.7,Q:.4,RUN:.22,LV:1.35,PERK:.5,BOSS:1.4,x:1,av:0,
+const GUNS=window.GUNS={get on(){return!!RET.guns&&!!(window.PFAR&&PFAR())&&!(G&&G.tut);},NOSE:.85,Q:.3,RUN:.22,LV:1.35,PERK:.35,BOSS:1.4,x:1,av:0,
   C:{pulse:[1,1],laser:[.95,1.25],swarm:[1.1,.9],beat:[.9,1.35],arc:[1.25,.85],orbit:[1.5,1.25],disc:[1.15,1],mine:[1.3,1.3],frost:[1,1.05],flame:[1.45,1.2],wave:[1.05,1],shell:[1.25,.9],drone:[1.05,1.05],well:[1.2,1],rail:[.9,1.5],storm:[1.3,1.1]},   // against small, against large (r 20 and more)
   K:{swarm:3,arc:4,orbit:5,disc:4,mine:3.6,frost:3,flame:4,wave:3,drone:5,well:5,rail:6,storm:5},
   lv(id){return Math.pow(WPX_POWER(WP.lvOf(id),id),this.LV)*(1+this.RUN*(WP.runOf(id)-1));},

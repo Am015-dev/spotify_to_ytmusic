@@ -10,7 +10,7 @@
     }
     var U = Math.max(.6, Math.min(W / 1366, H / 768)), p = Math.min((H - 16 * U) / 8.02, .068 * W), cx = 4.98 * p + 28 * U, gy = H - 8 * U - 4.86 * p, x0 = cx + 3.5 * p, cw = W - 28 * U - x0, h2 = Math.min(1.93 * p, (cw - 44) / Math.max(1, n) * 1.55), top = gy - .98 * p + (H < 600 ? 16 : 0);
     if (H >= 600 && root.document && root.document.documentElement.classList.contains('real')) {   // (not on a phone on its side: no room) the shelf hangs lower, the globes on it are larger; coins, the line and what I choose lie on the sloped writing desk of the picture (lectern in film/trace/trace.cpp)
-      h2 = Math.min(2.75 * p, (cw - 44) / Math.max(1, n) * 1.46, gy - .46 * p); var foot = gy - .44 * p, desk = gy + .86 * p; x0 = cx + 3.62 * p; cw = 5.45 * p; for (i = 0; i < n; i++) rivals.push({ x: x0 + (cw - 40 * U) * (i + .5) / n, foot: foot, hi: h2 });
+      h2 = Math.min(2.75 * p, (cw - 44) / Math.max(1, n) * 1.26, gy - .46 * p); var foot = gy - .44 * p, desk = gy + .86 * p; x0 = cx + 3.62 * p; cw = 5.45 * p; for (i = 0; i < n; i++) rivals.push({ x: x0 + (cw - 40 * U) * (i + .5) / n, foot: foot, hi: h2 });
       return { tall: false, U: U, rivals: rivals, globe: { cx: cx, cy: gy, px: p }, card: R(28 * U, gy - 1.05 * p, 178 * U, 246 * U), goods: R(x0, desk, cw, 56 * U), line: R(x0, desk + 60 * U, cw, 50 * U), panel: R(x0, desk + 116 * U, cw, 3.86 * p - 116 * U), menu: R(W - 52, 8, 44, 44) };
     }
     for (i = 0; i < n; i++) rivals.push({ x: x0 + (cw - 40 * U) * (i + .5) / n, foot: gy - 1.3 * p, hi: h2 });
