@@ -7,7 +7,7 @@ in vec3 position,normal,color;in vec4 mat;in vec2 uv;in float bone,cav;out float
 in mat4 instanceMatrix;in float hot;out float vH;
 #endif
 #ifdef BONES
-uniform mat4 uB[11];
+uniform mat4 uB[13];
 #endif
 uniform mat4 modelMatrix,viewMatrix,projectionMatrix;uniform mat4 uSM;uniform float uShadowPass;
 out vec3 vP,vN,vO,vC;out vec4 vM;out vec2 vU;
@@ -110,7 +110,9 @@ uniform float uFade;void main(){if(uShadowPass>.5){o=vec4(1);return;}if(uMir>.5&
 #ifdef INST
   hot=mix(.8,1.9,vH);
 #endif
-  if(vM.x>3.5&&vM.x<5.5){done(hot*vC*vM.y*(.3+.7*pow(max(0.,dot(normalize(vN),V)),1.6)));o.a=al;return;}
+  if(vM.x>3.5&&vM.x<4.5){done(hot*vC*vM.y*(.3+.7*pow(max(0.,dot(normalize(vN),V)),1.6)));o.a=al;return;}
+  if(vM.x>4.5&&vM.x<5.5){S g;g.N=g.Nc=normalize(vN);float nv=max(dot(g.N,V),0.),n=texture(uNoise,vO.xy*1.7+vO.z*1.1).r,v=smoothstep(.07,.0,abs(texture(uNoise,vO.xy*1.1+vO.zx*.8).g-.5)),h=smoothstep(-.10,.16,.575-vO.y+.10*(n-.5));   /* the glass heart: hot below, dark veins, a lamp mirrored in the glass */
+    g.base=vC*.10;g.metal=0.;g.rough=.25;g.coat=1.;g.cr=.07;g.ao=1.;g.emit=mix(vC,vec3(1.,.22,.04),h*.55*pow(nv,3.))*vM.y*(.16+.84*pow(nv,1.4))*(.30+1.1*n)*(1.-.72*v)*(.92+.08*sin(uT*4.4));done(light(g,vP,V));o.a=al;return;}
   S s;s.N=s.Nc=normalize(vN);s.emit=vec3(0);s.ao=.72+.28*smoothstep(0.,.5,vP.y);tin(s,vO,vC,vM.z,vM.y,vM.w,vU.x,vU.y);  if(vM.x>5.5){vec4 F=texture(uNoise,vO.xy*.55);vec2 c0=vec2(abs(vO.x),vO.y-1.06);float fold=.5+.5*F.r,out_=smoothstep(.05,.75,length(c0));s.base=vC*(.35+.35*F.g)*(.55+.45*fold)*(1.-.5*smoothstep(.55,.95,length(c0)));s.metal=0.;s.rough=.95;s.coat=0.;if(dot(s.N,V)<0.)s.N=-s.N;s.Nc=s.N;
     if(ON(7.))s.emit+=mix(vec3(1.5,.42,.09),vec3(1.9,1.05,.42),out_*.7+.3*fold)*(.62+.38*fold)*(.8+.4*F.g)*mix(.42,1.,roofs(vP))*.17;}
 #ifdef BONES

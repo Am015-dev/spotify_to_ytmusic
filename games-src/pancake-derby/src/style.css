@@ -103,3 +103,7 @@ body[data-scr=title] :is(#top,#dock){visibility:hidden}body:not([data-scr=title]
 #seats.many{grid-template-columns:repeat(4,auto)}#seats.many .tok{padding:0 3px;gap:3px}#seats.many .tok .who{width:30px}
 /* hunt: four buttons in one row (partners): the small line wraps instead of leaving the screen */
 #dock .bt small{white-space:normal;line-height:1.05}
+/* hunt: up to 430 px the score gets exactly the room beside the menu; more than four seats go into two rows */
+@media(max-width:430px){#score{min-width:0;flex:0 1 auto}[data-look] #seats .tok,#seats .tok{min-width:0;padding:0 2px;gap:2px}#seats .tok .who{width:28px}#seats.many,[data-look] #seats.many{display:grid;grid-template-columns:repeat(4,auto)}}
+/* hunt: the order line lets the tap through to a lit slice behind it */
+body:has(#spots .spot) #say{pointer-events:none}
