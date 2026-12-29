@@ -61,6 +61,7 @@ def marks(m):
         t=np.cross(N,np.where(np.abs(N[:,1:2])<.8,A(0,1,0),A(1,0,0)));t/=np.linalg.norm(t,axis=1)[:,None]+1e-9;u=np.cross(N,t)
         for h,g in(((.003,.9),(.007,.5)) if hard else ((.007,.7),(.014,.6))):
             b=sum(np.clip(f(V+d*h)/h,-1,1) for d in(t,-t,u,-u))/4-f(V)/h;ed[v0:v1]+=g*np.clip(b*3.-.15,0,1);gp[v0:v1]+=g*np.clip(-b*3.-.10,0,1)
+    for v0,v1,e_ in getattr(m,'given',[]):ed[v0:v1]=e_
     m.edge=np.clip(ed,0,1);m.gap=np.clip(np.maximum(gp,(1-m.O0)*1.05),0,1);return m
 def tufts(seed,n,L0,L1,dirf,w=1.25,skip=None,jit=.8):
     """hair as locks that lie the same way, each a little different. dirf(d) -> which way a lock at d on the skull goes"""
@@ -327,3 +328,35 @@ def dress(m,seed,cols,plates=14,vents=5,bolts=26,gap=.085,only=(HARD,),joints=18
         if len(L)<5:continue
         n['joint']+=1;used+=L;m.line(f,L,.0032,lambda v,B=B:(int(B[0]),int(B[1]),float(B[2])),cols[1],RUBBER,.03,.25)
     return n
+
+# ---------- machine parts turned on a lathe and drawn as tubes: hubs, pistons, hoses. No field needed, sharp steps
+def _frame(a):a=nrm(a);u=nrm(np.cross(a,Y if abs(a[1])<.9 else X));return a,u,np.cross(a,u)
+def lathe(m,name,o,a,prof,w,c,stuff=METAL,k=14,worn=.42):
+    """prof: (along, radius) from one end to the other; every step gets its own sharp ring"""
+    a,u,v=_frame(a);o=A(o);V=[];N=[];T=[];E=[];t=np.arange(k)*2*np.pi/k;D=u*np.cos(t)[:,None]+v*np.sin(t)[:,None]
+    for (x0,r0),(x1,r1) in zip(prof[:-1],prof[1:]):
+        n2=nrm((r0-r1,x1-x0));b=len(V)*0+sum(len(q) for q in V)
+        for x,r in((x0,r0),(x1,r1)):V.append(o+a*x+D*r);N.append(D*n2[1]+a*n2[0]);E.append(np.full(k,worn if r>1e-4 else 0))
+        for i in range(k):j=(i+1)%k;T+=[[b+i,b+j,b+k+i],[b+j,b+k+j,b+k+i]]
+    V,N,T=np.concatenate(V),np.concatenate(N),np.array(T);q=V[T];ar=np.linalg.norm(np.cross(q[:,1]-q[:,0],q[:,2]-q[:,0]),axis=1);T=T[ar>1e-10];q=V[T]
+    if (np.cross(q[:,1]-q[:,0],q[:,2]-q[:,0])*N[T[:,0]]).sum()<0:T=T[:,::-1]
+    m.put(name,V,T,N,w,c,stuff);m.given=getattr(m,'given',[])+[(m.n-len(V),m.n,np.concatenate(E))]
+def hub(m,o,a,r,h,w,c,dark,k=16):   # a joint: housing, a cut ring, a raised middle with a slot
+    lathe(m,'hub',o,a,[(-h*.4,r*.96),(h*.55,r),(h*.80,r*.93),(h*.80,r*.78),(h*.35,r*.74),(h*.35,r*.60),(h,r*.56),(h*1.12,r*.48),(h*1.12,r*.24),(h*.7,r*.20),(h*.7,0)],w,c,METAL,k)
+    a_,u,v=_frame(a)
+    for i in range(6 if r>.05 else 0):t=i*np.pi/3+.3;p=A(o)+a_*h*.80+(u*np.cos(t)+v*np.sin(t))*r*.855;lathe(m,'bolt',p,a_,[(0,r*.075),(h*.12,r*.065),(h*.12,0)],w,dark,METAL,6)
+def piston(m,p,q,r,w,c,rod,k=10):
+    p,q=A(p),A(q);L=np.linalg.norm(q-p);lathe(m,'piston',p,q-p,[(0,0),(0,r*1.15),(.10*L,r*1.15),(.10*L,r),(.55*L,r),(.55*L,r*1.18),(.62*L,r*1.18),(.62*L,r*.55)],w,c,METAL,k);lathe(m,'piston',p+(q-p)*.60,q-p,[(0,r*.55),(.32*L,r*.55),(.32*L,r*.95),(.40*L,r*.95),(.40*L,0)],w,rod,METAL,k)
+def hose(m,pts,r,w,c,stuff=RUBBER,k=6,n=None,rib=0.):
+    """a cable through the points, evenly round; rib = corrugated"""
+    P=A([A(q) for q in pts]);P=np.r_[[2*P[0]-P[1]],P,[2*P[-1]-P[-2]]];O=[];n=n or max(3,int(np.linalg.norm(np.diff(P[1:-1],axis=0),axis=1).sum()/.030/(len(P)-3))+1)
+    for i in range(1,len(P)-2):
+        for t in np.arange(n)/n:O.append(.5*(2*P[i]+(P[i+1]-P[i-1])*t+(2*P[i-1]-5*P[i]+4*P[i+1]-P[i+2])*t*t+(3*P[i]-P[i-1]-3*P[i+1]+P[i+2])*t**3))
+    O=A(O+[P[-2]]);D=np.gradient(O,axis=0);D/=np.linalg.norm(D,axis=1)[:,None]+1e-9;u=_frame(D[0])[1];V=[];N=[];T=[];th=np.arange(k)*2*np.pi/k
+    for i,(p,d) in enumerate(zip(O,D)):
+        u=nrm(u-d*(u@d));v=np.cross(d,u);R=u*np.cos(th)[:,None]+v*np.sin(th)[:,None];V.append(p+R*r*(1+rib*(i%2)));N.append(R)
+        if i:
+            for j in range(k):l=(j+1)%k;b=(i-1)*k;T+=[[b+j,b+l,b+k+j],[b+l,b+k+l,b+k+j]]
+    V,N,T=np.concatenate(V),np.concatenate(N),np.array(T);q=V[T]
+    if (np.cross(q[:,1]-q[:,0],q[:,2]-q[:,0])*N[T[:,0]]).sum()<0:T=T[:,::-1]
+    m.put('hose',V,T,N,w,c,stuff);m.given=getattr(m,'given',[])+[(m.n-len(V),m.n,np.tile([.25*(1+rib*0)],len(V)))]
