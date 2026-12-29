@@ -49,7 +49,7 @@ By code: 181 rules checks; curious robot on six screens, last runs 0 faults; res
 
 ## PICTURES
 51-stretch.jpg | four cards between two turns, phone | the same parachute stands for four different cards
-52-stretch-laptop.jpg | nine cards, laptop | the window covers my dome, what it says is not seen happening there
+52-stretch-laptop.jpg | eight cards, laptop | the window covers my dome, what it says is not seen happening there
 53-nine-houses.jpg | nine, nine, nine houses, before and after | the front row is still loose, little snow left for people
 54-scaffold.jpg | four moments of two buildings, before and after | poles still lengthen while they rise
 55-result.jpg | result of the first game | three lines of numbers; the board covers my counter
