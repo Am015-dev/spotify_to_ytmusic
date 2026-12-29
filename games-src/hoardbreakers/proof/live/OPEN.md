@@ -1,14 +1,12 @@
-# Hoardbreakers cave look: what is still open (29 Dec, after HOARD-3), worst first
-1. Figures: "glossy toy dolls on gritty stone", waxy faces, eyes are beads. Dull skin and cloth, dirt and long shadows did not lift the mark (three judges: 3). Next way: new faces and cloth folds in Blender, not the shader.
-2. Walls and floor are one brown brick, box edges, no cap stones. Walls are darker now; the shapes are the old blocks.
-3. Phone: 57 of 334 figures in two games stand off the screen (9 of them can be hit): a space must stay 44 px for the finger. Way: arrow at the rim, or a look at the whole board.
-4. Title and end scenes are quilted cloth, the bell there too; pictures on cards still show the drawn chest and cart.
-5. "Show again" covers floor one can walk on; the die covers Anselm (laptop).
-6. Laptop hand: small text, words cut by the next card ("misse").
-7. The dull purple ring (who has just moved) is explained nowhere.
-8. Flames seem to float: the basket is too small and dark to be seen from above.
-9. Phone, first turn: upper third is empty rock. The first board still ends as a slab towards us; the beam in front leads nowhere.
-10. Villains and monsters of the other boxes, and heroes beyond the first five, are folded from paper.
-11. What a hero wears no longer shows on the first five heroes; faces do not change when hit or down.
-12. Dearer: up to 90 drawings and 521,000 triangles in one picture; the budget says 120,000. No real phone tried.
-Done in HOARD-3: old 1 (white corners everywhere), 6 (light spots), 7 in part (numbers say what they are), 5 in part (things on the tiles), 2 for the laptop, 4 at the sides and behind.
+# Hoardbreakers cave look: what is still open (29 Dec, after HOARD-4), worst first
+1. Figures: still "clay toys" for all three judges of HOARD-4 (seven judges in all). Tried and NOT to be tried again: dull shader, dirt, long shadows, scanned linen and leather, folded cloth, smaller heads, animal eyes. Left: a really scanned head (only CC0 or MIT; none of a boar, dwarf or lizard found in one short look), or give up "real" for the figures and paint the cave in their style.
+2. Crowds: on neighbouring spaces figures and hearts pile up (phone, chief + ghost + Anselm: "whose 6, whose 2?"). Way: heart on the foot ring, neighbours moved apart.
+3. All flames are the same bright drop and outshine the heroes; on braziers standing on the floor the bowl is hardly seen.
+4. Phone, first turn: the board is a strip, more than half is rock; the eyes in the dark are "monsters or decoration?". A larger space does not fit: 8 spaces in 402 px.
+5. Floor arrows and skulls look as if one could touch them; nothing says what they are.
+6. Order bar on the laptop still lies over the lowest row; Show again and Take back float over the floor there (no space one can walk to).
+7. Phone cards say "+11" without "to hit". Round faces at the rim: understood as "somebody is there", not that one can touch them.
+8. Title and end scenes, the bell there, trap cards and the carpet on the floor are flat cloth and paper; so are villains, monsters and heroes of the later boxes.
+9. What a hero wears does not show on the first five heroes; faces do not change when hit or down.
+10. Dear: up to 108 drawings and 603,000 triangles in one picture (laptop, chief and a question); the budget says 120,000. 15 MB of files. No real phone tried.
+Done in HOARD-4: old 3 (off the screen), 5 (Show again, die), 6 (laptop hand), 7 (dull ring), 2 in part (cap stones, other stone), 8 in part (torch baskets), 9 in part (beam and rails gone).

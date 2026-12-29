@@ -1,13 +1,13 @@
-// PURPOSE: new flight view (?shot=1): every 10 s ONE event that changes what I do: LOW (the fight goes down between the cars, the group is a snake), RUN (one marked foe flees: shoot it in 7 s), DARK (the street lights fail: hit the foe that lights up), HALL (a tunnel, three beams with a gap). The carrier (waves/stage1fun.js) and a boss are events of their own: none beside them
-// FLAG: events (?events=0 = formations only; ?ev=low|run|dark|hall = only this one; without ?shot=1, with ?dist=0 or ?forms=0 nothing here runs)
+// PURPOSE: new flight view (?shot=1): about every 10 s ONE event with targets of another KIND: PICK (three cargo lifters, shoot open the one I want), RUN (chase: fly through the green rings of a runaway, shots do nothing to it), MIR (a foe behind a mirror sends my shots back while it is shut: leave its line, fire when it opens), HALL (a tunnel, three beams with a gap), GUARD (rammers fly at a transport of ours: shoot them first), DARK (the street lights fail: hit the foe that lights up). LOW (between the cars, the group is a snake) only by ?ev=low: judges called it the same act three times. The carrier (waves/stage1fun.js) and a boss are events of their own: none beside them
+// FLAG: events (?events=0 = formations only; ?ev=pick|run|mir|hall|guard|dark|low = only this one; without ?shot=1, with ?dist=0 or ?forms=0 nothing here runs)
 // TEST: qa/events-test.js, ../orch/play-judge.cjs
-/* ---------- events.js. Loaded before forms.js, which asks it: shut (nobody new comes in), snake(i, t) (places of the low run), run (the marked foe). Drawing: film/avenue-game.js reads low, dark, hall. Nobody ever comes from behind.
+/* ---------- events.js. Loaded before forms.js, which asks it: shut (nobody new comes in), snake(i, t) (places of the low run), run (the marked foe). Drawing: film/avenue-game.js reads low, dark, hall; film/avenue-events.js draws rings, mirror, transport. Nobody ever comes from behind.
    Speeds: the hall and its beams come at VS metres a second, .13 m = one unit of depth. ---------- */
-const EVS=window.EVS={ON:!!(window.AVENUE&&AVENUE.DEEP)&&!/[?&](events|forms)=0/.test(location.search),ONLY:(location.search.match(/[?&]ev=(low|run|dark|hall)/)||[])[1],
-  L:['low','run','dark','hall'],DUR:{low:8,run:9.2,dark:7,hall:11},EVERY:10,VS:36,GAP:230,LONG:230,TXT:{low:['DOWN BETWEEN THE CARS','follow the snake from side to side'],run:['RUNAWAY','shoot the marked one: repair or weapon part'],dark:['LIGHTS OUT','hit the one that lights up: triple damage'],hall:['TUNNEL','fly through the gaps: unhurt = a gift']},
-  k:null,t0:0,n:0,next:1e9,run:null,gates:[],wait:0,log:[],
+const EVS=window.EVS={ON:!!(window.AVENUE&&AVENUE.DEEP)&&!/[?&](events|forms)=0/.test(location.search),ONLY:(location.search.match(/[?&]ev=(low|run|dark|hall|pick|mir|guard)/)||[])[1],
+  L:['pick','run','mir','hall','guard','dark'],DUR:{low:8,run:9.4,dark:7,hall:11,pick:8,mir:9.5,guard:11},EVERY:10,VS:36,RV:225,RR:78,REST:4,GAP:230,LONG:230,TXT:{low:['DOWN BETWEEN THE CARS','follow the snake from side to side'],run:['CHASE','fly through its green rings: 3 catch it'],pick:['CARGO','shoot open ONE: it is yours'],mir:['MIRROR','red = it shoots back · green = fire'],guard:['OUR TRANSPORT','shoot the yellow ones before they hit it'],dark:['LIGHTS OUT','hit the one that lights up: triple damage'],hall:['TUNNEL','fly through the gaps: unhurt = a gift']},
+  k:null,t0:0,n:0,next:1e9,run:null,mir:null,ally:null,box:[],rings:[],gates:[],wait:0,log:[],
   age(){return this.k&&!this.wait?G.t-this.t0:-1;},
-  get shut(){return this.k==='hall'||this.k==='run';},
+  get shut(){return!!this.k&&!/low|dark/.test(this.k);},
   ease(a,b){const u=clamp((a-0)/b,0,1);return u*u*(3-2*u);},
   env(k,i,o){if(this.k!==k||this.wait)return 0;const a=this.age(),d=this.DUR[k];return Math.min(this.ease(a,i),this.ease(d-a,o));},
   low(){return this.env('low',1.3,1.3);},
@@ -16,28 +16,55 @@ const EVS=window.EVS={ON:!!(window.AVENUE&&AVENUE.DEEP)&&!/[?&](events|forms)=0/
   /* metres from my place of rest to the mouth of the hall, and its length; null = none */
   hall(){return this.k==='hall'&&!this.wait?[(3.4-this.age())*this.VS,this.LONG]:null;},
   snake(i,t){const w=t*1.1-i*1.25;return[500+i*61,270+205*Math.sin(w)];},
-  start(k){this.k=k;this.t0=G.t;this.wait=k==='hall'?1:0;this.w0=G.t;this.log.push([+G.t.toFixed(1),k]);if(!this.wait)this.go();},
-  go(){this.wait=0;this.t0=G.t;G.hurtN=G.hurtN||0;this.hp0=G.hurtN;const k=this.k,x=this.TXT[k];banner(x[0],x[1],false,2.4);try{AU.sfx(k==='dark'?'phase':'warn');}catch(e){}
-    const own=f=>{if(window.WV)WV.own++;try{return f();}finally{if(window.WV)WV.own--;}};
-    if(k==='run'){this.clear(G.en);   /* a duel: the others leave */const e=this.run=own(()=>en('drone',{x:W+240,y:270,hp:9}));e.ev='run';e.el=0;e.amp=0;e.hp=e.max=Math.round(30+4*Math.min(ST.n,12));e.score=1500;e.bf=99;e.sd=GR()*6;e.noRam=1;}
+  start(k){this.k=k;this.t0=G.t;this.wait=/hall|pick/.test(k)?1:0;this.w0=G.t;this.log.push([+G.t.toFixed(1),k]);if(!this.wait)this.go();},
+  go(){this.wait=0;this.t0=G.t;G.hurtN=G.hurtN||0;this.hp0=G.hurtN;const k=this.k,x=this.TXT[k];banner(x[0],x[1],false,4.2);if(G.banner)G.banner.t=G.banner.m=4.2;try{AU.sfx(k==='dark'?'phase':'warn');}catch(e){}
+    const own=this.own;
+    if(this.shut)this.clear(G.en);   // a scene of its own: the others leave
+    if(k==='run'){const e=this.run=own(()=>en('drone',{x:W+240,y:270,hp:9}));e.ev='run';e.el=0;e.amp=0;e.hp=e.max=e._h=900;e.score=1500;e.bf=99;e.sd=GR()*6;e.noRam=1;e.got=0;this.rings=[];this.rn=0;}
+    if(k==='pick'){const T=[WP.canGain()?'up':'pw',P.hp<P.max?'hp':'pw','emp'];this.box=T.map((t,i)=>{const e=own(()=>en('drone',{x:W+260+i*30,y:75+i*195,hp:9}));e.ev='pick';e.noRam=1;e.hy=50;e.look3='crate';e.el=0;e.amp=0;e.i=i;e.bf=99;e.score=300;e.hp=e.max=e._h=this.tough(1.5);e.r=18;e.pk={t,x:e.x,y:e.y,vx:0,vy:0,bob:i*2,slp:1,evh:1};if(t==='pw')e.pk.k=PW.pick();G.pk.push(e.pk);return e;});}
+    if(k==='mir'){const e=this.mir=own(()=>en('turret',{x:W+240,y:270,hp:9}));e.ev='mir';e.noRam=1;e.hy=40;e.el=0;e.amp=0;e.bf=99;e.score=1200;e.hp=e.max=e._h=this.tough(3);e.back=0;e.open=0;e.my=270;   /* its own place: other scripts move turrets too */
+     }
+    if(k==='guard'){this.ally={x:-60,y:270,hp:3,t:-9};this.gn=0;this.gf=[];}
     if(k==='hall'){let y=P.y<270?370:170;for(let i=0;i<3;i++){const g=own(()=>en('gate',{x:W+900,y:270,hp:9999,gap:this.GAP,gy:y}));g.type='gate';g.gap=this.GAP;g.gy=y;g.hp=g.max=9999;g.ev='hall';g.d=(3.4+1.7+i*1.65)*this.VS;this.gates.push(g);y=clamp(y+(y>270?-1:1)*(120+GR()*90),this.GAP/2+25,H-this.GAP/2-25);}}},
+  /* how much hull a foe needs to stand s seconds in my fire: the damage I did in the last fights says it (dps), never less than the plain gun does */
+  tough(s){return Math.round(Math.max(9,this.dps)*s);},dps:9,
+  line(e){return Math.abs(e.y-P.y)<82;},   // a wide gun hits everything: only what stands in my own line gives way
+  own(f){if(window.WV)WV.own++;try{const e=f();e.fp=null;if(e.type!=='gate')e.x=W+240;return e;}finally{if(window.WV)WV.own--;}},   // fp: the paths of formations.js would carry it off
   gift(x,y){G.pk.push({t:P.hp<P.max?'hp':WP.canGain()?'up':'shard',x,y,vx:-60,vy:0,bob:0});},   // a clean tunnel, a caught runaway: the hull first, then a weapon part
   clear(L){for(const e of L)if(e.al&&e.wv&&!/^(out|wait)$/.test(e.al.ph)){e.wv.st='out';e.wv.hi=1.2;e.arm=false;e.al.ph='out';e.al.t=0;}},   // up and away over the roofs; the stage script alone would call them back
-  end(){for(const g of this.gates)g.dead=1;this.gates=[];if(this.run&&!this.run.dead)this.run.dead=1;this.run=null;this.k=null;this.wait=0;},
-  tick(dt,L){if(!this.ON)return;const other=FRM.guest();
+  end(){for(const b of this.box){if(!b.dead)b.dead=1;if(b.pk.evh)b.pk.dead=1;}this.box=[];this.rings=[];if(this.mir&&!this.mir.dead)this.mir.dead=1;this.mir=null;for(const e of this.gf||[])if(!e.dead)e.dead=1;this.gf=[];this.ally=null;for(const g of this.gates)g.dead=1;this.gates=[];if(this.run&&!this.run.dead)this.run.dead=1;this.run=null;this.k=null;this.wait=0;},
+  tick(dt,L){if(!this.ON)return;for(const e of G.en)if(e.ev)e.fp=null;const other=FRM.guest();
     if(!this.k){if(other){this.next=Math.max(this.next,G.t+5);return;}if(this.next>1e8&&L.some(e=>e.al.ph==='on'))this.next=G.t+5;   // the first one 5 s after the first foe stands in its place
-      if(G.t>=this.next){const k=this.ONLY||this.L[(ST.n-1+this.n)%4];this.n++;this.start(k);this.next=G.t+this.EVERY;}return;}
+      if(G.t>=this.next){const k=this.ONLY||this.L[(ST.n-1+this.n)%this.L.length];this.n++;this.start(k);this.next=G.t+this.EVERY;}return;}
     if(other&&this.k!=='hall'){this.end();return;}
-    if(this.wait){if(!L.length||G.t-this.w0>4){this.clear(L);this.go();}return;}   // whoever is left makes room
+    if(this.shut&&G.t-this.w0<3.5)for(const p of G.pk)if(!p.dead&&!p.evh&&p.t!=='shard'&&p.x>P.x+40&&!(this.box.some(e=>e.pk===p)))p.vx=Math.min(p.vx,-420);   // a sign left over comes to me at once: none hangs before the scene
+    if(this.wait){if(!L.length&&!(this.k==='pick'&&G.pk.some(p=>!p.dead&&p.t!=='shard'&&p.x>P.x))||G.t-this.w0>4){this.clear(L);this.go();}return;}   // whoever is left makes room
     const a=this.age();
-    if(this.k==='run'){const e=this.run;if(!e||e.dead||e.hp<=0){this.run=null;this.k=null;this.next=Math.max(this.next,G.t+2);return;}
-      const u=Math.min(1,a/2.2),s=u*(2-u),o=a>this.DUR.run-1.2?a-this.DUR.run+1.2:0,y=270+200*Math.sin(a*1.35+e.sd)*(.45+.55*s);e.t=0;e.bf=99;e.arm=false;e.x=W+240-(W+240-535)*s+24*Math.sin(a*2.1)+o*o*420;e.y=e.by=clamp(y,45,495);}
+    if(this.k==='run'){const e=this.run;if(!e||e.dead||e.hp<=0){this.end();this.next=Math.max(this.next,G.t+this.REST);return;}
+      const u=Math.min(1,a/2.2),s=u*(2-u),o=a>this.DUR.run-1.2?a-this.DUR.run+1.2:0,y=270+170*Math.sin(a*.95+e.sd)*(.45+.55*s);e.t=0;e.bf=99;e.arm=false;e.x=W+240-(W+240-535)*s+24*Math.sin(a*2.1)+o*o*420;e.y=e.by=clamp(y,45,495);e.hp=e._h;   /* only the rings bring it down */
+      if(a>1.7+this.rn*1.15&&this.rn<5){this.rn++;this.rings.push({x:e.x-20,y:e.y,t:G.t,n:this.rn});}
+      if(ST.n>=3&&a>2.2&&a<this.DUR.run-2.4&&a>(e.sh||0)){e.sh=a+(ST.n>=7?1.0:1.5);const d=Math.atan2(P.y-e.y,P.x-e.x);eb.src=e;for(const q of ST.n>=7?[-.16,0,.16]:[-.09,.09])eb(e.x-20,e.y,d+q,220,'#ff3050');eb.src=null;}   /* from stage 3 on it fires back while I follow */
+      for(const o of this.rings){if(o.got||o.miss)continue;o.x-=this.RV*dt;if(o.x<=P.x){if(Math.abs(o.y-P.y)<this.RR){o.got=G.t;e.got++;try{AU.sfx('up');}catch(_){}e.flash=.12;if(e.got<3)floater(P.x+60,P.y-40,e.got+' of 3','#7dffb0');else{e.hp=0;e.dead=1;kill(e);return;}}else o.miss=G.t;}}
+      for(const o of this.rings)if(o.got||o.miss)o.x-=this.RV*dt;this.rings=this.rings.filter(o=>o.x>-40&&!(o.got&&G.t-o.got>.5));}
+    if(this.k==='pick'){const u=Math.min(1,a/1.8),q=u*(2-u),o=a>this.DUR.pick-1?a-this.DUR.pick+1:0;for(const e of this.box){if(e.dead){continue;}e.t=0;e.bf=99;e.arm=false;e.x=W+260-(W+260-505-10*Math.sin(a+e.i*2))*q+o*o*500;e.y=e.by=75+e.i*195+10*Math.sin(a*1.4+e.i);if(this.line(e))e._h=e.hp;else e.hp=e._h;const k=e.pk;if(k.evh&&!this.took&&(k.dead||!G.pk.includes(k))){k.dead=0;k._q=0;if(k.t==='pw')k.t='hp';if(!G.pk.includes(k))G.pk.push(k);}if(k.evh){k.x=e.x-26;k.y=e.y;k.vx=k.vy=0;}}
+      if(this.box.some(e=>e.dead)&&!this.took){this.took=G.t;for(const e of this.box)if(!e.dead)e.pk.dead=1;}
+      if(this.took&&G.t-this.took<1.2)for(const e of this.box)if(!e.dead){e.hp=e.max;e.x+=(G.t-this.took)**2*500;}
+      if(this.took&&G.t-this.took>1.2){this.took=0;this.box=this.box.filter(e=>!e.dead);this.end();this.next=Math.max(this.next,G.t+this.REST);return;}}
+    if(this.k==='mir'){const e=this.mir;if(!e||e.dead||e.hp<=0){this.mir=null;this.end();this.next=Math.max(this.next,G.t+this.REST);return;}
+      const u=Math.min(1,a/1.8),q=u*(2-u),o=a>this.DUR.mir-1?a-this.DUR.mir+1:0,c=(a-1.2)%3.4;e.t=0;e.bf=99;e.arm=false;{const w=e.slip;e.slip=a>1.2&&c>1.45;e.open=a>1.2&&c>1.9?1:0;if(e.slip&&!w)e.ty=P.y+(P.y>270?-1:1)*175;}e.x=W+240-(W+240-590)*q+o*o*420;{const d=(e.slip?e.ty:P.y)-e.my;e.y=e.by=e.my=clamp(e.my+clamp(d,-1,1)*Math.min(Math.abs(d),(e.slip?380:115)*dt),60,480);}   /* shut it looks for my line, then it slips aside and opens: I have to follow */
+      if(e.open&&this.line(e)){if(e.hp<e._h)e.hp-=.5*(e._h-e.hp);e._h=e.hp;}else{e.hp=e._h;if(!e.open)
+        for(const b of G.pb)if(!b.dead&&b.x>e.x-62&&b.x<e.x+30&&Math.abs(b.y-e.y)<46){b.dead=1;e.ping=G.t;e.py=b.y;if(G.t-e.back>.42&&a>1.6){e.back=G.t;const d=Math.atan2(P.y-e.y,P.x-e.x);eb.src=e;eb(e.x-50,e.y,d,215,'#ff3050');eb.src=null;}}}}
+    if(this.k==='guard'){const A=this.ally,o=a>this.DUR.guard-1.3?a-this.DUR.guard+1.3:0;if(!A){this.end();return;}A.x=Math.min(430,-60+a*330)+o*o*420;A.y=270+80*Math.sin(a*.8);
+      if(a>1.3+this.gn*2&&this.gn<4){const s=this.gn%2?1:-1,e=this.own(()=>en('charger',{x:W+130,y:270+s*(130+GR()*85),hp:9}));this.gn++;e.ev='guard';e.noRam=1;e.hy=32;e.el=0;e.amp=0;e.bf=99;e.hp=e.max=this.tough(.45);e.score=300;e.y0=e.y;e.a0=a;this.gf.push(e);}
+      for(const e of this.gf){if(e.dead)continue;const u=(a-e.a0)/3.1;e.t=0;e.bf=99;e.arm=u>.55;e.x=W+130-(W+130-A.x)*u;const g=clamp((u-.45)/.55,0,1);e.y=e.by=e.y0+(A.y-e.y0)*g*g;if(u>=1){e.dead=1;A.hp--;A.t=G.t;burst(A.x+10,A.y,'#ffb060',26,300);shake(6);try{AU.sfx('boom');}catch(_){}if(A.hp<=0){floater(A.x,A.y-20,'TRANSPORT LOST','#ff7a7a');this.end();this.next=Math.max(this.next,G.t+this.REST);return;}}}}
     if(this.k==='hall')for(const g of this.gates){const x=170+(g.d-a*this.VS)/.13;g.x=x>W?W+(x-W)/3:x;g.t=2.8;g.y=270;g.by=270;g.on=g.x<W-10;if(x<-40)g.dead=1;}
     if(this.k==='dark')for(const e of L){const h=e._eh===undefined?e.hp:e._eh;if(e.arm&&e.hp<h&&e.hp>0)e.hp-=2*(h-e.hp);e._eh=e.hp;}
-    if(a>this.DUR[this.k]){if(this.k==='hall'&&this.hp0===G.hurtN)this.gift(W*.8,270);if(this.k==='run')floater(W*.6,H*.4,'IT GOT AWAY','#8fa3c7');this.end();this.next=Math.max(this.next,G.t+2);}}};
+    if(a>this.DUR[this.k]){if(this.k==='guard'&&this.ally){floater(this.ally.x-40,270,'TRANSPORT SAFE','#7dffb0');this.gift(W*.6,270);}if(this.k==='hall'&&this.hp0===G.hurtN)this.gift(W*.8,270);if(this.k==='run')floater(W*.6,H*.4,'IT GOT AWAY','#8fa3c7');this.end();this.next=Math.max(this.next,G.t+this.REST);}}};
 if(EVS.ON){
-  NR.on('runStart',()=>{EVS.gates=[];EVS.run=null;EVS.k=null;EVS.wait=0;EVS.n=0;EVS.next=1e9;EVS.log=[];});
-  NR.on('kill',o=>{const e=o&&o.e;if(!e||e.ev!=='run')return;floater(e.x,e.y-20,'GOT IT','#ffe14d');EVS.gift(e.x,e.y);});
-  if(window.CTR){const b=CTR.bar;CTR.bar=function(){if(FRM.on()&&(/hall|dark/.test(EVS.k)||!EVS.k&&EVS.next-G.t<2))return;return b.apply(this,arguments);};}   // counter.js: its laser walls never come in the tunnel or in the dark (they swept through the tunnel: 59 of 76 hits in stages 6 and 7)
+  NR.on('runStart',()=>{EVS.gates=[];EVS.run=null;EVS.k=null;EVS.wait=0;EVS.mir=EVS.ally=null;EVS.box=[];EVS.rings=[];EVS.gf=[];EVS.took=0;EVS.dps=9;EVS.n=0;EVS.next=1e9;EVS.log=[];});
+  NR.on('kill',o=>{const e=o&&o.e;if(!e||!/^(run|mir|pick)$/.test(e.ev))return;if(e.ev==='pick'){const k=e.pk;k.evh=0;k.vx=-150;k._on=1;return;}floater(e.x,e.y-20,e.ev==='run'?'CAUGHT':'BROKEN','#7dffb0');EVS.gift(e.x,e.y);});
+  if(window.CTR){const b=CTR.bar;CTR.bar=function(){if(FRM.on()&&(EVS.k||EVS.next-G.t<2))return;return b.apply(this,arguments);};}   // counter.js: its laser walls never come in an event (they swept through the tunnel: 59 of 76 hits in stages 6 and 7)
+  {let ac=0,q=0;NR.on('tick',dt=>{if(!running||!G||G.dead||EVS.k)return;let d=0;for(const e of G.en){if(e.ev||e.gnd)continue;const h=e._eq===undefined?e.hp:e._eq;if(e.hp<h)d+=Math.min(h-Math.max(0,e.hp),40);e._eq=e.hp;}if(d>0||ac>0){q+=d;ac+=dt;}if(ac>1.5){EVS.dps=EVS.dps*.6+.4*q/ac*1.6;ac=q=0;}});}   // what I do a second to a foe in my line
+  if(window.LEAK&&LEAK.rdy){const r=LEAK.rdy;LEAK.rdy=function(on){return r.call(this,on&&!EVS.k);};NR.on('tick',()=>{const e=EVS.k&&document.getElementById('retReady');if(e&&e.style.display!=='none')e.style.display='none';});}   // NEXT WAVE is never written across an event
   NR.on('hurt',()=>{if(G)G.hurtN=(G.hurtN||0)+1;});
 }

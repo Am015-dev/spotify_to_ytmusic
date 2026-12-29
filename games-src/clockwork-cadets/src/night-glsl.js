@@ -7,13 +7,13 @@ in vec3 position,normal,color;in vec4 mat;in vec2 uv;in float bone,cav;out float
 in mat4 instanceMatrix;in float hot;out float vH;
 #endif
 #ifdef BONES
-uniform mat4 uB[13];
+uniform mat4 uB[13];in vec2 sk;out vec2 vS;
 #endif
 uniform mat4 modelMatrix,viewMatrix,projectionMatrix;uniform mat4 uSM;uniform float uShadowPass;
 out vec3 vP,vN,vO,vC;out vec4 vM;out vec2 vU;
 void main(){vec4 p=vec4(position,1.);vec3 n=normal;vO=position;
 #ifdef BONES
-mat4 b=uB[int(bone+.5)];p=b*p;n=mat3(b)*n;
+vS=sk;mat4 b=uB[int(bone+.5)];p=b*p;n=mat3(b)*n;
 #endif
 #ifdef INST
 vH=hot;vO+=instanceMatrix[3].xyz*3.7;p=instanceMatrix*p;n=mat3(instanceMatrix)*n;
@@ -66,7 +66,7 @@ vec3 light(S s,vec3 P,vec3 V){
   c+=df*vec3(1.,.84,.66)*1.0*max(0.,dot(s.N,normalize(V+vec3(0.,.5,0.))));   /* the light of the lit shops behind the viewer: a figure in the shade keeps its own colour */
 #endif
 #ifdef INST
-  c+=df*vec3(1.,.86,.70)*1.25*max(0.,dot(s.N,normalize(V+vec3(0.,.6,0.))));
+  c+=df*vec3(1.,.86,.70)*mix(.7,1.3,smoothstep(7.,14.,length(uCam-P)))*max(0.,dot(s.N,normalize(V+vec3(0.,.6,0.))));
 #endif
   c+=df*s.ao*mix(vec3(.030,.040,.080),vec3(.085,.150,.29),s.N.y*.5+.5)*1.6;vec3 r=reflect(-V,s.N);c+=env(r,s.rough)*F0*s.ao*1.6*(.6+2.2*s.metal);
 #ifndef GROUND
@@ -109,6 +109,19 @@ void tin(inout S s,vec3 p,vec3 paint,float metal,float rough,float amount,float 
   if(ON(3.)){vec3 d=(vec3(A.b,B.b,A.r)-.5);vec3 dent=texture(uNoise,q*.55+id*.21).rgb-.5;dent+=sign(dent)*.16*smoothstep(.02,.10,abs(dent));s.N=normalize(s.N+dent*.62+(vec3(fine,B.r,B.g)-.5)*(metal>.5?.12:.03));s.Nc=normalize(s.Nc+dent*.50);vec3 p1=dFdx(vP),p2=dFdy(vP),r1=cross(p2,s.N),r2=cross(s.N,p1);float de=rough>.7?0.:dot(p1,r1),hh=-K.g*.010-K.r*.004;vec3 gd=sign(de)*(dFdx(hh)*r1+dFdy(hh)*r2);if(abs(de)>1e-12){vec3 bn=normalize(abs(de)*s.N-gd);s.N=bn;s.Nc=normalize(s.Nc+(bn-normalize(vN))*.6);}}}
 `;
   N.fig = common + `
+#ifdef BONES
+in vec2 vS;uniform sampler2D uSkin;
+/* a suit's own baked map (tools/suits-blender.py): open or hidden place, outer edge, height. Three materials: stoved enamel that chips to the steel, dark brushed steel (brass in its own colour), leather and rubber */
+void skin(inout S s,vec3 p,vec3 paint,float metal,float rough,float id){
+  vec3 K=texture(uSkin,vS).rgb;vec2 q=flatp(p,vN);vec4 A=texture(uNoise,q*.9+id*.137);float fine=texture(uNoise,q*5.3).b,h=h21(vec2(id,3.7)),open=smoothstep(.35,.95,K.r),dirt=(1.-open)*(.55+.6*A.b),deep=smoothstep(.40,.26,K.b),lum=dot(paint,vec3(.3,.59,.11));
+  if(!ON(2.)){s.base=paint;s.metal=metal;s.rough=rough;s.coat=1.;s.cr=.12;return;}
+  if(rough>.7){float worn_=smoothstep(.10,.50,K.g);s.base=paint*(.55+.5*A.r)*(.75+.5*fine)*mix(1.,1.9,worn_*.7);s.metal=0.;s.rough=.86-.2*worn_;s.coat=0.;s.cr=.5;}
+  else if(metal>.5){float pol=smoothstep(.12,.45,K.g),brass=smoothstep(.06,.18,paint.r-paint.b);vec3 c=paint*mix(vec3(.50,.54,.60),vec3(1.05,.92,.70),brass)*(.75+.35*h);c=mix(c,mix(vec3(.62,.64,.66),vec3(1.,.72,.34),brass),pol*.75);float r=smoothstep(.42,.80,dirt+A.g*.35);c=mix(c,mix(vec3(.085,.034,.014),vec3(.05,.09,.07),brass),r*.8);s.base=c;s.metal=1.-.8*r;float br=texture(uNoise,vec2(q.x*.5,q.y*14.)).b;s.rough=clamp(mix(.34,.24,brass)+(br-.5)*.30-pol*.10+r*.4,.14,1.);s.coat=0.;s.cr=.3;}
+  else{float cut=K.g+(A.r-.5)*.55+(fine-.5)*.25,chip=smoothstep(.40,.47,cut),prim=smoothstep(.30,.36,cut)*(1.-chip);chip=max(chip,deep*smoothstep(.45,.6,A.g));prim=max(prim,deep*(1.-chip));
+    vec3 c=paint*(.86+.28*h)*(.94+.12*A.g);c=mix(c,vec3(lum)*.9+.04,.10*open);c=mix(c,vec3(.075,.030,.020),prim*.85);c=mix(c,vec3(.50,.50,.50),chip);s.base=c;s.metal=chip*.95;s.rough=mix(.36+.12*A.b,.34,chip);s.coat=(1.-max(chip,prim))*.55*open;s.cr=.14+.16*A.r;}
+  float soot=smoothstep(.42,0.,p.y)*(.30+.45*A.b),g=clamp(dirt*.95+soot,0.,.92);s.base=mix(s.base,vec3(.030,.022,.016),g);s.metal*=1.-g*.7;s.rough=mix(s.rough,.85,g);s.coat*=1.-g;s.ao*=mix(.35,1.,K.r);
+  if(ON(3.)){float hh=K.b*(rough>.7?.006:.013);vec3 p1=dFdx(vP),p2=dFdy(vP),r1=cross(p2,s.N),r2=cross(s.N,p1);float de=dot(p1,r1);if(abs(de)>1e-12){vec3 bn=normalize(abs(de)*s.N-sign(de)*(dFdx(hh)*r1+dFdy(hh)*r2));s.Nc=normalize(s.Nc+(bn-s.N)*.8);s.N=bn;}}}
+#endif
 uniform float uFade;void main(){if(uShadowPass>.5){o=vec4(1);return;}if(uMir>.5&&vP.y<.02)discard;vec3 V=normalize(uCam-vP);   /* a suit that stands before the one who acts goes thin */
   float al=1.-uFade;float hot=1.;
 #ifdef INST
@@ -117,7 +130,13 @@ uniform float uFade;void main(){if(uShadowPass>.5){o=vec4(1);return;}if(uMir>.5&
   if(vM.x>3.5&&vM.x<4.5){done(hot*vC*vM.y*(.3+.7*pow(max(0.,dot(normalize(vN),V)),1.6)));o.a=al;return;}
   if(vM.x>4.5&&vM.x<5.5){S g;g.N=g.Nc=normalize(vN);float nv=max(dot(g.N,V),0.),n=texture(uNoise,vO.xy*1.7+vO.z*1.1).r,v=smoothstep(.07,.0,abs(texture(uNoise,vO.xy*1.1+vO.zx*.8).g-.5)),h=smoothstep(-.10,.16,.575-vO.y+.10*(n-.5));   /* the glass heart: hot below, dark veins, a lamp mirrored in the glass */
     g.base=vC*.10;g.metal=0.;g.rough=.25;g.coat=1.;g.cr=.07;g.ao=1.;g.emit=mix(vC,vec3(1.,.22,.04),h*.55*pow(nv,3.))*vM.y*(.16+.84*pow(nv,1.4))*(.30+1.1*n)*(1.-.72*v)*(.92+.08*sin(uT*4.4));done(light(g,vP,V));o.a=al;return;}
-  S s;s.N=s.Nc=normalize(vN);s.emit=vec3(0);s.ao=.72+.28*smoothstep(0.,.5,vP.y);tin(s,vO,vC,vM.z,vM.y,vM.w,vU.x,vU.y);  if(vM.x>5.5){vec4 F=texture(uNoise,vO.xy*.55);vec2 c0=vec2(abs(vO.x),vO.y-1.06);float fold=.5+.5*F.r,out_=smoothstep(.05,.75,length(c0));s.base=vC*(.35+.35*F.g)*(.55+.45*fold)*(1.-.5*smoothstep(.55,.95,length(c0)));s.metal=0.;s.rough=.95;s.coat=0.;if(dot(s.N,V)<0.)s.N=-s.N;s.Nc=s.N;
+  S s;s.N=s.Nc=normalize(vN);s.emit=vec3(0);s.ao=.72+.28*smoothstep(0.,.5,vP.y);
+#ifdef BONES
+  skin(s,vO,vC,vM.z,vM.y,vU.y);
+#else
+  tin(s,vO,vC,vM.z,vM.y,vM.w,vU.x,vU.y);
+#endif
+  if(vM.x>5.5){vec4 F=texture(uNoise,vO.xy*.55);vec2 c0=vec2(abs(vO.x),vO.y-1.06);float fold=.5+.5*F.r,out_=smoothstep(.05,.75,length(c0));s.base=vC*(.35+.35*F.g)*(.55+.45*fold)*(1.-.5*smoothstep(.55,.95,length(c0)));s.metal=0.;s.rough=.95;s.coat=0.;if(dot(s.N,V)<0.)s.N=-s.N;s.Nc=s.N;
     if(ON(7.))s.emit+=mix(vec3(1.5,.42,.09),vec3(1.9,1.05,.42),out_*.7+.3*fold)*(.62+.38*fold)*(.8+.4*F.g)*mix(.42,1.,roofs(vP))*.17;}
 #ifdef BONES
 float gz=1.-max(dot(normalize(vN),V),0.);if(ON(10.)&&uMir<.5){vec3 kd=normalize(vec3(uKeyD.x,.45,uKeyD.z));float ed=smoothstep(.56,.80,gz)*smoothstep(.1,.5,dot(normalize(vN),kd))+.16*pow(gz,3.);s.emit+=uTint*ed*mix(.10,.13,uMe);}   /* own colour at the edge, whatever lamp is near */
