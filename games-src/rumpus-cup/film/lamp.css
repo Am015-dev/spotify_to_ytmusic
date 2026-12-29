@@ -64,7 +64,7 @@
 .lamp .places .fi.tw2{transform:translate(4px,-3px)}.lamp .places .fi.tw3{transform:translate(8px,-6px)}.lamp .places .fi{position:relative}
 /* my shelf: six cushions, red where there is no seat */
 .lamp .fig.ghost,.lamp .fig.free{pointer-events:none;font-style:normal}.lamp .fig.ghost .fi{animation:lgh 1.1s ease-in-out infinite alternate}@keyframes lgh{from{opacity:.55}to{opacity:1}}.calm .fig.ghost .fi{animation:none}
-@media(max-width:899px){.lamp .shelf,.lamp #deck .shelf:not(.long),.lamp #deck .shelf.long{grid-auto-columns:minmax(0,calc((100% - 3px*(var(--n) - 1))/var(--n)));margin-right:0;overflow:visible}.lamp .shelf.packed .fig span{visibility:hidden}
+@media(max-width:899px){.lamp .shelf,.lamp #deck .shelf:not(.long),.lamp #deck .shelf.long{grid-auto-columns:minmax(0,calc((100% - 3px*(var(--n) - 1))/var(--n)));margin-right:0;overflow:visible}.lamp .shelf.packed .fig .disc{width:20px;height:20px;font-size:13px}.lamp .shelf.packed .fig span{visibility:hidden}
 .lamp .fig::before{content:"";position:absolute;left:3%;right:3%;top:44px;height:15px;border-radius:50%;background:radial-gradient(#f0b53a 45%,#b9761c 72%);box-shadow:0 2px 3px #0009}.lamp .fig.over::before{background:radial-gradient(#ff5a3c 45%,#a81c0c 72%)}
 .lamp .fig .fi{width:min(54px,118%);height:auto;aspect-ratio:1;top:auto;bottom:29px;left:50%;margin-left:0!important;transform:translateX(-50%)}.lamp .fig .fi.tw{top:auto;left:50%}.lamp .fig .fi.tw2{transform:translate(calc(-50% + 9px),-6px)}.lamp .fig .fi.tw3{transform:translate(calc(-50% + 17px),-11px)}
 .lamp [data-step=pick] #app:has(.pi.on) .own{visibility:hidden}.lamp [data-step=pick] #app:has(.pi.on) .sel .own{visibility:visible}}
@@ -73,3 +73,5 @@
 @media(min-width:900px){.lamp .own{top:-4px;font-size:14px}.lamp .fig.over{background:radial-gradient(closest-side at 50% 58%,#ff5a3ccc 50%,#ff5a3c00)}.lamp .fig.free{visibility:hidden}}
 /* no card of the rival seen yet: one line of words, not a narrow column over the cards */
 .lamp .knw.none>b{width:auto;flex:1}
+/* small numbers: 13 px at least, the first one inside the screen */
+.lamp .knw u{font-size:13px}@media(max-width:899px){.lamp [data-step=pick] .offer .slab:first-child .disc{translate:4px 0}}
