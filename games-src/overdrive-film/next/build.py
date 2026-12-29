@@ -30,6 +30,9 @@ for a, b in (("g.position.set(x,0,z);RO.grp.add(g);ch.objs.push({x,z,", "g.posit
              ("debris(V3(S.x,2+k*3,S.z)", "debris(V3(S.x,groundY(S.x,S.z)+2+k*3,S.z)"),
              ("b.m.position.set(b.x,4,b.z)", "b.m.position.set(b.x,groundY(b.x,b.z)+4,b.z)"), ("d<7.5&&RO.y<6&&", "d<7.5&&RO.y-groundY(b.x,b.z)<6&&")):
     assert page.count(a) == 1, a; page = page.replace(a, b)
+# the city race said its own name twice, and its way in a line too long for a phone; the ways stand on the signs at the road
+for a, b in (("C.kind==='quick'?'QUICK RACE · ':", "C.kind==='quick'?'':"), ("who+' · 2 ROUTES'+(C.off?' · PARK CUT':'')+(C.water?' · RIVER BOAT':'')+' · GRAB THE ? BRICKS'", "who+' · GRAB THE ? BRICKS'")):
+    assert page.count(a) == 1, a; page = page.replace(a, b)
 # one height of the ground for everything: 08-ground.js answers instead of the smooth formula
 GY = "const groundY=(x,z)=>{groundYs(x,z);return _G[0]};"; assert page.count(GY) == 1; page = page.replace(GY, "const GROUND={f:null,top:(x,z)=>groundY(x,z)};const groundY=(x,z)=>{if(GROUND.f)return GROUND.f(x,z);groundYs(x,z);return _G[0]};")
 # what a mission puts on a road that runs over a bridge stands on the bridge (a delivery lay in the river, 15.9 m under it): 08-ground.js, GROUND.top
