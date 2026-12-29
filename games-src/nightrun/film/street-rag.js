@@ -37,11 +37,11 @@ function hit(M,m,O,h){const L=m.rag||start(M,m,O,h.t);L.out=0;L.th=h.t;const hea
  L.head=head;L.J=h.J;L.steps=0;L.v0=mass(L).v;if(h.ko&&!L.ko){L.ko=1;L.want=rel(L.q);}   // knocked out, the legs hold where they are, then go slack
  L.hits=(L.hits||0)+1;
  const push=(b,p,j)=>{L.v[b]=add(L.v[b],d,j/L.m[b]);L.w[b]=add(L.w[b],cross(sub(p,L.x[b]),d),j/L.I[b]);},c=add(L.x[1],[0,.10*L.sc,0]);
- if(head){const a=h.ko?.19:.32;push(2,h.p,J*a);push(1,[L.x[1][0],L.x[1][1]+.16*L.sc,h.p[2]*.6+L.x[1][2]*.4],J*((h.ko?.92:.80)-a));push(0,L.x[0],J*(h.ko?.08:.20));if(h.ko){for(const i of[0,6,9])L.want[i]=slerp(L.want[i],[0,0,0,1],.8);for(const i of[7,10])L.want[i]=slerp(L.want[i],[0,0,0,1],.6);for(let i=0;i<13;i++)L.v[i]=[L.v[i][0]-L.v0[0]*.7,L.v[i][1],L.v[i][2]-L.v0[2]*.7];}}   // he gets long: hips and back open, he goes over his heels
+ if(head){const a=h.ko?.19:.32;push(2,h.p,J*a);push(1,[L.x[1][0],L.x[1][1]+.16*L.sc,h.p[2]*.6+L.x[1][2]*.4],J*((h.ko?.92:.80)-a));push(0,L.x[0],J*(h.ko?.08:.20));if(h.ko){for(const i of[0,6,9])L.want[i]=slerp(L.want[i],[0,0,0,1],.8);for(const i of[7,10])L.want[i]=slerp(L.want[i],[0,0,0,1],.25);for(let i=0;i<13;i++)L.v[i]=[L.v[i][0]-L.v0[0]*.7,L.v[i][1],L.v[i][2]-L.v0[2]*.7];}}   // he gets long: hips and back open, he goes over his heels
  else if(h.wide){push(2,L.x[2],J*.10);push(1,add(L.x[1],[0,.05*L.sc,0]),J*.55);push(0,L.x[0],J*.35);}   // a shield, a shoulder: the whole front at once
  else{push(1,[L.x[1][0],h.p[1]-.04,h.p[2]],J*.42);push(0,add(L.x[0],[0,.06,0]),J*.58);}
  // the muscles let go, most of all beside the place that was struck
- L.tone=JN.map(j=>h.ko?j[2]==='neck'?.10:j[2]==='waist'?.10:/hip|knee/.test(j[2])?(head?.65:.36):.06:j[2]==='neck'?(head?.12:.6):j[2]==='waist'?(head?.22:.08):/shoulder|elbow/.test(j[2])?.12:.6);return L;}
+ L.tone=JN.map(j=>h.ko?j[2]==='neck'?.10:j[2]==='waist'?.10:/hip|knee/.test(j[2])?(head?.48:.36):.06:j[2]==='neck'?(head?.12:.6):j[2]==='waist'?(head?.22:.08):/shoulder|elbow/.test(j[2])?.12:.6);return L;}
 /* one step of 1/600 s */
 function tick(S,L,t){const u=t-L.th,sc=L.sc,h=H,x0=L.x.map(v=>v.slice()),q0=L.q.map(v=>v.slice()),{c,v}=mass(L),w0=Math.sqrt(G/Math.max(.35,c[1]));
  // strength: struck out, the legs give way a moment after the head has gone; else it comes back
@@ -113,5 +113,7 @@ function ray(M,O,m,a,d,bones){const v=M.v,sc=m.sc||1,c=Math.cos(m.fa),s=Math.sin
 function near(M,O,m,a,d,r=.05,bones=[0,1,2]){near.bone=0;const hit=ray(M,O,m,a,d,bones);if(hit<1e8)return hit;const v=M.v,sc=m.sc||1;let idx=SKN.get(M);if(!idx){idx=[];const seen=new Set();for(let i=0;i<M.n;i++){const j=i*16,k=v[j]+','+v[j+1]+','+v[j+2]+v[j+12];if(seen.has(k))continue;seen.add(k);idx.push(j);}SKN.set(M,idx);}
  const c=Math.cos(m.fa),s=Math.sin(m.fa);let best=1e9;for(const j of idx){const b=v[j+12];if(!bones.includes(b)||v[j+15]===1&&b!==16)continue;const e=v[j+13]*12,w=v[j+14],q=b*12,p=[0,4,8].map(k=>{const A=O[q+k]*v[j]+O[q+k+1]*v[j+1]+O[q+k+2]*v[j+2]+O[q+k+3];return w>=1?A:A*w+(1-w)*(O[e+k]*v[j]+O[e+k+1]*v[j+1]+O[e+k+2]*v[j+2]+O[e+k+3]);});
   const x=m.x+(p[0]*c+p[2]*s)*sc-a[0],y=(m.yy||0)+p[1]*sc-a[1],z=m.z+(-p[0]*s+p[2]*c)*sc-a[2],l=x*d[0]+y*d[1]+z*d[2];if(l>=best)continue;const h=hyp(x-d[0]*l,y-d[1]*l,z-d[2]*l);if(h<r){best=l;near.bone=b;}}return best;}
-window.STREETRAG={hit,step,near,over:(M,L)=>JN.map((_,i)=>over(shape(M),L,i)),mass,JN,LIM,shape,read};
+// he strikes back while he still reels: from where he is, at once
+function leave(M,m,O){const L=m.rag,P=read(M,m,O),x=L.x[0][0]-m.x,z=L.x[0][2]-m.z;m.sx=(m.sx||0)+x*.9;m.sz=(m.sz||0)+z*.9;m.x+=x*.9;m.z+=z*.9;if(m.B){m.B.px=m.x;m.B.pz=m.z;L.f.forEach((a,i)=>{const X=qr(L.q[i?12:9],[1,0,0]);Object.assign(m.B.F[i],{x:a.p[0],z:a.p[2],yaw:Math.atan2(-X[2],X[0]),pl:1,up:0,t:0,st:null,fly:0});});}m.rag=null;}
+window.STREETRAG={hit,step,leave,near,over:(M,L)=>JN.map((_,i)=>over(shape(M),L,i)),mass,JN,LIM,shape,read};
 };STREETRAG_SRC(window);
