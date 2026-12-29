@@ -26,9 +26,9 @@ const SAY = (() => {
       case 'nodrop': return my ? 'Drop nothing: you have no loot.' : `${w} drop nothing.`;
       case 'snatch': return my ? 'Keep the bag: quick paws!' : me(e.from) ? `Lose your bag: ${N(i)} keeps it.` : `${w} keep the bag.`;
       case 'stay': return /is there/.test(e.why) ? '' : my ? 'Stay here: the train ends.' : `${w} stay put.`;
-      case 'slide': return e.why === 'shoved' ? '' : e.why === 'branch' ? (my ? 'Hold on: swept to the last roof.' : `${w} swept to the tail.`) : my ? `Slide to ${car(e.to, V.b[i].roof)}.` : `${w} slide one car.`;
+      case 'slide': return e.why === 'shoved' ? (my ? `Tumble to ${car(e.to, V.b[i].roof)}.` : '') : e.why === 'branch' ? (my ? 'Hold on: swept to the last roof.' : `${w} swept to the tail.`) : my ? `Slide to ${car(e.to, V.b[i].roof)}.` : `${w} slide one car.`;
       case 'inspector': return my && e.b !== undefined ? `Send the Inspector to ${car(e.to)}.` : `Watch the Inspector walk to ${car(e.to)}.`;
-      case 'spared': return L[0].mine ? 'Dimple is too small to hit first.' : '';
+      case 'spared': return L[0].mine ? 'Dimple hides: somebody else comes first.' : '';
       case 'nothing': if (e.k === 'pop' && /cork/.test(e.why)) return my ? 'Fire nothing: no corks left.' : `${w} fire nothing: no corks.`;
         if (e.oops && e.k) { const o = e.oops, by = o.by === undefined ? '' : me(o.by) ? 'you' : N(o.by); if (o.t === 'late') return my ? `Grab nothing: ${by} was faster!` : `${w} grab air: ${by} ${by === 'you' ? 'were' : 'was'} faster!`; if (o.t === 'left') return my ? `${e.k === 'pop' ? 'Fire' : 'Shove'} nothing: ${by} left in time.` : `${w} ${e.k === 'pop' ? 'aim' : 'shove'}, but ${by} left.`; if (o.t === 'shoved') return my ? `${ACT[e.k].name} nothing: ${by} shoved you off.` : `${w} ${ACT[e.k].name.toLowerCase()} air after a shove.`; if (o.t === 'cat') return my ? 'Grab nothing: the cat chased you off.' : `${w} grab air: the cat came.`; }
         return my && e.k ? { grab: 'Grab nothing: no loot here.', pop: 'Fire nothing: nobody in sight.', shove: 'Shove nobody: you stand alone.' }[e.k] || 'Do nothing: it cannot be done.' : e.k ? { grab: `${w} grab at nothing.`, pop: `${w} find no target.`, shove: `${w} shove the air.` }[e.k] || `${w} do nothing.` : e.b === undefined ? 'Shrug: nobody was there.' : my ? 'Get nothing this time.' : `${w} get nothing.`;
