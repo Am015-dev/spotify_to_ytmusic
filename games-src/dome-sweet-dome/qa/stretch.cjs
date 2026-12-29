@@ -1,7 +1,7 @@
 // Every picture of a stretch (two or more cards between two questions to me) in whole games, by numbers: node qa/stretch.cjs <built folder> [seeds] [out folder for the fullest pictures]
 // seed f = the first game. The robot answers with the rivals' own head; the page's clock is stepped, so a game takes seconds.
 const { chromium } = require('playwright'), path = require('path'), fs = require('fs'), [, , dir, seeds = 'f,1,2,3', out] = process.argv; if (out) fs.mkdirSync(out, { recursive: true });
-const SIZES = [[402, 874], [402, 760], [375, 553], [1366, 768], [874, 402]];
+const SIZES = process.env.SIZE ? [process.env.SIZE.split('x').map(Number)] : [[402, 874], [402, 760], [375, 553], [1366, 768], [874, 402]];
 const CHECK = () => { const bad = [], w = document.querySelector('#win'), s = w.querySelector('.sheet'), n = q => [...w.querySelectorAll(q)].map(e => parseInt(e.textContent.replace(/[^\d-]/g, ''), 10)), sum = n('.sum b'), d = n('.sum i').reduce((a, b) => a + b, 0), rows = n('li em').reduce((a, b) => a + b, 0);
   if (sum[0] + d !== sum[1]) bad.push('sum wrong ' + sum + ' ' + d); if (rows !== d) bad.push('rows ' + rows + ' are not the sum ' + d); if (sum[1] !== DSDShow.total(DSDShow.shown.p[0])) bad.push('sum is not my dome'); const b = w.querySelector('.go').getBoundingClientRect(); if (b.bottom > innerHeight || b.top < 0) bad.push('button out of sight');
   w.querySelectorAll('li div,li em,.others div,.go,.sum').forEach(e => { if (e.scrollWidth > e.clientWidth + 3) bad.push('too wide: ' + e.textContent.slice(0, 40)); }); w.querySelectorAll('li small,.idle').forEach(e => { if (/undefined|null|NaN/.test(e.textContent)) bad.push('word missing: ' + e.textContent); });
