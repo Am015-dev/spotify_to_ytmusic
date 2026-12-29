@@ -1,12 +1,12 @@
-# Open after the second list, 29 Dec, in this order (REPORT-2.md beside this file)
-1. **"Only watching":** go on is 6, 5, 6. Owner's word, `../judge/OPEN.md` 1. Ready as a switch, OFF: `games/test/rumpus-lamp/?hand=1`; both ways side by side: `list-2/8-hand-off-on.jpg`. After a yes: `HAND` in `src/match.js` true, or the setting "My cards" on by default.
-2. **Round 4 is still "taken from me":** 3 of 3, also now that it is won and shows who came and went. Another way: play it for real, no words any more.
-3. **Why I won is not believed:** "Without it you would have lost" stands three times and sounds like a stock phrase; beside it a second reason ("their seventh name found no seat"). Next: only what was seen ("Rocking Horse knocked Building Blocks off, then they had no seat"), the replay sentence left out.
-4. **A family is never explained before it matters:** the name stands in the card's panel, my own light up, the word itself is not told. Next: one line at the first card that counts a family.
-5. **Third with the most wins:** that fans count and not wins is said too late. Next: in the window of stage 4.
-6. **"Take names you already have" comes only after a loss.** Next: in stage 3, when a double lies there.
-7. **"Goose attacks: 5" without its sum** when a bonus comes from the bench. Next: "3 + 2" under the number, as with helpers.
-8. **"cost them 1", "last: unused", "You needed 3 cards against"** are not understood.
-9. **Cup sign:** fans have their own face now; the cup is still trophy, final prize, number of wins and menu button.
-10. **Phone text:** names on my bench tiny, "Conductor", "Hedgehog" fill their plates; title bar of the final in three lines; "+3" at the rival's row pale.
-11. **Two equal gold buttons (pile B or C)** at the hardest choice.
+# Open after the third list, 29 Dec, in this order (REPORT-3.md beside this file)
+1. **"Only watching":** owner's word, `../judge/OPEN.md` 1. Ready as a switch, OFF: `games/test/rumpus-lamp/?hand=1`, `list-2/8-hand-off-on.jpg`.
+2. **The two piles (rounds 4, 6):** 3 of 3 see no real choice: "always B", "C without thinking". Three lines tried (stronger or weaker; doubles; who has to go), no fourth line. Another way: show on each pile two cards that may lie in it and suit my team.
+3. **"This trophy: 2 or 3 fans", rivals "9 to 11":** why a range is never said. Next: show it, trophies lie face down until they are won.
+4. **The final:** match prize and cup look the same; no judge saw a result of rounds 6, 7 and the final. Show those first.
+5. **Not seen by a judge yet:** "+4 by figures", the rival of the final by name, "was their seventh name", sum of a bonus.
+6. **Rival's unseen cards:** "knocked off Triangle", which was in no row: 3 of 3. The line now says the rival takes two as well; "+2" behind the known cards is mute.
+7. **Families:** the coloured edges of cards are never explained: 2 of 3. Next: the edge in the colour of the word "family".
+8. **"held off 1" beside "knocked off 1":** 1 of 3 does not know the difference.
+9. **Free try with too many names:** 3 of 3 stumble over the button, also with "a free try: 8 names lose". Another way: no button there, the seventh name is shown once by itself.
+10. **"Stage 2 of 4" beside "Round 2 of 7":** 2 of 3. Next: "Lesson 2 of 4".
+11. "Yours beats the fallen ones": 2 of 3 think they are already beaten. "Swap four": 1 of 3. Names on my bench 15 px, lower half of the standings empty.
