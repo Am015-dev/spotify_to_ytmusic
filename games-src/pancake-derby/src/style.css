@@ -116,3 +116,5 @@ body[data-scr=title] :is(#top,#dock){visibility:hidden}body:not([data-scr=title]
 @media(max-width:430px){#score{min-width:0;flex:0 1 auto}[data-look] #seats .tok,#seats .tok{min-width:0;padding:0 2px;gap:2px}#seats .tok .who{width:28px}#seats.many,[data-look] #seats.many{display:grid;grid-template-columns:repeat(4,auto)}}
 /* hunt: the order line lets the tap through to a lit slice behind it */
 body:has(#spots .spot) #say{pointer-events:none}
+/* "More moves": a small plate of the griddle's iron (real/blend/props.py plank-2) */
+[data-look=real] #dock .ln{background:url(art/real/plank-2.webp) center/100% 100% no-repeat;box-shadow:none;border-radius:9px;filter:drop-shadow(3px 5px 5px #000a);text-shadow:0 1px 2px #000}
