@@ -36,7 +36,7 @@ NR.on('tick',dt=>{if(!G.live)return;
   const B=STILL.beam;if(B){if(B.n<(HARD?1:2))B.y+=(P.y-B.y)*Math.min(1,dt*7);if(B.fire>0){B.fire-=dt;if(!G.dead&&Math.abs(P.y-B.y)<BEAM_Y&&!B.hit){B.hit=1;hurt(B.dmg);}if(B.fire<=0)STILL.beam=null;}}});
 NR.on('beat',()=>{if(G.dead||!G.live)return;const B=STILL.beam;
   if(B){B.n++;if(B.n===(HARD?2:3)){B.fire=.3;AU.sfx('big');shake(5);}return;}
-  if(STILL.t>STILLF()+.6&&G.bc>=STILL.nb&&!G.boss){STILL.beam={y:P.y,n:0,fire:0,hit:0,dmg:1+(STILL.k>=1?1:0)+(STILL.t>STILLF()+14?1:0)};STILL.nb=G.bc+(STILL.k>=1?2:HARD?3:6)-(STILL.k>=.5&&!HARD?1:0);/* standing still: the lane comes more often and hits harder the longer you stay */AU.sfx('warn');}});   // 3 beats of beam + the gap
+  if(STILL.t>STILLF()+.6&&G.bc>=STILL.nb&&!G.boss&&!(window.FRM&&FRM.on())/* new flight: a beam across the street that no foe fires; the hunter shots and the discharge do its work */){STILL.beam={y:P.y,n:0,fire:0,hit:0,dmg:1+(STILL.k>=1?1:0)+(STILL.t>STILLF()+14?1:0)};STILL.nb=G.bc+(STILL.k>=1?2:HARD?3:6)-(STILL.k>=.5&&!HARD?1:0);/* standing still: the lane comes more often and hits harder the longer you stay */AU.sfx('warn');}});   // 3 beats of beam + the gap
 DRAW.mark(function(t){const B=STILL.beam;if(!B||G.dead)return;
   ctx.save();ctx.globalCompositeOperation='lighter';const lock=B.n>=(HARD?1:2),f=B.fire>0;
   if(f){ctx.globalAlpha=.95;ctx.fillStyle='#ffffff';ctx.fillRect(0,B.y-BEAM_Y*.5,W,BEAM_Y);ctx.globalAlpha=.5;ctx.fillStyle='#ff3050';ctx.fillRect(0,B.y-BEAM_Y,W,BEAM_Y*2);}
