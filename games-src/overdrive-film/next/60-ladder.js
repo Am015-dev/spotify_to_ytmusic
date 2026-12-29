@@ -187,7 +187,7 @@ function LAD_dress(W, m, base) {
   return { city: HUB.grp, t: 0, x: ox + tx * um, z: oz + tz * um, nx, nz, r: wid / 2, n: N, M: pick(M, 16), D: pick(D, 3), K: pick(K, 2), C: pick(C, 3) };
 }
 /* the game's halls are boxes with painted windows, all in a few big shapes whose numbers it throws away after loading: note place and colour of each box before that */
-const LAD_BOX = [];
+const LAD_BOX = LAD.box = [];
 SM_upload = (f => function () { if (LAD.step > 0 && HUB.grp) HUB.grp.traverse(o => { const k = o.isMesh && !o.isInstancedMesh && HUB.BM && Object.keys(HUB.BM).find(k => HUB.BM[k] === o.material), P = o.geometry && o.geometry.attributes.position; if (!k || k === 'glass' || k === 'roof' || k === 'plain' || !P || !P.array || o.geometry.index || P.count % 36) return;
   const C = o.geometry.attributes.color, p = P.array.slice(), c = C && C.array.slice(); o.updateMatrixWorld();
   for (let i = 0; i < P.count; i += 36) { const q = new THREE.BufferGeometry(); q.setAttribute('position', new THREE.BufferAttribute(p.subarray(i * 3, i * 3 + 108), 3)); if (c) q.setAttribute('color', new THREE.BufferAttribute(c.subarray(i * 3, i * 3 + 108), 3, C.normalized)); q.computeBoundingSphere(); const s = q.boundingSphere.center.clone().applyMatrix4(o.matrixWorld); LAD_BOX.push({ g: q, x: s.x, z: s.z, r: q.boundingSphere.radius, o, w: null }); } }); return f.apply(this, arguments); })(SM_upload);
@@ -211,11 +211,12 @@ function* LAD_look() {
   for (const b of LAD_G.on) if (b.t !== t0 && t0 - b.t < 20000 && b.city === HUB.grp && Math.hypot(b.x - x, b.z - z) < R + b.r) on.push(b);   // the game hides what is behind the camera: its walls keep their things for a while
   LAD_G.on = on;
 }
-function LAD_pack() {   // nearest walls first, until the list of blocks is full
-  const x = RO.x, z = RO.z, im = LAD_G.im, a = im.geometry.attributes, max = [7000, 5000, 1700, 1000][FILM.q] || 1700, near = LAD_U.uLadNear.value = FILM.q > 1 ? .7 : 1, least = FILM.q > 1 ? 84 : 0, e = camera.matrixWorld.elements, l = Math.hypot(e[8], e[10]) || 1, fx = -e[8] / l, fz = -e[10] / l, side = Math.tan(camera.fov / 114.6) * camera.aspect * 1.15; let n = 0, w = 0; LAD_G.fx = fx; LAD_G.fz = fz;
+function LAD_pack() {   // nearest walls first. Phone: when the list would run over, every wall gives up its small things before a wall further on loses its windows (15 walls used up all 1,000, the 16th stood bare)
+  const x = RO.x, z = RO.z, im = LAD_G.im, a = im.geometry.attributes, max = [7000, 5000, 1700, 1000][FILM.q] || 1700, near = LAD_U.uLadNear.value = FILM.q > 1 ? .7 : 1, steps = FILM.q > 1 ? [84, 100, 120, 150, 170, 260] : [0], see = [], e = camera.matrixWorld.elements, l = Math.hypot(e[8], e[10]) || 1, fx = -e[8] / l, fz = -e[10] / l, side = Math.tan(camera.fov / 114.6) * camera.aspect * 1.15; let n = 0, w = 0; LAD_G.fx = fx; LAD_G.fz = fz;
   for (const b of LAD_G.on) b.q = Math.hypot(b.x - x, b.z - z) - b.r; LAD_G.on.sort((p, q) => p.q - q.q);
-  for (const b of LAD_G.on) { if ((x - b.x) * b.nx + (z - b.z) * b.nz < -25) continue; const dx = b.x - e[12], dz = b.z - e[14], go = dx * fx + dz * fz; if (go < -b.r || Math.abs(dx * fz - dz * fx) - b.r - 10 > Math.max(0, go + b.r) * side) continue;
-    let c = b.n; while (c && (b.K[c * 2 - 1] * near < b.q - 20 || b.K[c * 2 - 1] < least)) c--; if (!c) continue; c = Math.min(c, max - n); if (c <= 0) break;   // walls that look away or stand outside the view and blocks too small at this distance stay out
+  for (const b of LAD_G.on) { if ((x - b.x) * b.nx + (z - b.z) * b.nz < -25) continue; const dx = b.x - e[12], dz = b.z - e[14], go = dx * fx + dz * fz; if (go < -b.r || Math.abs(dx * fz - dz * fx) - b.r - 10 > Math.max(0, go + b.r) * side) continue; b.c = b.n; see.push(b); }   // walls that look away or stand outside the view stay out
+  for (const least of steps) { let all = 0; for (const b of see) { let c = b.c; while (c && (b.K[c * 2 - 1] * near < b.q - 20 || b.K[c * 2 - 1] < least)) c--; all += b.c = c; } if (all <= max) break; }   // blocks too small at this distance stay out; the list of a wall begins with what is seen from farthest
+  for (const b of see) { const c = Math.min(b.c, max - n); if (!c) continue;
     im.instanceMatrix.array.set(b.M.subarray(0, c * 16), n * 16); im.instanceColor.array.set(b.C.subarray(0, c * 3), n * 3); a.aDim.array.set(b.D.subarray(0, c * 3), n * 3); a.aKind.array.set(b.K.subarray(0, c * 2), n * 2); n += c; w++; }
   for (const q of [im.instanceMatrix, im.instanceColor, a.aDim, a.aKind]) { q.clearUpdateRanges(); q.addUpdateRange(0, n * q.itemSize); q.needsUpdate = true; } im.count = n; LAD.st.walls = w; LAD.st.boxes = n;
 }

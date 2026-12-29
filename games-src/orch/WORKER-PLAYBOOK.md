@@ -7,6 +7,8 @@
 
 **JUDGES ARE A TO-DO LIST (owner, 29 Dec 02:51). Overrules "three rounds, then stop" everywhere:** each fault a judge names is a numbered line; repair, show the moment to a fresh judge, tick. Same way failed twice = another way. What stays open at the end goes into `OPEN.md` beside the report.
 
+**COST (owner, 29 Dec 09:00; PLAYBOOK-MISTAKES 6.16):** one judge a round, two rounds, then stop and report; no helpers of your own for what one command answers; stop at 400k tokens. Write the standard look into the game's source, never only into the test page. Nothing that wins less than the version online is pushed as finished.
+
 **PICTURES (owner, 29 Dec 02:00: "not 100 screenshots of the same spot, they all look identical, how are you going to spot mistakes"). Overrules every brief that asks for more, or for "a picture every 2 s":**
 - At most 8 pictures a round, each a DIFFERENT situation: start, moving, first enemy or choice, hit, most crowded moment, another place, win or loss, menu. Never the same spot twice, except one pair before | after.
 - Before you take one, write what could be wrong in it. After looking, write one line for each: what is wrong and where. "Nothing" for more than two = you picked the wrong moments; go where it is crowded, fast, dark, at the edge.
