@@ -1,0 +1,27 @@
+/* Nebula Aces film look: a blast is one body of fire and smoke, not cards. A ball, looked through step by step (22 steps on the phone, 34 on the laptop) in a cloud of numbers worked out once (48 x 48 x 48).
+   film-act.js gives the rows (place, size, age, seed), at most three at a time; ?vol=0 shows the rags of before. A picture of any moment can be asked for: nothing is kept from one to the next. */
+(X => { 'use strict'; if (!X || !X.on || !X.opt('vol')) return;
+  const N = 48, MAX = 3; let noise = null, pool = null;
+  function cloud() { const d = new Uint8Array(N * N * N * 2), h = (x, y, z, k) => { let a = Math.imul(x * 73 + y * 179 + z * 283 + k * 37 | 0, 0x9e3779b1); a = Math.imul(a ^ a >>> 15, 0x85ebca6b); return ((a ^ a >>> 13) >>> 0) / 4294967296; };
+    const G = [4, 8, 16, 32].map((f, k) => { const a = new Float32Array(f * f * f); for (let i = 0; i < a.length; i++) a[i] = h(i % f, Math.floor(i / f) % f, Math.floor(i / f / f), k); return [f, a]; });
+    const at = ([f, a], x, y, z) => { x *= f / N; y *= f / N; z *= f / N; const X0 = Math.floor(x), Y0 = Math.floor(y), Z0 = Math.floor(z), s = q => q * q * (3 - 2 * q), u = s(x - X0), v = s(y - Y0), w = s(z - Z0), g = (i, j, k) => a[((Z0 + k) % f * f + (Y0 + j) % f) * f + (X0 + i) % f], m = (p, q, t) => p + (q - p) * t; return m(m(m(g(0, 0, 0), g(1, 0, 0), u), m(g(0, 1, 0), g(1, 1, 0), u), v), m(m(g(0, 0, 1), g(1, 0, 1), u), m(g(0, 1, 1), g(1, 1, 1), u), v), w); };
+    for (let z = 0, i = 0; z < N; z++) for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const a = at(G[0], x, y, z), b = at(G[1], x, y, z), c = at(G[2], x, y, z), e = at(G[3], x, y, z), bil = q => Math.abs(q * 2 - 1); d[i++] = 255 * Math.min(1, .42 * a + .28 * (1 - bil(b)) + .18 * (1 - bil(c)) + .12 * e); d[i++] = 255 * Math.min(1, .5 * bil(b) + .32 * bil(c) + .18 * bil(e)); }
+    const t = new THREE.Data3DTexture(d, N, N, N); t.format = THREE.RGFormat; t.minFilter = t.magFilter = THREE.LinearFilter; t.wrapS = t.wrapT = t.wrapR = THREE.RepeatWrapping; t.unpackAlignment = 1; t.needsUpdate = true; return t; }
+  function build() { noise = cloud(); const g = new THREE.IcosahedronGeometry(1.03, 3); pool = Array.from({ length: MAX }, () => { const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ defines: { STEPS: V3.post ? 40 : 28 }, transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor,
+      uniforms: { n: { value: noise }, age: { value: 0 }, off: { value: new THREE.Vector3() }, sun: { value: new THREE.Vector3(0, 1, 0) }, pw: { value: 1 } },
+      vertexShader: 'varying vec3 vP,vC;void main(){vP=position;vC=(inverse(modelMatrix)*vec4(cameraPosition,1.)).xyz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+      fragmentShader: `precision highp sampler3D;uniform sampler3D n;uniform float age,pw;uniform vec3 off,sun;varying vec3 vP,vC;
+        // how much stands at p: a ball that swells and is torn by the cloud, hollow and in rags as it ages
+        float R(){return .16+.50*(1.-exp(-4.2*age));}
+        vec2 den(vec3 p){float r=length(p),rr=R()*(.50+1.05*smoothstep(.30,.72,texture(n,p/max(r,.05)*.13+off.zxy).r));rr=min(rr,.80);/* lobes: never a ball */vec3 q=p/(.35+rr)*.40+off;float a=texture(n,q).r,b=texture(n,q*2.7+a*.12+vec3(0.,-age*.05,0.)).r,c=texture(n,q*6.1).g;float w=(a-.50)*4.6+(b-.50)*2.6;float d=(rr-r)/rr*1.05+w-(c-.35)*.9-smoothstep(.20,1.55,age)*2.4;d-=smoothstep(.62,.98,r)*3.;
+          return vec2(clamp(d*1.7,0.,1.),clamp(1.0-r/rr*.80+(b-.5)*3.2+(.4-c)*.7,0.,1.));}
+        void main(){vec3 d=normalize(vP-vC);float b=dot(vC,d),c=dot(vC,vC)-1.,h=b*b-c;if(h<=0.)discard;h=sqrt(h);float t0=max(0.,-b-h),t1=-b+h,st=(t1-t0)/float(STEPS),t=t0+st*(.2+.6*fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))));
+          float cool=exp(-age*2.9),T=1.;vec3 C=vec3(0.);
+          for(int i=0;i<STEPS;i++){vec3 p=vC+d*t;vec2 v=den(p);if(v.x>.01){float s=den(p+sun*.16).x,s2=den(p+sun*.36).x,lit=exp(-(s*1.5+s2*1.6));float e=max(0.,v.y*v.y*cool*1.6-.075);/* heat: white, yellow, orange, dark red, then only smoke */
+              vec3 fire=vec3(1.,.30,.045)*e*2.4+vec3(1.,.62,.22)*pow(e,2.6)*4.2+vec3(.55,.05,.01)*smoothstep(.05,.30,e)*.5;vec3 soot=mix(vec3(.030,.029,.031),vec3(.085,.080,.078),v.y*.6);vec3 col=soot*(vec3(1.,.88,.74)*lit*2.6+vec3(.10,.17,.34)*(1.-.5*s))+fire*pw;
+              float k=1.-exp(-v.x*st*11.);C+=T*k*col;T*=1.-k;if(T<.02)break;}t+=st;}
+          float a=1.-T;gl_FragColor=vec4(C/max(a,.001),1.);
+          #include <colorspace_fragment>
+          gl_FragColor=vec4(gl_FragColor.rgb*a,a);}` })); m.frustumCulled = false; m.renderOrder = 7; m.visible = false; m.userData.nogrey = 1; V3.scene.add(m); return m; }); }
+  X.blast = { draw(L) { if (!pool) { if (!L.length) return; build(); } if (pool[0].parent !== V3.scene) for (const m of pool) V3.scene.add(m); L.sort((a, b) => a.g - b.g); for (let i = 0; i < MAX; i++) { const m = pool[i], q = L[i]; if (!(m.visible = !!q)) continue; const u = m.material.uniforms; m.position.set(q.at[0], q.at[1], q.at[2]); m.scale.setScalar(q.R); m.rotation.set(q.seed % 7, q.seed % 5, 0); m.updateMatrixWorld(); u.age.value = q.g; u.off.value.set(q.seed * .371 % 1, q.seed * .617 % 1, q.seed * .193 % 1); u.pw.value = V3.post ? 1 : .8; u.sun.value.copy(V3.key.position).sub(V3.key.target.position).normalize().applyQuaternion(m.quaternion.clone().invert()); } }, LIFE: 1.95 };
+})(window.XWF);

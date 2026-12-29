@@ -93,3 +93,13 @@ The open list of "people round 3, end" (commit 8bfd8c127). Bodies, faces, clothe
 `dome-sweet-dome/proof/faults/OPEN.md` 1, 5, 6, 8 (what threatens me, what do I choose) first; then 2 in stages, 3 signs only when asked, 7.
 ## PART RUMPUS-3 (rumpus-cup, page rumpus-lamp)
 `rumpus-cup/proof/judge/OPEN.md` 2, 3, 6, 5, 4, 7; first finish the figures of piles B and C in our own light (11 of 56 done, REPORT-2.md says how; in parts, push after every ten).
+
+# Sixth set, 05:18 UTC. Same rules as the third set; loops: see the fifth set. Clone is shallow: `git fetch --deepen=500 origin alex/brave-carson-rbpmlk` before the first merge.
+## PART NR-FOES-4 (nightrun flight, source files only; the street is `?sky=live` from 05:33 on)
+`nightrun/proof/distance/OPEN.md` 1 (targets of another kind: something to protect, to chase through, to shoot open, that shoots back only when I miss), 2 (a hull that reads as a plane from the front at 80 m: nose, two wings, tail, own colours, not orange scraps), 3 (frame colours explained once, by the game itself), 4, 5, 8, 6 (all ten bosses looked at). Nobody comes from behind.
+## PART NR-LIVE-4 (nightrun flight, `?sky=live`, source files only)
+1 before all: START AND COST. What does a phone load before the first picture, in MB and files, what of it before the first shot; the live game must start as fast as with `?sky=avenue` (measure both with a 20 Mbit/s line, processor slowed 4 times): small pictures first, the rest while one flies; when the graphics fail or stay under 25 pictures a second for 5 s, the lighter street comes by itself without a break. Then `nightrun/proof/live/OPEN.md`: 3, 18, near cars, pavements, black walls, ship "pasted on".
+## PART OD-RIVALS-3 (overdrive-film/next: 32-rivals.js, 35-race-feel.js, 47-feel.js, source files only; joins drivers and feel)
+`proof/hunt/OPEN-drivers.md` 1, 2, 3 and `OPEN-feel.md` 1, 2, 3, 4, 6. Six other drivers one can tell apart from behind: own braking point, own lane, own kind of attack; one of them always in the picture; the last 5 s are a duel I can see. One pace table at the end, all circuits. Strips to fresh judges: "another race?" 7.
+## PART CADETS-3 (clockwork-cadets, page clockwork-night)
+`clockwork-cadets/proof/live-2/OPEN.md` 3, 4, 5 and brightness (beetles dark on dark, named by the shelf worker) first; then 1 (own baked map for each suit, three materials) and 2 (recorded human push).

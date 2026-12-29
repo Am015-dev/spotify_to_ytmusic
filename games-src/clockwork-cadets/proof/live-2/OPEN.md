@@ -1,17 +1,21 @@
-# Open after 29 Dec 04:17 (start here)
-## From the list, word for word
-1. **"suits read as toys at 45 points: near camera for the watched moments (move, push, bite), fewer and larger plates for the wide view."**
-   Tried: near camera, larger plates, scanned tin, dirt in joints, longer legs, smaller heads, hands, ribbed wings. Judges still name wind-up keys, round bodies, thin or stubby legs, clean even colours.
-   Next way: model the four suits in Blender by script (true bevels, dents, cables, belts; fine shape into normal maps), smaller keys lying flat on the back, one worn main colour a suit plus bare steel. Bones and pivots: `N.PIV` in `src/night-plates.js` (0 body to 10 ankles).
-2. **"movement without weight: strip judged."**
-   Tried: slower steps, planted feet, knees and ankles, landing, dust, slanted camera, turning wheels, a cart that jerks. Walk and pusher have "some" weight, the cart "no".
-   Next way: springs from `knowledge/3d-look/2-movement.md` for cart and cage (cage swings later than the cart, stops with a jolt), crouch before the first shove, hands locked to a bar on the cart, wings and arms that lag. Code: `bones`, `pose`, `heart.tip` in `src/night.js`.
-## Named by the judges, not on the list
-3. Crowded turn (`many.jpg`): Fenja, heart and I stand in one column, tags cover bodies. Next way: thin the covering figure in the wide view too, tags beside the figure.
-4. First pick: six cards without names (`src/dock.js`, the small cards when there are more than fit). Next way: name under each card, as in later rounds.
-5. "You push the heart. The others guard it." while Dorrit pushes it (`JOB` in `src/table.js`).
-6. A beetle on the goal hides it; the green patch beside the goal explains nothing (mirror of the green sign).
-7. Saw: trail like white puffs, the struck beetle hidden. Heart: a smooth sticker in a detailed cage.
-8. While I am covering the one who acts I go glassy; the camera tries both sides first, but in that push neither was free.
-9. Not measured: speed on a real phone.
-10. `qa/hunt.cjs`, 1 of 2 last runs: slot "52replaces" in mission 3, press does nothing seen. Not explained.
+# Open after 29 Dec 05:05 (start here; second round: REPORT-2.md)
+## Look and movement, NOT PASSED
+1. **Look 3 of 10** (one fresh judge, before the redder beetles): "blocky toy figures, one rust texture over everything, soft smeared floor, weak shadows under the feet".
+   Tried: everything of the first round, then all four suits, cart and heart new from Blender (true bevels, lapped plates, packs, straps, small flat keys).
+   Next way: one own baked surface map per suit (dents, scratches, dirt where it gathers) instead of the shared tin of `tin()` in `src/night-glsl.js`; three clearly different materials; dark contact under each boot (`uOcc`); sharper floor. Pieces: `tools/suits-blender.py`.
+2. **Weight of the push: 4, 3, 3 of 10** (three fresh judges). "The cart shows no resistance", "body upright with feet together while the cart is a space ahead".
+   Tried: springs for cage and wings, hands on a rail, hold after the stop, deep lean before the start, late start of the cart, steps timed to the load, big swing (reads as rubber), small swing (reads as rigid; now in between, not judged).
+   Next way, not other numbers: a recorded human push (free licence) on the bones of `N.PIV`, arms with an elbow (the arm is one stiff piece now), two driving steps for one space. Strip: `tools/live-strip.js`.
+## Understanding
+3. First pick: names are there, what a card does stands there only after a touch. Judge: "picks blind". Next way: its reach drawn in the yard when touched, one suggested card in round 1.
+4. Nothing shows by itself where my line will take me; "Show my line" is overlooked.
+5. A beetle on the goal: the goal is seen now (four lamps), but not that the heart may run over the beetle and loses 1.
+6. Drains and oil are named only in rounds 1 and 2.
+7. While slotting: "level 2", "replaces" lie over the card pictures; partner rows, card, bin and slots at once.
+8. A partner is cut by the right edge in the wide view. The bitten suit hardly reacts.
+9. Top bar: the gear and its five bars have no name.
+## Found by the robot, about 1 run in 4, each once
+10. `qa/hunt.cjs`: the name "You" on the number 1 of a lit space (m2-small, SEED=2000); the heart's number on the word "Beetles" of the step bar during "Show my line" (m1, SEED=6000).
+11. The slot press without an answer ("52replaces", mission 3) did not come back in 9 other games. Found and repaired beside it: a second wrong press repeated the same words and nothing moved. Whether that was the same case is not proved.
+## Not measured
+12. Speed and loading on a real phone. The look file grew from 0.9 to 2.1 MB, the figures from about 11 to 23 thousand triangles each.
