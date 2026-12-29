@@ -64,7 +64,7 @@ const FILMV=window.FILMV=(()=>{
     if(F.di!==G.di){F.di=G.di;CITY.mood(MOOD.get(G.di));}return true;};
   const wall=(x,y,k,p,t)=>{if(SET.flash)CITY.flash(x,y,k,SET.flash===2?p:p*.4,t);};   // Settings > Flash intensity
   // the rows of one enemy (fields: top of film/actor-fleet.js); a gate is two pylons, its beams stay with PB.gate
-  const rows=(e,k,m,t,end)=>{const B=e.type==='boss',id=m.id,o={id,kind:k,end,hr:e.r*U,sq:!!(e.bq&&!e.bq.end&&e.bq.pay),arm:!!e.arm,act:m.now.act,to:[X(...m.now.to),Y(...m.now.to)],sh:m.sh,ldr:!!e.ldr,ph:e.ph||1,open:B&&BPL.k(e)>=1,foot:e.gnd?e.r*U:null};
+  const rows=(e,k,m,t,end)=>{const B=e.type==='boss',id=m.id,o={id,kind:k,end,hr:e.r*U,sq:!!(e.bq&&!e.bq.end&&e.bq.pay),arm:!!e.arm,act:m.now.act,to:[X(...m.now.to),Y(...m.now.to)],sh:m.sh,ldr:!!e.ldr,ph:e.ph||1,open:B&&BPL.k(e)>=1,foot:e.gnd?e.r*U:null,part:!!(e.carP||e.carC),src:e};
     if(k==='gate')return[-1,1].map(s=>push(Object.assign({},o,{id:id+(s<0?'u':'d'),up:s<0,len:ACTORS.bodyLen(k,150*U)}),e.x,e.gy+s*e.gap/2));
     const q=B?{w:e._dw||e.r*4,m:{}}:PURL.foeLen(e);o.len=ACTORS.bodyLen(k,q.w*U*(B?1:1.15));o.rot=q.m.rot?q.m.rot(e,t):0;return[push(o,e.x,e.y)];};
   // where the ship still has to go (finger, not yet there): it leans before the turn. View pixels

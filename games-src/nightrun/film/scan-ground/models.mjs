@@ -2,9 +2,10 @@
 //   node models.mjs <folder of models> <folder with node_modules/meshoptimizer>     then: python3 models-pics.py <folder of models>
 // props.bin: u32 length of the JSON, JSON [{n, hi:[firstVertex, vertices, firstIndex, indices], lo:[...]}], padding to 4, vertices (pos 3 x f32, normal 4 x i8, uv 2 x u16 of 1/65535), indices u16
 import fs from 'fs';import path from 'path';import {pathToFileURL,fileURLToPath} from 'url';
-const [,,SRC,MO]=process.argv,{MeshoptSimplifier:MS}=await import(pathToFileURL(path.resolve(MO,'node_modules/meshoptimizer/index.js')));await MS.ready;
+const [,,SRC,MO,OUT,ONE]=process.argv,{MeshoptSimplifier:MS}=await import(pathToFileURL(path.resolve(MO,'node_modules/meshoptimizer/index.js')));await MS.ready;
 // name, which nodes, triangles near and far
-export const M=[['wooden_crate_01',/./,2400,420],['trashbag',/./,1900,420],['exterior_aircon_unit',/_rusted$/,1500,300],['metal_trash_can',/_rust/,2000,420],['fire_hydrant',/_aged/,2200,420],['utility_box_02',/./,1500,320],['cardboard_box_01',/./,1300,260],['plastic_crate_02',/./,2600,700]];
+// with <out file> and '<name> <near> <far>': only that thing, into that file (used by ../../live/things.js)
+export const M=ONE?[ONE.split(' ')].map(([n,a,b])=>[n,/./,+a,+b]):[['wooden_crate_01',/./,2400,420],['trashbag',/./,1900,420],['exterior_aircon_unit',/_rusted$/,1500,300],['metal_trash_can',/_rust/,2000,420],['fire_hydrant',/_aged/,2200,420],['utility_box_02',/./,1500,320],['cardboard_box_01',/./,1300,260],['plastic_crate_02',/./,2600,700]];
 const mul=(q,v)=>{const[x,y,z,w]=q,t=[2*(y*v[2]-z*v[1]),2*(z*v[0]-x*v[2]),2*(x*v[1]-y*v[0])];return[v[0]+w*t[0]+y*t[2]-z*t[1],v[1]+w*t[1]+z*t[0]-x*t[2],v[2]+w*t[2]+x*t[1]-y*t[0]];};
 const VB=[],IB=[],H=[];let nv=0,ni=0;
 for(const[n,re,hi,lo]of M){const d=path.join(SRC,n),g=JSON.parse(fs.readFileSync(d+'/m.gltf')),bins=g.buffers.map(b=>fs.readFileSync(d+'/'+b.uri)),P=[],N=[],U=[],I=[];
@@ -19,4 +20,4 @@ for(const[n,re,hi,lo]of M){const d=path.join(SRC,n),g=JSON.parse(fs.readFileSync
   const v=Buffer.alloc(o.length*20);o.forEach((i,j)=>{for(let c=0;c<3;c++){v.writeFloatLE(P[i*3+c],j*20+c*4);v.writeInt8(Math.round(Math.max(-1,Math.min(1,N[i*3+c]))*127),j*20+12+c);}const w=x=>Math.round((x-Math.floor(Math.min(x,.99999)))*65535);v.writeUInt16LE(w(U[i*2]),j*20+16);v.writeUInt16LE(w(U[i*2+1]),j*20+18);});
   const ib=Buffer.alloc(ind.length*2);ind.forEach((x,j)=>ib.writeUInt16LE(x,j*2));VB.push(v);IB.push(ib);h[k]=[nv,o.length,ni,ind.length];nv+=o.length;ni+=ind.length;}
  H.push(h);console.log(n,h.size.join(' x '),'near',h.hi[3]/3,'far',h.lo[3]/3);}
-let j=Buffer.from(JSON.stringify(H));j=Buffer.concat([j,Buffer.alloc((4-j.length%4)%4,32)]);const l=Buffer.alloc(4);l.writeUInt32LE(j.length);const out=Buffer.concat([l,j,...VB,...IB]);fs.writeFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)),'props.bin'),out);console.log('props.bin',out.length>>10,'KB');
+let j=Buffer.from(JSON.stringify(H));j=Buffer.concat([j,Buffer.alloc((4-j.length%4)%4,32)]);const l=Buffer.alloc(4);l.writeUInt32LE(j.length);const out=Buffer.concat([l,j,...VB,...IB]);fs.writeFileSync(OUT||path.join(path.dirname(fileURLToPath(import.meta.url)),'props.bin'),out);console.log('props.bin',out.length>>10,'KB');
