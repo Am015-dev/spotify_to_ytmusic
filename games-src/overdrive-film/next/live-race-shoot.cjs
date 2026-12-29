@@ -1,5 +1,6 @@
 /* The first race on the phone (402x874, touch, middling robot on the buttons): one picture for each different situation, all out of ONE race, and numbers from every picture of the first 60 s.
    python3 build.py && node live-race-shoot.cjs <outdir> [query] [track=grand] [seed=3]    AT=<times.json of another run> = the same moments again; ONLY=slide,board */
+process.env.VIEW = process.env.SIZE || '402x874'; /* the page opens at the size of the picture: made larger later, the first picture was sometimes stretched */
 const { open, srv, chromium } = require('./drive-lab.cjs'), { BOT } = require('./robots.cjs'), fs = require('fs'), path = require('path');
 const [out, q = '', id = 'grand', seed = '3'] = process.argv.slice(2), [W, H] = (process.env.SIZE || '402x874').split('x').map(Number), PHONE = W < 600, AT = process.env.AT ? JSON.parse(fs.readFileSync(process.env.AT)) : null, ONLY = (process.env.ONLY || '').split(',').filter(Boolean);
 /* what makes a moment; the first picture of the race that fits is taken */
