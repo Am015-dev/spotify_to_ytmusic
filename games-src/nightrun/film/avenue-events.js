@@ -17,6 +17,8 @@ window.AVEV={gather({t,E,S,W3,put,body,lamp,add}){const P0=S.env.P;
   const g=t-(e.ping||-9);if(g<.16){const q=W3(e.x-62,e.py,0);put(q,q,2.2*(1-g/.16),[3,2.6,2.6],0);lamp(q,[1,.5,.5],2*(1-g/.16),8);}}
  // the line of my gun: red while the mirror is shut and I stand in it (it ends there and comes back), green when it is open
  if(e&&!e.dead&&e.x<930&&Math.abs(e.y-P0.y)<62){const o=!!e.open,b=W3(e.x-66,P0.y,0),c=o?mul(G0,.45):[1.9,.12,.10];put(W3(P0.x+60,P0.y,0),b,.10,c,2);if(!o){put(b,W3(P0.x+90,P0.y+(P0.y<e.y?-34:34),0),.10,c,2);put(b,b,1.1,c,0);}}
+ // the gap of a laser wall (counter.js): two green posts and a bar over and under them; nothing else in the street says where to go through
+ for(const w of CTR.walls){if(!w.gap||w.x>930)continue;const h=(w.gap.h||96)/2,y=w.gap.y,f=w.warn>0?.5:1,A0=W3(w.x,y-h,0),B0=W3(w.x,y+h,0);for(const q of[A0,B0])body('ball',q,up,.24,.24,2.6,mul(G0,f),6);for(const j of[-2.6,2.6])put(add(A0,up,j),add(B0,up,j),.14,mul(G0,.7*f),2);lamp(W3(w.x,y,0),[.2,1,.45],1.2*f,8);}
  // our transport: three green lamps above it = what it can still take; hit, they turn red for a moment
  const A=E.ally;if(A){const p=W3(A.x,A.y,-3),h=t-A.t<.5;for(let i=0;i<3;i++)body('ball',at(p,(i-1)*1.5,2.3),rt,.26,.26,.62,i<A.hp?h?[2.8,.3,.1]:G0:[.10,.10,.10],i<A.hp?6:2);if(h){const f=1-(t-A.t)/.5;put(p,p,4*f,[2.4*f,1.1*f,.3*f],0);lamp(p,[1,.5,.15],3*f,12);}
   // my ship feeds its shield: a green line from my nose to its tail and a shell of glass bars round it; not behind it: no line, no shell
