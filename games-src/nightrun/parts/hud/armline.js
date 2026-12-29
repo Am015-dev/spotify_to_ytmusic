@@ -30,7 +30,7 @@
   // the same words are not said twice: the hint line stays quiet about pick-ups
   {const tips=()=>AL.tips||(AL.tips=new Set([].concat(...Object.keys(PWK).map(k=>[PWK[k].tip,PWK[k].n].map(s=>HINT.short(say(s)))))));const sh=HINT.show;HINT.show=function(txt){if(running&&AL.on()&&(tips().has(this.short(txt))||/ LV\d/.test(txt)))return false;return sh.apply(this,arguments);};}
   // EMP: the rules take the shots at once; the picture lets each one stand until the front reaches it
-  const emp=ABIL.emp;ABIL.emp=function(){const b=G.eb.slice(),r=G.ab&&G.ab.rings.length,o=emp.apply(this,arguments);if(AL.on()&&G.ab.rings.length>(r||0)){const s=new Set(G.eb);AVARMS.gone(b.filter(q=>!s.has(q)));AL.say('EMP','their shots go out',AVARMS.COL.emp);AL.msg.t-=.5;}return o;};
+  const emp=ABIL.emp;ABIL.emp=function(){const b=G.eb.slice(),r=G.ab&&G.ab.rings.length,o=emp.apply(this,arguments);if(AL.on()&&G.ab.rings.length>(r||0)){const s=new Set(G.eb);AVARMS.gone(b.filter(q=>!s.has(q)));AL.say('EMP','their shots go out',AVARMS.COL.emp);AVARMS.Z.got=null;AL.msg.t-=.5;}return o;};
   // DASH pushes what is near aside (never a boss, a gate or what is not yet in the fight); it hurts nobody
   NR.on('tick',dt=>{if(!G||!G.live||G.dead||!(P.dashT>0)||!AL.on())return;for(const e of G.en){if(e.type==='boss'||e.type==='gate'||e.gr||e.hp<=0||e.dying)continue;const dx=e.x-P.x,dy=e.y-P.y,l=Math.hypot(dx,dy)||1,R=95+(e.r||14);if(l>R)continue;const f=420*dt*(1-l/R);e.x+=dx/l*f;e.y=clamp(e.y+dy/l*f,20,H-20);}});
   // the buttons answer under the finger

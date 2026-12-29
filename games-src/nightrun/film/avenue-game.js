@@ -61,7 +61,7 @@ void main(){vec2 u=v*.5+.5;vec4 a=texture(S,u);vec3 r=normalize(fw+rx*v.x+uy*v.y
 ${SHOT?` {float z=max(-r.z,.05),x=abs(r.x/z),y=r.y/z,w=mix(.030,.013,smoothstep(.02,.30,y)),fa=smoothstep(230.,380.,a.a);if(r.z<0.){c+=gA*1.1*exp(-length(vec2(x*1.3,y))*10.)*smoothstep(70.,380.,a.a);
   float tw=smoothstep(w+.0025,w,x)*step(.0,y)*step(y,.34)*(1.-step(x,.013)*step(y,.035))*fa;c=mix(c,vec3(.006,.008,.014),tw*.9);c+=tw*(gB*1.6*step(.62,fract(y*46.))*step(x,w*.72)+gB*3.*smoothstep(w-.004,w-.001,x));
   c+=mix(gB,vec3(1.),.6)*4.*fa*(exp(-x*620.)*step(.035,y)*smoothstep(.62,.30,y)+smoothstep(.016,.013,x)*step(0.,y)*step(y,.035)*.8);}}`:''}
- if(EW.w>0.){float ed=length((P-EW.xyz)*vec3(1.,.6,1.))-EW.w,b=exp(-ed*ed*.035);c*=mix(1.,.10,EK*smoothstep(1.,-7.,ed));c+=(vec3(.10,.24,.46)+c*vec3(2.,3.6,6.))*b*min(EK,1.);}   // EMP: a front of light on walls and road, dark lamps behind it
+ if(EW.w>0.){float ed=length((P-EW.xyz)*vec3(1.,.6,1.))-EW.w,b=exp(-ed*ed*.035);c*=mix(1.,.10,EK*smoothstep(1.,-7.,ed));c+=(vec3(.05,.13,.27)+min(c,vec3(.5))*vec3(1.,2.2,4.))*b*min(EK,1.)*smoothstep(4.,22.,EW.w);}   // EMP: a front of light on walls and road, dark lamps behind it
  vec3 d=P-fl.xyz;c+=fc*fl.w*(.25+c*3.)*40./(40.+dot(d,d));
  vec4 z=VP*vec4(P,1.);gl_FragDepth=clamp(z.z/z.w*.5+.5,0.,.999999);o=vec4(c,1);}`;
 // a hit on my hull: burnt plates round the point, glowing at first
