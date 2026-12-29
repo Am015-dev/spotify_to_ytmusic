@@ -25,7 +25,8 @@ const PAGE = async () => { const F = window.FOOT; __mnr.RET.tale = false; let sd
     const h = Math.abs(a[1] - b[1]), wd = h * innerHeight / innerWidth * .36; return [a[0] - wd / 2, b[1], a[0] + wd / 2, a[1], a[2]]; };
   H.honest = (S, i) => { const P = S.P; P.hp = P.max; const e = S.E.filter(e => !e.dead).sort((a, b) => Math.abs(a.x - P.x) - Math.abs(b.x - P.x))[0], b = S.way && S.way.bar.find(b => b.x > P.x && b.x - P.x < 75);
     if (!e) i.r = 1; else { const d = Math.abs(e.x - P.x); P.facing = e.x > P.x ? 1 : -1;
-      if ((e.tele > 0 || /^(wind|bash)$/.test(e.state)) && d < 130) { i.guard = 1; i.guardP = S.gd && S.gd.on ? 0 : 1; } else if (e.id === 'heavy' && e.state === 'charge' && d < 150) { i.dash = 1; i.dashP = S.time % .3 < .04 ? 1 : 0; }
+      const sh = S.E.find(q => !q.dead && q.id === 'guard' && !q.open && Math.abs(q.x - P.x) < 400);   // the shield man: GUARD on his dip and at no other moment, a wrong press jams it
+      if (sh && sh._dip) { P.facing = sh.x > P.x ? 1 : -1; i.guard = 1; i.guardP = S.gd && S.gd.on ? 0 : 1; } else if (!sh && (e.tele > 0 || /^(wind|bash)$/.test(e.state)) && d < 130) { i.guard = 1; i.guardP = S.gd && S.gd.on ? 0 : 1; } else if (e.id === 'heavy' && e.state === 'charge' && d < 150) { i.dash = 1; i.dashP = S.time % .3 < .04 ? 1 : 0; }
       else if (d < 70) { if (S.time % .4 < .04) i.melee = i.meleeP = 1; } else if (d < 420) { i.fire = 1; if (e.z != null && P.z != null && Math.abs(e.z - P.z) > .1) i[e.z > P.z ? 'd' : 'u'] = 1; if (P.bombs && S.time % 2 < .04 && d < 250) i.bomb = i.bombP = 1; } else i[P.facing > 0 ? 'r' : 'l'] = 1; }
     if (b && P.onGround && i.r) i.jumpP = 1; if (b || !P.onGround) i.jump = i.r; };
   // what may never happen, looked at after every step

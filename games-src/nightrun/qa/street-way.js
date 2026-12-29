@@ -22,7 +22,7 @@ const BOT = (kind) => { const no = kind.split('-')[1] || '', F = FOOT, R = Math.
     for (const q of live) if (!(q.tele > 0)) q._tk = 0;
     if (S._tt > S.time) { if (S._to < P.z - .03) I.u = 1; else if (S._to > P.z + .03) I.d = 1; }   // one step aside, then he stays there
     for (const q of live) q._tl = q.tele > 0 || q.state === 'pop';
-    if (g && (g.state === 'wind' || g.state === 'bash') && react(g, 'w' + (g._n = g.state === 'wind' && g.sT < .03 ? (g._n | 0) + 1 : g._n | 0))) { face(g); if (no !== 'guard') P1(I, 'guard'); return; }
+    if (g && !g.open && g._dip) { face(g); if (no !== 'guard') P1(I, 'guard'); return; }
     if (h && h.state === 'charge' && react(h, 'c' + (h._n = h.sT < .03 ? (h._n | 0) + 1 : h._n | 0)) === true || h && h.state === 'charge' && seen.get(h) && seen.get(h).go && Math.abs(h.x - P.x) < 120) { face(h); if (Math.abs(h.x - P.x) < 150 && no !== 'dash') P1(I, 'dash'); return; }
     if (no !== 'bomb' && pk.length >= 3 && P.bombs > 0 && Math.abs(pk[1].x - P.x) < (F.ROOM ? 340 : 275) && Math.abs(pk[1].x - P.x) > (F.ROOM ? 200 : 130) && !S.bombsL.length && react(pk[0], 'b')) { face(pk[1]); P1(I, 'bomb'); return; }
     const dog = live.find(q => q.id === 'shound'), nj = live.find(q => q.id === 'sninja');

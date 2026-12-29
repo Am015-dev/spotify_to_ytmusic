@@ -30,6 +30,10 @@ F.WAY={BEATS,PXM,barX:BEATS.filter(b=>b.bar).map(b=>b.bar)};
 RET.overdrive=false;F.SH.CALL0=1e9;F.SH.HPK.rusher=10/3;F.SH.HPK.gunner=4;F.SH.LUNGE=0;F.S3.GCD=.6;F.SH.FRONT=-.2;Object.assign(F.GD,{TIRED:1e9,TURN:.35,SPD:110,CD:1.8});FE.guard.hp=8;
 F.S3.T.boss=F.S3.T.peakT=1e6;   // no clock: the boss comes when Kai stands at the end of the road
 for(const id of ['rusher','gunner','heavy','guard','shound','sninja'])FE[id].dropP=0;
+/* The shield man (owner 28 Dec: he went down to random presses): he opens only to a GUARD raised in his warning, DIP seconds after it starts, shown by his dip. A press at another moment jams the guard JAM s. Closed, nothing hurts him; one opening takes half of him. */
+const DIP=[.25,.6],JAM=2.5,warn=e=>e._rm&&e._rm.ph==='hold'?F.S.time-e._rm.h0:e.state==='wind'&&!(e._rm&&F.S.time-e._rm.h0<1.9)?e.sT:-1;
+{const h0=FE.guard.onHit;FE.guard.onHit=function(e,d,env,hit){if(e.state==='dead')return;if(e.open){if(e._floor>0&&e.hp<=e._floor){e.hp=e._floor;e.openT=0;}return;}
+  if(hit&&hit.melee)env.P.x-=env.P.facing*40;h0.call(this,e,d,env,{x:e.x+e.facing*99});};}
 {const p0=FE.guard.pose;FE.guard.pose=e=>e.open&&e.state!=='dead'?'hit':p0(e);}
 IN.PROPD.jumpbar={hp:1e9,w:46,h:27,c:'#7a5a30',dr:[]};IN.PROPD.goal={hp:1e9,w:70,h:84,c:'#405060',dr:[]};
 const pic=n=>{const q=window.FA&&FA._pic?FA._pic('foot/'+n+'.webp'):null;return q&&q.width?q:null;};
@@ -91,6 +95,7 @@ ST.hook.step=function(S,dt,env){const pr=S.pr;if(S.way)S.pr=pr.filter(solid);   
   for(const p of S.pk)if(abs(p.x-P.x)<90)p.z=P.z;
   /* guard holds as long as the key does (1.5 s at most; before the shield man until his blow has come: who raised it when the line said so stood bare again when it landed) */
   const g=S.gd;if(g){g.cap=1;if(!g.on)g._h=null;else{if(g._h==null)g._h=S.time;if(I.guard&&(S.time-g._h<1.5||F.ROOM&&S.E.some(e=>e.id==='guard'&&!e.dead&&!e.open&&(e._rm&&e._rm.ph==='hold'||/^(wind|bash)$/.test(e.state)))))g.t0=Math.max(g.t0,S.time-.3);}}
+  if(g){if(g.on&&!W.gon){const e=S.E.find(q=>!q.dead&&q.id==='guard'&&q.seen&&!q._hid&&!q.open&&abs(q.x-P.x)<400);if(e){const h=warn(e);if(h>=DIP[0]&&h<DIP[1])e._par=1;else{g.on=0;g.cd=JAM;}}}W.gon=g.on;}
   /* the knife carries him to the foe in front of him (up to 90) */
   if(P.mel>(W.pm||0)+1e-6){W.kn=S.E.filter(e=>!e.dead&&!e.boss&&IN.hittable(e)&&(e.x-P.x)*P.facing>0&&abs(e.x-P.x)<125).sort((a,b)=>abs(a.x-P.x)-abs(b.x-P.x))[0]||null;}W.pm=P.mel;
   if(W.kn&&P.mel>0&&!W.kn.dead){const d=(W.kn.x-P.x)*P.facing-30;if(d>0)P.x+=P.facing*Math.min(d,700*dt);}
@@ -99,7 +104,7 @@ ST.hook.step=function(S,dt,env){const pr=S.pr;if(S.way)S.pr=pr.filter(solid);   
     if(e.id==='gunner'&&e.seen&&!e._gs){e._gs=1;e.cd=.35;e.grace=0;}   // his first shot is not wasted off the picture
     if((e.id==='guard'||e.id==='rusher')&&(e.state==='bash'||e.state==='lunge')&&!(P.dash>0)){const n=e.id==='guard'?62:16;if(e._gx==null)e._gx=sgn(e.x-P.x);if((e.x-P.x)*e._gx<n)e.x=P.x+e._gx*n;}else e._gx=null;   // a blow stops at Kai: it does not slide through him unharmed (runners hung on him forever), it never bares the shield man's back
     if(e.id==='guard'&&e.open&&S.time>e.openT){e.open=0;e.cd=.6;}
-    if(e.id==='guard'){if(e.open)e._cb=e._nb=0;else if(e.state==='wind'){if(S.gd&&S.gd.on)e._tg=1;}else if(e.state==='bash')e._cb=1;else if(e._cb){e._cb=0;const tg=e._tg;e._tg=0;if(tg&&(e._nb=(e._nb||0)+1)>=3){e._nb=0;e.open=1;e.openT=S.time+3;}}}   // who lets go of GUARD a moment too early could never hurt him: after his third blow against a GUARD that was tried he stumbles and stands open (who does nothing still loses)
+    if(e.id==='guard'){const h=warn(e);e._dip=h>=DIP[0]&&h<DIP[1];if(e.open||e.state==='rest')e._par=0;}
     if(e.id==='guard'&&e.open){e.state='rest';e.sT=0;e.tele=0;}
     if(e.id==='heavy'){const far=Math.min(300,vw*.52),d=abs(P.x-e.x),s=sgn(P.x-e.x);
       if(e.state==='stun'&&!e._thru){e.state='walk';e.sT=0;e.cd=1.4;}   // the edge of the picture does not open him
@@ -117,8 +122,8 @@ ST.hook.step=function(S,dt,env){const pr=S.pr;if(S.way)S.pr=pr.filter(solid);   
   return r;};
 /* a fight holds the camera here, not with foot.js's S.lock: on a portrait phone that lock pins Kai at one place (menus/tidy.js) and a dash goes nowhere */
 const bk0=F.look.back;F.look.back=function(S){const w=bk0.apply(this,arguments);return on()&&S.way&&S.way.lock?S.way.lock.cam:w;};
-const gh0=F.guardHit;F.guardHit=function(n,fromX,src){const r=gh0.apply(this,arguments),S=F.S;if(r&&on()&&src==='mel:guard'&&S.way){const e=S.E.filter(q=>!q.dead&&q.id==='guard').sort((a,b)=>abs(a.x-S.P.x)-abs(b.x-S.P.x))[0];
-    if(e&&!e.open){e.open=1;e.openT=S.time+3;S.gd.m=1;S.way.log.block++;learnt(S.way,'guard');IN.hitstop(70);IN.sfx('big');}}return r;};
+const gh0=F.guardHit;F.guardHit=function(n,fromX,src){const r=gh0.apply(this,arguments),S=F.S;if(on()&&src==='mel:guard'&&S.way){const e=S.E.filter(q=>!q.dead&&q.id==='guard').sort((a,b)=>abs(a.x-S.P.x)-abs(b.x-S.P.x))[0];
+    if(e&&!e.open&&e._par){e._par=0;e.open=1;e.openT=S.time+3;e._floor=e.hp-FE.guard.hp/2;S.gd.m=1;S.way.log.block++;learnt(S.way,'guard');IN.hitstop(70);IN.sfx('big');return r||1;}}return r;};
 const hf0=F.hitFeel;F.hitFeel=function(e,d,src){if(hf0)hf0.apply(this,arguments);const S=F.S;if(!on()||!S.way||!src)return;if(!src.melee&&src.pierce&&d>=7&&(e.id==='rusher'||e.id==='gunner'))e.hp=0;if(e.open&&e.id==='guard'||e.state==='stun'&&e.id==='heavy')S.way.hn=(S.way.hn|0)+1;if(S.way.hn>5)learnt(S.way,'hit');if(src.melee&&e.id==='rusher'){e.hp=0;S.way.log.stab++;learnt(S.way,'knife');}};
 const bo0=F.post;F.post=function(S,dt){if(bo0)bo0.apply(this,arguments);if(!on()||!S.way)return;const P=S.P,W=S.way;S.note.t=0;
   for(const e of S.E)if(e.id==='gunner'&&!e.dead){if(e.tele>0){if(e._lz==null)e._lz=P.z;if(!(F.ROOM&&e._rm))e.z+=clamp(e._lz-e.z,-5*dt,5*dt);e._la=S.time;}else if(!(S.time-e._la<.7))e._lz=null;}   // his line is fixed the moment he aims
