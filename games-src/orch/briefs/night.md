@@ -49,3 +49,23 @@ List = `games-src/rumpus-cup/proof/judge/OPEN.md`, 2 to 7. 1 waits for the owner
 
 ## PART HOARD-3 (hoardbreakers, page hoardbreakers-new)
 List = `games-src/hoardbreakers/proof/live/OPEN.md`: 1, 2, 7 first (one lit choice, nobody under a panel, a sentence one understands), then 3 and 4 (shadows, walls that meet the floor), 5, 9. Report `REPORT-3.md` in the same folder, test page renewed.
+
+# Third set, 04:27 UTC. Every PART: its list is the OPEN file named; a way named as tried is not tried again; show the final state to a fresh judge; new open points into the same OPEN file.
+## PART NR-FOES-3 (nightrun flight, source files only)
+`nightrun/proof/distance/OPEN.md`, in the order 1, 3, 2, 5, 6. Nobody ever comes from behind or stands behind the ship (owner). 3 = one EVENT every 10 s that changes what I do: a low group between the cars, a carrier across the street, a tunnel, a chase of one marked foe, a light that fails. Foes at 80 m read as aircraft: solid engine and gun lights. Enemy shots at least 1.2 s on their way (measured 29 Dec 03:58: least .6). Pick-ups say what they are by shape.
+## PART NR-GUNS-2 (nightrun flight, source files only)
+`nightrun/proof/live/REPORT-guns.md`, "Faults first": 1 before all: the upgraded ship must be stronger but not have it easy: hits a minute of the strong ship at least 60 % of the plain one's in stages 3, 7, 11, clear rate as before the rule within 5 points (knobs LV, RUN, PERK in parts/weapons/guns.js, or tougher foes for a stronger ship if the game has that rule already). Then 3, 5, 6, 7 (each weapon recognised by a stranger in one second).
+## PART NR-BLOWS-2 (nightrun on foot, source files only)
+`nightrun/proof/foot-shot/OPEN.md`, 1, 2, 3, 5, 6, 8, 9. Decision on 5: the hit may come up to .15 s after the press. NR-STEP brings recorded clips, NR-FIGHTS places and camera.
+## PART NR-MEN-2 (nightrun on foot, source files only)
+The open list of "people round 3, end" (commit 8bfd8c127). Bodies, faces, clothes, weapons; not movement.
+## PART NR-LIVE-3 (nightrun flight, `?sky=live`, source files only)
+`nightrun/proof/live/OPEN.md` and the open lines in `REPORT-street.md`: 1 (no lit sign where the foes fly), 17, 15, 16, 3, 5, 12. Goal: wins the blind pair against `?sky=avenue` 4 of 5 with three judges; then line one of the report says SWITCH.
+## PART OD-TRACKS-3 (overdrive-film/next, source files only)
+`overdrive-film/next/proof/game/OPEN.md`, worst first. OD-CITY-3 works on 89-live-city.js, OD-FEEL-2 on 43 and 47.
+## PART CADETS-2 (clockwork-cadets, page clockwork-night)
+`clockwork-cadets/proof/live-2/OPEN.md`: 5, 4, 6, 10 (understanding) first, then 1 with Blender and 2 (weight), 3, 7, 8. SHELF-LOOKS prepares the same game for the shelf: merge often.
+## PART CRUMB-2 (crumb-robbery, page of the same name)
+`crumb-robbery/proof/light/OPEN.md`: 5 (which cars can I reach) first, then 1, 3, 4, 2, and the sentence "or more".
+## PART DOME-3 (dome-sweet-dome, page of the same name)
+`dome-sweet-dome/proof/faults/OPEN.md`: 1, 2, 7 (understanding) first, then 3, 5, 6, 4, 8, 9.

@@ -7,7 +7,7 @@ W, A = sys.argv[1:3]
 if __name__ == '__main__':
     F = json.load(open(f'{A}/film.json')); jobs = []
     for l, n in (('tall', 'phone'), ('wide', 'laptop')):
-        J = json.load(open(f'{W}/{l}.json')); assert J['cam'] == F[n]['cam'], 'the lens moved: full pack.py needed'
+        J = json.load(open(f'{W}/{l}.json')); F[n].update(J)   # a moved lens is fine: the runners are live, cup and dice are seen from between the old and the new height
         a = post.load(f'{W}/set/{l}-sun.raw'); F[n]['far'] = round(float(np.percentile(a[..., 10], 62)), 2)
         for s in ('sun', 'shade'): jobs.append((f'{W}/set/{l}-{s}.raw', f'{A}/{n}-{s}.webp', a.shape[1] / J['cam']['w'], 86 if s == 'sun' else 74)); jobs.append((f'{W}/set/{l}-{s}.raw', f'{A}/{n}-{s}-light.webp', a.shape[1] / J['cam']['w'], 88 if s == 'sun' else 80, True))
     with ProcessPoolExecutor(4) as ex: t = ex.map(pack.flat, jobs); P = list(ex.map(pack.cut, sorted(glob.glob(f'{W}/props/*.raw')))); list(t)

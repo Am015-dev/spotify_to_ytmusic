@@ -68,3 +68,6 @@
 .lamp .fig::before{content:"";position:absolute;left:3%;right:3%;top:44px;height:15px;border-radius:50%;background:radial-gradient(#f0b53a 45%,#b9761c 72%);box-shadow:0 2px 3px #0009}.lamp .fig.over::before{background:radial-gradient(#ff5a3c 45%,#a81c0c 72%)}
 .lamp .fig .fi{width:min(54px,118%);height:auto;aspect-ratio:1;top:auto;bottom:29px;left:50%;margin-left:0!important;transform:translateX(-50%)}.lamp .fig .fi.tw{top:auto;left:50%}.lamp .fig .fi.tw2{transform:translate(calc(-50% + 9px),-6px)}.lamp .fig .fi.tw3{transform:translate(calc(-50% + 17px),-11px)}
 .lamp [data-step=pick] #app:has(.pi.on) .own{visibility:hidden}.lamp [data-step=pick] #app:has(.pi.on) .sel .own{visibility:visible}}
+/* hunt: a long name stays inside its place on the shelf */
+.lamp .offer .nm.long{font-size:12.5px;letter-spacing:-.04em}.lamp .own{font-size:12.5px}
+@media(min-width:900px){.lamp .own{top:-4px;font-size:14px}.lamp .fig.over{background:radial-gradient(closest-side at 50% 58%,#ff5a3ccc 50%,#ff5a3c00)}.lamp .fig.free{visibility:hidden}}

@@ -54,3 +54,4 @@
   :is([data-now=throw],[data-now=draw]) #mat{position:absolute;right:0;bottom:0;min-height:0;height:0;visibility:hidden}:is([data-now=throw],[data-now=draw]) #mat>:not(.store){display:none}
 }
 @media (max-height:700px) and (max-width:899px){#game{--cw:clamp(42px,12.2vw,47px)}#hand{height:var(--row)}}
+#hand.later .cd.lit{box-shadow:0 0 0 1.5px #ffd35a80}
