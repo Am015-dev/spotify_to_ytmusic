@@ -11,11 +11,12 @@
   window.LIVEGAME = { on: true, load: gl => { if (!begun) { begun = true; build(gl).catch(e => bad = e); } if (bad) throw bad; return at; }, ready: () => at === 1,
     draw: (v, met, t, D, hulls, k, bd = 0) => { const S = L.S, P2 = w.len * 2, off = Math.floor(met / P2) * P2, z0 = met - off, live = p => [p[0], p[1], z0 - p[2]]; S.k = k; L.rebind();
       // the four strongest lights of the fight fall on road and walls: engine, shots, fire
-      const lamps = D.slice().sort((a, b) => b[2] * b[3] - a[2] * a[3]).slice(0, 4).map(([p, c, q, r]) => ({ p: live(p), c: c.map(x => x * q * 26), r: r * 3.2 }));
+      const lamps = D.slice().sort((a, b) => b[2] * b[3] - a[2] * a[3]).slice(0, 4).map(([p, c, q, r]) => ({ p: live(p), c: c.map(x => x * q * 26), r: r * 3.2 })), my = hulls.find(a => a.a.me);
+      if (my) { const p = live(my.p); lamps.splice(3, 1); lamps.unshift({ p: [p[0], p[1] - 2, p[2] - 7], c: [230, 104, 34], r: 46 }); }   // the fire of my engines always falls on the road and on the cars under it
       const eye = live(v.eye), f = flip(v.fw), cars = L.traffic(w, met, t, met - v.eye[2], false); for (const o of cars.list) o.m[14] -= off;
       const lines = cars.lines.map(l => ({ ...l, a: [l.a[0], l.a[1], l.a[2] - off], b: [l.b[0], l.b[1], l.b[2] - off] }));
-      L.draw({ eye, at: eye.map((x, i) => x + f[i]), up: flip(v.up), fov: Math.atan(v.ty) * 360 / Math.PI, t, lamps, lines, cars: cars.list, only: true, bend: [bd, 150] }, hulls.map(a => ({ m: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, ...live(a.p), 1], me: a.a.me, kind: '', size: a.m.len * a.z * .5 }))); },
+      L.draw({ eye, at: eye.map((x, i) => x + f[i]), up: flip(v.up), fov: Math.atan(v.ty) * 360 / Math.PI, t, lamps, lines, cars: cars.list, only: true, bend: [bd, 150], haze: .6 }, hulls.map(a => ({ m: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, ...live(a.p), 1], me: a.a.me, kind: '', size: a.m.len * a.z * .5 }))); },
     // the colour the signs beside my ship throw on its left and on its right side; k = the painted stretch of the old avenue, keeps a little of it where no sign stands
-    side: (d, k) => { const S = L.S, x = S.hero[0], c = k.map(v => v * .3); for (let i = 0; i < 4; i++) if ((S.np[i * 4] - x) * d > 0) for (let j = 0; j < 3; j++) c[j] += S.nc[i * 4 + j] * .16; const r = c[0]; if (r > c[2] && c[1] < r * .4) { const pink = c[2] > r * .32; c[1] = r * (pink ? .24 : .44); if (pink) { c[2] = r; c[0] = r * .5; } } /* no red here either, see KEEP in avenue-game.js */ const m = Math.max(...c, 1.4) / 1.4; return c.map(v => v / m); },
+    side: (d, k) => { const S = L.S, x = S.hero[0], c = k.map(v => v * .3); for (let i = 0; i < 4; i++) if ((S.np[i * 4] - x) * d > 0) for (let j = 0; j < 3; j++) c[j] += S.nc[i * 4 + j] * .5; const r = c[0]; if (r > c[2] && c[1] < r * .4) { const pink = c[2] > r * .32; c[1] = r * (pink ? .24 : .44); if (pink) { c[2] = r; c[0] = r * .5; } } /* no red here either, see KEEP in avenue-game.js */ const m = Math.max(...c, 3.6) / 3.6; return c.map(v => v / m); },
     tex: () => ({ c: L.S.b.t, d: L.S.a.d, ex: L.S.ex }), stat: () => L.S.stat };
 })();
