@@ -1,7 +1,7 @@
 // aim.js: what the cup is about (RCAim): four pictures in a row, the window with them, and the short line "round, my fans, trophy" for the match.
 window.RCAim = (function () { 'use strict';
 var A = RCArt, two = function () { var S = RCGame.S; return !!S && S.G.p.length === 2; };
-function strip() { var L = [['<span class="fs">' + ['goose', 'beginner', 'captain'].map(function (i) { return A.fig(i); }).join('') + '</span>', 'You pick the team'], ['<span class="vsf">' + A.fig('captain') + A.fig('beginner') + '</span>', 'It fights by itself'], [A.cup(), 'A win brings fans'], ['<span class="fcs">' + A.face('you') + A.cup() + '</span>', two() ? 'Most fans win the cup' : 'The best two play for the cup']];
+function strip() { var L = [['<span class="fs">' + ['goose', 'beginner', 'captain'].map(function (i) { return A.fig(i); }).join('') + '</span>', 'You pick the team'], ['<span class="vsf">' + A.fig('captain') + A.fig('beginner') + '</span>', RCMatch.HAND ? 'You turn its cards' : 'It fights by itself'], [A.fan(), 'A win brings fans'], ['<span class="fcs">' + A.face('you') + A.cup() + '</span>', two() ? 'Most fans win the cup' : 'The best two play for the cup']];
   return '<ol class="aim">' + L.map(function (x, i) { return '<li><i>' + (i + 1) + '</i><span class="ap">' + x[0] + '</span><b>' + x[1] + '</b></li>'; }).join('') + '</ol>'; }
 function now() { var f = RCGame.facts(); return f.fin ? 'The final: the winner takes the cup.' : 'Round ' + f.r + ' of 7. The winner takes a hidden trophy: ' + f.prize + ' fans.'; }
 function short() { var f = RCGame.facts(); return f.fin ? 'The final' : 'Round ' + f.r + ' of 7'; }

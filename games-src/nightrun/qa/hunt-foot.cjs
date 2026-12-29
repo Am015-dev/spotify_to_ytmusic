@@ -20,7 +20,8 @@ const PAGE = async () => { const F = window.FOOT; __mnr.RET.tale = false; let sd
   H.bot = f => F.ctl = f && ((S, inp) => { for (const k of KEYS) inp[k] = 0; f(S, inp); });
   // where a body is in the picture: [left, top, right, bottom, metres deep], 0..1
   H.box = (e, hgt = 1.8) => { const V = AVST.V, P = F.S.P, SC = P.x / V.hx, LANE = STREETPLACE.LANE, dr = AVST.seen && AVST.seen(e), x = dr ? dr[0] : e.x / SC, z = dr ? dr[1] : -LANE + (e.z == null ? 1 : e.z) * 2 * LANE, m = V.VP,
-      at = y => { const q = j => m[j] * x + m[4 + j] * y + m[8 + j] * z + m[12 + j], w = q(3); return w > .1 ? [q(0) / w * .5 + .5, .5 - q(1) / w * .5, w] : null; }, a = at(0), b = at(hgt); if (!a || !b) return null;
+      at = y => { const q = j => m[j] * x + m[4 + j] * y + m[8 + j] * z + m[12 + j], w = q(3); return w > .1 ? [q(0) / w * .5 + .5, .5 - q(1) / w * .5, w] : null; }, up = e._up || 0, a = at(up), b = at(up + hgt);   // _up: a man on a roof
+      if (!a || !b) return null;
     const h = Math.abs(a[1] - b[1]), wd = h * innerHeight / innerWidth * .36; return [a[0] - wd / 2, b[1], a[0] + wd / 2, a[1], a[2]]; };
   H.honest = (S, i) => { const P = S.P; P.hp = P.max; const e = S.E.filter(e => !e.dead).sort((a, b) => Math.abs(a.x - P.x) - Math.abs(b.x - P.x))[0], b = S.way && S.way.bar.find(b => b.x > P.x && b.x - P.x < 75);
     if (!e) i.r = 1; else { const d = Math.abs(e.x - P.x); P.facing = e.x > P.x ? 1 : -1;
