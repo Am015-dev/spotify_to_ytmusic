@@ -1,12 +1,13 @@
-# Open after PART DOME-3, 29 Dec. From its second fresh judge (understanding 5, readability 5, look 5, movement 3), or found on the way
-1. "When does the end come? What triggers the loss, do houses protect?" The slate now says how many everybody loses, not why. Next: "the game ends when one dome is empty" on the turn screen; touching the slate shows the loss card by card.
-2. "The house assembles itself; workers are decoration." Tried: falling, rising from snow, scaffold with two hammering people and the robot. Next: parts in stages (walls, roof), one of the two climbs the ladder. The foot of the rising house is a hard cut in two moments (26-build.jpg, 4 and 5).
-3. Nine houses: signs crowd and cover houses, mostly left and centre. Tried: a post on the plot, fifteen places, the end of the path. Next: signs only when a house is touched or a question needs them, or one list beside the globe.
-4. Posts more than 20 % covered by something nearer: 18 of 630 (proof/faults/posts.js), worst 77 % with eight houses.
-5. The slate is gone on the page of jobs, just when I choose. Next: "Dinner needs 5" also on a job that has a trade line.
-6. "you may: 2 meals = 4 coins": once or as often as I like, and from which house? Not said.
-7. Robot about twice as tall as the people. Path stones lie loose, brick patches in the snow read as holes or empty plots.
-8. "0" people on a house and its crates are not explained; "to trade later": for what?
-9. More than ten plans in hand, or a phone lower than 620: no effect signs, only when a card is touched.
-10. Slate small on the laptop. "1 figure = 3 people" with 29 people. "gone" covers the 00 of a rival who is out.
-11. The robot player once could not touch the card of the moment within its time limit (1366x768, seed 3); not looked into.
+# Open after PART DOME-4, 29 Dec. From its second fresh judge (understanding 6, readability 6, look 6, movement 5), or found on the way
+1. "All lose 16 or more": no upper limit, no timing within the round. "Or more" is a secret helper (its number is not known by the rules). Touching the slate shows card by card. Next: the largest helper as the limit ("16 to 24").
+2. Closing a house: coins, meals and the dinner line are gone just then, although Glass Gardens or Conveyor Belt is weighed by them. No room under the three lines of the reason.
+3. Small signs on the cards ("plan thrown: +1 coin", "with crate: no dinner") must be decoded. Two judges. Next: words when the card is touched first, sign only as a reminder.
+4. "Swap Shop: 2 meals for 4 coins, once": once a Grow, and that it is a "may", is not said. No room at a readable size.
+5. "1 figure = 3 people" while one figure on a card is 1 person.
+6. A rival who has not lost anything yet has no number under the dome (Otto beside two "-7"); not looked into why.
+7. Scaffold and poles sink into the snow, nobody takes them down. The poles are drawn by code, not traced: flatter than the scaffold. Newcomers run into the standing groups.
+8. The rows still change at the 2nd, 3rd, 4th, 6th, 8th, 10th and 13th house, then finished houses slide. Where they change the new house can come up in the back row, half hidden.
+9. At the lower left of nine houses two houses cover each other a little.
+10. Phones lower than 800: no effect sign on more than five plans; lower than 620: on none; more than ten plans: nowhere. Touching the card shows it.
+11. The pictures on the cards (toys.webp) still have the old loose path stones.
+12. Building a house takes 2.4 s (2.0 before). Longest wait and speed of a moving picture not measured again.

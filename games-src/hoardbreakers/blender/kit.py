@@ -1,6 +1,6 @@
 """Tools for figures.py: shapes from numbers (body of rings, ball with a face pushed out of it, tube, cut plate), materials with wear, baking and export.
-Measures as in the drawings of pen.js / 100: feet at 0,0,0, x to the right, z up, -y towards us. Nothing here comes from a scan or another game."""
-import bpy, math, random, numpy as np
+Measures as in the drawings of pen.js / 100: feet at 0,0,0, x to the right, z up, -y towards us. The shapes come from no scan and no other game; the grain of cloth, leather and skin is two CC0 scans (tex/, see scan/SOURCES.md)."""
+import bpy, math, os, random, numpy as np
 PARTS = ['foot', 'body', 'head', 'armL', 'armR', 'weapon']
 KINDS = ['cloth', 'skin', 'leather', 'steel', 'brass', 'hair', 'bone', 'wood', 'eye', 'scale', 'glow', 'gem', 'fur', 'stone']
 rnd = random.Random(7)
@@ -93,9 +93,9 @@ class Fig:
         pt = lambda x, z, out=1.0: c + R @ (np.array([x, -math.sqrt(max(.02, 1 - x * x - z * z)), z]) * r3 * out)
         for q in (-1, 1):
             e = pt(q * ex, ez, .87); er = eye * r; to = np.array([look[0] * .3 - q * .04, -1, look[1] * .3 + .1]); to /= np.linalg.norm(to); ic = lin(iris)
-            def ec(D, to=to): k = D @ to; C = np.full(D.shape, .62) * np.array([1, .95, .88]); C[k > .80] = ic * .35; C[k > .84] = ic * 1.4; C[k > .945] = .003; return C
+            def ec(D, to=to): k = D @ to; C = np.full(D.shape, .3) * np.array([1, .84, .7]); C[k > .72] = ic * .3; C[k > .77] = ic * .9; C[k > .92] = .003; return C
             s.ball(e, er, 'eye', '#fff', None, 90, None, ec); T = rot(-tilt - 6, 0, q * 9)
-            s.ball(e, er * 1.17, 'skin', sk * .82, T @ rot(-62 + 80 * lid), 40, cut=(0, .5)); s.ball(e, er * 1.13, 'skin', sk * .8, T @ rot(180 + 62), 40, cut=(0, .42))
+            s.ball(e, er * 1.17, 'skin', sk * .82, T @ rot(-56 + 80 * lid), 40, cut=(0, .5)); s.ball(e, er * 1.13, 'skin', sk * .8, T @ rot(180 + 62), 40, cut=(0, .42))
             if brow:
                 for i in range(26): x = q * (ex - .2 + .44 * i / 25); z = ez + .2 + .07 * math.sin(i / 25 * 3) - (q * 0 + .05) * (i / 25) + brow[1] * (.5 - i / 25); s.tube([pt(x, z, 1.05), pt(x + q * .05, z + .03, 1.13), pt(x + q * .14, z + .0, 1.1)], [.03 * r, .034 * r, .004], 'hair', lin(brow[0]) * (.7 + .5 * rnd.random()), 6, 6)
         s.eyeat = [pt(q * ex, ez, 1.0) for q in (-1, 1)]; s.pt = pt; s.hr = r
@@ -160,24 +160,28 @@ def material(kind):
         c = mul(c, ramp(big, .3, .7, .68, 1.18)); c = mul(c, ramp(fine, .3, .7, .8, 1.14)); dirt = math_('MULTIPLY', ramp(AO, .15, .8, 1, 0), .82); c = mix(c, (.022, .013, .009), dirt)
         zc = new('SeparateXYZ'); ln(co, zc.inputs[0]); c = mix(c, (.045, .032, .022), math_('MULTIPLY', ramp(zc.outputs[2], .42, .0), ramp(big, .35, .6, .25, .75)))   # mud from below
     rough = None
-    if kind == 'cloth':
-        w = [new('TexWave', wave_type='BANDS', bands_direction=d) for d in 'XZ']; [(setattr(q.inputs['Scale'], 'default_value', 34), setattr(q.inputs['Distortion'], 'default_value', .6), ln(co, q.inputs['Vector'])) for q in w]; h = math_('ADD', math_('MULTIPLY', math_('ADD', w[0].outputs[1], w[1].outputs[1]), .10), math_('MULTIPLY', noise(9, 7), 1.5)); c = mix(c, (.42, .36, .3), math_('MULTIPLY', math_('MULTIPLY', edge, ramp(fine, .4, .6)), .3))
+    def scan(name, sc):   # a scanned surface laid on from all six sides: height, roughness
+        f = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tex', name + '.webp'); im = bpy.data.images.get(name + '.webp') or bpy.data.images.load(f); im.colorspace_settings.name = 'Non-Color'; q = new('Mapping'); q.inputs['Scale'].default_value = (sc,) * 3; ln(co, q.inputs[0]); n = new('TexImage', image=im, projection='BOX', projection_blend=.25); ln(q.outputs[0], n.inputs[0]); s = new('SeparateColor'); ln(n.outputs[0], s.inputs[0]); return s.outputs[0], s.outputs[1]
+    if kind == 'cloth':   # coarse linen: threads, faded ridges, stains, a hem that has seen the floor
+        a, b = scan('rough_linen', 1.5); h = math_('ADD', math_('MULTIPLY', a, 1.5), math_('MULTIPLY', noise(9, 7), 1.1)); c = mix(c, (.13, .11, .09), ramp(noise(2.6, 7), .52, .72, 0, .6)); c = mul(c, ramp(a, .25, .75, .55, 1.3)); c = mix(c, (.34, .3, .25), math_('MULTIPLY', edge, ramp(fine, .35, .6, .1, .6)))
     elif kind in ('leather', 'scale'):
         v = new('TexVoronoi', feature='DISTANCE_TO_EDGE'); v.inputs['Scale'].default_value = 64 if kind == 'leather' else 27; v.inputs['Randomness'].default_value = .9 if kind == 'leather' else .5; ln(co, v.inputs['Vector']); cell = ramp(v.outputs[0], 0, .1 if kind == 'leather' else .16); h = math_('ADD', math_('MULTIPLY', cell, .16 if kind == 'leather' else 1.0), noise(7, 6)); c = mul(c, math_('ADD', math_('MULTIPLY', cell, .25 if kind == 'leather' else .42), .75 if kind == 'leather' else .62)); c = mix(c, mul(at.outputs['Color'], math_('ADD', edge, 1.6)), math_('MULTIPLY', edge, ramp(fine, .35, .6, .1, .75)))
+        a, b = scan('brown_leather', 1.3 if kind == 'leather' else 1.0); h = math_('ADD', h, math_('MULTIPLY', a, 1.6)); c = mul(c, ramp(a, .3, .7, .6, 1.25)); rough = ramp(b, .2, .8, .38, .82)
     elif kind == 'steel':
         scr = noise(9, 9, (1, 1, 9)); dent = noise(5.5, 2); h = math_('ADD', math_('MULTIPLY', dent, 2.6), math_('MULTIPLY', scr, .1)); rust = ramp(math_('ADD', math_('MULTIPLY', noise(7, 8), .8), math_('MULTIPLY', hole, .3)), .57, .7); c = mix(c, (.11, .036, .012), math_('MULTIPLY', rust, .8)); c = mix(c, (.75, .73, .7), math_('MULTIPLY', edge, .7)); rough = math_('ADD', math_('MULTIPLY', rust, .5), ramp(scr, .3, .7, .3, .4))
     elif kind == 'brass': h = math_('ADD', noise(16, 7), math_('MULTIPLY', noise(5, 2), 1.4)); c = mix(c, (.03, .05, .035), math_('MULTIPLY', ramp(math_('ADD', noise(8, 7), math_('MULTIPLY', hole, .3)), .5, .72), .75)); c = mix(c, (.95, .72, .34), math_('MULTIPLY', edge, .6)); rough = ramp(fine, .3, .7, .22, .5)
     elif kind == 'hair': h = noise(22, 5, (4, 4, .5)); c = mul(c, ramp(noise(30, 4, (5, 5, .5)), .3, .7, .55, 1.3))
     elif kind == 'fur': h = math_('MULTIPLY', noise(26, 5, (3, 3, .55)), 3); c = mul(c, ramp(noise(26, 5, (3, 3, .55)), .32, .68, .42, 1.45))
     elif kind == 'wood': g = noise(7, 8, (6, 6, .55)); h = math_('MULTIPLY', g, 2.2); c = mul(c, ramp(g, .32, .66, .4, 1.35)); c = mix(c, (.36, .22, .12), math_('MULTIPLY', edge, .5))
-    elif kind == 'skin': h = math_('ADD', math_('MULTIPLY', noise(60, 3), .3), math_('MULTIPLY', noise(12, 5), .5)); c = mix(c, mul(c, ramp(noise(5, 4), .3, .7, .8, 1.15)), new('Value').outputs[0]); rough = ramp(fine, .3, .7, .4, .62)
+    elif kind == 'skin':   # hide: wrinkles and pores of the leather scan, blotches, dull with a greasy patch here and there
+        a, b = scan('brown_leather', .9); h = math_('ADD', math_('MULTIPLY', a, 2.4), math_('MULTIPLY', noise(14, 6), .7)); c = mul(c, ramp(a, .28, .72, .5, 1.28)); c = mix(c, (.16, .055, .035), ramp(noise(4.2, 6), .55, .75, 0, .45)); rough = ramp(b, .2, .8, .48, .86)
     elif kind == 'gem': h = math_('ADD', math_('MULTIPLY', noise(8, 5), 1.6), math_('MULTIPLY', noise(30, 3), .3)); rough = ramp(noise(6, 5), .3, .7, .16, .5)
     elif kind in ('bone', 'stone'): h = math_('MULTIPLY', noise(11, 9), 1.6 if kind == 'bone' else 4); c = mix(c, (.12, .07, .035), math_('MULTIPLY', ramp(noise(6, 8), .5, .68), .55))
     if h is not None: b = new('Bump'); b.inputs['Strength'].default_value = spec[2]; b.inputs['Distance'].default_value = .022; ln(h, b.inputs['Height']); ln(b.outputs[0], p.inputs['Normal'])
     ln(c, p.inputs['Base Color']); p.inputs['Metallic'].default_value = spec[1]
     if rough is not None: ln(rough, p.inputs['Roughness'])
     else: p.inputs['Roughness'].default_value = ro
-    if kind == 'skin': p.inputs['Subsurface Weight'].default_value = .18; p.inputs['Subsurface Radius'].default_value = (.05, .018, .01)
+    if kind == 'skin': p.inputs['Subsurface Weight'].default_value = .08; p.inputs['Subsurface Radius'].default_value = (.05, .018, .01)
     if kind in ('cloth', 'fur'): p.inputs['Sheen Weight'].default_value = .25
     if kind == 'glow': ln(c, p.inputs['Emission Color']); p.inputs['Emission Strength'].default_value = 1.7
     orm = new('CombineColor'); ln(AO, orm.inputs[0]); orm.inputs[2].default_value = 1. if kind == 'glow' else .5 * spec[1]; (ln(rough, orm.inputs[1]) if rough is not None else setattr(orm.inputs[1], 'default_value', ro)); em = new('Emission'); m['nodes'] = 1; m.node_tree['c'] = c.node.name; m.node_tree['cs'] = c.name; m.node_tree['o'] = orm.name; m.node_tree['e'] = em.name; return m
@@ -186,6 +190,17 @@ def bake_mode(mats, mode):
         t = m.node_tree; N = t.nodes; out = next(n for n in N if n.type == 'OUTPUT_MATERIAL'); e = N[t['e']]
         if mode == 'full': t.links.new(N['Principled BSDF'].outputs[0], out.inputs[0]); continue
         c = N[t['c']]; src = next(o for o in c.outputs if o.name == t['cs'] and o.enabled) if mode == 'col' else N[t['o']].outputs[0]; t.links.new(src, e.inputs[0]); t.links.new(e.outputs[0], out.inputs[0])
+def crumple(F, head=1, neck=(0, 0, 0)):
+    """cloth, hide and leather get real folds and dents: every point goes along its normal by a ridged noise. Before to_mesh; the poses start from F.V too. head < 1: a smaller head on the same neck, less of a doll"""
+    if head != 1: F.V = [(P - neck) * head + neck if B[0] == PARTS.index('head') else P for P, B in zip(F.V, F.B)]
+    from mathutils import noise as mn, Vector
+    V = np.vstack(F.V); T = np.array([(f[0], f[i], f[i + 1]) for f in F.F for i in range(1, len(f) - 1)]); fk = np.repeat(np.array(F.M), [len(f) - 2 for f in F.F]); k = np.zeros(len(V), int); [k.__setitem__(T[:, i], fk) for i in range(3)]; n = np.cross(V[T[:, 1]] - V[T[:, 0]], V[T[:, 2]] - V[T[:, 0]]); N = np.zeros_like(V); [np.add.at(N, T[:, i], n) for i in range(3)]; N /= np.linalg.norm(N, axis=1)[:, None] + 1e-12
+    st = 0
+    for i, P in enumerate(F.V):
+        kd = KINDS[k[st]]; size = np.ptp(P, axis=0); q = dict(cloth=(.034, (4.2, 4.2, 1.7)), skin=(.016, (6, 6, 6)), leather=(.011, (7, 7, 7)), fur=(.02, (6, 6, 4)), scale=(.009, (7, 7, 7)), bone=(.006, (9, 9, 9))).get(kd)
+        if q and np.sort(size)[1] > .09:
+            amp = q[0] * min(1, np.sort(size)[1] / .45); d = np.array([(1 - 2.4 * abs(mn.noise(Vector((p[0] * q[1][0] + i, p[1] * q[1][1], p[2] * q[1][2] + mn.noise(Vector(p * 3)) * .8))))) * .7 + .5 * mn.noise(Vector(p * 13)) for p in P]); sg = 1 if np.einsum('ij,ij->', N[st:st + len(P)], P - P.mean(0)) > 0 else -1; F.V[i] = P + N[st:st + len(P)] * (sg * amp * d)[:, None]
+        st += len(P)
 def outward(V, F, G):
     """every piece (one call of add) looks outwards: a game does not draw the back of a triangle, and the baking follows the normals. Turned round where its volume is negative"""
     K = np.array([f[:3] for f in F]); L = np.array([f[-1] for f in F]); n = np.asarray(G); m = np.bincount(n[K[:, 0]], minlength=n.max() + 1); c = np.stack([np.bincount(n, V[:, i]) / np.bincount(n) for i in range(3)], 1)[n]; W = V - c; tri = lambda a, b, d: np.einsum('ij,ij->i', W[a], np.cross(W[b], W[d])); vol = np.bincount(n[K[:, 0]], tri(K[:, 0], K[:, 1], K[:, 2]) + tri(K[:, 0], K[:, 2], L), len(m)); bad = vol[n[K[:, 0]]] < 0; print('pieces', len(m), 'turned round', int((vol < 0).sum())); return [f[::-1] if b else f for f, b in zip(F, bad)]
