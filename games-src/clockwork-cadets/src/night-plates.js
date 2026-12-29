@@ -71,7 +71,7 @@
 
   /* a wind-up beetle: wing cases of three sheets a side, collar, jaws, key */
   N.beetle = function () { seed = 1; var h = new N.Heap(), f = dome(0, .13, .06, .32, .3, .4), g = dome(0, .14, -.3, .22, .19, .18), i; h.rough = 1; h.iron(.2).ball('#17181b', 0, .14, .04, .3, .2, .4, 9);
-    [-1, 1].forEach(function (s) { for (i = 0; i < 2; i++) { var a = s > 0 ? .5 + i * 1.27 : 2 * PI - .5 - (i + 1) * 1.27; h.paint(.25, .4); plate(h, tone('#a33a22', i ? .8 : 1.1), f, a, a + 1.27, .1, 1.3, { nu: 3, nv: 3, gap: .014, lift: .03 }); }
+    [-1, 1].forEach(function (s) { for (i = 0; i < 2; i++) { var a = s > 0 ? .14 + i * 1.45 : 2 * PI - .14 - (i + 1) * 1.45; h.paint(.25, .4); plate(h, tone('#b8401f', i ? .85 : 1.1), f, a, a + 1.45, .1, 1.42, { nu: 3, nv: 3, gap: .014, lift: .03 }); }
       h.glow(7).ball('#ff3a14', s * .12, .22, -.44, .055, .055, .04, 7); h.iron(.2).tube('#a3a8ad', [[s * .08, .12, -.46], [s * .2, .1, -.58], [s * .07, .08, -.7]], .032, 5);
       [-.18, .06, .3].forEach(function (z, k) { h.iron(.25).tube('#777d84', [[s * .24, .15, z], [s * .43, .27, z + (k - 1) * .08], [s * .53, .02, z + (k - 1) * .15]], .032, 4); }); });
     h.brass(.2); plate(h, '#6e4c26', g, -HP - .4, HP + .4, .15, 1.2, { nu: 5, nv: 2, lift: .02 }); h.brass(.12).rod(BR, 0, .5, .1, .028, .028, .16, 0, 0, 0, 6); [-1, 1].forEach(function (s) { h.ring('#e2b056', s * .095, .61, .1, .07, .028, 0, 0, 0, 10); }); return h.geo(); };
