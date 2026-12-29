@@ -86,6 +86,7 @@ if(RET.alive){   // off: no wrapper at all, the old game runs untouched
   { const d0=drawEnemy;drawEnemy=function(e,t){const r=d0.apply(this,arguments);const a=e.al;
       if(a&&a.ph==='tell'&&a.gx!=null){ctx.save();ctx.strokeStyle='#ff3040';ctx.globalAlpha=.75;ctx.lineWidth=2;ctx.setLineDash([7,6]);ctx.beginPath();ctx.moveTo(e.x,e.y);ctx.lineTo(a.gx,a.gy);ctx.stroke();ctx.restore();}
       return r;}; }
+  DRAW.marks.push(()=>{for(const e of G.en){const a=e.al;if(a&&a.ph==='tell'&&a.gx!=null){ctx.save();ctx.strokeStyle='#ff3040';ctx.globalAlpha=.75;ctx.lineWidth=2;ctx.setLineDash([7,6]);ctx.beginPath();ctx.moveTo(e.x,e.y);ctx.lineTo(a.gx,a.gy);ctx.stroke();ctx.restore();}}});   // deep view: the line a ram will take
   NR.on('runStart',()=>{AL.pv={x:P.x,y:P.y,vx:0,vy:0};AL.rams=0;});
   NR.on('tick',dt=>AL.tick(dt));
 }
