@@ -1,6 +1,6 @@
 /* Look "night": the cars as real bodies. Same outlines, wheels and colours as TEAM in live.js, but round: a lofted hull with a nose opening, a cockpit with a driver,
    suspension arms, exhausts, mirrors, treaded tyres on spoked rims, head and tail lamps. One extra number per corner (km) says what it is made of:
-   0 paint, 1 rubber, 2 bright metal, 3 head lamp, 4 tail lamp, 5 glass, 6 cloth or leather, 7 black parts, 8 helmet, 9 number plate. Drawing only; loaded with film3d.js. */
+   0 paint, 1 rubber, 2 bright metal, 3 head lamp, 4 tail lamp, 5 glass, 6 cloth or leather, 7 black parts, 8 helmet, 9 number plate, 10 brake disc, 11 spokes (they blur when the wheel turns fast). Drawing only; loaded with film3d.js. */
 var CARS3 = (function () {
   var V = 1.3, clamp = function (x, a, b) { return Math.max(a, Math.min(b, x)); }, sm = function (t) { return t * t * (3 - 2 * t); };
   function Heap() {   /* triangles with their own normals, colour and material */
@@ -23,9 +23,9 @@ var CARS3 = (function () {
   function half(T1, x) { var P = T1.prof, i = 1; while (i < P.length - 1 && P[i][0] < x) i++; var a = P[i - 1], b = P[i], t = clamp((x - a[0]) / (b[0] - a[0]), 0, 1); return Math.max(1.6, a[1] + (b[1] - a[1]) * sm(t)); }
   function wheel(r, w) {   /* round shoulders, three grooves, a deep rim with eight spokes and a nut. Lies along z, middle at 0 */
     var o = new Heap(), n = 26, turn = function (prof, f, m) { o.m = m; var P = prof.map(function (q) { var row = []; for (var i = 0; i <= n; i++) { var t = i / n * 6.2832; row.push([Math.cos(t) * q[0], Math.sin(t) * q[0], q[1]]); } return row; }); o.net(P, f); }, h = w / 2;
-    turn([[r * .60, -h * .8], [r * .66, -h], [r * .86, -h * 1.04], [r * .97, -h * .82], [r, -h * .45], [r * .975, -h * .42], [r * .975, -h * .34], [r, -h * .3], [r, h * .3], [r * .975, h * .34], [r * .975, h * .42], [r, h * .45], [r * .97, h * .82], [r * .86, h * 1.04], [r * .66, h], [r * .60, h * .8]], function (i) { return i > 1 && i < 13 ? '#1c1414' : '#14141c'; }, 1);
+    turn([[r * .60, -h * .8], [r * .66, -h], [r * .90, -h * 1.05], [r * .985, -h * .93], [r, -h * .45], [r * .975, -h * .42], [r * .975, -h * .34], [r, -h * .3], [r, h * .3], [r * .975, h * .34], [r * .975, h * .42], [r, h * .45], [r * .985, h * .93], [r * .90, h * 1.05], [r * .66, h], [r * .60, h * .8]], function (i) { return i > 1 && i < 13 ? '#1c1414' : '#14141c'; }, 1);
     [-1, 1].forEach(function (s) { o.m = 2; var P = [[r * .62, s * h * .86], [r * .58, s * h * .9], [r * .54, s * h * .5], [r * .30, s * h * .34]].map(function (q) { var row = []; for (var i = 0; i <= n; i++) { var t = i / n * 6.2832; row.push([Math.cos(t) * q[0], Math.sin(t) * q[0], q[1]]); } return row; }); o.net(P.slice(0, 2), '#a4a9b3', s < 0); o.net(P.slice(1, 3), '#4b4f59', s < 0); o.m = 10; o.net([P[2], P[2].map(function () { return [0, 0, s * h * .3]; })], '#0b0b10', s < 0); o.m = 2;   /* the brake disc: it glows after hard braking */
-      for (var i = 0; i < 8; i++) { var t = i / 8 * 6.2832; o.tube([Math.cos(t) * r * .1, Math.sin(t) * r * .1, s * h * .82], [Math.cos(t) * r * .57, Math.sin(t) * r * .57, s * h * .62], r * .06, '#8d929c', 5); } o.orb(0, 0, s * h * .82, r * .16, r * .16, r * .12, '#e8d08a', 8, 4); });
+      o.m = 11; for (var i = 0; i < 8; i++) { var t = i / 8 * 6.2832; o.tube([Math.cos(t) * r * .1, Math.sin(t) * r * .1, s * h * .82], [Math.cos(t) * r * .57, Math.sin(t) * r * .57, s * h * .62], r * .06, '#8d929c', 5); } o.m = 2; o.orb(0, 0, s * h * .82, r * .16, r * .16, r * .12, '#e8d08a', 8, 4); });
     return o;
   }
   function driver(o, c, suit) {   /* a seated body of the free library, hands on the wheel (scan/driver.py) */
