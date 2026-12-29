@@ -348,7 +348,7 @@ function rollN(faces,n){const out=[];for(let i=0;i<n;i++)out.push(faces[rnd(8)])
 const cnt=(d,f)=>d.filter(x=>x===f).length;
 function diceText(d){const o=['crit','hit','evade','focus','blank'].filter(f=>cnt(d,f)).map(f=>cnt(d,f)+' '+f);return o.join(', ')||'no dice'}
 // choose dice for a reroll or a forced reroll: one die directly, or toggles and a confirm [#1]; fn(null) = cancelled
-function pickDice(side,which,title,pool,max,fn,sel){sel=sel||[];const A=G.atk,faces=which==='atk'?A.dice:A.def;const lab=i=>`${which==='atk'?'Attack':'Defense'} die ${i+1}: ${faces[i]}`;
+function pickDice(side,which,title,pool,max,fn,sel){const A=G.atk;if(!sel)sel=(which==='atk'?aiRerollAtk(ship(A.a),pool,max):aiRerollDef(ship(A.d),pool,max)).slice(0,max);/* the misses are picked already */const faces=which==='atk'?A.dice:A.def;const lab=i=>`${which==='atk'?'Attack':'Defense'} die ${i+1}: ${faces[i]}`;
   if(max===1)return ask(side,'dice',title,'Choose the die.',pool.map(i=>({k:'d'+i,l:lab(i)})).concat([{k:'x',l:'Cancel'}]),a=>fn(a==='x'?null:[+a.slice(1)]));
   return ask(side,'dice',title,`Tick ${max>=pool.length?'any of the':'up to '+max} dice, then confirm. A die can only be rerolled once per attack.`,pool.map(i=>({k:'t'+i,l:(sel.includes(i)?'☑ ':'☐ ')+lab(i)})).concat([{k:'ok',l:`Confirm (${sel.length} chosen)`,pri:sel.length>0},{k:'x',l:'Cancel'}]),a=>{
     if(a==='x')return fn(null);if(a==='ok'){/* nothing ticked: the dice worth a reroll, the ones the finger points at */const l=sel.length?sel:(which==='atk'?aiRerollAtk(ship(A.a),pool,max):aiRerollDef(ship(A.d),pool,max));return fn(l.length?l:null)}const i=+a.slice(1);pickDice(side,which,title,pool,max,fn,sel.includes(i)?sel.filter(j=>j!==i):sel.length<max?sel.concat([i]):sel)})}

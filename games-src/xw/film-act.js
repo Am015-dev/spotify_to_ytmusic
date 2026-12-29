@@ -164,7 +164,8 @@ function tick(now,t,reduce){if(!V3.scene||!G)return;if(!inst)build();inst.n=inst
     if(s.alive&&m.visible&&!calm)sick(s,m,mdl,r,t,now,o)}
   X.act.ending=R.shots.some(a=>now<a.t+a.dur+a.n*a.gap)||R.hits.some(h=>h.dead&&now>=h.t);if(R.shots.length||R.hits.some(h=>h.col&&now-h.t<900))for(const id in V3.ships)V3.ships[id].userData.rim.material.opacity=0;/* no frames round the ships while shot and hit are seen */
   {const w=!calm&&!!(X.near&&X.near.k>.45)&&R.shots.some(a=>now<a.t+a.dur+(a.n-1)*a.gap);if(w!==waits){waits=w;document.documentElement.classList.toggle('xwait',w)}
-  if(!w&&typeof BF!=='undefined'&&BF.topLate&&!X.act.counting()){const f=BF.topLate;BF.topLate=null;f()}}/* near by the words wait for the bolt: first the hit, then what it did */
+  if(!w&&typeof BF!=='undefined'&&BF.topLate&&!X.act.counting()){const f=BF.topLate;BF.topLate=null;f()}
+  if(!w&&typeof BF!=='undefined'&&BF.sideLate&&!X.act.counting()){const f=BF.sideLate;BF.sideLate=null;f()}}/* near by the words wait for the bolt: first the hit, then what it did */
   bolts(now);hits(now);dial(now,calm);
   R.shots=R.shots.filter(a=>now<a.t+a.dur+a.n*a.gap+520);R.burst=R.burst.filter(b=>now<b.t+3000);R.hits=R.hits.filter(h=>{const g=now-h.t;if(h.dead&&g>END*1000)over(h);return g<3200});
   const I=inst;I.pm.uniforms.px.value=V3.r.getDrawingBufferSize(_v2).y/(2*Math.tan(V3.camera.fov*PI/360));
