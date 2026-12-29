@@ -1,0 +1,8 @@
+# OPEN after OD-CITY round 2 (look 3 of 10). File: next/89-live-city.js, smoke and ribbons in next/88-live-race.js
+| fault, word for word | tried | next way |
+|---|---|---|
+| 3 no visible goal: what do I do here, first 10 seconds | own box with name and metres (dropped: 46-hud.js allows one line); name of the event; "drive to the blue arch"; now "Follow the yellow arrows to the blue arch". Way point and arrows of the game run | the first arch must be IN the first picture: a start place 100 to 150 m before an event (FUN owns events), arrows wider and solid, a tall sign over the goal seen from far |
+| 5 mirror of the deck | stronger mirror; more contrast; glare and light edge taken off the lid (that was the brown); roofs drawn across the lid; line smoothed at the end | show it to a judge first. If it still reads as streaks: a small live picture of the surroundings, 128 points, renewed every 10th picture, in place of drawn roofs |
+| 9 smoke like cotton, slide marks like beams | torn sheets (older); clouds worked out as a volume; the same stretched, thin and soft, edges faded at the end. Ribbons: light only at the tyre, black behind it, but 45-race-town.js hides them except after a boost | show it to a judge first. Marks: raise them in 45-race-town.js (RT.MK, `rub` in its road), there the road is painted; mine lie on top and are switched off |
+
+Named by the judges, not on the list: lawn flat with too large blades; loose bricks in the air after a hit; green tower with a hollow ground floor; brick clouds before a painted sky; helmet brown in the race, red elsewhere; billboard backs; street lamps light nothing.

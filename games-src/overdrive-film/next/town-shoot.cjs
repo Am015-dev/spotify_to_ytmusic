@@ -1,5 +1,6 @@
 /* Pictures of the town of a circuit from the player's seat, at given metres of the lap, without driving there.
    python3 build.py && node town-shoot.cjs <outdir> <track> <m,m,m> [query] [js]     SIZE=1280x800 = laptop; t-120 = 120 m before the large thing of the sky; prints draw calls and triangles; JS alone (metres "--") prints its value */
+process.env.VIEW = process.env.SIZE || '402x874'; /* the page opens at the size of the picture: made larger later, the first picture was sometimes stretched */
 const { open, srv, chromium } = require('./drive-lab.cjs'), fs = require('fs'), path = require('path');
 const [out, id = 'grand', at = '5', q = '', js = ''] = process.argv.slice(2), [W, H] = (process.env.SIZE || '402x874').split('x').map(Number);
 srv.listen(0, async () => { const t0 = Date.now(), b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), g = await open(b, q, W < 600); fs.mkdirSync(out, { recursive: true }); await g.p.setViewportSize({ width: W, height: H }); await g.p.evaluate(() => window.dispatchEvent(new Event('resize'))); await g.p.waitForTimeout(500);
