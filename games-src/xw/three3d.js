@@ -443,7 +443,7 @@ function debris(m,n,k){const src=m.userData.mdl;let hm=null;src.traverse(o=>{if(
     if(i%2===0){const ember=glow(0xff8030,1.2,1);d.add(ember)}}}
 function boom(m){const p=m.position.clone().add(new THREE.Vector3(0,3.6,0));flash(p,0xffe0a0,30,.8);fire(p,18,1.3);ring(m.position.clone().setY(1),0xffb060,26);sparks(m.position,0xffc070,50);sparks(m.position,0xff4020,30);debris(m,16,1.2);V3.shake=1.6}
 function pop(m,text,cls){const el=document.createElement('div');el.className='pop '+cls;el.textContent=text;document.getElementById('tags').appendChild(el);const v=m.position.clone().add(new THREE.Vector3(0,XWF.on?12:6,0));el._v=v;el.style.setProperty('--dx',(Math.random()*40-20)+'px');setTimeout(()=>el.remove(),1500);placeEl(el,v)}
-function placeEl(el,v){const p=v.clone().project(V3.camera),c=V3.r.domElement;el.style.left=((p.x+1)/2*c.clientWidth)+'px';el.style.top=((1-p.y)/2*c.clientHeight)+'px';el.style.display=p.z<1?'':'none'}
+function placeEl(el,v){const p=v.clone().project(V3.camera),c=V3.r.domElement;el.style.left=((p.x+1)/2*c.clientWidth)+'px';el.style.top=Math.max(XWF.near&&XWF.near.on?96:-1e4,(1-p.y)/2*c.clientHeight)+'px';el.style.display=p.z<1?'':'none'}
 // ---- guides: dial preview templates, arcs and range bands for the selected ship, target lines ----
 function clearGuides(){while(V3.guide.children.length){const c=V3.guide.children.pop();c.traverse(o=>{if(o.geometry)o.geometry.dispose()})}}
 // translucent glowing ribbon: bright edges, a soft core and chevrons flowing along the maneuver
