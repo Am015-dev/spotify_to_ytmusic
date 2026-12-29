@@ -41,7 +41,9 @@ window.CCBoard = (function () { 'use strict';
   function setView(v) { view = v; var z = zoomed(), b = host.querySelector('.whole'); b.hidden = !z && !close(); b.textContent = z ? 'Whole yard' : 'Close up'; if (look.free) b.style.top = free().b - 50 + 'px'; look.setView(v, W, H); paint(); }
   function whole() { setView(Object.assign({}, home)); }
   function reset(g) { G = g; look.show(g, { ms: 0 }); view = null; B.wide = false; size(W, H); }
-  function show(g, o) { var was = G && mine().join(); G = g; paintTags(); var done = look.show(g, o), ev = look.close && o && o.ev; if (ev) { var a = G.suits[ev.who], P = []; if (/^(hit|smash|kinghit)$/.test(ev.e) && ev.r >= 0) P.push([ev.r, ev.c]); if (a && a.r >= 0) P.push([a.r, a.c]); if (G.over && G.bomb) P = [[G.bomb.r, G.bomb.c]]; if (G.suits[B.me].r >= 0) P.push(mine()); see(P); } else if (mine().join() !== was && G.suits[B.me].r >= 0) see([mine()]); return done; }
+  function show(g, o) { var was = G && mine().join(); G = g; paintTags(); var done = look.show(g, o), ev = look.close && o && o.ev; if (ev) { var a = G.suits[ev.who], P = []; if (/^(hit|smash|kinghit)$/.test(ev.e) && ev.r >= 0) P.push([ev.r, ev.c]); if (a && a.r >= 0) P.push([a.r, a.c]); if (G.over && G.bomb) P = [[G.bomb.r, G.bomb.c]]; if (G.suits[B.me].r >= 0) P.push(mine()); see(P); } else if (mine().join() !== was && G.suits[B.me].r >= 0) see([mine()]); if (look.aim && G.phase === 'draft' && phase !== 'draft') turnBegins(); phase = G.phase; return done; }
+  var phase = '';   /* night look, phone: once a round, when it is my pick, the picture follows me if I have walked into its upper half; else half of it is the road behind me */
+  function turnBegins() { if (!view || !close() || !zoomed() || B.wide || G.suits[B.me].r < 0) return; var F = free(), q = look.project(mine()[1] + .5, 0, mine()[0] + .5); if (q.y < F.t + (F.b - F.t) * .56) glide(near(mine())); }
 
   /* lit spaces: {i, r, c, t (text on it), kind: 'space' | 'hit' | 'go' | 'way' (an arrow round r,c towards d) | 'tile', d} */
   function marks(L) {

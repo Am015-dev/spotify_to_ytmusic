@@ -1,0 +1,26 @@
+// why.js: which of my picks decided a match (RCWhy). No opinion: the same match, same shuffle, same rival, is played again without a pick, or with a card I left lying; if the winner changes, that pick decided it.
+// at(G) = everybody has chosen, one "done" is missing. judge(G, offer, level) -> null (a question to me came up, or the match cannot be told again), else {won, how, a, b}: names of cards.
+window.RCWhy = (function () { 'use strict';
+var E = RCEngine, K = E.K, J = function (x) { return JSON.parse(JSON.stringify(x)); };
+// my match as kickoff() deals it: every raft draws from the same row of chance numbers, so the ones before mine are dealt too
+function deal(G) { G.m = []; if (G.phase === 'lasttrim') { G.phase = 'final'; return E.inner.match(G, G.final[0], G.final[1], 'G'); } G.phase = 'match'; var P = E.pairs(G), mine; Object.keys(P).forEach(function (v) { var m = E.inner.match(G, P[v][0], P[v][1], v); if (m.seat.indexOf(0) > -1) mine = m; }); return mine; }
+function play(o, level, change) { var c = J(o), G = c.G, M = c.M, n = 0, D = M.deck[M.seat.indexOf(0)], P = G.p[0].deck; M.ev = null; G.m = [M]; if (change) { change(D); change(P); } E.inner.run(G, M);
+  while (!M.over) { var s = M.seat[M.ask.side]; if (!s || ++n > 200) return null; E.inner.answer(G, M, RCAi.choose(E.view(G, s), level, G.round * 5000 + n).cards); } return M.seat[M.winner] === 0; }
+var without = function (c) { return function (D) { var i = D.indexOf(c); if (i > -1) D.splice(i, 1); }; }, instead = function (c, x) { return function (D) { var i = D.indexOf(c); if (i > -1) D[i] = x; }; };
+function judge(G0, offer, level) { var G = J(G0), d = G.p[0].d; if (!d || G.final && G.final.indexOf(0) < 0) return null; var got = d.got || [], out = d.out || [], M = deal(G); if (!M) return null; G.p.forEach(function (p) { p.d = null; });
+  var o = { G: G, M: M }, won = play(o, level), nm = function (c) { return K[G.k[c]].name; }, pw = function (c) { return K[G.k[c]].p; }, flips = function (f) { return play(o, level, f) === !won; }, say = function (how, a, b) { return { won: won, how: how, a: a, b: b }; }, i, j; if (won === null) return null; got = got.filter(function (c) { return out.indexOf(c) < 0; });
+  var back = function (c) { var n = M.deck[M.seat.indexOf(0)].length + 1, k = 0; for (var j = 0; j < n; j++) if (flips(function (D) { D.splice(j, 0, c); })) k++; return k * 2 > n; }; // put back at every place of the deck: the winner changes at more than half of them
+  if (won) { for (i = 0; i < got.length; i++) if (flips(without(got[i]))) return say('got', nm(got[i]));
+    if (got.length === 2 && flips(function (D) { without(got[0])(D); without(got[1])(D); })) return say('both', nm(got[0]), nm(got[1]));
+    for (i = 0; i < out.length; i++) if (back(out[i])) return say('out', nm(out[i]));
+    return say('none'); }
+  var left = (offer || []).filter(function (c) { return got.indexOf(c) < 0 && out.indexOf(c) < 0 && G.p[0].deck.indexOf(c) < 0; }).sort(function (a, b) { return pw(b) - pw(a); });
+  for (i = 0; i < got.length; i++) for (j = 0; j < left.length; j++) if (nm(left[j]) !== nm(got[i]) && flips(instead(got[i], left[j]))) return say('swap', nm(got[i]), nm(left[j]));
+  for (i = 0; i < out.length; i++) if (back(out[i])) return say('out', nm(out[i]));
+  var deck = G.p[0].deck.slice().sort(function (a, b) { return pw(a) - pw(b); }), mid = pw(deck[deck.length >> 1] == null ? deck[0] : deck[deck.length >> 1]); // only the weaker half: that a strong card lay badly is luck, not a pick
+  for (i = 0; i < deck.length; i++) if (pw(deck[i]) <= mid && pw(deck[i]) < 4 && flips(without(deck[i]))) return say('kept', nm(deck[i])); return say('none'); }
+function words(w) { if (!w) return ''; var b = function (t) { return '<b>' + RCArt.esc(t) + '</b>'; };
+  return w.won ? { got: 'Your pick ' + b(w.a) + ' won it: played again without it, you lose.', both: (w.a === w.b ? 'Your two picks ' + b(w.a) : 'Your picks ' + b(w.a) + ' and ' + b(w.b)) + ' won it: played again without them, you lose.', out: 'Throwing out ' + b(w.a) + ' won it: played again with it, you mostly lose.', none: 'No pick decided it: played again without them, you still win.' }[w.how]
+    : { swap: 'Your pick ' + b(w.a) + ' lost it: played again with ' + b(w.b) + ' instead, you win.', out: 'Throwing out ' + b(w.a) + ' lost it: played again with it, you mostly win.', kept: 'Keeping ' + b(w.a) + ' lost it: played again without it, you win.', none: 'No single pick lost it.' }[w.how]; }
+return { judge: judge, words: words };
+})();
