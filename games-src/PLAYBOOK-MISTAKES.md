@@ -88,6 +88,13 @@ reviews while assistants, free actions and an aim were missing. Work in the orde
 | M57 | 29 Dec 02:17: "you must publish, not that extensive testing, no need to play like human but in extreme fast mode". Better versions lay in the repo for hours behind marks and 40 s real time play strips (M50) | M50 now: one robot run at machine speed under a minute, no error, nothing missing: publish. Marks only order the next work. Old version kept, so it can be put back in one step |
 | M58 | 29 Dec 02:51: "you stopped but the work was not completed, the feedback of judges is not applied". Our rule "three rounds, then stop" ended jobs with a list of named faults; the lists lay in reports, four games were parked without being asked | The list of the judges IS the next job: written as numbered faults into the brief, ticked one by one; open lines go into OPEN.md and the next worker starts the same minute. Two failures = another way, never a stop. No game waits for the owner unless he said so |
 | M59 | 29 Dec 02:55 to 03:04: the owner found a torn car, a person in the air, foes behind his ship and loose bodies within minutes after our check had said "no error" | "No error" is no check. Every game has qa/hunt.cjs: a robot that plays at the extremes and measures that parts hold together, nothing floats, foes can be hit, texts are true; it runs before every publishing |
+| M60 | 29 Dec 09:00: "the cost increased significantly why?" 162 workers in nine hours, about 1,700 dollars by estimate, about 100 of them after 03:00; nearly every round NOT PASSED, and each time the next worker started by itself, always on the dearest model | 6.16 replaces "start the next in the same minute" (M54, M58, 6.14 point 2) |
+| M61 | 29 Dec 08:55: "the published games are not the same as the ones you are showing me". Seven new versions stood on test pages all night; the question for his yes stood in a file | A finished better version is asked for in the chat the same hour, all games in one question. Every report has the table "game, online now, newer version waiting" |
+| M62 | The new look was the standard on the test page only (the page set `look=film` or a saved key by itself); the live build would still have opened the old look | The standard look is set in the game's own source. Before publishing: open the live build with an empty browser and no address extras and compare with the test page |
+| M63 | One slow picture at the start sent Nightrun back to the old game, saved for good: "the published versions are still old" | A fallback counts for this visit only, gets a second try, and is never saved for good |
+| M64 | Stage 5 of the flight could not be won (what opens the boss waited outside the picture); then new poses made the shield man unhurtable and the street could not be won | Before every publishing a robot wins every stage and the whole street, in the version online and in the new one; what wins less stays back (`qa/stages.cjs`, `qa/hunt-foot.cjs` with two dice) |
+| M65 | An odd test picture (own address `?sky=avenue`, page opened from a file: black ship) was taken for the game; judges marked it down for hours | Test the address the owner opens, over http. A strange picture: first ask which address made it |
+| M66 | The coordinator's own chat grew to 634,000 tokens (rule: 100,000); every small step read all of it again, and long lists of sessions were fetched each round | At 100k: HANDOFF.md, fresh session. Lists of sessions with a small limit; results of tools cut to what is needed |
 
 ## BEFORE I ANSWER (22 Dec; for the coordinator and every worker report)
 One cause behind all false answers: an old note was repeated as if it had just been checked. So:
@@ -450,12 +457,23 @@ stops after 2 h or a restart, check it before asking the owner to test; deploys:
 ### 6.14 The coordinator's round (28 Dec; replaces every other rule about checks)
 At most 10 minutes apart while a job runs, at most 5 minutes long, always in this order:
 1. `list_sessions`: every finished worker is collected, its pictures looked at, then archived. None stays finished and open.
-2. Its next job starts at once (`orch/QUEUE.md`), or the row says why not.
+2. Its open list goes into `OPEN.md`. A next job starts only by 6.16.
 3. `python3 games-src/scripts/facts.py` and the queue: whatever is handed in and plays goes online now, live behind a switch or on `games/test/`. Several things in ONE push: each push to `games/` takes 2 to 3 minutes, and a waiting one is dropped when the next comes.
 4. A look is shown to him only when the coordinator has put it beside its target picture (taxi film, `test/crumb-train`) and it is not clearly worse; else it goes back to work without a link (owner 28 Dec 19:52: "all look extremely ugly this is why i gave you the cab example"). The owner gets the link as soon as the page is proven online, one line what is new, one line what is still bad. Then only longer texts.
 5. While he tests: the local app runs (`python3 -u games-src/scripts/devserve.py --port 8810`, log watched for REPORT), its link is in every answer with something to test; a bug note goes to a worker at once with its picture, he gets "fixed, reload" back (owner 28 Dec 20:06: "use the local web app so I can send you bugs directly").
 6. The next check is planned before the turn ends. Anything over 5 minutes of reading, writing or testing goes to a worker.
 The coordinator cannot give a running worker a new order: the brief must be right; if the owner changes his mind, let the round end and start a new worker.
+
+### 6.16 Cost (owner, 29 Dec 09:00; replaces M54, M58, 6.8 and 6.14 point 2 where they say "fill up" or "start the next at once")
+1. **At most 3 workers at a time, one game at a time**, until the owner names another number for a named job. 3 is a cap, no target. No worker starts by itself when another ends.
+2. A round starts only for a fault the OWNER named or one that stops play (cannot win, freezes, cannot read). Marks of judges start nothing.
+3. **Two rounds a game, then he plays.** Not better after two: stop, tell him in one line, wait for his word on this game.
+4. Model by work: HAIKU for tests, lists, copies, pictures; SONNET for a described repair; OPUS only for open design or after a failed SONNET. Never one model for all.
+5. One judge a round, with at most 8 pictures. No chains of newcomers.
+6. No rounds at night and no timers that start work, unless he orders it for that night with a limit (workers or dollars). At the limit: stop.
+7. Before more than 3 workers or more than about 50 dollars: say number and price in one line, wait for his yes. The one question rule 6.11 does not forbid.
+8. Every report ends with one line: workers since the last report, estimated dollars (`cost_usd` in get_session), what is better for the player by it.
+9. A session over 400k tokens is ended, not fed further; the next gets the open list only.
 
 ### 6.15 Before any 3D goes live
 Leave it by every way (button, Esc, tab, back, 20 size changes): memory level, one context, at most one unfinished picture, menus at most 10 pictures a second, hidden none (`nightrun/qa/exit-test.js` is the pattern). Without a graphics card here: say so, never claim a speed.

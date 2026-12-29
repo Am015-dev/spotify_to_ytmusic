@@ -18,9 +18,9 @@ never main. COORDINATOR: first `games-src/COORDINATOR-PROTOCOL.md`. Next: `games
 - Nightrun RELEASE (owner, 31 Oct): playable, sellable at $5. Freeze lifted for WORKER-RULES.md 19; rules 15-18 stay.
 
 ## How we work (more: `knowledge/working.md`)
-- Workers: the owner's number N (now 50) is cap AND target: fill to N while work is open. Fewer: say why.
-- One task = ~30 min, ONE deliverable, briefed fully (games-src/BRIEF-TEMPLATE.md); 5 report lines, stop. No idle workers or
-  follow-ups. Coordinator: a round every 10 min while jobs run (PLAYBOOK-MISTAKES 6.14).
+- COST (owner, 29 Dec; PLAYBOOK-MISTAKES 6.16): at most 3 workers, one game at a time; no worker starts by itself; two rounds a game,
+  then the owner plays; no night rounds or timers without his order and a limit; more than 3 workers or $50: price in one line, his yes.
+- One task = ~30 min, ONE deliverable, briefed fully (games-src/BRIEF-TEMPLATE.md); 5 report lines, stop. No idle workers.
 - Always set the model: HAIKU = mechanical (tests, bisect, copy, list, wiring, data tables). SONNET = specified code, bugs,
   tuning to a gate, research. OPUS = open design/feel, cross-system, review scoring, twice failed. Up one tier after a fail.
 - TEST ONCE (owner, 23 Dec; PLAYBOOK-MISTAKES 6.13): no passed test again on the same code; test what changed, full set once
