@@ -79,3 +79,4 @@
 .lamp .knw u{font-size:13px}@media(max-width:899px){.lamp [data-step=pick] .offer .slab:first-child .disc{translate:4px 0}}
 /* what the number means, once, at the first of the five */
 .lamp .offer .slab:first-child .disc::before{content:"strength";position:absolute;left:0;bottom:calc(100% + 3px);font:700 14px/1 var(--read);color:#fff1cf;text-shadow:0 1px 3px #000,0 0 6px #000}
+@media(min-width:900px) and (max-height:820px){.lamp .shelf button>span{font-size:13px!important;line-height:.95!important}}
