@@ -47,3 +47,10 @@ void folkskin(Surf &s, int mat, V col, V q, V n0, float big, float fine, float a
   case FPAPER: s.c = col * (.75f + .3f * big); s.thin = on(7) ? .5f : 0; s.rough = .9f; bump(s, [&](V p) { return fbm(p * 9, 3); }, q, .04f); break;
   case FEYE: s.c = col; s.rough = .2f; s.coat = 1; s.coatR = .05f; break; }
   if (on(2) && mat != FEYE && mat != FSKIN) { float wet = ss(.10f, .0f, q.y + .06f * (fine - .5f)); s.c = s.c * (1 - .35f * wet); float sn = ss(.70f, .95f, n0.y) * ss(.46f, .56f, fbm(q * 11 + V(3), 3)); s.c = mix(s.c, V(.66f, .72f, .83f), sn * .85f); s.coat *= 1 - sn; } s.c = s.c * (.30f + .70f * ao); }
+// the name post of a house, a part of its plot: a leaning oak post in a small heap of snow, a blue enamel board with room for a number; wide = a second, wooden board under it for the crates
+const float SGY = .24f; void signpost(V at, bool wide, vector<V> *out) {
+  SLOPE = .25f; HO = M.off.size(); M.off.push_back(at); size_t i0 = M.T.size(); const V blue = hex(0x1d4f96), cream = hex(0xe9dcbc); const float w = .50f, h = .27f, top = SGY + (wide ? 2 : 1) * h, x0 = -w / 2, x1 = w / 2;
+  auto post = [&](float x) { hb(x, -.10f, 0, .055f, top + .13f, .055f, OAK * 1.2f, HTRIM); hb(x, top + .03f, 0, .085f, .022f, .085f, DARKOAK, HTRIM); M.ball(V(x, top + .055f, 0), V(.045f, .022f, .045f), W1, HSNOW, HO, 12); M.ball(V(x, -.035f, .01f), V(.12f, .055f, .10f), W1, HDRIFT, HO, 16); }; post(0);
+  auto board = [&](float y, V c, V rim) { float m = 0; hb(m, y, .040f, w, h, .024f, c, HTRIM); for (int e = -1; e < 2; e += 2) { hb(m, y + h / 2 - .011f + e * (h / 2 - .011f), .056f, w, .022f, .014f, rim, HTRIM); hb(m + e * (w / 2 - .011f), y, .056f, .022f, h, .014f, rim, HTRIM); } }; board(top - h, blue, cream); if (wide) board(SGY, hex(0x7a4520), hex(0xd8b67c));
+  for (int i = 0; i < 9; i++) { float x = x0 + (x1 - x0) * (i + .5f) / 9; M.ball(V(x, top + .006f, .046f), V((x1 - x0) / 15, .013f + .010f * hash(i, 4), .026f), W1, HSNOW, HO, 10); }
+  for (size_t i = i0; i < M.T.size(); i++) { Tri &t = M.T[i]; t.a = t.a + at; for (V p : {t.a, t.a + t.e1, t.a + t.e2}) out->push_back(p); } }

@@ -67,6 +67,7 @@ void main(){
  vec3 am=sky(n)*(.62+.38*n.y)*occl.x*ao*1.2+bounce; r+=c*am*(1.-fc);
  vec3 rd=reflect(-v,n); float so=clamp(ao*occl.x*1.2,0.,1.); if(OFF!=8){ vec3 en=mix(vec3(.10,.055,.025),sky(rd),ss(-.25,.15,rd.y)); r+=en*(fc+fs*.5)*so+panes(rd,cr)*fc*so; }
  if(OFF>99){o=vec4(float(self+1)/8.,0,0,1);return;} vec2 s=(gl_FragCoord.xy*frame.zw+frame.xy); s.y=1.-s.y; float dd=pow(clamp((length(eye-P)-far)/14.,0.,1.),1.1); if(OFF!=11)r=r*(1.-.5*dd)+dd*vec3(.06,.0375,.0225);
+ if(OFF!=1)r*=.98+.36*dot(n,vec3(-.77,.60,.21));   // the window side of a body light, the other in the room's shade, eyes too
  r/=1.+.16*max(r.r,max(r.g,r.b)); o=vec4(enc(r),1.); }`;   // share 1: here the lens has to soften, the table is soft already
   /* what lies under the runners: shadow (the table picture without sun shows through), the dark at the foot, and the runner's colour thrown on the bread */
   var GV = `#version 300 es
@@ -76,7 +77,7 @@ precision highp float; precision highp int; in vec3 P; out vec4 o; uniform vec4 
 void main(){ float near=9.; for(int j=0;j<7;j++)if(O[j].w!=0.){ vec3 d=P-O[j].xyz; float t=clamp(-dot(d.xz,SUN.xz)/dot(SUN.xz,SUN.xz),0.,2.4); near=min(near,length(d.xz+SUN.xz*t)); } if(near>1.5)discard;
  float s=1.-sun(P+vec3(0,.012,0),.0010,.045),oc=0.; vec3 bo=vec3(0);
  for(int j=0;j<7;j++){ float r=abs(O[j].w); if(r==0.)continue; vec3 d=O[j].xyz-P; float l=length(d.xz),F; if(d.y<0.)continue; if(O[j].w>0.)F=.75*d.y*r*r/pow(max(dot(d,d),r*r),1.5); else { float dh=max(d.y-.29,.02); F=(1.-smoothstep(r-.05-dh*.4,r+.10+dh*1.3,l))/(1.+dh*dh*2.); } oc+=F; bo+=Oc[j]*F*(1.-smoothstep(.0,1.5,l)); 
-  vec3 f=foot[j].xyz; if(foot[j].w>0.)for(int k=-1;k<2;k+=2){ vec2 q=P.xz-f.xz-vec2(float(k)*.25,.05); oc+=foot[j].w*1.7*exp(-dot(q,q)/.040); } }
+  vec3 f=foot[j].xyz; if(foot[j].w>0.)for(int k=-1;k<2;k+=2){ vec2 q=P.xz-f.xz-vec2(float(k)*.25,.05); oc+=foot[j].w*2.2*exp(-dot(q,q)/.040); } }
  float ed=1.-smoothstep(.8,1.5,near); oc*=ed; bo*=ed; s*=1.-smoothstep(1.3,1.5,near); if(OFF==5){oc=0.;bo=vec3(0);} oc=clamp(oc*1.25,0.,.92); float k=1.-oc*.86; vec2 q=gl_FragCoord.xy*frame.zw+frame.xy; q.y=1.-q.y; vec2 y=gl_FragCoord.xy*px; o=vec4(enc(mix(dec(texture(ta,q).rgb),dec(texture(tb,q).rgb),max(s,texture(tm,vec2(y.x,1.-y.y)).a))*k+bo*vec3(.34,.20,.10)*.55),0.); }`;
   /* whole pages: the table, the flat things on it (made for the film curve, so it is taken off them first), and the lens with the film */
   var PV = `#version 300 es
@@ -85,8 +86,8 @@ precision highp float; in vec2 u; out vec4 o; uniform sampler2D ta, tb, tm; unif
 ` + ENC + `void main(){ vec2 q=gl_FragCoord.xy*frame.zw+frame.xy; q.y=1.-q.y; float m=texture(tm,vec2(u.x,1.-u.y)).a; vec3 a=dec(texture(ta,q).rgb); if(m>.003)a=mix(a,dec(texture(tb,q).rgb),m); o=vec4(enc(a),0.); }`, UF = `#version 300 es
 precision highp float; in vec2 u; out vec4 o; uniform sampler2D tu, ta; uniform vec4 frame;
 ` + ENC + `void main(){ vec4 t=texture(tu,vec2(u.x,1.-u.y)); if(t.a<.004)discard; vec3 w=t.rgb/t.a; vec2 q=gl_FragCoord.xy*frame.zw+frame.xy; q.y=1.-q.y;
- if(w.r>.9&&w.g<.1&&w.b>.9){ vec3 b=dec(texture(ta,q).rgb); o=vec4(enc(b*vec3(.115,.060,.034)+.004)*t.a,t.a); return; }   // burnt in: the crumb of the toast stays to be seen
- if(w.r<.1&&w.g>.9&&w.b>.9){ vec3 b=dec(texture(ta,q).rgb); float l=smoothstep(.01,.16,dot(b,vec3(.4))); o=vec4(enc(b+vec3(.50,.35,.20)*(.35+.65*l))*t.a,t.a); return; }   // chalk: only the raised iron takes it
+ if(w.r>.45&&w.g<.35*w.r&&abs(w.r-w.b)<.16){ vec3 b=dec(texture(ta,q).rgb); o=vec4(enc(b*vec3(.115,.060,.034)+.004)*t.a,t.a); return; }   // burnt in: the crumb of the toast stays to be seen
+ if(w.g>.45&&w.r<.35*w.g&&abs(w.g-w.b)<.16){ vec3 b=dec(texture(ta,q).rgb); float l=smoothstep(.01,.16,dot(b,vec3(.4))); o=vec4(enc(b+vec3(.62,.46,.28)*(.70+.30*l))*t.a,t.a); return; }   // chalk: only the raised iron takes it
  vec3 y=pow(min(t.rgb/t.a,vec3(.985)),vec3(2.2)),A=2.51-2.43*y,B=.03-.59*y,x=(-B+sqrt(B*B+.56*A*y))/(2.*A); o=vec4(enc(x/1.25)*t.a,t.a); }`, LF = `#version 300 es
 precision highp float; precision highp int; in vec2 u; out vec4 o; uniform sampler2D ts; uniform vec2 px; uniform vec4 frame; uniform vec3 lens; uniform int OFF;
 ` + ENC + FILM + `void main(){ vec2 s=gl_FragCoord.xy*frame.zw+frame.xy; s.y=1.-s.y; vec4 c=textureLod(ts,u,0.),b=c;
@@ -152,7 +153,7 @@ precision mediump float; void main(){}`;
     function eyes(at, r, up, out, lid) { var g = back(mul(G, J), o.look), side = [up[1] * out[2] - up[2] * out[1], up[2] * out[0] - up[0] * out[2], up[0] * out[1] - up[1] * out[0]], f = function (k) { return g[0] * k[0] + g[1] * k[1] + g[2] * k[2]; }, l = Math.hypot(g[0], g[1], g[2]), x = Math.max(-.30, Math.min(.30, f(side) / l)), y = Math.max(-.34, Math.min(.62, f(up) / l)), a = 1.25 - 1.55 * lid, d = nrm([0, 1, 2].map(function (k) { return out[k] + side[k] * x + up[k] * y; })), e = [0, 1, 2].map(function (k) { return up[k] * Math.cos(a) - out[k] * Math.sin(a); });
       for (var i = -1; i < 2; i += 2) add('ball', chain(G, J, T(i * at[0], at[1], at[2]), S(r, r, r)), { kind: 2, look: d, e: lid > 0 ? e : null, zf: out, tint: pale[id].map(function (v, k) { return (v + fried[id][k]) / 2; }) }); }
     if (upr) {
-      var cy = .39 + R0 * .93, run = /run/.test(o.p), hi = o.p === 'up', ph = o.ph || 0, br = o.br || 0; J = chain(T(0, cy + br * .012, -.10), RX(1.5708 - .56 + (run ? .20 : 0) + br * .012)); add(id + 'U', chain(G, J, INV)); add(id + 'T', chain(G, J, T(0, H * .30, -R0 * .93), RX(-1.0708)));
+      var cy = .55 + R0 * .93, run = /run/.test(o.p), hi = o.p === 'up', ph = o.ph || 0, br = o.br || 0; J = chain(T(0, cy + br * .012, -.10), RX(1.5708 - .56 + (run ? .20 : 0) + br * .012)); add(id + 'U', chain(G, J, INV)); add(id + 'T', chain(G, J, T(0, H * .30, -R0 * .93), RX(-1.0708)));
       eyes([.185, H + .085, -.12], .172, [0, 0, -1], [0, 1, 0], o.lid);
       for (i = -1; i < 2; i += 2) { a = pt(J, [i * R0 * .95, 0, .05]); var sw = Math.sin(ph) * i, b, c;
         if (run) { b = [a[0] + i * .20, a[1] - .12, a[2] + .16 * sw]; c = [a[0] + i * .12, a[1] - .02 + .12 * sw, a[2] + .36 * sw]; } else if (hi) { b = [a[0] + i * .24, a[1] + .16, a[2] + .06]; c = [a[0] + i * (.20 + .06 * Math.sin(t * 9)), a[1] + .46, a[2] + .10]; } else { b = [a[0] + i * .10, a[1] - .18 + br * .01, a[2] + .12]; c = [a[0] + i * .02, a[1] - .36 + br * .02, a[2] + .26]; }
