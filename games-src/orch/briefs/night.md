@@ -135,3 +135,27 @@ Newcomers play; also `dome-sweet-dome/proof/faults/OPEN.md` 1 to 5. Building and
 Nobody has measured a phone; count what a picture costs: script time (OPEN-hunt-2.md 6: names over the rivals ask for the page layout in every picture, half of the script time), calls, triangles, card memory, size and order of loading, in city and three circuits, processor slowed 4 times; before and after. Goal: script under 4 ms slowed, start under 6 s on 20 Mbit/s, the lighter picture comes by itself under 30 pictures a second and goes back. Nothing seen may get worse (same pictures before and after). Report `proof/hunt/REPORT-speed.md`.
 ## PART RUMPUS-4 (rumpus-cup, page rumpus-lamp) and PART HOARD-5 (hoardbreakers, page hoardbreakers-new): two workers
 NEWCOMERS PLAY as in the eighth set. RUMPUS-4 also OPEN.md 2, 3, 5 (not 1: owner's word). HOARD-5 also OPEN.md 2, 5, 6, 7, 4. Figures and faces rest.
+
+# Tenth set, 06:20 UTC. Same rules as before.
+## PART NR-FOES-5 (nightrun flight, source files only)
+`nightrun/proof/distance/OPEN.md` 1 (later stages hard again: laser walls between the events, 30 runs each), 4, 5, 2, 3, 6. Coordinator's decision on 4: a foe may be up to 40 % of my ship's width in the picture, but by a LARGER HULL at the SAME distance, never by coming nearer; room to shoot and time to see it first must not shrink (first foe seen 3 s before its first danger, play-judge). Boss fights played to the end by the robot, looked at in strips.
+## PART OD-TRACKS-5 (overdrive-film/next, source files only)
+First split `45-race-town.js` (121 KB) by function into two files, both under 90 KB, MODULES.md renewed. Then `overdrive-film/next/proof/game/OPEN.md` 4 (speed seen on straights: strips of 8), 1 (people near the lens: footbridge, stand at the end of a straight), 2, 3, 5. No new tuning of camera and figures. Triangles may not grow: worker OD-SPEED counts them.
+## PART OD-RIVALS-4 (overdrive-film/next, source files only)
+`overdrive-film/next/proof/hunt/OPEN-drivers.md`. Coordinator's decision: in the last ten seconds the duel must be SEEN, also when I lead: he comes beside me, not behind me. But no hidden push or turbo for him or me: replace the help of point 4 of REPORT-rivals-3.md by a rule the player sees and can use too (tow, a turbo kept for the end). Then A (spread the field along the road), C and 4 (turns back on straights at most 1 per 10 s), wall hits on sachs. Owner's words: "drivers drive like drunk", "races are not fun". Good robot wins about 60 %, worst rival at most 1.5 turns back per 10 s.
+## PART CADETS-4 (clockwork-cadets, test page only)
+NEWCOMERS PLAY as in the eighth set; then `clockwork-cadets/proof/live-2/OPEN.md` 3, 4, 7, 5, 8, 9, 11, 13; last 1 (own body and stance for each suit). Look file back under 2.5 MB.
+## PART REDLINE-6 (redline-rally, page redline-near only)
+`redline-rally/proof/live/OPEN.md` from the newest lines up. First 33 by another way than words: Boost is SHOWN once on a staged turn (the card turns over, the car jumps, heat goes up, then the spin that too much heat gives), and boost, throwing away and the way of the heat come one at a time, each in the turn where it is first needed (rules unchanged, nothing invented). Then 2 (recorded or real driving data, free licence only; if none is found: a simple car on springs, not formulas for each angle), 6 and 21 (my car larger at the start), 23. Newcomers play as in the eighth set, three judges at most.
+
+# Eleventh set, 06:40 UTC. Same rules as before. Three judges at most; what is not better after two tries goes another way, not another number.
+## PART NR-GUNS-4 (nightrun flight, source files only)
+`nightrun/proof/live/OPEN-guns.md` 1 first (owner: "The enemy bullets do nothing", "Bullets make no sense"): a hit takes a real PART off the foe (wing, engine) that falls into the street and stays gone, smoke from that place, he flies crooked; judged from strips of 8. Then 4, 2, 3, 6, 7. Then 9 (stage 3 cleared in 100 % by all ships). Tests red before (15): find the cause, repair the code or a wrong test number with proof; never skip one.
+## PART NR-MEN-4 (nightrun on foot, source files only)
+`nightrun/proof/scan/OPEN.md` 1 (the ram of the shield man: a CC0 / MIT recorded clip or keyed body by body, planted foot, seen in strips of 8), 4 (second hand on the rim), 6 (hair cards of the library with alpha to coverage), 2 (a cold light against the yellow shop lamp), 8, 10. Faces rest.
+## PART CRUMB-5 (crumb-robbery, test page only)
+`crumb-robbery/proof/light/OPEN.md` P1 (cut-in of the victim's live head, one second), P4 (cork stays on the nose, ticket on the forehead), P3, P2, P6, P5; then 3 (what stands still outside the train passes by). Goal: laugh 7.
+## PART DOME-6 (dome-sweet-dome, test page only)
+`dome-sweet-dome/proof/faults/OPEN.md` 1 (one stretch = ONE picture with one sum), 3, 5, 6, 4, 7, 8. 2: "Helper" is OUR name for the card: decide a better word, action unchanged, keep one list of the old and new word in the report. Then the two worst of the old list (houses that cover each other, scaffold in the snow).
+## PART RUMPUS-5 (rumpus-cup, page rumpus-lamp)
+`rumpus-cup/proof/newcomer/OPEN.md` 2 to 11 in that order; 1 only as a switch that is OFF by default (`?hand=1`: my own hand turns the cards), prepared for the owner's yes, with pictures of both ways side by side.

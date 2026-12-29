@@ -18,7 +18,7 @@ html body.funEv.funEv.funEv #msg{top:max(22%,190px)!important}html body.funEv.fu
   /* the sorting asks for the layout of the page. It is only needed when a line came, went or changed its words, or a button did; besides that ten times a second for what moves by itself */
   const PARTS = [...KEEP.split(','), ...NEWS, '#r3card', '#r3Up', '#crNeed']; let was = '', next = 0;
   const same = t => { let k = state + innerWidth + 'x' + innerHeight + document.body.className; for (const q of PARTS) { const L = q === '#feed>div' || q === '#cine span' ? document.querySelectorAll(q) : [document.querySelector(q)]; for (const e of L) if (e) k += '|' + e.className.replace(/ ?rtHide/, '') + e.hidden + e.style.display + e.style.visibility + e.style.opacity + (KEEP.includes(q) ? '' : e.textContent); } if (k === was && t < next && t > next - 200) return true; was = k; next = t + 100; return false; };
-  let n = 0; const N = FILM.tidy = {}; function tidy() { requestAnimationFrame(tidy); ++n; if (FILM.speed.on && same(performance.now())) return;
+  let n = 0; const N = FILM.tidy = {}; function tidy() { requestAnimationFrame(tidy); ++n; if (state === 'loading') return; if (FILM.speed.on && same(performance.now())) return;
     for (const e of document.querySelectorAll('.rtHide')) e.classList.remove('rtHide');
     const tip = document.getElementById('crNeed'); if (tip && state !== 'race' && state !== 'roam') { tip.style.opacity = '0'; tip.textContent = ''; }
     if (!['countdown', 'race', 'finished', 'results'].includes(state)) return;

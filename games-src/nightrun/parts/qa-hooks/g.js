@@ -258,7 +258,8 @@ const WP={eq:['pulse',null],lv:{},xp:{},pl:{pulse:1},vc:0,open:false,bl:[],mn:[]
     if(f&&f.fx==='orbitfire'&&this.vc%2===0){const par=f.par,st=mk(par);for(const b of this.bl)st(900,0,.45,{x:b.x,y:b.y,col:WPD[par].c,len:10,th:3});}},
   // one weapon's part of a volley
   fire1(id,std,L){
-    if(id==='pulse'){const d=.82+.012*(L-1),v=[L>=3?145:130,L>=3?250:240];if(L>=6)v.push(60);if(L>=10)v.push(330);
+    if(id==='pulse'){const d=.82+.012*(L-1),v=[L>=3?145:130,L>=3?250:240];if(window.GUNS&&GUNS.on)v[1]*=1.7;   /* new flight view: the street shows a unit ahead 2.7 times as long, so the fan looked shut */
+      if(L>=6)v.push(60);if(L>=10)v.push(330);
       for(const a of v){std(870,-a,d,{col:'#ff8ad8',len:12});std(870,a,d,{col:'#ff8ad8',len:12});}}
     else if(id==='laser'){if(L>=8||this.vc%(L>=4?3:2)!==(L>=4?2:1))std(1500,0,2+.04*(L-1),{big:1,px:new Set(),pn:99,rad:L>=6?3:0,col:'#7dffd8',len:90,th:3.5+.25*(L-1)});}
     else if(id==='swarm'){if(this.vc%2===1){const g=window.GUNS&&GUNS.on?2:1,n=(1+(L>=6))*g,d=(.85+.015*(L-1))/g;   /* new flight view: they part to both sides, then curve in */for(let i=0;i<n;i++)std(520,g>1?(i%2?1:-1)*(i>1?230:400)+rnd(-40,40):(i-(n-1)/2)*300+rnd(-60,60),d,{hk:2.6+.4*Math.min(L,7),col:'#ffb020',len:10,th:4});}}

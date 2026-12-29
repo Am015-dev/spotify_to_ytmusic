@@ -22,7 +22,7 @@ void main(){vec3 n=normalize(position);float s=aG.y;float w=1.+.22*sin(n.x*3.4+s
     im = new THREE.Mesh(g, m); g.instanceCount = 0; im.frustumCulled = false; im.renderOrder = 3; im.name = 'slide_smoke'; im.userData.keep = 1; return im; }
   /* c = brightness against full light; it is carried along by the car, slows down and stays hanging */
   function puff(at, vel, y0, s0, s1, a, life, c) { if (L.length >= N) L.shift(); L.push({ p: at.clone(), v: vel.clone(), y0, s0, s1, a, life, max: life, c, k: own(0, 6.28) }); }
-  SL.puff = puff; const ribbon = () => FILM.raceTown && FILM.raceTown.ribbon && FILM.raceTown.ribbon();   // 45-race-town.js draws the smoke of a tyre as one ribbon and adds the clouds at its end
+  SL.puff = puff; const ribbon = () => FILM.raceTown && FILM.raceTown.ribbon && FILM.raceTown.ribbon();   // 45-race-world.js draws the smoke of a tyre as one ribbon and adds the clouds at its end
   function airStepSmoke(dt) { const m = lumps(); if (m.parent !== scene) scene.add(m); const lum = clamp(.16 + .3 * hemi.intensity + .16 * moonL.intensity, .16, .78); let n = 0; const drag = Math.exp(-dt * 2.6);
     for (let i = L.length - 1; i >= 0; i--) { const o = L[i]; o.life -= dt; if (o.life <= 0) { L.splice(i, 1); continue; } o.p.addScaledVector(o.v, dt); o.v.multiplyScalar(drag); o.v.y += dt * .5; }
     /* the own car is never behind a white wall: what lies between it and the lens grows thin */ const me = v3.copy(pl.mesh.position).addScaledVector(UP, 1).sub(camera.position), D = me.length() || 1; me.divideScalar(D);

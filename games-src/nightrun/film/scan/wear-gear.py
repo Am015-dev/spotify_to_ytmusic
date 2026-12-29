@@ -109,13 +109,8 @@ if KAI:   # strands that come out under the hood and fall over the brow, each it
     for i in range(46):
         z0 = -.062 + .124 * i / 45 + rng.uniform(-.004, .004); k = F[abs(F[:, 2] - z0) < .012]
         if len(k): side = abs(z0) / .062; L = rng.uniform(.020, .036) + .030 * side; lock(V(k[k[:, 1].argmax()]) + V((-.012, .008 - rng.uniform(0, .010), 0)), V((.024, .012, .012 * math.sin(i * 1.7) + z0 * .25 + .026)), .030, rng.uniform(.005, .010), V((-.004, -L - .006, 0)), 6)
-elif who == 'runner':   # short, fair, standing up in tufts, blown forward; a band with a plate; goggles hang at the neck
-    c = V((EY[0] - .085, EY[1] + .035, 0)); n = 0
-    for i in range(200):
-        a, u = i * 2.39996, 1 - 1.15 * (i + .5) / 200; q = V((math.cos(a) * math.sqrt(max(0, 1 - u * u)), u, math.sin(a) * math.sqrt(max(0, 1 - u * u)))); h = HEAD.ray_cast(c + q * .3, -q)[0]
-        if h is None or h.y < EY[1] - .015 or (h.x > EY[0] - .035 and h.y < EY[1] + .072) or (h.y < EY[1] + .035 and h.x > EY[0] - .085): continue
-        top = max(0, q.y); m = noise.noise_vector(h * 22); lock(h - q * .008, q * .55 + V((.75 * top + .15, .40 * top - .55 * (1 - top), 0)) + m * .9, rng.uniform(.030, .044) + .030 * top * rng.uniform(.3, 1.2), rng.uniform(.009, .016), V((.020 * top + .006, .012 * top - .012, 0)) + m * .014, 5); n += 1
-    print('tufts', n); c = V((EY[0] - .085, EY[1] + .052, 0)); pts = [c + V((math.cos(a), 0, math.sin(a))) * .3 for a in np.linspace(0, 2 * math.pi, 33)[:-1]]; pts = [(HEAD.ray_cast(p, (c - p).normalized())[0] or p) for p in pts]; ribbon(pts, .015, .003, 6, 'strap', [(2, 1.)], HEAD, .006, True)
+elif who == 'runner':   # his own scanned hair (tufts laid on by hand were called a brush by every judge); a band with a plate; goggles hang at the neck
+    c = V((EY[0] - .085, EY[1] + .052, 0)); pts = [c + V((math.cos(a), 0, math.sin(a))) * .3 for a in np.linspace(0, 2 * math.pi, 33)[:-1]]; pts = [(HEAD.ray_cast(p, (c - p).normalized())[0] or p) for p in pts]; ribbon(pts, .015, .003, 6, 'strap', [(2, 1.)], HEAD, .006, True)
     h = HEAD.ray_cast(V((.4, c.y, 0)), V((-1, 0, 0)))[0]; bag((h.x + .007, c.y, 0), (.006, .017, .036), .006, 8, 'gun', [(2, 1.)], 0, 0, 0, Matrix.Rotation(-.15, 4, 'Z')); bag((h.x + .014, c.y, .024), (.002, .003, .006), .001, 6, 'glow', [(2, 1.)], 0, 0, 0, Matrix(), 1)
     for s in (1, -1):
         g_ = BODY.ray_cast(V((.5, 1.455, s * .036)), V((-1, 0, 0)))[0] or V((.09, 1.455, s * .036)); bag((g_.x + .020, 1.455, s * .038), (.020, .026, .030), .014, 8, 'pad', UP, 0, 0, 0, Matrix(), 3); bag((g_.x + .040, 1.455, s * .038), (.003, .018, .021), .002, 8, 'gun', UP, 0, 0, 0, Matrix(), 1)
@@ -152,18 +147,8 @@ if who in ('grunt', 'gunner'):
     for s in (1, -1): bag(tuple((BODY.ray_cast(V((.5, 1.30, s * .095)), V((-1, 0, 0)))[0] or V((.13, 1.30, s * .095))) + V((.006, 0, 0))), (.010, .045, .042), .008, 6, 'pocket', UP, .004, 1, .002)   # breast pockets
     bag((float((BODY.ray_cast(V((.5, 1.022, 0)), V((-1, 0, 0)))[0] or V((.12, 0, 0))).x) + .016, 1.022, 0), (.006, .020, .028), .004, 8, 'metal', [(0, 1.)], 0, 0, 0, Matrix(), 1)
 c = V((EY[0] - .085, EY[1] + .035, 0))
-if who == 'grunt' or G2:   # a soft cap with a peak; the second gunman's is knitted, without
-    def dome(u, v):
-        a = math.pi * u; t = math.pi / 2 * (v + 1) / 2; d = V((math.cos(a) * math.cos(t), math.sin(t), math.sin(a) * math.cos(t))); h = [HEAD.ray_cast(c + V((0, .012, 0)) + V((math.cos(a + q) * math.cos(t), math.sin(t), math.sin(a + q) * math.cos(t))) * .4, -V((math.cos(a + q) * math.cos(t), math.sin(t), math.sin(a + q) * math.cos(t))))[0] for q in (-.35, 0, .35)]; r = [(p - c).length for p in h if p]; return c + V((-.012, 0, 0)) * G2 + d * (1 / V((d.x / .106, d.y / .118, d.z / .084)).length if G2 else max(r) if r else .11), d
-    shell(dome, 28, 8, 1, 'pack', [(2, 1.)], .010, .006, True, .012, (lambda u, v: .0025 * math.sin(u * 60) + (.004 if v < -.60 else 0)) if G2 else lambda u, v: .004 * math.exp(-((abs(u * 3 % 1 - .5)) / .04) ** 2) + (.004 if v < -.80 else 0))
-if who == 'grunt':
-    fr = HEAD.ray_cast(V((.5, c.y + .012, 0)), V((-1, 0, 0)))[0]; bm = bmesh.new(); R = []
-    for k in range(5): R.append([bm.verts.new((fr.x + .012 - .055 * (abs(z) / .072) ** 2.2 + (.074 * (1 - (abs(z) / .080) ** 3)) * k / 4, c.y + .016 - .020 * (k / 4) ** 1.4 - .016 * (abs(z) / .072) ** 2, z)) for z in np.linspace(-.072, .072, 11)])
-    for A, B in zip(R, R[1:]):
-        for i in range(10): bm.faces.new((A[i], A[i + 1], B[i + 1], B[i]))
-    q = bmesh.ops.extrude_face_region(bm, geom=bm.faces[:]); [setattr(v, 'co', v.co - V((0, .006, 0))) for v in q['geom'] if isinstance(v, bmesh.types.BMVert)]; emit(bm, 1, 'gun', [(2, 1.)])
-    bag((fr.x + .012, c.y + .050, 0), (.004, .011, .014), .003, 8, 'metal', [(2, 1.)], 0, 0, 0, Matrix(), 1)
-if who == 'gunner':   # scarf over nose and mouth, band, goggles on the brow, black spikes
+# no caps: shells laid over the skull were a cone and a swollen beret to every judge; bat man and second gunman wear their own scanned hair
+if who == 'gunner':   # scarf over nose and mouth, band, goggles on the brow, his own scanned hair
     if not G2: MASK = round_(HEAD, (EY[0] - .085, 0), EY[1] - .125, EY[1] - .026, -118, 118, .3); shell(MASK, 26, 8, 1, 'coat', [(2, 1.)], .008, .004, False, .001, fold(6, .008))
     shell(round_(ALL, (ncx, 0), 1.500, 1.550, 0, 360, .25), 26, 5, 1, 'coat', [(1, .5), (2, .5)], .008, .014, True, .002, fold(7, .016))
     if G2:   # the scarf hangs down in front; the coat: two halves to the knee, open in front and behind, each goes with its leg
@@ -174,12 +159,7 @@ if who == 'gunner':   # scarf over nose and mouth, band, goggles on the brow, bl
     if not G2: shell(round_(HEAD, (EY[0] - .085, 0), EY[1] + .036, EY[1] + .066, 0, 360, .3), 30, 2, 6, 'strap', [(2, 1.)], .006, .003, True, .002)
     h = HEAD.ray_cast(V((.5, EY[1] + .05, 0)), V((-1, 0, 0)))[0]
     for s in () if G2 else (1, -1): bag((h.x + .010, EY[1] + .052, s * .033), (.016, .021, .029), .012, 8, 'pad', [(2, 1.)], 0, 0, 0, Matrix.Rotation(-.18, 4, 'Z') @ Matrix.Rotation(-.22 * s, 4, 'Y'), 2); bag((h.x + .026, EY[1] + .050, s * .034), (.003, .014, .021), .002, 8, 'gun', [(2, 1.)], 0, 0, 0, Matrix.Rotation(-.18, 4, 'Z') @ Matrix.Rotation(-.22 * s, 4, 'Y'), 1)
-    n = 0
-    for i in range(0 if G2 else 300):   # many thin short locks: a few thick ones were a hedgehog
-        a, u = i * 2.39996, 1 - 1.0 * (i + .5) / 300; q = V((math.cos(a) * math.sqrt(max(0, 1 - u * u)), u, math.sin(a) * math.sqrt(max(0, 1 - u * u)))); h = HEAD.ray_cast(c + q * .3, -q)[0]
-        if h is None or h.y < EY[1] + .058: continue
-        lock(h - q * .008, q * .8 + V((.35, .45, 0)) + noise.noise_vector(h * 22) * .7, rng.uniform(.026, .052), rng.uniform(.007, .012), V((.016, .000, 0)), 3); n += 1
-    print('spikes', n); ribbon(path([(.14, 1.44, .10), (.15, 1.32, .02), (.13, 1.16, -.10), (0, 1.09, -.19), (-.13, 1.16, -.08), (-.15, 1.32, .03), (-.06, 1.52, .11)], 5), .020, .005, 6, 'strap', UP, BODY, .010)
+    ribbon(path([(.14, 1.44, .10), (.15, 1.32, .02), (.13, 1.16, -.10), (0, 1.09, -.19), (-.13, 1.16, -.08), (-.15, 1.32, .03), (-.06, 1.52, .11)], 5), .020, .005, 6, 'strap', UP, BODY, .010)
     for s, T_ in ((1, 9), (-1, 12)):
         for y in (.80, .66): ring(s, y, .012, T_, .008, 6, 'strap')
         h = LEG[s].ray_cast(V((0, .74, .5 * s)), V((0, 0, -s)))[0]; z_ = h.z if h else .17 * s; bag((.0, .735, z_ + .014 * s), (.042, .080, .016), .010, 8, 'pocket', [(T_, 1.)], .003, 1, 0); bag((.0, .765, z_ + .032 * s), (.030, .005, .003), .002, 6, 'glow', [(T_, 1.)], 0, 0, 0, Matrix(), 1)

@@ -10,3 +10,16 @@
 9. The bends look like huge blank cars; their wheels are blank discs.
 Smaller: `*-off*.webp` still show the log wagons; flat arrows on the cards; portraits on the cards (`real/cards.js`) still show the chef with the low belly.
 Not checked: a real iPhone, real speed, a person playing, movement as a film (six stills only), the page after the last four repairs by a judge.
+
+# Open after the play round (CRUMB-4, 29 Dec; proof/play/REPORT.md). First what eight players named most
+P1. **Faces too small to laugh about** (all eight in some form). Bubbles and a close-up of 1.7 times did not settle it. Next way: a cut-in, the victim's live head large in the free sky for one second, not more zoom.
+P2. **The row of plans is too small** (five of five who saw it). Next way: the next three plans large with a face, the rest small; mark mine by "You".
+P3. **A shove looks like a small move.** Next way: roll head over heels into the next car, the loot flies in a high arc, the victim keeps the look on his face until his next plan.
+P4. **The cork is gone after the hit.** Wanted by five: it sticks on the nose; the ticket sticks on the forehead until the round ends.
+P5. **Misses in a row** (five shots at nobody in 15 s): make one gag of them.
+P6. **Rivals lay up to seven plans one by one**, 1.3 s each: too slow to wait for, too fast to read. Next way: lay them together, the row (P2) keeps them.
+P7. **Sacks and barrels in car 3 look like loot**, "none there" is not believed: trace the set without the sacks.
+P8. Whistle that catches nobody has no reaction; the driver's tip and the second tin come without a sign on the train.
+P9. "+ hidden" is explained once at the start, still not understood; six cards in the hand overlap.
+P10. The page offers only 2 or 4 raccoons, not 3, 5 or 6: their lit train pictures are missing (`film/play/*-lit4|6|7.webp`).
+Not judged by anybody: rivals' deeds without "Watch", headline in rounds 4 and 5, tin theft, prices on the tins. To judge again: `qa/judge-table.cjs`, task in `qa/judge-task.txt`.
