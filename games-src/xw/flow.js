@@ -134,6 +134,13 @@ function planHTML(ps){const my=planShips(ps);if(!UI.sel||!my.find(s=>s.id===UI.s
   return h}
 function moveRead(s,i){const m=dialOf(s)[i],c=exColor(s,m).c;return `<b>${mvWords(m)}</b> · <span class="cw ${c}">${colWords(c)}</span><br>${poseReport(s,m)}`}
 function inArcOf(s,p){const b=B(s);p=p||s;return enemiesOf(s).map(e=>{const r=arcReach(p,b,e,B(e),s.arc);return r&&rangeOf(r.d)<=3?{e,rg:rangeOf(r.d)}:null}).filter(Boolean).sort((a,b)=>a.rg-b.rg)}
+// the rivals fly too: how many of their possible moves (no red, no rock, not off the mat) end in my arc within range 3 if I end at p? Uses only what lies open on the table
+let RVG={};function rivalEnds(e){const k=[G.seed,G.round,e.id,e.x|0,e.y|0,e.stress].join();if(RVG.k!==G.seed+':'+G.round){RVG={k:G.seed+':'+G.round}}return RVG[k]||(RVG[k]=(l=>l.length?l:[e])(e.token?[e]:dialOf(e).filter(m=>exColor(e,m).c!=='r'&&!rockHits(e,m)).map(m=>finalPose(e,B(e),m)).filter(q=>!offBoard(q,B(e)))))}
+function shotOdds(s,p){const b=B(s);return enemiesOf(s).map(e=>{const l=rivalEnds(e),r=l.map(q=>arcReach(p,b,q,B(e),s.arc)).filter(r=>r&&rangeOf(r.d)<=3);return {e,ch:r.length/l.length}}).filter(x=>x.ch).sort((a,c)=>c.ch-a.ch)}
+// the moves with the gold aim mark: the best chances of a shot this round
+function aimMoves(s){const b=B(s),o=dialOf(s).map((m,i)=>{const p=finalPose(s,b,m);return dialOK(s,m)&&!(exColor(s,m).c==='r'&&s.stress)&&!offBoard(p,b)&&!rockHits(s,m)?(shotOdds(s,p)[0]||{ch:0}).ch:0}),top=Math.max(...o);return o.map(x=>top>=.2&&x>=top*AIMK)}
+var AIMK=.85;
+function riskOdds(s,p){const b=B(s);return enemiesOf(s).map(e=>{const l=rivalEnds(e);return {e,ch:l.filter(q=>{const r=arcReach(q,B(e),p,b,e.arc);return r&&rangeOf(r.d)<=3}).length/l.length}}).filter(x=>x.ch).sort((a,c)=>c.ch-a.ch)}
 function arcsOnMe(s,p){const b=B(s);p=p||s;return enemiesOf(s).map(e=>{const q=arcReach(e,B(e),p,b,e.arc);return q&&rangeOf(q.d)<=3?{e,rg:rangeOf(q.d)}:null}).filter(Boolean).sort((a,b)=>a.rg-b.rg)}
 function actNow(s,o,a){const mi=inArcOf(s),th=arcsOnMe(s);
   if(o.a==='F')return mi.length?`Now: ${nm(mi[0].e)} is in your arc at range ${mi[0].rg}. When you shoot, every ◉ focus result becomes a hit (or an evade if you are shot).`:`Now: nobody is in your arc. Focus still turns ◉ into evades when shot.`;

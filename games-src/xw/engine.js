@@ -97,7 +97,7 @@ function rollInitiative(k){if(G.pts[0]!==G.pts[1]){const low=G.init=G.pts[0]<G.p
 // after the obstacles the side without initiative picks its edge. Both sides keep their place on the screen: taking the far edge turns the asteroid field half round, which is the same thing
 function pickEdge(k){const pl=1-G.init;if(!G.choose||!G.rocks.length)return k();
   const far=()=>{for(const o of G.rocks){o.x=MATX-o.x;o.y=MAT-o.y;o.rot=normA(o.rot+Math.PI)}G.turned=true;mark('edge');lg(pl,`${sideName(pl)} takes the other edge: the asteroid field turns half round.`);k()};
-  if(isHuman(pl))return ask(pl,'edge','Which edge is yours?','Rocks near your edge slow your start.',[{k:'n',l:'Stay at this edge'},{k:'y',l:'Take the far edge'}],a=>a==='y'?far():k());
+  if(isHuman(pl))return ask(pl,'edge','Which edge is yours?','You start at the bottom. If many rocks lie near you, turn the field round.',[{k:'n',l:'Stay here'},{k:'y',l:'Turn it round'}],a=>a==='y'?far():k());
   const near=y0=>G.rocks.reduce((t,o)=>t+Math.max(0,MAT/2-Math.abs(o.y-y0)),0),me=pl?MAT:0;near(me)>near(MAT-me)?far():k()}
 function rockShape(){const o={x:0,y:0,r:22+rnd(18),n:7+rnd(3),rot:rnd(628)/100,k:[]};for(let i=0;i<o.n;i++)o.k.push(.72+rnd(29)/100);return o}
 function rockLegal(o){return !rockWhy(o)}

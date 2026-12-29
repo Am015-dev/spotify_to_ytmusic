@@ -37,6 +37,7 @@ const inVan=(x,g=0)=>abs(x-FG.VAN.x)<FG.VAN.half+g;
 const ps=F.post;F.post=function(S,dt){ps.apply(this,arguments);if(!on())return;const P=S.P,V=FG.VAN,W=S.way;
   /* the station: he waits at the foot of the stair until the man is down. He ran on to the door, and the man stood inside him or behind his back */
   if(W.next<=13||S.E.some(e=>!e.dead&&e._st))P.x=Math.min(P.x,FG.STAIR.x);
+  {const g=S.E.find(e=>!e.dead&&e._fx!=null&&e._up<2&&e._rm&&e._rm.ph==='threat');if(g)P.x=Math.min(P.x,Math.max(S._gx||0,g._fx-4.2*M));S._gx=P.x;}   // the gunman on the landing shows himself first (2 s): Kai ran past under him while he stood outside the picture
   /* the van: nobody walks through it, no shot goes through it. Who runs against it slides round it */
   if(inVan(P.x,14)&&P.z<V.z){const side=S._vx==null?P.x:S._vx;if(!inVan(side,14)){P.x=V.x+sgn(side-V.x)*(V.half+14);if(abs(P.vx)>20&&(P.vx>0)===(P.x<V.x))P.z=Math.min(V.z,P.z+1.6*dt);}else P.z=V.z;}S._vx=P.x;
   for(const e of S.E)if(!e.dead&&!e._sd&&inVan(e.x,30)&&e.z<V.z+.1)e.z=Math.min(V.z+.1,e.z+3*dt);
