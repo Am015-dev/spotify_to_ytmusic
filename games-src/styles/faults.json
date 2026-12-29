@@ -1,0 +1,83 @@
+{
+ "mainhattan-nightrun": [
+  {"said": "The on foot is horrible they move like macaroni (before: spaghetti, walks like an idiot)", "date": "29 Dec", "state": "open", "proof": "foot-bones 12 red lines on the live page, 29 Dec 12:27; worker on it"},
+  {"said": "Enemies ship fly like idiots", "date": "29 Dec", "state": "open", "proof": "his picture of 14:26 his time; worker on it"},
+  {"said": "I can win without clicking anything", "date": "28 Dec", "state": "open", "proof": "idle loses, but random pressing beats the shield man 6 of 6, 29 Dec 12:2x"},
+  {"said": "Enemies way too close", "date": "29 Dec", "state": "gone", "proof": "play-judge flight, stage 3, two dice, distance not red, 29 Dec 11:33"},
+  {"said": "photoshop layers, there is no reality of a game", "date": "28 Dec", "state": "unchecked", "proof": ""},
+  {"said": "Bullets make no sense they are everywhere / the enemy bullets do nothing", "date": "28 Dec", "state": "unchecked", "proof": ""},
+  {"said": "Weapons and upgrade not doing anything", "date": "28 Dec", "state": "unchecked", "proof": "a worker says repaired 29 Dec 08:50"},
+  {"said": "on exit freezes machines even powerful ones", "date": "28 Dec", "state": "unchecked", "proof": "asked him, no answer yet"}
+ ],
+ "mainhattan-overdrive": [
+  {"said": "races are not fun at all compared to similar games", "date": "28 Dec", "state": "open", "proof": "fra_ufer hardly tells good from middling driving"},
+  {"said": "drivers drive like drunk", "date": "29 Dec", "state": "unchecked", "proof": ""},
+  {"said": "The boost and driving on races is horrible", "date": "29 Dec", "state": "unchecked", "proof": ""},
+  {"said": "boxes do not show what they include", "date": "29 Dec", "state": "unchecked", "proof": ""},
+  {"said": "build races is something different", "date": "29 Dec", "state": "unchecked", "proof": ""},
+  {"said": "Slopes impossible to drive out", "date": "29 Dec", "state": "unchecked", "proof": ""},
+  {"said": "Very bad rendering (iPhone)", "date": "28 Dec", "state": "unchecked", "proof": ""},
+  {"said": "person in the air", "date": "29 Dec", "state": "gone", "proof": "hunt-city ONLY=marks: 0 floating of 1763, 29 Dec 11:58"},
+  {"said": "Lot of clutter", "date": "28 Dec", "state": "gone", "proof": "hud-check phone race and mission green, 29 Dec 11:59"}
+ ],
+ "redline-rally": [
+  {"said": "looks like a spreadsheet", "date": "22 Dec", "state": "unchecked", "proof": ""},
+  {"said": "does not play like the board game", "date": "22 Dec", "state": "unchecked", "proof": ""}
+ ],
+ "gloamwar": [
+  {"said": "super confusing, everything is placed like a mess", "date": "22 Dec", "state": "unchecked", "proof": ""},
+  {"said": "stiff and boring, not like a strategy game", "date": "22 Dec", "state": "unchecked", "proof": ""}
+ ],
+ "nebula-aces": [
+  {"said": "rules unreadable and misaligned", "date": "22 Dec", "state": "unchecked", "proof": ""},
+  {"said": "the missions has the old zig zag", "date": "22 Dec", "state": "unchecked", "proof": ""}
+ ],
+ "hoardbreakers": [
+  {"said": "the inventory looks like a spreadsheet", "date": "22 Dec", "state": "unchecked", "proof": ""}
+ ],
+ "wickdeep": [
+  {"said": "not much variety, poor narrative", "date": "22 Dec", "state": "unchecked", "proof": ""}
+ ],
+ "shipwreck-isle": [
+  {"said": "planning and scenario confusing", "date": "22 Dec", "state": "unchecked", "proof": ""}
+ ],
+ "vinegrave": [
+  {"said": "just tap anywhere, there is no aim", "date": "22 Dec", "state": "unchecked", "proof": ""}
+ ],
+ "vale-of-banners": [
+  {"said": "very confusing and very boring", "date": "22 Dec", "state": "unchecked", "proof": ""}
+ ],
+ "twin-thrones": [
+  {"said": "one step actions make the user annoyed", "date": "22 Dec", "state": "unchecked", "proof": ""}
+ ],
+ "onyx-atelier": [
+  {"said": "rival takes a favour and it is not shown", "date": "22 Dec", "state": "unchecked", "proof": ""}
+ ],
+ "perch-and-plume": [
+  {"said": "very difficult to follow, very badly placed", "date": "22 Dec", "state": "unchecked", "proof": ""}
+ ],
+ "sands-of-qamar": [
+  {"said": "djinns, market and bids not accessible", "date": "22 Dec", "state": "unchecked", "proof": ""}
+ ],
+ "doorkick-dungeon": [
+  {"said": "I do not see many new cards in play", "date": "22 Dec", "state": "unchecked", "proof": ""}
+ ],
+ "crown-city-smash": [
+  {"said": "log, how to play and menu are unreadable", "date": "22 Dec", "state": "unchecked", "proof": ""}
+ ],
+ "eternal-decks": [
+  {"said": "sleepers cannot be tapped, rules not the real game", "date": "22 Dec", "state": "unchecked", "proof": ""}
+ ],
+ "wildhaven": [
+  {"said": "use the drawn animal style everywhere", "date": "22 Dec", "state": "unchecked", "proof": ""}
+ ],
+ "stitchwise": [
+  {"said": "no story telling, the map is ugly", "date": "22 Dec", "state": "unchecked", "proof": ""}
+ ],
+ "rumpus-cup": [
+  {"said": "ai sloppy, like a recording", "date": "28 Dec", "state": "unchecked", "proof": ""}
+ ],
+ "crumb-robbery": [
+  {"said": "not the cab style", "date": "28 Dec", "state": "unchecked", "proof": ""}
+ ]
+}

@@ -15,6 +15,7 @@
 - What a number can find (overlap, cut text, size, distance, missing thing, frozen picture) is found by code while the game is played, not by eye. Take the picture at the moment the code reports a fault.
 - Run `python3 games-src/scripts/same-shots.py <folder or files>` before looking: it names pictures that are nearly the same. Throw those away unseen.
 - The report has a heading `## PICTURES` with 1 to 8 lines `file | situation | what is wrong and where`; playbook-check.py refuses it otherwise.
+**STYLE PAGE (owner, 29 Dec: "make a playbook per game style"):** `python3 games-src/scripts/style-gate.py <game>` names the ONE page for your game and every fault the owner named. Read it before your job; your report starts with these faults, each "gone" (which check) or "still there".
 Read this first, then your job. Where the job says something else, this page wins, except for the owner's own words.
 
 ## 1. Everybody

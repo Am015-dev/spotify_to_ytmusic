@@ -26,6 +26,7 @@ Then one short message to the owner: you have taken over, what is online, what w
 - Pictures taken from a file show the ship black; players do not see that. Use http.
 
 ## State
+- NEW 29 Dec 12:5x, his order "make a playbook per game style": `styles/` (8 pages, one a style), `styles/faults.json` (his words per game: open, unchecked, gone + proof), `scripts/style-gate.py <game>` shows both and stops every publishing road (build-all --deploy, publish-cloud, publish-nr, Overdrive publish). Two workers on Nightrun: foot body, foes fly (`orch/briefs/`).
 - ALL SEVEN ONLINE (facts.py 10:42, 0 newer commits not live): Dome Sweet Dome, Crumb Robbery, Redline Rally, Nebula Aces, Rumpus Cup, Pancake Derby, Hoardbreakers. Shelf boxes, credits, offline lists done. DO NOT publish them again without a new order. Start screens opened online, no full game played there. On a machine without a graphics chip Redline shows the old day look on purpose (`noCard()` in `src/table.js`).
 
 - Faults to name (judges and robots, not him): Hoardbreakers look 4 of 10, first guided game lost in 41 % through the companion; Dome newcomers 4 to 6; Crumb 5 to 6; Pancake about 6; Rumpus 6 to 7, thinking wins only 27 % on Normal; Redline 5 to 7; Nebula: newcomers did not finish a game.

@@ -1,5 +1,5 @@
 # [NIGHTRUN] FOES-FLY: enemy ships fly like aircraft, not like idiots
-BINDING, read first: games-src/orch/WORKER-PLAYBOOK.md. Then Skills karpathy-guidelines, ponytail (full), i-have-adhd, fun-game-design. Model: OPUS (failed twice).
+BINDING, read first: games-src/orch/WORKER-PLAYBOOK.md and games-src/styles/flight.md. Then Skills karpathy-guidelines, ponytail (full), i-have-adhd, fun-game-design. Model: OPUS (failed twice).
 Owner, 29 Dec 14:26 his time, with a picture of the live game on his iPhone: "Enemies ship fly like idiots". In his picture (stage 1, first seconds): a foe hangs 45 degrees across the street, its nose points to the upper right while it does not go there; a burning one lies on its side beside it; a tiny one is stuck low at the house wall on the left.
 Repo branch alex/brave-carson-rbpmlk. Start: `cd games-src && npm ci --ignore-scripts`. Your files: `nightrun/film/avenue-game.js` (hulls in gather(), heavy(), flat20(), ahead()), `actor-motion.js`, `actor-act.js`, `avenue-parts.js`; the waves only if the flight itself is the cause (then tell which rule). Another worker has the people on foot (`avenue-street-cast.js`, `street-*`): do not touch those. NEVER write into `games/`; the coordinator publishes. Trial build outside games/: see the first lines of `orch/check/round.sh`.
 
