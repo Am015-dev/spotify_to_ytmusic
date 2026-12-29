@@ -12,7 +12,8 @@
    and the boss damage-rate caps in armour.js still bound the total. ebCap / BCAP are not touched. Test: nightrun/reward-test.js. */
 if(RET.reward===undefined)RET.reward=!/[?&]reward=0/.test(location.search);
 const RWD=window.RWD={get on(){return!!RET.reward;},
-  WIN:1.5,BUFF_T:4,CLOSE_R:140,CLOSE_FULL:40,CLOSE_MAX:.35,
+  WIN:1.5,BUFF_T:4,get CLOSE_R(){return window.PFAR&&PFAR()?360:140;},get CLOSE_FULL(){return window.PFAR&&PFAR()?230:40;},   // deep field: the front row stands 215 before the ship's front edge
+  CLOSE_MAX:.35,
   CAPK:{easy:1.6,normal:1.6,hard:1.4,vhard:1.3,legend:1.25},   // buff x close never above this per tier: the hard tiers keep their DPS ceiling
   stat:{graze:0,beat:0,maxTier:1,close:0,pb:0,bold:0,drop:0},
   s(){return G.rw||(G.rw={n:0,t:-9,tier:1,bf:0,bt:0});},

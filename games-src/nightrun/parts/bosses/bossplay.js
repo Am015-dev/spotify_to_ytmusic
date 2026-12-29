@@ -143,6 +143,7 @@ BPL.solve=e=>BPL.resolve(e,'auto');
 /* where a player should be: the live node / medic (its row), or the far side of the turning shield (for bots and the aim assist) */
 BPL.target=()=>{const e=G.boss,g=e&&e.bp&&e.bp.g;if(!g||!g.up)return null;const x=g.tg.find(q=>!q.dead&&q.hp>0&&G.en.includes(q));if(x)return x;
   if(g.m==='back'&&g.sy!=null)return{x:P.x,y:g.sy<H/2?H-50:50};return null;};
+BPL.front=()=>!!(window.PFAR&&PFAR()&&P.x>PMAXX()-60);   // deep field: the boss stands past where the ship can fly, a dash from the front edge at its height counts
 /* ---- every frame ---- */
 NR.on('tick',dt=>{if(!BPL.on)return;const e=G.boss;if(!e||!e.bp||e.dead){if(BPL.hz.length)BPL.hz=[];return;}const b=e.bp,g=b.g,t=G.t,s=BPL.stat(),sb=BT.spb||.5;
   if(e.x>bossX())return;
@@ -156,8 +157,8 @@ NR.on('tick',dt=>{if(!BPL.on)return;const e=G.boss;if(!e||!e.bp||e.dead){if(BPL.
       for(const x of live){x.bpOpen=Math.abs(P.y-x.y)<(x.bpRole==='medic'?80:60);   // W40: rows at the edges (80 px), so weaving through the middle never opens one by accident
        if(!x.bpOpen)x.hp=x.hq=x.max;}   // closing weak points: a node / the medic only opens to a ship in its row (stray and homing fire does nothing)
       if((g.m==='nodes'||g.m==='medic')&&g.tg.length&&!live.length)BPL.resolve(e,'shot');
-      if(g.m==='medic'&&dash&&live.length){const m=live[0];if(BPL.segD(P.x,P.y,e.x,e.y,m.x,m.y)<34){s.cut=(s.cut|0)+1;BPL.resolve(e,'dash');}}
-      if(g.m==='emp'&&(G.empT>0||dash&&Math.hypot(P.x-(e.x-e.r*.9),P.y-e.y)<e.r*.5+70))BPL.resolve(e,G.empT>0?'emp':'ram');   // W40: no EMP charge (or timing blocks it)? a dash into the plate breaks it too, up close
+      if(g.m==='medic'&&dash&&live.length){const m=live[0];if(BPL.segD(P.x,P.y,e.x,e.y,m.x,m.y)<34||BPL.front()&&(P.y-e.y)*(P.y-m.y)<=0){s.cut=(s.cut|0)+1;BPL.resolve(e,'dash');}}
+      if(g.m==='emp'&&(G.empT>0||dash&&(Math.hypot(P.x-(e.x-e.r*.9),P.y-e.y)<e.r*.5+70||BPL.front()&&Math.abs(P.y-e.y)<e.r*.5+70)))BPL.resolve(e,G.empT>0?'emp':'ram');   // W40: no EMP charge (or timing blocks it)? a dash into the plate breaks it too, up close
       if(g.m==='back'){const w=(e.ph===3?220:160)*dt;if(g.sy==null)g.sy=P.y;g.sy+=clamp(P.y-g.sy,-w,w);g.sa=Math.atan2(g.sy-e.y,-(e.r+80));   // the shield follows your height, slower than you fly
         if(Math.abs(P.y-g.sy)>110){g.fl+=dt;if(g.fl>=BPL.FLANK)BPL.resolve(e,'flank');}else g.fl=Math.max(0,g.fl-dt*.5);}
       if(g.m==='parry')BPL.orb(e,g,dash,sb);

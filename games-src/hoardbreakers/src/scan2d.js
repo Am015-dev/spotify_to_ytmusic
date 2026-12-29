@@ -1,0 +1,18 @@
+/* The figures made in Blender (blender/figures.py) on cards, portraits and signs: H, X, V of pen.js answer with a picture of the same figure instead of its drawing, at the same place.
+   So the card, the portrait and the figure on the board (scan3d.js) are one model in one light. Only in the worn look (worn.js); ?fig=0 shows the drawings.
+   Who is not in the list keeps its drawing. */
+(function (root) { 'use strict';
+var on = root.HBW && root.HBW.on && new URLSearchParams(location.search).get('fig') !== '0', PN = HBART.pen, S = root.HBSCAN = { on: on, has: {}, mon: {}, tint: [null, '#ffd0b0', '#b8c8ff'] }, pics = {}, old = {}; if (!on) return;
+'H fighter cleric paladin rogue wizard|X viper newt cultist archer brute digger jelly murmur fiend bear|V chief'.split('|').forEach(function (g) { g = g.split(' '); g.slice(1).forEach(function (id) { S.has[id] = 1; if (g[0] !== 'H') S.mon[id] = 1; old[id] = PN[g[0]][id];
+  PN[g[0]][id] = function (p, x, y, v) { x = x === undefined ? 100 : x; y = y === undefined ? 210 : y; var box = '<image data-fig="' + id + '-' + (p === 'strike' ? p : 'stand') + '" data-v="' + (v | 0) + '" x="' + (x - 140) + '" y="' + (y - 235) + '" width="280" height="280"/>'; return S.mon[id] ? '<g transform="translate(' + 2 * x + ' 0) scale(-1 1)">' + box + '</g>' : box; }; }); });   /* monsters are turned round by monster(): the picture already looks the right way */
+/* a file that does not come: the drawing stands in, never an empty place */
+function drawn(k) { return HBP.canvas(PN.make(280, 280, function () { var s = old[k[0]](k[1], 100, 210, 0); return S.mon[k[0]] ? '<g transform="translate(200 0) scale(-1 1)">' + s + '</g>' : s; }, { vb: [-40, -25, 280, 280] }), 280, 280, 2); }
+function get(k) { return pics[k] = pics[k] || new Promise(function (ok) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { console.log('HBSCAN no picture ' + k); ok(drawn(k.split('-'))); }; i.src = 'models/scan/' + k + '.webp'; }); }
+/* all pictures a drawing asks for: {name: image} */
+S.load = function (svg) { var L = {}, k = (svg.match(/data-fig="[^"]+"/g) || []).map(function (q) { return q.slice(10, -1); }); return Promise.all(k.map(function (q) { return get(q).then(function (i) { L[q] = i; }); })).then(function () { return L; }); };
+/* draw it: m = where, over = pieces that were drawn later and lie in front (the numbers on the second sheet of paper.js) */
+S.put = function (g, img, m, e, a, ids, after) { var n = function (k) { return +e.getAttribute(k); }, W = g.canvas.width, H = g.canvas.height, c = document.createElement('canvas'), q = c.getContext('2d'), t = S.tint[n('data-v') % 3]; c.width = W; c.height = H; q.imageSmoothingQuality = 'high'; q.setTransform(m[0], m[1], m[2], m[3], m[4], m[5]); q.drawImage(img, n('x'), n('y'), n('width'), n('height')); q.setTransform(1, 0, 0, 1, 0, 0);
+  if (t) { q.globalCompositeOperation = 'multiply'; q.fillStyle = t; q.fillRect(0, 0, W, H); q.globalCompositeOperation = 'destination-in'; q.setTransform(m[0], m[1], m[2], m[3], m[4], m[5]); q.drawImage(img, n('x'), n('y'), n('width'), n('height')); q.setTransform(1, 0, 0, 1, 0, 0); }
+  if (ids) { var A = q.getImageData(0, 0, W, H), D = A.data, I = ids.getContext('2d').getImageData(0, 0, W, H).data, i, v; for (i = 0; i < D.length; i += 4) { v = I[i] + (I[i + 1] << 8); if (I[i + 3] === 255 && v > after && I[i + 2] === (v * 37 & 255)) D[i + 3] = 0; } q.putImageData(A, 0, 0); }
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; g.shadowColor = 'rgba(6,3,4,.6)'; g.shadowBlur = 6 * Math.hypot(m[0], m[1]); g.shadowOffsetX = 3 * Math.hypot(m[0], m[1]); g.shadowOffsetY = 3 * Math.hypot(m[0], m[1]); g.drawImage(c, 0, 0); g.restore(); };
+})(window);
