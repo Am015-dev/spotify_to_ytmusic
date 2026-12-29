@@ -73,7 +73,7 @@ const S1F=window.S1F={
   if(RET.s1gaps===undefined)RET.s1gaps=!/[?&]s1gaps=0/.test(location.search);
   { const sp=SL.spawn;SL.spawn=function(f){const r=sp.apply(this,arguments);if(RET.s1bounty&&S1F.on()&&f[0]==='B'){const e=WV.st.foes[WV.st.foes.length-1];if(e&&e.bty){e.bty=0;e.bounty=1;}}return r;}; }
   NR.on('kill',o=>{const e=o&&o.e;if(!e||!e.bounty||!RET.s1bounty||!S1F.on())return;const p={t:'hp',x:e.x,y:e.y,vx:0,vy:0,bob:0,bty:1,age:0};G.pk.push(p);S1F.gold=p;S1F.log.gold=(S1F.log.gold|0)+1;floater(e.x,e.y-22,'GRAB THE GOLD','#ffd23d');});
-  DRAW.extra.push(function(){const p=S1F.gold;if(!p||p.dead||!S1F.on())return;ctx.save();ctx.translate(p.x,p.y);ctx.strokeStyle='#ffd23d';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,12+16*Math.max(0,1-p.age/3),0,7);ctx.stroke();   // the ring shrinks as the 3 s run out
+  DRAW.mark(function(){const p=S1F.gold;if(!p||p.dead||!S1F.on())return;ctx.save();ctx.translate(p.x,p.y);ctx.strokeStyle='#ffd23d';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,12+16*Math.max(0,1-p.age/3),0,7);ctx.stroke();   // the ring shrinks as the 3 s run out
     ctx.fillStyle='#ffd23d';ctx.font='700 12px "Chakra Petch",sans-serif';ctx.textAlign='center';if(wcv===cv)wtxt('BOUNTY +1000',0,-34);else wtxt('BOUNTY +1000',36,0);ctx.restore();});
 }
 /* ---------- W176 CARRIER (23 Oct 2026, owner: "the flights are boring ... make the stages fun"; flight bar P2 + W2). Flag s1carrier, default OFF (?s1carrier=1).
