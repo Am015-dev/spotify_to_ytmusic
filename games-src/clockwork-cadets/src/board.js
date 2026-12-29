@@ -9,7 +9,7 @@ window.CCBoard = (function () { 'use strict';
   function use(three) { B.flat = !three; if (host && three && window.CCYard && look.name !== '3d') mount(CCYard); if (host && !three && look.name !== 'flat') mount(CCFlat); }
   function size(w, h) { if (!w || !h) return; if (view && w === W && h === H) return; var old = view && zoomed() ? view : null; W = w; H = h; svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); home = look.fit(W, H); setView(old && !(look.free && old.turn !== home.turn) ? Object.assign({}, old) : close() && !B.wide ? near(mine()) : Object.assign({}, home)); }   /* a dock that grows by a few px must not move what I am looking at */
   /* a phone cannot hold a big yard at a readable size: open close up (a space about 34 px or more) and say at the edges what lies outside */
-  function close() { return W < 700 && home.k < (look.close || 24); }
+  function close() { return W < 700 && !(look.night && G.m === 0) && /* the practice yard is small: all of it, always */ home.k < (look.close || 24); }
   function free() { return look.free ? look.free(W, H) : { t: 0, b: H }; }   /* the night yard lies under the panels too */
   function zoomed() { return view.k > home.k * 1.02; }
   function mine() { var s = G.suits[B.me]; return [s.r, s.c]; }
@@ -57,7 +57,8 @@ window.CCBoard = (function () { 'use strict';
   /* lit spaces: {i, r, c, t (text on it), kind: 'space' | 'hit' | 'go' | 'way' (an arrow round r,c towards d) | 'tile', d} */
   function marks(L) {
     list = L || []; paint(); var w = look.aim && list.find(function (m) { return m.kind === 'way'; });   /* four arrows round a suit at the edge of the picture lie on one another: give them room */
-    if (w && view && close() && !B.wide && !seen([w.r, w.c], 95)) glide(Object.assign(near([w.r, w.c]), { x: w.c + .5, z: w.r + .5 }));
+    var tilt = look.watch && list.some(function (m) { return m.kind !== 'tile'; }) && view && close() && !B.wide && view.k > look.near * 1.2;   /* the near view of a move stands aslant: whoever has to choose sees the yard straight, so ahead is up */
+    if (tilt) glide(near(w ? [w.r, w.c] : mine())); else if (w && view && close() && !B.wide && !seen([w.r, w.c], 95)) glide(Object.assign(near([w.r, w.c]), { x: w.c + .5, z: w.r + .5 }));
   }
   /* p = what table.js chalkIn() found: the reach of a touched card, or the ways of my line. Only drawn, never to be pressed: thin and dashed, while a lit space has a full frame */
   var way = null; function plan(p) { way = p; document.body.classList.toggle('reach', !!(p && p.reach)); if (look.bare) look.bare(!p ? [] : p.reach ? p.reach.walk.concat(p.reach.hit) : p.me.length ? p.ends.map(function (e) { return [e.r, e.c]; }) : []); }   /* a suit that stands before a drawn space goes thin */
@@ -70,7 +71,7 @@ window.CCBoard = (function () { 'use strict';
       return under(s); }
     var line = function (L, cl) { L.forEach(function (g) { var a = cen(g[0][0], g[0][1]), b = cen(g[1][0], g[1][1]); ['u', ''].forEach(function (u) { s += '<path class="' + cl + ' ' + u + '" d="M' + a.map(Math.round).join(' ') + 'L' + b.map(Math.round).join(' ') + '"/>'; }); }); };
     line(way.heart, 'ph'); line(way.me, 'pm'); if (way.me.length) way.ends.filter(function (e, i, A) { return !e.open || A.findIndex(function (o) { return o.open && o.r === e.r && o.c === e.c; }) === i; }).forEach(function (e) { var p = cen(e.r, e.c); if (out(p)) return; s += '<ellipse class="pe" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" rx="' + 17 * z + '" ry="' + 12 * z + '"/>' + (e.open ? '<text class="pq" x="' + p[0].toFixed(1) + '" y="' + (p[1] + 6 * z).toFixed(1) + '">?</text>' : tip(e.r, e.c, e.f, 'pt')); });
-    (way.fell || []).forEach(function (c) { var p = cen(c[0], c[1]); if (!out(p)) s += '<path class="rs" transform="translate(' + (p[0] + 15 * z).toFixed(1) + ' ' + (p[1] - 11 * z).toFixed(1) + ') scale(' + z + ')" d="M0-10L3-3 10 0 3 3 0 10-3 3-10 0-3-3Z"/>'; }); way.lost.forEach(function (x) { var p = cen(x[0][0], x[0][1]); if (out(p)) return; s += '<g class="pl"><rect x="' + (p[0] - 15) + '" y="' + (p[1] - 32) + '" width="30" height="21" rx="7"/><text x="' + p[0] + '" y="' + (p[1] - 16) + '">−' + x[1] + '</text></g>'; }); return under(s);
+    (way.ends && way.ends.length === 1 ? way.fell : []).forEach(function (c) { var p = cen(c[0], c[1]); if (!out(p)) s += '<path class="rs" transform="translate(' + (p[0] + 15 * z).toFixed(1) + ' ' + (p[1] - 11 * z).toFixed(1) + ') scale(' + z + ')" d="M0-10L3-3 10 0 3 3 0 10-3 3-10 0-3-3Z"/>'; }); way.lost.forEach(function (x) { var p = cen(x[0][0], x[0][1]); if (out(p)) return; s += '<g class="pl"><rect x="' + (p[0] - 15) + '" y="' + (p[1] - 32) + '" width="30" height="21" rx="7"/><text x="' + p[0] + '" y="' + (p[1] - 16) + '">−' + x[1] + '</text></g>'; }); return under(s);
   }
   function cross(L) { chalk = L || []; paint(); }
   var cen = function (r, c) { var p = look.space(r, c), x = 0, y = 0; p.forEach(function (q) { x += q[0] / 4; y += q[1] / 4; }); return [x, y]; };

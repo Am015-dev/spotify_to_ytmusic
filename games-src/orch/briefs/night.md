@@ -174,3 +174,11 @@ Nightrun, judge pictures: the page opened from a file draws MY SHIP BLACK (its m
 `pancake-derby/proof/live/OPEN.md` from the top; newcomers as in the eighth set. Rules unchanged.
 ## PART NEBULA-4 (nebula-aces, test page only)
 Newest OPEN.md under `xw/proof` (or where round 3 put it), from the top; newcomers as in the eighth set. Rules unchanged.
+
+# Thirteenth set, 07:15 UTC. Same rules as before. Three judges at most; not better after two tries = another way, not another number.
+## PART RUMPUS-6 (rumpus-cup, page rumpus-lamp)
+`rumpus-cup/proof/newcomer/OPEN.md` 3, 2, 4, 5, 6, 7, 8, 9, 10, 11. Fewer words, not more: a line that two judges did not believe or understand goes out, its place takes what was SEEN. Line 1 stays a switch, OFF.
+## PART HOARD-6 (hoardbreakers, page hoardbreakers-new)
+`hoardbreakers/proof/live/OPEN.md` 2 by the way not tried (push neighbours apart when drawing, fade what stands before a figure), 3, 5, 7, 6, 8, 9, 12 (at most 70 drawings a picture). 4: rules stay, warn when the companion is low. 1 rests. Run touch.js after every change of the camera.
+## PART NR-FOES-6 (nightrun flight, source files only)
+`nightrun/proof/distance/OPEN.md` from the top, newest report REPORT-flight-5.md. First what the PLAYER does in a stage: three stages in a row must ask for three different answers of the thumb (dodge, wait, stand in the way, fly through, chase), shown in strips of 8 with no words in the picture to a fresh judge: "what must I do now?". Not another tuning of foe size.
