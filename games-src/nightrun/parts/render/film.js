@@ -6,7 +6,7 @@
    hits (WebGL), then the owner's sprites, enemy shots and HUD (2D). PURL.draw asks FILMV.go(): false = classic, exactly as before. Draws only: nothing here writes to the game (e._fs is the sprite scale, read
    only by the picture code). View units: 1440 x 810 on a laptop, 402 x 715 on a phone, the sizes the models and the city were made for. ---------- */
 const FILMV=window.FILMV=(()=>{
-  const Q=new URLSearchParams(location.search),AVE=Q.get('sky')==='avenue'&&window.AVENUE,CITY=AVE||window.CITY,PIN=Q.has('film')?Q.get('film')|0:-1,MEM=AVE?'mnr_film_ave':'mnr_film',mem=load(MEM,{});if(mem.slow===1)mem.slow=0;   // 1 = judged before step 4 existed: tried once more. 2 = also too slow at step 4
+  const Q=new URLSearchParams(location.search),AVE=Q.get('sky')==='avenue'&&window.AVENUE,CITY=AVE||window.CITY,PIN=Q.has('film')?Q.get('film')|0:-1,MEM=AVE?'mnr_film_ave':'mnr_film',mem=load(MEM,{});if(mem.slow===1)mem.slow=0;if(AVE)AVE.lite=mem.lite&&Date.now()-mem.lite<2592e5?1:0;   // 1 = judged before step 4 existed: tried once more. 2 = also too slow at step 4
   const MOOD={get(di){const n=['bank','ufer','docks','messe','athens'][di];return CITY.MOODS[n]?n:null;}};   // by district; a place without a mood keeps its painted picture
   const PLAIN=/^(gtank|gturret|gwalker|efdrone|fk-crawler|fk-bait|minelayer|ebomber|bomber|ecarrier|carrier|shielder|healer)$/;   // coordinator, 28 Dec: plainer than the owner's picture, so the sprite stays until the model says rich: 1 in MODELS.TYPES
   const ACT=+(Q.get('act')||(AVE?1:0)),WARM=+(Q.get('warm')||0);   // round 2 (movement) and the warm ship: off until the owner has seen proof/film/grey-2.mp4 and warm.jpg
@@ -22,6 +22,7 @@ const FILMV=window.FILMV=(()=>{
   // ?sky=avenue on a phone held upright: the picture fills the whole screen, behind the score, the buttons and the safe areas; the 9:16 frame of the HUD moves to the top. BOX = the picture in shares of that frame: left, top, width, height
   let BOX=[0,0,1,1];const lay=()=>{BOX=[0,0,1,1];const on=AVE&&port&&!AVE.OLD&&!F.lent;document.documentElement.classList.toggle('aveF',!!on);if(on){const r=frame.getBoundingClientRect(),w=innerWidth,h=innerHeight;if(r.width>2&&r.height>2)BOX=[-r.left/r.width,-r.top/r.height,w/r.width,h/r.height];}
     if(c)c.style.cssText='position:absolute;z-index:-1;left:'+BOX[0]*100+'%;top:'+BOX[1]*100+'%;width:'+BOX[2]*100+'%;height:'+BOX[3]*100+'%';if(ed)Object.assign(ed.style,{inset:'auto',left:BOX[0]*100+'%',top:BOX[1]*100+'%',width:BOX[2]*100+'%',height:BOX[3]*100+'%'});};let ed=null;
+  const lite=why=>{console.warn('film look: the lighter street from now on, '+why);AVE.lite=1;mem.lite=Date.now();save(MEM,mem);};   // ?sky=live was too much for this device: tried again after three days
   const still=k=>{const n=performance.now();if(F.szk!==k){F.szk=k;F.szt=n;}return n-F.szt>=200;};
   const size=(W,H,m)=>{const[w,h]=capped(W,H,m);if(c.width===w&&c.height===h){F.szk='';F.menu=m;return;}if(F.busy()||m===F.menu&&c.width>2&&!still(w+'x'+h))return;F.menu=m;F.szk='';c.width=w;c.height=h;};
   F.busy=()=>{if(!sync)return false;if(gl.getSyncParameter(sync,gl.SYNC_STATUS)!==gl.SIGNALED)return true;gl.deleteSync(sync);sync=null;return false;};
@@ -32,7 +33,7 @@ const FILMV=window.FILMV=(()=>{
   function boot(){booting=0;if(F.on||F.away||document.hidden||!F.want()||lost)return;port=wcv!==cv;tall=port||!!AVE;U=tall?402/H:1440/W;
     c=document.createElement('canvas');c.id='film';lay();[c.width,c.height]=capped(cv.width*BOX[2],cv.height*BOX[3]);F.menu=false;
     gl=c.getContext('webgl2',{alpha:false,antialias:true,depth:true,powerPreference:'high-performance'});if(!gl){c=null;lost=9;F.why='no WebGL2';return;}
-    const me=c;c.addEventListener('webglcontextlost',e=>{if(me!==c)return;e.preventDefault();lost++;c.remove();c=gl=sync=null;F.lent=0;F.lk='';F.on=F.live=false;F.C=F.A=null;F.why='graphics lost';});
+    const me=c;c.addEventListener('webglcontextlost',e=>{if(me!==c)return;e.preventDefault();const k=AVE&&AVE.live();lost++;c.remove();c=gl=sync=null;F.lent=0;F.lk='';F.on=F.live=false;F.C=F.A=null;F.why='graphics lost';if(k){lite('the graphics were lost');lost--;F.why='';}});
     const o={w:tall?H*U:W*U,h:tall?W*U:H*U,portrait:tall,seed:7};F.di=G.di;
     // three parts: the city, then (?sky=avenue: spread over many short steps, F.load = 0..1 for the loading screen) programs and ships, then the actors and the trial picture
     const fail=e=>{F.C=null;console.warn('film look: '+e.message);lost=9;drop('no film look here');};
@@ -45,11 +46,11 @@ const FILMV=window.FILMV=(()=>{
     for(one();;){const ms=Math.min(one(),one());F.ms=ms;if(ms<(port?24:12))break;if(F.q>=CITY.LAST){if(ms>(AVE?400:30)){slow(ms,AVE?400:30);return false;}break;}step(ms,port?24:12);}return true;}
   const step=(ms,want)=>{F.q=CITY.quality(F.q+1);console.info('film look: step '+F.q+' of '+CITY.LAST+', a picture took '+ms.toFixed(0)+' ms, goal '+want+' ms');mem.q=F.q;save(MEM,mem);F.dts.length=0;};
   const slow=(ms,max)=>{console.warn('film look: classic look from now on, the lightest step took '+ms.toFixed(0)+' ms a picture, limit '+max+' ms (Settings > Look > New tries again)');mem.slow=2;save(MEM,mem);drop('too slow');if(typeof syncSet==='function')try{syncSet();}catch(e){}};
-  function feed(){const n=performance.now(),d=n-(F.ln||n);F.ln=n;if(d<=0||d>400||paused||!running)return;F.dts.push(d);if(F.dts.length>90)F.dts.shift();F.fps=1000/(F.dts.reduce((a,b)=>a+b,0)/F.dts.length);
+  function feed(){const n=performance.now(),d=n-(F.ln||n);F.ln=n;if(AVE&&!paused&&running&&!document.hidden&&(PIN<0||Q.get('weak')==='1')&&AVE.rate(n))lite('under 25 pictures a second for 5 s');if(d<=0||d>400||paused||!running)return;F.dts.push(d);if(F.dts.length>90)F.dts.shift();F.fps=1000/(F.dts.reduce((a,b)=>a+b,0)/F.dts.length);
     if(PIN>=0||F.dts.length<45||G.en.length||G.eb.length)return;   // never in the middle of a fight
     const m=F.dts.slice().sort((a,b)=>a-b)[F.dts.length>>1],want=port||SET.fps===30?33.4:16.8;if(m>want*1.2&&F.q<CITY.LAST)step(m,want);else if(F.q>=CITY.LAST&&m>36&&!AVE)slow(m,36);}
   const X=(x,y)=>tall?y*U:x*U,Y=(x,y)=>tall?(W-x)*U:y*U,push=(o,x,y,dx,dy)=>{o.x=X(x,y);o.y=Y(x,y);if(dx!==undefined){o.dx=tall?dy:dx;o.dy=tall?-dx:dy;}return o;};
-  F.has=e=>{if(!F.live)return'';const n=e.type==='boss'?ART.bossN[ART.artK(e)]:e.type==='gate'?'gate':FOEART.id(e);if(!AVE&&PLAIN.test(n)&&!(MODELS.TYPES[n]||{}).rich)return'';return ACTORS.has(n)?n:ACTORS.has('boss-'+n)?'boss-'+n:'';};   // the model's name (actor-fleet.js), or '' = the owner's sprite
+  F.has=e=>{if(!F.live)return'';if(e.look3&&ACTORS.has(e.look3))return e.look3;const n=e.type==='boss'?ART.bossN[ART.artK(e)]:e.type==='gate'?'gate':FOEART.id(e);if(!AVE&&PLAIN.test(n)&&!(MODELS.TYPES[n]||{}).rich)return'';return ACTORS.has(n)?n:ACTORS.has('boss-'+n)?'boss-'+n:'';};   // the model's name (actor-fleet.js), or '' = the owner's sprite
   // is this picture drawn in the new look? (called once a picture by PURL.draw)
   F.go=()=>{const l=F.live=go();if(l!==F.skin){F.skin=l;applyTheme();}return l;};   // the new ships wear the bought colour themselves: no filter over the canvas, it would tint the enemy shots
   // STREET (film/street-game.js): on foot the one canvas lies behind #footC; the city keeps no pictures meanwhile and gets the canvas back with the next flight picture
@@ -69,7 +70,7 @@ const FILMV=window.FILMV=(()=>{
     const q=B?{w:e._dw||e.r*4,m:{}}:PURL.foeLen(e);o.len=ACTORS.bodyLen(k,q.w*U*(B?1:1.15));o.rot=q.m.rot?q.m.rot(e,t):0;return[push(o,e.x,e.y)];};
   // where the ship still has to go (finger, not yet there): it leans before the turn. View pixels
   const lead=()=>{if(!touch||P.dashT>0)return[0,0];const k=SENS[SET.sens-1]||1.5,x=touch.px+(touch.x-touch.sx)*k,y=touch.py+(touch.y-touch.sy)*k;return[X(x,y)-X(P.x,P.y),Y(x,y)-Y(P.x,P.y)];};
-  F.draw=(t,sh)=>{if(F.busy())return;try{draw(t,sh);F.sent(ms=>F.q<CITY.LAST?step(ms,port?24:12):slow(ms,250));}catch(e){console.warn('film look: '+e.message);lost=9;drop('a drawing error');}};   // never stops the game: the next picture is classic
+  F.draw=(t,sh)=>{if(F.busy())return;try{draw(t,sh);F.sent(ms=>AVE&&AVE.live()?lite('a picture took over '+ms+' ms'):F.q<CITY.LAST?step(ms,port?24:12):slow(ms,250));}catch(e){console.warn('film look: '+e.message);lost=9;drop('a drawing error');}};   // never stops the game: the next picture is classic
   const paint=(x,p,t)=>{const o=ctx;ctx=x;try{if(p.t==='pw')PW.coin(p.k,16);else pkPaint(p,t);}finally{ctx=o;}};   // one pick-up picture of the owner on another canvas
   // ?sky=avenue: the field lies in the depth of the street, up = forward on every screen. at(): where a place of the game is seen (HUD units), pick(): where on the field a finger points
   F.up=()=>!!AVE&&F.live;F.at=(x,y)=>{const f=AVE.field(x,y),q=[BOX[0]+f[0]*BOX[2],BOX[1]+f[1]*BOX[3]];return port?[q[0]*H,q[1]*W]:[q[0]*W,q[1]*H];};F.pick=(u,v)=>AVE.game((u-BOX[0])/BOX[2],(v-BOX[1])/BOX[3]);
@@ -86,6 +87,7 @@ const FILMV=window.FILMV=(()=>{
       L.push(...rows(e,k,m,t));
       if(e.hp<m.hp&&e.flash>0&&t-m.t>.07){m.t=t;const b=F.pb.find(b=>b.dead&&Math.hypot(b.x-e.x,b.y-e.y)<e.r+(b.rad||0)+18),l=b&&Math.hypot(b.vx,b.vy)||1;   // where my shot really ended
         F.hits.push(b?push({kind:'hit',t,id:m.id,power:.3,foe:1,w:b.sh||b.fz?'shell':b.wid||'',gx:b.x,gy:b.y},b.x,b.y,b.vx/l,b.vy/l):push({kind:'hit',t,id:m.id,power:.3,foe:1,w:e._wk||'',gx:e.x-e.r*.7,gy:e.y},e.x-e.r*.7,e.y+Math.sin(m.id*7+t*9)*e.r*.4,1,0));}m.hp=e.hp;}F.pb=G.pb.slice();
+    if(window.EVS&&EVS.ally&&ACTORS.has('ally'))L.push(push({id:'ally',kind:'ally',len:60,hr:17*U,src:EVS.ally},EVS.ally.x,EVS.ally.y));
     for(const h of F.hits)if(h.end&&h.a)L.push(...h.a);
     if(!G.dead&&F.ship())L.push(push({id:'me',kind:F.ship(),len:ACTORS.shipLen(shipDef().id,PURL.pl()*U),lead:lead()},P.x,P.y));
     // my ship is hit: a row at the place where the shot ended. own 1 = the hull took it, 2 = shield or grace took it (the shot still ends and is seen), 3 = a near miss. Shots that ended on me are found by comparing with the last picture
@@ -98,7 +100,7 @@ const FILMV=window.FILMV=(()=>{
     F.hits=F.hits.filter(h=>t-h.t<2.6);for(const h of F.hits)if(F.act||!h.act)L.push(h);
     const s=G.scroll*U*(tall?6.5:4.5);const O=F.A.opt;O.act=F.act;O.skin=GA.theme;O.shake=SET.rm?0:[0,.45,1][SET.shake]??1;O.jx=sh?rnd(-sh,sh)*.4:0;O.jy=sh?rnd(-sh,sh)*.4:0;
     // the avenue is a world of its own: the actors only hand over their poses, hits and shots, then everything is drawn there at once
-    if(AVE){O.world=AVE.fx;O.hull=AVE.hull;O.arm=AVE.arm;O.view=AVE.view;AVE.env({G,P,hz:BMV.on?BMV.hz:[],prims:BMV.prims,hb:B2X.on?B2X.hz:[],walls:CTR.on?CTR.walls:[],col:MM.col,spb:BT.spb,paint,WP,WS,AX,SH,TP,PW,PWK,PURL,arms:{side:lvSide(),rear:lvRear(),tpDmg:tpDmg(),beat:PHF,mag:NR.mod.mag,homing:SH.n('hm')}});F.A.draw(L,t,AVE.light,wall);AVE.draw(t,s,O);feed();return;}
+    if(AVE){O.world=AVE.fx;O.hull=AVE.hull;O.arm=AVE.arm;O.view=AVE.view;AVE.env({G,P,hz:BMV.on?BMV.hz:[],prims:BMV.prims,hb:B2X.on?B2X.hz:[],walls:CTR.on?CTR.walls:[],col:MM.col,spb:BT.spb,paint,WP,WS,AX,SH,TP,PW,PWK,PURL,arms:{side:lvSide(),rear:lvRear(),tpDmg:tpDmg(),beat:PHF,mag:NR.mod.mag,homing:SH.n('hm')}});F.A.draw(L,t,AVE.light,wall);AVE.run=running&&!paused;AVE.may=F.on&&!PRELOAD.veil&&(!running||t>3);AVE.draw(t,s,O);feed();return;}
     CITY.draw(t,s,{still:1,grey:F.grey});if(!F.grey)CITY.front(t,s);
     gl.clear(gl.DEPTH_BUFFER_BIT);O.scroll=s*.004;F.A.opt.grey=F.grey?1:0;F.A.opt.warm=WARM;F.A.draw(L,t,CITY.light,wall);feed();};
   // ?grey=1: the film to talk about. Own shots thin white lines, enemy shots black lines, telegraphs dashed; a letter on every enemy; number, second and name of the moment on a black bar
@@ -125,7 +127,7 @@ const FILMV=window.FILMV=(()=>{
     else wall(h.x,h.y,[1,.55,.2],h.power,t);};
   NR.on('kill',d=>{const m=d.e&&K.get(d.e);if(m)F.kd=[(m.L||(d.boss?'BOSS':'ONE'))+(d.boss?' BREAKS UP':' IS SHOT DOWN'),G.t];F.end(d.e,d.boss);});
   F.note=()=>F.on?'':mem.slow?'This device is too slow for the new look, so the classic one is on. Tap New to try again.':F.why?'The new look does not run here: '+F.why+'.':'';
-  F.set=v=>{if(v==='new'){mem.slow=0;mem.q=0;save(MEM,mem);F.why='';if(lost<9)lost=0;}};
+  F.set=v=>{if(v==='new'){mem.slow=0;mem.q=0;mem.lite=0;if(AVE)AVE.lite=0;save(MEM,mem);F.why='';if(lost<9)lost=0;}};
   // the page goes (tab closed, back, another page): the card gets everything back at once; a page the browser kept starts anew
   addEventListener('pagehide',()=>{F.away=true;if(F.on)drop();});addEventListener('pageshow',()=>{F.away=false;});
   if(Q.get('fps')==='1'){const d=document.createElement('div');d.style.cssText='position:absolute;left:8px;top:45%;z-index:3;font:12px/1.4 monospace;color:#cfe6ff;text-shadow:0 1px 3px #000;pointer-events:none;white-space:pre';frame.append(d);

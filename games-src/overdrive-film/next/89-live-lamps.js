@@ -1,6 +1,7 @@
 /* LIVE LAMPS and BRICKS for the free city. `?cityoff=lamps,bricks` = without that part
    LAMPS    7,800 lanterns stood dark at night and lit nothing. The 60 nearest now burn, and the ground round each takes the light: the pool multiplies what lies there (road, leaves, lines), it is no painted disc. A lantern knocked over goes out
-   BRICKS   loose pieces shrank away in the air after 1 to 1.5 s: now they fly lower, land on the ground that is there, turn flat and lie for a few seconds */
+   BRICKS   loose pieces shrank away in the air after 1 to 1.5 s: now they fly lower, land on the ground that is there, turn flat and lie for a few seconds
+   STUDS    what hung in the air in clusters were mostly the round studs a thing gives: up to 13.8 m high (measured). Now they hop knee to hip high, along my way. Shadow spots under studs and bricks: shade() in 89-live-city.js */
 if (FILM.city) {
   const off = (new URLSearchParams(location.search).get('cityoff') || '').split(','), use = k => !off.includes(k), LL = FILM.city.lamps = { err: null, n: 0 }, MAX = 60;
   const bad = e => { if (!LL.err) { LL.err = String(e && e.stack || e); console.error('film 89-live-lamps', e); } };
@@ -20,9 +21,10 @@ if (FILM.city) {
     composer.render = (f => function () { try { LL.step(state === 'roam' && RO.on && !!HUB.pgrid && !!HUB.grp && HUB.grp.visible); } catch (e) { pool.visible = glow.visible = false; bad(e); } return f.apply(this, arguments); })(composer.render);
   }
 
+  if (use('bricks')) studFXStep = (f => function () { for (const s of HUB.studFX) if (s.alive && s.t === 0 && s.vel) s.vel.y = Math.min(s.vel.y * .5, 7.5); return f.apply(this, arguments); })(studFXStep);
   /* the burst when a car changes its shape: 16 blocks as large as a wheel hid the whole car. Half the size, along the ground */
   if (use('bricks')) xfBurst = (f => function () { const r = f.apply(this, arguments), b = XFB[XFB.length - 1]; if (b && state === 'roam') for (const d of b.L) { d.k *= .42; d.v.y *= .45; } return r; })(xfBurst);
   if (use('bricks')) { const E = new THREE.Euler(), Q = new THREE.Quaternion();
-    debris = (f => function (at) { const L = DEB && DEB.list, had = L && state === 'roam' ? new Set(L) : null, r = f.apply(this, arguments); if (had) for (const d of L) if (!had.has(d)) { d.v.multiplyScalar(.62); d.life = 4 + Math.random() * 3; d.floor = Math.min(d.p.y, groundAt(d.p.x, d.p.z, d.p.y + .5) + d.s.y * .5); d.lie = 1; } return r; })(debris);
+    debris = (f => function (at) { const L = DEB && DEB.list, had = L && state === 'roam' ? new Set(L) : null, r = f.apply(this, arguments); if (had) for (const d of L) if (!had.has(d)) { { /* along my way and low: at most 1.3 m up, sideways a third */ const s = Math.sin(RO.vh ?? RO.h), c = Math.cos(RO.vh ?? RO.h), a = d.v.x * s + d.v.z * c, b = d.v.x * c - d.v.z * s, f = Math.max(a, 0) * .9 + Math.abs(RO.v) * .35, q = b * .38; d.v.set(s * f + c * q, Math.min(d.v.y * .5, 9), c * f - s * q); } d.life = 4 + Math.random() * 3; d.floor = Math.min(d.p.y, groundAt(d.p.x, d.p.z, d.p.y + .5) + d.s.y * .5); d.lie = 1; } return r; })(debris);
     updDebris = (f => function (dt) { const r = f.apply(this, arguments); if (DEB && state === 'roam') for (const d of DEB.list) if (d.lie) { if (d.p.y > d.floor + .3) { d.floor = Math.min(d.p.y, groundAt(d.p.x, d.p.z, d.p.y + .5) + d.s.y * .5); continue; } /* on the ground: it turns on to its flat side and stops */ E.setFromQuaternion(d.q, 'YXZ'); E.x = E.z = 0; d.q.slerp(Q.setFromEuler(E), Math.min(1, dt * 9)); d.w.multiplyScalar(Math.max(0, 1 - dt * 6)); d.v.x *= 1 - dt * 3; d.v.z *= 1 - dt * 3; } return r; })(updDebris); }
 }
