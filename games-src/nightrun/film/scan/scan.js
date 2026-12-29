@@ -30,6 +30,7 @@ void scan(){int k=int(col.a-39.5);vec2 uv=col.xy;vec3 V=normalize(eye-P),n=norma
  else if(k==6){vec4 d=dt(q,1.,.10),e=dt(q+.2,4.,.55);float wet=clamp(.2+.8*top+.5*(n1-.5),0.,1.);if(on(2.)){c*=(.60+.70*d.y)*(.70+.6*n1);c=mix(c,vec3(.075,.066,.052),.45*smoothstep(.45,.75,n2)*(1.-.5*top));c*=mix(1.,.60,wet);}s.b=c*1.2;s.n=tilt(tilt(g,M,d,.34),M,e,.45);s.w=tilt(g,M,d,.10);s.ro=mix(.88,.66,wet);s.co=.45*wet;s.cr=mix(.50,.30,wet);s.th=.3*pow(1.-max(dot(n,V),0.),2.);}
  else if(k==7){float h=nz(vec2((Q.x+Q.z)*60.,Q.y*6.)).y;s.b=c*(.5+1.2*h);s.n=s.w=normalize(n+vec3(h-.5,0.,.5-h)*.7);s.ro=.60;s.co=.22;s.cr=.34;s.th=.2;}
  else{vec4 d=dt(q,3.,.30);s.n=tilt(g,M,d,.22);s.w=tilt(g,M,d,.05);float ch=smoothstep(.62,.80,d.y*.6+n2*.5),gr=smoothstep(.42,.72,n2*.7+n1*.3+.25*low);if(on(2.)){c*=.62+.65*n1;c=mix(c,c*.22+vec3(.010,.0085,.007),gr*.7);c=mix(c,c*2.+.018,ch*.6);}s.b=c;s.ro=mix(.50,.80,gr);s.co=.16*(1.-.7*gr);s.cr=.34;drops(s,M,q,dist,.4);}
+ if(hero<.5&&k!=3&&k!=0){float m=fb(q*1.3+seed*5.);s.b=mix(vec3(dot(s.b,vec3(.3,.59,.11))),s.b,.80)*mix(.50,1.1,smoothstep(.32,.62,m))*mix(.62,1.,smoothstep(.5,1.35,Q.y));}   // worn cloth: dirty in patches, darker to the ground
  if(on(5.))s.ao*=mix(.45,1.,smoothstep(0.,.45,P.y+.12*n.y));
  r=lit(s,P,n,V,1.);r+=(s.b*.18+.010)*CO*hero*s.ao;}
  r+=reach(s.b,s.n,s.ro,V,dist)*s.ao*(k==0||k==3?.5:1.);
