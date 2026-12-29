@@ -19,7 +19,7 @@ Left out after being named three times (rule against loops): the arrows on the r
 | hud 9 takedown | names only up to 60 m | up to 400 m; "Slides fill BOOST" when it is empty | not seen by a judge |
 | also | GARAGE button beside the first goal; smash tip over the plate; stars like snow | first goal alone; tip in the one line; stars at 30 % | city4-1, city4-5 |
 
-Hunts `qa/hunt-cover.cjs` and `qa/hunt-ground.cjs`: still running when this was pushed; a first try, four checks at once, ran out of time and does not count.
+Hunts, full runs one after the other: `qa/hunt-ground.cjs` red 0 (104 s), `qa/hunt-cover.cjs` GREEN (271 s, longer than a minute): car covered over 30 %: city 0.12 %,0.80 % of the time, 12 circuits 0.09 %. Same state as hud-check.
 
 `hud-check.cjs`: arrows asked for = as many as fit on the way (the first goal is 108 m away, four never fitted). Run on the state before the smash tip went to the lowest rank (one number).
 
