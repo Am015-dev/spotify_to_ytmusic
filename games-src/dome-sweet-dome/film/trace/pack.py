@@ -26,7 +26,7 @@ for n, i in info.items():
     if have(n + '~'): s = blur(load(f'{src}/{n}~.f4')[..., 3:], 1.)[..., 0]; s = np.clip(s - .03, 0, .88) * fade(*s.shape); pics[n + '~'] = u8(np.dstack([0 * s + .035, 0 * s + .03, 0 * s + .10, s]))
     if have(n + '+'): a = blur(load(f'{src}/{n}+.f4'), 6); a[..., 3] = 0; a[..., :3] *= fade(*a.shape[:2], 24)[..., None]; pics[n + '+'] = light(a, 5.)
     a = load(f'{src}/{n}.f4'); m = (a[..., :3].max(2) > 1.2) & (a[..., 0] > a[..., 2] * 6) & (a[..., 3] > .6)
-    if '"' + n + '"' not in '"robot" "robot-mad" "crate"' and not n[1:2].isdigit() and n[:5] != 'rival' and m.sum() > 50: z = np.pad(np.where(m[..., None], np.minimum(a[..., :3], 3), 0), ((52, 52), (52, 52), (0, 0))); g = blur(z, 5) * .28 + blur(z, 16) * .34; pics[n + '*'] = light(np.dstack([g, 0 * g[..., 0]])).resize((z.shape[1] // 2, z.shape[0] // 2), Image.BOX)   # halo of its lamps
+    if '"' + n + '"' not in '"robot" "robot-mad" "crate"' and not n[1:2].isdigit() and n[:5] != 'rival' and m.sum() > 50: z = np.pad(np.where(m[..., None], np.minimum(a[..., :3], 3), 0), ((52, 52), (52, 52), (0, 0))); g = blur(z, 5) * .10 + blur(z, 16) * .26; pics[n + '*'] = light(np.dstack([g, 0 * g[..., 0]])).resize((z.shape[1] // 2, z.shape[0] // 2), Image.BOX)   # halo of its lamps
 if pics:
     R = {}; x = y = rh = 0; SW = 2048; im = Image.new('RGBA', (SW, 6000))
     for n in sorted(pics, key=lambda n: -pics[n].height):
