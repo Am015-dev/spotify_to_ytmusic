@@ -7,7 +7,7 @@
   try {
     const gl = c.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: still }); if (!gl) throw Error('no WebGL2');
     const fit = () => { const r = q('dpr', Math.min(devicePixelRatio || 1, 3)); c.width = Math.round(innerWidth * r); c.height = Math.round(innerHeight * r); }; fit(); addEventListener('resize', fit);
-    const T0 = performance.now(), w = L.world(gl), surf = await L.surf(gl, { n: q('n', 1024) }), light = await L.light(gl, w); if (L.things) await L.things(w); L.start(gl, w, surf, light, { scale: q('k', .62), samples: q('ms', 4) });
+    const T0 = performance.now(), w = L.world(gl), surf = await L.surf(gl, { n: q('n', 640) }), light = await L.light(gl, w); if (L.things) await L.things(w); L.start(gl, w, surf, light, { scale: q('k', .62), samples: q('ms', 4) });
     // my ship out of its plates; nose along +z
     const ship = PLATED.build ? PLATED.build('ship') : PLATED.get(gl, 'ship'); L.mover('ship', ship.v, 9, { pal: new Float32Array([.040, .036, .085, .075, .075, .09, .19, .185, .185, .035, .035, .04, .02, .022, .03, .9, 3.2, 5, 9, 4.2, 1.7, 6, 1, .4, .30, .06, .02, .03, .03, .03, .14, .11, .12, 3, .8, .2]) });
     await L.cars(gl);
@@ -28,7 +28,7 @@
       run.near.slice(0, 3).forEach(o => lamps.push({ p: pt(o.m, [3.8, .7, 0]), c: [5, 4.4, 3.4], r: 13 }));
       // rain: threads that belong to places in the air, longer the faster we are
       for (let i = 0; i < 150; i++) { const X = (hash(i) - .5) * 26 + S.x * .8, y = ((hash(i + 200) * 22 - t * 17) % 22 + 22) % 22 + C.eye[1] - 10, span = 46, z = C.eye[2] + 1.5 + (((hash(i + 400) * span - C.eye[2]) % span) + span) % span; lines.push({ a: [X, y, z], b: [X, y - .55, z + .55 * S.speed / 34], w: .010, c: [.10, .11, .13] }); }
-      const up = [Math.sin(C.roll), Math.cos(C.roll), 0]; return L.draw({ eye: C.eye, at: C.at, up, fov: (tall ? 66 : 50) + (S.speed - 34) * .28, t, blur: q('blur', .5), lamps, lines, cars, keep }, movers); };
+      const up = [Math.sin(C.roll), Math.cos(C.roll), 0]; return L.draw({ eye: C.eye, at: C.at, up, fov: (tall ? 66 : 50) + (S.speed - 34) * .28, t, blur: q('blur', .22), lamps, lines, cars, keep }, movers); };
     const show = st => { const s = document.getElementById('s'); s.textContent = `calls ${st.calls} (mirror ${st.mirror})\ntriangles ${Math.round(st.tris / 1000)}k\n${L.S.W} x ${L.S.H}\nbuilt in ${Math.round(built)} ms`; };
     window.PAGE = { S, gl, built, still: (t, warm = 1) => { cam = null; L.S.old = null; for (let i = warm; i >= 0; i--) { auto(t - i / 30); picture(1 / 30); } return { ...L.S.stat, W: L.S.W, H: L.S.H, built }; }, step, picture, auto };
     if (still) { const st = PAGE.still(q('t', 0)); if (Q.get('stat')) show(st); note.remove(); document.title = 'done'; return; }
