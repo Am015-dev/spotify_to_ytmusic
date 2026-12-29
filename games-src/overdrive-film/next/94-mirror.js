@@ -23,7 +23,7 @@ if (FILM.touch && !/[?&]mirror=0/.test(location.search)) {
         try { renderer.render(scene, cam); } finally { for (const o of S) o.visible = true; for (const g of back) g(); if (w) w.count = n; } MI.tris = renderer.info.render.triangles - (renderer.info.autoReset ? 0 : tri); }
       renderer.setRenderTarget(null); renderer.autoClear = false; renderer.getViewport(old); renderer.setViewport(...R); glass.uniforms.e.value = FX.uniforms.uExp.value; renderer.render(sc, flat); renderer.setViewport(old); }
     finally { renderer.setRenderTarget(to); renderer.autoClear = ac; renderer.shadowMap.autoUpdate = au; renderer.shadowMap.needsUpdate = nu; } }
-  composer.render = (g => function () { const r = g.apply(this, arguments); if (MI.on && !MI.err) try { draw(); } catch (e) { bad(e); } return r; })(composer.render);
+  MI.draw = draw; composer.render = (g => function () { const r = g.apply(this, arguments); if (MI.on && !MI.err) try { draw(); } catch (e) { bad(e); } return r; })(composer.render);
   const st = document.createElement('style'); st.textContent = `#mir94{position:fixed;z-index:5;left:50%;top:74px;width:300px;height:98px;margin-left:-150px;box-sizing:border-box;border:3px solid #141413;border-radius:10px;box-shadow:0 0 0 1px rgba(255,255,255,.55);pointer-events:none}#mir94[hidden]{display:none}#mir94.red{border-color:#ff2a1c;box-shadow:0 0 0 2px #ff2a1c}#mir94 b{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);font:italic 900 17px/1 var(--hud);color:#fff;background:#ff2a1c;padding:3px 9px;border-radius:5px}#mir94 b:empty{display:none}
 body.touch #mir94{top:calc(104px + env(safe-area-inset-top,0px));width:260px;height:86px;margin-left:-130px}`; document.head.append(st);
 }
