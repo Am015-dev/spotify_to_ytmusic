@@ -26,7 +26,7 @@ Few players and marks of whole numbers: chaos and laugh rose by about 1, the res
 | sacks in car 3 look like loot | OPEN | belongs to the traced set |
 
 **Checked by code on the last build:** whole first game on 402x874 and 375x553, two seats, page test all ok, hunt.cjs seed 3 no fault, no sentence of the mishaps over 7 words. One build earlier: laptop 1366x768 whole game, four seats normal, hunt seed 2. Rules, rivals and random play not run again: engine.js and ai.js are unchanged.
-**Found on the way:** the page offers no game with 5 or 6 raccoons (the lit train pictures for them are missing).
+**Found on the way:** the page offers only 2 or 4 raccoons, not 3, 5 or 6 (their lit train pictures are missing).
 
 ## PICTURES
 1-cat.jpg | caught, on the roof, caught again | the bubble covers Upshot's name; half the close-up is sky

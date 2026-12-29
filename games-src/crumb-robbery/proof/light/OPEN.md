@@ -21,5 +21,5 @@ P6. **Rivals lay up to seven plans one by one**, 1.3 s each: too slow to wait fo
 P7. **Sacks and barrels in car 3 look like loot**, "none there" is not believed: trace the set without the sacks.
 P8. Whistle that catches nobody has no reaction; the driver's tip and the second tin come without a sign on the train.
 P9. "+ hidden" is explained once at the start, still not understood; six cards in the hand overlap.
-P10. The page offers no game with 5 or 6 raccoons: the lit train pictures are missing (`film/play/*-lit6|7.webp`).
+P10. The page offers only 2 or 4 raccoons, not 3, 5 or 6: their lit train pictures are missing (`film/play/*-lit4|6|7.webp`).
 Not judged by anybody: rivals' deeds without "Watch", headline in rounds 4 and 5, tin theft, prices on the tins. To judge again: `qa/judge-table.cjs`, task in `qa/judge-task.txt`.
