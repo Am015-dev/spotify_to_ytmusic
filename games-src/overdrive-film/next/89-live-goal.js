@@ -51,7 +51,7 @@ if (FILM.city && FILM.city.goal) {
   let m0 = null, last = 0; const step = () => { const now = performance.now(), dt = Math.min(.05, (now - last) / 1000); last = now; line(); const m = G.m && RO.wp === G.m ? G.m : null, busy = !!(RO.ch || RO.sp);
     if (busy) { if (sign) sign.visible = false; if (R) { RO.grp.remove(R.g); OBJ_free(R.g); R = null; } m0 = null; return; }
     if (m && sign && !sign.visible) sign.visible = true; if (m && m !== m0) { const V = QV.nav; if (use('balloon')) { flag(m); clear(m); } if (V && Math.abs(V.tx - m.x) < 1 && Math.abs(V.tz - m.z) < 1 && V.C.length > 1) { m0 = m; if (use('coins')) lay(V); if (use('rival')) wait(m); } }
-    if (sign && sign.visible) { if (!m) sign.visible = false; else { const d = Math.hypot(m.x - RO.x, m.z - RO.z) sign.scale.setScalar(clamp(d / 170, 1, 2.6)); sign.position.y = groundY(sign.position.x, sign.position.z) + UP * sign.scale.y; } }   /* larger from far */
+    if (sign && sign.visible) { if (!m) sign.visible = false; else { const d = Math.hypot(m.x - RO.x, m.z - RO.z); sign.scale.setScalar(clamp(d / 170, 1, 2.6)); sign.position.y = groundY(sign.position.x, sign.position.z) + UP * sign.scale.y; } }   /* larger from far */
     if (use('rival')) race(dt); };
   composer.render = (f => function () { try { if (state === 'roam' && RO.on && CID === 'fra' && HUB.grp && !RO.frozen) step(); } catch (e) { bad(e); } return f.apply(this, arguments); })(composer.render);
 }
