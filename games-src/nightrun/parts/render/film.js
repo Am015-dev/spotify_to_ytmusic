@@ -104,7 +104,7 @@ const FILMV=window.FILMV=(()=>{
     F.hits=F.hits.filter(h=>t-h.t<2.6);for(const h of F.hits)if(F.act||!h.act)L.push(h);
     const s=G.scroll*U*(tall?6.5:4.5);const O=F.A.opt;O.act=F.act;O.skin=GA.theme;O.shake=SET.rm?0:[0,.45,1][SET.shake]??1;O.jx=sh?rnd(-sh,sh)*.4:0;O.jy=sh?rnd(-sh,sh)*.4:0;
     // the avenue is a world of its own: the actors only hand over their poses, hits and shots, then everything is drawn there at once
-    if(AVE){O.world=AVE.fx;O.hull=AVE.hull;O.arm=AVE.arm;O.view=AVE.view;AVE.env({G,P,hz:BMV.on?BMV.hz:[],prims:BMV.prims,hb:B2X.on?B2X.hz:[],walls:CTR.on?CTR.walls:[],col:MM.col,spb:BT.spb,paint,WP,WS,AX,SH,TP,PW,PWK,PURL,arms:{side:lvSide(),rear:lvRear(),tpDmg:tpDmg(),beat:PHF,mag:NR.mod.mag,homing:SH.n('hm')}});F.A.draw(L,t,AVE.light,wall);AVE.run=running&&!paused;AVE.may=F.on&&!PRELOAD.veil&&(!running||t>3);AVE.draw(t,s,O);feed();return;}
+    if(AVE){O.world=AVE.fx;O.hull=AVE.hull;O.arm=AVE.arm;O.view=AVE.view;AVE.env({G,P,hz:BMV.on?BMV.hz:[],prims:BMV.prims,hb:B2X.on?B2X.hz:[],bp:BPL.on&&G.boss?G.boss.bp:null,bh:BPL.on?BPL.hz:[],walls:CTR.on?CTR.walls:[],col:MM.col,spb:BT.spb,paint,WP,WS,AX,SH,TP,PW,PWK,PURL,arms:{side:lvSide(),rear:lvRear(),tpDmg:tpDmg(),beat:PHF,mag:NR.mod.mag,homing:SH.n('hm')}});F.A.draw(L,t,AVE.light,wall);AVE.run=running&&!paused;AVE.may=F.on&&!PRELOAD.veil&&(!running||t>3);AVE.draw(t,s,O);feed();return;}
     CITY.draw(t,s,{still:1,grey:F.grey});if(!F.grey)CITY.front(t,s);
     gl.clear(gl.DEPTH_BUFFER_BIT);O.scroll=s*.004;F.A.opt.grey=F.grey?1:0;F.A.opt.warm=WARM;F.A.draw(L,t,CITY.light,wall);feed();};
   // ?grey=1: the film to talk about. Own shots thin white lines, enemy shots black lines, telegraphs dashed; a letter on every enemy; number, second and name of the moment on a black bar

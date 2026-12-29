@@ -159,3 +159,6 @@ body:has(#win:not([hidden])) #dock{visibility:hidden}
 #dock .slip em{font-style:normal;font-size:13px;line-height:1;margin-top:-4px}#dock .slip .v{font-size:23px}#dock .slip .f{height:44px}
 @media(min-aspect-ratio:5/4){[data-look] #seats:not(.many) .tok:first-child{flex:1.5}}
 .to{white-space:pre-line;line-height:1.05}
+@media(min-aspect-ratio:5/4) and (min-width:900px){.wb{width:max(420px,31vw);padding:16px}.wb h2{font-size:26px}}
+#seats .tok s .c1{width:13px;height:13px;margin:0 2px 0 3px;box-shadow:inset 0 0 0 1px #b87400}#seats .tok s{font-size:14px;color:#ffe9c4}
+#seats .tok s{text-decoration:none}
