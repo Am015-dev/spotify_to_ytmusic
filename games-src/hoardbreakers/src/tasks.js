@@ -21,7 +21,7 @@ Object.assign(I.ACT, {
     if (t.v) { dropItem(G, G.heroes[t.o], 'salts'); ev('used', { h: t.o, id: 'salts' }); cure(G, h); }
     if (G.tiles[hk(h)].marker === 'vapour') cond(G, h, 'poison');
     if (h.poison) hurt(G, h, 1, 'poison'); if (E.curse(h, 'rage')) hurt(G, h, 1, 'the red mist');
-    if (G.c.box && E.AT.dawn(G, h)) return; if (!up(h)) { if (!G.surges) return lose(G, D.HEROES[h.id].nm + ' was down and no surge was left.'); G.surges--; G.stat.surges++; ev('surge', { h: h.i, left: G.surges }); heal(G, h, D.HEROES[h.id].sv + h.lvl - 1 + (G.heroes.some(function (o) { return o.id === 'paladin' && hk(o) === hk(h) && (up(o) || o === h); }) ? 1 : 0)); }
+    if (G.c.box && E.AT.dawn(G, h)) return; if (!up(h)) { if (!G.surges) return lose(G, D.HEROES[h.id].nm + ' was down and no surge bottle was left.'); G.surges--; G.stat.surges++; ev('surge', { h: h.i, left: G.surges }); heal(G, h, D.HEROES[h.id].sv + h.lvl - 1 + (G.heroes.some(function (o) { return o.id === 'paladin' && hk(o) === hk(h) && (up(o) || o === h); }) ? 1 : 0)); }
     G.act.adj = G.mons.filter(function (m) { return E.adj(G, h, m); }).map(function (m) { return m.uid; }); },
   // the end of my move and the dark after it
   burn: function (G, t, h) { var f = G.fire, L = f && f.h === h.i && !h.off ? beat(G, f.at) : []; if (!L.length) return; if (t.v === undefined) return askFor(G, t, { of: 'yes', who: h.i, card: 'comet', n: f.n }); if (!t.v) return;
