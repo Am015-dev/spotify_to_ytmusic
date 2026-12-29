@@ -79,3 +79,17 @@ The open list of "people round 3, end" (commit 8bfd8c127). Bodies, faces, clothe
 `redline-rally/proof/live/OPEN.md`: 11, 12, 20 (what do I do, what does he do) first, then 6, 15, 16, 18, 19 (things that hang or cut the picture: find by number, all circuits), 2, 17. Also the left faults of `proof/hunt/REPORT.md` except the shared shell file. Its sources are ready for the shelf (`orch/reports/SHELF-LOOKS.md`): keep the build and all tests green, publish nothing but the test page.
 ## PART OD-HUNT-2 (overdrive-film/next, source files only)
 1. The camera: beside the road a slab, sign, wall or tree stands between camera and car (seen 04:29: mission "Checkpoint rush", 43 km/h, behind the fence). By number on 40 places in city and circuits and in 5 minutes of wild driving: how long is the car covered more than 30 %? Camera moves in or things in the way go clear; under 1 %. 2. The first line of `feel-touch.cjs` is BAD (kifi, no finger: 19 m/s after 5 s): why. 3. What REPORT-race.md lists as not done: garage opened, bought, built, raced; jumps; advice texts possible and good for me. 4. `qa/hunt-race.cjs` and `qa/hunt-city.cjs` under a minute each. Report `proof/hunt/REPORT-hunt-2.md`.
+
+# Fifth set, 05:05 UTC. Same rules as the third set. Rule against loops: what three judges named three times is not tuned again; another way or left out, said in the first line of the report.
+## PART NR-STEP-2 (nightrun on foot, source files only)
+`nightrun/proof/move/OPEN.md` 1 and 2. Coordinator's decision: the RULES may change his speed over .12 to .18 s in a turn and a stop (not in dash, jump, guard), if the balance runs stay within 5 points and the stick still answers in the same picture (lean, head, foot). Then 3 (recorded pistol shot), 5, 9, 8.
+## PART OD-CITY-4 (overdrive-film/next, source files only)
+`proof/live/OPEN.md` 1, 2, 7, 4, 6, 8 and `proof/hunt/OPEN-hud.md` 1, 2, 7, 8, 9, 3. Also: the button TAP HERE (#rqAsk) stays on the screen while another mission runs (hud-check mission red): gone the moment anything runs.
+## PART HOARD-4 (hoardbreakers, page hoardbreakers-new)
+`hoardbreakers/proof/live/OPEN.md` 3, 5, 6, 7 (playing) first, then 2, 8, 9; 1 and 10 only by another way: scanned faces and cloth, the ten monsters met first.
+## PART CRUMB-3 (crumb-robbery, page of the same name)
+`crumb-robbery/proof/light/OPEN.md` 5, 6, 7, 4 first, then 3; 1 and 2 only by another way: robbers live in 3D in the traced car, one light.
+## PART DOME-4 (dome-sweet-dome, page of the same name)
+`dome-sweet-dome/proof/faults/OPEN.md` 1, 5, 6, 8 (what threatens me, what do I choose) first; then 2 in stages, 3 signs only when asked, 7.
+## PART RUMPUS-3 (rumpus-cup, page rumpus-lamp)
+`rumpus-cup/proof/judge/OPEN.md` 2, 3, 6, 5, 4, 7; first finish the figures of piles B and C in our own light (11 of 56 done, REPORT-2.md says how; in parts, push after every ten).

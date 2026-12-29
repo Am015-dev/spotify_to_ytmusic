@@ -13,7 +13,7 @@ window.CCWords = (function () { 'use strict';
       case 'plan': line = q.left > 1 ? 'Choose 2 plans to bring along.' : 'Choose 1 more plan.'; break;
       case 'start': line = 'Touch the space where you start.'; break;
       case 'face': line = q.why === 'start' ? 'Which way do you look first? Touch an arrow.' : pre + 'touch the way you look.'; break;
-      case 'pick': line = 'Your pick: take 1 card.'; break;
+      case 'pick': line = 'Touch a card to read it, then take it.'; break;
       case 'place': line = o[0].done ? 'Play a plan card, or go on.' : 'Put a card in a slot, or scrap it.'; b(function (x) { return x.done; }, 'Go on'); break;
       case 'before': line = 'Your line: run it now, or use a plan.'; b(function (x) { return x.go; }, function (x) { return x.rev ? 'Run it 6 to 1' : 'Run my line'; }); b(function (x) { return x.plan; }, function (x) { return cn(x.plan); }); b(function (x) { return x.drive; }, 'Overdrive'); break;
       case 'after': line = 'Your line is done. Use a plan now?'; b(function (x) { return x.done; }, 'No, go on'); b(function (x) { return x.plan; }, function (x) { return cn(x.plan); }); break;
@@ -118,14 +118,14 @@ window.CCWords = (function () { 'use strict';
   function aim(G) {
     var m = G.m, left = G.shards.filter(function (s) { return s.st !== 'gone'; }).length, top = G.suits.filter(function (s) { return s.r === 0; }).length, n = G.suits.length, gun = G.boss ? 'His gun: ' + Math.max.apply(null, D.BLINE.map(function (e) { return G.boss.line[e].length; })) + ' of 3 orders' : '', a = '', l = '', k = '', x = null;
     if (m === 0) { a = left ? 'Break ' + pl(left, 'glass heart') : 'Fell all beetles: ' + Object.keys(G.bt).length + ' left'; l = 'You cannot lose here'; }
-    if (m === 1) { a = 'Push the heart onto the pad'; l = 'Heart lost at 0'; k = 'heart'; x = G.bomb.hp; }
+    if (m === 1) { a = 'Push the heart onto the pad'; l = 'Heart left'; k = 'heart'; x = G.bomb.hp; }
     if (m === 2) { a = 'Bring glass into the school: ' + G.home + ' of 3'; l = 'Lost at 0'; k = 'heart'; x = G.hp; }
     if (m === 3) { a = 'Beat the king: ' + G.boss.hp + ' left'; l = gun; }
     if (m === 4) { a = 'All in the top row: ' + top + ' of ' + n; l = 'Lost: a beetle gets down'; }
-    if (m === 5) { a = 'Heart to the pads: ' + G.pads + ' of 3'; l = 'Heart lost at 0'; k = 'heart'; x = G.bomb.hp; }
+    if (m === 5) { a = 'Heart to the pads: ' + G.pads + ' of 3'; l = 'Heart left'; k = 'heart'; x = G.bomb.hp; }
     if (m === 6) { a = left ? 'Break ' + pl(left, 'glass heart') : 'All to the top row: ' + top + ' of ' + n; l = gun; }
     if (m === 7) { a = 'Glass onto the 4 middle runes: ' + G.home; l = 'Lost at 0'; k = 'heart'; x = G.hp; }
-    if (m === 8) { a = 'Push the heart onto the far pad'; l = 'Heart lost at 0'; k = 'heart'; x = G.bomb.hp; }
+    if (m === 8) { a = 'Push the heart onto the far pad'; l = 'Heart left'; k = 'heart'; x = G.bomb.hp; }
     if (m === 9) { a = 'All in the top row: ' + top + ' of ' + n; l = 'Lost: the slag pushes you'; }
     if (m === 10) { a = left ? 'Break ' + pl(left, 'glass heart') + ' first' : 'Beat the king: ' + G.boss.hp + ' left'; l = gun; }
     return { aim: a, lose: l, icon: k, n: x };

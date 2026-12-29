@@ -8,7 +8,9 @@
 | cast.h | the pictures used without WebGL2 (`?robbers=old` shows them): six robbers, cat, loot: outlines and poses as in film/bake, fur out of strands, knitted jumpers |
 | pics/*-part, *-deep, *-car.webp | for every dot of the train: share of the lamp of its place, of the moon, of the rest; how deep in the car; which car. live.js needs all three |
 | cards.js | cards, portraits and loot pictures out of the live robbers: `node real/cards.js [who,...]`, then build.py |
+| pics/contact.webp | how much each robber hides of the floor around him, traced once (`make.sh ... contact`), order as in live.js UNDER |
 | CAST=.72 trace phone ... | puts the seven figures into the scene, traced: the measure for the live ones (proof/light/truth.js, truth.py) |
+| pics/*-roll.webp | track, stones and wheels while the train rolls: six pictures that make a ring (`make.sh ... roll`, trace `roll=0..1`), laid over the set by scene.js, land() |
 | back.h | far mountains, firs and village: two strips that repeat |
 | trace.cpp | surfaces, light, camera, film curve; `off=N` leaves one of the twelve passes out |
 | pack.py, figs.py, strips.py, offs.py | raw pictures into pics/ |

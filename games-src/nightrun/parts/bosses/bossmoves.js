@@ -238,8 +238,8 @@ NR.on('tick',dt=>{if(!BMV.on)return;const e=G.boss;if(!e||!e.bm){if(BMV.hz.lengt
   if(e.b2&&e.b2.ls>0){if(BMV.hz.length||BMV.q.length)BMV.reset();if(e.bmG)BMV.unguard(e,0);}            // armour.js last stand: the boss is silent
   const t=G.t,sb=BT.spb||.5;
   const tq=BMV.tq.filter(q=>q.t<=t);BMV.tq=BMV.tq.filter(q=>q.t>t);for(const q of tq)try{q.f();}catch(x){console.warn(x);}
-  /* charges (ground run / air ram): the boss leaves its spot and comes back */
-  if(e.bmC){const C=e.bmC,k=(t-C.t0)/C.dur;if(k>=1){e.bmC=null;}else{const out=k<.5?k*2:2-k*2,ease=out*out*(3-2*out);e.x=C.x0+(C.to-C.x0)*ease;if(C.air)e.y=C.y0+(C.y-C.y0)*Math.min(1,k*4);}}
+  /* charges (ground run / air ram): the boss leaves its spot and comes back; in the deep view it turns at my nose, never behind me */
+  if(e.bmC){const C=e.bmC,k=(t-C.t0)/C.dur;if(k>=1){e.bmC=null;}else{const out=k<.5?k*2:2-k*2,ease=out*out*(3-2*out);e.x=C.x0+((C.air&&window.PFAR&&PFAR()?Math.max(C.to,P.x+42):C.to)-C.x0)*ease;if(C.air)e.y=C.y0+(C.y-C.y0)*Math.min(1,k*4);}}
   /* hazards */
   for(const z of BMV.hz){if(z.vx)z.x+=z.vx*dt;
     if(z.fo&&!z.mk){z.x=z.fo.x-30;z.y=z.fo.y;}

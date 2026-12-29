@@ -21,5 +21,4 @@ if os.path.exists(P('-lit') + '.rgba'):   # every place alone in lamp light, cut
     o = Image.new('RGBA', (W, y + row))
     for n, (bx, g) in cuts.items(): o.paste(g, at[n])
     save(o, '-lit', 82); A['lit'] = {n: {'b': bx[:2], 'r': [*at[n], g.width, g.height]} for n, (bx, g) in cuts.items()}
-if os.path.exists(P('-move') + '.rgba'): save(raw('-move'), '-move', 72)
 json.dump(A, open(os.path.join(out, kind + '-set.json'), 'w'), separators=(',', ':'))

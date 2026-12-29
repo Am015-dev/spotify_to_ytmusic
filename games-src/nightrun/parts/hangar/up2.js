@@ -58,7 +58,7 @@ function odGain(v){if(!SH.n('og')||G.dead||AX.odOn>0)return;AX.od=Math.min(100,A
 NR.on('kill',d=>{if(d.boss)return;odGain(d.e.pf?5:2.5);
   // chain lightning: an on-beat (pulse shot) kill arcs to the nearest foes
   const cl=SH.n('cl');if(cl&&d.e.pf&&!d.e.cl){const src=d.e;let tg=G.en.filter(e=>e!==src&&e.hp>0&&e.type!=='gate'&&e.type!=='boss'&&!e.cl&&Math.hypot(e.x-src.x,e.y-src.y)<230).sort((a,b)=>Math.hypot(a.x-src.x,a.y-src.y)-Math.hypot(b.x-src.x,b.y-src.y)).slice(0,1+cl);
-    let px=src.x,py=src.y;for(const e of tg){e.hp-=6*tpDmg();e.flash=.12;e.cl=1;AX.arcs.push({x1:px,y1:py,x2:e.x,y2:e.y,l:.28});px=e.x;py=e.y;AU.sfx('graze');}}});
+    let px=src.x,py=src.y;for(const e of tg){e.hp-=6*tpDmg();if(window.GUNS&&GUNS.on)e.dk=G.t;e.flash=.12;e.cl=1;AX.arcs.push({x1:px,y1:py,x2:e.x,y2:e.y,l:.28});px=e.x;py=e.y;AU.sfx('graze');}}});
 NR.on('perfect',d=>{if(d.kind==='dash'){odGain(14);const bl=lvBT();if(bl){G.bt=.4+.3*bl;G.btk=.55;}}else odGain(2.5);});
 NR.on('beat',()=>{if(AX.odOn>0&&--AX.odBeats<=0){AX.odOn=0;}
   // beat drones: orbit the ship a quarter turn per beat, one golden piercing shot per beat

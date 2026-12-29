@@ -263,7 +263,8 @@ const WP={eq:['pulse',null],lv:{},xp:{},pl:{pulse:1},vc:0,open:false,bl:[],mn:[]
     else if(id==='laser'){if(L>=8||this.vc%(L>=4?3:2)!==(L>=4?2:1))std(1500,0,2+.04*(L-1),{big:1,px:new Set(),pn:99,rad:L>=6?3:0,col:'#7dffd8',len:90,th:3.5+.25*(L-1)});}
     else if(id==='swarm'){if(this.vc%2===1){const n=1+(L>=6),d=.85+.015*(L-1);for(let i=0;i<n;i++)std(520,(i-(n-1)/2)*300+rnd(-60,60),d,{hk:2.6+.4*Math.min(L,7),col:'#ffb020',len:10,th:4});}}
     else if(id==='disc'){if(this.vc%2===0){const rc=2+(L>=10),d=(.95+.02*(L-1))*(L>=6?.4:1),o=()=>({rc,px:new Set(),pn:99,rad:6,big:1,col:'#ff7a45',len:16,th:8});
-      if(L>=6){std(560,-400,d,o());std(560,400,d,o());}else std(560,(this.vc%4===0?-1:1)*400,d,o());}}
+      const q=window.GUNS&&GUNS.on&&GUNS.near(P.y),a=q?clamp((q.y-P.y)/Math.max(60,q.x-P.x)*560,-400,400):0,s=this.vc%4===0?-1:1;   // new flight view: the first disc goes for the foe ahead, the twin for the walls
+      if(L>=6){std(560,q?a:-400,d,o());std(560,q?s*400:400,d,o());}else std(560,q?a:s*400,d,o());}}
     else if(id==='arc'){if(this.vc%2===0)this.arcZap(L);}
     else if(id==='mine'){if(this.vc%3===0)this.dropMine(L);}
     else if(WPX.fire[id])WPX.fire[id](std,L);},
@@ -271,7 +272,7 @@ const WP={eq:['pulse',null],lv:{},xp:{},pl:{pulse:1},vc:0,open:false,bl:[],mn:[]
   tgt(e){return e.hp>0&&!e.dying&&e.type!=='gate'&&e.x<W-6&&(e.type!=='boss'||e.x<W-20);},
   hurtE(e,dm,w){e.hp-=dm*(e.shl?.45:1);e.flash=.08;if(w)e._wk=w;},
   // ARC CHAIN: the nearest foe in range, then it jumps from foe to foe (1+L jumps)
-  arcZap(L){const R=270+14*L,dm=(1.2+.01*(L-1))*tpDmg()*this.fk()*(window.SC?SC.lk('arc',L):1);let cx=P.x+18,cy=P.y;const hit=new Set();
+  arcZap(L){const R=270+14*L+(window.GUNS&&GUNS.on?230:0),dm=(1.2+.01*(L-1))*tpDmg()*this.fk()*(window.SC?SC.lk('arc',L):1);let cx=P.x+18,cy=P.y;const hit=new Set();
     for(let i=0;i<2+(L>=6)+(L>=10);i++){let best=null,bd=i?150:R;for(const e of G.en){if(hit.has(e)||!this.tgt(e)||e.x<P.x-30)continue;const d=Math.hypot(e.x-cx,e.y-cy);if(d<bd){bd=d;best=e;}}
       if(!best)break;hit.add(best);this.hurtE(best,dm,'arc');AX.arcs.push({x1:cx,y1:cy,x2:best.x,y2:best.y,l:.22});cx=best.x;cy=best.y;}
     if(hit.size)AU.sfx('graze');},
@@ -279,7 +280,7 @@ const WP={eq:['pulse',null],lv:{},xp:{},pl:{pulse:1},vc:0,open:false,bl:[],mn:[]
   leap(e,dm){let best=null,bd=170;for(const o of G.en){if(o===e||!this.tgt(o))continue;const d=Math.hypot(o.x-e.x,o.y-e.y);if(d<bd){bd=d;best=o;}}
     if(best){this.hurtE(best,dm,'arc');AX.arcs.push({x1:e.x,y1:e.y,x2:best.x,y2:best.y,l:.2});}},
   // MINE LAYER: a mine only drops when the ship has moved since the last one, so sitting still lays nothing new
-  dropMine(L){if(Math.abs(P.y-this.lmy)<14)return;this.lmy=P.y;if(this.mn.length>=(L>=6?5:4))return;this.mn.push({x:P.x-26,y:P.y,vx:70,t:0,L});},
+  dropMine(L){if(Math.abs(P.y-this.lmy)<14)return;this.lmy=P.y;if(this.mn.length>=(L>=6?5:4))return;this.mn.push({x:P.x-26,y:P.y,vx:window.GUNS&&GUNS.on?300:70,t:0,L});},
   boom(m){const f=this.fu(),k=this.fk(),L=m.L,R=62+3*L,dm=(3.6+.1*(L-1))*tpDmg()*k*(window.SC?SC.lk('mine',L):1);let first=null;
     for(const e of G.en){if(!this.tgt(e))continue;if(Math.hypot(e.x-m.x,e.y-m.y)<R+e.r){this.hurtE(e,dm,'mine');if(!first)first=e;}}
     G.rings.push({x:m.x,y:m.y,l:.3,m:.3,c:WPD.mine.c});burst(m.x,m.y,WPD.mine.c,8,200,.35);AU.sfx('hit');
@@ -292,13 +293,13 @@ const WP={eq:['pulse',null],lv:{},xp:{},pl:{pulse:1},vc:0,open:false,bl:[],mn:[]
   upd(dt){if(!G.live||G.dead||SH.active||P.over)return;if(this.fuT>0)this.fuT-=dt;
     const ids=this.eqIds(),k=this.fk();
     for(const b of G.pb)if(b.wid==='disc'&&b.vx<0&&b.x<P.x+60&&!b.dead){b.dead=1;burst(b.x,b.y,WPD.disc.c,4,120,.2);}   // a disc that comes back from the far end breaks before my nose, it never flies past me
-    if(ids.includes('orbit')){const L=this.lvOf('orbit'),n=2+(L>=3)+(L>=9),r=44+3*Math.min(L,6),a0=bpos()*Math.PI,dm=(.9+.015*(L-1))*tpDmg()*k*(window.SC?SC.lk('orbit',L):1);this.bl.length=n;
-      for(let i=0;i<n;i++){const a=a0+i*Math.PI*2/n,b=this.bl[i]=this.bl[i]||{};b.x=P.x+Math.cos(a)*r*(window.GUNS&&GUNS.on&&Math.cos(a)>0?5.2:1);b.y=P.y+Math.sin(a)*r;b.a=a;
+    if(ids.includes('orbit')){const L=this.lvOf('orbit'),n=2+(L>=3)+(L>=9),r=44+3*Math.min(L,6),a0=bpos()*Math.PI,dm=(.9+.015*(L-1))*tpDmg()*k*(window.SC?SC.lk('orbit',L):1);this.bl.length=n;const g=window.GUNS&&GUNS.on,q=window.GUNS&&GUNS.on&&GUNS.near(P.y),qx=q?Math.min(540,q.x-P.x):r*5.2,qy=q?q.y-P.y:0,at=this.blAt=a=>{const c=Math.max(0,Math.cos(a));return[P.x+Math.cos(a)*(g&&c?qx:r),P.y+Math.sin(a)*r+(g?c*qy:0)];};   // new flight view: the blades sweep out to the first foe ahead
+      for(let i=0;i<n;i++){const a=a0+i*Math.PI*2/n,b=this.bl[i]=this.bl[i]||{};[b.x,b.y]=at(a);b.a=a;
         for(const e of G.en){if(!this.tgt(e)||G.t-(e.ob||-9)<.28)continue;if(Math.hypot(e.x-b.x,e.y-b.y)<e.r+12){e.ob=G.t;this.hurtE(e,dm,'orbit');burst(b.x,b.y,WPD.orbit.c,2,120,.2);}}}}
     else this.bl.length=0;
     if(!ids.includes('mine'))this.mn.length=0;
     for(let i=this.mn.length-1;i>=0;i--){const m=this.mn[i];m.t+=dt;m.x+=m.vx*dt;let go=m.t>7||m.x>W+20;
-      if(!go&&m.t>.35)for(const e of G.en){if(this.tgt(e)&&Math.hypot(e.x-m.x,e.y-m.y)<e.r+16){go=2;break;}}
+      if(!go&&m.t>.35)for(const e of G.en){if(this.tgt(e)&&Math.hypot(e.x-m.x,e.y-m.y)<e.r+(window.GUNS&&GUNS.on?40:16)){go=2;break;}}
       if(go){this.mn.splice(i,1);if(go===2)this.boom(m);}}},
   drawWorld(t){if(!G||!G.live||G.dead)return;const c=ctx;
     if(this.bl.length){c.save();c.globalCompositeOperation='lighter';c.strokeStyle=WPD.orbit.c;c.fillStyle=WPD.orbit.c;c.lineWidth=2;c.globalAlpha=.25;c.beginPath();c.arc(P.x,P.y,44+3*Math.min(this.lvOf('orbit'),6),0,7);c.stroke();c.globalAlpha=.95;

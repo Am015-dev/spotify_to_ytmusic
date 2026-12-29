@@ -207,7 +207,7 @@ void main(){vec3 V=W-eye;float dist=length(V);V/=dist;vec3 n=normalize(N);float 
  vec3 c=pc*lg*2.5;float dn=max(-dot(V,n),.02),F=.045+.955*pow(1.-dn,5.);vec3 r=reflect(V,n);vec3 mir=hazeC(20.+40.*r.y,d)*.8+mix(wallL(-1.,d-r.z*12.,6.+14.*max(r.y,0.),ro*5.),wallL(1.,d-r.z*12.,6.+14.*max(r.y,0.),ro*5.),step(0.,r.x))*.75;vec2 wg=vec2(d-r.z*14.+S_,6.+16.*r.y)/vec2(3.,3.4);vec3 wh=hash32(wg,31u);mir+=step(wh.x,.25)*step(.25,fract(wg.x))*step(.3,fract(wg.y))*mix(vec3(1.,.6,.3),vec3(.7,.88,1.),step(.7,wh.y))*.7*(1.-ro*2.)*step(-.1,r.y);
  c+=mir*F*co*1.5*us;
  if(m==2)E=(h.z>.55?vec3(.80,.90,1.):vec3(1.,.80,.52))*smoothstep(1.25,.1,length((vec2(abs(L.x)-.60,L.y-.635))/vec2(.19,.065)))*(1.6+mix(2.2,46.,pow(max(dot(-V,vec3(0,0,-dir)),0.),1.5)));
- if(m==3)E=vec3(1.,.032,.010)*(.55+.45*step(.35,fract(L.x*14.)))*((Q.z>.7?4.5:1.8)+14.*min(br,1.));
+ if(m==3)E=vec3(1.,.032,.010)*(.55+.45*step(.35,fract(L.x*14.)))*((Q.z>.7?2.6:1.1)+9.*min(br,1.));
  if(m==5)E=mix(vec3(1.,.62,.18)*1.9,vec3(.03),step(abs(L.x),.17)*step(.30,fract(L.x*9.))*step(abs(L.y-1.555),.045))*(abs(n.z)>.5?1.:.35)*step(.2,h.y);
  o=vec4(min(fog(c+E,W,dist),vec3(30)),dist);}`;};
 R.carMesh=()=>{const v=[],sub=(a,b)=>a.map((x,i)=>x-b[i]),q=(a,b,c,d,m,out)=>{const e=sub(c,a),f=sub(d,b);let n=[e[1]*f[2]-e[2]*f[1],e[2]*f[0]-e[0]*f[2],e[0]*f[1]-e[1]*f[0]];const l=Math.hypot(...n)||1,g=[0,1,2].map(i=>(a[i]+c[i])/2-out[i]);n=n.map(x=>x/l);if(n[0]*g[0]+n[1]*g[1]+n[2]*g[2]<0)n=n.map(x=>-x);for(const p of[a,b,c,a,c,d])v.push(...p,...n,m);};
