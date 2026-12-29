@@ -78,3 +78,13 @@
 /* two lines of question without the arrow beside them: the whole width, a little smaller, clear of the cards */
 .real .tall.two:not(:has(#back)) #line{left:8px!important;width:calc(100% - 16px)!important}.real .tall.two #say{font-size:1.14rem;line-height:1.12;padding-block:0}
 @media(min-height:800px){.real.real .tall #panel:not(.duo):not(.tiny) #plates .plate .pic:not(.ic){width:3rem}}   /* effects in words can take three lines */
+/* a button over the cards on the phone: name and numbers were cut */
+@media(max-width:899px) and (orientation:portrait){.real.real .tall #panel:not(.nob):not(.nop) #btns{min-height:2.75rem}.real.real .tall #panel:not(.nob):not(.nop) .go{min-height:2.75rem}.real.real .tall #panel:not(.nob):not(.nop) #plates .plate .pic:not(.ic){width:2.2rem}.real.real .tall #panel:not(.nob):not(.nop) .plate em{display:none}.real.real .tall #panel:not(.nob):not(.nop) .plate>b{white-space:nowrap;font-size:.8rem;letter-spacing:-.03em}}
+@media(max-height:620px) and (orientation:portrait){#detail p,.tall #detail p{font-size:.92rem;margin-top:.08rem}}
+.real.real #drawer{top:auto;left:auto}   /* on the laptop it lay under the screen */
+.real.real body.three #win.result .sheet:has(details[open])>.pair{background:linear-gradient(#0000,#d2ab72 25% 80%,#0000)}
+.real .tall .p-top:has(.soon>.wide) .go .pic{width:1.7rem}.real .tall .soon>.wide{flex:1 0 100%;justify-content:center}.real .tall .p-top:has(.soon>.wide) .go{padding-block:.1rem}
+@media(max-height:620px) and (orientation:portrait){.real .tall .p-top .go .pic{display:none}.soon .wide{display:none!important}}
+/* the laptop, many plans under a button: names whole, the people number off the price, effects only when touched */
+@media(min-width:900px){.real.real body:not(.tall) .many:not(.nob):not(.duo) .plate em{display:none}.real.real body:not(.tall) .many:not(.nob):not(.duo) .plate>b{white-space:normal!important;line-height:.95}.real.real body:not(.tall) .many:not(.duo) .plate u{top:1.45rem;right:.25rem}}
+@media(min-height:800px){.real.real .tall #panel:not(.duo):not(.tiny) #plates .plate.long .pic:not(.ic){width:2.1rem}}

@@ -1,0 +1,5 @@
+// The sounds of the great mishap, rendered without a loudspeaker: not silent, not clipped, how long. node qa/sound-test.cjs
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
+(async () => { const b = await chromium.launch(), p = await b.newPage(); const src = fs.readFileSync(path.join(__dirname, '../src/sound.js'), 'utf8'); let bad = 0;
+  for (const n of ['oops', 'laugh', 'flee', 'pop', 'grab']) { const r = await p.evaluate(async ([src, n]) => { const C = new OfflineAudioContext(1, 44100 * 3, 44100); Object.defineProperty(C, 'state', { value: 'running' }); window.AudioContext = function () { return C; }; const SND = new Function(src + ';return SND')(); SND.set(true); SND.play(n); const d = (await C.startRendering()).getChannelData(0); let top = 0, end = 0; d.forEach((v, i) => { const a = Math.abs(v); if (a > top) top = a; if (a > .003) end = i; }); return [top, end / 44100]; }, [src, n]); const ok = r[0] > .02 && r[0] < 1; if (!ok) bad++; console.log((ok ? 'ok   ' : 'FAIL ') + n + ' peak ' + r[0].toFixed(2) + ', ' + r[1].toFixed(2) + ' s'); }
+  await b.close(); process.exit(bad ? 1 : 0); })();

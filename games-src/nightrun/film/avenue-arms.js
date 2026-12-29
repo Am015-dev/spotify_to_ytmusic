@@ -57,7 +57,7 @@
   // my ship with the gun of this level; built once, kept
   A.armed = (gl, base, e) => { const WP = e && e.WP; if (!WP || !WP.eqIds().includes('pulse')) return base; const n = tier(WP.lvOf('pulse')), all = base.fan || (base.fan = []); if (all[n]) return all[n];
     const g = fanGun(n), c = base.mid, m = { ...base, base, sup: null, street: null, n, J: base.J.slice(), K: base.K.slice(), A: base.A.slice(), gc: [0, 0, 0], gf: [3.2 - c[0] + 2.2, .9 - c[1] + .5, 0, 0] }, sh = p => p.map((x, k) => x - c[k]), v = new Float32Array(base.v.length + g.v.length); for (let i = 0; i < g.v.length; i += 9) for (let k = 0; k < 3; k++) g.v[i + k] -= c[k]; v.set(base.v); v.set(g.v, base.v.length);
-    for (let i = 0; i < base.v.length; i += 9) { const x = v[i] + c[0], y = v[i + 1] + c[1], z = Math.abs(v[i + 2]); if (x > 2.5 && x < 4 && y > -.1 && z < .7) v[i + 8] *= .45; }   // the deck under the breech lies in its shade
+    for (let i = 0; i < base.v.length; i += 9) { const x = v[i] + c[0], y = v[i + 1] + c[1], z = Math.abs(v[i + 2]); if (x > 2.5 && x < 4 && y > -.1 && z < .7 && v[i + 8] <= 1) v[i + 8] *= .45; }   // the deck under the breech lies in its shade
     g.move.forEach((d, i) => { m.J[(15 + i) * 4 + 3] = 4; m.A.set([...d, 0], (15 + i) * 4); }); m.tips = g.tips.map(sh); m.mainTips = [[4.05, -.5, -.34], [4.05, -.5, .34]].map(sh); m.v = v; m.solid = [0, v.length / 9]; m.glass = [v.length / 9, 0]; m.tris = v.length / 27; return all[n] = PLATED.up(gl, m); };
 
   /* ---- a shot of the fan gun lands ON the hull one sees: the first plate behind the place where the rules ended it, along the way the camera looks (so it is the same point of the picture). It is kept in the foe's own space and goes along with it ---- */
