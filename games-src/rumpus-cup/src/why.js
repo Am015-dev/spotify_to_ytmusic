@@ -24,5 +24,5 @@ function judge(G0, offer, level) { var G = J(G0), d = G.p[0].d; if (!d || G.fina
   return kept() || say('none'); }
 function words(w) { if (!w || w.won) return ''; var b = function (t) { return '<b>' + RCArt.esc(t) + '</b>'; };
   return { swap: 'Your pick ' + b(w.a) + ' lost it. With ' + b(w.b) + ' instead you would have won.', out: 'Throwing out ' + b(w.a) + ' lost it: in replays with it, you mostly win.', many: 'Keeping ' + b(w.a + ' names') + ' lost it. With your best six you would have won.', kept: 'Keeping ' + b(w.a) + ' lost it. Without it you would have won.', none: 'No single pick lost it.' }[w.how]; }
-return { judge: judge, words: words }; // words: of a loss; a win is told by RCMatch.won, from what was seen
+return { judge: judge, words: words }; // words: of a loss; a win is told by RCMatch.ending, from what was seen
 })();

@@ -61,7 +61,9 @@ if(typeof bossBeat==='function'){const bb=bossBeat;bossBeat=function(e,d){const 
     e.lists[e.ph-1]=all.filter(v=>!vs[v]).concat(all.filter(v=>vs[v]));}   // verbs this fight has not run yet open the new phase (a verb the last phase never reached included)
   const l=e.lists[e.ph-1];
   if(BPL.FIT.SL&&e.pc===BPL.FIT.SL-1&&l&&l.length>=4)e.pc=7;};}
-BPL.fb=()=>BPL.fit?BPL.FIT.FBD[SET.diff]||BPL.FIT.FB:BPL.FB;
+/* The deep field (?shot=1): my ship stays in the front third, a shot needs .6 s to a node and the two rows lie the whole street apart. In 4 s the robot opened 4 of 28 shields of nodes and medic (29 Dec). There the shield stands longer, working on it calms the rage for longer, a node keeps its damage when one has to dodge, and Easy no longer takes two hull for one hit (it had no row of its own) */
+BPL.far=()=>!!(window.PFAR&&PFAR());
+BPL.fb=()=>BPL.far()?SET.diff==='easy'?10:8:BPL.fit?BPL.FIT.FBD[SET.diff]||BPL.FIT.FB:BPL.FB;
 BPL.RFD={hard:[3,3]};   // enrage fill seconds [to tier 1, to tier 2] per difficulty (Hard has its own row)
 BPL.LKN=[BPL.LEAK,BPL.LEAKH,BPL.LEAKT];BPL.LK={hard:[.25,.45,40]};   // shield leak [base, after LEAKT s shielded, LEAKT] per difficulty; Hard has its own row (a beat-timed bot died 30-60 s into the t=126 boss)
 /* W53 ENRAGE: ignoring a gate is DANGEROUS, not slow. While a gate is up and you are not working on it, the meter b.rg fills (RF s to the first tier, RF2 s to the next);
@@ -75,7 +77,7 @@ BPL.vol=(e,n,sp,v,tl)=>{const sb=BT.spb||.5;tl=Math.max(.6,tl||sb*Math.ceil(.6/s
 BPL.RE=!/[?&]bprage=0/.test(location.search);   // stage <= 12: ?bprage=0 turns the enrage off there (W53: humanbot stage 8 varies 8-17% human / 25-58% oracle between identical builds at n=12, so it cannot judge this)
 BPL.rage=(e,b,g,dt,sb)=>{const s=BPL.stat();if(!BPL.tier()&&!BPL.RE){b.rg=0;b.rt=0;return;}if(BPL.tier()>0&&P.inv>0&&P.inv<BPL.PIN)for(const x of G.eb)if(x.bpR&&!x.dead&&Math.hypot(x.x-P.x,x.y-P.y)<x.r+10){P.inv=0;break;}   // an enraged shot breaks through the hit shield after its first PIN s
   if(e.b2&&e.b2.ls>0){b.rg=0;b.rt=0;return;}
-  const bz=g&&g.up&&BPL.busy(e,g);if(bz)g.gr=(g.gr||0)+dt;const ign=g&&g.up&&(!bz||g.gr>(g.m==='parry'?BPL.GRP:BPL.GR)),fbw=g&&!g.up&&g.open&&G.t<g.open&&g.fbw;
+  const bz=g&&g.up&&BPL.busy(e,g);if(bz)g.gr=(g.gr||0)+dt;const ign=g&&g.up&&(!bz||g.gr>(BPL.far()?6:g.m==='parry'?BPL.GRP:BPL.GR)),fbw=g&&!g.up&&g.open&&G.t<g.open&&g.fbw;
   const rf=BPL.RFD[SET.diff]||[BPL.RF,BPL.RF2];if(ign)b.rg=(b.rg||0)+dt/(b.rt?rf[1]:rf[0]);else if(!fbw&&!(g&&g.up))b.rg=Math.max(0,(b.rg||0)-dt/rf[0]);
   if(b.rg>=1){b.rg=BPL.RB;b.rt=Math.min(BPL.rmax(),(b.rt|0)+1);s.bursts=(s.bursts|0)+1;s.rt=Math.max(s.rt|0,b.rt);const v=250+15*diff();
     for(let i=0;i<3;i++)BPL.vol(e,BPL.fit?BPL.FIT.BN:5,0,v,Math.max(.6,sb*Math.ceil(.6/sb))+i*.3);AU.sfx('warn');}
@@ -127,7 +129,7 @@ BPL.raise=(e,g)=>{g.up=1;g.tu=G.t;const gn=e.bp.gn||(e.bp.gn={});gn[g.m]=(gn[g.m
   if(g.m==='medic')g.tg.push(BPL.add(e,{fx:clamp(e.x+30,0,W-30),fy:e.y>H/2?80:H-80,hk:.022,role:'medic'}));
   BPL.say(BPH[g.m],3);AU.sfx('warn');};
 BPL.teach=e=>{const L=BPTEACH[e.bp.id],c=BPL.codex(),id=e.bp.id,o=c[id]||(c[id]={nm:String(e.nm||id),m:[]});if(!L||o.t)return;for(const x of L)BPL.say(x,3.5);o.t=1;try{localStorage.setItem('mnr_bpcodex',JSON.stringify(c));}catch(x){}};
-BPL.add=(e,o)=>{const t=en('mine',{x:e.x,y:e.y,wpt:1,bpRole:o.role});t.hp=t.max=t.hq=Math.max(4,Math.round(e.max*o.hk));t.gr=0;t.bpAt=Object.assign({e},o);t.score=0;return t;};
+BPL.add=(e,o)=>{const t=en('mine',{x:e.x,y:e.y,wpt:1,bpRole:o.role});t.hp=t.max=t.hq=Math.max(4,Math.round(e.max*o.hk));t.gr=0;if(BPL.far())t.hy=o.role==='medic'?80:60;/* the row that opens it is the row that hits it */t.bpAt=Object.assign({e},o);t.score=0;return t;};
 BPL.resolve=(e,how)=>{const b=e.bp,g=b&&b.g;if(!g||!g.up)return;const s=BPL.stat(),k=g.m+':'+how;s.how[k]=(s.how[k]||0)+1;if(how!=='fb'&&how!=='ls'&&how!=='auto')s.res[g.m]=(s.res[g.m]||0)+1;if(how==='fb')s.fb++;else s.open++;
   for(const t of g.tg)if(!t.dead){t.dead=1;burst(t.x,t.y,'#19e3ff',10,200,.4);}g.up=0;
   const real=how!=='fb'&&how!=='ls';if(real){b.ch=(b.ch|0)+1;b.rg=0;b.rt=0;}
@@ -143,6 +145,10 @@ BPL.solve=e=>BPL.resolve(e,'auto');
 /* where a player should be: the live node / medic (its row), or the far side of the turning shield (for bots and the aim assist) */
 BPL.target=()=>{const e=G.boss,g=e&&e.bp&&e.bp.g;if(!g||!g.up)return null;const x=g.tg.find(q=>!q.dead&&q.hp>0&&G.en.includes(q));if(x)return x;
   if(g.m==='back'&&g.sy!=null)return{x:P.x,y:g.sy<H/2?H-50:50};return null;};
+/* the word under a shielded boss in the deep view: what opens him, and which way */
+BPL.word=e=>{const g=e&&e.bp&&e.bp.g;if(!g||!g.up)return'';const go=y=>y<P.y?'\u25c4 GO LEFT':'GO RIGHT \u25ba';
+  if(g.m==='emp')return P.emp>0?'SHIELD: PRESS EMP':'SHIELD: DASH AT IT';if(g.m==='parry')return'DASH WHEN THE ORB IS AT YOU';if(g.m==='back')return g.sy==null||Math.abs(P.y-g.sy)>110?'STAY BESIDE THE SHIELD':go(g.sy<H/2?H:0)+' OF THE SHIELD';
+  const x=g.tg.find(q=>!q.dead&&q.hp>0);return!x?'':x.bpOpen?'NOW SHOOT IT':go(x.y)+(g.m==='medic'?': SHOOT THE MEDIC':': SHOOT THE NODE');};
 BPL.front=()=>!!(window.PFAR&&PFAR()&&P.x>PMAXX()-60);   // deep field: the boss stands past where the ship can fly, a dash from the front edge at its height counts
 /* ---- every frame ---- */
 NR.on('tick',dt=>{if(!BPL.on)return;const e=G.boss;if(!e||!e.bp||e.dead){if(BPL.hz.length)BPL.hz=[];return;}const b=e.bp,g=b.g,t=G.t,s=BPL.stat(),sb=BT.spb||.5;
@@ -155,7 +161,7 @@ NR.on('tick',dt=>{if(!BPL.on)return;const e=G.boss;if(!e||!e.bp||e.dead){if(BPL.
       for(const x of g.tg){const A=x.bpAt;if(A.orb){A.a+=A.w*dt;x.x=A.e.x+Math.cos(A.a)*A.orb;x.y=clamp(A.e.y+Math.sin(A.a)*A.orb,30,H-30);}else{x.x=A.fx;x.y=A.fy+Math.sin(t*1.3+A.fx)*(A.role==='node'?18:30);}}
       const live=g.tg.filter(x=>!x.dead&&x.hp>0&&G.en.includes(x));
       for(const x of live){x.bpOpen=Math.abs(P.y-x.y)<(x.bpRole==='medic'?80:60);   // W40: rows at the edges (80 px), so weaving through the middle never opens one by accident
-       if(!x.bpOpen)x.hp=x.hq=x.max;}   // closing weak points: a node / the medic only opens to a ship in its row (stray and homing fire does nothing)
+       if(BPL.far()){if(x.bpOpen)x.bpH=x.hp;else x.hp=x.hq=x.bpH||x.max;}else if(!x.bpOpen)x.hp=x.hq=x.max;}   // closing weak points: a node / the medic only opens to a ship in its row (stray and homing fire does nothing)
       if((g.m==='nodes'||g.m==='medic')&&g.tg.length&&!live.length)BPL.resolve(e,'shot');
       if(g.m==='medic'&&dash&&live.length){const m=live[0];if(BPL.segD(P.x,P.y,e.x,e.y,m.x,m.y)<34||BPL.front()&&(P.y-e.y)*(P.y-m.y)<=0){s.cut=(s.cut|0)+1;BPL.resolve(e,'dash');}}
       if(g.m==='emp'&&(G.empT>0||dash&&(Math.hypot(P.x-(e.x-e.r*.9),P.y-e.y)<e.r*.5+70||BPL.front()&&Math.abs(P.y-e.y)<e.r*.5+70)))BPL.resolve(e,G.empT>0?'emp':'ram');   // W40: no EMP charge (or timing blocks it)? a dash into the plate breaks it too, up close
@@ -230,7 +236,7 @@ BPL.draw=()=>{const e=G.boss;if(!BPL.on||!e||!e.bp||e.x>W+40)return;const b=e.bp
 BPL.tri=(x,y,r,a)=>{ctx.beginPath();for(let i=0;i<3;i++){const q=a+i*2.094;ctx[i?'lineTo':'moveTo'](x+Math.cos(q)*r,y+Math.sin(q)*r);}ctx.closePath();ctx.fill();};
 /* an enraged shot hits for 2 hull (the hurt() wrappers pass no damage, so the second point is taken here; never the killing point) */
 NR.on('hurt',()=>{if(!BPL.on||!G.boss||!G.boss.bp)return;let x2=0;for(const b of G.eb)if(b.bpR&&b.dead&&!b.bpX&&Math.hypot(b.x-P.x,b.y-P.y)<b.r+14){b.bpX=1;x2=1;if(P.hp>1){P.hp--;BPL.stat().rageHull=(BPL.stat().rageHull|0)+1;}break;}
-  if(!x2&&BPL.fit&&BPL.FIT.RH&&G.boss.bp.rt>=(BPL.FIT.RHD[SET.diff]||BPL.FIT.RH)&&P.hp>1){P.hp--;BPL.stat().rageHull=(BPL.stat().rageHull|0)+1;}});   // W87: while it is ENRAGED (a gate ignored) every hit takes one more hull (never the last point)
+  if(!x2&&BPL.fit&&BPL.FIT.RH&&!(BPL.far()&&SET.diff==='easy')&&G.boss.bp.rt>=(BPL.FIT.RHD[SET.diff]||BPL.FIT.RH)&&P.hp>1){P.hp--;BPL.stat().rageHull=(BPL.stat().rageHull|0)+1;}});   // W87: while it is ENRAGED (a gate ignored) every hit takes one more hull (never the last point)
 NR.on('bossPhase',({ph})=>{const e=G.boss;if(BPL.on&&e&&e.bp)BPL.phase(e,ph);});
 NR.on('kill',({e,boss})=>{if(!boss||!e||!e.bp)return;BPL.drop(e);BPL.hz=[];const c=BPL.codex()[e.bp.id];BPL.say(e.nm+' DOWN · CODEX '+((c&&c.m)||[]).length+' MECHANICS',4);});
 window.__bpl={BPT,BPL};
