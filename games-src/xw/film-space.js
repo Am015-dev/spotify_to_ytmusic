@@ -146,7 +146,7 @@ X.plate=function(){const g=new THREE.Group(),M=91.4,W0=MATX/10,O=7,sm=SEAM?[SEAM
         for(int i=0;i<4;i++){vec3 e=ed[i]<1.5?c0:ed[i]<2.5?c1:c2;c=mix(c,e*.8,a[i]*.7);}
         for(int i=0;i<3;i++){float r=length(p-fp[i].xy);c+=fc[i]*fp[i].w*(1./(1.+r*r*.035)+.0*r)*(.10+.55*g)*in1;}
         // fine dust lies in the sheet: every lamp shows it, in torn shreds, strongest close by
-        {vec3 s=vec3(0.);for(int i=0;i<10;i++){if(i>=lpN)break;vec2 e=p-lpW[i].xy;float f=lpW[i].w/(lpW[i].w+dot(e,e)*1.1);s+=lpC[i]*f*f*f;}float du=ns(p*.17+3.)*.55+ns(p*.45)*.3+ns(p*1.3)*.15;c+=s*(.03+.42*smoothstep(.38,.78,du)+.10*g)*in1;}
+        {vec3 s=vec3(0.);for(int i=0;i<10;i++){if(i>=lpN)break;vec2 e=p-lpW[i].xy;float f=lpW[i].w/(lpW[i].w+dot(e,e)*1.1);s+=lpC[i]*f*f*f;}float du=ns(p*.17+3.)*.55+ns(p*.45)*.3+ns(p*1.3)*.15;c+=s*(.022+.27*smoothstep(.40,.80,du)+.10*g)*in1;}
         gl_FragColor=vec4(c*dm.x,in1*dm.y);
         #include <colorspace_fragment>
       }`});m.extensions={derivatives:true};
@@ -186,7 +186,7 @@ const ST2=new Map();function stone(m){if(!ST2.has(m)){const c=m.clone(),P=n=>X.p
    h.fragmentShader='varying vec3 vRo,vUp;vec2 rG;float rBowl,rFine;'+NOISE.replace('float h3(','float h3(')+`
    // bowls: the nearest place in every cell of a grid, x = height, y = how deep inside
    vec2 crat(vec3 p){vec3 i=floor(p-.5),f=p-i;vec2 o=vec2(0.);for(int k=0;k<8;k++){vec3 g=vec3(float(k&1),float((k>>1)&1),float(k>>2)),c=g+.5+(vec3(h3(i+g),h3(i+g+17.3),h3(i+g+41.7))-.5)*.55;float r=.22+.36*h3(i+g+5.1)*h3(i+g+63.),d=length(f-c)/r;o.x+=r*(d<1.?(d*d-1.)*.55:0.)+r*.24*exp(-pow((d-1.05)*3.6,2.));o.y=max(o.y,1.-smoothstep(.2,1.,d));}return o;}\nfloat crk(vec3 p){return 1.-smoothstep(.0,.045,abs(vn(p*.62+3.)-.5+(vn(p*2.3)-.5)*.16));}
-   float RH(vec3 p,float fw){float l=dot(p,vec3(.32,1.05,.21))*1.7+vn(p*.55)*2.2,s=fract(l);return (smoothstep(.0,.22,s)-smoothstep(.55,1.,s))*.05-crk(p)*.07+crat(p*.62+9.).x*.30*(1.-smoothstep(.25,.7,fw))+(vn(p*1.1)-.5)*.30+(vn(p*3.7)-.5)*.10*(1.-smoothstep(.15,.5,fw));}\n`+h.fragmentShader
+   float RH(vec3 p,float fw){float l=dot(p,vec3(.32,1.05,.21))*1.7+vn(p*.55)*2.2,s=fract(l);return (smoothstep(.0,.22,s)-smoothstep(.55,1.,s))*.05-crk(p)*.07+crat(p*.62+9.).x*.30*(1.-smoothstep(.25,.7,fw))+(vn(p*1.1)-.5)*.22+(vn(p*3.7)-.5)*.13*(1.-smoothstep(.15,.5,fw));}\n`+h.fragmentShader
    .replace('#include <color_fragment>',`#include <color_fragment>
    {float fw=length(fwidth(vRo)),fi=1.-smoothstep(.10,.35,fw);vec2 a=vec2(0.),b=crat(vRo*.62+9.);float ck=crk(vRo);float n1=fb(vRo*.55,4),n2=vn(vRo*3.1),n4=mix(.5,vn(vRo*11.),fi);rFine=n4;rBowl=max(a.y,b.y*.7);
    float h0=RH(vRo,fw);rG=vec2(RH(vRo+dFdx(vRo),fw)-h0,RH(vRo+dFdy(vRo),fw)-h0);
@@ -244,7 +244,7 @@ window.addEventListener('pagehide',()=>{if(!V3.r||GD.left)return;GD.left=true;tr
 window.addEventListener('pageshow',e=>{if(e.persisted&&GD.left)location.reload()});
 // ---- hooks called from three3d.js
 X.begin=function(sc,rim,rim2){V3.r.domElement.addEventListener('webglcontextrestored',()=>{baked='';GD.sync=null});V3.r.setClearColor(0x05070f,1);V3.r.toneMappingExposure=1.05;V3.key.intensity=X.sun.power;rim.intensity=.4;rim.position.set(MID-40,-30,MID-60);rim2.intensity=.7;rim2.position.set(MID+90,62,MID+40);X.L={warm:rim,cold:rim2};
-  bg=new THREE.Mesh(new THREE.SphereGeometry(4000,24,16),bgMat());bg.position.set(MID,0,MID);bg.frustumCulled=false;bg.renderOrder=-10;sc.add(bg);stars=makeStars();stars.renderOrder=-9;sc.add(stars);dust=makeDust(70);dust.renderOrder=4;sc.add(dust);if(X.opt('haze')&&X.pass(11)){shapes=new THREE.Mesh(new THREE.BufferGeometry(),new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,toneMapped:false}));shapes.frustumCulled=false;shapes.renderOrder=-8;sc.add(shapes)}
+  bg=new THREE.Mesh(new THREE.SphereGeometry(4000,24,16),bgMat());bg.position.set(MID,0,MID);bg.frustumCulled=false;bg.renderOrder=-10;sc.add(bg);stars=makeStars();stars.renderOrder=-9;sc.add(stars);dust=makeDust(70);dust.renderOrder=4;sc.add(dust);if(X.opt('haze')&&X.pass(11)){shapes=new THREE.Mesh(new THREE.BufferGeometry(),new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false/* its mist cut a hole into the cruiser's fire */,toneMapped:false}));shapes.frustumCulled=false;shapes.renderOrder=-8;sc.add(shapes)}
   X.farBegin(sc);
   const im=under=new THREE.InstancedMesh(rockGeo(1,5,2,null),new THREE.MeshStandardMaterial({color:0x3a3230,roughness:1,metalness:0,envMapIntensity:.25,flatShading:true}),64),R=rng(77),o=new THREE.Object3D();
   for(let i=0;i<64;i++){const y=-30-R()*110,s=.12+R()*R()*.5;o.position.set(MID+(R()-.5)*(190-y),y,MID+(R()-.5)*(150-y));o.rotation.set(R()*6,R()*6,R()*6);o.scale.set(s,s*(.6+R()*.4),s*(.7+R()*.5));o.updateMatrix();im.setMatrixAt(i,o.matrix)}im.frustumCulled=false;sc.add(im);X.aim()};
