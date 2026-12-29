@@ -47,7 +47,7 @@ float sun(vec3 p,float lo,float k){ if(OFF==6)return 1.; vec3 s=(L*vec4(p,1.)).x
 precision highp float; precision highp int; in vec3 P,N,Q,alb,occl,bounce; in vec4 m; in float gob; out vec4 o;
 uniform int kind, self; uniform vec3 eye, look, e, up, side, tint, zf; uniform vec4 frame; uniform float far, skin; uniform mat4 cake; uniform sampler2D cr_;
 ` + SHADOW + ENC + `
-const float KS=.80, KB=.90;   // the paint of the runners: as strong and as bright as toast and wood beside them (proof/live/match.js)
+const float KS=.70, KB=.86;   // the paint of the runners: as strong and as bright as toast and wood beside them (proof/live/match.js)
 vec4 crust(vec3 q,float w,float lod){ int i=self; vec2 a=(vec2(float(i%4),float(i/4))+clamp(q.xz/1.44+.5,.01,.99))*256.,b=vec2((atan(q.z,q.x)/6.28319+.5)*1024.,512.+72.*(float(i)+clamp(.5-q.y/.64,.04,.96))); a/=vec2(1024.,2048.); b/=vec2(1024.,2048.);
  return vec4(mix(textureLod(cr_,b,lod).rgb,textureLod(cr_,a,lod).rgb,w),mix(textureLod(cr_,b+vec2(0.,.5),lod).r,textureLod(cr_,a+vec2(0.,.5),lod).r,w)); }   // skin of this body: face and rim, colour and relief (real/blend/bodies.py)
 float ss(float a,float b,float x){return smoothstep(a,b,x);}
@@ -81,7 +81,7 @@ void main(){ float near=9.; for(int j=0;j<7;j++)if(O[j].w!=0.){ vec3 d=P-O[j].xy
  float s=1.-sun(P+vec3(0,.012,0),.0010,.045),oc=0.; vec3 bo=vec3(0);
  for(int j=0;j<7;j++){ float r=abs(O[j].w); if(r==0.)continue; vec3 d=O[j].xyz-P; float l=length(d.xz),F; if(d.y<0.)continue; if(O[j].w>0.)F=.75*d.y*r*r/pow(max(dot(d,d),r*r),1.5); else { float dh=max(d.y-.29,.02); F=(1.-smoothstep(r-.05-dh*.4,r+.10+dh*1.3,l))/(1.+dh*dh*2.); } oc+=F; bo+=Oc[j]*F*(1.-smoothstep(.0,1.5,l)); 
   vec3 f=foot[j].xyz; if(foot[j].w>0.)for(int k=-1;k<2;k+=2){ vec2 q=P.xz-f.xz-vec2(float(k)*.25,.05); float e=dot(q,q); oc+=foot[j].w*(1.5*exp(-e/.045)+1.6*exp(-e/.014)); } }
- float ed=1.-smoothstep(.8,1.5,near); oc*=ed; bo*=ed; s*=1.-smoothstep(1.3,1.5,near); if(OFF==5){oc=0.;bo=vec3(0);} oc=clamp(oc*1.25,0.,.92); float k=1.-oc*.86; vec2 q=gl_FragCoord.xy*frame.zw+frame.xy; q.y=1.-q.y; vec2 y=gl_FragCoord.xy*px; o=vec4(enc(mix(dec(texture(ta,q).rgb),dec(texture(tb,q).rgb),max(s,texture(tm,vec2(y.x,1.-y.y)).a))*k+bo*vec3(.34,.20,.10)*.55),0.); }`;
+ float ed=1.-smoothstep(.8,1.5,near); oc*=ed; bo*=ed; s*=1.-smoothstep(1.3,1.5,near); if(OFF==5){oc=0.;bo=vec3(0);} oc=clamp(oc*1.6,0.,.94); float k=1.-oc*.86; vec2 q=gl_FragCoord.xy*frame.zw+frame.xy; q.y=1.-q.y; vec2 y=gl_FragCoord.xy*px; o=vec4(enc(mix(dec(texture(ta,q).rgb),dec(texture(tb,q).rgb),max(s,texture(tm,vec2(y.x,1.-y.y)).a))*k+bo*vec3(.34,.20,.10)*.55),0.); }`;
   /* whole pages: the table, the flat things on it (made for the film curve, so it is taken off them first), and the lens with the film */
   var PV = `#version 300 es
 out vec2 u; void main(){ u=vec2(gl_VertexID&1,gl_VertexID>>1)*2.; gl_Position=vec4(u*2.-1.,0.,1.); }`, TF = `#version 300 es
