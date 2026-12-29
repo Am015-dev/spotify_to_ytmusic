@@ -13,7 +13,7 @@ if __name__ == '__main__':
     with ProcessPoolExecutor(4) as ex: t = ex.map(pack.flat, jobs); P = list(ex.map(pack.cut, sorted(glob.glob(f'{W}/props/*.raw')))); list(t)
     for f in glob.glob(f'{W}/cooks/seat-*.raw'):
         im = post.sprite(f); b = im.getchannel('A').point(lambda v: 255 if v > 5 else 0).getbbox(); im = im.crop(b); s = max(im.size) + 2; o = Image.new('RGBA', (s, s)); o.paste(im, ((s - im.width) // 2, s - im.height)); o.resize((144, 144), Image.LANCZOS).save(f'{A}/' + os.path.basename(f)[:-4] + '.webp', quality=88)
-    same = [q for q in P if q[0] in F['sheet']]
+    same = [q for q in P if q[0] in F['sheet'] or q[0] == 'crown']
     if same:
         old = Image.open(f'{A}/props.webp').convert('RGBA'); x = 0; y = old.height + 3; rh = max(q[1].height for q in same); big = Image.new('RGBA', (old.width, y + rh * (1 + sum(q[1].width + 3 for q in same) // old.width) + 6)); big.paste(old, (0, 0))
         for n, im, ax, ay in same:
