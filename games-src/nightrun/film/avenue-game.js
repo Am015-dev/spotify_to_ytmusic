@@ -272,7 +272,7 @@ function flies(b,a,t,p){const e=a.src,P=S.env.P,W=q=>{const p=place(q[1]*U,VH-q[
   f.ty=own?yw([V[0],0,-40]):ym+k*wrapA(yw(V)-ym);if(boss)f.ty*=.5;/* ours flies down the street at 40 m/s, a little slower than I */f.tp=clamp(pm+k*(pt(V)-pm),-1.1,al&&al.ph==='out'||e.leave?1.2:.8);if(!f.y){f.y=[f.ty,0];f.p=[f.tp,0];f.r=[0,0];}
   const x=((A[0]+(b.shA||0))*Math.cos(f.ty)-A[2]*Math.sin(f.ty)),l=own?.42:boss?.2:big?.34:.42;f.tr=clamp(Math.atan(x/(own?12:24)),-l,l);}
  else if(!f.y)f.y=[0,0],f.p=[-.3,0],f.r=[0,0],f.ty=0,f.tr=0;
- const w=big?12:14,y=follow(f.y,f.y[0]+wrapA(f.ty-f.y[0]),w,7,dt),h=follow(f.p,dead?-1.25:f.tp,dead?8:big?8:w,big&&!dead?1.2:4,dt),r=follow(f.r,f.tr,w,1.9,dt),n=[Math.sin(y)*Math.cos(h),Math.sin(h),Math.cos(y)*Math.cos(h)],x=[Math.cos(y),0,-Math.sin(y)],v=cross(n,x),u=v.map((q,i)=>q*Math.cos(r)+x[i]*Math.sin(r));
+ const w=big?12:14,y=follow(f.y,f.y[0]+wrapA(f.ty-f.y[0]),w,7,dt),h=follow(f.p,dead?-1.25:f.tp,dead?8:big?8:e.al&&e.al.ph==='out'||e.leave?9:w,big&&!dead?1.2:e.al&&e.al.ph==='out'||e.leave?2.4/* it pulls up, it does not flip */:4,dt),r=follow(f.r,f.tr,w,1.9,dt),n=[Math.sin(y)*Math.cos(h),Math.sin(h),Math.cos(y)*Math.cos(h)],x=[Math.cos(y),0,-Math.sin(y)],v=cross(n,x),u=v.map((q,i)=>q*Math.cos(r)+x[i]*Math.sin(r));
  return[...n,...u,...cross(n,u)];}
 // ---- the outline of my hull as the camera sees it, laid on the field round the place that counts (h = reach in 24 directions), and the bend of a shot's picture round it ----
 const DIR=[...Array(24)].map((_,k)=>[Math.cos(k*Math.PI/12),Math.sin(k*Math.PI/12)]);

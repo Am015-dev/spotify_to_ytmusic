@@ -34,15 +34,15 @@ const FRM=window.FRM={WAY:1.5,TW:5.4,TF:2.8,REACH:795,PASS:/[?&]pass=1/.test(loc
   gone(e){return/^(out|limp)$/.test(e.al.ph);},
   /* without a wing it can not stay: below this share of its hull the wing comes off (film/avenue-parts.js draws it), it stops firing, slips to that side, sinks and falls after FALL s. It counts as shot down and is worth the same */
   FALL:1.6,lame(e){return!e.ev&&!e.gnd&&!/^(g|mine)/.test(e.type)&&e.hp<e.max*(this.big(e)?.34:e.type==="turret"?.36:.22);},
-  slip(a,t,dt){const f=1-Math.exp(-dt*2.5);a.ux+=(-40-a.ux)*f;a.uy+=(a.od*150-a.uy)*f;},sag:t=>-2.2*t*t,rise:t=>15*Math.max(0,t-.5)**2,
+  slip(a,t,dt){const f=1-Math.exp(-dt*2.5);a.ux+=(-40-a.ux)*f;a.uy+=(a.od*150-a.uy)*f;},sag:t=>-3.6*t*t,rise:t=>15*Math.max(0,t-.5)**2,
   /* it breaks off: half a second it only leans (the pose looks ahead), then it pulls up over the roofs to the free side. In this narrow street a turn round on the spot stood still, broadside, in the way of those that come */
   peel(a,t,dt,y){if(y<120&&a.uy<0||y>420&&a.uy>0)a.uy*=Math.exp(-dt*6);const f=(1-Math.exp(-dt*3))*clamp((t-.5)/.4,0,1);a.ux+=((a.nr?-20:-170)-a.ux)*f;a.uy+=(a.od*150-a.uy)*f;},
   /* after an attack run: up and away, and later in again from the front */
   leave(e,t){const a=e.al;a.ph='out';a.t=t;a.ret=1;a.od=0;a.fs=0;e.arm=false;},
   /* both ways, s seconds ahead */
   ahead(e,s,f){const a=e.al,o={ux:a.ux||0,uy:a.uy||0,nr:a.nr,od:a.od||(e.y<270?1:-1)},n=Math.ceil(s/.04),h=s/(n||1);let x=e.x,y=e.y;for(let i=0;i<n;i++){f(o,a.t+i*h,h,y);x+=o.ux*h;y=clamp(y+o.uy*h,45,495);}return[x,y];},
-    PUSH:.25,place(i,t){const p=this.spot(i,t);if(i<6&&!this.F[this.k].tall&&EVS.k!=='low')p[1]=270+(p[1]-270)*.84+36*Math.sin(t*1.3-i*.35);   /* the group weaves from side to side, one a quarter of a second after the other: they stood in the air like lamps */return i<6&&!this.guest()&&!this.F[this.k].tall&&p[0]<640?[p[0]+(640-p[0])*this.PUSH,p[1]]:p;},   // the larger hulls stand further off in front: 47 m and more
-  spot(i,t){if(i>5){const b=this.BIG[i-6];return[b[0]+22*Math.sin(t*.8),b[1]+(i===6?62:34)*Math.sin(t*1.1+i)];}/* a heavy one weaves slowly: it hung there like a lamp */if(EVS.k==='low'&&!this.guest())return EVS.snake(i,EVS.age());return this.guest()?this.BOSS[i]:this.F[this.k].at(i,t,this.flip,this.WIDE);},
+    PUSH:.25,place(i,t){const p=this.spot(i,t);if(i<6&&!this.F[this.k].tall&&EVS.k!=='low')p[1]=270+(p[1]-270)*.72+82*Math.sin(t*1.3-i*.35);   /* the group weaves from side to side, one a quarter of a second after the other: they stood in the air like lamps */return i<6&&!this.guest()&&!this.F[this.k].tall&&p[0]<640?[p[0]+(640-p[0])*this.PUSH,p[1]]:p;},   // the larger hulls stand further off in front: 47 m and more
+  spot(i,t){if(i>5){const b=this.BIG[i-6];return[b[0]+22*Math.sin(t*.8),b[1]+(i===6?95:45)*Math.sin(t*1.1+i)];}/* a heavy one weaves slowly: it hung there like a lamp */if(EVS.k==='low'&&!this.guest())return EVS.snake(i,EVS.age());return this.guest()?this.BOSS[i]:this.F[this.k].at(i,t,this.flip,this.WIDE);},
   get fin(){return EVS.k==='low'?3.5:WV.on()?AL.FIN:3.3;},   // stages 7 and up send more foes than the street holds: they fly in faster (first sight to place 3 s at least)
   slots(){return this.guest()?2:this.WIDE?4:this.F[this.k].max||4;},
   start(e){const v=e.wv||(e.wv={sx:700,sy:e.y,mv:'hold',ph:GR()*6.28,st:'in',t:0,wi:-1,dash:0,fr:1});e.fp=null;e.aimL=0;e.arm=false;
@@ -133,7 +133,7 @@ const FRM=window.FRM={WAY:1.5,TW:5.4,TF:2.8,REACH:795,PASS:/[?&]pass=1/.test(loc
         if(a.t>.95+a.n*.16&&a.n<2){a.n++;AL.fire(e,a.n);}if(a.t>=1.35)this.leave(e,.4);continue;}
       a.ox*=Math.pow(.25,dt);a.oy*=Math.pow(.25,dt);const x=a.px+a.ox,y=clamp(a.py+a.oy,40,H-40);e.x=x;e.y=e.by=y;}
     /* every shot is at least WAY s on its way to where I am when it is fired; one from so near that this cannot be is not fired */
-    for(const b of G.eb){if(b.k1)continue;b.k1=1;if(b.src&&b.src.al&&b.src.al.ph==='out'){b.dead=1;continue;}/* who leaves does not fire; who falls may end the burst it had loaded: silent, it let random taps win */if(!(b.vx<0)||b.dead)continue;const l=b.x-P.x-60,s=l/-b.vx;if(l<130&&!(b.src&&b.src.type==='boss'))b.dead=1;else if(s<this.WAY&&l>0){const k=s/this.WAY;b.vx*=k;b.vy*=k;}}
+    for(const b of G.eb){if(b.k1)continue;b.k1=1;if(b.src&&b.src.al&&(b.src.al.ph==='out'||b.src.hp<=0)){b.dead=1;continue;}/* who leaves or is gone does not fire; who falls may end the burst it had loaded: silent, it let random taps win */if(!(b.vx<0)||b.dead)continue;const l=b.x-P.x-60,s=l/-b.vx;if(l<130&&!(b.src&&b.src.type==='boss'))b.dead=1;else if(s<this.WAY&&l>0){const k=s/this.WAY;b.vx*=k;b.vy*=k;}}
     for(const b of G.eb)if(b.x<P.x-75&&b.vx<0)b.dead=1;   // what has passed me is over: it must not look like a danger any more
     if(!bs)for(const b of G.pb)if(b.x>this.REACH)b.dead=1;   // my shots reach 80 m: a group is not shot down in the haze before one has seen its shape
     this.apart(L,dt);for(const e of A)if(e.al.ph!=='wait'){const a=e.al;a.v=a.X===undefined?[0,0]:[clamp((e.x-a.X)/dt,-400,400),clamp((e.y-a.Y)/dt,-300,300)];a.X=e.x;a.Y=e.y;}},   // the place is kept here: waves.js and b.js also move their foes
