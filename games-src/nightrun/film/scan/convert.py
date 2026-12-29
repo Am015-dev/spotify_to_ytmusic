@@ -3,7 +3,7 @@ The man is put into the rest pose of avenue-street-cast.js (arms straight along 
 import sys, os, json, glob, numpy as np
 from PIL import Image
 from fbx import bodies
-src, name = sys.argv[1:3]; DYE = {'runner': (.40, .43, .24)}.get(name); SIZE = 1024; here = os.path.dirname(os.path.abspath(__file__)) + '/data/'; os.makedirs(here, exist_ok=True)
+src, name = sys.argv[1:3]; DYE = {'runner': (.25, .29, .17)}.get(name); SIZE = 1024; here = os.path.dirname(os.path.abspath(__file__)) + '/data/'; os.makedirs(here, exist_ok=True)
 A = lambda *v: np.array(v, float); nrm = lambda v: v / np.linalg.norm(v); G = np.array([[0, 0, 1], [0, 1, 0], [-1, 0, 0.]]) * .01   # centimetres, z ahead -> metres, x ahead
 ms, par = bodies(next(f for f in glob.glob(src + '/Export/*.fbx') if 'facial' not in f)); m = max(ms, key=lambda q: len(q['v'])); L = {k: G @ q[0][:3, 3] for k, q in m['bones'].items()}
 F = next(iter(m['bones'].values()))[1]; V = (np.c_[m['v'], np.ones(len(m['v']))] @ F.T)[:, :3] @ G.T; R3 = F[:3, :3]; N = m['n'] @ np.linalg.inv(R3) @ G.T; N /= np.linalg.norm(N, axis=1)[:, None] + 1e-9
