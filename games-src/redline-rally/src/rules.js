@@ -45,7 +45,7 @@
       ['note', 'Stress flips the deck until a speed card 1 to 4 shows.']], size: [96, 66] },
     { id: 'react', title: 'React', blocks: [
       ['line', 'Do what you like, in any order.'],
-      ['row', rbGate(1), 'Cool', 'Gear 1: up to 3 Heat cards from your hand back in the engine. Gear 2: 1.'],
+      ['row', rbGate(1), 'Cool', 'Take heat back. Gear 1: up to 3 Heat cards from your hand back in the engine. Gear 2: 1.'],
       ['row', rbCard('H'), 'Boost', 'Once a turn: pay 1 heat, turn over cards until a speed card shows, drive that far. It counts as speed.'],
       ['row', rbCar(3), 'Last car', 'Drive 1 further (counts as speed) and cool 1 more. With 5 or more cars: the last two.']], size: [72, 90] },
     { id: 'slip', title: 'Slipstream', blocks: [
