@@ -20,6 +20,9 @@ const FRM=window.FRM={WAY:1.5,TW:4.5,TF:2.2,REACH:795,PASS:/[?&]pass=1/.test(loc
   /* with a boss in the street its escort flies before it, at the sides */
   BOSS:[[470,52],[470,488]],
   BIG:[[740,270],[740,110],[740,430]],
+  /* a boss fights from three places, one for each third of its hull: over the roofs' edge, in the middle, low over the cars, each a little to another side; which comes first differs from boss to boss. [aside, metres up, sway] */
+  BERTH:[[-62,6.5,30],[0,.3,55],[62,-4.5,42]],
+  berth(e,dt){const o=[[1,0,2],[0,2,1],[2,1,0]][(ST.n+(e.mini?1:0))%3],b=this.BERTH[o[Math.min(2,Math.floor(3*(1-Math.max(0,e.hp)/e.max)))]],q=e.berth||(e.berth=[b[0],b[1],b[2]]),k=1-Math.exp(-dt*.9);for(let i=0;i<3;i++)q[i]+=(b[i]-q[i])*k;e.y=H/2-20+q[0]+Math.sin(e.t*.7)*q[2];},
   boss(){return G.boss&&!G.boss.dead?G.boss:null;},
   guest(){return this.boss()||CARC();},
   on(){return this.is&&AL.FAR&&RET.alive&&!G.lab&&!G.tut;},
