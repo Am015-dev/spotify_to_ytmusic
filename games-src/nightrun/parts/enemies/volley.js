@@ -5,15 +5,16 @@
    Places are units of the field (960 x 540), x = away from me. b.x, b.y = tip of the shot; its body lies LEN behind it on the line it flies. */
 const VOL=window.VOL=(()=>{
   const Q=new URLSearchParams(location.search),YES=Q.get('shots')==='2'&&Q.get('sky')==='avenue'&&!!window.AVENUE;
-  const V={yes:YES,CAP:3,TELL:.4,PACE:{phone:[.45,1.2,1,.5,44,64,0,.45],laptop:[.3,1,1,.5,44,10,1,.45]},WANT:4,R:6,LEN:62,GONE:.12,MIN:250,q:[],n:0,last:-9,walls:[],flash:[],stat:{asked:0,none:0,fired:0,shots:0},
+  const V={yes:YES,CAP:3,TELL:.4,PACE:{phone:[.32,.95,1,.5,44,64,0,.45],laptop:[.24,.85,1,.5,44,10,1,.45]},WANT:4,R:6,LEN:62,GONE:.12,MIN:250,q:[],n:0,last:-9,walls:[],flash:[],stat:{asked:0,none:0,fired:0,shots:0},
     // kind: shots, speed, seconds between two shots, sideways step at my ship
     K:{line:{n:3,v:330,dt:.13,gap:0},pair:{n:2,v:300,dt:0,gap:0},fan:{n:3,v:270,dt:0,gap:1}}};
-  V.pace=()=>V.PACE[rotMode?'phone':'laptop'];   // seconds between two volleys, the rest of a foe after its own, speed, seconds of my movement the aim takes in, how far the two shots of a pair stand apart, room to spare in a fan, 1 = turrets fire a fan too, how far from the side a foe may fire (tangent): set with qa/volley-fair.js so that I am hit as often as on 28 Dec 22:00
+  V.pace=()=>V.PACE[rotMode?'phone':'laptop'];   // seconds between two volleys, the rest of a foe after its own, speed, seconds of my movement the aim takes in, how far the two shots of a pair stand apart, room to spare in a fan, 1 = turrets fire a fan too, how far from the side a foe may fire (tangent): set with qa/volley-fair.js so that I am hit as often as on 28 Dec 22:00 (29 Dec: shorter pauses, because the shape that counts is now as short as the drawn hull)
   V.on=()=>YES&&!!G&&G.live!==false&&!G.lab;
   // plan of my hull from above without the outer third of the wings, [forward, half width], phone; the laptop draws it .775 as large. Measured on the model (film/plated-ships.js)
   const PLAN=[[79,3],[36,14],[24,42],[-12,47],[-23,60],[-76,59],[-84,40]];
   V.k=()=>rotMode?1:.775;
-  V.core=()=>{const k=V.k(),a=PLAN.map(([x,y])=>[P.x+x*k,P.y+y*k]);return a.concat(PLAN.map(([x,y])=>[P.x+x*k,P.y-y*k]).reverse());};
+  const FW=YES&&window.AVENUE.DEEP?26/540/.13:1;   // the deep street of ?shot=1 shows a unit ahead 2.7 times as long (MZ in film/avenue-game.js): without this a shot counted, and was gone, 6 m before my drawn nose
+  V.core=()=>{const k=V.k(),a=PLAN.map(([x,y])=>[P.x+x*k*FW,P.y+y*k]);return a.concat(PLAN.map(([x,y])=>[P.x+x*k*FW,P.y-y*k]).reverse());};
   const near=(px,py,ax,ay,bx,by)=>{const dx=bx-ax,dy=by-ay,u=clamp(((px-ax)*dx+(py-ay)*dy)/(dx*dx+dy*dy||1),0,1),x=ax+dx*u,y=ay+dy*u;return[Math.hypot(px-x,py-y),x,y];};
   const inside=(x,y,C)=>{let c=false;for(let i=0,j=C.length-1;i<C.length;j=i++)if((C[i][1]>y)!==(C[j][1]>y)&&x<(C[j][0]-C[i][0])*(y-C[i][1])/(C[j][1]-C[i][1])+C[i][0])c=!c;return c;};
   // distance of a piece of a line to the core, and the place on the core that is nearest
@@ -26,7 +27,7 @@ const VOL=window.VOL=(()=>{
   // where on my core a shot ends if I stay where I am; null = it passes
   V.lands=b=>{const C=V.core(),v=Math.hypot(b.vx,b.vy)||1,X=b.vx/v*7,Y=b.vy/v*7;for(let x=b.x,y=b.y,i=0;i<130&&x>P.x-90;i++,x+=X,y+=Y)if(x<P.x+100&&V.dist(x,y,x,y,C)[0]<b.r)return[x,y];return null;};
   const alive=e=>!e.dead&&e.hp>0&&G.en.includes(e);
-  V.nose=e=>{if(e.type==='boss')return e.r*.9;const k=window.FILMV&&FILMV.has(e);return k?ACTORS.bodyLen(k,PURL.foeLen(e).w*1.15)*(rotMode?1.22:1.62)*.47:e.r*2;};
+  V.nose=e=>{if(e.type==='boss')return e.r*.9;const k=window.FILMV&&FILMV.has(e);return k?ACTORS.bodyLen(k,PURL.foeLen(e).w*1.15)*(rotMode?1.22:1.62)*.47*FW:e.r*2;};
   // may it fire: on the picture, clearly in front of me, not from the side
   V.sees=e=>{const x=e.x-V.nose(e),dx=x-P.x,s=window.AVENUE.field(x,e.y);return e.x<W-50&&e.y>16&&e.y<H-16&&dx>V.MIN&&Math.abs(e.y-P.y)<dx*V.pace()[7]&&s[0]>.06&&s[0]<.94&&s[1]>.1;};
   V.flying=()=>{const s=new Set();for(const b of G.eb)if(b.vol&&!b.dead&&!b.out)s.add(b.vol);return s;};
@@ -45,7 +46,7 @@ const VOL=window.VOL=(()=>{
       if(K.dt){q.side=0;shot(q,0);q.i++;q.at=t+K.dt;return q.i<K.n;}
       for(let i=0;i<K.n;i++){const s=i-(K.n-1)/2;q.side=K.gap?s*step:s*V.pace()[4]*V.k();shot(q,K.gap?0:s*V.pace()[4]*V.k());}return false;});
     for(const b of G.eb){if(!b.vol){b.dead=1;V.stat.none++;continue;}
-      if(!b.out&&(b.x<P.x-90*V.k()||!alive(b.src)&&b.x-P.x>.55*(b.x0-P.x)))b.out=t;   // past me, or its shooter dies while it is still nearer to him than to me
+      if(!b.out&&(b.x<P.x-90*V.k()*FW||!alive(b.src)&&b.x-P.x>.55*(b.x0-P.x)))b.out=t;   // past me, or its shooter dies while it is still nearer to him than to me
       if(b.out&&t-b.out>V.GONE)b.dead=1;
       if((b.y<-14||b.y>H+14)&&!b.dead){b.dead=1;V.walls.push({x:b.x,y:b.y,t,vx:b.vx,vy:b.vy});}}
     if(G.eb.some(b=>b.dead))G.eb=G.eb.filter(b=>!b.dead);V.flash=V.flash.filter(f=>t-f.t<.3);V.walls=V.walls.filter(f=>t-f.t<1.2);
