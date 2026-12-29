@@ -1,15 +1,10 @@
-# OPEN after OD-CITY round 6. Files: next/89-live-*.js, 91-city-way.js, 84-real-world.js
-Done and measured in round 6: way back beside the road, one direction for all pointers, yellow only for the way, name plate behind walls, place signs over the goal. See REPORT-city-6.md.
+# OPEN after OD-CITY round 7. Files: next/89-live-*.js, 91-city-way.js, 84-real-world.js, 60-ladder.js
+Done in round 7 (REPORT-city-7.md): sign over the bend, old rings, golden brick, ramps red and white, light named only when seen, Garage button, brick walls, blocks shared between walls.
 | fault | tried | next way |
 |---|---|---|
-| 1 look: houses. Walls of the kinds gable, shop and brick still lose their dark panes, as office and grund did | openings with frame, sill and lit rooms by shader (6) | the same for these kinds, each with its own grid: LC_WALL in 89-live-city.js |
+| 1 look: brown brick sheds beside the road (city7-5) have no window and no body in the game | brick and gable walls got windows (7); gable never seen | find which part draws the sheds: the walls throw their numbers away after loading, so a ray from the camera misses them |
 | 2 pictures for judges were taken without the window frames of 60-ladder.js: rounds 1 to 5 judged emptier houses than a player sees | way-shoot.cjs waits for them (6) | the other picture scripts (hud-check SHOTS, feel-*, live-race-shoot) do the same |
-| 3 phone: at most 1,000 blocks for all houses at the lowest quality, used up by 15 walls | - | fewer blocks a window, not more blocks |
-| 4 the judge at "Turn left now", 103 km/h: no side road seen, arch and open road pull straight on | said 1.8 s ahead, arrows on the road (6) | the arrow over the car also at a near bend, earlier; the painted arrows are too flat for this low camera |
-| 4b green and blue rings on the road without a sign still seen (city6-5-round.jpg) | ring tied to its sign (6), works only in part | who sets ring.visible after 91-city-way.js, or which other part draws rings |
-| 4c a large brick floats in the sky and is yellow (city6-6): read as a goal | - | other colour, or away while there is a goal |
-| 4d "To the yellow light" where no light is seen, beyond 350 m or behind houses | first line says "follow the arrows" (5) | the same words in the standing line |
-| 5 jump ramps are still yellow like the way | crane red, lane lines pale (6) | ramp in white and red |
+| 4 first bend: the blue arch reads as the finish, the bent sign hangs inside it, the side street is not seen (both judges) | sign over the crossing (7) | arch of an event that is not the goal lower or pale; mark the mouth of the side street itself |
 | 6 no place sign and no ring while the goal's light is behind them: a garage beside the way may be missed | - | sign moves aside instead of going |
 | 7 tall walls beside the road end bare, seen from the pavement a pillar | pavement narrower (5) | end piece for the wall, 84-real-world.js |
 | 8 pink sign and red shell at x 193, z 92 look unfinished | searched by place in the scene: no part has its origin there, so it is inside a joined body (6) | hide halves of the scene until the pixel changes, from the camera of city5-5 |
@@ -17,3 +12,7 @@ Done and measured in round 6: way back beside the road, one direction for all po
 | 11 signs of the house climb the tower, unreadable | - | signs above the first floor away (60-ladder.js) |
 | 12 mirror on the lid: faint streaks | - | small live picture of the surroundings, 128 points, every 10th picture |
 | 13 list of start programs (04-start-programs.js) is older than the surfaces of rounds 4 to 6 | - | start-record.cjs once |
+| 14 hills outside the city bright yellow, like the way (garage "Bad Vilbel Hof", x -3150, z 4250) | vertex colours of the land changed: no effect (7) | the colour comes from the turf surface (RW_TURF in 84-real-world.js, LC_TURF in 89-live-city.js): switch each off there |
+| 15 ramp reads as a striped board or a barrier | red and white (7) | side cheeks and a lip like 12-ramp.js |
+| 16 painted arrow in the right lane seems to point left while the sign says right (city7-2) | - | arrows in the middle of my lane, turned with the bend earlier |
+| 17 balls over a green disc, crane mast, cone at the first lawn read as goals | - | fewer things within 30 m of the first way |

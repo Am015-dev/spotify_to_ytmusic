@@ -67,4 +67,4 @@ Split 29 Dec: the old 45-race-town.js (121 KB) is now two files; they share name
 
 Tools: fun-skill.cjs (what each skill is worth in seconds a lap), fun-lines.cjs (what a new player reads, second by second), town-shoot.cjs (pictures at a metre of the lap), feel-strip.cjs (8 pictures while driving: straight, slide, start ...), town-check.cjs (laps by robot, houses in the way, cost), town-tris.cjs (triangles by name), near-buttons.cjs (rivals under a button), live-race-same.cjs (rules untouched).
 
-Checks of the way in the city: `way-check.cjs` (all pointers agree, way back, name plate), `sign-check.cjs` (place signs over the goal), `way-shoot.cjs` (pictures).
+Checks of the way in the city: `way-check.cjs` (all pointers agree, way back, name plate), `sign-check.cjs` (place signs over the goal), `way-shoot.cjs` (pictures; one page per process, three at a time at most).
