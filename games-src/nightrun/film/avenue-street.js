@@ -109,11 +109,11 @@ function sync(S){if(S!==S0){S0=S;ME=new WeakMap();BOD=[];PT=[];BT=[];LI=[];FEET=
  for(const b of bmb)if(S.bombsL.indexOf(b)<0&&!last.gap){last.boom=now;boom(X(b.x),Z(b.z));}if(S.bombsL.length>bmb.length)last.thr=now;bmb=S.bombsL.slice();
  for(const f of S.fx)if(f.pic&&!seenF.has(f)){seenF.add(f);if(/rocket-hit|boom/.test(f.pic)&&!(last.boom>now-.25)&&!last.gap){last.boom=now;boom(X(f.x),Z(f.z));}}
  if(P.shotT>(last.st||0)+1e-4){last.lst=now;pm.rec=1;const h=pm.muz;if(h&&!last.gap){light(h[0],h[1],h[2]+.25,[1,.66,.30],13,.08);part('f',h[0]+P.facing*.14,h[1],h[2],0,0,0,.055,[1.8,1.1,.45],.22,0);sparks(h[0],h[1],h[2],P.facing,4,[8,5,1.6],4);part('c',h[0]-P.facing*.2,h[1]+.05,h[2]+.05,-P.facing*rn(.5,1.6),rn(1.8,2.9),rn(.4,1.4),1.6,[1.0,.62,.16],.020);}}last.st=P.shotT;
- if(P.mel>(last.mel||0)+1e-6){last.mt=now;last.side=!last.side;}last.mel=P.mel;if(P.hurtT>(last.hu||0)+1e-6){last.ht=now;light(X(P.x),1.2,Z(P.z)+.6,[1,.2,.12],10,.14);sparks(X(P.x),1.2,Z(P.z)+.2,P.kx>0?1:-1,10,[7,2.4,.8],4);}last.hu=P.hurtT;
+ if(P.mel>(last.mel||0)+1e-6){last.cb=now-(last.mt==null?-9:last.mt)<.9?last.cb%3+1:1;last.mt=now;pm.aim=null;last.side=!last.side;}last.mel=P.mel;if(P.hurtT>(last.hu||0)+1e-6){last.ht=now;light(X(P.x),1.2,Z(P.z)+.6,[1,.2,.12],10,.14);sparks(X(P.x),1.2,Z(P.z)+.2,P.kx>0?1:-1,10,[7,2.4,.8],4);}last.hu=P.hurtT;
  const g=S.gd;if(g){const b=g.blocks+g.parries;if(last.bl!=null&&b>last.bl){const x=X(P.x)+P.facing*.55;light(x,1.3,Z(P.z)+.4,[1,.75,.4],22,.16);sparks(x,1.25,Z(P.z)+.1,P.facing,26,[9,6,2.4],7);}last.bl=b;}
  // the fallen
- for(const e of S.E){if(e._a3&&!e._a3.s){const h=e._a3;h.s=1;const m=ME.get(e),real=(h.hp-e.hp)/h.d>.5;if(m){m.hit=now;m.hd=h.dir;m.real=real;const y=h.mel?1.25:1.2;sparks(m.x-h.dir*.2,y,m.z+.2,real?h.dir:-h.dir,h.mel?22:real?8:12,real?[8,4.4,1.4]:[7,7,7],h.mel?6:4.5);if(h.mel)light(m.x-h.dir*.3,1.3,m.z+.5,[1,.82,.6],14,.10);}}
-  if(e.dead&&!e._a3d){e._a3d=1;const m=ME.get(e);if(m&&!e.gone&&e.seen){BOD.push({m,e,k:m.k,t:now,x:m.x,z:m.z,f:e.facing,dir:sgn(e.x-P.x)*e.facing,sc:m.sc,far:last.boom>now-.25?1.7:e._a3&&e._a3.mel?1.25:.7});if(BOD.length>7)BOD.shift();}}}
+ for(const e of S.E){if(e._a3&&!e._a3.s){const h=e._a3;h.s=1;const m=ME.get(e),real=(h.hp-e.hp)/h.d>.5;if(m){const L_=AV.shot&&h.mel;m.hit=L_?Math.max(now,(last.mt||0)+CONTACT):now;m.hd=h.dir;m.real=real;const y=h.mel?1.25:1.2;if(!L_)sparks(m.x-h.dir*.2,y,m.z+.2,real?h.dir:-h.dir,h.mel?22:real?8:12,real?[8,4.4,1.4]:[7,7,7],h.mel?6:4.5);if(h.mel&&!L_)light(m.x-h.dir*.3,1.3,m.z+.5,[1,.82,.6],14,.10);}}
+  if(e.dead&&!e._a3d){e._a3d=1;const m=ME.get(e);if(m&&!e.gone&&e.seen){BOD.push({m,e,k:m.k,t:m.hit>now?m.hit:now,x:m.x,z:m.z,f:e.facing,dir:sgn(e.x-P.x)*e.facing,sc:m.sc,far:last.boom>now-.25?1.7:e._a3&&e._a3.mel?1.25:.7});if(BOD.length>7)BOD.shift();}}}
  BOD=BOD.filter(b=>b.x>X(S.camX)-4);
  for(const p of S.pr)if((p.k==='gold'||p.k==='barrel')&&p.hp<=0&&!pr0.has(p)){pr0.set(p,1);if(!last.gap){chunks(X(p.x),.5,Z(p.z),12);sparks(X(p.x),.5,Z(p.z),0,18,[8,4.5,1.4],5);}}
  // small things fly on their own: gravity, one bounce
@@ -122,11 +122,14 @@ function sync(S){if(S!==S0){S0=S;ME=new WeakMap();BOD=[];PT=[];BT=[];LI=[];FEET=
  LI=LI.filter(l=>now-l.t<l.l&&now>=l.t);}
 /* ---------- from the game's state to a body: which pose, how fast, where ---------- */
 const danger=e=>e.boss&&e.sbT>0||e.tele>0||e.state==='wind',HOT=/^(lunge|charge|bash|dash|pounce|sb_go)$/;
+const CONTACT=.06;   // seconds from the press to the fist at its target: only the picture waits, the game has struck already
 const REACH={rusher:290,heavy:570,guard:130,sninja:300};
 function move(e,m,x,z){if(last.gap){m.vx=m.vz=0;}else if(dt>0){const k=1-Math.exp(-dt*22);m.vx=mix(m.vx,clamp((x-m.x)/dt,-13,13),k);m.vz=mix(m.vz,clamp((z-m.z)/dt,-6,6),k);}m.x=x;m.z=z;m.face=e.facing<0?-1:1;const f=e.facing<0?-Math.PI:0;m.fa+=(f-m.fa)*(1-Math.exp(-dt*(last.gap?99:15)));if(last.gap)m.fa=f;}
 function steps(m,sc,q){if(!m.up)return;for(const i of[0,1]){const u=m.up[i];if(m.pu&&m.pu[i]>.03&&u<=.03&&!q.air&&m.v>.7){const f=i?m.fL:m.fR,c=Math.cos(m.fa),s=Math.sin(m.fa);splash(m.x+(f[0]*c+f[2]*s)*sc,m.z+(-f[0]*s+f[2]*c)*sc,clamp(m.v/3.4,.45,1.15)*(sc>1.15?1.4:1));}}m.pu=m.up.slice();}
 const wpos=(m,p,sc)=>{const c=Math.cos(m.fa),s=Math.sin(m.fa);return[m.x+(p[0]*c+p[2]*s)*sc,m.yy+p[1]*sc,m.z+(-p[0]*s+p[2]*c)*sc];};
-function draw1(OUT,k,m,q,sc,o){const M=mesh(window.STREETFIGS?STREETFIGS.who(k,m):k);q.t=now;q.face=m.face;q.vz=q.vz||0;const O=CAST.pose(M.m,m,q,dt);m.sc=sc;OUT.push(Object.assign({M,O,m,sc,x:m.x,y:m.yy,z:m.z,fa:m.fa,seed:m.seed||0,dang:0,hit:0,dim:0,hero:0},o));}
+function draw1(OUT,k,m,q,sc,o){m.st0=q.st;const M=mesh(window.STREETFIGS?STREETFIGS.who(k,m):k);q.t=now;q.face=m.face;q.vz=q.vz||0;const O=CAST.pose(M.m,m,q,dt);m.sc=sc;OUT.push(Object.assign({M,O,m,sc,x:m.x,y:m.yy,z:m.z,fa:m.fa,seed:m.seed||0,dang:0,hit:0,dim:0,hero:0},o));}
+// where the fist goes: the head of the nearest man in front, seen from him (metres ahead, up, to his right)
+function aim(S,m,f){let b=null;for(const e of S.E){const o=ME.get(e);if(!o||!o.head||e.gone||e.dead&&!(o.hit>now-.12)||KIND[e.id]==='shound')continue;const G=AV.gap&&AV.gap(o)||{x:0,z:0},h=wpos(o,o.head,o.sc||1),x=(h[0]+G.x-m.x)*f,z=(h[2]+G.z-m.z)*f;if(x>.3&&x<1.7&&abs(z)<.7&&(!b||x<b[0]))b=[x-.13*(o.sc||1),h[1]-m.yy-.05,z];}if(b)m.aim=b;return b||(now-last.mt>.05?m.aim:null);}
 function me(S,OUT){const P=S.P,m=mem(P,'kai'),W_=S.way,x=X(P.x),z=Z(P.z);move(P,m,x,z);const f=P.facing<0?-1:1,air=!P.onGround;m.yy=J(P.y);const q={vx:m.vx*f,vz:m.vz*f,st:'stand',sp:14,freeR:1,freeL:1},sh=now-(last.lst==null?-9:last.lst),ml=now-(last.mt==null?-9:last.mt),th=now-(last.thr==null?-9:last.thr);
  m.rec=(m.rec||0)*Math.exp(-dt*16);q.rec=m.rec;const v=abs(m.vx);
  if(P.hp<=0){last.dead=last.dead==null?now:last.dead;q.fallen=now-last.dead;q.dir=-1;q.st='limp';q.sp=9;q.vx=q.vz=0;q.far=.6;m.yy=0;}
@@ -135,6 +138,7 @@ function me(S,OUT){const P=S.P,m=mem(P,'kai'),W_=S.way,x=X(P.x),z=Z(P.z);move(P,
   if(P.hurtT>0){q.st='hurt';q.sp=30;q.freeR=q.freeL=0;}
   else if(P.dash>0){q.st='dash';q.sp=40;q.freeR=q.freeL=0;q.air=1;q.legs=[[.56,.03,.1],[-.70,.20,-1.0]];if(!last.gap&&Math.random0()<dt*60){splash(x-f*.4,z,1.3,6);}}
   else if(P._gd){q.st='guard';q.sp=30;q.freeR=q.freeL=0;}
+  else if(AV.shot&&ml<.33){q.bl={n:last.cb||1,t:ml};q.st=last.cb===2?'punchL':'punchR';q.sp=30;q.bl.at=aim(S,m,f);q.freeR=q.freeL=0;q.vx*=.4;}
   else if(ml<.30){const s=last.side;q.st=ml<.045?(s?'punchL':'punchR'):(s?'punchR':'punchL');q.sp=ml<.2?46:18;q.freeR=q.freeL=0;if(ml<.04){q.st='k_wind';}q.vx*=.4;}
   else if(th<.42){q.st=th<.09?'throw0':'throw1';q.sp=32;q.freeR=q.freeL=0;}
   else if(sh<.5){q.st='aim';q.sp=30;q.freeR=q.freeL=0;}
@@ -162,15 +166,15 @@ function them(S,OUT,DG){const P=S.P,px=X(P.x);const A=S.E.filter(e=>!e.dead&&KIN
   else if(k==='bigheavy'){const a=e.atk;q.st=open?'h_open':st==='sb_tel'?{swing:'b_swing',charge:'b_coil',pound:'b_up'}[a]:st==='sb_go'?{swing:'b_hit',charge:'h_charge',pound:'b_down'}[a]:st==='sb_rec'?'h_open':'h_idle';q.sp=st==='sb_go'?36:9;q.freeR=q.freeL=q.st==='h_idle';}
   else if(dog){q.st=open?'open':e.tele>0||st==='crouch'?'wind':st==='pounce'?'leap':'run';q.sp=st==='pounce'?30:12;m.ai=mix(m.ai||0,st==='pounce'?1:0,1-Math.exp(-dt*20));q.air=m.ai<.03?0:m.ai;q.tilt=st==='pounce'?clamp(.45-(e.sT||0)*1.6,-.4,.45):0;}
   if(open){q.shake=1;if(Math.random0()<dt*22){const h=wpos(m,m.head||[0,1.6,0],sc);sparks(h[0],h[1],h[2]+.1,rn(-1,1),3,[6,6.5,8],2.6);}}
-  const hk=now-(m.hit==null?-9:m.hit);if(hk<.20&&m.real&&k!=='bigheavy'&&k!=='heavy'&&!hot){q.st=dog?q.st:'hurt';q.sp=38;}if(hk<.03&&dt>0)m.vy=(m.vy||0)-.9;
+  const hk=now-(m.hit==null?-9:m.hit);if(hk>=0&&hk<.20&&m.real&&k!=='bigheavy'&&k!=='heavy'&&!hot){q.st=dog?q.st:'hurt';q.sp=38;}if(hk>=0&&hk<.03&&dt>0)m.vy=(m.vy||0)-.9;
   if(k==='heavy'||k==='bigheavy'){const pm=m.pu;if(pm&&m.up&&[0,1].some(i=>pm[i]>.03&&m.up[i]<=.03)&&m.v>1.2)last.quake=now;}
-  steps(m,sc,q);draw1(OUT,k,m,q,sc,{dang:m.dgS,hit:hk<.07?(m.real?.30:.12)*(1-hk/.07):0});const w=m.c&&m.c.w||0,h=m.hand&&m.hand[0];if(h)m.muz=wpos(m,[h[0]+.40*Math.cos(w),h[1]+.07+.40*Math.sin(w),h[2]],sc);
+  steps(m,sc,q);draw1(OUT,k,m,q,sc,{dang:m.dgS,hit:hk>=0&&hk<.07?(m.real?.30:.12)*(1-hk/.07):0});const w=m.c&&m.c.w||0,h=m.hand&&m.hand[0];if(h)m.muz=wpos(m,[h[0]+.40*Math.cos(w),h[1]+.07+.40*Math.sin(w),h[2]],sc);
   // red light where the blow will land; it grows while he winds up
   if((dn||hot)&&!dog||dog&&(e.tele>0||hot)){const R=k==='bigheavy'?({swing:130,charge:360,pound:560}[e.atk]||400):REACH[k]||560;if(!m.l0||!hot)m.l0=[m.x,f];const r=X(dog?abs(P.x+f*130-e.x):R),g=k==='gunner'?.8:1,pw=(hot?1.5:.25+1.15*m.dg)*g;for(const s of e.atk==='pound'&&e.boss?[-1,1]:[m.l0[1]])if(DG.length<3)DG.push([m.l0[0]+s*.35,m.l0[0]+s*r,dog?Z(st==='pounce'?e.pz:P.z):m.z,pw]);
    if(m.head){const h=wpos(m,m.head,sc);m.D=pw;last.dl=[h[0]+f*.5,h[1]-.1,h[2]+.15,pw];}}
  }
- for(const b of BOD){const t=now-b.t,m=b.m;if(!b.done||t<1.2){b.done=1;m.yy=0;const q={st:'limp',face:b.f<0?-1:1,sp:10,vx:0,vz:0,fallen:t,dir:b.dir,far:b.far,t:now};CAST.pose(mesh(b.k).m,m,q,dt);if(!b.hitg&&t>.42){b.hitg=1;if(!last.gap)splash(b.x+b.dir*b.f*.8,b.z,2,9);}}
-  OUT.push({M:mesh(window.STREETFIGS?STREETFIGS.who(b.k,b.m):b.k),O:m.O,m,sc:b.sc||1,x:b.x,y:0,z:b.z,fa:b.f<0?-Math.PI:0,seed:m.seed||0,dang:0,hit:t<.05?.3:0,dim:ss(.1,.8,t),hero:0});}}
+ for(const b of BOD){const t=now-b.t,m=b.m;if(!b.done||t<1.2){b.done=1;m.yy=0;const q={st:t<0?m.st0:'limp',face:b.f<0?-1:1,sp:10,vx:0,vz:0,fallen:t,dir:b.dir,far:b.far,t:now};CAST.pose(mesh(b.k).m,m,q,dt);if(!b.hitg&&t>.42){b.hitg=1;if(!last.gap)splash(b.x+b.dir*b.f*.8,b.z,2,9);}}
+  OUT.push({M:mesh(window.STREETFIGS?STREETFIGS.who(b.k,b.m):b.k),O:m.O,m,sc:b.sc||1,x:b.x,y:0,z:b.z,fa:b.f<0?-Math.PI:0,seed:m.seed||0,dang:0,hit:t>=0&&t<.05?.3:0,dim:ss(.1,.8,t),hero:0});}}
 function things(S,OUT){const put=(k,x,y,z,fa,sc=1,o)=>OUT.push(Object.assign({M:mesh(k),O:CAST.ONE,x,y,z,fa,sc,seed:hsh(x|0),dang:0,hit:0,dim:0,hero:0},o));
  for(const p of S.pr){if(p.hp<=0)continue;const x=X(p.x);if(x<V.x0-2||x>V.x1+2)continue;if(p.k==='barrel')put('barrel',x,0,Z(p.z),.35,1.06,{hit:p.fl>0?.5:0});else if(p.k==='gold')put('gold',x,0,Z(p.z),-.38,1.02,{hit:p.fl>0?.5:0});}
  const bobs=(k,p,sc,y=.52)=>put(k,X(p.x),y+.07*Math.sin(p.t*4),Z(p.z),now*1.5+p.x,sc,{glow:1});

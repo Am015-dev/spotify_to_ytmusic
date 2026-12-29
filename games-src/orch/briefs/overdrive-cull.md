@@ -1,3 +1,5 @@
+BINDING, read first: games-src/orch/WORKER-PLAYBOOK.md (15 rules; without its table in your report the work is not accepted).
+
 First: git fetch origin alex/brave-carson-rbpmlk && git merge. Read CLAUDE.md, games-src/overdrive-film/next/65-cull.js, next/proof/FINISH-REPORT.md.
 THE OWNER, 28 Dec 23:33 UTC, on his iPhone in the free city: "Very bad rendering" (next/proof/iphone/note-2333.jpg): road, ground and houses are missing, things float; his box: gl error 1282 at 55 s, 47 pictures a second, script 11.9 ms, drawn at 503x1093, phone step 5, memory 365 MB.
 KNOWN, repeated by the coordinator with an iPhone name at 402x874 in this machine's browser: with the module 65-cull.js road and ground are gone at the start of the free city, without it all is there. On the laptop (900x506) the module loses windows and shop fronts of the houses. Since 23:39 the module is off everywhere (?cull=1 switches it on).
