@@ -3,7 +3,7 @@
 //   world.spots, if the world gives them: [{ k: 'air', p: [x, y, z], yaw }] = more places, for example air units on the fronts.
 (function(){
 const L=window.LIVE,SC=L.SCAN;if(!SC)return;const NAME=['bin','bag','air','hydrant','box','card','crate','barrier'],FILE=SC.things.map(t=>t[1]),X=17,ROAD=11;
-const open=async f=>{const r=await fetch(f);if(!r.ok)throw Error(f+' '+r.status);const b=await r.arrayBuffer(),l=new DataView(b).getUint32(0,true),h=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,l))),nv=Math.max(...h.map(m=>m.lo[0]+m.lo[1])),v=new DataView(b,4+l,nv*20),x=new Uint16Array(b.slice(4+l+nv*20));return h.map(m=>({...m,v,x}));};
+const open=async f=>{const r=await fetch(f,{priority:'low'});if(!r.ok)throw Error(f+' '+r.status);const b=await r.arrayBuffer(),l=new DataView(b).getUint32(0,true),h=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,l))),nv=Math.max(...h.map(m=>m.lo[0]+m.lo[1])),v=new DataView(b,4+l,nv*20),x=new Uint16Array(b.slice(4+l+nv*20));return h.map(m=>({...m,v,x}));};
 function spots(open,bars,seed){let s=77+seed*131;const R=()=>(s=Math.imul(s,1664525)+1013904223>>>0)/4294967296,o=[],put=(k,x,z,yaw,y=.055,sc=1)=>o.push({k,p:[x,y,z],yaw,sc});
  const heap=(x,z)=>{for(let i=0;i<4+R()*4;i++)put('bag',x+(R()-.5)*1.1,z+(R()-.5)*1.7,R()*6.28,.055+(i>4?.38:0),1.1+.5*R());};
  for(const d of[-1,1])for(let z=2.5;z<118;z+=3.6+R()*3.4){if(z>37&&z<48||open.some(([q,a,b])=>q===d&&z>a-2&&z<b+2))continue;const wall=R()<.55,x=d*(wall?X-1.5:ROAD+.75),yaw=-d*Math.PI/2,h=R();if(!wall&&Math.abs((z-9+170)%17-0)<1.2)continue;
