@@ -4,7 +4,7 @@
    k teeth of the kerb: red and white bricks at the edge, every 6 m, from 14 m behind to 90 m ahead: the only thing beside the road that is close, stands up and runs past
    Count: near-buttons.cjs */
 if (FILM.cars && FILM.rd && !/[?&]near=0/.test(location.search)) {
-  const FC = FILM.cars /* the game has another FC */, off = new URLSearchParams(location.search).get('neoff') || '', has = k => !off.includes(k), NR = FILM.nearRival = { on: true, err: null, n: 0, gone: new WeakMap() }, V = () => new THREE.Vector3(), a1 = V(), a2 = V(), F = mkF(), M1 = new THREE.Matrix4();
+  const FC = FILM.cars /* the game has another FC */, off = new URLSearchParams(location.search).get('neoff') || '', has = k => !off.includes(k), NR = FILM.nearRival = { on: true, err: null, ms: 0, test: null /* live-race-same.cjs looks before and after */, gone: new WeakMap() }, V = () => new THREE.Vector3(), a1 = V(), a2 = V(), F = mkF(), M1 = new THREE.Matrix4();
   const racing = () => !!pl && !!TD && !!WORLD && FILM.rd.on() && !SP_S.on && ['race', 'countdown', 'finished'].includes(state), soft = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
 
   /* ---------- b ---------- */
@@ -36,5 +36,5 @@ if (FILM.cars && FILM.rd && !/[?&]near=0/.test(location.search)) {
     for (let i = back ? -15 : -2; i <= (back ? 2 : 15); i++) for (const sd of [-1, 1]) { const s = mod((b + i) * 6 + 3, L); if (n >= 40 || inGapF(s) || inGapF(mod(s + 3, L)) || inGapF(mod(s - 3, L)) || yAt(TF, s) < -1 || !T.sideFree(s, sd, 8)) continue; const f = frameAt(TF, s, F); M1.makeBasis(a1.copy(f.r), f.u, a2.copy(f.t).multiplyScalar(back ? 1 : -1)); if (back) M1.makeBasis(a1.negate(), f.u, a2); M1.setPosition(f.p.x + f.r.x * sd * X + f.u.x * .22, f.p.y + f.r.y * sd * X + f.u.y * .22, f.p.z + f.r.z * sd * X + f.u.z * .22); kb.setMatrixAt(n, M1); kb.setColorAt(n++, c.set((((b + i) % 2) + 2) % 2 ? '#c81a10' : '#f1ebdd')); }
     kb.count = NR.teeth = n; kb.instanceMatrix.needsUpdate = true; if (kb.instanceColor) kb.instanceColor.needsUpdate = true; };
 
-  let was = 0; drawTraffic = (f => function () { const r = f.apply(this, arguments); try { const t = performance.now(), dt = clamp((t - was) / 1000, 0, .1); was = t; if (racing()) { if (phone) NR.step(dt); if (has('a')) NR.shade(); if (has('k')) NR.kerb(); } else if (sh) sh.visible = false; } catch (e) { if (!NR.err) console.error('film near', NR.err = e); } return r; })(drawTraffic);
+  let was = 0; drawTraffic = (f => function () { const r = f.apply(this, arguments); try { if (NR.test) NR.test(0); const t = performance.now(), dt = clamp((t - was) / 1000, 0, .1); was = t; if (racing()) { if (phone) NR.step(dt); if (has('a')) NR.shade(); if (has('k')) NR.kerb(); } else if (sh) sh.visible = false; NR.ms = NR.ms * .95 + (performance.now() - t) * .05; if (NR.test) NR.test(1); } catch (e) { if (!NR.err) console.error('film near', NR.err = e); } return r; })(drawTraffic);
 }
