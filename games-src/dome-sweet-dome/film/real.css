@@ -1,2 +1,21 @@
-/* the new pictures: paper cards that lie on the wood under the same lamp, upper left */
-.real #btns .go:not(.off),.real .plate:not(.dim){background-image:radial-gradient(130% 150% at 8% 0,#fff3d0 0,#f0dcae 38%,#cfae78 78%,#a98654 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035 .05' numOctaves='6'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .2 0 0 0 0 .08 0 0 0 .45 -.17'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23f)'/%3E%3C/svg%3E");background-size:auto,100% 100%;background-blend-mode:multiply;box-shadow:0 0 0 3px #f1dfb4 inset,0 0 0 4px #2f6f63 inset,0 1px 0 #fff6da inset,0 -2px 3px #6b431f66 inset,1px 2px 1px #2a1408,6px 9px 12px #0b0402cc}
+/* the buttons are wooden tiles let into the table: traced under the same lamp (trace/houses.h, boardmesh). maple = a choice, red paint = the one that does it */
+.real .go,.real .plate,.real .rest .plate,.real #detail,.real #now,.real #back{background:none;box-shadow:none;border:0 solid transparent;border-radius:12px;isolation:isolate;color:#2a1408;text-shadow:0 1px 0 #ffeec4b0}
+.real .go:before,.real .plate:before,.real #detail:before,.real #now:before,.real #back:before,.real #say:before,.real #pile:before{content:"";position:absolute;inset:-2px;z-index:-1;border-style:solid;border-width:17px;border-image:url(real/board0.webp?v=VER) 38 fill/17px stretch;border-radius:14px}
+.real #now,.real #pile,.real #say{position:relative;isolation:isolate}
+.real .go.main,.real #say,.real .now #say,.real #pile{color:#fff0cc;text-shadow:0 1px 2px #2a0503}
+.real .go.main:before,.real #say:before,.real #pile:before{border-image-source:url(real/board1.webp?v=VER)}
+.real #say,.real .now #say,.real #pile{background:none;box-shadow:none;-webkit-mask:none;mask:none;filter:none}
+.real .go.off,.real .plate.dim{filter:brightness(.62) saturate(.7)}
+.real .rest .plate.dim{filter:none}
+.real .plate.lit:before,.real .plate.open:before{box-shadow:0 0 0 2px #ffd36a,0 0 16px 3px #ffae4a99}
+.real .go:active:before,.real .plate:active:before{filter:brightness(.84);inset:-1px -2px -3px;top:1px}
+.real .plate:before{border-width:11px;border-image-width:11px}
+.real .plate.lit:before,.real .plate.open:before{box-shadow:0 0 0 2px #ffd36a,0 0 5px 1px #ffae4a}
+.real.real .tall #plates .plate{gap:.2rem}.real .tall #panel:not(.duo):not(.tiny) #plates .plate .pic:not(.ic){width:5.1rem;max-width:100%}
+.real #say:before,.real #pile:before,.real #now:before{border-width:12px;border-image-width:12px}
+.real .sheet .go:before,.real .sheet .plate:before{clip-path:inset(4px round 10px)}
+.real .p-jobs .go em,.real .go em,.real #detail .nums,.real .see span:last-child:not(.pic){color:#5a2502}.real .go .have,.real #detail .have{color:#463006}.real #detail .note{color:#33260f}
+.real .go:before,.real .plate:before,.real #back:before{filter:drop-shadow(4px 6px 5px #000000b0)}
+.real #bubble{background:none;box-shadow:none;border:0;color:#2a1408;text-shadow:0 1px 0 #ffeec4b0;isolation:isolate}.real #bubble:before{content:"";position:absolute;inset:-4px;z-index:-1;border-style:solid;border-width:11px;border-image:url(real/board0.webp?v=VER) 38 fill/11px stretch;border-radius:14px}
+/* the result leaves the winning globe in view */
+.real #win.result{background:linear-gradient(#0a050500 30%,#0a0505b0 62%)}.real .tall #win.result{align-items:end;padding-bottom:1.6rem}.real #win.result .sheet{max-height:55vh}

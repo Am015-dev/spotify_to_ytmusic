@@ -4,12 +4,12 @@ D = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.j
 rd = lambda *p: open(os.path.join(D, *p), encoding='utf-8').read(); mini = lambda *p: json.dumps(json.loads(rd(*p)), separators=(',', ':'), ensure_ascii=False)
 os.makedirs(os.path.join(OUT, 'media'), exist_ok=True)
 shutil.rmtree(os.path.join(OUT, 'scene'), ignore_errors=True); shutil.copytree(os.path.join(D, 'film', 'play'), os.path.join(OUT, 'scene'))
-shutil.copytree(os.path.join(D, 'real', 'pics'), os.path.join(OUT, 'scene', 'real'))
+shutil.copytree(os.path.join(D, 'real', 'pics'), os.path.join(OUT, 'scene', 'real'), ignore=shutil.ignore_patterns('*-off*') if 'pass' not in sys.argv else None)
 for f in os.listdir(os.path.join(D, 'film', 'art', 'cards')): shutil.copyfile(os.path.join(D, 'film', 'art', 'cards', f), os.path.join(OUT, 'media', f))
 font = "@font-face{font-family:Bree;font-display:swap;src:url(data:font/woff2;base64,%s) format('woff2')}\n" % base64.b64encode(open(os.path.join(D, 'look', 'bree-serif.woff2'), 'rb').read()).decode()
 cover = json.loads(rd('coverage.json')); boxes = [b for b in cover['boxes'] if b.get('switch') != 'none']
 seats = [n for n, p in ((2, 5), (3, 4), (4, 5), (5, 6), (6, 7)) if all(os.path.exists(os.path.join(D, 'film', 'play', '%s-%s%d.webp' % (d, k, p))) for d in ('phone', 'laptop') for k in ('set', 'front', 'lit'))]
 data = 'const CR_SEATS=%s,CR_TRAIN=%s,CR_ROUNDS=%s,CR_COVER=%s;' % (seats, mini('content', 'train.json'), mini('content', 'rounds.json'), json.dumps([{'title': b.get('title') or b.get('name') or 'The base box', 'items': [{k: i[k] for k in ('what', 'published', 'ours') if k in i} for i in b['items']]} for b in boxes], ensure_ascii=False))
-JS = [data, rd('engine.js'), rd('ai.js')] + [rd('src', f + '.js') for f in ('loop', 'art', 'model', 'words', 'sound', 'scene', 'game', 'first', 'windows')] + [rd('src', 'main.js')]
+JS = [data, rd('engine.js'), rd('ai.js')] + [rd('src', f + '.js') for f in ('loop', 'art', 'model', 'words', 'sound', 'live', 'scene', 'game', 'first', 'windows')] + [rd('src', 'main.js')]
 out = rd('src', 'head.html').replace('/*CSS*/', font + rd('src', 'style.css')) + rd('src', 'body.html').replace('<!--JS-->', '\n'.join('<script>\n' + j.replace('</script', '<\\/script') + '\n</script>' for j in JS))
 open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(out); print(OUT, len(out.encode()), 'bytes')
