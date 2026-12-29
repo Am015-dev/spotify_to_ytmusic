@@ -34,7 +34,7 @@ X.recut=function(m,o){if(!X.opt('cut'))return m;let mat=null;m.traverse(q=>{if(q
   const cuts=[...Array(11)].map((_,i)=>[i<4?V(R()*1.6-.8,.35+R()*.6,R()*1.6-.8).normalize():dir(),.70+R()*.2]),fault=[V(R()-.5,(R()-.5)*.5,R()-.5).normalize(),(R()-.5)*.5,.07+R()*.05],bowls=[...Array(3)].map((_,i)=>[V(R()*1.8-.9,.3+R()*.7,R()*1.8-.9).normalize(),(i?.22:.42)+R()*.14]),lay=dir(),v=V(0,0,0),memo=new Map();
   const rad=(x,y,z)=>{v.set(x,y,z);let r=.55+.45*grid(f,f.r,1,x,y,z,0);r*=.92+.30*(fbm3(x*1.7+sd,y*1.7,z*1.7,3)-.45);let cut=0;for(const [q,d] of cuts){const k=v.dot(q);if(k>.2){const e=d/k;if(e<r){r=e;cut=1}}}
     const s=v.dot(fault[0])*r-fault[1]+(fbm3(x*4+sd,y*4,z*4,2)-.45)*.16,e=Math.max(0,Math.min(1,.5-s*4));r*=1-fault[2]*e*e*(3-2*e);if(Math.abs(s)<.07)r*=1-.05*(1-Math.abs(s)/.07);/* one half slipped, a gap between */
-    const w=v.dot(lay)*r*7+fbm3(x*2+sd,y*2,z*2,2)*2.4;r*=1+.016*fbm3(x*3-sd,y*3,z*3,2)*(Math.abs(w-Math.floor(w)-.5)<.33?1:-1);/* layers, here and there */
+    const w=v.dot(lay)*r*7+fbm3(x*2+sd,y*2,z*2,2)*2.4;r*=1+.007*fbm3(x*3-sd,y*3,z*3,2)*(Math.abs(w-Math.floor(w)-.5)<.33?1:-1);/* layers, here and there */
     for(const [q,a] of bowls){const d=Math.acos(Math.min(1,v.dot(q)))/a;if(d<1.5)r+=d<1?-.20*a*(1-d*d)*1.7+.05*a*d:.11*a*Math.max(0,1-(d-1)*2)}
     return r*(.985+.05*fbm3(x*7+sd,y*7,z*7,2))};
   for(let i=0;i<n;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i),k=Math.round(x*4e3)+','+Math.round(y*4e3)+','+Math.round(z*4e3);let q=memo.get(k);if(!q){const l=Math.hypot(x,y,z),a=x/l,b=y/l,c=z/l,r=rad(a,b,c);q=[a*r*f.h.x,b*r*f.h.y,c*r*f.h.z,...[0,1,2].map(e=>grid(f,f.col,3,a,b,c,e))];memo.set(k,q)}P.setXYZ(i,q[0],q[1],q[2]);col.set(q.slice(3),i*3)}
