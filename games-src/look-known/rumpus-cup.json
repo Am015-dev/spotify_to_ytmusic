@@ -7,26 +7,7 @@
 ""
 ]
 ],
-"axe": [
-[
-"rc-after-phone.json",
-"target-size",
-".flip[data-card=\"beginner\"][aria-label=\"Pool Pig\"]:nth-child(9)",
-"\u00d72"
-],
-[
-"rc-after-phone.json",
-"target-size",
-"button[data-card=\"beginner\"][aria-label=\"Pool Pig\"][data-on=\"bench\"]:nth-child(5",
-"\u00d72"
-],
-[
-"rc-after-phone.json",
-"target-size",
-"button[data-card=\"jackbox\"]",
-""
-]
-],
+"axe": [],
 "axe_pages": [
 "menu-phone.json",
 "rc-after-phone.json",
