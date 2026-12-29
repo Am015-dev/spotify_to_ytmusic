@@ -100,9 +100,9 @@ const rb = d => isB(TRACK_DEFS.find(t => t.id === d));
 
 /* ---- three ready tracks ---- */
 BR.ready = [
-  { id: 'b_hop', n: 'Hill Hopper', th: 'park', p: 'sf bx st cr up bo jp dn cr st zl bx zr cr st st bo st st st cr zl'.split(' '), auto: 9 },
-  { id: 'b_ring', n: 'Loop Canyon', th: 'dune', p: 'sf bo lp bx st wr st sc cr up st jp dn zr cr zr bo bx st st wr'.split(' '), auto: 3 },
-  { id: 'b_ice', n: 'Frost Bridge', th: 'snow', p: 'sf bx st cr up st cr up st cr bo st st bx st cl dn jp cl cl dn st zr'.split(' '), auto: 5 }];
+  { id: 'b_hop', n: 'Hill Hopper', th: 'park', p: 'sf bx st cr up bo jp dn cr bx zl st zr cr bx st bo st st st cr zl'.split(' '), auto: 9 },
+  { id: 'b_ring', n: 'Loop Canyon', th: 'dune', p: 'sf bo lp bx st wr bx sc cr up bx jp dn zr cr zr bo bx st st wr'.split(' '), auto: 3 },
+  { id: 'b_ice', n: 'Frost Bridge', th: 'snow', p: 'sf bx st cr up bx cr up st cr bo st bx st st cl dn jp cl cl dn bx zr'.split(' '), auto: 5 }];
 
 /* ---- the picture of a track: a brick board seen from the side. Used for the board in BUILD, the piece buttons and the race menu ---- */
 const pr = (x, y, z, A) => { const c = Math.cos(A), s = Math.sin(A); return [x * c - z * s, (x * s + z * c) * .62 - y * .95]; }, LOOKS = { park: ['#5aa83d', '#4a9332', '#d01712'], dune: ['#dfb36a', '#cc9c50', '#f07018'], snow: ['#eaf2f8', '#cfdde8', '#1668c4'] };
