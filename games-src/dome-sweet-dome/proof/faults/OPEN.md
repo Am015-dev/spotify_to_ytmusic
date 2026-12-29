@@ -1,14 +1,13 @@
-# Open after PART DOME-5, 29 Dec. From nine newcomers who played by pictures (three sets of three); number = how many of the last six named it
-1. Rows of cards without a choice: 26 people lost between two turns, my only choice is which house to close (6 of 6). It is the rule book's deck. Reading time was cut, a bill stands at my next turn; it still feels like watching. Next: the known cards of one stretch as ONE picture with one sum, not one after the other.
-2. "Helper" only takes people: the word misleads (4). Next: another word on the cards (owner's word needed? the card names are ours).
-3. Stage 3 of the first game is passed without a turn of mine (2). The shuffle depends on play, no deal can promise a turn. Next: let the stage end at my second turn after the helper.
-4. What a crate is for is still "I do not know" outside of Glass Gardens and trades (5). Next: at Stock up, name the card of this round that takes a crate.
-5. "Both work. Which one first?" is asked also when one of them cannot be paid; it then passes without a word (3).
-6. On the last card (a dome is empty) I am still asked things that cannot matter (2).
-7. "Since your turn" names losses only, not gains; the result does not say whether houses or crates paid off (3).
-8. The crowd in the snow shrinks when 1 figure becomes 3 people (2).
-9. The list behind the dark board is long and small (2). The Foreman's pinned plan is not to be seen as pinned (1). Drawn plans are counted, not shown (2).
-10. "+2 people if rich" on the small card means 10 coins or more; only the touched card says so. More than five plans: no effect on the small card, the touch shows it.
-11. A choice with "No, thanks" and more than five houses shows no names, only pictures (1).
-12. Doorbot blocks powers: the line says so now, but the jobs still list nothing struck out.
-Old, not worked on (building and houses rest): scaffold sinks into the snow, rows change at the 2nd, 3rd, 4th, 6th, 8th, 10th, 13th house, two houses cover each other at nine, old path stones on the card pictures, building takes 2.4 s.
+# Open after PART DOME-6, 29 Dec. Number in brackets = how many of three newcomers named it
+1. Late in the game I only lose and see no defence (3). Marks for "my choice mattered" 3.7. Next: at my turn show what each choice does to the coming loss, for example "build this: 9 more people before 13 leave".
+2. The stretch pictures come nearly every turn (3) and add no choice. Next: play them with a new set of newcomers first; then only for stretches that cost or bring people, the rest as one line on the board.
+3. Questions that feel empty: which house gets a crate (2), Snack Machine and other swaps every round (3). Next: "always no" for one card, or the swap only offered when dinner is safe.
+4. What a crate is for is understood only after several cards (3).
+5. The dark board: numbers swing between turns, "16 to 24"; "Forms: throw away 2 plans" does not say who and when (2).
+6. "Dinner eats 2 meals" with more houses than that: Glass Gardens and Big Banner are not named (1).
+7. Stage 1 missed and "Go on" goes on all the same: did the goal matter? (1)
+8. "Favour" is explained only after paying (1). "if rich" (1).
+9. All mishaps have the same parachute picture, so a stretch cannot be read by pictures.
+10. On 375x553 long stretch pictures scroll.
+11. The list behind the dark board is long and small. The Foreman's pinned plan is not to be seen as pinned.
+Old, not worked on: rows change at the 2nd, 3rd, 4th, 6th, 8th, 10th, 13th house, old path stones on the card pictures, building takes 2.4 s, the poles of the building site lengthen while they rise.

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Story balance bot: plays Nightrun Story stages headless in the real page, with the page stepped by hand (?sim=1: no audio, beat clock = game time at the real song tempo).
 //   NODE_PATH=$(npm root -g) node games-src/nightrun/story-sim.js
-//   env: RUNS=20 (per stage) STAGES=1,6,12 PC=.4 (chance that a fire tap lands on the beat) PAR=4 MAXT=420 (game seconds before a run counts as failed) SEE=1 (it reads the gaps of the laser walls of counter.js; without it, it flies blind into them) HARD=1 (Hard Endless instead: STAGES ignored)
+//   env: RUNS=20 (per stage) STAGES=1,6,12 PC=.4 (chance that a fire tap lands on the beat) PAR=4 MAXT=420 (game seconds before a run counts as failed) SEE=1 (it reads the gaps of the laser walls of counter.js; without it, it flies blind into them) ACTS=1 (it plays the acts of enemies/events.js; without it, it flies at the nearest foe) HARD=1 (Hard Endless instead: STAGES ignored)
 // Prints clear-rate, time, hits and perfects per stage. The bot is the sweep's decide() (dodge grid, dash when a shot is near, EMP when swamped) with a ~50 ms reaction.
 const PW = require(process.env.PW || 'playwright'), path = require('path'), net = require('net'), cp = require('child_process'), fs = require('fs'), os = require('os');
 const GAME_DIR = process.env.GAME_DIR || path.resolve(__dirname, '../../games/mainhattan-nightrun');
@@ -16,6 +16,7 @@ const BOT = (opts) => {
   const dec = () => {
     const G = m.G, P = m.P; let ty = 270 + 140 * Math.sin(G.t * .9), tx = 220 + 70 * Math.sin(G.t * .55), bd = 1e9;   // a real player never parks: the anti-idle beam would hit the bot
     for (const e of G.en) { if (e.type === 'boss') { if (e.x < 960) ty = e.y; continue; } const dx = e.x - P.x; if (dx > 0 && dx < bd && e.x < 940) { bd = dx; ty = e.type === 'gate' ? e.gy : e.y; } }
+    const A = opts.acts && window.EVS && EVS.k && !EVS.wait ? EVS : null; if (A) { const o = A.rings.filter(o => !o.got && !o.miss).sort((a, b) => a.x - b.x)[0], M = A.mir; tx = 170; if (o) ty = o.y; if (A.ally) ty = A.ally.y; if (M) ty = M.open ? M.y : P.y > M.y && M.y < 380 || M.y < 160 ? M.y + 120 : M.y - 120; }   // ACTS=1: it does what the act of the stage asks (enemies/events.js)
     let bc = 1e18, bx = P.x, by = P.y;
     for (let ix = -5; ix <= 5; ix++) for (let iy = -5; iy <= 5; iy++) {
       const cx = P.x + ix * 24, cy = P.y + iy * 24; if (cx < 30 || cx > 900 || cy < 40 || cy > 480) continue; let c = 0;
@@ -58,7 +59,7 @@ const BOT = (opts) => {
   await Promise.all(Array.from({ length: PAR }, async () => {
     const p = await browser.newPage({ viewport: { width: 960, height: 540 } }); const errs = []; p.on('pageerror', e => errs.push(e.message));
     await p.goto(`http://127.0.0.1:${port}/index.html?sim=1&all=1${process.env.Q || ""}`); await p.waitForFunction(() => window.__mnr && window.__mnr.TR.list.length > 0, null, { timeout: 8000 }).catch(() => { }); if (process.env.CLASSIC) await p.evaluate(() => window.__mnr.ARC && window.__mnr.ARC.set(false));
-    while (next < jobs.length) { const n = jobs[next++]; const r = await p.evaluate(BOT, { n, PC, MAXT, see: !!process.env.SEE, endless: false, classic: CLASSIC, t2: process.env.T2 ? JSON.parse(process.env.T2) : null }); (res[n] = res[n] || []).push(r); if (errs.length) { console.log('PAGE ERROR', errs[0]); errs.length = 0; } }
+    while (next < jobs.length) { const n = jobs[next++]; const r = await p.evaluate(BOT, { n, PC, MAXT, see: !!process.env.SEE, acts: !!process.env.ACTS, endless: false, classic: CLASSIC, t2: process.env.T2 ? JSON.parse(process.env.T2) : null }); (res[n] = res[n] || []).push(r); if (errs.length) { console.log('PAGE ERROR', errs[0]); errs.length = 0; } }
     await p.close();
   }));
   await browser.close(); srv.kill();
