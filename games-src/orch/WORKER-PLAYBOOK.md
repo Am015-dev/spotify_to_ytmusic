@@ -1,5 +1,10 @@
 # The playbook for EVERY worker (one page; binding; owner 29 Dec 00:21: "tell all the workers to follow the playbook")
 
+**PUBLISH, DO NOT TEST LONG (owner, 29 Dec 02:17: "you must publish, not that extensive testing, and no need to play like human but in extreme fast mode"). Overrules older briefs and M50:**
+- Play only by robot at machine speed: the rules stepped without drawing, or drawing every 50th step; a whole game in seconds, one check run under a minute. Never real time, never waiting for animations.
+- One check before publishing: page opens on the phone size, first screen to first action to end by robot, no error, nothing missing or covered. Then publish. No judge has to give 7 before a page goes online; judges only say what comes next.
+- A step that is better than what is online goes online the same half hour; the rest goes on behind it.
+
 **PICTURES (owner, 29 Dec 02:00: "not 100 screenshots of the same spot, they all look identical, how are you going to spot mistakes"). Overrules every brief that asks for more, or for "a picture every 2 s":**
 - At most 8 pictures a round, each a DIFFERENT situation: start, moving, first enemy or choice, hit, most crowded moment, another place, win or loss, menu. Never the same spot twice, except one pair before | after.
 - Before you take one, write what could be wrong in it. After looking, write one line for each: what is wrong and where. "Nothing" for more than two = you picked the wrong moments; go where it is crowded, fast, dark, at the edge.
