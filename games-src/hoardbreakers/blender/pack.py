@@ -15,7 +15,7 @@ for f in sys.argv[2:]:
     P = np.zeros((n, 4), '<i2'); P[:, 0] = np.round(v[:, 0] * 1e4); P[:, 1] = np.round(v[:, 2] * 1e4); P[:, 2] = np.round(-v[:, 1] * 1e4); P[:, 3] = v[:, 8]; N = np.zeros((n, 4), 'i1'); N[:, 0] = np.round(v[:, 3] * 127); N[:, 1] = np.round(v[:, 5] * 127); N[:, 2] = np.round(-v[:, 4] * 127); U = np.round(np.clip(np.c_[v[:, 6], 1 - v[:, 7]], 0, 1) * 65535).astype('<u2')
     open(D + '/' + f + '.bin', 'wb').write(struct.pack('<3I', n, len(ix), len(J)) + J + P.tobytes() + U.tobytes() + N.tobytes() + ix.astype('<u2').tobytes())
     ok = z['o'][..., 1] > .03; z = {k: fill(z[k], ok & (z['n'][..., 2] > .55) if k == 'n' else ok) for k in 'cno'}   # where the ray of the baking met nothing (no gloss there), or a shape that looks into the body: that of the neighbour
-    c = np.clip(z['c'], 0, 1); c = np.where(c <= .0031308, c * 12.92, 1.055 * c ** (1 / 2.4) - .055)
+    c = np.clip(z['c'] * 1.45, 0, 1); c = np.where(c <= .0031308, c * 12.92, 1.055 * c ** (1 / 2.4) - .055)
     for k, a, s, q in (('c', c, 768, 82), ('n', z['n'], 768, 84), ('o', np.clip(z['o'], 0, 1), 512, 80)): Image.fromarray((np.clip(a, 0, 1) * 255 + .5).astype('u1')).resize((s, s), Image.LANCZOS).save('%s/%s-%s.webp' % (D, f, k), quality=q, method=6)
     for p in ('stand', 'strike'): lighter(Image.open('%s/%s-%s.png' % (W, f, p)).convert('RGBA').resize((840, 840), Image.LANCZOS)).save('%s/%s-%s.webp' % (D, f, p), quality=86, method=6)
     s = sum(os.path.getsize(D + '/' + q) for q in os.listdir(D) if q.split('-')[0].split('.')[0] == f); tot += s; print(f, n, 'points', len(ix) // 3, 'triangles', s // 1024, 'KB')
