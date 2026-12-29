@@ -148,10 +148,10 @@ const danger=e=>e.boss&&e.sbT>0||e.tele>0||e.state==='wind',HOT=/^(lunge|charge|
 const FLASH=24;   // light of his shot on himself, wall and road
 const CONTACT=.06;   // seconds from the press to the fist at its target: only the picture waits, the game has struck already
 const REACH={rusher:290,heavy:570,guard:130,sninja:300};
-// 80 kilos: the game changes his speed within one picture, the drawn man needs a tenth of a second. ix = how far he is carried past the place the rules give him (at most half a metre), brk = the moment he puts a foot down against it
+// 80 kilos: the game changes his speed within one picture, the drawn man needs a tenth of a second. ix = how far he is carried past the place the rules give him (at most 70 cm, in a turn at full speed), brk = the moment he puts a foot down against it
 function mass(m,x,off){if(!AV.shot)return;if(last.gap||dt<=0){if(last.gap){m.ix=m.iv=m.vg=0;m.gx0=x;m.brk=null;}return;}const vg=clamp((x-(m.gx0??x))/dt,-6.5,6.5),d=vg-(m.vg||0);m.gx0=x;if(off){m.brk=null;m.iv=0;m.ix=(m.ix||0)*Math.exp(-dt*9);m.vg=vg;return;}
- if(abs(d)>1.2){const v=(m.vg||0)+(m.iv||0);if(abs(v)>2.4&&vg*v<.3*v*v)m.brk={t:now,dir:sgn(v),turn:abs(vg)>1.2,v:abs(v)};m.iv=(m.iv||0)-d;m.am=abs(d)>6?85:42;}m.vg=vg;
- for(let i=0,n=Math.max(1,Math.ceil(dt/.004)),h=dt/n;i<n;i++){m.iv=(m.iv||0)+clamp(-81*(m.ix||0)-18*m.iv,-(m.am||42),m.am||42)*h;m.ix=clamp((m.ix||0)+m.iv*h,-.6,.6);}}
+ if(abs(d)>1.2){const v=(m.vg||0)+(m.iv||0);if(abs(v)>2.4&&vg*v<.3*v*v)m.brk={t:now,dir:sgn(v),turn:abs(vg)>1.2,v:abs(v)};m.iv=(m.iv||0)-d;m.am=abs(d)>6?64:42;}m.vg=vg;
+ for(let i=0,n=Math.max(1,Math.ceil(dt/.004)),h=dt/n;i<n;i++){m.iv=(m.iv||0)+clamp(-81*(m.ix||0)-18*m.iv,-(m.am||42),m.am||42)*h;m.ix=clamp((m.ix||0)+m.iv*h,-.7,.7);}}
 function move(e,m,x,z){if(last.gap){m.vx=m.vz=0;}else if(dt>0){const k=1-Math.exp(-dt*22);m.vx=mix(m.vx,clamp((x-m.x)/dt,-13,13),k);m.vz=mix(m.vz,clamp((z-m.z)/dt,-6,6),k);}m.x=x;m.z=z;const fc=m.quick&&m.bf?m.bf:e.facing<0?-1:1;m.face=fc;const f=fc<0?-Math.PI:0;const d=f-m.fa;if(last.gap||m.quick){m.fa+=d*(last.gap?1:1-Math.exp(-dt*34));m.fv=0;}else{m.fv=mix(m.fv||0,clamp(d*13,-12,12),1-Math.exp(-dt*28));m.fa+=m.fv*dt;}}   // a man turns round in a third of a second; only a blow whips him round
 function steps(m,sc,q){if(!m.up)return;for(const i of[0,1]){const u=m.up[i];if(m.pu&&m.pu[i]>.03&&u<=.03&&!q.air&&m.v>.7){const f=i?m.fL:m.fR,c=Math.cos(m.fa),s=Math.sin(m.fa);splash(m.x+(f[0]*c+f[2]*s)*sc,m.z+(-f[0]*s+f[2]*c)*sc,clamp(m.v/3.4,.45,1.15)*(sc>1.15?1.4:1));}}m.pu=m.up.slice();}
 const wpos=(m,p,sc)=>{const c=Math.cos(m.fa),s=Math.sin(m.fa);return[m.x+(p[0]*c+p[2]*s)*sc,m.yy+p[1]*sc,m.z+(-p[0]*s+p[2]*c)*sc];};
