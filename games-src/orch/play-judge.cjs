@@ -10,7 +10,7 @@ const [, , url, mode, out] = process.argv, E = process.env, [W, H] = (E.SIZE || 
 if (!url || !/^(flight|foot)$/.test(mode) || !out) { console.log(fs.readFileSync(__filename, 'utf8').split('\n').slice(1, 9).join('\n')); process.exit(2); }
 // [least, most] of each sum; share = part of the foe-seconds (or seconds, or shots) that may lie outside
 const LIM = {
-  flight: { small: [.12, .28], big: [.35, .50], boss: [0, 1.5], fight: [45, 90], overlap: [0, .15], share: .05, room: [.30, 1], sight: [1.5, 99], start: [3, 99], reach: [1.2, 99], mine: [.25, .5], come: [3, 5], pick: [0, 1] },
+  flight: { small: [.12, .40], big: [.35, .50], boss: [0, 1.5], fight: [45, 90], overlap: [0, .15], share: .05, room: [.30, 1], sight: [1.5, 99], start: [3, 99], reach: [1.2, 99], mine: [.25, .5], come: [3, 5], pick: [0, 1] },
   foot: { first: [14, 18], start: [5, 99], near: [0, 1], mid: [0, 2], hero: [.30, .34], heroX: [.25, .42], overlap: [0, .15], share: .05, sight: [1.5, 99], reach: [.4, 99], behind: [0, 0] } }[mode];
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.json': 'application/json', '.css': 'text/css', '.woff2': 'font/woff2' };
 const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';

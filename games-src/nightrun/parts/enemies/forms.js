@@ -11,12 +11,12 @@ if(AL.FAR){
 const FRM=window.FRM={WAY:1.5,TW:4.5,TF:2.2,REACH:795,PASS:/[?&]pass=1/.test(location.search)?8:1e9,is:!/[?&]forms=0/.test(location.search),CAP:innerWidth<innerHeight?5:4,WIDE:innerWidth>=innerHeight,k:0,n:0,t0:0,flip:1,tgt:null,tt:0,grp:null,list:[],log:[],
   /* name, hi = way in (metres up per metre still to go: over the roofs +, out of the traffic -), at(i, t) = place i after t seconds, atk = who attacks how */
   /* at(i, t, f, w): w = a wide screen; its camera sees the field flatter, so the places stand further apart to the side and there are four, not five */
-  F:[{n:'wedge',hi:.15,at:(i,t,f,w)=>{const p=(w?[[530,333],[560,48],[560,492],[736,161]]:[[505,270],[560,55],[560,485],[745,372],[745,168]])[i];return[p[0],p[1]+18*Math.sin(t*.9)];},atk:'lead'},
-     {n:'wall',hi:1.15,at:(i,t,f,w)=>{const p=(w?[[702,292],[742,125],[723,450],[500,48]]:[[738,270],[748,94],[748,446],[500,55],[500,485]])[i];return[p[0]+(w?5:9)*Math.sin(t*1.3+i),p[1]];},atk:'sweep'},
-     {n:'wheel',hi:-1,tall:1,max:4,at:(i,t)=>{const a=t*.62+[0,2,1,3][i]*1.5708+Math.PI;return[620+135*Math.cos(a),270+215*Math.sin(a)];},atk:'turn'},
+  F:[{n:'wedge',hi:.15,at:(i,t,f,w)=>{const p=(w?[[581,339],[519,52],[540,488],[775,165]]:[[505,270],[560,55],[560,485],[745,372],[745,168]])[i];return[p[0],p[1]+18*Math.sin(t*.9)];},atk:'lead'},
+     {n:'wall',hi:1.15,at:(i,t,f,w)=>{const p=(w?[[754,330],[775,166],[714,488],[500,52]]:[[738,270],[748,94],[748,446],[500,55],[500,485]])[i];return[p[0]+(w?5:9)*Math.sin(t*1.3+i),p[1]];},atk:'sweep'},
+     {n:'wheel',hi:-1,tall:1,max:4,at:(i,t)=>{const a=t*.62+[0,2,1,3][i]*1.5708+Math.PI;return[640+150*Math.cos(a),270+215*Math.sin(a)];},atk:'turn'},
      {n:'pincer',hi:.8,at:(i,t,f,w)=>{const q=.5-.5*Math.cos(t*.8),p=(w?[[500,48],[500,492],[743,180],[745,359]]:[[500,60],[500,480],[745,78],[745,462],[745,270]])[i];return[p[0]+(i<2?12*q:0),p[1]+(i>(w?1:3)?0:(i%2?-1:1)*22*q)];},atk:'cross'},
      {n:'wave',hi:-1.15,at:(i,t,f,w)=>i<3?[(w?[550,500,509]:[520,500,500])[i]+15*Math.sin(t*1.35+[0,2.1,4.2][i]),(w?[330,48,492]:[270,60,480])[i]]:[745,w?155:i===3?109:431],atk:'ram'},
-     {n:'stair',hi:.55,at:(i,t,f,w)=>{const p=(w?[[511,480],[640,345],[745,195],[740,60]]:[[500,490],[640,381],[745,215],[739,52],[500,55]])[i],s=(w?14:6)*Math.sin(t*.8);return[p[0],270+f*(p[1]-270+s)];},atk:'ripple'}],
+     {n:'stair',hi:.55,at:(i,t,f,w)=>{const p=(w?[[500,488],[695,362],[765,203],[742,52]]:[[500,488],[693,396],[770,225],[759,52],[500,59]])[i],s=(w?14:6)*Math.sin(t*.8);return[p[0],270+f*(p[1]-270+s)];},atk:'ripple'}],
   /* with a boss in the street its escort flies before it, at the sides */
   BOSS:[[470,52],[470,488]],
   BIG:[[740,270],[740,110],[740,430]],
@@ -28,17 +28,18 @@ const FRM=window.FRM={WAY:1.5,TW:4.5,TF:2.2,REACH:795,PASS:/[?&]pass=1/.test(loc
   big(e){return(e.r||14)>=26;},
   live(e){return!e.dead&&e.hp>0&&!!e.al;},
   gone(e){return e.al.ph==='out';},
-    place(i,t){if(i>5)return this.BIG[i-6];if(EVS.k==='low'&&!this.guest())return EVS.snake(i,EVS.age());return this.guest()?this.BOSS[i]:this.F[this.k].at(i,t,this.flip,this.WIDE);},
+    PUSH:.25,place(i,t){const p=this.spot(i,t);return i<6&&!this.guest()&&!this.F[this.k].tall&&p[0]<640?[p[0]+(640-p[0])*this.PUSH,p[1]]:p;},   // the larger hulls stand further off in front: 47 m and more
+  spot(i,t){if(i>5)return this.BIG[i-6];if(EVS.k==='low'&&!this.guest())return EVS.snake(i,EVS.age());return this.guest()?this.BOSS[i]:this.F[this.k].at(i,t,this.flip,this.WIDE);},
   get fin(){return EVS.k==='low'?3.5:WV.on()?AL.FIN:3.3;},   // stages 7 and up send more foes than the street holds: they fly in faster (first sight to place 3 s at least)
   slots(){return this.guest()?2:this.WIDE?4:this.F[this.k].max||5;},
   start(e){const v=e.wv||(e.wv={sx:700,sy:e.y,mv:'hold',ph:GR()*6.28,st:'in',t:0,wi:-1,dash:0,fr:1});e.fp=null;e.aimL=0;e.arm=false;
     e.al={ph:'wait',t:0,w0:G.t,cd:.5+GR()*.9,fs:0,ft:0,fn:0,cc:1+GR()*1.6,s:-1,ox:0,oy:0,dgc:0,dg:0,life:0,q:e.bq||null,hi:0};e.x=W+700;
     if(!this.big(e)&&!e.ldr&&!e.bty){e.hp=Math.ceil(e.hp*(v.fr?this.TF:SL.on()?this.TW:3));e.max=e.hp;if(e.hq!=null)e.hq=e.hp;}   // under fire on its long way in
-    if(this.big(e))e.hy=60;else e.hy=22;},   // the shots of mine that touch the drawn wings count (b.js): half length of the bar along the span
+    if(this.big(e))e.hy=60;else e.hy=30;},   // the shots of mine that touch the drawn wings count (b.js): half length of the bar along the span
   next(){const a=this.k;this.n++;const big=G.en.some(e=>e.al&&!e.dead&&this.big(e));let st=this.n%3===2?2:1;do{this.k=(this.k+st)%this.F.length;st=1;}while(this.k===a||this.WIDE&&this.F[this.k].tall||big&&/wheel|wall|stair/.test(this.F[this.k].n));   // a large one stands in the middle of the back: only the shapes that leave it room
     this.flip=-this.flip;this.t0=G.t;this.log.push([+G.t.toFixed(1),this.F[this.k].n]);},
   /* THE PICTURE: where a place of the field is seen (AVENUE.pic: sideways, up, 1/metres) and how large a hull is there; two hulls touch when over() < 1 */
-  size(e){const r=e.r||14,b=r>=26,k=this.WIDE?.86:1;return e.type==='boss'?[14,13]:e.carC?[9.7,8.7]:b?[8,8.4]:e.type==='swarm'?[2.8,3.2]:[4.1*k,(e.type==='turret'?3.2:4.4)*k];},
+  size(e){const r=e.r||14,b=r>=26,k=this.WIDE?.86:1;return e.type==='boss'?[14,13]:e.carC?[9.7,8.7]:b?[8,8.4]:e.type==='swarm'?[3.8,3.6]:[5.2*k,(e.type==='turret'?3.7:4.6)*k];},
   over(a,sa,b,sb){return Math.hypot((a[0]-b[0])/((sa[0]*a[2]+sb[0]*b[2])*.9),(a[1]-b[1])/((sa[1]*a[2]+sb[1]*b[2])*.96));},
   /* where a foe will be in s seconds */
   bow(a,u,q){return clamp(a.y0+(q[1]-a.y0)*u+(a.s%2?-1:1)*110*Math.sin(Math.PI*2*u)*(1-u*.4),45,495);},   // nobody comes in on a straight line: an S across the street
@@ -62,7 +63,7 @@ const FRM=window.FRM={WAY:1.5,TW:4.5,TF:2.2,REACH:795,PASS:/[?&]pass=1/.test(loc
   /* a new formation: whoever is left takes the nearest place of it */
   seat(e,L){let b=-1,v=1e9;if(this.big(e)){e.al.s=6+[0,1,2].find(i=>!L.some(o=>o!==e&&o.al.s===6+i));return;}const t=G.t-this.t0+1;for(let i=0;i<this.slots();i++){if(L.some(o=>o!==e&&o.al.s===i))continue;const p=this.place(i,t),c=Math.hypot(p[0]-e.x,(p[1]-e.y)*1.5);if(c<v){v=c;b=i;}}e.al.s=b;},
   /* the first target: whoever is on its way to me, otherwise the way of the formation */
-  mark(L){if(EVS.shut){const c=EVS.k==='mir'?EVS.mir&&EVS.mir.open?EVS.mir:null:EVS.k==='pick'?EVS.took?null:EVS.box.find(e=>!e.dead&&e.x<640&&EVS.line(e))||null:EVS.k==='guard'?(EVS.gf.filter(e=>!e.dead&&e.hp>0&&e.x<W-20).sort((x,y)=>x.x-y.x)[0]||null):null;if(this.tgt!==c){this.tgt=c;this.tt=G.t;}return;}   // cargo: the frame shows which one my line opens; chase: the rings lead
+  mark(L){if(EVS.shut){const c=EVS.k==='mir'?EVS.mir&&EVS.mir.open?EVS.mir:null:EVS.k==='pick'?EVS.took?null:EVS.box.find(e=>!e.dead&&e.x<640&&EVS.line(e))||null:null;if(this.tgt!==c){this.tgt=c;this.tt=G.t;}return;}   // cargo: the frame shows which one my line opens; chase: the rings lead
     if(EVS.k==='dark'&&EVS.age()>.5){const h=L.find(e=>e.arm&&e.al.ph!=='out')||null;if(h!==this.tgt){this.tgt=h;this.tt=G.t;}return;}   // in the dark only the one that lights up
     const A=L.filter(e=>e.al.ph!=='out'&&e.x<W-130&&e.x>P.x+(e.al.ph==="pass"?20:70)),hot=A.find(e=>/tell|charge|sweep|pass/.test(e.al.ph));let c=this.tgt;if(c&&!A.includes(c)&&!(c.carP||c.carC))c=null;if(c&&(c.carP||c.carC)&&(A.length||c.dead||c.hp<=0))c=null;
     if(hot){if(c!==hot){this.tgt=hot;this.tt=G.t;}return;}
