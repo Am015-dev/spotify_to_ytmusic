@@ -3,8 +3,8 @@
 var HBSTG = (function () { 'use strict';
   var N = ['', 'The first blow', 'Beyond the edge', 'The mountain is awake'];
   var NEW = ['', 'Chief Skrit, a lizard king, stole the village bell. First a viper is in your way: beat it. New: strike.',
-    'The bell lies on a hidden tile. Goal: open two tiles, you and Anselm together. New: walk to an edge, end there, a tile opens.',
-    'Goal: find the bell and beat Chief Skrit. New: encounters, bad luck that comes when no tile is opened. If you or Anselm fall and no bottle is left, all is lost.'];
+    'The bell lies on a hidden tile. Goal: open a tile yourself. New: walk to an open edge, end there, a tile opens.',
+    'Goal: find the bell and beat Chief Skrit. An encounter, bad luck, comes when no tile was opened, or when the new tile has a dark arrow. If you or Anselm fall and no surge bottle is left, all is lost.'];
   function name(s) { return 'Stage ' + s + ' of 3: ' + N[s]; }
   function line(G) { return G.tut ? '<span class="stgl">' + name(G.tut.stage) + '</span>' : ''; }
   function card(title, text, btns) {
