@@ -124,7 +124,7 @@ const shove=()=>{if(!RAG||last.gap||!(dt>0)||!LIE.length)return;const mv=new Map
  for(const o of B){const L=o.rag,q=mv.get(o)||[0,0,1],n=Math.hypot(q[0],q[1]),v=n?Math.min(q[2],n*9)/n:0,k=1-Math.exp(-dt*14);L.sv=[0,1].map(i=>mix((L.sv||[0,0])[i],q[i]*v,k));const x=L.sv[0]*dt,z=clamp(L.sv[1]*dt,-9,1.7-L.x[0][2]>0?9:0);for(const p of L.x){p[0]+=x;p[2]+=z;}for(const f of L.f){f.p[0]+=x;f.p[2]+=z;}}};
 const floor=m=>(x,z)=>{let h=0;for(const[a,c,r,who,ya,yc]of LIE){if(who===m||ya>.36||yc>.36||who.rag&&m.rag&&who.rag.t0>m.rag.t0)continue;const dx=c[0]-a[0],dz=c[1]-a[1],k=clamp(((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz+1e-6),0,1),d=Math.hypot(x-a[0]-dx*k,z-a[1]-dz*k);if(d<r)h=Math.max(h,mix(ya,yc,k)+Math.sqrt(r*r-d*d)*.8);}return h;};
 const lie=m=>(x,z,o,stand,dt)=>{let bx=0,bz=0,h=0,far=0;for(const[a,c,r,who]of LIE){if(who===m)continue;const dx=c[0]-a[0],dz=c[1]-a[1],k=clamp(((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz+1e-6),0,1),qx=x-a[0]-dx*k,qz=z-a[1]-dz*k,d=Math.hypot(qx,qz),R=r+.16;if(d<R+.10&&!stand)h=Math.max(h,(r*1.35+.05)*ss(R+.10,R-.04,d)*ss(.3,.9,m.v||0));if(d<R&&stand&&R-d>far){far=R-d;const n=d>.01?[qx/d,qz/d]:[0,1];const s=Math.min(far,.36);bx=n[0]*s;bz=n[1]*s;}}const k=1-Math.exp(-dt*32);o.x+=(bx-o.x)*k;o.z+=(bz-o.z)*k;o.h+=(h-o.h)*(1-Math.exp(-dt*30));return o;};
-const mem=(e,k)=>{let m=ME.get(e);if(!m||m.k!==k){m={k,x:X(e.x),z:Z(e.z)-(e._sd||0),y:0,vx:0,vz:0,fa:e.facing<0?-Math.PI:0,off:0,seed:hsh(BOD.length+(e.x|0)*.13+k.length)};ME.set(e,m);}return m;};
+const mem=(e,k)=>{let m=ME.get(e);if(!m||m.k!==k){m={k,...(AV.shot&&k==='rusher'&&e._rm&&e._rm.tag===2?{two:0}:{}),x:X(e.x),z:Z(e.z)-(e._sd||0),y:0,vx:0,vz:0,fa:e.facing<0?-Math.PI:0,off:0,seed:hsh(BOD.length+(e.x|0)*.13+k.length)};ME.set(e,m);}return m;};
 const light=(x,y,z,c,p,l=.12)=>{LI.push({x,y,z,c,p,t:now,l});if(LI.length>12)LI.shift();};
 const part=(k,x,y,z,vx,vy,vz,l,c,w,g=9.8)=>{if(PT.length>520)PT.shift();PT.push({k,x,y,z,vx,vy,vz,t:0,l,c,w,g,r:Math.random0()});};
 let seed=7;Math.random0=()=>(seed=(seed*16807)%2147483647)/2147483647;   // own dice: the game's stay untouched
@@ -340,7 +340,7 @@ function render(S,L){const o=S3,q=QUAL[AV.q],c2=gl.canvas,P=o.P;size(q,c2.width,
 /* ---------- the bridge to the game ---------- */
 AV.seen=e=>{const m=ME.get(e),g=m&&AV.gap&&AV.gap(m);return m?[m.x+(g?g.x:0),m.z+(g?g.z:0)]:null;};   // where he is drawn (two who fight are drawn apart)
 // is this foe in the picture now (where he is drawn)
-AV.on=e=>{if(!V)return true;const a=AV.seen&&AV.seen(e)||[X(e.x),Z(e.z)],p=sub([a[0],1.1,a[1]],V.eye),w=dot(V.fw,p);return w>.8&&abs(dot(V.rt,p))<w*V.tx*.95;};
+AV.on=(e,k=.95)=>{if(!V)return true;const a=AV.seen&&AV.seen(e)||[X(e.x),Z(e.z)],p=sub([a[0],1.1,a[1]],V.eye),w=dot(V.fw,p);return w>.8&&abs(dot(V.rt,p))<w*V.tx*k;};
 AV.pt=(x,ym,z)=>{const L=FOOT._in.L(),p=[X(x),ym,Z(z)],w=dot(V.fw,sub(p,V.eye)),m=V.VP,Hc=AV.full||L.cv.height/(L.dpr||1),cx=(m[0]*p[0]+m[4]*p[1]+m[8]*p[2]+m[12])/w,cy=(m[1]*p[0]+m[5]*p[1]+m[9]*p[2]+m[13])/w,c=L.cv,d=L.dpr||1;return[((cx*.5+.5)*c.width/d-(L.box.x-L.ox))/L.sc+FOOT.S.camX,((.5-cy*.5)*Hc-(L.box.y-L.oy))/L.sc+FOOT.look.t0];};
 const NAME={ammo:'AMMO',heal:'HEART',bomb:'BOMB',w_shot:'SHOTGUN',w_hmg:'FAST GUN',w_rocket:'ROCKET'};
 function words(c,S,L){const u=1/L.sc,far=x=>[S.P,...S.E].every(a=>a.dead||abs(a.x-x)>70),say=(t,x,y,z,col)=>{const[a,b]=AV.pt(x,y,z);c.font='800 '+13*u+'px monospace';c.textAlign='center';c.textBaseline='alphabetic';c.lineWidth=3*u;c.lineJoin='round';c.strokeStyle='rgba(6,6,12,.85)';c.strokeText(t,a,b);c.fillStyle=col;c.fillText(t,a,b);};
