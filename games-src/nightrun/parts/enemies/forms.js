@@ -23,8 +23,8 @@ const FRM=window.FRM={WAY:1.5,TW:4.5,TF:2.2,REACH:795,PASS:/[?&]pass=1/.test(loc
   boss(){return G.boss&&!G.boss.dead?G.boss:null;},
   guest(){return this.boss()||CARC();},
   on(){return this.is&&AL.FAR&&RET.alive&&!G.lab&&!G.tut;},
-  /* stages 7 and up, challenges, endless, escorts: a flying foe of the director is taken over, everything on rails or on the ground is left alone */
-  free(e){return!e.al&&!e.ev&&!e.wv&&!e.carC&&!e.carP&&!e.sub&&!e.dead&&e.hp>0&&!/^(boss|gate)$/.test(e.type);},
+  /* stages 7 and up, challenges, endless, escorts: a flying foe of the director is taken over, everything on rails or on the ground is left alone; so are the targets of a boss (wpt: nodes, medic, lock, cores): they waited at x 1660 and no shield could be shot open */
+  free(e){return!e.al&&!e.ev&&!e.wpt&&!e.wv&&!e.carC&&!e.carP&&!e.sub&&!e.dead&&e.hp>0&&!/^(boss|gate)$/.test(e.type);},
   big(e){return(e.r||14)>=26;},
   live(e){return!e.dead&&e.hp>0&&!!e.al;},
   gone(e){return e.al.ph==='out';},

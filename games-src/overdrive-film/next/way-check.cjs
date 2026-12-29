@@ -1,0 +1,23 @@
+/* THE WAY, by numbers: do the line, its small arrow, the arrows on the road and the arrow over my car say the same? node way-check.cjs      (PAGE_DIR = another build, V=1 = every fault, SHOTS=<dir>)
+   My car is put on the road, beside it and against the way, at many places. red: two pointers more than 60 degrees apart; a word for left while the arrow shows right; beside the road or the wrong way round and nothing over my car */
+const { open, city, srv, chromium } = require('./drive-lab.cjs'), fs = require('fs');
+const LOOK = `(()=>{const out=[],deg=a=>Math.round(a*57.3),G=FILM.city.goal,W=FILM.way,rot=()=>{const i=document.querySelector('#hd46 i'),m=/rotate\\((-?[\\d.]+)(rad|deg)\\)/.exec(i&&!i.hidden&&i.style.transform||'');return m?-m[1]*(m[2]==='deg'?1/57.3:1):null};let seed=__SEED;const rnd=()=>(seed=seed*48271%2147483647)/2147483647;
+ const S=CITY_S.filter(s=>s.r.cls!=='ped'&&s.L>150);for(let n=0;n<__N;n++){const s=S[rnd()*S.length|0],p=s.pts[(.2+rnd()*.6)*s.pts.length|0],w=s.r.w||s.w||12,kind=['on','beside','far','against','bend'][n%5];
+  let h=Math.atan2(p.tx,p.tz),off=kind==='beside'?w/2+8:kind==='far'?w/2+24:0;const x=p.x-Math.cos(h)*off,z=p.z+Math.sin(h)*off;if(roamHit(x,z,2.5,groundAt(x,z,50)+.6))continue;
+  RO.card=null;if(RO.ch)chAbort();RO.wp=G.m=null;G.wait=0;QV.nav=null;roamWarp(x,z,h,true);RO.x=x;RO.z=z;RO.h=RO.vh=h;RO.v=0;__step(45);RO.card=null;if(!G.m||!QV.nav||QV.nav.rem<90){out.push({kind,skip:1});continue}
+  const V=QV.nav;if(kind==='against'||kind==='on'){const a=qvAt(V.P,V.C,Math.min(50,V.rem/2));RO.x=a.x;RO.z=a.z;RO.h=RO.vh=a.h+(kind==='on'?0:Math.PI)}
+  if(kind==='bend'){const t=V.T&&V.T.find(t=>t.s>70);if(!t)continue;const a=qvAt(V.P,V.C,t.s-(20+rnd()*90));RO.x=a.x;RO.z=a.z;RO.h=RO.vh=a.h}
+  RO.y=groundAt(RO.x,RO.z,50);RO.v=kind==='bend'?18:0;camSnap=true;__step(kind==='bend'?4:10);__cr.call(composer);/* signs are set while a picture is drawn; nothing is painted here */__step(1);const c=cityAt(RO.x,RO.z,-1,true),N1=QV.nav,s1=N1?N1.C[N1.pi]+(N1.C[N1.pi+1]-N1.C[N1.pi])*(N1.u||0):0,beside=(!c||c.d>c.road.w/2+5)&&!(N1&&N1.d<4&&s1>25);/* the way itself may cut a corner */
+  /* what each pointer says, as an angle from my own nose; left is positive */
+  const o={kind,x:RO.x|0,z:RO.z|0,h:+RO.h.toFixed(2),beside},say={};const r=rot();if(r!==null)say.line=r;
+  /* painted: the first one before me, seen in the picture */const U=FILM.city.turfU.uWay.value,A=[];for(let i=0;i<W.n;i++){const q=U[i],dx=q.x-RO.x,dz=q.y-RO.z,d=Math.hypot(dx,dz);if(d<45&&Math.abs(angDiff(Math.atan2(dx,dz),RO.h))<.5)A.push([d,angDiff(q.z,RO.h)])}A.sort((a,b)=>a[0]-b[0]);if(A[0])say.road=A[0][1];
+  const pl=scene.getObjectByName('way_goal');if(pl&&pl.visible&&W.edge)say.sign=W.edge===2?0:-W.edge*Math.PI/2;const ov=scene.getObjectByName('way_over');o.over=!!(ov&&ov.visible);if(o.over)say.over=angDiff(W.overH,RO.h);
+  o.line=document.querySelector('#hd46 span').textContent;o.say=Object.fromEntries(Object.entries(say).map(([k,v])=>[k,deg(angDiff(v,0))]));o.bad=[];
+  const K=Object.keys(say);for(let i=0;i<K.length;i++)for(let j=0;j<i;j++)if(Math.abs(angDiff(say[K[i]],say[K[j]]))>1.05)o.bad.push(K[j]+'/'+K[i]);
+  const lr=/^(?:Bear|Turn) (left|right)/i.exec(o.line);if(lr&&say.line!=null&&Math.sin(say.line)*(lr[1].toLowerCase()==='left'?1:-1)<.2)o.bad.push('word/line');
+  if((beside||kind==='against')&&!o.over)o.bad.push('no way back');if(!beside&&/on|bend/.test(kind)&&o.over)o.bad.push('arrow over the car though on the way');out.push(o)}
+ return JSON.stringify(out)})()`;
+srv.listen(0, async () => { const t0 = Date.now(), b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }); let E = [];
+  const R = (await Promise.all([7, 1234, 77].map(async seed => { const g = await open(b, '', true); await city(g); const r = JSON.parse(await g.ev(LOOK.replace('__SEED', seed).replace('__N', process.env.N || 22))); E.push(...g.errs); return r; }))).flat(), T = R.filter(r => !r.skip), bad = T.filter(r => r.bad.length), C = {};
+  for (const r of bad) for (const k of r.bad) C[r.kind + ': ' + k] = (C[r.kind + ': ' + k] || 0) + 1; if (process.env.V) for (const r of bad) console.log(JSON.stringify(r)); const n = {}; for (const r of T) n[r.kind] = (n[r.kind] || 0) + 1;
+  console.log(`${T.length} places ${JSON.stringify(n)}, ${bad.length} with a fault`, C); if (E.length) console.log('ERRORS', [...new Set(E)].slice(0, 3).join('\n')); console.log(bad.length || E.length ? 'RED' : 'green', Math.round((Date.now() - t0) / 1000), 's'); await b.close(); srv.close(); process.exit(bad.length || E.length ? 1 : 0); });
