@@ -62,7 +62,7 @@ const FRM=window.FRM={WAY:1.5,TW:4.5,TF:2.2,REACH:795,PASS:/[?&]pass=1/.test(loc
   /* a new formation: whoever is left takes the nearest place of it */
   seat(e,L){let b=-1,v=1e9;if(this.big(e)){e.al.s=6+[0,1,2].find(i=>!L.some(o=>o!==e&&o.al.s===6+i));return;}const t=G.t-this.t0+1;for(let i=0;i<this.slots();i++){if(L.some(o=>o!==e&&o.al.s===i))continue;const p=this.place(i,t),c=Math.hypot(p[0]-e.x,(p[1]-e.y)*1.5);if(c<v){v=c;b=i;}}e.al.s=b;},
   /* the first target: whoever is on its way to me, otherwise the way of the formation */
-  mark(L){if(EVS.run){if(this.tgt!==EVS.run){this.tgt=EVS.run;this.tt=G.t;}return;}   // the runaway is the first target
+  mark(L){if(EVS.shut){const c=EVS.k==='mir'?EVS.mir&&EVS.mir.open?EVS.mir:null:EVS.k==='pick'?EVS.took?null:EVS.box.find(e=>!e.dead&&e.x<W-60&&EVS.line(e))||null:EVS.k==='guard'?(EVS.gf.filter(e=>!e.dead&&e.hp>0&&e.x<W-20).sort((x,y)=>x.x-y.x)[0]||null):null;if(this.tgt!==c){this.tgt=c;this.tt=G.t;}return;}   // cargo: the frame shows which one my line opens; chase: the rings lead
     if(EVS.k==='dark'&&EVS.age()>.5){const h=L.find(e=>e.arm&&e.al.ph!=='out')||null;if(h!==this.tgt){this.tgt=h;this.tt=G.t;}return;}   // in the dark only the one that lights up
     const A=L.filter(e=>e.al.ph!=='out'&&e.x<W-130&&e.x>P.x+(e.al.ph==="pass"?20:70)),hot=A.find(e=>/tell|charge|sweep|pass/.test(e.al.ph));let c=this.tgt;if(c&&!A.includes(c)&&!(c.carP||c.carC))c=null;if(c&&(c.carP||c.carC)&&(A.length||c.dead||c.hp<=0))c=null;
     if(hot){if(c!==hot){this.tgt=hot;this.tt=G.t;}return;}
@@ -70,8 +70,9 @@ const FRM=window.FRM={WAY:1.5,TW:4.5,TF:2.2,REACH:795,PASS:/[?&]pass=1/.test(loc
     const C=CARC()&&S1F.CAR.c;if(C&&C.x<W-60&&!A.length){this.tgt=C.open?C:C.pl.includes(this.tgt)&&S1F.CAR.alive(this.tgt)?this.tgt:C.pl.find(e=>S1F.CAR.alive(e))||null;return;}   // the carrier alone: its guns one by one, then the core
     let b=null,v=1e9;for(const e of A){let q=e.x+(e.al.ph==='in'?150:0)-(e.ldr?220:0)+Math.abs(e.y-P.y)*.25-(e.arm||e.al.fs>0?170:0);if(e===c&&hold<9)q+=400;if(q<v){v=q;b=e;}}
     if(b!==this.tgt){this.tgt=b;this.tt=G.t;}else if(b)this.tt=G.t;},
+  /* from stage 6 on the waves load 1.3 times as fast: the events take a third of the time. More does not make the robot of story-sim be hit more (tried 1.45 and 2.3): it is hit by the laser walls of counter.js */
   gun(e,k,dt){const a=e.al;if(!AL.K[e.type])return;   // the kinds of later stages keep their own guns
-    AL.gun(e,a,k,dt*(EVS.run?.35:EVS.k==='dark'?1.5:e===this.tgt?2.3:e.wv.fr?.75:.85));},
+    AL.gun(e,a,k,dt*(ST.n>=6&&EVS.ON?1.3:1)*(EVS.k==='dark'?1.5:e===this.tgt?2.3:e.wv.fr?.75:.85));},
   tick(dt){if(!running||G.dead||ST.over||!dt)return;
     const p=AL.pv;if(p.t){p.vx+=((P.x-p.x)/dt-p.vx)*Math.min(1,dt*6);p.vy+=((P.y-p.y)/dt-p.vy)*Math.min(1,dt*6);}p.x=P.x;p.y=P.y;p.t=1;
     for(const e of G.en){if(e.al)continue;if(e.wv||this.free(e))this.start(e);}
@@ -114,7 +115,7 @@ const FRM=window.FRM={WAY:1.5,TW:4.5,TF:2.2,REACH:795,PASS:/[?&]pass=1/.test(loc
 const CARC=()=>window.S1F&&S1F.CAR.c&&!S1F.CAR.c.dead;
 {const t0=AL.tick;AL.tick=function(dt){if(!FRM.on())return t0.call(this,dt);return FRM.tick(dt);};}
 /* stages 7 and up: at most CAP foes are in the street at once, where the old view sent up to 19; the goals that count kills and points shrink by the same share as the kills a minute do (measured with story-sim: 1.4 a second before, .85 now), so a stage lasts as long as before */
-FRM.KG=EVS.ON?.44:.52;FRM.SG=EVS.ON?.44:.52;{const sl=ST.setLevel;ST.setLevel=function(n){const r=sl.apply(this,arguments);if(FRM.on()&&!WV.on()){if(this.kv)this.kv=Math.max(8,Math.round(this.kv*FRM.KG/5)*5);if(this.sv)this.sv=Math.round(this.sv*FRM.SG/5000)*5000;}return r;};}
+FRM.KG=EVS.ON?.40:.52;FRM.SG=EVS.ON?.40:.52;{const sl=ST.setLevel;ST.setLevel=function(n){const r=sl.apply(this,arguments);if(FRM.on()&&!WV.on()){if(this.kv)this.kv=Math.max(8,Math.round(this.kv*FRM.KG/5)*5);if(this.sv)this.sv=Math.round(this.sv*FRM.SG/5000)*5000;}return r;};}
 {const g0=WV.goal;WV.goal=function(){const r=g0.apply(this,arguments);if(WV.on()&&!SL.on()&&FRM.is&&AL.FAR&&ST.def.goal.k==='kill')ST.kv=Math.max(8,Math.round(ST.kv*.78));return r;};}   // stages 4 to 6: tougher foes, fewer kills; here, because this function sets the number last
 /* and as fewer foes fall, each leaves more: a second try at the weapon level and at the repair of kill() (b.js), so a stage pays as many as before */
 NR.on('kill',o=>{const e=o&&o.e;if(!e||!e.wv||!e.wv.fr||G.boss)return;const put=t=>G.pk.push({t,x:e.x,y:e.y,vx:-20,vy:0,bob:0});if(WP.canGain()&&GX()<.035)put('up');else if(P.hp<P.max&&GX()<.012*healK())put('hp');});
