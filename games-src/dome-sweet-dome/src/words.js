@@ -18,7 +18,7 @@ function cost(q) { return { coins: 'Pay ' + n(q.n, 'coins'), meals: 'Spend ' + n
 function may(q) { // the question in at most 7 words; if the gain does not fit it stands beside the card's name (gain)
   if (q.home) return 'Take a building back?'; if (q.res === 'raze' && !q.then.length) return 'Close a building, or ' + steps(q.or) + '?'; var c = cost(q), t = c + (q.then.length ? ' for ' + steps(q.then) : ', or ' + steps(q.or)) + '?'; return short(t) ? t : c + '?'; }
 function short(t) { return t.split(' ').length < 8; }
-function gain(q, p, crates, card) { if (q.k === 'raze') return (card ? card.name + ' takes ' + q.n + '. ' : '') + (p.people ? 'Only ' + p.people + (p.people > 1 ? ' have' : ' has') + ' no house.' : 'All have a house.'); if (q.k === 'place' && !crates) return 'Trade crates later for more.'; return q.k === 'may' && !q.home && q.then.length && !short(cost(q) + ' for ' + steps(q.then) + '?') ? 'You get: ' + steps(q.then) : ''; }
+function gain(q, p, crates, card) { if (q.k === 'raze') return (card ? card.name + ' takes ' + q.n + '. ' : '') + (p.people ? 'Only ' + p.people + (p.people > 1 ? ' have' : ' has') + ' no house.' : 'All have a house.'); if (q.k === 'place' && !crates) return 'Many buildings trade a crate for coins, meals or people.'; return q.k === 'may' && !q.home && q.then.length && !short(cost(q) + ' for ' + steps(q.then) + '?') ? 'You get: ' + steps(q.then) : ''; }
 function line(q, S) { // the instruction: always a verb and the thing
   var G = S.G, p = G.p[0];
   function more(what, first, next, one) { if (what === 'discard' && one && S.more !== what) { var u = p.q[p.q.length - 1], m = u && u.d[0] === what && u.w === q.w ? u.d[1] + 1 : 1; if (m > 1 && p.hand.length <= m) { S.more = what; return p.hand.length === 2 ? 'Throw away both plans.' : 'Throw away all your plans.'; } } var t = p.q[p.q.length - 1], left = t && t.d[0] === what && t.w === q.w ? t.d[1] + 1 : 1; if (!first) return left; var again = S.more === what; S.more = left > 1 ? what : null; return again ? (left > 1 ? first.replace('#', left) : next) : left > 1 ? first.replace('#', left) : one; }
@@ -33,10 +33,11 @@ function line(q, S) { // the instruction: always a verb and the thing
 var LOST = ['# went out for fresh air.', '# have moved out. Upwards.', '# left without a note.', '# joined the view.', '# took the short way home.'], GOT = ['# moved in. They like soup.', '# more. Somebody find chairs.', '# arrived. Nobody told them.'];
 function cap(s) { return s[0].toUpperCase() + s.slice(1); }
 var WHY = { hiss1: '# have found the leak.', hiss2: '# have found the leak.', queue: '# lost their place.', oops1: '# stood in the wrong place.', oops2: '# stood in the wrong place.', oops3: '# stood in the wrong place.', button: '# pushed the button.', wobble: '# held on to nothing.', lightsout: '# followed the wrong torch.', dinner: '# went elsewhere for dinner.' };
+var CRATE = { cradles: '1 crate: 4 people', sunroof: '2 crates: people', drawer: '1 crate: 1 plan', spareparts: '1 crate: no Oops', fluff: '3 coins each, if lost', batteries: '1 crate: 4 coins', gaswell: 'more coins', stove: '1 crate: 4 meals', glassgardens: 'crates: no dinner' };   // short for the card's own words
 function after(id, d, turn) { // what the card did to me. d = my changes {people, coins, meals, plans, crates, built, lost}
   if (d.lost && d.people < 0) return 'Closed. ' + n(-d.people, 'people') + ' gone.'; if (d.built) return d.moved ? n(d.moved, 'people') + ' moved in.' : d.built + ' is open.';
   if (d.people < 0) return (WHY[id] || (K[id] && K[id].kind === 'helper' ? '# lost to ' + K[id].name + '.' : LOST[turn % LOST.length])).replace('#', n(-d.people, 'people')); if (d.people > 0) return GOT[turn % GOT.length].replace('#', n(d.people, 'people'));
   var L = ['coins', 'meals', 'plans', 'crates'].filter(function (k) { return d[k]; }).map(function (k) { return (d[k] > 0 ? '+' : '-') + n(Math.abs(d[k]), k); }); return L.length ? L.join(', ') + '.' : 'Nothing for you this time.';
 }
-return { KIND: KIND, ACT: ACT, n: n, step: step, steps: steps, line: line, may: may, gain: gain, cost: cost, after: after, cap: cap };
+return { KIND: KIND, ACT: ACT, n: n, step: step, steps: steps, line: line, may: may, gain: gain, cost: cost, after: after, cap: cap, crate: CRATE };
 })();

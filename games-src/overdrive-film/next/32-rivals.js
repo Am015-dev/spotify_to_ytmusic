@@ -20,7 +20,7 @@ if (!/[?&]rivals=0/.test(location.search)) {
 
   /* ---------- the racing line: the least bent way through the course inside its borders, solved coarse to fine; once per course and kind ---------- */
   const LINES = new WeakMap();
-  function lines(td) { let o = LINES.get(td); if (!o) LINES.set(td, o = { half: 0 }); const lim = TRK.open ? 5.5 : MARGIN - 1.2; if (o.half === lim) return o; o.half = lim;
+  function lines(td) { let o = LINES.get(td); if (!o) LINES.set(td, o = { half: 0 }); const lim = TRK.open ? 5.5 : MARGIN - (RV.edge ?? 1.2); if (o.half === lim) return o; o.half = lim;
     return Object.assign(o, solve(td.L, 6, d => (kAt(td, d - 2) + kAt(td, d) + kAt(td, d + 2)) / 3, () => [-lim, lim])); }
   /* the short way counts too, or he crosses the whole road between any two bends */ const SHORT = 1e-4;
   function solve(L, h, kf, edge) { const n = Math.round(L / h / 8) * 8, st = L / n, o = { n, st }, k = new Float64Array(n), E = []; for (let i = 0; i < n; i++) { k[i] = kf(i * st); E.push(edge(i)); }
