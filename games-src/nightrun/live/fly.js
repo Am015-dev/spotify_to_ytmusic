@@ -7,7 +7,7 @@
   try {
     const gl = c.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: still }); if (!gl) throw Error('no WebGL2');
     const fit = () => { const r = q('dpr', Math.min(devicePixelRatio || 1, 3)); c.width = Math.round(innerWidth * r); c.height = Math.round(innerHeight * r); }; fit(); addEventListener('resize', fit);
-    const T0 = performance.now(), w = L.world(gl), surf = await L.surf(gl, { n: q('n', 1024) }), light = await L.light(gl, w); L.start(gl, w, surf, light, { scale: q('k', .62), samples: q('ms', 4) });
+    const T0 = performance.now(), w = L.world(gl), surf = await L.surf(gl, { n: q('n', 1024) }), light = await L.light(gl, w); if (L.things) await L.things(w); L.start(gl, w, surf, light, { scale: q('k', .62), samples: q('ms', 4) });
     // my ship out of its plates; nose along +z
     const ship = PLATED.build ? PLATED.build('ship') : PLATED.get(gl, 'ship'); L.mover('ship', ship.v, 9, { pal: new Float32Array([.050, .042, .115, .10, .10, .12, .32, .31, .30, .035, .035, .04, .02, .022, .03, .9, 3.2, 5, 9, 4.2, 1.7, 6, 1, .4, .30, .06, .02, .03, .03, .03, .14, .11, .12, 3, .8, .2]) });
     const cars = L.cars(); cars.forEach((v, i) => L.mover('car' + i, v, 11));
