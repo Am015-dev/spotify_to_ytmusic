@@ -27,5 +27,5 @@ window.PDW = (function () {
       case 'cross': return 'Watch ' + R(e.who) + (e.way === 'finish' ? ' cross the finish!' : ' run back over it!');
     } return '';
   }
-  return { RACER: RACER, SEAT: SEAT, R: R, P: P, PL: PL, say: say, coin: coin, signed: function (n) { return n < 0 ? '\u2212' + -n : n ? '+' + n : '0'; }, face: function (i) { return window.PD_ART[i]; }, img: function (i, cls) { return '<img alt="" class="f ' + (cls || '') + '" src="' + window.PD_ART[i] + '">'; } };
+  return { RACER: RACER, SEAT: SEAT, R: R, P: P, PL: PL, say: say, coin: coin, signed: function (n) { return n < 0 ? '\u2212' + -n : n ? '+' + n : '0'; }, who: function (i) { return window.PD_SEAT ? '<i class="who" style="--c:' + SEAT[i].c + '"><img alt="" src="' + PD_SEAT[i] + '"></i>' : '<i style="background:' + SEAT[i].c + '">' + (i ? SEAT[i].n[0] : 'You') + '</i>'; }, face: function (i) { return window.PD_ART[i]; }, img: function (i, cls) { return '<img alt="" class="f ' + (cls || '') + '" src="' + window.PD_ART[i] + '">'; } };
 })();

@@ -63,7 +63,7 @@ assert os.system(f"{os.environ['BPY']} {os.path.dirname(os.path.abspath(__file__
 if MAN.get('shut'): k = np.repeat(~(head & (P[I][:, 1] > 1.565)).reshape(-1, 3).any(1), 3); rec = rec[k]   # nothing under a closed helmet
 nb = len(rec); rec = np.r_[rec, x]; near = len(rec)
 # the light body for shadow, mirror and far away: wear-far.py (Blender)
-np.savez(tmp + 'near.npz', gear=np.arange(near) >= nb, **{k: rec[k] for k in rec.dtype.names}); assert os.system(f"{os.environ['BPY']} {os.path.dirname(os.path.abspath(__file__))}/wear-far.py {tmp} {2600 if name == 'kai' else 2200}") == 0
+np.savez(tmp + 'near.npz', gear=np.arange(near) >= nb, **{k: rec[k] for k in rec.dtype.names}); assert os.system(f"{os.environ['BPY']} {os.path.dirname(os.path.abspath(__file__))}/wear-far.py {tmp} {2400 if name == 'kai' else 1800}") == 0
 q = np.load(tmp + 'far.npz'); x = np.zeros(len(q['p']), rec.dtype)
 for k in ('p', 'n', 's', 'uv', 'b', 'w'): x[k] = q[k]
 rec = np.r_[rec, x]
