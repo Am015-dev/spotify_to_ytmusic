@@ -47,7 +47,10 @@
   "games-src/nightrun/film/street-people-a.js": 652142,
   "games-src/nightrun/film/street-people-b.js": 557679,
   "games-src/nightrun/sweep.js": 160000,
-  "games-src/overdrive-film/next/45-race-town-data.js": 421391,
+  "games-src/overdrive-film/next/45-race-town-data.js": 246228,
+  "games-src/overdrive-film/next/45-race-town-sky.js": 138444,
+  "games-src/overdrive-film/next/45-race-town.js": 124352,
+  "games-src/overdrive-film/next/87-scans.js": 579904,
   "games-src/short-fuse/kit/kit.js": 172201,
   "games-src/thornbound/game/src/engine.js": 133661,
   "games-src/thornbound/kit/kit.js": 207583
@@ -364,8 +367,10 @@
    "xw/hulls.js",
    "xw/hulls-late.js",
    "xw/film-plates.js",
+   "xw/film-hulls.js",
    "xw/film-ships.js",
    "xw/film-act.js",
+   "xw/film-blast.js",
    "xw/film-near.js",
    "xw/net.js",
    "xw/shell.js",
@@ -1129,6 +1134,7 @@
    "hoardbreakers/src/peak-mon.js",
    "hoardbreakers/src/fern-crew.js",
    "hoardbreakers/src/fern-mon.js",
+   "hoardbreakers/src/scan2d.js",
    "hoardbreakers/src/mountain.js",
    "hoardbreakers/src/tiles.js",
    "hoardbreakers/src/road.js",
@@ -1281,6 +1287,27 @@
    "fireside-rings/src/look3d.js"
   ],
   "rumpus-cup": [],
+  "dome-sweet-dome": [],
+  "crumb-robbery": [
+   "crumb-robbery/engine.js",
+   "crumb-robbery/ai.js",
+   "crumb-robbery/src/main.js"
+  ],
+  "pancake-derby": [
+   "pancake-derby/engine.js",
+   "pancake-derby/ai.js",
+   "pancake-derby/src/scn.js",
+   "pancake-derby/src/words.js",
+   "pancake-derby/src/sound.js",
+   "pancake-derby/src/brain.js",
+   "pancake-derby/src/dock.js",
+   "pancake-derby/src/cards.js",
+   "pancake-derby/src/play.js",
+   "pancake-derby/src/first.js",
+   "pancake-derby/src/rules.js",
+   "pancake-derby/src/title.js",
+   "pancake-derby/src/table3d.js"
+  ],
   "mainhattan-nightrun": [
    "nightrun/parts/render/bg.js",
    "nightrun/parts/render/draw.js",

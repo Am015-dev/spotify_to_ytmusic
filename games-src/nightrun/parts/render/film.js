@@ -77,7 +77,9 @@ const FILMV=window.FILMV=(()=>{
   NR.on('hurt',()=>{F.hq=1;});NR.on('graze',()=>{let d=1e9;for(const b of G.eb){const q=Math.hypot(b.x-P.x,b.y-P.y);if(q<d&&b.g){d=q;F.gz={x:b.x,y:b.y,vx:b.vx,vy:b.vy};}}});
   // the edge of the screen on the side the shot came from glows red (Settings > Flash intensity)
   const red=t=>{const a=t-F.hurt,k=a>=0&&a<.55?(1-a/.55)**1.5*(SET.flash===0?0:SET.flash===1?.6:1):0;if(!k&&!ed)return;if(!ed){ed=document.createElement('div');ed.id='hitEdge';ed.style.cssText='position:absolute;inset:0;pointer-events:none;opacity:0;z-index:2';frame.append(ed);lay();}
-    if(k&&ed._t!==F.hurt){ed._t=F.hurt;const m=Math.max(Math.abs(F.side[0]),Math.abs(F.side[1]))||1;ed.style.background='radial-gradient(ellipse '+(Math.abs(F.side[0])>Math.abs(F.side[1])?'22% 75%':'75% 20%')+' at '+(50+50*F.side[0]/m)+'% '+(50+50*F.side[1]/m)+'%,#ff2a2ad0,#ff202070 50%,transparent)';}ed.style.opacity=k.toFixed(2);};
+    if(k&&ed._t!==F.hurt){ed._t=F.hurt;const m=Math.max(Math.abs(F.side[0]),Math.abs(F.side[1]))||1;{const g=(w,h,x,y)=>'radial-gradient(ellipse '+w+'% '+h+'% at '+x+'% '+y+'%,#ff2a2ad0,#ff202070 50%,transparent)',top=F.side[1]<0&&Math.abs(F.side[1])>=Math.abs(F.side[0]),old=!window.EVS||!EVS.ON;
+      ed.style.background=old?g(...(Math.abs(F.side[0])>Math.abs(F.side[1])?[22,75]:[75,20]),50+50*F.side[0]/m,50+50*F.side[1]/m):top?(g(5,30,0,42)+','+g(5,30,100,42)).replace(/#ff2a2ad0/g,'#ff2a2aa0'):g(...(Math.abs(F.side[0])>Math.abs(F.side[1])?[9,60]:[70,8]),50+50*F.side[0]/m,50+50*F.side[1]/m);}}   // from the front: both side edges glow, the lines of text at the top stay free
+    ed.style.opacity=k.toFixed(2);};
   const draw=(t,sh)=>{if(t<F.last){F.hits=[];F.n=0;F.eb=[];F.pb=[];F.hq=0;F.gz=null;F.hurt=-9;F.hp=P.hp;}F.last=t;const L=F.rows;L.length=0;if(F.cold.length&&!G.en.length&&!G.eb.length)F.A.warm([F.cold.shift()]);   // models are built one a picture, behind the title or between fights, not at first sight
    
     for(const e of G.en){const k=e.al&&e.al.ph==='wait'?'':F.has(e);if(!k)continue;let m=K.get(e);if(!m)K.set(e,m={id:++F.n,hp:e.hp,t:-1,vx:0,x:e.x,u:t,ph:e.ph||1});
