@@ -2,7 +2,7 @@
 from real import *
 from people import head,locks,gun,hands
 def kai():
-    m=Man();m.q=.525;TEAL=(70,255,205);NAVY=(40,52,72);PANT=(62,64,56);DARK=(32,34,40);WEB=(30,32,36);one=m.one
+    m=Man();m.q=.525;TEAL=(70,255,205);NAVY=(40,52,72);PANT=(62,64,56);DARK=(32,34,40);WEB=(30,32,36)
     S=[(-.105,1.43,.095),(-.03,1.500,.100),(.055,1.475,.105),(.115,1.385,.110),(.140,1.28,.116),(.132,1.17,.135),(.06,1.10,.172),(-.05,1.095,.170),(-.135,1.13,.120)]
     TP=lambda y:[m.J+A(.085*np.cos(t),y+.030*np.cos(t),.082*np.sin(t)) for t in np.linspace(0,2*np.pi,13)]
     thigh=lambda q:sum(press(q,TP(y),.015,.0055) for y in(-.115,-.200))*(q[:,2]>0)
@@ -11,11 +11,8 @@ def kai():
     tr=[(.915,0,.124,.134,.178),(.935,0,.134,.144,.188),(.965,0,.146,.152,.198),(1.0,.002,.148,.148,.196),(1.05,.003,.144,.136,.184),(1.14,.004,.134,.120,.168),(1.24,.004,.136,.122,.174),(1.33,.002,.132,.124,.180),(1.40,-.004,.116,.118,.170),(1.45,-.012,.094,.104,.130),(1.49,-.014,.082,.090,.094),(1.515,-.014,.076,.082,.084)]
     sl=[(0,.076,.079,.072),(.07,.074,.077,.072),(.16,.068,.070,.066),(.25,.064,.067,.063),(.30,.064,.064,.062),(.38,.064,.065,.062),(.44,.064,.066,.062),(.475,.060,.061,.058),(.495,.048,.048,.047),(.515,.040,.040,.040)]
     throat=lambda p,d:cut(d,np.maximum(np.abs(p[:,2])-.052*ss(1.33,1.47,p[:,1]),np.maximum(1.33-p[:,1],.030-p[:,0])),.004)
-    F=jacket(m,NAVY,tr,sl,8800,1,LEATHER,strap=S,heavy=1.55,cutaway=throat);m.add('shirt',lambda p:np.maximum(loft(p,[(y,x,a-.013,b-.013,z-.013) for y,x,a,b,z in tr],2.35),np.maximum(.02-p[:,0],1.30-p[:,1])),(0,1.28,-.1),(.17,1.53,.1),.011,200,one(CH),(38,42,46),CLOTH);wc=m.wC;F0=m.fS;hem=lambda v:(CH,HIP,.0)
-    rib=lambda p:.0016*np.cos(np.arctan2(p[:,2]*.72,p[:,0])*78);HE=lambda p:loft(p,[(.85,0,.129,.139,.182),(1.0,0,.129,.139,.182)],2.35)
-    m.add('hem',lambda p:np.maximum(HE(p)+rib(p),np.abs(p[:,1]-.900)-.021),(-.2,.87,-.22),(.2,.93,.22),.0072,820,hem,(30,38,52),CLOTH)
-    def cu(p):q=side(p);v=q-m.S;t=v@m.a;v=v-t[:,None]*m.a;r=np.linalg.norm(v,axis=1);an=np.arctan2(v@m.Z,v@X);return np.maximum(r-.0425+.0013*np.cos(an*30),np.abs(t-.512)-.019)
-    o=m.S+m.a*.512;m.add('cuff',cu,(-.06,o[1]-.06,-o[2]-.06),(.06,o[1]+.06,o[2]+.06),.0062,560,lambda v:(np.where(v[:,2]>0,FR,FL),)*2+(1.,),(30,38,52),CLOTH)
+    F=jacket(m,NAVY,tr,sl,8800,1,LEATHER,strap=S,heavy=1.55,cutaway=throat);m.add('shirt',lambda p:np.maximum(loft(p,[(y,x,a-.013,b-.013,z-.013) for y,x,a,b,z in tr],2.35),np.maximum(.02-p[:,0],1.30-p[:,1])),(0,1.28,-.1),(.17,1.53,.1),.011,200,one(CH),(38,42,46),CLOTH);wc=m.wC;F0=m.fS;hem=HEM
+    HE=ribhem(m,(30,38,52),(.133,.142,.188),.896,.024);cu=ribcuff(m,(30,38,52))
     hands(m,(206,152,122),(30,32,38),1.0,.55,900)
     for s in(1,-1):   # glove: strap with a plate, a pad on every knuckle
         M=A(1,1,s);b=HR if s>0 else HL;W=m.W*M;a,Z=m.a*M,m.Z*M;R=np.stack([a,X,Z],1);m.add('glove',lambda p:np.maximum(np.abs((p-W)@a-.004)-.013,np.linalg.norm(p-W-((p-W)@a)[:,None]*a,axis=1)-.0375),W-.06,W+.06,.0055,200,one(b),(24,25,29),LEATHER)
@@ -67,7 +64,7 @@ def kai():
     # his piping: zip, hem, cuffs, two lines down each sleeve, collar, slanting pockets
     m.line(F,[(.15,.93,0),(.15,1.2,0),(.14,1.325,0)],.0032,wc,TEAL,step=.018)
     for s in(-1,1):seam(m,F,[(.15,.935,.012*s),(.15,1.2,.012*s),(.14,1.325,.012*s)],(24,30,42),wc,.0030)
-    an=np.linspace(0,2*np.pi,36)[:-1];m.line(HE,[(.129*np.cos(t),.916,.182*np.sin(t)) for t in an],.0030,hem,TEAL,closed=True)
+    an=np.linspace(0,2*np.pi,36)[:-1];m.line(HE,[(.133*np.cos(t),.914,.188*np.sin(t)) for t in an],.0030,hem,TEAL,closed=True)
     for s in(-1,1):
         q=lambda t,u,o,s=s:(m.S+m.a*t+X*u+m.Z*o)*A(1,1,s)
         m.line(F,[q(-.05,.004,.05),q(.0,.004,.075),q(.10,.004,.075),q(.20,.004,.07),q(.28,.004,.065),q(.38,.004,.06),q(.475,.004,.055)],.0034,wc,TEAL,step=.017)
