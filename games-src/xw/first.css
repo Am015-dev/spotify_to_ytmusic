@@ -14,3 +14,5 @@
 
 /* the round badge keeps its own width: it lay over the Ships button on the owner's phone */
 html.ph.ph-p:not(.ph-big) .gx-bar #phchip{flex:0 0 auto;max-width:calc(100vw - 284px);box-sizing:border-box}html.ph.ph-p:not(.ph-big) .gx-bar #phchip[data-stage]::before{white-space:normal;line-height:1.05}
+
+body:has(#nacard) #bfban{visibility:hidden}/* one card at a time */
