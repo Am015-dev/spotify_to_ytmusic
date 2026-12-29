@@ -39,6 +39,7 @@ const barH=()=>{const e=[...btns.children].pop()||hint;return bar.hidden?0:Math.
 const les=()=>typeof GXST!=='undefined'&&!!GXST.active();
 const dockTop=()=>R.classList.contains('gxst-dock-top')?parseFloat(R.style.getPropertyValue('--gxst-dock-h'))||0:0;   // the lesson card above the board
 function fit(pts,minW){if(!v3()||!pts.length)return;const C=V3.cam,cam=V3.camera,from=Object.assign({},C);const c=V3.r.domElement,Wd=c.clientWidth,Ht=c.clientHeight;
+  if(cam.view||cam.fov!==26){cam.clearViewOffset();cam.fov=26;cam.updateProjectionMatrix()}/* the near camera may still be on its way back: the table is measured with its own lens */
   const dh=dockTop();
   const tp=Math.max((WIDE()?64:50)+(G&&G.ms&&!WIDE()?Math.max(22,(e=>e&&!e.hidden?e.offsetTop+e.offsetHeight-60:0)($('bfms'))):0),dh+6),bt=tray()+(WIDE()?0:12)/* a ship's ring is wider than its hull */,sd=WIDE()?6+Wd*.165:8;
   let a=1e9,b=-1e9,d=1e9,e=-1e9;for(const p of pts){a=Math.min(a,p.x);b=Math.max(b,p.x);d=Math.min(d,p.y);e=Math.max(e,p.y)}
@@ -326,10 +327,11 @@ function rollRow(faces,k,key){const P=BF.seen&&BF.seen.key===key?BF.seen:(BF.see
 function diceBox(A,res){const a=ship(A.a),d=ship(A.d);const r=res?{hits:0,crits:0}:preview(A);const rolled=!!(A.def&&A.def.length)||A.step!=='amod';const key=G.round+A.a+A.d;
   const c=(L,f)=>(L||[]).filter(x=>x===f).length,D=(res||A).dice||[],E=(res||A).def||[],h0=c(D,'hit')+c(D,'crit'),ev=c(E,'evade'),pl=(n,w)=>n+' '+w+(n===1?'':'s');
   const ar=rollRow(D,'atk',key),dr=rollRow(E,'def',key),late=performance.now()-(BF.seen.t||0)<150&&!res?' late':'';
-  let out;if(res){const w=res.dead?'destroyed!':res.dmg?`${res.dmg} damage`:'no damage';out=`<b class="${res.dead?'kill':res.dmg?'hit':'miss'}">${pl(h0,'hit')} − ${pl(ev,'dodge')} = ${w}</b>`}
-  else if(!rolled)out=`<b class="hit">${pl(h0,'hit')}</b>`;else out=`<b class="${r.hits+r.crits?'hit':'miss'}">${pl(h0,'hit')} − ${pl(ev,'dodge')} = ${r.hits+r.crits} damage</b>`;
-  return `<div class="bfd-r atk"><span class="who"><b class="${mineS(a)?'y':'e'}">${esc(shortName(a))}</b>attack</span><div class="dice">${ar||'<i class="muted">no dice</i>'}</div></div>
-  <div class="bfd-r def"><span class="who"><b class="${mineS(d)?'y':'e'}">${esc(shortName(d))}</b>dodge</span><div class="dice">${dr||(rolled?'<i class="muted">no dice</i>':'<i class="muted">rolls next</i>')}</div></div>
+  let out;if(res){const w=res.dead?'destroyed!':res.dmg?`${res.dmg} damage`:'no damage';out=`<b class="${res.dead?'kill':res.dmg?'hit':'miss'}">${pl(h0,'hit')} − ${pl(ev,'dodge')} = ${w}${res.dmg>Math.max(0,h0-ev)?' (hard hit)':''}</b>`}
+  else if(!rolled)out=`<b class="hit">${pl(h0,'hit')}</b>`+(c(D,'focus')&&!a.focus?`<small class="eyes">An eye hits only with a focus token</small>`:c(D,'focus')?`<small class="eyes">Spend focus: each eye becomes a hit</small>`:'');else out=`<b class="${r.hits+r.crits?'hit':'miss'}">${pl(h0,'hit')} − ${pl(ev,'dodge')} = ${r.hits+r.crits} damage</b>`;
+  const B1=A.bonus,rg=A.rg,why=t=>t?`<i class="why">${t}</i>`:'',wa=B1&&rg===1?'+1 close':'',wd=[B1&&rg===3?'+1 far':'',A.obs?'+1 cover':''].filter(Boolean).join(', ');if(!res)BF.seen.why=[wa,wd];const [xa,xd]=res?BF.seen.why||['','']:[wa,wd];/* why there are more dice than the card says */
+  return `<div class="bfd-r atk"><span class="who"><b class="${mineS(a)?'y':'e'}">${esc(shortName(a))}</b>attack${why(xa)}</span><div class="dice">${ar||'<i class="muted">no dice</i>'}</div></div>
+  <div class="bfd-r def"><span class="who"><b class="${mineS(d)?'y':'e'}">${esc(shortName(d))}</b>dodge${why(xd)}</span><div class="dice">${dr||(rolled?'<i class="muted">no dice</i>':'<i class="muted">rolls next</i>')}</div></div>
   <div class="bfd-out${late}">${out}</div>`}
 // on a wide table the tray stands in the middle, or the nearest free place when the shooter or the target stands there; it keeps its place for the whole shot
 function placeDice(a,d){if(!WIDE()){dice.style.top=dice.style.left='';return}let w=720,h=320;const k=[G.round,a.id,d.id].join(),F=window.XWF&&XWF.on,n=F?350:410,Wd=ov.clientWidth,Ht=ov.clientHeight-136,x0=Wd*.165+10;
@@ -464,6 +466,7 @@ function loop(){requestAnimationFrame(loop);if(!BF.on||!ov||ov.hidden||!v3()||!G
   if(glide){cam.position.copy(sp0);cam.quaternion.copy(sq0);cam.updateMatrixWorld()}
   svg.setAttribute('viewBox',`0 0 ${Wd} ${Ht}`);for(const p of BF.paths){const d=p.pts.map((q,i)=>{const v=px(q.x,q.y,p.h);return (i?'L':'M')+v[0].toFixed(1)+' '+v[1].toFixed(1)}).join('');if(p.el._d!==d){p.el._d=d;p.el.setAttribute('d',d)}}
   ov.style.setProperty('--tray',tray()+'px');
+  if(bar)ov.style.setProperty('--nbar',(WIDE()?bar.offsetHeight:Math.min(tray(),barH()+(dice.hidden?(e=>e&&!e.hidden?e.offsetHeight:0)($('bfside')):dice.offsetHeight)+16))+'px');/* near camera: table.css */
   if(!dice.hidden){const k=WIDE()?1:Math.min(1,(tray()-barH()-6)/dice.offsetHeight);dice.style.transform=k<1?`scale(${k.toFixed(3)})`:''}   // phone: the dice never reach up over the buttons
  ov.style.setProperty('--dbar',(bar?bar.offsetHeight:70)+'px');
   if(BF.fing&&document.body.contains(BF.fing)&&BF.fing.offsetParent&&!BF.fing.querySelector('.msub,small')/* a button full of words: its colour marks it, a hand would cover them */&&!(window.GXH&&GXH.state().cur&&GXH.state().cur.kind==='bulb')){const b=BF.fing.getBoundingClientRect(),o=ov.getBoundingClientRect();fing.hidden=false;const L=b.left-o.left,T=b.top-o.top,low=T+b.height+34>o.height,cy=T+b.height/2;
