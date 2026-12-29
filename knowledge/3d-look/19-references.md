@@ -70,3 +70,8 @@ In a game the roll stays under 6 degrees while the player aims, more only in a d
 3. Two rounds without a better mark, or the same difference named twice: STOP. Not a third try with other numbers; write what you tried and choose another way (other camera, other technique, less in the picture) or hand it back.
 4. A fault that measuring shows as equal to the reference is closed.
 5. The owner's own picture of what they want, if they send one, comes before all of these.
+
+## THE TARGET FOR EVERY REAL LOOK, set G6 (owner, 29 Dec 01:03: his own choice, after "they are below 2, we live in 2027 not 1990")
+`python3 games-src/scripts/look-refs.py load <folder OUTSIDE the repo> top`: twelve official store pictures. The maker's own site forbids AI programs: never load anything from there. blow = weight and effort in face, neck, shoulder; night-neon-men, night-lounge, night-alley-crowd = Nightrun on foot: ONE strong colour of light per side, deep but readable dark, skin with sweat, cloth with weave and folds, many people with a reason; day-car, evening-car, mud-car = Overdrive for light, reflection and dirt (the bricks stay bricks); dusk-city = far city for the flight.
+It runs on a console with a hundred times the time and people; in a browser on a phone we aim at its LIGHT, SKIN, CLOTH, DENSITY and POSTURE in one near scene, never at its size.
+**Corrected 29 Dec 01:35 (owner: "I meant to use these to help you generate the codes"):** free scans and photo textures are REFERENCES. They are loaded outside the repo, looked at, measured, and the code is fitted to the measures (`games-src/orch/briefs/nightrun-fit.md`). Nothing of them goes into a game. Everything stays code only, as in the taxi and the space example.

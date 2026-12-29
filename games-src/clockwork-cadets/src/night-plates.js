@@ -4,7 +4,7 @@
   var T3 = THREE, HP = Math.PI / 2, PI = Math.PI, rnd = N.rnd, BR = '#b07a30', CU = '#a85526', DARK = '#1b1c20', WARM = '#ffc877', seed = 1;
   var tone = function (c, k) { return new T3.Color(c).multiplyScalar(k); };
   N.PIV = { okko: [[0, .5, 0], [0, 1.2, 0], [-.43, 1.06, 0], [.43, 1.06, 0], [-.19, .5, 0], [.19, .5, 0], [0, .9, .34]], dorrit: [[0, .5, 0], [0, 1.2, 0], [-.52, 1.04, 0], [.52, 1.04, 0], [-.22, .48, 0], [.22, .48, 0], [0, .86, .48]], fenja: [[0, .5, 0], [0, 1.2, 0], [-.46, 1.06, 0], [.46, 1.06, 0], [-.2, .5, 0], [.2, .5, 0], [0, .9, .36]], wexley: [[0, .5, 0], [0, 1.2, 0], [-.48, 1.02, 0], [.48, 1.02, 0], [-.2, .48, 0], [.2, .48, 0], [0, .86, .44]] };
-  N.PAINT = { okko: '#6a3fe0', dorrit: '#e6cf98', fenja: '#e23a72', wexley: '#5f7a78' }; N.STACK = { okko: [.24, 1.35, .26], dorrit: [-.3, 1.5, .3], fenja: [-.28, 1.5, .28], wexley: [0, 2.0, .06] };
+  N.PAINT = { okko: '#4b2ab4', dorrit: '#e6cf98', fenja: '#c22c5e', wexley: '#5f7a78' }; N.STACK = { okko: [.24, 1.35, .26], dorrit: [-.3, 1.5, .3], fenja: [-.28, 1.5, .28], wexley: [0, 2.0, .06] };
 
   /* one plate: the patch u0..u1, v0..v1 of the body f(u, v), lifted, thick, with a bevel; dot = rivets along the rim */
   function plate(h, col, f, u0, u1, v0, v1, o) {
@@ -69,10 +69,12 @@
   };
   N.suit = function (id) { seed = 1; var h = new N.Heap(); MAKE[id](h); return h.geo(); };
 
-  /* a wind-up beetle: wing cases of three sheets a side, collar, jaws, key */
-  N.beetle = function () { seed = 1; var h = new N.Heap(), f = dome(0, .13, .06, .32, .3, .4), g = dome(0, .14, -.3, .22, .19, .18), i; h.rough = 1; h.iron(.2).ball('#17181b', 0, .14, .04, .3, .2, .4, 9);
-    [-1, 1].forEach(function (s) { for (i = 0; i < 2; i++) { var a = s > 0 ? .14 + i * 1.45 : 2 * PI - .14 - (i + 1) * 1.45; h.paint(.25, .4); plate(h, tone('#b8401f', i ? .85 : 1.1), f, a, a + 1.45, .1, 1.42, { nu: 3, nv: 3, gap: .014, lift: .03 }); }
-      h.glow(7).ball('#ff3a14', s * .12, .22, -.44, .055, .055, .04, 7); h.iron(.2).tube('#a3a8ad', [[s * .08, .12, -.46], [s * .2, .1, -.58], [s * .07, .08, -.7]], .032, 5);
-      [-.18, .06, .3].forEach(function (z, k) { h.iron(.25).tube('#777d84', [[s * .24, .15, z], [s * .43, .27, z + (k - 1) * .08], [s * .53, .02, z + (k - 1) * .15]], .032, 4); }); });
-    h.brass(.2); plate(h, '#6e4c26', g, -HP - .4, HP + .4, .15, 1.2, { nu: 5, nv: 2, lift: .02 }); h.brass(.12).rod(BR, 0, .5, .1, .028, .028, .16, 0, 0, 0, 6); [-1, 1].forEach(function (s) { h.ring('#e2b056', s * .095, .61, .1, .07, .028, 0, 0, 0, 10); }); return h.geo(); };
+  /* a wind-up beetle: dark body, two wing cases a side, and ONE eye: a lamp in a collar on the head, seen from every side, so that a stranger counts lamps */
+  N.beetle = function () { seed = 1; var h = new N.Heap(), f = dome(0, .13, .1, .29, .3, .36), g = dome(0, .14, -.24, .2, .2, .17), i; h.rough = 1; h.iron(.2).ball('#17181b', 0, .14, .08, .27, .2, .35, 9);
+    [-1, 1].forEach(function (s) { for (i = 0; i < 2; i++) { var a = s > 0 ? .14 + i * 1.45 : 2 * PI - .14 - (i + 1) * 1.45; h.paint(.25, .4); plate(h, tone('#a81f14', i ? .8 : 1.15), f, a, a + 1.45, .1, 1.42, { nu: 3, nv: 3, gap: .016, lift: .035 }); }
+      h.iron(.2).tube('#a3a8ad', [[s * .1, .13, -.3], [s * .19, .1, -.45], [s * .06, .08, -.55]], .032, 5);
+      [-.14, .1, .32].forEach(function (z, k) { h.iron(.25).tube('#777d84', [[s * .22, .15, z], [s * .36, .3, z + (k - 1) * .08], [s * .42, .02, z + (k - 1) * .13]], .032, 4); }); });
+    h.brass(.2); plate(h, '#6e4c26', g, -HP - .4, HP + .4, .15, 1.2, { nu: 5, nv: 2, lift: .02 });
+    h.iron(.2).rod('#2a2c31', 0, .34, -.26, .1, .13, .12, 0, 0, 0, 10).ring('#e2b056', 0, .4, -.26, .115, .03, HP, 0, 0, 14); h.glow(6).ball('#ff4a12', 0, .44, -.26, .1, .11, .1, 12);
+    h.brass(.12).rod(BR, 0, .5, .16, .028, .028, .12, 0, 0, 0, 6); [-1, 1].forEach(function (s) { h.ring('#e2b056', s * .08, .58, .16, .06, .026, 0, 0, 0, 10); }); return h.geo(); };
 })(window.CCN);

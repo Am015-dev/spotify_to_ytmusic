@@ -17,6 +17,7 @@ Read this first, then your job. Where the job says something else, this page win
 12. No flat colour, no plain box, no paper flame, no lamp without a housing, nothing without wear, dirt, seams. Things have real sizes in metres.
 13. References of real games give only camera, size, fight and light colours (`19-references.md`), never a simpler surface.
 Marks: only by the scale at the top of `games-src/JUDGE.md` (our state of 29 Dec 01:00 = 2, a game of 2027 = 7 to 9). The judge gets that table and the three pictures.
+CODE ONLY everywhere (owner, 29 Dec 01:35): scans, photos and pictures of games are looked at and MEASURED outside the repo, the code is fitted to them; nothing of them goes into a game (`briefs/nightrun-fit.md`: the method).
 ## 3. Anything that moves or is played
 14. Weight: `2-movement.md`; people from recorded movement; cars lean, slide, dive. Judge strips of 8 pictures, never one still.
 15. Every button and pick-up answers in the same picture, is seen, heard, and changes a number that is measured.
