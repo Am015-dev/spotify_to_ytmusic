@@ -140,7 +140,11 @@ if(vColor.b<.0004){ vec3 lc=vec3(vColor.rg,.28*min(vColor.r,vColor.g)),lw=camera
     RO.grp.traverse(o => { const m = o.isMesh && o.geometry.type === 'TorusGeometry' && o.material; if (!m || !m.isMeshBasicMaterial) return; const k = Math.max(m.color.r, m.color.g, m.color.b); if (k > .8) m.color.multiplyScalar(.8 / k); }); };
 
   /* ---------- SEAT and LENS: 44-people-sizes.js made the driver as tall as a person and left the seat, so the whole head stood over the wing: the seat goes down into the body. The lens looked down on 5 m of bare road: my car stands lower in the picture now ---------- */
-  if (use('seat')) GB_piece = (f => function (t, c, M, L) { if (!/^drv/.test(t)) return f.apply(this, arguments); const a = M.length, b = L.length, r = f.apply(this, arguments); for (const [A, i] of [[M, a], [L, b]]) for (let k = i; k < A.length; k++) A[k].translate(0, -LC.seat, 0); return r; })(GB_piece); LC.seat = .9;
+  if (use('seat')) { const open = () => !(FILM.people && FILM.people.fit && FILM.people.fit.drop > 0);   /* under a roof 44- has found the right height itself */
+    GB_geo = (f => function () { const r = f.apply(this, arguments), D = r && r.m && r.m.userData.psD; if (D && !D.shut) D.y -= LC.seat; return r; })(GB_geo);   /* my own driver, who moves, is set by this place */
+    GB_piece = (f => function (t, c, M, L) { if (!/^drv/.test(t) || !open()) return f.apply(this, arguments); const a = M.length, b = L.length, r = f.apply(this, arguments); for (const [A, i] of [[M, a], [L, b]]) for (let k = i; k < A.length; k++) A[k].translate(0, -LC.seat, 0); return r; })(GB_piece); } LC.seat = 1.15;
+  /* 44- hides the driver that is part of the car by sinking him 20 m under the road: the game measures the car for its camera, found it 22 m tall and climbed 13 m up. What is sunk does not count; the lowest point is a tyre's */
+  CAM_prof = (f => function (host, F) { const P = f.apply(this, arguments); if (!P || P.g > -3) return P; const B = P.B.filter(q => q[1] > -3), y0 = F ? F.y : RO.y, m = host || pl.mesh.userData.m, v = new THREE.Vector3(); let g = 0; m.traverse(o => { if (!o.userData.r || !o.isMesh) return; o.getWorldPosition(v); g = Math.min(g, v.y - y0 - o.userData.r * o.matrixWorld.getMaxScaleOnAxis()); }); if (!B.length || g < -3) return P; const z0 = Math.max(P.z0, B[0][0] - .25), z1 = Math.min(P.z1, B[B.length - 1][0] + .25); return { z0, z1, g, top: P.top, B, L: z1 - z0, H: P.top - g }; })(CAM_prof);
   if (use('lens') && FILM.realLight) FILM.realLight.cam.pitch = 0;
 
   /* ---------- PAINT ---------- */
