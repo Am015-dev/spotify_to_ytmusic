@@ -1,3 +1,5 @@
+WITHDRAWN 29 Dec 02:00 by the owner: no precomputed film. Use nightrun-live.md.
+
 BINDING, read first: games-src/orch/WORKER-PLAYBOOK.md (15 rules; without its table in your report the work is not accepted).
 
 First: git fetch origin alex/brave-carson-rbpmlk && git merge. Read CLAUDE.md, games-src/JUDGE.md (scale at the top), knowledge/3d-look/18-code-only.md, 17-twelve-passes.md, 16-directing.md, 2-movement.md, 19-references.md; our own path tracers games-src/dome-sweet-dome/film/trace, games-src/crumb-robbery/real/trace.cpp, games-src/pancake-derby/real (the best parts may be reused); the example's README as text (github.com/ezjones/cab-9-chase and space-battle; read only, its program is never built or run here).
