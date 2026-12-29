@@ -291,7 +291,7 @@ document.addEventListener('keydown',e=>{if(e.target&&/INPUT|SELECT|TEXTAREA/.tes
   if(e.key==='Enter')click('#prompt .btn.primary');else if(e.key==='s'||e.key==='S')click('#prompt [data-a2="skip"],#prompt [data-w="skip"]');
   else if(/^[1-9]$/.test(e.key))click(`#prompt .acts button:nth-of-type(${e.key})`)});
 function startGame(mode,sortie,first){sidesOn();try{boot3D()}catch(e){}if(typeof NET!=='undefined'&&NET.on)netLeave(true);UI.info=false;UI.stats=false;UI.draft={};UI.pass=null;UI.sel=null;UI.sugCache=null;UI.autoSetup=false;UI.advOpen=false;
-  if(mode==='load'){const g=load();if(g){G=g;if(!['plan','over'].includes(G.phase)){G.phase='plan';G.step=1;alive().forEach(s=>s.dial=null);G.atk=null}refresh();return}}
+  if(mode==='load'){const g=load();if(g){G=g;if(!['plan','over'].includes(G.phase)){G.phase='plan';G.step=1;alive().forEach(s=>s.dial=null);G.atk=null}refresh();if(G.phase==='plan'&&SIDES().every(planDone))beginActivationLater();/* saved after Fly: the round must still be flown */return}}
   UI.mode=mode;const players=mode==='solo'?[{human:true},{human:false,lvl:UI.lvl}]:mode==='hot'||mode==='teams'?[{human:true},{human:true}]:mode==='team'?[{human:true},{human:false,lvl:UI.lvl}]:[{human:false,lvl:UI.lvl},{human:false,lvl:UI.lvl}];
   const squads=customSquads(),team=mode==='team'||mode==='teams';
   if(sortie!=null&&SORTIES[sortie]){const so=SORTIES[sortie];UI.mode='solo';
@@ -318,7 +318,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-badd],[dat
   if(t.dataset.badd){sq.push({p:t.dataset.badd,u:[]})}else sq.splice(+t.dataset.bdel,1);saveSquads();render()});
 document.addEventListener('change',e=>{const b=e.target.dataset.bslot;if(!b||UI.build==null)return;const [i,j]=b.split(':').map(Number);const en=UI.squads[UI.build][i];en.u[j]=e.target.value||null;en.u.length=Math.min(en.u.length,slotsOf(en).length);saveSquads();render()});
 const SAVE='na_save';
-function save(){try{if(G&&!(typeof NET!=='undefined'&&NET.on)&&G.phase==='plan')localStorage.setItem(SAVE,JSON.stringify(G))}catch(e){}}
+function save(){try{if(G&&!(typeof NET!=='undefined'&&NET.on)){if(G.winner)localStorage.removeItem(SAVE);/* a finished battle is not offered again */else if(G.phase==='plan')localStorage.setItem(SAVE,JSON.stringify(G))}}catch(e){}}
 function load(){try{const s=localStorage.getItem(SAVE);const g=s?JSON.parse(s):null;return g&&g.v===2?g:null}catch(e){return null}}// saves from older rules versions are ignored
 const _refresh=refresh;refresh=function(){_refresh();save()};
 if(typeof GX!=='undefined'){GX.init({key:'na'});GX.drawer('d-squads','Squads',$('roster'),true);GX.drawer('d-log','Battle log',$('log'));GX.drawer('d-build','Squad builder',$('bbody'),true);

@@ -8,6 +8,8 @@ var on = root.HBW && root.HBW.on && new URLSearchParams(location.search).get('fi
 /* a file that does not come: the drawing stands in, never an empty place */
 function drawn(k) { return HBP.canvas(PN.make(280, 280, function () { var s = old[k[0]](k[1], 100, 210, 0); return S.mon[k[0]] ? '<g transform="translate(200 0) scale(-1 1)">' + s + '</g>' : s; }, { vb: [-40, -25, 280, 280] }), 280, 280, 2); }
 function get(k) { return pics[k] = pics[k] || new Promise(function (ok) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { console.log('HBSCAN no picture ' + k); ok(drawn(k.split('-'))); }; i.src = 'models/scan/' + k + '.webp'; }); }
+/* what stands on the tiles (blender/props.py): fetched at once; the board waits for them (dungeon3d.js), six seconds at most. A file that does not come: its drawing */
+S.prop = {}; S.props = false; Promise.race([new Promise(function (r) { setTimeout(r, 6000); }), Promise.all('statue cart crate barrel chest gold books bell'.split(' ').map(function (k) { return new Promise(function (r) { var i = new Image(); i.onload = function () { S.prop[k] = i; r(); }; i.onerror = function () { console.log('HBSCAN no thing ' + k); r(); }; i.src = 'models/scan/' + k + '-prop.webp'; }); }))]).then(function () { S.props = true; });
 /* all pictures a drawing asks for: {name: image} */
 S.load = function (svg) { var L = {}, k = (svg.match(/data-fig="[^"]+"/g) || []).map(function (q) { return q.slice(10, -1); }); return Promise.all(k.map(function (q) { return get(q).then(function (i) { L[q] = i; }); })).then(function () { return L; }); };
 /* draw it: m = where, over = pieces that were drawn later and lie in front (the numbers on the second sheet of paper.js) */

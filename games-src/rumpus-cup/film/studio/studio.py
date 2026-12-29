@@ -4,7 +4,7 @@
    water WORK tall|wide           after set: the water alone -> media goes to WORK/art
    land WORK games/test/rumpus-lamp/lamp    gives them to the test page
    fx WORK spp                    foam, crumbs, number discs, bases
-   figs WORK ids spp [off] [poses]          every pose, both sides, shadow -> one sheet a figure in WORK/art and its numbers in WORK/art/lamp.json"""
+   figs WORK ids spp [off] [poses] [keep]   every pose, both sides, shadow -> one sheet a figure in WORK/art and its numbers in WORK/art/lamp.json"""
 import sys, os, json, subprocess, struct
 import numpy as np
 from PIL import Image, ImageFilter
@@ -71,16 +71,19 @@ def tall(pics, w):   # how high the sheet becomes when it is w wide
         if X + q.width > w: X = 0; Y += R + 2; R = 0
         X += q.width + 2; R = max(R, q.height)
     return Y + R
-def figs(ids, spp, off=0, poses=ALL):
+def figs(ids, spp, off=0, poses=ALL, keep=''):   # keep: a folder with finished sheets, my own side is taken from there and only the rival's is rendered
+    K_ = json.load(open(keep + '/lamp.json'))['f'] if keep else {}
     build(); os.makedirs(W + '/f', exist_ok=True); J = f'{ART}/lamp{off or ""}.json'
     for id in ids:
-        jobs = [(p, s) for p in poses for s in (0, 1) if (p, s) != ('card', 0)]; tag = lambda p, s: f'{W}/f/{id}{off}.{p}{s}'
+        jobs = [(p, s) for p in poses for s in (0, 1) if (p, s) != ('card', 0) and not (id in K_ and (p == 'card' or not s))]; tag = lambda p, s: f'{W}/f/{id}{off}.{p}{s}'
         [subprocess.run([BIN, 'fig', f'{W}/bin/{id}.bin', str(k), str(n), str(off)], input=''.join(f'{p} {s} {tag(p, s)}\n' for p, s in jobs if (p in BIG) == (k == 1)), text=True, check=True, stdout=subprocess.DEVNULL) for k, n in ((1, spp), (.72, max(9, spp * 2 // 3)))]; pics, out, hx, top = {}, {}, {}, 0; fx, fy = SHOT['figs'][3:]
+        if id in K_: o = K_[id]; sheet = Image.open(f'{keep}/f-{id}.webp').convert('RGBA'); top = o['top']; hx.update({n: v for n, v in o['h'].items() if n.endswith('0')}); mine = {n: r for n, r in o['p'].items() if n.rstrip('~').endswith('0')}; out.update({n: list(r) for n, r in mine.items()}); pics.update({n: sheet.crop((r[0], r[1], r[0] + r[2], r[1] + r[3])) for n, r in mine.items()})
         for p, s in jobs:
             k = 1 if p in BIG else .72; x, y, w, h, sx, sy, sw, sh = map(int, open(tag(p, s) + '.txt').read().split()); a = np.fromfile(tag(p, s) + '.raw', np.float32).reshape(h, w, 4); al = a[..., 3:]; c = curve(calm(a[..., :3] / np.maximum(al, 1e-3)), off); c = clean(c, al)
             im = Image.fromarray((np.clip(np.dstack([c, al]), 0, 1) * 255 + .5).astype(np.uint8)); n = p + str(s); pics[n] = im; out[n] = [0, 0, w, h, round(x / k - fx, 1), round(y / k - fy, 1), round(1 / k, 3)]
-            q = al[:max(4, h // 9), :, 0].sum(0); hx[n] = int(round((float((q * np.arange(w)).sum() / q.sum()) + x) / k - fx))
-            if p == 'stand': top = max(top, (fy - y / k) / 220 / .956)
+            q = al[:max(4, h // 9), :, 0].sum(0); hx[n] = 0 if p == 'card' else int(round((float((q * np.arange(w)).sum() / q.sum()) + x) / k - fx))
+            if s and p != 'card': hx[n] = -hx[p + '0']   # the rival's pennant is not his head
+            if p == 'stand' and not s: top = max(top, (fy - y / k) / 220 / .956)
             if p not in AIR:
                 q = np.clip(np.fromfile(tag(p, s) + '.sh', np.float32).reshape(sh, sw) * 1.12, 0, .93); X_, Y_ = np.meshgrid(np.arange(sw), np.arange(sh)); e = np.clip(np.minimum(X_, Y_) / 14., 0, 1) * np.clip((sh - 1 - Y_) / 14., 0, 1) * np.clip((sw - 1 - X_) / (.5 * sw), 0, 1)   # the long shadow of the low lamp fades out instead of being cut
                 si = Image.fromarray((np.dstack([0 * q + 10, 0 * q + 6, 0 * q + 12, q * e * 255])).astype(np.uint8)).filter(ImageFilter.GaussianBlur(.8)); b = si.getchannel('A').point(lambda v: 255 if v > 7 else 0).getbbox()
@@ -110,4 +113,4 @@ if __name__ == '__main__':
     if a[1] == 'set': setp(a[3], int(a[4]), int(a[5]) if len(a) > 5 else 0, float(a[6]) if len(a) > 6 else 1.)
     if a[1] == 'water': water(a[3])
     if a[1] == 'fx': fx(int(a[3]))
-    if a[1] == 'figs': figs(a[3].split(','), int(a[4]), int(a[5]) if len(a) > 5 else 0, a[6].split(',') if len(a) > 6 else ALL)
+    if a[1] == 'figs': figs(a[3].split(','), int(a[4]), int(a[5]) if len(a) > 5 else 0, a[6].split(',') if len(a) > 6 else ALL, a[7] if len(a) > 7 else '')
