@@ -252,7 +252,8 @@ function manPose(M,me,q,dt){if(!KN.length)knots();const m=me.B||(me.B={});m.x=me
   const T0=[-.15,1.40,0],D=m.pack||(m.pack={d:[0,0,0],v:[0,0,0],a:null,u:null}),lo=add(W,ap(Rc,sub([-.24,1.12,0],G.waist))),A=[X/sc+lo[0]*cf+lo[2]*sf,lo[1]+(yy||0)/sc,Z/sc-lo[0]*sf+lo[2]*cf],free=!jump&&D.a&&dt>0&&!fallen,u=free?sub(A,D.a).map(k=>k/dt):[0,0,0];
   if(free&&D.u)for(let j=0;j<3;j++)D.v[j]-=clamp(u[j]-D.u[j],-2.5,2.5)*.55;D.a=A;D.u=free?u:null;if(fallen||jump){D.d=[0,0,0];D.v=[0,0,0];}
   for(let i=0,n_=Math.max(1,Math.ceil(dt/.006)),h=dt/n_;i<n_&&dt>0;i++)for(let j=0;j<3;j++){D.v[j]+=(-D.d[j]*300-D.v[j]*9)*h;D.d[j]+=D.v[j]*h;}
-  const l=[D.d[0]*cf-D.d[2]*sf,D.d[1],D.d[0]*sf+D.d[2]*cf],r=ap(inv(Rc),l),p=clamp(-r[0]/.30,-.02,.34),w=clamp(r[2]/.34,-.24,.24);
+  const l=[D.d[0]*cf-D.d[2]*sf,D.d[1],D.d[0]*sf+D.d[2]*cf],r=ap(inv(Rc),l),tight=q.bl?.35:1,p=clamp(-r[0]/.30*tight,-.02,.34*tight),w=clamp(r[2]/.34*tight,-.24*tight,.24*tight);   // in a blow the straps are tight: the back turns 1000 degrees a second, the pack must not fly off it
+ 
   put(O,TAIL,mul(Rc,mul(rX(w),rZ(-p))),T0,add(add(W,ap(Rc,sub(T0,G.waist))),ap(Rc,[0,clamp(r[1]*.6,-.030,.030),0])));}
  else put(O,TAIL,TR_,G.org[TAIL],add(H,ap(Rh,sub(G.org[TAIL],G.org[HIP]))));
  // ---------- legs: knee from hip and ankle, it points where the foot points
