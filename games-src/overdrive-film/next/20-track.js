@@ -53,7 +53,8 @@ function Kit() { const cells = new Map(), tris = { n: 0 };
     flush(root, mat) { let calls = 0, n = 0; for (const L of cells.values()) { const N = L.c.length / 3, im = new THREE.InstancedMesh(G[L.ty], mat, N); im.instanceMatrix.array.set(L.m); im.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(L.c), 3); im.computeBoundingSphere(); im.castShadow = L.ty !== 'stud'; im.receiveShadow = true; im.matrixAutoUpdate = false; im.userData.tkShared = 1; im.name = 'tk-' + L.ty; root.add(im); calls++; n += N; tris.n += N * G[L.ty].attributes.position.count / 3; } return { calls, n, tris: Math.round(tris.n) }; } }; }
 
 /* ---- where may something stand? ---- */
-const isOpen = () => !!TRK.open, wallTop = () => isOpen() ? 1.2 : TRK.city === 'ath' ? 1.95 : 4.8, groundY = (x, z, y) => TRK.built ? FILM.built.h(x, z) : isOpen() ? y - 3 : TRK.city === 'ath' ? athH(x, z) : (z > RIVER[0] && z < RIVER[1] ? -7 : 0);
+const LOW = id => !/[?&](rtown=0|rtoff=[a-z]*[hw])/.test(location.search) && ['grand'].includes(id);   // 45-race-town.js: a low wall where its houses stand
+const isOpen = () => !!TRK.open, wallTop = () => isOpen() ? 1.2 : TRK.city === 'ath' ? 1.95 : LOW(TRK.id) ? 1.5 : 4.8, groundY = (x, z, y) => TRK.built ? FILM.built.h(x, z) : isOpen() ? y - 3 : TRK.city === 'ath' ? athH(x, z) : (z > RIVER[0] && z < RIVER[1] ? -7 : 0);
 /* level frame at s metres, x to the right: z points back at the driver, y straight up */
 function at(s, x, yaw = 0) { frameAt(TF, s, F1); A1.copy(F1.p).addScaledVector(F1.r, x); if (isOpen() && Math.abs(x) > 48) { const o = Math.abs(x); A1.y = F1.p.y + (o < 52 ? .3 * (o - 48) : 1.2); } const a = Math.atan2(-F1.t.x, -F1.t.z) + yaw; const m = new THREE.Matrix4().makeRotationY(a); m.setPosition(A1); return m; }
 const pos = m => ({ x: m.elements[12], y: m.elements[13], z: m.elements[14] });
