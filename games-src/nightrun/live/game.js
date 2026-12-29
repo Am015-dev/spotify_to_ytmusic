@@ -16,6 +16,6 @@
       const lines = cars.lines.map(l => ({ ...l, a: [l.a[0], l.a[1], l.a[2] - off], b: [l.b[0], l.b[1], l.b[2] - off] }));
       L.draw({ eye, at: eye.map((x, i) => x + f[i]), up: flip(v.up), fov: Math.atan(v.ty) * 360 / Math.PI, t, lamps, lines, cars: cars.list, only: true }, hulls.map(a => ({ m: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, ...live(a.p), 1], me: a.a.me, kind: '', size: a.m.len * a.z * .5 }))); },
     // the colour the signs beside my ship throw on its left and on its right side; k = the painted stretch of the old avenue, keeps a little of it where no sign stands
-    side: (d, k) => { const S = L.S, x = S.hero[0], c = k.map(v => v * .3); for (let i = 0; i < 4; i++) if ((S.np[i * 4] - x) * d > 0) for (let j = 0; j < 3; j++) c[j] += S.nc[i * 4 + j] * .16; const m = Math.max(...c, 1.4) / 1.4; return c.map(v => v / m); },
+    side: (d, k) => { const S = L.S, x = S.hero[0], c = k.map(v => v * .3); for (let i = 0; i < 4; i++) if ((S.np[i * 4] - x) * d > 0) for (let j = 0; j < 3; j++) c[j] += S.nc[i * 4 + j] * .16; const r = c[0]; if (r > c[2] && c[1] < r * .4) { const pink = c[2] > r * .32; c[1] = r * (pink ? .24 : .44); if (pink) { c[2] = r; c[0] = r * .5; } } /* no red here either, see KEEP in avenue-game.js */ const m = Math.max(...c, 1.4) / 1.4; return c.map(v => v / m); },
     tex: () => ({ c: L.S.b.t, d: L.S.a.d, ex: L.S.ex }), stat: () => L.S.stat };
 })();
