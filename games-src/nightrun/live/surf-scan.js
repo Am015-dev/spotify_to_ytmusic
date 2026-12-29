@@ -18,13 +18,14 @@ SCAN.LIB=`const float SM[${ratio.length}]=float[](${ratio.map(num)});const int A
 float ss(float a,float b,float x){return smoothstep(a,b,x);}
 struct Sf{vec3 c;float h;vec2 g;float ro,ao;};
 Sf ph(vec2 u,int l){vec3 k=vec3(u*SM[l],float(l));vec4 a=texture(sC,k),b=texture(sN,k);Sf s=Sf(a.rgb,a.a,b.xy*2.-1.,b.z,b.w);return s;}
+Sf pr(vec2 u,int l,vec2 mv){vec3 k=vec3(u*SM[l],float(l));vec2 a=dFdx(k.xy),b=dFdy(k.xy)+mv*SM[l];vec4 c=textureGrad(sC,k,a,b),d=textureGrad(sN,k,a,b);return Sf(c.rgb,c.a,d.xy*2.-1.,d.z,d.w);}
 Sf mx(Sf a,Sf b,float k){return Sf(mix(a.c,b.c,k),mix(a.h,b.h,k),mix(a.g,b.g,k),mix(a.ro,b.ro,k),mix(a.ao,b.ao,k));}
 // 1 = coloured like its lamp, 0 = has its own colours
-vec3 signC(vec3 q,vec3 e){int s=(int(floor(q.x))+2*int(mod(floor(W.z/LEN),2.)))%4;vec3 t=texture(sC,vec3(q.xy,float(s==0?LAMP:SIG2+s-1))).rgb;float m=max(t.r,max(t.g,t.b)),k=ss(.35,.12,(m-min(t.r,min(t.g,t.b)))/max(m,.02));return t*mix(vec3(max(e.r,max(e.g,e.b))),e,k);}
+vec3 signC(vec3 q,vec3 e){int s=(int(floor(q.x))+int(mod(floor(W.z/LEN),3.)))%4;vec3 t=texture(sC,vec3(q.xy,float(s==0?LAMP:SIG2+s-1))).rgb;float m=max(t.r,max(t.g,t.b)),k=ss(.35,.12,(m-min(t.r,min(t.g,t.b)))/max(m,.02));return t*mix(vec3(max(e.r,max(e.g,e.b))),e,k);}
 // the road: r = metres. wet: 0 dry, 1 water stands
-Sf road(vec2 r,vec2 u,bool walk,out float wet){Sf s=ph(u,walk?SLAB:ASPH);float ax=abs(r.x);vec4 n=texture(dice,r*.021,1.5),m=texture(dice,r.yx*.0071+.3);
- vec4 mk=texture(sN,vec3(r*vec2(.21,.13),float(AIRL)));float a1=texture(sC,vec3(r/30.,float(AIRL)),1.2).g*5.,a2=texture(sC,vec3(r.yx/11.3+.37,float(AIRL)),3.).g*5.,low=0.;
- if(!walk){vec2 t=r.yx*vec2(1.,-1.)*.37+.2;Sf b=ph(t,ASPH);b.g=vec2(-b.g.y,b.g.x);s=mx(s,b,ss(.44,.56,n.b));
+Sf road(vec2 r,vec2 u,bool walk,out float wet){vec2 mv=vec2(0.,.12);Sf s=pr(u,walk?SLAB:ASPH,mv);float ax=abs(r.x);vec4 n=texture(dice,r*.021,1.5),m=texture(dice,r.yx*.0071+.3);
+ vec4 mk=texture(sN,vec3(r*vec2(.21,.13),float(AIRL)));float a1=texture(sC,vec3(r/30.,float(AIRL)),3.).g*5.,a2=texture(sC,vec3(r.yx/11.3+.37,float(AIRL)),4.).g*5.,low=0.;
+ if(!walk){vec2 t=r.yx*vec2(1.,-1.)*.37+.2;Sf b=pr(t,ASPH,mv.yx);b.g=vec2(-b.g.y,b.g.x);s=mx(s,b,ss(.44,.56,n.b));
   // squares that were opened and closed again, their seams run with tar; long tar lines over old cracks
   float pw=length(fwidth(r));for(int i=0;i<2;i++){vec2 z=i==0?vec2(3.6,9.):vec2(7.2,23.),c=floor(r/z+float(i)*.37),h=vec2(h21(c+float(i)*17.),h21(c+41.));if(h.x>.36)continue;vec2 f=(fract(r/z+float(i)*.37)-.5)*z,q=abs(f-(h.yx-.5)*z*vec2(.3,.4))-z*(.12+.22*vec2(h.y,fract(h.x*9.7)));float d=max(q.x,q.y)+(n.g-.5)*.12,k=ss(pw,-pw,d),e=ss(.05+pw,.02,abs(d));s.c*=mix(1.,h.y>.45?.50:1.55,k);s.g*=1.-.6*k;s.c=mix(s.c,vec3(.012),e*.85);s.ro=mix(s.ro,.22,e);low+=.10*k*(h.y-.4);}
   vec4 w=texture(dice,r*vec2(.043,.019)+.13);float px=length(vec2(dFdx(w.r),dFdy(w.r)))+1e-5,cr=abs(w.r-.5)/px*pw,tar=ss(.075+pw*.7,.03,cr)*ss(.46,.60,w.g);s.c=mix(s.c,vec3(.010),tar*.9);s.ro=mix(s.ro,.16,tar);s.g*=1.-.8*tar;
@@ -57,10 +58,12 @@ Sf wall(vec2 w,vec2 u,int l,bool small,float side){Sf s=ph(u,l);vec4 n=texture(d
  s.ro=mix(s.ro,s.ro*.6,run);if(!small)s.c*=1.-.55*ss(2.6+n.g*2.,.0,w.y);
  return s;}`;
 SCAN.FS=`vec3 q=vec3(U,float(la)),al=vec3(0),rm=vec3(.6,0.,1.);bool gives=la==LAMP||la==ROOM||la==FAR;float wet=0.;vec3 n=ng;
- {vec2 wv=abs(ng.x)>.5?W.zy:abs(ng.y)>.5?W.xz:W.xy;Sf s;if(gives||pane||mode>.5){s=ph(U,la);if(gives)s.c*=.25;}   // in mirrors the plain picture is enough
+ {vec2 wv=abs(ng.x)>.5?W.zy:abs(ng.y)>.5?W.xz:W.xy;Sf s;if(gives||pane&&!up||mode>.5){s=ph(U,la);if(gives)s.c*=.25;}   // in mirrors the plain picture is enough
+  else if(up&&pane&&mode<.5)s=ph(U,la);
   else if(up&&la==ASPH)s=road(W.xz,U,false,wet);else if(up&&la==SLAB)s=road(W.xz,U,true,wet);
   else if(up&&la==PLAS){float x;Sf r=road(W.xz,W.xz/3.,false,x);s=r;float wo=ss(.30,.62,texture(dice,W.xz*.31).r*.55+texture(dice,W.xz*.06).g*.5+(r.h-.5)*.5);s.c=mix(vec3(.32,.31,.28)*(.4+r.h),r.c/max(Ti,vec3(.05)),1.-wo);wet=x;}
   else if(la>=PRO){s=ph(U,la);s.c*=(.55+.9*texture(dice,wv*.21).r)*mix(1.,.45,ss(.35,.0,W.y)*ss(.3,.7,texture(dice,wv*.4).g));s.ro*=mix(1.,.45,clamp(ng.y,0.,1.));}
   else s=wall(wv,U,la,small,abs(ng.y)>.2?-1.:abs(ng.x));
-  al=(P[2]>.5?s.c:mean[la].rgb)*Ti;if(P[4]>.5)rm=vec3(s.ro,la==RUST?.10:la==PAINT?.10:la>=PRO?s.h:0.,s.ao);if(P[3]>.5&&mode<.5){vec2 g=s.g*(1.-ss(60.,170.,d)*.6);n=normalize(ng+t*g.x+b*g.y);}}`;
+  al=(P[2]>.5?s.c:mean[la].rgb)*Ti;if(P[4]>.5)rm=vec3(s.ro,la==RUST?.10:la==PAINT?.10:la>=PRO?s.h:0.,s.ao);if(P[3]>.5&&mode<.5){vec2 g=s.g*(1.-ss(60.,170.,d)*.6);n=normalize(ng+t*g.x+b*g.y);}
+  if(up&&pane){vec2 a=W.xz*.045+T*vec2(.012,.019),c=W.zx*.13-T*vec2(.03,.021);vec4 e=texture(dice,a),f=texture(dice,c);n=normalize(vec3((e.r-.5)*.30+(f.g-.5)*.16,1.,(e.g-.5)*.30+(f.b-.5)*.16));al=vec3(.010,.016,.020);rm=vec3(.05,0.,1.);wet=1.;}}`;
 })();

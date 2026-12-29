@@ -9,7 +9,7 @@
   const build = async gl => { for (const f of FILES) { await script(f); at += .04; } w = L.world(gl); at = .4; const phone = Math.min(screen.width, screen.height) < 700, [surf, light] = await Promise.all([L.surf(gl, { n: phone ? 512 : 640 }), L.light(gl, w, DIR), L.things && L.things(w)]); at = .7; await L.cars(gl, DIR, phone ? 768 : 1024); at = .8; L.start(gl, w, surf, light, { scale: .6, samples: phone ? 2 : 4 }); at = 1; };
   const flip = a => [a[0], a[1], -a[2]];
   window.LIVEGAME = { on: true, load: gl => { if (!begun) { begun = true; build(gl).catch(e => bad = e); } if (bad) throw bad; return at; }, ready: () => at === 1,
-    draw: (v, met, t, D, hulls, k) => { const S = L.S, off = Math.floor(met / 240) * 240, z0 = met - off, live = p => [p[0], p[1], z0 - p[2]]; S.k = k; L.rebind();
+    draw: (v, met, t, D, hulls, k) => { const S = L.S, P2 = w.len * 2, off = Math.floor(met / P2) * P2, z0 = met - off, live = p => [p[0], p[1], z0 - p[2]]; S.k = k; L.rebind();
       // the four strongest lights of the fight fall on road and walls: engine, shots, fire
       const lamps = D.slice().sort((a, b) => b[2] * b[3] - a[2] * a[3]).slice(0, 4).map(([p, c, q, r]) => ({ p: live(p), c: c.map(x => x * q * 26), r: r * 3.2 }));
       const eye = live(v.eye), f = flip(v.fw), cars = L.traffic(w, met, t, met - v.eye[2], false); for (const o of cars.list) o.m[14] -= off;
