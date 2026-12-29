@@ -93,7 +93,7 @@ Object.assign(FUN,{
     else if(k==='turrets')pat('turretLine','TURRET LINE: FIND THE GAP');
     else if(k==='wedge')pat('wedge','WEDGE: SHOOT THE TIP');
     else if(k==='hail'){DIR.rain(4);this.ev={k,end:T+4};hs('METEORS: LEAVE THE MARKED LANES');}
-    else if(k==='supply'){this.ev={k,t0:T,end:T+9,x:gr(520,800),y:gr(100,H-100),gave:0};hs('SUPPLY DROP: FLY TO THE BEACON',3.4);}
+    else if(k==='supply'){this.ev={k,t0:T,end:T+9,x:window.PFAR&&PFAR()?gr(200,PMAXX()-20):gr(520,800),y:gr(100,H-100),gave:0};hs('SUPPLY DROP: FLY TO THE BEACON',3.4);}
     else if(k==='lane'){this.ev={k,t0:T,end:T+5.4,y:clamp(P.y+gr(-70,70),70,H-70),h:84,hit:0};hs('LANE CLOSING: LEAVE IT',3);AU.sfx('warn');}
     else if(k==='gaterun'){const r=[];for(let i=0;i<5;i++)r.push({x:W+80+i*150,y:clamp(H/2+Math.sin(i*1.7+gr(0,1))*150,70,H-70),got:0});this.ev={k,t0:T,end:T+12,rings:r,n:0};hs('GATE RUN: FLY THROUGH THE RINGS',3.4);}
     else if(k==='rescue'){this.ev={k,t0:T,end:T+13,x:W+30,y:gr(110,H-110),hp:6,done:0};hs('SHOOT THE RESCUE CAPSULE',3.4);}
@@ -137,4 +137,4 @@ NR.on('runStart',()=>FUN.reset());NR.on('runEnd',()=>FUN.reset());
 NR.on('tick',dt=>FUN.tick(dt));NR.on('beat',()=>FUN.beat());
 NR.on('tier',({tier,why})=>{if(why==='drop'||!G.live||tier<2)return;FUN.shardShower(2+tier*2,P.x+260);if(tier>=3){shake(4);G.flash=Math.max(G.flash,.12*FX());}});   // every tier up pays out a few shards
 {const bl=DIR.barLine;DIR.barLine=function(i){bl.call(this,i);try{FUN.bar();}catch(e){}};}
-DRAW.extra.push(function(t){FUN.draw(t);});
+DRAW.mark(function(t){FUN.draw(t);});
