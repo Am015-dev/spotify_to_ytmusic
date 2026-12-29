@@ -31,7 +31,7 @@ if (!/[?&](way|city|real)=0/.test(location.search) && FILM.city && FILM.city.goa
   const pays = m => { const e = m.ev; if (m.kind === 'sprint') return 1300; if (m.kind !== 'otg' && m.kind !== 'quest') return 0; let p = m.kind === 'quest' ? 1000 : 550; if (qvUse(m)) { const L = qvPreview(m); p = Math.round(p * clamp(L.par / 120, .7, 1.6) * (L.tw === 'rush' ? 1.4 : 1) * (m.sq ? 1.3 : 1) / 10) * 10; } return p; };
   W.worth = pays; const far = m => QV.nav && QV.nav.rem > 40 && RO.wp === m ? QV.nav.rem : Math.hypot(m.x - RO.x, m.z - RO.z);
   /* the job itself (a van, bricks) is not there before the start: until then the goal is the light, which is seen */
-  W.first = () => { const n = pays(G.m); return 'Drive to the yellow light' + (n ? ` and win ${n.toLocaleString('en-US')}` : ''); };
+  W.first = () => { const n = pays(G.m); return (Math.hypot(G.m.x - RO.x, G.m.z - RO.z) < 350 && Math.abs(angDiff(Math.atan2(G.m.x - RO.x, G.m.z - RO.z), RO.h)) < .3 ? 'Drive to the yellow light' : 'Follow the yellow arrows') /* the light is named only where it can be seen */ + (n ? ` and win ${n.toLocaleString('en-US')}` : ''); };
   W.line = () => G.m ? `To the yellow light · ${Math.round(far(G.m) / 10) * 10} m` : '';
   /* before a bend the line says the bend, five seconds ahead (the game's own rule for missions) */
   W.turn = () => { const c = G.m && RO.wp === G.m && D24_cue(); if (!c || !c.t || c.d > 160) return null; const s = c.txt.replace(/ (in \d+ m|now)$/, ''); return { ang: c.ang, t: (s === 'U-turn' ? 'Turn round' : s.replace(/^bear /, 'Bear ').replace(/^[lr]/, x => 'Next ' + x)) + (c.d > 12 ? ` · ${Math.round(c.d / 10) * 10} m` : ' now') }; };
