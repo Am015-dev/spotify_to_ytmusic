@@ -13,6 +13,7 @@ window.CCDock = (function () { 'use strict';
 
   function line(u) {
     U = u; var a = U.ask, t = a ? a.line : '', sub = a ? a.sub : '', who = a ? U.me : null, h = ''; if (U.say && (!U.wait || U.say.t && !a) || U.say && a) { t = U.say.t; sub = ''; who = U.say.who; } if (!t) { var q = U.g && U.g.q; t = q && !U.wait ? (q.who === U.me ? 'Your turn goes on.' : W.name(U.g.G, q.who) + ' is thinking.') : ''; who = q ? q.who : null; }
+    if (U.reh && t && !a) t = 'Trial: ' + t;
     var pic = who === 'beetle' ? P.beetle() : who === 'king' ? P.kingFace() : typeof who === 'number' && U.g.G.suits[who] ? P.face(U.g.G.suits[who].id) : P.icon('key');
     h += '<button type="button" class="who" data-a="me" aria-label="My suit and plans">' + pic + '</button><div class="words' + (String(t + sub).length > 74 ? ' long' : '') + '" ' + (U.wait || a ? 'data-law="line"' : '') + ' aria-live="polite"><b>' + esc(t) + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</div>';
     if (CCTable.canUndo()) h += '<button type="button" class="ib" data-a="undo" aria-label="Undo">' + P.icon('undo') + '</button>'; if (!U.wait && U.g.q && !U.reh) h += '<button type="button" class="ib skip" data-a="skip" aria-label="Skip to my turn">' + P.icon('skip') + '</button>';
