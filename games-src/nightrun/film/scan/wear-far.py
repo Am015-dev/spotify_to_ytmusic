@@ -13,7 +13,7 @@ I = np.array([l for t in e.loop_triangles for l in t.loops]); vi = np.array([e.l
 for i, v in enumerate(e.vertices):
     for q in v.groups: W[i, q.group] = q.weight
 top = np.argsort(-W, 1)[:, :3]; w = np.take_along_axis(W, top, 1); w /= np.maximum(w.sum(1), 1e-6)[:, None]; w = np.round(w * 255).astype(int); w[:, 0] = 255 - w[:, 1] - w[:, 2]
-F = P[vi].reshape(-1, 3, 3); fn = np.cross(F[:, 1] - F[:, 0], F[:, 2] - F[:, 0]); N = np.zeros_like(P); [np.add.at(N, vi[k::3], fn) for k in range(3)]; N /= np.linalg.norm(N, axis=1)[:, None] + 1e-12
+F = P[vi].reshape(-1, 3, 3); fn = np.cross(F[:, 1] - F[:, 0], F[:, 2] - F[:, 0]); N = np.zeros_like(P); [np.add.at(N, vi[k::3], fn) for k in range(3)]; l = np.linalg.norm(N, axis=1); N[l < 1e-9] = (1, 0, 0); N /= np.maximum(l, 1e-9)[:, None] * (l >= 1e-9)[:, None] + (l < 1e-9)[:, None]
 s = np.repeat([e.polygons[t.polygon_index].material_index for t in e.loop_triangles], 3); uv = np.array([e.uv_layers[0].data[i].uv for i in I])
 # gear has plain colours, one square each: a thinned piece takes the nearest square, never a mix of two
 g = s > 9; s = s % 10; sq = np.unique(D['uv'][D['gear']], axis=0) / 65535; q = np.repeat(uv[::3], 3, 0)[g]; uv[g] = sq[np.linalg.norm(q[:, None] - sq[None], axis=2).argmin(1)]
