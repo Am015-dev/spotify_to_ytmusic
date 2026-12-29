@@ -82,7 +82,7 @@
   }
   /* the body drawn live: which way it turns, where its eyes go, when it blinks, how it breathes. In a stack each one sits a little behind and beside the one below */
   function alive(o, a, g) {
-    var t = still ? 0 : now, i = o.i, q = pos(a.slot + .02), p = pos(a.slot), to; if (!g && /load|ride|whee/.test(o.p)) o.z -= .22;  var bl = (t * .31 + o.id * .37) % 1; if (a.n > 1) { o.z -= i * .25 * o.s; o.lean = i ? .30 : .16; o.dx += (i % 2 ? .07 : -.05) * o.s; }
+    var t = still ? 0 : now, i = o.i, q = pos(a.slot + .02), p = pos(a.slot), to; if (!g && /load|ride|whee/.test(o.p)) o.z -= .22;  var bl = (t * .31 + o.id * .37) % 1; if (a.n > 1) { o.z -= i * .25 * o.s; o.lean = .46; o.y += .12 * o.s; o.dx += (i % 2 ? .07 : -.05) * o.s; }
     if (g) { var h = pos(g.slot + .05 * g.dir), e = pos(g.slot); o.yaw = Math.max(-1, Math.min(1, Math.atan2(h.x - e.x, h.z - e.z + .0001))) * (a.n > 1 ? .4 : .85); if (g.type === 'slide') o.yaw *= .4; o.ph = (g.odd + g.u) * Math.PI; to = pos(g.slot + g.dir * 1.6); to = [(to.x - o.x) * 1.5, 5, to.z - o.z + 5]; }
     else { o.yaw = (a.n > 1 ? .05 : .16) * (q.x > p.x ? 1 : -1) + (a.n > 1 ? .10 * (i % 2 ? -1 : 1) : 0); if (go) { var m = pos(go.slot); to = [m.x - o.x, go.y + 3 - o.y, m.z - o.z + 3.5]; } else if (die) to = [die.x - o.x, die.y + 2 - o.y, die.z - o.z + 3]; else { var k = Math.floor(t * .22 + o.id * .7) % 3; to = k === 1 ? [-o.x, .2, 3 - o.z * .3] : k === 2 ? [(q.x - p.x) * 40, 5, 6] : [-.15 * o.x, 11, 9]; } }
     var du = /load|car/.test(o.p) ? 1 : 0; a.duck = still || a.duck === undefined || a.dt > now ? du : du + (a.duck - du) * Math.exp(-14 * (now - a.dt)); a.dt = now; o.duck = a.duck;   // down and up again in a few pictures, never at once
