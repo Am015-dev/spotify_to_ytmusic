@@ -113,11 +113,11 @@ button:focus-visible{outline:3px solid #ffd35a;outline-offset:2px}
 .heat{display:flex;height:var(--ch);min-width:calc(var(--cw)*2.05)}
 .heat .cd+.cd{margin-left:calc(var(--cw)*-.79)}
 .heat .cd small{display:none}
-.thermo{position:relative;display:block;flex:0 0 auto;width:14px;height:calc(var(--cw)*1.36 + 6px);border-radius:9px;background:#fff6e2;box-shadow:inset 0 0 0 2.5px #8f979c,0 0 0 1.5px #f4f6f6,0 2px 5px rgba(30,10,10,.6);overflow:hidden}
-.thermo::after{content:"";position:absolute;inset:4px 0;background:repeating-linear-gradient(var(--ink) 0 1.5px,transparent 1.5px 16.66%);clip-path:inset(0 0 0 62%)}
-.thermo i{position:absolute;left:2.5px;right:2.5px;bottom:2.5px;max-height:calc(100% - 5px);background:linear-gradient(90deg,#c9301c,#ff6a3c);transition:height .5s}
-.thermo.hot{animation:hot .5s ease-in-out infinite alternate}
-@keyframes hot{to{box-shadow:inset 0 0 0 2.5px #c9301c,0 0 0 1.5px #ffd35a,0 2px 5px rgba(30,10,10,.6)}}
+.thermo{position:relative;display:flex;flex:0 0 auto;gap:2px;align-items:center;justify-content:center;padding:3px;border-radius:7px;background:#17151d}   /* the row of stacks on the back of the car */
+.thermo i{flex:0 0 auto;width:9px;height:9px;border-radius:50%;background:#34323b;box-shadow:inset 0 0 0 1.5px #6d717a}
+.thermo i.on{background:radial-gradient(circle,#ffe7a0,#ff9a35 50%,#e2480f);box-shadow:0 0 5px #ff7a2a}
+.thermo i.new{animation:flare .9s ease-out}
+@keyframes flare{0%{transform:scale(1.9);background:#fff3c4;box-shadow:0 0 14px 4px #ff9a35}}
 #mat.noheat{grid-template-columns:auto auto;justify-content:center;column-gap:26px}
 .pile{flex:0 0 auto}
 .pile.ask{cursor:pointer}.pile.ask .cd{box-shadow:0 0 0 4px #ffd35a}
@@ -139,7 +139,7 @@ button:focus-visible{outline:3px solid #ffd35a;outline-offset:2px}
 .who{position:absolute;left:0;top:42px;min-width:50px;padding:0 6px;border-radius:6px;background:#fffaf0;color:var(--ink);font-size:15px;line-height:18px;text-align:center;box-shadow:0 2px 4px rgba(38,20,50,.4)}
 .mini{position:absolute;left:51px;top:4px;display:flex;gap:4px;align-items:center;padding:2px 4px 2px 2px;border-radius:14px;background:var(--ink)}
 .mini .knob{position:static;transform:none;display:block;width:24px;height:24px;font-size:16px;line-height:24px;box-shadow:none;cursor:inherit}
-.mini .thermo{width:9px;height:30px;box-shadow:inset 0 0 0 2px #8f979c}
+.mini .thermo{flex-wrap:wrap;width:18px;padding:2px;gap:1px}.mini .thermo i{width:6px;height:6px;box-shadow:none}
 .rk{display:none}
 .rm .places{position:absolute;left:48px;top:20px;gap:2px}
 .rm .place{width:auto;height:auto}.rm .cd small{display:none}
@@ -229,7 +229,7 @@ button:focus-visible{outline:3px solid #ffd35a;outline-offset:2px}
   #gears .knob,.rmat .knob{width:calc(var(--cw)*.64);height:calc(var(--cw)*.64);line-height:calc(var(--cw)*.62);font-size:calc(var(--cw)*.4)}
   .dial{width:calc(var(--ch) + 22px);height:calc(var(--ch) + 22px);margin:-8px 0}
   .dial .sum{font-size:calc(var(--cw)*.36);line-height:1.15}
-  .thermo{width:calc(var(--cw)*.25)}
+  .store .thermo{padding:5px;margin-bottom:22px;--d:calc(var(--cw)*.2)}.store .thermo i{width:var(--d);height:var(--d)}.store .thermo::after{content:attr(data-n) " heat left";position:absolute;top:100%;left:0;right:0;text-align:center;white-space:nowrap;color:#fff2d6;font:700 17px/24px var(--face)}
   #hand{flex:0 0 auto;padding:0;height:auto;width:calc(var(--cw)*7.2);justify-content:center}
   #hand .cd,#hand .gap{margin-inline:min(4px,calc((var(--cw)*7.2 - var(--n)*var(--cw))/var(--n)/2))}
   #hand .cd.live:hover,#hand .cd:not(.still):not(.dead):hover{transform:translateY(-10px)}
@@ -243,7 +243,7 @@ button:focus-visible{outline:3px solid #ffd35a;outline-offset:2px}
   .por{left:0;top:0;width:var(--r);height:var(--r);box-shadow:0 0 0 5px var(--cc),0 0 0 8px #fffaf0,0 6px 16px rgba(38,20,50,.5)}
   .who{left:50%;transform:translateX(-50%);top:calc(var(--r) - 4px);font-size:20px;line-height:26px;padding:0 14px;border-radius:7px}
   .rk{display:grid;place-items:center;position:absolute;left:-10px;top:-8px;min-width:44px;padding:0 6px;height:32px;border-radius:16px;background:#fffaf0;color:var(--ink);font:700 20px/1 var(--face);box-shadow:0 2px 5px rgba(38,20,50,.5)}
-  .mini{left:auto;right:-14px;top:auto;bottom:calc(var(--r)*.24 + 4px);flex-direction:column;padding:4px 4px 5px;gap:4px;border-radius:18px}.mini .knob{width:29px;height:29px;line-height:28px;font-size:19px}.mini .thermo{width:14px;height:calc(var(--r)*.42)}.mini::before{content:"gear";color:#fff2d6;font:700 16px/15px var(--face);order:-1}
+  .mini{left:auto;right:-14px;top:auto;bottom:calc(var(--r)*.24 + 4px);flex-direction:column;padding:4px 4px 5px;gap:4px;border-radius:18px}.mini .knob{width:29px;height:29px;line-height:28px;font-size:19px}.mini .thermo{width:26px}.mini .thermo i{width:10px;height:10px}.mini::before{content:"gear";color:#fff2d6;font:700 16px/15px var(--face);order:-1}
   #riv1 .mini{right:auto;left:-14px}#riv1 .rk{left:auto;right:-10px}
   .rm .places,.rm:not(.act) .places{left:50%;transform:translateX(-50%);top:calc(var(--r) + 26px);--cw:34px}.rm:not(.act) .place+.place{margin-left:-20px}
   .rm.ready .places{--cw:30px}

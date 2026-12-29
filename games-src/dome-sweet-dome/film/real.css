@@ -115,8 +115,12 @@
 @media(max-height:620px) and (orientation:portrait){#detail .nums{display:none}.soon .you{display:flex!important}}
 .plate s~em{display:none!important}
 @media(max-height:600px) and (orientation:landscape){.real.real .many:not(.nob):not(.duo) .plate u{top:1.35rem;right:.15rem}}
-.real .p-top:has(.soon>.wide:not(.you)) .go .pic,.real .p-top:has(.soon>.wide~.wide) .go .pic{display:none!important}
+.real .p-top:has(.soon>.wide~.wide~.wide) .go .pic{display:none!important}
 @media(min-width:900px) and (min-height:600px){.real body:not(.tall) .p-top:has(.soon>.wide) .go .pic{width:3.1rem}}
 @media(max-width:899px) and (orientation:portrait){.real .tall .p-top:has(.soon>.wide) .go .pic{width:1.9rem;margin:0}}
 .tall #goods:has(#now):has(#drawer){gap:.35rem}.tall #goods:has(#now):has(#drawer) .chip small{display:none}.tall #goods:has(#now):has(#drawer) .tray{gap:.4rem;padding-inline:.5rem}.tall #goods:has(#now):has(#drawer) #now{padding:0 .5rem}
 @media(max-width:899px) and (orientation:portrait){.real.real .tall #detail p{font-size:.92rem;line-height:1.08;margin-top:.08rem}.real.real .tall #detail:has(.then) .nums{display:none}}   /* qa/plans.cjs: every text clear of the button; the price stands on the button, the people in the line */
+/* the board at my turn: my sum large, the best answer under it, the causes behind "why?" */
+.soon .ans{color:#c9f0a8}.soon .ans b{font-size:1.25em}.soon>.you:nth-child(2) i{font-size:1.18em}.soon u{color:#ffe7a8;text-underline-offset:.15em}
+@media(min-width:900px) and (min-height:600px){.real body:not(.tall) #pile.soon>span{font-size:1.4rem!important;line-height:1.15!important}.real body:not(.tall) .soon>b{font-size:1.25rem!important}.real body:not(.tall) .p-top .go small{font-size:1.3rem}.real body:not(.tall) #say{font-size:1.5rem}.real body:not(.tall) .go .have{font-size:1.12rem}}
+@media(max-height:620px){.soon>.wide.ans:not(.you){display:flex!important}}
