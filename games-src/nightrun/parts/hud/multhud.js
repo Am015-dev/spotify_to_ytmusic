@@ -26,7 +26,7 @@ if(RET.multhud){
     ctx.font=`700 ${19*k}px "Chakra Petch",sans-serif`;const x=pad+ctx.measureText(String(G.score).padStart(8,'0')).width+12*k;
     ctx.fillStyle=col();ctx.fillText(mtxt(G.mult),x,23*k);const nx=x+ctx.measureText(mtxt(G.mult)).width+10*k;
     ctx.font=`${11*k}px "Share Tech Mono",monospace`;
-    if(MH.brk>0){const hw=Math.min(12*k,90*k/P.max),room=PW_-pad-(P.max*(hw+3*k)-3*k)-8*k-nx,t='HIT: HALVED';   // the hull pips are the right edge of the bar
+    if(MH.brk>0){const hw=Math.min(12*k,90*k/P.max),room=PW_-pad-(P.max*(hw+3*k)-3*k)-8*k-nx,t='POINTS HALVED';   // the hull pips are the right edge of the bar
       if(ctx.measureText(t).width<=room){ctx.fillStyle='#ff3040';ctx.fillText(t,nx,21*k);}}
     else{ctx.fillStyle='#c9c4ec';ctx.fillText('POINTS',nx,21*k);if(!MH.capDone&&!busy())ctx.fillText('SCORE MULTIPLIER: a hit halves it',pad,sH+16*k);}
     ctx.restore();});

@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 /* events.js by rule, nothing drawn: node games-src/nightrun/qa/events-test.js <folder of a build>   (NR_OUT=<file> python3 parts/build.py). Under half a minute, stages 1, 4, 8 side by side.
-   Green: all four events come, about 10 s apart; nobody is behind my ship; every shot aimed at me needs 1.2 s or more to where I was when it was fired; the runaway can be caught and gets away; nobody new in the tunnel; a ship in the gap is not hit by a beam, one outside is (a hit a shield stops counts too) */
+   Green: all four events come, about 10 s apart; nobody is behind my ship (a rammer that missed is past me and gone in .1 s: not counted); every shot aimed at me needs 1.2 s or more to where I was when it was fired; the runaway can be caught and gets away; nobody new in the tunnel; a ship in the gap is not hit by a beam, one outside is (a hit a shield stops counts too) */
 const fs=require('fs'),path=require('path'),http=require('http');let PW;try{PW=require('playwright');}catch(e){PW=require(require('child_process').execSync('npm root -g').toString().trim()+'/playwright');}
 const R=process.argv[2];if(!R){console.log('which build?');process.exit(2);}
 const RUN=([stage,skill])=>{const m=__mnr;let sd=77+stage;Math.random=()=>(sd=sd*16807%2147483647)/2147483647;m.startStory(stage);m.simOn(true);const o={ev:[],behind:0,least:9,shots:0,hall:0,beam:0,run:[]},seen=new Set();let k=null,was=null;
  for(let i=0;i<60*90&&m.running;i++){const G=m.G,P=m.P;P.hp=P.max;let y=270+170*Math.sin(i/55);const g=EVS.gates.find(g=>!g.dead&&g.x>P.x-10);if(EVS.k==='hall'&&g)y=skill?g.gy:g.gy>270?60:480;else if(skill&&EVS.run)y=EVS.run.y;m.touchTo(170,y);const h=P.inv||0;m.step(1/60);const n=P.inv>h+1;
   if(EVS.k!==k){if(k==='run')o.run.push(was&&was.hp<=0?1:0);k=EVS.k;if(k)o.ev.push([k,+G.t.toFixed(1)]);}was=EVS.run||was;
   if(k==='hall'&&EVS.age()>4)o.hall=Math.max(o.hall,G.en.filter(e=>e.al&&/^(in|on|tell|charge|sweep)$/.test(e.al.ph)).length);if(k==='hall'&&n&&EVS.gates.some(g=>Math.abs(g.x-P.x)<30))o.beam++;
-  for(const e of G.en)if(!e.dead&&e.hp>0&&!e.ev&&e.x<P.x-40&&e.x>-60)o.behind++;
+  for(const e of G.en)if(!e.dead&&e.hp>0&&!e.ev&&e.x<P.x-40&&e.x>-60&&!(e.al&&(e.al.ph==='charge'||e.al.ph==='wait')))o.behind++;
   for(const b of G.eb)if(!seen.has(b)){seen.add(b);if(b.vx<0&&!b.dead&&b.x>P.x+60){o.shots++;o.least=Math.min(o.least,(b.x-P.x-60)/-b.vx);}}}return o;};
 (async()=>{const srv=http.createServer((a,r)=>{let p=path.join(R,a.url.split('?')[0]);if(p.endsWith('/'))p+='index.html';fs.readFile(p,(e,d)=>{r.writeHead(e?404:200,{'content-type':/html$/.test(p)?'text/html':/js$/.test(p)?'text/javascript':'application/octet-stream'});r.end(d);});});await new Promise(r=>srv.listen(0,'127.0.0.1',r));
  const b=await PW.chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});let bad=0;const say=(ok,t)=>{if(!ok)bad++;console.log((ok?'ok   ':'FAIL ')+t);};
