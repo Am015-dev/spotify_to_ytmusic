@@ -20,7 +20,7 @@ if (!/[?&]raced=0/.test(location.search)) {
   function CTL_pad() { const p = navigator.getGamepads ? [...navigator.getGamepads()].find(g => g && g.connected) : null; if (!p) return {}; const a = p.axes[0] || 0; return { x: Math.abs(a) > .12 ? a : 0, g: p.buttons[7]?.value > .2, b: p.buttons[6]?.value > .2, n: p.buttons[1]?.pressed }; }
 
   const fill = (s, n, why, col) => { s.bm = Math.min(100, s.bm + n); if (why) { hit(why); feed(why, Math.round(n * 10), col || '#4ceaff'); } }; RD.fill = fill;
-  RD.go = (s, k, t, why) => { const b = s.rb || (s.rb = {}); b.t = b.len = t; b.at = 0; b.v0 = s.v; b.to = Math.max(s.v, Math.min(s.stats.top * (1.07 + k), Math.max(s.v * (1 + k), s.v + 56 * k))); b.k = k; b.why = why; hit(why); };
+  RD.go = (s, k, t, why) => { const b = s.rb || (s.rb = {}); b.t = b.len = t; b.at = 0; b.v0 = s.v; b.to = Math.max(s.v, Math.min(s.stats.top * (1.07 + k), Math.max(s.v * (1 + k), s.v + 78 * k))); b.k = k; b.why = why; hit(why); };
   physPlayer = (f => function (s, c) { if (state !== 'race' || !on() || s !== pl) return f.apply(this, arguments);
     if (CRSM.b) { CRSM.b.age += H; CRSM_try(); } const st = s.stats; frameAt(TD, s.dist, F); const k = F.k, stretch = Math.max(.35, 1 - k * s.x), px = s.x, b = s.rb || (s.rb = { t: 0, at: 9, k: 0 }), vr = Math.min(1.2, s.v / st.top0), wasAir = !!s.air; s.aab = s.asst = 0;
     /* boost */
@@ -28,7 +28,7 @@ if (!/[?&]raced=0/.test(location.search)) {
     b.t = Math.max(0, b.t - H); b.at += H; if (c.brk && !c.raw) b.t = 0; s.nitro = b.t > 0; s.wasNitro = s.nitro;
     /* slide: brake and turn together; let go of the brake = the boost it earned, at once */
     const want = (c.brk || c.hb) && !s.air && s.v > st.top0 * .3; if (!c.brk && !c.hb) s.slLock = 0; if (want && !s.hbDir && !s.slLock && Math.abs(c.raw) > .3) { s.hbDir = Math.sign(c.raw); s.hbT = 0; s.tier = 0; AU.sfx('roll'); hit('slide'); }
-    if (s.hbDir) { s.tier = RD.tiers.filter(t => s.hbT > t).length; if (!want) { const t = s.tier; if (t && !s.air) { RD.go(s, [0, .1, .17, .25][t], [0, .6, .95, 1.4][t], 'slide' + t); AU.sfx('boost'); feed(['', 'SLIDE BOOST', 'BIG SLIDE BOOST', 'HUGE SLIDE BOOST'][t], 250 * t * t, ['', '#4ceaff', '#ff9a3c', '#c46bff'][t]); s.style += 250 * t * t; } s.hbDir = 0; s.hbT = 0; s.tier = 0; } }
+    if (s.hbDir) { s.tier = RD.tiers.filter(t => s.hbT > t).length; if (!want) { const t = s.tier; if (t && !s.air) { RD.go(s, [0, .14, .2, .28][t], [0, .6, .95, 1.4][t], 'slide' + t); AU.sfx('boost'); if (RD.pop) RD.pop(['', 'SLIDE BOOST', 'BIG SLIDE BOOST', 'HUGE SLIDE BOOST'][t], ['', '#4ceaff', '#ff9a3c', '#c46bff'][t]); s.style += 250 * t * t; } s.hbDir = 0; s.hbT = 0; s.tier = 0; } }
     /* turning: the way of the car turns, the nose shows it. The tyres hold so much sideways and no more: the faster, the wider */
     const into = s.hbDir ? clamp(c.steer * s.hbDir, -1, 1) : 0, g = RD.grip(s); let w = s.air ? c.steer * .22 : s.hbDir ? s.hbDir * Math.min(1.7, g * RD.slideAt(into) / Math.max(1, s.v)) : c.steer * RD.turn(s);
     if (s.v < 6) w *= s.v / 6; if (RD.help() && !s.hbDir && !s.air) w += clamp(k * s.v / stretch, -g / Math.max(8, s.v), g / Math.max(8, s.v)) * .6;
@@ -36,12 +36,12 @@ if (!/[?&]raced=0/.test(location.search)) {
     const wr = k * s.v / stretch, sg = s.hbDir || Math.sign(c.raw), most = s.hbDir ? .5 : clamp(RD.side / Math.max(20, s.v), .12, .45); if (sg && !s.air) { const cap = wr * sg + (most - s.beta * sg) * 6; if (w * sg > cap) w = Math.max(cap, -g / Math.max(8, s.v)) * sg; }
     /* finger off on a straight: the car comes parallel to the road by itself, without swinging. In a bend it does not */
     if (!c.raw && !s.hbDir && !s.air && Math.abs(s.beta) < .4) w -= clamp(s.beta * 5, -.8, .8) * clamp((1 / 170 - Math.abs(k)) * 340, 0, 1);
-    s.yawRate += (w - s.yawRate) * Math.min(1, H * (s.hbDir ? 9 : 16)); s.slip = s.slip || 0; const sl = s.hbDir ? s.hbDir * (.36 + .16 * into) : clamp(s.yawRate * .14, -.1, .1); s.slip += (sl - s.slip) * Math.min(1, H * (s.hbDir ? 7 : 9)); s.c26lat = s.yawRate * s.v;
+    s.yawRate += (w - s.yawRate) * Math.min(1, H * (s.hbDir ? 9 : 16)); s.slip = s.slip || 0; const sl = s.hbDir ? s.hbDir * (.3 + .16 * into + .16 * Math.min(1, s.hbT)) : clamp(s.yawRate * .14, -.1, .1); s.slip += (sl - s.slip) * Math.min(1, H * (s.hbDir ? 7 : 9)); s.c26lat = s.yawRate * s.v;
     if (s.hbDir) { s.hbT += H * (.75 + .5 * Math.max(0, into)); s.bm = Math.min(100, s.bm + 13 * clamp(vr, .4, 1) * H); }
     /* engine, brake, air */
     const top = st.top * (s.turbo > 0 ? 1.2 : 1) * (s.boost > 0 ? 1.1 : 1) * (s.r15k || 1) * (s.hbDir ? .92 : 1), v0 = s.v; c.brk = s.hbDir ? 0 : c.brk; c.thr = s.hbDir ? c.gas : c.thr; C26_ramp(s, { thr: c.thr, brk: c.brk }, H * 2); let a = 0;
     if (s.air) a = -.004 * s.v; else { a += st.acc * s.thA * Math.max(0, 1 - Math.pow(s.v / top, 3)); if (s.v > top && !s.nitro) a -= (s.v - top) * .8; a -= 19 * cls.mul / .86 * s.bkA; if (s.turbo > 0) a += 4.5 * cls.mul; if (s.boost > 0) a += 6 * cls.mul; if (s.hbDir) a -= 2 + 4 * Math.max(0, into); else a -= Math.abs(c.steer) * 1.6 * vr; if (!c.gas) a -= .05 * s.v; a -= .01 * s.v;
-      if (s.nitro) a = (s.v < b.to ? Math.max(a, 0) * .3 + (b.at < .4 ? (b.to - b.v0) / .36 : 9) : s.v < st.top ? Math.max(a, 0) : 0) - (s.hbDir ? 2 : 0); }
+      if (s.nitro) a = (s.v < b.to ? Math.max(a, 0) * .3 + (b.at < .4 ? (b.to - b.v0) / .36 : 9) : Math.max(s.v < st.top ? a : 0, b.k > .12 && s.v < Math.min(b.to * 1.07, st.top * 1.4) ? 3.2 : 0)) - (s.hbDir ? 2 : 0); }
     s.v = Math.max(0, s.v + a * H); s.maxSpeed = Math.max(s.maxSpeed, s.v); s.c26aL = (s.v - v0) / H;
     /* way */
     s.beta += s.yawRate * H; const ds = s.v * Math.cos(s.beta) * H / stretch; s.x += s.v * Math.sin(s.beta) * H + (s.push || 0) * H; s.push = (s.push || 0) * (1 - 7 * H); s.dist += ds; s.beta = clamp(s.beta - k * ds, -1.55, 1.55); s.yaw = clamp(s.beta + s.slip, -1.6, 1.6);
