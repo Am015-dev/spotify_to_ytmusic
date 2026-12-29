@@ -88,3 +88,4 @@ Status: ready, running, look (coordinator looks), owner (waits for his yes), blo
 | 81 | nightrun-real-2.md: FOOT-LIGHT, FLIGHT-FOES 2, another way after two rounds that did not pass | running from 00:59 | first sheets 01:20 |
 | round 00:58 | handed in, NOT PASSED: foot A (3, 3), foot C (4, 4, 3), flight-real (6 6 6 6 6 5 5), flight-foes (4, 4). Repaired without table: wheels (36 cars), slopes (178 of 183 get out), cull (216 comparisons same, on for laptops only) | archived | - |
 | 82 | Owner 01:00 "Use some faces for reference they now look like blobs of clay": nightrun-faces.md, own worker; references outside the repo, only measures inside, no likeness | running from 01:02 | first heads 01:30 |
+| 83 | Owner 01:03 yes, with his own target (set G6): free scans and photo textures for people and surfaces of Nightrun; nightrun-scans.md PEOPLE, SKIN, SURFACES; row 82 (faces by code) and foot-real B withdrawn | running from 01:10 | first man 01:40 |
