@@ -3,7 +3,7 @@
 const SceneTable = host => {
   const FLOOR = .53, ROOF = 2.22, SX = [-1.05, -.27, .5, -.66, .12, .95], EX = [.3, 1.0, .65, .12, 1.25, .85], RX = [-.4, .32, -1.1, .95, -.02, -.75], Q = new URLSearchParams(location.search), REAL = Q.get('look') !== 'old', PASS = +Q.get('pass') || 0, LOOT = REAL ? .52 : .8, SIZE = REAL ? .72 : .87, KINDS = ['bag', 'cherry', 'tin'], WORTH = { bag: '250 to 500', cherry: '500', tin: '1000' };
   const clamp = v => Math.max(0, Math.min(1, v)), mix = (a, b, u) => a + (b - a) * u, ease = u => u * u * (3 - 2 * u), out = u => 1 - Math.pow(1 - u, 3), mix3 = (a, b, u) => a.map((v, i) => mix(v, b[i], u));
-  let speed = 0, roll = 0, last = 0;   // the train rolls while the plans run: the smoke drifts back and the track runs under it, the land stands still
+  let speed = 0, roll = 0, last = 0;   // the train rolls while the plans run: the smoke drifts back. The land stays sharp: smeared ground looked like a missing picture
   const canvas = document.createElement('canvas'), ctx = canvas.getContext('2d'), veil = document.createElement('canvas'), vx = veil.getContext('2d'); canvas.className = 'stage'; canvas.setAttribute('aria-hidden', 'true'); host.prepend(canvas);
   let V = null, box = [0, 0], W = 0, H = 0, dpr = 1, A = null, F = null, I = {}, kind = '', view = { s: 1, x: 0, y: 0 }, figs = [], cat = null, toks = {}, slot = {}, fx = [], nowB = -1, hurt = -1, lamp = null, glow = 0, draws = 0, dead = false, wake, gen = 0, LV = null, T3 = null, clock = 0; const ready = new Promise(r => { wake = r; });
 
@@ -19,7 +19,7 @@ const SceneTable = host => {
   async function loadReal() {
     const d = 'scene/real/', k = kind + '-', my = ++gen, on = () => !dead && my === gen, no = PASS ? '-off' + PASS : '', pic = n => img(d + n + '.webp'), figures = Promise.all([json(d + 'fig.json'), pic('fig')]);
     const [a, set, far, near] = await Promise.all([json(d + k + 'set.json'), pic(k + 'set' + no), pic('far'), pic('near')]); if (!on()) return; A = a; I = { set, far, near }; frame(); if (F) sync(V); LOOP.poke();
-    const old = Q.get('robbers') === 'old', [f, fig] = await figures, [front, lit, smoke, place, part, deep, car, under] = await Promise.all([pic(k + 'front' + no), pic(k + 'lit'), pic('smoke'), json(d + k + 'light.json'), old || pic(k + 'part'), old || pic(k + 'deep'), old || pic(k + 'car'), old || pic('contact')]); if (!on()) return; if (LV) LV.close(); LV = old ? null : LIVE.open(A, place, { set, part, deep, car, under }); F = f; I = { set, far, near, fig, front, lit, smoke }; sync(V); wake(); if (api.changed) api.changed(); pic(k + 'move').then(m => { if (on()) I.move = m; }, () => { }); img('media/loot_cork.webp').then(m => { if (on()) I.cork = m; }, () => { });
+    const old = Q.get('robbers') === 'old', [f, fig] = await figures, [front, lit, smoke, place, part, deep, car, under] = await Promise.all([pic(k + 'front' + no), pic(k + 'lit'), pic('smoke'), json(d + k + 'light.json'), old || pic(k + 'part'), old || pic(k + 'deep'), old || pic(k + 'car'), old || pic('contact')]); if (!on()) return; if (LV) LV.close(); LV = old ? null : LIVE.open(A, place, { set, part, deep, car, under }); F = f; I = { set, far, near, fig, front, lit, smoke }; sync(V); wake(); if (api.changed) api.changed(); img('media/loot_cork.webp').then(m => { if (on()) I.cork = m; }, () => { });
   }
   /* ---- the camera of the bake: world -> picture -> page ---- */
   function eye(p) { const c = A.cam, d = p.map((v, i) => v - c.o[i]), q = a => d[0] * a[0] + d[1] * a[1] + d[2] * a[2], z = -q(c.z), k = c.ht / 2 / c.h / z; return [c.w / 2 + q(c.x) * k, c.ht / 2 - q(c.y) * k, k]; }
@@ -59,16 +59,16 @@ const SceneTable = host => {
   function rest(f, at) { const c = carOf(at); f.at = at; f.h = 0; f.sy = 1; f.rz = 0; f.pose = 'stand'; f.flip = !REAL && at[0] - base(c)[0] > .3 ? -1 : 1; f.front = at[1] - A.C[c][1] > 1.5; }
 
   /* ---- one picture ---- */
-  /* who stands looks at what happens: the one whose turn it is, else the nearest neighbour, else the loot beside him. A third with the body, the rest with head and eyes */
+  /* who stands looks at what happens: the one whose turn it is, else the nearest neighbour, else the loot beside him. A third with the body, the rest with head and eyes; less to the right, the camera stands left and would see a blank eye */
   function watch(f, id) {
     const see = (g, d = .7) => g && g !== f && g.at ? [g.at[0], g.at[1] + d, g.at[2]] : null, gap = p => Math.hypot(p[0] - f.at[0], (p[1] - f.at[1]) * 1.4, p[2] - f.at[2]), near = [...figs, cat].map(g => see(g)).filter(p => p && gap(p) < 3).sort((a, b) => gap(a) - gap(b))[0], loot = Object.keys(toks).filter(t => toks[t].at && V.spot[t] !== 'side').map(t => see(toks[t], .15)).filter(p => p && gap(p) < 2.2).sort((a, b) => gap(a) - gap(b))[0];
-    const t = see(figs[nowB]) || near || loot || see(figs[(id + 1) % figs.length]); if (!t) return { face: 0 }; const lim = (v, m) => Math.max(-m, Math.min(m, v)), a = lim(Math.atan2(t[0] - f.at[0], t[2] - f.at[2]), 1), p = Math.atan2(t[1] - f.at[1] - .7, Math.max(.6, Math.hypot(t[0] - f.at[0], t[2] - f.at[2])));
-    return { face: .28 + a * .34, head: a * .30, nod: lim(-p * .35, .28), tilt: .06 * Math.sin(id * 2.4), gx: lim(a * .2, .18), gy: lim(p * .16, .13) };
+    const t = see(figs[nowB]) || near || loot || see(figs[(id + 1) % figs.length]); if (!t) return { face: 0 }; const lim = (v, m) => Math.max(-m, Math.min(m, v)), a = Math.max(-1.1, Math.min(.42, Math.atan2(t[0] - f.at[0], t[2] - f.at[2]))), p = Math.atan2(t[1] - f.at[1] - .7, Math.max(.6, Math.hypot(t[0] - f.at[0], t[2] - f.at[2])));
+    return { face: .28 + a * .34, head: a * .30, nod: lim(-p * .35, .28), tilt: .06 * Math.sin(id * 2.4), gx: a < 0 ? a * .14 : 0, gy: lim(p * .16, .13) };
   }
   function three() {   // the live robbers (live.js): poses move on, tiles are drawn, stamped below in the old order
     T3 = null; if (!LV) return; const now = performance.now(), dt = LOOP.pause ? 0 : Math.min(60, clock ? now - clock : 16) * LOOP.rate * LOOP.hurry; let go = false; clock = now;
     const yaw = kind === 'phone' ? .28 : .154, one = (f, id) => { f.aim = f.pose === 'stand' && !f.busy ? watch(f, id) : null; go = LIVE.ease(f, dt, LOOP.still || f.fresh) || go; f.fresh = false; const car = carOf(f.at); return { id, who: f.who, at: f.at, h: f.h, rz: f.rz, sy: f.sy, q: f.q, turn: f.turn, yaw, size: SIZE, car, up: f.at[1] - A.C[car][1] > 1.5 }; }, loot = Object.keys(toks).filter(t => toks[t].at && V.spot[t] !== 'side').map(t => { const o = toks[t], car = carOf(o.at); return { id: 'L' + t, who: V.kind[t], at: o.at, h: o.h, rz: o.rz, sy: 1, size: LOOT * o.k, car, up: o.at[1] - A.C[car][1] > 1.5 }; });
-    T3 = LV.draw(figs.map((f, i) => one(f, i)).concat(one(cat, 6), loot), Math.min(dpr, 2.4) * view.s); if (go) LOOP.poke(); else clock = 0;
+    T3 = LV.draw(figs.map((f, i) => one(f, i)).concat(one(cat, 6), loot), Math.min(dpr, 1.7) * view.s); if (go) LOOP.poke(); else clock = 0;
   }
   const tile = (o, light) => { if (!o) return; if (light) ctx.globalCompositeOperation = 'multiply'; ctx.drawImage(LV.canvas, ...o.r, ...o.t); ctx.globalCompositeOperation = 'source-over'; };   // light: what the robbers take away from the light of their car
   const find = (who, l, pose) => F[`${who}.${l}.${pose}`] || F[`${who}.${l === 'i' ? 'r' : 'i'}.${pose}`] || F[`${who}.${l}.stand`] || F[`${who}.i.stand`];
@@ -87,17 +87,22 @@ const SceneTable = host => {
     outside.forEach(shade); if (T3) for (const k in T3.shade) if (k % 2) tile(T3.shade[k], 1); if (back.length && figs[back[0].behind - 1].front) back.forEach(e => e.f(e.u)); outside.forEach(body); ids.filter(high).sort((a, b) => far(toks[a], toks[b])).forEach(t => thing(t, 'r')); fx.filter(e => !e.behind).forEach(e => e.f(e.u));
     if (glow > 0 && lamp) { night(lit, all); strips(lit); } ctx.setTransform(dpr, 0, 0, dpr, 0, 0); if (nowB >= 0 && figs[nowB] && V.b[nowB].seat) name(figs[nowB], nowB); if (hurt >= 0 && figs[hurt] && V.b[hurt].seat) name(figs[hurt], hurt); if (api.after) api.after();
   }
-  function land() {   // far land behind the window of the set, the set, and while the train rolls the same set with the track smeared
+  function land() {   // far land behind the window of the set, the set
     const now = performance.now(), dt = Math.min(60, last ? now - last : 16), go = !LOOP.still && document.body.dataset.mode === 'run' && LOOP.busy && !LOOP.pause ? 1 : 0, w = A.cam.w, h = A.cam.ht, H1 = h * (kind === 'phone' ? .40 : .42); last = now;
     if (!LOOP.pause) { speed += (go - speed) * Math.min(1, dt / 420); if (!go && speed < .02) speed = 0; roll += speed * dt / 1000; } if (speed) LOOP.poke(); else last = 0;
     ctx.fillStyle = '#39435a'; ctx.fillRect(0, 0, w, h);
     const down = kind === 'phone' ? 0 : -view.y / view.s, east = kind === 'phone' ? 0 : .545;   // the laptop: the moon stands beside the header, not behind it
     [I.far, I.near].forEach(p => { const L = H1 * p.width / p.height, x = (p === I.far ? east : kind === 'phone' ? 0 : .1) * L; for (let i = -1; i * L + x < w; i++) if ((i + 1) * L + x > 0) ctx.drawImage(p, i * L + x, p === I.far ? down : 0, L + 1, H1); });
     ctx.drawImage(I.set, 0, 0, w, h); if (h * view.s + view.y < H) { const q = I.set.height * .12, g = Math.max(h * .12, (H - view.y) / view.s - h + 2); ctx.save(); ctx.translate(0, 2 * h - 1); ctx.scale(1, -1); ctx.drawImage(I.set, 0, I.set.height - q, I.set.width, q, 0, h - g, w, g); ctx.restore(); }   // the lake goes on below the picture
-    if (speed && I.move) { ctx.globalAlpha = Math.min(1, speed * 3); ctx.drawImage(I.move, 0, 0, w, h); ctx.globalAlpha = 1; }
   }
   function plume() {   // smoke from the chimney: each cloud grows, thins and drifts back; it stands still when the train does
     const o = A.C[0], N = 5; for (let i = N - 1; i >= 0; i--) { const u = ((i + .55 + roll * .9) % N) / N, back = .55 + 1.1 * speed, p = [o[0] - 1.86 + back * 2.6 * u * u + .1 * Math.sin(i * 2.3 + u * 3) * u, o[1] + 2.34 + 1.35 * Math.pow(u, .75) * (1 - .3 * speed), o[2] - .15 - .5 * u], e = eye(p), r = e[2] * (.20 + .95 * u); ctx.save(); ctx.globalAlpha = Math.min(1, u * 7) * Math.pow(1 - u, .7); ctx.translate(e[0], e[1]); ctx.rotate(.5 * Math.sin(i * 7.1) + u * .5); ctx.drawImage(I.smoke, 200 * (i % 4), 0, 200, 200, -r, -r, 2 * r, 2 * r); ctx.restore(); }
+    if (speed) wind();
+  }
+  function wind() {   // the train rolls: embers of the chimney and streaks of night air fly backwards past it, over the roofs only: over rock and water they looked like scratches
+    ctx.lineCap = 'round'; const at = (a, b, w, col, al) => { const p = eye(a), q = eye(b), g = ctx.createLinearGradient(p[0], p[1], q[0], q[1]); g.addColorStop(0, `rgba(${col},${al})`); g.addColorStop(1, `rgba(${col},0)`); ctx.strokeStyle = g; ctx.lineWidth = w * p[2]; ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke(); }, o = A.C[0], long = kind === 'phone' ? 12 : 20;
+    for (let i = 0; i < 9; i++) { const h = (i * .618) % 1, u = (i * .2137 + roll * (.7 + .5 * h)) % 1, x = o[0] - 5 + u * long, y = o[1] + 2.6 + h * .9; at([x, y, o[2]], [x - .9 - h * .7, y, o[2]], .03, '214,226,255', .7 * speed * Math.sin(3.14 * u)); }
+    for (let i = 0; i < 16; i++) { const h = (i * .618) % 1, u = (i * .0625 + roll * .8) % 1, f = v => [o[0] - 1.86 + 4.6 * v, o[1] + 2.3 + 1.1 * Math.sqrt(v) * (.4 + h) + .12 * Math.sin(v * 9 + i), o[2]]; at(f(u), f(Math.max(0, u - .05)), .06, '255,180,80', speed * Math.min(1, 1.6 * (1 - u))); }
   }
   function night(lit, all) {   // the room goes dark, the places that can be chosen stay in the lamp light
     const w = veil.width, h = veil.height; vx.setTransform(1, 0, 0, 1, 0, 0); vx.globalCompositeOperation = 'source-over'; vx.clearRect(0, 0, w, h); vx.fillStyle = `rgba(7,9,30,${.42 * glow})`; vx.fillRect(0, 0, w, h); vx.globalCompositeOperation = 'destination-out'; const q = view; vx.setTransform(q.s / 2, 0, 0, q.s / 2, q.x / 2, q.y / 2);
@@ -108,14 +113,15 @@ const SceneTable = host => {
   function strips(lit) {   // the places I can reach: a string of small lamps along the whole roof edge or door sill, and the number of the car glows
     if (!REAL) return; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); for (const n of lit) { const c = +n[1], o = A.C[c], up = n[0] === 'r', a = c ? -1.6 : -.1, b = 1.6, y = up ? 2.03 : .46, N = c ? 15 : 8, P = [...Array(N)].map((_, i) => page([o[0] + mix(a, b, i / (N - 1)), o[1] + y, o[2] + (up ? 1.02 : .87)])), k = P[0][2];
       ctx.lineCap = 'round'; ctx.globalAlpha = glow; for (const [w, col] of [[.16, 'rgba(255,170,60,.28)'], [.075, 'rgba(255,196,90,.75)'], [.03, '#fff0bd']]) { ctx.strokeStyle = col; ctx.lineWidth = Math.max(1, w * k); ctx.beginPath(); ctx.moveTo(P[0][0], P[0][1]); ctx.lineTo(P[N - 1][0], P[N - 1][1]); ctx.stroke(); }
-      ctx.globalCompositeOperation = 'lighter'; P.forEach(p => soft(ctx, p[0], p[1], .15 * k, .15 * k, '255,200,100', .8)); ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = '#fff8dc'; P.forEach(p => { ctx.beginPath(); ctx.arc(p[0], p[1], Math.max(1.3, .036 * k), 0, 7); ctx.fill(); }); if (c) plate(c, 1); ctx.globalAlpha = 1; }
+      ctx.globalCompositeOperation = 'lighter'; P.forEach(p => soft(ctx, p[0], p[1], .15 * k, .15 * k, '255,200,100', .8)); ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = '#fff8dc'; P.forEach(p => { ctx.beginPath(); ctx.arc(p[0], p[1], Math.max(1.3, .036 * k), 0, 7); ctx.fill(); }); plate(c, 1, up); ctx.globalAlpha = 1; }
   }
   function label(t, x, y, px, bg, fg, edge) { ctx.font = `${px}px Bree,Georgia,serif`; const w = ctx.measureText(t).width + px * .8, h = px * 1.32; ctx.fillStyle = 'rgba(8,6,16,.55)'; ctx.beginPath(); ctx.roundRect(x - w / 2 + 1, y - h / 2 + 2, w, h, 3); ctx.fill(); ctx.fillStyle = bg; ctx.beginPath(); ctx.roundRect(x - w / 2, y - h / 2, w, h, 3); ctx.fill(); if (edge) { ctx.strokeStyle = edge; ctx.lineWidth = 1.2; ctx.stroke(); } ctx.fillStyle = fg; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(t, x, y + px * .06); return w; }
-  function plate(c, on) {
-    const p = page([A.C[c][0] - 1.02, A.C[c][1] + .40, A.C[c][2] + .88]), r = Math.max(6.5, p[2] * .105) * (on ? 1.45 : 1); if (on) soft(ctx, p[0], p[1], r * 2.6, r * 2.6, '255,190,80', .9); ctx.fillStyle = '#2a1a12'; ctx.beginPath(); ctx.arc(p[0], p[1] + 1, r + 1.4, 0, 7); ctx.fill(); ctx.fillStyle = on ? '#ffd23f' : '#e6d3a4'; ctx.beginPath(); ctx.arc(p[0], p[1], r, 0, 7); ctx.fill(); ctx.fillStyle = '#3a2018'; ctx.font = `${r * 1.6}px Bree,Georgia,serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(c, p[0], p[1] + r * .1);
+  function plate(c, on, up) {   // up: at the roof edge, when the roof is meant and not the room
+    if (!c) { const q = up ? page([A.C[0][0] + .72, A.C[0][1] + 2.03, A.C[0][2] + 1.02]) : page([A.C[0][0] - .95, A.C[0][1] + .57, A.C[0][2] + .86]); label('Engine', q[0], q[1], Math.max(11, q[2] * .17), on ? '#ffd23f' : '#e6d3a4', '#3a2018', '#2a1a12'); return; }
+    const p = page(up ? [A.C[c][0] - 1.2, A.C[c][1] + 2.03, A.C[c][2] + 1.02] : [A.C[c][0] - 1.02, A.C[c][1] + .40, A.C[c][2] + .88]), r = Math.max(6.5, p[2] * .105) * (on ? 1.45 : 1); if (on) soft(ctx, p[0], p[1], r * 2.6, r * 2.6, '255,190,80', .9); ctx.fillStyle = '#2a1a12'; ctx.beginPath(); ctx.arc(p[0], p[1] + 1, r + 1.4, 0, 7); ctx.fill(); ctx.fillStyle = on ? '#ffd23f' : '#e6d3a4'; ctx.beginPath(); ctx.arc(p[0], p[1], r, 0, 7); ctx.fill(); ctx.fillStyle = '#3a2018'; ctx.font = `${r * 1.6}px Bree,Georgia,serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(c, p[0], p[1] + r * .1);
   }
   function numbers() {   // an enamel plate with its number on every car: the line under the picture says "car 2"
-    if (!REAL) return; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); for (let c = 1; c < A.C.length; c++) plate(c);
+    if (!REAL) return; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); for (let c = 0; c < A.C.length; c++) if (!(glow > 0 && lamp && lamp.some(l => l.car === c && l.up))) plate(c);   // a lit roof carries the number itself
   }
   function tags() {   // paper price tags on the sill: only for the loot I can reach, while I plan
     if (document.body.dataset.mode !== 'plan') return; const near = V.b.filter(b => !b.seat).map(b => key(b.car, b.roof));
@@ -151,7 +157,7 @@ const SceneTable = host => {
   function burst(f) {   // a hit: light on the walls and a cloud behind the one it hits, sparks in front
     const p = [f.at[0], f.at[1] + .62, f.at[2]], puff = F['puff.' + light(f)];
     effect(520, u => { ctx.globalCompositeOperation = 'lighter'; for (let i = 0; i < 14; i++) { const a = i * 2.4, q = (.35 + .1 * (i % 4)) * out(u) * 1.9, e = eye([p[0] + Math.cos(a) * q, p[1] + Math.sin(a) * q * .8 - .5 * u * u, p[2] + .35]); soft(ctx, e[0], e[1], e[2] * .09 * (1 - u), e[2] * .09 * (1 - u), '255,214,140', 1); } ctx.globalCompositeOperation = 'source-over'; });
-    return effect(560, u => { const e = eye(p); ctx.globalCompositeOperation = 'lighter'; soft(ctx, e[0], e[1], e[2] * 2, e[2] * 1.6, '255,170,80', .95 * (1 - u)); soft(ctx, e[0], e[1], e[2] * .9, e[2] * .8, '255,236,190', .9 * (1 - u) * (1 - u)); ctx.globalCompositeOperation = 'source-over'; for (const x of [-.42, .42, 0]) stamp(puff, [p[0] + x * out(u), p[1] + (x ? .1 : .38) * out(u), p[2]], { k: .7 + .9 * out(u), a: .95 * (1 - u * u) }); }, figs.indexOf(f) + 1);
+    return effect(560, u => { const e = eye(p); ctx.globalCompositeOperation = 'lighter'; soft(ctx, e[0], e[1], e[2] * 2, e[2] * 1.6, '255,170,80', .55 * (1 - u)); soft(ctx, e[0], e[1], e[2] * .9, e[2] * .8, '255,236,190', .5 * (1 - u) * (1 - u)); ctx.globalCompositeOperation = 'source-over'; for (const x of [-.42, .42, 0]) stamp(puff, [p[0] + x * out(u), p[1] + (x ? .1 : .38) * out(u), p[2]], { k: .7 + .9 * out(u), a: .95 * (1 - u * u) }); }, figs.indexOf(f) + 1);
   }
   async function stars(f, d) { f.busy = false; burst(f); const a = f.at.slice(); await pose(f, 'ow', 240, u => { f.h = .42 * 4 * u * (1 - u); f.rz = .3 * d * Math.sin(u * 3.14); f.at = [a[0] + .16 * d * Math.sin(u * 3.14), a[1], a[2]]; }); f.at = a; f.h = f.rz = 0; dust(f.at, 1.1); await pose(f, 'stars', 430, u => { f.sy = 1 - .2 * Math.exp(-7 * u) * Math.cos(u * 18); f.flip = Math.floor(u * 4) % 2 ? -1 : 1; }); rest(f, f.at); settle(f); }
   async function shot(f, x) {   // aim, flash, cork through the air, stars

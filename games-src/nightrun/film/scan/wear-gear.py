@@ -203,9 +203,9 @@ if who == 'guard':
         cz = .115 * s; q = P[(own == T_) & (P[:, 1] > .6) & (P[:, 1] < .8)]; lc = (float(q[:, 0].mean()), float(q[:, 2].mean())); armour(round_(LEG[s], lc, .60, .82, -105 if s < 0 else -60, 60 if s < 0 else 105, .3), 'pad', [(T_, 1.)], .018, 9, 5); q = P[(own == S_) & (P[:, 1] > .2) & (P[:, 1] < .4)]; lc = (float(q[:, 0].mean()), float(q[:, 2].mean())); armour(round_(LEG[s], lc, .16, .43, -100, 100, .3, .07), 'pad', [(S_, 1.)], .020, 8, 6, .018)
     # the helmet: one closed shell, chin piece, dark window with a line of light, crest
     hc = V((EY[0] - .080, EY[1] + .012, 0)); hel = lambda k: lambda u, v: (lambda a, t: (hc + V((math.cos(a) * math.cos(t) * .132, math.sin(t) * (.150 if t > 0 else .150), math.sin(a) * math.cos(t) * .112)) * k, V((math.cos(a) * math.cos(t), math.sin(t), math.sin(a) * math.cos(t)))))(math.pi * u, -1.05 + (math.pi / 2 + 1.05) * (v + 1) / 2)
-    shell(hel(.93), 24, 12, 8, 'boot', [(2, 1.)], 0, .004, True, .0)
+    shell(hel(.93), 24, 12, 8, 'helm', [(2, 1.)], 0, .004, True, .0)
     crest = lambda w: lambda u, v: (lambda a, b: (hc + V((math.cos(b) * .123, math.sin(b) * .140, math.sin(a) * .104 * math.cos(b * .5))), V((math.cos(b), math.sin(b), .6 * math.sin(a))).normalized()))(w * u, .42 + 2.35 * (v + 1) / 2)
-    shell(crest(.95), 8, 12, 8, 'pad', [(2, 1.)], .006, .012); shell(crest(.16), 4, 12, 8, 'boot', [(2, 1.)], .020, .010)
+    shell(crest(.95), 8, 12, 8, 'helm', [(2, 1.)], .006, .012); shell(crest(.16), 4, 12, 8, 'boot', [(2, 1.)], .020, .010)
     vis = lambda y0, y1, w, k: lambda u, v: (lambda a, y: (hc + V((math.cos(a) * .128, y, math.sin(a) * .107)) * k, V((math.cos(a), 0, math.sin(a)))))(w * u, y0 + (y1 - y0) * (v + 1) / 2)
     shell(vis(-.040, .046, 1.30, 1.), 14, 4, 8, 'gun', [(2, 1.)], .004, .005); shell(vis(-.012, .014, 1.12, 1.), 14, 2, 6, 'glow', [(2, 1.)], .013, .002); shell(vis(-.125, -.045, .95, .95), 12, 4, 8, 'pad', [(2, 1.)], .006, .022); shell(vis(-.100, -.070, .22, .95), 4, 2, 8, 'gun', [(2, 1.)], .036, .002)
     for s in (1, -1): bag((hc.x - .01, hc.y - .02, s * .122), (.038, .042, .012), .010, 8, 'boot', [(2, 1.)], .003, 1); bag((hc.x - .01, hc.y - .02, s * .136), (.020, .005, .003), .002, 6, 'glow', [(2, 1.)], 0, 0, 0, Matrix(), 1)

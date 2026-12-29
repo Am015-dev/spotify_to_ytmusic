@@ -31,7 +31,7 @@ window.STREETIMPACT=function(K){const{S,ME,LI,PT,OUT,last,now,dt,light,part,spla
    splash(m.x-h.dir*.1,m.z,.9,6);light(m.x-h.dir*.3,1.3,m.z+.5,[1,.82,.6],.8,.08);}}}
  HIT=HIT.filter(q=>!q.done);
  // a shot that ends: on a man (above), on a parked car behind him, else it rips up the wet road
- for(const b of pb)if(S.pb.indexOf(b)<0&&!last.gap){const x=X(b.x),y=Y(b.y),z=Z(b.z),d=sgn(b.vx);if(S.E.some(e=>e._a3&&abs(e._a3.t-S.time)<.05&&abs(X(e.x)-x)<1.2))continue;
+ for(const b of pb)if(S.pb.indexOf(b)<0&&!last.gap){const x=X(b.x),y=Y(b.y)+(b._up||0),z=Z(b.z)-(b._sd||0),d=sgn(b.vx);if(S.E.some(e=>e._a3&&abs(e._a3.t-S.time)<.05&&abs(X(e.x)-x)<1.2))continue;
   const c=W.cars.find(c=>!c.siren&&abs(c.x-x)<.85&&c.z>-9);
   if(c){const q=[x,R(.45,1.05),c.z+2.3];HOLES.push([...q,R(0,9)]);if(HOLES.length>24)HOLES.shift();light(q[0],q[1],q[2]+.3,[1,.7,.35],16,.05);for(let i=0;i<16;i++)part('s',q[0],q[1],q[2],R(-2.5,2.5),R(-.5,3.5),R(1,5),R(.15,.45),[9,4.6,1.3],R(.010,.018));if(q[1]>.85)for(let i=0;i<14;i++)part('d',q[0]+R(-.2,.2),q[1],q[2],R(-1.6,1.6),R(.2,2.4),R(.4,2.4),R(.4,.8),[1.1,1.3,1.5],.012);}
   else{for(let i=0;i<10;i++)part('s',x,.03,z,d*R(1,6),R(.6,3.6),R(-1.6,1.6),R(.12,.4),[9,4.6,1.3],R(.009,.016));splash(x,z,1.1,10);smoke(x,.10,z,d*.6,2,.13,[.05,.052,.06]);}}

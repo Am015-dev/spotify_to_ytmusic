@@ -28,7 +28,7 @@ function look(PRESS) {   // runs in the page
     if (c.webkitLineClamp === 'none' && (c.overflow === 'hidden' || c.textOverflow === 'ellipsis') && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) && (e.scrollWidth > e.clientWidth + 2 || e.scrollHeight > e.clientHeight + 4) && e.clientWidth > 4 && shown(e)) out.push(['text cut', name(e), e.textContent.trim().slice(0, 40), box(e.getBoundingClientRect())]);
     if (e.tagName === 'IMG' && e.complete && !e.naturalWidth && shown(e)) out.push(['empty picture', name(e), (e.getAttribute('src') || '').slice(0, 60), box(e.getBoundingClientRect())]); }
   for (const e of document.querySelectorAll(PRESS)) { const r = e.getBoundingClientRect(); if (!r.width || !shown(e) || e.disabled || e.closest('[inert]') || /^(dt|fbx)/.test(e.id)) continue; const x = r.left + r.width / 2, y = r.top + r.height / 2;
-    if (x < 0 || y < 0 || x > W || y > H) continue; const u = top(x, y); if (u && !(u === e || e.contains(u) || u.contains(e))) { if (!big(u) && !scrolls(e)) out.push(['control covered', name(e) + ' by ' + name(u), e.textContent.trim().slice(0, 30), box(r)]); continue; }
+    if (x < 0 || y < 0 || x > W || y > H) continue; if ((r.right > W + 3 || r.left < -3) && !scrolls(e)) out.push(['control off screen', name(e), e.textContent.trim().slice(0, 30), box(r)]); const u = top(x, y); if (u && !(u === e || e.contains(u) || u.contains(e))) { if (!big(u) && !scrolls(e)) out.push(['control covered', name(e) + ' by ' + name(u), e.textContent.trim().slice(0, 30), box(r)]); continue; }
     if (Math.min(r.width, r.height) < 24 && e.tagName !== 'INPUT') out.push(['control small', name(e), Math.round(r.width) + 'x' + Math.round(r.height) + ' ' + e.outerHTML.slice(0, 160), box(r)]); }
   st.remove(); return out;
 }
@@ -54,7 +54,7 @@ exports.run = async cfg => {
     const quiet = () => page.evaluate(() => new Promise(done => { let t; const o = new MutationObserver(() => { clearTimeout(t); t = setTimeout(end, 120); }), end = () => { o.disconnect(); done(); }; o.observe(document.body, { subtree: true, childList: true, attributes: true, characterData: true }); t = setTimeout(end, 120); setTimeout(end, 1500); }));
     const check = async () => { await page.evaluate(() => Promise.race([Promise.all(document.getAnimations().filter(a => a.effect.getComputedTiming().endTime < 4000).map(a => a.finished.catch(() => { }))), new Promise(r => setTimeout(r, 1500))])); for (const [k, w, t, at] of await page.evaluate(look, PRESS)) { const id = k + w + t; if (check.seen.has(id)) { await add(k, w, t, at); continue; } await page.waitForTimeout(350); const again = await page.evaluate(look, PRESS); if (again.some(a => a[0] === k && a[1] === w && (k !== 'control small' || a[2] === t))) { check.seen.add(id); await add(k, w, t, at); } } }; check.seen = new Set();   // said twice, 0.35 s apart: not a thing in flight
     const pressed = {}, dead = {}; let r = p.seed || n + 1; const rnd = () => (r = (r * 48271) % 2147483647) / 2147483647;
-    try { await go(); await check();
+    for (let again = 0; again < 20 && Date.now() - t0 < LIMIT; again++) try { if (!again) await go(); else await page.waitForLoadState(); await check();
       if (p.extra) await p.extra(page, check, add, quiet);
       else for (let i = 0; i < (p.steps || 1e4) && Date.now() - t0 < LIMIT; i++) {
         if (i % 30 === 14) { trail.push('leave and come back'); await page.evaluate(() => { for (const v of [true, false]) { Object.defineProperty(document, 'hidden', { configurable: true, get: () => v }); Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => v ? 'hidden' : 'visible' }); document.dispatchEvent(new Event('visibilitychange')); dispatchEvent(new Event(v ? 'blur' : 'focus')); } }); }
@@ -68,7 +68,8 @@ exports.run = async cfg => {
         if (await snap() === before) { await page.waitForTimeout(500); if (await snap() === before && !e.on) { dead[e.key] = (dead[e.key] || 0) + 1; if (dead[e.key] === 3) await add('press does nothing', e.key, ''); } }
         if (i % (cfg.every || 2) === 0) await check();
       }
-    } catch (e) { await add('walk stopped', e.message.split('\n')[0].slice(0, 120), ''); }
+      break;
+    } catch (e) { if (!/context was destroyed|navigat/i.test(e.message)) { await add('walk stopped', e.message.split('\n')[0].slice(0, 120), ''); break; } }   // a setting that loads the page again is not a fault: walk on
     await ctx.close();
   };
   await Promise.all(cfg.parts.map(part)); await browser.close(); srv.close();

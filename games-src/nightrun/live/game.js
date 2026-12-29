@@ -7,7 +7,7 @@
   const DIR = 'live/', FILES = ['world', 'surf-scan', 'surf', 'things', 'light', 'draw', 'cars', 'traffic'], L = window.LIVE = { DIR, GROUND: 'scan-ground/' }; let at = 0, w = null, bad = null, begun = false;
   const script = f => new Promise((ok, no) => { const s = document.createElement('script'); s.src = DIR + f + '.js'; s.onload = ok; s.onerror = () => no(Error('live street: ' + f + '.js')); document.head.append(s); });
   const build = async gl => { for (const f of FILES) { await script(f); at += .04; } w = L.world(gl); at = .4; const phone = Math.min(screen.width, screen.height) < 700, [surf, light] = await Promise.all([L.surf(gl, { n: phone ? 432 : 640 }), L.light(gl, w, DIR), L.things && L.things(w)]); at = .7; await L.cars(gl, DIR, phone ? 768 : 1024); at = .8; L.start(gl, w, surf, light, { scale: .6, samples: phone ? 2 : 4 }); at = 1; };
-  const START = 60;   // metres: the first picture stands past the railway bridge, not under it
+  const START = 517;   // metres: the flight begins in the street of signs, past its walkway
   const flip = a => [a[0], a[1], -a[2]];
   window.LIVEGAME = { on: true, load: gl => { if (!begun) { begun = true; build(gl).catch(e => bad = e); } if (bad) throw bad; return at; }, ready: () => at === 1,
     draw: (v, met, t, D, hulls, k, bd = 0) => { met += START; const S = L.S, P2 = w.len * 2, off = Math.floor(met / P2) * P2, z0 = met - off, live = p => [p[0], p[1], z0 - p[2]]; S.k = k; L.rebind();

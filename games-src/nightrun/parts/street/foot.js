@@ -286,7 +286,7 @@ function stepStage(dt){const st=S.st,P=S.P,vw=viewW();
   if(S.lock&&S.lock.id!=='boss'){const left=S.E.some(e=>!e.dead&&e.lock===S.lock.id)||S.waves.some(w=>w.lock===S.lock.id&&!w.done);
     if(!left){S.lockDone[S.lock.id]=1;S.lock=null;note('GO  ▶',1.5);sfx('up');}}
   if(S.bossOn&&!S.boss&&S.time>=S.bossAt){const b=spawn(st.boss.id,S.camX+vw-70,FL,{boss:true});b.grace=1.2;}
-  if(st.cps){const k=S.cpN|0;if(k<st.cps.length&&P.x>=st.cps[k]&&!S.lock){S.cpN=k+1;S.cp={x:st.cps[k],n:k+1,score:S.score,time:S.time,kills:S.kills,hurts:S.hurts,w:P.w,lv:P.lv,ammo:P.ammo,bombs:P.bombs};note('CHECKPOINT',1.6);sfx('up');NR.emit('footCp',{stage:S.id,n:k+1});if(P.hp<P.max)P.hp++;}}
+  if(st.cps){const k=S.cpN|0;if(k<st.cps.length&&P.x>=st.cps[k]&&!S.lock){S.cpN=k+1;S.cp={x:st.cps[k],n:k+1,score:S.score,time:S.time,kills:S.kills,hurts:S.hurts,w:P.w,lv:P.lv,ammo:P.ammo,bombs:P.bombs};note('CHECKPOINT',1.6);sfx('up');NR.emit('footCp',{stage:S.id,n:k+1});if(P.hp<P.max&&st.cpHeart!==0)P.hp++;}}
   else if(!S.cp&&P.x>=st.cp){S.cp={score:S.score,time:S.time,kills:S.kills,hurts:S.hurts,w:P.w,lv:P.lv,ammo:P.ammo,bombs:P.bombs};note('CHECKPOINT',1.6);sfx('up');NR.emit('footCp',{stage:S.id});
     if(P.hp<P.max)P.hp++;}
   const edge=S.camX+vw;

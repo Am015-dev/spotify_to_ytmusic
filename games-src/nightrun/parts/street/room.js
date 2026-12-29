@@ -16,6 +16,7 @@ const R=F.RM={WIDE:22.5*M,FAR:15.3*M,COME:3,THREAT:.8,RANGE:8*M,THROW:1.35,SLOW:
 R.max=()=>{const L=F._in.L();return L&&L.mode==='port'?2:3;};R.FAN2=[-6.2,2.2,4.6,-11];R.FAN3=[-6.2,-1.7,4.6,-11];
 const Pz=()=>F.S.P.z==null?.6:F.S.P.z;
 // his lane (0 = houses, 1 = front, 4.2 m wide) from his ray and his distance
+const NEAR={rusher:2.7,guard:2.6,heavy:4.3,shound:4.2,sninja:3.4},SLOWV=95,HOLD=.8,FG=()=>F.FG&&F.ROOM;   // fights.js: he walks up slowly, stands and shows the blow for .8 s with a sound, only then his own ai strikes
 const lane=(m,d)=>clamp(Pz()+(Math.tan((m.pack?R.FAN3:R.max()>2?R.FAN:R.FAN2)[Math.min(3,m.r||0)]*Math.PI/180)*(d/M+R.EYE)+R.OFF)/4.2,0,1);
 // with room he can shoot longer before they are there: more of them, not nearer ones [beat, foe, seconds later]
 const MORE=[[2,'rusher',.5],[2,'rusher',1.6],[4,'rusher',1.2],[6,'rusher',1.4],[10,'rusher',1],[10,'rusher',3.4],[13,'rusher',1.5]];for(const[i,id,t]of MORE)F.WAY.BEATS[i].more=(F.WAY.BEATS[i].more||[]).concat([[id,t]]);
@@ -32,19 +33,25 @@ const sp0=F.env.spawn;F.env.spawn=function(id,x){const e=sp0.apply(this,argument
 const ATK=/^(crouch|lunge|wind|bash|charge|dash|pounce|set|pop)$/,busy=e=>e.tele>0||ATK.test(e.state),fixed=e=>busy(e)||e.open||/^(open|stun|rest|rec|bite)$/.test(e.state)||e._opn>F.S.time;
 const near=e=>abs(e.x-F.S.P.x);
 /* whose turn: nobody new while one is out; then the one who waited longest */
-function turn(S){if(S._rmT===S.time)return;S._rmT=S.time;for(const s of[-1,1])S.E.filter(e=>!e.dead&&e._rm&&e._rm.s===s).sort((a,b)=>a._rm.r-b._rm.r).forEach((e,i)=>{const m=e._rm;m.r=i;m.ring=ringOf(e.id,m.pack,i);});   // one is down: the others move up one place, nobody crosses
-  const L=S.E.filter(e=>!e.dead&&!e.boss&&e._rm&&e.id!=='gunner'),out=L.find(e=>e._rm.ph==='free'),wait=L.filter(e=>e._rm.ph==='wait');
-  if(out){const m=out._rm;if(busy(out))m.did=1;else if(m.s0*(out.x-S.P.x)<-20&&!fixed(out)){m.ph='round';m.did=0;m.t=0;}   // he ran past Kai: he walks round him, back to where one sees him
+function turn(S){if(S._rmT===S.time)return;S._rmT=S.time;for(const s of[-1,1])S.E.filter(e=>!e.dead&&e._rm&&e._fx==null&&e._rm.s===s).sort((a,b)=>a._rm.r-b._rm.r).forEach((e,i)=>{const m=e._rm;m.r=i;m.ring=ringOf(e.id,m.pack,i)*(m.nr?.74:1);});   // one is down: the others move up one place, nobody crosses
+  const L=S.E.filter(e=>!e.dead&&!e.boss&&e._rm&&e.id!=='gunner'),out=L.find(e=>/^(near|hold|free)$/.test(e._rm.ph)&&!(e._rm.split&&S.time-e._rm.f0>1.1&&L.some(q=>q._rm.split&&q._rm.ph==='wait'))),wait=L.filter(e=>e._rm.ph==='wait');
+  if(out){const m=out._rm;if(m.ph!=='free')return;if(busy(out))m.did=1;else if(m.s0*(out.x-S.P.x)<-20&&!fixed(out)){m.ph='round';m.did=0;m.t=0;}   // he ran past Kai: he walks round him, back to where one sees him
+    else if(FG()&&m.did&&!fixed(out)&&!m.split){m.nr=1;m.ph='wait';m.w=S.time;m.did=0;S._rmN=S.time+R.REST;}   // after each blow he goes back to his place: so every blow is announced
     else if(m.did&&!fixed(out)&&wait.length&&S.time-m.f0>R.OUT){m.ph='wait';m.w=S.time;m.did=0;S._rmN=S.time+R.REST;}return;}
-  if(!wait.length||S.time<(S._rmN||0))return;const e=wait.sort((a,b)=>(near(a)<2.4*M?-1:0)-(near(b)<2.4*M?-1:0)||a._rm.r-b._rm.r||a._rm.w-b._rm.w)[0],o=S.E.find(q=>q!==e&&!q.dead&&q._rm&&q._rm.s===e._rm.s&&!q._rm.r);if(o){o._rm.r=e._rm.r;e._rm.r=0;}e._rm.ph='free';e._rm.did=0;e._rm.f0=S.time;e._rm.s0=e.x<S.P.x?-1:1;e.seenAt2=S.time;e.cd=Math.min(e.cd||0,.3);}   // seenAt2: he tires from here on, not while he waits
+  if(!wait.length||S.time<(S._rmN||0))return;const e=wait.sort((a,b)=>(near(a)<2.4*M?-1:0)-(near(b)<2.4*M?-1:0)||a._rm.r-b._rm.r||a._rm.w-b._rm.w)[0],o=S.E.find(q=>q!==e&&!q.dead&&q._rm&&q._rm.s===e._rm.s&&!q._rm.r);if(o){o._rm.r=e._rm.r;e._rm.r=0;}e._rm.ph=FG()?'near':'free';e._rm.t=0;e._rm.did=0;e._rm.f0=S.time;e._rm.s0=e.x<S.P.x?-1:1;if(!e._rm.f1||!FG())e.seenAt2=S.time;e._rm.f1=1;e.cd=Math.min(e.cd||0,.3);}   // seenAt2: he tires from here on, not while he waits
 for(const id in R.RING){const d=FE[id];if(!d||d._room)continue;d._room=1;const a0=d.ai;d.ai=function(e,dt,env){const m=e._rm,S=F.S;if(!on()||!m||e.dead||e.state==='dead')return a0.apply(this,arguments);
   const P=S.P,dx=e.x-P.x,s=m.s=m.ph==='round'?m.s0:sgn(dx)||1;turn(S);
   if(!m.in){m.in=1;const x=e.x;a0.apply(this,arguments);e.x=x;}   // his own ai sets him up once
   if(m.ph==='free'||id==='gunner'&&m.ph==='shoot'){if(id!=='gunner'){a0.apply(this,arguments);return;}
     const x=e.x;e.seenAt2=S.time;a0.apply(this,arguments);const want=P.x+s*(m.ring+m.rx);e.x=x;if(!busy(e)){if(e.cd>0)e.cd+=dt*R.SLOW;sway(e,m,dt);const v=clamp((want-x)*2,-90,90);if(abs(want-x)>8){e.x+=v*dt;e.vx=v;}else e.vx=0;}else e.vx=0;return;}
+  if(FG()&&!m.f1){e.seenAt2=S.time;e.tired=false;}   // false, not undefined: hittable() asks for exactly that, so a dog that had not struck yet was shot at 6 m and its fight lasted a second
   e.sT+=dt;e.y=FL;e.tele=0;e.facing=dx<0?1:-1;m.t+=dt;let v=0;const d=abs(dx);
   if(m.ph==='come'){if(!m.v)m.v=clamp((d-m.ring)/R.COME,120,270);v=-s*m.v;if(d<=m.ring){m.ph='threat';m.t=0;e._thr=S.time+R.THREAT;}}
   else if(m.ph==='threat'){if(m.t>=R.THREAT){m.ph=id==='gunner'?'shoot':'wait';m.w=S.time;m.t=0;}}
+  else if(m.ph==='hid'){if(m.t>=F.FG.HID||d<3.8*M)F.FG.burst(e,m);}
+  else if(m.ph==='near'){const to=NEAR[id]*M,vm=d<to?170:SLOWV,h=S.time-(m.nt||0)<.2?S.time-m.nt:dt;if(m.t<=dt*1.5)m.nx=e.x;m.nt=S.time;m.nx+=clamp((P.x+s*to-m.nx)*4,-vm,vm)*h;e.x=m.nx;e.vx=-s*vm;   // he walks into the fire: hits shake him, they do not hold him off for ever
+    if(abs(d-to)<14||m.t>4){m.ph='hold';m.t=0;m.h0=S.time;e._thr=S.time+HOLD;if(window.FTX)FTX.play('threat');}return;}
+  else if(m.ph==='hold'){if(S.time-m.h0>=HOLD){m.ph='free';m.f0=S.time;}}
   else if(m.ph==='round'){v=s*250;if(dx*s>0&&d>=m.ring*.8||m.t>3){m.ph='wait';m.w=S.time;}}
   else{sway(e,m,dt);const w=P.x+s*(m.ring+m.rx)-e.x;v=clamp(w*1.6,d<3.6*M?-230:-120,d<3.6*M?230:120);if(abs(w)<6)v=0;}
   const lo=S.camX+e.w/2,hi=S.camX+F.ROOM-e.w/2;e.x=clamp(e.x+v*dt,Math.min(lo,e.x),Math.max(hi,e.x));e.vx=v;};}
@@ -53,7 +60,8 @@ const ps=F.post;F.post=function(S,dt){if(ps)ps.apply(this,arguments);if(F.ROOM&&
   for(const e of S.E){const m=e._rm;if(m&&!e.dead&&m.ph!=='free'){const z0=m.cz==null?e.z:m.cz,rd=m.ph==='round'&&abs(e.x-P.x)<2.6*M,z=rd?(Pz()>.5?Pz()-.5:Pz()+.5):lane(m,near(e)),k=(rd?1.1:.55)*dt;e.z=m.cz=z0+clamp(z-z0,-k,k);}else if(m){m.cz=e.z;const d=e.x-P.x;if(!e.dead&&!busy(e)&&abs(d)<(R.OFF_[e.id]||62))e.x+=sgn(d)*Math.min((R.OFF_[e.id]||62)-abs(d),170*dt);}   // between blows nobody stands inside Kai
     
     if(e.boss&&!e.dead&&/^(in|walk)$/.test(e.state)&&abs(e.x-P.x)>5.2*M)e.x+=sgn(P.x-e.x)*130*dt;}   // the doorman crosses the same 14 m on his feet, not in 8 s
-  for(const b of S.pb){if(b._x0==null)b._x0=b.x;if(/^(bul|pel)$/.test(b.kind)&&abs(b.x-b._x0)>R.RANGE){b.life=0;b.spent=1;}}   // a pistol ball carries 8 m
+  for(const b of S.pb){if(b._x0==null){b._x0=b.x;if(b.kind==='bul'&&F.FG)b.life=Math.max(b.life,R.RANGE/Math.max(1,abs(b.vx))+.05);}   // the ball died of its age at 6 m
+    if(/^(bul|pel)$/.test(b.kind)&&abs(b.x-b._x0)>R.RANGE){b.life=0;b.spent=1;}}   // a pistol ball carries 8 m
   for(const b of S.bombsL)if(!b._rt){b._rt=1;b.vx*=R.THROW;}   // the bomb reaches the group, which stands at 4 to 5 m now
   // a gunman shoots from where he stands to where Kai stood when he took aim: one straight line across the lanes
   for(const b of S.eb){if(b.src!=='gunner'||b.ground)continue;if(!b._ln){let g=null;for(const e of S.E)if(e.id==='gunner'&&!e.dead&&abs(e.x-b.x)<90&&(!g||abs(e.x-b.x)<abs(g.x-b.x)))g=e;const z0=g?g.z:b.z,z1=g&&g._lz!=null?g._lz:Pz();b._ln={x:b.x,z:z0,k:(z1-z0)/Math.max(60,abs(P.x-b.x))};}
