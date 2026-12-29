@@ -75,3 +75,4 @@
 .lamp .knw.none>b{width:auto;flex:1}
 /* small numbers: 13 px at least, the first one inside the screen */
 .lamp .knw u{font-size:13px}@media(max-width:899px){.lamp [data-step=pick] .offer .slab:first-child .disc{translate:4px 0}}
+@media(min-width:900px) and (max-height:820px){.lamp .shelf button>span{font-size:13px!important;line-height:.95!important}}
