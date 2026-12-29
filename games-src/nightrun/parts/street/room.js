@@ -13,10 +13,10 @@ const R=F.RM={WIDE:22.5*M,FAR:15.3*M,COME:3,THREAT:.8,RANGE:8*M,THROW:1.35,SLOW:
   RING:{rusher:5,guard:4.9,heavy:4.9,shound:5.4,sninja:5,gunner:5.6},STEP:.95,   // metres to his ring; each further man stands STEP behind
   EYE:3.95,OFF:.97,SIDE:.09,OUT:6,FAN:[-6.2,-.2,4.6,-11]};   // the eye stands EYE metres behind him and OFF to his right; each man walks on his own ray of that fan (degrees), so nobody hides behind Kai or another man
 // a phone held upright has room for the attacker and one more beside Kai; the group for the bomb stands behind, all three fit
-R.max=()=>{const L=F._in.L();return L&&L.mode==='port'?2:3;};R.FAN2=[-6.2,2.2,4.6,-11];
+R.max=()=>{const L=F._in.L();return L&&L.mode==='port'?2:3;};R.FAN2=[-6.2,2.2,4.6,-11];R.FAN3=[-6.2,-1.7,4.6,-11];
 const Pz=()=>F.S.P.z==null?.6:F.S.P.z;
 // his lane (0 = houses, 1 = front, 4.2 m wide) from his ray and his distance
-const lane=(m,d)=>clamp(Pz()+(Math.tan((m.pack||R.max()>2?R.FAN:R.FAN2)[Math.min(3,m.r||0)]*Math.PI/180)*(d/M+R.EYE)+R.OFF)/4.2,0,1);
+const lane=(m,d)=>clamp(Pz()+(Math.tan((m.pack?R.FAN3:R.max()>2?R.FAN:R.FAN2)[Math.min(3,m.r||0)]*Math.PI/180)*(d/M+R.EYE)+R.OFF)/4.2,0,1);
 // with room he can shoot longer before they are there: more of them, not nearer ones [beat, foe, seconds later]
 const MORE=[[2,'rusher',.5],[2,'rusher',1.6],[4,'rusher',1.2],[6,'rusher',1.4],[10,'rusher',1],[10,'rusher',3.4],[13,'rusher',1.5]];for(const[i,id,t]of MORE)F.WAY.BEATS[i].more=(F.WAY.BEATS[i].more||[]).concat([[id,t]]);
 const alive=()=>Q.get('room')==='1'||!(window.FILMV&&FILMV.why||window.AVST&&AVST.why);
