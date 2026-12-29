@@ -128,6 +128,7 @@ function tutHold(c){if(typeof GXT==='undefined'||!GXT.active())return false;cons
 function tutGate(a){return !tutOn()||GXT.act(Object.assign({type:'tap'},a))}
 // Story is preceded by the tutorial (Chapter 0) until it has been finished once; a finished player goes straight to the chapter map
 function storyOpen(){if(typeof GXC==='undefined')return;
+  if(window.GXST&&GXST.picker){GXST.close();GXC.open();return}   // the button says story: open it (before: it asked for the lesson list, which was already open, so nothing showed)
   if(typeof GXT!=='undefined'&&!GXT.isDone(TUT_GAME))tutStart({prologue:true});else GXC.open()}
 // the staged duel is retired: every entry point opens the scenario lessons (lessons.js); the old staged game stays below as tutStartScripted
 function tutStart(o){if(window.GXST&&GXST.picker){try{GX.close()}catch(e){}try{GXT.markDone(TUT_GAME)}catch(e){}tutClearOffer();GXST.picker();return}tutStartScripted(o)}
