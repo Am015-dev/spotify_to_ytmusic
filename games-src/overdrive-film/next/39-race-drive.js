@@ -15,7 +15,7 @@ if (!/[?&]raced=0/.test(location.search)) {
   /* thumbs, keys, pad: what the player says, nothing added. Answers in the next step, full after .25 s, straight again after .1 s */
   ctlPlayer = (f => function () { const c = f.apply(this, arguments); if (state !== 'race' || !on()) return c; const pad = CTL_pad(), th = TOUCH.on && TOUCH.used; let d = (K.ArrowRight || K.KeyD ? 1 : 0) - (K.ArrowLeft || K.KeyA ? 1 : 0); if (th && TOUCH.kick) { I.d = TOUCH.kick; I.tap = .07; TOUCH.kick = 0; } if (th) d = TOUCH.dir || (I.tap > 0 ? I.d : d); I.tap -= H; if (pad.x) d = pad.x; if (mirror) d = -d;
     if (!d) I.u -= clamp(I.u, -10 * H, 10 * H); else { if (I.u * d < .3 * Math.abs(d)) I.u = .3 * d; I.u += clamp(d - I.u, -2.8 * H, 2.8 * H); }
-    const bo = I.bo; I.bo = 0; const brk = K.ArrowDown || K.KeyS || th && TOUCH.brake || pad.b ? 1 : 0, hb = K.KeyX || K.ControlLeft || th && TOUCH.hb ? 1 : 0, gas = K.ArrowUp || K.KeyW || th || pad.g ? 1 : 0;
+    const bo = I.bo; I.bo = 0; const brk = K.ArrowDown || K.KeyS || th && TOUCH.brake || pad.b ? 1 : 0, hb = K.KeyX || K.ControlLeft || th && TOUCH.hb ? 1 : 0, gas = K.ArrowUp || K.KeyW || th && (TOUCH.gas || thrEff() === 'auto') || pad.g ? 1 : 0;
     return { steer: I.u, raw: d, brk, hb, thr: brk && !hb ? 0 : gas, gas, boost: K.ShiftLeft || K.ShiftRight || th && (TOUCH.boost || bo) || pad.n ? 1 : 0, abL: 0, abR: 0, park: false }; })(ctlPlayer);
   function CTL_pad() { const p = navigator.getGamepads ? [...navigator.getGamepads()].find(g => g && g.connected) : null; if (!p) return {}; const a = p.axes[0] || 0; return { x: Math.abs(a) > .12 ? a : 0, g: p.buttons[7]?.value > .2, b: p.buttons[6]?.value > .2, n: p.buttons[1]?.pressed }; }
 
@@ -59,6 +59,7 @@ if (!/[?&]raced=0/.test(location.search)) {
   /* what fills the tank besides slides: the tow behind a car, a close pass */
   function around(s) { if (s.air || s.v < 15) return; let tow = false; for (const o of ships) { if (o === s || o.dead > 0 || o.eliminated || o.finished || o.air) continue; const d = tdd(o.dist, s.dist), dx = Math.abs(o.x - s.x); if (d > 5 && d < 30 && dx < 2.8) tow = true; const was = o.rdA; o.rdA = d; if (was > 0 && d <= 0 && d > -4 && dx < 5.4 && s.v - o.v > 2.5 && raceT > (o.rdC || 0)) { o.rdC = raceT + 3; fill(s, 9, 'CLOSE PASS'); } } if (tow && !s.nitro) s.bm = Math.min(100, s.bm + 9 * H); s.tow = tow; }
 
+  buildSettings = (f => function () { const r = f.apply(this, arguments), B = $('#setBody'), at = [...B.children].find(e => /^Steering assist/.test(e.textContent)); if (at) { at.firstChild.textContent = 'Steering assist (city)'; const el = document.createElement('div'); el.className = 'seg'; el.innerHTML = '<span>Steering help in races</span>'; for (const [v, l] of [['on', 'On'], ['auto', 'First race'], ['off', 'Off']]) { const b = document.createElement('button'); b.textContent = l; b.setAttribute('aria-pressed', (SET.rhelp || 'auto') === v); b.onclick = () => { SET.rhelp = v; saveSet(); buildSettings(); }; el.appendChild(b); } at.after(el); } return r; })(buildSettings);
   setupRace = (f => function () { const r = f.apply(this, arguments); if (pl && on()) { pl.bm = 0; pl.rb = { t: 0, at: 9, k: 0 }; pl.slip = 0; I.u = 0; RD.n = {}; } return r; })(setupRace);
   finishPlayer = (f => function () { if (on()) store.set('mho_rdl', 1), RD.first = false; return f.apply(this, arguments); })(finishPlayer);
 }
