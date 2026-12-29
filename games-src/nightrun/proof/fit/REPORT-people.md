@@ -56,3 +56,11 @@ Passes: mean change of 0 to 255 at 7.45 s, laptop 960x540, round 3.
 | 10 | seen | 3.7 / 0.6 |
 | 11 | seen | 5.3 / 11.9 |
 | 12 | seen | 11.3 / 11.0 |
+
+## PICTURES
+people-1.jpg | head alone, bench, measured mean, before, now | neck is a pipe, short hair a painted cap, ear without depth
+people-3-phone.jpg | phone: first runner (before, now), Kai running, gunman, shield man | gunman's jacket glows evenly red; shield man's body lost behind the dotted pane; Kai's rear foot melts into the black road
+people-4.jpg | laptop, two runners near; below it four people on the bench | bat man's face hidden by cap and sparks, cap meets collar in a lump; Kai's boots are pipes
+people-strip.jpg | blow, throw and fall in eight steps, bodies of round 3 | sleeves keep the folds of the rest pose while the arm is up; muzzle flash bleaches the green pullover at 7.75 s
+people-passes.jpg | one moment, one pass off at a time, bodies of round 3 | passes 6 and 7 change nothing on the people
+people-2.jpg | first time in the street, before and now, round 2 | hood is a ball, hem wider than the chest; both repaired in round 4
