@@ -106,7 +106,7 @@ FC.fl = `
 #if defined( RE_IndirectSpecular )
 radiance=mix(vec3(dot(radiance,vec3(.3,.55,.15))),radiance,.35);
 #ifdef USE_CLEARCOAT
-clearcoatRadiance=mix(vec3(dot(clearcoatRadiance,vec3(.3,.55,.15))),clearcoatRadiance,.35)*mix(1.,.5,smoothstep(.6,.95,(vec4(normal,0.)*viewMatrix).y));   /* flat decks stay red instead of milky */
+clearcoatRadiance=mix(vec3(dot(clearcoatRadiance,vec3(.3,.55,.15))),clearcoatRadiance,.35)*mix(1.,.16,smoothstep(.6,.95,(vec4(normal,0.)*viewMatrix).y));   /* flat decks stay red instead of milky */
 #endif
 #endif
 `;

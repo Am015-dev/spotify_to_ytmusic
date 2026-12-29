@@ -8,9 +8,9 @@ if (!/[?&]rivals=0/.test(location.search)) {
   const LEN = 6.3, WID = 3.55, ROOM = 4.1, RV = FILM.rivals = { n: {}, ms: 0, cityMs: 0 }, hit = k => { RV.n[k] = (RV.n[k] || 0) + 1; };
   let seed = 11; const own = (a = 0, b = 1) => { seed = seed * 48271 % 2147483647; return a + (b - a) * seed / 2147483647; };
   const KIND = {
-    blocks: { brave: .97, late: .95, err: .05, side: 1, defend: 1, dive: .4, lean: 1.2 },
-    outside: { brave: 1, late: .9, err: .04, side: -1, defend: .5, dive: 0, lean: .5 },
-    late: { brave: 1.02, late: 1.16, err: .13, side: 1, defend: .6, dive: 1, lean: .8 } };
+    blocks: { brave: .97, late: .95, err: .05, side: 1, defend: 1, dive: .3, lean: 1 },
+    outside: { brave: 1, late: .9, err: .04, side: -1, defend: .4, dive: 0, lean: .3 },
+    late: { brave: 1.02, late: 1.16, err: .13, side: 1, defend: .5, dive: 1, lean: .6 } };
   const kinds = ['late', 'outside', 'blocks'], byStyle = { aggressor: 'blocks', showman: 'outside' };
   const B = new WeakMap(), human = o => o.isPlayer || o.SP_p2, gone = o => o.dead > 0 || o.eliminated;
   const TRACKS_ON = () => !RV.off && C26.on && !!RC && (RC.type === 'race' || RC.type === 'elim') && (state === 'race' || state === 'finished');
@@ -64,7 +64,7 @@ if (!/[?&]rivals=0/.test(location.search)) {
     if (!D.def && D.defCd <= 0 && chase && !D.pass && cd > -26 && raceT > 6) { D.defCd = .5; if (own() < K.defend * (human(chase) ? 1 : .35)) { const go = bend && bd < 150 ? bend * lim * .62 : clamp(chase.x, -lim * .8, lim * .8); if (Math.abs(chase.x - s.x) < 9) { D.def = { x: go, t: own(2, 3.2) }; hit(human(chase) ? 'defendMe' : 'defend'); } } }
     if (D.def) x = lerp(x, D.def.x, .8);
     /* lean on the player: rare as in the game before, sure after a ram */
-    const ag = (RC.aggr || 0) + (s.aggrB || 0); s.attackT = Math.max(0, s.attackT - dt); s.aggrCd -= dt; if (pl && !gone(pl) && !pl.air && state === 'race' && s.attackT <= 0) { const a = tdd(pl.dist, d), side = Math.abs(a) < 5.5 && Math.abs(pl.x - s.x) < 8; if (side && (D.rage > 0 && raceT > (D.leanAt || 0) || s.aggrCd <= 0 && raceT > 5 && own() < (ag * 3 + .12) * K.lean * dt * 1.7)) { hit(D.rage > 0 ? 'revenge' : 'lean'); s.attackT = 1; s.aggrCd = own(5, 9); D.rage = 0; D.leanAt = raceT + 9; } }
+    const ag = (RC.aggr || 0) + (s.aggrB || 0); s.attackT = Math.max(0, s.attackT - dt); s.aggrCd -= dt; if (pl && !gone(pl) && !pl.air && state === 'race' && s.attackT <= 0) { const a = tdd(pl.dist, d), side = Math.abs(a) < 5.5 && Math.abs(pl.x - s.x) < 8; if (side && (D.rage > 0 && raceT > (D.leanAt || 0) || s.aggrCd <= 0 && raceT > 5 && own() < (ag * 3 + .04) * K.lean * dt * 1.2)) { hit(D.rage > 0 ? 'revenge' : 'lean'); s.attackT = 1; s.aggrCd = own(5, 9); D.rage = 0; D.leanAt = raceT + 9; } }
     if (s.attackT > 0) { const sd = Math.sign(s.x - pl.x) || 1; x = pl.x + sd * (WID - .5); if (sd > 0) lo = Math.min(lo, x); else hi = Math.max(hi, x); urgent = true; }
     /* room for whoever is beside; in between two cars: lift */
     if (lo > hi) { x = (lo + hi) / 2; for (const [q, a] of N) if (a > .5 && a < LEN + 1.4) cap = Math.min(cap, q.v - 1.5); } else { const y = clamp(x, lo, hi); if (Math.abs(y - x) > .3) urgent = true; x = y; }
