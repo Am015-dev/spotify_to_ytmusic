@@ -149,8 +149,8 @@ BPL.target=()=>{const e=BPL.e(),g=e&&e.bp&&e.bp.g;if(!g||!g.up)return null;const
 BPL.e=()=>G.boss||G.en.find(e=>e.type==='boss')||null;   // G.boss is hidden while the bars and words are drawn (pureboss.js)
 BPL.shut=y=>{const b=(BPL.e()||{}).bp||{},s=b.ar==='slab'&&b.arS;return!!(s&&s.on-G.t<.9&&G.t<s.off&&(s.top?y<s.h+20:y>H-s.h-20));};   // the barrier burns, or is about to, where I would have to go
 BPL.word=e=>{const g=e&&e.bp&&e.bp.g;if(!g||!g.up)return'';const go=y=>y<P.y?'\u25c4 GO LEFT':'GO RIGHT \u25ba';
-  if(g.m==='emp')return P.emp>0?'SHIELD: PRESS EMP':'SHIELD: DASH AT IT';if(g.m==='parry')return'DASH WHEN THE ORB IS AT YOU';if(g.m==='back'){const t=BPL.target();return!t||Math.abs(P.y-t.y)<30?'STAY BESIDE THE SHIELD':go(t.y)+' OF THE SHIELD';}
-  const x=g.tg.find(q=>!q.dead&&q.hp>0);if(x&&BPL.shut(x.y))return'WAIT: THE BARRIER GOES OUT';return!x?'':x.bpOpen?'NOW SHOOT IT':go(x.y)+(g.m==='medic'?': SHOOT THE MEDIC':': SHOOT THE NODE');};
+  if(g.m==='emp')return P.emp>0?'SHIELD: PRESS EMP':'SHIELD: DASH AT IT';if(g.m==='parry')return'DASH WHEN THE ORB IS AT YOU';if(g.m==='back'){const t=BPL.target();return!t||Math.abs(P.y-t.y)<30?'STAY HERE: THE ARC OPENS':go(t.y)+' PAST THE BLUE ARC';}
+  const x=g.tg.find(q=>!q.dead&&q.hp>0);if(x&&BPL.shut(x.y))return x.y<H/2?'BARRIER: WAIT RIGHT \u25ba':'\u25c4 BARRIER: WAIT LEFT';return!x?'':x.bpOpen?'NOW SHOOT IT':go(x.y)+(g.m==='medic'?': SHOOT THE MEDIC':': SHOOT THE NODE');};
 BPL.front=()=>!!(window.PFAR&&PFAR()&&P.x>PMAXX()-60);   // deep field: the boss stands past where the ship can fly, a dash from the front edge at its height counts
 /* ---- every frame ---- */
 NR.on('tick',dt=>{if(!BPL.on)return;const e=G.boss;if(!e||!e.bp||e.dead){if(BPL.hz.length)BPL.hz=[];return;}const b=e.bp,g=b.g,t=G.t,s=BPL.stat(),sb=BT.spb||.5;
