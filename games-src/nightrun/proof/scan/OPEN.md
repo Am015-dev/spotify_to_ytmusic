@@ -1,4 +1,20 @@
-# Open after people round 7 (NR-MEN-5), words of three fresh judges; what was tried; the next way. Marks 4, needed 7
+# Open after people round 8 (NR-MEN-6): the other men. Marks of the second judge: tell apart 4, next move 4, stand out 6, bodies 3, overall 4; needed 7
+Ticked in round 8: gunmen lost in the street; bat man moves like the knife man; every weapon pointed at the camera and was not seen; grey, red and orange jackets on one kind; bat and pistol like a light tube.
+A. **Colours "look tinted, painted" (both judges like the OLD cloth better, the new one is better to play).** Tried: less pure (.92 to .84 to .76). Next way: not the number: colour only on the jacket's worn parts (dirt, wet, seams in the map of each man, wear.py), trousers and boots stay.
+B. **"Three reds are one kind; the long coat promises a boss."** They are one kind by the rules. Next way: a rule of his own for the coat, or give him the jacket's outline.
+C. **Gunman waits with the pistol up: "not aiming at me", "off hand grips nothing".** Tried: pistol straight up (read as a blade), then slanted (pistol, SMG or club?). Next way: both hands closed on the grip (hands of the scan are one fixed fist), pistol half lowered with its side to the camera.
+D. **Knife seen as a "pale sliver" while he walks, clear only when it goes up.** Judge 1 called the bright one pasted, judge 2 the dark one thin. Next way: broader blade, same darkness.
+E. **Red line starts on the ground away from the feet and ends before or behind me; a struck gunman keeps his line and glows red; barrel and line do not agree.** Rules and marks of the street (fights.js, avenue-street.js), not touched here.
+F. **"PUNCH HIM" while the bat man is half outside the right edge** (forced state, 2.2 m; not seen in play). Camera.
+G. **Marker stands between two men or over the van.** It is laid out so that it covers nobody; pin it to the head.
+H. **Red glow behind the head in the blow: "pasted".** Sprites of danger, avenue-street.js. Next way: only the eyes and the weapon.
+I. **Wide stiff legs, same stance.** Next way: recorded standing (free licence), as the falls have now.
+J. **Black and white specks round a struck man:** "broken pixels". Older than this round. Cause not looked for.
+K. **A faint dark cloud on the dim sky behind a man who stands alone (12 s).** The price of 15; `AVST.flag=0` or `?flag=0` switches the darkening off.
+L. **Boss:** worked out body slides up to 6 m to the houses while Kai goes on punching (dice 99, 162 to 164 s); the picture holds him near, so he jumps when he gets up. Found by number, not seen.
+**Tools:** `film/scan/seen.js` (OUT=<folder> gives the picture of the same moment), `qa/men-states.cjs` (each man walking, winding up, striking), `film/scan/dye.py`.
+
+# Shield man, hair, clothes: open after people round 7 (NR-MEN-5); words of three fresh judges; what was tried; the next way. Marks 4, needed 7
 Ticked in round 7: .27 s stand before the blow (now .8 s); thrown .3 to 1.8 m across the road in the blow (now .05 to .11 m); hip up 8 cm (now 3 at most); wind-up that never played (its length was read as 0); shield man dragged 2.8 m after the thrown Kai and snapped back; Kai without any reaction on his guard; dark disc on the gunman's crown; plates and cloth one colour.
 **Shield man**
 1. **"Nearly the same pose" at 1.10 and 1.60 s, "he is waiting".** Tried: deep coil ("he kneels, is he hiding?", movement 2), standing coil with the weight behind (4). Next way: not the pose; let the coil still move until the blow (shield drawn back in the last .25 s), or a recorded clip of a shoulder charge.
@@ -16,7 +32,7 @@ Ticked in round 7: .27 s stand before the blow (now .8 s); thrown .3 to 1.8 m ac
 12. **Scarf 2: "stiff cape", "rigid cuff, neck gap below".** Simulated cloth is in (blind pair: slightly better, "invisible at game distance"). It is tied tightly, else it tore. Next way: longer cloth in two turns with a knot, thickness at the edge.
 13. **Second gunman: scarf end glows pink in the lamp (48 s, near).** Next way: limit of brightness for red cloth.
 14. **Bat man: collar "a plain tube".** Not touched.
-15. **How well foes are seen (head against street, asked 25), old to new:** gunmen 10 to 5, -8 to -17, 21 to 17, 31 to 23; shield man 8 to 15; knife man 27 to 30. The gunmen got WORSE: darker hair and less lamp on wet cloth. Next way: light on the hair's edge.
+15. DONE in round 8 (street darkened behind each foe, not the men lit more): see REPORT-people-8. Left under 25: man on the container 22, a struck man in lamp smoke 22.
 **From before, not touched:** faces "waxy"; second gunman's near twin; white crumbs at outlines; gunman's second hand; dark blob at the shin.
 **Tools:** `qa/ram-way.cjs` (way, stand, sideways, hip, feet, Kai, by number, 10 s), `qa/ram-shots.cjs` (pictures of the same run, two runs at once at most), `film/scan/ram-strip.js`. Gunman in the picture with the good robot: 20 to 23 s, 35 to 42 s, three at 48.4 s.
 **Trap:** AVST.near under about 1.9 m of picture height cuts through the head.
