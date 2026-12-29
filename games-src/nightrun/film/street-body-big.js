@@ -286,10 +286,10 @@ if(typeof location!=='undefined'&&/[?&]street=new/.test(location.search)&&window
 if(!/[?&]shot=1/.test(location.search))return;
 const B=window.STREETBODY,G=window.STREETGLSL,D=window.STREETBIG||{},m='void main(){if(flip<0.&&P.y<0.)discard;';
 if(!G.FIGF.includes(m))throw Error('street-body-big: text of avenue-street-glsl.js has changed');
-G.FIGF=G.FIGF.replace(m,`void pane(){vec3 V=normalize(eye-P);float s=Q.y*.8+Q.z,g=smoothstep(.030,.0,abs(fract(s*1.55+.15)-.5)-.10)*.30+smoothstep(.012,.0,abs(fract(s*1.55+.42)-.5)-.02)*.30,e=smoothstep(.155,.19,abs(Q.z+.671))*.35,c=.07+g+e+.30*pow(1.-abs(V.z),4.)+.4*hit+.10*dang;
+G.FIGF=G.FIGF.replace(m,`void pane(){vec3 V=normalize(eye-P);float s=Q.y*.8+Q.z,f=pow(1.-abs(dot(normalize(N),V)),3.),e=smoothstep(.150,.20,abs(Q.z+.671))*.30,sc=smoothstep(.030,.0,abs(fract(s*7.3+.13*sin(Q.y*19.))-.5))*step(.62,fract(sin(floor(s*7.3)*41.7)*91.3))*smoothstep(.1,.5,fract(Q.y*2.7+s)),dr=smoothstep(.80,.95,nz(Q.yz*7.).z),g=.10*smoothstep(.05,.0,abs(fract(s*.8+.15)-.5)-.03)+.45*sc,c=.05+g+e+.35*f+.18*dr+.4*hit+.10*dang;
  ivec2 i=ivec2(gl_FragCoord.xy)&3;int t=(i.x^i.y)&1,h=((i.x^i.y)>>1)&1;float d=(float(t*8+(i.y&1)*4+h*2+(i.y>>1))+.5)/16.;if(c<d)discard;
  o=vec4(fog(col.rgb*(.35+1.3*g+.8*e)*(1.-dim)*1.1+vec3(1.,.08,.03)*dang*.8+hit*.6,P),1);}
 void main(){if(flip<0.&&P.y<0.)discard;if(col.a>1.1&&col.a<1.4){pane();return;}`);
 const M=q=>({J:[q.J[0],q.J[1],-q.J[2]],K:[q.K[0],q.K[1],-q.K[2]],A:[q.A[0],q.A[1],-q.A[2]]}),h={J:[-.225,.705,.135],K:[-.395,.345,.143],A:[-.345,.085,.1485]},f={J:[.225,.715,.165],K:[.205,.415,.168],A:[.295,.085,.1815]};
-for(const k in D)B[k]=lib=>{const v=STREETFIGS.flat(D[k]);for(let i=9;i<v.length;i+=16)if(v[i]===29)v[i]=1.25;const r={v,n:v.length/16,o:{}};if(!D[k].way)r.dog=[h,M(h),f,M(f)];else{r.o=Object.assign({},lib.T[k],D[k].way);r.rig=lib.rigOf(r.o);}return r;};
+for(const k in D)B[k]=lib=>{const b=STREETMARKS(D[k]),v=b.v;for(let i=9;i<v.length;i+=16)if(v[i]===29)v[i]=1.25;const r={v,n:b.n,nf:b.nf,o:{}};if(!D[k].way)r.dog=[h,M(h),f,M(f)];else{r.o=Object.assign({},lib.T[k],D[k].way);r.rig=lib.rigOf(r.o);}return r;};
 })();
