@@ -1,7 +1,7 @@
 # Builds rumpus-cup.html (one page), x.js (all scripts joined, for node --check), the lazy 3D file and the baked stills in games/rumpus-cup/. Shared parts are inlined from games-src/shell, never copied.
 # The stills in media/ come from tools/bake.js: run it again after a change of look/fig-*.js, look/set.js or src/coaches.js.
 import base64, glob, hashlib, json, os, re, shutil, sys
-D = os.path.dirname(os.path.abspath(__file__)); SP = os.path.abspath(os.path.join(D, '..')); S = os.path.join(D, 'src'); L = os.path.join(D, 'look'); OUT = os.path.join(SP, '..', 'games', 'rumpus-cup')
+D = os.path.dirname(os.path.abspath(__file__)); SP = os.path.abspath(os.path.join(D, '..')); S = os.path.join(D, 'src'); L = os.path.join(D, 'look'); OUT = os.environ.get('RC_OUT') or os.path.join(SP, '..', 'games', 'rumpus-cup')   # RC_OUT: a try-out that leaves the live page's files alone
 rd = lambda p: open(p, encoding='utf-8').read(); SH = lambda f: os.path.join(SP, 'shell', f); mini = lambda f: json.dumps(json.loads(rd(os.path.join(D, f))), separators=(',', ':'), ensure_ascii=False)
 # the lazy 3D file: three.js, clay, figures (order: src/figure-order.json, some files share parts), set, stage; only when the stage is there
 figs = [f for f in ('fig-%s.js' % n for n in json.loads(rd(os.path.join(S, 'figure-order.json')))) if os.path.exists(os.path.join(L, f))]
