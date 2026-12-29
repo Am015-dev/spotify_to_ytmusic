@@ -9,6 +9,8 @@ never main. COORDINATOR: first `games-src/COORDINATOR-PROTOCOL.md`. Next: `games
   Claude-Session or other AI attribution in files, commits or PRs.
 - Mainhattan Overdrive and Nightrun: only the orchestrator edits and publishes them (owner's yes, 28 Dec); keep a copy of the last version.
 - Game workers: first load Skills boardgame-builder, fun-game-design, impeccable; read board-first-play.md.
+- EVERY game, before anything else: `python3 games-src/scripts/style-gate.py <game>` = its ONE playbook page (`games-src/styles/`) and
+  the faults the owner named. New complaint: into `styles/faults.json` in his words the same minute. It stops publishing.
 - FOUR LAWS (PLAYBOOK-MISTAKES.md): the eye stays, always clear what next, random taps lose, nothing missing (laws.json).
 - Never unwire owner art (assets-inbox/<game>); free art fills empty slots only.
 - Before pushing: `git fetch origin alex/brave-carson-rbpmlk && git merge`; never force-push; `git add` explicit paths.

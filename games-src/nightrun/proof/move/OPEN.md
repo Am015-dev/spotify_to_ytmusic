@@ -1,4 +1,12 @@
-# On foot, movement: open, the largest first (after NR-STEP-2, 29 Dec)
+# On foot, movement: open, the largest first (after FOOT-BODY, 29 Dec; numbers in REPORT-4.md)
+A. Struck men (judge 3, twice): chest and head must go back together, then one wide step back. Other way: the recorded shove (`ram` in street-blow-data.js) as the goal for shots too, not another push. `film/street-rag.js`.
+B. Shield man (judge 3, twice): wind-up is one pose, the ram folds at the waist. New key poses in `film/scan/ram.js`: hips back over the rear leg, then hips and shoulder behind the shield.
+C. Third blow: Kai's shoulder turns too far about itself (17 pictures) and the arm is 60 degrees late at the contact; both men overlap on the phone.
+D. Whole bodies are pushed aside after the pose in three places (`gap` in street-impact.js, `px` and `lx` in avenue-street.js): the feet now follow it, but in the picture of a contact they still jump up to 38 cm. The push belongs before the pose.
+E. Kai runs and aims: lean 17 instead of 14. Left shoulder's skin shows through the chest when he turns with the pistol.
+F. Done by FOOT-BODY: old points 4, 6 (largest part), 8 (largest part), 11 (hips). The rest below is as it was.
+
+## Before FOOT-BODY
 1. Turn, stop: the rules can brake over .18 s (`?brake=1`, off). Four judges, 5 and 4 at the end: do not tune again. To decide: switch it on or drop it. In the way: play-judge red in 7 of 9 seeds, because its robot's guard drops just before the shield man's blow (REPORT-3.md). Another way for the look: the camera behind him hides foot and hips; judge it from the side or in motion, not in strips from behind.
 2. Stop, from behind: arms and pack settle at once, no second braking step to be seen.
 3. Shooting: judge 4 again, with hips, knees and heel by hand. Trunk and shoulder hardly give. Recorded pistol shot not found: the database's site answered 503.

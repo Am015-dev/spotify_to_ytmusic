@@ -1,5 +1,5 @@
 # [NIGHTRUN] FOOT-BODY: the people on foot move like bodies, not like macaroni
-BINDING, read first: games-src/orch/WORKER-PLAYBOOK.md. Then Skills karpathy-guidelines, ponytail (full), i-have-adhd, fun-game-design. Model: OPUS (failed twice).
+BINDING, read first: games-src/orch/WORKER-PLAYBOOK.md and games-src/styles/street-fight.md. Then Skills karpathy-guidelines, ponytail (full), i-have-adhd, fun-game-design. Model: OPUS (failed twice).
 Owner, 29 Dec 14:2x his time, on the live game: "The on foot is horrible they move like macaroni". Same words on 28 and 29 Dec ("spaghetti"); two rounds did not end it (`nightrun/proof/move/REPORT.md`, `REPORT-3.md`, `OPEN.md`: read, do not repeat them).
 Repo branch alex/brave-carson-rbpmlk. Start: `cd games-src && npm ci --ignore-scripts`. Your files: `nightrun/film/avenue-street-cast.js`, `street-rag.js`, `street-motion-data.js`, `street-blow-data.js`, `qa/foot-*.js`. Another worker has the flight (`avenue-game.js`, `actor-*`): do not touch those. NEVER write into `games/`; the coordinator publishes. Trial build outside games/: see the first lines of `orch/check/round.sh`.
 
