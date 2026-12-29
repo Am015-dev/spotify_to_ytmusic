@@ -8,13 +8,13 @@ PLAYBOOK-MISTAKES.md holds the rules. This page is only the routine. Where they 
 3. Owner notes first, then finished workers, then new work.
 
 ## Each check
-PLAYBOOK-MISTAKES 6.14, nothing else: collect, archive, start the next, publish what plays, link to the owner, plan the next check (at most 10 minutes). `git fetch origin alex/brave-carson-rbpmlk` by name, never plain. A worker that asks or hangs is replaced (6.11).
+PLAYBOOK-MISTAKES 6.14 and 6.16, nothing else: collect, archive, publish what plays, link to the owner, one line of cost. The next worker starts only by 6.16. `git fetch origin alex/brave-carson-rbpmlk` by name, never plain. A worker that asks or hangs is replaced (6.11).
 
-## Working through the night (from the owner's Reddit thread, 28 Dec; ../knowledge/autonomous.md)
+## Working through the night (only when he orders it for that night, with a limit: 6.16.6) (from the owner's Reddit thread, 28 Dec; ../knowledge/autonomous.md)
 Open jobs: `orch/QUEUE.md`, updated at each start and end of a job. Questions: numbered in HANDOFF.md with a recommendation; build that behind a flag and go on. Every brief ends: "last act: one message of 5 lines to the session that started you". A turn does not end with ready rows and free places without a reason in the row.
 
 ## Workers
-The owner's number is cap and target (now 50, playbook 6.8), one game and one deliverable each, model by difficulty, brief = playbook chapter 6 + the faults of this game seen by hand, with rule numbers.
+At most 3 (playbook 6.16), one game and one deliverable each, model by difficulty, brief = playbook chapter 6 + the faults of this game seen by hand, with rule numbers.
 Before sending: no order in it may protect something of ours against a published rule (3.5c), and it says what to do when a gate is red (6.11).
 
 ## Before every answer to the owner

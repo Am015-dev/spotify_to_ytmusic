@@ -14,7 +14,7 @@ The full rules stay in [the playbook](../games-src/PLAYBOOK-MISTAKES.md); where 
 | Start from [the brief template](../games-src/BRIEF-TEMPLATE.md): task, known faults in the owner's words, exact files and lines, how it is checked | playbook 1.6: 19 workers got one pasted complaint instead of their own game's faults |
 | One job, one deliverable, about 30 minutes; no follow-ups except the owner's new bug reports | root `CLAUDE.md` |
 | Always set the model: Haiku for mechanical work, Sonnet for clear code work, Opus for open design or after two failures | `CLAUDE.md`; measured $4 against $8 to 17 for the same fix round (cost-efficiency skill) |
-| The owner's number of workers is both cap and target; fewer: say why | playbook 6.8, "when I say 50 workers you must use max 50" |
+| At most 3 workers, one game at a time (29 Dec, cost); more only with his yes to number and price | playbook 6.16; until 29 Dec 6.8, "when I say 50 workers you must use max 50" |
 | A helper never asks and never waits; a blocked command is not tried another way | playbook 6.11 |
 | When a helper reports: take the result, archive it, start the next | 27 Dec: 217 finished sessions left open, 8 workers instead of 50 |
 | Before archiving: its files are on the branch ("idle" is not enough) | 28 Dec: one was archived while it still worked |
