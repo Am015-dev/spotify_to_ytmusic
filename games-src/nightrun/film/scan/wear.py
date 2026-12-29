@@ -7,17 +7,17 @@ WHO = {
  'kai': dict(mix=(('Male_Adult_01', .46), ('Male_Adult_10', .34), ('Male_Adult_09', .20)), hood=1, lines=1, gloves=1, coat=(.125, .215, .245), legs=(.235, .245, .225), leather=1, sleeves='Male_Adult_04', hair=(.42, .42, .50),
   gear={'pack': (.20, .215, .20), 'pocket': (.155, .175, .175), 'strap': (.10, .105, .105), 'metal': (.55, .57, .58), 'glow': (.16, .95, .78), 'hair': (.060, .050, .052), 'pad': (.17, .19, .20), 'gun': (.10, .11, .12), 'boot': (.135, .12, .11)}),
  # the knife man: green hooded pullover with the hood down, fair spiky hair, band round the brow, goggles at the neck, small pack
- 'runner': dict(mix=(('Male_Adult_11', .50), ('Male_Adult_20', .30), ('Male_Adult_07', .20)), hood=0, lines=0, gloves=0, coat=(.265, .385, .175), legs=(.23, .25, .27), leather=0, sleeves='', hair=(1.05, 1.0, .72),
+ 'runner': dict(mix=(('Male_Adult_11', .50), ('Male_Adult_20', .30), ('Male_Adult_07', .20)), hood=0, lines=0, gloves=0, coat=(.215, .305, .150), legs=(.23, .25, .27), leather=0, sleeves='', hair=(1.05, 1.0, .72),
   gear={'pack': (.17, .19, .21), 'pocket': (.13, .15, .17), 'strap': (.11, .115, .12), 'metal': (.55, .57, .58), 'glow': (.95, .10, .05), 'hair': (.46, .40, .24), 'pad': (.30, .33, .36), 'gun': (.30, .52, .48), 'boot': (.15, .15, .16)}, bare=1),
  # the bat man: orange bomber jacket, spotted cap and trousers, high boots, stubble
- 'grunt': dict(mix=(('Male_Adult_03', .50), ('Male_Adult_05', .30), ('Male_Adult_18', .20)), hood=0, lines=0, gloves=0, coat=(.66, .315, .085), legs=(.33, .335, .22), leather=1, sleeves='Male_Adult_04', hair=(.45, .40, .36), plain=1, camo=((.20, .215, .13), (.40, .385, .25), (.12, .125, .095)), shoe=(.20, .145, .10),
-  gear={'pack': (.33, .335, .22), 'pocket': (.26, .27, .17), 'strap': (.13, .115, .10), 'metal': (.55, .57, .58), 'glow': (.95, .45, .08), 'coat': (.60, .285, .08), 'pad': (.20, .215, .215), 'gun': (.21, .22, .135), 'boot': (.21, .15, .105)}),
+ 'grunt': dict(mix=(('Male_Adult_03', .50), ('Male_Adult_05', .30), ('Male_Adult_18', .20)), hood=0, lines=0, gloves=0, coat=(.52, .215, .02), legs=(.33, .335, .22), leather=1, sleeves='Male_Adult_04', hair=(.45, .40, .36), plain=1, camo=((.20, .215, .13), (.40, .385, .25), (.12, .125, .095)), shoe=(.20, .145, .10),
+  gear={'pack': (.33, .335, .22), 'pocket': (.26, .27, .17), 'strap': (.13, .115, .10), 'metal': (.55, .57, .58), 'glow': (.95, .45, .08), 'coat': (.47, .19, .015), 'pad': (.12, .13, .125), 'gun': (.21, .22, .135), 'boot': (.21, .15, .105)}),
  # the gunman: red jacket with a high collar, red scarf over nose and mouth, black spikes, goggles on the brow
- 'gunner': dict(mix=(('Male_Adult_17', .60), ('Male_Adult_10', .40)), hood=0, lines=2, gloves=1, coat=(.66, .075, .085), legs=(.17, .18, .21), leather=1, sleeves='Male_Adult_04', hair=(.45, .45, .50), plain=1, shoe=(.13, .13, .14),
-  gear={'pocket': (.15, .15, .17), 'strap': (.12, .12, .13), 'metal': (.60, .60, .62), 'glow': (.95, .16, .62), 'coat': (.58, .065, .075), 'hair': (.085, .080, .095), 'pad': (.21, .22, .25), 'gun': (.20, .46, .50), 'boot': (.14, .14, .15)}),
+ 'gunner': dict(mix=(('Male_Adult_17', .60), ('Male_Adult_10', .40)), hood=0, lines=2, gloves=1, coat=(.44, .055, .062), legs=(.17, .18, .21), leather=1, sleeves='Male_Adult_04', hair=(.45, .45, .50), plain=1, shoe=(.13, .13, .14),
+  gear={'pocket': (.15, .15, .17), 'strap': (.12, .12, .13), 'metal': (.60, .60, .62), 'glow': (.95, .16, .62), 'coat': (.40, .040, .048), 'hair': (.040, .038, .045), 'pad': (.115, .12, .14), 'gun': (.20, .46, .50), 'boot': (.14, .14, .15)}),
  # the shield man: blue plates over a padded suit, a closed helmet with a lit slit; broader than the others
- 'guard': dict(mix=(('Male_Adult_05', 1.),), hood=0, lines=0, gloves=1, coat=(.17, .26, .46), legs=(.13, .19, .33), leather=0, sleeves='', hair=(.3, .3, .3), plain=1, shoe=(.12, .15, .22), wide=1.13, shut=1,
-  gear={'pack': (.20, .33, .60), 'pocket': (.11, .14, .21), 'strap': (.10, .115, .15), 'metal': (.52, .60, .70), 'glow': (.16, .85, 1.), 'pad': (.25, .42, .74), 'gun': (.06, .075, .10), 'boot': (.22, .33, .57)})}
+ 'guard': dict(mix=(('Male_Adult_05', 1.),), hood=0, lines=0, gloves=1, coat=(.095, .15, .29), legs=(.075, .11, .20), leather=0, sleeves='', hair=(.3, .3, .3), plain=1, shoe=(.12, .15, .22), wide=1.13, shut=1,
+  gear={'pack': (.12, .20, .40), 'pocket': (.11, .14, .21), 'strap': (.10, .115, .15), 'metal': (.52, .60, .70), 'glow': (.16, .85, 1.), 'pad': (.17, .27, .48), 'gun': (.06, .075, .10), 'boot': (.12, .19, .37)})}
 def solid(m): k = np.array([('head' in q) or ('body' in q) for q in m['mats']])[m['mat']]; m['tri'] = m['tri'][k]; m['mat'] = m['mat'][k]; return m   # without lashes and hair cards
 ss = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1)); lum = lambda c: c @ np.array([.3, .59, .11])
 def load(d, G):
@@ -50,6 +50,8 @@ def paint(src, m, V, j, SIZE, man):
     # head: broad colour of all three, pores and brows of the first
     P = [pic(w, 'head', 'color') for w, _ in MIX]; c = sum(k * soft(p, 5) for p, (_, k) in zip(P, MIX)) + P[0] - soft(P[0], 5); hair = ss(.36, .22, lum(soft(P[0], 2))); v, u = np.mgrid[0:SIZE, 0:SIZE] / SIZE; up = hair * (v < .27); c = c * (1 - up[..., None]) + P[0] * np.array(man['hair']) * up[..., None]
     if not man['hood']: k = ss(1.12, .92, np.hypot((u - .5) / .215, (v - .37) / .20))[..., None] + 0; k = np.maximum(k, ss(.40, .50, v)[..., None]); c = c * k + P[0] * np.where(hair[..., None] > .3, np.array(man['hair']), 1) * (1 - k)
+    # the head is small on the phone: the shade of its own shape is painted in, deeper sockets, under the nose, lip, chin and cheekbones
+    g2 = lambda x, y, a, b, k: 1 - k * np.exp(-(((abs(u - .5) - x) / a) ** 2 + ((v - y) / b) ** 2)); s2 = g2(.068, .262, .040, .017, .58) * g2(.066, .285, .036, .012, .30) * g2(0, .360, .030, .011, .42) * g2(0, .431, .034, .008, .35) * g2(.105, .385, .030, .050, .30) * g2(0, .565, .130, .035, .45) * g2(.030, .300, .012, .050, .22); c = c * s2[..., None] ** np.array([.9, 1.08, 1.15])
     eye = np.hypot(u - .2632, v - .9318) < .1; c[eye] = P[0][eye]; c = np.clip(c, 0, 1)
     nh = sum(k * pic(w, 'head', 'normal') for w, k in MIX); nh[..., 2] = sum(k * pic(w, 'head', 'specular').max(2) for w, k in MIX)
     # body

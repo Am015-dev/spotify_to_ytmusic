@@ -61,3 +61,18 @@ body:not(.tall) .many:not(.tiny) .plate u{top:.5rem;left:auto;right:.35rem;text-
 .p-jobs .go em{display:block;line-height:1.1!important}
 @media(max-height:760px) and (max-width:899px){#card.big small{display:none}#card.big>b{font-size:1.6rem}#card.big{padding-bottom:.8rem}}
 .tag{font-size:1.25rem}.drop{animation-duration:.62s}.duo .plate u{font-size:1.1rem!important}#title .tl{text-wrap:balance}
+/* found by qa/hunt.cjs: a built house needs no price (it lay on the people number); on a short phone the aim stood over my globe */
+.sheet .town .plate i{display:none}
+@media(max-width:899px) and (max-height:620px) and (orientation:portrait){#title .tl{margin-top:auto}#title .menu{margin-top:.4rem}}
+.tall .many .plate u,.tall #plates .plate u{top:1.2rem}   /* in a full hand the people number lay on the price */
+body:not(.three):not(.tall) .riv{justify-content:center;padding-bottom:.9rem}body:not(.three):not(.tall) .tag{margin-top:-1.5rem}   /* flat table: "+2" lay on my coins */
+@media(orientation:landscape) and (max-height:600px) and (max-width:1023px){#title{align-items:flex-end}#title h1,#title .tl,#title .menu{width:min(42%,22rem)}#title h1{font-size:2rem}}   /* sideways phone: the title stood on my globe */
+/* the end of a game on a short screen: "Again" and "Menu" were scrolled out of sight */
+#win.result .sheet>.pair{position:sticky;bottom:-.2rem;z-index:2;background:#ecdab0;padding:.35rem 0;flex:none}
+@media(max-height:600px){.real.real #win.result .sheet{max-height:calc(100vh - 2rem);gap:.4rem}.result .rank{gap:.2rem;padding:.3rem .6rem}.result .rank li{min-height:1.5rem}.result .rank span{height:1.3rem}}
+@media(max-height:620px){body.tall.two #say{font-size:.95rem!important;line-height:1.08;padding-block:.2em}}   /* two lines on a short phone ran under the button */
+.real.real #win.result .sheet:has(details[open]){max-height:calc(100vh - 2rem)}   /* the opened list lay half under the buttons */
+/* the close cross is drawn: the font has no such letter and some devices showed an empty box */
+.sheet .x{color:transparent!important}.x:before,.x:after{content:"";position:absolute;left:50%;top:50%;width:1.5rem;height:.26rem;margin:-.13rem 0 0 -.75rem;border-radius:2px;background:var(--cross,#fff);transform:rotate(45deg)}.x:after{transform:rotate(-45deg)}
+/* the look before (?look=shelf) and the flat table: no tray, and no effect sign over the house */
+html:not(.real) .tray{display:contents}html:not(.real) .p-plans .plate em{display:none}
