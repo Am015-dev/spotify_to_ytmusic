@@ -17,6 +17,6 @@ Read this page and nothing else before work on these games. The four laws and CO
 ## Numbers
 All 15 stages won at least 3 of 4 on Normal; first danger 3 s after the first foe or later; two hulls never cover each other for long; what is drawn is what is hit.
 ## Failed, do not repeat
-Poses made for a picture from above used in a street seen from behind; springs that swing past; larger foes instead of better placed ones; more rounds on surfaces while the flight was wrong.
+Foes that fly to a place and HOLD it while they shoot: they hang like lamps, whatever the pose (six judges, 29 Dec). Numbers of nose and bank were green and the judge still said no: measure the way in the picture. Poses made for a picture from above used in a street seen from behind; springs that swing past; larger foes instead of better placed ones; more rounds on surfaces while the flight was wrong.
 ## Open only these
 `knowledge/3d-look/2-movement.md`, `nightrun/WORKER-RULES.md` 15 to 19.
