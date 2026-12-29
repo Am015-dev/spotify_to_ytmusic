@@ -67,7 +67,7 @@ Cost top left, people top right. The people live in it: they count at the end, b
 2. Most people wins: on the board and printed on buildings. Equal: they share the win (RULING). All out at once: nobody wins (RULING).
 
 ## Alone
-As above, plus the card Nobody to Talk To in the Agenda: 3 people for every building with the good mark (Big Ear, Tin Quarry, Panic Room), then lose 3 for every one with the bad mark (Swap Shop, Nice View Inn, Compost Corner, Crate Hall, Tin Stove).
+As above, plus the card Nobody to Talk To in the Agenda: 3 people for every building with the good mark (Big Ear, Tin Quarry, Rowdy Hostel), then lose 3 for every one with the bad mark (Swap Shop, Nice View Inn, Compost Corner, Crate Hall, Tin Stove).
 Reach Read Me First and you win. Otherwise your score is the number of the last mishap added.
 The long game: from mishap 13 on a helper is added instead; the score is the number of these helpers. OURS: no helper left, nothing is added.
 
