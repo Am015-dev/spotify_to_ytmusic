@@ -21,7 +21,7 @@ html body.funEv.funEv.funEv #msg{top:max(22%,190px)!important}html body.funEv.fu
   let n = 0; const N = FILM.tidy = {}; function tidy() { requestAnimationFrame(tidy); ++n; if (state === 'loading') return; if (FILM.speed.on && same(performance.now())) return;
     for (const e of document.querySelectorAll('.rtHide')) e.classList.remove('rtHide');
     const tip = document.getElementById('crNeed'); if (tip && state !== 'race' && state !== 'roam') { tip.style.opacity = '0'; tip.textContent = ''; }
-    if (!['countdown', 'race', 'finished', 'results'].includes(state)) return;
+    if (!['countdown', 'race', 'finished', 'results'].includes(state)) { const rv = document.getElementById('rvTip'); if (rv) rv.hidden = true; return; }   // the tip of the race stayed over the menu
     const U = document.getElementById('r3Up'); if (U && !U.hidden && !U.classList.contains('mini') && (state === 'countdown' || state === 'race') && R3U.cur) { U.hidden = true; R3U.q.unshift(R3U.cur); R3U.cur = null; } /* a level-up card over a new race covers pause and buttons: it waits */
     const card = [...document.querySelectorAll('#r3card,#r3Up')].some(up);
     const taken = card ? [] : [...document.querySelectorAll(KEEP)].filter(seen).map(e => e.getBoundingClientRect()).filter(r => r.width > 4), keep = taken.length, hide = [];
