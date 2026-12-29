@@ -65,3 +65,5 @@ Split 29 Dec: the old 45-race-town.js (121 KB) is now two files; they share name
 | 99-carcheck.js | 6 | CARCHECK (28 Dec: on the owner's iPhone his own car was not drawn, no error; no machine here did that) |
 
 Tools: town-shoot.cjs (pictures at a metre of the lap), feel-strip.cjs (8 pictures while driving: straight, slide, start ...), town-check.cjs (laps by robot, houses in the way, cost), town-tris.cjs (triangles by name), near-buttons.cjs (rivals under a button), live-race-same.cjs (rules untouched).
+
+Checks of the way in the city: `way-check.cjs` (all pointers agree, way back, name plate), `sign-check.cjs` (place signs over the goal), `way-shoot.cjs` (pictures).
