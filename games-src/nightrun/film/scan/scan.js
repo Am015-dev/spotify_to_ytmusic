@@ -9,15 +9,15 @@ let V=cut(GS.FIGV,'vec4 h=vec4(p,1);','if(A.a>39.){int e=int(B.x+.5)*3;r0=mix(r0
 let F=cut(GS.FIGF,'void body(){',`uniform sampler2D SCC,SCN;
 void scan(){int k=int(col.a-39.5);vec2 uv=col.xy;vec3 V=normalize(eye-P),n=normalize(N),c=texture(SCC,uv).rgb;vec4 m=texture(SCN,uv);float dist=length(eye-P),gl=m.b;
  // the frame of his picture on him, from the slopes
- vec3 a=dFdx(P),b=dFdy(P),x=cross(b,n),y=cross(n,a);vec2 ua=dFdx(uv),ub=dFdy(uv);vec3 T3=x*ua.x+y*ub.x,B3=x*ua.y+y*ub.y;float iv=inversesqrt(max(max(dot(T3,T3),dot(B3,B3)),1e-20));vec2 sl=m.xy*2.-1.;
- vec3 g=on(3.)?normalize(n*sqrt(max(.05,1.-dot(sl,sl)))+(T3*sl.x+B3*sl.y)*iv*1.15):n;
+ vec3 a=dFdx(P),b=dFdy(P),x=cross(b,n),y=cross(n,a);vec2 ua=dFdx(uv),ub=dFdy(uv);vec3 T3=x*ua.x+y*ub.x,B3=x*ua.y+y*ub.y;float iv=inversesqrt(max(max(dot(T3,T3),dot(B3,B3)),1e-20));vec2 sl=(m.xy*2.-1.)*vec2(1.,-1.);
+ vec3 g=on(3.)?normalize(n*sqrt(max(.05,1.-dot(sl,sl)))+(T3*sl.x+B3*sl.y)*iv*1.4):n;
  vec3 rn=normalize(cross(dFdx(Q),dFdy(Q)));mat2x3 M=frame(n,P,Q,rn);vec2 q=flat2(Q,rn);float n1=n3(Q*.9+seed),n2=n3(Q*3.1+seed),top=smoothstep(.0,.9,n.y),low=smoothstep(.75,.05,Q.y);Su s=Su(g,g,c,.8,0.,.3,.3,1.,0.);
- if(k==0){vec4 d=dt(q,2.,.035);s.n=tilt(g,M,d,.16);s.b=c*(on(2.)?.86+.28*d.y:1.);s.ro=.52;s.co=.35+1.2*gl;s.cr=mix(.42,.24,clamp(gl*3.,0.,1.));s.w=tilt(g,M,d,.22);s.th=.30;}
+ if(k==0){vec4 d=dt(q,2.,.035);s.n=tilt(g,M,d,.16);c=mix(vec3(dot(c,vec3(.3,.59,.11))),c,.72);s.b=c*(on(2.)?.86+.28*d.y:1.);s.ro=.52;s.co=.35+1.2*gl;s.cr=mix(.42,.24,clamp(gl*3.,0.,1.));s.w=tilt(g,M,d,.22);s.th=.30;}
  else if(k==1){vec4 d=dt(q,1.,.16);float wet=clamp(.25+.6*top+.7*(n1-.5)+.3*low,0.,1.);if(on(2.)){c*=.72+.55*d.y;c*=mix(1.,.62,wet);c=mix(c,vec3(.050,.042,.032)*(.6+.8*n2),low*.5*smoothstep(.35,.7,n2));}s.n=tilt(g,M,d,.22);s.b=c;s.ro=mix(.95,.75,wet);s.co=.20*wet;s.cr=mix(.62,.44,wet);s.w=tilt(g,M,d,.06);s.th=.6*pow(1.-max(dot(n,V),0.),2.);}
  else if(k==2){vec4 d=dt(q,2.,.12);s.n=tilt(g,M,d,.25);s.b=c*(on(2.)?.6+.6*n2:1.);s.ro=.6;s.co=.6;s.cr=.30;}
  else{s.ro=.35;s.co=1.;s.cr=.09;s.w=n;s.ao=.7;}
  if(on(5.))s.ao*=mix(.45,1.,smoothstep(0.,.45,P.y+.12*n.y));
- vec3 r=lit(s,P,n,V,1.);if(k==0)r+=s.b*vec3(1.,.28,.16)*r*.8;
+ vec3 r=lit(s,P,n,V,1.);
  r=mix(r,vec3(1.5,1.35,1.1)*(.35+.65*max(dot(n,V),0.)),hit*.6);r+=vec3(1.,.05,.02)*dang*.10*pow(1.-max(dot(n,V),0.),2.);r*=1.-.45*dim;o=vec4(air(min(r,vec3(24)),P),1);}
 void body(){`);
 F=cut(F,'if(col.a>19.)clean();','if(col.a>39.)scan();else if(col.a>19.)clean();');window.STREETGLSL={...GS,FIGV:V,FIGF:F};
