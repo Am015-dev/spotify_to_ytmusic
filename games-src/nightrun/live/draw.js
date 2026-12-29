@@ -49,15 +49,17 @@ ${L.SCAN?L.SCAN.FS:` vec3 q=vec3(U,float(la)),al,rm;vec4 nh=vec4(.5,.5,1.,.5);
  if(!up&&P[2]>.5&&!pane&&!lit){float k=smoothstep(.42,.72,run);al*=1.-.55*k;rm.r=mix(rm.r,rm.r*.6,k);}
  float wet=0.;if(up){wet=smoothstep(.40,.60,big*.80+(1.-nh.b)*.20);al*=mix(.62,.30,wet);rm.r=mix(rm.r*.62,.03,wet);rm.g=0.;}
  vec3 n=ng;if(P[3]>.5&&mode<.5){vec2 g=(nh.xy*2.-1.)*(up?mix(.75,.03,wet):1.)*(1.-smoothstep(60.,170.,d)*.6);n=normalize(ng+t*g.x+b*g.y);}`}
- if(up&&!pane){al*=la==SLAB?.62:.40;rm.r*=.8;}   // rain: the road is dark, what shines on it is mirrored
+ if(up&&!pane){al*=la==SLAB?(abs(W.x)>12.?.95:.62):.40;rm.r*=.8;}   // rain: the road is dark, what shines on it is mirrored
  // light worked out before: how much falls here and from where
- vec3 I,D;I=bulb(textureLod(sum,U2,0.).rgb);D=textureLod(way,U2,0.).rgb*2.-1.;if(off.y>.5)D.xz=-D.xz;if(small){I=mix(I,airL(W+ng*.5,n),.62);D*=.4;}if(far>.5){I=nightSky(ng)*3.+vec3(.62,.34,.24)*exp(-max(W.y,0.)*.022)*(.35+.65*max(-ng.z,abs(ng.x)*.7));D=vec3(0);}
+ vec3 I,D;I=bulb(textureLod(sum,U2,0.).rgb);D=textureLod(way,U2,0.).rgb*2.-1.;if(off.y>.5)D.xz=-D.xz;if(small){I=mix(I,airL(W+ng*.5,n),.62);D*=.4;}if(far>.5){I=nightSky(ng)*3.+vec3(.62,.34,.24)*exp(-max(W.y,0.)*.022)*(.35+.65*max(-ng.z,abs(ng.x)*.7));D=vec3(0);if(far>1.5)I=I*2.2+vec3(.10,.13,.20);}   // a landmark at the road takes the light of the street, else it is a black slab with windows
+ if(up&&!pane&&abs(W.x)>12.)I+=vec3(.80,.92,1.20)*(.45+.55*texture(dice,W.xz*.013).r);   // open ground beside the road: the sky of the city lies on it
  // light that runs along the front: it comes up and down the street and grazes the wall, so joints, plates and bricks show from the ship
  if(!up&&mode<.5&&far<.5&&!pane&&!lit&&abs(ng.y)<.6&&P[3]>.5){vec3 n2=normalize(ng+(n-ng)*2.4),q=W+ng*1.6;vec3 a=vec3(0);for(int i=0;i<2;i++){float z=i==0?1.:-1.;a+=airL(q,vec3(0.,0.,z))*max(dot(n2,normalize(vec3(ng.x*.42,.10,z+ng.z*.4))),0.);}a+=airL(q,vec3(0,-1,0))*max(dot(n2,normalize(ng*.5+vec3(0,-1,0))),0.)*.8;float r=(lum(airL(q,n2))+.01)/(lum(airL(q,ng))+.01);I=I*clamp(r,.4,2.2)*1.2+a*1.15;}
  if(ng.y<-.5&&W.y>9.)I+=vec3(.34,.40,.56)*smoothstep(9.,16.,W.y);   // the street shines up under its bridges, else they are a black slab across the picture
  if(ng.z<-.5&&W.y>43.&&W.y<60.&&abs(W.x)<40.)I+=vec3(1.3,1.55,2.1);   // and its light in the rain falls on the side one flies towards
  if(up&&!pane)I=mix(vec3(lum(I)),I,.45)*vec3(.88,1.,1.18);   // a wet road takes little colour of its own
  if(!up&&!lit){float q=max(I.r,max(I.g,I.b));I=mix(vec3(lum(I)),I,1.-.35*smoothstep(1.,5.,q))/(1.+max(q-1.5,0.)*.30);}   // beside a strong sign a wall stays a wall: its light is capped and less coloured, so that brick and joints show
+ if(ng.z<-.6&&abs(W.x)>16.&&W.y<60.&&far<.5&&!lit&&!pane)I=mix(vec3(lum(I)),I,.25)*vec3(.34,.38,.48);   // end walls that look down the street stay behind the fight
  if(P[1]<.5){I=vec3(.5);D=vec3(0);}
  float dl=min(length(D),.96),way2=(1.-dl+dl*4.*max(dot(n,D/max(dl,.01)),0.)*.5)/(1.-dl+dl*4.*max(dot(ng,D/max(dl,.01)),.12)*.5);way2=min(way2,2.6);float ao=P[5]>.5?rm.b:1.,sd=mode<.5?shade(W,ng):1.;
  float hs=1.;if(up&&hero.w>0.&&mode<.5){   // my ship keeps the light of the street from the road: hull and wings, softer the higher it flies
@@ -73,7 +75,7 @@ ${L.SCAN?L.SCAN.FS:` vec3 q=vec3(U,float(la)),al,rm;vec4 nh=vec4(.5,.5,1.,.5);
  else c+=I*.3*F;
  if(pane&&up)c+=vec3(.004,.020,.036);   // deep water keeps a cold colour of its own
  c=(c+four(W,n,V,dif,f0,ro)*ao)*hs;
- if(lit)c=c*.35+dim*${L.SCAN?'(la==LAMP&&P[2]>.5?signC(q,E):E*(la==PLAS?textureLod(sC,q,6.).rgb:texture(sC,q).rgb))':'E*(P[2]>.5?texture(sC,q).rgb:mean[la].rgb)'};
+ if(lit)c=c*.35+dim*(la==LAMP&&W.y>6.?.55:1.)*${L.SCAN?'(la==LAMP&&P[2]>.5?signC(q,E):E*(la==PLAS?textureLod(sC,q,6.).rgb:texture(sC,q).rgb))':'E*(P[2]>.5?texture(sC,q).rgb:mean[la].rgb)'};
  if(mode>.5)c=airy(c,W,d);
  o=outp(c,0.);}`;
   // ships and cars: 9 floats (place, normal, material + tone, part + edge, shade) or 11 (place, normal, colour, k, takes paint)
@@ -157,7 +159,7 @@ void main(){vec4 c=textureLod(a,u,0.);if(c.a<.5&&blur>0.){vec4 q=old*vec4(eye+ra
   // the street and what moves in it, from one eye
   function scene(v, eye, c, o, movers) { const U = { dice: 13, P: PASS, LEN: S.len, T: c.t, eye, VP: v.m, bd: S.bd, hk: S.hk, air: 5, C0: 6, C1: 7, mir: 9, sC: 0, sN: 1, sR: 2, sum: 3, way: 4, lp: S.lp, lc: S.lc, sh: S.sh, px: [1 / S.W, 1 / S.H], mode: o.mode, mean: S.mean, rim: 1.2 };
     gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.enable(gl.CULL_FACE); gl.frontFace(o.flip ? gl.CCW : gl.CW); S.street({ ...U, wpx: o.mode ? 0 : v.ty / S.H * 1.1, hero: S.hero });
-    const L0 = S.len, back = v.f[2] < 0 || o.mode ? o.reach : 34, k0 = Math.floor((eye[2] - back) / L0), k1 = Math.floor((eye[2] + (v.f[2] < 0 ? 34 : o.mode ? 330 : 880)) / L0), put = (m, off, slide = 0) => { let [lo, hi] = m.box; const t = off[1]; if (slide) { lo = [lo[0] + (t ? -slide : slide), lo[1], lo[2]]; hi = [hi[0] + (t ? -slide : slide), hi[1], hi[2]]; } const b = t ? [-hi[0], lo[1], L0 - hi[2] + off[0], -lo[0], hi[1], L0 - lo[2] + off[0]] : [lo[0], lo[1], lo[2] + off[0], hi[0], hi[1], hi[2] + off[0]]; { const q = [b[2], b[5]].map(z => S.bd[0] * Math.max(0, z - eye[2] - S.bd[1]) ** 2); b[0] += Math.min(...q); b[3] += Math.max(...q); } if (hid(v.m, b)) return; const ci = mirrors((m.z0 + m.z1) / 2); S.street({ off, far: /far|mark/.test(m.name) ? 1 : 0, slide, ci, dim: o.mode && /mark|above|alt/.test(m.name) ? .22 : c.only && /above|alt/.test(m.name) ? .4 : 1 }); gl.bindVertexArray(m.vao); gl.drawElements(gl.TRIANGLES, m.n, gl.UNSIGNED_INT, 0); S.stat.calls++; S.stat.tris += m.n / 3; };
+    const L0 = S.len, back = v.f[2] < 0 || o.mode ? o.reach : 34, k0 = Math.floor((eye[2] - back) / L0), k1 = Math.floor((eye[2] + (v.f[2] < 0 ? 34 : o.mode ? 330 : 880)) / L0), put = (m, off, slide = 0) => { let [lo, hi] = m.box; const t = off[1]; if (slide) { lo = [lo[0] + (t ? -slide : slide), lo[1], lo[2]]; hi = [hi[0] + (t ? -slide : slide), hi[1], hi[2]]; } const b = t ? [-hi[0], lo[1], L0 - hi[2] + off[0], -lo[0], hi[1], L0 - lo[2] + off[0]] : [lo[0], lo[1], lo[2] + off[0], hi[0], hi[1], hi[2] + off[0]]; { const q = [b[2], b[5]].map(z => S.bd[0] * Math.max(0, z - eye[2] - S.bd[1]) ** 2); b[0] += Math.min(...q); b[3] += Math.max(...q); } if (hid(v.m, b)) return; const ci = mirrors((m.z0 + m.z1) / 2); S.street({ off, far: /mark/.test(m.name) ? 2 : /far/.test(m.name) ? 1 : 0, slide, ci, dim: o.mode && /mark|above|alt/.test(m.name) ? .22 : c.only && /above|alt/.test(m.name) ? .4 : 1 }); gl.bindVertexArray(m.vao); gl.drawElements(gl.TRIANGLES, m.n, gl.UNSIGNED_INT, 0); S.stat.calls++; S.stat.tris += m.n / 3; };
     for (let k = k0; k <= k1; k++) for (const m of S.w.meshes) { if (m.name === 'wire' && c.only || m.name === 'alt' + (k + 1 & 1)) continue; const t = 0, a = k * L0 + m.z0, d = Math.max(a - eye[2], eye[2] - a - (m.z1 - m.z0), 0);
       if (m.cut === undefined) { if (m.name === 'mark' + (k + 1 & 1)) continue; if (m.name.startsWith('train')) { if (d < o.reach && !(k & 1)) put(m, [k * L0, t], train(m.name === 'train1' ? 1 : -1, c.t)); } else if (d < (o.mode ? 330 : 880)) put(m, [k * L0, t]); continue; }
       if (d < o.reach && m.lod === +(d >= (Math.min(m.cut, o.near)))) put(m, [k * L0, t]); }
