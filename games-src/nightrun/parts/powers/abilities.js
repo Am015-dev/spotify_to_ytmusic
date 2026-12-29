@@ -44,7 +44,7 @@ const ABIL=window.ABIL={get on(){return!!RET.abil;},
       if(TM)TIM.dash(j,S);S.hit=new Set();S.ref=0;S.ph=0;const m=this.dashMod();S.mod=m;
       if(m==='decoy'){S.dec={x:P.x,y:P.y,t:1.2};this.stat.decoy++;}
       if(m)floater(P.x,P.y-30,{burn:'BURN',ram:'RAM',phase:'PHASE',decoy:'DECOY',mag:'MAGNET'}[m],'#19e3ff');}
-    if(want&&this.stat.dash===n0){const T=G.tm||{};btnNo($('bDash'),(T.hl>0?T.hl:S.n<1?(1-S.r)*this.refill():Math.max(T.pen||0,P.dashT,0)).toFixed(1)+'s');}
+    if(want&&this.stat.dash===n0){const T=G.tm||{};AU.sfx('heat');btnNo($('bDash'),(T.hl>0?T.hl:S.n<1?(1-S.r)*this.refill():Math.max(T.pen||0,P.dashT,0)).toFixed(1)+'s');}
     P.dashCd=S.n>=1?0:(1-S.r)*this.refill();},   // the old field still tells bots and the HUD when the next dash is ready
   gain(v,src,e){if(!this.on||!G||G.dead)return;if(window.TIM&&TIM.blocked())return;if(window.GRIT&&GRIT.on){v=GRIT.emp(v,src,e);if(!(v>0))return;}const S=this.st();if(P.emp>=3){S.m=1;return;}S.m+=v*(this.FILL[SET.diff]||1)*(window.TIM&&TIM.on?TIM.EF:1);this.stat.fill+=v;
     if(S.m>=1){S.m-=1;P.emp=Math.min(3,P.emp+1);floater(P.x,P.y-24,'EMP +1','#ffb020');AU.sfx('up');S.ping=.6;
