@@ -33,8 +33,9 @@ const GUNS=window.GUNS={get on(){return!!RET.guns&&!!(window.PFAR&&PFAR())&&!(G&
     const c=e.max/(T*GUNS.Q);e.gb=Math.min(c*.12,(e.gb==null?c*.12:e.gb)+c*dt);if(l>e.gb)e.hp=q-e.gb;e.gb-=Math.max(0,q-e.hp);}}return p0.call(this,dt);});
   const cap=B2X.cap;B2X.cap=function(e){return cap.call(this,e)*(GUNS.on?clamp(1+(GUNS.str()-1)*.6,1,GUNS.BOSS):1);};
   /* 8. A rocket finds its foe: the game's own lock looks 300 units far and 40 degrees wide, so in the deep street rockets that part to the sides flew straight past everything. It pays the same price for aiming by itself (S2.ak, S2.park) */
-  let st=null;const seek=function(b,dt,k){if(!GUNS.on||b.wid!=='swarm')return st.apply(this,arguments);b.ag=(b.ag||0)+dt;if(b.ag<.2)return;let e=b.tg;if(!e||e.dead||e.dying||e.hp<=0||!WP.tgt(e)||e.x<b.x-10)e=b.tg=G.en.filter(q=>WP.tgt(q)&&!q.gr&&q.x>b.x+20).sort((p,q)=>Math.hypot(p.x-b.x,p.y-b.y)-Math.hypot(q.x-b.x,q.y-b.y))[0];
-    if(!e)return;if(!b.au){b.au=1;b.dm*=S2.ak()*S2.park();}const v=Math.hypot(b.vx,b.vy),c=Math.atan2(b.vy,b.vx);let w=Math.atan2(e.y-b.y,e.x-b.x)-c;w=Math.atan2(Math.sin(w),Math.cos(w));const t=dt*3*k,n=c+clamp(w,-t,t);b.tu=(b.tu||0)+Math.abs(n-c);b.vx=Math.cos(n)*v;b.vy=Math.sin(n)*v;};
+  let st=null;const seek=function(b,dt,k){if(!GUNS.on||b.wid!=='swarm')return st.apply(this,arguments);b.ag=(b.ag||0)+dt;if(b.ag<.1)return;let e=b.tg;if(!e||e.dead||e.dying||e.hp<=0||!WP.tgt(e)||e.x<b.x-10)e=b.tg=G.en.filter(q=>WP.tgt(q)&&!q.gr&&q.x>b.x+20).sort((p,q)=>Math.hypot(p.x-b.x,p.y-b.y)-Math.hypot(q.x-b.x,q.y-b.y))[0];
+    if(!e||b.ag<.3&&(e.x-b.x)/Math.hypot(b.vx,b.vy)>.36)return;   /* it parts as long as the way allows, then it turns in */
+    if(!b.au){b.au=1;b.dm*=S2.ak()*S2.park();}const v=Math.hypot(b.vx,b.vy),c=Math.atan2(b.vy,b.vx);let w=Math.atan2(e.y-b.y,e.x-b.x)-c;w=Math.atan2(Math.sin(w),Math.cos(w));const t=dt*5*k,n=c+clamp(w,-t,t);b.tu=(b.tu||0)+Math.abs(n-c);b.vx=Math.cos(n)*v;b.vy=Math.sin(n)*v;};
   const bl=PW.blast;PW.blast=function(){if(GUNS.on)for(const e of G.en)if(e.type!=='boss')e.dk=G.t;return bl.apply(this,arguments);};
   const kp=VOL.keep;VOL.keep=()=>kp()+(GUNS.on?GUNS.KEEP*GUNS.press():0);
   NR.on('tick',()=>{if(!st){st=SH.steer;SH.steer=seek;}   /* here: fair.js and hard.js come later and would not ask */
