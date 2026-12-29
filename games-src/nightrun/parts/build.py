@@ -32,7 +32,7 @@ _FD=_ROOT+'games-src/nightrun/film/';_fs=sorted(f for f in os.listdir(_FD) if f.
 _fs=[f for f in _fs if not re.search(r'-(film|shoot|shots|sheet|stand|test|check|rec)\.js$',f)]   # stand-ins, sheets and tests stay out
 _FF=['city-glsl.js','city-build.js','city.js'];_FF+=[f for f in _fs if f.startswith('city-') and f not in _FF]+['actor-motion.js','actor-models.js'];_FF+=[f for f in _fs if f.startswith('actor-models-')]+['actor.js','actor-fleet.js'];_FF+=[f for f in _fs if f.startswith('actor-') and f not in _FF]
 _FF+=['street-cars-data.js','street-cars.js','street-build.js','street.js','street-game.js','street-world.js']   # the street levels in the film look
-_FF+=['still-world.js','still-glsl.js','still.js','plated-ships.js','avenue-game.js']   # ?sky=avenue: runs only with the switch
+_FF+=['still-world.js','still-glsl.js','still.js','plated-ships.js','avenue-arms.js','avenue-game.js']   # ?sky=avenue: runs only with the switch
 _FF+=['street-motion-data.js','avenue-street-cast.js','street-keys-men.js','avenue-street-world.js','avenue-street-glsl.js','street-body-men.js','street-people-a.js','street-people-b.js','street-body-big.js','street-keys-big.js','street-figs-glsl.js','street-impact.js','street-set.js','avenue-street.js','street-drawn.js']   # ?street=new&sky=avenue: the first street as one 3D world
 FILMJS='<script>\n'+''.join(open(_FD+f,encoding='utf8').read()+'\n' for f in _FF)+'</script>\n'
 assert FILMJS.count('</script')==1
@@ -82,6 +82,7 @@ PARTS_EXTRA.append('people-new.js')
 PARTS_EXTRA.append('pureboss.js')
 PARTS_EXTRA.append('library.js')
 PARTS_EXTRA.append('world-new.js')
+PARTS_EXTRA.append('armline.js')
 out=out[:out.rindex(rd('c.js'))]+''.join(rd(p)+"\n" for p in PARTS_EXTRA)+rd('c.js')
 for _k,_f in(('@@DASHPIC@@','dash'),('@@EMPPIC@@','emp')):out=out.replace(_k,'data:image/webp;base64,'+__import__('base64').b64encode(open(_ROOT+'games/mainhattan-nightrun/media/ui-'+_f+'-icon.webp','rb').read()).decode())   # film.js: pictures of the new flight's buttons
 OUT=os.environ.get('NR_OUT',_ROOT+'games/mainhattan-nightrun/index.html')   # NR_OUT=<file> builds somewhere else (tests); default is the deploy path

@@ -53,7 +53,7 @@ const BLUR=FSQ+`uniform vec3 rx,uy,fw,eye;uniform mat4 VP;uniform vec2 R;uniform
 void main(){vec2 u=v*.5+.5;vec4 a=texture(S,u);vec3 P=eye+normalize(fw+rx*v.x+uy*v.y)*a.a;vec4 q=VP*vec4(P-vec3(0,0,amt),1);vec2 dl=q.xy/max(q.w,.5)*.5+.5-u;float l=length(dl*R);dl*=min(1.,${SHOT?'.11':'.03'}*max(R.x,R.y)/max(l,1e-3));
  if(l<.7){o=a;return;}float j=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));vec3 c=vec3(0);for(int i=0;i<N;i++)c+=min(texture(S,u+dl*((float(i)+j)/float(N)-.5)).rgb,vec3(9.));o=vec4(c/float(N),a.a);}`;
 // VEIL: the finished street becomes the ground of the flight: calmer under the field (by place, not by picture), haze between road and field that takes the light of the fight, and the depth of every house for what flies
-const VEIL=FSQ+`uniform sampler2D FLD;uniform vec3 rx,uy,fw,eye,fc;uniform vec4 fl;uniform mat4 VP;uniform float hf,calm,lay,amt,smp;uniform vec3 gA,gB;
+const VEIL=FSQ+`uniform sampler2D FLD;uniform vec3 rx,uy,fw,eye,fc;uniform vec4 fl;uniform mat4 VP;uniform float hf,calm,lay,amt,smp,EK;uniform vec4 EW;uniform vec3 gA,gB;
 void main(){vec2 u=v*.5+.5;vec4 a=texture(S,u);vec3 r=normalize(fw+rx*v.x+uy*v.y),P=eye+r*a.a,c=a.rgb;${SHOT?`{vec4 q=VP*vec4(P-vec3(0,0,amt),1);vec2 dl=q.xy/max(q.w,.5)*.5+.5-u;dl*=min(1.,.11/max(length(dl),1e-4))/smp;for(int i=1;i<4;i++)c+=min(texture(S,u+dl*(float(i)/4.)).rgb,vec3(9.));c/=4.;}`:''}float rd=clamp((c.r-max(c.g,c.b))/max(c.r,.02),0.,1.);c.g+=c.r*.10*rd;c.b*=1.-.5*rd;
  float k=smoothstep(17.6,13.5,abs(P.x))*smoothstep(hf+8.,hf-2.,P.y)*smoothstep(120.,62.,-P.z);k=max(k,.55*smoothstep(110.,30.,-P.z)*smoothstep(26.,14.,abs(P.x)))*calm;
  float m=max(c.r,max(c.g,c.b));c*=mix(vec3(1.),vec3(.44,.52,.66)/(1.+1.3*m),k);float l=dot(c,vec3(.3,.6,.1));c=mix(c,vec3(l)*vec3(.84,.96,1.20),.42*k*smoothstep(.22,.03,m));
@@ -61,6 +61,7 @@ void main(){vec2 u=v*.5+.5;vec4 a=texture(S,u);vec3 r=normalize(fw+rx*v.x+uy*v.y
 ${SHOT?` {float z=max(-r.z,.05),x=abs(r.x/z),y=r.y/z,w=mix(.030,.013,smoothstep(.02,.30,y)),fa=smoothstep(230.,380.,a.a);if(r.z<0.){c+=gA*1.1*exp(-length(vec2(x*1.3,y))*10.)*smoothstep(70.,380.,a.a);
   float tw=smoothstep(w+.0025,w,x)*step(.0,y)*step(y,.34)*(1.-step(x,.013)*step(y,.035))*fa;c=mix(c,vec3(.006,.008,.014),tw*.9);c+=tw*(gB*1.6*step(.62,fract(y*46.))*step(x,w*.72)+gB*3.*smoothstep(w-.004,w-.001,x));
   c+=mix(gB,vec3(1.),.6)*4.*fa*(exp(-x*620.)*step(.035,y)*smoothstep(.62,.30,y)+smoothstep(.016,.013,x)*step(0.,y)*step(y,.035)*.8);}}`:''}
+ if(EW.w>0.){float ed=length((P-EW.xyz)*vec3(1.,.6,1.))-EW.w,b=exp(-ed*ed*.035);c*=mix(1.,.10,EK*smoothstep(1.,-7.,ed));c+=(vec3(.10,.24,.46)+c*vec3(2.,3.6,6.))*b*min(EK,1.);}   // EMP: a front of light on walls and road, dark lamps behind it
  vec3 d=P-fl.xyz;c+=fc*fl.w*(.25+c*3.)*40./(40.+dot(d,d));
  vec4 z=VP*vec4(P,1.);gl_FragDepth=clamp(z.z/z.w*.5+.5,0.,.999999);o=vec4(c,1);}`;
 // a hit on my hull: burnt plates round the point, glowing at first
@@ -226,6 +227,7 @@ function gather(t,o){const{gl,s}=S,G=s.ga,B={ball:[],gem:[],puck:[]},F=[],D=[],e
   const T=S.trail||(S.trail=[]);if(T.length&&(t<T[T.length-1][0]||t-T[T.length-1][0]>.5))T.length=0;while(T.length&&t-T[0][0]>.95)T.shift();if(a&&!OLD&&e.P.hp<=2&&e.P.max>2&&(!T.length||t-T[T.length-1][0]>=.045))T.push([t,...add(a.p,app(a.M,[-a.m.len*.36,.5,a.m.box[2]*.10],a.z)),e.P.hp<2?1:0]);
   for(const[u,x,y,z,f]of T){const g=t-u,q=g/.95;puff([x+(hsh(u,3)-.5)*g*2.4,y+g*2.2,z+air*.17*g],.42+g*2.5,hsh(u,5),q,(f?1.35:.8)*Math.max(0,1-q*(f?2.2:3.5)),.95*(1-q*q),[10,8.5,8]);}}
  for(const[k,b]of S.seen)if(t-b.t>4||t<b.t0)S.seen.delete(k);
+ const AR=e&&!OLD&&window.AVARMS&&AVARMS.on&&e.WP?AVARMS:null;if(AR)AR.pre({t,e,L,HF,calm:S.calm});   // avenue-arms.js: my weapons, pick-ups, DASH, EMP
  for(const a of L){const{m,p,z,P,boss,brk}=a,sd=a.a.sd,w=q=>add(p,app(a.M,q,z));if(brk>0)continue;const ph=Math.floor(a.a.ph||1),me=a.a.me;let fk=0;
   for(const[k,f]of m.flames.entries()){if(f[6]&&ph<f[6])continue;const d=f[5]||[-1,0,0],l=f[4]*(me?LOW?3.4+2.2*S.da:1.5:LOW?1.7:1.1)*a.a.thr*(.9+.2*hsh(Math.floor(t*24),k+sd)),c=f[6]?[1.7,.55,.1]:P.fc.map(x=>x*1.25),q=w([f[0]-d[0]*.3,f[1]-d[1]*.3,f[2]-d[2]*.3]),r=w([f[0]+d[0]*l,f[1]+d[1]*l,f[2]+d[2]*l]);put(q,r,f[3]*z*(LOW&&me?1.7:1.15),c,1,k*.3+sd);if(LOW&&me&&!f[6]){const e=w([f[0]+d[0]*l*.62,f[1]+d[1]*l*.62,f[2]+d[2]*l*.62]);put(e,q,f[3]*z*.62,[2.2,1.9,1.7],3);put(r,w([f[0]+d[0]*l*2.4,f[1]+d[1]*l*2.4,f[2]+d[2]*l*2.4]),f[3]*z*.5,c.map(v=>v*.35),2);}put(q,q,f[3]*z*2.6,c.map(x=>x*.14),0);if(!fk++)lamp(r,P.fc.map(x=>Math.min(1,x*.5)),me?1.1:.45,me?5:3.5);}
   for(const l of m.lamps){if(l[8]&&ph>=l[8])continue;const on=l[7]===3?(a.a.open?1.6:.35):l[7]?ss(-.2,.4,Math.sin((t*1.1+sd+(l[7]===2?.5:0))*6.28318)):a.a.arm?2.2:1,q=w(l);put(q,q,l[6]*z*(l[7]?.9:.8),[l[3],!me&&l[3]>2*l[4]?l[3]*.38:l[4],l[5]].map(c=>c*(l[7]?.8:.4)*on),0);}
@@ -256,9 +258,10 @@ function gather(t,o){const{gl,s}=S,G=s.ga,B={ball:[],gem:[],puck:[]},F=[],D=[],e
  // an enemy is drawn wider than the place that counts: a shot that will not count is hidden by its hull, it never glides over it
  const under=(p,d)=>{if(!OLD)for(const a of L){if(a.a.me||a.brk||!a.a.hr)continue;const x=p[0]-a.p[0],z=p[2]-a.p[2],R=a.m.len*a.z*.6,l=Math.hypot(x,z);if(l<R&&Math.abs(x*d[2]-z*d[0])>a.a.hr*MP+4*M)return ss(R,R*.8,l);}return 0;};
  const bolt=(r,a,b,c,al=1)=>{const l=Math.hypot(r.dx,r.dy)||1,d=[r.dx/l,0,r.dy/l],p=pos(r.x,r.y),u=1-under(p,d);if(u<.1)return;b*=u;al*=u;body('ball',p,d,b,b,Math.max(a,b*1.01),c,1);put(add(p,d,-a*(LOW?6:2.6)),p,b*(LOW?2.1:1.5),c.map(v=>v*(LOW?.9:.55)*al),2);D.push([p,c,.30,3]);};
- for(const r of S.shots)bolt(r,r.big?.95:.8,r.big?.15:.12,[.10,.62,1.5]);
+ const drawn=AR&&AR.draw({t,e,S,L,put,body,lamp,puff,under,W3:(x,y,h=0)=>[(y-GH/2)*M,HF+h,-x*M],fw:S.v?S.v.fw:[0,0,-1],port:S.W<S.H,calm:S.calm,icon:(k,p)=>icon(k,p,t),...e.arms});
+ if(!drawn)for(const r of S.shots)bolt(r,r.big?.95:.8,r.big?.15:.12,[.10,.62,1.5]);
  const FL=S.flats=[];let muz=0;
- for(const r of S.arms){const a=r.a*MP,b=r.b*MP,p=pos(r.x,r.y),l=Math.hypot(r.dx,r.dy)||1,d=[r.dx/l,0,r.dy/l],c=r.c;
+ for(const r of S.arms){if(drawn&&AR.own.has(r.s))continue;const a=r.a*MP,b=r.b*MP,p=pos(r.x,r.y),l=Math.hypot(r.dx,r.dy)||1,d=[r.dx/l,0,r.dy/l],c=r.c;
   switch(r.s){case'pulse':case'laser':case'swarm':case'beat':case'frost':case'shell':case'heavy':case'ghost':bolt(r,Math.max(a,.42)*1.1,clamp(b*.42,.10,.24),c,r.al);break;
    case'shard':body('gem',p,d,b*.5,b*.5,a*.9,c.map(v=>v*1.4),3,t*14+r.k*6);break;
    case'disc':case'blade':body('puck',p,[0,1,0],a,a,a*.3,c,2,t*17);lamp(p,c,.25,3);break;case'mine':body('ball',p,[0,1,0],a*.7,a*.7,a*.6,c,2,0,.4+r.k);body('gem',p,[0,1,0],a,a,a*.5,c,2,t*.8);break;
@@ -279,7 +282,7 @@ function gather(t,o){const{gl,s}=S,G=s.ga,B={ball:[],gem:[],puck:[]},F=[],D=[],e
    if(b.k==='n')body('ball',p,d,r*.8,r*.8,r*2.1,PINK,0);else if(b.k==='r'){body('ball',p,d,r*.95,r*.95,r*1.9,PINK,0);put(add(p,d,-r*1.6),add(p,d,-r*4.5),r*.7,[2.2,.6,.2],1,b.x);}
     else if(b.ew||b.k==='m'){body('ball',p,d,r*1.1,r*1.1,r*1.12,PINK,0);for(let k=0;k<3;k++){const q=t*.9+k*1.047;body('ball',p,[Math.cos(q),0,Math.sin(q)],r*.2,r*.2,r*1.9,[.16,.05,.10],2,0,0);}}else {const l=r*clamp(v/70,2.6,6);body('ball',p,d,r*.46,r*.46,l,PINK,0);put(add(p,d,-l-r*5),add(p,d,-l*.7),r*.42,[1.5,.06,.12],3);}
     {const q=add(p,S.v.fw,r*1.3);}D.push([p,[1,.10,.08],.8,3.4]);}
-  for(const p of g.pk){if(p.t==='shard')continue;const q=W3(p.x,p.y+Math.sin(p.bob)*3,.3),k=p.t+(p.k||'')+'';body('puck',q,[Math.sin(t*1.3+p.bob)*.16,.86,.5],S.W<S.H?1.42:1.25,S.W<S.H?1.42:1.25,.42,[.62,.92,1],4,0,1,icon(k,p,t));lamp(q,[.6,.8,.9],.4,3.4);}
+  if(!drawn)for(const p of g.pk){if(p.t==='shard')continue;const q=W3(p.x,p.y+Math.sin(p.bob)*3,.3),k=p.t+(p.k||'')+'';body('puck',q,[Math.sin(t*1.3+p.bob)*.16,.86,.5],S.W<S.H?1.42:1.25,S.W<S.H?1.42:1.25,.42,[.62,.92,1],4,0,1,icon(k,p,t));lamp(q,[.6,.8,.9],.4,3.4);}
   // what burns across the field: beams of gates and bosses. Before they burn: thin lines at the same place
   const hot=(a,b,r)=>{const d=sub(b,a),l=Math.hypot(...d);if(l<.2)return;body('ball',a.map((v,i)=>(v+b[i])/2),d.map(v=>v/l),r,r,l/2,PINK,0);put(a,b,r*2.2,[.5,.03,.18],2);for(let k=0;k<=l;k+=3)D.push([add(a,d,k/l),[1,.08,.32],.5,3.5]);},warn=(a,b,k=1)=>{const f=.55+.45*Math.sin(t*18);put(a,b,.10,[1.5*f*k,.45*f*k,.25*f*k],2);};
   const rect=(a,b,c,d,on)=>{a=clamp(a,-20,1000);c=clamp(c,-20,1000);b=clamp(b,-20,560);d=clamp(d,-20,560);if(on){const w=Math.min(c-a,d-b),lng=c-a>d-b,k=Math.max(1,Math.min(5,Math.round(w/26)));for(let i=0;i<k;i++){const u=(i+.5)/k;lng?hot(W3(a,b+(d-b)*u),W3(c,b+(d-b)*u),w*M/k*.42):hot(W3(a+(c-a)*u,b),W3(a+(c-a)*u,d),w*M/k*.42);}}else{warn(W3(a,b),W3(c,b));warn(W3(a,d),W3(c,d));warn(W3(a,b),W3(a,d));warn(W3(c,b),W3(c,d));}};
@@ -292,7 +295,7 @@ function gather(t,o){const{gl,s}=S,G=s.ga,B={ball:[],gem:[],puck:[]},F=[],D=[],e
   for(const w of e.walls){if(w.warn>0)warn(W3(w.x,0),W3(w.x,GH));else if(w.gap){hot(W3(w.x,0),W3(w.x,w.gap.y-(w.gap.h||96)/2),.28);hot(W3(w.x,w.gap.y+(w.gap.h||96)/2),W3(w.x,GH),.28);}else hot(W3(w.x,0),W3(w.x,GH),.28);}
   if(e.col)rect(e.col.x-(e.col.w||30),0,e.col.x+(e.col.w||30),GH,e.col.fire>0);
   // light of my guns at the nose
-  if(!g.dead)for(const b of g.pb)if(Math.abs(b.y-P.y)<16&&b.x-P.x>0&&b.x-P.x<62)muz=1;if(muz){const q=W3(P.x+48,P.y);put(q,q,.9,[.5,1.1,1.7],0);lamp(q,[.35,.75,1],.9,4.5);}}
+  if(!g.dead&&!drawn)for(const b of g.pb)if(Math.abs(b.y-P.y)<16&&b.x-P.x>0&&b.x-P.x<62)muz=1;if(muz){const q=W3(P.x+48,P.y);put(q,q,.9,[.5,1.1,1.7],0);lamp(q,[.35,.75,1],.9,4.5);}}
  return{L,B,F,D,n};}
 // my hull is hit: thrown away from the point and rolled over it, once, then it settles. h.off = the point on the hull, from the place that counts
 function knock(t,o,p){const k={x:0,z:0,r:0};S.hurt=null;for(const h of S.hits){if(!h.own)continue;const a=t-h.t,l=Math.hypot(h.dx,h.dy)||1;if(!h.off){const q=pos(h.x,h.y);let x=q[0]-p[0],z=q[2]-p[2],n=Math.hypot(x,z);if(n<.08){x=-h.dx;z=-h.dy;n=l;}x/=n;z/=n;const e=S.sil?edge(x,z):2;h.off=[x*e*.66,.45,z*e*.66];h.p=add(p,h.off);}
@@ -351,7 +354,7 @@ AV.draw=(t,scroll,o={})=>{const{gl,s}=S,P=s.P;if(S.W!==gl.canvas.width||S.H!==gl
  to(S.B);bind(6,A.t);S.blur[q.n]({S:6,amt:S.am,...rays,eye:v.eye,VP:v.VP,R});full();
  const F={...airU,R:RF,SH:7};gl.enable(gl.DEPTH_TEST);gl.depthMask(true);bind(7,s.nz);gl.bindFramebuffer(gl.FRAMEBUFFER,S.sf);gl.viewport(0,0,TILE*4,TILE*4);gl.clear(gl.DEPTH_BUFFER_BIT);if(q.sh&&has(6)&&L.length){st.passes++;L.forEach((a,i)=>{if(i>=q.sh)return;const[x,y]=a.u.tile;gl.viewport(x*TILE,y*TILE,TILE,TILE);S.shad({...F,...a.u,VP:a.u.LVP});tri(a.m,a.m.solid);});}
  // the ground of the flight, with the depth of the city
- to(ms);gl.depthFunc(gl.ALWAYS);bind(6,S.B.t);const f=glowOf(t);S.veil({S:6,FLD:8,...(SHOT?{gA:stretch(sc+60)[stretch(sc+60).rule],gB:stretch(sc+60)[stretch(sc+60).rule==='a'?'b':'a']}:{}),amt:S.am,smp:q.n,...rays,eye:v.eye,VP:v.VP,hf:HF,calm:.6,lay:has(11)?1:0,fl:[...S.fl.p,f*.55],fc:S.fl.c});full();gl.depthFunc(gl.LEQUAL);
+ to(ms);gl.depthFunc(gl.ALWAYS);bind(6,S.B.t);const f=glowOf(t),EM=window.AVARMS?AVARMS.wave(t):[[0,0,0,0],0];S.veil({S:6,EW:EM[0],EK:EM[1],FLD:8,...(SHOT?{gA:stretch(sc+60)[stretch(sc+60).rule],gB:stretch(sc+60)[stretch(sc+60).rule==='a'?'b':'a']}:{}),amt:S.am,smp:q.n,...rays,eye:v.eye,VP:v.VP,hf:HF,calm:.6,lay:has(11)?1:0,fl:[...S.fl.p,f*.55],fc:S.fl.c});full();gl.depthFunc(gl.LEQUAL);
  // rain: behind everything that flies here, so that no hull looks like glass
  gl.depthMask(false);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.disable(gl.DEPTH_TEST);bind(5,S.bl[Math.min(4,S.bl.length-1)].t);P.rain({...F,fw:v.fw,wind:[3,-14,1],shut:(LOW&&!S.calm?1/34:1/70)*(1+S.da)});inst(s.rain,6,S.W<S.H?q.rain*.55|0:q.rain);gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.depthMask(true);
  // smoke first: it never hides a hull or a shot

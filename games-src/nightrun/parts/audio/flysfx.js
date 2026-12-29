@@ -13,7 +13,7 @@ const FYS=window.FYS=(()=>{
   const T={pshot_pulse:['Your gun: pulse shot (higher level = fuller)',.075,.5],pshot_beam:['Your gun: beam shot (laser, arc)',.08,.5],pshot_swarm:['Your gun: swarm shot',.07,.45],pshot_mine:['Your gun: heavy shot (mine, disc)',.12,.6],
     eshot:['Enemy shot',.09,.4],ehit:['Your shot hits an enemy (tick)',.05,.35],xsmall:['Small explosion',.06,.8],xmed:['Medium explosion',.1,.9],xbig:['Big explosion',.15,1],
     bosshit:['Your shot hits a boss (heavy tick)',.07,.5],bossdeath:['Boss destroyed (long layered blast)',.5,1],phit:['Your ship is hit',.25,1],graze:['Near-miss tick',.06,.4],
-    medal:['Medal or power-up collected',.12,.6],pickup:['Pick-up chime',.08,.5],emp:['EMP or bomb blast',.4,1],multbreak:['Multiplier breaks (falling tone)',.4,.7]};
+    medal:['Medal or power-up collected',.12,.6],pickup:['Pick-up chime',.08,.5],emp:['EMP or bomb blast',.4,1],dash:['Dash whoosh',.12,.8],multbreak:['Multiplier breaks (falling tone)',.4,.7]};
   const CAP=10,BUSG=.1,vox=[],last={},lastV={},nbs=new WeakMap();
   const noiseBuf=c=>{let b=nbs.get(c);if(!b){b=c.createBuffer(1,c.sampleRate,c.sampleRate);const d=b.getChannelData(0);let s=54321;for(let i=0;i<d.length;i++){s=(s*1664525+1013904223)>>>0;d[i]=s/2147483648-1;}nbs.set(c,b);}return b;};   // fixed noise, so a variant sounds the same each time it is rendered
   const osc=(c,d,rec,t,type,f0,f1,dur,vol,cut)=>{const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);if(f1)o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+dur);
@@ -41,9 +41,10 @@ const FYS=window.FYS=(()=>{
     medal:(c,d,r,t,v)=>{const p=[1,.89,1.26][v];osc(c,d,r,t,'triangle',660*p,0,.1,.2);osc(c,d,r,t+.06,'triangle',880*p,0,.1,.2);osc(c,d,r,t+.12,'triangle',1320*p,0,.18,.2);},
     pickup:(c,d,r,t,v)=>{const p=[1,.89,1.26][v];osc(c,d,r,t,'triangle',880*p,0,.09,.2);osc(c,d,r,t+.06,'triangle',1320*p,0,.13,.18);},
     emp:(c,d,r,t,v)=>{const p=[1,.85,1.2][v];osc(c,d,r,t,'sine',900*p,70,.55,.45);noise(c,d,r,t,'bandpass',1200*p,200,.5,.4,.8);osc(c,d,r,t,'sine',60*p,30,.6,.45);},
+    dash:(c,d,r,t,v)=>{const p=[1,.88,1.14][v];noise(c,d,r,t,'bandpass',500*p,3200*p,.16,.5,.9);noise(c,d,r,t+.10,'lowpass',2400*p,260,.24,.35,.7);osc(c,d,r,t,'sine',190*p,62,.22,.4);},
     multbreak:(c,d,r,t,v)=>{const p=[1,.85,1.2][v];osc(c,d,r,t,'sawtooth',520*p,150*p,.3,.2,1200);osc(c,d,r,t+.04,'triangle',390*p,110*p,.3,.2);}};
   // old AU.sfx names that this set replaces while flysfx is on and the run is a flight run -> the sound id (size ones are chosen by the game via FYS.next)
-  const MAP={shot:'shot',hit:'ehit',boom:'xsmall',big:'xbig',graze:'graze',hurt:'phit',emp:'emp',pick:'pickup',up:'medal'};
+  const MAP={shot:'shot',hit:'ehit',boom:'xsmall',big:'xbig',graze:'graze',hurt:'phit',emp:'emp',dash:'dash',pick:'pickup',up:'medal'};
   const shotId=()=>{const w=(window.WP&&WP.eq&&WP.eq[0])||'pulse',lv=window.WP&&WP.lvOf?WP.lvOf(w):1;
     return{id:{laser:'pshot_beam',arc:'pshot_beam',swarm:'pshot_swarm',mine:'pshot_mine',disc:'pshot_mine'}[w]||'pshot_pulse',lv};};
   const F={T,S,CAP,vox,MAP,stat:{played:0,gap:0,steal:0},bus:null,nextBoom:null,nextBig:null,nextHit:null,
