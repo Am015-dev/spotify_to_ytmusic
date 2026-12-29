@@ -11,16 +11,16 @@ X.LG=`uniform vec4 lpV[${N}],lpW[${N}];uniform vec3 lpC[${N}];uniform int lpN;\n
 const ADD=`{vec3 lE=normalize(vViewPosition),lS=vec3(0.),lD=vec3(0.);for(int i=0;i<${N};i++){if(i>=lpN)break;vec3 l=lpV[i].xyz+vViewPosition;float d2=dot(l,l);l*=inversesqrt(d2+.01);float f=lpV[i].w/(lpV[i].w+d2);f*=f;float nl=max(0.,dot(normal,l)*.82+.18);lD+=lpC[i]*f*nl;lS+=lpC[i]*f*pow(max(0.,dot(normal,normalize(l+lE))),mix(60.,8.,roughnessFactor))*step(.18,nl);}
   totalEmissiveRadiance+=diffuseColor.rgb*(1.-.5*metalnessFactor)*lD*4.5+lS*mix(vec3(.05),diffuseColor.rgb*1.6+.05,metalnessFactor)*(1.-roughnessFactor*.7)*1.6;}\n`;
 X.lit=m=>{if(!on)return m;const f=m.onBeforeCompile,k=m.customProgramCacheKey;m.onBeforeCompile=function(sh,r){f.call(m,sh,r);Object.assign(sh.uniforms,LU);sh.fragmentShader=X.LG+sh.fragmentShader.replace('#include <lights_fragment_begin>',ADD+'#include <lights_fragment_begin>')};const key=k===THREE.Material.prototype.customProgramCacheKey?f.toString():k.call(m);m.customProgramCacheKey=()=>key+'+lit';return m};
-const _p=V(0,0,0),L=[];const put=(x,y,z,r,c,k)=>{if(k>.01)L.push({x,y,z,r,c,k})};
+const _p=V(0,0,0),L=[];const put=(x,y,z,r,c,k,dr)=>{if(k>.01)L.push({x,y,z,r,c,k,dr:dr||r})};/* dr = how far the dust shows it */
 const beat=t=>{const a=t%8.5;return a<.12?a/.12:Math.exp(-(a-.12)*1.5)};// the cruiser burns through once in 8.5 s
 X.lamps=function(t){if(!on||!V3.scene)return;L.length=0;const now=performance.now(),calm=reduceMotion();
   for(const id in V3.ships){const m=V3.ships[id],g=m.userData.mdl;if(!m.visible||!g||!g.engines||!g.engines.length||!g.visible)continue;const s=m.userData.half*(g.scale.x/(m.userData.mk0||g.scale.x));g.updateWorldMatrix(true,false);_p.set(0,0,0);let r=0;for(const e of g.engines){_p.add(e.position);r=Math.max(r,e.userData.r)}_p.divideScalar(g.engines.length);_p.x-=r*2.2;_p.y+=r*.6;g.localToWorld(_p);
-    const p=(g.power?g.power():1)*(calm?1:.92+.08*Math.sin(t*23+s*9)+.05*Math.sin(t*41));put(_p.x,_p.y,_p.z,s*1.5,C(g.glowC||0xffffff),3.2*p)}
+    const p=(g.power?g.power():1)*(calm?1:.92+.08*Math.sin(t*23+s*9)+.05*Math.sin(t*41));put(_p.x,_p.y,_p.z,s*1.5,C(g.glowC||0xffffff),3.2*p,s*(g.glowC===0xff3a30?1.0:1.35))}
   const R=X.act&&X.act.R;if(R)for(const a of R.shots){const g=(now-a.t-(a.n-1)*a.gap*.5)/a.dur;if(g<0||g>1)continue;const q=a.mz[0];put(q[0]+(a.p1[0]-q[0])*g,4.4,q[2]+(a.p1[2]-q[2])*g,a.ra*1.5,a.col,5.5)}
   if(X.fl)for(const f of X.fl(t))put(f.x,5,f.z,9,f.c,f.k*3.2);
-  if(cruiser&&cruiser.at)put(cruiser.at[0],3,cruiser.at[1],17,C(0xff6a24),(calm?.3:.34+1.1*beat(t)));
+  if(cruiser&&cruiser.at)put(cruiser.at[0],-4,cruiser.at[1],62,C(0xff6a24),(calm?.6:.62+1.3*beat(t)),13);/* the great fire reaches every hull and rock on the side that looks at it */
   L.sort((a,b)=>b.k*b.r-a.k*a.r);const n=Math.min(N,L.length),cam=V3.camera;cam.updateMatrixWorld();LU.lpN.value=n;
-  for(let i=0;i<n;i++){const l=L[i];_p.set(l.x,l.y,l.z).applyMatrix4(cam.matrixWorldInverse);LU.lpV.value[i].set(_p.x,_p.y,_p.z,l.r*l.r);LU.lpW.value[i].set(l.x,91.4-l.z,l.y,l.r*l.r);LU.lpC.value[i].copy(l.c).multiplyScalar(l.k)}
+  for(let i=0;i<n;i++){const l=L[i];_p.set(l.x,l.y,l.z).applyMatrix4(cam.matrixWorldInverse);LU.lpV.value[i].set(_p.x,_p.y,_p.z,l.r*l.r);LU.lpW.value[i].set(l.x,91.4-l.z,l.y,l.dr*l.dr);LU.lpC.value[i].copy(l.c).multiplyScalar(l.k)}
   if(cruiser){cruiser.u.t.value=calm?3:t;cruiser.u.b.value=calm?.2:beat(t)}};
 // ---- rocks: the owner's model gives the outline and the colours; it is cut again as stone breaks: flat faces, one slipped fault, layers, a few large bowls
 const FORM=new Map();
@@ -79,7 +79,7 @@ X.farBegin=function(sc){if(!X.opt('far')||!X.pass(11))return;const u={t:{value:0
       if(vK.y>1.5&&vK.y<2.5)o+=vec3(1.,.40,.16)*.8;
       // rows of windows, dark towards the break
       vec2 w=q*vec2(150.,90.),wi=floor(w);float win=step(.90,h2(wi))*step(.78,h2(floor(q*vec2(7.,22.))+5.))*step(vK.y,.5)*(1.-smoothstep(.15,.4,burn))*(1.-smoothstep(.006,.012,fw));vec2 wf=abs(fract(w)-.5);o+=vec3(1.,.72,.40)*win*step(max(wf.x*.8,wf.y*1.6),.3)*1.3;
-      o=mix(o,hz,.30);gl_FragColor=vec4(o,1.);
+      o=mix(o,hz,.42*(1.-.7*burn));gl_FragColor=vec4(o,1.);
       #include <tonemapping_fragment>
       #include <colorspace_fragment>
     }`}));

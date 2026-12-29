@@ -16,7 +16,7 @@ srv.listen(0, async () => { const b = await chromium.launch({ args: ['--use-gl=a
     // from here the clock is ours
     let c = performance.now(); const raf = window.requestAnimationFrame; window.requestAnimationFrame = () => 0; if (PH) PH.raf = () => 0; await nap(60); performance.now = () => c; const draw = renderFrame, go = () => { XWF.guard.last = 0; XWF.guard.sync = null; loop3D(c); };
     V3.t = 5; V3.clock = c; window.__to = (s, last) => { window.renderFrame = renderFrame = () => 0; const e = c0 + s * 1000; while (c < e - 1) { c = Math.min(e, c + 33); go(); } renderFrame = draw; draw(); const d = V3.r.domElement.toDataURL('image/jpeg', .9); return d; }; for (let i = 0; i < 30; i++) { c += 33; renderFrame = () => 0; go(); } const c0 = c;
-    const [a, d] = [G.ships[0], G.ships[2]]; if (kind === 'shot') { V3.hitAt = {}; UI.fx.push({ k: 'shot', a: a.id, d: d.id, w: 'P' }, { k: 'shield', id: d.id, n: 0 }, { k: 'hull', id: d.id, n: 1 }); drainFx(); }
+    const [a, d] = [G.ships[0], G.ships[2]]; if (kind === 'shot') { V3.hitAt = {}; UI.fx.push({ k: 'shot', a: a.id, d: d.id, w: 'P' }, { k: 'hull', id: d.id, n: 1 }); drainFx(); }
     if (kind === 'move') { const s = d, m = { s: 3, t: 'T', d: 1, c: 'w' }, P = tplPoints(s, B(s), m, 40); UI.fx.push({ k: 'move', id: s.id, path: P, dur: 1100 }); drainFx(); const e = P[P.length - 1]; s.x = e.x; s.y = e.y; s.h = e.h; } }, [kind, ph ? 'medium' : 'high']);
   fs.mkdirSync(out, { recursive: true }); for (let i = 0; i < at.length; i++) fs.writeFileSync(path.join(out, kind + '-' + i + '.jpg'), Buffer.from((await p.evaluate(s => __to(s), at[i])).split(',')[1], 'base64'));
   if (kind === 'first') { await p.screenshot({ path: path.join(out, 'first-page-' + size + '.jpg'), type: 'jpeg', quality: 88 }); }
