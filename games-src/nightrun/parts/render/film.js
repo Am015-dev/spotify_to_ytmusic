@@ -49,7 +49,7 @@ const FILMV=window.FILMV=(()=>{
     if(PIN>=0||F.dts.length<45||G.en.length||G.eb.length)return;   // never in the middle of a fight
     const m=F.dts.slice().sort((a,b)=>a-b)[F.dts.length>>1],want=port||SET.fps===30?33.4:16.8;if(m>want*1.2&&F.q<CITY.LAST)step(m,want);else if(F.q>=CITY.LAST&&m>36&&!AVE)slow(m,36);}
   const X=(x,y)=>tall?y*U:x*U,Y=(x,y)=>tall?(W-x)*U:y*U,push=(o,x,y,dx,dy)=>{o.x=X(x,y);o.y=Y(x,y);if(dx!==undefined){o.dx=tall?dy:dx;o.dy=tall?-dx:dy;}return o;};
-  F.has=e=>{if(!F.live)return'';const n=e.type==='boss'?ART.bossN[ART.artK(e)]:e.type==='gate'?'gate':FOEART.id(e);if(!AVE&&PLAIN.test(n)&&!(MODELS.TYPES[n]||{}).rich)return'';return ACTORS.has(n)?n:ACTORS.has('boss-'+n)?'boss-'+n:'';};   // the model's name (actor-fleet.js), or '' = the owner's sprite
+  F.has=e=>{if(!F.live)return'';if(e.look3&&ACTORS.has(e.look3))return e.look3;const n=e.type==='boss'?ART.bossN[ART.artK(e)]:e.type==='gate'?'gate':FOEART.id(e);if(!AVE&&PLAIN.test(n)&&!(MODELS.TYPES[n]||{}).rich)return'';return ACTORS.has(n)?n:ACTORS.has('boss-'+n)?'boss-'+n:'';};   // the model's name (actor-fleet.js), or '' = the owner's sprite
   // is this picture drawn in the new look? (called once a picture by PURL.draw)
   F.go=()=>{const l=F.live=go();if(l!==F.skin){F.skin=l;applyTheme();}return l;};   // the new ships wear the bought colour themselves: no filter over the canvas, it would tint the enemy shots
   // STREET (film/street-game.js): on foot the one canvas lies behind #footC; the city keeps no pictures meanwhile and gets the canvas back with the next flight picture
@@ -86,6 +86,7 @@ const FILMV=window.FILMV=(()=>{
       L.push(...rows(e,k,m,t));
       if(e.hp<m.hp&&e.flash>0&&t-m.t>.07){m.t=t;const b=F.pb.find(b=>b.dead&&Math.hypot(b.x-e.x,b.y-e.y)<e.r+(b.rad||0)+18),l=b&&Math.hypot(b.vx,b.vy)||1;   // where my shot really ended
         F.hits.push(b?push({kind:'hit',t,id:m.id,power:.3,foe:1,w:b.sh||b.fz?'shell':b.wid||'',gx:b.x,gy:b.y},b.x,b.y,b.vx/l,b.vy/l):push({kind:'hit',t,id:m.id,power:.3,foe:1,w:e._wk||'',gx:e.x-e.r*.7,gy:e.y},e.x-e.r*.7,e.y+Math.sin(m.id*7+t*9)*e.r*.4,1,0));}m.hp=e.hp;}F.pb=G.pb.slice();
+    if(window.EVS&&EVS.ally&&ACTORS.has('ally'))L.push(push({id:'ally',kind:'ally',len:60,hr:17*U,src:EVS.ally},EVS.ally.x,EVS.ally.y));
     for(const h of F.hits)if(h.end&&h.a)L.push(...h.a);
     if(!G.dead&&F.ship())L.push(push({id:'me',kind:F.ship(),len:ACTORS.shipLen(shipDef().id,PURL.pl()*U),lead:lead()},P.x,P.y));
     // my ship is hit: a row at the place where the shot ended. own 1 = the hull took it, 2 = shield or grace took it (the shot still ends and is seen), 3 = a near miss. Shots that ended on me are found by comparing with the last picture
