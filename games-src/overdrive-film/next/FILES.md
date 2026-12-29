@@ -26,8 +26,8 @@ Split 29 Dec: the old 45-race-town.js (121 KB) is now two files; they share name
 | 45-race-town-data.js | 240 | made by scripts/blender: the eight baked houses, not edited |
 | 45-race-town-near.js | 56 | made by scripts/blender: walls and rooms of the nearest houses, not edited |
 | 45-race-town-sky.js | 135 | made by scripts/blender/race-sky.py: four real skies, not edited |
-| 45-race-town.js | 71 | circuits: houses and their surface, side streets, land and trees, gravel edge, low wall, people and platforms, turf; `build show tidy`, the wraps of loadTrack, disposeWorld, updWorld |
-| 45-race-world.js | 52 | circuits: road material (rubber, joints, shade, tyre marks), smoke, clouds and skies, airship and the large things (`KIND`), `Bricks`; `road late`, the wrap of drawTraffic |
+| 45-race-town.js | 73 | circuits: houses and their surface, side streets, land and trees, gravel edge, low wall, people and platforms, turf; `build show tidy`, the wraps of loadTrack, disposeWorld, updWorld |
+| 45-race-world.js | 61 | circuits: footbridges, stands and flags (`crowd`, `stands_`), road material (rubber, joints, shade, tyre marks), smoke, clouds and skies, airship and the large things (`KIND`), `Bricks`; `road late`, the wrap of drawTraffic |
 | 46-hud.js | 19 | AT MOST THREE THINGS on the screen beside the buttons: place, speed with boost, ONE line of news at the upper edge |
 | 47-feel.js | 42 | FEEL: every thing the car does or touches is felt differently, in picture, sound and speed; the first ten seconds of a race have one great moment; rivals can be pushed off and make mistakes  |
 | 48-race-tidy.js | 4 | RACE TIDY: no text over another text, a button or a card |
@@ -52,7 +52,7 @@ Split 29 Dec: the old 45-race-town.js (121 KB) is now two files; they share name
 | 89-live-grass.js | 4 | LIVE GRASS: the lawn beside the road was a flat carpet with a hard edge |
 | 89-live-lamps.js | 6 | LIVE LAMPS and BRICKS for the free city |
 | 89-live-shops.js | 13 | LIVE SHOPS: ground floors of the free city read as a pale grid |
-| 89-live-tyres.js | 3 | LIVE TYRES: the smoke of the circuits (one ribbon from each rear tyre, 45-race-town.js) in the free city, and how far the tyres slide, for the black bands on the road (rut() in 89-live-city. |
+| 89-live-tyres.js | 3 | LIVE TYRES: the smoke of the circuits (one ribbon from each rear tyre, 45-race-world.js) in the free city, and how far the tyres slide, for the black bands on the road (rut() in 89-live-city. |
 | 90-calm.js | 4 | CALM: less beside the road, so that road, cars and next corner are read first |
 | 91-city-way.js | 13 | THE WAY in the city, seen on the road and not only read |
 | 92-see-car.js | 5 | SEE MY CAR: in the city nothing that is only drawn stands between camera and car |
@@ -61,4 +61,4 @@ Split 29 Dec: the old 45-race-town.js (121 KB) is now two files; they share name
 | 98-start.js | 11 | START (28 Dec, owner's laptop: 15.4 s until the menu, and he waits again at 80 %) |
 | 99-carcheck.js | 6 | CARCHECK (28 Dec: on the owner's iPhone his own car was not drawn, no error; no machine here did that) |
 
-Tools: town-shoot.cjs (pictures at a metre of the lap), feel-strip.cjs (8 pictures while driving: straight, slide, start ...), town-check.cjs (laps by robot, houses in the way, cost), live-race-same.cjs (rules untouched).
+Tools: town-shoot.cjs (pictures at a metre of the lap), feel-strip.cjs (8 pictures while driving: straight, slide, start ...), town-check.cjs (laps by robot, houses in the way, cost), town-tris.cjs (triangles by name), live-race-same.cjs (rules untouched).
