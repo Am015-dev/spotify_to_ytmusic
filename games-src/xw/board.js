@@ -294,7 +294,7 @@ const cases=t=>t.length<25?t+' cases':t;/* the panel holds 30 letters */
 const noAim=(s,p)=>{const f=enemiesOf(s).map(e=>({e,r:arcReach(p,B(s),e,B(e),s.arc)})).filter(x=>x.r).sort((a,b)=>a.r.d-b.r.d)[0];return !f?'nobody ahead':rangeOf(f.r.d)>3?shortName(f.e)+' too far':shortName(f.e)+' flies past'};
 function learnDial(s){const v=suggestDial(s);if(!G.first)return v;const L=dialOf(s),end=i=>finalPose(s,B(s),L[i]),aims=aimMoves(s),shot=i=>aims[i];if(shot(v))return v;
   const ok=L.map((m,i)=>i).filter(i=>exColor(s,L[i]).c!=='r'&&dialOK(s,L[i])&&!offMat(s,L[i])&&!offBoard(end(i),B(s))&&!rockHits(s,L[i])&&shot(i));
-  return ok.length?ok.sort((a,c)=>arcsOnMe(s,end(a)).length-arcsOnMe(s,end(c)).length)[0]:v}
+  return ok.length?ok.sort((a,c)=>arcsOnMe(s,end(a)).length-arcsOnMe(s,end(c)).length)[0]:naStar(s,v)}
 // what a move gives and risks, measured against the rivals where they stand now: [class, words] per line
 function mvReason(s,m){const p=finalPose(s,B(s),m),c=exColor(s,m).c;if(offMat(s,m))return [['bad','Off the mat: ship lost']];if(offBoard(p,B(s)))return [['ok','Off this edge: you win the mission']];const a=shotOdds(s,p),t=riskOdds(s,p,true),tc=touchOdds(s,p).find(x=>x.ch>=.15);
   return (m.hg?[['ok',`Gains ${gainOf(s,m)} energy`]]:hasFlaps(s)&&!s.stress?[['','First flies 1 ahead or a bank 1']]:[]).concat([rockHits(s,m)?['bad','Hits a rock: may lose hull']:a.length?[a[0].ch>=.2?'ok':'',a[0].of<2?`You may shoot ${shortName(a[0].e)}`:cases(`You shoot ${shortName(a[0].e)}: ${a[0].n} of ${a[0].of}`)]:['','No shot likely: '+noAim(s,p)],

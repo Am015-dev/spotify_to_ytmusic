@@ -74,8 +74,19 @@ function naTick(){const chip=document.getElementById('phchip');
 document.addEventListener('pointerdown',e=>{const o=document.getElementById('narule');if(o&&!o.contains(e.target)&&G&&G.na){G.na.told[o.dataset.rule]=1;o.remove()}},true);   // a tap on the game itself means: read
 setInterval(naTick,250);
 
+// one round further: I end at p, the rival at q; the share of its next ends that my best next move has ahead and in reach (centre to centre: quick, a guide and no promise)
+const naSafe=(s,p)=>{const o=Object.assign({},s,p);return dialOf(s).filter(m=>exColor(s,m).c!=='r'&&!rockHits(o,m)).map(m=>finalPose(o,B(s),m)).filter(q=>!offBoard(q,B(s)))};
+const naSees=(p,q)=>{const x=q.x-p.x,y=q.y-p.y,c=Math.cos(p.h),n=Math.sin(p.h),f=x*c+y*n;return f>0&&f<=3*RANGE&&Math.abs(y*c-x*n)<=f*.85};
+const naNext=(mine,his)=>his.length?mine.reduce((v,p)=>Math.max(v,his.filter(q=>naSees(p,q)).length/his.length),0):0;
+// the star of a round without a gold mark: the move after which the next round has the best mark
+function naStar(s,v){const k=[G.seed,G.round,s.id,Math.round(s.x),Math.round(s.y)].join();if(NA1.star&&NA1.star.k===k)return NA1.star.v;const foes=enemiesOf(s).map(e=>rivalEnds(e).map(q=>naSafe(e,q))),L=dialOf(s);let top=-1,best=v;
+  L.forEach((m,i)=>{if(exColor(s,m).c==='r'||!dialOK(s,m)||rockHits(s,m)||offMat(s,m)||offBoard(finalPose(s,B(s),m),B(s)))return;const p=finalPose(s,B(s),m),mine=naSafe(s,p);if(mine.length<2)return;const x=Math.max(0,...foes.map(l=>l.reduce((n,his)=>n+naNext(mine,his),0)/l.length))-(touchOdds(s,p)[0]||{ch:0}).ch*.3+(i===v?.05:0);if(x>top){top=x;best=i}});
+  NA1.star={k,v:best};return best}
+
 // the first game only: the rivals fly where a beginner's marked moves can meet them (they never see the move that was picked). Rules, dice and ships stay. Measured with bench-first-battle.js
+var NAK=.2;
 {const plan=aiPlan;aiPlan=function(k){plan(k);if(!G.first||k!==1)return;const me=alive().find(s=>s.side===0);if(!me)return;
   const b=B(me),L=dialOf(me),aims=aimMoves(me),safe=L.map((m,i)=>i).filter(i=>exColor(me,L[i]).c!=='r'&&!rockHits(me,L[i])&&!offBoard(finalPose(me,b,L[i]),b)),marked=safe.filter(i=>aims[i]),ends=(marked.length?marked:safe).map(i=>finalPose(me,b,L[i]));if(!ends.length)return;
-  for(const s of alive().filter(s=>s.side===1)){const D=dialOf(s),meet=m=>{const p=finalPose(s,B(s),m);return ends.filter(q=>{const r=arcReach(q,b,p,B(s),me.arc);return r&&rangeOf(r.d)<=3}).length/ends.length};
+  for(const s of alive().filter(s=>s.side===1)){const D=dialOf(s),meet=m=>{const p=finalPose(s,B(s),m);return ends.filter(q=>{const r=arcReach(q,b,p,B(s),me.arc);return r&&rangeOf(r.d)<=3}).length/ends.length+NAK*next(p)};
+    const mine=ends.map(q=>naSafe(me,q)),next=p=>{const his=naSafe(s,p);return mine.reduce((n,l)=>n+naNext(l,his),0)/mine.length};/* where I can aim at it the round after, too */
     let top=meet(D[s.dial])+.1;D.forEach((m,i)=>{if(exColor(s,m).c==='r'||!dialOK(s,m)||rockHits(s,m)||offBoard(finalPose(s,B(s),m),B(s)))return;const v=meet(m);if(v>top){top=v;s.dial=i}})}}}
