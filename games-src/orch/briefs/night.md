@@ -117,3 +117,11 @@ The open list of "people round 3, end" (commit 8bfd8c127). Bodies, faces, clothe
 Another way than round 1 to 4: three fresh judges PLAY by pictures as newcomers (first race, every step: what do I do, why, what happened?) and the six lines left of the long hunt. Look only where it hinders understanding. `redline-rally/proof/live/OPEN.md`.
 ## PART CRUMB-4 (crumb-robbery, page of the same name)
 Another way than the light rounds: three fresh judges PLAY by pictures as newcomers (first game, all four stages): plan, chaos, laugh? What is not understood or not funny is repaired: timing, faces, sound, the one great mishap per round. Look only where it hinders. `crumb-robbery/proof/light/OPEN.md` stays the list for the look.
+
+# Eighth set, 05:48 UTC. NEWCOMERS PLAY: three fresh judges play by pictures (first game, every stage, then one normal game): at each step "what do I do, why, what happened, do I want to go on?". Every "I do not know" is a fault with a number; repair, show again. The look only where it hinders. Rules of the game stay.
+## PART NEBULA-3 (xw, page nebula-new)
+Newcomers play; also `xw/proof/live/OPEN.md` 9 (one style of panel, at most a quarter of the phone's height, "1 ship", Fly brighter than Auto), 7. Hulls and planet rest.
+## PART PANCAKE-3 (pancake-derby, page of the same name)
+Newcomers play; also `pancake-derby/proof/live/OPEN.md` 5, 6, 2, 3.
+## PART DOME-5 (dome-sweet-dome, page of the same name)
+Newcomers play; also `dome-sweet-dome/proof/faults/OPEN.md` 1 to 5. Building and houses rest.
