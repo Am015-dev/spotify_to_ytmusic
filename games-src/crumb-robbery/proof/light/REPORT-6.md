@@ -1,4 +1,4 @@
-# The Great Crumb Robbery, scenes instead of faces (CRUMB-6): NOT PASSED, LAUGH 5, 6, 5 of 10, goal 7 (29 Dec, 07:56 to 08:35 UTC)
+# The Great Crumb Robbery, scenes instead of faces (CRUMB-6): NOT PASSED, LAUGH 5, 6, 5 of 10, goal 7 (29 Dec, 07:56 to 08:31 UTC)
 1. **Still wrong:** one proper smile a game. The final still face is too long and the same each time; the lost Cake Tin is thin; where I land after a shove stays a guess. List: `OPEN.md` D1 to D9, beside this file.
 2. **Built, on the test page:** the five scenes of the job (fires at nobody, robs the empty place, two on one roof, corked by the neighbour, the cat hides with them) and two the players asked for (loot knocked away, the Cake Tin). Set-up, beat, face, 1.7 s (cat 1.95 s, not 1.5: the bubble must be read). At most two a round; a third only for my own prank or the tin.
 3. **Faster:** same robot game, five runs together 209 s, now 156 s; quiet plans of two rivals run together.
