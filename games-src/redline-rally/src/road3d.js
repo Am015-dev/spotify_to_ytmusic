@@ -154,7 +154,7 @@ var R3 = { r: null, cam: {}, cars: [], signs: [], veils: [], puffs: [], peekAt: 
   function stop() {
     if (!R3.r) { ROAD3D.on = false; return; } ROAD3D.on = false; $('#game').classList.remove('look3d', 'whole3', 'drive3'); clearStage(); if (window.FILM3) FILM3.end(); [R3.toon, R3.inkM, R3.flatM, R3.shadeM, R3.glowM, R3.airM, R3.fireG, R3.airG, R3.step].forEach(function (e) { e.dispose(); }); var r = R3.r; R3.r = null; R3.track = ''; R3.landKey = ''; r.dispose(); if (!ROAD3D.dead) r.forceContextLoss(); R3.css.remove(); R3.cv.remove(); R3.mini.remove(); R3.pk.remove(); $('#mapB').textContent = UI.whole ? 'My car' : 'Whole track'; if (LIVE.cv) { $('#land')._t = null; }
   }
-  function giveUp() { if (window.FILM3) { lsSet('rr_look', 'day'); return ROAD3D.look(false); } ROAD3D.dead = true; stop(); if (!G) return; buildMap(); if (G.phase === 'plan' && !UI.busy && !now3() && $('#modal').hidden && G.cars[UI.seat].human) drawPlan(); }   /* back to the flat table, in the middle of the same race */
+  function giveUp() { if (window.FILM3) { lsSet('rr_look', 'day'); LOOK3.film = false; return ROAD3D.look(false); } ROAD3D.dead = true; stop(); if (!G) return; buildMap(); if (G.phase === 'plan' && !UI.busy && !now3() && $('#modal').hidden && G.cars[UI.seat].human) drawPlan(); }   /* back to the flat table, in the middle of the same race */
   ROAD3D.look = function (night) {   /* day or night over the same race: everything of the old look is given back first, so there is never a second context */
     if (!!window.FILM3 === !!night) return; var on = ROAD3D.on || !!R3.r; if (on) stop(); window.FILM3 = night ? window.NIGHT3 : null; if (!on || !G) return; buildMap(); if (G.phase === 'plan' && !UI.busy && !now3() && $('#modal').hidden && G.cars[UI.seat].human) drawPlan();
   };
@@ -315,7 +315,7 @@ var R3 = { r: null, cam: {}, cars: [], signs: [], veils: [], puffs: [], peekAt: 
   function pace(dt, gap) {   /* too slow while something moves: fewer pixels, one step at a time (a big screen down to half, a phone never under 1.5), and sharp again when I choose. Still slow at the last step: the flat table, once nothing moves any more */
     if (dt && (UI.busy || ROAD3D.moving)) {
       if (gap < 900 || window.FILM3) R3.slow = R3.slow * .85 + Math.min(gap, 900) * .15; var min = Math.min(full(), isWide() ? .5 : window.FILM3 ? 1 : 1.5); if (window.FILM3 && ++R3.n > 8 && R3.slow > 40 && R3.low <= min && FILM3.less()) { R3.n = 0; R3.bad = 0; } if (++R3.n > 8 && R3.slow > 40 && R3.low > min) { R3.low = Math.max(min, R3.low - .25); R3.n = 0; } R3.bad = R3.low <= min && R3.slow > 80 && gap < 900 ? R3.bad + 1 : Math.max(0, R3.bad - 2); if (!LOOK3.force && R3.bad > 45) R3.tired = true; sharp(R3.low);
-    } else { R3.n = 0; if (dt) { sharp(full()); if (R3.tired && !UI.busy) { R3.tired = false; lsSet('rr_flat3', String(Date.now())); giveUp(); return true; } } }
+    } else { R3.n = 0; if (dt) { sharp(full()); if (R3.tired && !UI.busy) { R3.tired = false; if (!window.FILM3) lsSet('rr_flat3', String(Date.now())); giveUp(); return true; } } }
   }
   function peek(dt) {   /* a rival who moves far from me: a small window shows that car, my own view stays where it is */
     var a = UI.act, v = UI.vis[a], el = R3.pk, on = UI.busy && a >= 0 && a !== UI.seat && v && !v.gone && !now3() && R3.whole < .5 && (!R3.isNear || R3.peekAt === a) && !(window.FILM3 && FILM3.scan && (R3.cam.seen === a || R3.cam.hb > .5)); if (!on) { R3.peekAt = -1; if (!el.hidden) el.hidden = true; return; }
