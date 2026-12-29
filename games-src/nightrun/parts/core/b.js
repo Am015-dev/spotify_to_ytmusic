@@ -416,7 +416,7 @@ function update(dt){
       if(p.t==='hp'){P.hp=Math.min(P.max,P.hp+1);floater(P.x,P.y-24,'HULL +1','#3dffb0');}
       if(p.t==='up'){WP.gain();AU.sfx('up');NR.emit('weaponUp');}
       if(p.t==='emp'){P.emp=Math.min(3,P.emp+1);floater(P.x,P.y-24,'EMP +1','#ffb020');}
-      if(p.t==='pw')NR.emit('pickup',p);}
+      if(p.t==='pw')NR.emit('pickup',p);if(p.t!=='shard')NR.emit('took',p);}
     if(p.x<-30)p.dead=1;}
   G.pk=G.pk.filter(p=>!p.dead);
   for(const p of G.pt){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.96;p.vy*=.96;p.l-=dt;}G.pt=G.pt.filter(p=>p.l>0);
