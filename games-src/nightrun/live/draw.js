@@ -49,6 +49,8 @@ ${L.SCAN?L.SCAN.FS:` vec3 q=vec3(U,float(la)),al,rm;vec4 nh=vec4(.5,.5,1.,.5);
  vec3 n=ng;if(P[3]>.5&&mode<.5){vec2 g=(nh.xy*2.-1.)*(up?mix(.75,.03,wet):1.)*(1.-smoothstep(60.,170.,d)*.6);n=normalize(ng+t*g.x+b*g.y);}`}
  // light worked out before: how much falls here and from where
  vec3 I,D;I=bulb(textureLod(sum,U2,0.).rgb);D=textureLod(way,U2,0.).rgb*2.-1.;if(off.y>.5)D.xz=-D.xz;if(small){I=mix(I,airL(W+ng*.5,n),.62);D*=.4;}if(far>.5){I=nightSky(ng)*3.;D=vec3(0);}
+ // light that runs along the front: it comes up and down the street and grazes the wall, so joints, plates and bricks show from the ship
+ if(!up&&mode<.5&&far<.5&&!pane&&!lit&&abs(ng.y)<.6&&P[3]>.5){vec3 n2=normalize(ng+(n-ng)*2.4),q=W+ng*1.6;vec3 a=vec3(0);for(int i=0;i<2;i++){float z=i==0?1.:-1.;a+=airL(q,vec3(0.,0.,z))*max(dot(n2,normalize(vec3(ng.x*.42,.10,z+ng.z*.4))),0.);}a+=airL(q,vec3(0,-1,0))*max(dot(n2,normalize(ng*.5+vec3(0,-1,0))),0.)*.8;float r=(lum(airL(q,n2))+.01)/(lum(airL(q,ng))+.01);I=I*clamp(r,.4,2.2)*1.2+a*1.15;}
  if(P[1]<.5){I=vec3(.5);D=vec3(0);}
  float dl=min(length(D),.96),way2=(1.-dl+dl*4.*max(dot(n,D/max(dl,.01)),0.)*.5)/(1.-dl+dl*4.*max(dot(ng,D/max(dl,.01)),.12)*.5);way2=min(way2,2.6);float ao=P[5]>.5?rm.b:1.,sd=mode<.5?shade(W,ng):1.;
  float nv=max(dot(n,V),0.),ro=clamp(rm.r,.03,1.),me=rm.g;vec3 f0=mix(vec3(.04),al,me),dif=al*(1.-me);
@@ -59,7 +61,7 @@ ${L.SCAN?L.SCAN.FS:` vec3 q=vec3(U,float(la)),al,rm;vec4 nh=vec4(.5,.5,1.,.5);
   c+=e*F*mix(ao,1.,.3)*(up?1.:mix(clamp(lum(I)*2.2,.25,1.),1.,.35))*(up?mix(5.,3.2,wet):1.);}
  else c+=I*.3*F;
  c+=four(W,n,V,dif,f0,ro)*ao;
- if(lit)c=c*.35+${L.SCAN?'(la==LAMP&&P[2]>.5?signC(q,E):E*texture(sC,q).rgb)':'E*(P[2]>.5?texture(sC,q).rgb:mean[la].rgb)'};
+ if(lit)c=c*.35+${L.SCAN?'(la==LAMP&&P[2]>.5?signC(q,E):E*(la==PLAS?textureLod(sC,q,6.).rgb:texture(sC,q).rgb))':'E*(P[2]>.5?texture(sC,q).rgb:mean[la].rgb)'};
  if(mode>.5)c=airy(c,W,d);
  o=outp(c,0.);}`;
   // ships and cars: 9 floats (place, normal, material + tone, part + edge, shade) or 11 (place, normal, colour, k, takes paint)
@@ -137,8 +139,8 @@ void main(){vec4 c=textureLod(a,u,0.);if(c.a<.5&&blur>0.){vec4 q=old*vec4(eye+ra
   // the street and what moves in it, from one eye
   function scene(v, eye, c, o, movers) { const U = { dice: 13, P: PASS, LEN: S.len, T: c.t, eye, VP: v.m, air: 5, C0: 6, C1: 7, C2: 8, mir: 9, sC: 0, sN: 1, sR: 2, sum: 3, way: 4, lp: S.lp, lc: S.lc, sh: S.sh, px: [1 / S.W, 1 / S.H], mode: o.mode, mean: S.mean, rim: 1.2 };
     gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.enable(gl.CULL_FACE); gl.frontFace(o.flip ? gl.CCW : gl.CW); S.over(U); S.street(U);
-    const L0 = S.len, back = v.f[2] < 0 || o.mode ? o.reach : 34, k0 = Math.floor((eye[2] - back) / L0), k1 = Math.floor((eye[2] + (v.f[2] < 0 ? 34 : o.reach)) / L0), put = (m, off) => { const [lo, hi] = m.box, t = off[1], b = t ? [-hi[0], lo[1], L0 - hi[2] + off[0], -lo[0], hi[1], L0 - lo[2] + off[0]] : [lo[0], lo[1], lo[2] + off[0], hi[0], hi[1], hi[2] + off[0]]; if (hid(v.m, b)) return; (m.name === 'above' ? S.over : S.street)({ off, far: m.name === 'far' ? 1 : 0 }); gl.bindVertexArray(m.vao); gl.drawElements(gl.TRIANGLES, m.idx.length, gl.UNSIGNED_INT, 0); S.stat.calls++; S.stat.tris += m.idx.length / 3; };
-    for (let k = k0; k <= k1; k++) for (const m of S.w.meshes) { if (m.name === 'far') continue; const t = k & 1, a = k * L0 + (t ? L0 - m.z1 : m.z0), d = Math.max(a - eye[2], eye[2] - a - S.w.cell, 0); if (d < o.reach && m.lod === +(d >= (Math.min(m.cut, o.near)))) put(m, [k * L0, t]); }
+    const L0 = S.len, back = v.f[2] < 0 || o.mode ? o.reach : 34, k0 = Math.floor((eye[2] - back) / L0), k1 = Math.floor((eye[2] + (v.f[2] < 0 ? 34 : o.reach)) / L0), put = (m, off) => { const [lo, hi] = m.box, t = off[1], b = t ? [-hi[0], lo[1], L0 - hi[2] + off[0], -lo[0], hi[1], L0 - lo[2] + off[0]] : [lo[0], lo[1], lo[2] + off[0], hi[0], hi[1], hi[2] + off[0]]; if (hid(v.m, b)) return; (m.name === 'above' || m.name === 'wire' ? S.over : S.street)({ off, far: m.name === 'far' ? 1 : 0 }); gl.bindVertexArray(m.vao); gl.drawElements(gl.TRIANGLES, m.idx.length, gl.UNSIGNED_INT, 0); S.stat.calls++; S.stat.tris += m.idx.length / 3; };
+    for (let k = k0; k <= k1; k++) for (const m of S.w.meshes) { if (m.name === 'far' || m.name === 'wire' && c.only) continue; const t = k & 1, a = k * L0 + (t ? L0 - m.z1 : m.z0), d = Math.max(a - eye[2], eye[2] - a - S.w.cell, 0); if (d < o.reach && m.lod === +(d >= (Math.min(m.cut, o.near)))) put(m, [k * L0, t]); }
     for (const m of S.w.meshes) if (m.name === 'far') put(m, [eye[2], 0]);
     gl.disable(gl.CULL_FACE); if (S.fleet) { if (!o.mode) { S.dark({ VP: v.m }); gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.ZERO, gl.SRC_COLOR, gl.ZERO, gl.ONE); gl.depthMask(false); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(-2, -4); L.fleetDraw(120, true, S.stat); gl.disable(gl.POLYGON_OFFSET_FILL); gl.depthMask(true); gl.disable(gl.BLEND); } S.car({ ...U, cC: 0, cN: 1, cR: 2 }); L.fleetDraw(o.mode ? 60 : 200, false, S.stat); }
     if (movers.length) { S.body(U); for (const q of movers) { const k = S.kind[q.kind]; if (!k || o.mode && q.still) continue; const x = q.m[12] - eye[0], y = q.m[13] - eye[1], z = q.m[14] - eye[2]; if (x * v.f[0] + y * v.f[1] + z * v.f[2] < -q.size) continue; S.body({ M: q.m, form: k.stride, pal: k.look.pal, paint: q.paint || [.2, .2, .2] }); gl.bindVertexArray(k.a); gl.drawArrays(gl.TRIANGLES, 0, k.n); S.stat.calls++; S.stat.tris += k.n / 3; } }
@@ -183,5 +185,5 @@ void main(){vec4 c=textureLod(a,u,0.);if(c.a<.5&&blur>0.){vec4 q=old*vec4(eye+ra
     bind(11, S.b.t); bind(12, S.gl[0].t); to(S.ldr); S.film({ ...F, old: S.old || v.m, blur: cam.blur ?? .5, ex: S.ex * (L.EX || 1) }); quad(); S.old = cam.keep ? S.old : v.m;
     bind(11, S.ldr.t); to(null); S.sharp({ a: 11, px: [1 / W, 1 / H], k: .45 }); quad(); return st; };
   // mean colour of every surface: for the light program, and for ?pass=2
-  L.means = (g, t) => { gl = g; const f = gl.createFramebuffer(), o = new Float32Array(64), b = new Uint8Array(4); gl.bindFramebuffer(gl.FRAMEBUFFER, f); L.LAYERS.forEach((_, i) => { gl.framebufferTextureLayer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, t, Math.log2(S.surf.n), i); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, b); for (let k = 0; k < 3; k++) o[i * 4 + k] = (b[k] / 255) ** 2.2; }); gl.bindFramebuffer(gl.FRAMEBUFFER, null); return o; };
+  L.means = (g, t) => { gl = g; const f = gl.createFramebuffer(), o = new Float32Array(64), b = new Uint8Array(4); gl.bindFramebuffer(gl.FRAMEBUFFER, f); L.LAYERS.forEach((_, i) => { gl.framebufferTextureLayer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, t, Math.floor(Math.log2(S.surf.n)), i); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, b); for (let k = 0; k < 3; k++) o[i * 4 + k] = (b[k] / 255) ** 2.2; }); gl.bindFramebuffer(gl.FRAMEBUFFER, null); return o; };
 })();

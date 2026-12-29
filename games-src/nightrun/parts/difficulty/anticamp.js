@@ -12,7 +12,7 @@
    STRIKE      Easy/Normal: the column strike needs 6 s still (was 3.5-5) unless camping, telegraphs >= 1.2 s on the beat, the first of a stage only scorches, later ones cost 1 hull, never 2, and none
                while collecting or (not camping) shooting at a lined-up target. Hard tiers keep the old strike. Test: nightrun/anticamp-test.js. */
 if(RET.anticamp===undefined)RET.anticamp=!/[?&]anticamp=0/.test(location.search);
-const AC=window.AC={get on(){return!!RET.anticamp;},LEFT:.25,WIN:6,SD:40,TELL:.8,GAP:120,HOLD:.45,
+const AC=window.AC={get on(){return!!RET.anticamp;},get LEFT(){return window.PFAR&&PFAR()?.12:.25;},WIN:6,SD:40,TELL:.8,GAP:120,get HOLD(){return window.PFAR&&PFAR()?.3:.45;},
   buf:[],acc:0,lv:0,cd:2,fl:0,tells:[],sw:[],lastFire:-9,sc:null,col:null,hinted:0,
   stat:{flush:0,rear:0,dive:0,sweep:0,held:0,camp:0,live:0,ex:0},
   per(){return{easy:3.4,normal:2.6,hard:2.2,vhard:2,legend:1.8}[SET.diff]||2.6;},
