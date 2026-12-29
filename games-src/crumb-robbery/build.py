@@ -4,6 +4,7 @@ D = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.j
 rd = lambda *p: open(os.path.join(D, *p), encoding='utf-8').read(); mini = lambda *p: json.dumps(json.loads(rd(*p)), separators=(',', ':'), ensure_ascii=False)
 os.makedirs(os.path.join(OUT, 'media'), exist_ok=True)
 shutil.rmtree(os.path.join(OUT, 'scene'), ignore_errors=True); shutil.copytree(os.path.join(D, 'film', 'play'), os.path.join(OUT, 'scene'))
+shutil.copytree(os.path.join(D, 'real', 'pics'), os.path.join(OUT, 'scene', 'real'))
 for f in os.listdir(os.path.join(D, 'film', 'art', 'cards')): shutil.copyfile(os.path.join(D, 'film', 'art', 'cards', f), os.path.join(OUT, 'media', f))
 font = "@font-face{font-family:Bree;font-display:swap;src:url(data:font/woff2;base64,%s) format('woff2')}\n" % base64.b64encode(open(os.path.join(D, 'look', 'bree-serif.woff2'), 'rb').read()).decode()
 cover = json.loads(rd('coverage.json')); boxes = [b for b in cover['boxes'] if b.get('switch') != 'none']

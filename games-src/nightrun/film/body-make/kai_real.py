@@ -2,7 +2,7 @@
 from real import *
 from people import locks,hands
 def kai():
-    m=Man();m.q=.50;TEAL=(70,255,205);NAVY=(30,40,50);PANT=(62,64,56);DARK=(32,34,40);WEB=(30,32,36)
+    m=Man();m.q=.50;TEAL=(70,255,205);NAVY=(38,50,62);PANT=(62,64,56);DARK=(32,34,40);WEB=(30,32,36)
     S=[(-.105,1.43,.095),(-.03,1.500,.100),(.055,1.475,.105),(.115,1.385,.110),(.140,1.28,.116),(.132,1.17,.135),(.06,1.10,.172),(-.05,1.095,.170),(-.135,1.13,.120)]
     TP=lambda y:[m.J+A(.085*np.cos(t),y+.030*np.cos(t),.082*np.sin(t)) for t in np.linspace(0,2*np.pi,13)]
     thigh=lambda q:sum(press(q,TP(y),.015,.0055) for y in(-.115,-.200))*(q[:,2]>0)
@@ -13,7 +13,7 @@ def kai():
     throat=lambda p,d:cut(d,np.maximum(np.abs(p[:,2])-.052*ss(1.33,1.47,p[:,1]),np.maximum(1.33-p[:,1],.030-p[:,0])),.004)
     F=jacket(m,NAVY,tr,sl,8800,1,CLOTH,strap=S,heavy=1.55,cutaway=throat);m.add('shirt',lambda p:np.maximum(loft(p,[(y,x,a-.013,b-.013,z-.013) for y,x,a,b,z in tr],2.35),np.maximum(.02-p[:,0],1.30-p[:,1])),(0,1.28,-.1),(.17,1.53,.1),.011,200,one(CH),(38,42,46),CLOTH);wc=m.wC;F0=m.fS;hem=HEM
     HE=ribhem(m,(23,30,37),(.133,.142,.188),.896,.024);cu=ribcuff(m,(23,30,37))
-    hands(m,(206,152,122),(30,32,38),1.0,.55,900)
+    hands(m,(180,130,104),(30,32,38),1.0,.55,900)
     for s in(1,-1):   # glove: strap with a plate, a pad on every knuckle
         M=A(1,1,s);b=HR if s>0 else HL;W=m.W*M;a,Z=m.a*M,m.Z*M;R=np.stack([a,X,Z],1);m.add('glove',lambda p:np.maximum(np.abs((p-W)@a-.004)-.013,np.linalg.norm(p-W-((p-W)@a)[:,None]*a,axis=1)-.0375),W-.06,W+.06,.0055,200,one(b),(24,25,29),LEATHER)
         for u in(.030,.010,-.010,-.029):c=W+a*.086+X*u+Z*.030;m.add('knuckle',lambda p,c=c:box(p,c,(.012,.0085,.0065),R,.005),c-.022,c+.022,.0050,56,one(b),(58,64,74),HARD)
@@ -21,7 +21,7 @@ def kai():
     def colr(p,o,i,tp=0):
         y=p[:,1]-1.440;r=np.hypot((p[:,0]+.012),p[:,2]*.97);t=np.arctan2(np.abs(p[:,2]),p[:,0]+.012);fl=.090+.16*np.clip(y,0,.12)+.10*np.clip(y-.07,0,1);top=.108+.014*np.cos(t)-tp;return np.maximum(np.maximum(np.maximum(r-fl-o,fl+i-r),np.maximum(-y-.005,y-top)),(.46-t+1.2*np.clip(y,0,1))*.10)
     cl=lambda p:colr(p,.0065,-.0065)+lump(p,16,9)*.0012;m.add('collar',cl,(-.17,1.42,-.16),(.15,1.58,.16),.0066,1300,one(CH),NAVY,CLOTH)
-    f,H,FH=visage(m,dict(jaw=.92,chin=.92,nose=.86),(206,150,120),4300,.95,brow=(30,28,30),iris=(38,70,72))
+    f,H,FH=visage(m,dict(jaw=.92,chin=.92,nose=.86,squint=.05,dirt=.25,seed=2),(188,136,108),4300,.95,brow=(30,28,30),iris=(38,70,72))
     ho=lambda p:p-A(.012,1.655,0);K=Folds()
     for s in(1,-1):
         for Pt,q in((((.045,-.060,.110),(-.03,-.052,.116),(-.10,-.018,.075)),.0100),(((.02,-.112,.10),(-.06,-.100,.092),(-.115,-.070,.03)),.0110),(((.080,.050,.100),(.02,.080,.095),(-.03,.075,.095)),.0065),(((-.03,.045,.108),(-.085,.020,.085),(-.125,-.035,.030)),.0080)):K.add([(A(v)+A(.006*s,.011*s*(q*100-.8),0))*A(1,1,s) for v in Pt],.0125,q*(1.15 if s>0 else .8),(0,1,.2*s),.8)
@@ -32,10 +32,9 @@ def kai():
     def hood(p):
         q=ho(p);d=hood0(p);I=np.where(np.abs(d)<.05)[0];d[I]+=cf(q[I])+lump(q[I],10,31)*.0022+lump(q[I],24,32)*.0012;d[I]+=.0035*np.exp(-(q[I,2]/.0040)**2)-.0022*np.exp(-((np.abs(q[I,2])-.0085)/.0045)**2)
         inn=U(egg(q,(.006,.022,0),(.126,.112,.100)),loft(q,[(-.24,-.004,.12,.094,.092),(-.09,0,.12,.090,.090),(.03,0,.12,.09,.091)],2.1),.02);return np.maximum(cut(d,inn,.006),face_(q))
-    hw=lambda v:(HD,CH,ss(1.485,1.56,v[:,1]));HC=(27,37,45);m.add('hood',hood,(-.21,1.45,-.16),(.16,1.84,.16),.0072,3300,hw,HC,CLOTH)
+    hw=lambda v:(HD,CH,ss(1.485,1.56,v[:,1]));HC=(34,46,56);m.add('hood',hood,(-.21,1.45,-.16),(.16,1.84,.16),.0072,3300,hw,HC,CLOTH)
     over(m,hood0,'hoodhem',lambda p:np.abs(face_(ho(p))+.012)-.012,.0065,(-.04,1.47,-.14),(.15,1.82,.14),.0066,620,hw,HC,CLOTH,.012)
-    fr=[((4.5,8.6,z),(9.2,7.2,z*1.12+.3*j),(10.3,2.9+.7*(i%3),z*1.3+.8*j),1.15) for i,(z,j) in enumerate(((-5.0,-1),(-3.9,1),(-2.7,-1),(-1.5,1),(-.2,-1),(1.1,1),(2.4,1),(3.6,-1),(4.8,1)))]+[((3.6,6.0,6.0*s),(5.8,3.2,6.8*s),(6.0,-1.2,6.7*s),.9) for s in(-1,1)]+[((4.6,5.4,5.4*s),(7.4,3.8,5.9*s),(7.6,.6,6.2*s),.8) for s in(-1,1)]
-    locks(m,H,FH,fr,(26,26,32),900,lo=(-.02,-.04,-.09),hi=(.13,.12,.09),h=.0048,k=.25)
+    strands(m,5,150,((28,28,34),(20,20,25),(40,42,50)),lambda d:(1.,-.10,.35*d[2]),(6.,9.5),.95,.60,lambda d:not(d[0]>.10 and d[1]>.40 or d[0]>.25 and abs(d[2])>.62 and d[1]>.05),lift=.7)
     # rucksack: soft body, stiff lid, front pocket under a flap, side bags, webbing that cuts in, buckles, a loop, a lamp
     PC=(40,46,52);PD=(30,34,40);ch=one(CH);kr=Folds();r=np.random.RandomState(5)
     for i in range(16):y=1.10+.28*r.rand();z=.12*(1 if i%2 else -1);x=-.16-.09*r.rand();kr.add([(x+.03,y,z),(x-.02,y+.010*r.randn(),z),(-.262,y+.02*r.randn(),z*.8),(-.262,y+.03*r.randn(),z*.35)],.0095,.0070,(0,1,0),.5)
