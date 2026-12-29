@@ -14,17 +14,18 @@ const { chromium } = require('playwright'), fs = require('fs'), path = require('
         const sheet = !$('#modal').hidden, plan = G.phase === 'plan' && !UI.busy, q = ['#react button:not(.last)', '#react button', '#endB', '#discB'].find(vis), free = sheet || plan || q && !UI.shown;
         if (free && __at) { __w.push({ s: +((now - __at.t) / 1000).toFixed(1), from: __at.k, to: sheet ? 'window' : plan ? 'plan' : 'question', r: __at.r, part: __at.p, taught: __at.shown, lines: __at.k === 'Ready' || 1 ? L.filter(l => l[0] >= __at.t - 1).map(l => ((l[0] - __at.t) / 1000).toFixed(1) + ' ' + l[1]) : [] }); __at = null; }
         if (UI.shown && __at) __at.shown = 1; const go = k => { __at = { t: now, k, r: G.round, p: UI.stage ? UI.stage.n : 5 }; };
-        if (sheet && !__all && UI.stage && UI.stage.n > 1 && G.cars[0].pos >= UI.stage.goal) return true; if (sheet) { if (G.over) return true; const s = ['#nextP', '#endR', '#modal .go'].find(vis); if (s) { go('window'); tap(s); } return false; }
+        if (!window.__slip && document.querySelector('#react [data-id=end]') && G.pend && G.pend.t === 'slip') __slip = 'round ' + G.round + ' part ' + (UI.stage ? UI.stage.n : 5) + ': ' + document.querySelector('#react button').textContent; if (sheet && !__all && UI.stage && UI.stage.n > 1 && G.cars[0].pos >= UI.stage.goal) return true; if (sheet) { if (G.over) return true; const s = ['#nextP', '#endR', '#modal .go'].find(vis); if (s) { go('window'); tap(s); } return false; }
         if (plan) { const s = suggestPlan(G, G.cars[0]); if (UI.gear !== s.gear) tap('#gears .gb.g' + s.gear); s.idx.forEach(i => { const e = document.querySelector('#hand .cd[data-i="' + i + '"]'); if (e && UI.sel.indexOf(i) < 0) e.click(); }); if (UI.sel.length >= needCards(G.cars[0], UI.gear) && vis('#goB')) { go('Ready'); tap('#goB'); } }
         else if (q && !UI.shown) { go('answer'); tap(q); } return false; });
       await p.clock.runFor(250);
     }
-    const w = await p.evaluate(() => __w); await p.close(); return { sd, w, err, end };
+    const w = await p.evaluate(() => __w); const slip = await p.evaluate(() => window.__slip); await p.close(); return { sd, w, err, end, slip };
   };
   const R = await Promise.all(SEEDS.map(run)); await b.close(); let bad = 0;
   for (const r of R) { console.log('seed ' + r.sd + (r.err[0] ? ' FAIL ' + r.err[0] : r.end ? '' : ' FAIL no end') + ': ' + r.w.map(x => (x.from === 'Ready' ? 'R' + x.r + ':' : '+') + x.s + (x.taught ? '(shown)' : '') + (x.to === 'window' ? 'w' : '')).join(' ')); if (r.err[0] || !r.end) bad = 1; }
   const all = R.flatMap(r => r.w.map(x => ({ ...x, sd: r.sd }))).filter(x => !x.taught), rd = all.filter(x => x.from === 'Ready'), early = all.filter(x => x.part < 3 || process.env.PLAIN), over = early.filter(x => x.s > MAX), st = a => { const s = a.map(x => x.s).sort((p, q) => p - q); return s.length ? 'middle ' + s[s.length >> 1] + ', longest ' + s[s.length - 1] : '-'; };
   console.log('Ready to next choice: ' + st(rd) + ' s | any tap to next choice: ' + st(all) + ' s | parts 1 and 2: ' + st(early) + ' s, over ' + MAX + ': ' + over.length + ' of ' + early.length);
+  console.log('first slipstream offered: ' + R.map(r => 'seed ' + r.sd + ' ' + (r.slip || 'never')).join(', '));
   if (process.env.LINES) { const x = all.sort((p, q) => q.s - p.s).slice(0, +process.env.LINES); x.forEach(x => console.log('--- ' + x.s + ' s, seed ' + x.sd + ' round ' + x.r + ' after ' + x.from + '\n' + x.lines.join('\n'))); }
   console.log((bad || over.length ? 'FAIL ' : 'ok   ') + V + ', ' + Math.round((Date.now() - t0) / 1000) + ' s'); process.exit(bad || over.length ? 1 : 0);
 })().catch(e => { console.log('FAIL', e.message.slice(0, 400)); process.exit(1); });
