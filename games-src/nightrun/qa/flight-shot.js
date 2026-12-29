@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // ?sky=avenue&shot=1: the same moments of one flight in several versions, driven by code at machine speed (pilot and dice of avenue-row.js).
-// GAME_DIR=build OUT=dir V='old:|a:&shot=a|b:&shot=b' [SIZE=phone,pc] [FILM=0] node qa/flight-shot.js <step> [step ...]      60 steps = one second; prints hull widths, draws, triangles, passes
+// GAME_DIR=build OUT=dir V='old:|a:&shot=a|b:&shot=b' [SIZE=phone,pc] [PC=1280x720] [FILM=0] node qa/flight-shot.js <step> [step ...]      60 steps = one second; prints hull widths, draws, triangles, passes
 const L = require('./lib.js'), { SETUP, SKIP } = require('./avenue-row.js'), fs = require('fs'), E = process.env, OUT = E.OUT || '/tmp/flight-shot'; fs.mkdirSync(OUT, { recursive: true });
 (async () => { const b = await L.boot(['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']), at = process.argv.slice(2).map(Number), V = (E.V || 'old:|new:&shot=1').split('|').map(v => [v.split(':')[0], v.split(':').slice(1).join(':')]);
-  const jobs = [['phone', 402, 874, true], ['pc', 2048, 1146, false]].filter(d => !E.SIZE || E.SIZE.split(',').includes(d[0])).flatMap(d => V.map(v => [...d, ...v]));
+  const jobs = [['phone', 402, 874, true], ['pc', ...(E.PC || '2048x1146').split('x').map(Number), false]].filter(d => !E.SIZE || E.SIZE.split(',').includes(d[0])).flatMap(d => V.map(v => [...d, ...v]));
   await Promise.all(jobs.map(async ([n, w, h, t, v, q]) => { const p = await L.open(b.br, b.base, w, h, `?nomusic=1&sim=1&look=new&street=new&film=${E.FILM || 0}&sky=avenue${q}`, null, t, SKIP); p.on('console', m => { if (/film look: [^s]/.test(m.text())) p.errs.push(m.text()); }); const on = await p.evaluate(SETUP); if (on !== 'on') console.log(n, v, on);
     for (const i of at) { const s = await p.evaluate(async i => { await pic(i); const a = AVENUE.stat, G = __mnr.G, S = AVENUE.width ? AVENUE.width() : 0; return JSON.stringify({ t: +G.t.toFixed(1), wide: S, draws: a.draws, ktris: a.tris / 1000 | 0, passes: a.passes, puffs: a.puffs, en: G.en.length, eb: G.eb.length }); }, i); await p.screenshot({ path: `${OUT}/${n}-${v}-${i}.png` }); console.log(n, v, i, s, p.errs.slice(0, 2).join('|')); } }));
   await b.close(); process.exit(0); })().catch(e => { console.log('FAIL', e.stack); process.exit(1); });

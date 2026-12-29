@@ -23,19 +23,22 @@
     ctx.restore();}};
   for(const[n,p]of[['hudP',1],['hudL',0]]){const f=DIET[n];DIET[n]=function(){f.apply(this,arguments);if(running&&G&&!G.dead&&AL.on())AL.draw(p);};}
   // a level: how far it is, or what it brought
-  let was=null;const gain=WP.gain;WP.gain=function(){was={};for(const id of this.eqIds())was[id]=[this.lvOf(id),this.xp[id]|0];return gain.apply(this,arguments);};
+  let was=null,dn=0,hi=0;const gain=WP.gain;WP.gain=function(){was={};for(const id of this.eqIds())was[id]=[this.lvOf(id),this.xp[id]|0];return gain.apply(this,arguments);};
   NR.on('took',p=>{if(!AL.on())return;const C=AVARMS.COL[AVARMS.fam(p)];
     if(p.t==='hp')AL.say('HULL REPAIR','hull +1',C);else if(p.t==='emp')AL.say('EMP CHARGE','one more EMP',C);
     else if(p.t==='pw'){const T=AL.T[p.k]||[PWK[p.k].n,PWK[p.k].tip],a=G.pw&&G.pw.act.find(q=>q.k===p.k),l=a&&a.l3||1;AL.say(T[0]+(l>1?' '+l:''),l>1&&PW3L[p.k]&&PW3L[p.k].tx[l-1]||T[1],C);}
     else if(p.t==='up'){const id=was&&Object.keys(was).find(i=>was[i][0]!==WP.lvOf(i)||was[i][1]!==(WP.xp[i]|0));if(!id)return AL.say('EMP CHARGE','all weapons full: one more EMP',AVARMS.COL.emp);const d=AVARMS.W[id]||[WPD[id].n,'',C],L=WP.lvOf(id);
       if(L>was[id][0]){AL.up=G.t;const ab={3:0,6:1,10:2}[L];AL.say(d[0]+' '+L,ab!=null&&WPD[id].ab?WPD[id].ab[ab].toLowerCase():SC.scaled(id)?'+'+Math.round(100*(SC.lvW(L)/SC.lvW(was[id][0])-1))+'% power':'reaches further',d[2]);}else{const n=WP_NEED[WP.runOf(id)-1]-(WP.xp[id]|0);AL.say('WEAPON PART',n+' more for '+d[0].toLowerCase()+' '+(L+1),C);}}});
+  // what was bought at the pit stop (and the kits from the garage) is said once in the flight, one after the other: most of it works quietly
+  {const Q=[],add=SH.add;SH.add=function(id){const r=add.apply(this,arguments);if(UBY[id]&&!Q.includes(id)&&Q.length<5)Q.push(id);return r;};NR.on('runStart',()=>{Q.length=0;});
+    NR.on('tick',()=>{if(!Q.length||!hi||!G.live||G.dead||SH.active||AL.msg||!AL.on()||G.banner.t>0&&!G.banner.sm)return;const u=UBY[Q.shift()],n=SH.n(u.id);AL.say(u.n.toUpperCase()+(n>1?' '+n:''),u.t.toLowerCase(),AVARMS.COL.use);});}
   // the same words are not said twice: the hint line stays quiet about pick-ups
   {const tips=()=>AL.tips||(AL.tips=new Set([].concat(...Object.keys(PWK).map(k=>[PWK[k].tip,PWK[k].n].map(s=>HINT.short(say(s)))))));const sh=HINT.show;HINT.show=function(txt){if(running&&AL.on()&&(tips().has(this.short(txt))||/ LV\d/.test(txt)))return false;return sh.apply(this,arguments);};}
   // EMP: the rules take the shots at once; the picture lets each one stand until the front reaches it
   const emp=ABIL.emp;ABIL.emp=function(){const b=G.eb.slice(),r=G.ab&&G.ab.rings.length,o=emp.apply(this,arguments);if(AL.on()&&G.ab.rings.length>(r||0)){const s=new Set(G.eb);AVARMS.gone(b.filter(q=>!s.has(q)));AL.say('EMP','shots near you go out',AVARMS.COL.emp);AVARMS.Z.got=null;AL.msg.t-=.5;}return o;};
   // the button beside EMP burns the running power in one blast: it says so, not HOMING or SLOW
   if(window.ABUP&&ABUP.nm){const nm=ABUP.nm;ABUP.nm=function(){return AL.on()?'BLAST':nm.apply(this,arguments);};}
-  let dn=0,hi=0;NR.on('runStart',()=>{dn=hi=0;AL.msg=null;});NR.on('tick',()=>{if(!hi&&G.live&&!G.dead&&AL.on()&&!AL.msg&&!(G.banner.t>0)&&G.en.some(e=>e.x<W-40)){hi=1;AL.hello();}});
+  NR.on('runStart',()=>{dn=hi=0;AL.msg=null;});NR.on('tick',()=>{if(!hi&&G.live&&!G.dead&&AL.on()&&!AL.msg&&!(G.banner.t>0&&!G.banner.sm)&&G.en.some(e=>e.x<W-40)){hi=1;AL.hello();}});
   // DASH pushes what is near aside (never a boss, a gate or what is not yet in the fight); it hurts nobody
   NR.on('tick',dt=>{if(!G||!G.live||G.dead||!AL.on())return;if(!(P.dashT>0)){AL.dq=0;return;}if(!AL.dq){AL.dq=1;if(dn++<3){AL.say('DASH','nothing hits you now',[.3,.95,1.7]);AVARMS.Z.got=null;AL.msg.t-=.85;}}for(const e of G.en){if(e.type==='boss'||e.type==='gate'||e.gr||e.hp<=0||e.dying)continue;const dx=e.x-P.x,dy=e.y-P.y,l=Math.hypot(dx,dy)||1,R=95+(e.r||14);if(l>R)continue;const f=420*dt*(1-l/R);e.x+=dx/l*f;e.y=clamp(e.y+dy/l*f,20,H-20);}});
   // the buttons answer under the finger
