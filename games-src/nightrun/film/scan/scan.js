@@ -30,10 +30,12 @@ void scan(){int k=int(col.a-39.5);vec2 uv=col.xy;vec3 V=normalize(eye-P),n=norma
  else if(k==6){vec4 d=dt(q,1.,.10),e=dt(q+.2,4.,.55);float wet=clamp(.2+.8*top+.5*(n1-.5),0.,1.);if(on(2.)){c*=(.60+.70*d.y)*(.70+.6*n1);c=mix(c,vec3(.075,.066,.052),.45*smoothstep(.45,.75,n2)*(1.-.5*top));c*=mix(1.,.60,wet);}s.b=c*1.2;s.n=tilt(tilt(g,M,d,.34),M,e,.45);s.w=tilt(g,M,d,.10);s.ro=mix(.88,.66,wet);s.co=.45*wet;s.cr=mix(.50,.30,wet);s.th=.3*pow(1.-max(dot(n,V),0.),2.);}
  else if(k==7){float h=nz(vec2((Q.x+Q.z)*60.,Q.y*6.)).y;s.b=c*(.5+1.2*h);s.n=s.w=normalize(n+vec3(h-.5,0.,.5-h)*.7);s.ro=.60;s.co=.22;s.cr=.34;s.th=.2;}
  else{vec4 d=dt(q,3.,.30);s.n=tilt(g,M,d,.22);s.w=tilt(g,M,d,.05);float ch=smoothstep(.62,.80,d.y*.6+n2*.5),gr=smoothstep(.42,.72,n2*.7+n1*.3+.25*low);if(on(2.)){c*=.62+.65*n1;c=mix(c,c*.22+vec3(.010,.0085,.007),gr*.7);c=mix(c,c*2.+.018,ch*.6);}s.b=c;s.ro=mix(.50,.80,gr);s.co=.16*(1.-.7*gr);s.cr=.34;drops(s,M,q,dist,.4);}
+ if(hero<.5&&k==4&&s.b.r>12.*s.b.g){float j=fract(seed*7.31);float l=dot(s.b,vec3(.3,.59,.11));if(j>.66)s.b=mix(vec3(l),s.b,.18)*vec3(1.30,1.22,1.12);else if(j>.33)s.b=s.b*.74+l*vec3(.34,.30,.24);}   // no two red jackets alike (a faded orange one looks like bare skin): as his sheet, grey, faded; as light as his sheet, else he is lost in the dark; scarf and cap keep the sign of his kind
+ if(hero<.5&&k!=3&&k!=0){float m=fb(q*1.3+seed*5.);s.b=mix(vec3(dot(s.b,vec3(.3,.59,.11))),s.b,.80)*mix(.50,1.1,smoothstep(.32,.62,m))*mix(.62,1.,smoothstep(.5,1.35,Q.y));}   // worn cloth: dirty in patches, darker to the ground
  if(on(5.))s.ao*=mix(.45,1.,smoothstep(0.,.45,P.y+.12*n.y));
  r=lit(s,P,n,V,1.);r+=(s.b*.18+.010)*CO*hero*s.ao;}
  r+=reach(s.b,s.n,s.ro,V,dist)*s.ao*(k==0||k==3?.5:1.);
- if(on(10.)){float w=pow(1.-max(dot(n,V),0.),2.6);r+=mix(vec3(1.05,.90,.72),vec3(.22,.55,.62),hero)*w*(.35+.65*smoothstep(-.3,.7,n.y))*mix(smoothstep(.2,1.3,Q.y),smoothstep(-.1,.4,Q.y)*(1.3-.3*smoothstep(.8,1.1,Q.y)),hero)*(1.-dim)*(k==7?.35:k==0?.5:1.)*(s.b*1.1+.07)*mix(1.,1.2,hero);}   // the lamps of the street behind them draw the edge
+ if(on(10.)){float w=pow(1.-max(dot(n,V),0.),2.6);r+=mix(vec3(1.05,.90,.72),vec3(.22,.55,.62),hero)*w*(.35+.65*smoothstep(-.3,.7,n.y))*mix(smoothstep(.2,1.3,Q.y),smoothstep(-.1,.4,Q.y)*(1.3-.3*smoothstep(.8,1.1,Q.y)),hero)*(1.-dim)*(k==7?.35:k==0?.5:1.)*(s.b*1.1+.07)*mix(1.,1.9,hero);}   // the lamps of the street behind them draw the edge
  if(!(r.x+r.y+r.z<1e4))r=c*.3;   // a point without a clear normal stays dark, never white
  r=mix(r,vec3(1.5,1.35,1.1)*(.35+.65*max(dot(n,V),0.)),hit*.6);r=mix(r,vec3(.10,1.,.76)*(on(12.)?2.6:.9)*(1.-.8*dim),clamp(li,0.,1.));r+=vec3(1.,.05,.02)*dang*.10*pow(1.-max(dot(n,V),0.),2.);r*=1.-.45*dim;o=vec4(air(min(r,vec3(24)),P),1);}
 void body(){`);
@@ -52,7 +54,8 @@ const get=async f=>{const r=await fetch(DIR+f);if(!r.ok)throw Error(f+' '+r.stat
 for(const kind in MEN){const n=MEN[kind];Promise.all([get(n+'.bin').then(r=>r.arrayBuffer()).then(points),pic(n+'-c.webp'),pic(n+'-n.webp')]).then(([p,c,m])=>{
   B['scan_'+kind]=lib=>{const o=Object.assign({},lib.T[kind],p.rig),rig=lib.rigOf(o),g=[],hand=[0,1,2].map(i=>rig.W[i]+rig.a[i]*.075),pane=kind==='guard'&&B.guard(lib);
    if(pane){const v=pane.v,d=[0,1,2].map(i=>(rig.W[i]-pane.rig.W[i])*(i===2?-1:1));for(let i=0;i<pane.n*16;i+=48)if(v[i+12]===16&&v[i+28]===16&&v[i+44]===16)for(let e=0;e<48;e++)g.push(v[i+e]*(v[i+9]===1.25&&e%16>5&&e%16<9?4.5:1)+(e%16<3?d[e%16]:0));}   // his shield is the old one, its pane lighter
-   lib.weapon(lib.hard(g),pane?{...o,shield:0}:o,hand,rig.a,[1,0,0],rig);const f=STREETFAR(new Float32Array(g)),n=p.near*16,L=p.v.length+g.length,v=new Float32Array(L+f.v.length-g.length);v.set(p.v.subarray(0,n));v.set(g,n);v.set(p.v.subarray(n),n+g.length);v.set(f.v.subarray(g.length),L);
+   lib.weapon(lib.hard(g),pane?{...o,shield:0}:o,hand,rig.a,[1,0,0],rig);for(let i=0;i<g.length;i+=16)if(kind!=='kai'&&g[i+12]===LIB.HR)for(let c=6;c<9;c++)g[i+c]=Math.max(.16,g[i+c]*2.1);   // a foe's weapon is bright steel: what he holds must be read at once
+   const f=STREETFAR(new Float32Array(g)),n=p.near*16,L=p.v.length+g.length,v=new Float32Array(L+f.v.length-g.length);v.set(p.v.subarray(0,n));v.set(g,n);v.set(p.v.subarray(n),n+g.length);v.set(f.v.subarray(g.length),L);
    return{v,n:(n+g.length)/16,nf:(v.length-n-g.length)/16,rig,o,scan:{c,m}};};   // far, shadow, mirror: the light body of wear-far.py
  SC.ready[kind]=1;},e=>{SC.failed=e.message;console.warn('scan: '+e.message);});}
 const who=FG.who,tex=FG.tex,made=new WeakMap();FG.who=(k,m)=>{const w=who(k,m);return SC.ready[w]?'scan_'+w:w;};   // the bat man keeps his own body, so the two runners differ

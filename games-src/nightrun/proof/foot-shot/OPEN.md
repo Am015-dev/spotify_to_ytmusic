@@ -1,0 +1,12 @@
+# Open after REPORT-8 (PART NR-BLOWS). Start here
+Measure: `GAME_DIR=<build> SEED=4321 node qa/foot-rag.js proof 60` (also 77, 900). Strips: `... FISTS=1 STILL=0 node qa/foot-rag.js strip out.png 402x874 k5 .12 .12`, ram = `HIS=1 ... r1`. Build with real folders for scan and scan-ground, not links: the build writes into them.
+1. **"rammed Kai hardly answers"** Tried: more push, folded pose, push high on the chest, 1.5 m of ground, plate stops at his body. Next: a recorded stagger as the goal of the muscles in place of one held pose (`rammed`, avenue-street-cast.js); let the shield man step through the blow.
+2. **"falling man lies level in the air, "sits" on the phone"** Tried: less push, knees that fold, tip over one knee. Next: a man who is already crouched when the last blow lands must be lifted or turned by it, not folded further; use the height of the hips at the hit to choose the fall.
+3. **"no bounce or settling"** Tried: landings give back 24 to 36 % once. Next: a roll of the shoulders after the hips, arms that slap down last; judge it moving, not in stills.
+4. **"next foe's legs cross the fallen one"** 1.1 to 1.9 % (limit 1). Left: Kai punching over a body (10 s, 55 s), bat man winding up on one (47 s), gunner reeling across one (57 s). Tried: feet beside or over, hips along, steps of reeling men, boots that shove the body (threw him in the air, taken out; since then limp bodies cannot gain energy, so it may be tried again). Next: choose the place where he falls so that it is not under the next fight.
+5. **"rear leg stiff, wind-up not seen"** Tried: boxing stance, bigger wind-up, heel up. The game leaves 0.083 s between press and hit for blows 1 and 2. Next: owner's decision whether the hit may come later; else turn him towards the next man before the press.
+6. New: the blow at a man behind Kai cannot be read on the phone; his back hides the fist and a lamp post stands in front. Next: leave out posts between camera and fight, camera on Kai's side of the line.
+7. New: limp bodies rest in each other. Tried: lying bodies carry others (heads, trunks, legs as round bars; feet left out). Next: both bodies move, not only the upper one.
+8. New: a fallen man lies under the phone's stick 1.2 to 4.9 % of the time (was 0.8 to 1.2 %). Next: tip him towards the houses when the stick is on that side.
+9. New: one gunner on the phone seen 0.23 s before he fires (dice 4321, 43.9 s, limit 0.40).
+10. Not measured: fist on a dog, how far Kai is moved in the picture of the contact, cost of a picture.
