@@ -97,7 +97,7 @@ ST.hook.step=function(S,dt,env){const pr=S.pr;if(S.way)S.pr=pr.filter(solid);   
   for(const e of S.E){if(e.dead)continue;
     if(e.id==='rusher'){if(e.state==='crouch'){if(!e._cj){e._cj=1;e.sT-=Math.random()*.4;}}else e._cj=0;}   // runners do not strike in step
     if(e.id==='gunner'&&e.seen&&!e._gs){e._gs=1;e.cd=.35;e.grace=0;}   // his first shot is not wasted off the picture
-    if((e.id==='guard'||e.id==='rusher')&&(e.state==='bash'||e.state==='lunge')&&!(P.dash>0)){const n=e.id==='guard'?44:16;if(e._gx==null)e._gx=sgn(e.x-P.x);if((e.x-P.x)*e._gx<n)e.x=P.x+e._gx*n;}else e._gx=null;   // a blow stops at Kai: it does not slide through him unharmed (runners hung on him forever), it never bares the shield man's back
+    if((e.id==='guard'||e.id==='rusher')&&(e.state==='bash'||e.state==='lunge')&&!(P.dash>0)){const n=e.id==='guard'?62:16;if(e._gx==null)e._gx=sgn(e.x-P.x);if((e.x-P.x)*e._gx<n)e.x=P.x+e._gx*n;}else e._gx=null;   // a blow stops at Kai: it does not slide through him unharmed (runners hung on him forever), it never bares the shield man's back
     if(e.id==='guard'&&e.open&&S.time>e.openT){e.open=0;e.cd=.6;}
     if(e.id==='guard'&&e.open){e.state='rest';e.sT=0;e.tele=0;}
     if(e.id==='heavy'){const far=Math.min(300,vw*.52),d=abs(P.x-e.x),s=sgn(P.x-e.x);

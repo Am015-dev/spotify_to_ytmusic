@@ -11,6 +11,7 @@
   .rme{font-size:19px}.rl{position:relative;flex:1;height:44px}
   .rl::before{content:"";position:absolute;left:0;right:0;top:20px;height:4px;border-radius:2px;background:#8d86a6}.rl::after{content:"";position:absolute;right:-6px;top:13px;width:8px;height:18px;background:repeating-conic-gradient(#fffaf0 0 25%,#2a2140 0 50%) 0 0/8px 8px}
   .rl>i{position:absolute;top:18px;width:4px;height:8px;margin-left:-2px;background:#ff8a6a}
+  .rl>i.yf{z-index:3;top:-1px;width:3px;height:23px;margin-left:-1px;background:#fffaf0}.rl>i.yf::after{content:"";position:absolute;left:3px;top:0;border:6px solid #0000;border-left:12px solid #ffd35a;border-right:0}   /* where this part of the first game ends */
   .rf{position:absolute;top:5px;width:30px;height:30px;margin-left:-15px}.rf>span{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;background:color-mix(in srgb,var(--cc) 45%,#ffe7b0);box-shadow:0 0 0 2px var(--cc)}.rf.mine>span{background:var(--cc);color:#fffaf0;font:700 14px/29px var(--face);text-align:center;box-shadow:0 0 0 2px #fffaf0}
   .rf em{position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);min-width:16px;padding:0 3px;border-radius:7px;background:#fffaf0;color:var(--ink);font:700 13px/14px var(--face);text-align:center}
   .rf.act>span{box-shadow:0 0 0 2px var(--cc),0 0 0 4px #ffd35a}.many .rf{width:21px;height:21px;margin-left:-10.5px;top:9px}
@@ -69,3 +70,7 @@
 .rm .places .sum small{font-size:.62em;margin-left:2px;color:#ffd35a}
 #spot{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:4;--cw:58px;width:max-content;padding:8px 14px 6px;border-radius:12px;background:#120d1cd9;color:#fff6e2;text-align:center;display:grid;justify-items:center;gap:4px;font-size:18px;pointer-events:none}
 #line #keepB{min-width:0}
+.staged :is(#race,#where,#mini3,#mapB,#rivals){visibility:hidden}   /* the show stands on another place of the track: no place in the race, no map */
+#react .btn.down{transform:translateY(3px) scale(.95);filter:brightness(.75);box-shadow:0 0 0 5px #ffd35a}#react .btn{transition:transform .12s}
+@media not all and (min-width:900px) and (min-aspect-ratio:5/4){.asks #shown.act b{margin-bottom:88px}}
+#shown.act~#spot{bottom:60px}#react span.btn{display:grid;place-content:center;text-align:center;max-width:150px!important;margin:auto}

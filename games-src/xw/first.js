@@ -45,6 +45,7 @@ const NA_RULES=[
   {id:'dial',when:()=>G.phase==='plan'&&!!document.querySelector('#bfdial'),say:'White: normal. Green: easy. Red: hard, and no action after it.',at:'#bfdial'},
   {id:'stress',when:()=>G.ships.some(s=>s.side===0&&s.stress),say:'Stressed by a red move: no action until a green one.',at:'#bfside section.y .scard'},
   {id:'arc',when:()=>G.na.stage===2&&G.phase==='plan',say:'Guns only hit rivals ahead of you. The gold aim mark: best chance of a shot. The rivals fly too.',at:'.bfring[data-bfship="s1"]'},
+  {id:'ends',when:()=>G.na.stage>=2&&G.phase==='plan'&&document.querySelectorAll('.bfend').length>1,say:'Diamonds: where that rival can end. Gold: you can shoot it there. Red: you cannot.',at:'#bfdial .dwin'},
   {id:'crit',when:()=>[...document.querySelectorAll('#bfdice .dw em')].some(e=>e.textContent==='crit')&&G.na.told.dice,say:'A crit is a hit. Without a shield left, it also breaks something on the ship.',at:'#bfdice'},
   {id:'dice',when:()=>!!document.querySelector('.bfd-r .die'),say:'Red dice attack, green dice dodge. A dodge cancels a hit.',at:'#bfdice'}];
 function naRect(sel){const r=[...document.querySelectorAll(sel)].map(e=>e.getBoundingClientRect()).filter(r=>r.width>4&&r.height>4);if(!r.length)return null;
