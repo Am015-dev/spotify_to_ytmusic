@@ -1,0 +1,11 @@
+400 places
+13 a second: 399 of 400 get out (2 directions or more); of 8 directions on average 7.15; middle time 4.15 s; lifted 0; deepest in the ground 0.01 m
+   owner 8/8 (5.1)  sand 40/40 (6.4)  garage 32/32 (7.6)  bank 50/50 (7.6)  walls 39/40 (4.0)  grass 80/80 (8.0)  steep 70/70 (7.4)  hill 80/80 (7.8)
+   straight uphill (8 degrees and more, nothing in the way): 148 of 183 get 25 m on; under 25 km/h after 2 s: 119
+   stuck: walls 413.9,1545.2 1.3deg out 1 far 25.7 top 63
+30 a second: 400 of 400 get out (2 directions or more); of 8 directions on average 7.59; middle time 2.73 s; lifted 64; deepest in the ground 0 m
+   owner 8/8 (6.8)  sand 40/40 (6.8)  garage 32/32 (8.0)  bank 50/50 (8.0)  walls 40/40 (5.9)  grass 80/80 (8.0)  steep 70/70 (7.9)  hill 80/80 (7.9)
+   straight uphill (8 degrees and more, nothing in the way): 163 of 175 get 25 m on; under 25 km/h after 2 s: 45
+60 a second: 400 of 400 get out (2 directions or more); of 8 directions on average 7.63; middle time 2.75 s; lifted 59; deepest in the ground 0 m
+   owner 8/8 (7.0)  sand 40/40 (6.8)  garage 32/32 (8.0)  bank 50/50 (8.0)  walls 40/40 (6.2)  grass 80/80 (8.0)  steep 70/70 (7.9)  hill 80/80 (8.0)
+   straight uphill (8 degrees and more, nothing in the way): 165 of 175 get 25 m on; under 25 km/h after 2 s: 44
