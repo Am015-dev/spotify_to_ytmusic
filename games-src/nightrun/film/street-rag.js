@@ -16,7 +16,7 @@ const BN=[0,1,2,3,4,6,7,9,10,11,12,13,14],MASS=[13,31,5.5,2.3,2.0,2.3,2.0,8.5,3.
 // joints: [parent, child, name, muscle stiffness, most torque, how fast it calms]. Limits below, in degrees
 const JN=[[0,1,'waist',900,260,34],[1,2,'neck',110,34,3.0],[1,3,'shoulder',130,60,3.2],[3,4,'elbow',90,45,1.7],[1,5,'shoulder',130,60,3.2],[5,6,'elbow',90,45,1.7],[0,7,'hip',420,190,13],[7,8,'knee',340,170,8],[8,9,'ankle',150,70,2.6],[0,10,'hip',420,190,13],[10,11,'knee',340,170,8],[11,12,'ankle',150,70,2.6]];
 // a ball joint: the limb stays within a cone round c, and turns about itself at most tw. A hinge: bends lo..hi about its axis
-const LIM={waist:{c:[.34,1,0],a:42,tw:46},neck:{c:[.12,1,0],a:50,tw:68},shoulder:{c:[.50,-.30,.80],a:112,tw:140},hip:{c:[.80,-.95,.16],a:74,tw:48},ankle:{c:[-.16,-1,0],a:42,tw:26},knee:{lo:-142,hi:3},elbow:{lo:-148,hi:3}};
+const LIM={waist:{c:[.34,1,0],a:42,tw:46},neck:{c:[.12,1,0],a:50,tw:68},shoulder:{c:[.50,-.30,.80],a:112,tw:112},hip:{c:[.80,-.95,.16],a:74,tw:48},ankle:{c:[-.16,-1,0],a:42,tw:26},knee:{lo:-142,hi:3},elbow:{lo:-148,hi:3}};
 const SKN=new WeakMap();
 function shape(M){if(M.rs)return M.rs;const R=M.rig,mid=(a,b,k=.5)=>a.map((v,i)=>v+(b[i]-v)*k),L=[[0,.98,0],[0,1.29,0],[.02,1.655,0],mid(R.S,R.E),mid(R.E,R.W,.62),mir(mid(R.S,R.E)),mir(mid(R.E,R.W,.62)),mid(R.J,R.K,.45),mid(R.K,R.A,.42),add(R.A,[.05,-.045,0]),mir(mid(R.J,R.K,.45)),mir(mid(R.K,R.A,.42)),mir(add(R.A,[.05,-.045,0]))];
  const at=[R.waist,R.neck,R.S,R.E,mir(R.S),mir(R.E),R.J,R.K,R.A,mir(R.J),mir(R.K),mir(R.A)],g=M.o&&M.o.g||1;
