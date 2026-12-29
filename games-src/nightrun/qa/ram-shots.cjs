@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* The shield man's way and blow as 8 pictures of the real street: GAME_DIR=<build> node qa/ram-shots.cjs <out folder> [guard=1|0] [seed=1] [WxH=402x874] [seconds after the word, ..]   (each about 3 s) */
+/* The shield man's way and blow as 8 pictures of the real street: GAME_DIR=<build> node qa/ram-shots.cjs <out folder> [guard=1|0] [seed=1] [WxH=402x874] [seconds after the word, ..]   (each about 12 s here, 20 s when two runs share the machine) */
 const L = require('./lib.js'), fs = require('fs'), [, , out, gd = '1', seed = '1', size = '402x874', ts = '.10,.50,.85,1.30,1.60,1.74,1.90,2.20'] = process.argv, [W, H] = size.split('x').map(Number), src = fs.readFileSync(__dirname + '/ram-way.cjs', 'utf8');
 const GATE = () => { window.__draw = false; for (const m of ['drawArrays', 'drawArraysInstanced', 'drawElements', 'drawElementsInstanced', 'clear', 'blitFramebuffer', 'generateMipmap', 'bufferSubData', 'readPixels']) { const o = WebGL2RenderingContext.prototype[m]; WebGL2RenderingContext.prototype[m] = function () { if (window.__draw || window.AVST && AVST.making) return o.apply(this, arguments); }; } };
 // the run of ram-way.cjs, stopped at each moment

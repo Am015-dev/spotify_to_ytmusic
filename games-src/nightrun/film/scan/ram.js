@@ -5,12 +5,12 @@ const W=['hx','hy','hp','sp','sy','np','yaw','rx','ry','rz','lx','ly','lz','w','
 //            t     hx   hy    hp   sp    sy   np    yaw   rx   ry    rz   lx   ly    lz    w   sh
 const WIND=[[.00,  .00,-.12, .14, .12,-.30,-.16,-.40, .30,-.24, .02, .42,-.30,-.24, .9, .00],
             [.20, -.06,-.11, .06, .04,-.40,-.10,-.50, .28,-.24, .02, .34,-.28,-.20, .9, .05],
-            [.42, -.17,-.20,-.04,-.04,-.62,-.06,-.62, .20,-.22, .02, .23,-.24,-.16, .9, .16],
-            [.66, -.22,-.38, .12, .18,-.70,-.36,-.62, .18,-.24, .02, .20,-.24,-.14, .9, .24],
-            [.80, -.20,-.41, .26, .28,-.72,-.56,-.60, .18,-.24, .02, .20,-.22,-.14, .9, .26]];
-const RAM =[[.00, -.20,-.41, .26, .28,-.72,-.56,-.60, .18,-.24, .02, .20,-.22,-.14, .9, .26],
-            [.08, -.20,-.25, .44, .32,-.62,-.62,-.52, .22,-.22, .02, .17,-.16,-.12, .9, .30],
-            [.17,  .00,-.25, .74, .45,-.52,-.82,-.44, .32,-.18, .02, .17,-.12,-.11, .9, .36],
+            [.42, -.20,-.30,-.06,-.02,-.80,-.10,-.72, .16,-.24, .02, .16,-.26,-.10, .9, .20],
+            [.66, -.26,-.42, .12, .20,-.92,-.38,-.74, .14,-.26, .02, .13,-.24,-.08, .9, .30],
+            [.80, -.24,-.45, .28, .30,-.92,-.58,-.72, .14,-.26, .02, .13,-.22,-.08, .9, .32]];
+const RAM =[[.00, -.24,-.45, .28, .30,-.92,-.58,-.72, .14,-.26, .02, .13,-.22,-.08, .9, .32],
+            [.08, -.10,-.20, .50, .30,-.66,-.62,-.56, .24,-.18, .02, .24,-.12,-.10, .9, .32],
+            [.17,  .10,-.17, .74, .36,-.30,-.76,-.30, .40,-.08, .02, .34,-.04,-.11, .9, .36],
             [.25,  .16,-.29, .74, .45,-.46,-.82,-.40, .36,-.18, .02, .19,-.12,-.11, .9, .36],
             [.42,  .20,-.33, .72, .44,-.44,-.70,-.40, .32,-.22, .02, .24,-.16,-.14, .9, .14],
             [.80,  .00,-.12, .14, .12,-.30,-.16,-.40, .30,-.24, .02, .42,-.30,-.24, .9, .00]];
@@ -20,7 +20,7 @@ const ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x);},mx
 window.STREETRAM=(me,q,dt)=>{const st=q.st,B=me.B,r=me.ramS||(me.ramS={st:'',t:0,f:null});if(st!=='s_wind')r.cl=0;
  if(st!==r.st){const go=st==='s_wind'||st==='s_hit';if(st==='s_wind'){r.f=null;r.l0=0;r.t=0;}if(go||r.st!=='s_hit'){r.t=0;}r.was=r.st;if(!go&&r.st==='s_hit')r.tail=1;else if(st!=='s_idle')r.tail=0;r.st=st;}else r.t+=dt;
  q.ram=1;if(st==='s_wind'){const left=me.dn?me.tm*(1-me.dg):9;
-  if(!me.dn){r.f=null;r.t=0;if(r.cl||Math.abs(q.vx)>.6){r.cl=(r.cl||0)+dt;r.t=.2*ss(0,.5,r.cl);const o=at(WIND,r.t);o.hx=0;o.hy=mx(-.12,-.36,ss(0,.55,r.cl));return o;}q.st='s_idle';return null;}   // the word is up: he closes in, shield to the chest, lower with each step. Before that he only stands behind his shield
+  if(!me.dn){r.f=null;r.t=0;if(r.cl||Math.abs(q.vx)>.6){r.cl=(r.cl||0)+dt;r.t=.2*ss(0,.5,r.cl);const o=at(WIND,r.t);o.hx=0;o.hy=mx(-.12,-.24,ss(0,.55,r.cl));return o;}q.st='s_idle';return null;}   // the word is up: he closes in, shield to the chest, lower with each step. Before that he only stands behind his shield
   if(Math.abs(q.vx)>.6&&!r.f){r.t=Math.max(r.t<.8?r.t:0,.42*Math.min(1,me.dg/.6));r.l0=0;const o=at(WIND,r.t);o.hx=0;o.hy=mx(-.10,-.36,Math.min(1,r.t/.42));return o;}   // he still closes in: the shield goes back to the chest while he walks
   if(!r.l0){r.z=undefined;r.l0=Math.max(left,.05);r.t0=r.t<.8?r.t:0;r.s=0;}else r.s+=dt;r.l0=Math.max(r.l0,left);r.t=r.t0+(.8-r.t0)*Math.min(1,Math.max(0,1-left/r.l0));}   // he plants his feet, and the coil ends with the announcement, however short that is; its first picture does not know its length yet
  const ram=st==='s_hit'||r.tail&&st==='s_idle'&&r.t<TAIL;if(!B||!B.F||q.fallen>=0||me.rag||q.air||!(st==='s_wind'||ram)){r.f=null;if(!ram)r.tail=0;return null;}
@@ -34,5 +34,5 @@ window.STREETRAM=(me,q,dt)=>{const st=q.st,B=me.B,r=me.ramS||(me.ramS={st:'',t:0
   if(t<OFF)R.p=-.75*ss(0,OFF,t);else{if(!R.off){R.off=1;R.x0=R.x;}const u=ss(OFF,DRAG,t);R.x=mx(R.x0,me.x+d*-.42*sc,u);R.up=u<1?.012+.02*Math.sin(Math.PI*u):0;R.p=mx(-.75,-.45,u);}
   const far=me.x+d*((me.hip?me.hip[0]:0)-.56)*sc;if(t>=OFF&&(R.x-far)*d<0)R.x=far;}   // the toe of the pushing leg is dragged after him, heel up
  if(st!=='s_hit'&&!r.tail)r.go=0;if(st==='s_wind')r.go=0;
- if(F.some(f=>Math.abs(f.x-me.x)>1.1*sc)){r.f=null;return null;}q.feet=F.map(f=>[f.x,f.z,f.up,f.p]);q.sp=60;const o=at(st==='s_wind'?WIND:RAM,r.t);if(st==='s_wind')o.hy=Math.min(o.hy,-.36);return o;};
+ if(F.some(f=>Math.abs(f.x-me.x)>1.1*sc)){r.f=null;return null;}q.feet=F.map(f=>[f.x,f.z,f.up,f.p]);q.sp=60;const o=at(st==='s_wind'?WIND:RAM,r.t);if(st==='s_wind')o.hy=Math.min(o.hy,-.24);return o;};
 })();
