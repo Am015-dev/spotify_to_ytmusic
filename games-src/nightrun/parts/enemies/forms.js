@@ -40,7 +40,7 @@ const FRM=window.FRM={WAY:1.5,TW:5.2,TF:2.6,REACH:795,PASS:/[?&]pass=1/.test(loc
   /* both ways, s seconds ahead */
   ahead(e,s,f){const a=e.al,o={ux:a.ux||0,uy:a.uy||0,od:a.od||(e.y<270?1:-1)},n=Math.ceil(s/.04),h=s/(n||1);let x=e.x,y=e.y;for(let i=0;i<n;i++){f(o,a.t+i*h,h,y);x+=o.ux*h;y=clamp(y+o.uy*h,45,495);}return[x,y];},
     PUSH:.25,place(i,t){const p=this.spot(i,t);return i<6&&!this.guest()&&!this.F[this.k].tall&&p[0]<640?[p[0]+(640-p[0])*this.PUSH,p[1]]:p;},   // the larger hulls stand further off in front: 47 m and more
-  spot(i,t){if(i>5)return this.BIG[i-6];if(EVS.k==='low'&&!this.guest())return EVS.snake(i,EVS.age());return this.guest()?this.BOSS[i]:this.F[this.k].at(i,t,this.flip,this.WIDE);},
+  spot(i,t){if(i>5){const b=this.BIG[i-6];return[b[0]+22*Math.sin(t*.8),b[1]+(i===6?62:34)*Math.sin(t*1.1+i)];}/* a heavy one weaves slowly: it hung there like a lamp */if(EVS.k==='low'&&!this.guest())return EVS.snake(i,EVS.age());return this.guest()?this.BOSS[i]:this.F[this.k].at(i,t,this.flip,this.WIDE);},
   get fin(){return EVS.k==='low'?3.5:WV.on()?AL.FIN:3.3;},   // stages 7 and up send more foes than the street holds: they fly in faster (first sight to place 3 s at least)
   slots(){return this.guest()?2:this.WIDE?4:this.F[this.k].max||4;},
   start(e){const v=e.wv||(e.wv={sx:700,sy:e.y,mv:'hold',ph:GR()*6.28,st:'in',t:0,wi:-1,dash:0,fr:1});e.fp=null;e.aimL=0;e.arm=false;
@@ -136,7 +136,7 @@ const FRM=window.FRM={WAY:1.5,TW:5.2,TF:2.6,REACH:795,PASS:/[?&]pass=1/.test(loc
     for(const b of G.eb)if(b.x<P.x-75&&b.vx<0)b.dead=1;   // what has passed me is over: it must not look like a danger any more
     if(!bs)for(const b of G.pb)if(b.x>this.REACH)b.dead=1;   // my shots reach 80 m: a group is not shot down in the haze before one has seen its shape
     this.apart(L,dt);for(const e of A)if(e.al.ph!=='wait'){const a=e.al;a.v=a.X===undefined?[0,0]:[clamp((e.x-a.X)/dt,-400,400),clamp((e.y-a.Y)/dt,-300,300)];a.X=e.x;a.Y=e.y;}},   // the place is kept here: waves.js and b.js also move their foes
-  home(e,d,v){const a=e.al;a.ph='back';a.t=0;a.dur=d;a.G=null;a.c={p:[e.x,e.y],v:v||[0,0],q:null,w:[-110,(e.y<270?-1:1)*60],d};a.cc=(e.wv.fr?3.4:2)+GR()*1.6;a.fs=0;e.arm=false;},
+  home(e,d,v){const a=e.al;a.ph='back';a.t=0;a.dur=d;a.G=null;a.c={p:[e.x,e.y],v:v||[0,0],q:this.place(Math.max(0,a.s),G.t-this.t0+d)/* never null: drawn before the next step, it threw the whole new view out */,w:[-110,(e.y<270?-1:1)*60],d};a.cc=(e.wv.fr?3.4:2)+GR()*1.6;a.fs=0;e.arm=false;},
   /* whoever still comes to lie over another in the picture gives way, softly; those on an attack keep their line */
   apart(L,dt){const N=G.en.filter(o=>!o.dead&&o.hp>0&&o.type!=='gate'&&(!o.al||!/^(wait|out)$/.test(o.al.ph))),V=N.map(o=>AVENUE.pic(o.x,o.y,o.wv&&o.wv.hi||0)),Z=N.map(o=>this.size(o)),free=o=>o.al&&/^(in|on)$/.test(o.al.ph);
     for(let i=0;i<N.length;i++)for(let j=0;j<i;j++){const a=N[i],b=N[j];if(!free(a)&&!free(b))continue;const l=this.over(V[i],Z[i],V[j],Z[j]);if(l>=1.12)continue;const f=(1.12-l)*520*dt,sy=(V[i][0]-V[j][0]||(i%2?.01:-.01))>0?1:-1,sx=(a.x-b.x||.1)>0?1:-1;
