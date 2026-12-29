@@ -1,12 +1,12 @@
 /* CULL: sends only what can be seen, and keeps the shadow of still things. Changes no picture, only the work behind it.
-     ?cull=0         off, as before
+     ?cull=0         off, as before          ?cull=1   on, also on phones
      FILM.cull.on    may be switched while the game runs     FILM.cull.keep   the same for the kept shadow alone (?keep=1; off since 29 Dec: its box is a fifth larger, so things further off got a shadow the game does not draw)     FILM.cull.st   numbers of the last test
    1 Still sets (houses, trees, wall parts) are tested piece by piece every .25 s, and at once when the camera has used up the margin of the last test: nothing can be missing.
      The game's own lists are never changed: a short copy takes their place while a picture is drawn.
    2 The shadow of still things is drawn once and kept; each picture copies it and adds only what moves. New when the sun, the place or a still thing changes.
    3 Races (28 Dec, owner's laptop, 15 pictures a second): the river's mirror drew the whole race a second time even when no river was in sight; all 192 places of the traffic were sent, 48 of them used; hidden parts of the cars were moved twice a picture. */
-/* OFF everywhere until repaired (owner's note 28 Dec 23:33, proof/iphone/note-2333.jpg): road and ground missing on the phone, windows and shop fronts on the laptop; ?cull=1 switches it on for tests */
-if (new URLSearchParams(location.search).get('cull') === '1') {
+/* 29 Dec: repaired (proof/cull/REPORT.md). On for computers with a mouse; on phones OFF until the owner has seen the page (his note of 28 Dec 23:33). ?cull=1 on, ?cull=0 off, everywhere */
+if ((q => q === '1' || q !== '0' && matchMedia('(pointer:fine)').matches)(new URLSearchParams(location.search).get('cull'))) {
   const Q = FILM.cull = { on: true, keep: new URLSearchParams(location.search).get('keep') === '1', step: 250, runs: 1, st: { sets: 0, inst: 0, seen: 0, tests: 0, ms: 0, max: 0, still: 0, live: 0, redraw: 0, prep: 0 } }, gl = renderer.getContext(), V = new THREE.Vector3(), M4 = new THREE.Matrix4(), SPH = new THREE.Sphere();
   const main = c => c === camera && !(typeof SP_S !== 'undefined' && SP_S.on);
   const solid = m => m && !Array.isArray(m) && !m.transparent && !m.isShaderMaterial && m.visible;
