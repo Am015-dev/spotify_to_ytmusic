@@ -1,4 +1,12 @@
-# Open after ../distance/REPORT-fights-3.md (PART NR-FIGHTS-3). Start with R
+# Open after ../distance/REPORT-fights-4.md (PART NR-FIGHTS-4). Start with W
+**W. The lost weapon (3, 3, 2).** It flies and lies there (`drop`, street-rag.js) but no judge can follow it. Tried: falls from the open hand; pushed clear of the legs; knocked up and out. Other way: not more physics: a glint and a clink at the landing, true size (foes' weapons are drawn 1.3 times too large, scan.js), away from the body's outline in the picture (choose the side by the camera).
+**K. Fall (4, 4, 3).** Three recordings are in (ko, ko2, ko3), the marks stand. What is named every time: hips stay up while the back is flat, arms up. Other way: whole recorded body until the hips touch the road (muscles let go at .5 m now), and the struck man drawn half a body further from Kai in the hook (they overlap at the hips). ko3 (struck from behind) was never seen in the street.
+**L. Kai stands in the legs of a man on the ground** (.74 %; named by all three judges). `around()` moves him at most .22 m.
+**R. Ram (4, 5).** Reads as driven back. Left: the shield covers the contact, no mark on his body; arm straight at +.4 s.
+**C. Fist (4, 5, 5).** Pistol is away now. Left: no mark at the jaw, the head leaves before the shoulder goes through; the backpack hides the fist in the hook.
+Check: `node qa/rag-grey.js check` (new scenes neck, ram).
+
+# Before that: Open after ../distance/REPORT-fights-3.md (PART NR-FIGHTS-3). Start with R
 **R. The ram (both judges 2 of 10).** No picture shows the shield on Kai's chest, he crouches in place and fires at +.21 s. The barrier of the site stands before both. Tried: hand lower, hips higher, stronger arms (RAMK, street-rag.js): no better mark. Other way: a recorded shove as goal of the muscles, as the fall now has; Kai seen going back a metre (the camera follows him, so nobody sees it); the barrier is a solid model that the cut (`NF`) does not touch.
 **Pistol while he reels:** holding it .5 s was tried and taken out: a weak player then needs 81 to 129 s for the pair at the crossing (33 s without).
 **K. Knock-out (judges 3, then 4):** the second still says "stiff arch, a limbo plank" at +.24 to +.44 s on the phone. Only ONE recorded fall (90_18, a man whose rug is pulled); men struck from behind and one of four from the side still fall the old way. Next: a second recording. A man struck at Kai's left leaves the phone's picture because Kai runs on.
