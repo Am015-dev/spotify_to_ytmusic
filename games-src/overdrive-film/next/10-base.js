@@ -62,6 +62,9 @@ vec3 fmMirror(vec3 e){
 	#ifndef OPAQUE
 		fmD*=.3;   // signs, markers and rings stay readable
 	#endif
+	#if defined( STANDARD ) && defined( OPAQUE ) && ! defined( FILM_ROAD )
+		gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(dot(gl_FragColor.rgb,vec3(.2126,.7152,.0722))),.30*smoothstep(28.,150.,fmD));   // colour belongs to what is near
+	#endif
 	gl_FragColor.rgb=mix(gl_FragColor.rgb,fmC,(1.-exp(-fogDensity*fmD))*.94);
 	#ifdef OPAQUE
 		gl_FragColor.a=1.-clamp((fmD-70.)/420.,0.,1.);
@@ -129,7 +132,7 @@ loadTrack = (f => function () { const r = f.apply(this, arguments); if (WORLD) F
 /* light. Numbers of the trial; the library divides by pi, the trial did not */
 const FILM_V = (a, k = 1) => new THREE.Vector3(a[0] * k, a[1] * k, a[2] * k);
 const FILM_MOODS = {
-  day: { sunC: FILM_V([15.5, 11.6, 7.4]), skyC: FILM_V([1.2, 1.7, 3.0]), gndC: FILM_V([1.0, .80, .62]), fog: FILM_V([.62, .74, .92], .95), mid: FILM_V([.10, .40, .98], .95), top: FILM_V([.015, .14, .66], .95), glow: FILM_V([1, .72, .40], .30), far: .00045, exp: .56, env: .7, bloom: .16, thr: 4.5, n: 0 },
+  day: { sunC: FILM_V([15.5, 11.6, 7.4]), skyC: FILM_V([1.2, 1.7, 3.0]), gndC: FILM_V([1.0, .80, .62]), fog: FILM_V([.48, .62, .88], .9), mid: FILM_V([.10, .40, .98], .95), top: FILM_V([.015, .14, .66], .95), glow: FILM_V([1, .72, .40], .30), far: .00045, exp: .56, env: .7, bloom: .16, thr: 4.5, n: 0 },
   evening: { sunC: FILM_V([1, .56, .32], 1.5 * Math.PI), skyC: FILM_V([.40, .42, .74], .42 * Math.PI), gndC: FILM_V([.50, .32, .36], .20 * Math.PI), fog: FILM_V([.62, .30, .34], .42), mid: FILM_V([.62, .24, .30], .42), top: FILM_V([.06, .10, .36], .5), glow: FILM_V([1, .42, .30], .16), far: .0011, exp: .98, env: .8, bloom: .16, thr: 2.2, n: 1 },
 };
 const FILM_L = {}; for (const k in FILM_MOODS.day) { const v = FILM_MOODS.day[k]; FILM_L[k] = v.isVector3 ? v.clone() : v; }

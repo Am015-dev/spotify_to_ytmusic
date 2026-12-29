@@ -8,8 +8,8 @@ H = {'User-Agent': 'Mozilla/5.0 (compatible; reference-search/1.0)'}
 STILLS = {'G1-fight': (2138710, [10, 0, 7, 8]), 'G2-side-street': (612400, [1, 7, 8]), 'G3-street': (1332010, [0, 4]), 'G4-rain-city': (307690, [7, 1]), 'G5-shot': (204100, [10, 5, 7])}
 FLY = {'F1-speed': (1799930, [8, 1, 6, 9]), 'F2-city': (746850, [0, 3, 8]), 'F3-fight': (1128920, [1, 3, 0]), 'F4-forward-shooter': (2784620, [6, 9, 1]), 'F5-tall-shooter': (667600, [1, 4])}
 FLYCLIPS = {'F1-moving': (1799930, 'Gameplay Overview', 20, 15), 'F2-moving': (746850, 'Launch', 15, 15)}
-RACE = {'D1-drive': (609920, [0, 5, 1, 3]), 'D2-toy-cars': (2051120, [0, 2, 6, 3]), 'D3-light': (1097130, [0, 7, 5]), 'D4-slide': (1184480, [7, 3])}
-RACECLIPS = {'D1-moving': (609920, 'Launch', 25, 15), 'D2-moving': (2051120, 'Launch', 8, 12)}
+RACE = {'D1-drive': (609920, [0, 5, 1, 3]), 'D2-toy-cars': (2051120, [0, 2, 6, 3]), 'D3-light': (1097130, [0, 7, 5]), 'D4-slide': (1184480, [7, 3]), 'D5-owner': (1451810, [0, 1, 2, 3, 4])}
+RACECLIPS = {'D1-moving': (609920, 'Launch', 25, 15), 'D2-moving': (2051120, 'Launch', 8, 12), 'D5-moving': (1451810, 'Announce', 55, 15)}
 SETS = {'foot': None, 'flight': (FLY, FLYCLIPS), 'race': (RACE, RACECLIPS)}
 CLIPS = {'G1-moving': (2138710, 'Gameplay Teaser', 12, 16), 'G2-moving': (612400, 'Reveal', 45, 14)}   # start second, seconds
 
