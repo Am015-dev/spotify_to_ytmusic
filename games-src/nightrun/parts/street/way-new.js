@@ -56,7 +56,7 @@ function init(S){const W=S.way={done:{},next:0,bar:[],q:[],stuck:0,say:0,fr:0,lo
   for(const x of F.WAY.barX){if(x<S.P.x)continue;W.bar.push({x0:x,x,w:76,h:27});for(let i=0;i<NS;i++){const z=1-(i+.5)/NS,p=prop(S,'jumpbar',x-(z-.5)*SL,z,drawBar);p._fs=1;p.sl=i;p.x0=x;}}
   W.goal=prop(S,'goal',END+vwOf()/2-50,.05,drawGoal);W.goal.y=FL-3;
   S.pk=[];
-  if(S.bres)W.next=BEATS.length;else S.P.bombs=0;}
+  if(S.bres)W.next=BEATS.length;else if(S.cp){W.next=BEATS.findIndex(b=>b.x>=S.P.x);S.P.bombs=S.cp.bombs;W.done.walk=W.done.shoot=1;}else S.P.bombs=0;}
 function foe(S,W,id,left,b){const vw=F.ROOM||vwOf();W.packing=b.pack;const e=F.env.spawn(id,left?S.camX-40:S.camX+vw+40,null);W.packing=0;if(!e)return null;e._b=b;if(b.easy)e.hp=e.max=e.maxHp=e.mhp=3;if(b.pack&&id==='gunner')e._pack=1;return e;}
 const learnt=(W,k)=>{W.done[k]=1;};
 const solid=p=>p.k==='barrel'||p.k==='gold',h0=ST.hook.step;
@@ -67,9 +67,9 @@ ST.hook.step=function(S,dt,env){const pr=S.pr;if(S.way)S.pr=pr.filter(solid);   
   /* the next beat: only when the last fight is over, so there is always one thing at a time */
   const b=BEATS[W.next];
   if(b&&P.x>=b.x&&(b.bar||free())){W.next++;W.log.t.push([W.next-1,+S.time.toFixed(1)]);
-    if(b.e){for(const [id,t,left] of F.ROOM&&b.more?b.e.concat(b.more):b.e)W.q.push({id,at:S.time+t,left,b});if(b.hold)W.lock={cam:Math.min(vw<500?Math.max(S.camX,P.x-vw*.2):S.camX+(F.ROOM?0:vw*.06),END-vw/2)};}}
+    if(b.e){for(const [i,[id,t,left]] of (F.ROOM&&b.more?b.e.concat(b.more):b.e).entries())W.q.push({id,at:S.time+t,left,b,how:F.FG&&F.ROOM&&b.how&&b.how[i]});if(b.hold)W.lock={cam:Math.min(vw<500?Math.max(S.camX,P.x-vw*.2):S.camX+(F.ROOM?0:vw*.06),END-vw/2)};}}
   else if(b&&P.x>=b.x&&!W.lock)W.lock={cam:S.camX};   // nobody runs past a fight
-  if(W.q.length&&!S.bossOn)for(const q of W.q.slice())if(S.time>=q.at+(F.ROOM&&q.b.x===0?2.6:0)&&!(F.ROOM&&(S.E.filter(e=>!e.dead).length>=(q.b.pack&&q.id==='gunner'?3:F.RM.max())||S.kills&&S.time-S._rmD<1))){W.q.splice(W.q.indexOf(q),1);foe(S,W,q.id,q.left,q.b);}
+  if(W.q.length&&!S.bossOn)for(const q of W.q.slice())if(S.time>=q.at+(F.ROOM&&q.b.x===0?2.6:0)&&!(F.ROOM&&(S.E.filter(e=>!e.dead).length>=(q.b.pack&&q.id==='gunner'?3:F.RM.max())||S.kills&&S.time-S._rmD<1))){W.q.splice(W.q.indexOf(q),1);const e=foe(S,W,q.id,q.left,q.b);if(e&&q.how)F.FG.place(e,q.how,q.b);}
   {const l=S.E.filter(e=>!e.dead&&e.seen)[0];if(l)W.lastX=l.x;}
   if(W.lock&&free()){W.lock=null;W.go=S.time;const w=BEATS[W.next-1]&&BEATS[W.next-1].win;if(w&&!S.bossOn){W.won=S.time;const x=clamp(W.lastX||P.x+120,P.x+70,Math.max(P.x+70,Math.min(S.camX+vw-90,W.goal.x-320)));w.forEach((k,i)=>S.pk.push({k,x:x+i*115,y:FL-16,vy:0,t:0,on:true,fix:1,z:P.z}));IN.sfx('up');}}
   S.fever=0;   // no bar without a use
@@ -106,7 +106,7 @@ ST.hook.step=function(S,dt,env){const pr=S.pr;if(S.way)S.pr=pr.filter(solid);   
       if(e.state==='charge'){if(e._s==null)e._s=s;if(s!==e._s){e._s=s;if(P.dash>0||P.dashIF>0){e._thru=1;e.state='stun';e.stun=2.4;e.sT=0;e.facing=s;e._run=.3;W.log.open++;learnt(W,'dash');IN.hitstop(70);IN.sfx('big');}}}else e._s=null;}}
   for(const e of S.E)if(e._run>0&&!e.dead){e._run-=dt;e.x-=e.facing*300*dt;}   // he stumbles on past Kai, so there is room to shoot
   for(const e of S.E)if((e.state==='open'||e.dead)&&(e.id==='shound'||e.id==='sninja'))learnt(W,e.id);
-  if(S.zmiss)learnt(W,'step');if(S.kills)learnt(W,'shoot');
+  if(S.zmiss)learnt(W,'step');if(W.next>11)learnt(W,'split');if(S.kills)learnt(W,'shoot');
   if(P.x>400)learnt(W,'walk');
   /* the exam */
   if(S.boss&&S.boss._sb&&!S.boss._w){S.boss._w=1;S.boss.bname='THE DOORMAN';S.boss.hp=S.boss.max=S.boss.maxHp=S.boss.mhp=90;}
@@ -126,7 +126,7 @@ const bo0=F.post;F.post=function(S,dt){if(bo0)bo0.apply(this,arguments);if(!on()
 const ho=IN.hintOn,go=IN.ghost;IN.hintOn=function(){return !on()&&ho.apply(this,arguments);};
 IN.ghost=function(){go.apply(this,arguments);const L=IN.L();if(on()&&F.S.moved>=60&&L&&L.ghost)L.ghost.hidden=true;};
 /* ===== what is drawn: the way (always the same place), the opening line, one word at the thing itself ===== */
-const KEY={shoot:'J',jump:'SPACE',knife:'L',step:'↑ ↓',guard:'I',bomb:'G',dash:'SHIFT',walk:'→'},BTN={shoot:'fire',jump:'jump',knife:'melee',guard:'guard',bomb:'bomb',dash:'dash'};
+const KEY={cover:'↑ ↓',shoot:'J',jump:'SPACE',knife:'L',step:'↑ ↓',guard:'I',bomb:'G',dash:'SHIFT',walk:'→'},BTN={shoot:'fire',jump:'jump',knife:'melee',guard:'guard',bomb:'bomb',dash:'dash'};
 const LINE='YOUR LEDGER PROVES THE CITY\u2019S DEBTS ARE FAKE. IT IS LOCKED. THE KEY IS IN THE STATION.';
 /* no word about a foe who is not in the picture */
 const inPic=e=>!(window.AVST&&AVST.live&&AVST.on)||AVST.on(e);
@@ -138,11 +138,13 @@ function lesson(S,W){const P=S.P,D=W.done,L=S.E.filter(e=>!e.dead&&e.seen&&inPic
   if(!D.shound&&(e=L.find(q=>q.id==='shound')))return ['jump','JUMP OVER THE DOG',e];
   if(!D.sninja&&(e=L.find(q=>q.id==='sninja')))return ['step','HE BLOCKS SHOTS. STEP ASIDE, THEN HIT',e];
   if(!D.bomb&&P.bombs>0&&L.filter(q=>q._pack).length>=3)return ['bomb','BOMB THE GROUP',L.filter(q=>q._pack)[1]];
+  if(F.FG&&!D.van&&S.kills&&(e=L.find(q=>q.id==='gunner'))&&W.next===4&&P.x<F.FG.VAN.x)return ['cover','GET BEHIND THE VAN. STEP OUT TO SHOOT',e];
+  if(F.FG&&!D.split&&L.filter(q=>q._rm&&q._rm.split).length>1)return ['guard','ONE FROM EACH SIDE: GUARD, THEN PUNCH',L[0]];
   if(!D.step&&(e=L.find(q=>q.id==='gunner'&&(q.tele>0||q.state==='pop'))))return ['step','STEP OUT OF HIS LINE',e];
   if(!D.knife&&W.next>2&&(e=near('rusher',135)))return ['knife','PUNCH HIM',e];
   if(!D.jump&&W.bar.some(b=>b.x>P.x&&b.x-P.x<300))return ['jump','JUMP OVER THE BARRIER',null];
   if(!D.shoot&&(e=L[0])&&!(F.autoOn&&F.autoOn()))return ['shoot','SHOOT HIM',e];
-  if(!D.walk&&S.time>.4)return ['walk','GO RIGHT',null];
+  if(!D.walk&&S.time>.4)return ['walk',window.AVST&&AVST.live?'RUN DOWN THE STREET':'GO RIGHT',null];
   return null;}
 const ANS={swing:['guard','GUARD HIS FIST'],charge:['dash','DASH THROUGH HIM'],pound:['jump','JUMP HIS SHOCK WAVE']};
 /* the boss: his own words lay over each other above his head; the same answers, one at a time, in the one place */
