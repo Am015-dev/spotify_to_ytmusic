@@ -69,8 +69,8 @@ ST.hook.step=function(S,dt,env){const pr=S.pr;if(S.way)S.pr=pr.filter(solid);   
   if(b&&P.x>=b.x&&(b.bar||free())){W.next++;W.log.t.push([W.next-1,+S.time.toFixed(1)]);
     if(b.e){for(const [i,[id,t,left]] of (F.ROOM&&b.more?b.e.concat(b.more):b.e).entries())W.q.push({id,at:S.time+t,left,b,how:F.FG&&F.ROOM&&b.how&&b.how[i]});if(b.hold)W.lock={cam:Math.min(vw<500?Math.max(S.camX,P.x-vw*.2):S.camX+(F.ROOM?0:vw*.06),END-vw/2)};}}
   else if(b&&P.x>=b.x&&!W.lock)W.lock={cam:S.camX};   // nobody runs past a fight
-  if(W.q.length&&!S.bossOn)for(const q of W.q.slice())if(S.time>=q.at+(F.ROOM&&q.b.x===0?2.6:0)&&!(F.ROOM&&(S.E.filter(e=>!e.dead).length>=(q.b.pack&&q.id==='gunner'?3:F.RM.max())||q.how!=='booth'&&S.kills&&S.time-S._rmD<1))){W.q.splice(W.q.indexOf(q),1);const e=foe(S,W,q.id,q.left,q.b);if(e&&q.how)F.FG.place(e,q.how,q.b);}
-  // who hides in the kiosk is there already: a second's wait let Kai run up to it, and he broke out at the edge of the picture
+  if(W.q.length&&!S.bossOn)for(const q of W.q.slice())if(S.time>=q.at+(F.ROOM&&q.b.x===0?2.6:0)&&!(F.ROOM&&(S.E.filter(e=>!e.dead).length>=(q.b.pack&&q.id==='gunner'?3:F.RM.max())||!/^(booth|top|land)$/.test(q.how)&&S.kills&&S.time-S._rmD<1))){W.q.splice(W.q.indexOf(q),1);const e=foe(S,W,q.id,q.left,q.b);if(e&&q.how)F.FG.place(e,q.how,q.b);}
+  // who hides in the kiosk or stands on the container or the landing is there already: a second's wait let Kai run up to him, and he was outside the picture
   {const l=S.E.filter(e=>!e.dead&&e.seen)[0];if(l)W.lastX=l.x;}
   if(W.lock&&free()){W.lock=null;W.go=S.time;const w=BEATS[W.next-1]&&BEATS[W.next-1].win;if(w&&!S.bossOn){W.won=S.time;const x=clamp(W.lastX||P.x+120,P.x+70,Math.max(P.x+70,Math.min(S.camX+vw-90,W.goal.x-320)));w.forEach((k,i)=>S.pk.push({k,x:x+i*115,y:FL-16,vy:0,t:0,on:true,fix:1,z:P.z}));IN.sfx('up');}}
   S.fever=0;   // no bar without a use
@@ -181,7 +181,7 @@ function wayDraw(c,o){const S=F.S,W=S&&S.way,L=IN.L();if(!W||!L)return;const u=o
     const sb=o.t0+Math.min((L.stick.offsetTop-(L.box.y-L.oy))/L.sc,L.cv.height/(L.dpr||1)/L.sc+6*u),x=cam+10*u,h2=f*1.25;c.font='900 '+f+'px monospace';c.textAlign='left';ls.forEach((a,i)=>{const y2=sb-10*u-(ls.length-i)*h2;c.fillStyle='rgba(5,3,12,.82)';c.fillRect(x,y2,c.measureText(a).width+12*u,h2+.5);c.fillStyle='#fff';c.fillText(a,x+6*u,y2+f*.98);});
   }else if(s){const yb=y,tw=row(s,'#fff',f);if((t<5.5||W.key)&&mid+tw/2+50*u<cam+vw)book(c,mid+tw/2+(W.key?34:22)*u,yb+21*u,17*u,!!W.key);}
   if(m){const [k,q,e,v]=m,word=touch||!KEY[k]?q:q+' ['+KEY[k]+']';row(word,k==='hit'?'#7dff8a':'#fff',f,v);W.word=word;if(e&&!window.PEOPLE)down(e.x,headY(e.x,e.y,e.z==null?1:e.z,e.h)-18*u,10*u,'#fff');}
-  else{W.word='';if(!s&&W.won&&t-W.won<3){const n=PL.find(q=>q.x>P.x),b=BEATS[W.next-1],g=b&&b.win&&b.win.length?'YOU WON: '+b.win.map(q=>NAME[q]).filter((a,i,q)=>q.indexOf(a)===i).join(' + ')+'. ':'ROAD CLEAR. ';row(g+(n?'NEXT: '+n.n+(wide?' '+Math.ceil((n.x-P.x)/PXM)+' m':''):'NEXT: THE DOOR'),'#ffd23a',f);}}
+  else{W.word='';if(!s&&W.won&&t-W.won<3&&!S.E.some(e=>!e.dead&&!e._hid)){const n=PL.find(q=>q.x>P.x),b=BEATS[W.next-1],g=b&&b.win&&b.win.length?'YOU WON: '+b.win.map(q=>NAME[q]).filter((a,i,q)=>q.indexOf(a)===i).join(' + ')+'. ':'ROAD CLEAR. ';row(g+(n?'NEXT: '+n.n+(wide?' '+Math.ceil((n.x-P.x)/PXM)+' m':''):'NEXT: THE DOOR'),'#ffd23a',f);}}
   /* he holds it up */
   if(W.key&&!three){const a=ease1((t-W.key)/.4),x=P.x-82*u,y=headY(P.x,P.y,P.z,P.h)+58*u-26*u*a;c.save();c.translate(x,y);c.globalAlpha=.8*a;c.strokeStyle='#ffe9a0';c.lineWidth=3*u;for(let i=0;i<10;i++){c.rotate(.628);c.beginPath();c.moveTo(30*u,0);c.lineTo((40+6*Math.sin(t*8+i))*u,0);c.stroke();}c.restore();key(c,x,y,15*u);}
   /* the goal itself: an arrow over the door when it is open */
