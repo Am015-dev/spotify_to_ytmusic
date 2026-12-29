@@ -9,30 +9,31 @@ const PL0=STREETPLACE,GS=STREETGLSL,{BK,FK,LANE}=PL0,WORDS=PL0.WORDS.map(w=>({'B
 const HUES=[[1,.66,.32],[1,.47,.12],[.66,.86,1],[.70,1,.76],[1,.07,.045],[.10,.80,1],[.13,.28,1],[1,.13,.55],[.10,1,.38],[1,.50,.07],[1,.92,.82],[1,.42,.10]];
 // one line a stretch: sky light, plain bulb, haze (linear light; all three nearly without colour), words with the colour of their tubes, colours of the shops
 const STRETCH=[
- {co:[.30,.40,.62],wa:[1,.70,.42],hz:[.020,.025,.040],w:[['HOTEL',4],['BAR',5]],h:[0,2,3]},
- {co:[.32,.38,.56],wa:[1,.70,.42],hz:[.022,.024,.036],w:[['GARAGE',9]],h:[2,0,3]},
- {co:[.34,.36,.60],wa:[1,.70,.46],hz:[.026,.023,.040],w:[['KINO',7],['RADIO',6]],h:[0,2,7]},
- {co:[.36,.38,.52],wa:[1,.68,.38],hz:[.028,.025,.034],w:[['NUDELN',4]],h:[0,3,1]},
- {co:[.28,.42,.56],wa:[1,.74,.48],hz:[.018,.028,.036],w:[['APOTHEKE',8]],h:[2,0,3]},
- {co:[.28,.38,.60],wa:[1,.74,.48],hz:[.018,.024,.040],w:[['STATION',6],['GLEIS 4',10]],h:[2,3,0]}];
+ {co:[.30,.40,.62],wa:[1,.70,.42],hz:[0.034,0.043,0.068],w:[['HOTEL',4],['BAR',5]],h:[0,2,3]},
+ {co:[.32,.38,.56],wa:[1,.70,.42],hz:[0.037,0.041,0.061],w:[['GARAGE',9]],h:[2,0,3]},
+ {co:[.34,.36,.60],wa:[1,.70,.46],hz:[0.044,0.039,0.068],w:[['KINO',7],['RADIO',6]],h:[0,2,7]},
+ {co:[.36,.38,.52],wa:[1,.68,.38],hz:[0.048,0.043,0.058],w:[['NUDELN',4]],h:[0,3,1]},
+ {co:[.28,.42,.56],wa:[1,.74,.48],hz:[0.031,0.048,0.061],w:[['APOTHEKE',8]],h:[2,0,3]},
+ {co:[.28,.38,.60],wa:[1,.74,.48],hz:[0.031,0.041,0.068],w:[['STATION',6],['GLEIS 4',10]],h:[2,3,0]}];
 const mix=(a,b,k)=>a+(b-a)*k,mx=(a,b,k)=>a.map((v,i)=>mix(v,b[i],k)),clamp=(v,a,b)=>v<a?a:v>b?b:v;
-let PP=[0],FIRE=null,BARL=2,HEADS=[];
+let PP=[0],FIRE=null,BARL=2,HEADS=[],HALO=[];
 const at=x=>{let i=0;PP.forEach((p,k)=>{if(x>=p)i=k;});const a=STRETCH[i],b=STRETCH[Math.min(i+1,5)],n=PP[i+1],k=n===undefined?0:clamp((x-n+4)/4,0,1),q=1+2.4*k*(1-k),m=(u,v)=>{const c=mx(u,v,k),l=(c[0]+c[1]+c[2])/3;return c.map(w=>Math.max(0,l+(w-l)*q));};return{co:m(a.co,b.co),wa:m(a.wa,b.wa),hz:m(a.hz,b.hz)};};   // on the way from one pair to the next it never turns grey
 // called once a picture: all light, haze and signs take their two colours from here; the fire is drawn here too
 function light(U,cx,spr){const c=at(cx);U.CO=c.co;U.WA=c.wa;U.HZ=c.hz;U.TINT=c.co.map(v=>v*.8+.06);U.AM=c.co.map(v=>v*.085+.012);U.KC=c.co.map((v,i)=>mix(v*.75+.25,c.wa[i]*.8+.2,.26)*2.0);
  for(const[x,y,z,h]of HEADS)if(x>cx-9&&x<cx+60){const w=HUES[h];spr([x,y,z],0,.26,w.map(v=>v*1.5+.25),0);spr([x,y,z],0,1.3,w.map(v=>v*.10),0);spr([x,y-.05,z],[x,.3,z],1.7,w.map(v=>v*.055),3);}   // hot core, halo, a cone in the wet air
+ for(const[x,y,z,h,w]of HALO)if(x>cx-6&&x<cx+75)spr([x,y,z],0,w,HUES[h].map(v=>v*.075),0);   // wet air round signs and signals
  if(FIRE&&Math.abs(FIRE.x-cx)<40){const T=U.T,f=FIRE,fr=x=>x-Math.floor(x);
   // one marched volume of flame and smoke (sprite 6), a small one in the cabin; the lamp of the fire flickers with it
   const fl=.80+.13*Math.sin(T*9.1)+.10*Math.sin(T*14.7+1)+.07*Math.sin(T*23+2);   // the lamp itself flickers in street-real-glsl.js
   const vol=(x,y,z,k)=>spr([x,y-.35*k,z],[x+1.0*k,y+6.8*k,z],3.7*k,[x,y,z],6,k);vol(f.x,f.y-.18,f.z,1);vol(f.x-1.75,f.y-.32,f.z+.35,.34);
   for(let i=0;i<46;i++){const h=fr(i*.618),u=fr(T*(.22+.25*h)+i*.377),w=T*(1.7+h)+i*2.4,at=u=>[f.x+(fr(i*.53)-.5)*1.3+u*u*(1.4+1.6*h)+(.10+.35*u)*Math.sin(w+u*7),f.y+.35+u*(2.6+3.0*h),f.z+.55*(fr(i*.77)-.4)+(.08+.5*u)*Math.cos(w*.8+u*6)],a=at(u),b=at(u+.012),k=Math.pow(1-u,1.4)*(.55+.45*Math.sin(T*17+i*5));spr(a,b,.005+.007*h,[9*k,2.6*k,.35*k],1);}
-  spr([f.x,f.y+.9,f.z+.3],0,3.4,[.11,.036,.006].map(v=>v*fl),0);}}
+  spr([f.x,f.y+.9,f.z+.3],0,3.4,[.07,.023,.004].map(v=>v*fl),0);}}
 function build(s,o){let sd=77;const r=()=>{sd=(Math.imul(sd,1664525)+1013904223)>>>0;let v=sd;v^=v>>>15;v=Math.imul(v,0x2c1b3c6d);v^=v>>>12;return(v>>>0)/4294967296;},R=(a,b)=>a+(b-a)*r();
- HEADS=[];let HU=0;const out=[],lamps=[],cars=[],P=o.places.map(v=>v/s),L=o.len/s,G=[],E=i=>i<5?P[i+1]:L+26;PP=P;
+ HEADS=[];HALO=[];let HU=0;const out=[],lamps=[],cars=[],P=o.places.map(v=>v/s),L=o.len/s,G=[],E=i=>i<5?P[i+1]:L+26;PP=P;
  const b=(x,y,z,k,sx,sy,sz,v,w=0,g=0,p=[0,0,0,0],ty=0,ro=.7,tl=0)=>out.push(x,y+sy/2,z,k,sx,sy,sz,r(),v,w,HU,g,p[0],p[1]||0,p[2]||0,p[3]||0,ty,tl,ro,0);
  const lamp=(x,y,z,h,p)=>lamps.push({x,y,z,c:HUES[h],p}),lit=(h,f)=>{const o=HU;HU=h;f();HU=o;};   // lit(colour, fn): the boxes fn makes shine in that colour
  const sign=(x,y,z,w,up,hu)=>lit(hu,()=>{const n=w.length,h=.5,wd=up?h+.12:h*.66*n+.4,ht=up?n*h*.92+.2:h+.1;z-=.2;b(x,y,z,3,wd,ht,.14,.03,1,3.2,[WORDS.indexOf(w),up?1:0,n,0]);b(x,y+ht*.5,z-.35,0,up?.06:wd*.7,.06,.6,.05);lamp(x,y+ht/2,z+.6,hu,9);});
- const blade=(x,y,z,w,hu)=>lit(hu,()=>{const n=w.length,ht=n*.50+.24;b(x,y,z+.72,3,.16,ht,.78,.03,1,3.2,[WORDS.indexOf(w),1,n,1]);for(const q of[.2,.8])b(x,y+ht*q,z+.17,0,.06,.06,.36,.05);lamp(x-.7,y+ht*.45,z+1.0,hu,13);});
+ const blade=(x,y,z,w,hu)=>lit(hu,()=>{const n=w.length,ht=n*.50+.24;b(x,y,z+.72,3,.16,ht,.78,.03,1,3.2,[WORDS.indexOf(w),1,n,1]);for(const q of[.2,.8])b(x,y+ht*q,z+.17,0,.06,.06,.36,.05);lamp(x-.7,y+ht*.45,z+1.0,hu,13);HALO.push([x-.2,y+ht*.5,z+.75,hu,1.1+ht*.7]);});
  const post=(x,z,d,h)=>{cars.push({x,z,yaw:d>0?0:Math.PI,k:5,c:HUES[h]});HEADS.push([x,4.86,z+d*1.33,h]);lamp(x,4.7,z+d*1.4,h,46);};
  // one house: a calm mass with a BUILT ground floor, one of four, seen from the lane: each part stands before the next (wall, frame, sill), so every edge has its light side and its shade
  const D=.045,ledge=(x,y,z,w,v,d=.5,h=.16)=>{b(x,y,z+d/2-.02,0,w,h,d,v*1.5);b(x,y-.55,z+.015,6,w,.55,.05,v);};
@@ -49,14 +50,14 @@ function build(s,o){let sd=77;const r=()=>{sd=(Math.imul(sd,1664525)+1013904223)
   // things that shine by themselves: a drinks machine at the wall, a telephone box at the kerb, a traffic light beside the lane with a second head over the road
  const drinks=(x,z)=>{b(x,0,z+.42,0,.98,1.90,.80,.16);lit(2,()=>b(x,.20,z+.83,12,.88,1.60,.03,1,1,1.5));b(x,1.90,z+.42,0,1.04,.06,.88,.10);lamp(x,1.2,z+1.5,2,17);};
  const phone=(x,z)=>{for(const e of[-1,1])for(const q of[-1,1])b(x+e*.46,0,z+q*.46,0,.07,2.25,.07,.10);for(const y of[.12,.80,1.5])for(const e of[-1,1]){b(x+e*.46,y,z,0,.035,.05,.86,.10);if(e<0)b(x,y,z-.46,0,.86,.05,.035,.10);}b(x,0,z,0,1.0,.10,1.0,.14);b(x,2.25,z,0,1.06,.34,1.06,.08);lit(3,()=>{b(x,2.18,z,4,.60,.05,.60,1,1,9);b(x-.55,2.27,z,3,.04,.28,.98,.03,1,2.4,[WORDS.indexOf('TELEFON'),0,7,1]);b(x,2.27,z+.55,3,.98,.28,.04,.03,1,2.4,[WORDS.indexOf('TELEFON'),0,7]);});b(x+.05,1.05,z-.36,0,.34,.52,.16,.05);b(x+.05,1.30,z-.27,0,.20,.10,.03,.7);b(x-.09,1.12,z-.26,0,.05,.24,.06,.02);lamp(x,1.9,z+.1,3,15);};
- const signal=x=>{const z=BK-.42,head=(z,y,h)=>{b(x-.02,y,z,0,.24,.96,.34,.035);b(x+.04,y-.08,z,0,.03,1.12,.52,.02);lit(h,()=>b(x-.15,y+.02,z,13,.03,.92,.30,.02,1,1.6));for(let i=0;i<3;i++)b(x-.24,y+.27+i*.30,z,0,.20,.02,.24,.03);lamp(x-.75,y+(h===4?.78:.18),z,h,11);};b(x,0,z,0,.13,4.7,.13,.12);b(x,0,z,0,.26,.7,.24,.10);b(x,4.55,z-1.7,0,.09,.09,3.5,.12);head(z,2.55,4);head(z-3.2,3.75,4);};
+ const signal=x=>{const z=BK-.42,head=(z,y,h)=>{b(x-.02,y,z,0,.24,.96,.34,.035);b(x+.04,y-.08,z,0,.03,1.12,.52,.02);lit(h,()=>b(x-.15,y+.02,z,13,.03,.92,.30,.02,1,1.6));for(let i=0;i<3;i++)b(x-.24,y+.27+i*.30,z,0,.20,.02,.24,.03);lamp(x-.75,y+(h===4?.78:.18),z,h,14);HALO.push([x-.3,y+.78,z,h,1.0]);};b(x,0,z,0,.13,4.7,.13,.12);b(x,0,z,0,.26,.7,.24,.10);b(x,4.55,z-1.7,0,.09,.09,3.5,.12);head(z,2.55,4);head(z-3.2,3.75,4);};
  const NEON=[['OFFEN',5],['24H',8],['BAR',7],['KAFFEE',9],['MUSIK',7],['IMBISS',4],['TAXI',9],['TEE',8],['FOTO',5],['TICKETS',6],['PFAND',10]];
  const house=(x0,x1,i,n)=>{const w=x1-x0,H_=STRETCH[i].h,sh=H_[n%3],dh=[3,0,2,0][(n+i)%4],x=(x0+x1)/2,set=[.25,.9,.4,.7][n%4],h=[17,25,14,30][(n*3+i)%4]+R(-1,2),z=HW-set,v=[.40,.24,.33,.20][(n+i)%4],t=n%4,GF=3.75;
   b(x,0,z-5,1,w-.05,h,10,v,0,0,[1]);b(x,h,z-4.7,0,w+.25,.55,10.2,v*1.2);
   ledge(x,GF,z,w-.1,v,.34,.26);for(const q of[-1,1])b(x+q*(w/2-.32),0,z+.10,0,.58,GF,.34,v*1.2);
   const k0=Math.floor(-w/2/3.3),wins=[];for(let k=k0;k<=-k0;k++){const c=(k+.5)*3.3;if(Math.abs(c)<w/2-1.0)wins.push(x+c);}   // the panes the wall's own drawing has on the first floor get a real sill and a real hood
   for(const c of wins){b(c,5.25,z+.12,0,1.75,.15,.34,v*1.5);b(c,7.52,z+.12,0,1.7,.18,.34,v*1.3);}
-  if(wins.length>1&&n%3)hang(10,wins[n%(wins.length-1)]+1.65,z,5.35);if(n%2)pane(x+w*.2,8.7,z,1.7,2.2,H_[(n+1)%3]);{const[u,h]=NEON[(n*3+i*2)%NEON.length];blade(x0+(t===2?.9:.55),GF+.75,z,u,h);}
+  if(wins.length>1&&n%3)hang(10,wins[n%(wins.length-1)]+1.65,z,5.35);if(n%2)pane(x+w*.2,8.7,z,1.7,2.2,H_[(n+1)%3]);{const[u,h]=NEON[(n*3+i*2)%NEON.length];blade(x0+(t===2?.9:.55),GF+.75+[0,1.7,.5,3.1][(n*5+i)%4],z,u,h);}
   if(t===0){   // a shop: low wall, sill, wide glass, heavy board over it, the ribs of an awning without cloth, its door
    const W2=Math.min(5,w*.46),q=x-w*.13;b(q,0,z+.26,0,W2+.3,.72,.52,v*.7);b(q,.72,z+.34,0,W2+.5,.13,.74,v*1.7);lit(sh,()=>b(q,.85,z+.03,2,W2,2.15,.06,1,1,1.0,[1]));for(const e of[-1/3,0,1/3])if(e)b(q+e*W2,.85,z+.10,0,.09,2.15,.12,.03);b(q,2.42,z+.10,0,W2,.08,.12,.03);
    for(const e of[-1,1])b(q+e*(W2/2+.22),0,z+.30,0,.44,3.1,.60,v*1.15);b(q,3.0,z+.34,0,W2+1.0,.62,.70,.09);b(q,3.62,z+.36,0,W2+1.1,.10,.80,v*1.5);
@@ -78,14 +79,14 @@ function build(s,o){let sd=77;const r=()=>{sd=(Math.imul(sd,1664525)+1013904223)
  row(-34,P[0],0);
  P.forEach((x0,i)=>{const x1=E(i),gw=i===4?11:7.4,gx=x0+(x1-x0)*(i===0?.60:i===2?.42:.55),K=STRETCH[i];G.push([gx,gw]);gap(gx,gw);row(x0,gx-gw/2,i);row(gx+gw/2,x1,i);
   sign(gx-gw/2-1.1,5.2,HW+.75,K.w[0][0],K.w[0][0].length<7,K.w[0][1]);if(K.w[1])sign(gx+gw/2+3.4,3.2,HW+.35,K.w[1][0],false,K.w[1][1]);blade(gx+gw/2+.8,6.6,HW+.2,...K.w[0]);
-  for(const q of[.22,.80]){const x=x0+(x1-x0)*q;if(Math.abs(x-gx)>gw/2)post(x,FP-.45,1,q<.5?1:2);}});
+  for(const q of[.22,.80]){const x=x0+(x1-x0)*q;if(Math.abs(x-gx)>gw/2)post(x,FP-.45,1,q<.5?[10,1,2][i%3]:2);}});
  row(L+26,L+66,5);
  // the near side of the street: dark outlines far behind the camera's back, so that the street has two sides in the depth
  for(let x=-30,i=0;x<L+60;i++){const w=R(11,17);b(x+w/2,0,16+(i%3)*1.2,11,w,R(11,22),12,.13,0,0,[.22,i]);x+=w+(i%3===1?6:.4);}
  for(let x=-22;x<L+34;x+=6)for(const[z,v]of[[BK-.15,.62],[FP-.15,.5],[FK+.15,.5]])b(x+3,-.14,z,7,5.97,.16,.30,v);
  for(let x=-22;x<L+34;x+=6)for(const z of[BK-.42,FK+.40])cars.push({x:x+3,z,yaw:x%4?0:Math.PI,k:8,c:0,r:12});
  // black shapes that pass at the edge of the picture: a post, then a low railing
- for(let x=6,i=0;x<o.goal/s;x+=13,i++){cars.push({x,z:3.75,yaw:Math.PI,k:5,c:0});{const h=[2,1,10][i%3];cars[cars.length-1].c=HUES[h];HEADS.push([x,4.86,2.42,h]);lamp(x,4.3,2.5,h,40);}   // these lamps own the light on the lane: a cone, a pool
+ for(let x=6,i=0;x<o.goal/s;x+=13,i++){cars.push({x,z:3.75,yaw:Math.PI,k:5,c:0});{const h=[10,2,10][i%3];cars[cars.length-1].c=HUES[h];HEADS.push([x,4.86,2.42,h]);lamp(x,4.3,2.5,h,30);}   // these lamps own the light on the lane: a cone, a pool
   if(i%3!==2){for(let q=1;q<6;q++)b(x+q*2.1,0,3.75,0,.06,.92,.06,.015);b(x+6.4,.90,3.75,0,11.2,.07,.09,.03);b(x+6.4,.46,3.75,0,11.2,.045,.05,.015);}else cars.push({x:x+6,z:5.3,yaw:0,k:i%2?2:0,c:0,park:1});}
  // the first fight has its lamp: a burning car at the kerb
  {const x=P[0]+14.4;FIRE={x:x+1.25,y:.98,z:-4.72,lx:x+1.2};cars.push({x,z:-4.40,yaw:.24,k:3,c:0,park:1});lamp(x+1.2,1.7,-3.5,11,95);lamp(x+1.2,2.4,-8,11,50);}
@@ -240,12 +241,12 @@ const BAKEF=sub(sub(GS.BAKEF,'vec3(q,-13.)','vec3(q,-11.4)'),'/196.','/(9.+b.w*1
 const GLOWF=sub(sub(GS.GLOWF,'else if(t==3){',`else if(t==6){   // the burning car. Flames: seven upright sheets, one behind the other, each a different moment of the worked out fire (street-cars-fire.js); smoke: a volume behind and above them
  vec3 rd=normalize(P-eye),O=(eye-c.rgb)/sd;float hl=dot(rd.xz,rd.xz),t0=-dot(O.xz,rd.xz)/hl,tt=T/sqrt(sd);vec2 fw=normalize(rd.xz),sx=vec2(-fw.y,fw.x);vec3 C=vec3(0);float tr=1.;
  for(int i=0;i<7;i++){float a=float(i),o1=(a-3.)*.17,s=t0+o1/sqrt(hl);vec3 p=O+rd*s;float ks=1.-.13*abs(a-3.)+.10*sin(a*2.4),x=dot(p.xz,sx)-(fract(a*.618+c.r)-.5)*1.25;vec2 q2=vec2(x/(2.15*ks)*(mod(a,2.)<.5?1.:-1.)-.10*p.y*p.y*.12,(p.y+.32)/(3.9*ks));if(s<.3||abs(q2.x)>.5||q2.y<0.||q2.y>1.)continue;
-  float h=heat(vec2(q2.x+.5,q2.y),tt*(21.+a*1.3)+a*11.3);h+=(nz2(vec2(x*1.9+a,p.y*1.1-tt*1.7))-.5)*.16*smoothstep(.05,.3,h);float k=smoothstep(.10,.42,h),hot=smoothstep(.40,.96,h)*(1.-.35*q2.y);vec3 e=mix(vec3(1.15,.33,.030),mix(vec3(2.5,.95,.10),vec3(6.2,3.3,.95),smoothstep(.45,1.,hot)),smoothstep(.0,.45,hot));C+=tr*e*k*.95;tr*=1.-k*.62;}
+  float h=heat(vec2(q2.x+.5,q2.y),tt*(21.+a*1.3)+a*11.3);h+=(nz2(vec2(x*1.9+a,p.y*1.1-tt*1.7))-.5)*.16*smoothstep(.05,.3,h);float k=smoothstep(.05,.36,h),hot=smoothstep(.40,.96,h)*(1.-.35*q2.y);vec3 e=mix(vec3(1.15,.33,.030),mix(vec3(2.5,.95,.10),vec3(6.2,3.3,.95),smoothstep(.45,1.,hot)),smoothstep(.0,.45,hot));C+=tr*e*k*.95;tr*=1.-k*.62;}
  float dm=length(O.xz+rd.xz*t0),L=sqrt(max(6.8-dm*dm,.0)/hl);int N=R.y>620.?26:13;float dt=2.*L/float(N),s=t0-L+dt*(.35+.3*fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00584)))));vec3 B=vec3(0);float ts=1.;
  for(int i=0;i<N;i++,s+=dt){if(s<.3||ts<.03||dt<.001)continue;vec3 p=O+rd*s;float y=p.y;if(y<.5||y>6.6)continue;p.x-=.030*y*y;float d=length(p.xz*vec2(.80,1.25)),rs=min(.55+.46*y,2.0);if(d>rs+.6)continue;
   vec4 b=n3(vec3(p.x,y*.80-tt*.62,p.z)*.33+c.b),b2=n3(vec3(p.x,y*.85-tt*.85,p.z)*1.05+7.+(b.xyz-.5)*.6);
-  float a=smoothstep(.05,.70,(rs-d)*.75+(b.y-.5)*2.4+(b2.x-.5)*1.0-.10)*smoothstep(rs+.6,rs-.2,d)*smoothstep(1.0,2.4,y+(b.x-.5)*1.2)*(1.-smoothstep(4.6,6.5,y));
-  if(a>.002){float up=n3(vec3(p.x,(y-.40)*.80-tt*.62,p.z)*.33+c.b).y,sh=clamp(.42+(b.y-up)*3.2+(b2.x-.5)*.8,0.,1.);vec3 g=vec3(.0065,.0062,.0070)*(.5+sh)+vec3(1.,.40,.09)*.30*exp(-max(y-1.5,0.)*1.05)*sh*sh;float k=1.-exp(-a*dt*3.6);B+=ts*g*k;ts*=1.-k;}}   // dark billows, only their undersides take the fire's light
+  float rid=1.-abs(2.*b2.x-1.),a=smoothstep(.10,.46,(rs-d)*.70+(b.y-.5)*3.6+(b2.x-.5)*1.5-.16-.16*max(y-1.8,0.)*rid)*smoothstep(rs+.6,rs-.2,d)*smoothstep(1.0,2.4,y+(b.x-.5)*1.2)*(1.-smoothstep(4.6,6.5,y));
+  if(a>.002){float up=n3(vec3(p.x,(y-.40)*.80-tt*.62,p.z)*.33+c.b).y,sh=clamp(.42+(b.y-up)*3.2+(b2.x-.5)*.8,0.,1.);vec3 g=vec3(.034,.036,.043)*(.12+1.5*sh)+vec3(1.,.36,.07)*.62*exp(-max(y-1.3,0.)*1.5)*sh*sh*sh;float k=1.-exp(-a*dt*3.6);B+=ts*g*k;ts*=1.-k;}}   // dark billows, only their undersides take the fire's light
  C+=tr*B;tr*=ts;float fe=smoothstep(1.,.80,abs(q.y))*smoothstep(1.,.86,q.x);o=vec4(C*fe,(1.-tr)*fe);}else if(t==3){`),'void main(){',`uniform vec3 eye;uniform vec2 R;uniform sampler2D FL;float nz2(vec2 p){return textureLod(NZ,p*.35,0.).z;}
 float heat1(vec2 u,float k){vec2 g=vec2(mod(k,8.),floor(k/8.));return textureLod(FL,(g+vec2(clamp(u.x,.012,.988),clamp(u.y,.008,.992)))/vec2(8.,5.),0.).r;}
 float heat(vec2 u,float f){f=mod(f,40.);float k=floor(f);return mix(heat1(u,k),heat1(u,mod(k+1.,40.)),f-k);}
