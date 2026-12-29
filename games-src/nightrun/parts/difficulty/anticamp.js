@@ -12,7 +12,7 @@
    STRIKE      Easy/Normal: the column strike needs 6 s still (was 3.5-5) unless camping, telegraphs >= 1.2 s on the beat, the first of a stage only scorches, later ones cost 1 hull, never 2, and none
                while collecting or (not camping) shooting at a lined-up target. Hard tiers keep the old strike. Test: nightrun/anticamp-test.js. */
 if(RET.anticamp===undefined)RET.anticamp=!/[?&]anticamp=0/.test(location.search);
-const AC=window.AC={get on(){return!!RET.anticamp;},LEFT:.25,WIN:6,SD:40,TELL:.8,GAP:120,HOLD:.45,
+const AC=window.AC={get on(){return!!RET.anticamp;},get LEFT(){return window.PFAR&&PFAR()?.12:.25;},WIN:6,SD:40,TELL:.8,GAP:120,get HOLD(){return window.PFAR&&PFAR()?.3:.45;},
   buf:[],acc:0,lv:0,cd:2,fl:0,tells:[],sw:[],lastFire:-9,sc:null,col:null,hinted:0,
   stat:{flush:0,rear:0,dive:0,sweep:0,held:0,camp:0,live:0,ex:0},
   per(){return{easy:3.4,normal:2.6,hard:2.2,vhard:2,legend:1.8}[SET.diff]||2.6;},
@@ -77,4 +77,4 @@ NR.on('kill',d=>{const e=d&&d.e;if(!AC.on||!G||!G.live||G.dead||!e||d.boss||e.ty
 if(window.MM){const w0=MM.win;MM.win=function(){const w=w0.call(this);return AC.on&&AC.soft()&&AC.lv<=.5?Math.max(w,6):w;};}   // Easy/Normal: the strike is a last resort after 6 s still
 HOOK['DMG.hit'](h=>function(d,b,e){const v=h.apply(this,arguments);if(!AC.on||!G||!G.live)return v;return v*AC.reachK(b,e);});
 if(window.ABIL){const g0=ABIL.gain;ABIL.gain=function(v){return g0.call(this,AC.on?v*AC.payK():v);};}
-DRAW.extra.push(function(t){try{AC.draw(t);}catch(err){}});
+DRAW.mark(function(t){try{AC.draw(t);}catch(err){}});
