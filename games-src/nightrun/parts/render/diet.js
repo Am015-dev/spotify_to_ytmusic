@@ -85,9 +85,9 @@ if(DIET.on){
     banner(t,w,h,k);ctx.restore();};
   DIET.hudL=function(t){const D=DISTRICTS[G.di],ku=HKL;ctx.save();LOG();
     const cn=(ax,ay,f)=>{if(ku===1){f();return;}ctx.save();ctx.translate(ax,ay);ctx.scale(ku,ku);ctx.translate(-ax,-ay);f();ctx.restore();};
-    const soft=(x,y,w,h)=>{const g=ctx.createRadialGradient(x+w/2,y+h/2,0,x+w/2,y+h/2,w*.62);g.addColorStop(0,'rgba(6,3,14,.62)');g.addColorStop(1,'rgba(6,3,14,0)');ctx.save();ctx.translate(x+w/2,y+h/2);ctx.scale(1,h/w);ctx.translate(-x-w/2,-y-h/2);ctx.fillStyle=g;ctx.fillRect(x-w*.2,y-w*.2,w*1.4,w*1.4);ctx.restore();};   // W329: no boxed plate on PC: a soft dark falloff (no edge) keeps the type readable over the city
-    cn(0,0,()=>{soft(0,0,190,62);ctx.font='700 24px "Chakra Petch",sans-serif';ctx.fillStyle='#fff';ctx.textAlign='left';ctx.shadowColor=D.a;ctx.shadowBlur=12;ctx.fillText(String(G.score).padStart(8,'0'),20,38);ctx.shadowBlur=0;});
-    cn(0,H,()=>{const y0=H-62;soft(0,y0-4,touchUI?140:250,60);ctx.shadowColor=D.a;ctx.shadowBlur=6;const by=y0+36;ctx.textAlign='left';ctx.font='11px "Share Tech Mono",monospace';ctx.fillStyle='#dcd8f6';
+    const plate=(x,y,w,h,x1,y1)=>{const g=ctx.createLinearGradient(x,y,x1,y1);g.addColorStop(0,'rgba(5,3,12,.86)');g.addColorStop(.7,'rgba(5,3,12,.74)');g.addColorStop(1,'rgba(5,3,12,0)');ctx.fillStyle=g;ctx.fillRect(x,y,w,h);};   // a dark ground that ends softly: signs of the street stood in the middle of the numbers
+    cn(0,0,()=>{plate(0,0,W/ku,66,0,66);ctx.font='700 24px "Chakra Petch",sans-serif';ctx.fillStyle='#fff';ctx.textAlign='left';ctx.shadowColor=D.a;ctx.shadowBlur=12;ctx.fillText(String(G.score).padStart(8,'0'),20,38);ctx.shadowBlur=0;});
+    cn(0,H,()=>{const y0=H-62;plate(0,y0+8,touchUI?170:310,54,touchUI?170:310,y0+8);ctx.shadowColor=D.a;ctx.shadowBlur=6;const by=y0+36;ctx.textAlign='left';ctx.font='11px "Share Tech Mono",monospace';ctx.fillStyle='#dcd8f6';
       ctx.fillText('HULL',20,y0+26);pips(20,by-8,Math.min(16,88/P.max)-4,8,4);
       if(!touchUI){   // W324: with the touch buttons on screen they own the dash / EMP state (ring + count); the panel does not repeat it
       ctx.fillStyle='#dcd8f6';ctx.fillText('DASH',122,y0+26);ctx.fillStyle='#ffffff1a';ctx.fillRect(122,by-8,36,8);ctx.fillStyle=P.dashCd<=0?D.a:'#ffffff40';ctx.fillRect(122,by-8,36*(1-clamp(P.dashCd,0,1)),8);

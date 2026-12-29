@@ -23,11 +23,26 @@ def mat(name, hexc, ident=.5, brick=0, rough=.8, noise=.18, em=0):
     co = N('CombineXYZ')
     for o, i in ((0, 0), (2, 1)): q = N('Math'); q.operation = 'MULTIPLY_ADD'; q.inputs[1].default_value = .5; q.inputs[2].default_value = .5; l.new(sp.outputs[o], q.inputs[0]); l.new(q.outputs[0], co.inputs[i])
     co.inputs[2].default_value = ident; e2 = N('Emission'); l.new(co.outputs[0], e2.inputs['Color']); o = N('OutputMaterial'); l.new((e if em else d).outputs[0], o.inputs[0]); ps = N('SeparateXYZ'); l.new(g.outputs['Position'], ps.inputs[0]); dp = N('Math'); dp.operation = 'MULTIPLY_ADD'; dp.inputs[1].default_value = -1 / 5.6; dp.inputs[2].default_value = 3.2 / 5.6; l.new(ps.outputs[1], dp.inputs[0]); e3 = N('Emission'); l.new(dp.outputs[0], e3.inputs['Color']); m['e3'] = e3.name   # how far out of the wall: 0 = 3.2 m inside, 1 = 2.4 m out
-    m['d'] = (e if em else d).name; m['e2'] = e2.name; m['o'] = o.name; MATS[name] = m; return name
+    m['d'] = (e if em else d).name; m['e2'] = e2.name; m['o'] = o.name; MATS[name] = m; HEX[name] = [hexc, ident, em]; return name
+# NEAR: what the nearest houses are really built from (near.json): b box, f wall front, h hole with its sides, d disc; no letters, studs or lines, they stay picture
+NEAR = []; HEX = {}; REC = 1
+def rec(k, m, *a):
+    if REC: NEAR[-1].append([k, m] + [round(x * 100) for x in a])
+def quiet(f):
+    def g(*a, **k):
+        global REC
+        was, REC = REC, 0
+        try: return f(*a, **k)
+        finally: REC = was
+    return g
 def add(m, v, f): V, F = GEO.setdefault(m, ([], [])); k = len(V); V += [(x + OX, -y, z + OZ) for x, z, y in v]; F += [tuple(k + i for i in q) for q in f]
-def box(m, x0, x1, z0, z1, y0, y1): add(m, [(x, z, y) for x in (x0, x1) for z in (z0, z1) for y in (y0, y1)], [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)])
+def box(m, x0, x1, z0, z1, y0, y1):
+    if min(x1 - x0, z1 - z0) > .045 and not (y0 >= 0 and y1 - y0 < .1): rec('b', m, x0, x1, z0, z1, y0, y1)
+    add(m, [(x, z, y) for x in (x0, x1) for z in (z0, z1) for y in (y0, y1)], [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)])
 def cyl(m, x, z0, z1, y, r, n=14): add(m, [(x + r * math.cos(i * 6.2832 / n), z, y + r * math.sin(i * 6.2832 / n)) for z in (z0, z1) for i in range(n)], [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)] + [tuple(range(n, 2 * n))])
-def disc(m, x, z, r, y0, y1, n=24): add(m, [(x + r * math.cos(i * 6.2832 / n), z + r * math.sin(i * 6.2832 / n), y) for y in (y0, y1) for i in range(n)], [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)] + [tuple(range(n, 2 * n))])
+def disc(m, x, z, r, y0, y1, n=24):
+    if r > .1 and (y0 < -.3 or y1 - y0 > .12): rec('d', m, x, z, r, y1)
+    add(m, [(x + r * math.cos(i * 6.2832 / n), z + r * math.sin(i * 6.2832 / n), y) for y in (y0, y1) for i in range(n)], [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)] + [tuple(range(n, 2 * n))])
 def P(*a): PARTS[-1].append([a[0]] + [round(x, 2) for x in a[1:]])
 def solid(m, x0, x1, z0, z1, y0, y1): box(m, x0, x1, z0, z1, y0, y1); P('b', x0, x1, z0, z1, y0, y1)
 def ledge(m, x0, x1, z, h, y, studs=1):
@@ -38,7 +53,7 @@ COL = [mat('c%d' % i, h) for i, h in enumerate((0xc8281e, 0x1f62b0, 0xf2b411, 0x
 panes = []
 def hole(x0, x1, z0, z1, deep, back=None, frame=WHT, fw=.12, bars=(1, 1), lit=0, wall=WALL):
     """a window that is set in: frame, bars, a dark room with a curtain or things, and a pane only the mask sees"""
-    box(back or ROOM, x0, x1, z0, z1, -deep - .1, -deep); panes.append((x0 + fw, x1 - fw, z0 + fw, z1 - fw, OX, OZ))
+    quiet(box)(back or ROOM, x0, x1, z0, z1, -deep - .1, -deep); rec('h', back or ROOM, x0, x1, z0, z1, -deep, 0); panes.append((x0 + fw, x1 - fw, z0 + fw, z1 - fw, OX, OZ))
     for a, b, c, d in ((x0, x0 + fw, z0, z1), (x1 - fw, x1, z0, z1), (x0, x1, z0, z0 + fw), (x0, x1, z1 - fw, z1)): box(frame, a, b, c, d, -.22, -.1 + .012 * (b - a > d - c))
     for i in range(1, bars[0]): x = x0 + (x1 - x0) * i / bars[0]; box(frame, x - .04, x + .04, z0, z1, -.2, -.12)
     for i in range(1, bars[1]): z = z0 + (z1 - z0) * i / bars[1]; box(frame, x0, x1, z - .04, z + .04, -.2, -.12)
@@ -48,8 +63,8 @@ def face(m, z0, z1, holes, x0=-5, x1=5, y=0):
     zs = sorted({z0, z1, *[h[2] for h in holes], *[h[3] for h in holes]})
     for a, b in zip(zs, zs[1:]):
         x = x0
-        for h in sorted(h for h in holes if h[2] <= a and h[3] >= b): box(m, x, h[0], a, b, y - .5, y); x = h[1]
-        box(m, x, x1, a, b, y - .5, y)
+        for h in sorted(h for h in holes if h[2] <= a and h[3] >= b): quiet(box)(m, x, h[0], a, b, y - .5, y); h[0] > x and rec('f', m, x, h[0], a, b, y, y); x = h[1]
+        quiet(box)(m, x, x1, a, b, y - .5, y); x1 > x and rec('f', m, x, x1, a, b, y, y)
 def room(x0, x1, z0, z1):
     q = R.random(); c = R.choice([CREAM, CW, RED, GRN, ORG, BLU])
     if q < .55: w = (x1 - x0) * R.uniform(.16, .3); [box(c, a, b, z0, z1, -.42, -.36) for a, b in ((x0, x0 + w), (x1 - w, x1))]
@@ -90,12 +105,13 @@ def shop(z1, wins, doors, m, awn=None, awy=1.6, sign=None, sz=None, back=CREAM, 
             for i in range(n): p, q = a + (b - a) * i / n, a + (b - a) * (i + 1) / n; m_ = c1 if i % 2 else c2; add(m_, [(p, zt, 0), (q, zt, 0), (q, zb, awy), (p, zb, awy)], [(0, 1, 2, 3)]); box(m_, p, q, zb - .28, zb, awy - .04, awy); disc(m_, (p + q) / 2, zb - .28, (q - p) / 2, awy - .03, awy + .02, 14)
             P('a', a, b, zb - .45, zt, 0, awy, zb)
 F5 = {'A': '0111010001111111000110001', 'B': '1111010001111101000111110', 'C': '0111110000100001000001111', 'E': '1111110000111101000011111', 'F': '1111110000111101000010000', 'I': '0010000100001000010000100', 'K': '1000110010111001001010001', 'N': '1000111001101011001110001', 'O': '0111010001100011000101110', 'R': '1111010001111101001010001', 'S': '0111110000011100000111110', 'T': '1111100100001000010000100', 'L': '1000010000100001000011111', 'H': '1000110001111111000110001', 'U': '1000110001100011000101110', 'P': '1111010001111101000010000', 'Z': '1111100010001000100011111', 'M': '1000111011101011000110001', 'Ö': '0101001110100011000101110', 'G': '0111110000100111000101111', 'W': '1000110001101011101110001', 'D': '1111010001100011000111110', ' ': '0' * 25}
+@quiet
 def letters(m, x0, x1, z, h, y, word):
     p = min(h / 5, (x1 - x0) / (len(word) * 6)); x = (x0 + x1) / 2 - len(word) * 3 * p + p / 2
     for ch in word: [box(m, x + (i % 5) * p, x + (i % 5 + 1) * p, z + h - (i // 5 + 1) * h / 5, z + h - (i // 5) * h / 5, y, y + .07) for i in range(25) if F5[ch][i] == '1']; x += 6 * p
-def body(h, m=WALL): P('m', -5, 5, 0, h, -8, 0); box(m, -5, 5, 0, h, -2, -1.6); box(TILE, -5, 5, h, 20, -2.4, -2)
+def body(h, m=WALL): P('m', -5, 5, 0, h, -8, 0); quiet(box)(m, -5, 5, 0, h, -3.4, -3.1); quiet(box)(TILE, -5, 5, h, 20, -2.4, -2)   # at -1.6 it stood before every shop room: the windows were white patches
 def chimney(x, z0, z1, m=WALLS): solid(m, x - .45, x + .45, z0, z1, -3.2, -2.3 if 0 else -1.4); solid(STONE, x - .6, x + .6, z1, z1 + .25, -3.3, -1.3); [cyl(ORG, x + d, z1 + .25, z1 + .7, -2.2, .15) for d in (-.22, .22)]
-def house(i): global OX, OZ; OX, OZ = -15 + i % 4 * 10, (1 - i // 4) * 20; PARTS.append([])
+def house(i): global OX, OZ; OX, OZ = -15 + i % 4 * 10, (1 - i // 4) * 20; PARTS.append([]); NEAR.append([])
 # 0 toy shop under a stepped gable
 house(0); body(13.2, WALLS); shop(4.2, [(-4.4, -1.1), (1.3, 4.4)], [(-.8, 1., RED)], WALLS, [(-4.6, -.95, RED, CW), (1.15, 4.6, RED, CW)], sign=(-4.6, 4.6, BLU, YEL, 'SPIELZEUG'), back=CREAM); ledge(STONE, -5, 5, 4.2, .3, .35)
 floors(WALLS, 4.5, 3, 2.9, [-3.2, 0, 3.2], 1.5, 1.8, lintel=RED, box_=.5); steps = [(5, 13.2, 14.3), (3.9, 14.3, 15.5), (2.8, 15.5, 16.7), (1.7, 16.7, 17.9), (.8, 17.9, 18.8)]
@@ -151,7 +167,8 @@ for x in (-4.5, -1.6, 1.6, 4.5): cyl(WHT, x, 1.6, 11.6, .55, .42, 20); [box(WHT,
 solid(WHT, -5, 5, 12, 12.9, 0, 1.2); letters(DK, -3.6, 3.6, 12.2, .45, 1.2, 'STADTHAUS'); solid(WHT, -5.2 + .2, 5, 12.9, 13.1, 0, 1.4); add(WALL, [(-4.6, 13.1, .9), (4.6, 13.1, .9), (0, 15.6, .9)], [(0, 1, 2)])
 for s in (-1, 1): add(WHT, [(s * 5, 13.1, 1.3), (s * 4.2, 13.1, 1.3), (0, 15.4, 1.3), (0, 15.95, 1.3), (s * 5, 13.1, .8), (s * 4.2, 13.1, .8), (0, 15.4, .8), (0, 15.95, .8)], [(0, 1, 2, 3), (4, 5, 6, 7), (0, 3, 7, 4), (1, 2, 6, 5)])
 disc(YEL, 0, 14.1, .55, .9, 1.05); P('g', 5., 13.1, 15.95, -4, 1.2); cyl(METAL, 0, 15.9, 19.6, -1, .06); P('b', -.05, .05, 15.9, 19.6, -1.05, -.95); box(RED, .05, 2.1, 18.3, 19.5, -1.02, -.98); P('b', .05, 2.1, 18.3, 19.5, -1.02, -.98)
-OX = OZ = 0
+OX = OZ = 0; json.dump({'m': HEX, 'h': NEAR}, open(out + '/near.json', 'w'), separators=(',', ':')); print('near', [len(q) for q in NEAR])
+if len(sys.argv) > 4: sys.exit()   # a fourth word: only near.json
 for m, (v, f) in GEO.items(): me = bpy.data.meshes.new(m); me.from_pydata(v, [], f); me.validate(); me.materials.append(MATS[m]); o = bpy.data.objects.new(m, me); sc.collection.objects.link(o)
 gl = []
 for p in panes: x0, x1, z0, z1, ox, oz = p[:6]; y = p[6] if len(p) > 6 else -.21; gl.append([(x0 + ox, -y, z0 + oz), (x1 + ox, -y, z0 + oz), (x1 + ox, -y, z1 + oz), (x0 + ox, -y, z1 + oz)])
