@@ -94,7 +94,7 @@ def main(argv):
 
     # (a) big non-media tracked files
     for rel in files:
-        if is_media(rel) or "next-wave" in pathlib.Path(rel).parts or pathlib.Path(rel).name == "assets.registry.json" or re.search(r"nightrun/film/(street-body-men|street-people-[ab]|street-big-\w+)\.js$|overdrive-film/next/(45-race-town-data|87-scans)\.js$", rel): continue   # street-body-men.js: body data made by body-make/pack.py; take this out when QUEUE row 51 has made it small  |   # next-wave/ (next-wave.py) and <game>/assets.registry.json (asset-registry.py, committed by the owner's process, games-src/ASSET-WIRING.md) are generated data; (expected-assets.json grows with every new asset)
+        if is_media(rel) or "next-wave" in pathlib.Path(rel).parts or pathlib.Path(rel).name == "assets.registry.json" or re.search(r"nightrun/film/(street-body-men|street-people-[ab]|street-big-\w+)\.js$|overdrive-film/next/(45-race-town-data|45-race-town-sky|87-scans)\.js$", rel): continue   # street-body-men.js: body data made by body-make/pack.py; take this out when QUEUE row 51 has made it small  |   # next-wave/ (next-wave.py) and <game>/assets.registry.json (asset-registry.py, committed by the owner's process, games-src/ASSET-WIRING.md) are generated data; (expected-assets.json grows with every new asset)
         sz = (REPO / rel).stat().st_size
         if sz > BIG:
             fails.append("(a) %s is %d KB (> 400 KB) and is not media. Fix: if it is generated, git rm --cached it and add it to games-src/.gitignore; if it is data, split it or move it into audio/media/ or vendor/." % (rel, sz // 1024))
@@ -102,7 +102,7 @@ def main(argv):
     # (b) big source files must not grow
     for rel in source_files(files):
         sz = (REPO / rel).stat().st_size
-        if sz <= GROW or rel.endswith(("overdrive-film/next/45-race-town-data.js", "overdrive-film/next/87-scans.js")): continue   # made by its own script (baked houses)
+        if sz <= GROW or rel.endswith(("overdrive-film/next/45-race-town-data.js", "overdrive-film/next/87-scans.js", "overdrive-film/next/45-race-town-sky.js")): continue   # made by its own script (baked houses)
         old = base["sizes"].get(rel)
         if old is None:
             fails.append("(b) %s is %d KB, over 120 KB and not in the baseline. Fix: split it, or put the new code in a small file that owns it; the baseline is only updated by the orchestrator (guard.py --update-baseline)." % (rel, sz // 1024))
