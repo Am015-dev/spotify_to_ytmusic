@@ -5,7 +5,7 @@ import bpy, numpy as np, kit, figures
 from mathutils import Matrix, Vector
 name, out, what = sys.argv[1], sys.argv[2], (sys.argv + ['all'])[3]; os.makedirs(out, exist_ok=True); T0 = time.time(); kit.rnd.seed(sum(map(ord, name))); bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene; sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'; cy.use_denoising = True; cy.max_bounces = 4; sc.render.threads_mode = 'FIXED'; sc.render.threads = 2; sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'
-mats = [kit.material(k) for k in kit.KINDS]; F = kit.Fig(); J = figures.ALL[name](F); hi = kit.to_mesh(F, 'hi', mats); print(name, 'triangles high', sum(len(p.vertices) - 2 for p in hi.data.polygons), round(time.time() - T0, 1), 's')
+mats = [kit.material(k) for k in kit.KINDS]; F = kit.Fig(); J = figures.ALL[name](F); kit.crumple(F, .84 if name in ('cultist', 'archer', 'brute', 'digger', 'newt', 'fiend', 'chief') else .9 if name in ('fighter', 'cleric', 'paladin', 'rogue', 'wizard') else 1, J['head']); hi = kit.to_mesh(F, 'hi', mats); print(name, 'triangles high', sum(len(p.vertices) - 2 for p in hi.data.polygons), round(time.time() - T0, 1), 's')
 MON = name not in ('fighter', 'cleric', 'paladin', 'rogue', 'wizard')
 def lamp(kind, at, to, e, col, size): L = bpy.data.lights.new('l', kind); L.energy = e; L.color = col; L.size = size; o = bpy.data.objects.new('l', L); o.location = at; o.rotation_euler = (Vector(to) - Vector(at)).to_track_quat('-Z', 'Y').to_euler(); sc.collection.objects.link(o); return o
 def stage():   # the torch on the upper left in front, the cold crack in the roof behind on the right: as in real3d.js

@@ -281,14 +281,13 @@ K_.dog=(M,p)=>{const O=new Float32Array(18*12),put=(b,R,f,t)=>{const q=sub(t,ap(
 if(typeof location!=='undefined'&&/[?&]street=new/.test(location.search)&&window.STREETCAST){const L=['guard','heavy','sninja','shound','bigheavy'],idle=window.requestIdleCallback||(f=>setTimeout(f,120)),next=()=>{const k=L.shift();if(k){STREETCAST.build(k);idle(next);}};setTimeout(()=>idle(next),1500);}
 })();
 /* ---------- ?shot=1: the same five as smooth bodies in flat colours (data: street-big-<who>.js, made by body-make/big.py). Bones, places and reach stay as above ----------
-   The pane of the shield is half clear: colour number 1.25 in the rough place; points are left out in a fine even pattern, so that the man is seen behind it without a second pass. */
+   The pane of the shield is half clear: colour number 1.25 in the rough place; the card fills only a share of the samples of each point (alpha to coverage, avenue-street.js), so that the man is seen behind it without a second pass and without a grid of dots. */
 (function(){
 if(!/[?&]shot=1/.test(location.search))return;
 const B=window.STREETBODY,G=window.STREETGLSL,D=window.STREETBIG||{},m='void main(){if(flip<0.&&P.y<0.)discard;';
 if(!G.FIGF.includes(m))throw Error('street-body-big: text of avenue-street-glsl.js has changed');
-G.FIGF=G.FIGF.replace(m,`void pane(){vec3 V=normalize(eye-P);float s=Q.y*.8+Q.z,f=pow(1.-abs(dot(normalize(N),V)),3.),e=smoothstep(.150,.20,abs(Q.z+.671))*.30,sc=smoothstep(.030,.0,abs(fract(s*7.3+.13*sin(Q.y*19.))-.5))*step(.62,fract(sin(floor(s*7.3)*41.7)*91.3))*smoothstep(.1,.5,fract(Q.y*2.7+s)),dr=smoothstep(.80,.95,nz(Q.yz*7.).z),g=.10*smoothstep(.05,.0,abs(fract(s*.8+.15)-.5)-.03)+.45*sc,c=.05+g+e+.35*f+.18*dr+.4*hit+.10*dang;
- ivec2 i=ivec2(gl_FragCoord.xy)&3;int t=(i.x^i.y)&1,h=((i.x^i.y)>>1)&1;float d=(float(t*8+(i.y&1)*4+h*2+(i.y>>1))+.5)/16.;if(c<d)discard;
- o=vec4(fog(min(col.rgb*(.35+1.3*g+.8*e)*(1.-dim)*1.1+vec3(1.,.08,.03)*dang*.8+hit*vec3(.10,.22,.30),vec3(.55,.80,1.05)),P),1);}   // glass never burns out white
+G.FIGF=G.FIGF.replace(m,`void pane(){vec3 V=normalize(eye-P);float s=Q.y*.8+Q.z,f=pow(1.-abs(dot(normalize(N),V)),3.),e=smoothstep(.150,.20,abs(Q.z+.671))*.30,sc=smoothstep(.030,.0,abs(fract(s*7.3+.13*sin(Q.y*19.))-.5))*step(.62,fract(sin(floor(s*7.3)*41.7)*91.3))*smoothstep(.1,.5,fract(Q.y*2.7+s)),dr=smoothstep(.80,.95,nz(Q.yz*7.).z),g=.10*smoothstep(.05,.0,abs(fract(s*.8+.15)-.5)-.03)+.45*sc,c=.46+g+e+.35*f+.18*dr+.4*hit+.10*dang;
+ o=vec4(fog(min(col.rgb*(.35+1.3*g+.8*e)*(1.-dim)*1.1+vec3(1.,.08,.03)*dang*.8+hit*vec3(.10,.22,.30),vec3(.40,.62,.82)),P),min(c,1.));}   // glass never burns out white
 void main(){if(flip<0.&&P.y<0.)discard;if(col.a>1.1&&col.a<1.4){pane();return;}`);
 const M=q=>({J:[q.J[0],q.J[1],-q.J[2]],K:[q.K[0],q.K[1],-q.K[2]],A:[q.A[0],q.A[1],-q.A[2]]}),h={J:[-.225,.705,.135],K:[-.395,.345,.143],A:[-.345,.085,.1485]},f={J:[.225,.715,.165],K:[.205,.415,.168],A:[.295,.085,.1815]};
 for(const k in D)B[k]=lib=>{const b=STREETMARKS(D[k]),v=b.v;for(let i=9;i<v.length;i+=16)if(v[i]===29)v[i]=1.25;const r={v,n:b.n,nf:b.nf,o:{}};if(!D[k].way)r.dog=[h,M(h),f,M(f)];else{r.o=Object.assign({},lib.T[k],D[k].way);r.rig=lib.rigOf(r.o);}return r;};

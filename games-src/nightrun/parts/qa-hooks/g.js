@@ -298,7 +298,7 @@ const WP={eq:['pulse',null],lv:{},xp:{},pl:{pulse:1},vc:0,open:false,bl:[],mn:[]
         for(const e of G.en){if(!this.tgt(e)||G.t-(e.ob||-9)<.28)continue;if(Math.hypot(e.x-b.x,e.y-b.y)<e.r+12){e.ob=G.t;this.hurtE(e,dm,'orbit');burst(b.x,b.y,WPD.orbit.c,2,120,.2);}}}}
     else this.bl.length=0;
     if(!ids.includes('mine'))this.mn.length=0;
-    for(let i=this.mn.length-1;i>=0;i--){const m=this.mn[i];m.t+=dt;m.x+=m.vx*dt;let go=m.t>7||m.x>W+20;
+    for(let i=this.mn.length-1;i>=0;i--){const m=this.mn[i],q=window.GUNS&&GUNS.on&&GUNS.near(m.y);m.t+=dt;m.x+=m.vx*dt;if(q){m.y+=clamp((q.y-m.y)*4,-160,160)*dt;if(m.x>q.x)m.x=q.x;}let go=m.t>7||m.x>W+20;
       if(!go&&m.t>.35)for(const e of G.en){if(this.tgt(e)&&Math.hypot(e.x-m.x,e.y-m.y)<e.r+(window.GUNS&&GUNS.on?40:16)){go=2;break;}}
       if(go){this.mn.splice(i,1);if(go===2)this.boom(m);}}},
   drawWorld(t){if(!G||!G.live||G.dead)return;const c=ctx;
