@@ -31,6 +31,7 @@ const BOT = (o) => {
   ups();
   const keepPw = () => { if (!late) return; for (const k of ['drum', 'tempo', 'slow', 'mag', 'tri']) if (!m.PW.on(k)) { try { m.PW.give(k); } catch (e) { } } };
   const H = Object.assign({ home: 220, dMin: .18, dMax: .2, xtra: .7, miss: .1, blind: .4, look: 260, noise: 8, dash: .4, emp: 4, empR: 150, aimErr: 38, retarget: .45, lapseEvery: 30, lapse: 1 }, o.hp || {});
+  const gates = o.gates !== false && !!(window.PFAR && PFAR());
   const pol = o.policy || 'hold', sqm = new Map(); let mode = -1, sw = 0;
   const hist = []; let delay = H.dMin + rnd() * (H.dMax - H.dMin), blindUntil = -1, wasThreat = false, lapseAt = H.lapseEvery * (.5 + rnd()), lapseUntil = -1, aimY = 270, aimT = -9, nx = 0, ny = 0, nT = -9, hold = null;
   const snap = () => { const G = m.G; return { t: G.t, px: m.P.x, py: m.P.y, eb: G.eb.map(b => [b.x, b.y, b.vx, b.vy]), en: G.en.map(e => [e.type, e.x, e.y, e.r, e.gy, e.gap]) }; };
@@ -73,6 +74,11 @@ const BOT = (o) => {
       push = !!f && (pol === 'push' || (!aimed && (hard ? P.hp >= 3 && ready : P.hp >= 2)));
       if (push) { tx = Math.max(H.home, Math.min(f.x - 100, 700)); aimY = f.y + gauss() * H.aimErr * .5; XW = .5; }
     }
+    // a boss gate, played as its hint says, .6 s after it went up (GATES=0: ignored, as before 29 Dec; the old view stays as it was): fly to the node or medic, EMP or ram the plate, parry the orb
+    let gDash = false, gEmp = false; const bp = gates && G.boss && G.boss.bp, bg = bp && bp.g, gt = gates && BM ? BM.target() : null, bgT = bg && bg.up && G.t - bg.tu > .6;
+    if (gt && (bgT || !bg || !bg.up)) { aimY = gt.y; PULL = 2; }
+    if (bgT && bg.m === 'emp') { if (P.emp > 0) gEmp = true; else if (P.dashCd <= 0) { aimY = G.boss.y; tx = PMAXX(); PULL = 2; XW = 1; gDash = P.x > PMAXX() - 55 && Math.abs(P.y - G.boss.y) < 60; } }
+    if (bgT && bg.m === 'parry' && bg.orb && !bg.orb.back && Math.hypot(bg.orb.x - P.x, bg.orb.y - P.y) < 100) gDash = P.dashCd <= 0 && rnd() < .4;
     const md = push ? 1 : 0; if (md !== mode) { if (mode >= 0) sw++; mode = md; }
     const cur = B && (B.live || B.now); if (cur) { const c = sqm.get(cur.id) || [0, 0]; c[md]++; sqm.set(cur.id, c); }
     const hk = pickHp(); if (hk) { tx = hk.x; aimY = hk.y; PULL = 1.2; XW = .6; } let bc = 1e18, bx = P.x, by = P.y, c0 = 0;
@@ -83,7 +89,7 @@ const BOT = (o) => {
     if (G.t < blindUntil) { bx = P.x; by = P.y; }
     const near = S.eb.some(b => Math.hypot(b[0] + b[2] * .08 - S.px, b[1] + b[3] * .08 - S.py) < 30 && b[0] - S.px < H.look);
     let cnt = 0; for (const b of G.eb) if (Math.hypot(b.x - P.x, b.y - P.y) < H.empR) cnt++;
-    return { bx: bx + nx, by: by + ny, dash: near && P.dashCd <= 0 && G.t > blindUntil && rnd() < H.dash * .5, emp: P.emp > 0 && cnt >= H.emp };
+    return { bx: bx + nx, by: by + ny, dash: gDash || near && P.dashCd <= 0 && G.t > blindUntil && rnd() < H.dash * .5, emp: gEmp || P.emp > 0 && cnt >= H.emp };
   };
   const CF = { t: 0, push: 0, live: 0, livePush: 0, c: {}, cp: {} };
   const human = bot === 'human', rec = new Map(); let i = 0, lastBeat = -1, tapAt = -1, d = null, cleared = false; const dt = 1 / 60;
@@ -115,7 +121,7 @@ const BOT = (o) => {
   const port = await freePort(), srv = cp.spawn('python3', ['-m', 'http.server', String(port), '--bind', '127.0.0.1', '--directory', GAME_DIR], { stdio: 'ignore' });
   await new Promise(r => setTimeout(r, 800));
   const br = await PW.chromium.launch(), jobs = [], res = []; let next = 0, errs = 0;
-  for (const bot of BOTS) for (const build of BUILDS) for (const n of STAGES) for (let k = 0; k < RUNS; k++) jobs.push({ n, build, bot, seed: k + 1 + (+process.env.SEEDBASE || 0), MAXT, hp: HP, policy: process.env.POLICY || 'hold', endless: ENDLESS, diff: DIFF, noBossGod: process.env.BOSSGOD === '0' });
+  for (const bot of BOTS) for (const build of BUILDS) for (const n of STAGES) for (let k = 0; k < RUNS; k++) jobs.push({ n, build, bot, seed: k + 1 + (+process.env.SEEDBASE || 0), MAXT, hp: HP, policy: process.env.POLICY || 'hold', endless: ENDLESS, diff: DIFF, noBossGod: process.env.BOSSGOD === '0', gates: process.env.GATES !== '0' });
   await Promise.all(Array.from({ length: PAR }, async () => {
     const p = await br.newPage({ viewport: { width: 960, height: 540 } }); p.on('pageerror', e => { errs++; if (errs < 4) console.log('FAIL page error ' + e.message); });
     const load = async () => { await p.goto(`http://127.0.0.1:${port}/index.html?sim=1&all=1${process.env.Q || ''}`); await p.waitForFunction(() => window.__mnr && window.__mnr.TR.list.length > 0, null, { timeout: 8000 }).catch(() => { });
