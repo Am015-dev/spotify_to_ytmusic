@@ -1,3 +1,5 @@
+BINDING, read first: games-src/orch/WORKER-PLAYBOOK.md (15 rules; without its table in your report the work is not accepted).
+
 First: git fetch origin alex/brave-carson-rbpmlk && git merge. Read CLAUDE.md, games-src/overdrive-film/next/36-drive.js (header), next/proof/cull/CAUSE.md, and how the game itself drives in the free city (built game games/mainhattan-overdrive, ground height, grip, engine: search, do not read the whole built html).
 THE OWNER, 29 Dec 00:05 UTC, free city on his iPhone (next/proof/slopes/note-0005.jpg): "Slopes impossible to drive out". The car stands on a green hill, GAS held, 4 km/h; a leaf blade as large as the car lies before the camera. His box: 13 pictures a second, script 14.6 ms, drawn at 503x1093, phone step 5 (the draw-less module is off).
 YOUR DELIVERABLE: nobody is ever stuck in the free city.
