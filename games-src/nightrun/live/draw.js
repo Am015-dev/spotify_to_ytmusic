@@ -52,8 +52,8 @@ ${L.SCAN?L.SCAN.FS:` vec3 q=vec3(U,float(la)),al,rm;vec4 nh=vec4(.5,.5,1.,.5);
  if(!up&&mode<.5&&far<.5&&!pane&&!lit&&abs(ng.y)<.6&&P[3]>.5){vec3 n2=normalize(ng+(n-ng)*2.4),q=W+ng*1.6;vec3 a=vec3(0);for(int i=0;i<2;i++){float z=i==0?1.:-1.;a+=airL(q,vec3(0.,0.,z))*max(dot(n2,normalize(vec3(ng.x*.42,.10,z+ng.z*.4))),0.);}a+=airL(q,vec3(0,-1,0))*max(dot(n2,normalize(ng*.5+vec3(0,-1,0))),0.)*.8;float r=(lum(airL(q,n2))+.01)/(lum(airL(q,ng))+.01);I=I*clamp(r,.4,2.2)*1.2+a*1.15;}
  if(P[1]<.5){I=vec3(.5);D=vec3(0);}
  float dl=min(length(D),.96),way2=(1.-dl+dl*4.*max(dot(n,D/max(dl,.01)),0.)*.5)/(1.-dl+dl*4.*max(dot(ng,D/max(dl,.01)),.12)*.5);way2=min(way2,2.6);float ao=P[5]>.5?rm.b:1.,sd=mode<.5?shade(W,ng):1.;
- if(up&&hero.w>0.&&mode<.5){   // my ship keeps the light of the street from the road: hull and wings, softer the higher it flies
-  vec2 q=W.xz-hero.xz;float so=.5+hero.y*.13,a=length(max(abs(q)-vec2(.7,4.4),0.)),b=length(max(abs(q+vec2(0.,1.2))-vec2(5.6-.9*abs(q.y+1.2),1.3),0.));sd*=1.-hero.w*(1.-smoothstep(0.,so*1.6,min(a,b)));}
+ float hs=1.;if(up&&hero.w>0.&&mode<.5){   // my ship keeps the light of the street from the road: hull and wings, softer the higher it flies
+  vec2 q=W.xz-hero.xz;float so=.3+hero.y*.06,a=length(max(abs(q)-vec2(.7,4.4),0.)),b=length(max(abs(q+vec2(0.,1.2))-vec2(5.6-.9*abs(q.y+1.2),1.3),0.));hs=1.-hero.w*(1.-smoothstep(0.,so*1.6,min(a,b)));}
  float nv=max(dot(n,V),0.),ro=clamp(rm.r,.03,1.),me=rm.g;vec3 f0=mix(vec3(.04),al,me),dif=al*(1.-me);
  vec3 c=dif/PI*I*way2*ao*sd;vec3 F=fres(f0,nv,ro);
  vec3 r=reflect(-V,n);
@@ -61,7 +61,7 @@ ${L.SCAN?L.SCAN.FS:` vec3 q=vec3(U,float(la)),al,rm;vec4 nh=vec4(.5,.5,1.,.5);
   vec3 e;if(up&&P[8]>.5){vec2 s=gl_FragCoord.xy*px+n.xz*vec2(.10,.35)*(.25+ro);float lo=max(.6+ro*6.,la==SLAB?2.6:0.);e=vec3(0);/* a wet road draws lamps out into long upright bands */for(int i=-2;i<=2;i++)e+=textureLod(mir,s+vec2(0.,float(i)*(.001+.055*min(ro,.4))),lo).rgb*(i==0?.32:abs(i)==1?.22:.12);}else e=env(W,r,ro);
   c+=e*F*mix(ao,1.,.3)*(up?1.:mix(clamp(lum(I)*2.2,.25,1.),1.,.35))*(up?mix(5.,3.2,wet)*mix(1.,.38,smoothstep(35.,150.,d)):1.);}
  else c+=I*.3*F;
- c+=four(W,n,V,dif,f0,ro)*ao;
+ c=c*hs+four(W,n,V,dif,f0,ro)*ao;
  if(lit)c=c*.35+dim*${L.SCAN?'(la==LAMP&&P[2]>.5?signC(q,E):E*(la==PLAS?textureLod(sC,q,6.).rgb:texture(sC,q).rgb))':'E*(P[2]>.5?texture(sC,q).rgb:mean[la].rgb)'};
  if(mode>.5)c=airy(c,W,d);
  o=outp(c,0.);}`;
@@ -92,7 +92,7 @@ void main(){vec3 V=eye-W;float d=length(V);V/=d;vec3 c=texture(cC,U).rgb,m=textu
  vec4 dr=texture(dice,O.xz*3.1+Pa.xy*7.);if(ng.y>.35&&mode<.5)n=normalize(n+vec3(dr.r-.5,0.,dr.g-.5)*.10*smoothstep(60.,15.,d));
  vec3 f0=mix(vec3(.045),c,me),dif=c*(1.-me),I=P[1]>.5?airL(W+ng*.4,n):vec3(.5);float nv=max(dot(n,V),0.);vec3 F=fres(f0,nv,ro),r=reflect(-V,n);
  // under the sills the road is dark; high over the street the city shines from below
- if(W.y<9.)I*=mix(.35,1.,smoothstep(-.05,.6,O.y));else I=I*1.6+vec3(.34,.24,.26)*(.6-.4*n.y);
+ if(W.y<9.)I*=mix(.35,1.,smoothstep(-.05,.6,O.y));else I=I*2.+vec3(.95,.66,.72)*(.6-.4*n.y);
  vec3 x=dif/PI*I*ao*1.4;
  if(glass){vec3 v=V*R;float t=max(O.y-.62,0.)/max(v.y,.12);vec2 q=O.xz-v.xz*t;float s=0.;for(int i=0;i<2;i++){vec2 a=abs(vec2(q.x+.10+float(i)*.92,abs(q.y)-.37))-vec2(.17,.17);s=max(s,smoothstep(.10,-.04,length(max(a,0.))+min(max(a.x,a.y),0.)));}s=max(s,.55*smoothstep(.62,.80,q.x));vec3 up=airL(W,vec3(0,1,0));x=mix(vec3(.010),vec3(.085,.070,.055),s)*(up+I)*.30*(1.-F);}
  if(mode<.5)x+=env(W,r,ro)*F*(.25+.75*ao)*1.25;else x+=I*.25*F;x+=four(W,n,V,dif,f0,max(ro,.1))*ao;
@@ -186,7 +186,7 @@ void main(){vec4 c=textureLod(a,u,0.);if(c.a<.5&&blur>0.){vec4 q=old*vec4(eye+ra
 
   L.draw = (cam, movers = []) => { size(); S.cam = cam; S.fleet = !!cam.cars; if (cam.cars) L.fleet(cam.cars, cam.eye); const st = S.stat = { calls: 0, tris: 0, passes: 0 }, W = S.W, H = S.H, ty = Math.tan(cam.fov * Math.PI / 360), tx = ty * W / H, v = look(cam.eye, sub(cam.at, cam.eye), cam.up || [0, 1, 0], tx, ty);
     S.lp.fill(0); S.lc.fill(0); (cam.lamps || []).slice(0, 4).forEach((l, i) => { S.lp.set([...l.p, l.r], i * 4); S.lc.set(l.c, i * 4); }); S.sh.fill(0); movers.slice(0, 10).forEach((q, i) => S.sh.set([q.m[12], q.m[13], q.m[14], q.size * .42], i * 4));
-    S.ci = -1; { const z = movers.length ? movers[0].m[14] : cam.eye[2] + 20; S.at = z - Math.floor(z / S.len) * S.len; } S.np.fill(0); S.nc.fill(0); S.hero = [0, 0, 0, 0]; if (movers.length) { const m = movers[0].m; L.neon([m[12], m[13], m[14]]).forEach((q, i) => { S.np.set(q.p, i * 4); S.nc.set(q.c, i * 4); }); S.hero = [m[12], m[13], m[14] + m[13] * 1.05, .74 / (1 + Math.max(0, m[13] - 8) * .03)]; }
+    S.ci = -1; const my = cam.only ? movers.find(q => q.me) : movers[0]; { const z = my ? my.m[14] : cam.eye[2] + 20; S.at = z - Math.floor(z / S.len) * S.len; } S.np.fill(0); S.nc.fill(0); S.hero = [0, 0, 0, 0]; if (my) { const m = my.m; L.neon([m[12], m[13], m[14]]).forEach((q, i) => { S.np.set(q.p, i * 4); S.nc.set(q.c, i * 4); }); S.hero = [m[12], m[13], m[14] + m[13] * (cam.only ? .35 : 1.05), .74 / (1 + Math.max(0, m[13] - 8) * .03)]; }
     // wet mirror: the street upside down through the road
     if (PASS[8]) { const m = v.m.slice(); for (const k of [4, 5, 6, 7]) m[k] *= -1; bind(9, null); to(S.mir); gl.clearColor(.024, .030, .070, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); scene({ ...v, m }, [cam.eye[0], -cam.eye[1], cam.eye[2]], cam, { mode: 1, reach: 130, flip: true, near: 0 }, movers); bind(9, S.mir.t); gl.generateMipmap(gl.TEXTURE_2D); }
     st.mirror = st.calls; to(S.ma); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); scene(v, cam.eye, cam, { mode: 0, reach: 330, near: 62 }, movers);

@@ -34,7 +34,7 @@ Sf road(vec2 r,vec2 u,bool walk,out float wet){vec2 mv=vec2(0.,.12);Sf s=pr(u,wa
   float br=mk.b*ss(.50,.62,m.b+n.r*.25);s.c*=1.+.75*br*(s.h-.1);s.g*=1.+br;low+=.16*br+.24*ss(8.2,10.9,ax);}
  else{vec2 z=vec2(1.2,.8),c=vec2(0.,floor(r.y/z.y));c.x=floor(r.x/z.x+.5*mod(c.y,2.));vec2 e=z*.5-abs((fract(vec2(r.x/z.x+.5*mod(c.y,2.),r.y/z.y))-.5)*z);float pw=length(fwidth(r)),h=h21(c+9.),j=ss(.012+pw*.8,.0,min(e.x,e.y));
   s.c*=(h>.93?.45:.72+.5*h)*(1.-.75*j);s.ao*=1.-.4*j;s.g+=(vec2(h,fract(h*7.))-.5)*.05;s.c*=1.-.55*ss(.60,.72,n.g*.6+m.r*.5);low+=.08*ss(12.5,11.3,ax);}
- if(!walk)s.c*=pow(clamp(a1,.3,2.),1.1)*pow(clamp(a2,.4,1.8),.5);s.c*=(walk?.8+.6*n.r:1.25+.95*n.r)*vec3(.94,1.,1.08);
+ if(!walk)s.c*=pow(clamp(a1,.3,2.),.45)*pow(clamp(a2,.4,1.8),.25);s.c*=(walk?.8+.6*n.r:1.5+.45*n.r)*vec3(.94,1.,1.08);
  // pools have calm outlines, only the stones at the rim break them
  float lv=textureLod(dice,r.yx*.0131+.3,2.).r*.45+textureLod(dice,r*vec2(.031,.021),2.6).g*.45+low-(s.h-.5)*.05;wet=ss(.505,.535,lv);float damp=ss(.33,.50,lv);
  s.c*=mix(1.3,.50,damp)*mix(1.,.75,wet);s.ro=mix(mix(s.ro*.85,.20,damp),.02,wet);s.g*=mix(mix(1.1,.20,damp),.01,wet);s.ao=mix(s.ao,1.,wet);return s;}
@@ -59,7 +59,8 @@ Sf wall(vec2 w,vec2 u,int l,bool small,float side){Sf s=ph(u,l);vec4 n=texture(d
  s.ro=mix(s.ro,s.ro*.6,run);if(!small)s.c*=1.-.55*ss(2.6+n.g*2.,.0,w.y);
  return s;}`;
 SCAN.FS=`vec3 q=vec3(U,float(la)),al=vec3(0),rm=vec3(.6,0.,1.);bool gives=la==LAMP||la==ROOM||la==FAR;float wet=0.;vec3 n=ng;
- {vec2 wv=abs(ng.x)>.5?W.zy:abs(ng.y)>.5?W.xz:W.xy;Sf s;if(gives||pane&&!up||mode>.5){s=ph(U,la);if(gives)s.c*=.25;}   // in mirrors the plain picture is enough
+ {vec2 wv=abs(ng.x)>.5?W.zy:abs(ng.y)>.5?W.xz:W.xy;Sf s;if(gives||pane&&!up||mode>.5){s=ph(U,la);if(gives)s.c*=.25;if(la==LAMP){s.c=vec3(.02);s.g=vec2(0.);}}   // a sign has its letters from signC alone, else those of sheet 0 shine through as ghosts
+    // in mirrors the plain picture is enough
   else if(up&&pane&&mode<.5)s=ph(U,la);
   else if(up&&la==ASPH)s=road(W.xz,U,false,wet);else if(up&&la==SLAB)s=road(W.xz,U,true,wet);
   else if(up&&la==PLAS){float x;Sf r=road(W.xz,W.xz/3.,false,x);s=r;float wo=ss(.30,.62,texture(dice,W.xz*.31).r*.55+texture(dice,W.xz*.06).g*.5+(r.h-.5)*.5);s.c=mix(vec3(.32,.31,.28)*(.4+r.h),r.c/max(Ti,vec3(.05)),1.-wo);wet=x;}
