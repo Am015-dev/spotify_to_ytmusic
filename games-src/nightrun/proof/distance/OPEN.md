@@ -1,8 +1,10 @@
-# OPEN, flight foes (from REPORT-flight-2.md, 29 Dec 04:18). Start here: show the final build to a fresh judge first
-1. **foes thin dark slivers of 35 to 60 points, lost among sparks, smoke, red tower lamps.** Tried: light of their own, three colours, a third thicker, nose down, white tower lamps, wrecks gone. Next: engine and gun lights as solid shapes at 80 m; dim the red of the tail lights in the avenue (BLENDER and WALLS own the cars); the limit of 28 % of my ship stands in the way of larger foes: ask the coordinator.
-2. **nobody stands out as the first target.** Tried: frame on the attacker, then the shooter, then the nearest; frames the overtaking foe earlier (after the last judge). Next: show the judge flight2 again; the frame turns red when its foe fires.
-3. **60 seconds look the same.** Tried: six formations, S on the way in, crossing runs, moving carrier; one from behind was good for the picture but the owner forbade it (`?pass=1` to look at it). Next: not more formations. One EVENT every 10 s that changes the place: a low group between the cars, a bridge to duck under, foes along both walls; judge a film strip, not eight stills. Foes are still 51 to 57 % of the time on their way in.
-4. **overlap (limit 5): under 5 % in all runs of the last two builds.** Watch: a foe that makes room for the carrier, a foe on its way back.
-5. **bosses still spawn the old way.** Next: a way in for the boss itself, its weak place lit, on the laptop lower than the bar. Stages 9 and 10: 30 runs each against `&forms=0`; stage 6 takes 25 s too long (goal in kills, `kv*.75` in forms.js).
-6. Shots pink on red lights: shot colour is in avenue-shots.js. Pick-ups are not understood (gold bowl, green crystals). "CHAIN BROKEN", "FAN GUN 1" unexplained. Text over the fight on the laptop.
-7. The hull at hand is flat ("tiled plates"); needs surfaces, not light.
+# OPEN, flight foes (from REPORT-flight-3.md, 29 Dec 05:10)
+1. **Plain waves, low run and runaway are the same act: line up with an orange foe** (three judges, 5). Tried: six formations, crossing runs, four events, flat field, duel. Next: targets of another KIND: a gun on a lorry between the cars, a foe with a shield to go round, two that must fall together; judge a film strip, not stills.
+2. **Foes are orange scraps at a distance** (5). Tried: own light, three colours, white tower lamps, solid engines, flatter flight, darker hull. Next: another hull from the front (nose, two wings, tail), not more light; the limit of 28 % of my ship stands in the way: ask the coordinator.
+3. Whom first (6): frame white, red, gold is never explained; on the laptop it can sit on one wing of a big foe. Show the last build (the others leave before the runaway) to a fresh judge.
+4. Red shots sink into signs and brake lights. Next: a dark rim round the shot (avenue-shots.js).
+5. Carrier, its guns and wreck pieces run into each other; far gates of the tunnel overlap; a weapon sign can lie in the tunnel's line.
+6. Boss: a grey heap, front unclear; nine others not looked at.
+7. Stages 7, 9, 10 are easier for the robot than before; NR-GUNS-2 made weapons stronger or foes tougher at the same time: set both together, 30 runs each. Bosses of 5 and 8: 10 and 20 % cleared, as before.
+8. `?sky=live`: the signs of the walls stay lit in the dark event.
+9. play-judge: width, metres, "seen before its danger" still red.
