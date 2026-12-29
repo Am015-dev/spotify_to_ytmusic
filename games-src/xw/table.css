@@ -345,3 +345,4 @@ html.bf-wide #bfdial .dface.seven{gap:3px;padding:7px 4px}html.bf-wide #bfdial .
 #bfdial .dface{touch-action:none}
 html:not(.bf-wide) #bfbtns:has(.rollrow){flex-wrap:wrap}
 .bftgt:has(u+u){height:80px}#bfdial .dkey em:not([class]){background:#ffc86b;color:#10131f}
+#bfdial .dwd .dia{display:inline-block;width:8px;height:8px;margin:0 2px 1px 5px;transform:rotate(45deg);border:1.5px solid #ff8a94}#bfdial .dwd .dia.in{background:#ffb400;border-color:#ffe2a8}#bfside small.down{color:#ff9aa6}
