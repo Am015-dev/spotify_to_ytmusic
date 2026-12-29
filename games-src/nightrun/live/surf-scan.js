@@ -55,7 +55,7 @@ Sf wall(vec2 w,vec2 u,int l,bool small,float side){Sf s=ph(u,l);vec4 n=texture(d
   Sf r=ph(u,RUST);float k=ss(.60,.72,n.r*.55+m.g*.35+.28*ss(.4,.0,d));s=mx(s,r,k);vec2 v=vec2(d-.07,(fract((e.x<e.y?w.y:w.x)*4.)-.5)*.25);s.c*=1.-.8*j;s.ao*=1.-.7*j;s.g+=v/.02*ss(.022,.012,length(v))*.4;}
  // black water from above, wet and shiny in its middle; soot; the street splashes up
  float a=texture(sN,vec3(w.x*.31,w.y*.13,float(AIRL))).r,b=texture(sN,vec3(w.x*.47+.3,w.y*.21,float(AIRL))).g,q=clamp(a*ss(.35,.6,n.b)+b*ss(.4,.65,n.a),0.,1.),run=ss(.42,.74,texture(dice,vec2(w.x*.13,w.y*.007)).b);
- s.c*=1.9*(1.-.78*q)*(1.-.5*run)*(.55+.90*n.r);s.ro=mix(s.ro*mix(.52,.72,n.b),.16,q*.8);s.g*=1.35;   // rain: the whole front shines at a flat angle, the relief breaks it
+ s.c*=1.9*(1.-.78*q)*(1.-.5*run)*(.55+.90*n.r);s.ro=mix(s.ro*mix(.52,.72,n.b),.16,q*.8);s.g*=l==PLAS?.55:1.35;   // plaster is trowelled flat, more made it a lumpy mass; rain: the whole front shines at a flat angle, the relief breaks it
  s.ro=mix(s.ro,s.ro*.6,run);if(!small)s.c*=1.-.55*ss(2.6+n.g*2.,.0,w.y);
  return s;}`;
 SCAN.FS=`vec3 q=vec3(U,float(la)),al=vec3(0),rm=vec3(.6,0.,1.);bool gives=la==LAMP||la==ROOM||la==FAR;float wet=0.;vec3 n=ng;
