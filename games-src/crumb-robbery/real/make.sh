@@ -1,8 +1,9 @@
 #!/bin/sh
-# Works out every picture of the real look by code: sh real/make.sh <raw folder outside the repo> <what> [draft]   what: base | lit | move | off | back | all    (needs only g++ and Python with Pillow)
-set -e; D=$(cd "$(dirname "$0")" && pwd); R=$1; W=$2; mkdir -p "$R"; [ "$R/trace" -nt "$D/trace.cpp" ] && [ "$R/trace" -nt "$D/scene.h" ] && [ "$R/trace" -nt "$D/back.h" ] || g++ -O3 -march=native -ffast-math -fno-finite-math-only -fopenmp "$D/trace.cpp" -o "$R/trace"
-if [ "$3" = draft ]; then P="804 1748"; L="1366 768"; N=20; M=12; else P="1206 2622"; L="2048 1152"; N=${RAYS:-72}; M=32; fi; is() { [ "$W" = all ] || [ "$W" = "$1" ]; }
+# Works out every picture of the real look by code: sh real/make.sh <raw folder outside the repo> <what> [draft]   what: base | lit | move | off | figs | back | all    (needs only g++ and Python with Pillow)
+set -e; D=$(cd "$(dirname "$0")" && pwd); R=$1; W=$2; mkdir -p "$R"; [ "$R/trace" -nt "$D/trace.cpp" ] && [ "$R/trace" -nt "$D/scene.h" ] && [ "$R/trace" -nt "$D/back.h" ] && [ "$R/trace" -nt "$D/cast.h" ] || g++ -O3 -march=native -ffast-math -fno-finite-math-only -fopenmp "$D/trace.cpp" -o "$R/trace"
+if [ "$3" = draft ]; then P="987 1748"; L="1366 768"; N=20; M=12; else P="1480 2622"; L="2048 1152"; N=${RAYS:-72}; M=${LRAYS:-32}; fi; is() { [ "$W" = all ] || [ "$W" = "$1" ]; }
 for k in ${KIND:-phone laptop}; do [ $k = phone ] && S=$P || S=$L
   is base && "$R/trace" $k $S $N "$R/$k"; is lit && "$R/trace" $k $S $M "$R/$k-lit" lit=1; is move && "$R/trace" $k $S $M "$R/$k-move" move=1.1; if is base || is lit || is move; then python3 "$D/pack.py" "$R" $k $S "$D/pics"; fi
-  if is off && [ $k = phone ]; then for n in ${PASSES:-1 2 3 4 5 6 7 8 10 11 12}; do "$R/trace" phone 804 1748 24 "$R/phone-off$n" off=$n; done; python3 "$D/offs.py" "$R" "$D/pics"; fi; done
+  if is off && [ $k = phone ]; then for n in ${PASSES:-1 2 3 4 5 6 7 8 10 11 12}; do "$R/trace" phone 987 1748 16 "$R/phone-off$n" off=$n; done; python3 "$D/offs.py" "$R" "$D/pics"; fi; done
+if is figs; then "$R/trace" phone 1206 2622 ${FRAYS:-64} "$R/a" figs=1; python3 "$D/figs.py" "$R" "$D/pics"; fi
 if is back; then "$R/trace" back 2400 600 0 "$R/b"; python3 "$D/strips.py" "$R" "$D/pics"; fi

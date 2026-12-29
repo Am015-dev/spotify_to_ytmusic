@@ -1,0 +1,12 @@
+# The real look: every picture is worked out by our own code
+`sh real/make.sh <raw folder outside the repo> all` (g++ and Python with Pillow, about 25 minutes on 4 cores; add `draft` for a quick look). Then `python3 build.py`.
+| File | What |
+|---|---|
+| core.h | vectors, noise, building tools (bevelled box, lathe, tube, ring, rivet), triangle tree |
+| scene.h | materials, train, hillside, track, lamps. Phone: three tracks on a hill; laptop: one train |
+| cast.h | six robbers, cat, loot: outlines and poses as in film/bake, fur out of strands, knitted jumpers |
+| back.h | far mountains, firs and village: two strips that repeat |
+| trace.cpp | surfaces, light, camera, film curve; `off=N` leaves one of the twelve passes out |
+| pack.py, figs.py, strips.py, offs.py | raw pictures into pics/ |
+The page (src/scene.js) only lays them together: `?look=old` is the look before, `?pass=N` the phone without pass N. `*-off*.webp` are for that check only and are never loaded in play.
+Traps: do not edit make.sh while it runs. Figures are baked once for car 2; a new camera angle needs `figs` again.
