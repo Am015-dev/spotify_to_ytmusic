@@ -81,11 +81,12 @@ const AL=window.AL={
 if(RET.alive){   // off: no wrapper at all, the old game runs untouched
   /* enemy bullets 1.25x faster (not the boss's patterns) */
   { const e0=eb;eb=function(x,y,a,sp){const s=eb.src;if(AL.on()&&running&&!(s&&s.type==='boss'))sp*=AL.BK;e0.src=s;const n=G.eb.length;try{return e0.apply(this,[x,y,a,sp].concat([].slice.call(arguments,4)));}finally{e0.src=null;
-        if(AL.FAR&&AL.on()&&s&&s.type!=='boss')for(let i=n;i<G.eb.length;i++){const b=G.eb[i],k=(b.x-P.x-50)/1.25/Math.max(1,-b.vx);if(b.vx<0&&k<1){const q=Math.max(k,.45);b.vx*=q;b.vy*=q;}}}}; }   // FAR: no shot reaches me sooner than 1.25 s after one could see it
+        if(AL.FAR&&(AL.on()&&s||window.FRM&&FRM.on())&&!(s&&s.type==='boss'))for(let i=n;i<G.eb.length;i++){const b=G.eb[i],k=(b.x-P.x-50)/1.25/Math.max(1,-b.vx);if(b.vx<0&&k<1){const q=Math.max(k,.45);b.vx*=q;b.vy*=q;}}}}; }   // FAR: no shot reaches me sooner than 1.25 s after one could see it
   /* the charge tell: a red dashed line to the spot it will ram (draw.js' own charger line stays off: e.aimL=0) */
   { const d0=drawEnemy;drawEnemy=function(e,t){const r=d0.apply(this,arguments);const a=e.al;
       if(a&&a.ph==='tell'&&a.gx!=null){ctx.save();ctx.strokeStyle='#ff3040';ctx.globalAlpha=.75;ctx.lineWidth=2;ctx.setLineDash([7,6]);ctx.beginPath();ctx.moveTo(e.x,e.y);ctx.lineTo(a.gx,a.gy);ctx.stroke();ctx.restore();}
       return r;}; }
+  DRAW.marks.push(()=>{for(const e of G.en){const a=e.al;if(a&&a.ph==='tell'&&a.gx!=null){ctx.save();ctx.strokeStyle='#ff3040';ctx.globalAlpha=.75;ctx.lineWidth=2;ctx.setLineDash([7,6]);ctx.beginPath();ctx.moveTo(e.x,e.y);ctx.lineTo(a.gx,a.gy);ctx.stroke();ctx.restore();}}});   // deep view: the line a ram will take
   NR.on('runStart',()=>{AL.pv={x:P.x,y:P.y,vx:0,vy:0};AL.rams=0;});
   NR.on('tick',dt=>AL.tick(dt));
 }
@@ -96,3 +97,6 @@ if(AL.FAR){const Q=[];NR.on('runStart',()=>{Q.length=0;});
     for(const p of G.pk)if(!free(p)&&!p._on&&!p.dead){if(!one){one=p;p._on=1;p.vx=Math.min(p.vx,-110);}else{Q.push(p);p._q=1;}}
     if(G.pk.some(p=>p._q))G.pk=G.pk.filter(p=>!p._q);
     if(!one&&Q.length&&!G.pk.some(p=>p.t!=='shard')){const p=Q.shift();p._q=0;p._on=1;p.dead=0;p.x=W-40;p.vx=-130;p.vy=0;p.y=clamp(p.y,80,H-80);G.pk.push(p);}});}
+/* The deep field (?shot=1): my ship stays in the front third, always before the front row (545). Owner, 29 Dec 05:01: he flew forward as "fly in close" told him, four foes stood behind his ship and could not be shot */
+window.PFAR=()=>!!(window.AVENUE&&AVENUE.DEEP);
+window.PMAXX=()=>PFAR()?330:W-60;

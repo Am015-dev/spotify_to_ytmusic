@@ -1,8 +1,9 @@
 """studio.py: runs studio.cpp and finishes its pictures (film curve, glow, dark corners), all by code. WORK is a folder outside the repo.
    geo WORK                       figure.json (../bake/export.js WORK/geo) -> numbers for studio.cpp
    set WORK tall|wide spp [off] [scale]     one table picture; off = the pass left out -> media goes to WORK/art
+   water WORK tall|wide           after set: the water alone -> media goes to WORK/art
    land WORK games/test/rumpus-lamp/lamp    gives them to the test page
-   fx WORK spp                    splash, foam, crumbs, number discs, bases
+   fx WORK spp                    foam, crumbs, number discs, bases
    figs WORK ids spp [off] [poses]          every pose, both sides, shadow -> one sheet a figure in WORK/art and its numbers in WORK/art/lamp.json"""
 import sys, os, json, subprocess, struct
 import numpy as np
@@ -35,11 +36,17 @@ def setp(which, spp, off=0, scale=1.):
     build(); w, h = (int(SHOT[which][i] * scale + .5) for i in (0, 1)); raw = f'{W}/{which}{off}.raw'; subprocess.run([BIN, 'set', which, raw, str(scale), str(spp), str(off)], check=True)
     a = calm(np.fromfile(raw, np.float32).reshape(h, w, 4)[..., :3].copy()); far = np.fromfile(raw, np.float32).reshape(h, w, 4)[..., 3:]; a = a + (blur(a, 2 * scale + .5) - a) * np.clip(blur(np.repeat(far, 3, 2), 2)[..., :1] * 2 - 1, 0, 1); y, x = np.mgrid[0:h, 0:w]
     if off != 12: hot = np.clip(a - .9, 0, 9); a = a + .10 * blur(hot, w / 160) + .10 * blur(hot, w / 45) + .05 * blur(hot, w / 14)
-    v = 1 - .55 * np.clip(((x / w - .5) / .75) ** 2 + ((y / h - (.38 if which == 'tall' else .5)) / .62) ** 2, 0, 1.3) ** 1.3; c = curve(a * v[..., None], off).astype(np.float32); one = np.ones_like(c[..., :1]); c = clean(c, one); c = c + (clean(c, one, (2, 4), .05) - c) * np.clip(blur(np.repeat(far, 3, 2), 2)[..., :1] * 2 - 1, 0, 1); c = c + np.random.RandomState(1).normal(0, .008, c.shape[:2])[..., None]
+    v = 1 - .55 * np.clip(((x / w - .5) / .75) ** 2 + ((y / h - (.38 if which == 'tall' else .5)) / .62) ** 2, 0, 1.3) ** 1.3; c = curve(a * v[..., None], off).astype(np.float32); one = np.ones_like(c[..., :1]); 
+    if spp >= 60: c = c + (clean(c, one, (1,), .035) - c) * .6   # enough light samples: keep the grain of wood and water, no brush strokes
+    else: c = clean(c, one)
+    c = c + (clean(c, one, (2, 4), .05) - c) * np.clip(blur(np.repeat(far, 3, 2), 2)[..., :1] * 2 - 1, 0, 1); c = c + np.random.RandomState(1).normal(0, .008, c.shape[:2])[..., None]
     im = Image.fromarray((np.clip(c, 0, 1) * 255 + .5).astype(np.uint8)); n = which + (f'-{off}' if off else ''); im.save(f'{W}/{n}.png'); im.save(f'{ART}/{n}.webp', quality=78 if not off else 70, method=6); print(n, im.size, os.path.getsize(f'{ART}/{n}.webp') // 1024, 'KB')
+def water(which):   # the water of a finished table picture alone, for the movement in ../lamp.js
+    build(); w, h = SHOT[which][:2]; raw = f'{W}/{which}100.raw'; subprocess.run([BIN, 'set', which, raw, '1', '4', '100'], check=True, stdout=subprocess.DEVNULL); a = np.fromfile(raw, np.float32).reshape(h, w, 4)[..., 0]
+    m = Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(9)).filter(ImageFilter.GaussianBlur(3)); im = Image.open(f'{W}/{which}.png').convert('RGB'); im.putalpha(m); b = m.getbbox(); im.save(f'{ART}/water-{which}.webp', quality=72, alpha_quality=60, method=6); print('water', which, b, os.path.getsize(f'{ART}/water-{which}.webp') // 1024, 'KB')
 def land(art):   # hands the numbers and pictures of WORK/art to the test page
     import shutil; J = f'{art}/lamp.json'; D = json.load(open(J)); P = 17 * np.pi / 180; s, c = float(np.sin(P)), float(np.cos(P))
-    for n in ('tall', 'wide'): w, h, u, cx, cy = SHOT[n]; D['cam'][n] = dict(o=[0, .3 + 10 * s, .1 + 10 * c], x=[1, 0, 0], y=[0, c, -s], z=[0, s, c], f=u * 10, c=[cx, cy], w=w, ht=h, **(dict(band=[165, 1480], see=985) if n == 'tall' else {}))
+    for n in ('tall', 'wide'): w, h, u, cx, cy = SHOT[n]; D['cam'][n] = dict(o=[0, .3 + 10 * s, .1 + 10 * c], x=[1, 0, 0], y=[0, c, -s], z=[0, s, c], f=u * 10, c=[cx, cy], w=w, ht=h, **(dict(band=[160, 1440], see=985) if n == 'tall' else {}))
     for f in os.listdir(ART):
         if f.endswith('.webp') or f == 'fx.json': shutil.copyfile(f'{ART}/{f}', f'{art}/{f}')
     D.setdefault('off', {})
@@ -87,7 +94,7 @@ def figs(ids, spp, off=0, poses=ALL):
         if card: k = 236 / max(card.size); q = card.resize((int(card.width * k), int(card.height * k)), Image.LANCZOS); c = Image.new('RGBA', (240, 240)); c.paste(q, ((240 - q.width) // 2, 238 - q.height)); c.save(f'{ART}/c-{id}.webp', quality=84, method=6)
         D = json.load(open(J)) if os.path.exists(J) else {}; D[id] = dict(p=out, h=hx, u=220, top=round(top, 3)); json.dump(D, open(J, 'w'), separators=(',', ':')); print(id, big.size, os.path.getsize(f) // 1024, 'KB', flush=True)
 def fx(spp):
-    build(); os.makedirs(W + '/f', exist_ok=True); N = [f'splash{i}' for i in range(5)] + ['foam', 'crumb0', 'crumb1', 'crumb2', 'disc-me', 'disc-his', 'disc-won', 'base-me', 'base-his']; subprocess.run([BIN, 'fig', 'fx', '1', str(spp)], input=''.join(f'{n} 0 {W}/f/{n}\n' for n in N), text=True, check=True, stdout=subprocess.DEVNULL); info, pics = {}, {}; P = 17 * np.pi / 180; s, c = np.sin(P), np.cos(P); eye = np.array([0, .3 + 10 * s, .1 + 10 * c])
+    build(); os.makedirs(W + '/f', exist_ok=True); N = ['foam', 'crumb0', 'crumb1', 'crumb2', 'disc-me', 'disc-his', 'disc-won', 'base-me', 'base-his']; subprocess.run([BIN, 'fig', 'fx', '1', str(spp)], input=''.join(f'{n} 0 {W}/f/{n}\n' for n in N), text=True, check=True, stdout=subprocess.DEVNULL); info, pics = {}, {}; P = 17 * np.pi / 180; s, c = np.sin(P), np.cos(P); eye = np.array([0, .3 + 10 * s, .1 + 10 * c])
     for n in N:
         x, y, w, h = map(int, open(f'{W}/f/{n}.txt').read().split()[:4]); a = np.fromfile(f'{W}/f/{n}.raw', np.float32).reshape(h, w, 4); al = a[..., 3:]; d = np.array([0, dict(d=1, b=.3, c=.5)[n[0]] if n[0] in 'dbc' else 0, .1]) - eye; fy = 945 - (d[1] * c - d[2] * s) / -(d[1] * s + d[2] * c) * 2200; pics[n] = Image.fromarray((np.clip(np.dstack([curve(calm(a[..., :3] / np.maximum(al, 1e-3))), al]), 0, 1) * 255 + .5).astype(np.uint8)); info[n] = [0, 0, w, h, x - 628, round(y - fy, 1)]
     X = Y = R = 0; big = Image.new('RGBA', (1000, 3000))
@@ -101,5 +108,6 @@ if __name__ == '__main__':
     if a[1] == 'geo': geo()
     if a[1] == 'land': land(a[3])
     if a[1] == 'set': setp(a[3], int(a[4]), int(a[5]) if len(a) > 5 else 0, float(a[6]) if len(a) > 6 else 1.)
+    if a[1] == 'water': water(a[3])
     if a[1] == 'fx': fx(int(a[3]))
     if a[1] == 'figs': figs(a[3].split(','), int(a[4]), int(a[5]) if len(a) > 5 else 0, a[6].split(',') if len(a) > 6 else ALL)

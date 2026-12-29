@@ -40,8 +40,8 @@
         const sum = e.cards.length > 1 ? e.cards.map(c => c.sum).join(' + ') + ' = ' + e.got : String(e.got); const who = n(e.cards[e.cards.length - 1].c); return `${who}${e.cards.length > 1 ? ' joins' : ''}: ${sum} against ${e.need}. ${e.won ? 'Enough!' : 'Not enough.'}${P.length ? ' (' + P.join(', ') + ')' : own.length && !e.won && e.cards.length === 1 ? ' (On the raft: ' + own.join(', ') + ')' : ''}`; }
       case 'knock': return '';
       case 'raft': { let k = i; while (k && ev[k].e !== 'knock') k--; const q = ev[k]; return q.e === 'knock' ? `${me ? 'Your ' : ''}${x} knocks ${n(q.c)} off, ${q.got} against ${q.need}, and holds ${e.holds}.` : `${my} ${x} takes the raft and holds ${e.holds}.`; };
-      case 'bench': { const T = at(ev, i, n), B = T.bench[e.side], g = B.find(b => b.n === n(e.c)); return e.why === 'pushed' || g.c.length < 2 ? `${x} sits down: ${B.length} of 6 places taken.` : `${x} shares a place: still ${B.length} of 6.`; }
-      case 'nobench': return `No place left for ${x}: six other names sit there.`;
+      case 'bench': { const T = at(ev, i, n), B = T.bench[e.side], g = B.find(b => b.n === n(e.c)); return e.why === 'pushed' || g.c.length < 2 ? `${x} sits down: ${B.length} of 6 seats taken.` : `${x} shares a seat with its double: still ${B.length} of 6.`; }
+      case 'nobench': return `No seat left for ${x}: six other names sit there.`;
       case 'home': return `${my} ${x} goes home${e.by != null && e.by !== e.c ? ` (${n(e.by)})` : ''}.`;
       case 'lift': return `${my} ${x} goes from the bench back on the deck.`;
       case 'gift': return `${v('get', 'gets')} an unseen card of pile ${e.l}, ${e.under ? 'at the bottom' : 'on top'} (${n(e.by)}).`;
@@ -58,7 +58,7 @@
   const short = t => t.replace(/^(While attacking|On the raft): /, '').replace(/^[+-]\d+ (for )?/, m => /for /.test(m) ? 'for ' : '');
   // why the match ended, for the card after it
   function reason(ev, id, R, L) { const e = ev[ev.length - 1], me = e.side === 0 && !L, W = e.side === 0 ? L : R, n = c => K[id(c)].name, T = at(ev, ev.length - 1, n);
-    if (e.why === 'bench') { const b = [...ev].reverse().find(x => x.e === 'nobench'); return `${me ? 'Your bench was' : 'The bench of ' + W + ' was'} full: six places, and ${n(b.c)} was the seventh name.`; }
+    if (e.why === 'bench') { const b = [...ev].reverse().find(x => x.e === 'nobench'); return `${me ? 'Your bench was' : 'The bench of ' + W + ' was'} full: six seats, and ${n(b.c)} was the seventh name.`; }
     const need = T.sum && T.raft ? T.raft.holds : null; return `${me ? 'You' : W} had no card left to play` + (T.sum && T.sum.side === e.side && need != null ? `: ${T.sum.got} against ${need} on the raft.` : '.'); }
   // what each of my names did in this match: k = knocked off (it was the last attacker), h = cards the rival needed against it on the raft, p = took a bench place, s = was played
   function marks(ev, name, side = 0) { const M = {}, of = c => M[name(c)] = M[name(c)] || { k: 0, h: 0, p: 0, s: 0 }; let raft = null;
@@ -66,14 +66,14 @@
   // why I won or lost, only from what happened; at = the attack in which it was decided
   function cause(ev, id) { const e = ev[ev.length - 1], n = c => K[id(c)].name, lost = e.side === 0, mine = marks(ev, n), theirs = marks(ev, n, 1), top = (M, f) => Object.keys(M).sort((a, b) => M[b][f] - M[a][f])[0], and = L => L.join(' and '); let at = ev.length - 1, more = ''; while (at > 0 && ev[at].e !== 'turn') at--;
     const nb = [...ev].reverse().find(x => x.e === 'nobench'), idle = Object.keys(mine).filter(x => mine[x].p && !mine[x].k && !(nb && n(nb.c) === x)).sort((a, b) => mine[a].h - mine[b].h).slice(0, 2), wall = top(theirs, 'h'), best = top(mine, 'h'), hit = top(mine, 'k');
-    if (lost && e.why === 'bench') more = idle.length ? `${and(idle)} took ${idle.length > 1 ? 'places' : 'a place'} and never knocked anybody off.` : ''; else if (lost) more = wall && theirs[wall].h > 2 ? `Their ${wall} alone cost you ${theirs[wall].h} cards.` : idle.length ? `${and(idle)} never knocked anybody off.` : '';
+    if (lost && e.why === 'bench') more = idle.length ? `${and(idle)} took ${idle.length > 1 ? 'seats' : 'a seat'} and never knocked anybody off.` : ''; else if (lost) more = wall && theirs[wall].h > 2 ? `Their ${wall} alone cost you ${theirs[wall].h} cards.` : idle.length ? `${and(idle)} never knocked anybody off.` : '';
     else more = best && mine[best].h > 2 ? `Your ${best} alone cost them ${mine[best].h} cards.` : hit && mine[hit].k > 1 ? `Your ${hit} knocked ${mine[hit].k} off.` : '';
-    const short = (e.why === 'bench' ? `${lost ? 'Lost' : 'Won'}: ${n(nb.c)} was ${lost ? 'your' : 'their'} seventh name and found no place.` : lost ? 'Lost: you ran out of cards.' : 'Won: they ran out of cards.'), tip = advice(ev, id, idle);
+    const short = (e.why === 'bench' ? `${lost ? 'Lost' : 'Won'}: ${n(nb.c)} was ${lost ? 'your' : 'their'} seventh name and found no seat.` : lost ? 'Lost: you ran out of cards.' : 'Won: they ran out of cards.'), tip = advice(ev, id, idle);
     return { at, short, tip, idle, text: short + (more && !(lost && e.why === 'bench' && tip) ? ' ' + more : '') }; }
   // one thing in my team that this match showed: the names that took a place for nothing, or the strength of both teams' cards that were played
   function advice(ev, id, idle) { const e = ev[ev.length - 1], lost = e.side === 0, avg = s => { const C = [...new Set(ev.filter(x => x.e === 'play' && x.side === s).map(x => x.c))]; return C.length ? C.reduce((t, c) => t + (K[id(c)].p || 0), 0) / C.length : 0; }, a = avg(0), b = avg(1);
-    if (lost && e.why === 'bench') return idle.length ? `${idle.length} of your 6 places went to names that beat nobody: ${idle.join(' and ')}. Throw such names out.` : 'Take names you already have: they share a place.';
+    if (lost && e.why === 'bench') return idle.length ? `${idle.length} of your 6 seats went to names that beat nobody: ${idle.join(' and ')}. Throw such names out.` : 'Take names you already have: they share a seat.';
     if (lost) return a < b - .05 ? `Your cards averaged ${a.toFixed(1)}, theirs ${b.toFixed(1)}. Take stronger ones.` : 'Your cards were strong enough, but too few. Throw fewer out.';
-    return idle.length ? `Still weak: ${idle[0]} took a place and knocked nobody off.` : ''; }
+    return idle.length ? `Still weak: ${idle[0]} took a seat and knocked nobody off.` : ''; }
   const API = { flip, prepare, start, at, step, fresh, words, reason, marks, cause }; if (node) module.exports = API; else root.RCTale = API;
 })(this);
