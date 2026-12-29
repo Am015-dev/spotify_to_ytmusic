@@ -55,7 +55,7 @@ vec3 light(S s,vec3 P,vec3 V){
     if(ON(8.))cs*=.22;   /* the mirror shows the lamp itself */
 #endif
     c+=B.xyz*at*(df*.32*nl*s.ao+min(sp,vec3(14.))+min(cs,16.));}
-  float nl=max(0.,dot(s.N,uKeyD));if(nl>0.||s.coat>0.){float sh=shadow(P,s.N)*mix(.07,1.,ON(6.)?roofs(P):1.);vec3 H=normalize(uKeyD+V);
+  float nl=max(0.,dot(s.N,uKeyD));if(nl>0.||s.coat>0.){float sh=shadow(P,s.N)*mix(.16,1.,ON(6.)?roofs(P):1.);vec3 H=normalize(uKeyD+V);
 #ifdef GROUND
   float kc=.35;
 #else
@@ -113,7 +113,7 @@ void main(){if(uShadowPass>.5){o=vec4(1);return;}if(uMir>.5&&vP.y<.02)discard;ve
   S s;s.N=s.Nc=normalize(vN);s.emit=vec3(0);s.ao=.72+.28*smoothstep(0.,.5,vP.y);tin(s,vO,vC,vM.z,vM.y,vM.w,vU.x,vU.y);  if(vM.x>5.5){vec4 F=texture(uNoise,vO.xy*.55);vec2 c0=vec2(abs(vO.x),vO.y-1.06);float fold=.5+.5*sin(atan(c0.y+.05,c0.x)*22.),out_=smoothstep(.05,.75,length(c0));s.base=vC*.16;s.metal=0.;s.rough=.95;s.coat=0.;if(dot(s.N,V)<0.)s.N=-s.N;s.Nc=s.N;
     if(ON(7.))s.emit+=mix(vec3(1.5,.42,.09),vec3(1.9,1.05,.42),out_*.7+.3*fold)*(.62+.38*fold)*(.8+.4*F.g)*mix(.42,1.,roofs(vP))*1.15;}
 #ifdef BONES
-float gz=1.-max(dot(normalize(vN),V),0.);if(ON(10.)&&uMir<.5){vec3 kd=normalize(vec3(uKeyD.x,.45,uKeyD.z));float ed=smoothstep(.56,.80,gz)*smoothstep(.1,.5,dot(normalize(vN),kd))+.16*pow(gz,3.);s.emit+=uTint*ed*mix(.30,.42,uMe);}   /* own colour at the edge, whatever lamp is near */
+float gz=1.-max(dot(normalize(vN),V),0.);if(ON(10.)&&uMir<.5){vec3 kd=normalize(vec3(uKeyD.x,.45,uKeyD.z));float ed=smoothstep(.56,.80,gz)*smoothstep(.1,.5,dot(normalize(vN),kd))+.16*pow(gz,3.);s.emit+=uTint*ed*mix(.16,.26,uMe);}   /* own colour at the edge, whatever lamp is near */
 #endif
 #ifdef INST
 if(ON(10.))s.emit+=vec3(.55,.80,1.10)*smoothstep(.55,.85,1.-max(dot(normalize(vN),V),0.))*smoothstep(-.1,.5,normalize(vN).y)*mix(.75,1.1,vH)*step(vM.x,.5)*(1.-uMir);
@@ -215,7 +215,7 @@ void main(){vec2 v=v+uPx*.5;vec3 p=at(v),a=at(v+vec2(uPx.x,0.))-p,b=p-at(v-vec2(
   N.sparkV = `precision highp float;in vec3 position;in float iI;uniform mat4 viewMatrix,projectionMatrix;uniform vec4 uH[3],uHd[3];out vec2 v;out vec3 c;float h(float n){return fract(sin(n*127.1)*43758.5453);}
 vec3 at(vec3 p,vec3 w,float t){float dr=(1.-exp(-t*1.6))/1.6;vec3 q=p+w*dr;q.y-=4.6*t*t;if(q.y<.05)q.y=.05+abs(sin(q.y*9.))*.12*exp(-t*3.);return q;}
 void main(){int s=int(iI/200.);vec4 H=uH[s],D=uHd[s];float n=iI,life=.25+.8*h(n+3.)*h(n+5.),t=H.w-h(n+9.)*.05;v=position.xy;c=vec3(0);if(H.w<0.||t<0.||t>life||h(n+1.)>D.w){gl_Position=vec4(2);return;}float a=h(n)*6.283,e=h(n+2.)*1.45;vec3 w=vec3(cos(a)*cos(e),sin(e)*1.05,sin(a)*cos(e))*(1.6+5.2*h(n+4.))+D.xyz*3.2;vec3 p0=at(H.xyz,w,t),p1=at(H.xyz,w,max(0.,t-.032));
-vec4 A=viewMatrix*vec4(p0,1.),B=viewMatrix*vec4(p1,1.);vec2 d=A.xy-B.xy;d=length(d)>1e-4?normalize(d):vec2(0,1);vec4 q=mix(B,A,position.y*.5+.5);q.xy+=vec2(-d.y,d.x)*position.x*.016;float k=t/life;c=mix(mix(vec3(1.,.85,.5),vec3(1.,.42,.08),smoothstep(0.,.5,k)),vec3(.7,.08,.02),smoothstep(.5,1.,k))*7.*(1.-k*k);gl_Position=projectionMatrix*q;}`;
+vec4 A=viewMatrix*vec4(p0,1.),B=viewMatrix*vec4(p1,1.);vec2 d=A.xy-B.xy;d=length(d)>1e-4?normalize(d):vec2(0,1);vec4 q=mix(B,A,position.y*.5+.5);q.xy+=vec2(-d.y,d.x)*position.x*.009;float k=t/life;c=mix(mix(vec3(1.,.85,.5),vec3(1.,.42,.08),smoothstep(0.,.5,k)),vec3(.7,.08,.02),smoothstep(.5,1.,k))*7.*(1.-k*k);gl_Position=projectionMatrix*q;}`;
   N.sparkF = `precision highp float;in vec2 v;in vec3 c;out vec4 o;void main(){o=vec4(c*smoothstep(1.,.2,abs(v.x)),0.);}`;
   N.throughF = `precision highp float;in vec3 vP,vN,vC;in vec4 vM;out vec4 o;void main(){if(vM.x<3.5)discard;o=vec4(min(vC*vM.y*.34,vec3(.45)),0.);}`;   /* what stands behind a figure still glows through it */
   N.chalkF = `precision highp float;in vec3 vP,vN;out vec4 o;uniform vec3 uCam;void main(){float f=pow(1.-abs(dot(normalize(vN),normalize(uCam-vP))),1.5);o=vec4(vec3(.62,.8,1.)*(.25+1.5*f),.35+.4*f);}`;
