@@ -1,0 +1,4 @@
+/* The street worked out beside the game (game.js), so that the flight never waits for it: shapes, scanned things, corners packed, light in the air, noises. Answer: the world as draw.js wants it, only numbers. */
+self.window = self;
+onmessage = async e => { try { self.LIVE = { DIR: '', GROUND: '../scan-ground/' }; importScripts('world.js', 'surf-scan.js', 'surf.js', 'things.js', 'draw.js', 'light.js'); const L = self.LIVE, w = L.world(); await L.things(w); w.dice = L.noises(); w.air = await L.airOf(w, ''); w.meshes.forEach(L.packed);
+  const { len, lamps, parked, meshes, dice, air } = w; postMessage({ len, lamps, parked, dice, air, meshes: meshes.map(({ name, lod, z0, z1, cut, box, b, idx }) => ({ name, lod, z0, z1, cut, box, b, idx })) }, [dice.buffer, air.buffer, ...meshes.flatMap(m => [m.b, m.idx.buffer])]); } catch (x) { postMessage({ bad: String(x && x.message || x) }); } };
