@@ -4,7 +4,7 @@
 const L = require('./lib.js'), fs = require('fs'), path = require('path');
 (async () => { const [, , out, when, stage = '1', skies = 'live,avenue', size = '402x874', more = ''] = process.argv, [w, h] = size.split('x').map(Number); fs.mkdirSync(out, { recursive: true });
   const b = await L.boot(['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']);
-  const fly = async ([when, stage]) => { const m = __mnr; for (let i = 0; i < 2500 && !FILMV.on && !FILMV.why; i++) { m.render(1, 0); await new Promise(r => setTimeout(r, 20)); } if (!FILMV.on) return { why: FILMV.why || 'still loading', at: [], log: [] };
+  const fly = async ([when, stage]) => { const m = __mnr; for (let i = 0; i < 3000 && (!FILMV.on || window.LIVEGAME && !AVENUE.live()) && !FILMV.why; i++) { if (i % 20 === 0) m.render(1, 0); await new Promise(r => setTimeout(r, 20)); } if (!FILMV.on) return { why: FILMV.why || 'still loading', at: [], log: [] };
     let sd = 4242, ck = 0, kills = 0, last = 0; Math.random = () => (sd = sd * 16807 % 2147483647) / 2147483647; performance.now = () => ck; Date.now = () => 1.7e12 + ck; m.abort(); m.startStory(stage); m.simOn(true); const todo = new Set(when), at = [], log = [], end = Math.max(...when.map(s => s[0] === 'w' ? 60 : +s)) + 1; const due = {}, wrecks = when.some(k => k[0] === 'w'), wait = k => k[0] === 'w' ? (due[k.split('+')[0]] ?? 1e9) + Math.round(60 * (k.split('+')[1] ?? .35)) : k * 60;
     const draw = d => { const z = sd; m.render(m.G.t, d); sd = z; };   // a picture must not use up the dice of the rules, else other seconds give another flight
     const g = document.getElementById('film').getContext('webgl2'), W = g.canvas.width, H = g.canvas.height, lab = (a, i) => { const [r, q, b] = [0, 1, 2].map(k => (a[i + k] / 255) ** 2.2), f = v => v > .008856 ? Math.cbrt(v) : 7.787 * v + .1379, y = f(.2126 * r + .7152 * q + .0722 * b), x = f((.4124 * r + .3576 * q + .1805 * b) / .95), z = f((.0193 * r + .1192 * q + .9505 * b) / 1.089); return [116 * y, 500 * (x - y), 200 * (y - z)]; };
@@ -15,6 +15,6 @@ const L = require('./lib.js'), fs = require('fs'), path = require('path');
       const soon = [...todo].some(k => i > wait(k) - 24); if (wrecks && i % 30 === 0 || soon && i % 3 === 0 || hit.length) draw(1 / 60);
       for (const k of hit) { todo.delete(k); await window.__shot(k); at.push({ k, s, foes: m.G.en.length, shots: m.G.eb.length, ...see() }); } }
     return { at, log, err: document.getElementById('film').getContext('webgl2').getError() }; };
-  await Promise.all(skies.split(',').map(async sky => { const p = await L.open(b.br, b.base, w, h, `?nomusic=1&sim=1&look=new&street=new&film=1&shot=1&shots=2&sky=${sky}${more}`, null, w < h, () => { window.__live = []; });
+  await Promise.all(skies.split(',').map(async sky => { const p = await L.open(b.br, b.base, w, h, `?nomusic=1&sim=1&look=new&street=new&film=1&shot=1&shots=2&sky=${sky}${more}`, null, w < h, L.QUIET);
     await p.exposeFunction('__shot', k => p.screenshot({ path: path.join(out, `${sky}-${stage}-${k}.png`), animations: 'allow', timeout: 60000 })); console.log(sky, JSON.stringify(await p.evaluate(fly, [when.split(','), +stage])), p.errs.join(' ')); }));
   await b.close(); })().catch(e => { console.log('FAIL', e.message); process.exit(1); });

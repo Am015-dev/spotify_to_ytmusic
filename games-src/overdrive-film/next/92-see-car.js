@@ -30,6 +30,6 @@ if(uSeeA.w>.5&&aSeeH.y>.03&&seeWay(modelMatrix*instanceMatrix))gl_Position=vec4(
     /* single things of a mission */ if (!RO.ch) return; ray.origin.copy(p); ray.direction.copy(q).sub(p); const far = ray.direction.length(); ray.direction.divideScalar(far);
     for (const o of RO.ch.objs || []) { const m = o && o.m; if (!m || !m.visible || m.isInstancedMesh) continue; m.getWorldPosition(c); if (c.distanceTo(p) > far + 9) continue; bb.setFromObject(m); if (bb.isEmpty() || bb.max.y - bb.min.y > 25) continue; bb.expandByScalar(.6); if (ray.intersectBox(bb, h) && h.distanceTo(p) < far) { m.visible = false; SEE.hid.push(m); } } }
   /* after every layer of the camera (36-drive.js works in drawTraffic too, wrapped earlier). A thing hidden here is given back before the next step of the rules */
-  drawTraffic = (f => function () { const r = f.apply(this, arguments); try { step(); } catch (e) { if (!SEE.err) console.error('film 92-see-car', SEE.err = e); A.w = 0; back(); } return r; })(drawTraffic);
+  drawTraffic = (f => function (dt) { const r = f.apply(this, arguments); if (FILM.rview && FILM.rview.frame && dt > 0) FILM.rview.frame(Math.min(dt, .1)); try { step(); } catch (e) { if (!SEE.err) console.error('film 92-see-car', SEE.err = e); A.w = 0; back(); } return r; })(drawTraffic);
   HIT_dt = (f => function () { back(); return f.apply(this, arguments); })(HIT_dt);
 }

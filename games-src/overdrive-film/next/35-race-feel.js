@@ -9,7 +9,7 @@ if (!/[?&]feel=0/.test(location.search)) {
   /* s = [place, speed]: a mass on a soft spring */
   const spring = (s, to, w, z, dt) => { const n = Math.max(1, Math.ceil(dt / .012)), h = dt / n; for (let i = 0; i < n; i++) { s[1] += (w * w * (to - s[0]) - 2 * z * w * s[1]) * h; s[0] += s[1] * h; } return s[0]; };
   /* who drives: w = how quick the body answers, z = damping, lead = seconds it leans before the bend */
-  const WHO = { me: { w: 7.5, z: .5, lead: .16, roll: .8, dive: 1, yaw: 0 }, blocks: { word: 'BLOCKS', w: 5.4, z: .4, lead: .08, roll: 1.15, dive: .9, yaw: .6 }, outside: { word: 'OUTSIDE', w: 8.4, z: .46, lead: .26, roll: 1, dive: .8, yaw: 1.5 }, late: { word: 'BRAKES LATE', w: 7, z: .32, lead: .15, roll: .9, dive: 1.7, yaw: .8 } };
+  const WHO = { me: { w: 7.5, z: .5, lead: .16, roll: .8, dive: 1, yaw: 0 }, blocks: { word: 'BLOCKS', w: 5.4, z: .4, lead: .08, roll: 1.15, dive: .9, yaw: .6, turn: .8 }, outside: { word: 'OUTSIDE', w: 8.4, z: .46, lead: .26, roll: 1, dive: .8, yaw: 1.5, turn: 1 }, late: { word: 'BRAKES LATE', w: 7, z: .32, lead: .15, roll: .9, dive: 1.7, yaw: .8, turn: 1.25 } };
   const style = { aggressor: 'blocks', showman: 'outside' }, kinds = ['late', 'outside', 'blocks'];
   function body(s) { let b = B.get(s); if (!b) { const i = Math.max(0, ships.indexOf(s)), h = hash(i, 3), who = s.isPlayer ? 'me' : style[s.style] || kinds[i % 3]; b = { i, who, d: WHO[who], w: WHO[who].w * (.9 + .2 * h), react: .03 + .09 * ((i * 3) % 7) * (.85 + .3 * hash(i, 5)) * .75, roll: [0, 0], dive: [0, 0], yaw: [0, 0], off: [0, 0], up: [0, 0], turn: 0, lamp: 0, tap: 0, scare: 9, slip: 0, x: null, lv: 0, dust: 0 }; B.set(s, b); } return b; }
   FE.word = s => body(s).d.word; FE.of = body;
@@ -35,7 +35,7 @@ if (!/[?&]feel=0/.test(location.search)) {
     let roll = clamp(ay * .0042 * d.roll, -.06, .06), dive = clamp(al * .0042 * d.dive, -.075, .036), yaw = clamp(ay * .0046 * d.yaw, -.13, .13) * go, off = 0, lamp = al < -5 ? .85 : 0;
     if (!s.isPlayer) { /* room = nobody beside: only then it uses the road; next to another car it is exactly where the game has it */
       let room = 1; for (const o of ships) if (o !== s && alive(o)) room = Math.min(room, Math.max(soft(5.5, 11, Math.abs(tdd(o.dist, s.dist))), soft(3, 5.5, Math.abs(o.x - s.x)))); b.room = room;
-      /* no trembling hands: "npc drivers drive like drunk" (owner, 29 Dec) */ yaw = 0;
+      /* no trembling hands: "npc drivers drive like drunk" (owner, 29 Dec): only the bend itself turns nose and body, read off the road and not off his hands, so nothing swings on a straight */ { const kb = (k0 + k1) / 2, u = clamp(kb * v * v / 26, -1, 1); yaw = u * .07 * go * d.turn; roll = u * .1 * d.roll; }
       /* the lamps follow the foot */ lamp = s.bkA > .15 ? 1 : 0; if (b.who === 'late' && al < -8) b.lock = FE.t + .1;
       off = clamp(s.x + off * go, -MARGIN, MARGIN) - s.x; off *= room; yaw *= .35 + .65 * room; }
     b.hold = 0;
@@ -50,7 +50,7 @@ if (!/[?&]feel=0/.test(location.search)) {
     /* the game pushes touching cars apart in one step; the eye gets the same way in a tenth of a second, my own car never more than 45 cm behind its true place */
     if (b.x != null && dt > 0) { const mv = s.x - b.x, jump = mv - b.lv * dt; if (Math.abs(mv) > 3) b.slip = 0; else { const most = s.isPlayer ? .45 : 1.1, far = Math.abs(jump) > .07; if (far) { const all = b.slip - jump; b.slip = clamp(all, -most, most); if (s.isPlayer) CAM.side = clamp(CAM.side + all - b.slip, -2.4, 2.4); } b.lv += (mv / dt - b.lv) * Math.min(1, dt * (far ? 6 : 14)); } b.slip *= Math.exp(-dt * 13); } b.x = s.x;
     const W = wish(s, b, dt), c = FE.calm, d = b.d, f = frameAt(TD, s.dist, fr); spring(b.roll, W.roll * c, b.w, d.z, dt); spring(b.dive, W.dive * c, b.w * 1.15, d.z, dt); spring(b.yaw, W.yaw * c, b.w * .62, .7, dt); spring(b.off, W.off * c, 2.6 + b.w * .12, .85, dt); b.lamp += (W.lamp - b.lamp) * Math.min(1, dt * 18);
-    b.roll[0] = clamp(b.roll[0], -.085, .085); b.dive[0] = clamp(b.dive[0], -.09, .06); b.yaw[0] = clamp(b.yaw[0], -.17, .17);
+    { const m = s.isPlayer ? .085 : .125; b.roll[0] = clamp(b.roll[0], -m, m); } b.dive[0] = clamp(b.dive[0], -.09, .06); b.yaw[0] = clamp(b.yaw[0], -.17, .17);
     /* wheels: they steer, and climb the kerb plates in the bends */
     const sc = ud.m.getWorldScale(va).y || 1, kerbs = !s.dirtMode && Math.max(Math.abs(kAt(TD, s.dist - 14)), Math.abs(kAt(TD, s.dist)), Math.abs(kAt(TD, s.dist + 14))) > 1 / 150, gone = b.off[0] + b.slip; let lift = 0, tilt = 0, n = 0;
     const st = s.isPlayer ? CTL.steer * .34 : clamp(W.ay * .016 + b.yaw[1] * .25 - b.yaw[0] * 1.2, -.42, .42); b.turn += (st - b.turn) * Math.min(1, dt * 13);
