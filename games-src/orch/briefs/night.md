@@ -69,3 +69,13 @@ The open list of "people round 3, end" (commit 8bfd8c127). Bodies, faces, clothe
 `crumb-robbery/proof/light/OPEN.md`: 5 (which cars can I reach) first, then 1, 3, 4, 2, and the sentence "or more".
 ## PART DOME-3 (dome-sweet-dome, page of the same name)
 `dome-sweet-dome/proof/faults/OPEN.md`: 1, 2, 7 (understanding) first, then 3, 5, 6, 4, 8, 9.
+
+# Fourth set, 04:45 UTC. Same rules as the third set.
+## PART NEBULA-2 (xw, page nebula-new)
+`xw/proof/live/OPEN.md`: 1 first and with another way: the hulls of the six ships seen most, modelled in Blender by script (panels, vents, guns, bare metal, true bevels, normal maps, two texture sets), judged near by before anything else is touched. Then 2, 4, 6, 8, 10. The five hunt repairs (`xw/proof/hunt/REPORT.md`) stay green.
+## PART PANCAKE-2 (pancake-derby, page of the same name)
+`pancake-derby/proof/live/OPEN.md`: understanding first: 5, 9, 10, 11, 12, 4. Then 1 and 7: figures, cup and dice modelled and baked in Blender in ONE scene with the bread, so that nothing is laid on top. Then 13, 14, 15, 6.
+## PART REDLINE-4 (redline-rally, page redline-near)
+`redline-rally/proof/live/OPEN.md`: 11, 12, 20 (what do I do, what does he do) first, then 6, 15, 16, 18, 19 (things that hang or cut the picture: find by number, all circuits), 2, 17. Also the left faults of `proof/hunt/REPORT.md` except the shared shell file. Its sources are ready for the shelf (`orch/reports/SHELF-LOOKS.md`): keep the build and all tests green, publish nothing but the test page.
+## PART OD-HUNT-2 (overdrive-film/next, source files only)
+1. The camera: beside the road a slab, sign, wall or tree stands between camera and car (seen 04:29: mission "Checkpoint rush", 43 km/h, behind the fence). By number on 40 places in city and circuits and in 5 minutes of wild driving: how long is the car covered more than 30 %? Camera moves in or things in the way go clear; under 1 %. 2. The first line of `feel-touch.cjs` is BAD (kifi, no finger: 19 m/s after 5 s): why. 3. What REPORT-race.md lists as not done: garage opened, bought, built, raced; jumps; advice texts possible and good for me. 4. `qa/hunt-race.cjs` and `qa/hunt-city.cjs` under a minute each. Report `proof/hunt/REPORT-hunt-2.md`.

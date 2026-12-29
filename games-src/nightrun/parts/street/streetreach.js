@@ -15,6 +15,7 @@ const TIP={kai:[[62,89,84,55],[57,84,87,58],[63,59,95,66]],knife:[[72,93,103,65]
 const IDLE={kai:48,knife:39,bruiser:59,gunman:42},SHEET={rusher:'knife',gunner:'gunman',heavy:'bruiser',bigheavy:'bruiser'};
 const fps=()=>RET.street3?12:10,frame=a=>Math.min(3,Math.floor(a*fps()+1e-6)),on=S=>!!S&&S.st&&S.st.fs;
 const live=(t,i)=>t[i]>=.8*max.apply(0,t);
+F.swingLag=window.STREETSHOT&&!/[?&]lag=0/.test(location.search)?.0667:0;   // ?shot=1 (&lag=0: without, for qa/foot-impact-same.js): blows 1 and 2 land .15 s after the press (was .083), so that the wind-up is seen
 const half=e=>{const s=SHEET[e.id];return s?Math.min(e.w/2,IDLE[s]*e.h/256):e.w/2;};
 const KAI=P=>IDLE.kai*P.h/256;
 F.reachD=e=>max.apply(0,TIP.kai[0])*F.S.P.h/256+half(e);   // how close a player must stand to hit this foe with the first swing (qa bots)
@@ -25,7 +26,7 @@ F.post=function(S,dt){if(post0)post0.apply(this,arguments);if(!RET.reach||!on(S)
   const P=S.P,R=S.rch||(S.rch={sw:null,pm:0,hits:0,log:[]}),cb=S.cmb;
   if(P.mel>R.pm+1e-9)R.sw={t0:S.time,f:P.facing<0?-1:1,k:RET.combo&&cb&&cb.n>0?Math.min(2,cb.n-1):0,done:[]};   // P.mel rises on every press
   R.pm=P.mel;const sw=R.sw;if(!sw)return;
-  const a=S.time-sw.t0;if(a>=4/fps()){R.sw=null;return;}
+  const a=S.time-sw.t0-(sw.k<2?F.swingLag:0);if(a<0)return;if(a>=4/fps()){R.sw=null;return;}
   const fr=frame(a),t=TIP.kai[sw.k];if(!live(t,fr))return;
   const tip=P.x+sw.f*t[fr]*P.h/256,y=P.y-(P.crouch?44:64),h=P.crouch?44:64;let hit=0;
   for(const e of S.E){if(sw.done.indexOf(e)>=0||!IN.hittable(e)||!IN.zok(e.z,P.z))continue;
