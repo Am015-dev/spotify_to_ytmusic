@@ -26,13 +26,16 @@ Then one short message to the owner: you have taken over, what is online, what w
 - Pictures taken from a file show the ship black; players do not see that. Use http.
 
 ## State
-TABLES_STATE
+- Dome Sweet Dome and Crumb Robbery: online and on the shelf (29 Dec, start screens opened online, no full game played there).
+- Pancake Derby, Rumpus Cup, Redline Rally, Hoardbreakers, Nebula Aces: the OLD coordinator's machine publishes them one after the other since 09:29 UTC (owner's yes given), about 7 minutes each. Until all five show in `python3 games-src/scripts/facts.py` or 10:20 UTC: publish NOTHING yourself, so two machines do not collide. A game missing after that: run `games-src/scripts/publish-cloud.sh <slug>` once; if it fails, read its log, tell him the reason in one line.
+- Then still to do: `python3 games-src/scripts/shelf-add.py pancake` (only when Pancake Derby is online), commit `games/index.html games/sw.js games/covers/pancake-derby.jpg`; `games/dome-sweet-dome/offline.json` and the stale Redline one: `python3 games-src/scripts/offline-manifest.py`, commit them; rows in `games-src/DEPLOYS.md`; `python3 games-src/scripts/game-status.py`; open the seven online once with an empty browser (`orch/check/cmpg.cjs <folder>`), then send him the links with one fault each.
+- Faults to name (judges and robots, not him): Hoardbreakers look 4 of 10, first guided game lost in 41 % through the companion; Dome newcomers 4 to 6; Crumb 5 to 6; Pancake about 6; Rumpus 6 to 7, thinking wins only 27 % on Normal; Redline 5 to 7; Nebula: newcomers did not finish a game.
 - Mainhattan Nightrun and Overdrive: online version of 08:22 UTC, row 112 in `orch/QUEUE.md`. NEWER sources lie in the repo, NOT online: at 08:51 the trial build won stage 8 only 2 of 4, less than online, and its first danger came at 2.5 s (want 3). A later worker says 89 of 90 flights won, report "not passed", transport 5 of 7; not checked by the coordinator. Next publishing only after `orch/check/round.sh` (its repo form has not been run yet; the tools in it have) and the pictures seen.
 - Known faults there: random pressing beats the shield man; Overdrive's goal line half over the garage sign; inside line, slipstream, jump and box bring too little; looks 3 to 5 of 10.
 - Clockwork Cadets: new night look online. Way back `git revert a599cf72a`, then deploy.
 - All other games on the shelf: unchanged in this round.
 - Way back for the seven: local tag only in the old machine; the commit is `e77286e76`: `git checkout e77286e76 -- games/<slug>` (Dome, Crumb and Pancake did not exist before).
-- Workers: WORKERS_STATE. Night watch off, no timers. The local web app (bug button) ran on the old machine and is off; start it only if he asks.
+- Workers: one still open, Overdrive rewards (OD-FUN-2, `session_01RR7mnXU8fAamopgKvX1F6t`), in its last test at 09:29: when it is idle and its report is pushed, archive it; start no follow-up. Night watch off, no timers. The local web app (bug button) ran on the old machine and is off; start it only if he asks.
 
 ## Waiting for the owner's word
 1. Rumpus Cup: shall his own hand turn each card as the normal way? Ready as a switch, off (`test/rumpus-lamp/?hand=1`).
