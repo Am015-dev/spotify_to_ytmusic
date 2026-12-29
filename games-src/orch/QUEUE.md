@@ -71,3 +71,5 @@ Status: ready, running, look (coordinator looks), owner (waits for his yes), blo
 | 62, 63 | foot part 6 blows with the camera at the side, part 7 house fronts | running | about 00:35 |
 | 54 | overdrive drive part 1: NOT PASSED, ended 00:06 (`proof/alive/REPORT-drive.md`) | - | 64 |
 | 64 | overdrive-feel: owner 00:09 "The boost and driving on races is horrible"; steering, boost, speed seen, pictures a second | running | TABLE.md about 00:38 |
+| 64 | restarted 00:15 with the owner's second note first: "I can win without clicking anything" | running | robots table about 00:42 |
+| 65 | overdrive-wheels: his car without rear wheels in his picture of 00:10 | running | cause about 00:40 |
