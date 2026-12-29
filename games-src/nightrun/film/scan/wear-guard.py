@@ -57,13 +57,13 @@ for s in (1, -1): rod(vz(s * .97, .55) + A(0, 0, -.004 * s), (0, 0, s), [(0, .02
 # baton: dull black, a ring before the hand, worn at the end
 W = A(0, 1.42, SW) + A(0, -.766, .643) * (UA + FA + .075); rod(W, (0, -.766, .643), [(-.10, .0005), (-.10, .019), (.10, .019), (.105, .030), (.120, .030), (.125, .0165), (.60, .0175), (.64, .019), (.655, .013), (.656, .0005)], 8, [(5, 1.)], SHELL, 9)
 # the shield: a clear bent pane, scratched; rubber all round; a worn pale band with the grip behind it. Bone 16 keeps it upright. The same place and size as the old one, a hand higher than his knee
-w = A(0, 1.42, -SW) + A(0, -.766, -.643) * (UA + FA); m = A(w[0] + .118, .815, w[2] + .0); HW, HH = .262, .545
+w = A(0, 1.42, -SW) + A(0, -.766, -.643) * (UA + FA); m = A(w[0] + .150, .815, w[2] + .0); HW, HH = .262, .545
 def pane(u, v, k=1.): r = 1 - .10 * abs(v) ** 8; return m + A(-.050 * u * u * k - .012 * v * v, HH * v * (1 - .05 * abs(u) ** 8), HW * u * r)
 pane.out = X_; OFF = [(16, 1.)]; g = np.linspace(-1, 1, 11); h = np.linspace(-1, 1, 9); X = np.array([[pane(u, v) for v in h] for u in g]); uv = np.stack(np.meshgrid(g * .5 + .5, h * .5 + .5, indexing='ij'), -1); grid(X, uv, 9, OFF, PALE, True)
 ed = [(u, -1) for u in np.linspace(-1, 1, 11)] + [(1, v) for v in np.linspace(-1, 1, 13)[1:]] + [(u, 1) for u in np.linspace(1, -1, 11)[1:]] + [(-1, v) for v in np.linspace(1, -1, 13)[1:]]; C = np.array([pane(*q) for q in ed]); inw = nrm(m - C); inw[:, 0] = 0; inw = nrm(inw)
 ring = np.stack([C + inw * a + X_ * b for a, b in ((-.004, .006), (.020, .011), (.022, .003), (.022, -.009), (-.004, -.009), (-.004, .006))], 1); rn = np.stack([nrm(X_ * b - inw * a) for a, b in ((1, 1), (-.2, 1), (-1, 0), (-.2, -1), (1, -1), (1, 1))], 1); t = np.cross(ring[1, 0] - ring[0, 0], ring[0, 1] - ring[0, 0]); grid(ring, np.stack(np.meshgrid(np.linspace(0, 1, len(ed)), np.linspace(0, 1, 6), indexing='ij'), -1), 8, OFF, RUBBER, (t @ X_) < 0, rn)
-bd = lambda u, v: pane(u * .93, .10 + .125 * v) + X_ * .006; bd.out = X_; sheet(bd, 9, 4, .010, OFF, PALE, 8, .002, .05)
+bd = lambda u, v: pane(u * .93, .27 + .115 * v) + X_ * .006; bd.out = X_; sheet(bd, 9, 4, .010, OFF, PALE, 8, .002, .05)
 for u in (-.8, -.35, .35, .8):
-    for v in (.02, .18): screw(pane(u, v) + X_ * .008, X_, OFF, .008)
-gp = lambda u, v: pane(u * .22, .10 + .16 * v) - X_ * (.050 - .030 * abs(u) ** 3); gp.out = -X_; sheet(gp, 7, 3, .012, OFF, RUBBER, 6, 0., .1)
+    for v in (.195, .345): screw(pane(u, v) + X_ * .008, X_, OFF, .008)
+gp = lambda u, v: pane(u * .22, .27 + .15 * v) - X_ * (.050 - .030 * abs(u) ** 3); gp.out = -X_; sheet(gp, 7, 3, .012, OFF, RUBBER, 6, 0., .1)
 O = {k: np.concatenate(v) for k, v in OUT.items()}; assert np.isfinite(O['p']).all() and abs(O['p']).max() < 2; np.savez(pre + 'gear.npz', **O); print('gear', len(O['p']) // 3, 'triangles')
