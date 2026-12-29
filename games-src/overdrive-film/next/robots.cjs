@@ -18,6 +18,7 @@ const BOT = `(()=>{composer.render=()=>{};emit=()=>{};burst=()=>{};debris=()=>{}
    if(t>offT){offT=t+1+dice()*2;off=(dice()*2-1)*P.err}
    const B=R15_b(s,s.x),lim=Math.min(B[1]-3,-B[0]-3,MARGIN-3);let want=clamp(ks*2600*P.line,-lim*P.line,lim*P.line)+off;want=clamp(want,B[0]+3,B[1]-3);
    if(P.r<.4)for(const o of ships){if(o===s||o.dead>0||o.eliminated)continue;const dd=o.dist-s.dist;if(dd>0&&dd<9+Math.max(0,v-o.v)*1.5&&Math.abs(o.x-want)<3.6)want=o.x+(o.x>want||o.x>lim-4?-4:4)}
+   if(FILM.fun&&FILM.fun.P.length)want=FILM.fun.way(s,want,s.nitro,v*(2.3-P.r*1.6));
    const kn=kAt(TD,at+v*(.12+P.hold)),kq=kAt(TD,at),st=s.stats,vr=Math.min(1,v/st.top0),des=clamp(Math.atan2(want-x,Math.max(22,v*1.05)),-.22,.22),bp=b0;let u;
    if(!FILM.rd&&SET.assist!=='off')u=(des-bp*.35)/Math.min(.3,SENS().lat/Math.max(40,v));else u=(kn*v+(des-bp)*(2.6-P.r*2))/(FILM.rd?FILM.rd.turn(s):(1.32-.52*vr)*st.han);
    since+=dt;const on=dir?.18:.42;let nd=Math.abs(u)>on?Math.sign(u):0;if(nd!==dir&&since>=P.hold+.04){dir=nd;since=0}

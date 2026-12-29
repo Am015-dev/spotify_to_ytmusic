@@ -86,7 +86,7 @@ function Pieces() { const F = new Map(), M = new THREE.Matrix4(), q = new THREE.
 
 /* ---- the town ---- */
 function town(S, root) { const grid = new Map(), key = (x, z) => Math.floor(x / 46) + ',' + Math.floor(z / 46), K = Pieces(), wall = PL.wall || (PL.wall = wallMat()); let i = 0;
-  for (const b of CITY) { if (b.hd < 2) continue; b.pn = i++; const r = hash(b.pn), v = hash(b.pn + .37); b.pk = Math.min(1, S.cap * (.55 + .45 * r) / b.h); b.ph = b.h * b.pk; b.pc = S.c[Math.floor(v * S.c.length)]; b.pw = S.win[Math.floor(hash(b.pn + .71) * S.win.length)]; b.cyl = false; const k = key(b.x, b.z); (grid.get(k) || grid.set(k, []).get(k)).push(b); }
+  for (const b of CITY) { if (b.hd < 2) continue; b.pn = i++; const r = hash(b.pn), v = hash(b.pn + .37); b.pk = Math.min(1, (b.rtCap || S.cap * (.55 + .45 * r)) / b.h); b.ph = b.h * b.pk; b.pc = S.c[Math.floor(v * S.c.length)]; b.pw = S.win[Math.floor(hash(b.pn + .71) * S.win.length)]; b.cyl = false; const k = key(b.x, b.z); (grid.get(k) || grid.set(k, []).get(k)).push(b); }
   const find = (x, z, e) => { for (let a = -1; a <= 1; a++) for (let c = -1; c <= 1; c++) for (const b of grid.get(key(x + a * 46, z + c * 46)) || []) if (Math.abs(x - b.x) <= b.hw + e && Math.abs(z - b.z) <= b.hd + e) return b; return null; };
   WORLD.traverse(o => { const m = o.material, g = o.geometry; if (!m || Array.isArray(m) || o.isInstancedMesh || !g) return;
     /* neon edges and neon words of the night city: by day stripes of colour that belong to nothing */

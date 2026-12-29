@@ -13,25 +13,13 @@ const add=(a,b,k=1)=>[a[0]+b[0]*k,a[1]+b[1]*k,a[2]+b[2]*k],sub=(a,b)=>add(a,b,-1
 const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
 
 LIVE.world=()=>{
-const quads=[],charts=[],byKey=new Map(),lamps=[];let lod=0,group='front';
+const parked=[],quads=[],charts=[],byKey=new Map(),lamps=[];let lod=0,group='front';
 // ---- pieces. o: {l: layer, t: tint (1 = as is), t2: tint at the far end of V, e: emission, ch: chart to borrow, d: texels a metre, uv: [u0,v0,u1,v1]}
 const chart=(o,U,V,d)=>{const k=[...o,...U,...V].map(v=>Math.round(v*200)).join();let c=byKey.get(k);if(!c){c={o,U,V,n:nrm(cross(U,V)),w:Math.max(2,Math.ceil(len(U)*d)+1),h:Math.max(2,Math.ceil(len(V)*d)+1),x:0,y:0};byKey.set(k,c);charts.push(c);}return c;};
 const quad=(o,U,V,m)=>{quads.push({o,U,V,m,own:m.ch?m.flat?1:0:1,ch:m.ch||chart(o,U,V,m.d||4),lod,group});};
 // a rounded thing: rings (y, radius) round a middle, normals smooth
 const smooth=(rings,n,m,at)=>{for(let k=0;k+1<rings.length;k++)for(let i=0;i<n;i++){const p=[[i+1,k],[i,k],[i,k+1],[i+1,k+1]].map(([a,b])=>at(a%n,b)),g=(a,b)=>{const q=(x,y)=>at((x+n)%n,Math.max(0,Math.min(rings.length-1,y)));return nrm(cross(sub(q(a-1,b),q(a+1,b)),sub(q(a,b+1),q(a,b-1))));},ns=[[i+1,k],[i,k],[i,k+1],[i+1,k+1]].map(([a,b])=>g(a,b));quads.push({o:p[0],U:sub(p[1],p[0]),V:sub(p[3],p[0]),P4:p,ns,m,own:0,ch:m.ch,lod,group});}};
 const bag=(c,r,R)=>{const j=[...Array(40)].map(()=>R()*.24+.88),rg=lod?[[0,.8],[.9,.75],[1.5,.1]]:[[0,.75],[.25,1],[.7,1],[1.05,.7],[1.25,.25],[1.35,.10],[1.55,.17]],n=lod?4:9,ch=chart(add(c,[-r,.01,r]),[2*r,0,0],[0,0,-2*r],3);smooth(rg,n,{l:LAY.asphalt,t:.35,ch},(i,k)=>{const a=i/n*6.2832,q=rg[k][1]*r*j[(i*3+k*7)%40];return[c[0]+Math.cos(a)*q,c[1]+rg[k][0]*r,c[2]+Math.sin(a)*q];});};
-// a parked car: 13 cuts along its length, each a line of 9 points from sill to sill; wheels, lamps, bumpers
-const car=(x,z,dir,R,y=0)=>{const T=R(),L=4.35+.5*T,wd=.86+.07*T,hb=.86+.06*T,hr=1.38+.12*R()+(T>.7?.22:0),tc=[[.10,.11,.12],[.34,.34,.33],[.22,.03,.025],[.03,.07,.14],[.45,.30,.04],[.05,.05,.05]][R()*6|0].map(v=>v*5.5);
- // place along the car 0..1, half width, belt, top, half width of the top
- const van=T>.7,C=lod?[[0,.7,.62,.62,.6],[.12,1,.92,.92,.8],[.30,1,1,1,.76],[.45,1,1,1.01,.74],[van?.93:.72,1,1,1.01,.72],[1,.85,.86,.86,.6]]:[[0,.70,.60,.60,.58],[.015,.86,.74,.74,.72],[.06,.95,.86,.86,.82],[.22,1,.94,.94,.80],[.27,1,.96,.96,.80],[.41,1,1,'r',.70],[.50,1,1,'R',.69],[van?.84:.66,1,1,'R',.69],[van?.93:.73,1,1,'r',.68],[van?.95:.86,1,1,1,.78],[.95,.96,.98,.98,.80],[.99,.86,.90,.90,.72],[1,.74,.66,.66,.60]];
- const pt=(i,k)=>{const[u,w,b,t,tw]=C[k],B=hb*b,H=t==='R'?hr:t==='r'?hr-.05:hb*t,W=wd*w,up=typeof t==='string',q=[[W*.96,.24],[W,.50],[W*.985,B*.93],[W*.94,B],[up?wd*tw:W*tw,up?H-.05:B+.012],[0,up?H:B+.03]],s=i>5?-1:1,a=q[i>5?10-i:i];return[x+s*a[0]*dir,y+a[1],z+(u-.5)*L*dir];};
- const ch=chart([x-wd,y+.02,z+L/2],[2*wd,0,0],[0,0,-L],3),body={l:LAY.emit,uv:WHITE1,t:.075,tc,ch},glass={l:LAY.glass,t:1,ch};
- const nn=(i,k)=>{const q=(a,b)=>pt(Math.max(0,Math.min(10,a)),Math.max(0,Math.min(C.length-1,b)));return nrm(cross(sub(q(i+1,k),q(i-1,k)),sub(q(i,k+1),q(i,k-1))));};
- for(let k=0;k+1<C.length;k++)for(let i=0;i<10;i++){const up=typeof C[k][3]==='string'||typeof C[k+1][3]==='string',pane=up&&(i===3||i===6||((i===4||i===5)&&(typeof C[k][3]!==typeof C[k+1][3]))),id=[[i,k],[i+1,k],[i+1,k+1],[i,k+1]],p=id.map(a=>pt(...a));if(len(cross(sub(p[1],p[0]),sub(p[3],p[0])))<1e-5&&len(cross(sub(p[2],p[1]),sub(p[3],p[2])))<1e-5)continue;quads.push({o:p[0],U:sub(p[1],p[0]),V:sub(p[3],p[0]),P4:p,ns:pane?null:id.map(a=>nn(...a)),m:pane?glass:body,own:0,ch,lod,group});}
- // front and back closed, under side dark
- for(const k of[0,C.length-1]){const e=k?1:-1;for(let i=0;i<5;i++){const p=[pt(i,k),pt(i+1,k),pt(9-i,k),pt(10-i,k)];if(dot(cross(sub(p[1],p[0]),sub(p[2],p[0])),[0,0,e*dir])<0)p.reverse();quads.push({o:p[0],U:sub(p[1],p[0]),V:sub(p[3],p[0]),P4:p,m:{...body,t:.2},own:0,ch,lod,group});}}
- const F=frame([x+wd*dir,y,z-L/2*dir],[dir,0,0]);for(const u of[.19,.80])for(const s of[-1,1]){const c=[x+s*(wd-.09),y+.33,z+(u-.5)*L*dir];bar(add(c,[-.12,0,0]),add(c,[.12,0,0]),.33,lod?6:14,{l:LAY.asphalt,t:.4,ch});if(!lod){disk(add(c,[s*.122,0,0]),[s,0,0],.33,14,{l:LAY.asphalt,t:.3,ch});disk(add(c,[s*.128,0,0]),[s,0,0],.21,10,{l:LAY.shutter,t:.8,ch});}}
- if(!lod)for(const s of[-1,1])for(const[e,c]of[[-1,[.35,.012,.008]],[1,[.5,.5,.45]]]){const G=frame([x+s*wd*.62,y+.60,z+e*dir*(L/2-.03)],[0,0,e*dir]);G.box(-.17,.17,0,.13,-.1,.045,{l:LAY.glass,ch,t:2,tc:c.map(v=>v*8)},'flrt');}};
 // a frame on a wall: a along it, y up, d out of it
 const frame=(O,N)=>{const A=[N[2],0,-N[0]],Y=[0,1,0],P=(a,y,d)=>[O[0]+A[0]*a+N[0]*d,O[1]+y,O[2]+A[2]*a+N[2]*d];
  return{O,N,A,P,
@@ -123,26 +111,27 @@ function house(b){const R=rng(b.seed),s=b.s,N=[-s,0,0],W=b.z1-b.z0,F=frame([s*(X
  const np=2+(W/9|0);for(let i=0;i<np;i++){const a=[.22,W-.22][i]??(at(i%n)-(p-w)/2+.02),m={l:R()<.5?LAY.rust:LAY.paint,t:.6,ch},r=.05+.05*R(),y1=H*(.55+.45*R());if(lod&&r<.08)continue;pipe([P(a,b.g-1.2,.16),P(a,y1,.16),P(a,y1+.2,-.1)],r,lod?3:7,m);if(!lod)for(let y=b.g+1;y<y1;y+=3.1)F.box(a-r-.03,a+r+.03,y,y+.07,0,.16+r+.02,{...RUST,ch},'flrtb');}
  if(S.duct){const a=S.duct*W,y1=H+2.2;F.box(a,a+.95,b.g+.6,y1,.12,.95,{l:LAY.paint,t:.9,d:3},'flrt');if(!lod)for(let y=b.g+1.6;y<y1;y+=1.5)F.box(a-.05,a+1,y,y+.09,.1,1,{l:LAY.paint,t:.6,ch});}
  if(!lod)for(let i=0;i<5;i++){const y=b.g+R()*(H-b.g),a=R()*W*.5;wire(P(a,y,.12),P(a+W*(.3+.2*R()),y-1+2*R(),.12),.35*R(),.014,{...DARK,ch},8);}
+ if(b.wash){const c=mul(b.wash===1?[1,.56,.25]:b.wash===2?[.42,.72,1]:[1,.30,.42],64);for(let i=0;i<=n;i+=2){const a=Math.min(Math.max(.5+i*p,.6),W-.6),q=b.g+.42;F.box(a-.22,a+.22,q,q+.12,.85,1.17,{l:LAY.paint,t:.3,d:3},'flrb');bar(P(a,q+.04,0),P(a,q+.04,.86),.03,3,{...DARK,ch});quad(P(a-.18,q+.125,1.15),mul(F.A,.36),mul(N,-.26),{l:LAY.sign,uv:WHITE1,e:c,d:3});}}
  for(const g of b.signs||[])blade(F,g[0]*W,g[1],g[2],g[3],g[4],NEON[g[5]],g[6]);
  // roof: tank on legs, huts, masts
  const ra=W*(.25+.4*R()),T=(a,y,d)=>P(a,H+y,d);if(b.tank){const c=T(ra,3.2,-4.5),m={l:LAY.rust,t:.7,d:2};bar(c,add(c,[0,3.6,0]),1.7,lod?6:12,m);if(!lod){for(const[i,j]of[[-1,-1],[1,-1],[-1,1],[1,1]])bar(T(ra+i*1.2,0,-4.5+j*1.2),T(ra+i*1.2,3.2,-4.5+j*1.2),.09,4,DARK2);for(const y of[.5,1.8,3.1])bar(add(c,[0,y,0]),add(c,[0,y+.07,0]),1.74,12,m);}for(let i=0;i<8;i++){const q=k=>add(add(c,[0,3.6,0]),[Math.cos(k*.7854)*1.8,0,Math.sin(k*.7854)*1.8]),t=add(c,[0,4.8,0]);quads.push({o:t,U:sub(q(i+1),t),V:sub(q(i),t),W:null,m,own:0,ch,lod,group});}}
  F.box(W*.62,W*.62+3,H,H+2.6,-6,-2.6,{...wall,d:2},'flrt');bar(T(W*.2,1,-1),T(W*.2,7+4*R(),-1),.05,4,DARK2);if(b.H2){lamps.push({kind:'mast',p:T(W*.2,10,-1),rgb:[2,.05,.03],w:.2,h:.2});}}
 
 // ---- the 120 m: left and right, no two the same; back = how far behind the building line
-const T0B={sill:LAY.concrete,ledge:1,sash:1,lit:.24,ac:.12,bay:[4,2,1.1]},T0={sill:LAY.concrete,ledge:4,sash:1,lit:.24,escape:1,ac:.16},T1={ledge:1,fin:1,lit:.38,cool:.55,frame:LAY.paint,base:LAY.concrete,ac:.02},T2={ledge:0,balcony:1,lit:.30,ac:.22},T3={ledge:3,lit:.16,cool:.5,duct:.12,ac:.10,base:LAY.concrete};
+const T0B={sill:LAY.concrete,ledge:1,sash:1,lit:.36,ac:.12,bay:[4,2,1.1]},T0={sill:LAY.concrete,ledge:4,sash:1,lit:.36,escape:1,ac:.16},T1={ledge:1,fin:1,lit:.46,cool:.55,frame:LAY.paint,base:LAY.concrete,ac:.02},T2={ledge:0,balcony:1,lit:.40,ac:.22},T3={ledge:3,lit:.26,cool:.5,duct:.12,ac:.10,base:LAY.concrete};
 const HOUSES=[
- {s:-1,z0:0,z1:21,back:0,l:LAY.redbrick,t:.62,n:9,fh:3.4,g:5,p:2.9,w:1.35,h:2,sill:.75,rev:.28,S:T0,tank:1,signs:[[.12,8,9,1.5,0,0,6]]},
- {s:-1,z0:21,z1:40,back:.9,l:LAY.concrete,t:.75,n:13,fh:3.7,g:5.6,p:3.6,w:2.7,h:2.1,sill:.85,rev:.40,S:T1,roof:[0,1],tube:2,signs:[[.9,19,12,1.9,1,1,5]]},
- {s:-1,z0:43.5,z1:62,back:.3,l:LAY.plaster,t:.62,n:10,fh:3.1,g:4.8,p:3.3,w:1.9,h:2.15,sill:.35,rev:.24,S:T2,signs:[[.5,7.5,6,1.3,2,2,6]]},
- {s:-1,z0:62,z1:84,back:-.5,l:LAY.brick,t:1.5,n:7,fh:3.8,g:5.2,p:3.4,w:1.9,h:2.4,sill:.7,rev:.34,S:{...T0B,sash:0,ledge:2,bay:[3,2,1.2]},tank:1,roof:[7,0],signs:[[.08,20,8,1.6,3,4,6],[.93,7,6,1.2,4,1,5]]},
- {s:-1,z0:84,z1:103,back:.6,l:LAY.paint,t:.9,n:12,fh:3.5,g:5.6,p:3.1,w:1.7,h:1.7,sill:.9,rev:.22,S:T3,tube:-1,signs:[[.6,14,10,1.7,5,2,5]]},
- {s:-1,z0:106,z1:120,back:0,l:LAY.redbrick,t:.5,n:8,fh:3.3,g:4.8,p:2.8,w:1.3,h:1.95,sill:.75,rev:.28,S:T0,signs:[[.85,8,7,1.4,6,3,5]]},
- {s:1,z0:0,z1:16,back:.4,l:LAY.plaster,t:.5,n:11,fh:3.1,g:4.8,p:3.2,w:1.8,h:2.1,sill:.35,rev:.24,S:T2,signs:[[.85,9,8,1.4,7,1,6]]},
- {s:1,z0:16,z1:38,back:0,l:LAY.brick,t:1.7,n:8,fh:3.5,g:5.1,p:2.8,w:1.4,h:2.05,sill:.75,rev:.30,S:T0,tank:1,signs:[[.1,16,10,1.6,8,2,6],[.95,7,6.5,1.3,9,4,5]]},
- {s:1,z0:41,z1:58,back:-.4,l:LAY.concrete,t:.62,n:14,fh:3.6,g:5.8,p:3.3,w:2.45,h:2.1,sill:.8,rev:.38,S:{...T1,fin:0},tube:-5,signs:[[.88,8,12,1.8,10,0,6]]},
- {s:1,z0:58,z1:77,back:.8,l:LAY.redbrick,t:.72,n:9,fh:3.4,g:5,p:3,w:1.4,h:2,sill:.75,rev:.28,S:T0B,roof:[12,2],signs:[[.03,8,8,1.4,11,3,6]]},
- {s:1,z0:77,z1:97,back:0,l:LAY.paint,t:.7,n:10,fh:3.8,g:5.6,p:3.9,w:2.6,h:1.9,sill:1,rev:.25,S:{...T3,duct:.9},signs:[[.2,17,9,1.6,12,1,5]]},
- {s:1,z0:97,z1:120,back:.5,l:LAY.plaster,t:.7,n:8,fh:3.3,g:5,p:3.2,w:1.6,h:2.1,sill:.6,rev:.32,S:{...T0,escape:1,sash:0,sill:LAY.plaster},tank:1,signs:[[.5,8,9,1.5,13,2,5]]}];
+ {wash:1,s:-1,z0:0,z1:21,back:0,l:LAY.redbrick,t:.62,n:9,fh:3.4,g:5,p:2.9,w:1.35,h:2,sill:.75,rev:.28,S:T0,tank:1,signs:[[.12,8,9,1.5,0,0,6]]},
+ {wash:0,s:-1,z0:21,z1:40,back:.9,l:LAY.concrete,t:.75,n:13,fh:3.7,g:5.6,p:3.6,w:2.7,h:2.1,sill:.85,rev:.40,S:T1,roof:[0,1],tube:2,signs:[[.9,19,12,1.9,1,1,5]]},
+ {wash:3,s:-1,z0:43.5,z1:62,back:.3,l:LAY.plaster,t:.62,n:10,fh:3.1,g:4.8,p:3.3,w:1.9,h:2.15,sill:.35,rev:.24,S:T2,signs:[[.5,7.5,6,1.3,2,2,6]]},
+ {wash:1,s:-1,z0:62,z1:84,back:-.5,l:LAY.brick,t:1.5,n:7,fh:3.8,g:5.2,p:3.4,w:1.9,h:2.4,sill:.7,rev:.34,S:{...T0B,sash:0,ledge:2,bay:[3,2,1.2]},tank:1,roof:[7,0],signs:[[.08,20,8,1.6,3,4,6],[.93,7,6,1.2,4,1,5]]},
+ {wash:2,s:-1,z0:84,z1:103,back:.6,l:LAY.paint,t:.9,n:12,fh:3.5,g:5.6,p:3.1,w:1.7,h:1.7,sill:.9,rev:.22,S:T3,tube:-1,signs:[[.6,14,10,1.7,5,2,5]]},
+ {wash:0,s:-1,z0:106,z1:120,back:0,l:LAY.redbrick,t:.5,n:8,fh:3.3,g:4.8,p:2.8,w:1.3,h:1.95,sill:.75,rev:.28,S:T0,signs:[[.85,8,7,1.4,6,3,5]]},
+ {wash:2,s:1,z0:0,z1:16,back:.4,l:LAY.plaster,t:.5,n:11,fh:3.1,g:4.8,p:3.2,w:1.8,h:2.1,sill:.35,rev:.24,S:T2,signs:[[.85,9,8,1.4,7,1,6]]},
+ {wash:1,s:1,z0:16,z1:38,back:0,l:LAY.brick,t:1.7,n:8,fh:3.5,g:5.1,p:2.8,w:1.4,h:2.05,sill:.75,rev:.30,S:T0,tank:1,signs:[[.1,16,10,1.6,8,2,6],[.95,7,6.5,1.3,9,4,5]]},
+ {wash:0,s:1,z0:41,z1:58,back:-.4,l:LAY.concrete,t:.62,n:14,fh:3.6,g:5.8,p:3.3,w:2.45,h:2.1,sill:.8,rev:.38,S:{...T1,fin:0},tube:-5,signs:[[.88,8,12,1.8,10,0,6]]},
+ {wash:1,s:1,z0:58,z1:77,back:.8,l:LAY.redbrick,t:.72,n:9,fh:3.4,g:5,p:3,w:1.4,h:2,sill:.75,rev:.28,S:T0B,roof:[12,2],signs:[[.03,8,8,1.4,11,3,6]]},
+ {wash:2,s:1,z0:77,z1:97,back:0,l:LAY.paint,t:.7,n:10,fh:3.8,g:5.6,p:3.9,w:2.6,h:1.9,sill:1,rev:.25,S:{...T3,duct:.9},signs:[[.2,17,9,1.6,12,1,5]]},
+ {wash:1,s:1,z0:97,z1:120,back:.5,l:LAY.plaster,t:.7,n:8,fh:3.3,g:5,p:3.2,w:1.6,h:2.1,sill:.6,rev:.32,S:{...T0,escape:1,sash:0,sill:LAY.plaster},tank:1,signs:[[.5,8,9,1.5,13,2,5]]}];
 
 function street(){const R=rng(4711),road=[],G=(x0,x1,z0,z1,y,m)=>quad([x0,y,z1],[x1-x0,0,0],[0,0,z0-z1],m);
  // the road falls 1.5 percent to its gutters; kerb 15 cm of stone; slabs behind it. In pieces of 30 m, so that each cell is drawn alone
@@ -161,7 +150,7 @@ function street(){const R=rng(4711),road=[],G=(x0,x1,z0,z1,y,m)=>quad([x0,y,z1],
  // traffic lights at the crossing
  for(const s of[-1,1]){const x=s*(ROAD+.8),z=s<0?47:39,m={...DARK,d:2};bar([x,0,z],[x,6.4,z],.10,lod?4:8,m);bar([x,6.1,z],[x-s*6.4,6.5,z],.07,lod?3:6,m);for(const k of[3,6.2]){const F=frame([x-s*k+.2*0,5.35,z],[0,0,-1]);F.box(-.19,.19,0,1.15,-.12,.16,{l:LAY.paint,t:.3,d:4},'flrtbk');if(!lod)for(let i=0;i<3;i++){const c=F.P(0,.2+i*.37,.17);disk(c,F.N,.13,8,{...(i===2?{l:LAY.sign,uv:WHITE1,t:.2,e:[7,.30,.12]}:{l:LAY.glass}),ch:chart(F.P(-.19,0,.16),mul(F.A,.38),[0,1.15,0],4)});F.box(-.16,.16,.33+i*.37,.36+i*.37,.16,.36,{...m,ch:chart(F.P(-.19,0,.16),mul(F.A,.38),[0,1.15,0],4)},'ftb');}}}
  // parked cars, with gaps
- for(const s of[-1,1])for(let z=4+R()*3;z<LEN-3;z+=5.4+R()*1.2)if(R()<.66&&Math.abs(z-43)>6.5)car(s*(ROAD-1.25),z,s*(R()<.1?-1:1),R,-.085);
+ if(!lod)for(const s of[-1,1])for(let z=4+R()*3;z<LEN-3;z+=5.6+R()*1.4){const go=R()<.70,k=R(),d=R()<.1?-s:s,c=R()*7|0,j=(R()-.5)*.24;if(go&&Math.abs(z-43)>6.5)parked.push({x:s*(ROAD-1.25)+j,y:.072-.16*(ROAD-1.25)/ROAD,z,dir:d,kind:k<.55?0:k<.80?1:3,paint:c});}
  // things on the pavement
  for(let i=0;i<30;i++){const s=R()<.5?-1:1,z=1+R()*(LEN-4),F=frame([s*(R()<.6?ROAD+1.1:X-.75),.06,z],[-s,0,0]),k=R();if(k<.3){const m={l:LAY.paint,t:.7,tc:R()<.5?[.5,.9,.55]:[.6,.75,1.2],d:3};F.box(0,1.7,.12,1.05,-.5,.45,m,'flrk');for(const j of[0,.86])quad(F.P(j,1.05,.5),mul(F.A,.84),sub(F.P(j,1.3,-.55),F.P(j,1.05,.5)),{...m,t:.35});quad(F.P(0,1.05,.45),mul(F.N,-.95),[0,.24,0],{...m,t:.4});F.box(-.06,1.76,.98,1.05,.45,.5,m,'ftb');}else if(k<.6){bar(F.P(0,0,0),F.P(0,.95,0),.28,lod?5:10,{l:LAY.paint,t:.5,d:3});if(!lod)bar(F.P(0,.95,0),F.P(0,1,0),.31,10,{...DARK2});}else if(k<.8)F.box(0,.55,0,1.25,-.2,.25,{l:LAY.paint,t:.8,d:3},'flrtk');else for(let j=0;j<4;j++)bag(F.P(j*.52+R()*.2,0,(R()-.5)*.5),.30+.12*R(),R);}}
 
@@ -170,12 +159,18 @@ function above(){const R=rng(99),W=2*X,B=(z,y,h,d)=>{const F=frame([X+1,y,z],[0,
   for(const x of[-9,0,9])F.box(X+1-x-.3,X+1-x+.3,-.14,-.02,-d/2-.3,-d/2+.3,{l:LAY.sign,uv:WHITE1,e:[6,8,9],d:3},'flrbk');lamps.push({kind:'bridge',p:[0,y-.4,z+d/2],rgb:[5,7,8],w:20,h:.4});};
  B(41.2,20.5,3.8,3.2);
  {const z=88,y=26,m={...RUST,d:2};for(const[yy,zz]of[[y,z],[y,z+1.8],[y+2,z],[y+2,z+1.8]])bar([-X-1,yy,zz],[X+1,yy,zz],.10,lod?3:5,m);for(let i=0;i<14;i++){const x=-X+i*2.43,k=i%2;for(const zz of[z,z+1.8])bar([x,y+2*k,zz],[x+2.43,y+2-2*k,zz],.05,3,m);if(!lod)bar([x,y,z],[x,y,z+1.8],.05,3,m);}for(const[zz,r]of[[.45,.28],[1.2,.36]])bar([-X-1,y+.4,z+zz],[X+1,y+.4,z+zz],r,lod?5:10,{l:LAY.paint,t:.8,d:2});}
- for(let i=0;i<22;i++){const z=3+R()*112,y=17+R()*16,q=z+(R()-.5)*9;wire([-X-.3,y,z],[X+.3,y+(R()-.5)*5,Math.min(119,Math.max(1,q))],1+1.6*R(),lod?.03:.022,{...DARK,d:1},lod?6:14);}}
+ for(let i=0;i<22;i++){const z=3+R()*112,y=17+R()*16,q=z+(R()-.5)*9,far=lod&&i%3;(far?()=>{R();R();}:wire)([-X-.3,y,z],[X+.3,y+(R()-.5)*5,Math.min(119,Math.max(1,q))],1+1.6*R(),lod?.07:.022,{...DARK,d:1},lod?6:14);}}
 
 // second depth: towers behind the first row; third: the far city, simple blocks (group far, stands still around the camera)
 function towers(){const R=rng(7);for(const s of[-1,1])for(let z=-2;z<LEN-8;){const w=16+R()*14,h=62+R()*58,x=X+17+R()*9,z1=Math.min(z+w,LEN),F=frame([s*x,0,s<0?z1:z],[-s,0,0]),W=z1-z,m={l:LAY.far,d:.6,t:.7+.6*R(),e:[.9,.75,.55]};F.box(0,W,20,h,-20,0,m,'flrt');for(let i=0;i<=W/5;i++)F.box(Math.min(i*5,W-.5),Math.min(i*5,W-.5)+.5,20,h+1.5,0,.7,{l:LAY.concrete,t:.4,d:.6},'flrt');if(R()<.6)F.box(W*.2,W*.8,h,h+9,-14,-3,m,'flrt');bar(F.P(W*.5,h,-8),F.P(W*.5,h+22,-8),.25,4,DARK2);z=z1+2+R()*5;}}
-function far(){const R=rng(12);for(let i=0;i<150;i++){const s=i%2?1:-1,z=(R()*900)-150,x=(X+58+R()*330),w=18+R()*34,h=50+Math.pow(R(),2)*210,F=frame([s*x,0,s<0?z+w:z],[-s,0,0]),m={l:LAY.far,d:.12,t:.6+.6*R(),e:[.8,.72,.6]};F.box(0,w,0,h,-w,0,m,'flrt');}
- for(let i=0;i<16;i++){const x=(R()-.5)*300,F=frame([x+20,0,640+R()*240],[0,0,-1]),w=26+R()*30,h=90+R()*200;F.box(0,w,0,h,-w,0,{l:LAY.far,d:.12,t:1,e:[.8,.72,.6]},'flrt');}}
+// a far tower: foot, one or two steps back, ribs, a crown with its own lamps, a mast; windows come with the surface
+function tower(x,z,w,d,h,N,R){const F=frame([x,0,z],N),t=.55+.7*R(),e=mul(R()<.3?[.62,.80,1]:[1,.72,.46],1.5+1.9*R()),m={l:LAY.far,d:.12,t,e},st={l:LAY.concrete,t:.45,d:.12},steps=h>90?1+(R()*2.6|0):R()*2|0;let a=0,b=w,y=0,back=0;
+ for(let k=0;k<=steps;k++){const y1=k===steps?h:h*(.45+.38*(k+R()*.6)/(steps+1));F.box(a,b,y,y1,-d+back,-back,m,'flr');F.box(a-.5,b+.5,y1-1.4,y1,-d+back-.5,-back+.5,st,'flrt');if(k<steps){const c=(b-a)*(.07+.10*R());a+=c;b-=c;back+=d*.09;y=y1;}}
+ const c=(a+b)/2,k=R();if(k<.30)F.box(a+1,b-1,h-3.4,h-2.2,-back,-back+.7,{l:LAY.sign,uv:WHITE1,d:.12,e:mul(NEON[R()*5|0],1.6)},'flr');else if(k<.5)F.box(c-(b-a)*.22,c+(b-a)*.22,h,h+7+8*R(),-d*.7,-d*.3,{...m,t:t*.8},'flr');
+ if(R()<.55){const q=14+30*R();bar(F.P(c,h,-d/2),F.P(c,h+q,-d/2),.35,3,{...DARK,d:.12});F.box(c-.5,c+.5,h+q,h+q+1,-d/2-.5,-d/2+.5,{l:LAY.sign,uv:WHITE1,d:.12,e:[9,.4,.2]},'flr');}
+ if(R()<.16){const q=(b-a)*.5;F.box(c-q/2,c+q/2,h*.55,h*.55+q*1.5,-back,-back+1,{l:LAY.sign,uv:signUV(1,R()*16|0),d:.12,e:mul(NEON[R()*5|0],2.2)},'f');}}
+function far(){const R=rng(12);for(let i=0;i<112;i++){const s=i%2?1:-1,z=R()*880-130,x=X+52+R()*270,w=18+R()*26,h=44+Math.pow(R(),1.8)*190;tower(s*x,s<0?z+w:z,w,w*(.7+.5*R()),h,[-s,0,0],R);}
+ for(let i=0;i<26;i++){const w=22+R()*30;tower((R()-.5)*330+w/2,470+R()*330,w,w,70+Math.pow(R(),1.4)*190,[0,0,-1],R);}}
 
 for(lod=0;lod<2;lod++){const L=lamps.length;group='front';HOUSES.forEach((b,i)=>house({...b,seed:i*37+11}));group='road';street();group='above';above();group='back';towers();if(lod)lamps.length=L;}
 lod=1;group='far';far();
@@ -184,7 +179,7 @@ lod=1;group='far';far();
 charts.sort((a,b)=>b.h-a.h||b.w-a.w);let cx=0,cy=0,rh=0;for(const c of charts){if(c.w>ATLAS)c.w=ATLAS;if(cx+c.w>ATLAS){cx=0;cy+=rh;rh=0;}if(!rh)rh=c.h;c.x=cx;c.y=cy;cx+=c.w;}const used=cy+rh;if(used>ATLAS)console.error('LIVE.world: atlas too small, rows',used);
 // ---- meshes = group x lod x cell of 30 m
 const sets=new Map();for(const q of quads){const z=q.o[2]+(q.U[2]+q.V[2])/2,k=q.group==='far'?'far 1 0':q.group+' '+q.lod+' '+Math.max(0,Math.min(3,Math.floor(z/CELL)));(sets.get(k)||sets.set(k,[]).get(k)).push(q);}
-const meshes=[];for(const[k,Q]of sets){const[name,l,c]=k.split(' '),nv=Q.reduce((a,q)=>a+(q.W===null?3:4),0),F=j=>new Float32Array(nv*j),lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9],g={name,lod:+l,z0:c*CELL,z1:(+c+1)*CELL,cut:name==='far'?undefined:name==='back'?10:45,box:[lo,hi],pos:F(3),nor:F(3),tan:F(4),uv:F(2),uv2:F(2),layer:F(1),emit:F(3),tint:F(3),idx:new Uint32Array(Q.reduce((a,q)=>a+(q.W===null?3:6),0))};let v=0,i=0;
+const meshes=[];for(const[k,Q]of sets){const[name,l,c]=k.split(' '),nv=Q.reduce((a,q)=>a+(q.W===null?3:4),0),F=j=>new Float32Array(nv*j),lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9],g={name,lod:+l,z0:c*CELL,z1:(+c+1)*CELL,cut:name==='far'?undefined:name==='back'?10:40,box:[lo,hi],pos:F(3),nor:F(3),tan:F(4),uv:F(2),uv2:F(2),layer:F(1),emit:F(3),tint:F(3),idx:new Uint32Array(Q.reduce((a,q)=>a+(q.W===null?3:6),0))};let v=0,i=0;
  for(const q of Q){let{o,U,V,m}=q;if(q.P4){U=sub(q.P4[1],q.P4[0]);if(len(U)<1e-4)U=sub(q.P4[2],q.P4[3]);V=sub(q.P4[3],q.P4[0]);if(len(V)<1e-4)V=sub(q.P4[2],q.P4[1]);}const n=nrm(cross(U,V)),t=nrm(U),b=cross(n,t),T=TILE[m.l],C=q.ch,CU=dot(C.U,C.U),CV=dot(C.V,C.V),v0=v,tc=m.tc||[1,1,1];
   // corners; W given: a fan of four round o; W null: a triangle
   for(const s of q.W===undefined?[[0,0],[1,0],[1,1],[0,1]]:q.W===null?[[0,0],[1,0],[0,1]]:[[0,0],[1,0],0,[0,1]]){const ci=v-v0,p=q.P4?q.P4[ci]:s?add(add(o,U,s[0]),V,s[1]):add(o,q.W),d=sub(p,C.o),cs=Math.max(0,Math.min(1,dot(d,C.U)/CU)),ct=Math.max(0,Math.min(1,dot(d,C.V)/CV)),x=(C.x+.5+cs*(C.w-1))/ATLAS;
@@ -192,7 +187,7 @@ const meshes=[];for(const[k,Q]of sets){const[name,l,c]=k.split(' '),nv=Q.reduce(
    g.pos.set(p,v*3);g.nor.set(q.ns?q.ns[ci]:n,v*3);g.tan.set([...t,1],v*4);g.uv.set(m.uv?[s[0]?m.uv[0]:m.uv[2],s[1]?m.uv[3]:m.uv[1]]:[dot(p,t)/T,dot(p,b)/T],v*2);g.uv2.set([q.own?x:-x,(C.y+.5+ct*(C.h-1))/ATLAS],v*2);g.layer[v]=m.l;if(m.e)g.emit.set(m.e,v*3);v++;}
   const I=q.W===null?[v0,v0+1,v0+2]:[v0,v0+1,v0+2,v0,v0+2,v0+3];g.idx.set(I,i);i+=I.length;}
  meshes.push(g);}
-return{len:LEN,atlas:ATLAS,cell:CELL,used,meshes,charts,lamps,
+return{len:LEN,atlas:ATLAS,cell:CELL,used,meshes,charts,lamps,parked,
  pick(z,seen){const out=[],k0=Math.floor(z/LEN);for(let k=k0-1;k<=k0+4;k++){const turned=k&1;for(const m of meshes){if(m.name==='far')continue;const a=k*LEN+(turned?LEN-m.z1:m.z0),d=Math.max(a-z,z-a-CELL,0);if(a+CELL<z-4||m.lod!==(d<m.cut?0:1))continue;const x={m,off:[k*LEN,turned]};if(!seen||seen(x))out.push(x);}}for(const m of meshes)if(m.name==='far')out.push({m,off:[k0*LEN,0]});return out;}};};
 if(typeof module!=='undefined')module.exports=LIVE;
 })();

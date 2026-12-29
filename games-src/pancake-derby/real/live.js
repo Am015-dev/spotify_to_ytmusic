@@ -39,11 +39,11 @@ void main(){
 float rnd(){return fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));}
 float sun(vec3 p,float lo,float k){ if(OFF==6)return 1.; vec3 s=(L*vec4(p,1.)).xyz*.5+.5; if(any(lessThan(s.xy,vec2(.002)))||any(greaterThan(s.xy,vec2(.998))))return 1.; float a=rnd()*6.2832,r=lo;
  if(k>0.){ float z=0.,c=0.; for(int i=0;i<6;i++){float g=float(i)*2.4+a;float t=texture(sr,s.xy+vec2(cos(g),sin(g))*sqrt((float(i)+.5)/6.)*.0075).r;if(t<s.z-.0006){z+=t;c++;}} if(c>0.)r=clamp((s.z-z/c)*k,lo,.0085); }
- float v=0.; for(int i=0;i<10;i++){float g=float(i)*2.4+a; v+=texture(sm,vec3(s.xy+vec2(cos(g),sin(g))*sqrt((float(i)+.5)/10.)*r,s.z-.0004));} return v*.1; }\n`;
+ float v=0.; for(int i=0;i<16;i++){float g=float(i)*2.4+a; v+=texture(sm,vec3(s.xy+vec2(cos(g),sin(g))*sqrt((float(i)+.5)/16.)*r,s.z-.0004));} return v*.0625; }\n`;
   var FILM = `vec3 film(vec3 c){ if(OFF==1)return pow(clamp(c*.95,0.,1.),vec3(1./2.2)); vec3 x=max(c,0.)*1.25,y=clamp(x*(2.51*x+.03)/(x*(2.43*x+.59)+.14),0.,1.); y=pow(y,vec3(1./2.2)); float a=dot(y,vec3(1./3.)); y=a+(y-a)*1.02; return clamp(y+pow(1.-a,3.)*vec3(-.006,.002,.022),0.,1.); }\n`;
   var FS = `#version 300 es
 precision highp float; precision highp int; in vec3 P,N,Q,alb,occl,bounce; in vec4 m; in float gob; out vec4 o;
-uniform int kind; uniform vec3 eye, look, e, up, side, tint, zf; uniform vec4 frame; uniform float far;
+uniform int kind, self; uniform vec3 eye, look, e, up, side, tint, zf; uniform vec4 frame; uniform float far;
 ` + SHADOW + FILM + `
 float ss(float a,float b,float x){return smoothstep(a,b,x);}
 float h1(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
@@ -57,12 +57,13 @@ void main(){
  else { float b=noise(Q*46.); c*=1.+.10*b*(1.-coat); if(OFF!=3){ vec3 g=vec3(noise(Q*46.+3.),b,noise(Q*46.+7.)); n=normalize(n+(g-n*dot(g,n))*.10*(1.-coat*.8)); } else n=normalize(cross(dFdx(P),dFdy(P))); }
  if(OFF==2&&kind!=2)c=mix(vec3(.5,.3,.12),c,.25); if(OFF==4){rough=.55;coat=0.;} if(OFF==7)tr=0.; if(OFF==8){coat=0.;rough=.8;}
  float nv=max(.03,dot(n,v)),vis=dot(n,SUN)>-.2||tr>0.?sun(P+n*.022,.0011,.05):0.,a1=max(.05,rough*rough),a2=max(.012,cr*cr),fc=coat*(.04+.96*pow(1.-nv,5.)),fs=.04+(max(1.-rough,.04)-.04)*pow(1.-nv,5.); vec3 r=vec3(0);
- vec3 ld[4],lc[4]; ld[0]=SUN;lc[0]=vec3(4.4,2.816,1.496)*gob*vis; ld[1]=normalize(vec3(.62,.60,-.50));lc[1]=vec3(.112,.174,.28)*occl.x; ld[2]=normalize(vec3(-.30,.42,-.86));lc[2]=vec3(.75,.41,.18)*occl.x; ld[3]=normalize(vec3(.35,.62,.75));lc[3]=vec3(.23,.166,.115)*mix(.35,1.,occl.x);
+ vec3 ld[4],lc[4]; ld[0]=SUN;lc[0]=vec3(4.4,2.816,1.496)*gob*vis; ld[1]=normalize(vec3(.62,.60,-.50));lc[1]=vec3(.112,.174,.28)*occl.x; ld[2]=normalize(vec3(-.30,.42,-.86));lc[2]=vec3(.75,.41,.18)*occl.x; ld[3]=normalize(vec3(.35,.62,.75));lc[3]=vec3(.42,.31,.22)*mix(.35,1.,occl.x);
  if(OFF==10){lc[1]=lc[2]=vec3(0);} if(OFF==12)lc[2]*=.15;
  for(int i=0;i<4;i++){ float nd=dot(n,ld[i]); float w=tr*.8+.05; r+=c*lc[i]*max(0.,(nd+w)/(1.+w))*(i==0?1.:mix(ao,1.,.4)); if(tr>0.&&nd<0.)r+=c*vec3(1.,.8,.5)*tr*min(1.,.2-nd)*lc[i]*.35; if(nd<=0.)continue; vec3 h=normalize(ld[i]+v); float nh=max(0.,dot(n,h)); r+=lc[i]*(fs*D(nh,a1)*g1(nd,a1)*g1(nv,a1)*(1.-fc)+fc*min(60.,D(nh,a2)*g1(nd,a2)*g1(nv,a2)))/(4.*nv)*3.14159*.8; }
- vec3 am=sky(n)*(.62+.38*n.y)*occl.x*ao*1.15+bounce; r+=c*am*(1.-fc);
+ if(tr>0.)r+=c*vec3(4.4,3.1,2.)*gob*tr*(.10+.16*max(0.,dot(-v,SUN)+.6))*ao*occl.x*(OFF==6?1.:.4+.6*sun(P+n*.05+SUN*.5,.004,.05));   /* the low sun from behind glows in syrup, cream and fruit */
+ vec3 am=sky(n)*(.62+.38*n.y)*occl.x*ao*1.4+bounce*1.15; r+=c*am*(1.-fc);
  vec3 rd=reflect(-v,n); float so=clamp(ao*occl.x*1.2,0.,1.); if(OFF!=8){ vec3 en=mix(vec3(.10,.055,.025),sky(rd),ss(-.25,.15,rd.y)); r+=en*(fc+fs*.5)*so+panes(rd,cr)*fc*so; }
- vec2 s=(gl_FragCoord.xy*frame.zw+frame.xy); s.y=1.-s.y; float dd=pow(clamp((length(eye-P)-far)/14.,0.,1.),1.1); if(OFF!=11)r=r*(1.-.5*dd)+dd*vec3(.06,.0375,.0225);
+ if(OFF>99){o=vec4(float(self+1)/8.,0,0,1);return;} vec2 s=(gl_FragCoord.xy*frame.zw+frame.xy); s.y=1.-s.y; float dd=pow(clamp((length(eye-P)-far)/14.,0.,1.),1.1); if(OFF!=11)r=r*(1.-.5*dd)+dd*vec3(.06,.0375,.0225);
  vec2 vg=(s-vec2(.5,.47)); r*=1.-.30*pow(clamp((vg.x*vg.x*1.2+vg.y*vg.y)/.5,0.,1.),1.3); o=vec4(film(r),1.); }`;
   /* what lies under the runners: shadow (the table picture without sun shows through), the dark at the foot, and the runner's colour thrown on the bread */
   var GV = `#version 300 es
@@ -91,7 +92,7 @@ precision mediump float; void main(){}`;
   function grid(name, n, m, f) { var p = new Int16Array((n + 1) * (m + 1) * 4), c = new Uint8Array((n + 1) * (m + 1) * 8), I = [], i, j; for (i = 0; i <= n; i++) for (j = 0; j <= m; j++) { var q = f(i / n, j / m), k = (i * (m + 1) + j) * 4; p[k] = q[0] * 4000; p[k + 1] = q[1] * 4000; p[k + 2] = q[2] * 4000; if (i < n && j < m) { k /= 4; I.push(k, k + 1, k + m + 2, k, k + m + 2, k + m + 1); } } M[name] = mesh(p, c, new Uint16Array(I)); }
   function load(url, J) {
     if (typeof DecompressionStream === 'undefined') return Promise.reject(new Error('no unpacker'));
-    cv = document.createElement('canvas'); gl = cv.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: true, powerPreference: 'high-performance' }); if (!gl) return Promise.reject(new Error('no 3D'));
+    cv = document.createElement('canvas'); gl = cv.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: true, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: !/[?&]q=/.test(location.search) }); if (!gl) return Promise.reject(new Error('no 3D'));   // drawn by the processor alone it would crawl: then the painted runners; ?q=1 is for the tests
     cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); PDLive.ready = false; if (PDLive.lost) PDLive.lost(); });
     return fetch(url).then(function (r) { if (!r.ok) throw new Error('runners ' + r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }).then(function (b) {
       unpack(b, J); prog = make(VS, FS); dep = make(DV, DF); D = make(GV, GF);
@@ -118,20 +119,20 @@ precision mediump float; void main(){}`;
     var L = [], id = o.id, wa = id > 4, G = chain(T(o.x + o.dx, o.y, o.z), S(o.s * (1 + o.sq * .55), o.s * (1 - o.sq), o.s * (1 + o.sq * .55)), RZ(-o.r), RX(-(o.lean || 0)), RY(o.yaw || 0)), upr = /stand|run|up/.test(o.p), J, i, a, r;
     function add(m, g, q) { q = q || {}; q.m = m; q.G = g; q.id = id; L.push(q); } function tube(a, b, c, r) { add('tube', G, { kind: 1, A: a, B: b, C: c, rad: r, tint: limb[id] }); }
     function hand(p, i) { add('hand', chain(G, T(p[0], p[1], p[2]), S(i > 0 ? -1 : 1, 1, 1)), { tint: limb[id] }); } function foot(p, yaw, pitch) { add('shoe', chain(G, T(p[0], p[1], p[2]), RY(yaw), RX(pitch)), { tint: shoe[id] }); }
-    function eyes(at, r, up, out, lid) { var g = back(mul(G, J), o.look), side = [up[1] * out[2] - up[2] * out[1], up[2] * out[0] - up[0] * out[2], up[0] * out[1] - up[1] * out[0]], f = function (k) { return g[0] * k[0] + g[1] * k[1] + g[2] * k[2]; }, l = Math.hypot(g[0], g[1], g[2]), x = Math.max(-.42, Math.min(.42, f(side) / l)), y = Math.max(-.34, Math.min(.62, f(up) / l)), a = 1.25 - 1.55 * lid, d = nrm([0, 1, 2].map(function (k) { return out[k] + side[k] * x + up[k] * y; })), e = [0, 1, 2].map(function (k) { return up[k] * Math.cos(a) - out[k] * Math.sin(a); });
+    function eyes(at, r, up, out, lid) { var g = back(mul(G, J), o.look), side = [up[1] * out[2] - up[2] * out[1], up[2] * out[0] - up[0] * out[2], up[0] * out[1] - up[1] * out[0]], f = function (k) { return g[0] * k[0] + g[1] * k[1] + g[2] * k[2]; }, l = Math.hypot(g[0], g[1], g[2]), x = Math.max(-.30, Math.min(.30, f(side) / l)), y = Math.max(-.34, Math.min(.62, f(up) / l)), a = 1.25 - 1.55 * lid, d = nrm([0, 1, 2].map(function (k) { return out[k] + side[k] * x + up[k] * y; })), e = [0, 1, 2].map(function (k) { return up[k] * Math.cos(a) - out[k] * Math.sin(a); });
       for (var i = -1; i < 2; i += 2) add('ball', chain(G, J, T(i * at[0], at[1], at[2]), S(r, r, r)), { kind: 2, look: d, e: lid > 0 ? e : null, zf: out, tint: pale[id].map(function (v, k) { return (v + fried[id][k]) / 2; }) }); }
     if (upr) {
-      var cy = .40 + R0 * .93, run = /run/.test(o.p), hi = o.p === 'up', ph = o.ph || 0, br = o.br || 0; J = chain(T(0, cy + br * .012, -.10), RX(1.5708 - .56 + (run ? .20 : 0) + br * .012)); add(id + 'U', chain(G, J, INV)); add(id + 'T', chain(G, J, T(0, H * .30, -R0 * .93), RX(-1.0708)));
+      var cy = .39 + R0 * .93, run = /run/.test(o.p), hi = o.p === 'up', ph = o.ph || 0, br = o.br || 0; J = chain(T(0, cy + br * .012, -.10), RX(1.5708 - .56 + (run ? .20 : 0) + br * .012)); add(id + 'U', chain(G, J, INV)); add(id + 'T', chain(G, J, T(0, H * .30, -R0 * .93), RX(-1.0708)));
       eyes([.185, H + .085, -.12], .172, [0, 0, -1], [0, 1, 0], o.lid);
       for (i = -1; i < 2; i += 2) { a = pt(J, [i * R0 * .95, 0, .05]); var sw = Math.sin(ph) * i, b, c;
         if (run) { b = [a[0] + i * .20, a[1] - .12, a[2] + .16 * sw]; c = [a[0] + i * .12, a[1] - .02 + .12 * sw, a[2] + .36 * sw]; } else if (hi) { b = [a[0] + i * .24, a[1] + .16, a[2] + .06]; c = [a[0] + i * (.20 + .06 * Math.sin(t * 9)), a[1] + .46, a[2] + .10]; } else { b = [a[0] + i * .10, a[1] - .18 + br * .01, a[2] + .12]; c = [a[0] + i * .02, a[1] - .36 + br * .02, a[2] + .26]; }
         tube(a, b, c, .058); hand(c, i); r = pt(J, [i * .22, 0, R0 * .90]);
         if (run) { var fz = -.36 * sw, fy = Math.max(0, Math.cos(ph) * i) * .24 + .03, q = [i * .22, fy, fz]; tube(r, [(r[0] + q[0]) / 2 + i * .03, Math.max(.16, (r[1] + q[1]) / 2 + .05), (r[2] + q[2]) / 2 + .12], [q[0], q[1] + .09, q[2]], .062); foot(q, i * .1, fy > .06 ? .55 : -.1); }
-        else { var x = i * (hi ? .30 : .25); tube(r, [x + i * .02, .24, .02], [x, .10, .02], .062); foot([x, 0, .04], i * .35, 0); } }
+        else { var x = i * (hi ? .30 : .25); tube(r, [x + i * .02, .21, .02], [x, .10, .02], .062); foot([x, 0, .04], i * .35, 0); } }
     } else {
       var car = /car/.test(o.p), load = car || o.p === 'load', y0 = (car ? .3 : 0) + H, whee = o.p === 'whee', zf = R0 * (wa ? .96 : 1), x1 = R0 * .95, wob = Math.sin(t * 7 + id) * .03; J = chain(T(0, y0, 0), load ? S(1.05, .93, 1.05) : T(0, 0, 0)); add(id + (load ? 'L' : 'F'), chain(G, T(0, y0 - H, 0)));
-      if (load) add(id + 'T', chain(G, T(0, y0 + H * .80, -.06), S(1.45, .30 / M[id + 'T'].hi, 1.12)), { ns: [1 / 2.1, Math.pow(M[id + 'T'].hi / .30, 2), 1 / 1.25] }); else add(id + 'T', chain(G, J, T(0, H * .98, -.12)));
-      eyes([.205, load ? .09 : .125, zf * .96], load ? .150 : .165, [0, 1, 0], [0, 0, 1], Math.max(o.lid, load && !car ? .42 : 0));
+      if (load) add(id + 'T', chain(G, T(0, y0 + H * .80, -.06), S(1.45, .42 / M[id + 'T'].hi, 1.12)), { ns: [1 / 2.1, Math.pow(M[id + 'T'].hi / .42, 2), 1 / 1.25] }); else add(id + 'T', chain(G, J, T(0, H * .98, -.12)));
+      eyes([.205, load ? .09 : .125, zf * .96], load ? .150 : .165, [0, 1, 0], [0, 0, 1], Math.max(o.lid, load && !car ? .26 : 0));
       for (i = -1; i < 2; i += 2) { a = [i * x1, y0, .05]; if (whee) { b = [i * (R0 + .20), y0 + .22, .14]; c = [i * (R0 + .12 + wob), y0 + .52, .16]; } else if (load) { b = [i * (R0 + .23), y0 + .10, .16]; c = [i * (R0 + .10), y0 + .36, .22]; } else { b = [i * (R0 + .17), y0 - .02, .20]; c = [i * (R0 + .02), y0 - .14, .36]; }
         tube(a, b, c, .058); hand(c, i); if (car) { var s2 = Math.sin(o.ph) * i, e2 = [i * .30 + .10 * s2 * (o.yaw < 0 ? -1 : 1), .02 + Math.max(0, Math.cos(o.ph) * i) * .13, .20 * s2]; tube([i * .30, y0 - .15, .05], [i * .33, .24, e2[2] * .5 + .08], [e2[0], e2[1] + .09, e2[2]], .066); foot(e2, i * .1, 0); } }
     }
@@ -157,5 +158,7 @@ precision mediump float; void main(){}`;
   function over() {
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); common(prog); var U = prog.u; gl.uniformMatrix4fv(U.V, false, w.V); gl.uniform3fv(U.eye, w.eye); gl.uniform1f(U.top, w.top); gl.uniform1f(U.far, w.far); gl.uniform2fv(U.pool, w.pool); gl.uniform4fv(U.frame, w.frame); parts(prog, L, 1); return cv;
   }
-  return { load: load, stage: stage, under: under, over: over, ready: false, info: function () { return { calls: calls, tris: tris }; } };
+  /* for the checks: every body in one flat colour of its own */
+  function ids(only) { var l = L, f = OFF, a; OFF = 100; if (only !== undefined) L = L.filter(function (q) { return q.id === only; }); over(); a = new Uint8Array(cv.width * cv.height * 4); gl.readPixels(0, 0, cv.width, cv.height, gl.RGBA, gl.UNSIGNED_BYTE, a); L = l; OFF = f; return { w: cv.width, h: cv.height, a: a }; }
+  return { load: load, ids: ids, lose: function () { gl.getExtension('WEBGL_lose_context').loseContext(); }, stage: stage, under: under, over: over, ready: false, info: function () { return { calls: calls, tris: tris }; } };
 })();
