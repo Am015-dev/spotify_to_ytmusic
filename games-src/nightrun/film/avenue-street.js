@@ -237,7 +237,7 @@ function them(S,OUT,DG){if(RAG){lying();shove();}const P=S.P,px=X(P.x);const A=S
   const open=st==='stun'||st==='open'||e.open||e._opn>now;
   if(k==='rusher'){q.st=st==='crouch'||e.tele>0?'k_wind':st==='lunge'?'k_hit':m.v>.9?'k_run':'k_idle';q.sp=st==='lunge'?42:st==='crouch'?11:13;if(m.rec2>now)q.st='k_hit';}
   else if(k==='gunner'){const a=st==='pop'||e.tele>0||m.rec>.05;q.st=a?'g_aim':'g_idle';q.sp=a?16:9;q.freeR=!a;q.freeL=!a;}
-  else if(k==='guard'){q.st=open?'s_open':st==='wind'?'s_wind':st==='bash'||RAG&&now-(m.thru??-9)<.30?'s_hit':'s_idle';q.sp=st==='bash'?40:st==='wind'?10:12;q.freeL=0;}
+  else if(k==='guard'){q.st=open?'s_open':st==='wind'||e._dip?'s_wind':st==='bash'||RAG&&now-(m.thru??-9)<.30?'s_hit':'s_idle';q.sp=st==='bash'?40:st==='wind'?10:12;q.freeL=0;}
   else if(k==='sninja'){q.st=open?'n_open':e.tele>0||st==='wind'?'n_wind':st==='dash'?'n_dash':'n_idle';q.sp=st==='dash'?44:12;q.freeL=0;if(st==='dash'){q.air=1;q.legs=[[.60,.04,.1],[-.70,.16,-.9]];}}
   else if(k==='heavy'){q.st=open?'h_open':st==='wind'?'h_wind':st==='charge'?'h_charge':'h_idle';q.sp=st==='charge'?22:9;q.freeL=st!=='wind';q.freeR=st!=='wind'&&st!=='charge';}
   else if(k==='bigheavy'){const a=e.atk;q.st=open?'h_open':st==='sb_tel'?{swing:'b_swing',charge:'b_coil',pound:'b_up'}[a]:st==='sb_go'?{swing:'b_hit',charge:'h_charge',pound:'b_down'}[a]:st==='sb_rec'?'h_open':'h_idle';q.sp=st==='sb_go'?36:9;q.freeR=q.freeL=q.st==='h_idle';}
