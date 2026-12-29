@@ -27,7 +27,7 @@ const CAMP={buf:[],acc:0,ct:0,on:0};
   if(!best)return;if(!b.au&&(b.hk||SH.hm)){b.au=1;const a=S2.ak();b.dm*=(b.hk?a:(1+a)/2)*S2.park();}   // weapon homing pays the full price, the shop's Homing perk half
   const sp=Math.hypot(b.vx,b.vy);let want=Math.atan2(best.y-b.y,best.x-b.x)-cur;want=Math.atan2(Math.sin(want),Math.cos(want));
   const tk=dt*2.2*k*(hd?.75:1),a=cur+clamp(want,-tk,tk);b.vx=Math.cos(a)*sp;b.vy=Math.sin(a)*sp;};
- for(const f of['arcZap','leap']){const o=WP[f];WP[f]=function(...a){if(!S2.on)return o.apply(this,a);const h=this.hurtE,m=S2.ak()*S2.park();this.hurtE=(e,dm)=>h.call(this,e,dm*m);try{return o.apply(this,a);}finally{this.hurtE=h;}};}}
+ for(const f of['arcZap','leap']){const o=WP[f];WP[f]=function(...a){if(!S2.on)return o.apply(this,a);const h=this.hurtE,m=S2.ak()*S2.park();this.hurtE=(e,dm,w)=>h.call(this,e,dm*m,w);try{return o.apply(this,a);}finally{this.hurtE=h;}};}}
 /* camping: within 60 px of the mean of the last 6 s (two near spots included) counts as standing still on the hard tiers */
 NR.on('runStart',()=>{CAMP.buf=[];CAMP.acc=0;CAMP.ct=0;CAMP.on=0;S2.walls=[];S2.shots=0;});
 NR.on('tick',dt=>{if(!S2.on||!G.live||G.dead||!S2.hard()){CAMP.on=0;return;}

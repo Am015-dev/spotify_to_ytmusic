@@ -16,3 +16,36 @@ Owner: "other games you worked you have not even published", "you must publish, 
 
 ## PART SHELF-LOOKS (clockwork-cadets, rumpus-cup, redline-rally: the new look from the test page into the live game)
 Allowed to publish these three, nothing else. Compare test page and `games/<slug>/` first: start, first choice, crowded moment, end, on 402x760. New look goes live as the standard where it is better AND one still reads everything one needs to play; otherwise it stays on the test page and the report says what is in the way. The look of today stays as a choice in Settings (word: Classic) and comes by itself where the graphics fail or 3D cannot start. Saves of players stay valid. Gate as in SHELF-NEW, plus both looks opened once. `build-all.py --deploy <slug>`, guard, push, compare online; write the commit of the way back into the report. Look workers still work on these games: publish what is pushed and green, do not wait. Report `games-src/orch/reports/SHELF-LOOKS.md`.
+
+## PART OD-GROUND (overdrive-film/next: city, things at the right height)
+Source files only. Owner, with a photo: a person hangs in the air over a tree. Lead from the city hunt (`proof/hunt/REPORT-city.md`): one passer-by near x 360, z -463 has the stored height .3 and is DRAWN 3.5 m higher. Follow exactly that: which code draws him, which adds the height (44-people-sizes.js, 70-alive.js, 80-near.js, 89-live-city.js, a hill function that differs between drawing and driving), then the same rule for people, animals, trees, arches (sp2), coins, deliveries (quest q_cider lies 15.9 m under the ground), boats. ONE function says how high the ground is, everything uses it. Then: who cut the passers-by from 1832 looks to 6 in the check; the wall photographed; boats driven. Check on DRAWN positions of everything within 120 m on 40 places and 5 minutes of wild driving, under a minute, parts in parallel: nothing more than .3 m above or below its ground, green three times. Report `proof/hunt/REPORT-ground.md`.
+
+## PART OD-DRIVERS-2 (overdrive-film/next)
+Source files only. List = `proof/hunt/OPEN-drivers.md`: 2 (barge slides), 3 (brake before the bend, not inside; pace per circuit set with it), 6 (city field together), 5 (cars overlap at crossings, right lamp), 1. OD-FEEL (47-feel.js) works beside you: merge often, its forced mistakes at most one per rival and race. Fresh judge on a lap from above and from behind: "sober, a person drives this": 7. Report `proof/hunt/REPORT-drivers-2.md`.
+
+## PART OD-HUD-2 (overdrive-film/next, 46-hud.js)
+Source files only. List = `proof/hunt/OPEN-hud.md`, all seven: the mission clock stays, hints at most twice a race and never again once done, one layout for ride and race, no cut lines, "quick race" once, lap and damage and the arena, zone, duel modes seen by the check; a fresh judge gets a strip: "what do you do next?" in one second. Then the city's first minute: where do I go, why, what do I get; one goal, one way, seen on the road itself, not in text. Report `proof/hunt/REPORT-hud-2.md`.
+
+## PART DOME-2 (dome-sweet-dome, test page of the same name)
+List = `games-src/dome-sweet-dome/proof/faults/OPEN.md`, all eleven, another way where a way is named as tried. SHELF-NEW puts the game live meanwhile: merge often, keep its build green, renew the test page only. Report `proof/faults/REPORT-2.md`.
+
+## HOLD, for SHELF-LOOKS and SHELF-NEW (04:14)
+`build-all.py --approve-visual`, `publish-cloud.sh` and any push to `ui-baselines` are the owner's approval of a game's screens: do NOT run them and do not get round the picture check (`--no-check`, copying pages by hand into games/). When only the picture comparison is red: everything prepared, everything else green, one sheet with the screens to approve (start, choice, crowded, end; phone and laptop) as `games-src/orch/reports/approve-<slug>.jpg`, the exact commands for after the yes in the report, stop.
+
+## PART NR-STEP (nightrun on foot, source files only)
+List = `games-src/nightrun/proof/move/OPEN.md`, 1 first: the owner calls the movement "spaghetti", both judges name the missing braking step and push-off. Free recorded clips (CC0/MIT, SOURCES.md): run to stop, plant and turn 180, start to run, hit and catch oneself, laid over the legs with the foot held where it stands; or build them by hand from key poses in Blender. Then 6 (hand on the pistol), 4 (recoil goes through shoulder and trunk), 5 (rucksack swings), 7, 8. NR-BLOWS owns blows (2, 3), NR-MEN the bodies: merge often. `qa/foot-bones.js` and `qa/foot-strip.js` before and after; strips of 8 for turn, stop, start, shoot to a fresh judge: "a man of 80 kilos": 7. Report `proof/move/REPORT-2.md`.
+
+## PART NR-FIGHTS (nightrun on foot, source files only)
+List = "Faults that remain" in `games-src/nightrun/proof/distance/REPORT-foot.md`. 2 first: every fight looks alike. The foes, weapons and rules of the game stay; what changes is where, who, from which side and what stands there: a car to duck behind, a stair, a shop window that breaks, a pair that splits, one who runs from the garage at the side, a gunman on a van, light that goes out; each of the seven sections its own picture and its own best answer. Coordinator's decision on 3: Kai 30 to 34 % high, camera a little higher, blows and the free road seen above the buttons; change LIM in play-judge.cjs to that. Then 1 (time that reads: the walk slows, a threat pose held .8 s, a sound), 4, 5, 6; dying at the boss starts at the last section reached, not at the beginning (the code for checkpoints exists, S.cp stays empty in this street). `play-judge` five seeds green, `qa/hunt-foot.cjs` green, balance runs as in the report. Report `proof/distance/REPORT-fights.md`.
+
+## PART OD-FEEL-2 (overdrive-film/next, source files only)
+List = `proof/hunt/OPEN-feel.md`, from the top; owner: "races are not fun at all compared to similar games". 2 (a rival near all the time, attack in the last 5 s), 3 (driving badly costs places) and 1 (the first great moment) before all others. OD-DRIVERS-2 owns 32-rivals.js and the pace, OD-HUD-2 owns 46-hud.js: agree through commits, touch only 47-feel.js and 43-race-fun.js. Robots by place on six circuits, then two fresh judges: "another race?" 7. Report `proof/hunt/REPORT-feel-2.md`.
+
+## PART OD-CITY-3 (overdrive-film/next, 89-live-city.js, source files only)
+List = `proof/live/OPEN.md` and what stands under it. First: the first picture of the city shows a goal one can see without reading (blue arch 100 to 150 m ahead of the start, things to take on the way, a rival who waits); from there the next goal is always in sight. Then lawn, loose bricks after a hit, hollow tower, lamps that light, mirror, smoke. OD-GROUND owns heights. Report `proof/live/REPORT-city-3.md`.
+
+## PART RUMPUS-2 (rumpus-cup, page rumpus-lamp)
+List = `games-src/rumpus-cup/proof/judge/OPEN.md`, 2 to 7. 1 waits for the owner: rules stay. Report `REPORT-2.md` in the same folder, test page renewed.
+
+## PART HOARD-3 (hoardbreakers, page hoardbreakers-new)
+List = `games-src/hoardbreakers/proof/live/OPEN.md`: 1, 2, 7 first (one lit choice, nobody under a panel, a sentence one understands), then 3 and 4 (shadows, walls that meet the floor), 5, 9. Report `REPORT-3.md` in the same folder, test page renewed.
