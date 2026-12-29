@@ -4,7 +4,7 @@
 #include "trace.h"
 int OFF = 0, PARTS = 7; float POOL[2] = {4.6f, 6.6f}; bool NOSUN = false, GOBO = false; float RIMK = 1, HK = 1; std::vector<float> GL; std::string GC;
 FILE *out; bool firstOne = true;
-void put(const std::string &name, Scene &S, const Scene &round, bool front) {   // round: what throws shade on it; front: corners nobody can see are left out
+void put(const std::string &name, Scene &S, const Scene &round, bool front, bool cast = false) {   // cast: only the shape is kept; round: what throws shade on it; front: corners nobody can see are left out
     S.build(); int n = S.P.size(); std::vector<V> nl(n, V(0)); for (auto &t : S.F) { V c = cross(S.Q[t.v[1]] - S.Q[t.v[0]], S.Q[t.v[2]] - S.Q[t.v[0]]), w = cross(S.P[t.v[1]] - S.P[t.v[0]], S.P[t.v[2]] - S.P[t.v[0]]); if (dot(w, S.N[t.v[0]]) < 0) c = -c; for (int k : t.v) nl[k] += c; }
     std::vector<int> part(n, 0), id(n, -1), ord; std::vector<char> see(n, !front); for (auto &t : S.F) for (int k : t.v) part[k] = t.part;
     if (front) for (int i = 0; i < n; i++) for (float y = -1.05f; y < 1.1f; y += .35f) for (float p : {.5f, .75f, 1.f}) if (dot(S.N[i], V(sinf(y) * cosf(p), sinf(p), cosf(y) * cosf(p))) > -.02f) see[i] = 1;
@@ -24,13 +24,14 @@ void put(const std::string &name, Scene &S, const Scene &round, bool front) {   
         b[j * 9 + 3] = (255 - hit * 255 / K) & 252; b[j * 9 + 7] = (int)(clampf(M.rough) * 15 + .5f) << 4 | (int)(clampf(M.coat) * 15 + .5f); b[j * 9 + 8] = clampf(M.tr) * 255; }
     // columns one after the other, each as steps from corner to corner: packs to a third
     for (int k = 0; k < 3; k++) { std::vector<uint8_t> lo(m), hi(m); int16_t o = 0; for (int j = 0; j < m; j++) { uint16_t d = pos[j * 3 + k] - o; o = pos[j * 3 + k]; lo[j] = d & 255; hi[j] = d >> 8; } fwrite(lo.data(), 1, m, out); fwrite(hi.data(), 1, m, out); }
-    for (int k = 0; k < 9; k++) { std::vector<uint8_t> c(m); uint8_t o = 0; for (int j = 0; j < m; j++) { c[j] = b[j * 9 + k] - o; o = b[j * 9 + k]; } fwrite(c.data(), 1, m, out); }
+    if (!cast) for (int k = 0; k < 9; k++) { std::vector<uint8_t> c(m); uint8_t o = 0; for (int j = 0; j < m; j++) { c[j] = b[j * 9 + k] - o; o = b[j * 9 + k]; } fwrite(c.data(), 1, m, out); }
     { size_t f = F.size() * 3; std::vector<uint8_t> c[3]; int o = 0; for (auto &t : F) for (int k : t) { uint32_t d = k - o; d = (d << 1) ^ (uint32_t)((int32_t)d >> 31); o = k; for (int e = 0; e < 3; e++) c[e].push_back(d >> (8 * e) & 255); } for (auto &e : c) fwrite(e.data(), 1, f, out); }
-    printf("%s\"%s\":[%d,%zu]", firstOne ? "{" : ",", name.c_str(), m, F.size() * 3); firstOne = false; fprintf(stderr, "%s %d corners %zu triangles\n", name.c_str(), m, F.size()); }
+    printf("%s\"%s\":[%d,%zu%s]", firstOne ? "{" : ",", name.c_str(), m, F.size() * 3, cast ? ",1" : ""); firstOne = false; fprintf(stderr, "%s %d corners %zu triangles\n", name.c_str(), m, F.size()); }
 int main(int, char **a) {
-    out = fopen(a[1], "wb"); HK = 1.85f; const char *N = "UFL"; const int PO[3] = {STAND, RIDE, LOAD};
+    const float FINE = 2.5f, CAST = 5.f;   // width of a triangle on the body in steps of .0125; bodies that only throw shadow are coarser (name ends in s)
+    out = fopen(a[1], "wb"); const char *N = "UFL"; const int PO[3] = {STAND, RIDE, LOAD};
     for (int w = 0; w < 7; w++) { std::string id = std::to_string(w);
-        for (int k = 0; k < 3; k++) { Scene S, R; PARTS = 0; figure(S, w, PO[k]); PARTS = 6; HK = 2.6f; figure(R, w, PO[k]); HK = 1.85f; PARTS = 7; R.build(); put(id + N[k], S, R, true); }
-        HK = 1.45f; Scene T; topping(T, w, M4(), w * 1.7f + .4f); Scene R = T; R.build(); put(id + "T", T, R, true); HK = 1.85f; }
-    { Scene S; HK = 1.5f; S.shape([](V h) { float d = ell(h, V(.105f, .10f, .09f)); d = smin(d, caps(h, {0, -.09f, 0}, {0, -.03f, 0}, .058f, .058f), .04f); return smin(d, caps(h, {-.03f, .03f, .02f}, {-.085f, .10f, .05f}, .038f, .034f), .02f) + .008f * noise(h * 14); }, V(-.2f), V(.2f), .015f, P_(DOUGH, V(1), V(.45f), 1)); put("hand", S, S, false); }
-    { Scene S; HK = 1.2f; shoe(S, 5, {0, 0, 0}, 0, 0); for (auto &p : S.parts) if (p.mat == SHOE) p.col = V(1); put("shoe", S, S, false); } printf("}\n"); fclose(out); }
+        for (int k = 0; k < 3; k++) { Scene S, R; PARTS = 0; HK = FINE; figure(S, w, PO[k]); PARTS = 6; HK = 2.6f; figure(R, w, PO[k]); R.build(); put(id + N[k], S, R, true); Scene C; PARTS = 0; HK = CAST; figure(C, w, PO[k]); put(id + N[k] + "s", C, C, false, true); PARTS = 7; }
+        HK = 2.f; Scene T; topping(T, w, M4(), w * 1.7f + .4f); Scene R = T; R.build(); put(id + "T", T, R, true); Scene C; HK = 4.f; topping(C, w, M4(), w * 1.7f + .4f); put(id + "Ts", C, C, false, true); }
+    { Scene S; HK = 2.2f; S.shape([](V h) { float d = ell(h, V(.105f, .10f, .09f)); d = smin(d, caps(h, {0, -.09f, 0}, {0, -.03f, 0}, .058f, .058f), .04f); return smin(d, caps(h, {-.03f, .03f, .02f}, {-.085f, .10f, .05f}, .038f, .034f), .02f) + .008f * noise(h * 14); }, V(-.2f), V(.2f), .015f, P_(DOUGH, V(1), V(.45f), 1)); put("hand", S, S, false); }
+    { Scene S; HK = 2.f; shoe(S, 5, {0, 0, 0}, 0, 0); for (auto &p : S.parts) if (p.mat == SHOE) p.col = V(1); put("shoe", S, S, false); } printf("}\n"); fclose(out); }
