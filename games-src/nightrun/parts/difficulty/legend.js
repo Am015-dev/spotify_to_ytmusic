@@ -69,9 +69,12 @@ if(RET.legend){
   {const d0=ABIL.draw;ABIL.draw=function(t){d0.call(this,t);if(LEG.act()&&window.CTR&&CTR.walls){ctx.save();for(const w of CTR.walls){if(w.cur||!w.gap||w.warn<=0)continue;const g=w.gap,x=w.x;
     ctx.globalAlpha=.95;ctx.strokeStyle='#ffffff';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x+14,g.y-g.h/2);ctx.lineTo(x,g.y-g.h/2);ctx.lineTo(x,g.y+g.h/2);ctx.lineTo(x+14,g.y+g.h/2);ctx.stroke();
     ctx.fillStyle='#ffffff';ctx.font='bold 14px sans-serif';ctx.textAlign='right';wtxt(say('GAP'),x-8,g.y+5);}ctx.restore();}
+  LEG.marks(t);};}
+LEG.marks=function(t){
   const L=LEG.ln;if(L&&L.m&&LEG.act()&&G){ctx.save();ctx.globalAlpha=.5+.4*(SET.reduce?1:Math.abs(Math.sin(t*10)));ctx.strokeStyle='#ff2d95';ctx.lineWidth=3;ctx.setLineDash([8,8]);ctx.beginPath();ctx.moveTo(L.m.x,0);ctx.lineTo(L.m.x,H);ctx.stroke();ctx.restore();}
   const c=LEG.cz;if(!c||!c.m||!LEG.act()||!G)return;const r=18+30*c.m.t/LEG.TELL;ctx.save();ctx.globalAlpha=.85;ctx.strokeStyle='#ff2d95';ctx.lineWidth=2;ctx.setLineDash([5,4]);ctx.beginPath();ctx.arc(c.m.x,c.m.y,r,0,7);ctx.stroke();
-    ctx.beginPath();ctx.moveTo(c.m.e.x,c.m.e.y);ctx.lineTo(c.m.x,c.m.y);ctx.globalAlpha=.35;ctx.stroke();ctx.restore();};}
+    ctx.beginPath();ctx.moveTo(c.m.e.x,c.m.e.y);ctx.lineTo(c.m.x,c.m.y);ctx.globalAlpha=.35;ctx.stroke();ctx.restore();};
+DRAW.marks.push(t=>LEG.marks(t));   // deep view: the crossfire column and the READ circle lie on the street
   NR.on('runStart',()=>{LEG.cz=null;LEG.ln=null;for(const k in LEG.stat)LEG.stat[k]=0;});
 }
 /* EASY BITE (W107, flag RET.easy2, default ON: ?easy2=0 = the old Easy): Easy cleared 100% with 0-2 hits (strict review 8). Target human-model 85-95% with real hits:
