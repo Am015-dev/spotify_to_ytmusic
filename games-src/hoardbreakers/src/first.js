@@ -22,11 +22,11 @@ F.RULES = [
   { id: 'xp', if: function (G) { return my(G) && G.xp.length > 0; }, t: 'Beaten monsters are experience: it buys off bad cards.', at: '#pXp' },
   { id: 'edge', if: function (G) { return my(G) && (G.tut.stage > 1 || E.canTile(G).length > 0); }, t: 'Green marks an open edge. End there: new tile.', at: '#pTiles' },
   { id: 'enc', if: function (G) { return my(G) && G.act.mv + G.act.atk > 0 && !E.canTile(G).length; }, t: 'No new tile this turn? Then an encounter card comes.', at: '#pEnc' },
-  { id: 'mine', if: function (G) { return my(G) && G.heroes[0].cards.length > 0; }, t: 'Its card lies with you: it acts after each of your moves.', at: '#foes' },
+  { id: 'mine', if: function (G) { return my(G) && !G.act.mv && !G.act.atk && G.heroes[0].cards.some(function (c) { return D.MON[c.k]; }); }, t: function (G) { var m = D.MON[G.heroes[0].cards.filter(function (c) { return D.MON[c.k]; })[0].k]; return (E.legal(G).some(function (q) { return q.tg; }) ? 'Strike a red ring or walk' : 'Walk') + '. Then ' + (m.villain ? '' : 'the ') + m.nm + ' acts.'; }, at: '#foes' },
   { id: 'once', if: function (G) { return my(G) && G.tut.stage > 1; }, t: 'A card marked "once" works once in the whole adventure.', at: '.card .once' },
   { id: 'waits', if: function (G) { return my(G) && E.deck(G.heroes[0]).some(function (k) { var p = D.POW[k]; return !p.atk && !p.sure && p.when && p.when !== 'hero'; }); }, t: 'A card that says waits is played when its moment comes.', at: '.card .wt' },
   { id: 'surge', if: function (G) { return my(G) && G.heroes.some(function (h) { return h.hp < E.maxhp(h); }); }, t: 'At 0 a hero needs a surge. None left: all is lost.', at: '#pSurge' }
 ];
-F.rule = function (G, u) { var t = G.tut; if (!t) return null; var now = F.RULES.filter(function (q) { return t.said[q.id] === G.turn; }), L = F.RULES.filter(function (q) { return (!t.said[q.id] && now.length < 2 || t.said[q.id] === G.turn) && q.if(G, u); }), r = L.filter(function (q) { return !t.said[q.id]; })[0] || L[L.length - 1]; if (r) t.said[r.id] = G.turn; return r; };
+F.rule = function (G, u) { var t = G.tut; if (!t) return null; var now = F.RULES.filter(function (q) { return t.said[q.id] === G.turn; }), L = F.RULES.filter(function (q) { return (!t.said[q.id] && now.length < 2 || t.said[q.id] === G.turn) && q.if(G, u); }), r = L.filter(function (q) { return !t.said[q.id]; })[0] || L[L.length - 1]; if (r) t.said[r.id] = G.turn; return r && Object.assign({}, r, { t: typeof r.t === 'function' ? r.t(G) : r.t }); };
 if (N) module.exports = F; else root.HBF = F;
 })(typeof window !== 'undefined' ? window : globalThis);

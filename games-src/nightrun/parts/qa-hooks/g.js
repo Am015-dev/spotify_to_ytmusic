@@ -261,10 +261,11 @@ const WP={eq:['pulse',null],lv:{},xp:{},pl:{pulse:1},vc:0,open:false,bl:[],mn:[]
     if(id==='pulse'){const d=.82+.012*(L-1),v=[L>=3?145:130,L>=3?250:240];if(L>=6)v.push(60);if(L>=10)v.push(330);
       for(const a of v){std(870,-a,d,{col:'#ff8ad8',len:12});std(870,a,d,{col:'#ff8ad8',len:12});}}
     else if(id==='laser'){if(L>=8||this.vc%(L>=4?3:2)!==(L>=4?2:1))std(1500,0,2+.04*(L-1),{big:1,px:new Set(),pn:99,rad:L>=6?3:0,col:'#7dffd8',len:90,th:3.5+.25*(L-1)});}
-    else if(id==='swarm'){if(this.vc%2===1){const n=1+(L>=6),d=.85+.015*(L-1);for(let i=0;i<n;i++)std(520,(i-(n-1)/2)*300+rnd(-60,60),d,{hk:2.6+.4*Math.min(L,7),col:'#ffb020',len:10,th:4});}}
+    else if(id==='swarm'){if(this.vc%2===1){const g=window.GUNS&&GUNS.on?2:1,n=(1+(L>=6))*g,d=(.85+.015*(L-1))/g;   /* new flight view: they part to both sides, then curve in */for(let i=0;i<n;i++)std(520,g>1?(i%2?1:-1)*(i>1?230:400)+rnd(-40,40):(i-(n-1)/2)*300+rnd(-60,60),d,{hk:2.6+.4*Math.min(L,7),col:'#ffb020',len:10,th:4});}}
     else if(id==='disc'){if(this.vc%2===0){const rc=2+(L>=10),d=(.95+.02*(L-1))*(L>=6?.4:1),o=()=>({rc,px:new Set(),pn:99,rad:6,big:1,col:'#ff7a45',len:16,th:8});
-      const q=window.GUNS&&GUNS.on&&GUNS.near(P.y),a=q?clamp((q.y-P.y)/Math.max(60,q.x-P.x)*560,-400,400):0,s=this.vc%4===0?-1:1;   // new flight view: the first disc goes for the foe ahead, the twin for the walls
-      if(L>=6){std(560,q?a:-400,d,o());std(560,q?s*400:400,d,o());}else std(560,q?a:s*400,d,o());}}
+      const q=window.GUNS&&GUNS.on&&GUNS.near(P.y),a=q?clamp((q.y-P.y)/Math.max(60,q.x-P.x)*560,-400,400):0,s=this.vc%4===0?-1:1,   // new flight view: a disc goes for the foe ahead OFF a wall, left and right in turn (one sees it bounce); a twin flies straight at it
+        w=q?((s<0?-q.y:2*H-q.y)-P.y)/Math.max(60,q.x-P.x)*560:0,k=q&&Math.abs(w)<1300?w:a;
+      if(L>=6){std(560,q?a:-400,d,o());std(560,q?k:400,d,o());}else std(560,q?k:s*400,d,o());}}
     else if(id==='arc'){if(this.vc%2===0)this.arcZap(L);}
     else if(id==='mine'){if(this.vc%3===0)this.dropMine(L);}
     else if(WPX.fire[id])WPX.fire[id](std,L);},
@@ -298,8 +299,8 @@ const WP={eq:['pulse',null],lv:{},xp:{},pl:{pulse:1},vc:0,open:false,bl:[],mn:[]
         for(const e of G.en){if(!this.tgt(e)||G.t-(e.ob||-9)<.28)continue;if(Math.hypot(e.x-b.x,e.y-b.y)<e.r+12){e.ob=G.t;this.hurtE(e,dm,'orbit');burst(b.x,b.y,WPD.orbit.c,2,120,.2);}}}}
     else this.bl.length=0;
     if(!ids.includes('mine'))this.mn.length=0;
-    for(let i=this.mn.length-1;i>=0;i--){const m=this.mn[i],q=window.GUNS&&GUNS.on&&GUNS.near(m.y);m.t+=dt;m.x+=m.vx*dt;if(q){m.y+=clamp((q.y-m.y)*4,-160,160)*dt;if(m.x>q.x)m.x=q.x;}let go=m.t>7||m.x>W+20;
-      if(!go&&m.t>.35)for(const e of G.en){if(this.tgt(e)&&Math.hypot(e.x-m.x,e.y-m.y)<e.r+(window.GUNS&&GUNS.on?40:16)){go=2;break;}}
+    for(let i=this.mn.length-1;i>=0;i--){const m=this.mn[i],q=window.GUNS&&GUNS.on&&GUNS.near(m.y);m.t+=dt;m.x+=m.vx*dt;if(q){m.y+=clamp((q.y-m.y)*4,-160,160)*dt;m.x=Math.min(m.x,q.x-(q.r||14)-24);}let go=m.t>7||m.x>W+20;if(m.f&&G.t-m.f>.4)go=2;   /* new flight view: it lies before the nose for .4 s, then it blasts */
+      if(!go&&!m.f&&m.t>.35)for(const e of G.en){if(this.tgt(e)&&Math.hypot(e.x-m.x,e.y-m.y)<e.r+(window.GUNS&&GUNS.on?40:16)){if(window.GUNS&&GUNS.on)m.f=G.t;else go=2;break;}}
       if(go){this.mn.splice(i,1);if(go===2)this.boom(m);}}},
   drawWorld(t){if(!G||!G.live||G.dead)return;const c=ctx;
     if(this.bl.length){c.save();c.globalCompositeOperation='lighter';c.strokeStyle=WPD.orbit.c;c.fillStyle=WPD.orbit.c;c.lineWidth=2;c.globalAlpha=.25;c.beginPath();c.arc(P.x,P.y,44+3*Math.min(this.lvOf('orbit'),6),0,7);c.stroke();c.globalAlpha=.95;
