@@ -1,6 +1,6 @@
 # Open after 29 Dec 07:26 (start here; fourth round: REPORT-4.md)
 ## First
-1. **Strangers again, on the repaired phone** (`tools/newcomer-play.js`; `tools/hang-test.js night step` first): the whole lesson, stages 1 to 4, then a normal game. All marks but one judge's were given with freezes or on older builds; stages 2 and 3 were never seen to their end.
+1. **Strangers again, on the repaired phone** (`tools/newcomer-play.js`; `tools/hang-test.js night step` first): the whole lesson, stages 1 to 4, then a normal game. Five of seven marks were given with freezes, all of them before the last repairs; stages 2 and 3 were never seen to their end.
 ## Understanding (named by the strangers, not repaired)
 2. The heart fell from 3 to 0 in one beetle phase; before Lock in only "−1" stood there. Now a sentence counts the beetles near it; the worst loss itself is not shown.
 3. The camera turns between choices (named by five). While I choose, the yard is straight; during the lines it still swings. Tried: turning only when nearly all is covered.

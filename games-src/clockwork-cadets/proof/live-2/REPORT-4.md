@@ -1,6 +1,6 @@
 # Clockwork Cadets, fourth round (29 Dec, 06:16 to 07:26): NOT PASSED
 1. **Still wrong:** no mark of the four about play reaches 7 except "tell apart" once. Look 7 and 7 (two judges), last round 5; the judges saw our picture alone, without a real game beside it, so by the scale of JUDGE.md that 7 is not proven.
-2. **Marks were spoiled by a freeze of the test phone, not of the game.** Four of six strangers sat before a picture that stood still. Cause: `look.step()`, called only by our picture tools, swallowed the end of a move. `tools/hang-test.js`: with pictures in between 24.1 s of standstill before, 1.65 s after; plain play 1.6 s before and after. Two of these four played the first build, two a later one.
+2. **Marks were spoiled by a freeze of the test phone, not of the game.** Five of seven strangers sat before a picture that stood still. Cause: `look.step()`, called only by our picture tools, swallowed the end of a move. `tools/hang-test.js`: with pictures in between 24.1 s of standstill before, 1.65 s after; plain play 1.6 s before and after. Three of these five played the first build, two a later one.
 3. **Nobody has judged:** the lesson with its whole yard, names on the glass hearts, the tick at a reached goal, the hint about the turning card. **Stages 2 and 3 were never finished by a stranger**, stage 4 was not finished either. One normal game was played to its end: lost.
 4. **Look file 2.38 MB** (3.68 before): shapes deflated, within 1/8 mm; maps 1280 x 640 instead of 1536 x 768. Loading on a real phone: not measured.
 
