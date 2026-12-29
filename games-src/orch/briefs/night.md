@@ -212,3 +212,24 @@ The look rests on the circuits (3 of 10 four times: more tuning does not lift it
 `xw/proof/live/OPEN.md` 17 and what newcomers named in REPORT-5.md first, then 4, 15, 13, 7. Page weight not above 5.3 MB.
 ## PART RUMPUS-7 (rumpus-cup, page rumpus-lamp)
 `rumpus-cup/proof/newcomer/OPEN.md` 2 (the two piles: show, not say), 4 and 5 (rounds 6, 7 and the final before a fresh judge), 3, 6, 9, 10, 7, 8, 11. 1 stays a switch, OFF.
+
+# Seventeenth set, 08:27 UTC. Same rules as before. Two judges at most. What three rounds did not lift is NOT tuned again: another way or leave it.
+Lesson of 08:10 (coordinator): a change of poses and places made the shield man unhurtable for anyone who lets go of GUARD early, and the street could not be won. EVERY Nightrun worker runs before his last push: `qa/hunt-foot.cjs` with SEED 99 and 7 (on foot) or `qa/stages.cjs` STAGES=1,5,8,13 DIFFS=normal RUNS=4 (flight), and pushes nothing that wins less than before.
+## PART NR-ACTS (nightrun flight, source files only)
+`nightrun/proof/distance/OPEN.md` 1 (transport: seen beside my ship, not under it; line on it must not read as a target; mirror; the chase has a danger), 3 (the group before an act prepares its thumb), 10, 11; first danger at least 3 s after the first foe is seen (play-judge says 2.5); then `nightrun/proof/live/OPEN-stages.md`. Stage 8 and 13 stay won by the robot at least 3 of 4.
+## PART NR-GUNS-6 (nightrun flight, source files only)
+`nightrun/proof/live/OPEN-guns.md` 1 (small foe), 3, 2, 7, 5 (each: what does the player SEE it do to the foe), then the garage: does every weapon and upgrade there do what its text says, seen and measured (owner: "Weapons and upgrade not doing anything")? A table "weapon | text | measured | seen in the picture", no row may stay "no". Test `qa/volley-test.js` red: cause.
+## PART NR-MEN-6 (nightrun on foot, source files only)
+The shield man rests (four rounds). The other men: knife man, bat man, gunman, kiosk man: does one know in half a second WHO he is and WHAT he does next? Outline, colour of the whole body, way of walking, wind-up of his own. "Gunmen contrast got worse" (REPORT of round 7): repair first. Measured +25 against the street for each.
+## PART OD-CITY-7 (overdrive-film/next, source files only)
+`overdrive-film/next/proof/live/OPEN.md` 4, 4d, 4c, 4b, 5 (the way), the goal line that covers half of the Garage sign on the phone (hud-check says green, the picture says no: repair the check too), then 1, 3.
+## PART OD-FUN-2 (overdrive-film/next, source files only)
+The part OD-FUN goes on from its report and open list (`proof/game/REPORT-fun.md` or the newest in proof/game): skills that never fire (inside line), skills nobody sees paying, then all circuits by the four robots.
+## PART HOARD-7 (hoardbreakers, page hoardbreakers-new)
+`hoardbreakers/proof/live/OPEN.md` 2 by pictures (who, on whom, how much) and at most three events shown after End, the rest folded; then 3 before two fresh judges, 6, 7, 8, 9. Figures rest.
+## PART REDLINE-8 (redline-rally, page redline-near only)
+REPORT-7.md 2 (heat 5 from all: not words; heat as ONE thing seen on the car itself, engine glow that rises and sinks with the number), 4 (what nobody has seen), then parts 3 and 4 of the first game and the first normal game before a fresh judge.
+## PART DOME-8 (dome-sweet-dome, test page only)
+`dome-sweet-dome/proof/faults/OPEN.md` 1, 2, 3, 4, 6, 7, 5, 9. Rules unchanged.
+## PART RUMPUS-8 (rumpus-cup, page rumpus-lamp)
+The new-player way is near its goal (6 to 7). Now the whole cup: a robot of each kind (random, greedy, thinking) plays 200 cups: random at most 3 %, thinking at least 45 %, no team kind above 60 %; what decides a match? Table in the report; numbers that differ from the real rules are never changed, faults in the rules are repaired. Then `rumpus-cup/proof/newcomer/OPEN.md` 5, 6, 7, 2, 3, 9.
