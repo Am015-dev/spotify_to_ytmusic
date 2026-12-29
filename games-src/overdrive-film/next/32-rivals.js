@@ -8,9 +8,9 @@ if (!/[?&]rivals=0/.test(location.search)) {
   const LEN = 6.3, WID = 3.55, ROOM = 4.1, RV = FILM.rivals = { n: {}, ms: 0, cityMs: 0 }, hit = k => { RV.n[k] = (RV.n[k] || 0) + 1; };
   let seed = 11; const own = (a = 0, b = 1) => { seed = seed * 48271 % 2147483647; return a + (b - a) * seed / 2147483647; };
   const KIND = {
-    blocks: { brave: .97, late: .95, err: .05, side: 1, defend: 1, dive: .3, lean: 1 },
-    outside: { brave: 1, late: .9, err: .04, side: -1, defend: .4, dive: 0, lean: .3 },
-    late: { brave: 1.02, late: 1.16, err: .13, side: 1, defend: .5, dive: 1, lean: .6 } };
+    blocks: { brave: .97, late: .95, err: .02, side: 1, defend: 1, dive: .3, lean: 1 },
+    outside: { brave: 1, late: .9, err: .015, side: -1, defend: .4, dive: 0, lean: .3 },
+    late: { brave: 1.02, late: 1.16, err: .05, side: 1, defend: .5, dive: 1, lean: .6 } };
   const kinds = ['late', 'outside', 'blocks'], byStyle = { aggressor: 'blocks', showman: 'outside' };
   const B = new WeakMap(), human = o => o.isPlayer || o.SP_p2, gone = o => o.dead > 0 || o.eliminated;
   const TRACKS_ON = () => !RV.off && C26.on && !!RC && (RC.type === 'race' || RC.type === 'elim') && (state === 'race' || state === 'finished');
@@ -42,7 +42,7 @@ if (!/[?&]rivals=0/.test(location.search)) {
   const glide = (D, dt, w) => { D.ov += (w * w * (D.o - D.os) - 2 * w * D.ov) * dt; D.os += D.ov * dt; };
 
   /* ---------- thirty times a second: look, decide ---------- */
-  function think(s, D, dt) { const o = lines(TD), L = o[D.kind], K = D.K, v = s.v, d = s.dist, B0 = RV.border ? RV.border(s, R15_b(s, s.x)) : R15_b(s, s.x), lim = Math.min(MARGIN - .4, o.half + 1); const base = at(o, L.x, d + v * .8); if (D.o == null) D.o = D.os = s.x - base; const path = clamp(base + D.o, -lim, lim); let cap = 999, x = base + D.off, why = false, urgent = false;
+  function think(s, D, dt) { const o = lines(TD), L = o[D.kind], K = D.K, v = s.v, d = s.dist, B0 = RV.border ? RV.border(s, R15_b(s, s.x)) : R15_b(s, s.x), lim = Math.min(MARGIN - .4, o.half + (TRK.open ? 1 : .4)); /* never a lane on the grass of 47-feel.js */ const base = at(o, L.x, d + v * .8); if (D.o == null) D.o = D.os = s.x - base; const path = clamp(base + D.o, -lim, lim); let cap = 999, x = base + D.off, why = false, urgent = false;
     /* the next bend: how far, which side */
     let bend = 0, bd = 999; for (let q = 0; q < 190; q += 12) { const k = on(o, o.k, d + q); if (Math.abs(k) > 1 / 330) { bend = Math.sign(k); bd = q; break; } } const straight = bd > v * 1.7;
     if (bd > 60) D.fresh = true; else if (D.fresh && bd < 45 && v > 24) { D.fresh = false; let press = 0; for (const q of ships) if (q !== s && !gone(q)) { const a = tdd(q.dist, d); if (a < -6 && a > -24) press = 1; } if (D.errLap !== s.lap && own() < K.err * (1 + press * 1.3) && raceT > 6) { D.errLap = s.lap; D.err = own(1.5, 2.3); D.errX = -bend * own(4, 8); hit('wide'); } }
@@ -80,10 +80,10 @@ if (!/[?&]rivals=0/.test(location.search)) {
     D.why = D.err > 0 ? 'error' : why === 2 ? 'lean' : why && D.pass ? 'pass' : why && D.def ? 'defend' : why && lead ? 'tow' : why ? 'pick-up' : turnIn ? 'bend' : 'straight';
     x = why || turnIn ? steady(D, raceT, base, room(clear(clamp(x, -lim, lim))), why === 2, why ? 1.3 : 3.5) : D.keep; { const p = clamp(base + D.o, -lim, lim), y = room(clear(p)); if (Math.abs(y - p) > .25) { D.keep = null; D.why = room(p) !== p ? 'side by side' : 'in the way'; steady(D, raceT, base, y, true); urgent = Math.abs(y - s.x) > .8; } x = Math.abs(y - p) > .25 ? y : p; }
     /* never into the car ahead */
-    for (const [q, a] of N) if (a > 0 && a < 95 && Math.abs(q.x - s.x) < WID + .25) { const free = a - LEN - .3; cap = Math.min(cap, free < 0 ? q.v - 1 : Math.sqrt(q.v * q.v + 2 * 12 * cls.mul * free)); }
+    for (const [q, a] of N) if (a > 0 && a < 95 && Math.abs(q.x - s.x) < WID + .25) { const free = a - LEN - .3; cap = Math.min(cap, free < 0 ? q.v - 1 : Math.min(Math.sqrt(q.v * q.v + 2 * 12 * cls.mul * free), a < 40 ? q.v + Math.max(0, (a - LEN - 1) * 1.5) : 999)); } /* he keeps his gap by lifting, not by braking at the bumper */
     for (const c of traffic) { const a = tdd(c.dist, d); if (!c.wreck && a > 0 && a < 14 && Math.abs(c.x - s.x) < c.wid / 2 + 2.2) cap = Math.min(cap, c.v); }
     const was = x; x = R15_aiXt(s, x); D.cut = x !== was; if (D.cut) { D.why = 'short cut'; D.pass = D.def = null; x = lo > hi ? x : clamp(x, lo, hi); D.o = x - base; }
-    if (RV.way && D.cut) x = RV.way(s, x); D.lo = B0[0] + .2; D.hi = B0[1] - .2; D.cap = Math.max(cap, 6); /* never both waiting for each other */ D.urgent = urgent;
+    if (RV.way && D.cut) x = RV.way(s, x); { const free = D.cut || D.err > 0; D.lo = free ? B0[0] + .2 : Math.max(B0[0] + .2, -lim); D.hi = free ? B0[1] - .2 : Math.min(B0[1] - .2, lim); } D.cap = Math.max(cap, 6); /* never both waiting for each other */ D.urgent = urgent;
     /* nobody waits: at most 2 percent slower when more than 60 m ahead, never faster */
     if (pl && !pl.finished) { const want = 1 - .02 * clamp((d - pl.dist - 60) / 150, 0, 1); D.pace += clamp(want - D.pace, -.01 * dt, .01 * dt); }
     /* boost: a full tank is spent on a straight, for a pass, to answer one, or when it is brim full */
@@ -103,20 +103,20 @@ if (!/[?&]rivals=0/.test(location.search)) {
     if (s.nitro) D.en = Math.max(0, D.en - 27 * H); else D.en = Math.min(100, D.en + 8.5 * H);
     const top = st.top * sk * (s.turbo > 0 ? 1.2 : 1) * (s.boost > 0 ? 1.12 : 1) * (s.nitro ? 1.24 : 1) * (1 + .07 * D.tow) * (s.r15k || 1);
     if (D.n % 4 === 1 || D.vb == null) { /* the braking point: from every bit of the bend ahead and what this driver dares */ const slip = D.err > 0 ? 1.32 : D.brave > 0 ? 1.1 : 1, lat = C26_muRace(s) * .84 * (.9 + .1 * sk) * D.pace * D.pace * RV.grip * at1(1) * slip, br = AI_BRK * mul * .92 * D.K.late * (D.err > 0 ? 1.25 : D.brave > 0 ? 1.25 : 1); let m = 1e6; const off = clamp(Math.abs(s.x - on(o, L.x, s.dist)) / 12, 0, 1); /* away from the line the bend is as tight as the road */
-      const look = Math.max(80, s.v * 1.9); for (let q = 0; q < look; q += q < 40 ? 6 : 12) { const kr = kAt(TD, s.dist + q), kk = lerp(on(o, L.kap, s.dist + q), Math.abs(kr) / Math.max(.4, 1 - kr * s.x), q < 60 ? off : off * .5); m = Math.min(m, lat / Math.max(kk, 1e-5) + 2 * br * Math.max(0, q - 7)); } D.vb = Math.sqrt(m); }
+      const look = Math.max(80, s.v * 1.9); for (let q = 0; q < look; q += q < 40 ? 6 : 12) { const kr = kAt(TD, s.dist + q), kk = lerp(on(o, L.kap, s.dist + q), Math.abs(kr) / Math.max(.4, 1 - kr * s.x), q < 60 ? off : off * .5); m = Math.min(m, lat / Math.max(kk, 1e-5) + 2 * br * Math.max(0, q - 7 - s.v * .1)); } D.vb = Math.sqrt(m); }
     D.tp = top; let vmax = Math.min(top, D.vb, D.cap); if (raceT < D.react && state === 'race') vmax = 0;
     if (D.spin) { /* round once, slower and slower, then off again */ const p = D.spin; p.t += H; const u = Math.min(1, p.t / p.d); s.v = Math.max(5, s.v - 17 * H); s.x = clamp(s.x + p.dx * (1 - u) * H, ...R15_b(s, px)); s.beta *= 1 - 3 * H; s.yaw = s.beta + p.dir * Math.PI * 2 * u * u * (3 - 2 * u); s.yawRate = 0; s.dist += s.v * H / Math.max(.35, 1 - k * s.x); s.latV = (s.x - px) / H; s.bkA = .8; s.thA = 0; D.xs = s.x; if (u >= 1) { D.spin = null; s.yaw = s.beta = 0; s.bkA = 0; } return; }
     const c = { thr: s.v < vmax - .4 ? 1 : s.v < vmax ? .4 : 0, brk: s.v > vmax + (D.cap <= vmax && !(s.bkA > .1) ? 2 : .6) ? clamp((s.v - vmax) / 3, .25, 1) : 0 }; /* behind another car he lifts first and brakes only when that is not enough: no pumping lamps */ C26_ramp(s, c, H);
     if (!s.air) { const t = top * 1.05; let a = s.thA * (st.acc * sk * Math.max(.15, 1 - s.v / t) + (s.boost > 0 ? 5 : 0) + (s.nitro ? 7.5 * mul : 0) + D.tow * 1.5) - s.bkA * Math.max(st.brake, AI_BRK * mul) - (s.v > vmax && !c.brk ? 3 : 0); if (s.v > t) a -= (s.v - t) * 1.2; s.v = Math.max(0, s.v + a * H); } else s.v -= .004 * s.v * H;
-    glide(D, H, D.urgent ? 6 : D.cut ? 4 : 2.6); D.xs = clamp(at(o, L.x, s.dist + s.v * .7) + D.os + (D.err > 0 ? D.errX * Math.min(1, D.err) : 0), D.lo ?? -MARGIN, D.hi ?? MARGIN);
+    if (s.shove && D.o != null) { /* pushed: this is his lane now */ D.o = D.os = s.x - at(o, L.x, s.dist + s.v * .7); D.ov = 0; D.keep = null; } glide(D, H, D.urgent ? 6 : D.cut ? 4 : 2.6); D.xs = clamp(at(o, L.x, s.dist + s.v * .7) + D.os + (D.err > 0 ? D.errX * Math.min(1, D.err) : 0), D.lo ?? -MARGIN, D.hi ?? MARGIN);
     const sp = Math.max(4, s.v), vr = Math.min(1, s.v / st.top0), Rm = (1.32 - .52 * vr) * st.han, des = clamp(Math.atan2((D.xs - s.x) * (D.urgent ? 2.3 : 1.7), sp), -.24, .24); let target = clamp(k * s.v / Math.max(.35, 1 - k * s.x) + (des - s.beta) * 5.5, -Rm, Rm);
     target = C26_raceYaw(s, target, H); s.yawRate += (target - s.yawRate) * Math.min(1, H * 11); s.yaw += s.yawRate * H; C26_raceBeta(s, 12 * st.han * (s.boatMode ? (s.r15w ? .9 : .62) : s.dirtMode ? .75 : 1), H, false);
     const sl = Math.sin(s.yaw - s.beta); s.v -= s.v * sl * sl * 3 * H; const ds = s.v * Math.cos(s.beta) * H / Math.max(.35, 1 - k * s.x); s.x += s.v * Math.sin(s.beta) * H; s.dist += ds; s.yaw = clamp(s.yaw - k * ds, -1.2, 1.2); s.beta = clamp(s.beta - k * ds, -1.2, 1.2);
     const b = R15_b(s, px); if (s.x > b[1] || s.x < b[0]) { const sg = s.x > b[1] ? 1 : -1; s.x = sg > 0 ? b[1] : b[0]; if (Math.sin(s.beta) * sg > 0) { if (raceT > (D.wallT ?? -9) + .3) { s.v *= 1 - Math.min(.5, Math.abs(Math.sin(s.beta)) * 1.5); s.yaw *= .4; s.yawRate *= .3; } /* only the first touch: with his hands knocked straight at every step he stuck to the outer wall as long as the road bent away */ D.wallT = raceT; s.beta *= .3; } } s.latV = (s.x - px) / H; }
-  RV.grip = 1.28; RV.top = 1.1; RV.track = { nord: [0.935, 0.874], sachs: [1.08, 1.29], pana: [1.065, 1.06], hafen: [1.03, 1.061], akro: [1.085, 1.08], synt: [1.015, 1.061], kifi: [0.99, 0.98], grand: [0.975, 0.951], sky: [1.03, 0.98], fraport: [0.96, 0.93], fra_ufer: [0.93, 0.865], ath_akti: [0.935, 0.9] };   /* top and grip of one track alone, so that on each the middling robot comes 2nd to 5th and the good one wins about 6 of 10 (robots.cjs) */ RV.brainOf = s => B.get(s); RV.lineX = s => { const o = lines(TD); return at(o, o[brain(s).kind].x, s.dist); };
+  RV.grip = 1.42; RV.top = 1.08; RV.track = { nord: [0.935, 0.874], sachs: [1.14, 1.37], pana: [1.15, 1.16], hafen: [1.08, 1.11], akro: [1.08, 1.1], synt: [1.05, 1.08], kifi: [0.99, 0.98], grand: [0.975, 0.951], sky: [1.05, 0.997], fraport: [0.96, 0.93], fra_ufer: [0.93, 0.865], ath_akti: [0.921, 0.873] };   /* top and grip of one track alone, so that on each the middling robot comes 2nd to 5th and the good one wins about 6 of 10 (robots.cjs) */ RV.brainOf = s => B.get(s); RV.lineX = s => { const o = lines(TD); return at(o, o[brain(s).kind].x, s.dist); };
   function spin(s, dir, dx) { const D = brain(s); if (D.spin || s.air || s.shield > 0 || raceT < (D.spun || 0)) return; D.spin = { t: 0, d: own(1.1, 1.5), dir, dx }; D.errLap = s.lap; D.o = null; D.spun = raceT + 8; D.pass = D.def = null; hit('spin'); }
   /* a weapon turns a car round, not every time */
-  hitShip = (f => function (s, dmg, slow, sp) { const h = s.hull, r = f.apply(this, arguments); if (TRACKS_ON() && !human(s) && s.hull < h && !gone(s) && own() < (dmg >= 20 ? .55 : .15)) spin(s, Math.sign(sp) || 1, own(-4, 4)); return r; })(hitShip);
+  hitShip = (f => function (s, dmg, slow, sp) { const h = s.hull, r = f.apply(this, arguments); if (TRACKS_ON() && !human(s) && s.hull < h && !gone(s) && own() < (dmg >= 20 ? .4 : .08)) spin(s, Math.sign(sp) || 1, own(-4, 4)); return r; })(hitShip);
 
   /* ---------- bodies are solid: 3.5 m wide and 6.2 m long as they are drawn (the game parts them at 2.5 x 5.4, so they stood in each other) ---------- */
   const met = new Map();
