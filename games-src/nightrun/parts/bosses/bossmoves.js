@@ -49,7 +49,7 @@ BMV.init=e=>{e.bm=null;if(!BMV.on)return;const id=BMV.idOf(e),T=id&&BMT[id];if(!
 /* ---- shared helpers ---- */
 BMV.tel=()=>{const sb=BT.spb||.5;return Math.max(Math.ceil(.55/sb-1e-6),HARDS.includes(SET.diff)?1:2);};   // telegraph beats: >= 0.55 s at any tempo, 2 beats on Easy / Normal
 const BMX=e=>{const ph=e.ph||1,d=diff(),dk=BMV.DK[SET.diff]||1,pk=[1,1.08,1.18][ph-1];
-  return{ph,d,dk,pk,tl:BMV.tel(),sb:BT.spb||.5,x1:e.x-e.r-24,gy:UIK.groundY(),
+  return{ph,d,dk,pk,tl:BMV.tel(),sb:BT.spb||.5,x1:e.x-e.r-24,sx:Math.min(e.x-e.r-24,window.PMAXX?PMAXX():1e9),gy:UIK.groundY(),
     v:s=>(s+8*Math.min(d,4))*pk,n:n=>Math.max(1,Math.round(n*dk*(ph===3?1.15:1)))};};
 const BMSRC={type:'bossmv',arm:true};                             // every bullet below follows a telegraph (an armed shot for f-checks.js); 'bossmv' keeps AI.kind from turning it into a heavy shell
 function bmShot(v,x,y,a,s,r,o){const n=G.eb.length;eb.src=BMSRC;eb(x,y,a,s,'#ff3dbb',r||5);eb.src=null;if(G.eb.length===n)return null;
@@ -119,7 +119,7 @@ vd('pulse_ring','any','pulsing rings with shifting gaps',(e,c,X,p)=>{const every
 vd('homing_orb','any','homing orb (shoot it)',(e,c,X,p)=>{if(c!==0&&!(c===4&&X.ph>1))return;bmMark({s:'charge',x:e.x-30,y:e.y,r:22},X.tl);bmTelBul('homing_orb',X.tl);
   bmLater(e,X.tl,()=>{bmShot('homing_orb',e.x-30,e.y,bmAim(e.x-30,e.y),X.v(115),8,{k:'r',hp:HARD?3:2,dmg:1,gc:'#9fb0ff',bmH:1.25,bmL:G.t+4});});});
 // bullet rain with a safe lane: drops fall across the screen except one glowing column
-vd('rain_lane','any','bullet rain with a safe lane',(e,c,X,p)=>{if(c===0){e.bmR=clamp(P.x+gx(-90,90),90,X.x1-90);bmMark({s:'safecol',x:e.bmR,w:BMV.GAP+20},X.tl+6);bmTelBul('rain_lane',X.tl);return;}
+vd('rain_lane','any','bullet rain with a safe lane',(e,c,X,p)=>{if(c===0){e.bmR=clamp(P.x+gx(-90,90),90,Math.min(X.x1-90,X.sx));bmMark({s:'safecol',x:e.bmR,w:BMV.GAP+20},X.tl+6);bmTelBul('rain_lane',X.tl);return;}
   if(c<X.tl)return;const sx=e.bmR,hw=(BMV.GAP+20)/2;for(const h of[0,.5])bmSoon(h*X.sb,()=>{const k=Math.min(X.n(p.n||3),bmRoom());for(let i=0;i<k;i++){let x;for(let t=0;t<6;t++){x=gx(30,X.x1);if(Math.abs(x-sx)>hw+12)break;}if(Math.abs(x-sx)>hw+12)bmShot('rain_lane',x,-8,Math.PI/2+gx(-.05,.05),X.v(170));}});});
 // crossing beams: an X through where the ship is now (step off both lines)
 vd('cross_beams','any','crossing beams',(e,c,X,p)=>{if(c%4)return;const px=clamp(P.x,40,X.x1-40),py=P.y;for(const s of[-1,1]){const y0=s<0?0:H,a=Math.atan2(py-y0,px-(X.x1+60));bmZone('cross_beams',{s:'beam',x:X.x1+60,y:y0,a,w:18,L:1500},X.tl,.6);}});
@@ -141,8 +141,8 @@ vd('spiral_rev','any','spiral with reversal',(e,c,X,p)=>{if(c===0){e.bmA=bmAim(e
 // tracking beam: a thin line follows the ship while it charges, locks 0.5 s before it fires (sidestep after the lock); three in phase 3
 vd('track_beam','any','tracking beam that locks',(e,c,X,p)=>{if(c%(X.ph===3?3:4))return;const tb=Math.max(X.tl,2);bmZone('track_beam',{s:'beam',x:e.x-30,y:e.y,a:bmAim(e.x-30,e.y),w:26,lock:.5,fo:e},tb,1);});
 // safe-tile floor: five columns, three strike on the beat, the safe ones glow (step with the beat)
-vd('beat_floor','any','safe-tile floor on the beat',(e,c,X,p)=>{if(c%2)return;const n=5,cw=(X.x1-20)/n,cur=clamp(Math.floor((P.x-20)/cw),0,n-1);let s=e.bmF==null?cur:clamp(e.bmF+(gx(0,1)<.5?-1:1),0,n-1);e.bmF=s;
-  const s2=clamp(s+(s<n-1?1:-1),0,n-1);for(let i=0;i<n;i++)if(i!==s&&i!==s2)bmZone('beat_floor',{s:'col',x:20+(i+.5)*cw,w:cw-2,c:'#ff3d6e'},Math.max(X.tl,2),.5);});
+vd('beat_floor','any','safe-tile floor on the beat',(e,c,X,p)=>{if(c%2)return;const n=5,cw=(X.x1-20)/n,k=Math.min(n,Math.floor((X.sx-20)/cw+.5)),cur=clamp(Math.floor((P.x-20)/cw),0,k-1);let s=e.bmF==null?cur:clamp(e.bmF+(gx(0,1)<.5?-1:1),0,k-1);e.bmF=s;
+  const s2=clamp(s+(s<k-1?1:-1),0,n-1);for(let i=0;i<n;i++)if(i!==s&&i!==s2)bmZone('beat_floor',{s:'col',x:20+(i+.5)*cw,w:cw-2,c:'#ff3d6e'},Math.max(X.tl,2),.5);});
 // orbiting drones: bullets circle the boss, then fling out on beat 6
 vd('orbit_drones','any','orbiting drones',(e,c,X,p)=>{if(c===0){bmMark({s:'orbit',e,r:80},X.tl);bmTelBul('orbit_drones',X.tl);
   bmLater(e,X.tl,()=>{const n=X.n(6);for(let i=0;i<n;i++){const b=bmShot('orbit_drones',e.x,e.y,0,1,7);if(b){b.vx=b.vy=0;b.bmO={e,a:i*6.2832/n,r:80,w:2.2,fl:G.t+(6-X.tl)*X.sb,s:X.v(170)};}}});}});
@@ -172,7 +172,7 @@ vd('vault_doors','ground','vault doors close the arena',(e,c,X,p)=>{if(c!==0)ret
   const z1=bmZone('vault_doors',{s:'band',y:0,h:0,x0:0,x1:X.x1,door:-1,gy,g,c:'#ffb020'},X.tl,7-X.tl),z2=bmZone('vault_doors',{s:'band',y:H,h:0,x0:0,x1:X.x1,door:1,gy,g,c:'#ffb020'},X.tl,7-X.tl);
   for(let k=X.tl+1;k<8;k+=2)bmLater(e,k,()=>{const ty=clamp(z1.gy+gx(-110,110),m,H-m);z1.ty=z2.ty=ty;},'door');}, {sig:1});
 // BRÜCKEN-WÄCHTER: bridge sections drop one by one from the right; one pier stays (stand on it or step into fallen spans)
-vd('bridge_drop','ground','bridge sections drop',(e,c,X,p)=>{if(c!==0)return;const n=6,cw=(X.x1-20)/n,pier=Math.floor(gx(0,n));bmMark({s:'safecol',x:20+(pier+.5)*cw,w:cw},X.tl+n);
+vd('bridge_drop','ground','bridge sections drop',(e,c,X,p)=>{if(c!==0)return;const n=6,cw=(X.x1-20)/n,pier=Math.floor(gx(0,Math.min(n,Math.floor((X.sx-20)/cw+.5))));bmMark({s:'safecol',x:20+(pier+.5)*cw,w:cw},X.tl+n);
   for(let k=0,j=0;j<n;j++){const col=n-1-j;if(col===pier)continue;bmZone('bridge_drop',{s:'col',x:20+(col+.5)*cw,w:cw-2,c:'#ffa02d',fall:1},X.tl+k*.75,.5);k++;}},{sig:1});
 // SCHRANKEN-WART: level-crossing barriers roll in; each barrier's opening flips top / bottom every 2 beats until it is close to the ship (pass in rhythm)
 vd('barrier_gates','air','crossing barriers flip with the beat',(e,c,X,p)=>{if(c!==0)return;for(let i=0;i<2;i++){const z=bmZone('barrier_gates',{s:'wall',x:X.x1-i*220,w:20,vx:-X.v(95),gaps:[],flip:i%2,c:'#ffe14d'},X.tl,10);z.gaps=BMV.flipGaps(z);}},{sig:1});
@@ -206,7 +206,7 @@ vd('vault_lock','ground','COUNTER: shoot the lock',(e,c,X,p)=>{if(c===0){BMV.gua
 vd('hold_span','ground','COUNTER: survive the drops',(e,c,X,p)=>{if(c===0){BMV.guard(e,'hold_span','SURVIVE THE DROPS',{h0:ST.hits,need:6});}
   const g=e.bmG;if(c>=1&&c<=6){const n=5,cw=(X.x1-20)/n,i=Math.floor(gx(0,n));bmZone('hold_span',{s:'col',x:20+(i+.5)*cw,w:cw-2,c:'#ffa02d',fall:1},Math.max(X.tl,2),.5);}
   if(g&&g.v==='hold_span'&&c===7){if(ST.hits===g.h0)BMV.unguard(e,1);}},{ctr:1});
-vd('signal_override','air','COUNTER: fly through the signals',(e,c,X,p)=>{if(c===0){const pts=[];let x=clamp(P.x,80,X.x1-80),y=P.y;for(let i=0;i<3;i++){x=clamp(x+gx(-160,160),70,X.x1-60);y=clamp(y+gx(-150,150),60,H-60);pts.push({x,y,ok:0});}
+vd('signal_override','air','COUNTER: fly through the signals',(e,c,X,p)=>{if(c===0){const pts=[];let x=clamp(P.x,80,Math.min(X.x1-80,X.sx)),y=P.y;for(let i=0;i<3;i++){x=clamp(x+gx(-160,160),70,Math.min(X.x1-60,X.sx));y=clamp(y+gx(-150,150),60,H-60);pts.push({x,y,ok:0});}
   BMV.guard(e,'signal_override','FLY THROUGH THE SIGNALS',{rings:pts,goal:()=>{const r=pts.find(q=>!q.ok);return r?{x:r.x,y:r.y}:null;}});}aimSingles(e,c,X,'signal_override');},{ctr:1});
 vd('spotlight','air','COUNTER: hide behind the stalls',(e,c,X,p)=>{if(c===0){const bl=[{x:X.x1*.42,y:H*.3,w:56,h:96},{x:X.x1*.52,y:H*.72,w:56,h:96}];
   BMV.guard(e,'spotlight','HIDE BEHIND THE STALLS',{blocks:bl,hid:0,need:2*X.sb,goal:()=>{let b=bl[0],bd=1e9;for(const q of bl){const d=Math.hypot(q.x-P.x,q.y-P.y);if(d<bd){bd=d;b=q;}}const a=Math.atan2(b.y-e.y,b.x-e.x);return{x:b.x+Math.cos(a)*80,y:b.y+Math.sin(a)*80};}});

@@ -14,7 +14,7 @@ const TUT_RING=[[.42,.28],[.68,.72],[.5,.5]];
 const TUT_S=[
  {id:'move',say:()=>tutKB()?'Fly through the 3 rings (WASD)':'Drag to fly through the 3 rings',
   init(){this.k=0;},
-  tgt(){const r=TUT_RING[this.k];return r&&{x:r[0]*W,y:r[1]*H,r:30,ring:1};},
+  tgt(){const r=TUT_RING[this.k];return r&&{x:r[0]*Math.min(W,window.PMAXX?PMAXX()+60:W),y:r[1]*H,r:30,ring:1};},
   tick(){const g=this.tgt();if(g&&Math.hypot(P.x-g.x,P.y-g.y)<46){this.k++;G.rings.push({x:g.x,y:g.y,l:.5,m:.5,c:'#19e3ff'});AU.sfx('pick');floater(g.x,g.y-30,'RING '+this.k+'/3','#19e3ff');}return this.k>=3;}},
  {id:'shoot',say:()=>'On-beat shots glow gold, hit harder',
   init(){this.es=[.3,.5,.7].map((f,i)=>tutEn('drone',{x:W+30+i*60,y:f*H,amp:0}));},
