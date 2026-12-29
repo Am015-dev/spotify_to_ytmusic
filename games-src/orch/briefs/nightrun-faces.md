@@ -1,3 +1,5 @@
+WITHDRAWN 29 Dec 01:08: the owner allowed free scans; see nightrun-scans.md, PART PEOPLE and SKIN.
+
 BINDING, read first: games-src/orch/WORKER-PLAYBOOK.md (15 rules; without its table in your report the work is not accepted).
 
 First: git fetch origin alex/brave-carson-rbpmlk && git merge. Read CLAUDE.md, games-src/JUDGE.md, knowledge/3d-look/18-code-only.md, 17-twelve-passes.md, 19-references.md, games-src/nightrun/film/body-make/ (people.py, real.py, sculpt.py, lib.py, *_real.py), proof/foot-real/people-1.jpg.
