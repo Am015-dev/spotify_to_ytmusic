@@ -105,7 +105,7 @@ const CAR=S1F.CAR={LIFE:24,X:.76,PHP:36,CHP:84,
     if(!this.alive(c)){for(const e of c.pl)if(this.alive(e)){e.hp=0;kill(e);}this.c=null;return;}
     const age=G.t-c.t0,tx=(window.AL&&AL.FAR?.83:this.X)*W;c.t=0;c.bf=99;
     if(age>this.LIFE&&!c.lv){c.lv=1;S1F.car.t1=+G.t.toFixed(1);S1F.car.how='left';floater(W*.5,H*.5,'THE CARRIER GETS AWAY','#8fa3c7');}
-    c.x=c.lv?c.x+90*dt:Math.max(tx,c.x-(c.x-tx)*Math.min(1,dt*(window.AL&&AL.FAR?.8:1.6))-20*dt);c.y=c.by=H*.5+Math.sin(age*.5)*H*.04;
+    c.x=c.lv?c.x+90*dt:Math.max(tx,c.x-(c.x-tx)*Math.min(1,dt*(window.AL&&AL.FAR?.8:1.6))-20*dt);{const far=window.FRM&&FRM.on(),dn=far?c.pl.filter(e=>!this.alive(e)).length:0;c.y=c.by=H*.5+(far?Math.sin(age*.75)*H*.13:Math.sin(age*.5)*H*.04);if(far&&!c.lv&&age>5)c.x+=((.80-.045*dn+.035*Math.sin(age*.55))*W-c.x)*Math.min(1,dt*1.2);}   /* the far view: it swings across the street and comes nearer with every gun it loses */
     if(c.lv&&c.x>W+90){c.dead=1;for(const e of c.pl)e.dead=1;this.c=null;return;}
     let up=0;for(const e of c.pl){if(!this.alive(e)){if(!e.gone){e.gone=1;S1F.car.plates.push(e.pat);for(let k=0;k<2;k++)G.pk.push({t:'shard',x:e.x,y:e.y,vx:rnd(-60,0),vy:rnd(-50,50),bob:0});}continue;}
       up++;e.t=0;e.bf=99;e.stop=1e9;e.x=c.x+e.cx;e.y=e.by=c.y+(e.cy-.5)*H;e.arm=(G.bc|0)+1>=e.nb&&c.x<W-20&&!c.lv;}
