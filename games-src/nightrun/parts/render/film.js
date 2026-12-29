@@ -87,8 +87,8 @@ const FILMV=window.FILMV=(()=>{
       if(e.type==='boss'&&e.ph>m.ph){m.ph=e.ph;m.pt=t;F.hits.push(push({kind:'hit',act:1,t,id:m.id,power:5},e.x-e.r*.6,e.y-e.r*.5,1,0));}   // a plate goes: the giant staggers
      if(e.type!=='boss')e._fs=0;
       L.push(...rows(e,k,m,t));
-      if(e.hp<m.hp&&e.flash>0&&t-m.t>.07){m.t=t;const b=F.pb.find(b=>b.dead&&Math.hypot(b.x-e.x,b.y-e.y)<e.r+(b.rad||0)+18),l=b&&Math.hypot(b.vx,b.vy)||1;   // where my shot really ended
-        F.hits.push(b?push({kind:'hit',t,id:m.id,power:.3,foe:1,w:b.sh||b.fz?'shell':b.wid||'',gx:b.x,gy:b.y},b.x,b.y,b.vx/l,b.vy/l):push({kind:'hit',t,id:m.id,power:.3,foe:1,w:e._wk||'',gx:e.x-e.r*.7,gy:e.y},e.x-e.r*.7,e.y+Math.sin(m.id*7+t*9)*e.r*.4,1,0));}m.hp=e.hp;}F.pb=G.pb.slice();
+      if(e.hp<m.hp&&e.flash>0&&(t-m.t>.07||/^(rail|mine|well|wave|drone|beat|disc)$/.test(e.dw))){m.t=t;const dw=e.dw;e.dw=0;const b=!dw&&F.pb.find(b=>b.dead&&Math.hypot(b.x-e.x,b.y-e.y)<e.r+(b.rad||0)+18),l=b&&Math.hypot(b.vx,b.vy)||1;   // where my shot really ended
+        F.hits.push(b?push({kind:'hit',t,id:m.id,power:.3,foe:1,w:b.sh||b.fz?'shell':b.wid||'',gx:b.x,gy:b.y},b.x,b.y,b.vx/l,b.vy/l):push({kind:'hit',t,id:m.id,power:.3,foe:1,w:dw||e._wk||'',gx:e.x-e.r*.7,gy:e.y},e.x-e.r*.7,e.y+Math.sin(m.id*7+t*9)*e.r*.4,1,0));}m.hp=e.hp;}F.pb=G.pb.slice();
     if(window.EVS&&EVS.ally&&ACTORS.has('ally'))L.push(push({id:'ally',kind:'ally',len:60,hr:17*U,src:EVS.ally},EVS.ally.x,EVS.ally.y));
     for(const h of F.hits)if(h.end&&h.a)L.push(...h.a);
     if(!G.dead&&F.ship())L.push(push({id:'me',kind:F.ship(),len:ACTORS.shipLen(shipDef().id,PURL.pl()*U),lead:lead()},P.x,P.y));

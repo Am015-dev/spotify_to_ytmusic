@@ -1,16 +1,17 @@
-# Open after NR-GUNS-2 (29 Dec): what | tried | next way
-1. OPEN **The game is easy for everybody again since the 10 s events** (c492418c): the plain ship clears stage 7 in 77 % and stage 11 in 75 % of the flights, before that step 0 and 0 %. The strong ship clears 98 to 100 %, with my rule and without it | not mine, not touched | decide the wanted clear rate, then LULL and KEEP in `parts/weapons/guns.js` and WAY in `forms.js`
-2. OPEN MINE LAYER: "no mine is visible, only a flash inside a thin oval ring" (judges 1 to 4) | larger, steel body, blinking light, ground circles removed | the thin ring comes from `G.rings` (boom in `g.js`), drawn by another file: switch it off for mine and shell; let the mine lie .4 s before it blasts
-3. OPEN HOMING ROCKETS: "brackets read as a lock-on mark" (judge 4) | larger, white body, four fins | from behind one sees only the tail: two rockets that part to the sides and curve in
-4. OPEN BEAT CANNON: "a plain dark ball, same violet as the well" (judges 1 to 4) | hot core, steel shell, warm lamp: the ball stayed violet both times, cause not found | find who draws the ball (`avenue-arms.js` case 'beat' switched off: is it still there?)
-5. OPEN FAN GUN: "tiny and few, no fan shape" | 1.4 times as thick, grows with distance | more tracers, wider angle; touches the rule
-6. OPEN BURST SHELL: "one or two yellow specks" | splinters larger, flash | 8 drawn splinters in all directions, not only those that count
-7. OPEN BOUNCE DISC: no bounce seen | larger | trail with the bend; judge it in movement
-8. OPEN RAIL SNIPER: thin, one picture of four | 2.4 times as thick | stays .5 s, recoil, shock at the foe
-9. OPEN hits: "a small glow on a far, tiny foe with its own yellow lights", the foe hardly reacts | impacts 1.7 times as large | the foe must jerk and lose plates for every weapon, today only for the fan gun
-10. OPEN shield is lines with corners, not glass; foes "flat orange cut-outs"; busy traffic brighter than the shots | nothing | NR-FOES, NR-LIVE
-11. OPEN steps under 20 %: one garage level of a weapon (about 9 to 10 % by the formula), laser 1-3 against a gunship 18 %, mines 6-10 against a turret 0 % (against a gunship 30 %), rail 1-3 against a drone 0 %, Homing (17 % on two foes), Wingman Drone (17 % on a turret, 21 % on a drone)
-12. OPEN Ricochet and Overdrive: worth not measured (they need an edge, a full gauge)
-13. OPEN FLAME does not reach the back row, on purpose: strongest near by, one has to fly close. Nobody asked the owner
-14. OPEN red before and after my work: `qa/volley-test.js` (also with `&guns=0`), `abil-test.js` 2 lines, `weapon-test.js` 6 lines of damage a second
-15. OPEN not checked: real phone, movement, sound, laptop drawing, two weapons at once, Hard, doing nothing and random taps
+# Open after NR-GUNS-3 (29 Dec): what | tried | next way
+1. OPEN **Hits (mark 5): the foe does not visibly give way** | push up to 4 m, plates, flash in the weapon's colour, smoke | not more light: a part of the hull that really goes (wing, engine) and stays gone; judge a film, not stills
+2. OPEN GRAVITY WELL: "a blast, not a pull" | dark heart, ring, streaks that fall in and fly out | only inward streaks, the foe bent towards the heart, debris in a spiral
+3. OPEN BEAT CANNON: "rings hide the shell, sonic gun" | pink, steel shell, rings instead of discs | one ring only, shell twice as large
+4. OPEN STAR BLADES: "thin propellers" | nothing this time | twice as large, solid metal, orbit through the foe, white cut
+5. OPEN STORM CELL: two of four pictures empty | nothing this time | the cloud stays between two strikes
+6. OPEN FROST: "crumbs, foe not frozen"; as a beam it was "a blue laser" | mist and shards | ice over the whole hull, blue tint, stays 1 s
+7. OPEN MINE: flight out unseen, hidden by foe and flash | yellow, larger, lies .4 s | lay it 60 units before the nose; smaller flash
+8. OPEN RAIL: loading hardly seen; FLAME: two cones like an exhaust; ARC: leap to the second foe tiny; ROCKETS: no real blast at the end
+9. OPEN stage 3 cleared in 100 % by all ships; stage 11 strong ship 67 %, middle 100 % (12 flights) | BASE, LULL | 48 flights a cell, then `bite.js` for stage 3
+10. DONE in NR-GUNS-3: fan opens, rockets part and home, disc bounces, thin ring gone, splinters, shots drawn in full, plain ship no longer safe from stage 7 on
+11. OPEN shield is lines with corners, not glass; foes "flat orange cut-outs"; busy traffic brighter than the shots | nothing | NR-FOES, NR-LIVE
+12. OPEN steps under 20 %: one garage level of a weapon (about 9 to 10 % by the formula), laser 1-3 against a gunship 18 %, mines 6-10 against a turret 0 % (against a gunship 30 %), rail 1-3 against a drone 0 %, Homing (17 % on two foes), Wingman Drone (17 % on a turret, 21 % on a drone)
+13. OPEN Ricochet and Overdrive: worth not measured (they need an edge, a full gauge)
+14. OPEN FLAME does not reach the back row, on purpose: strongest near by, one has to fly close. Nobody asked the owner
+15. OPEN red before and after my work: `qa/volley-test.js` (also with `&guns=0`), `abil-test.js` 2 lines, `weapon-test.js` 6 lines of damage a second
+16. OPEN not checked: real phone, movement, sound, laptop drawing, two weapons at once, Hard, doing nothing and random taps

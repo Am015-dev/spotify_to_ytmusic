@@ -1,16 +1,17 @@
-# Open after people round 4 (NR-MEN-2), words of three fresh judges; what was tried; the next way. Marks 2 to 5, needed 7
-Ticked in round 4: red men are copies (3); shield man +25 (0); white patches on knees and chest; the shield white and solid (6, half).
-1. **Armour "inflated, smooth and lumpy, like clay or pillows" (2).** Tried: plates laid on the body by ray, smooth, thicker, thinner; then few flat faces with sharp edges: "raw boxes", lost the blind pair clearly, taken back (people-4-plates-tried.jpg). Next way: plates modelled as things of their own in Blender (curved sheet with thickness, rolled rim, screws, straps, gap to the cloth), fine shape baked into a normal map; never derived from the muscles under them. The gear has only one flat colour a piece: it needs a painted map of its own.
-2. **"Mask: flat orange skin, painted angry eyes, no lids" (faces 2).** Tried: mixed heads, shade painted in; now one whole library head each, light from above, a point of light in the eye, less warm lamp on skin. The last lowering of the lamp was seen by no judge. Next way: a head of 4 000 triangles with lids and its own 1024 map (the library's head has half of a shared 1024), effort less strong (`looks`, wear.py), camera nearer when he strikes.
-3. **Hair "stiff black spikes, like a brush", "leafy clump" (2).** Tried: 150 thick locks, 300 thin ones. Next way: strand cards with alpha to coverage (the switch exists now in avenue-street.js, used for the shield).
-4. **Hands: "grip hand hardly closes, the other floats at mid forearm" (gunman aiming).** Not tried. The second hand is only led to the pistol for Kai (`m.gw`, avenue-street-cast.js).
-5. **Pistol "nearly as long as his forearm".** 1.3 times was too large; now 1.08 on the old 1.35, seen by no judge. Judge 1 said "vanishes against dark clothes", judge 2 "oversized": size is not the way, light on the metal is.
-6. **Shield glass "flat, nearly opaque cyan" (2 to 3).** pane() never ran before (the test for painted things came first); now it does, with alpha to coverage. Next way: less fill (`c=.46`), mirror of the street, bright edge with thickness.
-7. **Feet "weak, smeared shadow, foes hover slightly" (3).** Tried: larger dark spot from 5 m on, sole over the road gets no light. Second shadow map for the fight still not tried.
-8. **Clothes "one soft, felt-like surface, no wetness" (3).** Not tried: wet shine per cloth, folds at the joints.
-9. **+25 for the gunmen: 2 of 6 moments** (16, 33, 20, -16, 35, 19), knife and bat man 7 of 12. Black hair before grey haze. Next way: lamp or haze behind the head, not lighter clothes.
-10. **"Dark smoky blob at his shin"** (phone, 22 and 42 s before 05:00): not from the bodies as far as seen, cause not found.
-11. **White specks with black rings round heads far away:** drops on heads now stop at 9 m; sparks and the edge smoothing in FINF still make them.
-For the street (not people):
-12. **Triangles on the phone 260 660 and 273 618** (dice 4321, 777; limit 260 000). With last round's bodies in the same build 260 698 and 273 598: the growth came with the street since 04:21.
-For NR-STEP / NR-BLOWS: kick, crossed legs, puppet arms (old 2, 8, 9, 10) not touched here.
+# Open after people round 5 (NR-MEN-3), words of three fresh judges; what was tried; the next way. Marks 2 to 3 at the end, needed 7
+Ticked in round 5: shield man a blue toy (two judges: "riot policeman" in one second; blind pair won clearly twice); armour like pillows; shield cyan and solid; hair a brush of spikes (left out); stiff caps (left out); eyes glow.
+**Shield man**
+1. **"Wind-up is only a crouch, the strike the same crouch nearer: no lunge" (2).** Poses in scan.js (SM) changed twice. Next way: recorded or hand-keyed ram: shield drawn back, rear leg drives, shoulder into the pane, a planted foot (NR-FIGHTS-2 / NR-STEP), not other numbers here.
+2. **"One mustard tint on cloth, armour and visor" beside the warm shop front (3).** Tried: darker sleeves, lighter helmet. Next way: the shop lamp (street) is one strong yellow; a cold light from the other side, or less saturated shop lamps.
+3. **Shield "flat brown film, little glare, no thickness" (3).** Now clear, mirrors the street, scratches. Next way: an edge of thickness that takes light, and a real highlight of the nearest lamp on the bend. Four samples a point: cover must stay even, dirt goes into the colour.
+4. **"Arm does not clearly grip", "free hand empty", "shoulder plates like torn card".** Baton taken off (he never strikes with it). Next way: right hand led to the rim of the shield as Kai's second hand (m.gw in avenue-street-cast.js); one smooth shoulder cap.
+5. **+25: 30 and 17** in his two moments (old man, same street: 15 and 32). In the first one Kai covers him almost wholly (NR-FIGHTS-2).
+**Faces, hair, clothes (2 to 3)**
+6. **Hair "a painted cap".** Tried: thick locks, thin locks, spikes, caps; now the scanned skull with painted hair. Next way: the library's own hair cards (material "opacity", about 380 triangles a man, now thrown away by solid() in wear.py) with alpha to coverage.
+7. **Skin "waxy", "peach daylight on faces at night".** Tried: soft limit, less colour, lamp weaker (then foes were lost: knife man -11). Next way: one hard cold rim and a dark side; wet points on brow and nose. Another map per head (1024 of its own).
+8. **Red cloth of the gunman "a flat sticker", scarves and collars "jagged, torn".** Shells laid on by ray. Next way: the hood of Police_Male_02 (scanned cloth over nose and mouth, same map way as the shield man: kit() in wear.py) dyed red; scarves modelled as cloth in Blender.
+9. **"Same blank expression."** Effort was halved because the open mouth read as a grimace. Next way: brows and lids strong, mouth shut.
+10. **Clothes "candy orange and green, dry in the rain" (3).** Not tried: wet shoulders.
+11. **+25 for the others:** gunman 9 (old 3), knife man -3 and 52 (old -4 and 54), bat man 29 (old 41: the light cap is gone).
+**From round 4, not touched:** gunman's second hand and pistol (4, 5); feet weak on the ground (7); dark blob at the shin (10); white specks with black rings (11).
+**Trap for close looks:** AVST.near under about 1.9 m of picture height cuts through the head: one sees the inside of the skull from behind and thinks eyes and mouth are broken. Take 1.9 and cut the picture out.

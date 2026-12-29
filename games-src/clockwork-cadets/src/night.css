@@ -25,3 +25,6 @@ body.night .tag.goal.at{transform:translate(-50%,-50%)}.tags .lead,.names .lead{
 .names .lead{background:#c8963f}
 body.night .tag.beside::after{display:none}body.night #tray.two .cd{background:#141a27;color:#fff1d6}
 body.night .tag.hp .cut{background:#e0200c;color:#fff;border-radius:6px;padding:0 4px;margin:0 -4px 0 5px}
+body.night.reach .names{visibility:hidden}
+body.night .sl:has(.say):has(.card){align-items:flex-start;padding-top:3px}body.night .sl:has(.say) .card{max-height:calc(100% - 22px)}body.night .sl:has(.say) .edge{height:calc(100% - 22px);width:auto;aspect-ratio:62/81;top:3px}body.night .sl .say{left:0;right:0;bottom:0;transform:none;padding:0;border-radius:0 0 7px 7px;text-align:center;font-size:13.5px;box-shadow:none;letter-spacing:-.2px}
+body.night #tray .nm i{display:block;font-style:normal;font-size:13px;line-height:14px;color:#ffc95c;white-space:nowrap}body.night #tray.pool .cd u{font-size:12px;line-height:15px;padding:0 4px;letter-spacing:-.2px}
