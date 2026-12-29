@@ -82,7 +82,7 @@ window.CCWords = (function () { 'use strict';
       case 'hold': return N + v(i, 'keep') + 'that beetle as a shield.';
       case 'bump': return e.why === 'slag' ? '' : N + v(i, 'bump') + 'into something: the rest is lost.';
       case 'gate': return N + v(i, 'stop') + 'at the shut ' + CN[e.c] + ' gate.';
-      case 'shove': return N + v(i, 'push', 'pushes') + ob(G, e.whom) + ' aside.';
+      case 'shove': return N + v(i, 'push', 'pushes') + ob(G, e.whom) + (e.whom === 'heart' ? ' on.' : ' aside.');
       case 'move': return e.pulled ? N + v(i, 'are', 'is') + 'pulled to the king.' : e.jump ? N + v(i, 'jump') + 'over everything.' : e.slide ? N + v(i, 'slide') + 'on over the oil.' : D.DMG[e.why] ? cn(e.why) + ' slides ' + ob(G, i) + '.' : '';
       case 'tow': return N + v(i, 'tow') + ob(G, e.whom) + ' along.';
       case 'hit': return (k || 'The slag') + ' fells a beetle' + (REASON[e.why] ? ', ' + REASON[e.why] : '') + five(G) + '.';
