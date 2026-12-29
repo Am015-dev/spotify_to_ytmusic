@@ -105,7 +105,7 @@
 /* what my choice does to the coming loss; each mishap its own picture; the cards to come as names */
 .soon .you{color:#ffe7a8}.soon .you b{font-size:1.25em}.soon>.wide{flex:1 0 100%;justify-content:center;text-align:center}
 #detail .then{font:900 1rem/1.1 litho;color:#7a2a06}.stretchw .turned{text-align:right;font:900 1rem/1.1 litho!important;color:#1c6a4b}
-.plate s{position:absolute;left:0;right:0;top:1.5rem;z-index:2;text-decoration:none;font:900 .8rem/1.25 litho;text-align:center;color:#fff;background:#a01a10}
+.duo .plate s,.tiny .plate s{font-size:.74rem;letter-spacing:-.03em}.plate s{position:absolute;left:0;right:0;top:46%;z-index:2;text-decoration:none;font:900 .8rem/1.25 litho;text-align:center;color:#fff;background:#a01a10}
 .pic.fallen{transform:rotate(96deg) scale(.9)}.pic.tipped{transform:rotate(24deg) scale(.9)}.pic.dead{filter:grayscale(1) brightness(.42)}
 .stretchw .dense ul{grid-template-columns:1fr 1fr;gap:.15rem .5rem}.stretchw .dense .turn{grid-column:1/-1;min-height:1.4rem}.stretchw .dense li{grid-template-columns:1.7rem 1fr auto;gap:.3rem;min-height:1.9rem;padding-left:.2rem}.stretchw .dense li .art,.stretchw .dense li .art .pic{height:1.7rem;width:1.7rem}.stretchw .dense li b{font-size:.98rem}.stretchw .dense li small{font-size:.86rem}.stretchw .dense li small:not(.mine){display:none}.stretchw .dense em{font-size:1.25rem}.stretchw .dense .turn small{display:block!important}
 .bill{list-style:none;margin:0;padding:0;font:900 1.1rem/1.15 litho}.bill li{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.22rem 0;border-bottom:1px solid #b99b62}.bill small{font:900 .92rem/1.1 litho;color:#5c4a22}.bill b{font-size:1.35rem}.bill .bad{color:#a01a10}.bill .end{border:0;border-top:3px solid #23130c}
@@ -113,6 +113,10 @@
 @media(min-width:900px){.names{grid-template-columns:repeat(3,1fr)}}
 @media(max-height:600px) and (orientation:landscape){.soon>.wide:not(.you){display:none!important}.real .p-top .go .pic{display:none}}
 @media(max-height:620px) and (orientation:portrait){#detail .nums{display:none}.soon .you{display:flex!important}}
-.real .p-top:has(.soon>.wide:not(.you)) .go .pic{display:none!important}
+.plate s~em{display:none!important}
+@media(max-height:600px) and (orientation:landscape){.real.real .many:not(.nob):not(.duo) .plate u{top:1.35rem;right:.15rem}}
+.real .p-top:has(.soon>.wide:not(.you)) .go .pic,.real .p-top:has(.soon>.wide~.wide) .go .pic{display:none!important}
 @media(min-width:900px) and (min-height:600px){.real body:not(.tall) .p-top:has(.soon>.wide) .go .pic{width:3.1rem}}
 @media(max-width:899px) and (orientation:portrait){.real .tall .p-top:has(.soon>.wide) .go .pic{width:1.9rem;margin:0}}
+.tall #goods:has(#now):has(#drawer){gap:.35rem}.tall #goods:has(#now):has(#drawer) .chip small{display:none}.tall #goods:has(#now):has(#drawer) .tray{gap:.4rem;padding-inline:.5rem}.tall #goods:has(#now):has(#drawer) #now{padding:0 .5rem}
+@media(max-width:899px) and (orientation:portrait){.real.real .tall #detail p{font-size:.92rem;line-height:1.08;margin-top:.08rem}.real.real .tall #detail:has(.then) .nums{display:none}}   /* qa/plans.cjs: every text clear of the button; the price stands on the button, the people in the line */
