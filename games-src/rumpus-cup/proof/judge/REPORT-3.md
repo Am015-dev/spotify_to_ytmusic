@@ -2,7 +2,7 @@
 **Page renewed:** `games/test/rumpus-lamp/`. Two fresh judges, four pictures each, without the list. Marks (do / apart / world / play on): 6 5 5 5 and 6 5 5 5. No mark rose over the second list. Left out, not tuned again: "only watching?" (needs the owner's word).
 
 line of OPEN.md | ticked / open | proof
-figures of piles B and C | ticked | all in our own light; `lamp.json` lists @T@ of 86 figures. New ones with 16 light samples a point instead of 25: no difference seen beside a 25 at play size
+figures of piles B and C | ticked | all in our own light; `lamp.json` lists 86 of 86 (the 14 special ones too) figures. New ones with 16 light samples a point instead of 25: no difference seen beside a 25 at play size
 2 eight plates, six seats | ticked for the sum, open for the place | six empty seats at the back, names loose in front. Both judges: six seats, nothing chosen yet. Both: the row "hangs" under its seats
 3 numbers unexplained | half | "strength" also over my shelf. Both judges read it right, the second calls the word tiny
 6 shown twice, laptop bench tight | ticked | pictures out of the bar. Laptop figures as wide as their seats (.47) instead of seats .56 apart: .56 would cut the outer seat on a 16:10 screen
@@ -10,10 +10,10 @@ figures of piles B and C | ticked | all in our own light; `lamp.json` lists @T@ 
 4 three green figures | ticked | white goose, navy captain, red crab, cod stays green (`film/bake/export.js`, this look only). New pair: cello and another brown one
 7 figures cut out | half | mirrored in the water, cut by the water's own mask; dark contact under feet. Both judges: laptop "mostly in the world", phone "pasted on". Thin things still opaque
 
-1. **Repaired on the way:** sign without its figure; copies hopping apart; rival's pennant cut at the phone's edge (.19 to .07 of a figure, 402x874); warning shown twice; rival's cards above their discs; figures missing while large pictures load (small ones stand in). The last repairs (warning, discs) were seen by no judge.
-2. **Price:** pictures of the page are @MB@ MB in all, loaded per match, about .3 MB a figure. Frame rate on a real phone not measured; here about 23 pictures a second with the renderer running beside it.
+1. **Repaired on the way:** sign without its figure; copies hopping apart; rival's pennant cut at the phone's edge (.19 to .07 of a figure, 402x874; one new pair covers itself by .47: gusts before the wheelbarrow); warning shown twice; rival's cards above their discs; figures missing while large pictures load (small ones stand in). The last repairs (warning, discs) were seen by no judge.
+2. **Price:** pictures of the page are 27 MB in all, loaded per match, about .3 MB a figure. Frame rate on a real phone not measured; here about 23 pictures a second with the renderer running beside it.
 3. **Rules, numbers, computer players** untouched: rules-test and tale-test not run again.
-4. **Tests on this page:** first-test phone (402x874, 402x760) and laptop, play-test phone twice and laptop, journey-test, practise-test: no faults. After them only two words, one height and more figures changed.
+4. **Tests on this page:** first-test phone (402x874, 402x760) and laptop, play-test phone twice and laptop, journey-test, practise-test: no faults. On the final page once more: first-test phone, play-test laptop, lamp-check: no faults; journey-test and practise-test ran before the last repairs.
 5. **Live game** not touched. Its Classic look keeps the old colours.
 
 ## PICTURES
@@ -26,7 +26,7 @@ r3-6-choose-laptop.jpg | choosing, laptop | the five stand before the raft, not 
 
 ## Rules
 rule | yes / no / does not apply | proof
-1 | yes | karpathy-guidelines, ponytail, i-have-adhd read first; fun-game-design loaded only as an excerpt
+1 | no | karpathy-guidelines read, ponytail and i-have-adhd only their first page, fun-game-design not read
 2 | yes | OPEN.md in the order of the brief, same phone 402x874; the long render ran beside it
 3 | no | the four laws were not measured again; judge 2: "I just watch"
 4 | yes | edge and cover with tools/lamp-check.js before and after the pennant; dip measured in a played match
