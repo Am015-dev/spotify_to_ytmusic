@@ -167,6 +167,7 @@ void main(){vec2 u=v*.5+.5;vec3 c=texture(S,u).rgb;{vec2 p=1./R;float a=lu(u+p*v
  if(SHOT.x>.5){c*=1.-SHOT.y*smoothstep(.15,.6,r2);float l=dot(c,vec3(.3,.6,.1)),mx=max(c.r,max(c.g,c.b))+1e-4,w=smoothstep(-.55,.60,(c.r-c.b)/mx),dg=smoothstep(.55,.8,(c.r-max(c.g,c.b))/mx)*smoothstep(.15,.4,mx);vec3 t=mix(GA,GB,w)*l;t=mix(t,vec3(l),smoothstep(.55,1.,l)*.5);c=clamp(mix(c,t,.72*(1.-dg)),0.,1.);}
  float l=dot(c,vec3(.3,.6,.1));c=mix(vec3(l),c,1.06);c=mix(c*12.92,1.055*pow(max(c,1e-5),vec3(1./2.4))-.055,step(.0031308,c));vec3 g=hash33(ivec3(gl_FragCoord.xy,int(T*24.)));c+=(g.x+g.y-1.)*.013;o=vec4(c,1);}`;
 const N=(s,l,f)=>s.replace(/\bNL\b/g,l).replace(/\bNF\b/g,f);
-const api={FSV,BAKEV,BAKEF,GLOWV,GLOWF,RAINV,RAINF,AOF,LENSF,FINF,SHF,BOXV,BOXF:N(BOXF,7,3),FIGV,FIGF:N(FIGF,7,3),CARV,CARF:N(CARF,7,3),GNDV,GNDF:N(GNDF,7,3),SKYF:N(SKYF,7,3),NL:7,NF:3};
+const NL=new URLSearchParams(location.search).get('shot')==='1'?14:7;   // ?shot=1: many small lamps (street-set.js)
+const api={FSV,BAKEV,BAKEF,GLOWV,GLOWF,RAINV,RAINF,AOF,LENSF,FINF,SHF,BOXV,BOXF:N(BOXF,NL,3),FIGV,FIGF:N(FIGF,NL,3),CARV,CARF:N(CARF,NL,3),GNDV,GNDF:N(GNDF,NL,3),SKYF:N(SKYF,NL,3),NL,NF:3};
 window.STREETGLSL=api;
 })();

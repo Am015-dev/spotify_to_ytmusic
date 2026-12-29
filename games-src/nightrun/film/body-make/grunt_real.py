@@ -20,9 +20,9 @@ def grunt():
     for P,k in((m.S+m.a*.20+m.Z*.08+X*.02,1.),(m.S+m.a*.40+m.Z*.07-X*.02,.8),(A(.10,.99,.17),1.2),(A(-.14,1.02,-.10),1.1),((m.S+m.a*.34+m.Z*.08-X*.03)*A(1,1,-1),.9)):
         c=on_skin(F,[P])[0];e=.003;n_=nrm([(F(c[None]+np.eye(3)[i]*e)-F(c[None]-np.eye(3)[i]*e))[0] for i in range(3)]);u=nrm(np.cross(n_,Y));v=np.cross(n_,u);L=[c+(u*np.cos(t)*.030+v*np.sin(t)*.011+(u+v)*.005*r.randn())*k for t in np.linspace(0,2*np.pi,11)[:-1]]
         m.add('hole',lambda p,c=c,u=u,v=v,k=k:np.maximum(np.maximum(F(p)-.0016,-F(p)-.004),(np.hypot((p-c)@u/.029,(p-c)@v/.0105)/k-1)*.010),c-.05*k,c+.05*k,.0046,90,wc,(26,20,18),CLOTH);m.line(F,L,.0024,wc,(168,120,82),CLOTH,.02,1.2,True)
-    hands(m,(196,146,116),None,1.08,.35,900)
+    hands(m,(158,110,86),None,1.08,.35,900)
     wr=lambda p:(p-m.W)@m.a;hb=hand(m,False,0.,1.08);m.add('wrap',lambda p:np.maximum(hb(p)-.0042+.0013*np.cos((wr(p)+.35*p[:,0])*2*np.pi/.013),np.abs(wr(p)-.035)-.040),m.W+A(-.08,-.12,-.05),m.W+A(.08,.06,.13),.0056,460,one(HR),(150,134,104),CLOTH)
-    f,HH,FH=visage(m,dict(jaw=1.16,chin=1.15,nose=1.18,wide=1.04,age=1.,browup=-.25,browt=1.3),(190,138,108),4600,1.06,brow=(52,42,34),iris=(60,60,56),stub=.42);C=hc(0,0,0,1.06)
+    f,HH,FH=visage(m,dict(jaw=1.18,chin=1.12,nose=1.22,wide=1.06,age=1.6,browup=-.50,browt=1.5,squint=.13,mouth=.10,broken=.35,heavybrow=.28,gaunt=.9,dirt=.5,seed=9),(168,118,92),4600,1.06,brow=(52,42,34),iris=(60,60,56),stub=.50);C=hc(0,0,0,1.06)
     scar(m,f,[hc(7.6,3.6,-3.4,1.06),hc(7.4,.4,-5.0,1.06),hc(6.6,-3.0,-5.2,1.06)],(226,170,146),.0016);scar(m,f,[hc(7.4,-1.6,4.6,1.06),hc(6.8,-3.4,5.2,1.06)],(120,52,44),.0018)
     for s in(1,-1):scar(m,f,[hc(8.6,-3.6,2.0*s,1.06),hc(7.9,-5.6,3.3*s,1.06)],(132,86,68),.0012)
     slack=slackhood(m,HOOD,2100,1.04,64)
