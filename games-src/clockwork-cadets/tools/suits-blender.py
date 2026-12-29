@@ -232,18 +232,62 @@ def core():   # the heart: blown glass in two halves, held by copper bands, with
 for n, f in (('thigh', thigh), ('shin', shin), ('boot', boot), ('shoulder', shoulder), ('forearm', forearm), ('key', key), ('gun', gun), ('wing', wing), ('cart', cart), ('cage', cage), ('core', core)): scaled(n, f)
 okko(); dorrit(); fenja(); wexley()
 
-# ---------- out: pal = [colour, tone, skin...] of every thing; per point 3 x int16 (1/16000), 3 x int8, wear, thing (uint16); then triangles
+# ---------- one surface map for each suit (src/suits/<id>.webp, 1536 x 768): red = how open the place is (dirt gathers where it is low), green = outer edges (paint chips there), blue = height (dents, scratches, pits).
+# Left half: the limbs, laid out once for all four; right half: the suit's own trunk and head. Baked by Cycles, every suit with its own noise and its own amount of dents and scratches.
+LIMBS = ['thigh', 'shin', 'boot', 'shoulder', 'forearm', 'gun', 'wing', 'key']; OWN = dict(okko=(1.1, .9, 1.), dorrit=(5.3, 1.4, .6), fenja=(9.7, .7, 1.5), wexley=(14.2, 1.7, 1.1)); UV = {}   # id: seed, dents, scratches
+def lay(name, L, half):   # the pieces of one half side by side as one mesh, unfolded and packed; UV[piece] = one pair for every corner, in the order of the triangles
+    P, F, at = [], [], []
+    for q, n in enumerate(L):
+        for k, (col, skin, tone, T) in enumerate(PIECES[n]):
+            V = {}
+            for j, t in enumerate(T):
+                f = []
+                for p, nn, w in t:
+                    key = tuple(round(x, 5) for x in p) + (skin == 'wing' and j >= len(T) // 2,)
+                    if key not in V: V[key] = len(P); P.append((p[0] + q * 3, p[1], p[2]))
+                    f.append(V[key])
+                F.append(f); at.append(n)
+    me = bpy.data.meshes.new(name); me.from_pydata(P, [], F); assert len(me.polygons) == len(F) and all(tuple(p.vertices) == tuple(f) for p, f in zip(me.polygons, F)); me.shade_smooth(); me.set_sharp_from_angle(angle=math.radians(48)); ob = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(ob)
+    bpy.ops.object.select_all(action='DESELECT'); ob.select_set(True); bpy.context.view_layer.objects.active = ob; me.uv_layers.new(name='UVMap'); bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.smart_project(angle_limit=math.radians(60), island_margin=.0015, area_weight=.3); bpy.ops.object.mode_set(mode='OBJECT')
+    u = me.uv_layers.active.data
+    for n in L: UV[n] = []
+    for p, n in zip(me.polygons, at):
+        for l in p.loop_indices: a = u[l].uv; a.x = a.x * .5 + half * .5; UV[n].append((a.x, a.y))
+    return ob
+def bake():
+    limbs = lay('limbs', LIMBS, 0); body = {k: lay(k, [k + '0', k + '1'], 1) for k in OWN}; S = bpy.context.scene; S.render.engine = 'CYCLES'; S.cycles.device = 'CPU'; S.cycles.samples = 12; S.cycles.use_denoising = False; S.render.bake.margin = 5
+    for k, (seed, dents, scr) in OWN.items():
+        m = bpy.data.materials.new(k); m.use_nodes = True; N = m.node_tree.nodes; N.clear(); link = m.node_tree.links.new
+        def node(t, **o):
+            x = N.new(t)
+            for a, b in o.items(): (setattr(x, a, b) if hasattr(x, a) and a not in ('Scale', 'Distance') else x.inputs[a].__setattr__('default_value', b))
+            return x
+        def calc(op, a, b): x = node('ShaderNodeMath', operation=op); [link(v, x.inputs[i]) if hasattr(v, 'links') else setattr(x.inputs[i], 'default_value', v) for i, v in enumerate((a, b))]; return x.outputs[0]
+        def ramp(v, a, b): x = node('ShaderNodeMapRange'); link(v, x.inputs[0]); x.inputs[1].default_value = a; x.inputs[2].default_value = b; return x.outputs[0]
+        def noise_(scale, stretch=(1, 1, 1), rot=(0, 0, 0), detail=3, w=0): g = node('ShaderNodeNewGeometry'); mp = node('ShaderNodeMapping'); link(g.outputs['Position'], mp.inputs[0]); mp.inputs['Scale'].default_value = stretch; mp.inputs['Rotation'].default_value = rot; mp.inputs['Location'].default_value = (seed + w, seed * 2, w); n = node('ShaderNodeTexNoise', Scale=scale); n.inputs['Detail'].default_value = detail; link(mp.outputs[0], n.inputs['Vector']); return n.outputs[0]
+        a = node('ShaderNodeAmbientOcclusion', samples=16, Distance=.09); e = node('ShaderNodeAmbientOcclusion', samples=16, inside=True, Distance=.016)
+        big = calc('MULTIPLY', calc('SUBTRACT', noise_(11, detail=1), .5), dents); pit = calc('MULTIPLY', ramp(noise_(70, detail=2, w=3), .62, .72), .10); h = calc('SUBTRACT', calc('ADD', .62, big), pit)
+        for r, w in (((.3, .5, .9), 5), ((1.2, .2, -.6), 8), ((-.5, 1.0, .3), 11)): line = calc('MULTIPLY', ramp(noise_(9, (14, .5, 14), r, 1, w), .66, .70), ramp(noise_(4, (1, 1, 1), r, 1, w + 1), .56 - .06 * scr, .60 - .06 * scr)); h = calc('SUBTRACT', h, calc('MULTIPLY', line, .34))
+        c = node('ShaderNodeCombineColor'); link(a.outputs['AO'], c.inputs[0]); link(calc('SUBTRACT', 1, e.outputs['AO']), c.inputs[1]); link(h, c.inputs[2]); em = node('ShaderNodeEmission'); link(c.outputs[0], em.inputs[0]); out = node('ShaderNodeOutputMaterial'); link(em.outputs[0], out.inputs[0])
+        im = bpy.data.images.new(k, 1536, 768, float_buffer=False); im.colorspace_settings.name = 'Non-Color'; t = node('ShaderNodeTexImage'); t.image = im; N.active = t
+        for n, ob in enumerate((limbs, body[k])): ob.data.materials.clear(); ob.data.materials.append(m); bpy.ops.object.select_all(action='DESELECT'); ob.select_set(True); bpy.context.view_layer.objects.active = ob; [setattr(o, 'hide_render', o is not ob) for o in bpy.data.objects]; bpy.ops.object.bake(type='EMIT', use_clear=n == 0)
+        import numpy as np; from PIL import Image
+        A = np.empty(1536 * 768 * 4, 'f'); im.pixels.foreach_get(A); f = os.path.join(D, k + '.webp'); Image.fromarray((A.reshape(768, 1536, 4)[::-1, :, :3].clip(0, 1) * 255).astype('uint8')).save(f, quality=45, method=6); print(k, os.path.getsize(f), 'bytes', flush=True)
+bake()
+
+# ---------- out: pal = [colour, tone, skin...] of every thing; per point 3 x int16 (1/16000), 3 x int8, wear, thing (uint16), 2 x uint16 place in the map; then triangles
 os.makedirs(D, exist_ok=True); out = {'pieces': {}}; blob = b''
 for n, L in PIECES.items():
     pal, V, idx, P, Q = [], {}, [], b'', []
+    c = 0
     for k, (col, skin, tone, T) in enumerate(L):
         pal.append([HEX.get(col, col), round(tone, 3)] + list(SKIN[skin]))
         for t in T:
             for p, nn, w in t:
-                key = tuple(max(-32767, min(32767, round(x * 16000))) for x in p) + tuple(round(x * 127) for x in nn) + (round(w * 127), k)
+                key = tuple(max(-32767, min(32767, round(x * 16000))) for x in p) + tuple(round(x * 127) for x in nn) + (round(w * 127), k) + (tuple(max(0, min(65535, round(x * 65535))) for x in UV[n][c]) if n in UV else (0, 0)); c += 1
                 if key not in V: V[key] = len(V); Q.append(key)
                 idx.append(V[key])
     assert len(V) < 65536, n; a = len(blob); m = len(Q)
-    blob += b''.join(struct.pack('<3h', *q[:3]) for q in Q) + b''.join(struct.pack('<4b', *q[3:7]) for q in Q) + struct.pack('<%dH' % m, *[q[7] for q in Q]) + struct.pack('<%dH' % len(idx), *idx); blob += b'\0' * (-len(blob) % 4)
+    blob += b''.join(struct.pack('<3h', *q[:3]) for q in Q) + b''.join(struct.pack('<4b', *q[3:7]) for q in Q) + struct.pack('<%dH' % m, *[q[7] for q in Q]) + b''.join(struct.pack('<2H', *q[8:]) for q in Q) + struct.pack('<%dH' % len(idx), *idx); blob += b'\0' * (-len(blob) % 4)
     out['pieces'][n] = [a, m, len(idx), pal]; print(n, len(idx) // 3, 'tris', m, 'points')
 open(os.path.join(D, 'suits.bin'), 'wb').write(blob); json.dump(out, open(os.path.join(D, 'suits.json'), 'w'), separators=(',', ':')); print(len(blob), 'bytes')

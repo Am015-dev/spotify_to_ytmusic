@@ -37,7 +37,7 @@ F.post=function(S,dt){if(post0)post0.apply(this,arguments);
   const P=S.P,cb=get(S);
   if(fresh(S,cb))begin(S,cb);
   cb.pm=P.mel;
-  const vw=(IN.L()||{}).vw||960;
+  const vw=F.ROOM||(IN.L()||{}).vw||960;   // room.js: on the 3D street the road is wider than the phone; clamped to the phone a thrown man jumped 8 m back behind Kai
   for(const e of S.E){const l=e._lch;if(!l)continue;
     if(e.gone||e.remove){e._lch=null;continue;}
     const st=Math.min(l.left,FAR*dt/FLY);l.left-=st;e.x=clamp(e.x+l.dir*st,S.camX+e.w/2,S.camX+vw-e.w/2);
