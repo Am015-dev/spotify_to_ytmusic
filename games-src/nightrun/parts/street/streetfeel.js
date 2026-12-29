@@ -119,7 +119,7 @@ F.emz=(e,a)=>{if(!RET.feel||!e||!e.ext)return null;const sh={rusher:'knife',gunn
 F.mzAt=P=>RET.feel&&P._mzw&&F.S&&F.S.time-P._mzw[3]<.15?P._mzw:null;
 /* skid: a hard turn at speed shows the landing crouch for a moment, with dust */
 const kx0=IN.kaiX;IN.kaiX=function(P){const S=F.S,r=kx0.apply(this,arguments);if(!RET.feel||!S)return r;
-  const v=P.vx||0,pv=P._pvx||0;P._pvx=v;if(P.onGround&&abs(pv)>150&&(Math.sign(v)!==Math.sign(pv)||abs(v)<20)&&!P._skT){P._skT=.14;FEEL.log.skid++;if(window.AH)AH.ftPush(S.fx,'fx-ft-dust',P.x,P.y-4,40,.3);}
+  const v=P.vx||0,pv=P._pvx||0;P._pvx=v;if(P.onGround&&abs(pv)>150&&(Math.sign(v)!==Math.sign(pv)||abs(v)<20||P.brk&&S.time-P.brk.t<.03)&&!P._skT){P._skT=.14;FEEL.log.skid++;if(window.AH)AH.ftPush(S.fx,'fx-ft-dust',P.x,P.y-4,40,.3);}
   if(P._skT>0){P._skT-=1/60;if(P._skT<=0)P._skT=0;if(!r&&P.onGround&&!(P.shotT>0)&&!P.crouch&&ART.ANIM.s['kai/land'])return 'land';}return r;};
 /* body heights (STREET2.md scale line): Kai = rusher = gunner, heavy 1.25 x */
 const FE=window.FOOT_ENEMIES||{};for(const id of ['rusher','gunner','heavy','bigheavy'])if(FE[id]&&FEEL.H[id])FE[id].h=FEEL.H[id];
