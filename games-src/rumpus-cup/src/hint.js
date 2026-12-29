@@ -29,7 +29,7 @@ function ask(a) { if (window.RC_LAMP && a.act === 'under' && a.cards.length === 
 var GROWS = /^(per|any|noShore|last2)/;
 function does(G, m, a, c) { var k = function (x) { return K[G.k[x]]; }, V = E.side(G, m, a.side), next = function (x) { var p = E.inner.pow(G, m, a.side, { c: x, imm: 0, nx: m.next[a.side] }, true), t = V.got + p, u = GROWS.test(k(x).do) ? ' or more' : '';
     return V.need > V.got ? k(x).name + ' comes, ' + (V.got ? V.got + ' + ' + p + ' = ' + t : p) + u + (t >= V.need ? ', enough' : u ? '' : ', not enough') : k(x).name + ' is your next card'; }; // enough already: this attack stops here
-  if (a.act === 'under') return a.cards.length === 2 ? window.RC_LAMP ? next(c) : 'Then ' + next(a.cards[a.cards[0] === c ? 1 : 0]) : ''; if (a.act === 'fetch' || a.act === 'lift') return next(c); if (a.act === 'order') return '';
+  if (a.act === 'under') return a.cards.length === 2 ? window.RC_LAMP ? (V.need > V.got ? next(c) : k(c).name + ' next') + ', ' + k(a.cards[a.cards[0] === c ? 1 : 0]).name + ' last' : 'Then ' + next(a.cards[a.cards[0] === c ? 1 : 0]) : ''; if (a.act === 'fetch' || a.act === 'lift') return next(c); if (a.act === 'order') return '';
   var B = m.bench[a.from].find(function (b) { return b.c.indexOf(c) > -1; }), n = B.c.length, foe = a.from !== a.side; return (n === 1 ? foe ? 'They get a free seat' : 'Frees a seat' : n <= a.max ? 'Send all ' + n + ' to free the seat' : n + ' share the seat: it stays taken') + (k(c).on === 'bench' ? ', its effect ends' : ''); }
 return { line: line, facts: facts, works: works, mates: mates, look: look, duels: duels, beats: beats, and: and, ask: ask, does: does, btn: '<button type="button" class="hb" data-do="hint">Hint</button>' };
 })();
