@@ -1,4 +1,4 @@
-// ---------- Film look, SPACE: nebula in three depths, stars, one low warm sun, the plane of light, rocks, wreck, dust. ?look=film turns it on, ?look=today off. ----------
+// ---------- Film look, SPACE: nebula in three depths, stars, one low warm sun, the plane of light, rocks, wreck, dust. The standard look; ?look=today or Look: Classic in the menu turns it off. ----------
 // Only a look: reads G and V3, never writes a rule, a base, an arc or a distance. For the others (film-ships.js, film-act.js):
 //   XWF.on                      the film look is running
 //   XWF.sun                     {dir: unit Vector3 TOWARDS the sun, color, power}: the only key light (V3.key), with shadows
@@ -13,7 +13,7 @@ function cycleLook(){try{localStorage.setItem('na_look',window.XWF.on?'classic':
 document.addEventListener('DOMContentLoaded',lookLabel);
 (function(X){
 let q='';try{q=location.search||''}catch(e){}
-{let want='';try{want=localStorage.getItem('na_look')||''}catch(e){}const m=/[?&]look=(\w+)/.exec(q);X.on=(m?m[1]:want)==='film'&&typeof THREE!=='undefined'}/* chosen in the menu (Look), the address wins; off by default */
+{let want='';try{want=localStorage.getItem('na_look')||'film'}catch(e){want='film'}const m=/[?&]look=(\w+)/.exec(q);X.on=(m?m[1]:want)==='film'&&typeof THREE!=='undefined'}/* chosen in the menu (Look), the address wins; on by default since 29 Dec (owner's yes) */
 X.nearK=X.nearK||{value:0};X.fan=1;X.flash=X.flash||function(){};X.light=()=>({r:.1,g:.1,b:.12});X.ink=c=>c;X.env=null;
 if(!X.on)return;
 document.documentElement.classList.add('xwf');

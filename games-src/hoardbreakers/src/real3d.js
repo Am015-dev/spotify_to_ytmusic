@@ -1,9 +1,9 @@
-/* Worn stone, iron, cloth and leather instead of paper, for the candle light look: only with ?look=film in the address (the test page); ?real=0 shows the paper again.
+/* Worn stone, iron, cloth and leather instead of paper, for the candle light look: the standard look (?look=film); ?real=0 shows the paper again.
    ?pass=N switches one of the twelve passes off alone (knowledge/3d-look/17-twelve-passes.md). dungeon3d.js and cave3d.js ask HB3R.on and call the pieces below.
    kind of a surface: 0 cloth, skin, card  1 floor  2 rock  3 wood  4 iron  5 crystal  6 water  7 rough rock   (Glue.kind while building, attribute "kind" in the shader)
    One space is about a metre and a half; a wall block is 60 by 40 cm, a torch bowl 35 cm wide. */
 (function () { 'use strict';
-var T = THREE, Q = new URLSearchParams(location.search), OFF = +Q.get('pass') || 0, R = window.HB3R = { on: Q.get('look') === 'film' && Q.get('real') !== '0', p: function (n) { return n !== OFF; } };
+var T = THREE, Q = new URLSearchParams(location.search), OFF = +Q.get('pass') || 0, R = window.HB3R = { on: (function(l){if(l)return l==='film';try{return JSON.parse(localStorage.getItem('hb_set')||'{}').look!=='3d'}catch(e){return true}})(Q.get('look')) && Q.get('real') !== '0', p: function (n) { return n !== OFF; } };
 var P = []; for (var i = 0; i < 13; i++) P.push(i === OFF && i ? 0 : 1);
 var rng = function (n) { n = n % 2147483646 + 1; return function () { return (n = n * 16807 % 2147483647) / 2147483647; }; }, sto = null;
 
