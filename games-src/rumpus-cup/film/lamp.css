@@ -71,3 +71,5 @@
 /* hunt: a long name stays inside its place on the shelf */
 .lamp .offer .nm.long{font-size:12.5px;letter-spacing:-.04em}.lamp .own{font-size:12.5px}
 @media(min-width:900px){.lamp .own{top:-4px;font-size:14px}.lamp .fig.over{background:radial-gradient(closest-side at 50% 58%,#ff5a3ccc 50%,#ff5a3c00)}.lamp .fig.free{visibility:hidden}}
+/* no card of the rival seen yet: one line of words, not a narrow column over the cards */
+.lamp .knw.none>b{width:auto;flex:1}
