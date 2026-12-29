@@ -19,7 +19,8 @@ const Pz=()=>F.S.P.z==null?.6:F.S.P.z;
 // his lane (0 = houses, 1 = front, 4.2 m wide) from his ray and his distance
 const NEAR={rusher:2.7,guard:2.6,heavy:4.3,shound:4.2,sninja:3.4},SLOWV=95,HOLD=.8,REEL=2.8*M,CREEP=1.95*M,first=m=>m.tag&&!m.nr&&R.max()<3,FG=()=>F.FG&&F.ROOM;   // REEL: the shield man goes back that far after his blow, blocked or not, so he stands beside Kai in the picture and not behind him; CREEP: so near he comes behind the shield while he winds up; first = his first blow out of the garage, on a phone: he shows it from 3.6 m, where one sees all of him at the left, and comes on faster
   // fights.js: he walks up slowly, stands and shows the blow for .8 s with a sound, only then his own ai strikes
-const lane=(m,d)=>clamp(Pz()+(Math.tan((m.pack?R.FAN3:R.max()>2?R.FAN:R.FAN2)[Math.min(3,m.r||0)]*Math.PI/180)*(d/M+R.EYE)+R.OFF)/4.2,0,1);
+const lane=(m,d)=>{const l=clamp(Pz()+(Math.tan((m.pack?R.FAN3:R.max()>2?R.FAN:R.FAN2)[Math.min(3,m.r||0)]*Math.PI/180)*(d/M+R.EYE)+R.OFF)/4.2,0,1);return R.max()<3&&Pz()<.3&&l<Pz()+.1?Pz()+.3:l;};   // a phone, Kai himself at the houses: no room on that side, they stood behind his back
+
 // with room he can shoot longer before they are there: more of them, not nearer ones [beat, foe, seconds later]
 const MORE=[[2,'rusher',.5],[2,'rusher',1.6],[4,'rusher',1.2],[6,'rusher',1.4],[10,'rusher',1],[10,'rusher',3.4],[13,'rusher',1.5]];for(const[i,id,t]of MORE)F.WAY.BEATS[i].more=(F.WAY.BEATS[i].more||[]).concat([[id,t]]);
 const alive=()=>Q.get('room')==='1'||!(window.FILMV&&FILMV.why||window.AVST&&AVST.why);
