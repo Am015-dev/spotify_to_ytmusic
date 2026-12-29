@@ -107,7 +107,7 @@
       const g = B.loft([[.40, .10, -.12, .15, .04], [.60, .13, -.15, .19, .05], [.98, .125, -.14, .18, .05], [1.14, .08, -.09, .12, .03]], 0, .55 * s); B.body(g); B.skin(g, [out, 1, 2, 3], [.42, .74, 1.12], (k, x) => x < .74 ? 'side' : 'steel', { lift: .016, busy: 3 }); if (Q) B.works(g, out + .5, .95, .16, .12, .016, .04, 8);
       B.part = 41 + (right ? 0 : 1); B.lathe([0, .05, .57 * s], [[1.08, .105, 'gun'], [1.22, .105, 'bronze'], [1.24, .082, 'gun'], [1.50, .078, 'trim'], [1.51, .094, 'gun'], [1.62, .094, 'trim'], [1.63, .062, 'gun'], [2.02, .058, 'bronze'], [2.03, .088, 'bronze'], [2.18, .082, 'trim'], [2.19, .048, 'hole']], 10); B.lathe([0, -.07, .60 * s], [[1.05, .066, 'gun'], [1.35, .066, 'trim'], [1.36, .044, 'gun'], [1.74, .042, 'bronze'], [1.75, .054, 'gun'], [1.82, .050, 'hole']], 8); if (F) for (let i = 0; i < 5; i++) B.box([1.27 + i * .045, .05, .57 * s], .010, .092, .092, 'trim', .8, .003); B.part = 0; }
     for (const s of [1, -1]) B.fx.push({ k: 'lamp', p: [-.3, .70, .98 * s], ph: s }); B.fx.push({ k: 'lamp', p: [-1.6, .5, 0], ph: 2 });
-    for (const s of [1, -1]) { const T = B.loft([[-1.56, .235, -.5, .5, .13], [-1.32, .30, -.615, .615, .16], [-.5, .325, -.64, .64, .16], [-.17, .29, -.59, .59, .14]], 0, .98 * s); B.slit(T, 2.5, -.50, -.26, .08, .034); B.slit(T, s > 0 ? 1.5 : 3.5, -1.18, -1.06, .2, .05); } B.slit(bow, 1.5, 1.42, 1.78, .06); B.slit(bow, 3.5, 1.42, 1.78, .06);
+    for (const s of [1, -1]) { const T = B.loft([[-1.56, .235, -.5, .5, .13], [-1.32, .30, -.615, .615, .16], [-.5, .325, -.64, .64, .16], [-.17, .29, -.59, .59, .14]], 0, .98 * s); B.slit(T, 2.5, -.52, -.24, .05, .034); B.slit(T, s > 0 ? 1.5 : 3.5, -1.20, -1.02, .035, .056); } B.slit(bow, 1.5, 1.42, 1.78, .06); B.slit(bow, 3.5, 1.42, 1.78, .06);
     return B.done({ muzzle: [[2.17, .05, .57], [2.17, .05, -.57]] }); };
 
 
@@ -120,7 +120,7 @@
     const paint = (k, x) => k === 2 ? x > -.4 ? 'side' : 'ash' : x > 1.05 ? 'side' : x > -.5 ? 'ash' : x > -.9 ? 'side' : 'gun';
     B.skin(hull, [2], [-1.38, -.98, -.42, .10, .62, 1.12, 1.62, 2.10], paint, { busy: 4, lift: .026 }); B.skin(hull, [1, 3], [-1.38, -.9, -.4, .16, .70, 1.24, 1.70, 2.10], paint, { busy: 5, lift: .024 }); B.skin(hull, [0, 4], [-1.36, -.7, -.1, .5, 1.1, 2.0], () => 'gun', { busy: 4 }); if (F) B.skin(hull, [5, 6, 7], [-1.36, -.6, .2, 1.1], () => 'gun', { dress: 0 });
     // back of the drive: a high steel hump, stepped, with a grille
-    const hump = B.loft([[-1.46, .30, .10, .42, .09, .17], [-1.12, .37, .16, .56, .11, .21], [-.62, .35, .20, .60, .11, .20], [-.40, .27, .24, .50, .08, .16]]); B.body(hump); B.skin(hump, [0, 1, 2, 3, 4], [-1.44, -1.10, -.62, -.42], (k, x) => k === 2 && x > -1.1 && x < -.6 ? 'side' : 'ash', { busy: 5, lift: .022 }); if (Q) for (const s of [0, 1]) B.slit(hump, s ? 3.5 : 1.5, -1.04, -.70, .09);
+    const hump = B.loft([[-1.46, .30, .10, .42, .09, .17], [-1.12, .37, .16, .56, .11, .21], [-.62, .35, .20, .60, .11, .20], [-.40, .27, .24, .50, .08, .16]]); B.body(hump); B.skin(hump, [0, 1, 2, 3, 4], [-1.44, -1.10, -.62, -.42], (k, x) => k === 2 && x > -1.1 && x < -.6 ? 'side' : 'ash', { busy: 5, lift: .022 }); if (Q) for (const s of [0, 1]) B.slit(hump, s ? 3.5 : 1.5, -1.04, -.70, .055);
     // cabin: a wedge of glass in a heavy frame
     B.part = 3; const gl = B.loft([[-.42, .19, .28, .52, .07, .12], [-.20, .23, .28, .585, .09, .13], [.16, .20, .24, .50, .08, .10], [.66, .09, .14, .285, .04, .05]]); B.body(gl, 'glass', 'gun'); B.plate(gl, 2.04, 2.96, -.40, -.18, 'side', { lift: .02 }); for (const k of [1, 3]) B.plate(gl, k + .04, k + .96, -.40, -.20, 'ash', { lift: .02 }); if (Q) { const pt = (k, x) => mad(gl.at(k, x), gl.n(k, x), .006); for (const k of [1, 2, 3, 4]) for (const [a, b] of [[-.2, .16], [.16, .65]]) B.bar(pt(k, a), pt(k, b), .016, 'bronze'); for (const x of [.16, .42]) for (const k of [1, 2, 3]) B.bar(pt(k, x), pt(k + 1, x), .015, 'bronze', 1.1); } B.glass.min.set(-.42, .24, -.23); B.glass.max.set(.66, .6, .23); B.part = 0;
     B.drive(-1.62, .04, 0, .37); if (Q) B.tube([0, -.50, 0], [0, -.2, 0], .10, 'bronze', 10);
@@ -134,7 +134,7 @@
       const cuts = [-1.58, -1.14, -.72, -.08, .34, .92, 1.52, 2.10], col = (k, x) => x > -.72 && x < -.08 ? 'ash' : k === si && x > .3 ? 'pale' : 'side';
       B.skin(bl, [sh, 2, si], cuts, col, { busy: 4, lift: .024 }); B.skin(bl, [out, inn], cuts, (k, x) => k === inn ? 'gun' : col(k, x), { busy: 3, lift: .02 }); if (F) B.skin(bl, [5, 6, 7], [-1.5, -.7, .3, 1.5], () => 'gun', { dress: 0 });
       // steel saddle over the widest place, stepped; hot slit along the inner edge
-      B.plate(bl, 2.08, 2.92, -.58, -.22, 'ash', { lift: .07, tone: 1.15, bev: .02 }); B.plate(bl, sh + .12, sh + .88, -.60, -.20, 'ash', { lift: .06, tone: .9, bev: .018 }); if (Q) { B.slit(bl, si + .5, -.54, -.24, .10, .024); B.slit(bl, sh + .52, .42, .86, .07); if (F) B.works(bl, si + .5, -.92, .22, .18, .02, .05, 8); }
+      B.plate(bl, 2.08, 2.92, -.58, -.22, 'ash', { lift: .07, tone: 1.15, bev: .02 }); B.plate(bl, sh + .12, sh + .88, -.60, -.20, 'ash', { lift: .06, tone: .9, bev: .018 }); if (Q) { B.slit(bl, si + .5, -.54, -.24, .06, .024); B.slit(bl, sh + .52, .42, .86, .045); if (F) B.works(bl, si + .5, -.92, .22, .18, .02, .05, 8); }
       B.lathe([0, .0, 1.50 * s], [[.24, .05, 'gun'], [.70, .045, 'trim'], [.71, .062, 'gun'], [.84, .058, 'hole']], 8); B.tilt(i0, -.10 * s, .9 * s); B.part = 0; }
     if (more) for (const s of [1, -1]) { const p = B.loft([[-1.30, .10, .14, .36, .05], [-.30, .14, .16, .42, .06], [.22, .06, .18, .30, .03]], 0, .62 * s); B.body(p); B.skin(p, [0, 1, 2, 3, 4], [-1.28, -.7, -.2, .2], (k, x) => x > -.7 && x < -.2 ? 'side' : 'ash', { busy: 4, lift: .016 }); B.lathe([0, .28, .62 * s], [[.15, .05, 'gun'], [.88, .042, 'trim'], [.90, .055, 'hole']], 8); }
     if (F) { B.tube([-1.2, .55, .1], [-1.34, .92, .1], .008, 'trim', 4); B.tube([-1.2, .55, -.1], [-1.30, .78, -.1], .006, 'trim', 4); }
@@ -181,10 +181,10 @@ uniform vec3 uSide,uGlow,uDanger;uniform float uPow,uHot,uMet,uRim,uK;uniform ve
         // rivets along the rim
         float al=hs.x-abs(l.x)<hs.y-abs(l.y)?l.y:l.x,rv=length(vec2((fract(al/.042)-.5)*.042,d-.014)),rf=(1.-smoothstep(.0022,.005,fw))*flat1*step(.07,min(hs.x,hs.y)),riv=(1.-smoothstep(.0034,.0034+fw,rv))*rf,rvr=(1.-smoothstep(.005,.0085,rv))*rf;
         float small=clamp(min(hs.x,hs.y)/.09,.12,1.),paint=steel*(1.-smoothstep(.72,.8,vM.y)),rim=max(vM.z,(1.-smoothstep(0.,.035*small,d))*.55*flat1);
-        float afar=smoothstep(.022,.05,fw);vec3 sc=mix(uSide*.60+vec3(.004,.008,.014),uSide*1.05,afar),c=mix(vColor,sc*vColor,vM.w);c*=mix(1.,.82+.32*id,flat1*mix(1.,.7,vM.w)*(1.-.5*afar));float worn=smoothstep(.34,.66,n3(q*vec3(2.2,3.4,3.4)+40.));c*=.70+.60*mix(a1,a2,.4);c=mix(c,c*.6+vec3(.018,.022,.028),.55*smoothstep(.45,.75,a2*.6+a1*.4)*(1.-afar)*(1.-.75*vM.w));c*=1.+(a3-.5)*.34+(a5-.5)*.30*fine;c*=1.-.32*smoothstep(.52,.80,n3(vec3(q.x*2.2,q.yz*24.)+a2*1.6))*mid*steel;
+        float afar=smoothstep(.022,.05,fw);vec3 sc=mix(mix(vec3(dot(uSide,vec3(.33))),uSide,.80)*.62+vec3(.004,.008,.012),uSide*1.05,afar),c=mix(vColor,sc*vColor,vM.w);c*=mix(1.,.82+.32*id,flat1*mix(1.,.7,vM.w)*(1.-.5*afar));float worn=smoothstep(.34,.66,n3(q*vec3(2.2,3.4,3.4)+40.));c*=.70+.60*mix(a1,a2,.4);c=mix(c,c*.6+vec3(.018,.022,.028),.55*smoothstep(.45,.75,a2*.6+a1*.4)*(1.-afar)*(1.-.75*vM.w));c*=1.+(a3-.5)*.34+(a5-.5)*.30*fine;c*=1.-.32*smoothstep(.52,.80,n3(vec3(q.x*2.2,q.yz*24.)+a2*1.6))*mid*steel;
         c=mix(c,vec3(dot(c,vec3(.3,.6,.1)))*vec3(1.,1.,1.),.25*a1*(1.-vM.w));
         // dirt: in the seams, and drawn out along the flight
-        fDirt=clamp(smoothstep(.46,.74,drag*.68+a2*.34)*.8+.55*(1.-smoothstep(0.,.045,d))*flat1*(.4+a2)+.4*(1.-steel*.0)*smoothstep(.62,.9,a1),0.,1.)*steel*(1.-.45*vM.w);
+        fDirt=clamp(smoothstep(.42,.70,drag*.68+a2*.34)*.85+.55*(1.-smoothstep(0.,.045,d))*flat1*(.4+a2)+.4*(1.-steel*.0)*smoothstep(.62,.9,a1),0.,1.)*steel*(1.-.22*vM.w);
         float score=smoothstep(.60,.72,n3(vec3(q.x*.9,q.yz*3.6)+20.)*.7+a2*.3)*steel*(1.-.5*vM.w);
         // paint worn off: rims first, then scratches along the flight
         float w=rim*.46*(.18+.82*worn)+a2*.24+a3*.26*(.45+.55*small)+a5*.18*(.45+.55*small);fBare=clamp(smoothstep(.60,.67,w)+.5*smoothstep(.70,.80,brush*.72+a3*.3)*fine,0.,1.)*paint;float prim=smoothstep(.54,.60,w)*(1.-fBare)*paint;
@@ -198,14 +198,14 @@ uniform vec3 uSide,uGlow,uDanger;uniform float uPow,uHot,uMet,uRim,uK;uniform ve
         diffuseColor.rgb=mix(c,vec3(.012,.011,.012),fBurn*.94);fShine=id2;
         fTilt=((vec3(id,id2,h3(key+7.7))-.5)*.07*flat1+(vec3(a2,n3(q*6.5+31.),n3(q*6.5+57.))-.5)*.30*mid+(vec3(a3,a5,a1)-.5)*.08)*steel;`)
         .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nnormal=normalize(normal+fTilt*' + Ps(3) + ');')
-        .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=steel<.5?vM.x:clamp(mix(vM.x+.06+.26*fShine*fShine+.10*(a1-.5),.27+.2*brush,fBare)+.22*fDirt+.3*fSoot+.10*vM.z,.2,.95);roughnessFactor=mix(roughnessFactor,.95,fBurn);' + (Ps(4) === '1.' ? '' : 'roughnessFactor=.6;'))
+        .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=steel<.5?vM.x:clamp(mix(vM.x-.10+.46*fShine*fShine+.18*(a1-.5),.18+.22*brush,fBare)+.30*fDirt+.3*fSoot+.08*vM.z,.16,.95);roughnessFactor=mix(roughnessFactor,.95,fBurn);' + (Ps(4) === '1.' ? '' : 'roughnessFactor=.6;'))
         .replace('#include <metalnessmap_fragment>', 'float metalnessFactor=uMet*mix(vM.y,1.,fBare)*(1.-.35*fDirt)*(1.-.8*max(fSoot,fBurn));' + (Ps(4) === '1.' ? '' : 'metalnessFactor=.3;'))
         .replace('#include <emissivemap_fragment>', `
         totalEmissiveRadiance+=uGlow*vE.x*uPow*steel*.20;
         if(vE.w>1.5){float gf=1.-abs(dot(normal,normalize(vViewPosition)));totalEmissiveRadiance+=vec3(.003,.009,.013)+vec3(.07,.15,.20)*pow(gf,3.)+vec3(.012,.03,.04)*smoothstep(.35,.62,n3(vec3(q.x*3.-q.z*4.,q.y*2.,3.)));}
-        if(vE.w>.5&&vE.w<1.5)totalEmissiveRadiance+=mix(uGlow,vec3(1.),.6*vM.x)*(1.1+2.3*vM.x)*uPow;
+        if(vE.w>.5&&vE.w<1.5)totalEmissiveRadiance+=mix(uGlow,vec3(1.),.6*smoothstep(.2,1.,vM.x))*(.62+2.78*vM.x)*uPow;
         #if NUM_DIR_LIGHTS > 0
-        {float sl=dot(normal,directionalLights[0].direction),e1=1.-abs(dot(normal,normalize(vViewPosition)));totalEmissiveRadiance+=diffuseColor.rgb*vec3(.16,.24,.38)*(1.-smoothstep(-.3,.4,sl))*steel*(1.-fBurn);totalEmissiveRadiance+=mix(uGlow,vec3(.6,.8,1.),.45)*uRim*(1.+1.6*smoothstep(.022,.05,fw))*(1.-smoothstep(-.1,.35,sl))*(smoothstep(.55,1.,e1)*1.3+.10*vM.z)*steel*(.3+.7*diffuseColor.g/(diffuseColor.g+.06))*(1.-fBurn);}
+        {float sl=dot(normal,directionalLights[0].direction),e1=1.-abs(dot(normal,normalize(vViewPosition)));totalEmissiveRadiance+=diffuseColor.rgb*vec3(.17,.215,.29)*(1.-smoothstep(-.3,.4,sl))*steel*(1.-fBurn);totalEmissiveRadiance+=mix(uGlow,vec3(.6,.8,1.),.45)*uRim*(1.+1.6*smoothstep(.022,.05,fw))*(1.-smoothstep(-.1,.35,sl))*(smoothstep(.55,1.,e1)*1.3+.10*vM.z)*steel*(.3+.7*diffuseColor.g/(diffuseColor.g+.06))*(1.-fBurn);}
         #endif
         totalEmissiveRadiance+=mix(uDanger,vec3(1.),smoothstep(.5,1.1,fEmb)*.6)*fEmb*uHot;`); };
     m.customProgramCacheKey = () => 'xwf-plate'; return m; };
