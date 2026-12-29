@@ -16,6 +16,7 @@ async function open(br, base, W, H, query, seed, touch, init) {
   touch = touch !== false;
   const ctx = await br.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1, hasTouch: touch, isMobile: touch, userAgent: touch ? UA : undefined });
   const p = await ctx.newPage(); p.errs = []; p.on('pageerror', e => p.errs.push(String(e.message).slice(0, 200)));
+  p.asked = []; p.on('request', r => p.asked.push(r.url().replace(/^https?:\/\/[^/]+/, '')));   // the page's own list of files ends at 250
   p.bad = []; p.on('response', r => { if (r.status() >= 400) p.bad.push(r.status() + ' ' + r.url().replace(/^https?:\/\/[^/]+/, '')); }); p.on('requestfailed', r => { if (!/fonts\.(googleapis|gstatic)|^blob:/.test(r.url())) p.bad.push('FAILED ' + r.url().replace(/^https?:\/\/[^/]+/, '')); });
   await p.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort());
   await p.addInitScript(s => { if (!sessionStorage.getItem('__qa')) { sessionStorage.setItem('__qa', '1'); try { localStorage.setItem('mnr_tipdone', 'true'); localStorage.setItem('mnr_fscard', '99'); if (s) for (const k in s) localStorage.setItem(k, s[k]); } catch (e) { } } }, seed || null);
@@ -25,7 +26,9 @@ async function open(br, base, W, H, query, seed, touch, init) {
   await p.waitForFunction(() => document.documentElement.classList.contains('rdy'), null, { timeout: 15000 }).catch(() => { });
   await sleep(500); return p;
 }
+// for open(.., init): the title's own loop stands still, so that a flight with fixed dice is the same one however long the page took to load; only the start of the film look keeps its picture call
+const QUIET = () => { window.__live = []; const r = requestAnimationFrame.bind(window); window.requestAnimationFrame = f => /setTimeout\(boot/.test(String(f)) ? r(f) : 0; };
 let nbad = 0; const res = n => n;
 const ok = (n, pass, info) => { if (!pass) nbad++; console.log((pass ? 'PASS ' : 'FAIL ') + n + (pass || !info ? '' : ' :: ' + String(info).slice(0, 300))); };
 const done = (name) => { console.log(`${nbad ? 'FAIL' : 'PASS'} ${name}: ${nbad} failed`); process.exit(nbad ? 1 : 0); };
-module.exports = { PW, GAME_DIR, sleep, boot, open, ok, done, UA, bad: () => nbad };
+module.exports = { QUIET, PW, GAME_DIR, sleep, boot, open, ok, done, UA, bad: () => nbad };
