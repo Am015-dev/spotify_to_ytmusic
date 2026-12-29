@@ -17,4 +17,7 @@ def table(n, words, title):
 bad = table(15, r'yes|no|does not apply', 'rules')
 if '--look' in a:
     i = next((k for k, r in enumerate(rows) if re.search('seen', ' '.join(r), re.I)), 0); rows = rows[i:]; bad += table(12, r'seen|not seen|does not', 'passes')
+t = open(a[0]).read(); m = re.search(r'^#+ *PICTURES\b.*?$(.*?)(?=^#|\Z)', t, re.I | re.M | re.S)
+pics = [l for l in (m[1].splitlines() if m else []) if re.search(r'\.(png|jpg|webp)', l)]
+if not 1 <= len(pics) <= 8: print('PICTURES: a heading "## PICTURES" with 1 to 8 lines "file | situation | what is wrong and where" is needed, found %d' % len(pics)); bad.append('pictures')
 sys.exit(1 if bad else 0)
