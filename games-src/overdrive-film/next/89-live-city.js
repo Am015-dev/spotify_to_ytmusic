@@ -35,7 +35,7 @@ if (!/[?&](city|real)=0/.test(location.search) && FILM.world && FILM.cars && FIL
     let s = swap(C.normal_fragment_maps, 'vec2 S=a.y>a.x&&a.y>a.z?vec2(.42):vec2(.42,.33); const float K=.42;', 'vec2 S=vec2(3.); const float K=0.;'); s = swap(s, '*(.075*smoothstep(-.2,.9,', '*(.15*smoothstep(-.2,.9,'); C.normal_fragment_maps = s + `
 #ifdef RW_LEAF
 if(vColor.b<.0004){ vec3 lc=vec3(vColor.rg,.28*min(vColor.r,vColor.g)),lw=cameraPosition+(vec4(-vViewPosition,0.)*viewMatrix).xyz,ln=normalize((vec4(normalize(vNormal),0.)*viewMatrix).xyz),la=abs(ln); vec2 lq=la.x>la.y&&la.x>la.z?lw.zy:la.y>la.z?lw.xz:lw.xy; float lp=length(fwidth(lq)); vec3 lf=texture2D(tLCl,lq/2.4).rgb;
-  float lk=fmN(lq*.8+3.),lh=fmN(lw.xz*1.7+lw.y*1.3); if(lf.b<mix(.50,.30,smoothstep(.01,.09,lp))||lh>.66&&lf.g>.35)discard; lc*=(.30+1.15*lf.r)*(.72+.56*lk); lc=mix(lc,lc*vec3(1.35,1.08,.6),step(.86,lf.g)); diffuseColor.rgb=lc; roughnessFactor=.62; metalnessFactor=0.; float ld=lf.g*6.2832; normal=normalize(normalize(vNormal)*(gl_FrontFacing?1.:-1.)+(viewMatrix*vec4(cos(ld),.35,sin(ld),0.)).xyz*.55);
+  float lk=fmN(lq*.8+3.),lh=fmN(lw.xz*1.7+lw.y*1.3); if(lf.b<mix(.50,.30,smoothstep(.01,.09,lp))||lh>.66&&lf.g>.35||abs(dot(normalize(vNormal),normalize(vViewPosition)))<.20+.30*lf.g)discard;   /* a sheet of leaves seen from its edge is a net */ lc*=(.30+1.15*lf.r)*(.72+.56*lk); lc=mix(lc,lc*vec3(1.35,1.08,.6),step(.86,lf.g)); diffuseColor.rgb=lc; roughnessFactor=.62; metalnessFactor=0.; float ld=lf.g*6.2832; normal=normalize(normalize(vNormal)*(gl_FrontFacing?1.:-1.)+(viewMatrix*vec4(cos(ld),.35,sin(ld),0.)).xyz*.55);
   #if NUM_DIR_LIGHTS > 0
   totalEmissiveRadiance+=lc*vec3(1.,1.1,.5)*directionalLights[0].color*max(0.,-dot(normal,directionalLights[0].direction)*.7+.25)*.09;   // light through the leaves
   #endif
@@ -186,7 +186,7 @@ if(vColor.b<.0004){ vec3 lc=vec3(vColor.rg,.28*min(vColor.r,vColor.g)),lw=camera
     if (use('turf')) for (const k of ['tuft', 'bloom']) { const g = FILM.world.im[k].geometry; g.scale(.62, .5, .62); g.computeBoundingSphere(); } /* blades as tall as people */ };
 
   /* ---------- GOAL: nothing said what to do. The first event that lies ahead becomes the way point: the game draws its arrows on the road and the line on the map, 46-hud.js names it in its one line. A pin of the player's own or an event ends it ---------- */
-  const GO = LC.goal = { m: null, d: 1e9, near: 0, was: null, no: new Set(), wait: 1, n: 0 }, tell = t => FILM.hud && FILM.hud.news ? FILM.hud.news(t, 2, 6000) : feed(t, 0, '#ffd12c');
+  const GO = LC.goal = { m: null, d: 1e9, near: 0, was: null, no: new Set(), wait: 1, n: 0 }, tell = t => FILM.hud && FILM.hud.news ? FILM.hud.news(t, 3, 6000) : feed(t, 0, '#ffd12c');
   const STOP = { otg: 'under the arch', rival: 'at the flag', sprint: 'on the line', quest: 'beside the person', challenge: 'in the ring' };
   const AIM = { otg: 'the blue arch', rival: 'the flag', sprint: 'the start line', quest: 'the person', challenge: 'the ring' };
   const goal = () => { const G = GO, busy = RO.ch || RO.sp || RO.card || RO.mapOpen || RO.story || RO.jOpen || RO.wk || RO.foot && RO.foot !== 'car' || typeof SP_S !== 'undefined' && SP_S.on || CID !== 'fra', far = m => Math.hypot(m.x - RO.x, m.z - RO.z);
