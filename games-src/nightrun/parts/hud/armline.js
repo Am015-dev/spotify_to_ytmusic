@@ -26,7 +26,7 @@
     if(p.t==='hp')AL.say('HULL REPAIR','hull +1',C);else if(p.t==='emp')AL.say('EMP CHARGE','one more EMP',C);
     else if(p.t==='pw'){const T=AL.T[p.k]||[PWK[p.k].n,PWK[p.k].tip],a=G.pw&&G.pw.act.find(q=>q.k===p.k),l=a&&a.l3||1;AL.say(T[0]+(l>1?' '+l:''),l>1&&PW3L[p.k]&&PW3L[p.k].tx[l-1]||T[1],C);}
     else if(p.t==='up'){const id=was&&Object.keys(was).find(i=>was[i][0]!==WP.lvOf(i)||was[i][1]!==(WP.xp[i]|0));if(!id)return AL.say('EMP CHARGE','all weapons full: one more EMP',AVARMS.COL.emp);const d=AVARMS.W[id]||[WPD[id].n,'',C],L=WP.lvOf(id);
-      if(L>was[id][0]){AL.up=G.t;AL.say(d[0]+' '+L,'level '+L+': '+(({3:0,6:1,10:2})[L]!=null&&WPD[id].ab?WPD[id].ab[{3:0,6:1,10:2}[L]].toLowerCase():'more power'),d[2]);}else{const n=WP_NEED[WP.runOf(id)-1]-(WP.xp[id]|0);AL.say('WEAPON PART',n+' more for '+d[0].toLowerCase()+' '+(L+1),C);}}});
+      if(L>was[id][0]){AL.up=G.t;const ab={3:0,6:1,10:2}[L];AL.say(d[0]+' '+L,ab!=null&&WPD[id].ab?WPD[id].ab[ab].toLowerCase():SC.scaled(id)?'+'+Math.round(100*(SC.lvW(L)/SC.lvW(was[id][0])-1))+'% power':'reaches further',d[2]);}else{const n=WP_NEED[WP.runOf(id)-1]-(WP.xp[id]|0);AL.say('WEAPON PART',n+' more for '+d[0].toLowerCase()+' '+(L+1),C);}}});
   // the same words are not said twice: the hint line stays quiet about pick-ups
   {const tips=()=>AL.tips||(AL.tips=new Set([].concat(...Object.keys(PWK).map(k=>[PWK[k].tip,PWK[k].n].map(s=>HINT.short(say(s)))))));const sh=HINT.show;HINT.show=function(txt){if(running&&AL.on()&&(tips().has(this.short(txt))||/ LV\d/.test(txt)))return false;return sh.apply(this,arguments);};}
   // EMP: the rules take the shots at once; the picture lets each one stand until the front reaches it

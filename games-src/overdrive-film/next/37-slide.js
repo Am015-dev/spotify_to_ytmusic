@@ -3,7 +3,7 @@
    Works on top of 35-race-feel.js (lean) and 36-drive.js (springs, camera). City and boats are not touched. Strip: alive-strip.cjs */
 if (!/[?&]slide=0/.test(location.search)) {
   const NOW = () => (window.__real || performance.now.bind(performance))(), SL = FILM.slide = { ms: 0, hops: 0, rubs: 0, n: 0 }, V = () => new THREE.Vector3(), B = new WeakMap(), fr = mkF(), f2 = mkF(), v1 = V(), v2 = V(), v3 = V(), q1 = new THREE.Quaternion(), e1 = new THREE.Euler(), UP = V().set(0, 1, 0);
-  const calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches ? .3 : { full: 1, reduced: .6, off: .35 }[SET.fx] ?? 1;
+  const RMQ = matchMedia('(prefers-reduced-motion:reduce)'), calm = () => RMQ.matches ? .3 : { full: 1, reduced: .6, off: .35 }[SET.fx] ?? 1;
   const soft = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
   let seed = 23; const own = (a, b) => { seed = seed * 48271 % 2147483647; return a + (b - a) * seed / 2147483647; };
   const spring = (s, to, w, z, dt) => { const n = Math.max(1, Math.ceil(dt / .012)), h = dt / n; for (let i = 0; i < n; i++) { s[1] += (w * w * (to - s[0]) - 2 * z * w * s[1]) * h; s[0] += s[1] * h; } return s[0]; };
@@ -46,7 +46,7 @@ void main(){vec3 n=normalize(position);float s=aG.y;float w=1.+.22*sin(n.x*3.4+s
   /* turned about the nose, so only a car on the outside is in the way of the tail */
   function room(s, dir) { let r = 9; for (const o of ships) if (o !== s && alive(o)) { const d = tdd(o.dist, s.dist), x = o.x - s.x; /* and only from beside backwards: a tail cannot touch who is ahead */ if (d < 5.5 && d > -12 && x * dir < .5) r = Math.min(r, Math.abs(x) - 3.55 + (d > 0 ? soft(2.5, 5.5, d) : soft(8, 12, -d)) * 6); } return Math.asin(clamp((Math.max(0, r) + .25) / 5.6, 0, .75)); }
   function axles(s, ud, b) { if (b.ax && b.ud === ud) return b.ax; const sc = ud.m.getWorldScale(v1).y || 1; let z = 0, x = 0, zf = 0; for (const w of ud.gbM) if (w.userData.r && w.visible) { z = Math.max(z, w.position.z * sc); zf = Math.min(zf, w.position.z * sc); x = Math.max(x, Math.abs(w.position.x) * sc); } b.ud = ud; return b.ax = { z: z || 1.9, zf: zf || -1.9, x: x || 1.4, sc }; }
-  function live(s, dt) { const ud = s.mesh.userData; if (!ud.gbM || !ud.gbM.length || !ud.m) return; const b = of(s), near = Math.abs(tdd(s.dist, pl.dist)); if ((s.boatK || 0) > .5 || near > 240) { b.a = [0, 0]; b.k = 0; b.h = 0; b.last = [null, null]; return; }
+  function live(s, dt) { const ud = s.mesh.userData; if (!ud.gbM || !ud.gbM.length || !ud.m) return; const b = of(s), near = Math.abs(tdd(s.dist, pl.dist)); if ((s.boatK || 0) > .5 || near > 150) { b.a = [0, 0]; b.k = 0; b.h = 0; b.last = [null, null]; return; }
     const c = calm(), v = s.v, me = s.isPlayer, ax = axles(s, ud, b), F = frameAt(TD, s.dist, fr), go = soft(9, 24, v), lat = s.c26lat || 0, who = FILM.feel ? FILM.feel.of(s).who : 'me';
     /* what the tyres carry now and in a sixth of a second: the tail goes before the bend is at its tightest, the hands of the player count at once */
     const want = lat + (kAt(TD, s.dist + v * .16) - F.k) * v * v * .8 + (me ? (CTL.steer || 0) * 5 : 0), real = s.yaw - s.beta, load = soft(7, 22, Math.abs(want)), on = s.hbDir ? 1 : 0, dir = s.hbDir || Math.sign(want), brake = (s.c26aL || 0) < -7 ? .12 : 0;
