@@ -8,7 +8,7 @@
   var BACK = LIVE ? .06 : REAL ? .27 : .20, RS = LIVE ? .71 : A0.rs || .88, HALF = A0.half || .62, CS = A0.cs || 1, DS = A0.ds || 1, VW = A0.view || [33, 42, 37.5], LAY = (LIVE ? .86 : .564) * RS, LEG = .3 * RS, TAU = Math.PI * 2, IMG = {}, P, cv, c, WW, HH, dpr = 1, v = { k: 1, x: 0, y: 0 }, bg, dark, mask, tmp, flat, shown = '', len, raf = 0, last = 0, lastDraw = 0, now = 0, busyTo = 0, idleTo = 0, jobs = [], still = false, frames = 0;
   var A = [], st = {}, go = null, fx = {}, mood = {}, naps = {}, out = [], piles = { first: [], last: [] }, die = null, cup = { x: 0, y: 0, r: 0 }, glow = [], near = false, home = null, bits = [], puff = null, back = [], cards = 0;   // back: racers I hold a ticket for; cards: the race bets are seen until then
   var TB = window.TB = { speed: 1, on: function () { }, flat: false, ready: false, err: '' };
-  if (REAL) { document.body.dataset.look = 'real'; for (var fi = 0; fi < 7; fi++) PD_ART[fi] = 'art/real/face-' + fi + '.webp?v=' + A0.v; window.PD_SEAT = [0, 1, 2, 3, 4, 5, 6, 7].map(function (i) { return 'art/real/seat-' + i + '.webp?v=' + A0.v; }); }
+  if (REAL) { document.body.dataset.look = 'real'; for (var fi = 0; fi < 7; fi++) PD_ART[fi] = 'art/real/face-' + fi + '.webp?v=' + PD_RUN_V; window.PD_SEAT = [0, 1, 2, 3, 4, 5, 6, 7].map(function (i) { return 'art/real/seat-' + i + '.webp?v=' + A0.v; }); }
   var SEATS = REAL ? PD_SEAT.map(function (u) { var i = new Image(); i.src = u; return i; }) : [];   // whose card it is: the face over the letter
   var FACES = LIVE ? PD_ART.map(function (u) { var i = new Image(); i.onload = function () { shown = ''; if (TB.ready) wake(.1); }; i.src = u; return i; }) : [];
   function pic(n) { return IMG[n] ? Promise.resolve(IMG[n]) : new Promise(function (ok, no) { var i = new Image(); i.onload = function () { IMG[n] = i; ok(i); }; i.onerror = function () { no(new Error(n)); }; i.src = 'art/' + (A0.dir || '') + n + '.webp?v=' + A0.v; }); }
@@ -78,7 +78,7 @@
       if (ht && ht.slot === a.slot && t - ht.T < .5) o.sq = .24 * Math.exp(-7 * (t - ht.T)) * Math.cos((t - ht.T) * 14 - i * .5);
       if (!still) { o.sq += .010 * Math.sin(t * 2.1 + a.slot * 1.7 + i * .5); sway += (n > 1 ? .03 : .012) * Math.sin(t * 1.6 + a.slot); if (up) { o.y += Math.abs(Math.sin(t * 5)) * .10; } }
     }
-    if (LIVE && !g) { var w0 = aside(a); o.x += Math.sin(p.yaw) * w0; o.z += Math.cos(p.yaw) * w0; o.z0 += Math.cos(p.yaw) * w0; }
+    if (LIVE && !g && P === A0.phone) { var w0 = aside(a); o.x += Math.sin(p.yaw) * w0; o.z += Math.cos(p.yaw) * w0; o.z0 += Math.cos(p.yaw) * w0; }
     if (mood[id] === 'down' && !g && i === n - 1) o.r += .07;
     if (!g && ld && ld.slot !== a.slot && !still && (dt = t - ld.T - .02 * Math.abs(ld.slot - a.slot)) > 0 && dt < .34) o.y += .13 / (1 + .35 * Math.abs(ld.slot - a.slot)) * Math.sin(dt / .34 * Math.PI) * ld.w;   // a heavy landing lifts the others for a moment
     o.y = P.top + (o.y - P.top) * (o.s / RS); o.dx = sway * i * .15 + (n > 1 ? (i % 2 ? .045 : -.03) : 0); o.r += sway * (i ? .10 : n === 1 ? .10 : .02); o.v = Math.atan2(P.cam.o[1] - o.y, P.cam.o[2] - o.z) * 57.3 < VW[2] ? VW[0] : VW[1]; if (LIVE) alive(o, a, g); return o;
