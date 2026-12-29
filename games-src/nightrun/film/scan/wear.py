@@ -15,9 +15,9 @@ WHO = {
  # the gunman: red jacket with a high collar, red scarf over nose and mouth, black spikes, goggles on the brow
  'gunner': dict(mask=1, cards=('Male_Adult_05', (.066, .052, .045)), mix=(('Male_Adult_10', 1.),), hood=0, lines=2, gloves=1, coat=(.48, .062, .070), crease=.35, fold=1., legs=(.17, .18, .21), leather=1, sleeves='Male_Adult_04', hair=(.45, .45, .50), plain=1, shoe=(.13, .13, .14),
   gear={'pocket': (.15, .15, .17), 'strap': (.12, .12, .13), 'metal': (.60, .60, .62), 'glow': (.95, .16, .62), 'coat': (.42, .042, .050), 'hair': (.040, .038, .045), 'pad': (.115, .12, .14), 'gun': (.20, .46, .50), 'boot': (.14, .14, .15)}),
- # the second gunman: brown leather long coat, red collar and scarf hanging open, full beard, knitted cap
- 'gunner2': dict(cards=('Male_Adult_07', (.052, .042, .036)), mix=(('Male_Adult_15', 1.),), hood=0, lines=0, gloves=1, coat=(.33, .285, .235), crease=.5, fold=1., legs=(.21, .19, .165), leather=1, sleeves='Male_Adult_04', hair=(.6, .6, .6), plain=1, shoe=(.13, .13, .14), wide=1.05,
-  gear={'pocket': (.15, .15, .17), 'strap': (.20, .17, .13), 'metal': (.60, .60, .62), 'glow': (.95, .16, .10), 'coat': (.36, .115, .095), 'hair': (.040, .038, .045), 'pad': (.31, .27, .22), 'gun': (.20, .46, .50), 'boot': (.14, .14, .15), 'pack': (.33, .095, .085)}),
+ # the second gunman: wine red long coat, red collar and scarf hanging open, full beard, knitted cap
+ 'gunner2': dict(cards=('Male_Adult_07', (.052, .042, .036)), mix=(('Male_Adult_15', 1.),), hood=0, lines=0, gloves=1, coat=(.37, .114, .099), crease=.5, fold=1., legs=(.21, .19, .165), leather=1, sleeves='Male_Adult_04', hair=(.6, .6, .6), plain=1, shoe=(.13, .13, .14), wide=1.05,
+  gear={'pocket': (.15, .15, .17), 'strap': (.20, .17, .13), 'metal': (.60, .60, .62), 'glow': (.95, .16, .10), 'coat': (.36, .115, .095), 'hair': (.040, .038, .045), 'pad': (.35, .108, .092), 'gun': (.20, .46, .50), 'boot': (.14, .14, .15), 'pack': (.33, .095, .085)}),
  # the shield man: a whole man of the special police from the library, his own scanned vest, pouches, helmet and hood; hard guards, visor and shield from wear-guard.py; broader than the others
  'guard': dict(mix=(), kit=1, wide=1.13, gear={})}
 def solid(m, more=()): k = np.array([any(p in q for p in ('head', 'body') + more) for q in m['mats']])[m['mat']]; m['tri'] = m['tri'][k]; m['mat'] = m['mat'][k]; return m   # without lashes and hair cards

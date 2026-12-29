@@ -5,7 +5,8 @@ t('three at most, in order, mine first', () => { const L = R.cut(E, 0, boss), p 
 t('nothing is lost by the cut', () => A.deepEqual([].concat(...R.cut(E, 0, boss).map(p => p.ev)), E));
 t('who falls is always shown', () => { const L = R.cut(E.concat([{ e: 'act' }, { e: 'hurt', h: 1, n: 1, down: true }]), 0, boss); A(R.pick(L, 1)[0] === L.length - 1); });
 t('small things are not shown', () => A.deepEqual(R.pick(R.cut([{ e: 'acts' }, { e: 'act' }, { e: 'go' }, { e: 'turn', h: 1 }, { e: 'walk' }], 0, boss), 3), []));
-const o = { me: 0, heroes: [{ i: 0, hp: 5, curses: [] }, { i: 1, hp: 2, curses: [] }], brief: {}, cond: {}, source: w => 'm:' + w, here: () => 1, near: () => 0 };
-t('one row a hero: sources together, sum, the nearly down first', () => { const L = R.rows({ ...o, news: [{ i: 0, n: 2, w: 'a' }, { i: 0, n: 1, w: 'b' }, { i: 0, n: 1, w: 'a' }, { i: 1, n: 1, w: 'c' }] }); A.equal(L.length, 2); A.deepEqual(L[0].r, ['h1']); A.equal(L[1].n, -4); A.deepEqual(L[1].l, ['m:a', 'm:b']); });
+const o = { me: 0, brief: { poison: 'I lose 1' }, cond: { poison: ['poisoned'] }, source: w => w && 'm:' + w, here: () => 1, near: () => 0 };
+t('one cause a row, in the order it happened, the losses add up', () => { const L = R.rows({ ...o, news: [{ cond: 'poison', on: 1, i: 0, by: 'viper' }, { i: 1, n: 1, w: 'c', hp: 2 }, { i: 0, n: 1, w: 'a', hp: 4 }, { i: 0, n: 1, w: 'a', hp: 3 }, { cond: 'poison', on: 0, i: 0 }] }); A.equal(L.length, 5); A.deepEqual(L[0].l, ['m:viper']); A.deepEqual(L.map(r => r.t).filter(Boolean), ['3 \u2192 2', '5 \u2192 4', '4 \u2192 3']); });
+t('three that count most, still in order', () => { const L = R.rows({ ...o, news: [{ come: 'x' }, { i: 0, n: 1, w: 'a', hp: 4 }, { enc: 'e' }, { i: 1, n: 5, w: 'b', hp: 0 }, { miss: 'q', i: 0 }] }); A.deepEqual(R.best(L, 3), [L[0], L[1], L[3]]); });
 t('beaten is not also hurt', () => { const L = R.rows({ ...o, news: [{ hit: 'v', uid: 3, n: 1, h: 1 }, { beat: 'v', uid: 3, h: 1 }] }); A.equal(L.length, 1); A.equal(L[0].w, 'beat'); });
 console.log('round-test', n, 'of', n);

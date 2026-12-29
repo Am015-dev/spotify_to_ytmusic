@@ -1,9 +1,9 @@
 /* The edge of the table in the light of the cave: hero, shield, pack, cards, bowl and signs as worn leather, iron, cloth and parchment instead of paper.
-   Only with ?look=film (the test page); ?real=0 shows the paper again, as in real3d.js. All worked out by code, once for each picture:
+   With candle light, the standard look (?look=film); ?real=0 shows the paper again, as in real3d.js. All worked out by code, once for each picture:
    paper.js hands over the drawing in flat colours and which piece covers each dot; here every piece becomes a rounded body of its material and is lit
    by the same torch as the board (real3d.js, lampTo in cave3d.js): warm from the upper left in front, cold from behind on the right, the same film curve. */
 (function (root) { 'use strict';
-var q = new URLSearchParams(location.search), W = root.HBW = { on: q.get('look') === 'film' && q.get('real') !== '0' }; if (!W.on) return; document.documentElement.classList.add('hbw');
+var q = new URLSearchParams(location.search), W = root.HBW = { on: (function(l){if(l)return l==='film';try{return JSON.parse(localStorage.getItem('hb_set')||'{}').look!=='3d'}catch(e){return true}})(q.get('look')) && q.get('real') !== '0' }; if (!W.on) return; document.documentElement.classList.add('hbw');
 var N = 256, M = N - 1, seed = 9, rnd = function () { return (seed = seed * 16807 % 2147483647) / 2147483647; }, i, x, y;
 // ---------- what a surface is made of, tiles without a seam: soft noise, grain of hide, threads, strokes of a tool
 function noise(n0, oct, sx, sy) { var o = new Float32Array(N * N), amp = 1, sum = 0; for (var k = 0; k < oct; k++) { var nx = n0 * (sx || 1) << k, ny = n0 * (sy || 1) << k, g = new Float32Array(nx * ny); for (i = 0; i < g.length; i++) g[i] = rnd(); for (y = 0; y < N; y++) { var v = y * ny / N, b = v | 0, fv = v - b; fv = fv * fv * (3 - 2 * fv); for (x = 0; x < N; x++) { var u = x * nx / N, a = u | 0, fu = u - a, a1 = (a + 1) % nx, b1 = (b + 1) % ny; fu = fu * fu * (3 - 2 * fu); o[y * N + x] += amp * ((g[b * nx + a] * (1 - fu) + g[b * nx + a1] * fu) * (1 - fv) + (g[b1 * nx + a] * (1 - fu) + g[b1 * nx + a1] * fu) * fv); } } sum += amp; amp *= .55; } for (i = 0; i < o.length; i++) o[i] /= sum; return o; }
