@@ -2,7 +2,7 @@
    Nobody steers, brakes or lifts for the player; a wall costs 30 to 50 % of the speed and turns nobody. SLIDE (BRAKE + turn) > TANK > BOOST (one tap = one boost, a third of the tank). The tank starts empty and fills only by driving.
    All in the fixed steps of the rules (H), so 17 and 60 pictures a second drive the same. Robots: robots.cjs. Numbers: proof/feel/TABLE.md */
 if (!/[?&]raced=0/.test(location.search)) {
-  const RD = FILM.rd = { n: {}, mu: 21, side: 13, cost: 33, len: 1.6, up: .25, tiers: [.45, 1, 1.7] }, hit = k => { RD.n[k] = (RD.n[k] || 0) + 1; };
+  const RD = FILM.rd = { n: {}, mu: 21, side: 13, cost: 33, len: 1.6, up: .25, slideFill: 5 /* was 13: slides alone kept the tank full, so box, ramp and slipstream bought nothing. A slide pays at once, with its own push */, tiers: [.45, 1, 1.7] }, hit = k => { RD.n[k] = (RD.n[k] || 0) + 1; };
   /* the road is 30 m wide, was 38: the edges pass close, a bend asks for a line. The two wide open courses stay */ RD.w = 30; R15_trackW = d => d.w15 || RD.w;
   const on = () => !!RC && !!pl && ['race', 'elim', 'tt', 'duel'].includes(RC.type) && !SP_S.on; RD.on = on;
   /* steering help in races: a choice, off; on by itself in the very first race */
@@ -21,7 +21,7 @@ if (!/[?&]raced=0/.test(location.search)) {
 
   const fill = (s, n, why, col) => { s.bm = Math.min(100, s.bm + n); if (why) { hit(why); feed(why, Math.round(n * 10), col || '#4ceaff'); } }; RD.fill = fill;
   /* what the push is for, said with what it brings. Same words everywhere */
-  RD.words = { slide1: 'SLIDE', slide2: 'BIG SLIDE', slide3: 'HUGE SLIDE', jump: 'CLEAN LANDING', line: 'INSIDE LINE', tow: 'SLIPSTREAM', hit: 'HIT', block: 'BLOCKED', turbo: 'TURBO' };
+  RD.words = { slide1: 'SLIDE', slide2: 'BIG SLIDE', slide3: 'HUGE SLIDE', jump: 'CLEAN LANDING', line: 'INSIDE LINE', tow: 'SLIPSTREAM', hit: 'HIT', block: 'BLOCKED', turbo: 'TURBO', box: 'BOX' };
   RD.go = (s, k, t, why) => { const b = s.rb || (s.rb = {}), left = b.t || 0, was = b.to || 0; b.t = b.len = t; b.at = 0; b.v0 = s.v; b.to = Math.max(s.v, Math.min(s.stats.top * (1.07 + k), Math.max(s.v * (1 + k), s.v + 78 * k))); b.k = left > 0 ? Math.max(k, b.k) : k; b.why = why; hit(why);
     /* pushes add up in time: before, a small one cut off a larger one that still ran, so a clean landing cost time. Skill after skill = a chain */ if (left > 0) { b.t = b.len = Math.min(4, left + t); b.to = Math.max(b.to, was); }
     if (s === pl && RD.words[why] && RD.pop) RD.pop(`${RD.words[why]} +${Math.max(5, Math.round((b.to - b.v0) * (SET.units === 'mph' ? 2.237 : 3.6)))} ${SET.units === 'mph' ? 'mph' : 'km/h'}`, '#5dffb0'); };
@@ -32,7 +32,7 @@ if (!/[?&]raced=0/.test(location.search)) {
     if (!s.air) b.t = Math.max(0, b.t - H); /* a push waits while the car flies: in the air nothing pushes */ b.at += H; if (c.brk && !c.raw) b.t = 0; s.nitro = b.t > 0; s.wasNitro = s.nitro;
     /* slide: brake and turn together; let go of the brake = the boost it earned, at once */
     const want = (c.brk || c.hb) && !s.air && s.v > st.top0 * .3; if (!c.brk && !c.hb) s.slLock = 0; if (want && !s.hbDir && !s.slLock && Math.abs(c.raw) > .3) { s.hbDir = Math.sign(c.raw); s.hbT = 0; s.tier = 0; AU.sfx('roll'); hit('slide'); }
-    if (s.hbDir) { s.tier = RD.tiers.filter(t => s.hbT > t).length; if (!want) { const t = s.tier; if (t && !s.air) { RD.go(s, [0, .14, .2, .28][t], [0, .6, .95, 1.4][t], 'slide' + t); AU.sfx('boost'); s.style += 250 * t * t; } s.hbDir = 0; s.hbT = 0; s.tier = 0; } }
+    if (s.hbDir) { s.tier = RD.tiers.filter(t => s.hbT > t).length; if (!want) { const t = s.tier; if (t && !s.air) { RD.go(s, [0, .08, .13, .2][t], [0, .5, .75, 1.1][t], 'slide' + t); AU.sfx('boost'); s.style += 250 * t * t; } s.hbDir = 0; s.hbT = 0; s.tier = 0; } }
     /* turning: the way of the car turns, the nose shows it. The tyres hold so much sideways and no more: the faster, the wider */
     const into = s.hbDir ? clamp(c.steer * s.hbDir, -1, 1) : 0, g = RD.grip(s); let w = s.air ? c.steer * .22 : s.hbDir ? s.hbDir * Math.min(1.7, g * RD.slideAt(into) / Math.max(1, s.v)) : c.steer * RD.turn(s);
     if (s.v < 6) w *= s.v / 6; if (RD.help() && !s.hbDir && !s.air) w += clamp(k * s.v / stretch, -g / Math.max(8, s.v), g / Math.max(8, s.v)) * .6;
@@ -41,7 +41,7 @@ if (!/[?&]raced=0/.test(location.search)) {
     /* finger off on a straight: the car comes parallel to the road by itself, without swinging. In a bend it does not */
     if (!c.raw && !s.hbDir && !s.air && Math.abs(s.beta) < .4) w -= clamp(s.beta * 5, -.8, .8) * clamp((1 / 170 - Math.abs(k)) * 340, 0, 1);
     s.yawRate += (w - s.yawRate) * Math.min(1, H * (s.hbDir ? 9 : 16)); s.slip = s.slip || 0; const sl = s.hbDir ? s.hbDir * (.3 + .16 * into + .16 * Math.min(1, s.hbT)) : clamp(s.yawRate * .14, -.1, .1); s.slip += (sl - s.slip) * Math.min(1, H * (s.hbDir ? 7 : 9)); s.c26lat = s.yawRate * s.v;
-    if (s.hbDir) { s.hbT += H * (.75 + .5 * Math.max(0, into)); s.bm = Math.min(100, s.bm + 13 * clamp(vr, .4, 1) * H); }
+    if (s.hbDir) { s.hbT += H * (.75 + .5 * Math.max(0, into)); s.bm = Math.min(100, s.bm + RD.slideFill * clamp(vr, .4, 1) * H); }
     /* engine, brake, air */
     const top = st.top * (s.turbo > 0 ? 1.2 : 1) * (s.boost > 0 ? 1.1 : 1) * (s.r15k || 1) * (s.hbDir ? .92 : 1), v0 = s.v; c.brk = s.hbDir ? 0 : c.brk; c.thr = s.hbDir ? c.gas : c.thr; C26_ramp(s, { thr: c.thr, brk: c.brk }, H * 2); let a = 0;
     if (s.air) a = -.004 * s.v; else { a += st.acc * s.thA * Math.max(0, 1 - Math.pow(s.v / top, 3)); if (s.v > top && !s.nitro) a -= (s.v - top) * .8; a -= 19 * cls.mul / .86 * s.bkA; if (s.turbo > 0) a += 4.5 * cls.mul; if (s.boost > 0) a += 6 * cls.mul; if (s.hbDir) a -= 2 + 4 * Math.max(0, into); else a -= Math.abs(c.steer) * 1.6 * vr; if (!c.gas) a -= .05 * s.v; a -= .01 * s.v;
@@ -52,7 +52,7 @@ if (!/[?&]raced=0/.test(location.search)) {
     /* side ram */
     s.rollCd = Math.max(0, s.rollCd - H); if (s.crSR && s.rollT <= 0) s.crSR = 0; if (pressed.roll && s.rollCd <= 0 && s.rollT <= 0 && !s.air) { s.rollDir = mirror ? -pressed.roll : pressed.roll; s.rollT = ROLL_T; s.rollCd = 1; s.rollHit = false; AU.sfx('roll'); CR_lgFx(s); if (CRSM.b) { CRSM.b = null; CRSM_fired(); } } pressed.roll = 0; if (s.rollT > 0) { s.rollT -= H; if (s.rollT > ROLL_T - .32 && !s.air && !s.crSR) s.x = R15_cx(s, s.x + s.rollDir * CR_LGV * H); } s.holdX = s.x;
     wall(s, st, px); s.latV = (s.x - px) / H; if (Math.cos(s.yaw) < -.1) s.wrong += H; else s.wrong = 0; around(s); if (RD.stacks) RD.stacks(s); const bm = s.bm; waterStep(s); airStep(s);
-    if (s.air) s.bm = bm; else if (wasAir && !(s.dead > 0)) { if (Math.abs(s.yaw) < .14) { fill(s, 66, 'CLEAN LANDING', '#5dffb0'); RD.go(s, .2, .9, 'jump'); /* two boosts for the tank, to be spent where I like: a long push at once ended in the next bend and brought nothing */ } }
+    if (s.air) s.bm = bm; else if (wasAir && !(s.dead > 0)) { if (Math.abs(s.yaw) < .14) { fill(s, 66, 'CLEAN LANDING', '#5dffb0'); RD.go(s, .2, .9, 'jump'); if (RD.did) RD.did('jump'); /* two boosts for the tank, to be spent where I like: a long push at once ended in the next bend and brought nothing */ } }
     B2K.hopReq = false; })(physPlayer);
 
   /* a wall takes speed and leaves the nose where it is: who does not steer away stays on it */
@@ -61,7 +61,7 @@ if (!/[?&]raced=0/.test(location.search)) {
     else if (sin > 0) { const m = st.top0 * .34 * Math.cos(s.beta) ** 2; if (s.v > m) s.v -= Math.min(s.v - m, 16 * H); damage(s, 1.2 * H); if (R() < .3) { frameAt(TD, s.dist, F2); emit(SPARK, V3().copy(F2.p).addScaledVector(F2.r, sg * (Math.abs(s.x) + 1)).addScaledVector(F2.u, .8), V3(rr(-4, 4), rr(2, 8), rr(-4, 4)).addScaledVector(F2.t, -s.v * .4), .35, new THREE.Color(2, 1.5, .7)); } } }
 
   /* what fills the tank besides slides: the tow behind a car, a close pass */
-  function around(s) { if (s.air || s.v < 15) return; let tow = false; for (const o of ships) { if (o === s || o.dead > 0 || o.eliminated || o.finished || o.air) continue; const d = tdd(o.dist, s.dist), dx = Math.abs(o.x - s.x); if (d > 5 && d < 30 && dx < 2.8) tow = true; const was = o.rdA; o.rdA = d; if (was > 0 && d <= 0 && d > -4 && dx < 5.4 && s.v - o.v > 2.5 && raceT > 4 /* on the grid everybody is close */ && raceT > (o.rdC || 0)) { o.rdC = raceT + 3; fill(s, 9, 'CLOSE PASS'); } } if (tow && !s.nitro && s.v > s.stats.top0 * .7) s.bm = Math.min(100, s.bm + 9 * H); s.tow = tow; }
+  function around(s) { if (s.air || s.v < 15) return; let tow = false; for (const o of ships) { if (o === s || o.dead > 0 || o.eliminated || o.finished || o.air) continue; const d = tdd(o.dist, s.dist), dx = Math.abs(o.x - s.x); if (d > 5 && d < 30 && dx < 2.8) tow = true; const was = o.rdA; o.rdA = d; if (was > 0 && d <= 0 && d > -4 && dx < 5.4 && s.v - o.v > 2.5 && raceT > 4 /* on the grid everybody is close */ && raceT > (o.rdC || 0)) { o.rdC = raceT + 3; fill(s, 9, 'CLOSE PASS'); } } if (tow && !FILM.pays && !s.nitro && s.v > s.stats.top0 * .7) s.bm = Math.min(100, s.bm + 9 * H); /* with 47-pays.js the slipstream pays with a push */ s.tow = tow; }
 
   buildSettings = (f => function () { const r = f.apply(this, arguments), B = $('#setBody'), at = [...B.children].find(e => /^Steering assist/.test(e.textContent)); if (at) { at.firstChild.textContent = 'Steering assist (city)'; const el = document.createElement('div'); el.className = 'seg'; el.innerHTML = '<span>Steering help in races</span>'; for (const [v, l] of [['on', 'On'], ['auto', 'First race'], ['off', 'Off']]) { const b = document.createElement('button'); b.textContent = l; b.setAttribute('aria-pressed', (SET.rhelp || 'auto') === v); b.onclick = () => { SET.rhelp = v; saveSet(); buildSettings(); }; el.appendChild(b); } at.after(el); } return r; })(buildSettings);
   setupRace = (f => function () { const r = f.apply(this, arguments); if (pl && on()) { pl.bm = 0; pl.rb = { t: 0, at: 9, k: 0 }; pl.slip = 0; I.u = 0; RD.n = {}; } return r; })(setupRace);
