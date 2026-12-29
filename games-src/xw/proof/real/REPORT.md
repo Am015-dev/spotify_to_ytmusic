@@ -34,7 +34,7 @@ Sheets: `before.jpg`, `after.jpg`, `checks.jpg` (each pass left out, frozen cloc
 | 11 | yes | `?pass=N`, checks.jpg |
 | 12 | no | plates have seams, dirt, soot; the peg and base under each ship stay plain plastic |
 | 13 | does not apply | no pictures of other games used, only the space example and the owner's portraits |
-| 14 | yes | strip.jpg: engine flares, ship leans, settles; movement itself was not changed |
+| 14 | no | strip.jpg: the rival flares, banks and settles; mine flies straight, hardly dips, and its name plate and the dial cover the flames; movement was not changed |
 | 15 | does not apply | no button and no pick-up touched |
 
 ## The twelve passes
