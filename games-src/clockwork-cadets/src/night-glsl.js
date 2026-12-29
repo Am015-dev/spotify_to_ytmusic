@@ -2,12 +2,12 @@
 window.CCN = { NL: 17 };
 (function (N) { 'use strict';
   N.vert = `precision highp float;precision highp int;
-in vec3 position,normal,color;in vec4 mat;in vec2 uv;in float bone;
+in vec3 position,normal,color;in vec4 mat;in vec2 uv;in float bone,cav;out float vK;
 #ifdef INST
 in mat4 instanceMatrix;in float hot;out float vH;
 #endif
 #ifdef BONES
-uniform mat4 uB[7];
+uniform mat4 uB[11];
 #endif
 uniform mat4 modelMatrix,viewMatrix,projectionMatrix;uniform mat4 uSM;uniform float uShadowPass;
 out vec3 vP,vN,vO,vC;out vec4 vM;out vec2 vU;
@@ -18,12 +18,12 @@ mat4 b=uB[int(bone+.5)];p=b*p;n=mat3(b)*n;
 #ifdef INST
 vH=hot;vO+=instanceMatrix[3].xyz*3.7;p=instanceMatrix*p;n=mat3(instanceMatrix)*n;
 #endif
-p=modelMatrix*p;vP=p.xyz;vN=normalize(mat3(modelMatrix)*n);vC=color;vM=mat;vU=uv;gl_Position=uShadowPass>.5?uSM*p:projectionMatrix*viewMatrix*p;}`;
+p=modelMatrix*p;vP=p.xyz;vN=normalize(mat3(modelMatrix)*n);vC=color;vM=mat;vU=uv;vK=cav;gl_Position=uShadowPass>.5?uSM*p:projectionMatrix*viewMatrix*p;}`;
 
   var common = `precision highp float;precision highp int;precision highp sampler2DShadow;
 #define NL ${N.NL}
 uniform vec3 uCam,uTint;uniform float uT,uMir,uShadowPass,uQ,uStep;uniform vec4 uL[NL*3];uniform sampler2D uNoise,uIcons,uTin;uniform sampler2DShadow uShadow;uniform mat4 uSM;uniform vec3 uKeyD,uKeyC;uniform vec2 uRes;
-in vec3 vP,vN,vO,vC;in vec4 vM;in vec2 vU;layout(location=0) out vec4 o;
+in vec3 vP,vN,vO,vC;in vec4 vM;in vec2 vU;in float vK;layout(location=0) out vec4 o;
 uniform float uMe;
 #ifdef INST
 in float vH;
@@ -92,7 +92,7 @@ void tin(inout S s,vec3 p,vec3 paint,float metal,float rough,float amount,float 
   if(!ON(2.)){s.base=paint;s.metal=metal;s.rough=rough;s.coat=1.;s.cr=.12;return;}
   vec2 q=flatp(p,vN);vec4 A=texture(uNoise,q*.42+id*.137),B=texture(uNoise,q*1.6+id*.071);float big=texture(uNoise,q*.27+.31).r;float fine=texture(uNoise,q*5.3).b,run=texture(uNoise,vec2((p.x+p.z*.8)*2.3+id*.11,p.y*.22)).a,sc=texture(uNoise,vec2(q.x*.35+q.y*2.7,q.y*.3-q.x*5.1)+id*.31).a,h=h21(vec2(id,3.7));vec3 K=texture(uTin,q*.85+vec2(id*.37,id*.19)).rgb;float run2=smoothstep(.22,.85,K.r),chip=smoothstep(.30,.62,K.g);
   float low=smoothstep(.75,0.,p.y),dirt=smoothstep(.44,.80,run*.8+.35*A.b+low*.25)*(1.-edge*.6);
-  if(metal>.5){vec3 t=paint*(.62+.6*A.g)*(.85+.3*h);float tar=smoothstep(.42,.72,B.r*.7+A.r*.45-edge*.35);t=mix(t,t*vec3(.24,.22,.17),tar);t=mix(t,min(paint*1.4+.05,vec3(.8)),edge*smoothstep(.35,.6,B.g)*.6);s.base=t;s.metal=mix(1.,.65,tar);s.base*=mix(1.,.38,run2)*(1.+.7*chip);s.rough=clamp(rough+tar*.3+(K.b-.35)*.45+run2*.25,.14,1.);s.coat=.25;s.cr=.25;}
+  if(metal>.5){vec3 t=paint*(.62+.6*A.g)*(.85+.3*h);float tar=smoothstep(.42,.72,B.r*.7+A.r*.45-edge*.35);t=mix(t,t*vec3(.24,.22,.17),tar);t=mix(t,min(paint*1.4+.05,vec3(.8)),edge*smoothstep(.35,.6,B.g)*.6);s.base=t;s.metal=mix(1.,.65,tar);s.base*=mix(1.,.30,run2)*(1.+.7*chip)*(.62+.38*smoothstep(.30,.62,B.g*.6+K.b*.5));s.rough=clamp(rough+tar*.3+(K.b-.35)*.45+run2*.25,.14,1.);s.coat=.25;s.cr=.25;}
   else{   /* stoved enamel: calm and shiny; bare tin only on the bevel (marked in the mesh), broken by noise; rust in two or three large places a figure (big) with a dark primer ring */
     float bev=smoothstep(.62,.92,edge+(big-.5)*1.3)*smoothstep(.40,.62,B.g*.7+K.b*.45)*.8,pat=big*.86+B.r*.14+.06*low,rust,prim;
 #ifdef INST
@@ -101,16 +101,17 @@ void tin(inout S s,vec3 p,vec3 paint,float metal,float rough,float amount,float 
     pat+=edge*.10+(fine-.5)*.05;rust=smoothstep(.655,.70,pat);prim=smoothstep(.635,.650,pat)*(1.-rust);
     vec3 c=mix(vec3(dot(paint,vec3(.3,.59,.11))),paint,.80)*(.74+.46*h)*(.94+.12*A.g);c=mix(c,vec3(.075,.022,.014),prim);c=mix(c,mix(vec3(.055,.020,.010),vec3(.21,.075,.026),B.b*.6+fine*.4),rust);c=mix(c,vec3(.50,.47,.43),bev*(1.-rust));float soot=smoothstep(.62,0.,p.y)*(.35+.5*A.b);c=mix(c,vec3(.050,.040,.032),soot*.55);
     float rc=run2*(1.-rust);c=mix(c,c*vec3(.34,.27,.22),rc*.9);chip*=1.-max(rust,rc);c=mix(c,vec3(.46,.43,.39),chip);bev=max(bev,chip*.8);if(rough>.7)bev=rust=prim=0.;s.base=c;s.metal=bev*.85*(1.-rust);s.rough=mix(mix(.34+.38*K.b,.32,bev),.88,max(max(rust,rc*.8),soot*.8));s.coat=(1.-max(max(rust,prim),bev*.6))*(1.-soot)*(1.-rc)*mix(.42,.10,K.b);s.cr=.22+.30*K.b;if(rough>.7){s.base=paint*(.55+.7*B.r)*(.8+.4*fine);s.coat=.12;s.rough=.8;}}   /* leather, stick, drum skin */
+  float cv=smoothstep(.20,.75,vK+(B.r-.5)*.35+(K.r-.4)*.12);s.base=mix(s.base,s.base*vec3(.20,.16,.13)+vec3(.010,.006,.003),cv*.92);s.metal*=1.-cv*.6;s.rough=mix(s.rough,.80,cv);s.coat*=1.-cv*.9;s.ao*=1.-.55*cv;   /* oil and dirt sit in the joints and along the seams */
   if(ON(3.)){vec3 d=(vec3(A.b,B.b,A.r)-.5);vec3 dent=texture(uNoise,q*.55+id*.21).rgb-.5;dent+=sign(dent)*.16*smoothstep(.02,.10,abs(dent));s.N=normalize(s.N+dent*.62+(vec3(fine,B.r,B.g)-.5)*(metal>.5?.12:.03));s.Nc=normalize(s.Nc+dent*.50);vec3 p1=dFdx(vP),p2=dFdy(vP),r1=cross(p2,s.N),r2=cross(s.N,p1);float de=rough>.7?0.:dot(p1,r1),hh=-K.g*.010-K.r*.004;vec3 gd=sign(de)*(dFdx(hh)*r1+dFdy(hh)*r2);if(abs(de)>1e-12){vec3 bn=normalize(abs(de)*s.N-gd);s.N=bn;s.Nc=normalize(s.Nc+(bn-normalize(vN))*.6);}}}
 `;
   N.fig = common + `
-uniform float uFade;void main(){if(uShadowPass>.5){o=vec4(1);return;}if(uMir>.5&&vP.y<.02)discard;if(uFade>.01){vec2 d=mod(floor(gl_FragCoord.xy),4.);float a=mod(d.x+2.*mod(d.x+d.y,2.)+4.*mod(floor(d.x*.5)+floor(d.y*.5),2.)+8.*mod(d.y,2.),16.)/16.;if(a<uFade)discard;}vec3 V=normalize(uCam-vP);   /* a suit that stands before the one who acts goes thin */
-  float hot=1.;
+uniform float uFade;void main(){if(uShadowPass>.5){o=vec4(1);return;}if(uMir>.5&&vP.y<.02)discard;vec3 V=normalize(uCam-vP);   /* a suit that stands before the one who acts goes thin */
+  float al=1.-uFade;float hot=1.;
 #ifdef INST
   hot=mix(.8,1.9,vH);
 #endif
-  if(vM.x>3.5&&vM.x<5.5){done(hot*vC*vM.y*(.3+.7*pow(max(0.,dot(normalize(vN),V)),1.6)));return;}
-  S s;s.N=s.Nc=normalize(vN);s.emit=vec3(0);s.ao=.72+.28*smoothstep(0.,.5,vP.y);tin(s,vO,vC,vM.z,vM.y,vM.w,vU.x,vU.y);  if(vM.x>5.5){vec4 F=texture(uNoise,vO.xy*.55);vec2 c0=vec2(abs(vO.x),vO.y-1.06);float fold=.5+.5*sin(atan(c0.y+.05,c0.x)*22.),out_=smoothstep(.05,.75,length(c0));s.base=vC*(.35+.35*F.g)*(.55+.45*fold)*(1.-.5*smoothstep(.55,.95,length(c0)));s.metal=0.;s.rough=.95;s.coat=0.;if(dot(s.N,V)<0.)s.N=-s.N;s.Nc=s.N;
+  if(vM.x>3.5&&vM.x<5.5){done(hot*vC*vM.y*(.3+.7*pow(max(0.,dot(normalize(vN),V)),1.6)));o.a=al;return;}
+  S s;s.N=s.Nc=normalize(vN);s.emit=vec3(0);s.ao=.72+.28*smoothstep(0.,.5,vP.y);tin(s,vO,vC,vM.z,vM.y,vM.w,vU.x,vU.y);  if(vM.x>5.5){vec4 F=texture(uNoise,vO.xy*.55);vec2 c0=vec2(abs(vO.x),vO.y-1.06);float fold=.5+.5*F.r,out_=smoothstep(.05,.75,length(c0));s.base=vC*(.35+.35*F.g)*(.55+.45*fold)*(1.-.5*smoothstep(.55,.95,length(c0)));s.metal=0.;s.rough=.95;s.coat=0.;if(dot(s.N,V)<0.)s.N=-s.N;s.Nc=s.N;
     if(ON(7.))s.emit+=mix(vec3(1.5,.42,.09),vec3(1.9,1.05,.42),out_*.7+.3*fold)*(.62+.38*fold)*(.8+.4*F.g)*mix(.42,1.,roofs(vP))*.17;}
 #ifdef BONES
 float gz=1.-max(dot(normalize(vN),V),0.);if(ON(10.)&&uMir<.5){vec3 kd=normalize(vec3(uKeyD.x,.45,uKeyD.z));float ed=smoothstep(.56,.80,gz)*smoothstep(.1,.5,dot(normalize(vN),kd))+.16*pow(gz,3.);s.emit+=uTint*ed*mix(.10,.13,uMe);}   /* own colour at the edge, whatever lamp is near */
@@ -118,7 +119,8 @@ float gz=1.-max(dot(normalize(vN),V),0.);if(ON(10.)&&uMir<.5){vec3 kd=normalize(
 #ifdef INST
 if(ON(10.))s.emit+=vec3(.55,.80,1.10)*smoothstep(.55,.85,1.-max(dot(normalize(vN),V),0.))*smoothstep(-.1,.5,normalize(vN).y)*mix(.75,1.1,vH)*step(vM.x,.5)*(1.-uMir);
 #endif
-done(light(s,vP,V));}`;
+done(light(s,vP,V));o.a=al;}`;
+  N.only = `precision highp float;out vec4 o;void main(){o=vec4(1);}`;   /* depth alone: a thin suit shows only its outer skin */
 
   N.set = common + `
 vec3 room(vec2 cell,vec2 f,vec3 d,float lit){vec3 h=h23(cell+3.1);float on=step(h.x,lit);vec3 warm=mix(vec3(1,.5,.18),vec3(1,.72,.4),h.y),col=mix(warm,vec3(.6,.82,1),step(.86,h.z));float pw=on*mix(1.3,3.6,h.z*h.z)+.012;d.z=max(d.z,1e-3);
@@ -183,7 +185,7 @@ void main(){vec3 V=normalize(uCam-vP);vec2 q=vP.xz;S s;s.emit=vec3(0);s.metal=0.
   if(uMirOn>.5){vec2 uv=gl_FragCoord.xy/uRes;uv.x=1.-uv.x;vec2 n=s.Nc.xz;vec2 sl=vec2(-dot(n,uRt),dot(n,uUp))*vec2(.10,.16);float bl=cr*.30;vec2 u=uv+sl;
     R=vec3(0);float ws=0.;for(int i=0;i<8;i++){float t=float(i)/7.,w=1.-.75*t;R+=textureLod(uMirror,u+vec2(0.,t*t*mix(.30,.10,pud)-bl*.5),mix(2.6,1.2,pud)+t*2.2).rgb*w;ws+=w;}R/=ws;}
   else R=env(reflect(-V,s.Nc),cr);
-  col+=R*fr*13.*pud*mix(.35,1.,occ);done(col);}`;
+  col+=R*fr*7.*pud*mix(.35,1.,occ);done(col);}`;
 
   N.quad = `in vec3 position;out vec2 v;void main(){v=position.xy*.5+.5;gl_Position=vec4(position.xy,0.,1.);}`;
   N.edge = `precision highp float;in vec2 v;out vec4 o;uniform sampler2D uA;uniform vec2 uRes;uniform float uOn;float L(vec3 c){return dot(c,vec3(.299,.587,.114));}
