@@ -5,8 +5,9 @@
   {"said": "I can win without clicking anything", "date": "28 Dec", "state": "open", "proof": "idle loses, but random pressing beats the shield man 6 of 6, 29 Dec 12:2x"},
   {"said": "Enemies way too close", "date": "29 Dec", "state": "gone", "proof": "play-judge flight, stage 3, two dice, distance not red, 29 Dec 11:33"},
   {"said": "photoshop layers, there is no reality of a game", "date": "28 Dec", "state": "unchecked", "proof": ""},
-  {"said": "Bullets make no sense they are everywhere / the enemy bullets do nothing", "date": "28 Dec", "state": "unchecked", "proof": ""},
-  {"said": "Weapons and upgrade not doing anything", "date": "28 Dec", "state": "unchecked", "proof": "a worker says repaired 29 Dec 08:50"},
+  {"said": "the enemy bullets do nothing", "date": "28 Dec", "state": "gone", "proof": "guns-answer on the live page, 29 Dec 13:06: each of 5 hits takes hull or shield, is seen and heard"},
+  {"said": "Bullets make no sense they are everywhere", "date": "28 Dec", "state": "unchecked", "proof": "needs a strip of play, not a number"},
+  {"said": "Weapons and upgrade not doing anything", "date": "28 Dec", "state": "gone", "proof": "garage-truth on the live page, 29 Dec 13:10: the last 57 lines (weapon levels, all cards) do what their text says; several cards are hardly seen in the picture (under 1 %)"},
   {"said": "on exit freezes machines even powerful ones", "date": "28 Dec", "state": "unchecked", "proof": "asked him, no answer yet"}
  ],
  "mainhattan-overdrive": [
