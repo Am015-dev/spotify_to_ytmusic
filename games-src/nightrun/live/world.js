@@ -70,6 +70,12 @@ function blade(F,a,y0,h,w,i,col,p,small){const P=F.P,t=small?.14:.28,uv=signUV(1
  if(!small)lamps.push({kind:'sign',p:P(a,y0+h/2,.5+w/2),rgb:mul(col,p*.25),w,h});}
 const DARK2={...DARK,d:2};
 
+// cloth over ribs: it hangs through between them, the edge in front falls in waves. The three flat pieces only give the places in the atlas, so the baked light still fits
+function awning(F,a,e,y,m){const P=F.P,U=mul(F.A,e-a),top=chart(P(a,y-.75,1.5),U,sub(P(a,y,.05),P(a,y-.75,1.5)),m.d),low=chart(P(a,y-.02,.05),U,sub(P(a,y-.78,1.5),P(a,y-.02,.05)),m.d),edge=chart(P(a,y-.95,1.5),U,[0,.2,0],m.d),ribs=Math.max(2,Math.round((e-a)/1.15)),n=ribs*4,R=3,
+  hang=i=>Math.sin(i/4*Math.PI%Math.PI),at=(i,k)=>{const s=k/R;return P(a+(e-a)*i/n,y-.75*s-.15*hang(i)*Math.sin(s*2.2),.05+1.45*s);},lip=i=>{const p=at(i,R);return[p[0],p[1]-.17-.09*hang(i*2),p[2]];};
+  const put=(p,ch,t)=>quads.push({o:p[0],U:sub(p[1],p[0]),V:sub(p[3],p[0]),P4:p,ns:Array(4).fill(nrm(cross(sub(p[1],p[0]),sub(p[3],p[0])))),m:{...m,t},own:0,ch,lod,group});
+  for(let i=0;i<n;i++){for(let k=0;k<R;k++){const p=[at(i,k+1),at(i+1,k+1),at(i+1,k),at(i,k)];put(p,top,m.t);put([p[3],p[2],p[1],p[0]],low,m.t);}const v=[lip(i),lip(i+1),at(i+1,R),at(i,R)];put(v,edge,m.t*.8);put([v[1],v[0],v[3],v[2]],edge,m.t*.8);}}
+
 function house(b){const R=rng(b.seed),s=b.s,N=[-s,0,0],W=b.z1-b.z0,F=frame([s*(X+b.back),0,s<0?b.z1:b.z0],N),S=b.S,wall={l:b.l,t:b.t,tc:b.l===LAY.redbrick?[.62,.92,1.25]:b.tc},H=b.g+b.n*b.fh,P=F.P;
  const ch=chart(P(0,0,0),mul(F.A,W),[0,H+1.2,0],4.2),wm={...wall,ch,flat:1},n=Math.max(1,Math.round((W-1)/b.p)),p=(W-1)/n,w=b.w,h=b.h,at=i=>.5+i*p+(p-w)/2,sy=k=>b.g+k*b.fh+b.sill;
  // bays: some columns of windows stand out of the front, from the first floor to the roof
@@ -99,7 +105,7 @@ function house(b){const R=rng(b.seed),s=b.s,N=[-s,0,0],W=b.z1-b.z0,F=frame([s*(X
   else if(r<.86){F.face(a,e,0,top,-.28,{l:LAY.shutter,ch,t:.5+.5*R()});if(!lod){F.box(a,e,top-.4,top,-.28,.02,{l:LAY.paint,t:.5,ch},'fb');F.box(a,e,0,.12,-.28,-.20,{...DARK,ch},'ft');}}
   else{F.face(a,e,0,top,-.9,{...gm,t:.4});for(const[p,U,V]of[[P(a,0,-.45),mul(N,-.47),[0,top,0]],[P(e,0,-.92),mul(N,.47),[0,top,0]],[P(a,top,-.92),mul(F.A,e-a),mul(N,.47)],[P(a,.06,-.45),mul(F.A,e-a),mul(N,-.47)]])quad(p,U,V,{l:gm.l,t:.5,ch});F.box(a+.5,a+1.6,0,2.3,-.9,-.84,{l:LAY.paint,t:.7,ch},'flrt');F.box(a+.75,a+1.35,2.5,2.62,-.9,-.6,{...DARK,ch});F.face(a+.78,a+1.32,2.48,2.6,-.58,{l:LAY.sign,uv:WHITE1,ch,e:[7,5,3]});}
   if(R()<.62){const sg=R()*16|0,k=(open?5:2.4)*(R()<.75?1:0.02);F.box(a+.1,e-.1,b.g-1.0,b.g-.12,0,.26,{l:LAY.paint,t:.4,d:3});F.face(a+.2,e-.2,b.g-.92,b.g-.2,.275,{l:LAY.sign,uv:signUV(0,sg+b.seed),d:3,e:mul(neon,k)});if(k>1)lamps.push({kind:'sign',p:P((a+e)/2,b.g-.55,.7),rgb:mul(neon,k*.25),w:e-a,h:.7});
-   if(!lod&&R()<.5){const y=b.g-1.12,m={l:LAY.plaster,t:[.35,.5,.7][R()*3|0],d:3};quad(P(a,y-.75,1.5),mul(F.A,e-a),sub(P(a,y,.05),P(a,y-.75,1.5)),m);quad(P(a,y-.02,.05),mul(F.A,e-a),sub(P(a,y-.78,1.5),P(a,y-.02,.05)),m);F.face(a,e,y-.95,y-.75,1.5,{...m,t:m.t*.8});for(const z of[a+.05,e-.05])bar(P(z,y-.75,0),P(z,y-.75,1.5),.02,4,{...DARK,ch});}}}
+   if(!lod&&R()<.5){const y=b.g-1.12,m={l:LAY.plaster,t:[.35,.5,.7][R()*3|0],d:3};awning(F,a,e,y,m);for(const z of[a+.05,e-.05])bar(P(z,y-.75,0),P(z,y-.75,1.5),.02,4,{...DARK,ch});}}}
  // a small sign over every second door, a line of light up one edge, letters on the roof
  for(let i=0;i<bays;i++)if(R()<.45)blade(F,i*bw+.05,b.g-1.6-.3*R(),1.9,.55,R()*8|0,NEON[R()*5|0],4,1);
  if(b.tube)for(const[a,y0,y1]of[[b.tube>0?W-.3:.3,b.g+1,H]]){const m={l:LAY.sign,uv:WHITE1,ch,t:.3,e:mul(NEON[Math.abs(b.tube)-1],5)};bar(P(a,y0,.2),P(a,y1,.2),.035,lod?3:5,m);lamps.push({kind:'tube',p:P(a,(y0+y1)/2,.4),rgb:mul(NEON[Math.abs(b.tube)-1],1.2),w:.07,h:y1-y0});}
