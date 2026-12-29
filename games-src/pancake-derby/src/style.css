@@ -127,3 +127,6 @@ body:has(#spots .spot) #say{pointer-events:none}
 .slip u{position:absolute;left:5px;top:4px;font-size:13px;text-decoration:none;color:#fff3da;background:#4a270e;border-radius:6px;padding:1px 4px}#row2 .ln small .f{width:20px;height:20px;flex:none}.stay{color:var(--soft);font-size:17px}.sum .it .f+.f{margin-left:-6px}
 /* what everybody has bet on this leg hangs under the score */
 #seats .tok{position:relative}#seats .tok s{position:absolute;top:100%;left:0;right:0;margin:1px auto 0;width:max-content;display:flex;padding:1px 3px;border-radius:0 0 8px 8px;background:#171412d9}#seats .tok s .f{width:17px;height:17px;margin:0 -2px}
+#order{pointer-events:none}#order div{position:absolute;z-index:2;transform:translateX(-50%);display:grid;padding:2px;border-radius:9px;background:#171412cc}#order .f{width:19px;height:19px}
+.five .sold{opacity:.25;filter:grayscale(1)}
+[data-look] #dock .ln.now{box-shadow:0 0 0 3px #ffcf4a,0 0 16px #ffb400!important}#dock .pays small{white-space:normal;line-height:1}

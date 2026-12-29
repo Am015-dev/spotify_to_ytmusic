@@ -50,6 +50,7 @@ window.CCWords = (function () { 'use strict';
     return { line: line, go: go };
   }
 
+  var five = function (G) { return G.kills < 4 ? ': ' + (G.kills + 1) + ' of 5 for a gear' : ''; };   /* told before the counter moves; the fifth has its own sentence */
   /* one sentence for what just happened, '' when the picture says it */
   var REASON = { fan: 'its flames burn the spaces ahead', dash: 'it burns left and right after the walk', saw: 'the first thing straight ahead', arc: 'the spark leaps on the slant', coil: 'sparks fly out on the slant', sickle: 'a target beside the suit', dart: 'a target in reach', boiler: 'the boiler bursts', barrage: 'beside the saw', slag: 'the slag covers it', kaboom: 'the nearest target each way', mines: 'it stands on that rune', jump: 'a target beside the suit', hex: 'near the big charge', inferno: 'it is on that tile', bombs: 'a bomb dropped on the way', charge: 'beside the last one', drive: 'overdrive' };
   var HURT = { beetles: function (n) { return pl(n, 'beetle') + (n === 1 ? ' bites ' : ' bite '); }, fire: 'The fire burns ', lava: 'Lava burns ', spikes: 'Spikes prick ', slag: 'The slag pushes ', boom: 'The hearts blow up near ' };
@@ -77,14 +78,14 @@ window.CCWords = (function () { 'use strict';
       case 'deliver': return N + v(i, 'bring') + 'the glass home: ' + e.n + '.';
       case 'worse': return e.why === 'glass' ? 'More beetles come from now on.' : e.why === 'tile' ? 'From now on more rows of beetles come.' : '';
       case 'shieldrune': return e.who === 'king' ? '' : 'The ' + CN[e.c] + ' rune goes ' + (e.on ? 'on' : 'off') + '.';
-      case 'trample': return N + v(i, 'run', 'runs') + 'over a beetle.';
+      case 'trample': return N + v(i, 'run', 'runs') + 'over a beetle' + five(G) + '.';
       case 'hold': return N + v(i, 'keep') + 'that beetle as a shield.';
       case 'bump': return e.why === 'slag' ? '' : N + v(i, 'bump') + 'into something: the rest is lost.';
       case 'gate': return N + v(i, 'stop') + 'at the shut ' + CN[e.c] + ' gate.';
       case 'shove': return N + v(i, 'push', 'pushes') + ob(G, e.whom) + ' aside.';
       case 'move': return e.pulled ? N + v(i, 'are', 'is') + 'pulled to the king.' : e.jump ? N + v(i, 'jump') + 'over everything.' : e.slide ? N + v(i, 'slide') + 'on over the oil.' : D.DMG[e.why] ? cn(e.why) + ' slides ' + ob(G, i) + '.' : '';
       case 'tow': return N + v(i, 'tow') + ob(G, e.whom) + ' along.';
-      case 'hit': return (k || 'The slag') + ': ' + (REASON[e.why] || 'a beetle falls') + '.';
+      case 'hit': return (k || 'The slag') + ' fells a beetle' + (REASON[e.why] ? ', ' + REASON[e.why] : '') + five(G) + '.';
       case 'kinghit': return 'The king is hit: ' + e.hp + ' left. His ' + CN[e.c] + ' shield is back.';
       case 'kill': return e.gear ? 'Five beetles down: gear ' + e.gears + '.' : '';
       case 'card': return N + ': ' + cn(e.k) + (e.lv > 1 ? ', level ' + e.lv : '') + '.';

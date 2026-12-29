@@ -1,13 +1,14 @@
-# Open after PART DOME-4, 29 Dec. From its second fresh judge (understanding 6, readability 6, look 6, movement 5), or found on the way
-1. "All lose 16 or more": no upper limit, no timing within the round. "Or more" is a secret helper (its number is not known by the rules). Touching the slate shows card by card. Next: the largest helper as the limit ("16 to 24").
-2. Closing a house: coins, meals and the dinner line are gone just then, although Glass Gardens or Conveyor Belt is weighed by them. No room under the three lines of the reason.
-3. Small signs on the cards ("plan thrown: +1 coin", "with crate: no dinner") must be decoded. Two judges. Next: words when the card is touched first, sign only as a reminder.
-4. "Swap Shop: 2 meals for 4 coins, once": once a Grow, and that it is a "may", is not said. No room at a readable size.
-5. "1 figure = 3 people" while one figure on a card is 1 person.
-6. A rival who has not lost anything yet has no number under the dome (Otto beside two "-7"); not looked into why.
-7. Scaffold and poles sink into the snow, nobody takes them down. The poles are drawn by code, not traced: flatter than the scaffold. Newcomers run into the standing groups.
-8. The rows still change at the 2nd, 3rd, 4th, 6th, 8th, 10th and 13th house, then finished houses slide. Where they change the new house can come up in the back row, half hidden.
-9. At the lower left of nine houses two houses cover each other a little.
-10. Phones lower than 800: no effect sign on more than five plans; lower than 620: on none; more than ten plans: nowhere. Touching the card shows it.
-11. The pictures on the cards (toys.webp) still have the old loose path stones.
-12. Building a house takes 2.4 s (2.0 before). Longest wait and speed of a moving picture not measured again.
+# Open after PART DOME-5, 29 Dec. From nine newcomers who played by pictures (three sets of three); number = how many of the last six named it
+1. Rows of cards without a choice: 26 people lost between two turns, my only choice is which house to close (6 of 6). It is the rule book's deck. Reading time was cut, a bill stands at my next turn; it still feels like watching. Next: the known cards of one stretch as ONE picture with one sum, not one after the other.
+2. "Helper" only takes people: the word misleads (4). Next: another word on the cards (owner's word needed? the card names are ours).
+3. Stage 3 of the first game is passed without a turn of mine (2). The shuffle depends on play, no deal can promise a turn. Next: let the stage end at my second turn after the helper.
+4. What a crate is for is still "I do not know" outside of Glass Gardens and trades (5). Next: at Stock up, name the card of this round that takes a crate.
+5. "Both work. Which one first?" is asked also when one of them cannot be paid; it then passes without a word (3).
+6. On the last card (a dome is empty) I am still asked things that cannot matter (2).
+7. "Since your turn" names losses only, not gains; the result does not say whether houses or crates paid off (3).
+8. The crowd in the snow shrinks when 1 figure becomes 3 people (2).
+9. The list behind the dark board is long and small (2). The Foreman's pinned plan is not to be seen as pinned (1). Drawn plans are counted, not shown (2).
+10. "+2 people if rich" on the small card means 10 coins or more; only the touched card says so. More than five plans: no effect on the small card, the touch shows it.
+11. A choice with "No, thanks" and more than five houses shows no names, only pictures (1).
+12. Doorbot blocks powers: the line says so now, but the jobs still list nothing struck out.
+Old, not worked on (building and houses rest): scaffold sinks into the snow, rows change at the 2nd, 3rd, 4th, 6th, 8th, 10th, 13th house, two houses cover each other at nine, old path stones on the card pictures, building takes 2.4 s.
