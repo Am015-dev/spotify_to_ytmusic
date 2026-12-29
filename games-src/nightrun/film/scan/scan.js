@@ -40,7 +40,7 @@ void scan(){int k=int(col.a-39.5);vec2 uv=col.xy;vec3 V=normalize(eye-P),n=norma
  if(hero<.5&&k!=3&&k!=0){float m=fb(q*1.3+seed*5.);s.b=mix(vec3(dot(s.b,vec3(.3,.59,.11))),s.b,.80)*mix(.72,1.05,smoothstep(.32,.62,m))*mix(.62,1.,smoothstep(.5,1.35,Q.y));}   // worn cloth: dirty in patches, darker to the ground
  if(on(5.))s.ao*=mix(.45,1.,smoothstep(0.,.45,P.y+.12*n.y));
  r=lit(s,P,n,V,1.);r+=(s.b*.18+.010)*CO*hero*s.ao;}
- r+=reach(s.b,s.n,s.ro,V,dist)*s.ao*(k==0||k==3?.22:1.);if(k==3)r+=vec3(1.5,1.35,1.1)*smoothstep(.985,.996,dot(n,normalize(V+vec3(0.,.35,0.)+.35*cross(V,vec3(0.,1.,0.)))))*(1.-dim);   // a wet eye shows the lamps as one point
+ r+=reach(s.b,s.n,s.ro,V,dist)*s.ao*(k==0||k==3?.22:1.);if(k==3)r=mix(vec3(dot(r,vec3(.3,.59,.11))),r,.35)*min(1.,.34/max(max(r.r,max(r.g,r.b)),1e-3))+vec3(.42,.40,.36)*smoothstep(.985,.996,dot(n,normalize(V+vec3(0.,.35,0.)+.35*cross(V,vec3(0.,1.,0.)))))*(1.-dim);   // a wet eye shows the lamps as one point
 
  if(on(10.)){float w=pow(1.-max(dot(n,V),0.),2.6);r+=mix(vec3(.80,.68,.52),vec3(.22,.55,.62),hero)*w*(.35+.65*smoothstep(-.3,.7,n.y))*mix(smoothstep(.2,1.3,Q.y),smoothstep(-.1,.4,Q.y)*(1.3-.3*smoothstep(.8,1.1,Q.y)),hero)*(1.-dim)*(k==7?.35:k==0?.5:1.)*(s.b*1.1+.07)*mix(1.,1.9,hero);}   // the lamps of the street behind them draw the edge
  if(face&&k==0)r*=mix(.30,1.,smoothstep(-.55,.25,n.y+.35*(s.n.y-n.y)));   // the lamps hang above: under brow, nose and chin it is dark
@@ -56,8 +56,8 @@ window.STREETGLSL={...GS,FIGV:V,FIGF:F};
 // what a face says: effort while he strikes, aims or winds up, hurt when he is struck or falls
 // the second gunman stands and aims his own way: weight back, pistol low at the hip or raised; aims with one straight arm, side on
 const G2={g_idle:{hy:-.03,hp:-.04,sp:-.02,sy:-.20,np:.06,yaw:-.20,rx:.10,ry:-.40,rz:.30,lx:.20,ly:-.10,lz:-.06,w:-1.05,fr:.09,fl:-.09,fz:.06},g_aim:{hy:-.05,hp:.02,sp:.02,sy:.62,np:-.04,yaw:-1.0,rx:.66,ry:.06,rz:.05,lx:-.02,ly:-.42,lz:-.26,fr:.18,fl:-.17,fz:.04}};
-// the shield man strikes with the shield: it stands foremost, shoulder and chin behind it, the baton low. Before the ram he sits back on his rear leg, small behind the pane
-const SM={s_idle:{hx:0,hy:-.12,hp:.14,sp:.12,sy:-.30,np:-.16,rx:-.06,ry:-.44,rz:.34,lx:.42,ly:-.30,lz:-.24,w:-.35,fr:-.32,fl:.28,fz:.07},s_wind:{hx:-.12,hy:-.25,hp:.34,sp:.26,sy:-.52,np:-.44,rx:-.26,ry:-.40,rz:.32,lx:.27,ly:-.22,lz:-.16,w:-.7,fr:-.54,fl:.30,fz:.08}};
+// the shield man strikes with the shield: it stands foremost, shoulder and chin behind it, the other fist low, no weapon in it. Before the ram he sits back on his rear leg, small behind the pane, both hands on it
+const SM={s_idle:{hx:0,hy:-.12,hp:.14,sp:.12,sy:-.30,np:-.16,rx:-.06,ry:-.44,rz:.34,lx:.42,ly:-.30,lz:-.24,w:-.35,fr:-.32,fl:.28,fz:.07},s_wind:{hx:-.12,hy:-.25,hp:.34,sp:.26,sy:-.52,np:-.44,rx:.25,ry:-.34,rz:.10,lx:.27,ly:-.22,lz:-.16,w:.9,fr:-.54,fl:.30,fz:.08}};
 const LIB=window.STREETCAST,cast0=LIB.pose,pose0=(M,m,q,dt)=>{const o=m.k==='guard'?SM[q.st]:m.g2&&G2[q.st];if(!o)return cast0(M,m,q,dt);const P=LIB.poses,p=P[q.st];P[q.st]={...p,...o};try{return cast0(M,m,q,dt);}finally{P[q.st]=p;}},mx=(a,b,k)=>a+(b-a)*k;LIB.pose=(M,m,q,dt)=>{const O=pose0(M,m,q,dt),f=m.fe||(m.fe=[0,0]),hk=q.t-(m.hit??-9),ow=q.fallen>=0||m.rag||q.st==='hurt'||hk>=0&&hk<.45?1:0,ef=ow?0:q.bl||/punch|_hit|_charge|_dash|_swing|throw|b_down/.test(q.st)?1:/wind|_up|_coil|aim/.test(q.st)?.7:/run/.test(q.st)?.25:0,k=1-Math.exp(-dt*(ow?40:12));f[0]=mx(f[0],ef,k);f[1]=mx(f[1],ow,k);return O;};
 SC.face=(m,now)=>{const f=m&&m.fe;if(!f)return[0,0];if(m.rag&&m.rag.ko)return[0,mx(1,.35,Math.min(1,Math.max(0,now-(m.hit??now)-.4)))];return f;};
 const real=window.STREETREAL;const skt=new WeakMap();window.STREETREAL=q=>{const g=q.gl;let t=skt.get(g);g.activeTexture(g.TEXTURE8);if(!t)skt.set(g,t=SCANSKIN.tile(g));g.bindTexture(g.TEXTURE_2D_ARRAY,t);real(q);q.U.SKT=8;q.U.SCC=12;q.U.SCN=13;};
@@ -68,7 +68,7 @@ function points(b,bag){const h=new DataView(b).getUint32(0,true),I=JSON.parse(ne
  return{v:o,rig:I.rig,near:I.near};}
 const get=async f=>{const r=await fetch(DIR+f);if(!r.ok)throw Error(f+' '+r.status);return r;},pic=async f=>createImageBitmap(await(await get(f)).blob(),{colorSpaceConversion:'none',premultiplyAlpha:'none'});
 for(const kind in MEN){const n=MEN[kind];Promise.all([get(n+'.bin').then(r=>r.arrayBuffer()).then(b=>points(b,kind==='kai')),pic(n+'-c.webp'),pic(n+'-n.webp')]).then(([p,c,m])=>{
-  B['scan_'+kind]=lib=>{const o=Object.assign({},lib.T[kind]||lib.T.gunner,p.rig),rig=lib.rigOf(o),g=[],hand=[0,1,2].map(i=>rig.W[i]+rig.a[i]*.075),own=kind==='guard';   // baton and shield are in his own data (wear-guard.py)
+  B['scan_'+kind]=lib=>{const o=Object.assign({},lib.T[kind]||lib.T.gunner,p.rig),rig=lib.rigOf(o),g=[],hand=[0,1,2].map(i=>rig.W[i]+rig.a[i]*.075),own=kind==='guard';   // his shield is in his own data (wear-guard.py)
    if(!own)lib.weapon(lib.hard(g),o,hand,rig.a,[1,0,0],rig);if(kind!=='kai')for(let i=0;i<g.length;i+=16)for(let c=0;c<3;c++)g[i+c]=hand[c]+(g[i+c]-hand[c])*(o.gun?1.08:1.3);for(let i=0;i<g.length;i+=16)if(kind!=='kai'&&g[i+12]===LIB.HR)for(let c=6;c<9;c++)g[i+c]=Math.max(.28,g[i+c]*2.6);   // a foe's weapon is a third larger and of bright steel: what he holds must be read at once
    const f=STREETFAR(new Float32Array(g)),n=p.near*16,L=p.v.length+g.length,v=new Float32Array(L+f.v.length-g.length);v.set(p.v.subarray(0,n));v.set(g,n);v.set(p.v.subarray(n),n+g.length);v.set(f.v.subarray(g.length),L);
    return{v,n:(n+g.length)/16,nf:(v.length-n-g.length)/16,rig,o,scan:{c,m}};};   // far, shadow, mirror: the light body of wear-far.py
