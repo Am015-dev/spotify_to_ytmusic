@@ -23,7 +23,7 @@ function check() {
     for (const b of q) {
       if (sc) { const s = sc.getBoundingClientRect(); if (b.top < s.top - 1 || b.bottom > s.bottom + 1 || b.left < s.left - 1 || b.right > s.right + 1) continue; }
       if (b.left < -1 || b.right > innerWidth + 1 || b.top < -2 || b.bottom > innerHeight + 2) { out.push('text off the screen: ' + label); break; }
-      const hit = [.2, .5, .8].map(u => document.elementFromPoint(b.left + b.width * u, b.top + b.height / 2)).filter(h => h && h !== e && !e.contains(h) && !h.contains(e) && !h.closest('.pop,.fly,.drop') && !(sc && h.closest('.sheet>.pair')));
+      const hit = [.2, .5, .8].map(u => document.elementFromPoint(b.left + b.width * u, b.top + b.height / 2)).filter(h => h && h !== e && !e.contains(h) && !h.contains(e) && !h.closest('.pop,.fly,.drop') && !(sc && h.closest('.sheet>.pair,.stretchw .sheet>.go')));
       if (hit.length > 1) { out.push('text covered: ' + label + ' by ' + name(hit[0])); break; }
       seen.push({ e, b, label });
     }

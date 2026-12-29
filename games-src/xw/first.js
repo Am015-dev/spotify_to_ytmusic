@@ -30,13 +30,15 @@ function naShot(){const R=(UI.results||[]).find(R=>{const a=ship(R.a);return a&&
   const d=shortName(ship(R.d));return R.dead?'You destroyed '+d+'!':R.dmg?'You hit '+d+': '+R.dmg+' health gone.':'You shot at '+d+' and missed: '+(R.rolled?'it dodged.':'no hit rolled.')}
 function naDone(){const n=G.na.stage,c=naCounts();
   const what=n===1?'You planned round 1 in secret, then both sides moved.':G.myShot>=G.na.from?naShot():'No clear shot yet: it takes a few turns to line one up.';
-  naCard('Stage '+n+' done',[what,...naHurt(),'Health left (hull and shield): you '+c.mine+', rivals '+c.theirs+'.',naTitle(n+1)+'. '+NA1.goal[n+1]],[['Next stage',()=>{G.na.stage=n+1;G.na.open[n+1]=1;G.na.from=G.round;G.na.had=naCounts().mine}]])}
-function naFull(){naPut(null);naClose();G.first=0;startGame('solo')}
+  naCard('Stage '+n+' done',[what,...(n===1&&G.na.auto?['Your ship took Focus by itself: better dice. From now on you pick its action.']:[]),...naHurt(),'Health left (hull and shield): you '+c.mine+', rivals '+c.theirs+'.',naTitle(n+1)+'. '+NA1.goal[n+1]],[['Next stage',()=>{G.na.stage=n+1;G.na.open[n+1]=1;G.na.from=G.round;G.na.had=naCounts().mine}]])}
+// the first game after the lesson: two ships a side, the ones just met and one new each; the full squadrons wait behind Play
+const NA_PAIR=[[{p:'ember',u:[]},{p:'cadet',u:[]}],[{p:'drill',u:[]},{p:'sentbr',u:[]},{p:'slate',u:[]}]];
+function naFull(){naPut(null);naClose();if(G)G.first=0;const old={size:UI.size,squads:UI.squads,fac:UI.fac};Object.assign(UI,{size:'custom',squads:NA_PAIR,fac:[0,1]});try{startGame('solo')}finally{Object.assign(UI,old)}}
 // how each ship was lost, from the battle's own log
 function naLost(){const out=[];for(const s of G.ships)if(!s.alive)for(const r in UI.ev||{}){const L=UI.ev[r],n=shortName(s),t=L.find(e=>e.t.startsWith(s.name)&&/flies off the battlefield|is destroyed/.test(e.t));if(!t)continue;
   const i=L.indexOf(t),fire=L.slice(0,i).some(e=>e.t.startsWith(s.name+"'s cockpit fire")&&/ hit\./.test(e.t)),k=(UI.kills||[]).find(k=>k.v===s.id);out.push(n+(/flies off/.test(t.t)?' flew off the mat':fire?' burned out after a critical hit':k&&ship(k.by)?' was shot by '+shortName(ship(k.by)):' was destroyed')+' in round '+r+'.');break}return out}
 function naEnd(){const c=naCounts(),won=c.ships===0&&c.mine>0;G.na.ended=1;naPut(null);
-  naCard(won?'You won!':'Battle over',['Rounds flown: '+G.round+'.','Rival ships destroyed: '+(2-c.ships)+' of 2.','Your hull and shield left: '+c.mine+'.',...naLost()],[['Play the full game',naFull],['Look at the battle',()=>{}]])}
+  naCard(won?'You won!':'Battle over',['Rounds flown: '+G.round+'.','Rival ships destroyed: '+(2-c.ships)+' of 2.','Your hull and shield left: '+c.mine+'.',...naLost()],[['Next: a small battle',naFull],['Look at the battle',()=>{}]])}
 // ---- one line the first time a thing matters, the thing lit ----
 const NA_RULES=[
   {id:'cards',when:()=>G.na.stage===1&&G.phase==='plan',say:'Hull and shield: your health. Gun and dodge: your dice.',at:'#bfside section.y .scard'},
@@ -59,6 +61,7 @@ function naTick(){const chip=document.getElementById('phchip');
   if(!G.na)G.na={stage:1,open:{},told:{}};
   if(chip){const t=naTitle(G.na.stage).split(':')[0];/* the card has the full name; in the bar it took three lines */if(chip.dataset.stage!==t)chip.dataset.stage=t}
   if(document.getElementById('nacard'))return;
+  if(G.na.stage===1&&G.phase==='action'&&humanTurn()&&!BF.wave&&!UI.hold&&!BF.sub){const a=recAct(ship(G.cur));G.na.auto=a==='F';uiAct({act:'action',a2:a||'skip'});return}   // stage 1 is about moving: the usual action comes by itself, stage 2 asks for it
   {const b=document.querySelector('#bfbtns [data-bf="brief"]');if(b){b.click();return}}   // the first stage card says the goal: no second Start before it
   if(G.winner){if(!G.na.ended&&!(BF.wave||UI.hold)/* first the last steps on the board */)naEnd();return}
   if(G.phase==='plan'&&G.round>=1&&planSide()>=0&&!UI.hold){

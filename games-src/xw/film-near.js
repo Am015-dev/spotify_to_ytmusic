@@ -6,7 +6,9 @@ if(!X.on)return;
 const PI=Math.PI,V=(x,y,z)=>new THREE.Vector3(x,y,z),H=3.6,sm=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)};
 // ---- the ring round a hull: the side's colour, at the height of the hull and wider than it, so it cannot cut through it (before: a square frame on the sheet, far below a hull three times its size)
 let RG=null;
-X.ring=(U,g,side)=>{RG=RG||[new THREE.RingGeometry(1,1.035,72).rotateX(-PI/2),new THREE.RingGeometry(1.06,1.125,72).rotateX(-PI/2)];const mk=(q,o)=>new THREE.Mesh(q,new THREE.MeshBasicMaterial({color:side,transparent:true,opacity:o,depthWrite:false,toneMapped:false,side:THREE.DoubleSide}));
+// ring and nose in one: the arrow head stands before the bow (a glow at the stern was read as the nose)
+function nosed(a,b){const g=new THREE.RingGeometry(a,b,72).toNonIndexed(),P=[...g.attributes.position.array,b,-.17,0,b+.24,0,0,b,.17,0],o=new THREE.BufferGeometry();o.setAttribute('position',new THREE.Float32BufferAttribute(P,3));return o.rotateX(-PI/2)}
+X.ring=(U,g,side)=>{RG=RG||[nosed(1,1.035),nosed(1.06,1.125)];const mk=(q,o)=>new THREE.Mesh(q,new THREE.MeshBasicMaterial({color:side,transparent:true,opacity:o,depthWrite:false,toneMapped:false,side:THREE.DoubleSide}));
   U.ring=mk(RG[0],.8);const r=mk(RG[1],0);g.remove(U.rim);U.rim.geometry.dispose();U.rim.material.dispose();U.rim=r;for(const o of [U.ring,r]){o.position.y=H;o.renderOrder=2;g.add(o)}};
 const hullR=m=>{const U=m.userData;return U.half*U.mdl.scale.x/(U.mk0||U.mdl.scale.x)};
 const N=X.near={on:false,k:0,place:()=>false},off=/[?&]near=0\b/.test(location.search||'');

@@ -18,6 +18,7 @@ F.BRAKE=Q.get('brake')==='1'?[.18,.18]:0;   // ?brake=1: seconds to stop from a 
 const Pz=()=>F.S.P.z==null?.6:F.S.P.z;
 // his lane (0 = houses, 1 = front, 4.2 m wide) from his ray and his distance
 const NEAR={rusher:2.7,guard:2.6,heavy:4.3,shound:4.2,sninja:3.4},SLOWV=95,HOLD=.8,REEL=2.8*M,CREEP=1.95*M,first=m=>m.tag&&!m.nr&&R.max()<3,FG=()=>F.FG&&F.ROOM;   // REEL: the shield man goes back that far after his blow, blocked or not, so he stands beside Kai in the picture and not behind him; CREEP: so near he comes behind the shield while he winds up; first = his first blow out of the garage, on a phone: he shows it from 3.6 m, where one sees all of him at the left, and comes on faster
+  // the dog does not leap before all of it stands in the picture: it backs off until it does (1.5 s longer at most)
   // fights.js: he walks up slowly, stands and shows the blow for .8 s with a sound, only then his own ai strikes
 const lane=(m,d)=>{const l=clamp(Pz()+(Math.tan((m.pack?R.FAN3:R.max()>2?R.FAN:R.FAN2)[Math.min(3,m.r||0)]*Math.PI/180)*(d/M+R.EYE)+R.OFF)/4.2,0,1);return R.max()<3&&Pz()<.3&&l<Pz()+.1?Pz()+.3:l;};   // a phone, Kai himself at the houses: no room on that side, they stood behind his back
 
@@ -34,7 +35,7 @@ const sp0=F.env.spawn;F.env.spawn=function(id,x){const e=sp0.apply(this,argument
   e.x=s>0?Math.min(P.x+R.FAR,S.camX+F.ROOM-e.w):Math.max(P.x-R.FAR*.55,S.camX+e.w);
   const pack=id==='gunner'&&S.way&&S.way.packing,r=used.length;e._rm={ph:'come',r,s,pack,ring:ringOf(id,pack,r),t:0,v:0,rx:0,rt:0,w:0};e.z=e.hz=lane(e._rm,near(e));return e;};
 const ATK=/^(crouch|lunge|wind|bash|charge|dash|pounce|set|pop)$/,busy=e=>e.tele>0||ATK.test(e.state),fixed=e=>busy(e)||e.open||/^(open|stun|rest|rec|bite)$/.test(e.state)||e._opn>F.S.time;
-const near=e=>abs(e.x-F.S.P.x);
+const near=e=>abs(e.x-F.S.P.x),hid=e=>!!(window.AVST&&AVST.on)&&!AVST.on(e,.8);
 /* whose turn: nobody new while one is out; then the one who waited longest */
 function turn(S){if(S._rmT===S.time)return;S._rmT=S.time;for(const s of[-1,1])S.E.filter(e=>!e.dead&&e._rm&&e._fx==null&&e._rm.s===s).sort((a,b)=>a._rm.r-b._rm.r).forEach((e,i)=>{const m=e._rm;m.r=i;m.ring=ringOf(e.id,m.pack,i)*(m.nr?.74:1);});   // one is down: the others move up one place, nobody crosses
   const L=S.E.filter(e=>!e.dead&&!e.boss&&e._rm&&e.id!=='gunner'),out=L.find(e=>/^(near|hold|free)$/.test(e._rm.ph)&&!(e._rm.split&&S.time-e._rm.f0>1.1+(F.BRAKE?F.BRAKE[0]:0)&&L.some(q=>q._rm.split&&q._rm.ph==='wait'))),wait=L.filter(e=>e._rm.ph==='wait');
@@ -45,7 +46,7 @@ function turn(S){if(S._rmT===S.time)return;S._rmT=S.time;for(const s of[-1,1])S.
 for(const id in R.RING){const d=FE[id];if(!d||d._room)continue;d._room=1;const a0=d.ai;d.ai=function(e,dt,env){const m=e._rm,S=F.S;if(!on()||!m||e.dead||e.state==='dead')return a0.apply(this,arguments);
   const P=S.P,dx=e.x-P.x,s=m.s=m.ph==='round'?m.s0:sgn(dx)||1;turn(S);
   if(!m.in){m.in=1;const x=e.x;a0.apply(this,arguments);e.x=x;}   // his own ai sets him up once
-  if(m.ph==='free'||id==='gunner'&&m.ph==='shoot'){if(id!=='gunner'){a0.apply(this,arguments);return;}
+  if(m.ph==='free'||id==='gunner'&&m.ph==='shoot'){if(id!=='gunner'){if(id==='shound'&&e.state==='set'&&e.sT>.35&&(m.ow=(m.ow||0)+dt)<1.5&&hid(e)){e.x+=s*110*dt;a0.call(this,e,0,env);return;}if(e.state!=='set')m.ow=0;a0.apply(this,arguments);return;}
     const x=e.x;e.seenAt2=S.time;a0.apply(this,arguments);const want=P.x+s*(m.ring+m.rx);e.x=x;if(!busy(e)){if(e.cd>0)e.cd+=dt*R.SLOW;sway(e,m,dt);const v=clamp((want-x)*2,-90,90);if(abs(want-x)>8){e.x+=v*dt;e.vx=v;}else e.vx=0;}else e.vx=0;return;}
   if(FG()&&!m.f1){e.seenAt2=S.time;e.tired=false;}   // false, not undefined: hittable() asks for exactly that, so a dog that had not struck yet was shot at 6 m and its fight lasted a second
   e.sT+=dt;e.y=FL;e.tele=0;e.facing=dx<0?1:-1;m.t+=dt;let v=0;const d=abs(dx);
@@ -54,7 +55,7 @@ for(const id in R.RING){const d=FE[id];if(!d||d._room)continue;d._room=1;const a
   else if(m.ph==='hid'){if(m.t>=F.FG.HID||d<3.8*M)F.FG.burst(e,m);}
   else if(m.ph==='near'){const to=(id==='guard'&&first(m)?3.6:NEAR[id])*M,vm=d<to?170:SLOWV,h=S.time-(m.nt||0)<.2?S.time-m.nt:dt;if(m.t<=dt*1.5)m.nx=e.x;m.nt=S.time;m.nx+=clamp((P.x+s*to-m.nx)*4,-vm,vm)*h;e.x=m.nx;e.vx=-s*vm;   // he walks into the fire: hits shake him, they do not hold him off for ever
     if(abs(d-to)<14||m.t>4){m.ph='hold';m.t=0;m.h0=S.time;e._thr=S.time+HOLD;if(window.FTX)FTX.play('threat');}return;}
-  else if(m.ph==='hold'){if(S.time-m.h0>=HOLD){m.ph='free';m.f0=S.time;if(id==='guard'){e.state='wind';e.sT=0;e.facing=-s;e.cd=0;}}}
+  else if(m.ph==='hold'){const out=id==='shound'&&S.time-m.h0<HOLD+1.5&&hid(e);if(out)v=s*110;if(S.time-m.h0>=HOLD&&!out){m.ph='free';m.f0=S.time;if(id==='guard'){e.state='wind';e.sT=0;e.facing=-s;e.cd=0;}}}
   else if(m.ph==='round'){v=s*250;if(dx*s>0&&d>=m.ring*.8||m.t>3){m.ph='wait';m.w=S.time;}}
   else{sway(e,m,dt);const w=P.x+s*(m.ring+m.rx)-e.x;v=clamp(w*1.6,d<3.6*M?-230:-120,d<3.6*M?230:120);if(abs(w)<6)v=0;}
   const lo=S.camX+e.w/2,hi=S.camX+F.ROOM-e.w/2;e.x=clamp(e.x+v*dt,Math.min(lo,e.x),Math.max(hi,e.x));e.vx=v;};}

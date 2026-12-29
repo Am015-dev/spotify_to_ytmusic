@@ -22,11 +22,16 @@ def punch(c, t, hand, key, i):
 def fall(c, a, b, n=8, T=(0, .12, .25, .38, .50, .62, .75, .95)):   # the same rows as FALL in avenue-street-cast.js: hip height, way, lean of pelvis, chest, head
     P, R = wd.load(c); v = P['Hips'][int(b * 120)] - P['Hips'][int(a * 120)]; hl = P['RightUpLeg'][int(a * 120)] - P['LeftUpLeg'][int(a * 120)]; X = np.cross([0, 1, 0], hl); X[1] = 0; X /= np.linalg.norm(X); o = wd.chans(c, np.repeat(X[None], len(P['Hips']), 0)); f = [min(len(P['Hips']) - 1, int((a + t * (b - a) / .95) * 120)) for t in T]; U = lambda y: np.unwrap(y)
     r = {'h': np.maximum(.15, o['hh'] * LEG + .02), 'x': -(P['Hips'] @ X - P['Hips'][f[0]] @ X) / o['leg'] * LEG, 'p': U(o['hp']), 'c': U(o['cp']), 'n': U(o['np'])}; return {'src': c, 'k': {q: [round(float(x), 3) for x in y[f]] for q, y in r.items()}}
-B = {'punch1': punch('14_01', 44.71, 'R', 'punch1', 0), 'punch2': punch('14_01', 41.21, 'L', 'punch2', 0), 'punch3': punch('14_01', 13.46, 'R', 'punch3', 1), 'fall': fall('90_18', .60, 1.35)}
+def ko(c, a, b, hz=30):   # the whole body, for the muscles of street-rag.js: per row 18 directions of 3 numbers, x ahead y up z right: up and right of pelvis, chest, head; right then left: upper arm, forearm, thigh, shank, foot ahead; h = height of the hips over the standing height
+    P, R = wd.load(c); k0 = int(a * 120); hl = P['RightUpLeg'][k0] - P['LeftUpLeg'][k0]; X = np.cross([0, 1, 0], hl); X[1] = 0; X /= np.linalg.norm(X); M = np.stack([X, [0, 1, 0], np.cross(X, [0, 1, 0])]); f = np.arange(k0, int(b * 120) + 1, 120 // hz); u = lambda v: v / np.linalg.norm(v, axis=1)[:, None]; V = []
+    for n in ('Hips', 'Spine1', 'Head'): V += [R[n][f] @ [0, 1, 0], R[n][f] @ [-1, 0, 0]]
+    for s in ('Right', 'Left'): V += [u((P[s + j] - P[s + i])[f]) for i, j in (('Arm', 'ForeArm'), ('ForeArm', 'Hand'), ('UpLeg', 'Leg'), ('Leg', 'Foot'))] + [R[s + 'Foot'][f] @ (R[s + 'Foot'][k0].T @ X)]   # the foot is flat at the first row
+    fl = min(P['LeftToeBase'][:60, 1].min(), P['RightToeBase'][:60, 1].min()); h = P['Hips'][:, 1] - fl; return {'src': c, 'at': a, 'hz': hz, 'h': [round(float(v), 3) for v in h[f] / h[:60].mean()], 'd': [[round(float(q), 2) for v in V for q in M @ v[i]] for i in range(len(f))]}
+B = {'punch1': punch('14_01', 44.71, 'R', 'punch1', 0), 'punch2': punch('14_01', 41.21, 'L', 'punch2', 0), 'punch3': punch('14_01', 13.46, 'R', 'punch3', 1), 'fall': fall('90_18', .60, 1.35), 'ko': ko('90_18', .56, 1.16)}
 p = H + '/../film/street-blow-data.js'
 open(p, 'w', encoding='utf8').write('''// Recorded blows and a recorded fall for the people on foot, for avenue-street-cast.js. Made by qa/blow-data.py, never by hand.
 // SOURCE: Carnegie Mellon University motion capture database, mocap.cs.cmu.edu, takes named in src, second of the contact in at. "The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217." Free for commercial projects (street-motion-data.js).
-// punch: k = the words of PO, a value every 1/30 s, hit = the row of the contact; lean and crouch there half way to the owner's frames. fall: backwards, rows as in FALL.
+// punch: k = the words of PO, a value every 1/30 s, hit = the row of the contact; lean and crouch there half way to the owner's frames. fall: backwards, rows as in FALL. ko: the same fall, whole body, for street-rag.js (ko() in blow-data.py says the order).
 window.STREETBLOW=''' + json.dumps(B, separators=(',', ':')) + ';\n'); print(os.path.getsize(p))
-for a in B: print(a, {q: (y[B[a].get('hit', 0) - 4 if 0 else 0], y[B[a].get('hit', 3)], y[-1]) for q, y in B[a]['k'].items()})
+for a in ('punch1', 'punch2', 'punch3', 'fall'): print(a, {q: (y[B[a].get('hit', 0) - 4 if 0 else 0], y[B[a].get('hit', 3)], y[-1]) for q, y in B[a]['k'].items()})
 print({q: B['fall']['k'][q] for q in B['fall']['k']})

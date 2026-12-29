@@ -134,7 +134,8 @@ const inPic=e=>!(window.AVST&&AVST.live&&AVST.on)||AVST.on(e);
 /* the one thing to say now: [action, words, the thing it is about]. The words always stand in one place, under the way at the top: never over a figure or a thing; the thing itself gets a small arrow */
 function lesson(S,W){const P=S.P,D=W.done,L=S.E.filter(e=>!e.dead&&e.seen&&inPic(e)),near=(id,d)=>L.filter(e=>e.id===id&&abs(e.x-P.x)<d).sort((a,b)=>abs(a.x-P.x)-abs(b.x-P.x))[0];let e;
   if(!D.hit&&(e=L.find(q=>q.id==='guard'&&q.open||q.id==='heavy'&&q.state==='stun')))return ['hit','HE IS OPEN: SHOOT',e];
-  if(F.FG&&F.ROOM&&(e=L.find(q=>q._rm&&HOLDW[q.id]&&(q._rm.ph==='hold'||q._rm.ph==='free'&&!q.open&&(q.tele>0||/^(wind|crouch|set|charge)$/.test(q.state))))))return [...HOLDW[e.id],e];   // each announced blow says its answer and lights its button, not only the first
+  if(F.FG&&F.ROOM&&(e=L.find(q=>q._rm&&HOLDW[q.id]&&(q._rm.ph==='hold'||q._rm.ph==='free'&&!q.open&&(q.tele>0||/^(wind|crouch|set|charge)$/.test(q.state))))))return [...HOLDW[e.id],e,left(e)];   // each announced blow says its answer and lights its button, not only the first
+  if(F.FG&&F.ROOM&&(e=L.find(q=>q.id==='gunner'&&q._fx!=null&&(q.tele>0||q.state==='pop'))))return ['step','STEP OUT OF HIS LINE',e,left(e)];   // from a roof or landing: every time
   if(!D.guard&&(e=L.find(q=>q.id==='guard'&&q.state==='wind')))return ['guard','GUARD HIS BLOW',e];
   if(!D.dash&&(e=L.find(q=>q.id==='heavy'&&(q.state==='wind'||q.state==='charge'))))return ['dash','DASH THROUGH HIM',e];
   if(!D.shound&&(e=L.find(q=>q.id==='shound')))return ['jump','JUMP OVER THE DOG',e];
@@ -149,6 +150,8 @@ function lesson(S,W){const P=S.P,D=W.done,L=S.E.filter(e=>!e.dead&&e.seen&&inPic
   if(!D.walk&&S.time>.4)return ['walk',window.AVST&&AVST.live?'RUN DOWN THE STREET':'GO RIGHT',null];
   return null;}
 const HOLDW={rusher:['knife','PUNCH HIM'],guard:['guard','GUARD HIS BLOW'],heavy:['dash','DASH THROUGH HIM'],shound:['jump','JUMP OVER THE DOG'],sninja:['step','STEP ASIDE, THEN HIT']};
+/* how much of the warning is left, 1 to 0: the bar in the word runs out at the blow. .8 s threat (room.js HOLD), then his own wind-up, whose length is seen the first time */
+const WU={guard:.8,rusher:.5,heavy:.8,shound:.6,sninja:.5,gunner:.6},left=e=>{const m=e._rm||{},h=m.ph==='hold';if(e.tele>0)WU[e.id]=Math.max(WU[e.id]||0,e.tele);const g=e._fx!=null||!m.h0?0:.8,T=g+(WU[e.id]||.6);return m.lv=h?clamp((T-(F.S.time-m.h0))/T,0,1):e.tele>0?clamp(e.tele/T,0,1):m.lv==null?1:m.lv;};
 const ANS={swing:['guard','GUARD HIS FIST'],charge:['dash','DASH THROUGH HIM'],pound:['jump','JUMP HIS SHOCK WAVE']};
 /* the boss: his own words lay over each other above his head; the same answers, one at a time, in the one place */
 function bossWord(S){const SB=F.SB,e=SB.on;if(!e||e.dead||S.boss!==e)return null;if(e.state==='sb_tel'){const a=ANS[e.atk];return [a[0],a[1],e,clamp(e.sbT/1.1,0,1)];}if(e.state==='stun')return ['hit','HE IS OPEN: SHOOT',e,clamp(1-e.sT/e.stun,0,1)];const f=SB.fx[SB.fx.length-1];return f&&!/!$/.test(f.t)?['','THAT HURT. '+f.t.replace(/^.*: /,'')+' NEXT TIME',null]:null;}
@@ -180,7 +183,7 @@ function wayDraw(c,o){const S=F.S,W=S&&S.way,L=IN.L();if(!W||!L)return;const u=o
     const se=s.match(/[^.]+\./g)||[s],n=se.map(a=>a.trim().split(' ').length),all=n.reduce((a,b)=>a+b),k=(t%5.5)/5.5*all,q=se[n.findIndex((_,i)=>k<n.slice(0,i+1).reduce((a,b)=>a+b))].trim().split(' '),ls=[];for(let i=0;i<q.length;i+=2)ls.push(q.slice(i,i+2).join(' '));
     const sb=o.t0+Math.min((L.stick.offsetTop-(L.box.y-L.oy))/L.sc,L.cv.height/(L.dpr||1)/L.sc+6*u),x=cam+10*u,h2=f*1.25;c.font='900 '+f+'px monospace';c.textAlign='left';ls.forEach((a,i)=>{const y2=sb-10*u-(ls.length-i)*h2;c.fillStyle='rgba(5,3,12,.82)';c.fillRect(x,y2,c.measureText(a).width+12*u,h2+.5);c.fillStyle='#fff';c.fillText(a,x+6*u,y2+f*.98);});
   }else if(s){const yb=y,tw=row(s,'#fff',f);if((t<5.5||W.key)&&mid+tw/2+50*u<cam+vw)book(c,mid+tw/2+(W.key?34:22)*u,yb+21*u,17*u,!!W.key);}
-  if(m){const [k,q,e,v]=m,word=touch||!KEY[k]?q:q+' ['+KEY[k]+']';row(word,k==='hit'?'#7dff8a':'#fff',f,v);W.word=word;if(e&&!window.PEOPLE)down(e.x,headY(e.x,e.y,e.z==null?1:e.z,e.h)-18*u,10*u,'#fff');}
+  if(m){const [k,q,e,v]=m,word=touch||!KEY[k]?q:q+' ['+KEY[k]+']';row(word,k==='hit'?'#7dff8a':k&&v<.3?'#ff7a66':'#fff',f,v);W.word=word;if(e&&!window.PEOPLE)down(e.x,headY(e.x,e.y,e.z==null?1:e.z,e.h)-18*u,10*u,'#fff');}
   else{W.word='';if(!s&&W.won&&t-W.won<3&&!S.E.some(e=>!e.dead&&!e._hid)){const n=PL.find(q=>q.x>P.x),b=BEATS[W.next-1],g=b&&b.win&&b.win.length?'YOU WON: '+b.win.map(q=>NAME[q]).filter((a,i,q)=>q.indexOf(a)===i).join(' + ')+'. ':'ROAD CLEAR. ';row(g+(n?'NEXT: '+n.n+(wide?' '+Math.ceil((n.x-P.x)/PXM)+' m':''):'NEXT: THE DOOR'),'#ffd23a',f);}}
   /* he holds it up */
   if(W.key&&!three){const a=ease1((t-W.key)/.4),x=P.x-82*u,y=headY(P.x,P.y,P.z,P.h)+58*u-26*u*a;c.save();c.translate(x,y);c.globalAlpha=.8*a;c.strokeStyle='#ffe9a0';c.lineWidth=3*u;for(let i=0;i<10;i++){c.rotate(.628);c.beginPath();c.moveTo(30*u,0);c.lineTo((40+6*Math.sin(t*8+i))*u,0);c.stroke();}c.restore();key(c,x,y,15*u);}

@@ -11,6 +11,6 @@ env = dict(os.environ)
 if out != L / 'index.html': env['NR_OUT'] = str(out)
 subprocess.run([sys.executable, R / 'games-src/nightrun/parts/build.py'], env=env, check=True, stdout=subprocess.DEVNULL)
 h = out.read_text('utf8'); m = re.search(r'<head(\s[^>]*)?>', h)
-js = '<script id="newlook">{const U=new URL(location.href),q=U.searchParams;if(!q.has("sky")&&q.get("live")!=="0"){for(const [k,v] of [["street","new"],["sky","live"],["shot","1"],["shots","2"]])if(!q.has(k))q.set(k,v);history.replaceState(null,"",U)}}</script>'
+js = '<script id="newlook">{const U=new URL(location.href),q=U.searchParams;if(q.get("live")!=="0"){for(const [k,v] of [["street","new"],["sky","live"],["shot","1"],["shots","2"]])if(!q.has(k))q.set(k,v);history.replaceState(null,"",U)}}</script>'
 out.write_text(h[:m.end()] + js + h[m.end():], 'utf8')
 print(out, len(h))
