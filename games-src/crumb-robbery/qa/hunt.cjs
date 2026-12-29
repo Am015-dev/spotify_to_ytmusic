@@ -63,7 +63,7 @@ async function run(seed, b) {
   while (Date.now() - t0 < LIMIT * 1000) {
     step++;
     if (step % 40 === 7) { size = SIZES[rnd(SIZES.length)]; await p.setViewportSize({ width: size[0], height: size[1] }); trail.push('turn to ' + size.join('x')); await p.waitForTimeout(600); }
-    await p.waitForFunction(() => { const S = GAME.S; return S.turn || S.asking || document.querySelector('#win').open || S.mode === 'title'; }, null, { timeout: 30000, polling: 30 }).catch(async () => fault('stuck: nothing to do for 30 s: ' + await p.evaluate(() => GAME.S.mode + ' ' + document.querySelector('#say').textContent)));
+    await p.waitForFunction(() => { const S = GAME.S; const k = [S.mode, S.V && S.V.step, S.G && S.G.at, document.querySelector('#say').textContent].join(); if (window.__k !== k) { window.__k = k; window.__t = performance.now(); } if (S.turn || S.asking || document.querySelector('#win').open || S.mode === 'title') return true; if (performance.now() - window.__t > 20000) { window.__t = performance.now(); return 'stands'; } return false; }, null, { timeout: 120000, polling: 30 }).then(async h => { if (await h.jsonValue() === 'stands') throw 0; }).catch(async () => fault('stuck: nothing to do for 30 s: ' + await p.evaluate(() => GAME.S.mode + ' ' + document.querySelector('#say').textContent)));
     await p.waitForTimeout(rnd(5) ? 60 : 350);
     const f = await p.evaluate(check); if (f.length) { await p.waitForTimeout(350); const g = await p.evaluate(check); for (const x of f) if (g.includes(x)) await fault(x); }   // only what stays
     const list = await p.evaluate(LIST); if (!list.length) { await p.waitForTimeout(300); if (!(await p.evaluate(LIST)).length) { await fault('nothing to touch'); await p.reload(); } continue; }
