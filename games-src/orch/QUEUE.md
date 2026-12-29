@@ -97,3 +97,4 @@ Status: ready, running, look (coordinator looks), owner (waits for his yes), blo
 | 88 | Owner 01:46 "Enemies way too close": nightrun-distance.md FLIGHT and FOOT, before any surface | running from 01:52 | first strips 02:15 |
 | 89 | Owner 01:40 "I want live": held back 01:47 after white picture, missing Kai, then his "Horrible" and "too close"; `orch/pages/publish-nr.py` and `overdrive-film/next/publish.py` are ready, old Overdrive kept in last-live/ | after 88 and the play check | - |
 | round 01:50 | handed in NOT PASSED: Overdrive LIGHT, WORLD, feel; Redline 2, Nebula 2 (below 7), Cadets 2 (look 3), Crumb (5), Pancake (5): archived, no new look jobs on tables until Nightrun and Overdrive play well | - | - |
+| 90 | Owner 01:53 "like built in 1990": new way, world path traced beforehand, game live on it: nightrun-traced.md, ten playable seconds of flight | running from 01:57 | first picture 02:45 |
