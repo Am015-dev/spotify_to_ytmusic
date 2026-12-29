@@ -11,7 +11,7 @@
  ],
  "waffles": [
   {"id": 5, "name": "Cocoa", "colour": "dark"},
-  {"id": 6, "name": "Cream", "colour": "light"}
+  {"id": 6, "name": "Butter", "colour": "light"}
  ],
  "dice": [
   {"for": "racer", "count": 5, "faces": [1, 1, 2, 2, 3, 3]},

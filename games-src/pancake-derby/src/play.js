@@ -7,6 +7,7 @@ window.PDG = (function () { 'use strict';
   var alive = function (g) { if (g !== gen) throw 'left'; };
   async function rest(ms, g) { await TB.wait(ms / 1000); alive(g); }
   function pop(t, p, cls) { var e = document.createElement('b'); e.className = 'pop ' + (cls || ''); e.textContent = t; $('#pops').appendChild(e); var h = e.offsetWidth / 2 + 8; e.style.left = Math.max(h, Math.min(innerWidth - h, p[0])) + 'px'; e.style.top = Math.max(40, p[1]) + 'px'; setTimeout(function () { e.remove(); }, 1500); }
+  function beside(p) { return [p[0] + (p[0] < innerWidth / 2 ? 84 : -84), p[1]]; }   // next to a figure, never over its face
   function mid(el) { var r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }
   function place(s) { return mid(s ? document.querySelector('[data-seat="' + s + '"]') || $('#seats') : $('[data-seat="0"]')); }
   function fly(from, to, html) { var e = document.createElement('div'); e.className = 'fly'; e.innerHTML = html; $('#pops').appendChild(e); var f = function (p, k) { return 'translate(' + (p[0] - 24) + 'px,' + (p[1] - 29) + 'px) scale(' + k + ')'; }, ms = matchMedia('(prefers-reduced-motion:reduce)').matches ? 1 : 430 / TB.speed; if (!e.animate) { e.remove(); return Promise.resolve(); } return e.animate([{ transform: f(from, 1) }, { transform: f([(from[0] + to[0]) / 2, (from[1] + to[1]) / 2 - 30], 1.15), offset: .5 }, { transform: f(to, .6) }], { duration: ms, easing: 'ease-in-out' }).finished.then(function () { e.remove(); }, function () { e.remove(); }); }
@@ -22,15 +23,15 @@ window.PDG = (function () { 'use strict';
       else if (e.e === 'lay') { tell(t); H.p[s].nap = { at: e.at, side: e.side }; await TB.lay(s, e.at, e.side); D.draw(H, false); }
       else if (e.e === 'bet') { tell(t); H[e.on].push({ s: s }); if (me) H.p[0].hand = G.p[0].hand.slice(); await TB.bet(e.on, s); D.draw(H, false); }
       else if (e.e === 'partner') { tell(t); H.p[s].mate = e.with; H.p[e.with].mate = s; PDS.play('bell'); D.draw(H, false); }
-      else if (e.e === 'shake') { tell(W.say({ e: 'cup', seat: s })); await TB.shake(e); alive(g); tell(t); H.p[s].shakes++; if (me) pop('+1 when the leg ends', place(0), 'good'); H.out.push({ d: e.die, n: e.n, light: e.face === 'light' }); D.draw(H, false); await rest(e.die === 5 ? 700 : 500, g); }
+      else if (e.e === 'shake') { tell(W.say({ e: 'cup', seat: s })); await TB.shake(e); alive(g); tell(t); H.p[s].shakes++; if (me) pop('+1 when the leg ends', mid($('#row1')), 'good'); H.out.push({ d: e.die, n: e.n, light: e.face === 'light' }); D.draw(H, false); await rest(700, g); }
       else if (e.e === 'waffle') { tell(t); pop('back!', TB.head(e.who)); await rest(1000, g); }
       else if (e.e === 'move') { if (e.why === 'die' && e.carries.length) tell(W.say({ e: 'carry', who: e.who, carries: e.carries })); await TB.move(e); alive(g); H.track = TB.track(); D.draw(H, false); }
-      else if (e.e === 'napkin') { tell(t); var p = TB.at(e.at, .8); p[0] += p[0] < innerWidth / 2 ? 84 : -84; pop('+1 for ' + (e.owner ? W.P(e.owner) : 'you'), p, 'good'); await rest(650, g); }
+      else if (e.e === 'napkin') { tell(t); var p = TB.at(e.at, .8); p = beside(p); pop('+1 for ' + (e.owner ? W.P(e.owner) : 'you'), p, 'good'); await rest(650, g); }
       else if (e.e === 'pay' && e.why === 'napkin') { H.p[e.seat].coins = e.coins; PDS.play('coin'); D.draw(H, false); document.querySelector('[data-seat="' + e.seat + '"]').classList.add('hit'); }
-      else if (e.e === 'cross') { tell(t); PDS.play('bell'); await rest(1100, g); }
+      else if (e.e === 'cross') { tell(t); PDS.play('bell'); await rest(1100, g); var f = lead(H.track); if (e.way === 'finish' && f !== e.who) { tell('Watch ' + W.R(f) + ' win, riding on ' + W.R(e.who) + '!'); await rest(1300, g); } }
       alive(g);
     }
-    if (ev.some(function (e) { return e.e === 'shake'; })) { await TB.keep(); alive(g); var l = lead(H.track); if (l !== before) { TB.mood((function (o) { o[l] = 'up'; o[before] = 'down'; return o; })({})); if (!ev.some(function (e) { return e.e === 'cross'; })) { var mineToo = H.p[0].tickets.some(function (t) { return t.c === l; }); pop(W.R(l) + ((H.track.find(function (q) { return q.indexOf(l) >= 0; }) || '').search(/[0-4]/) < (H.track.find(function (q) { return q.indexOf(l) >= 0; }) || '').indexOf(l) ? ' leads from the top' : ' leads') + (mineToo ? ': yours!' : '!'), TB.head(l), mineToo ? 'good' : ''); } } }
+    if (ev.some(function (e) { return e.e === 'shake'; })) { await TB.keep(); alive(g); var l = lead(H.track); if (l !== before) { TB.mood((function (o) { o[l] = 'up'; o[before] = 'down'; return o; })({})); if (!ev.some(function (e) { return e.e === 'cross'; })) { var q = H.track.find(function (q) { return q.indexOf(l) >= 0; }), under = q.slice(0, q.indexOf(l)).replace(/[56]/g, '').slice(-1), mineToo = H.p[0].tickets.some(function (t) { return t.c === l; }); pop(W.R(l) + ' leads' + (under ? ', on ' + W.R(+under) : '') + (mineToo ? ': yours!' : '!'), beside(TB.head(l)), mineToo ? 'good' : ''); } } }
   }
   function backs(H) { TB.mine(H.p[0].tickets.map(function (t) { return t.c; })); }   // my racers glow at their feet
   function took(s, e) { var q = place(s), b = document.createElement('div'); b.className = 'took'; b.innerHTML = W.img(e.c) + '+' + e.v; b.style.left = q[0] + 'px'; b.style.top = q[1] + 26 + 'px'; $('#pops').appendChild(b); setTimeout(function () { b.remove(); }, 1100 / TB.speed); }   // for a second one sees which ticket went there
@@ -38,7 +39,7 @@ window.PDG = (function () { 'use strict';
     var g = gen, was = JSON.parse(JSON.stringify(G)), me = G.turn === 0; my = false; busy = true; TB.light([]); if (me) TB.speed = PDT.speed(); D.set('act');
     var ev = E.act(G, x); ev.forEach(function (e) { if (e.e === 'pay') sum[e.seat][{ leg: 'ticket', napkin: 'nap', bet: 'race' }[e.why]] += e.n; if (e.e === 'pay' && e.why === 'napkin') sum[e.seat].leg = (sum[e.seat].leg || 0) + e.n; }); if (me) seen = []; seen.push({ ev: ev, was: was }); save(); D.draw(was, false);
     try {
-      await show(ev, was, g); if (!me) await rest(x.a === 'shake' ? 900 : 1100, g);
+      await show(ev, was, g); if (!me) await rest(x.a === 'shake' ? 900 : 800, g);
       var L = ev.find(function (e) { return e.e === 'legend'; });
       if (L) { await count(ev, g); if (G.phase === 'over') return; }
       next(g);
@@ -47,9 +48,9 @@ window.PDG = (function () { 'use strict';
   async function count(ev, g) {
     var over = G.phase === 'over', q0 = seen.length && seen[seen.length - 1], ran = q0 ? q0.was.out.map(function (o) { return o.d; }).concat(ev.filter(function (e) { return e.e === 'shake'; }).map(function (e) { return e.die; })) : [], stay = ran.length === 5 ? [0, 1, 2, 3, 4, 5].find(function (d) { return ran.indexOf(d) < 0; }) : null, m = {}, L = ev.find(function (e) { return e.e === 'legend'; });
     m[L.rank[0]] = 'up'; m[L.rank[4]] = 'down'; TB.mood(m); D.line('Count your coins: ' + (over ? 'the race' : 'the leg') + ' is over.'); PDS.play('bell'); await rest(1300, g); $('#pops').innerHTML = '';
-    var H = JSON.parse(JSON.stringify(G)); await PDC.leg(ev, H, { nap: sum.map(function (q) { return q.leg || 0; }), go: over ? 'Open the race bets' : 'Next leg', stay: stay }); alive(g); seen = []; sum.forEach(function (q) { q.leg = 0; }); if (!over) save();
+    var H = JSON.parse(JSON.stringify(G)); if (q0) H.p.forEach(function (p, i) { p.coins = q0.was.p[i].coins; }); ev.forEach(function (e) { if (e.e === 'pay' && e.why !== 'bet') H.p[e.seat].coins = e.coins; }); D.draw(H, false); await PDC.leg(ev, H, { nap: sum.map(function (q) { return q.leg || 0; }), go: over ? 'Open the race bets' : 'Next leg', stay: stay }); alive(g); seen = []; sum.forEach(function (q) { q.leg = 0; }); if (!over) save();
     if (over) { await PDC.open(ev, G, function (ms) { return TB.wait(ms / 1000); }); alive(g); D.draw(G, false); var first = cfg.first; if (first) PDF.finished(); var a = await PDC.end(G, sum, first); alive(g); a === 'again' ? PDT.begin(first ? null : cfg) : PDT.open(); return; }
-    TB.newleg(); TB.mood({}); TB.mine(); D.draw(G, false); if (cfg.first) { await PDF.stage(G.leg); alive(g); } if (G.turn) { D.line('Watch ' + W.P(G.turn) + ' begin this leg.'); await rest(1100, g); }
+    TB.newleg(); TB.mood({}); TB.mine(); D.draw(G, false); if (cfg.first) { await PDF.stage(G.leg); alive(g); } if (cfg.first && G.leg === 5) { D.line('Watch the race: all lessons are done.'); await rest(1500, g); } if (G.turn) { D.line('Watch ' + W.P(G.turn) + ' begin this leg.'); await rest(1100, g); }
   }
   function next(g) { alive(g); busy = false; D.draw(G, G.turn === 0); G.turn === 0 ? mine() : rival(g); }
   function mine() { my = true; TB.speed = PDT.speed(); D.set('act'); D.again(seen.some(function (q) { return q.was.turn !== 0; })); D.draw(G, true); D.line(D.ask()); PDS.play('turn'); }
@@ -68,15 +69,15 @@ window.PDG = (function () { 'use strict';
     if (d.slip != null) return ticket(+d.slip);
     if (d.at != null) return spot(+d.at); if (d.hand != null) { PDS.play('tap'); return mode('race', { c: +d.hand }); } if (d.mate != null) { PDS.play('tap'); return mode('partner', { s: +d.mate }); }
     PDS.play('tap'); switch (d.a) {
-      case 'back': return u.mode === 'ticket' ? mode('bet') : u.mode === 'napkin' && u.at ? mode('napkin') : u.mode === 'race' && u.c != null ? mode('race') : u.mode === 'partner' && u.s ? mode('partner') : mode('act'); case 'bet': return mode('bet'); case 'again': return again(); case 'take': return act({ a: 'ticket', c: u.c }); case 'shake': return act({ a: 'shake' }); case 'napkin': return mode('napkin'); case 'syrup': case 'crumbs': return act({ a: 'napkin', at: u.at, side: d.a });
-      case 'race': return mode('race'); case 'first': case 'last': return act({ a: 'bet', on: d.a, c: u.c }); case 'pair': return act({ a: 'partner', s: u.s });
+      case 'back': return u.mode === 'ticket' ? mode('bet') : u.mode === 'napkin' && u.at ? mode('napkin') : u.mode === 'race' && u.c != null ? mode('race') : u.mode === 'partner' && u.s ? mode('partner') : mode('act'); case 'bet': return mode('bet'); case 'again': return again(); case 'take': return act({ a: 'ticket', c: u.c }); case 'shake': return act({ a: 'shake' }); case 'napkin': case 'race': return cfg.first ? PDF.before(d.a).then(function () { if (my) mode(d.a); }) : mode(d.a); case 'syrup': case 'crumbs': return act({ a: 'napkin', at: u.at, side: d.a });
+      case 'first': case 'last': return act({ a: 'bet', on: d.a, c: u.c }); case 'pair': return act({ a: 'partner', s: u.s });
       case 'partner': return mode('partner'); }
   }
   function ticket(c) { if (G.tickets[c] >= E.VAL.length) return D.no('Pick another: ' + W.R(c) + ' is sold out.'); PDS.play('tap'); mode('ticket', { c: c }); }
   function spot(i) { if (E.legal(G).some(function (x) { return x.a === 'napkin' && x.at === i; })) { PDS.play('cloth'); return mode('napkin', { at: i }); }
     D.no(i === 1 ? 'Keep slice 1 free.' : G.track[i] ? 'Pick another: a racer stands there.' : 'Pick another: napkins never lie together.'); }
   function hurry() { TB.speed = PDT.speed() * 3; }
-  function seat(s) { if (PDC.isOpen()) return; var p = G.p[s], t = p.tickets; PDC.win({ x: 1, k: t.length || p.shakes ? 'This leg would pay ' + W.signed(D.worth(p, E.rank(G.track))) + ' now' : '', t: W.P(s) + ': ' + W.coin(p.coins), b: '<div class="sum"><div class="r">' + W.who(s) + 'Tickets<div class="it">' + (t.length ? t.map(function (t) { return '<span>' + W.img(t.c) + t.v + '</span>'; }).join('') : 'none') + '</div></div><div class="r"><i></i>Shakes<div class="it">' + p.shakes + '</div></div><div class="r"><i></i>Napkin<div class="it">' + (p.nap ? p.nap.side + ' on ' + p.nap.at : 'not laid') + '</div></div><div class="r"><i></i>Race<div class="it">' + (s ? (5 - p.hand.length) + ' of 5 cards laid' : D.laid() || 'no card laid') + '</div></div></div>' + (p.mate != null ? '<p>Partner this leg: ' + W.P(p.mate) + '.</p>' : ''), f: [['x', 'Back to the table']] }); }
+  function seat(s) { if (PDC.isOpen()) return; var p = G.p[s], t = p.tickets; PDC.win({ x: 1, k: t.length || p.shakes ? 'This leg would pay ' + W.signed(D.worth(p, E.rank(G.track))) + ' now' : '', t: W.P(s) + ': ' + W.coin(p.coins), b: '<div class="sum"><div class="r">' + W.who(s) + 'Bets<div class="it">' + (t.length ? t.map(function (t) { return '<span>' + W.img(t.c) + t.v + '</span>'; }).join('') : 'none') + '</div></div><div class="r"><i></i>Shakes<div class="it">' + p.shakes + '</div></div><div class="r"><i></i>Napkin<div class="it">' + (p.nap ? p.nap.side + ' on ' + p.nap.at : 'not laid') + '</div></div><div class="r"><i></i>Race<div class="it">' + (s ? (5 - p.hand.length) + ' of 5 race bets, hidden' : D.laid() || 'no race bet') + '</div></div></div>' + (p.mate != null ? '<p>Partner this leg: ' + W.P(p.mate) + '.</p>' : ''), f: [['x', 'Back to the table']] }); }
   var drag = null;
   function wire() {
     $('#dock').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) touch(b); }); $('#seats').addEventListener('click', function (e) { var b = e.target.closest('[data-seat]'); if (b) touch(b); }); $('#spots').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { e.stopPropagation(); touch(b); } });
