@@ -7,6 +7,6 @@
 | Phones: light of still things baked into one 2K to 4K picture per place, costs nothing per frame; light points and a surroundings picture for moving things; no live bounce light | [guide to light](https://threejsresources.com/guides/global-illumination) |
 | Light, often a captured studio surroundings picture, separates "render" from "model"; live global light on middling phones out of reach | [four routes](https://www.utsubo.com/blog/photorealistic-3d-web-product-visualization-guide), sellers of such work |
 | Free scans of surfaces, skies, street things: allowed in a sold game and public repo without naming the source; no people | [licence 1](https://polyhaven.com/license), [licence 2](https://docs.ambientcg.com/license/) |
-**For us:** baked light is right (briefs nightrun-live, others-live). Surfaces, sky light and small street things from scans: the OWNER decides; until his yes CODE ONLY stays (29 Dec 01:33). His example is code only and real, but needs seconds for each picture.
+**For us:** the owner allowed scans and Blender on 29 Dec 02:05. Baked light stays right. First proof: one Nightrun street with scans beside the same with code (briefs/nightrun-live.md, round 2).
 **Not found:** times on a real phone, sizes in megabytes, a side by side of code against scans.
 Back to [3D look](README.md).
