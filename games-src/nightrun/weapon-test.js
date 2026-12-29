@@ -66,6 +66,8 @@ const T = ({ a, b, L }) => {
       wp.eq = id ? [id, null] : [null, null]; wp._fk = null; if (id) wp.perm(id, L); wp.reset(); wp.sync();
       const G = () => m.G, P = m.P, dum = []; const DX = 200 + ({ orbit: 55, storm: 50, flame: 100 }[id] || 150); for (const dy of [-80, -40, 0, 40, 80]) dum.push({ type: 'drone', dummy: 1, x: DX, y: 270 + dy, r: 16, hp: 1e6, max: 1e6, hq: 1e6, flash: 0, t: 0, bf: 99, bn: 0, gr: 0, tin: 0, by: 270 + dy });
       let dealt = 0; const dt = 1 / 60;
+      // the game gives every new foe its hull by stage and ship (1e6 became 7 to 20, or more than 1e6) in its first picture: that is no damage of mine, so the dummies are taken in first and get their hull back before anything is counted
+      G().en = dum.slice(); G().eb = []; G().pb = []; m.step(dt); for (const d of dum) { d.hp = d.max = d.hq = 1e6; }
       for (let i = 0; i < Math.round(secs * 60); i++) {
         if (m.SH.active) m.SH.close(); P.hp = P.max; P.x = 200; P.y = 270 + 50 * Math.sin(i / 60 * 1.6);
         G().en = G().en.filter(e => e.dummy); G().eb = []; for (const d of dum) if (!G().en.includes(d)) G().en.push(d);
