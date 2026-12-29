@@ -71,7 +71,7 @@ function wreck(){const K=kit(11),{R,put,box,tube,lathe,skin,plate,bolt,V}=K,L=4.
  // boot lid, tail, nose panel
  const TX=(x,t)=>{const k=mix(9.75,14.25,t);return k<=12?S(x,k,1):S(x,24-k,-1);},UP=()=>[0,1,0];
  plate(TX,-L/2+.16,deck-.02,0,1,12,18,10,UP);
- put([cowl+.03,belt-.005,0],0,0,.30,()=>put([-cowl-.03,-belt+.005,0],0,0,0,()=>plate(TX,cowl+.045,L/2-.20,.02,.98,16,20,10,UP,{lift:.02,thick:.035,dent:(p,u,v)=>.030*sin(PI*u)*sin(v*9.5+u*3)-.045*u*u*(v>.55?1:.2)})));
+ put([cowl+.03,belt-.005,0],0,0,.30,()=>put([-cowl-.03,-belt+.005,0],0,0,0,()=>plate(TX,cowl+.045,L/2-.20,.02,.98,16,20,10,UP,{lift:.02,thick:.055,dent:(p,u,v)=>.030*sin(PI*u)*sin(v*9.5+u*3)-.045*u*u*(v>.55?1:.2)})));
  for(const s of[-1,1])tube([[cowl+.05,belt-.03,s*.60],[cowl+.30,belt+.02,s*.61],[cowl+.42,belt+.075,s*.60]],.011,13,6);   // hinges
  tube([[1.95,.80,-.45],[1.62,1.10,-.40]],.007,13,5);
  // engine in the open bay: block, cover, belts, battery, hoses, burnt cables
@@ -92,7 +92,7 @@ function wreck(){const K=kit(11),{R,put,box,tube,lathe,skin,plate,bolt,V}=K,L=4.
  const RH=1.43,fx=.36,rx=-1.02,wb=.80,wt=.62,sag=(x,z)=>-.055*max(0,1-pow((x+.10)/.62,2))*max(0,1-pow(z/.55,2))-.012*sin(x*9+z*5);
  const rail=s=>t=>[mix(fx,rx,t),RH-.035+.022*sin(PI*t),s*(wt+.012*sin(PI*t))];
  const post=(a,b,w,d,m=10)=>{const u=nrm(sub(b,a)),n=8,sN=sign(a[2])||1;for(const[q,mm]of[[0,m]])skin((t,v)=>{const p=add(a,sub(b,a),t),g=v*2*PI,c=cos(g),e=sin(g);const lat=nrm(cross(u,[0,0,sN])),nn=[0,0,sN];return add(add(p,lat,sign(c)*pow(abs(c),.55)*w),nn,sign(e)*pow(abs(e),.55)*d+.03*sin(PI*t));},n,12,mm,p=>{const t=cl(dot(sub(p,a),u)/hypot(...sub(b,a)),0,1);return sub(p,add(a,sub(b,a),t));});};
- for(const s of[-1,1]){const T=rail(s);post([cowl+.06,belt-.02,s*wb],T(0),.030,.026);post([.03,belt-.02,s*(wb+.045)],T(.40),.042,.022);post([-1.30,belt-.02,s*wb],T(.97),.085,.026);tube([0,.12,.25,.4,.55,.7,.85,1].map(T),.030,10,8);tube([[cowl+.02,belt+.006,s*(wb+.055)],[.4,belt+.012,s*(wb+.072)],[-.5,belt+.012,s*(wb+.072)],[-1.32,belt+.006,s*(wb+.045)]],.014,12,6);
+ for(const s of[-1,1]){const T=rail(s);post([cowl+.06,belt-.02,s*wb],T(0),.040,.032);post([.03,belt-.02,s*(wb+.045)],T(.40),.052,.028);post([-1.30,belt-.02,s*wb],T(.97),.085,.026);tube([0,.12,.25,.4,.55,.7,.85,1].map(T),.030,10,8);tube([[cowl+.02,belt+.006,s*(wb+.055)],[.4,belt+.012,s*(wb+.072)],[-.5,belt+.012,s*(wb+.072)],[-1.32,belt+.006,s*(wb+.045)]],.014,12,6);
   // teeth of glass along the sills, a hanging mirror
   const Q=kit(60+s);for(let i=0;i<34;i++){const x=mix(-1.16,.84,i/34),h=Q.r()<.55?Q.R(.015,.06):Q.R(.05,.19);if(abs(x-.03)<.06||Q.r()<.25)continue;const y=belt+.01,z=s*(wb+.05),w=.062,q=[x+w*Q.R(.2,.8),y+h,z-s*h*.35],n=[0,.35,s];V([x,y,z],n,14,.5);V([x+w,y,z],n,14,.5);V(q,n,14,1);}
   put([.80,belt+.03,s*(wb+.13)],s*.4,0,s>0?-.5:.1,()=>{box([0,.035,0],[.035,.055,.085],11,.02);box([-.035,.035,0],[.004,.044,.072],15,.003);box([0,-.02,-s*.06],[.018,.02,.05],11);});}
@@ -104,7 +104,7 @@ function wreck(){const K=kit(11),{R,put,box,tube,lathe,skin,plate,bolt,V}=K,L=4.
  box([-.2,.44,0],[1.15,.02,.66],16,.004);put([.78,.90,0],0,0,.15,()=>box([0,0,0],[.13,.075,.70],11,.03));put([.60,.93,.36],0,0,1.15,()=>{const a=[];for(let i=0;i<=18;i++){const t=i/18*2*PI;a.push([cos(t)*.185,0,sin(t)*.185]);}tube(a,.011,11,6,false);tube([[-.18,0,0],[.18,0,0]],.009,11,5);tube([[0,0,0],[0,-.22,0]],.014,13,6);});
  for(const z of[-.36,.36])for(const x0 of[.12,-.86]){const w=.22;for(const[a,b]of[[[x0+.20,.62],[x0-.22,.60]],[[x0-.22,.60],[x0-.38,1.13]]]){for(const q of[-1,1])tube([[a[0],a[1],z+q*w],[b[0],b[1],z+q*w]],.012,13,6);for(let i=0;i<=4;i++){const t=i/4,x=mix(a[0],b[0],t),y=mix(a[1],b[1],t),p=[];for(let j=0;j<=10;j++)p.push([x+.014*sin(j*2.6),y+.014*cos(j*2.6),z-w+2*w*j/10]);tube(p,.005,13,3,false);}}tube([[x0-.38,1.13,z-w],[x0-.40,1.17,z],[x0-.38,1.13,z+w]],.012,13,6);}
  // 5 wheels: three rims with tyres burnt to rags, the near front one stands on its rim
- for(const w of[wF,wR])for(const s of[-1,1]){const flat=w===wF?1:s>0?.55:.35,wd=.105;put([w,RW,s*(W/2-.12)],0,s>0&&w===wF?.10:0,0,()=>{const N=LO?10:30,pr=[[.60,-1,12],[.94,-1,12],[1,-.70,12],[1.005,-.2,12],[1.005,.2,12],[1,.70,12],[.94,1,12],[.66,1.02,12],[.64,.92,13],[.60,.62,13],[.50,.42,11],[.26,.52,13],[.20,.80,13],[0,.82,13]],P=(q,j)=>{const a=j/N*2*PI;let r=q[0]*RW,x=cos(a)*r,y=sin(a)*r,z=q[1]*wd;if(q[2]===12&&q[0]>.62){const dn=max(0,-sin(a)),k=flat*pow(dn,2.2),g=-RW*(1-.26*flat);z*=1+.55*k;x*=1+.16*k;y=max(y,g+.010*q[0]);r=1;if(q[0]>.9)y+=.012*sin(j*2.7)*flat*(1-dn);}return[x,y,s*z];};
+ for(const w of[wF,wR])for(const s of[-1,1]){const flat=w===wF?1:s>0?.55:.35,wd=.105;put([w,RW,s*(W/2-.12)],0,s>0&&w===wF?.10:0,0,()=>{const N=LO?10:40,pr=[[.60,-1,12],[.94,-1,12],[1,-.70,12],[1.005,-.2,12],[1.005,.2,12],[1,.70,12],[.94,1,12],[.66,1.02,12],[.64,.92,13],[.60,.62,13],[.50,.42,11],[.26,.52,13],[.20,.80,13],[0,.82,13]],P=(q,j)=>{const a=j/N*2*PI;let r=q[0]*RW,x=cos(a)*r,y=sin(a)*r,z=q[1]*wd;if(q[2]===12&&q[0]>.62){const dn=max(0,-sin(a)),k=flat*pow(dn,2.2),g=-RW*(1-.26*flat);z*=1+.55*k;x*=1+.16*k;y=max(y,g+.010*q[0]);r=1;if(q[0]>.9)y+=.012*sin(j*2.7)*flat*(1-dn);}return[x,y,s*z];};
    for(let i=0;i+1<pr.length;i++)for(let j=0;j<N;j++){const a=P(pr[i],j),b=P(pr[i+1],j),c=P(pr[i+1],j+1),d=P(pr[i],j+1);let n=nrm(cross(sub(c,a),sub(d,b)));const m=[(a[0]+c[0])/2*(pr[i][0]>.9?1:.1),(a[1]+c[1])/2*(pr[i][0]>.9?1:.1),s*(pr[i][1]>0&&i>4?1:i<1?-1:0)*(pr[i][0]>.9?.02:1)];if(dot(n,m)<0)n=n.map(k=>-k);quad4(a,b,c,d,n,pr[i][2],i>7&&i<10?-.4:0);}
    for(let i=0;i<5;i++)put([0,0,0],0,0,i*2*PI/5,()=>{box([RW*.42,0,s*wd*.60],[RW*.19,.026,.012],13,.007);bolt([RW*.13,.045,s*wd*.80],[0,0,s],.010,13);});});}
  function quad4(a,b,c,d,n,m,e){K.quad(a,b,c,d,n,n,n,n,m,[e,e,e,e]);}
@@ -116,14 +116,14 @@ function wreck(){const K=kit(11),{R,put,box,tube,lathe,skin,plate,bolt,V}=K,L=4.
 /* ---------- the barrier one jumps: boards on iron trestles. z = its length; o = {len, posts: [z], lean} ---------- */
 function barrier(o){const K=kit(23),{R,r,put,box,tube,bolt,quad,lathe}=K,H=o.len/2;
  // a board: cut section swept along, with chips out of its edges, a slow bend and a crack at one end
- const board=(z0,z1,y,h,x,m,sd)=>{const Q=kit(sd),n=LO?2:Math.max(4,Math.round((z1-z0)/.07)),t=.014,b=.005,tw=Q.R(-.02,.02),sec=[[-1,-1,0],[-1,1,1],[0,1,2],[1,1,3],[1,-1,4],[0,-1,5]],rows=[];
-  for(let i=0;i<=n;i++){const u=i/n,z=mix(z0,z1,u),cu=Q.r()<.13?Q.R(.006,.022):0,cd=Q.r()<.13?Q.R(.006,.020):0,yy=y+.010*sin(u*PI)*(sd%2?-1:1)+.004*sin(z*3+sd),xx=x+.008*sin(z*2.1+sd),w=tw*(u-.5);rows.push([[-t,-h/2+b+cd],[-t,h/2-b-cu],[-t+b,h/2-cu],[t-b,h/2-cu],[t,h/2-b-cu],[t,-h/2+b+cd],[t-b,-h/2+cd],[-t+b,-h/2+cd]].map(([a,c])=>[xx+a+c*w,yy+c,z]));}
+ const board=(z0,z1,y,h,x,m,sd)=>{const Q=kit(sd),n=LO?2:Math.max(4,Math.round((z1-z0)/.07)),t=.020,b=.005,tw=Q.R(-.02,.02),sec=[[-1,-1,0],[-1,1,1],[0,1,2],[1,1,3],[1,-1,4],[0,-1,5]],rows=[];
+  for(let i=0;i<=n;i++){const u=i/n,z=mix(z0,z1,u),cu=Q.r()<.05?Q.R(.008,.024):0,cd=Q.r()<.05?Q.R(.008,.022):0,yy=y+.005*sin(u*PI)*(sd%2?-1:1),xx=x+.008*sin(z*2.1+sd),w=tw*(u-.5);rows.push([[-t,-h/2+b+cd],[-t,h/2-b-cu],[-t+b,h/2-cu],[t-b,h/2-cu],[t,h/2-b-cu],[t,-h/2+b+cd],[t-b,-h/2+cd],[-t+b,-h/2+cd]].map(([a,c])=>[xx+a+c*w,yy+c,z]));}
   const N=[[-1,0,0],[-.7,.7,0],[0,1,0],[.7,.7,0],[1,0,0],[.7,-.7,0],[0,-1,0],[-.7,-.7,0]];for(let i=0;i<n;i++)for(let j=0;j<8;j++){const a=rows[i][j],c=rows[i][(j+1)%8],d=rows[i+1][(j+1)%8],e=rows[i+1][j],q=j%2?1:0,s=N[j],w=[q,q,q,q];quad(a,c,d,e,s,s,s,s,m,w);}
   for(const[k,s]of[[0,-1],[n,1]]){const p=rows[k],c=[x,y,p[0][2]];for(let j=0;j<8;j++){K.V(c,[0,0,s],17);K.V(p[j],[0,0,s],17,.3);K.V(p[(j+1)%8],[0,0,s],17,.3);}}};
  const J=o.posts[1]*.98;board(-H+.02,J-.008,.66,.20,-.030,18,31);board(J+.006,H-.02,.655,.20,-.030,18,34);board(-H+.05,o.posts[2]+.12,.31,.14,-.028,18,37);board(o.posts[2]+.13,H-.06,.302,.14,-.028,18,40);
  for(const z of o.posts){const q=z+R(-.02,.02);for(const s of[-1,1]){const a=atan2(.23,.80)*s;put([s*.125,.415,q],0,0,a,()=>{box([0,0,-.016],[.020,.405,.0025],13,.002);box([s*.018,0,.004],[.0025,.405,.020],13,.002);});box([s*.245,.018,q],[.075,.018,.055],24,.008);bolt([s*.235,.036,q],[0,1,0],.007,13);}
   box([0,.145,q-.02],[.175,.012,.0025],13,.002);put([.012,.80,q],PI/2,0,0,()=>lathe([[0,-.035,13],[.013,-.035,13],[.013,.035,13],[0,.035,13]],10));
-  for(const[y,d]of[[.70,.05],[.61,-.05],[.33,.03],[.285,-.03]])bolt([-.046,y,q+d],[-1,0,0],.008,13);box([-.012,.655,q],[.004,.11,.030],13,.003);}
+  for(const[y,d]of[[.70,.05],[.61,-.05],[.33,.03],[.285,-.03]])bolt([-.052,y,q+d],[-1,0,0],.008,13);box([-.012,.655,q],[.004,.11,.030],13,.003);}
  // a warning lamp at both ends: battery box, clamp, ribbed glass in a ring, a small core
  for(const z of[o.posts[0],o.posts[3]])put([-.005,.80,z],.05*sign(z),0,.04,()=>{box([0,.052,0],[.038,.050,.062],22,.008);box([-.040,.055,.0],[.003,.030,.040],24,.003);box([0,-.01,0],[.046,.018,.030],13,.004);put([0,.170,0],0,0,PI/2,()=>{lathe([[.055,-.034,22],[.078,-.034,22],[.084,-.026,22],[.084,.026,22],[.078,.034,22],[.066,.034,22],[.064,.030,21,.03],[.056,.040,21,.15],[.036,.050,21,.45],[.018,.053,21,.73],[0,.054,21,1]],24);lathe([[0,-.054,21,1],[.018,-.053,21,.73],[.036,-.050,21,.45],[.056,-.040,21,.15],[.064,-.030,21,.03],[.066,-.034,22]],24);});tube([[0,.10,.055],[.0,.27,.075],[0,.275,0],[0,.27,-.075],[0,.10,-.055]],.0045,13,5);});
  return K.done();}
@@ -146,9 +146,9 @@ function crate(){const K=kit(41),{R,box,put,bolt,tube,lathe}=K;box([0,.37,0],[.3
   for(const x of[-.345,.345]){box([x,.37,s*.348],[.040,.365,.012],25,.004);for(const y of[.06,.68])for(const q of[-.016,.016])bolt([x+q,y+q,s*.360],[0,0,s],.006,13);}
   put([0,.37,s*.350],0,0,.72,()=>box([0,0,0],[.40,.036,.010],25,.004));}
  for(let i=0;i<5;i++)put([0,.735,-.27+i*.135],0,0,R(-.008,.008),()=>box([0,R(-.003,.003),0],[.405,.011,.0625],25,.004));
- for(const x of[-.24,.24]){for(const s of[-1,1])box([x,.37,s*.366],[.026,.375,.0025],13,.001);box([x,.749,0],[.026,.0025,.368],13,.001);for(const s of[-1,1])for(const y of[.13,.37,.62])bolt([x,y,s*.3685],[0,0,s],.007,13);}
- for(const x of[-.40,.40])for(const z of[-.345,.345])for(const y of[.035,.72]){box([x,y,z],[.034,.034,.034],13,.004);}
- box([0,.60,.372],[.060,.050,.012],13,.004);box([0,.52,.392],[.040,.036,.014],26,.006);tube([[-.024,.55,.392],[-.024,.592,.392],[0,.612,.392],[.024,.592,.392],[.024,.55,.392]],.0065,13,7);put([0,.52,.407],PI/2,0,0,()=>lathe([[0,.002,11],[.009,.002,11],[.010,0,13]],10));
+ for(const x of[-.24,.24]){for(const s of[-1,1])box([x,.37,s*.367],[.026,.375,.004],11,.002);box([x,.750,0],[.026,.004,.369],11,.002);for(const s of[-1,1])for(const y of[.13,.37,.62])bolt([x,y,s*.3685],[0,0,s],.007,13);}
+ for(const x of[-.40,.40])for(const z of[-.345,.345])for(const y of[.035,.72]){box([x,y,z],[.030,.034,.030],11,.004);}
+ box([0,.60,.372],[.060,.050,.012],11,.004);box([0,.52,.392],[.040,.036,.014],26,.006);tube([[-.024,.55,.392],[-.024,.592,.392],[0,.612,.392],[.024,.592,.392],[.024,.55,.392]],.0065,13,7);put([0,.52,.407],PI/2,0,0,()=>lathe([[0,.002,11],[.009,.002,11],[.010,0,13]],10));
  for(const x of[-.3,.3])box([x,.012,0],[.045,.014,.33],17,.004);
  for(const s of[-1,1])tube([[s*.405,.50,-.10],[s*.44,.46,-.08],[s*.45,.44,0],[s*.44,.46,.08],[s*.405,.50,.10]],.010,27,6);
  return K.done();}
