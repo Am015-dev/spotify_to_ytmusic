@@ -15,7 +15,7 @@
 14. No phone measured: speed and memory; 2.5 times as heavy as the old avenue at the lightest step | counted by code and in software only | on the lightest step: no wet mirror, fewer light lookups along the walls, thin houses from nearer; then the owner's phone with `&fps=1`
 
 # Open after NR-STREET (13 above is done: five pieces): words of the judges | tried | next way
-1. "ship: evenly lit ... a sticker on the picture" (all seven) | light of the real signs, engine fire on the road, shadow in the shape of the ship (the shadow after the last judge) | fresh judge first; then calmer hull texture and a mirror of THIS street: `env()` in `film/avenue-real.js` still mirrors the old avenue
+1. "ship: evenly lit ... a sticker on the picture" (in like words all eight) | light of the real signs, engine fire on the road, shadow in the shape of the ship (the shadow after the last judge) | fresh judge first; then calmer hull texture and a mirror of THIS street: `env()` in `film/avenue-real.js` still mirrors the old avenue
 2. "same wide, straight road; only the overhead objects change" | far bend, harbour without houses | a ramp up and down or a narrow stretch: the ground must leave y = 0, so the wet mirror has to follow
 3. "mustard blocks are flat boxes with pasted windows, cut off at a huge empty brick plain" (square) | ledges and piers | real house() fronts there instead of plain(), stalls nearer, people
 4. "the tower's right leg ends in a bare white line at the pavement, no visible foot" | blocks of stone under the legs | light on the feet from below, neon ends above the block
