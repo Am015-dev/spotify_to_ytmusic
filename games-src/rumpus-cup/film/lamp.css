@@ -54,3 +54,6 @@
 /* after a match the window lies low: the winners cheer on the raft above it */
 @media(max-width:899px){.lamp body[data-scr=after] #win:has(.gd){place-items:end center;padding-bottom:26px;background:linear-gradient(#34122600 45%,#1a0a14e6 62%)}}
 .lamp .own{position:absolute;left:0;right:0;top:-30px;font-size:14px;line-height:1.05;text-align:center;color:#cfe8a0;text-shadow:0 1px 3px #000,0 0 6px #000}
+/* a card is touched: only its own words stay, my shelf and the rival's line are pictures */
+@media(max-width:899px){.lamp [data-step=pick] #app:has(.pi.on) .fig span,.lamp [data-step=pick] #app:has(.pi.on) .knw.none{visibility:hidden}}
+.lamp .fig.mate span{background:#fbeed0}

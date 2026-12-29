@@ -7,7 +7,8 @@
    - The target (tgt) fires more often, the others less: who kills it first gets a pause. It is the one the picture marks (film/avenue-game.js).
    - Places are pixels of the game's field: x = depth (.13 m), y = across (.048 m). Room is measured in the picture (over, plan, apart). ---------- */
 if(AL.FAR){
-const FRM=window.FRM={TW:4.5,TF:2.2,REACH:795,PASS:8,is:!/[?&]forms=0/.test(location.search),CAP:innerWidth<innerHeight?5:4,WIDE:innerWidth>=innerHeight,k:0,n:0,t0:0,flip:1,tgt:null,tt:0,grp:null,list:[],log:[],
+// Nobody comes from behind (owner, 29 Dec 05:01: foes behind and beside his ship, "so close I can not shoot them"). PASS stays off; ?pass=1 to look at it.
+const FRM=window.FRM={TW:4.5,TF:2.2,REACH:795,PASS:/[?&]pass=1/.test(location.search)?8:1e9,is:!/[?&]forms=0/.test(location.search),CAP:innerWidth<innerHeight?5:4,WIDE:innerWidth>=innerHeight,k:0,n:0,t0:0,flip:1,tgt:null,tt:0,grp:null,list:[],log:[],
   /* name, hi = way in (metres up per metre still to go: over the roofs +, out of the traffic -), at(i, t) = place i after t seconds, atk = who attacks how */
   /* at(i, t, f, w): w = a wide screen; its camera sees the field flatter, so the places stand further apart to the side and there are four, not five */
   F:[{n:'wedge',hi:.15,at:(i,t,f,w)=>{const p=(w?[[530,333],[560,48],[560,492],[736,161]]:[[505,270],[560,55],[560,485],[745,372],[745,168]])[i];return[p[0],p[1]+18*Math.sin(t*.9)];},atk:'lead'},
