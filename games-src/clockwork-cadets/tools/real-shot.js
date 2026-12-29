@@ -9,6 +9,6 @@ const M = { choose: `GO((G,q)=>G.round===2&&q.k==='pick')`, bite: `AT((e,G)=>G.r
   if (opt('js')) console.log(JSON.stringify(await p.evaluate(opt('js'))));
   const snap = async f => { await p.screenshot({ path: path.join(av[0], f + '.png') }); }, st = () => p.evaluate(() => { const s = CC.board.look().stats(); return JSON.stringify([s.calls, s.tris, s.passes, s.w, s.h]); });
   if (opt('strip')) for (let i = 0; i < 8; i++) { await p.evaluate(d => { const l = CC.board.look(); l.mute = 0; l.step(d); l.mute = 1; }, +opt('dt', .1)); await snap(`strip-${opt('strip')}-${i}`); }
-  else if (opt('pass')) for (const n of opt('pass').split(',')) { await p.evaluate(n => { const l = CC.board.look(); l.mute = 0; l.pass(+n); }, n); await snap(`${av[1]}-${m}-pass${n}`); }
+  else if (opt('pass')) for (const n of opt('pass').split(',')) { await p.evaluate(n => { const l = CC.board.look(); l.mute = 0; l.off(+n); }, n); await snap(`${av[1]}-${m}-pass${n}`); }
   else { await p.evaluate(s => { const l = CC.board.look(); l.mute = 0; if (s) l.pass(12); else for (let i = 0; i < 4; i++) l.step(.3); }, slow); await snap(`${av[1]}-${m}`); }
   console.log(av[1], m, await st()); await b.close(); srv.close(); })().catch(e => { console.log('FAIL', e.message.slice(0, 500)); process.exit(1); });
