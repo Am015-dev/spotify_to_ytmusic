@@ -38,8 +38,9 @@ _FF.insert(_FF.index('avenue-game.js'),'avenue-shots.js')   # ?shots=2
 _FF.insert(_FF.index('street-set.js'),'street-cars-fire.js');_FF.insert(_FF.index('street-set.js'),'street-cars-solid.js')   # ?shot=1: burnt car, lamps, barrier
 _FF.insert(_FF.index('avenue-game.js'),'avenue-real.js')   # ?shot=1: walls, road, ship, fire with real surfaces
 _FF.insert(_FF.index('avenue-street.js'),'street-real-glsl.js')   # ?shot=1: one material language, the fire as a lamp
-_FF.insert(_FF.index('avenue-street.js'),'scan-ground/scan-ground.js')   # ?shot=1: photo surfaces, ?scan=0 = without
-_FF.insert(_FF.index('avenue-street.js'),'scan/scan.js')   # ?shot=1: scanned people; their data goes into scan/ beside the page
+_FF.insert(_FF.index('avenue-street.js'),'fit/ground/ground.js');_FF.insert(_FF.index('avenue-street.js'),'scan-ground/scan-ground.js');_FF.insert(_FF.index('avenue-street.js'),'scan-ground/props.js')   # ?shot=1: photo surfaces, ?scan=0 = without
+_FF.insert(_FF.index('avenue-street.js'),'fit/skin/skin-glsl.js');_FF.insert(_FF.index('avenue-street.js'),'scan/scan.js')   # ?shot=1: scanned people; their data goes into scan/ beside the page
+for _f in('measures','head','cloth','garments','people','hook'):_FF.insert(_FF.index('avenue-street.js'),'fit/people/'+_f+'.js')   # ?shot=1&fit=1: people built by code, no data beside the page
 FILMJS='<script>\n'+''.join(open(_FD+f,encoding='utf8').read()+'\n' for f in _FF)+'</script>\n'
 assert FILMJS.count('</script')==1
 out=rd('head.html')+FILMJS+rd('a.js')+"\n"+rd('songs.js')+"\n"+bg+"\n"+b+"\n"+dr+"\n"+rd('garage.js')+"\n"+rd('shop.js')+"\n"+rd('fx.js')+"\n"+rd('power.js')+"\n"+rd('story.js')+"\n"+rd('map.js')+"\n"+rd('athens.js')+"\n"+rd('dir.js')+"\n"+rd('paths.js')+"\n"+rd('upgrades.js')+"\n"+rd('up2.js')+"\n"+rd('perks2.js')+"\n"+rd('strategy.js')+"\n"+rd('art.js').replace('__ANIM__',ANIM)+"\n"+rd('ai.js')+"\n"+rd('meta.js')+"\n"+rd('ret.js')+"\n"+rd('fxwave.js')+"\n"+rd('arthooks.js')+"\n"+rd('flavor.js')+"\n"+rd('footart.js')+"\n"+rd('footen.js')+"\n"+rd('foot.js')+"\n"+rd('footstage.js')+"\n"+rd('streetlook.js')+"\n"+rd('footq.js')+"\n"+rd('leak.js')+"\n"+rd('zoo.js')+"\n"+rd('formations.js')+"\n"+rd('stagescripts.js')+"\n"+rd('remix.js')+"\n"+rd('variants.js')+"\n"+rd('scale.js')+"\n"+rd('powerups.js')+"\n"+rd('flow.js')+"\n"+rd('musicpack.js')+"\n"+rd('storydata.js')+"\n"+rd('tale.js')+"\n"+rd('stats.js')+"\n"+rd('feedback.js')+"\n"+rd('lab.js')+"\n"+rd('labassets.js')+"\n"+rd('labfull.js')+"\n"+rd('shapes.js')+"\n"+rd('hud.js')+"\n"+rd('uikit.js').replace('__BOSSANIM__',open(_ROOT+'games/mainhattan-nightrun/media/anim-boss.json').read().replace('\n','').replace(' ',''))+"\n"+rd('lagfix.js')+"\n"+rd('g.js')+"\n"+rd('wpx.js')+"\n"+rd('fair.js')+"\n"+rd('hard.js')+"\n"+rd('react.js')+"\n"+rd('armour.js')+"\n"+rd('reward.js')+"\n"+rd('choices.js')+"\n"+rd('bossmoves.js')+"\n"+rd('bossvis.js')+"\n"+rd('powlevels.js')+"\n"+rd('abilities.js')+"\n"+rd('forge.js')+"\n"+rd('inventory.js')+"\n"+rd('forgeui.js')+"\n"+rd('forgeone.js')+"\n"+rd('counter.js')+"\n"+rd('timing.js')+"\n"+rd('visible.js')+"\n"+rd('grit.js')+"\n"+rd('density.js')+"\n"+rd('bossplay.js')+"\n"+rd('rules.js')+"\n"+rd('novelty.js')+"\n"+rd("anticamp.js")+"\n"+rd("holdline.js")+"\n"+rd("pacing.js")+"\n"+rd("bite.js")+"\n"+rd('flankers.js')+"\n"+rd('foeart.js')+"\n"+rd('fleet.js')+"\n"+rd('endramp.js')+"\n"+rd('bandclear.js')+"\n"+rd('legend.js')+"\n"+rd('h.js')+"\n"+rd('fun.js')+"\n"+rd('tut.js')+"\n"+rd('lessons.js')+"\n"+rd('saga.js')+"\n"+rd('title.js')+"\n"+rd('cp.js')+"\n"+rd('fs.js')+"\n"+rd('readable.js')+"\n"+rd('legible.js')+"\n"+rd('arsenal.js')+"\n"+rd('abup.js')+"\n"+rd('zonehint.js')+"\n"+rd('econfit.js')+"\n"+rd('comfort.js')+"\n"+rd('classes.js')+"\n"+rd('saves.js')+"\n"+rd('stamp.js')+"\n"+rd('polish.js')+"\n"+rd('diet.js')+"\n"+rd('mix.js')+"\n"+rd('hub.js')+"\n"+rd('layout.js')+"\n"+rd('school.js')+"\n"+rd('schoolfull.js')+"\n"+rd('tidy.js')+"\n"+rd('menufix.js')+"\n"+rd('explain.js')+"\n"+rd('calm.js')+"\n"+rd('waves.js')+"\n"+rd('nocaps.js')+"\n"+rd('c.js')
@@ -85,6 +86,7 @@ PARTS_EXTRA.append('volley.js')
 PARTS_EXTRA.append('pure.js')
 PARTS_EXTRA.append('purefoot.js')
 PARTS_EXTRA.append('way-new.js')
+PARTS_EXTRA.append('room.js')
 PARTS_EXTRA.append('people-new.js')
 PARTS_EXTRA.append('pureboss.js')
 PARTS_EXTRA.append('library.js')
@@ -98,7 +100,7 @@ _h=hashlib.sha1(out.encode('utf8')).hexdigest()[:10]   # the stamp is filled in 
 out=out.replace('__STAMP__',_h+' '+datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M UTC'))
 open(OUT,'w',encoding='utf8').write(out)
 import glob,shutil;_SG=os.path.join(os.path.dirname(os.path.abspath(OUT)),'scan-ground');os.makedirs(_SG,exist_ok=True)
-for _f in glob.glob(_FD+'scan-ground/*.webp')+[_FD+'scan-ground/SOURCES.md']:shutil.copy(_f,_SG)   # the photos lie beside the page
+for _f in glob.glob(_FD+'scan-ground/*.webp')+[_FD+'scan-ground/props.bin']+[_FD+'scan-ground/SOURCES.md']:shutil.copy(_f,_SG)   # the photos lie beside the page
 __import__('shutil').copytree(_FD+'scan/data',os.path.join(os.path.dirname(os.path.abspath(OUT)),'scan'),dirs_exist_ok=True)   # the scanned people (film/scan)
 if 'NR_OUT' not in os.environ:   # media/assets-index.json for the Lab ASSETS tab (labassets.js): the manifest plus every other media file, so the tab never goes stale
     import json

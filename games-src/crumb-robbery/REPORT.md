@@ -1,6 +1,7 @@
 # The Great Crumb Robbery, playable table (28 Dec)
 Test page: games/test/crumb-robbery/ (build: `python3 build.py`). Not on the shelf.
 ## Missing or weak, first
+0. **The real look (29 Dec, `proof/real/REPORT.md`, `real/README.md`): NOT PASSED, 5 of 10 against the example.** It is the look of the test page; `?look=old` shows the former. The numbers on weight and drawing below are older.
 1. **The calm table (proof/calm/REPORT.md)** brought strangers to 7/7/8/7 by pictures only (before 6/6/5/5). Nobody has PLAYED it yet. What the + behind a score means, and who is who, stay unclear.
 2. No real phone and no real graphics chip was used: everything ran in software drawing. Speed on a device is unknown.
 3. Stages 3 and 4 were played by the test with random touches, not by a person or helper.

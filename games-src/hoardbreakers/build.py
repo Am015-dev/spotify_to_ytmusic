@@ -3,7 +3,7 @@ import base64, hashlib, os, re
 D = os.path.dirname(os.path.abspath(__file__)); S = os.path.join(D, 'src'); SH = os.path.join(D, '..', 'shell')
 rd = lambda p: open(p, encoding='utf-8').read()
 face = lambda w: "@font-face{font-family:'Alegreya Sans';font-weight:%d;font-display:swap;src:url(data:font/woff2;base64,%s) format('woff2')}\n" % (w, base64.b64encode(open(os.path.join(SH, 'fonts', 'alegreya-sans-%d.woff2' % w), 'rb').read()).decode())
-h = rd(os.path.join(S, 'head.html')).replace('/*CSS*/', face(400) + face(700) + rd(os.path.join(S, 'table.css')) + rd(os.path.join(SH, 'gx-rules.css')) + rd(os.path.join(SH, 'gx-boxes.css')) + rd(os.path.join(S, 'boxpage.css')))
+h = rd(os.path.join(S, 'head.html')).replace('/*CSS*/', face(400) + face(700) + rd(os.path.join(S, 'table.css')) + rd(os.path.join(SH, 'gx-rules.css')) + rd(os.path.join(SH, 'gx-boxes.css')) + rd(os.path.join(S, 'boxpage.css')) + rd(os.path.join(S, 'worn.css')))
 body = re.sub(r'<script src="([^"]+)"></script>', lambda m: '<script>\n' + rd(os.path.join(SH if m[1].startswith('gx-') else S, m[1])).replace('</script', '<\\/script') + '\n</script>', rd(os.path.join(S, 'body.html')))
 # ?look=3d: three + the two 3D files go into games/hoardbreakers/models/look3d.js, fetched only on demand (src/look3d.js)
 look = re.sub(r"^console\.warn\([^)]*\),", '!', rd(os.path.join(D, '..', 'node_modules', 'three', 'build', 'three.min.js')), count=1).strip() + '\n;\n' + rd(os.path.join(D, '..', '..', '.claude', 'skills', 'film-look', 'code', 'motion.js')) + '\n;\n' + '\n;\n'.join(rd(os.path.join(S, f)) for f in ('real3d.js', 'cave3d.js', 'dungeon3d.js', 'fold3d.js', 'figures3d.js', 'act3d.js', 'moments3d.js') if os.path.exists(os.path.join(S, f)))

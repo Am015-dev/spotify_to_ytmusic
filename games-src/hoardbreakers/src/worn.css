@@ -1,0 +1,28 @@
+/* the worn look of the panels (html.hbw, set by worn.js on the test page only): parchment, hide, iron and brass under the torch at the upper left */
+.hbw{--lamp:linear-gradient(127deg,rgba(255,190,104,.14),rgba(60,26,8,.22) 45%,rgba(10,6,12,.66));--burnt:inset 0 0 0 1px rgba(58,28,10,.75),inset 0 0 14px rgba(70,32,8,.62),inset 1px 1px 0 1px rgba(255,226,170,.35);--drop:3px 5px 5px rgba(4,2,4,.75),8px 14px 22px rgba(4,2,4,.55);--rim:inset 1px 1px 0 rgba(255,214,150,.35),inset -1px -2px 2px rgba(10,4,4,.55);--up1:var(--drop)}
+.hbw :is(#goal,#say:not(:empty),.aimsign,.foe,.bigc,.plate,.odds,.sg,.stop,.seat span),.hbw #page .told,.hbw .deal .hintl{background:var(--lamp),var(--parch);background-size:auto,256px;border:0;color:#25150c;box-shadow:var(--burnt),var(--drop)}
+.hbw #goal{outline:0;border-radius:3px 6px 4px 5px}.hbw :is(#say.rule,.aimsign b,.stop b){color:#7a1712}.hbw #say.voice{color:#143f42}
+.hbw :is(.pc,.fr){background:var(--lamp),var(--parch);background-size:auto,256px;color:#25150c;box-shadow:var(--burnt),var(--drop)}.hbw .card .fr,.hbw .pc,.hbw .foe{border:4px solid #2e1c12}.hbw .day .fr,.hbw .pc.day{border-color:#7a1f28}.hbw .help .fr,.hbw .pc.help{border-color:#1d5249}.hbw .will .fr{border-color:#5f3f1f}
+.hbw .card.can .fr{outline:2px solid #ffc163;outline-offset:0;box-shadow:var(--burnt),0 0 16px 2px rgba(255,150,50,.55),var(--drop)}
+.hbw .stk i{background:#8d7550;border-color:#24160e}.hbw .pile .n,.hbw .card .once{background:#1b120e;color:#f0d9ad}
+.hbw .tag{background:var(--lamp),var(--hide);background-size:auto,256px;color:#f6e2b8;text-shadow:0 1px 2px #000}
+.hbw #menuB,.hbw .btn{background:var(--lamp),var(--brass);background-size:auto,256px;color:#1d0f08}@media(min-width:900px){.hbw #piles,.hbw #bowl{filter:brightness(.78)}.hbw #pack{filter:brightness(.92)}.hbw .card:not(.sel):not(:last-child) .ft{padding-right:calc(48*var(--u))}}
+.hbw #menuB{box-shadow:inset 2px 2px 2px rgba(255,232,170,.6),inset -3px -4px 5px rgba(50,22,4,.7),var(--drop)}
+.hbw .mydie span{background:var(--lamp),var(--brass);background-size:auto,256px;color:#1d0f08;box-shadow:var(--drop)}
+.hbw .btn.quiet{background:var(--lamp),var(--iron);background-size:auto,256px;color:#f3e3c4}
+.hbw .camp,.hbw .worn{background:var(--lamp),var(--hide)!important;background-size:auto,256px!important;border-color:#2a170d!important}
+.hbw .port .bust{filter:drop-shadow(5px 8px 7px rgba(3,2,4,.8))}
+@media(min-width:900px){.hbw #mates .pl{background:var(--lamp),var(--parch);background-size:auto,256px;color:#25150c;box-shadow:var(--burnt),var(--drop)}}
+@media(max-width:899px){.hbw .card.sel .fr:after{top:5px;right:7px}.hbw .card.sel .tx.all{margin-top:4px}.hbw,.hbw body,.hbw #hb{background-color:#0c0908}.hbw{--tab:#0c0908}.hbw #ledge{background:none}.hbw #ledge img{display:block}
+.hbw #mat{background:var(--lamp),var(--hide);background-size:auto,256px;box-shadow:inset 0 0 0 3px #2c2b2f,inset 2px 2px 0 3px rgba(255,214,150,.4),inset 0 0 12px 4px rgba(10,4,2,.6),var(--drop)}
+.hbw .mate:before{background:var(--lamp),var(--iron);background-size:auto,256px;box-shadow:inset 0 0 0 3px #232226,inset 2px 2px 1px 3px rgba(255,214,150,.45),var(--drop)}.hbw .mate.act:before{box-shadow:0 0 0 3px #f8da86,var(--drop)}
+.hbw #stage.show{background:var(--lamp),var(--hide);background-size:auto,256px;border-top-color:#2a170d}}
+#cavelight{display:none}.hbw #cavelight{display:block;position:absolute;z-index:12;left:0;right:0;bottom:0;pointer-events:none;mix-blend-mode:multiply;
+background:radial-gradient(60% 118% at 34% 4%,#ffe2b8 0,#f0b987 26%,#a5786c 58%,#5d5a78 100%);height:calc(430*var(--u));-webkit-mask-image:linear-gradient(transparent,#000 34%);mask-image:linear-gradient(transparent,#000 34%)}
+@media(max-width:899px){.hbw #cavelight{height:calc(var(--row) + 74px);background:radial-gradient(95% 130% at 40% 0,#ffe9c9 0,#f3c79a 34%,#a98274 78%,#7d728c 100%)}}
+.hbw .port .bust{filter:brightness(.86) drop-shadow(5px 8px 7px rgba(3,2,4,.8))}
+/* the layer already darkens: cards that cannot be used now are not darkened a second time; what I may do and the order stay above it */
+.hbw .card:not(.can):not(.sel) .fr{filter:brightness(1.05) saturate(.6)}.hbw .card .fr,.hbw #mates .pl{color:#140803}
+@media(max-width:899px){.hbw #say,.hbw #piles{z-index:13}.hbw .card.can{z-index:14!important}.hbw .card:not(.can):not(.sel) .fr{filter:brightness(1.4) saturate(.5)}}
+.hbw :is(#say.rule,.aimsign b,.stop b){color:#5c0d09}
+@media(min-width:900px){.hbw :is(#hand,#piles,#mates){z-index:13}.hbw #mates{filter:brightness(.86)}.hbw .card:not(.can):not(.sel) .fr{filter:brightness(calc(.86 - .035*var(--i))) saturate(.75)}}

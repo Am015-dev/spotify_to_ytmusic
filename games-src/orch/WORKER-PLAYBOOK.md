@@ -1,4 +1,16 @@
 # The playbook for EVERY worker (one page; binding; owner 29 Dec 00:21: "tell all the workers to follow the playbook")
+
+**PUBLISH, DO NOT TEST LONG (owner, 29 Dec 02:17: "you must publish, not that extensive testing, and no need to play like human but in extreme fast mode"). Overrules older briefs and M50:**
+- Play only by robot at machine speed: the rules stepped without drawing, or drawing every 50th step; a whole game in seconds, one check run under a minute. Never real time, never waiting for animations.
+- One check before publishing: page opens on the phone size, first screen to first action to end by robot, no error, nothing missing or covered. Then publish. No judge has to give 7 before a page goes online; judges only say what comes next.
+- A step that is better than what is online goes online the same half hour; the rest goes on behind it.
+
+**PICTURES (owner, 29 Dec 02:00: "not 100 screenshots of the same spot, they all look identical, how are you going to spot mistakes"). Overrules every brief that asks for more, or for "a picture every 2 s":**
+- At most 8 pictures a round, each a DIFFERENT situation: start, moving, first enemy or choice, hit, most crowded moment, another place, win or loss, menu. Never the same spot twice, except one pair before | after.
+- Before you take one, write what could be wrong in it. After looking, write one line for each: what is wrong and where. "Nothing" for more than two = you picked the wrong moments; go where it is crowded, fast, dark, at the edge.
+- What a number can find (overlap, cut text, size, distance, missing thing, frozen picture) is found by code while the game is played, not by eye. Take the picture at the moment the code reports a fault.
+- Run `python3 games-src/scripts/same-shots.py <folder or files>` before looking: it names pictures that are nearly the same. Throw those away unseen.
+- The report has a heading `## PICTURES` with 1 to 8 lines `file | situation | what is wrong and where`; playbook-check.py refuses it otherwise.
 Read this first, then your job. Where the job says something else, this page wins, except for the owner's own words.
 
 ## 1. Everybody
@@ -17,7 +29,7 @@ Read this first, then your job. Where the job says something else, this page win
 12. No flat colour, no plain box, no paper flame, no lamp without a housing, nothing without wear, dirt, seams. Things have real sizes in metres.
 13. References of real games give only camera, size, fight and light colours (`19-references.md`), never a simpler surface.
 Marks: only by the scale at the top of `games-src/JUDGE.md` (our state of 29 Dec 01:00 = 2, a game of 2027 = 7 to 9). The judge gets that table and the three pictures.
-Nightrun people and surfaces (owner, 29 Dec 01:03): free scans and photo textures (CC0, MIT) are allowed and wanted; target = set G6, `19-references.md`, last section. Everything else stays code only.
+MATERIAL (owner, 29 Dec 02:05: "Scans and blender is allowed"; replaces CODE ONLY everywhere, also in older briefs): free scans of surfaces, skies, things and people, and Blender run by script, may be used in the 3D games. Limits: only licences that allow a sold game and a public repo (CC0, MIT); licence, page and change in a SOURCES.md beside the data; never anything from another game, film or its pictures (those are only looked at and measured); no logos or names on them; owner art stays wired. Blender: `python3.13 -m venv <outside repo>/b && b/bin/pip install bpy` (5.3.1 works here, no graphics card: a street of 402x874 with 48 rays took under 2 minutes), trial `games-src/scripts/blender/street-trial.py`. What Blender is for: light and mirrors baked once, fine shape into normal maps, true bevels, cloth and folds. The game itself is always drawn live.
 ## 3. Anything that moves or is played
 14. Weight: `2-movement.md`; people from recorded movement; cars lean, slide, dive. Judge strips of 8 pictures, never one still.
 15. Every button and pick-up answers in the same picture, is seen, heard, and changes a number that is measured.
