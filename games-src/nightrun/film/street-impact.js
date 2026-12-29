@@ -3,12 +3,12 @@
 (function(){
 if(new URLSearchParams(location.search).get('shot')!=='1')return;
 window.STREETSHOT=1;   // avenue-street-cast.js: movement with weight
-let GAP=new WeakMap(),sd=11,S0=null,FX=[],HOLES=[],pb=[],rec=new WeakMap(),fell=new WeakSet(),lst=-1,foot=-1;
+let HIT=[],GAP=new WeakMap(),sd=11,S0=null,FX=[],HOLES=[],pb=[],rec=new WeakMap(),fell=new WeakSet(),lst=-1,foot=-1;
 const R=(a,b)=>{sd=(sd*16807)%2147483647;return a+(b-a)*sd/2147483647;},sgn=v=>v<0?-1:1,abs=Math.abs;
 window.STREETIMPACT=function(K){const{S,ME,LI,PT,OUT,last,now,dt,light,part,splash,spr,FEET,BOD,X,Y,Z,W}=K,set=typeof SET!=='undefined'&&SET?SET:{},still=!!set.reduce,fk=set.flash===0?.12:set.flash===1?.45:1;
- window.STREETSHOT=still?.35:1;
+ window.STREETSHOT=still?.35:1;AVST.gap=m=>GAP.get(m);
  const hero=ME.get(S.P);
- if(S!==S0)HOLES=[];if(S!==S0||last.gap){S0=S;FX=[];pb=S.pb.slice();lst=last.lst;foot=now;}
+ if(S!==S0)HOLES=[],HIT=[];if(S!==S0||last.gap){S0=S;FX=[];pb=S.pb.slice();lst=last.lst;foot=now;}
  const warned=S.E.filter(e=>!e.dead&&(e.tele>0||e.state==='wind'||e.boss&&e.sbT>0)).map(e=>ME.get(e)).filter(m=>m&&m.head).map(m=>[m.x+m.head[0],m.head[1]*(m.sc||1)]);
  const clear=(x,y)=>!warned.some(w=>abs(w[0]-x)<.6&&abs(w[1]-y)<.6);   // smoke never stands before a foe's warning
  const kick=k=>{if(!still){last.kick=now;last.kp=k;}};
@@ -16,7 +16,7 @@ window.STREETIMPACT=function(K){const{S,ME,LI,PT,OUT,last,now,dt,light,part,spla
  const smoke=(x,y,z,vx,n,w,c)=>{if(!clear(x,y))return;for(let i=0;i<n;i++)part('m',x+R(-.03,.03),y,z,vx*R(.3,1),R(.15,.5),R(-.2,.2),R(.5,1.0),c,w*R(.7,1.2),-.3);};
  for(const p of PT)if(!p.i){p.i=1;if(p.k==='c'){p.w=.008;p.c=[2.2,1.35,.38];}else if(p.k==='s')p.w*=.36;else if(p.k==='f'&&p.l<.08)p.l=0;}for(const f of OUT)f.hit*=.08;
  // two who fight stand apart and beside each other, so that one sees who hits whom: the drawing gives way, place and reach stay the game's
- if(hero)for(const f of OUT){const m=f.m;if(!m||f.hero||!f.M.m.rig||f.M.m.dog)continue;let g=GAP.get(m);if(!g)GAP.set(m,g={x:0,z:0});if(!BOD.some(b=>b.m===m)){const d=m.x-hero.x,near=Math.max(0,1-Math.max(0,abs(d)-.9)/1.1)*(abs(m.z-hero.z)<1.2?1:0),k=last.gap?1:1-Math.exp(-dt*(near>.5?26:9)),s=d<0?-1:1;g.x+=(near*s*Math.max(0,1.22-abs(d))-g.x)*k;g.z+=(near*.34-g.z)*k;}f.x+=g.x;f.z+=g.z;if(m.muz&&!BOD.some(b=>b.m===m)){m.muz[0]+=g.x;m.muz[2]+=g.z;}}   // so near, sparks and cases are thin
+ if(hero)for(const f of OUT){const m=f.m;if(!m||f.hero||!f.M.m.rig||f.M.m.dog)continue;let g=GAP.get(m);if(!g)GAP.set(m,g={x:0,z:0});const B_=BOD.find(b=>b.m===m);if(!B_||now-B_.t<.10){const d=m.x-hero.x,near=Math.max(0,1-Math.max(0,abs(d)-.9)/1.1)*(abs(m.z-hero.z)<1.2?1:0),k=last.gap?1:1-Math.exp(-dt*(near>.5?45:9)),s=d<0?-1:1;g.x+=(near*s*Math.max(0,1.30-abs(d))-g.x)*k;g.z+=(near*.34*(1-.75*((AVST.blow||{}).w||0))-g.z)*k;}if(AVST.blow&&abs(m.x+g.x-hero.x)<2)(AVST.blow.gap=AVST.blow.gap||[]).push(+(m.x+g.x-hero.x).toFixed(2));f.x+=g.x;f.z+=g.z;if(m.muz&&!BOD.some(b=>b.m===m)){m.muz[0]+=g.x;m.muz[2]+=g.z;}}   // so near, sparks and cases are thin
  // less movement: the camera stays, the two who fight are drawn turned, so that the blow is still seen from the side
  {const B=window.AVST&&AVST.blow;if(B&&B.still&&hero){const a=-B.swing,c=Math.cos(a),n=Math.sin(a),x0=hero.x,z0=hero.z;for(const f of OUT){if(!f.m||f.shot||abs(f.x-x0)>2.4||abs(f.z-z0)>1.6)continue;const x=f.x-x0,z=f.z-z0;f.x=x0+x*c+z*n;f.z=z0-x*n+z*c;f.fa+=a;}}}
  for(const l of LI)if(l.t===now&&!l.i){l.i=1;if(l.p===14||l.p===13)l.p*=.16;}   // the old white hit light hid the body that bends
@@ -25,7 +25,9 @@ window.STREETIMPACT=function(K){const{S,ME,LI,PT,OUT,last,now,dt,light,part,spla
  if(last.lst!==lst){lst=last.lst;if(hero&&hero.muz&&lst===now){muzzle(hero.muz,S.P.facing<0?-1:1,[1,.50,.16],S.P.w!=='pistol');}}
  for(const e of S.E){const m=ME.get(e);if(!m)continue;const r=m.rec||0;if(r>(rec.get(m)||0)+.4&&m.muz&&!e.dead)muzzle(m.muz,e.facing<0?-1:1,[1,.30,.12],0);rec.set(m,r);
   // a blow: white spikes at the point, water flies off the coat, he folds round it (cast)
-  const h=e._a3;if(m.hit===now&&h&&!last.gap){const G=GAP.get(m)||{x:0,z:0},y=h.mel?1.22:1.28,x=m.x+G.x-h.dir*.14,mz=m.z+G.z;drops(x+h.dir*.2,y,mz,h.dir,h.mel?16:10,h.mel?6:4,[.55,.62,.78],.0055);drops(x+h.dir*.2,y+.15,mz,h.dir,h.mel?8:9,4.2,[.60,.035,.03],.008);FX.push({k:'b',x,y,z:mz+.22,d:h.dir,t:now,l:h.mel?.045:.035,a:R(0,6),b:h.mel?.62:.45});if(h.mel){kick(.085);const B=m.B;if(B&&B.fov!==undefined&&abs(B.fov)<8)B.fov=(B.blow||-1)*13;splash(m.x-h.dir*.1,m.z,.9,6);}}}
+  const h=e._a3;if(h&&!h.fx&&m.hit>now-.12){h.fx=1;HIT.push([e,m,h]);}}
+ for(const q of HIT){const[e,m,h]=q;if(m.hit>now)continue;q.done=1;if(!last.gap){const G=GAP.get(m)||{x:0,z:0},y=h.mel?1.22:1.28,x=m.x+G.x-h.dir*.14,mz=m.z+G.z;drops(x+h.dir*.2,y,mz,h.dir,h.mel?16:10,h.mel?6:4,[.55,.62,.78],.0055);drops(x+h.dir*.2,y+.15,mz,h.dir,h.mel?8:9,4.2,[.60,.035,.03],.008);FX.push({k:'b',x,y,z:mz+.22,d:h.dir,t:now,l:h.mel?.045:.035,a:R(0,6),b:h.mel?.62:.45});if(h.mel){kick(.085);const B=m.B;if(B&&B.fov!==undefined&&abs(B.fov)<8)B.fov=(B.blow||-1)*13;splash(m.x-h.dir*.1,m.z,.9,6);light(m.x-h.dir*.3,1.3,m.z+.5,[1,.82,.6],3,.08);}}}
+ HIT=HIT.filter(q=>!q.done);
  // a shot that ends: on a man (above), on a parked car behind him, else it rips up the wet road
  for(const b of pb)if(S.pb.indexOf(b)<0&&!last.gap){const x=X(b.x),y=Y(b.y),z=Z(b.z),d=sgn(b.vx);if(S.E.some(e=>e._a3&&abs(e._a3.t-S.time)<.05&&abs(X(e.x)-x)<1.2))continue;
   const c=W.cars.find(c=>!c.siren&&abs(c.x-x)<.85&&c.z>-9);
