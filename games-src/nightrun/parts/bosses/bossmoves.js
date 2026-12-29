@@ -92,7 +92,7 @@ BMV.guard=(e,v,hint,o)=>{if(e.bmG)return;e.bmG=Object.assign({v,hp:e.hp,b0:e.bt,
 BMV.unguard=(e,won)=>{const g=e.bmG;if(!g)return;e.bmG=null;BMV.stat().guardT+=G.t-g.t0;for(const t of g.tg)if(!t.dead){t.dead=1;burst(t.x,t.y,'#19e3ff',10,200,.4);}
   if(won){e.bmS=Math.max(e.bt+1,g.end);   /* silent for the rest of the counter's slot (the next verb still starts on its own beat) */BMV.hz=BMV.hz.filter(z=>z.v!==g.v);BMV.q=BMV.q.filter(q=>q.v!==g.v);BMV.tq=BMV.tq.filter(q=>q.v!==g.v);for(const b of G.eb)if(b.bmv===g.v)b.dead=1;
     floater(e.x,e.y-e.r-30,'STUNNED!','#ffe14d');G.rings.push({x:e.x,y:e.y,l:.7,m:.7,c:'#ffe14d'});shake(8);AU.sfx('tier');G.score+=Math.round(1500*(1+G.pos));BMV.stat().won=(BMV.stat().won|0)+1;NR.emit('bmCounter',{v:g.v});}};
-function bmTarget(e,v,o){const t=en('mine',Object.assign({x:e.x-80,y:e.y,wpt:1,bmT:v},o));t.hp=t.max=t.hq=Math.max(4,Math.round(e.max*(o&&o.hk||.014)));t.gr=0;if(e.bmG)e.bmG.tg.push(t);return t;}
+function bmTarget(e,v,o){const t=en('mine',Object.assign({x:e.x-80,y:e.y,wpt:1,bmT:v},o));t.hp=t.max=t.hq=Math.max(4,Math.round(e.max*(o&&o.hk||.014)));t.gr=0;if(window.PFAR&&PFAR())t.hy=40;if(e.bmG)e.bmG.tg.push(t);return t;}
 /* ---- the verbs: VB[id] = {k: air | ground | any, sig?, ctr?, d: what it is, f(e,c,X,p)} called on beats c = 0..7 of its slot ---- */
 const VB={};
 const vd=(id,k,d,f,o)=>{VB[id]=Object.assign({id,k,d,f},o||{});};

@@ -13,13 +13,14 @@ window.AVEV={gather({t,E,S,W3,put,body,lamp,add}){const P0=S.env.P;
   if(!o.miss)lamp(p,[.2,1,.45],.55*f,9);if(o===nx)for(const s of[-1,1])for(const y of[0,1.5]){put(at(p,s*1.5,r+1.2+y),at(p,0,r+.2+y),.10,mul(G0,.6),2);}}
  if(E.run&&!E.run.dead&&E.k==='run'){const p=W3(E.run.x,E.run.y,0);for(let i=0;i<5;i++)body('ball',at(p,(i-2)*1.5,4.6),rt,.26,.26,.62,i<E.run.got?G0:[.30,.32,.34],i<E.run.got?6:2);}   // rings caught, of five
  // the mirror: a steel plate as wide as the foe; shut = red rim and a cross bar; while I am out of its line its halves part more and more; open = they stand aside with green lamps and the hot core lies bare
- const e=E.mir;if(e&&!e.dead){const o=e.op=(e.op||0)+((e.open?1:Math.min(.42,(e.c||0)*.19))-(e.op||0))*.35,p=W3(e.x-48,e.y,0),c=e.open?G0:[2.7,.10,.10],w=2.1;
-  for(const s of[-1,1]){const q=at(p,s*(w*.5+o*3.6),0),fw=[-S.v.fw[0],-S.v.fw[1],-S.v.fw[2]];for(let k=-1;k<=1;k++){body('gem',at(q,0,k*1.0),rt,.86,.5,w*.70,[.52,.56,.62],2);}
-   for(const y of[-1.7,1.7])body('ball',at(q,0,y,.3),rt,.16,.16,w*.52,c,6);body('ball',at(q,s*w*.55,0,.3),up,.16,.16,1.7,c,6);}
-  if(!e.open&&o<.08)for(const s of[-1,1])put(at(p,-1.2,-1.1*s,1.2),at(p,1.2,1.1*s,1.2),.26,c,2);if(o>.08){const h=e.open?1+.25*Math.sin(t*14):o,q=at(p,0,0,.6);body('ball',q,up,1.05*h,1.05*h,1.05*h,[3.4,2.3,.8],6);put(q,q,3.4*h,[1.6,.9,.25],0);lamp(q,[1,.7,.25],1.8*h,8);}
+ const e=E.mir;if(e&&!e.dead){const o=e.op=(e.op||0)+((e.open?1:Math.min(.42,(e.c||0)*.19))-(e.op||0))*.35,p=W3(e.x-48,e.y,0),c=e.open?G0:[2.7,.10,.10],w=3;
+  for(const s of[-1,1]){const q=at(p,s*(w*.5+o*3.6),0),fw=[-S.v.fw[0],-S.v.fw[1],-S.v.fw[2]];for(let k=-1;k<=1;k++){body('gem',at(q,0,k*1.4),rt,1.2,.5,w*.70,[.52,.56,.62],2);}
+   for(const y of[-2.3,2.3])body('ball',at(q,0,y,.3),rt,.20,.20,w*.52,c,6);body('ball',at(q,s*w*.55,0,.3),up,.20,.20,2.3,c,6);}
+  if(!e.open&&o<.08)for(const s of[-1,1])put(at(p,-1.9,-1.7*s,1.2),at(p,1.9,1.7*s,1.2),.36,c,2);if(o>.08){const h=e.open?1+.25*Math.sin(t*14):o,q=at(p,0,0,.6);body('ball',q,up,1.05*h,1.05*h,1.05*h,[3.4,2.3,.8],6);put(q,q,3.4*h,[1.6,.9,.25],0);lamp(q,[1,.7,.25],1.8*h,8);}
   const g=t-(e.ping||-9);if(g<.16){const q=W3(e.x-62,e.py,0);put(q,q,2.2*(1-g/.16),[3,2.6,2.6],0);lamp(q,[1,.5,.5],2*(1-g/.16),8);}}
- // the line of my gun: red while the mirror is shut and I stand in it (it ends there and comes back), green when it is open
- if(e&&!e.dead&&e.x<930&&Math.abs(e.y-P0.y)<62){const o=!!e.open,b=W3(e.x-66,P0.y,0),c=o?mul(G0,.45):[1.9,.12,.10];put(W3(P0.x+60,P0.y,0),b,.10,c,2);if(!o){put(b,W3(P0.x+90,P0.y+(P0.y<e.y?-34:34),0),.10,c,2);put(b,b,1.1,c,0);}}
+ // its line down the street, two rails from the mirror to my wings: red = stay out of it (shut, my shots come back), green = get in (open)
+ if(e&&!e.dead&&e.x<930){const o=!!e.open,c=o?mul(G0,.55):[2.2,.12,.10],z=mul(c,.10);for(const q of[-62,62])put(W3(e.x-60,e.y+q,-1.6),W3(P0.x-30,e.y+q,-1.6),.13,c,2);for(let k=0;k<7;k++){const u=(k+(t*(o?-1.6:1.6))%1+1)%7/7,x=e.x-70-u*(e.x-P0.x-40),y=o?14:-14;for(const q of[-1,1])put(W3(x,e.y+q*30,-1.6),W3(x+y,e.y,-1.6),.12,mul(c,.8),2);}
+  if(!o&&Math.abs(e.y-P0.y)<62){const b=W3(e.x-66,P0.y,0);put(b,b,1.1,c,0);}}
  // the gap of a laser wall (counter.js): two green posts and a bar over and under them; nothing else in the street says where to go through; only the next wall has them
  const nw=CTR.walls.filter(w=>w.gap&&w.x>P0.x&&!w.done).sort((a,b)=>a.x-b.x)[0];for(const w of CTR.walls){if(w!==nw||w.x>930)continue;const h=(w.gap.h||96)/2,y=w.gap.y,f=w.warn>0?.5:1,A0=W3(w.x,y-h,0),B0=W3(w.x,y+h,0);for(const q of[A0,B0])body('ball',q,up,.24,.24,2.6,mul(G0,f),6);for(const j of[-2.6,2.6])put(add(A0,up,j),add(B0,up,j),.14,mul(G0,.7*f),2);lamp(W3(w.x,y,0),[.2,1,.45],1.2*f,8);}
  // our transport limps under my ship: three lamps at its tail = what it can still take. A gunship aims at it: the red line runs from its nose to the transport; I stand in the way and it ends at the shield before my nose
