@@ -73,3 +73,8 @@ Status: ready, running, look (coordinator looks), owner (waits for his yes), blo
 | 64 | overdrive-feel: owner 00:09 "The boost and driving on races is horrible"; steering, boost, speed seen, pictures a second | running | TABLE.md about 00:38 |
 | 64 | restarted 00:15 with the owner's second note first: "I can win without clicking anything" | running | robots table about 00:42 |
 | 65 | overdrive-wheels: his car without rear wheels in his picture of 00:10 | running | cause about 00:40 |
+| 51, 59, 63 | foot people, big foes, set 2 in clean planes | stopped 00:18: wrong order of the coordinator | row 66 |
+| 66 | nightrun-foot-real A materials and light, B people, C set and cars: taxi way and twelve passes, one picture first | running | proof/foot-real/ about 00:45 |
+| 67 | nightrun-flight-real: walls, ship in its world, road, fire after the taxi and the twelve passes | running | proof/flight-real about 00:50 |
+| 58 | weapons, seen by the coordinator 00:22 in weapons.jpg: ARC CHAIN, MINE LAYER, BURST SHELL, ECHO DRONE, STORM CELL look almost the same at level 1 and 10; sheets were made with the old camera, not shot=1; the disc flies back past the ship | at the hand-over: small job | - |
+| 55 | overdrive picture part 2: NOT PASSED (5 6 6 6 5), ended 00:20; next: clear verge, one big arrow at each turn, towers with few large windows, a landmark for each track, no pink ring | after 64 | - |
