@@ -152,12 +152,12 @@ function street(p){const R=rng(4711+p.k*17),road=[],G=(x0,x1,z0,z1,y,m)=>quad([x
  // the road falls 1.5 percent to its gutters; kerb 15 cm of stone; slabs behind it. In pieces of 30 m, so that each cell is drawn alone
  for(let z=0;z<LEN;z+=CELL)for(const s of[-1,1]){const x=s*ROAD,A=s<0?[x,-.10,z+CELL]:[0,.06,z+CELL],U=s<0?[ROAD,.16,0]:[ROAD,-.16,0],c=chart(A,U,[0,0,-CELL],4.2);road.push({s,z,c});quad(A,U,[0,0,-CELL],{l:LAY.asphalt,ch:c,flat:1});
   const K=frame([s*ROAD,0,s<0?z:z+CELL],[-s,0,0]),F=frame([s*ROAD,0,s<0?z+CELL:z],[-s,0,0]);
-  for(let i=0;i<(lod?3:15);i++){const n=lod?3:15,j=CELL/n*i;if(p.cross&&Math.abs((s<0?z+CELL-j:z+j)-61)<15)continue;F.box(j+.006,j+CELL/n-.006,-.12,.06,-.30,0,{l:LAY.concrete,t:.8+.3*R(),d:lod?1:2},'ft');}
+  for(let i=0;i<(lod?3:15);i++){const n=lod?3:15,j=CELL/n*i;if(p.cross&&Math.abs((s<0?z+CELL-j:z+j)-61)<15)continue;F.box(j+.006,j+CELL/n-.006,-.12,.06,-.30,0,{l:LAY.concrete,t:2.5+.5*R(),d:lod?1:2},'ft');}
   const px0=s<0?p.sea?-13.4:-X-1.2:ROAD+.3,px1=s<0?-ROAD-.3:p.sea?13.4:X+1.2;for(const[a,b]of cuts(s,z,z+CELL))G(px0,px1,a,b,.055,{l:LAY.slabs,ch:chart([px0,.055,b],[px1-px0,0,0],[0,0,a-b],4.2),flat:1});}
  // ground behind the fronts, so that no hole shows between and under the houses
  for(const s of[-1,1])if(!p.sea){const c=chart([s<0?-60:X+1,-.04,LEN],[42,0,0],[0,0,-LEN],.6);quad([s<0?-160:X+1,-.04,LEN],[142,0,0],[0,0,-LEN],{l:LAY.asphalt,ch:c,t:.7});}
  const on=(x0,x1,z0,z1,m)=>{const r=road.find(r=>r.s===(x0+x1<0?-1:1)&&(z0+z1)/2>=r.z&&(z0+z1)/2<r.z+CELL),Y=x=>.06-.16*Math.abs(x)/ROAD+.012;quad([x0,Y(x0),z1],[x1-x0,Y(x1)-Y(x0),0],[0,0,z0-z1],{...m,ch:r.c});},WHITE={l:LAY.plaster,t:1.25},YEL={l:LAY.plaster,t:1};
- for(let z=1.5;z<LEN;z+=6)for(const x of[-7.3,-3.7,3.7,7.3])on(x-.07,x+.07,z,z+3,WHITE);for(let z=0;z<LEN;z+=10)for(const x of[-.22,.10])on(x,x+.12,z,z+10,{...YEL,tc:[1.35,.85,.18]});
+ for(let z=1.5;z<LEN;z+=6)for(const x of[-7.3,-3.7,3.7,7.3])on(x-.07,x+.07,z,z+3,WHITE);for(let z=0;z<LEN;z+=10)for(const x of[-10.62,10.50])on(x,x+.12,z,z+10,WHITE);for(let z=0;z<LEN;z+=10)for(const x of[-.22,.10])on(x,x+.12,z,z+10,{...YEL,tc:[1.35,.85,.18]});
  for(const c of p.zebra){for(let i=-10;i<10;i++)on(i*1.05+.1,i*1.05+.65,c-1.4,c+1.6,WHITE);on(-10.5,-.4,c+3,c+3.4,WHITE);on(.4,10.5,c-3.2,c-2.8,WHITE);}
  if(!lod){for(let i=0;i<34;i++){const x=(R()-.5)*19,z=R()*(LEN-6),w=.6+2.2*R(),h=.8+4*R();if(x*(x+w)<0)continue;if(Math.floor(z/CELL)!==Math.floor((z+h)/CELL))continue;on(x,x+w,z,z+h,{l:LAY.asphalt,t:.55+.7*R()});}
   for(const s of[-1,1])for(let z=8;z<LEN;z+=22)on(s*10.75-.22,s*10.75+.22,z,z+.9,{l:LAY.shutter,t:.25});

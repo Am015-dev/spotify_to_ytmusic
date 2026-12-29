@@ -62,9 +62,9 @@ WPX.fire.frost=(std,L)=>{if(WP.vc%2!==0)return;const o=y=>({big:1,px:new Set(),p
   std(1000,0,.7+.02*L,o());if(L>=10){std(980,-120,.35,o());std(980,120,.35,o());}};
 WPX.fire.wave=(std,L)=>{if(WP.vc%(L>=10?2:3)!==0)return;std(520,0,.9,{big:1,px:new Set(),pn:99,col:'#5b8cff',len:26,th:5,rad:6,gw:55+6*L,rm:26+3*L,eat:2+L+(L>=6?3:0)});};
 WPX.fire.shell=(std,L)=>{if(WP.vc%4!==0)return;std(480,0,2,{big:1,rad:9,col:'#ffa94d',len:30,th:9,sh:1,sl:L,bx:P.x});};
-WPX.fire.drone=(std,L)=>{if(WP.vc%2!==0)return;const l=WPX.last||{vx:900,vy:0,d:1,o:{}},n=1+(L>=6);
+WPX.fire.drone=(std,L)=>{if(WP.vc%2!==0)return;const l=WPX.last||{vx:900,vy:0,d:1,o:{}},n=1+(L>=6),q=window.GUNS&&GUNS.on&&GUNS.near(P.y),ay=q?clamp((q.y-WS.dr.y)/Math.max(60,q.x-WS.dr.x)*l.vx,-400,400):l.vy;   // new flight view: it flies beside my wing, so it aims at the foe ahead itself
   for(let i=0;i<n;i++){const o=Object.assign({},l.o,{x:WS.dr.x+12,y:WS.dr.y,col:'#e6a8ff'});if(l.o.px){o.px=new Set();}if(o.big){o.big=0;o.th=Math.min(o.th||4,5);}
-    std(l.vx,l.vy+(i?(i%2?1:-1)*140*Math.ceil(i/2):0),(L>=10?.58:.5)*Math.min(l.d,2),o);}};
+    std(l.vx,ay+(i?(i%2?1:-1)*140*Math.ceil(i/2):0),(L>=10?.58:.5)*Math.min(l.d,2),o);}};
 WPX.fire.well=(std,L)=>{if(WP.vc%5!==0||WS.orb.length>=(L>=6?2:1))return;WS.orb.push({x:P.x+34,y:P.y,vx:170,t:0,life:2.2+.1*L,R:120+8*L+(L>=3?14:0),L,tk:0});};
 WPX.fire.storm=(std,L)=>{if(WP.vc%5!==0||Math.abs(P.y-WS.sly)<40&&(WS.fld.length||!(window.GUNS&&GUNS.on)))return;WS.sly=P.y;if(WS.fld.length>=1+(L>=6))WS.fld.shift();WS.fld.push({x:P.x-10,y:P.y,vx:window.GUNS&&GUNS.on?75:-30,t:0,life:4.5,R:70+4*L+(L>=3?10:0),L,zt:.15});};
 WP.hit=(h=>function(b,e){h.call(this,b,e);
@@ -83,7 +83,7 @@ WPX.railFire=(L)=>{const dm=DMG.hit((8+.3*L)*tpDmg()*WP.fk()*(window.SC?SC.lk('r
  const u0=WP.upd;WP.upd=function(dt){u0.call(this,dt);if(!G.live||G.dead||SH.active||P.over)return;WPX.upd(dt);};
  const dw=WP.drawWorld;WP.drawWorld=function(t){dw.call(this,t);if(!G||!G.live||G.dead)return;WPX.draw(t);};}
 WPX.upd=function(dt){const ids=WP.eqIds(),k=WP.fk();
-  if(ids.includes('drone')){const tx=P.x-34,ty=P.y-36,a=Math.min(1,dt*5);WS.dr.x+=(tx-WS.dr.x)*a;WS.dr.y+=(ty-WS.dr.y)*a;}
+  if(ids.includes('drone')){const g=window.GUNS&&GUNS.on,tx=g?P.x+6:P.x-34,ty=g?P.y+(P.y<160?112:-112):P.y-36,a=Math.min(1,dt*5);WS.dr.x+=(tx-WS.dr.x)*a;WS.dr.y+=(ty-WS.dr.y)*a;}
   // chilled foes move and fire at about half speed
   for(const e of G.en){if(e.chl>0){e.chl-=dt;if(e.type!=='boss'&&e.type!=='gate'&&e.lx!=null){e.x=e.lx+(e.x-e.lx)*.5;e.y=e.ly+(e.y-e.ly)*.5;if(e.bf!=null)e.bf+=dt*.5;}e.lx=e.x;e.ly=e.y;}else e.lx=null;}
   if(ids.includes('wave')){const L=WP.lvOf('wave');for(const b of G.pb){if(!b.gw||b.dead)continue;b.rad=Math.min(b.rm,(b.rad||6)+b.gw*dt);b.th=4+b.rad*.45;

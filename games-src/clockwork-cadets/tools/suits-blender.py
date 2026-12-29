@@ -232,7 +232,7 @@ def core():   # the heart: blown glass in two halves, held by copper bands, with
 for n, f in (('thigh', thigh), ('shin', shin), ('boot', boot), ('shoulder', shoulder), ('forearm', forearm), ('key', key), ('gun', gun), ('wing', wing), ('cart', cart), ('cage', cage), ('core', core)): scaled(n, f)
 okko(); dorrit(); fenja(); wexley()
 
-# ---------- one surface map for each suit (src/suits/<id>.webp, 1536 x 768): red = how open the place is (dirt gathers where it is low), green = outer edges (paint chips there), blue = height (dents, scratches, pits).
+# ---------- one surface map for each suit (src/suits/<id>.webp, baked at 1536 x 768, kept at 1280 x 640): red = how open the place is (dirt gathers where it is low), green = outer edges (paint chips there), blue = height (dents, scratches, pits).
 # Left half: the limbs, laid out once for all four; right half: the suit's own trunk and head. Baked by Cycles, every suit with its own noise and its own amount of dents and scratches.
 LIMBS = ['thigh', 'shin', 'boot', 'shoulder', 'forearm', 'gun', 'wing', 'key']; OWN = dict(okko=(1.1, .9, 1.), dorrit=(5.3, 1.4, .6), fenja=(9.7, .7, 1.5), wexley=(14.2, 1.7, 1.1)); UV = {}   # id: seed, dents, scratches
 def lay(name, L, half):   # the pieces of one half side by side as one mesh, unfolded and packed; UV[piece] = one pair for every corner, in the order of the triangles
@@ -272,7 +272,7 @@ def bake():
         im = bpy.data.images.new(k, 1536, 768, float_buffer=False); im.colorspace_settings.name = 'Non-Color'; t = node('ShaderNodeTexImage'); t.image = im; N.active = t
         for n, ob in enumerate((limbs, body[k])): ob.data.materials.clear(); ob.data.materials.append(m); bpy.ops.object.select_all(action='DESELECT'); ob.select_set(True); bpy.context.view_layer.objects.active = ob; [setattr(o, 'hide_render', o is not ob) for o in bpy.data.objects]; bpy.ops.object.bake(type='EMIT', use_clear=n == 0)
         import numpy as np; from PIL import Image
-        A = np.empty(1536 * 768 * 4, 'f'); im.pixels.foreach_get(A); f = os.path.join(D, k + '.webp'); Image.fromarray((A.reshape(768, 1536, 4)[::-1, :, :3].clip(0, 1) * 255).astype('uint8')).save(f, quality=45, method=6); print(k, os.path.getsize(f), 'bytes', flush=True)
+        A = np.empty(1536 * 768 * 4, 'f'); im.pixels.foreach_get(A); f = os.path.join(D, k + '.webp'); Image.fromarray((A.reshape(768, 1536, 4)[::-1, :, :3].clip(0, 1) * 255).astype("uint8")).resize((1280, 640), Image.LANCZOS).save(f, quality=60, method=6); print(k, os.path.getsize(f), 'bytes', flush=True)
 bake()
 
 # ---------- out: pal = [colour, tone, skin...] of every thing; per point 3 x int16 (1/16000), 3 x int8, wear, thing (uint16), 2 x uint16 place in the map; then triangles
