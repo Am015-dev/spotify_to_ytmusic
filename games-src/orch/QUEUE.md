@@ -112,3 +112,4 @@ Status: ready, running, look (coordinator looks), owner (waits for his yes), blo
 | 102 | 03:12: archived TRACKS, PEOPLE, FUN (Overdrive), BLENDER, PANCAKE, NEBULA; next the same minute: OD-TRACKS, PANCAKE, NEBULA, NR-STREET (judge-faults.md) | running | 04:40 |
 | 103 | 03:16: "npc drivers drive like drunk": sway, dart and shake of 80-near.js off, published; worker OD-DRIVERS for clean lines and city traffic | running | 04:30 |
 | 104 | 29 Dec 03:36 both live pages: movement on foot repaired, formations, calm rivals, one news line, scanned asphalt | way back: `git checkout c750e32ea -- games/mainhattan-overdrive`, `git checkout 40f9b50f6 -- games/mainhattan-nightrun` |
+| 105 | 29 Dec 04:05 both live pages: arms and turning on foot, larger foes, nobody overtakes from behind, calmer rivals, one goal line | way back: `git checkout 80036e529 -- games/mainhattan-overdrive games/mainhattan-nightrun` |
