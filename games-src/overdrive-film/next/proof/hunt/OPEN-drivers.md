@@ -1,3 +1,8 @@
+# OPEN after OD-RIVALS-3 (REPORT-rivals-3.md). Lines 1 to 3 below: worked on, judged 4 (from above) and 6 (from behind), not passed
+A. Lanes are held only when nobody is near; short cuts, boxes and neighbours bundle the field again. Tried: own lines, own braking strength, own metres. Another way: spread the field along the road, not only across it.
+B. Before the big bends the braking still falls together. Brake lamps look the same on and off from behind (50-cars.js).
+C. Braking inside the bend 18.5 % of all braking (13.5 before).
+
 # OPEN after OD-DRIVERS-2 (ticked: barge, city field, braking for nothing on straights)
 1. Judge 5, wanted 7. The field is a train: same line, same braking point. Another way: each driver his own braking point and his own lane through the bend, wide enough apart to see.
 2. Bends driven down the middle, never to the inside kerb. A softer limit for the "outside" driver did not help: look at who keeps his lane (`keep`, `room` in 32-rivals.js) when the bend begins.

@@ -17,7 +17,7 @@ const EVS=window.EVS={ON:!!(window.AVENUE&&AVENUE.DEEP)&&!/[?&](events|forms)=0/
   hall(){return this.k==='hall'&&!this.wait?[(3.4-this.age())*this.VS,this.LONG]:null;},
   snake(i,t){const w=t*1.1-i*1.25;return[500+i*61,270+205*Math.sin(w)];},
   start(k){this.k=k;this.t0=G.t;this.wait=/hall|pick/.test(k)?1:0;this.w0=G.t;this.log.push([+G.t.toFixed(1),k]);if(!this.wait)this.go();},
-  go(){this.wait=0;this.t0=G.t;G.hurtN=G.hurtN||0;this.hp0=G.hurtN;const k=this.k,x=this.TXT[k];banner(x[0],x[1],false,4.2);if(G.banner)G.banner.t=G.banner.m=4.2;try{AU.sfx(k==='dark'?'phase':'warn');}catch(e){}
+  go(){this.wait=0;this.t0=G.t;G.hurtN=G.hurtN||0;this.hp0=G.hurtN;const k=this.k,x=this.TXT[k];banner(x[0],x[1],false,4.2);if(G.banner)G.banner.t=G.banner.m=this.DUR[k]-1.5;try{AU.sfx(k==='dark'?'phase':'warn');}catch(e){}
     const own=this.own;
     if(this.shut)this.clear(G.en);   // a scene of its own: the others leave
     if(k==='run'){const e=this.run=own(()=>en('drone',{x:W+240,y:270,hp:9}));e.ev='run';e.el=0;e.amp=0;e.hp=e.max=e._h=900;e.score=1500;e.bf=99;e.sd=GR()*6;e.noRam=1;e.got=0;this.rings=[];this.rn=0;}
@@ -37,8 +37,8 @@ const EVS=window.EVS={ON:!!(window.AVENUE&&AVENUE.DEEP)&&!/[?&](events|forms)=0/
     if(!this.k){if(other){this.next=Math.max(this.next,G.t+5);return;}if(this.next>1e8&&L.some(e=>e.al.ph==='on'))this.next=G.t+5;   // the first one 5 s after the first foe stands in its place
       if(G.t>=this.next){const k=this.ONLY||this.L[(ST.n-1+this.n)%this.L.length];this.n++;this.start(k);this.next=G.t+this.EVERY;}return;}
     if(other&&this.k!=='hall'){this.end();return;}
-    if(this.wait){if(this.k==='pick')for(const p of G.pk)if(!p.dead&&p.t!=='shard'&&p.x>P.x)p.vx=Math.min(p.vx,-330);
-      if(!L.length&&!(this.k==='pick'&&G.pk.some(p=>!p.dead&&p.t!=='shard'&&p.x>P.x))||G.t-this.w0>4){this.clear(L);this.go();}return;}   // whoever is left makes room
+    if(this.shut)for(const p of G.pk)if(!p.dead&&!p.evh&&p.t!=='shard'&&p.x>P.x+40&&!(this.box.some(e=>e.pk===p)))p.vx=Math.min(p.vx,-420);   // a sign left over comes to me at once: none hangs before the scene
+    if(this.wait){if(!L.length&&!(this.k==='pick'&&G.pk.some(p=>!p.dead&&p.t!=='shard'&&p.x>P.x))||G.t-this.w0>4){this.clear(L);this.go();}return;}   // whoever is left makes room
     const a=this.age();
     if(this.k==='run'){const e=this.run;if(!e||e.dead||e.hp<=0){this.end();this.next=Math.max(this.next,G.t+this.REST);return;}
       const u=Math.min(1,a/2.2),s=u*(2-u),o=a>this.DUR.run-1.2?a-this.DUR.run+1.2:0,y=270+170*Math.sin(a*.95+e.sd)*(.45+.55*s);e.t=0;e.bf=99;e.arm=false;e.x=W+240-(W+240-535)*s+24*Math.sin(a*2.1)+o*o*420;e.y=e.by=clamp(y,45,495);e.hp=e._h;   /* only the rings bring it down */
@@ -51,9 +51,9 @@ const EVS=window.EVS={ON:!!(window.AVENUE&&AVENUE.DEEP)&&!/[?&](events|forms)=0/
       if(this.took&&G.t-this.took<1.2)for(const e of this.box)if(!e.dead){e.hp=e.max;e.x+=(G.t-this.took)**2*500;}
       if(this.took&&G.t-this.took>1.2){this.took=0;this.box=this.box.filter(e=>!e.dead);this.end();this.next=Math.max(this.next,G.t+this.REST);return;}}
     if(this.k==='mir'){const e=this.mir;if(!e||e.dead||e.hp<=0){this.mir=null;this.end();this.next=Math.max(this.next,G.t+this.REST);return;}
-      const u=Math.min(1,a/1.8),q=u*(2-u),o=a>this.DUR.mir-1?a-this.DUR.mir+1:0,c=(a-1.2)%3.4;e.t=0;e.bf=99;e.arm=false;{const w=e.slip;e.slip=a>1.2&&c>1.45;e.open=a>1.2&&c>1.9?1:0;if(e.slip&&!w)e.ty=P.y+(P.y>270?-1:1)*175;}e.x=W+240-(W+240-590)*q+o*o*420;{const d=(e.slip?e.ty:P.y)-e.my;e.y=e.by=e.my=clamp(e.my+clamp(d,-1,1)*Math.min(Math.abs(d),(e.slip?380:115)*dt),60,480);}   /* shut it looks for my line, then it slips aside and opens: I have to follow */
+      const u=Math.min(1,a/1.8),q=u*(2-u),o=a>this.DUR.mir-1?a-this.DUR.mir+1:0,c=(a-1.2)%3.4;e.t=0;e.bf=99;e.arm=false;{const w=e.slip,q=e.open;e.slip=a>1.2&&c>1.45;e.open=a>1.2&&c>1.9?1:0;if(e.open&&!q)for(const b of G.eb)if(b.src===e||b.mir)b.dead=1;   /* green = safe: its shots go out */if(e.slip&&!w)e.ty=P.y+(P.y>270?-1:1)*175;}e.x=W+240-(W+240-590)*q+o*o*420;{const d=(e.slip?e.ty:P.y)-e.my;e.y=e.by=e.my=clamp(e.my+clamp(d,-1,1)*Math.min(Math.abs(d),(e.slip?380:115)*dt),60,480);}   /* shut it looks for my line, then it slips aside and opens: I have to follow */
       if(e.open&&this.line(e)){if(e.hp<e._h)e.hp-=.5*(e._h-e.hp);e._h=e.hp;}else{e.hp=e._h;if(!e.open)
-        for(const b of G.pb)if(!b.dead&&b.x>e.x-62&&b.x<e.x+30&&Math.abs(b.y-e.y)<46){b.dead=1;e.ping=G.t;e.py=b.y;if(G.t-e.back>.42&&a>1.6){e.back=G.t;const d=Math.atan2(P.y-e.y,P.x-e.x);eb.src=e;eb(e.x-50,e.y,d,215,'#ff3050');eb.src=null;}}}}
+        for(const b of G.pb)if(!b.dead&&b.x>e.x-62&&b.x<e.x+30&&Math.abs(b.y-e.y)<46){b.dead=1;e.ping=G.t;e.py=b.y;if(G.t-e.back>.42&&a>1.6){e.back=G.t;const d=Math.atan2(P.y-e.y,P.x-e.x);eb.src=e;{const n=G.eb.length;eb(e.x-50,e.y,d,215,'#ff3050');for(let i=n;i<G.eb.length;i++)G.eb[i].mir=1;}eb.src=null;}}}}
     if(this.k==='guard'){const A=this.ally,o=a>this.DUR.guard-1.3?a-this.DUR.guard+1.3:0;if(!A){this.end();return;}A.x=Math.min(430,-60+a*330)+o*o*420;A.y=270+80*Math.sin(a*.8);
       if(a>1.3+this.gn*2&&this.gn<4){const s=this.gn%2?1:-1,e=this.own(()=>en('charger',{x:W+130,y:270+s*(130+GR()*85),hp:9}));this.gn++;e.ev='guard';e.noRam=1;e.hy=32;e.el=0;e.amp=0;e.bf=99;e.hp=e.max=this.tough(.45);e.score=300;e.y0=e.y;e.a0=a;this.gf.push(e);}
       for(const e of this.gf){if(e.dead)continue;const u=(a-e.a0)/3.1;e.t=0;e.bf=99;e.arm=u>.55;e.x=W+130-(W+130-A.x)*u;const g=clamp((u-.45)/.55,0,1);e.y=e.by=e.y0+(A.y-e.y0)*g*g;if(u>=1){e.dead=1;A.hp--;A.t=G.t;burst(A.x+10,A.y,'#ffb060',26,300);shake(6);try{AU.sfx('boom');}catch(_){}if(A.hp<=0){floater(A.x,A.y-20,'TRANSPORT LOST','#ff7a7a');this.end();this.next=Math.max(this.next,G.t+this.REST);return;}}}}
@@ -61,9 +61,11 @@ const EVS=window.EVS={ON:!!(window.AVENUE&&AVENUE.DEEP)&&!/[?&](events|forms)=0/
     if(this.k==='dark')for(const e of L){const h=e._eh===undefined?e.hp:e._eh;if(e.arm&&e.hp<h&&e.hp>0)e.hp-=2*(h-e.hp);e._eh=e.hp;}
     if(a>this.DUR[this.k]){if(this.k==='guard'&&this.ally){floater(this.ally.x-40,270,'TRANSPORT SAFE','#7dffb0');this.gift(W*.6,270);}if(this.k==='hall'&&this.hp0===G.hurtN)this.gift(W*.8,270);if(this.k==='run')floater(W*.6,H*.4,'IT GOT AWAY','#8fa3c7');this.end();this.next=Math.max(this.next,G.t+this.REST);}}};
 if(EVS.ON){
-  NR.on('runStart',()=>{EVS.gates=[];EVS.run=null;EVS.k=null;EVS.wait=0;EVS.mir=EVS.ally=null;EVS.box=[];EVS.rings=[];EVS.gf=[];EVS.took=0;EVS.dps=9;EVS.n=0;EVS.next=1e9;EVS.log=[];});
+  NR.on('runStart',()=>{if(window.MM&&MM.live&&!MM.live.ev){const l=MM.live;MM.live=function(){return!EVS.k&&l.apply(this,arguments);};MM.live.ev=1;}   /* fair.js: no column strike in an event */EVS.gates=[];EVS.run=null;EVS.k=null;EVS.wait=0;EVS.mir=EVS.ally=null;EVS.box=[];EVS.rings=[];EVS.gf=[];EVS.took=0;EVS.dps=9;EVS.n=0;EVS.next=1e9;EVS.log=[];});
   NR.on('kill',o=>{const e=o&&o.e;if(!e||!/^(run|mir|pick)$/.test(e.ev))return;if(e.ev==='pick'){const k=e.pk;k.evh=0;k.vx=-150;k._on=1;return;}floater(e.x,e.y-20,e.ev==='run'?'CAUGHT':'BROKEN','#7dffb0');EVS.gift(e.x,e.y);});
   if(window.CTR){const b=CTR.bar;CTR.bar=function(){if(FRM.on()&&(EVS.k||EVS.next-G.t<2))return;return b.apply(this,arguments);};}   // counter.js: its laser walls never come in an event (they swept through the tunnel: 59 of 76 hits in stages 6 and 7)
   {let ac=0,q=0;NR.on('tick',dt=>{if(!running||!G||G.dead||EVS.k)return;let d=0;for(const e of G.en){if(e.ev||e.gnd)continue;const h=e._eq===undefined?e.hp:e._eq;if(e.hp<h)d+=Math.min(h-Math.max(0,e.hp),40);e._eq=e.hp;}if(d>0||ac>0){q+=d;ac+=dt;}if(ac>1.5){EVS.dps=EVS.dps*.6+.4*q/ac*1.6;ac=q=0;}});}   // what I do a second to a foe in my line
+  if(window.LEAK&&LEAK.rdy){const r=LEAK.rdy;LEAK.rdy=function(on){return r.call(this,on&&!EVS.k);};NR.on('tick',()=>{const e=EVS.k&&document.getElementById('retReady');if(e&&e.style.display!=='none')e.style.display='none';});}   // NEXT WAVE is never written across an event
+  NR.on('stageClear',()=>{if(EVS.k)EVS.end();EVS.next=1e9;});   // nothing of an event hangs in the air when the stage is won
   NR.on('hurt',()=>{if(G)G.hurtN=(G.hurtN||0)+1;});
 }

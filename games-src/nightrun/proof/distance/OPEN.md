@@ -1,10 +1,12 @@
-# OPEN, flight foes (from REPORT-flight-3.md, 29 Dec 05:10)
-1. **Plain waves, low run and runaway are the same act: line up with an orange foe** (three judges, 5). Tried: six formations, crossing runs, four events, flat field, duel. Next: targets of another KIND: a gun on a lorry between the cars, a foe with a shield to go round, two that must fall together; judge a film strip, not stills.
-2. **Foes are orange scraps at a distance** (5). Tried: own light, three colours, white tower lamps, solid engines, flatter flight, darker hull. Next: another hull from the front (nose, two wings, tail), not more light; the limit of 28 % of my ship stands in the way: ask the coordinator.
-3. Whom first (6): frame white, red, gold is never explained; on the laptop it can sit on one wing of a big foe. Show the last build (the others leave before the runaway) to a fresh judge.
-4. Red shots sink into signs and brake lights. Next: a dark rim round the shot (avenue-shots.js).
-5. Carrier, its guns and wreck pieces run into each other; far gates of the tunnel overlap; a weapon sign can lie in the tunnel's line.
-6. Boss: a grey heap, front unclear; nine others not looked at.
-7. Stages 7, 9, 10 are easier for the robot than before; NR-GUNS-2 made weapons stronger or foes tougher at the same time: set both together, 30 runs each. Bosses of 5 and 8: 10 and 20 % cleared, as before.
-8. `?sky=live`: the signs of the walls stay lit in the dark event.
-9. play-judge: width, metres, "seen before its danger" still red.
+# OPEN, flight foes (from REPORT-flight-4.md, 29 Dec 06:10)
+1. **Later stages too easy** (stage 9: 4.5 -> 2.2 hits). Tried: waves fire 1.45 and 2.3 times as often: no change. Next: laser walls between the events again, more often (counter.js), 30 runs each.
+2. **Mirror: nobody sees how to hold fire.** Next: the gun stops by itself while it is shut and I am out of its line, or a thin line from my nose that ends at the mirror and comes back; "LEAVE ITS LINE" as the word.
+3. **Cargo and transport feel like "line up and shoot".** Next for the transport: my own ship catches the shots meant for it (stand in the way), no shooting.
+4. **Foes small, clean, "hang like models"** (three judges). Tried: new hulls, upright, own colours, dirt in their own light. Not tried: larger (the limit of 28 % of my ship: a decision for the coordinator), wet shine, a dive that grows, more bank.
+5. **Bosses:** pairs 2 and 6, 3 and 5, 8 and 10 of foes4-bosses.jpg; the same yellow lamp on all; pale. Next: another place of the lamp for each, darker paint. Not yet played to the end by eye.
+6. Frame colours: words are not enough (three judges). Next: one frame only, white, and a word.
+7. Dark: no foe lit in the judged picture; BOUNTY over the hull sign; light strips at the walls glow on.
+8. Tunnel: later gates still show behind the next one; a WEAPON sign from a kill can lie on the bar; a missed ring says nothing.
+9. Pairs of blue lights in the air (flying cars of `?sky=live`) are taken for foes: for NR-LIVE.
+10. The hit flash hides the nose of my ship: for NR-GUNS.
+11. play-judge: width, metres, "seen before its danger" still red.

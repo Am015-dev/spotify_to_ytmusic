@@ -125,3 +125,13 @@ Newcomers play; also `xw/proof/live/OPEN.md` 9 (one style of panel, at most a qu
 Newcomers play; also `pancake-derby/proof/live/OPEN.md` 5, 6, 2, 3.
 ## PART DOME-5 (dome-sweet-dome, page of the same name)
 Newcomers play; also `dome-sweet-dome/proof/faults/OPEN.md` 1 to 5. Building and houses rest.
+
+# Ninth set, 06:10 UTC. Same rules as before (third, fifth, sixth set).
+## PART NR-LIVE-5 (nightrun flight, `?sky=live`, source files only)
+`nightrun/proof/live/OPEN.md`, what all three judges of REPORT-4 name first: MY SHIP ("noisy purple crust, pasted on"): modelled in Blender by script like the six hulls of Nebula Aces (large calm surfaces, few true panels, bare metal at the edges, canopy, one main colour, lit by the street, own shadow on the road), judged beside a real reference picture before anything else. Then near cars, pavements with kerb and people, signs that light wall and road.
+## PART OD-CITY-5 (overdrive-film/next, source files only)
+`overdrive-film/next/proof/live/OPEN.md` 2 (pavement before the shops), 3 (arrows painted on the road, flat, not things), 4 (one style of ground), 5, 8, 9, 1.
+## PART OD-SPEED (overdrive-film/next, source files only)
+Nobody has measured a phone; count what a picture costs: script time (OPEN-hunt-2.md 6: names over the rivals ask for the page layout in every picture, half of the script time), calls, triangles, card memory, size and order of loading, in city and three circuits, processor slowed 4 times; before and after. Goal: script under 4 ms slowed, start under 6 s on 20 Mbit/s, the lighter picture comes by itself under 30 pictures a second and goes back. Nothing seen may get worse (same pictures before and after). Report `proof/hunt/REPORT-speed.md`.
+## PART RUMPUS-4 (rumpus-cup, page rumpus-lamp) and PART HOARD-5 (hoardbreakers, page hoardbreakers-new): two workers
+NEWCOMERS PLAY as in the eighth set. RUMPUS-4 also OPEN.md 2, 3, 5 (not 1: owner's word). HOARD-5 also OPEN.md 2, 5, 6, 7, 4. Figures and faces rest.

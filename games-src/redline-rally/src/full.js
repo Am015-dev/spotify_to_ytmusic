@@ -98,7 +98,7 @@ function strip(list, ends) {   /* one row of equal buttons beside the line. list
 function draftCost(c, n) { var q = c.pl2, o = outcome(c, q.from, c.pos + n, q.speed, q.lim, c.eng - q.heat, ''); o.txt = o.spin ? 'you would spin!' : o.paid ? o.paid + ' heat in the corner' : 'no speed, no heat'; return o; }
 function costAt(c, add) { var q = c.pl2, L = landing(G, c, c.pos + add), o = outcome(c, q.from, L, q.speed + add, q.lim, c.eng - q.heat, ''); o.txt = o.spin ? 'you would spin!' : o.paid ? o.paid + ' heat in the corner' : 'no heat'; return o; }
 function boostCost(c, pay) {   /* the worst of a boost: 4 more, after its own heat */
-  var q = c.pl2, L = landing(G, c, c.pos + 4), o = outcome(c, q.from, L, q.speed + 4, q.lim, c.eng - q.heat - (pay ? 1 : 0), ''); o.txt = (pay ? '1 heat' : 'free') + ', 1 to 4 more' + (o.spin ? ': may spin' : o.paid > costAt(c, 0).paid ? ': corner up to ' + o.paid + ' heat' : ''); return o;
+  var q = c.pl2, at = function (a) { return outcome(c, q.from, landing(G, c, c.pos + a), q.speed + a, q.lim, c.eng - q.heat - (pay ? 1 : 0), ''); }, o = at(4), sp = [1, 2, 3, 4].filter(function (a) { return at(a).spin; })[0]; o.txt = (pay ? '1 heat' : 'free') + ', 1 to 4 more' + (sp ? sp === 1 ? ': you would spin' : ': may spin, from +' + sp : o.paid > costAt(c, 0).paid ? ': corner up to ' + o.paid + ' heat' : ''); return o;
 }
 function situation(c) {   /* what this turn has done so far and what it costs now. Only the facts, never advice */
   var q = c.pl2, o = costAt(c, 0), ks = o.ks, left = c.eng - q.heat, tail = left + ' heat in the engine.';
@@ -108,9 +108,9 @@ function situation(c) {   /* what this turn has done so far and what it costs no
   return 'Limit ' + andList(ks.map(function (k) { return String(k.limit + q.lim); })) + ' at speed ' + q.speed + ': ' + (tot ? tot + ' heat to pay, you have ' + left + '.' : 'nothing to pay. ' + tail);
 }
 var VERB = { heat: 'pay for your cards', scrap: 'scrap', ice: 'deep cool', calm: 'drop stress', dig: 'salvage', boost: 'boost', draft: 'draft', adr: 'go 1 further', adrcool: 'cool 1 heat', gas: 'full gas' };
-function choices(list) {   /* the line begins with what I can do */
+function choices(list, slip) {   /* the line begins with what I can do */
   var v = []; list.forEach(function (b) { var t = b.id === 'cool' ? b.t.toLowerCase() + ' heat' : b.id.slice(0, 3) === 'now' ? 'play a card' : VERB[b.id]; if (v.indexOf(t) < 0) v.push(t); });
-  var t = v.join(', ') + (phone() ? ' or end your turn. ' : ' or finish. '); return t.charAt(0).toUpperCase() + t.slice(1);
+  var t = v.join(', ') + (phone() ? ' or end your turn' : ' or finish') + (slip ? ', then slipstream. ' : '. '); return t.charAt(0).toUpperCase() + t.slice(1);
 }
 async function fullAsk() {
   var p = G.pend, c = G.cars[p.car], id, o;
@@ -122,7 +122,7 @@ async function fullAsk() {
   if (p.t === 'slip') {   /* only asked when it is possible; every length is offered, also the ones that would spin */
     var far = p.opts[p.opts.length - 1], fo = outcome(c, p.from, far.L, p.speed, p.lim, c.eng, ''), so = costAt(c, 0);
     ghost({ i: c.i, from: p.L0, to: far.L }); setTags(fo.ks.length ? fo.tags : []); peek(p.L0, far.L); var ld = G.cars.filter(function (o) { return o.i !== c.i && !gone(G, o) && (o.pos === p.L0 || o.pos === p.L0 + 1); })[0], more = fo.paid - so.paid, n1 = far.L - p.L0;
-    say('Go ' + (p.opts.length > 1 ? 'up to ' : '') + plural(n1, 'space') + ' further, or stay. You are ' + (ld ? (ld.pos === p.L0 ? 'beside ' : 'behind ') + nameOf(ld.i) : 'in a slipstream') + ': ' + (fo.spin ? 'you would spin.' : more > 0 ? 'it costs ' + more + ' heat more.' : 'it costs nothing.'), fo.spin || more > 0 && !phone() ? 'warn' : '', 'Drive ' + (p.opts.length > 1 ? 'up to ' : '') + n1 + ' further, or stay.');
+    say('Go ' + (p.opts.length > 1 ? 'up to ' : '') + plural(n1, 'space') + ' further, or stay. You are ' + (ld ? (ld.pos === p.L0 ? 'beside ' : 'behind ') + nameOf(ld.i) : 'in a slipstream') + ': ' + (fo.spin ? 'you would spin.' : more > 0 ? 'it costs ' + more + ' heat more.' : 'it costs nothing.'), fo.spin || more > 0 && !phone() ? 'warn' : '', (ld ? (ld.pos === p.L0 ? 'Beside ' : 'Behind ') + nameOf(ld.i) + ': drive ' : 'Drive ') + (p.opts.length > 1 ? 'up to ' : '') + n1 + ' further, or stay.');
     id = await strip(p.opts.map(function (y) { var u = outcome(c, p.from, y.L, p.speed, p.lim, c.eng, ''); return { id: y.n, t: 'Slipstream ' + plural(y.L - p.L0, 'space'), s: u.spin ? 'you would spin' : u.paid > so.paid ? (u.paid - so.paid) + ' more heat' : 'free' }; }), [{ id: 'end', t: 'Stay', s: 'where you are' }]); return fullSlip(G, id === 'end' ? 0 : +id);
   }
   if (p.t === 'back') { say(p.cards.length > 1 ? 'Which cards come back to your hand?' : 'Take back ' + UPG[upgId(p.cards[0])].name + ', or discard it.'); var L = p.cards.map(function (x, k) { return { id: k, t: (p.cards.length > 1 ? 'Only ' : 'Take back ') + UPG[upgId(x)].name + ' ' + valOf(x) }; }); if (L.length > 1) L.unshift({ id: 'all', t: 'All of them' }); id = await strip(L, [{ id: 'end', t: 'Discard' }]); return fullBack(G, id === 'end' ? [] : id === 'all' ? p.cards : [p.cards[+id]]); }
@@ -144,7 +144,7 @@ async function fullAsk() {
   });
   if (!list.length) return fullDo(G, 'end'); var price = costAt(c, 0), nc = nextCorner(c.pos); ghost(null); setTags(price.ks.length ? price.tags : phone() && nc && c.pos + nc.d <= total(G) ? [cornerTag(cornerAt((c.pos + nc.d) % T(G).N), 'Limit ' + (nc.limit + q.lim) + ', ' + plural(nc.d, 'space') + ' ahead', 'name')] : []);
   var seq = ['heat', 'scrap', 'cool', 'ice', 'calm', 'dig', 'boost', 'draft', 'adr', 'adrcool']; list.sort(function (x, y) { return (seq.indexOf(x.id) + 1 || 99) - (seq.indexOf(y.id) + 1 || 99); });
-  say(choices(list) + situation(c), !phone() && (price.spin || price.paid) ? 'warn' : '');
+  say(choices(list, slipOpts(G, c).length) + situation(c), !phone() && (price.spin || price.paid) ? 'warn' : '');
   var swap = c.hand.some(function (x) { return x !== 'H' && x !== 'X'; }) && c.pos < total(G);   /* keeping every card is said with Finish, not in a question of its own */
   id = await strip(list, [{ id: 'end', t: phone() ? 'End turn' : 'Finish', s: swap ? 'keep cards' : '' }].concat(swap ? [{ id: 'swap', t: phone() ? 'End turn' : 'Finish', s: phone() ? 'swap cards' : 'change cards' }] : []));
   if (id === 'end' || id === 'swap') { UI.keepAll = id === 'end' && swap; id = 'end'; }
