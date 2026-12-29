@@ -85,7 +85,7 @@ const FILMV=window.FILMV=(()=>{
      if(e.type!=='boss')e._fs=0;
       L.push(...rows(e,k,m,t));
       if(e.hp<m.hp&&e.flash>0&&t-m.t>.07){m.t=t;const b=F.pb.find(b=>b.dead&&Math.hypot(b.x-e.x,b.y-e.y)<e.r+(b.rad||0)+18),l=b&&Math.hypot(b.vx,b.vy)||1;   // where my shot really ended
-        F.hits.push(b?push({kind:'hit',t,id:m.id,power:.3,foe:1},b.x,b.y,b.vx/l,b.vy/l):push({kind:'hit',t,id:m.id,power:.3,foe:1},e.x-e.r*.7,e.y+Math.sin(m.id*7+t*9)*e.r*.4,1,0));}m.hp=e.hp;}F.pb=G.pb.slice();
+        F.hits.push(b?push({kind:'hit',t,id:m.id,power:.3,foe:1,w:b.sh||b.fz?'shell':b.wid||'',gx:b.x,gy:b.y},b.x,b.y,b.vx/l,b.vy/l):push({kind:'hit',t,id:m.id,power:.3,foe:1,w:e._wk||'',gx:e.x-e.r*.7,gy:e.y},e.x-e.r*.7,e.y+Math.sin(m.id*7+t*9)*e.r*.4,1,0));}m.hp=e.hp;}F.pb=G.pb.slice();
     for(const h of F.hits)if(h.end&&h.a)L.push(...h.a);
     if(!G.dead&&F.ship())L.push(push({id:'me',kind:F.ship(),len:ACTORS.shipLen(shipDef().id,PURL.pl()*U),lead:lead()},P.x,P.y));
     // my ship is hit: a row at the place where the shot ended. own 1 = the hull took it, 2 = shield or grace took it (the shot still ends and is seen), 3 = a near miss. Shots that ended on me are found by comparing with the last picture
@@ -98,7 +98,7 @@ const FILMV=window.FILMV=(()=>{
     F.hits=F.hits.filter(h=>t-h.t<2.6);for(const h of F.hits)if(F.act||!h.act)L.push(h);
     const s=G.scroll*U*(tall?6.5:4.5);const O=F.A.opt;O.act=F.act;O.skin=GA.theme;O.shake=SET.rm?0:[0,.45,1][SET.shake]??1;O.jx=sh?rnd(-sh,sh)*.4:0;O.jy=sh?rnd(-sh,sh)*.4:0;
     // the avenue is a world of its own: the actors only hand over their poses, hits and shots, then everything is drawn there at once
-    if(AVE){O.world=AVE.fx;O.hull=AVE.hull;O.arm=AVE.arm;O.view=AVE.view;AVE.env({G,P,hz:BMV.on?BMV.hz:[],prims:BMV.prims,hb:B2X.on?B2X.hz:[],walls:CTR.on?CTR.walls:[],col:MM.col,spb:BT.spb,paint});F.A.draw(L,t,AVE.light,wall);AVE.draw(t,s,O);feed();return;}
+    if(AVE){O.world=AVE.fx;O.hull=AVE.hull;O.arm=AVE.arm;O.view=AVE.view;AVE.env({G,P,hz:BMV.on?BMV.hz:[],prims:BMV.prims,hb:B2X.on?B2X.hz:[],walls:CTR.on?CTR.walls:[],col:MM.col,spb:BT.spb,paint,WP,WS,AX,SH,TP,PW,PWK,PURL,arms:{side:lvSide(),rear:lvRear(),tpDmg:tpDmg(),beat:PHF,mag:NR.mod.mag,homing:SH.n('hm')}});F.A.draw(L,t,AVE.light,wall);AVE.draw(t,s,O);feed();return;}
     CITY.draw(t,s,{still:1,grey:F.grey});if(!F.grey)CITY.front(t,s);
     gl.clear(gl.DEPTH_BUFFER_BIT);O.scroll=s*.004;F.A.opt.grey=F.grey?1:0;F.A.opt.warm=WARM;F.A.draw(L,t,CITY.light,wall);feed();};
   // ?grey=1: the film to talk about. Own shots thin white lines, enemy shots black lines, telegraphs dashed; a letter on every enemy; number, second and name of the moment on a black bar
