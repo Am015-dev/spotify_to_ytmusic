@@ -32,6 +32,7 @@ FG.place=(e,how,b)=>{const m=e._rm;if(!m||!how)return;const S=F.S;
   else if(how==='split')m.split=S.E.some(q=>q!==e&&!q.dead&&q._rm&&q._rm.split===-1)?1:-1;};
 /* the glass or the shutter goes */
 FG.burst=(e,m)=>{const S=F.S;(S.gone=S.gone||{})[m.tag]=1;e._hid=0;m.b0=S.time;m.ph='come';m.t=0;snd(FG.BOOTH[m.tag].glass?'glass':'impact');if(window.AVST&&AVST.smash)AVST.smash(FG.BOOTH[m.tag].x/M,!!FG.BOOTH[m.tag].glass);};
+const tall=()=>{const L=IN.L();return L&&L.mode==='port';},leftZ=e=>clamp(.10+.035*(5-abs(e.x-F.S.P.x)/M),.08,.19);   // the lane on the houses' side in which one sees a man left of Kai, not behind him: only on a phone held upright
 const inVan=(x,g=0)=>abs(x-FG.VAN.x)<FG.VAN.half+g;
 const ps=F.post;F.post=function(S,dt){ps.apply(this,arguments);if(!on())return;const P=S.P,V=FG.VAN,W=S.way;
   /* the van: nobody walks through it, no shot goes through it. Who runs against it slides round it */
@@ -46,8 +47,8 @@ const ps=F.post;F.post=function(S,dt){ps.apply(this,arguments);if(!on())return;c
     else if(e._fx!=null){e.x=e._fx;e.vx=0;e.z=m.cz=0;}
     else if(e._st){e._up=stairUp(e.x);e._sd=.45*ss(0,.5,e._up);if(e._up>0)e.z=m.cz=0;else if(e.x<FG.STAIR.x-20){e._st=0;e._sd=e._up=0;}}
     else if(m.b0!=null&&e._sd>0)e._sd=1.7*(1-ss(0,1,S.time-m.b0));
-    if(m.tag&&!e._hid){e._left=m.ph!=='free';if(e._left){const z=clamp(.16+.07*(5-abs(e.x-P.x)/M),.12,.34);e.z=m.cz=e.z+clamp(z-e.z,-1.4*dt,1.4*dt);}}   // who broke out at the side stays on that side until he strikes
-    if(m.split&&m.ph!=='free')e.z=m.cz=clamp(e.z+clamp((m.split<0?.04:.98)-e.z,-1.4*dt,1.4*dt),0,1);}
+    if(m.tag&&!e._hid){e._left=tall()&&!m.nr&&m.ph!=='free';if(e._left){const z=leftZ(e);e.z=m.cz=e.z+clamp(z-e.z,-1.4*dt,1.4*dt);}}   // who broke out at the side stays on that side until his first blow
+    if(m.split&&m.ph!=='free')e._left=m.split<0,e.z=m.cz=clamp(e.z+clamp((m.split<0?tall()?leftZ(e):.42:.98)-e.z,-1.4*dt,1.4*dt),0,1);}
   /* a shot from above comes down to where he stands, his own goes up */
   for(const b of S.eb)if(b.src==='gunner'){if(b._g===undefined){b._g=S.E.find(e=>!e.dead&&e._fx!=null&&abs(e.x-b.x)<90)||null;b._d=Math.max(60,abs(b.x-P.x));b._gx=b.x;}
     if(b._g){const k=1-clamp(abs(b.x-b._gx)/b._d,0,1);b._up=b._g._up*k;b._sd=b._g._sd*k;}}

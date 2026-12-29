@@ -38,12 +38,13 @@ function turn(S){if(S._rmT===S.time)return;S._rmT=S.time;for(const s of[-1,1])S.
   if(out){const m=out._rm;if(m.ph!=='free')return;if(busy(out))m.did=1;else if(m.s0*(out.x-S.P.x)<-20&&!fixed(out)){m.ph='round';m.did=0;m.t=0;}   // he ran past Kai: he walks round him, back to where one sees him
     else if(FG()&&m.did&&!fixed(out)&&!m.split){m.nr=1;m.ph='wait';m.w=S.time;m.did=0;S._rmN=S.time+R.REST;}   // after each blow he goes back to his place: so every blow is announced
     else if(m.did&&!fixed(out)&&wait.length&&S.time-m.f0>R.OUT){m.ph='wait';m.w=S.time;m.did=0;S._rmN=S.time+R.REST;}return;}
-  if(!wait.length||S.time<(S._rmN||0))return;const e=wait.sort((a,b)=>(near(a)<2.4*M?-1:0)-(near(b)<2.4*M?-1:0)||a._rm.r-b._rm.r||a._rm.w-b._rm.w)[0],o=S.E.find(q=>q!==e&&!q.dead&&q._rm&&q._rm.s===e._rm.s&&!q._rm.r);if(o){o._rm.r=e._rm.r;e._rm.r=0;}e._rm.ph=FG()?'near':'free';e._rm.t=0;e._rm.did=0;e._rm.f0=S.time;e._rm.s0=e.x<S.P.x?-1:1;e.seenAt2=S.time;e.cd=Math.min(e.cd||0,.3);}   // seenAt2: he tires from here on, not while he waits
+  if(!wait.length||S.time<(S._rmN||0))return;const e=wait.sort((a,b)=>(near(a)<2.4*M?-1:0)-(near(b)<2.4*M?-1:0)||a._rm.r-b._rm.r||a._rm.w-b._rm.w)[0],o=S.E.find(q=>q!==e&&!q.dead&&q._rm&&q._rm.s===e._rm.s&&!q._rm.r);if(o){o._rm.r=e._rm.r;e._rm.r=0;}e._rm.ph=FG()?'near':'free';e._rm.t=0;e._rm.did=0;e._rm.f0=S.time;e._rm.s0=e.x<S.P.x?-1:1;if(!e._rm.f1||!FG())e.seenAt2=S.time;e._rm.f1=1;e.cd=Math.min(e.cd||0,.3);}   // seenAt2: he tires from here on, not while he waits
 for(const id in R.RING){const d=FE[id];if(!d||d._room)continue;d._room=1;const a0=d.ai;d.ai=function(e,dt,env){const m=e._rm,S=F.S;if(!on()||!m||e.dead||e.state==='dead')return a0.apply(this,arguments);
   const P=S.P,dx=e.x-P.x,s=m.s=m.ph==='round'?m.s0:sgn(dx)||1;turn(S);
   if(!m.in){m.in=1;const x=e.x;a0.apply(this,arguments);e.x=x;}   // his own ai sets him up once
   if(m.ph==='free'||id==='gunner'&&m.ph==='shoot'){if(id!=='gunner'){a0.apply(this,arguments);return;}
     const x=e.x;e.seenAt2=S.time;a0.apply(this,arguments);const want=P.x+s*(m.ring+m.rx);e.x=x;if(!busy(e)){if(e.cd>0)e.cd+=dt*R.SLOW;sway(e,m,dt);const v=clamp((want-x)*2,-90,90);if(abs(want-x)>8){e.x+=v*dt;e.vx=v;}else e.vx=0;}else e.vx=0;return;}
+  if(FG()&&!m.f1){e.seenAt2=S.time;e.tired=false;}   // false, not undefined: hittable() asks for exactly that, so a dog that had not struck yet was shot at 6 m and its fight lasted a second
   e.sT+=dt;e.y=FL;e.tele=0;e.facing=dx<0?1:-1;m.t+=dt;let v=0;const d=abs(dx);
   if(m.ph==='come'){if(!m.v)m.v=clamp((d-m.ring)/R.COME,120,270);v=-s*m.v;if(d<=m.ring){m.ph='threat';m.t=0;e._thr=S.time+R.THREAT;}}
   else if(m.ph==='threat'){if(m.t>=R.THREAT){m.ph=id==='gunner'?'shoot':'wait';m.w=S.time;m.t=0;}}
