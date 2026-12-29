@@ -144,3 +144,11 @@ body:has(#spots .spot) #say{pointer-events:none}
 .to{display:inline-flex;align-items:center;gap:1px;white-space:pre}.to .f{width:24px;height:24px}#dock .bt small:has(.to){display:grid;justify-items:center}
 .pop{max-width:164px;text-align:center}.nap{font-size:17px}
 [data-look] #seats:not(.many) .tok{min-width:min(74px,(100vw - 86px)/4)}
+/* wide pages: the coins stand over my side, so the ring keeps its first slices, and the race as it stands lies under it */
+#now{display:none}
+@media(min-aspect-ratio:5/4){#top{left:auto;width:min(29vw,400px);right:28px;gap:6px}#score{flex:1;min-width:0;padding:0 4px}[data-look] #seats:not(.many){justify-content:space-between}[data-look] #seats .tok,[data-look] #seats:not(.many) .tok{min-width:0;padding:0 3px;gap:3px;height:46px;font-size:15px}#seats .tok .who{width:32px}#seats .tok b{font-size:20px}#seats.many{display:grid;grid-template-columns:repeat(4,auto)}body:has(#spots .spot) #score{opacity:1}#menub{width:46px;height:46px}}
+@media(min-aspect-ratio:5/4) and (max-height:560px){#top{width:min(36vw,330px);right:max(10px,env(safe-area-inset-right))}#seats.many .tok{height:36px}}
+@media(min-aspect-ratio:5/4) and (min-height:640px){#dock,[data-look=real] #dock{grid-template-rows:auto 200px 52px 104px;transform:translateY(-42%)}#row1:not(:has(>:nth-child(3),>.go)){grid-auto-rows:150px}#dock #row2 .ln{height:48px;font-size:18px}#row2 .ln small{font-size:14px}.bt{font-size:30px}
+ #now{display:flex;gap:4px;border-radius:11px;background:#171412b8;padding:4px;align-self:end;height:92px}#now div{flex:1;display:grid;justify-items:center;align-content:center;color:#ffe9c4;font-size:16px;border-radius:9px}#now .mine{box-shadow:inset 0 0 0 2px #ffcf4a}#now small{font-size:14px;color:#ffcf8a}#now .f{width:38px;height:38px}}
+@media(min-aspect-ratio:5/4) and (min-height:950px){#top{width:min(29vw,560px)}#dock,[data-look=real] #dock{grid-template-rows:auto 250px 56px 130px}#now{height:116px}#now .f{width:54px;height:54px}[data-look] #seats .tok,[data-look] #seats:not(.many) .tok{height:58px}}
+@media(min-aspect-ratio:5/4){[data-look] #seats:not(.many) .tok{flex:1}}
