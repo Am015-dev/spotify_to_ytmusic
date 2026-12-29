@@ -20,7 +20,7 @@ const JN=[[0,1,'waist'],[1,2,'neck'],[1,3,'shoulder R'],[3,4,'elbow R'],[4,5,'wr
 // limits: joint apart mm; bend and turn about itself, degrees (healthy adult, a little play)
 const TURN={waist:45,neck:80,shoulder:120,elbow:100,wrist:85,hip:55,knee:35,ankle:40},BEND={waist:60,neck:70,shoulder:175,elbow:155,wrist:80,hip:130,knee:155,ankle:62};
 function judge(r){const a=r.a,n=a.length/W,by=new Map(),red={};for(let i=0;i<n;i++){const id=a[i*W+1];(by.get(id)||by.set(id,[]).get(id)).push(i*W);}
- const say=(what,v,lim,o,who)=>{const q=red[what]||(red[what]={n:0,of:0,max:0,at:'',who:{}});q.of++;if(v>q.max){q.max=v;q.at=who+' '+r.kinds[a[o+2]]+' '+r.sts[a[o+3]]+(a[o+10]?a[o+10]>1?' ko':' struck':'')+' '+a[o+4].toFixed(2)+'s';}if(v>lim){q.n++;const w=r.kinds[a[o+2]]+' '+r.sts[a[o+3]]+(a[o+10]?a[o+10]>1?'/ko':'/struck':'')+' '+who;q.who[w]=(q.who[w]||0)+1;}};
+ const say=(what,v,lim,o,who)=>{const q=red[what]||(red[what]={n:0,of:0,max:0,at:'',who:{}});q.of++;if(v<=q.max&&v<=lim)return;if(v>q.max){q.max=v;q.at=who+' '+r.kinds[a[o+2]]+' '+r.sts[a[o+3]]+(a[o+10]?a[o+10]>1?' ko':' struck':'')+' '+a[o+4].toFixed(2)+'s';}if(v>lim){q.n++;const w=r.kinds[a[o+2]]+' '+r.sts[a[o+3]]+(a[o+10]?a[o+10]>1?'/ko':'/struck':'')+' '+who;q.who[w]=(q.who[w]||0)+1;}};
  for(const list of by.values()){const K=r.skin[r.kinds[a[list[0]+2]]],R=K.rig,org=R.org;let prev=-1,pl=[0,0],st0='',stT=0;
   for(const o of list){if(r.sts[a[o+3]]!==st0){st0=r.sts[a[o+3]];stT=a[o+4];}const O=o+20,ap=(b,p)=>[0,4,8].map(k=>a[O+b*12+k]*p[0]+a[O+b*12+k+1]*p[1]+a[O+b*12+k+2]*p[2]+a[O+b*12+k+3]),ro=(b,p)=>[0,4,8].map(k=>a[O+b*12+k]*p[0]+a[O+b*12+k+1]*p[1]+a[O+b*12+k+2]*p[2]),un=(b,p)=>[0,1,2].map(k=>a[O+b*12+k]*p[0]+a[O+b*12+4+k]*p[1]+a[O+b*12+8+k]*p[2]);
    for(const[p,c,nm]of JN){const kind=nm.split(' ')[0],J=org[c];say('joint comes apart, mm',len(sub(ap(p,J),ap(c,J)))*1000,8,o,nm);
@@ -31,6 +31,7 @@ function judge(r){const a=r.a,n=a.length/W,by=new Map(),red={};for(let i=0;i<n;i
    for(const i of[0,1]){const s=i?mir:v=>v,t=i?12:9,th=un(t,ro(t+1,s([0,-1,0])));say('knee bends forward',Math.asin(Math.max(-1,Math.min(1,th[0])))*D,6,o,i?'knee L':'knee R');}
    {const h=ro(0,[1,0,0]),c=ro(1,[1,0,0]),y=Math.abs(Math.atan2(h[2]*c[0]-h[0]*c[2],h[0]*c[0]+h[2]*c[2]))*D;if(!a[o+10]&&ro(0,[0,1,0])[1]>.6)say('shoulders against hips, degrees',y,40,o,'waist');}
    if(/aim/.test(r.sts[a[o+3]])&&r.kinds[a[o+2]]==='kai'&&!a[o+10]&&a[o+4]-stT>.15&&a[o+14]>.2)say('other hand off the pistol, cm',len(sub(ap(5,add(R.W,R.a,.07)),ap(8,mir(add(R.W,R.a,.07)))))*100,14,o,'hand L');
+   if(!a[o+10]&&/^(run|stand|aim|k_run|k_idle|g_idle|g_aim|s_idle)$/.test(r.sts[a[o+3]]))say('trunk lies while he goes or stands, degrees',ac(ro(1,[0,1,0])[1]),50,o,'chest');
    const fa=a[o+8],C=Math.cos(fa),S=Math.sin(fa),wd=v=>[a[o+5]+(v[0]*C+v[2]*S)*a[o+9],v[1]*a[o+9],a[o+7]+(-v[0]*S+v[2]*C)*a[o+9]];
    const next=prev>=0&&a[o]-a[prev]===1&&a[o+4]-a[prev+4]<.07;
    if(next)for(let b=0;b<15;b++){let tr=0;const P=prev+20+b*12,Q=O+b*12,F0=a[prev+8]-a[o+8],c=Math.cos(F0),s=Math.sin(F0);for(let k=0;k<3;k++){const p=[a[P+k],a[P+4+k],a[P+8+k]],w=[p[0]*c+p[2]*s,p[1],-p[0]*s+p[2]*c];tr+=w[0]*a[Q+k]+w[1]*a[Q+4+k]+w[2]*a[Q+8+k];}say('turns too far between two pictures',ac((tr-1)/2),r.ms===16?25:45,o,BN[b]);}
