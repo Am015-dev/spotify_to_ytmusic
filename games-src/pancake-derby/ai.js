@@ -45,7 +45,7 @@
     }
     return list;
   }
-  const choose = (V, level, rand = seedOf(V)) => values(V, level, rand)[0].x;
+  const choose = (V, level, rand = seedOf(V), skip = '') => values(V, level, rand).find(e => !skip.includes(e.x.a)).x;   // skip: moves the first game has not explained yet
   const api = { LV, choose, values, race };
   if (typeof module !== 'undefined') module.exports = api; else root.PancakeRivals = api;
 })(typeof window !== 'undefined' ? window : globalThis);

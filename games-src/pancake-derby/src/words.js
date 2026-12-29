@@ -17,13 +17,13 @@ window.PDW = (function () {
     switch (e.e) {
       case 'ticket': return me ? 'Cheer for ' + R(e.c) + '!' : w + ' bet on ' + R(e.c) + '.';
       case 'lay': return me ? 'Hope somebody stops on ' + e.at + '.' : w + ' lay a napkin on ' + e.at + '.';
-      case 'bet': return me ? 'Keep your race bet secret.' : w + ' bet on the race ' + (e.on === 'first' ? 'winner' : 'loser') + '.';
+      case 'bet': return me ? 'Keep your race bet secret.' : w + ' bet on who ' + (e.on === 'first' ? 'wins all.' : 'comes last.');
       case 'partner': return me || !e.with ? 'Share this leg with ' + P(e.seat || e.with) + '.' : w + ' team up with ' + P(e.with) + '.';
       case 'cup': return me ? 'Watch the cup.' : w + ' shake the cup.';
       case 'shake': return 'Watch ' + (e.die === 5 ? 'a waffle' : R(e.die)) + ' run ' + e.n + '.';
-      case 'waffle': return 'Watch ' + R(e.who) + ' run back' + (e.why === 'carries' ? ' with riders' : '') + '.';
+      case 'waffle': return 'Watch ' + R(e.who) + (e.why === 'carries' ? ' run: it has riders.' : e.why === 'on top' ? ' run: it lies on top.' : ' run back.');
       case 'carry': return 'Watch ' + R(e.who) + ' carry ' + (e.carries.length > 1 ? e.carries.length + ' riders' : R(e.carries[0])) + '.';
-      case 'napkin': return 'Watch the ' + (e.side === 'syrup' ? 'syrup push it one further.' : 'crumbs pull it one back.');
+      case 'napkin': return e.back ? 'Watch: ' + (e.side === 'syrup' ? 'syrup sends waffles one further back.' : 'crumbs send waffles one on.') : 'Watch the ' + (e.side === 'syrup' ? 'syrup push it one further.' : 'crumbs pull it one back.');
       case 'cross': return 'Watch ' + R(e.who) + (e.way === 'finish' ? ' cross the finish!' : ' run back over it!');
     } return '';
   }
