@@ -95,6 +95,8 @@ body[data-scr=title] :is(#top,#dock){visibility:hidden}body:not([data-scr=title]
 [data-look=real] :is(#dock,.wb,#title) .bt.go{background-image:url(art/real/red-0.webp)!important;color:#fff0d6;text-shadow:0 -1px 0 #4a0c04}
 [data-look=real] :is(#title .bt.go[data-t][data-t],.wb footer .bt.go:only-child){background-image:url(art/real/red-1.webp)!important}
 [data-look=real] :is(#dock,.wb,#title) :is(.bt:not(.go),.pays,.sheet) small{color:#421a05}[data-look=real] .slip+.slip::before{border-left-color:#6b371466}
+[data-look=real] #dock .pays.tip{background:none!important;filter:none;color:#ffe9c4;text-shadow:0 1px 3px #000}
+.five{display:flex;justify-content:center;margin:1px 0}.five .f{width:27px;height:27px;margin:0 -1px}
 
 /* hunt: on the shortest phone a lit slice lies under the score; the score gives way while a slice is chosen */
 #top{transition:opacity .2s}body:has(#spots .spot) #score{opacity:.3}
