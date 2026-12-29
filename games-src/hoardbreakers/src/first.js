@@ -18,7 +18,7 @@ function my(G) { return G.phase === 'hero' && G.cur === 0; }
 F.RULES = [
   { id: 'aim', if: function (G) { return my(G) && !G.act.mv && !G.act.atk; }, t: 'Find the bell, beat Chief Skrit. First the viper: touch it.', at: '#goal,.fig[data-f^=m]' },
   { id: 'hit', if: function (G, u) { return u.tgt; }, t: 'The die plus the number on my card must reach its armour.', at: '#die' },
-  { id: 'two', if: function (G, u) { return !u.tgt && my(G) && G.act.mv === 1 && !G.act.atk && E.legal(G).some(function (m) { return m.tg; }); }, t: 'Walk and strike, in any order. Touch the lit monster.', at: '.fig.tgt' },
+  { id: 'two', if: function (G, u) { return !u.tgt && my(G) && G.act.mv === 1 && !G.act.atk && E.legal(G).some(function (m) { return m.tg; }); }, t: 'Walk and strike, in any order. Touch the monster in the red ring.', at: '.fig.tgt' },
   { id: 'xp', if: function (G) { return my(G) && G.xp.length > 0; }, t: 'Beaten monsters are experience: it buys off bad cards.', at: '#pXp' },
   { id: 'edge', if: function (G) { return my(G) && (G.tut.stage > 1 || E.canTile(G).length > 0); }, t: 'Green marks an open edge. End there: new tile.', at: '#pTiles' },
   { id: 'enc', if: function (G) { return my(G) && G.act.mv + G.act.atk > 0 && !E.canTile(G).length; }, t: 'No new tile this turn? Then an encounter card comes.', at: '#pEnc' },
