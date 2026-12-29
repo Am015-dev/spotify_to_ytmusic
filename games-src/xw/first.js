@@ -31,8 +31,8 @@ function naShot(){const R=(UI.results||[]).find(R=>{const a=ship(R.a);return a&&
 function naDone(){const n=G.na.stage,c=naCounts();
   const what=n===1?'You planned round 1 in secret, then both sides moved.':G.myShot>=G.na.from?naShot():'No clear shot yet: it takes a few turns to line one up.';
   naCard('Stage '+n+' done',[what,...(n===1&&G.na.auto?['Your ship took Focus by itself: better dice. From now on you pick its action.']:[]),...naHurt(),'Health left (hull and shield): you '+c.mine+', rivals '+c.theirs+'.',naTitle(n+1)+'. '+NA1.goal[n+1]],[['Next stage',()=>{G.na.stage=n+1;G.na.open[n+1]=1;G.na.from=G.round;G.na.had=naCounts().mine}]])}
-// the first game after the lesson: two ships a side, the ones just met and one new each; the full squadrons wait behind Play
-const NA_PAIR=[[{p:'ember',u:[]},{p:'cadet',u:[]}],[{p:'drill',u:[]},{p:'sentbr',u:[]},{p:'slate',u:[]}]];
+// the first game after the lesson: two ships a side (one who follows the aim mark wins 59 %, bench-first-battle.js GAME=pair), the ones just met and one friend; the full squadrons wait behind Play
+const NA_PAIR=[[{p:'ember',u:[]},{p:'cadet',u:[]}],[{p:'drill',u:[]},{p:'sentbr',u:[]}]];
 function naFull(){naPut(null);naClose();if(G)G.first=0;const old={size:UI.size,squads:UI.squads,fac:UI.fac};Object.assign(UI,{size:'custom',squads:NA_PAIR,fac:[0,1]});try{startGame('solo')}finally{Object.assign(UI,old)}}
 // how each ship was lost, from the battle's own log
 function naLost(){const out=[];for(const s of G.ships)if(!s.alive)for(const r in UI.ev||{}){const L=UI.ev[r],n=shortName(s),t=L.find(e=>e.t.startsWith(s.name)&&/flies off the battlefield|is destroyed/.test(e.t));if(!t)continue;
@@ -45,6 +45,7 @@ const NA_RULES=[
   {id:'dial',when:()=>G.phase==='plan'&&!!document.querySelector('#bfdial'),say:'White: normal. Green: easy. Red: hard, and no action after it.',at:'#bfdial'},
   {id:'stress',when:()=>G.ships.some(s=>s.side===0&&s.stress),say:'Stressed by a red move: no action until a green one.',at:'#bfside section.y .scard'},
   {id:'arc',when:()=>G.na.stage===2&&G.phase==='plan',say:'Guns only hit rivals ahead of you. The gold aim mark: best chance of a shot. The rivals fly too.',at:'.bfring[data-bfship="s1"]'},
+  {id:'ends',when:()=>G.na.stage>=2&&G.phase==='plan'&&document.querySelectorAll('.bfend').length>1,say:'Diamonds: where that rival can end. Gold: you can shoot it there. Red: you cannot.',at:'#bfdial .dwin'},
   {id:'crit',when:()=>[...document.querySelectorAll('#bfdice .dw em')].some(e=>e.textContent==='crit')&&G.na.told.dice,say:'A crit is a hit. Without a shield left, it also breaks something on the ship.',at:'#bfdice'},
   {id:'dice',when:()=>!!document.querySelector('.bfd-r .die'),say:'Red dice attack, green dice dodge. A dodge cancels a hit.',at:'#bfdice'}];
 function naRect(sel){const r=[...document.querySelectorAll(sel)].map(e=>e.getBoundingClientRect()).filter(r=>r.width>4&&r.height>4);if(!r.length)return null;

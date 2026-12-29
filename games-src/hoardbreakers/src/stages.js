@@ -2,7 +2,7 @@
    The state is G.tut (saved with the game), so "Go on" comes back at the same stage and card. Which stage ends when: first.js */
 var HBSTG = (function () { 'use strict';
   var N = ['', 'The first blow', 'Beyond the edge', 'The mountain is awake'];
-  var NEW = ['', 'Chief Skrit, a lizard king, stole the village bell. First a viper is in your way: beat it. New: strike.',
+  var NEW = ['', 'You are Berta, Anselm helps you. Chief Skrit, a lizard king, stole the village bell. First beat the viper in your way. New: strike.',
     'The bell lies on a hidden tile. Goal: open a tile yourself. New: walk to an open edge, end there, a tile opens.',
     'Goal: find the bell and beat Chief Skrit. An encounter, bad luck, comes when no tile was opened, or when the new tile has a dark arrow. If you or Anselm fall and no surge bottle is left, all is lost.'];
   function name(s) { return 'Stage ' + s + ' of 3: ' + N[s]; }

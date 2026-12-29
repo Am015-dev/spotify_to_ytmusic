@@ -1,12 +1,14 @@
-# OPEN, flight foes (from REPORT-flight-5.md, 29 Dec 07:10)
-1. **My rings and the cyan tube are the brightest thing and explain nothing; my ship is a black shape on a dark road** (all three judges, worst fault of two). For NR-LIVE and NR-GUNS.
-2. **Foes: clean toys, burnt-out white, no rain or street light on them** (six judges in two parts). Tried: new hulls, own colours, dirt, larger, wet shine, more bank. Another way: hulls from Blender with baked light as for my ship.
-3. **Transport: nobody is seen who shoots at it.** Next: one gunship in the haze that fires, away when the event ends.
-4. **Bosses hang at the same place and distance, a yellow ball in a white frame on each.** Next: three places to fight from (high, low, beside a wall). Pairs still named: TALOS and MESSE-WAECHTER (seen before the new paint), ZENTRAL-ICE and SCHRANKEN-WART.
-5. Big foes .58 of my ship, limit .50 (stage 9).
-6. Tunnel: the far gates overlap; a missed ring says nothing. WEAPON, EMP +1 and the title of a weapon lie beside the word of a gate.
-7. Boss: portrait and FINAL PHASE cover it; a lane to leave and a beam across at the same time (BRUECKEN-WAECHTER). Its safe place can lie below the lower edge of the phone picture: only the word says so.
-8. Is it hard for a hand? Blind robot 4.8 to 8.5 hits, seeing robot 2.2. Turn: `DUEL` and `dc%2` in parts/enemies/events.js.
-9. LASER SOON: LEAVE THIS BAND was once written over the transport (stage 9, end of the event).
-10. Standing still costs hull (static discharge): not said in the new view.
-11. Pairs of blue lights in the air are taken for foes: for NR-LIVE. The hit flash hides my nose: for NR-GUNS.
+# OPEN, flight foes (from REPORT-flight-6.md, 29 Dec 08:00)
+1. **What the player does: marks 5 to 7, goal 7.** Transport 5: it hides under my ship once I shield it, the red line on it reads as "shoot this", its hull is only three small lamps. Mirror 6: red could also mean "aim here". Chase: no danger is seen, a missed ring costs nothing but time. Chase and transport both feel like "stay under a moving thing". What came after the last judge (tunnel, bosses) is not judged.
+2. **Boss of stage 8: robot clears 8 to 33 %, 100 % before; hits 9 instead of 3.** Main cause: commit 53a03c243 (its shield nodes now come into the picture). For whoever did it: fewer nodes or less fire while they stand. Stage 13: 0 % of 8 runs (25 % before), cause not looked for.
+3. **Between the acts every stage is the same shooting** (35 to 60 % of its time). Next: the group before an act prepares its thumb.
+4. Stages 2, 7 and 9 got a third to a half shorter for a robot that plays the acts (`gift` in parts/enemies/events.js: 8 and 12 %).
+5. My rings and the ship (old line 1): dark ship on a dark road. For NR-LIVE and NR-GUNS.
+6. Foes are clean toys without the light of the street (old line 2). Not touched. Way: hulls from Blender with baked light.
+7. Bosses: three places are there, the difference is small; a ball in a white frame on each. Portrait and PHASE cover the boss; a lane to leave and a beam across at the same time (BRUECKEN-WAECHTER). Pairs named earlier: TALOS and MESSE-WAECHTER, ZENTRAL-ICE and SCHRANKEN-WART.
+8. Big foes .58 of my ship, limit .50 (stage 9). Stage 3: far foes too small.
+9. Is it hard for a hand? Nobody has played the acts by hand.
+10. Standing still costs hull (static discharge): not said in the new view. While I shield the transport or wait for the mirror it rests.
+11. A gun that rests is not explained in the picture: two judges asked whether it is broken.
+12. Pairs of blue lights in the air are taken for foes: for NR-LIVE. The hit flash hides my nose: for NR-GUNS.
+13. `?sky=live`: as long as its street is being built (over 45 s here without a graphics card) my ship is a black shape, with `?sky=avenue` it is not (build of 07:56, over http). For NR-LIVE.
