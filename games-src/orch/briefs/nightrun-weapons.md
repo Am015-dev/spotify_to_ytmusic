@@ -1,3 +1,5 @@
+BINDING, read first: games-src/orch/WORKER-PLAYBOOK.md (15 rules; without its table in your report the work is not accepted).
+
 First: git fetch origin alex/brave-carson-rbpmlk && git merge. Read CLAUDE.md, games-src/JUDGE.md, knowledge/3d-look/19-references.md (load `look-refs.py load <folder outside the repo> flight`; F3, F4, F5 for weapons), games-src/nightrun/proof/near/HIT-REPORT.md, the header of parts/powerups.js, arsenal.js, powlevels.js, abilities.js, upgrades.js.
 THE OWNER, 28 Dec 23:37 UTC, playing the flight on his iPhone (proof/flight-weapons/note-2337.jpg, ?look=new&street=new&sky=avenue&film=0, FLIGHT): "Weapons and upgrade not doing anything". Earlier, 27 Dec: "Buttons with actions don't work emp shield etc".
 THE PICTURE: 18921 points, x3.1, and my guns are still three thin pale lines; a round badge floats before the ship; nothing on ship, shots or screen tells which weapon or level I have. The new near look draws every weapon the same.
