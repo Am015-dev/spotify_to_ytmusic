@@ -3,6 +3,7 @@ The new street is playable: `?look=new&street=new&sky=live` (add `&film=0` for t
 Pictures: `play-old-new.jpg` (left the old avenue; middle and right the new street in play, another run), `play-laptop.jpg`, `near-before.jpg` and `near-after.jpg`.
 
 1. **Faults that stay, worst first.** Foes are small thin dark shapes far away; judges cannot say what threatens them (3 of 10, three judges). Wrecks look like flat black paper. The same bridge, towers and signs come back every 240 m. Awnings: "cloth, stiff". Reflections on the pavement fit no lamp one can see. All open lines word for word: `OPEN.md`.
+   **Speed:** the new street is about 2.5 times as heavy as the old avenue: 365 against 145 ms a picture at the lightest step, drawn in software at 640x360. The game goes back to the classic look above 400 ms, so a weak device may never show the new street.
 2. **Not measured:** no real phone, no graphics card, no frame rate, no person's hand. The three judges saw stills without the reference pictures beside them, so the scale's comparison of three was not made. The last repairs (darker bridge windows, sign pictures, softer road patches) came after the third judge: nobody independent has seen them.
 3. **play-judge stays red** in every run, as in the old avenue: hulls over each other; stage 4 also first danger and warning time. These are rules of the flight, not of the street.
 

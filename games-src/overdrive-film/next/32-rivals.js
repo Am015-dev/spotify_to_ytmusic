@@ -20,7 +20,7 @@ if (!/[?&]rivals=0/.test(location.search)) {
 
   /* ---------- the racing line: the least bent way through the course inside its borders, solved coarse to fine; once per course and kind ---------- */
   const LINES = new WeakMap();
-  function lines(td) { let o = LINES.get(td); if (!o) LINES.set(td, o = { half: 0 }); const lim = TRK.open ? 5.5 : MARGIN - 1.2; if (o.half === lim) return o; o.half = lim;
+  function lines(td) { let o = LINES.get(td); if (!o) LINES.set(td, o = { half: 0 }); const lim = TRK.open ? 5.5 : MARGIN - (RV.edge ?? 1.2); if (o.half === lim) return o; o.half = lim;
     return Object.assign(o, solve(td.L, 6, d => (kAt(td, d - 2) + kAt(td, d) + kAt(td, d + 2)) / 3, () => [-lim, lim])); }
   function solve(L, h, kf, edge) { const n = Math.round(L / h / 8) * 8, st = L / n, o = { n, st }, k = new Float64Array(n), E = []; for (let i = 0; i < n; i++) { k[i] = kf(i * st); E.push(edge(i)); }
     const wideK = new Float64Array(n), wd = Math.round(24 / h); for (let i = 0; i < n; i++) { let a = 0; for (let j = -wd; j <= wd; j++) a += k[(i + j + n) % n]; wideK[i] = a / (2 * wd + 1); } o.k = wideK; const lk = h < 6 ? 1 / 90 : 1 / 420; /* a gentle curve that is driven flat out asks for no line of its own: there he runs along the road, or he would cross it for nothing */ const bent = wideK.map(q => { const u = clamp((Math.abs(q) * (h < 6 ? 90 : 420) - (h < 6 ? .5 : .9)) / .9, 0, 1); return u * u * (3 - 2 * u); });
