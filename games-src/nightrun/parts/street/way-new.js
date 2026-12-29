@@ -157,9 +157,14 @@ const ANS={swing:['guard','GUARD HIS FIST'],charge:['dash','DASH THROUGH HIM'],p
 /* the boss: his own words lay over each other above his head; the same answers, one at a time, in the one place */
 function bossWord(S){const SB=F.SB,e=SB.on;if(!e||e.dead||S.boss!==e)return null;if(e.state==='sb_tel'){const a=ANS[e.atk];return [a[0],a[1],e,clamp(e.sbT/1.1,0,1)];}if(e.state==='stun')return ['hit','HE IS OPEN: SHOOT',e,clamp(1-e.sT/e.stun,0,1)];const f=SB.fx[SB.fx.length-1];return f&&!/!$/.test(f.t)?['','THAT HURT. '+f.t.replace(/^.*: /,'')+' NEXT TIME',null]:null;}
 const NAME={heal:'HEART',bomb:'BOMBS',w_hmg:'FAST GUN',w_shot:'SHOTGUN'};
-function lamp(k){const L=IN.L();if(!L||!L.touch)return;for(const n in L.btn){const s=L.btn[n].style,v=k&&BTN[k]===n?'0 0 0 4px #fff, 0 0 22px #fff':'';if(s.boxShadow!==v)s.boxShadow=v;}}
+/* WHEN: a ring closes round the lit button and meets its edge at the blow. Out of his line, behind the van: the stick is lit, with an arrow up and an arrow down */
+function ring(L,k,v){let r=L.ringEl;if(!r){r=L.ringEl=document.createElement('div');r.style.cssText='position:absolute;pointer-events:none;border-radius:50%;box-sizing:border-box;border:5px solid #fff;z-index:9';r.setAttribute('aria-hidden','true');L.root.appendChild(r);const a=L.armEl=document.createElement('div');a.style.cssText='position:absolute;pointer-events:none;border-radius:50%;box-shadow:0 0 0 4px #fff,0 0 22px #fff;color:#fff;font:900 30px/1 monospace;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:4px 0;box-sizing:border-box;text-shadow:0 0 6px #000,0 0 3px #000;z-index:9';a.innerHTML='<b>\u25B2</b><b>\u25BC</b>';a.setAttribute('aria-hidden','true');L.root.appendChild(a);}
+  const over=(d,b,g)=>{const show=!!b&&!b.hidden&&b.offsetWidth>0;d.style.display=show?d===r?'block':'flex':'none';if(show){d.style.left=b.offsetLeft-g+'px';d.style.top=b.offsetTop-g+'px';d.style.width=b.offsetWidth+2*g+'px';d.style.height=b.offsetHeight+2*g+'px';}};
+  const b=k&&v!=null&&k!=='hit'&&BTN[k]?L.btn[BTN[k]]:null;over(r,b,4+38*(v||0));if(b){r.style.borderColor=v<.3?'#ff5a46':'#fff';r.style.opacity=.55+.45*(1-v);}
+  over(L.armEl,k==='step'||k==='cover'?L.stick:null,0);}
+function lamp(k,v){const L=IN.L();if(!L||!L.touch)return;ring(L,k,v);for(const n in L.btn){const s=L.btn[n].style,v=k&&BTN[k]===n?'0 0 0 4px #fff, 0 0 22px #fff':'';if(s.boxShadow!==v)s.boxShadow=v;}}
 function wayDraw(c,o){const S=F.S,W=S&&S.way,L=IN.L();if(!W||!L)return;const u=o.u,vw=o.vw,P=S.P,cam=S.camX,touch=L.touch,t=S.time;
-  const m=S.win>0?null:bossWord(S)||(S.bossOn?null:lesson(S,W));lamp(m&&!S.end?m[0]:null);if(S.end)return;
+  const m=S.win>0?null:bossWord(S)||(S.bossOn?null:lesson(S,W));lamp(m&&!S.end?m[0]:null,m&&m[3]);if(S.end)return;
   c.save();c.textAlign='center';c.textBaseline='alphabetic';
   if(touch&&L.btn.bomb){const v=P.bombs?'':'.35';if(L.btn.bomb.style.opacity!==v)L.btn.bomb.style.opacity=v;}   // no bomb: the button looks empty
   const three=window.AVST&&AVST.live?AVST.pt:null;   // the 3D street has its own places on the picture
@@ -177,7 +182,8 @@ function wayDraw(c,o){const S=F.S,W=S&&S.way,L=IN.L();if(!W||!L)return;const u=o
   c.font='900 '+15*u*big+'px monospace';c.textAlign='left';c.fillStyle='#fff';c.fillText(W.key?'KEY FOUND':S.win>0?'DOOR OPEN':S.bossOn?'BEAT THE DOORMAN':'STATION DOOR '+left+' m',x0+8*u,y0+20*u*big,w-60*u);
   if(!W.key&&(!S.bossOn||S.win>0)){const ax=x1-26*u+(open?Math.sin(t*10)*5*u:0),ay=y0+14*u*big;c.globalAlpha=hold?.3:1;c.fillStyle='#ffd23a';c.beginPath();c.moveTo(ax-9*u,ay-4*u);c.lineTo(ax+2*u,ay-4*u);c.lineTo(ax+2*u,ay-10*u);c.lineTo(ax+15*u,ay);c.lineTo(ax+2*u,ay+10*u);c.lineTo(ax+2*u,ay+4*u);c.lineTo(ax-9*u,ay+4*u);c.fill();c.globalAlpha=1;}
   /* lines: the task, the one word, or what the fight brought and which place comes next */
-  let y=y0+h+6*u;if(!wide||SL2().bar)y=Math.max(y,o.t0+(o.hudB||0)+4*u);const mw=Math.min(vw-20*u,Math.max(w,600*u)),mid=wide&&!SL2().bar?Math.max((x0+x1)/2,cam+l+mw/2):cam+vw/2;
+  let y=y0+h+6*u;if(!wide||SL2().bar)y=Math.max(y,o.t0+((L.mode==='port'&&o.hudW!=null?o.hudW:o.hudB)||0)+4*u);   // phone: the word keeps its place, the guard meter stands under it
+  const mw=Math.min(vw-20*u,Math.max(w,600*u)),mid=wide&&!SL2().bar?Math.max((x0+x1)/2,cam+l+mw/2):cam+vw/2;
   const row=(s,col,f,v)=>{c.font='900 '+f+'px monospace';c.textAlign='center';const ls=[''];for(const q of s.split(' ')){const n=ls[ls.length-1]?ls[ls.length-1]+' '+q:q;if(c.measureText(n).width<=mw-20*u)ls[ls.length-1]=n;else ls.push(q);}const tw=Math.max(...ls.map(a=>c.measureText(a).width))+24*u,H=ls.length*f*1.2+12*u;
     c.fillStyle='rgba(5,3,12,.86)';c.fillRect(mid-tw/2,y,tw,H);if(v!=null){c.fillStyle=col;c.fillRect(mid-tw/2,y+H-5*u,tw*v,5*u);}c.fillStyle=col;ls.forEach((a,i)=>c.fillText(a,mid,y+4*u+f*(.95+i*1.2)));y+=H+4*u;return tw;};
   const f=(touch&&vw<600?17:21)*u,s=t<5.5&&!S.bres?LINE:W.key?'YOU HAVE THE KEY. OPEN THE LEDGER.':S.win>0?'THE DOOR IS OPEN. TAKE THE KEY.':'';if(s&&three&&!wide&&touch&&AVST.shot&&L.touch){   // near camera on the phone: Kai's head fills the top, so the story stands at the lower left above the stick, one sentence at a time, two words a line

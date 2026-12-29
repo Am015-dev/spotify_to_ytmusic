@@ -155,7 +155,7 @@
   function crown(o) {   // who leads, seen at a glance
     var high = at(o.x + o.dx, o.y + 1.76 * o.s, o.z)[1] < (TB.box ? TB.box[1] : 60) - 4;
     if (high || A[o.id].i < A[o.id].n - 1) { var b = at(o.x + o.dx - Math.sign(o.x || 1) * .74 * o.s / RS * .8, o.y + .16, o.z + .3); if (LIVE && SH.crown) return sprite('props', 'crown', b, .62, { r: -.10 }); return gold(b); }   // somebody lies on the leader (a waffle): or no room under the score: the crown stands beside its own face
-    if (LIVE && SH.crown) return sprite('props', 'crown', at(o.x + o.dx, o.y + (A[o.id].n > 1 ? .84 + PDLive.hi(o.id) : 1.76 + PDLive.hi(o.id) * .5) * o.s + (still ? 0 : .02 * Math.sin(now * 2.2)), o.z), .82, { r: .10 });
+    if (LIVE && SH.crown) return sprite('props', 'crown', at(o.x + o.dx, o.y + (A[o.id].n > 1 ? .98 + PDLive.hi(o.id) : 1.92 + PDLive.hi(o.id) * .5) * o.s + (still ? 0 : .02 * Math.sin(now * 2.2)), o.z), .62, { r: .10 });
     var q = at(o.x + o.dx, o.y + (LIVE && A[o.id].n > 1 ? .95 + PDLive.hi(o.id) : (o.i ? 1.2 : 1.52) + (LIVE ? .30 + PDLive.hi(o.id) * .5 : REAL ? .34 : 0)) * o.s, o.z); gold(q);
   }
   function gold(q) { var k = q[2] * (LIVE ? .155 : .20) * dpr, i; c.setTransform(k, 0, 0, k, dpr * q[0], dpr * (q[1] + (still ? 0 : Math.sin(now * 2.2) * 1.5))); c.beginPath(); [[-1.1, 0], [-1.25, -1.15], [-.55, -.55], [0, -1.45], [.55, -.55], [1.25, -1.15], [1.1, 0]].forEach(function (p, i) { i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]); }); c.closePath(); c.lineJoin = 'round'; c.lineWidth = .34; c.strokeStyle = '#3a1a05'; c.stroke(); c.fillStyle = '#ffd23f'; c.fill(); c.fillStyle = '#fff2b0'; c.fillRect(-1, -.26, 2, .16);
