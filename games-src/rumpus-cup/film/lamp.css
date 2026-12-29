@@ -59,3 +59,5 @@
 .lamp .fig.mate span{background:#fbeed0}
 /* hunt: a long name stays inside its place on the shelf */
 .lamp .offer .nm.long{font-size:12.5px;letter-spacing:-.04em}.lamp .own{font-size:12.5px}
+/* no card of the rival seen yet: one line of words, not a narrow column over the cards */
+.lamp .knw.none>b{width:auto;flex:1}
