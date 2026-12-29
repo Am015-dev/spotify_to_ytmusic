@@ -57,6 +57,9 @@ GAMES = {
     "clockwork-cadets": ("clockwork-cadets",     "python3 build.py", "clockwork-cadets.html"),   # new (28 Dec): not on the shelf, not deployed
     "fireside-rings":   ("fireside-rings",       "python3 build.py", "fireside-rings.html"),   # new (27 Dec): not on the shelf, not deployed
     "rumpus-cup":       ("rumpus-cup",           "python3 build.py", "rumpus-cup.html"),   # new (28 Dec): not on the shelf, not deployed
+    "dome-sweet-dome": ("dome-sweet-dome",      "python3 ../scripts/shelf-out.py dome-sweet-dome", "dome-sweet-dome.html"),
+    "crumb-robbery":   ("crumb-robbery",        "python3 ../scripts/shelf-out.py crumb-robbery", "crumb-robbery.html"),
+    "pancake-derby":   ("pancake-derby",        "python3 ../scripts/shelf-out.py pancake-derby", "pancake-derby.html"),
 }
 
 # slug -> (dir relative to games-src with the game's own sweeps, [scripts]). Full run = the script's own default size (the gate); QUICK=1 makes it 4 games.
@@ -96,6 +99,9 @@ SWEEPS = {
     "whisperwood":      ("whisperwood",         ["rules-test.js"]),
     "fireside-rings":   ("fireside-rings",      ["rules-test.js"]),
     "rumpus-cup":       ("rumpus-cup",          ["rules-test.js", "tale-test.js"]),
+    "dome-sweet-dome": ("dome-sweet-dome",     ["rules-test.js"]),
+    "crumb-robbery":   ("crumb-robbery",       ["rules-test.js"]),
+    "pancake-derby":   ("pancake-derby",       ["rules-test.js"]),
 }
 PHONE_MS = {"crown-city-smash": 420000}   # its six phone scenarios need ~180 s on this machine (default limit per game is 180 s)
 TIMES = []   # (slug, check, seconds)
@@ -113,12 +119,15 @@ def inject_lab(html_path):
     t = t[:i] + blk + t[i:] if i >= 0 else t + blk
     pathlib.Path(html_path).write_text(t, encoding="utf-8")
 
-def inject_menu(html_path):
+# games with their own lettering on their own title board: the shared faces broke it (a sign in three lines, a title torn in two, 29 Dec)
+MENU_OFF = {"dome-sweet-dome", "crumb-robbery", "pancake-derby"}
+
+def inject_menu(html_path, slug):
     """Self-hosted menu faces (shell/fonts: Cinzel 700, Alegreya Sans 400/700, base64 so the single html stays one file) + shell/gx-menu.css, last in <head>."""
     import base64
     sh = SRC / "shell"
     t = pathlib.Path(html_path).read_text(encoding="utf-8")
-    if 'id="gx-menu"' in t: return
+    if slug in MENU_OFF or 'id="gx-menu"' in t: return
     face = lambda fam, w, f: "@font-face{font-family:'%s';font-weight:%d;font-style:normal;font-display:swap;src:url(data:font/woff2;base64,%s) format('woff2')}" % (fam, w, base64.b64encode((sh / "fonts" / f).read_bytes()).decode())
     css = face("Cinzel", 700, "cinzel-700.woff2") + face("Alegreya Sans", 400, "alegreya-sans-400.woff2") + face("Alegreya Sans", 700, "alegreya-sans-700.woff2") + (sh / "gx-menu.css").read_text(encoding="utf-8")
     blk = '<style id="gx-menu">' + css + '</style>\n'
@@ -142,6 +151,7 @@ WIDE_OFF = {
     "wildhaven",      # fills 71% by itself; its sliding Quick game drawer made the whole page shrink 2 s later
     "emberclimb",     # its Goal modal grows over the reward buttons under the zoom (gate-wide covered 1 -> 4)
     "gloamwar",       # its own lesson card is placed from rects in px: under the zoom it lands on the Start button
+    "dome-sweet-dome", "crumb-robbery", "pancake-derby",   # they place signs over a drawn table in px and have their own large-screen sizes
     "twin-thrones",   # its own coach bubble and card peek are placed from rects in px: under the zoom they cover the cards
 }
 
@@ -250,7 +260,7 @@ def main():
             (out / s).mkdir(parents=True, exist_ok=True)
             shutil.copyfile(built, out / s / "index.html")
             inject_lab(out / s / "index.html")
-            inject_menu(out / s / "index.html")
+            inject_menu(out / s / "index.html", s)
             inject_wide(out / s / "index.html", s)
             inject_exp(out / s / "index.html", s)
             status[s], why[s] = "BUILT", ""
