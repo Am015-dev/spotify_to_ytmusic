@@ -1,4 +1,4 @@
-/* PLACES: every circuit its own town, one big arrow board of worn sheet at each sharp turn, a calm edge of the road. Pictures only: no collider, no number of the race. `?places=0` = without this file
+/* PLACES: every circuit its own town, one big arrow board of worn sheet before each sharp turn and single lit arrows through the bends, a calm edge of the road. Pictures only: no collider, no number of the race. `?places=0` = without this file
    (20-track.js then draws its chains of arrows again). `?pls=` with some of the letters t (towns) b (boards) v (verge) switches single parts on, for comparing; `?nopass=N` leaves out one of the twelve passes on these surfaces: 2 noise and stains, 3 bumps, 4 rough and shiny, 5 dark corners, 6 shadows of boards and ledges, 11 haze on the town, 12 lamps of the boards. Needs 20-track.js. */
 if (new URLSearchParams(location.search).get('places') !== '0' && FILM.track && FILM.track.tools) {
 const TK = FILM.track, T = TK.tools, ON = new URLSearchParams(location.search).get('pls') || 'tbv', PASS = +new URLSearchParams(location.search).get('nopass') || 0, PL = FILM.places = { st: {}, world: null, fwd: null, back: null };
@@ -19,10 +19,12 @@ float plN(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(plH(
 float plS(vec2 p){return mix(.5,plN(p),P2);}
 float plBox(vec2 d,vec2 w){vec2 q=smoothstep(w,-w,d);return q.x*q.y;}\n`;
 const normalBit = PASS === 3 ? '' : `{vec3 u=normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz),t=cross(u,normal);float l=length(t);if(l>.2)normal=normalize(normal+t/l*plT.x+u*plT.y);}`;
+/* the race's haze is thick (it must hide the end of the world): on houses only a good half of it, else brick turns grey at 150 m */
+const haze = f => f.replace('#include <fog_fragment>', 'vec3 plC=gl_FragColor.rgb;\n#include <fog_fragment>\ngl_FragColor.rgb=mix(gl_FragColor.rgb,plC,.45);');
 function wallMat() { const m = new THREE.MeshStandardMaterial({ color: 0xffffff, vertexColors: true, roughness: .8, metalness: 0, emissive: 0xffc873, emissiveIntensity: 0, fog: PASS !== 11 });
   m.onBeforeCompile = sh => { sh.vertexShader = 'attribute vec4 plA;attribute vec3 plB;varying vec4 vPlA;varying vec3 vPlB;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvPlA=plA;vPlB=plB;');
-    sh.fragmentShader = 'varying vec4 vPlA;varying vec3 vPlB;\n' + GLSL + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
-      vec2 plT=vec2(0.);float plG=0.,plLit=0.,plRo=.82;
+    sh.fragmentShader = 'varying vec4 vPlA;varying vec3 vPlB;\n' + GLSL + haze(sh.fragmentShader).replace('#include <color_fragment>', `#include <color_fragment>
+      vec2 plT=vec2(0.);float plG=0.,plLit=0.,plRo=.82,plJ=0.,plSh=0.;
       if(vPlA.z>1.){ vec2 P=vPlA.xy;float W=vPlA.z,H=vPlA.w,sd=floor(vPlB.x*64.+.5)/64.,ty=floor(vPlB.y+.5);vec2 fw=max(fwidth(P),vec2(.004));float px=max(fw.x,fw.y);
         float shop=min(7.,H*.4);bool low=P.y<shop;vec2 cell=ty<.5?vec2(8.5,7.):ty<1.5?vec2(13.,8.):vec2(7.5,16.);
         float nx=max(1.,floor((W-2.)/cell.x+.35)),ny=max(1.,floor((H-shop-1.6)/cell.y+.35));vec2 org=vec2(1.,shop),sz=vec2((W-2.)/nx,(H-shop-1.6)/ny);if(low){org.y=.0;sz.y=shop;}
@@ -32,8 +34,8 @@ function wallMat() { const m = new THREE.MeshStandardMaterial({ color: 0xffffff,
         /* the wall */
         vec3 c=diffuseColor.rgb;float big=plS(P*.09+sd*40.),mid=plS(P*.55+sd*17.),fine=plS(P*3.1)*smoothstep(.5,.1,px),run=plS(vec2(P.x*1.5+sd*9.,P.y*.07));
         vec2 b=P/vec2(3.,1.2);b.x+=.5*mod(floor(b.y),2.);vec2 bw=fwidth(b),bf=abs(fract(b+.5)-.5);float jv=1.-smoothstep(.1,.38,max(bw.x,bw.y)),j=max(1.-smoothstep(.014,.03+bw.x*1.3,bf.x),1.-smoothstep(.03,.06+bw.y*1.3,bf.y))*jv,bi=plH(floor(b));
-        c*=(.90+.30*big)*(.92+.2*mid)*(1.-.12*fine)*(1.-.32*j)*(1.+(bi-.5)*.16*jv);plT+=vec2((bi-.5)*.09,0.)*jv;
-        c=mix(c,c*vec3(.50,.45,.40),smoothstep(.52,.86,run)*(.35+.4*smoothstep(H*.45,H,P.y)));                       // rain streaks from the roof
+        c*=(.90+.30*big)*(.92+.2*mid)*(1.-.12*fine)*(1.-.32*j)*(1.+(bi-.5)*.16*jv);plT+=vec2((bi-.5)*.2,(.5-fract(b.y))*.12)*jv;
+        c=mix(c,c*vec3(.50,.45,.40),smoothstep(.52,.86,run)*(.5+.4*smoothstep(H*.45,H,P.y)));                       // rain streaks from the roof
         c*=mix(1.,mix(.68,1.,smoothstep(0.,9.,P.y))*mix(.60,1.,smoothstep(0.,2.6,H-P.y)),P5);                                    // street dirt below, shade below the roof edge
         /* below each window: a sill, its shadow, what the rain washed down from it */
         if(!low&&in01>.5){float under=-e.y-q.y,side=smoothstep(.5+aw.x,.5-aw.x,abs(q.x)-e.x);if(ty>.5&&ty<1.5)side=1.;float sill=smoothstep(-aw.y,aw.y,under)*smoothstep(.62+aw.y,.62-aw.y,under)*side;
@@ -46,9 +48,17 @@ function wallMat() { const m = new THREE.MeshStandardMaterial({ color: 0xffffff,
         float mull=ty>.5&&ty<1.5?abs(fract(q.x/3.4+.5)-.5)*3.4:abs(q.x);float bar=max(smoothstep(.16+aw.x,.16-aw.x,mull),ty<.5?smoothstep(.13+aw.y,.13-aw.y,abs(q.y-e.y*.3)):0.);float fr=max(bar,1.-plBox(d+.30,aw));
         float shade=max(smoothstep(1.5,.9,e.y-q.y),smoothstep(1.,.55,e.x-q.x));vec3 frame=(ty<.5?vec3(.50,.48,.43):vec3(.13,.14,.15))*(.8+.3*mid);gl=mix(gl,frame,fr)*(1.-.72*shade*P5);
         if(low){float aws=smoothstep(shop*.62-fw.y,shop*.62+fw.y,P.y)*smoothstep(shop*.90+fw.y,shop*.90-fw.y,P.y);c*=.72;open*=1.-aws;}
-        float gf=open*(1.-fr);plG=gf*(1.-blind);plLit=gf*step(.55,r);diffuseColor.rgb=mix(c,gl,open);plRo=mix(.74+.2*mid,mix(.42,.06,plG),open);plT*=1.-open;
+        float gf=open*(1.-fr);plG=gf*(1.-blind);plLit=gf*step(.55,r);plJ=r-.5;plSh=shade;diffuseColor.rgb=mix(c,gl,open);plRo=mix(.74+.2*mid,mix(.42,.06,plG),open);plT*=1.-open;
       } else { diffuseColor.rgb=vec3(.20,.19,.18)*(.7+.6*plN(vec2(vPlB.x*9.)+vPlA.xy)); }`)
-      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor=' + (PASS === 4 ? '.7' : 'plRo') + ';').replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + normalBit).replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance*=plLit;'); };
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor=' + (PASS === 4 ? '.7' : 'plRo') + ';').replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + normalBit).replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance*=plLit;')
+      .replace('#include <opaque_fragment>', `${PASS === 4 ? '' : `/* the pane mirrors the sky and a dark row of houses, each pane hangs a little differently */
+      if(plG>.01){vec3 V=normalize(vViewPosition),R=inverseTransformDirection(reflect(-V,normalize(normal+vec3(plJ*.07,plJ*.05,0.))),viewMatrix);float F=.22+.78*pow(1.-clamp(dot(V,normal),0.,1.),4.),ro=.10+.10*plN(vec2(atan(R.x,R.z)*9.,3.));
+        vec3 sky=mix(vec3(.62,.74,.86),vec3(.06,.22,.62),smoothstep(0.,.75,R.y));sky=mix(vec3(.10,.10,.11),sky,smoothstep(ro-.012,ro+.012,R.y));
+        #if NUM_HEMI_LIGHTS > 0
+        sky*=dot(hemisphereLights[0].skyColor,vec3(.33))*1.1;
+        #endif
+        outgoingLight=mix(outgoingLight,sky,plG*F*(1.-.6*plSh));}`}
+      #include <opaque_fragment>`); };
   m.customProgramCacheKey = () => 'plwall'; m.userData.tkFac = 1; return m; }
 /* ledges, roofs, chimneys (instances) and the steel of the boards: kind 0 stone, 1 roof tiles, 2 steel */
 function trimMat(steel) { const m = new THREE.MeshStandardMaterial({ color: 0xffffff, vertexColors: !!steel, roughness: .8, metalness: 0, fog: PASS !== 11 });
@@ -57,7 +67,7 @@ function trimMat(steel) { const m = new THREE.MeshStandardMaterial({ color: 0xff
       #ifdef USE_INSTANCING
       vPlP=position*vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz))+instanceMatrix[3].zzx*vec3(1.,0.,1.);
       #endif`);
-    sh.fragmentShader = 'varying vec3 vPlP,vPlM;varying float vPlK;\n' + GLSL + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+    sh.fragmentShader = 'varying vec3 vPlP,vPlM;varying float vPlK;\n' + GLSL + haze(sh.fragmentShader).replace('#include <color_fragment>', `#include <color_fragment>
       vec3 n=abs(vPlM);vec2 P=n.y>.75?vPlP.xz:n.x>n.z?vPlP.zy:vPlP.xy;float px=max(fwidth(P.x),fwidth(P.y)),big=plS(P*.16),mid=plS(P*.9),fine=plS(P*4.)*smoothstep(.4,.08,px),plRo=.85,plMe=0.;vec2 plT=vec2(0.);vec3 c=diffuseColor.rgb;
       c*=(.76+.36*big)*(.88+.2*mid)*(1.-.15*fine);
       if(vPlK>.5&&vPlK<1.5&&n.y>.2){vec2 q=vec2(n.x>n.z?vPlP.z:vPlP.x,vPlP.y)/vec2(1.5,1.1);q.x+=.5*mod(floor(q.y),2.);vec2 w=fwidth(q),f=fract(q);float v=1.-smoothstep(.12,.45,max(w.x,w.y)),i=plH(floor(q));c*=1.-.42*v*max(smoothstep(.75,1.,f.y),smoothstep(.1,0.,f.x))+(i-.5)*.34*v;c=mix(c,vec3(.13,.15,.07),smoothstep(.62,.85,big)*.45);plT=vec2((i-.5)*.2,(f.y-.5)*.5)*v;plRo=.7;}
@@ -109,7 +119,7 @@ function sheetPic() { if (PL.sheet) return PL.sheet; const W = 1024, H = 448, [c
     g.fillStyle = 'rgba(0,0,0,.8)'; g.fillRect(x0 - 2, 0, 4, H); }
   const mud = g.createLinearGradient(0, H, 0, H - 130); mud.addColorStop(0, 'rgba(96,80,60,.45)'); mud.addColorStop(1, 'rgba(96,80,60,0)'); g.fillStyle = mud; g.fillRect(0, H - 130, W, 130);
   const t = tex(c, false), n = tex(cr, false, false); for (const q of [t, n]) { KEEP_TEX.add(q); KEEP_TEX.add(q.source); }
-  return PL.sheet = new THREE.MeshStandardMaterial({ map: t, roughnessMap: PASS === 4 ? null : n, metalnessMap: PASS === 4 ? null : n, roughness: PASS === 4 ? .7 : 1, metalness: PASS === 4 ? 0 : 1, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: PASS === 12 ? 0 : .5 }); }
+  return PL.sheet = new THREE.MeshStandardMaterial({ map: t, roughnessMap: PASS === 4 ? null : n, metalnessMap: PASS === 4 ? null : n, roughness: PASS === 4 ? .7 : 1, metalness: PASS === 4 ? 0 : 1, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: PASS === 12 ? 0 : 1.15 }); }
 function boards(root) { const open = T.isOpen(), L = TF.L, BW = 26, BH = 11; PL.list = [];
   /* what can stand before a board: everything of the track but the town */
   const solid = [], ray = new THREE.Raycaster(); WORLD.updateMatrixWorld(true); WORLD.traverse(o => { if (o.isMesh && o.visible && !/air|^pl-/.test(o.name) && ![].concat(o.material)[0].transparent && !(o.geometry.attributes.position.count > 30000)) solid.push(o); });
@@ -120,7 +130,8 @@ function boards(root) { const open = T.isOpen(), L = TF.L, BW = 26, BH = 11; PL.
       const eye = V3().copy(frameAt(TF, s0 - sg * 115, mkF()).p), look = frameAt(TF, s0 - sg * 60, mkF()).t.clone().multiplyScalar(sg).setY(0).normalize(); let best = null;
       for (let k = -10; k < Math.min(c.b - c.a, 120); k += 5) { const s = s0 + sg * k; if (!T.sideFree(s, sd, 14)) continue; const e = V3().setFromMatrixPosition(T.at(s, sd * HALF)), w = e.clone().sub(eye).setY(0).normalize(), rt = frameAt(TF, s, mkF()).r, lean = Math.abs(w.z * rt.x - w.x * rt.z), q = V3().setFromMatrixPosition(T.at(s, sd * (HALF + (open ? 3 : 1.5) + BW / 2 * lean + 3)));
         const v = q.clone().sub(eye).setY(0), ahead = v.dot(look), off = Math.abs(v.x * look.z - v.z * look.x); if (ahead < 70 || nearestTrackDist(q.x, q.z, HALF + 20) < HALF + 3) continue; const sc = off * 1.1 + ahead * .8; if (!best || sc < best.sc) best = { sc, s, q, off }; }
-      const over = !best || !seen(s0, sg, best.q, (open ? 3.4 : T.wallTop() + .9) + BH / 2);   /* no free ground (short cut, water, crossing), or something stands before it 2 s ahead: it hangs over the road */ let hy = 17; if (over) for (const [d, y] of [[8, 17], [30, 17], [8, 27], [30, 27], [-15, 17], [-15, 27], [8, 17]]) { const s = s0 + sg * d; best = { s, q: V3().copy(frameAt(TF, s, mkF()).p), off: 0 }; hy = y; if (seen(s0, sg, best.q, y + BH / 2)) break; }
+      const over = !best || !seen(s0, sg, best.q, (open ? 3.4 : T.wallTop() + .9) + BH / 2);   /* no free ground (short cut, water, crossing), or something stands before it 2 s ahead: it hangs over the road */ let hy = 0; if (over) for (const [d, y] of [[8, 17], [30, 17], [8, 27], [30, 27], [-15, 17], [-15, 27]]) { const s = s0 + sg * d; best = { s, q: V3().copy(frameAt(TF, s, mkF()).p), off: 0 }; if (seen(s0, sg, best.q, y + BH / 2)) { hy = y; break; } }
+      if (over && !hy) { PL.list.push({ from: Math.round(s0), back, none: 1 }); continue; }   /* in a tunnel or behind the game's own short cut sign: none, instead of half a board */
       const q = best.q, yaw = Math.atan2(eye.x - q.x, eye.z - q.z), y0 = over ? hy : open ? 3.4 : T.wallTop() + .9, M = new THREE.Matrix4().makeRotationY(yaw).setPosition(q), foot = Math.min(60, q.y - T.groundY(q.x, q.z, q.y)) + 1, add = (w, h, d, x, y, z, hex, rx = 0, rz = 0) => steel.push(paint(new THREE.BoxGeometry(w, h, d).rotateX(rx).rotateZ(rz).translate(x, y, z).applyMatrix4(M), hex));
       if (over) add(HALF * 2 + 6, 1, 1.2, 0, y0 + BH / 2, -1.2, 0x4c5258); for (const x of over ? [-HALF - 2.4, HALF + 2.4] : [-8.5, 8.5]) { for (const z of [-.95, -.45]) add(.9, y0 + BH + foot, .12, x, (y0 + BH - foot) / 2, z, 0x4c5258); add(.14, y0 + BH + foot, .5, x, (y0 + BH - foot) / 2, -.7, 0x3c4146); if (!over) add(.34, 13, .34, x, y0 + 1, -4.6, 0x4c5258, .62); }
       for (const y of [.5, BH / 2, BH - .5]) add(BW + .5, .45, .3, 0, y0 + y, -.28, 0x565d63); for (const x of [-BW / 2 - .12, BW / 2 + .12]) add(.26, BH + .5, .42, x, y0 + BH / 2, -.02, 0x30343a); for (const y of [-.12, BH + .12]) add(BW + .5, .26, .42, 0, y0 + y, -.02, 0x30343a);
@@ -130,22 +141,24 @@ function boards(root) { const open = T.isOpen(), L = TF.L, BW = 26, BH = 11; PL.
       /* houses that would hide a part of it sink (picture only) */
       for (const b of CITY) { const vx = q.x - eye.x, vz = q.z - eye.z, t = Math.max(0, Math.min(1, ((b.x - eye.x) * vx + (b.z - eye.z) * vz) / (vx * vx + vz * vz))); if (Math.hypot(b.x - eye.x - vx * t, b.z - eye.z - vz * t) < BW / 2 * t + Math.max(b.hw, b.hd) + 2) b.plOff = 1; }
       PL.list.push({ s: Math.round(best.s), over, turn: Math.round(c.turn), dir, back, from: Math.round(s0), off: Math.round(best.off), at: [q.x, q.y + y0 + BH / 2, q.z] }); }
+    /* through the bend itself: single lit arrows on the outer wall, far enough apart to be counted (a judge on 29 Dec: with the large board alone nobody knew the way inside the turn) */
+    for (const c of T.corners()) { const sg = back ? -1 : 1, dir = c.dir * sg, sd = -c.dir, w = 5, h = 6.4, step = c.k > 1 / 135 ? 24 : 36; for (let s = c.a + 6; s <= c.b + 4; s += step) { if (!T.sideFree(s, sd, 6)) continue; const q = V3().setFromMatrixPosition(T.at(s, sd * (HALF + (open ? 4 : 3.4)))), e = frameAt(TF, s - sg * 70, mkF()).p; if (nearestTrackDist(q.x, q.z, HALF + 20) < HALF + 1) continue;
+      const y0 = (open ? 1.4 : T.wallTop() + 1.2), M = new THREE.Matrix4().makeRotationY(Math.atan2(e.x - q.x, e.z - q.z)).setPosition(q), add = (a, b, d, x, y, z, hex) => steel.push(paint(new THREE.BoxGeometry(a, b, d).translate(x, y, z).applyMatrix4(M), hex)); add(w + .4, h + .4, .22, 0, y0 + h / 2, -.16, 0x30343a); add(.5, y0 + 5, .3, 0, (y0 - 5) / 2, -.4, 0x4c5258);
+      const g = new THREE.PlaneGeometry(w, h), u = g.attributes.uv; for (let i = 0; i < 4; i++) { const U = .062 + u.getX(i) * .31; u.setXY(i, dir > 0 ? U : .434 - U, .04 + u.getY(i) * .92); } sheets.push(g.toNonIndexed().translate(0, y0 + h / 2, 0).applyMatrix4(M)); PL.st.arrows = (PL.st.arrows | 0) + 1; } }
     const mesh = (gs, m, name) => { if (!gs.length) return; const o = new THREE.Mesh(mergeGeometries(gs), m); o.name = name; o.receiveShadow = true; group.add(o); };
     mesh(steel, PL.steel || (PL.steel = trimMat(1)), (PASS === 6 ? 'pl-' : 'tk-pl-') + 'steel'); mesh(sheets, sheetPic(), (PASS === 6 ? 'pl-' : 'tk-pl-') + 'sheet'); mesh(glow, PL.glow || (PL.glow = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, 1.9, 1.3), vertexColors: true, toneMapped: false })), 'tk-pl-lamp');
     root.add(PL[back ? 'back' : 'fwd'] = group); }
   PL.half = BW / 2; PL.st.boards = PL.list.length; }
 
-/* ---- the edge: a quiet wall of cast stone with one thin stripe in the circuit's colour; red and white is left for the bends ---- */
-function vergePic(col) { PL.walls = PL.walls || {}; if (PL.walls[col]) return PL.walls[col]; const [c, g] = cv(1024, 128), r = mul(12); g.fillStyle = '#bdb6a8'; g.fillRect(0, 0, 1024, 128);
-  for (let i = 0; i < 700; i++) { g.fillStyle = `rgba(${r() < .5 ? '60,52,42' : '230,224,210'},${r() * .08})`; g.beginPath(); g.ellipse(r() * 1024, r() * 128, 6 + r() * 50, 3 + r() * 14, 0, 0, 7); g.fill(); }
-  g.fillStyle = col; g.globalAlpha = .9; g.fillRect(0, 24, 1024, 15); g.globalAlpha = 1; for (let i = 0; i < 60; i++) { g.fillStyle = `rgba(179,172,160,${.2 + r() * .5})`; g.fillRect(r() * 1024, 24 + r() * 14, 2 + r() * 9, 1 + r() * 2); }
-  for (let i = 0; i < 90; i++) { const x = r() * 1024, l = 20 + r() * 80, q = g.createLinearGradient(0, 8, 0, 8 + l); q.addColorStop(0, `rgba(48,40,32,${.06 + r() * .16})`); q.addColorStop(1, 'rgba(48,40,32,0)'); g.fillStyle = q; g.fillRect(x, 8, 2 + r() * 9, l); }
-  for (let k = 0; k < 4; k++) { g.fillStyle = 'rgba(24,20,16,.75)'; g.fillRect(k * 256, 0, 4, 128); g.fillStyle = 'rgba(255,250,240,.35)'; g.fillRect(k * 256 + 4, 0, 3, 128); } g.fillStyle = 'rgba(255,252,244,.5)'; g.fillRect(0, 0, 1024, 7); g.fillStyle = 'rgba(20,16,12,.45)'; g.fillRect(0, 8, 1024, 4);
-  for (let i = 0; i < 10; i++) { g.strokeStyle = `rgba(22,20,22,${.15 + r() * .4})`; g.lineWidth = 2 + r() * 6; const x = r() * 1024, y = 78 + r() * 30; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 60, y - 6, x + 70 + r() * 150, y + r() * 8); g.stroke(); }
-  const q = g.createLinearGradient(0, 128, 0, 70); q.addColorStop(0, 'rgba(34,28,22,.5)'); q.addColorStop(1, 'rgba(34,28,22,0)'); g.fillStyle = q; g.fillRect(0, 0, 1024, 128); const t = tex(c); KEEP_TEX.add(t); KEEP_TEX.add(t.source); return PL.walls[col] = t; }
+/* ---- the edge: a calm wall of toy bricks, own colour for each circuit, one course in the circuit's own bright colour; red and white is left for the bends ---- */
+const WALL = { grand: '#d9cba8', hafen: '#a85a40', fraport: '#c9ced0', sky: '#8fb4c8', nord: '#8fa870', sachs: '#dfa75c', akro: '#d8bd90', synt: '#e4dcc8', kifi: '#cf9f94', pana: '#dcd2bc' };
+function vergePic(id, col) { PL.walls = PL.walls || {}; if (PL.walls[id]) return PL.walls[id]; const [c, g] = cv(1024, 128), r = mul(12), H = 32; g.fillStyle = WALL[id] || '#d9cba8'; g.fillRect(0, 0, 1024, 128);
+  for (let y = 0; y < 4; y++) for (let x = -1; x < 16; x++) { const X = x * 64 + y % 2 * 32, Y = y * H; if (y === 1) { g.fillStyle = col; g.fillRect(X, Y, 64, H); } g.fillStyle = `rgba(${r() < .5 ? '40,30,20' : '255,250,235'},${r() * .16})`; g.fillRect(X, Y, 64, H); g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(X + 2, Y + 2, 61, 2); g.fillStyle = 'rgba(20,14,10,.5)'; g.fillRect(X, Y, 2, H); g.fillRect(X, Y + H - 2, 64, 2); }
+  for (let i = 0; i < 40; i++) { const x = r() * 1024, l = 20 + r() * 60, q = g.createLinearGradient(0, 4, 0, 4 + l); q.addColorStop(0, `rgba(48,40,32,${.05 + r() * .12})`); q.addColorStop(1, 'rgba(48,40,32,0)'); g.fillStyle = q; g.fillRect(x, 4, 2 + r() * 8, l); }
+  const q = g.createLinearGradient(0, 128, 0, 84); q.addColorStop(0, 'rgba(34,28,22,.5)'); q.addColorStop(1, 'rgba(34,28,22,0)'); g.fillStyle = q; g.fillRect(0, 0, 1024, 128); const t = tex(c); KEEP_TEX.add(t); KEEP_TEX.add(t.source); return PL.walls[id] = t; }
 
 function dressPlaces() { if (!WORLD || !TK.g || TK.g.parent !== WORLD || PL.world === WORLD) return; const t0 = performance.now(); PL.world = WORLD; PL.st = {}; PL.fwd = PL.back = null; const root = PL.g = new THREE.Group(); root.name = 'pl';
-  if (ON.includes('b')) boards(root); if (ON.includes('t') && TOWN[TRK.id]) town(TOWN[TRK.id], root); if (ON.includes('v') && !T.isOpen()) { MAT.wall.map = vergePic(TK.set.wall[0]); MAT.wall.roughness = .78; MAT.wall.needsUpdate = true; if (MAT.cap) MAT.cap.color.set(0x9d9789); }
+  if (ON.includes('b')) boards(root); if (ON.includes('t') && TOWN[TRK.id]) town(TOWN[TRK.id], root); if (ON.includes('v') && !T.isOpen()) { MAT.wall.map = vergePic(TRK.id, TK.set.wall[0]); MAT.wall.roughness = .5; MAT.wall.needsUpdate = true; if (MAT.cap) MAT.cap.color.set(0x9d9789); }
   WORLD.add(root); PL.st.ms = Math.round(performance.now() - t0); face(); }
 /* by day: lamps are warm and pale, the red balls of light on the masts are out, the gates of light are amber like everything that gives speed (they were pink and cyan) */
 for (const c of UW_GC) c.set('#ffb52a');
