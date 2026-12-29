@@ -22,8 +22,7 @@ function judge(G0, offer, level) { var G = J(G0), d = G.p[0].d; if (!d || G.fina
   for (i = 0; i < got.length; i++) for (j = 0; j < left.length; j++) if (nm(left[j]) !== nm(got[i]) && flips(instead(got[i], left[j]))) return say('swap', nm(got[i]), nm(left[j]));
   for (i = 0; i < out.length; i++) if (back(out[i])) return say('out', nm(out[i]));
   return kept() || say('none'); }
-function words(w) { if (!w) return ''; var b = function (t) { return '<b>' + RCArt.esc(t) + '</b>'; };
-  return w.won ? { got: 'Your pick ' + b(w.a) + ' won it. Without it you would have lost.', both: (w.a === w.b ? 'Your two picks ' + b(w.a) : 'Your picks ' + b(w.a) + ' and ' + b(w.b)) + ' won it. Without them you would have lost.', out: 'Throwing out ' + b(w.a) + ' won it: in replays with it, you mostly lose.', none: window.RC_LAMP ? 'Your team is strong: it would have won even without the new cards.' : 'No pick decided it: without them you would have won too.' }[w.how]
-    : { swap: 'Your pick ' + b(w.a) + ' lost it. With ' + b(w.b) + ' instead you would have won.', out: 'Throwing out ' + b(w.a) + ' lost it: in replays with it, you mostly win.', many: 'Keeping ' + b(w.a + ' names') + ' lost it. With your best six you would have won.', kept: 'Keeping ' + b(w.a) + ' lost it. Without it you would have won.', none: 'No single pick lost it.' }[w.how]; }
-return { judge: judge, words: words };
+function words(w) { if (!w || w.won) return ''; var b = function (t) { return '<b>' + RCArt.esc(t) + '</b>'; };
+  return { swap: 'Your pick ' + b(w.a) + ' lost it. With ' + b(w.b) + ' instead you would have won.', out: 'Throwing out ' + b(w.a) + ' lost it: in replays with it, you mostly win.', many: 'Keeping ' + b(w.a + ' names') + ' lost it. With your best six you would have won.', kept: 'Keeping ' + b(w.a) + ' lost it. Without it you would have won.', none: 'No single pick lost it.' }[w.how]; }
+return { judge: judge, words: words }; // words: of a loss; a win is told by RCMatch.won, from what was seen
 })();

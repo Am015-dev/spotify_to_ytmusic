@@ -1,7 +1,7 @@
 /* The first game: one real race, one lap against three easy rivals, with the whole table from the first second. Flags on the way part it in four: each part explains one thing when it matters. */
 var FIRST = [
   { n: 1, goal: 15,
-    say: function (first) { return 'Choose a gear, then lay that many cards. ' + (first ? 'Drive past the first corner to the yellow flag. A corner costs 1 heat for every speed above its limit.' : 'They add up to your speed.'); },
+    say: function (first) { return 'Choose a gear, then lay that many cards. ' + (first ? 'Pass the corner, to the yellow flag. It costs 1 heat for each speed above its limit.' : 'They add up to your speed.'); },
     done: function (c) { return ['You are past the first corner', c.stats.spins ? 'You spun on the way: the corner cost more heat than you had.' : c.stats.heat ? 'You have paid ' + c.stats.heat + ' heat so far, ' + c.eng + ' are left.' : 'You paid no heat.', !c.eng ? 'Your engine is empty: stay within the limits. ' + (c.hand.indexOf('H') >= 0 ? 'Gear 1 or 2 puts the Heat card in your hand back.' : 'When a Heat card comes into your hand, gear 1 or 2 puts it back.') : 'Next: spend heat. Faster than a limit is fine as long as you can pay. If you cannot, you spin.']; } },
   { n: 2, goal: 38, at: 16,
     say: function (first, c) { return 'Choose a gear, then lay cards. ' + (!c.eng ? 'No heat left: stay within the limit.' + (c.hand.indexOf('H') >= 0 ? ' Gear 1 or 2 puts your Heat card back.' : '') : first ? 'Drive to the next yellow flag: heat lets you go faster than a limit.' : c.hand.indexOf('H') >= 0 ? (once('H'), 'Gear 1 or 2 puts the heat in your hand back.') : 'Heat is there to be spent.'); },
