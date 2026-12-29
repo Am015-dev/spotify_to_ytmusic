@@ -104,7 +104,7 @@ vd('spokes','any','rotating spokes',(e,c,X,p)=>{const arms=(p.n||4)+(X.dk>1.1?1:
   if(c<X.tl)return;for(const h of[0,.5])bmSoon(h*X.sb,()=>{if(bmRoom()<arms)return;e.bmA+=e.bmD*.16;for(let j=0;j<arms;j++)bmShot('spokes',e.x,e.y,e.bmA+j*6.2832/arms,X.v(150));});});
 // lane walls with moving gaps: a wall scrolls in, its gap moves wall to wall (thread it)
 vd('lane_wall','any','lane walls with moving gaps',(e,c,X,p)=>{if(c%4)return;const m=BMV.GAP/2+20;let gy=e.bmW==null?clamp(P.y,m,H-m):clamp(e.bmW+gx(-170,170),m,H-m);e.bmW=gy;
-  const g=p.gap||BMV.GAP+10;bmZone('lane_wall',{s:'wall',x:X.x1,w:22,vx:-X.v(150)*(p.s||1),gaps:[[gy-g/2,gy+g/2]],tel:'gap'},X.tl,9);});
+  const g=(p.gap||BMV.GAP+10)+(window.FRM&&FRM.on()?36:0);/* new view: my hull is up to 120 wide, the gap was 130 */bmZone('lane_wall',{s:'wall',x:X.x1,w:22,vx:-X.v(150)*(p.s||1),gaps:[[gy-g/2,gy+g/2]],tel:'gap'},X.tl,9);});
 // laser sweep: a wedge lights up from where the boss stands, then a beam sweeps through it (leave the wedge)
 vd('laser_sweep','any','laser sweep',(e,c,X,p)=>{if(c%4)return;const a=bmAim(e.x-30,e.y),dir=c?1:-1,half=.22;
   bmZone('laser_sweep',{s:'beam',x:e.x-30,y:e.y,a:a-dir*half,a0:a-dir*half,a1:a+dir*half,w:16,sw:1},X.tl,2);});

@@ -11,20 +11,19 @@ R.cut = function (evs, me, isBoss) { var L = [], own = true;
   return L; };
 /* the n that count most, in the order they happened */
 R.pick = function (L, n) { return L.filter(function (p) { return p.s >= 10; }).sort(function (a, b) { return b.s - a.s || a.i - b.i; }).slice(0, n).map(function (p) { return p.i; }).sort(function (a, b) { return a - b; }); };
-/* the rows of the paper, the worst first: {l: [who], n: number or '', w: word, r: [whom], t: short tail, c: colour}. who = 'h0', 'm:viper', 'e:bolt', 'c:poison', 'i:salve', 'surge' */
-R.rows = function (o) { var W = o.news, me = o.me, L = [], late = [], uniq = function (a) { return a.filter(function (x, i) { return x && a.indexOf(x) === i; }); };
-  o.heroes.map(function (q) { var z = W.filter(function (e) { return e.i === q.i && e.n > 0; }); return { q: q, z: z, n: z.reduce(function (a, e) { return a + e.n; }, 0) }; }).filter(function (a) { return a.n; }).sort(function (a, b) { return (a.q.hp > 0) - (b.q.hp > 0) || (b.q.hp <= 2) - (a.q.hp <= 2) || (b.q.i === me) - (a.q.i === me) || b.n - a.n; })
-    .forEach(function (a) { L.push({ l: uniq(a.z.map(function (e) { return o.source(e.w); })), n: -a.n, r: ['h' + a.q.i], t: a.q.hp <= 0 ? 'down!' : (a.q.hp <= 2 ? 'only ' : '') + a.q.hp + ' left', c: a.q.hp <= 2 ? 'bad low' : 'bad' }); });
-  o.heroes.filter(function (q) { return q.i === me; }).forEach(function (q) { ['poison', 'daze', 'web', 'held'].forEach(function (c) { if (q[c]) (W.some(function (e) { return e.i === me && e.w === c; }) ? late : L).push({ l: ['c:' + c], w: o.brief[c], r: ['h' + q.i], c: 'txt' }); });   /* a row above tells already that it bit me */ q.curses.forEach(function (c) { if (o.brief[c]) L.push({ l: ['e:' + c], w: o.brief[c], r: ['h' + q.i], c: 'txt' }); }); });
-  W.forEach(function (z) { if (z.env && z.env === o.env && o.brief[z.env]) L.push({ l: ['e:' + z.env], w: o.brief[z.env], r: [], c: 'txt' }); if (z.lost) L.push({ l: ['i:' + z.lost], w: 'is gone', r: ['h' + z.h], c: 'bad' }); if (z.off && z.off !== 'left') L.push({ l: ['h' + z.i], w: 'was away', r: [], c: '' }); });
-  var beat = {}, hit = {}, come = [], went = [], miss = [];
-  W.forEach(function (z) { if (z.beat) beat[z.uid] = 1; }); W.forEach(function (z) { var by = z.h === undefined || z.h === null ? '' : 'h' + z.h;
-    if (z.beat && z.h !== me) L.push({ l: by ? [by] : [], w: 'beat', r: ['m:' + z.beat], c: 'good', x: 1 }); if (z.hit && by && z.h !== me && !beat[z.uid]) { var k = by + z.uid; if (hit[k]) hit[k].n -= z.n; else L.push(hit[k] = { l: [by], n: -z.n, r: ['m:' + z.hit], c: 'good' }); }
-    if (z.come && o.here(z.come)) come.push('m:' + z.come); if (z.went && o.near(z.uid)) went.push('m:' + z.went); if (z.miss && z.i === me) miss.push(o.source(z.miss)); });
-  come = uniq(come); went = uniq(went).filter(function (k) { return come.indexOf(k) < 0; }); miss = uniq(miss);
-  if (come.length) L.push({ l: come, w: come.length > 1 ? 'are new here' : 'is new here', r: [], c: '' }); if (went.length) L.push({ l: went, w: 'came to', r: ['h' + me], c: '' }); if (miss.length) L.push({ l: miss, w: 'missed', r: ['h' + me], c: 'good' });
-  o.heroes.forEach(function (q) { var z = W.filter(function (e) { return e.i === q.i && e.n < 0; }), n = z.reduce(function (a, e) { return a - e.n; }, 0); if (n) L.push({ l: uniq(z.map(function (e) { var s = e.src; return s && s.surge ? 'surge' : s && s.h !== undefined && s.h !== q.i ? 'h' + s.h : s && s.item ? 'i:' + s.p : ''; })), n: n, r: ['h' + q.i], t: q.hp + ' now', c: 'good' }); });
-  o.heroes.forEach(function (q) { if (q.i !== me && q.hp > 0) ['poison', 'daze', 'web', 'held'].forEach(function (c) { if (q[c]) L.push({ l: ['c:' + c], w: 'lies on', r: ['h' + q.i], c: '' }); }); });
-  return L.concat(late); };
+/* the rows of the paper: a true record, in the order it happened, one cause a row, the hearts left after each: {l: who, n: number, w: word, r: whom, t: tail, c: colour, s: how much it counts}. who = 'h0', 'm:viper', 'e:bolt', 'c:poison', 'i:salve', 'surge' */
+R.rows = function (o) { var me = o.me, L = [], fell = {}, add = function (l, w, r, s, c, more) { var p = L[L.length - 1], q = Object.assign({ l: l ? [l] : [], w: w, r: r ? [r] : [], s: s, c: c || '' }, more); if (p && !q.n && p.w === q.w && String(p.l) === String(q.l) && String(p.r) === String(q.r)) return; L.push(q); }, H = function (i) { return 'h' + i; };
+  o.news.forEach(function (z) { if (z.beat) fell[z.uid] = 1; });
+  o.news.forEach(function (z) { var by = z.h === undefined || z.h === null ? '' : H(z.h), src = z.src, on = z.i === me;
+    if (z.i !== undefined && z.n > 0) add(o.source(z.w), '', H(z.i), (z.hp <= 0 ? 100 : z.hp <= 2 ? 60 : on ? 40 : 30) + z.n, z.hp <= 2 ? 'bad low' : 'bad', { n: -z.n, t: z.hp <= 0 ? 'down!' : (z.hp <= 2 ? 'only ' : '') + z.hp + ' left' });
+    else if (z.i !== undefined && z.n < 0) add(src && src.surge ? 'surge' : src && src.item ? 'i:' + src.p : src && src.h !== undefined ? H(src.h) : '', '', H(z.i), 12, 'good', { n: -z.n, t: z.hp + ' now' });
+    else if (z.cond) add(z.on ? o.source(z.by) || 'c:' + z.cond : 'c:' + z.cond, z.on ? o.cond[z.cond][0] + (on ? ': ' + o.brief[z.cond] : '') : 'is over', H(z.i), z.on ? on ? 45 : 20 : 8, z.on ? 'txt' : 'good');
+    else if (z.curse) add('e:' + z.curse, z.on ? o.brief[z.curse] || 'lies on' : 'is over', H(z.i), z.on ? on ? 44 : 20 : 8, z.on ? 'txt' : 'good');
+    else if (z.env) add('e:' + z.env, o.brief[z.env] || 'lies here now', '', 35, 'txt'); else if (z.lost) add('i:' + z.lost, 'is gone from', by, 34, 'bad'); else if (z.lvl) add(by, 'is level 2 now', '', 15, 'good');
+    else if (z.off && z.off !== 'left') add('', 'was away', H(z.i), 25); else if (z.beat) { if (z.h !== me) add(by, by ? 'beat' : 'fell', 'm:' + z.beat, 18, 'good', { x: 1 }); } else if (z.hit) { if (by && z.h !== me && !fell[z.uid]) add(by, '', 'm:' + z.hit, 10, 'good', { n: -z.n }); }
+    else if (z.come) { if (o.here(z.come)) add('m:' + z.come, 'is new here', '', 16); } else if (z.went) { if (o.near(z.uid)) add('m:' + z.went, 'came to', H(me), 11); } else if (z.miss) add(o.source(z.miss), 'missed', H(z.i), on ? 9 : 3, 'good'); else if (z.enc) add('e:' + z.enc, 'was turned over', '', 5); });
+  return L; };
+/* the n that count most, still in the order they happened */
+R.best = function (L, n) { var k = L.slice().sort(function (a, b) { return b.s - a.s; }).slice(0, n); return L.filter(function (r) { return k.indexOf(r) >= 0; }); };
 if (N) module.exports = R; else root.HBROUND = R;
 })(typeof window !== 'undefined' ? window : globalThis);
