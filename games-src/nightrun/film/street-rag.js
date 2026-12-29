@@ -38,14 +38,14 @@ function hit(M,m,O,h){const L=m.rag||start(M,m,O,h.t);L.out=0;L.th=h.t;const hea
  L.hits=(L.hits||0)+1;
  const push=(b,p,j)=>{L.v[b]=add(L.v[b],d,j/L.m[b]);L.w[b]=add(L.w[b],cross(sub(p,L.x[b]),d),j/L.I[b]);},c=add(L.x[1],[0,.10*L.sc,0]);
  if(head){const a=h.ko?.19:.32;push(2,h.p,J*a);push(1,[L.x[1][0],L.x[1][1]+.16*L.sc,h.p[2]*.6+L.x[1][2]*.4],J*((h.ko?.92:.80)-a));push(0,L.x[0],J*(h.ko?.08:.20));if(h.ko){for(const i of[2,4])L.want[i]=slerp(L.want[i],[0,0,0,1],.6);const bend=(i,a,k)=>{L.want[i]=slerp(L.want[i],[0,0,Math.sin(a/2),Math.cos(a/2)],k);};if(L.way==='drop'){bend(0,-.55,.8);bend(1,-.5,.8);for(const i of[6,9])bend(i,.15,.8);bend(7,-1.75,.9);bend(10,-1.05,.9);const s=Math.sign(h.side||1)*(Math.cos(m.fa)<0?-1:1);L.want[0]=qn(qm([Math.sin(s*.22),0,0,Math.cos(.22)],L.want[0]));}/* one knee goes first, he tips over that side */else{bend(0,.05,.4);bend(L.way==='spin'?7:10,-1.3,.7);bend(L.way==='spin'?10:7,-.7,.6);}for(let i=0;i<13;i++)L.v[i]=[L.v[i][0]-L.v0[0]*.7,L.v[i][1],L.v[i][2]-L.v0[2]*.7];}}   // he gets long: hips and back open, he goes over his heels
- else if(h.wide){push(1,add(L.x[1],[0,-.10*L.sc,0]),J*.70);push(0,add(L.x[0],[0,.05,0]),J*.30);}   // a shield, a shoulder: the whole front at once
+ else if(h.wide){push(1,add(L.x[1],[0,.04*L.sc,0]),J*.80);push(2,L.x[2],J*.05);push(0,add(L.x[0],[0,.05,0]),J*.15);}   // a shield, a shoulder: the whole front at once
  else{push(1,[L.x[1][0],h.p[1]-.04,h.p[2]],J*.42);push(0,add(L.x[0],[0,.06,0]),J*.58);}
  if(h.ko&&head&&h.way==='spin'){const s=(h.tw<0?-1:1)*(Math.sign(d[0])||1);for(const[i,k]of[[0,5],[1,7.5],[2,9],[3,6],[5,6]])L.w[i]=add(L.w[i],[0,s*k,0]);}   // the hook turns him about himself
  if(h.tw&&head){const s=Math.sign(d[0])||1;L.w[2]=add(L.w[2],[0,s*h.tw*2.4,0]);L.w[1]=add(L.w[1],[0,s*h.tw,0]);L.w[0]=add(L.w[0],[0,s*h.tw*.4,0]);}   // the head turns with the fist, the shoulders after it
  // the muscles let go, most of all beside the place that was struck
- L.tone=JN.map(j=>h.ko?j[2]==='neck'?.10:j[2]==='waist'?.10:/hip|knee/.test(j[2])?(head?.48:.36):.14:j[2]==='neck'?(head?.12:.6):j[2]==='waist'?(head?.22:.08):/shoulder|elbow/.test(j[2])?.12:.6);return L;}
+ L.tone=JN.map(j=>h.ko?j[2]==='neck'?.10:j[2]==='waist'?.10:/hip|knee/.test(j[2])?(head?.34:.36):.14:j[2]==='neck'?(head?.12:.6):j[2]==='waist'?(head?.22:.08):/shoulder|elbow/.test(j[2])?.12:.6);return L;}
 /* one step of 1/600 s */
-function tick(S,L,t){const u=t-L.th,sc=L.sc,h=H,HITS=[],v_=L.v.map(v=>v.slice()),w_=L.w.map(v=>v.slice()),x0=L.x.map(v=>v.slice()),q0=L.q.map(v=>v.slice()),{c,v}=mass(L),w0=Math.sqrt(G/Math.max(.35,c[1]));
+function tick(S,L,t){const u=t-L.th,sc=L.sc,h=H,HITS=[],v_=L.v.map(v=>v.slice()),w_=L.w.map(v=>v.slice()),x0=L.x.map(v=>v.slice()),q0=L.q.map(v=>v.slice()),{c,v}=mass(L),w0=Math.sqrt(G/Math.max(.35,c[1]));const E0=L.ko&&L.leg<=0?energy(L):0;
  // strength: struck out, the legs give way a moment after the head has gone; else it comes back
  if(L.ko){const wait=L.head?.03:.10;L.leg=u<wait?.90:Math.max(0,L.leg-h/(L.head?L.way==='drop'?.10:.12:.24));const lo=.030;for(let i=0;i<12;i++)L.tone[i]+=(lo-L.tone[i])*(1-Math.exp(-h/(/waist|hip|knee/.test(JN[i][2])?(L.head?.20:.13):.25)));}
  else{L.leg=1;for(let i=0;i<12;i++)L.tone[i]+=(1-L.tone[i])*(1-Math.exp(-h/(L.wide?.40:.22)));}
@@ -75,17 +75,17 @@ function tick(S,L,t){const u=t-L.th,sc=L.sc,h=H,HITS=[],v_=L.v.map(v=>v.slice())
  for(const i of[0,1]){const a=f[i];if(!(a.pin||a.sw))continue;const b=i?12:9,r=qr(L.q[b],sub(ball(S,i),S.com[b])).map(k=>k*sc),p=add(L.x[b],r),e=[a.p[0]-p[0],a.p[1]+.030*sc-p[1],a.p[2]-p[2]];if(L.ko&&a.pin&&(e[1]<-.0005*sc&&u>(L.head?.20:0)||L.x[0][1]<.36*sc)){a.pin=0;continue;}   // out cold: the foot stays under him until it lifts by itself
   const pw=point(L,-1,0,b,r,e.map(k=>-k));if(a.sw)L.x[0]=add(L.x[0],nrm(e),-pw/L.m[0]);if(a.pin)load[i]+=L.leg*L.M*G/on.length;}
  for(let i=0;i<12;i++)limit(S,L,i,turn);for(let i=0;i<12;i++){const[a,b]=JN[i],ra=qr(L.q[a],sub(S.at[i],S.com[a])).map(k=>k*sc),rb=qr(L.q[b],sub(S.at[i],S.com[b])).map(k=>k*sc);point(L,a,ra,b,rb,sub(add(L.x[b],rb),add(L.x[a],ra)));}
- for(const[b,p,r]of S.T){if((b===9||b===12)&&f[b===12?1:0].sw)continue;const o=qr(L.q[b],sub(p,S.com[b])).map(k=>k*sc),fl=L.ko&&L.floor&&b!==9&&b!==12?L.floor(L.x[b][0]+o[0],L.x[b][2]+o[2]):0;let y=L.x[b][1]+o[1]-r*sc-fl;if(y>=0)continue;if(fl){y=Math.max(y,-.004);lift=1;}const o0=qr(q0[b],sub(p,S.com[b])).map(k=>k*sc),lam=point(L,-1,0,b,o,[0,y,0]);if(L.ko&&!fl&&(b<3||b===7||b===10)){const n=v_[b][1]+w_[b][2]*o[0]-w_[b][0]*o[2];if(n<-.7)HITS.push([b,o,-n*(b===2?.24:.36)]);}if(b===9||b===12)load[b===12?1:0]+=lam/(h*h);
+ for(const[b,p,r]of S.T){if((b===9||b===12)&&f[b===12?1:0].sw)continue;const o=qr(L.q[b],sub(p,S.com[b])).map(k=>k*sc),fl=L.ko&&L.floor&&b!==9&&b!==12?L.floor(L.x[b][0]+o[0],L.x[b][2]+o[2]):0;let y=L.x[b][1]+o[1]-r*sc-fl;if(y>=0)continue;if(fl){y=Math.max(y,-.004);lift=1;}const o0=qr(q0[b],sub(p,S.com[b])).map(k=>k*sc),lam=point(L,-1,0,b,o,[0,y,0]);if(L.ko&&!fl&&(b<3||b===7||b===10)){const n=v_[b][1]+w_[b][2]*o[0]-w_[b][0]*o[2];if(n<-.7&&!(t-(L.hb||(L.hb=[]))[b]<.15)){L.hb[b]=t;HITS.push([b,o,Math.min(1,-n*(b===2?.24:.36))]);}}if(b===9||b===12)load[b===12?1:0]+=lam/(h*h);
   const o1=qr(L.q[b],sub(p,S.com[b])).map(k=>k*sc),dx=L.x[b][0]+o1[0]-x0[b][0]-o0[0],dz=L.x[b][2]+o1[2]-x0[b][2]-o0[2],l=hyp(dx,dz);if(l>1e-9){const mu=b===9||b===12?2.2:.62,W=1/L.m[b]+(o1[0]**2+o1[1]**2+o1[2]**2)/L.I[b]*.6,k=L.ko&&mu>1&&L.x[0][1]>.38*sc?1:Math.min(1,mu*lam*W/l);point(L,-1,0,b,o1,[dx*k,0,dz*k]);}}
- // Kai's boots shove a falling man aside
- if(L.ko&&L.kaif&&u<1.5)for(const f of L.kaif)for(const b of[0,1,2,7,8,10,11]){if(L.x[b][1]>.55*sc)continue;const x=L.x[b][0]-f[0],z=L.x[b][2]-f[1],d=hyp(x,z),R=(b<3?.27:.19)*sc;if(d<R&&d>.001)point(L,-1,0,b,[0,0,0],[-x/d*Math.min(R-d,.0025),0,-z/d*Math.min(R-d,.0025)]);}
- L.load=load;for(let n=L.ko?2:1;n--;)for(let i=0;i<12;i++)limit(S,L,i,turn);
+ L.load=load;for(let i=0;i<12;i++)limit(S,L,i,turn);
  for(let i=0;i<13;i++){L.v[i]=sub(L.x[i],x0[i]).map(k=>k/h);const e=qv(qm(L.q[i],qc(q0[i])));L.w[i]=e.map(k=>k/h);const s=len(L.w[i]);if(s>26)L.w[i]=L.w[i].map(k=>k*26/s);}
- if(lift)for(let i=0;i<13;i++)L.v[i][1]=Math.min(L.v[i][1],Math.max(v_[i][1],.3));   // pushed out of another body: moved, never thrown
+ if(lift)L.lt=t;if(t-L.lt<.1)for(let i=0;i<13;i++)L.v[i][1]=Math.min(L.v[i][1],Math.max(v_[i][1],.3));   // pushed out of another body: moved, never thrown
  for(const[b,o,up]of HITS){const n=L.v[b][1]+L.w[b][2]*o[0]-L.w[b][0]*o[2];if(n>=up)continue;const j=(up-n)/(1/L.m[b]+(o[0]*o[0]+o[2]*o[2])/L.I[b]);L.v[b][1]+=j/L.m[b];L.w[b]=add(L.w[b],[-o[2],0,o[0]],j/L.I[b]);}
  for(let i=0;i<12;i++){const[a,b,,,,cc]=JN[i],z=1/L.I[a]+1/L.I[b],k=(1-Math.exp(-cc*L.k*(L.ko?(i===6||i===9?.09:i===7||i===10?.09:i<2?.15:.09)+.7*L.tone[i]:.30+.70*L.tone[i])*z*h))/z,d=sub(L.w[b],L.w[a]);L.w[b]=add(L.w[b],d,-k/L.I[b]);L.w[a]=add(L.w[a],d,k/L.I[a]);}
  if(L.leg>.02&&on.length){const k=1-Math.exp(-14*L.leg*h);L.w[0]=L.w[0].map(v=>v*(1-k));}
- if(L.ko&&L.leg<=0){let low=0;for(const[b,p,r]of S.T)if(b<2&&L.x[b][1]<.34*sc)low=1;if(low){const k=Math.exp(-h*3.2);for(let i=0;i<13;i++){L.w[i]=L.w[i].map(v=>v*k);}}}}
+ if(L.ko&&L.leg<=0){let low=0;for(const[b,p,r]of S.T)if(b<2&&L.x[b][1]<.34*sc)low=1;if(low){const k=Math.exp(-h*3.2);for(let i=0;i<13;i++){L.w[i]=L.w[i].map(v=>v*k);}}}
+ if(E0){const E=energy(L);if(E>E0){let p=0;for(let i=0;i<13;i++)p+=L.m[i]*G*L.x[i][1];const k=Math.sqrt(clamp((E0-p)/Math.max(1e-6,E-p),0,1));for(let i=0;i<13;i++){L.v[i]=L.v[i].map(v=>v*k);L.w[i]=L.w[i].map(v=>v*k);}}}}   // a limp body never gains energy: a foot wedged between road and joint cannot throw it
+function energy(L){let e=0;for(let i=0;i<13;i++)e+=L.m[i]*(G*L.x[i][1]+dot(L.v[i],L.v[i])/2)+L.I[i]*dot(L.w[i],L.w[i])/2;return e;}
 // moves the parts so that two points meet; e = how far b's point is off a's. Returns the push
 function point(L,a,ra,b,rb,e){const l=len(e);if(l<1e-10)return 0;const n=[e[0]/l,e[1]/l,e[2]/l],cb=cross(rb,n),wb=1/L.m[b]+dot(cb,cb)/L.I[b];let wa=0,ca;if(a>=0){ca=cross(ra,n);wa=1/L.m[a]+dot(ca,ca)/L.I[a];}const d=l/(wa+wb);L.x[b]=add(L.x[b],n,-d/L.m[b]);L.q[b]=spin(L.q[b],cb.map(k=>-k*d/L.I[b]));if(a>=0){L.x[a]=add(L.x[a],n,d/L.m[a]);L.q[a]=spin(L.q[a],ca.map(k=>k*d/L.I[a]));}return d;}
 const mirS=i=>i===4||i===5||i>8?-1:1,twist=(q,a)=>{const d=q[0]*a[0]+q[1]*a[1]+q[2]*a[2];return 2*Math.atan2(d,q[3])>PI?2*Math.atan2(d,q[3])-2*PI:2*Math.atan2(d,q[3])<-PI?2*Math.atan2(d,q[3])+2*PI:2*Math.atan2(d,q[3]);};
@@ -100,7 +100,7 @@ const M_leg=S=>S.leg||(S.leg=len(sub(S.at[6],S.at[7]))+len(sub(S.at[7],S.at[8]))
 const HANG=[[5,4],[8,6],[15,0],[16,8]];   // hands follow the forearms, straps the hips, the shield the hand
 function step(M,m,O,now){const L=m.rag;if(!L)return O;const S=shape(M),sc=m.sc||1;
  if(!L.ko){const P=read(M,m,O);L.want=rel(P.q);L.root=P.q[0];L.home=[P.x[0][0],P.x[0][2]];let c=0;for(let i=0;i<13;i++)c+=P.x[i][1]*L.m[i]/L.M;L.hh=c;}
- L.floor=m.floor;L.kaif=m.kaif;L.lie=m.lie;const n=Math.min(200,Math.round((now-L.t0)/H)-L.n);if(!L.rest)for(let i=0;i<n;i++){tick(S,L,L.t0+(L.n+i)*H);if(L.trace)L.trace(S,L);}if(n>0)L.n+=n;L.t=now;
+ L.floor=m.floor;L.lie=m.lie;const n=Math.min(200,Math.round((now-L.t0)/H)-L.n);if(!L.rest)for(let i=0;i<n;i++){tick(S,L,L.t0+(L.n+i)*H);if(L.trace)L.trace(S,L);}if(n>0)L.n+=n;L.t=now;
  if(L.ko&&!L.rest&&now-L.th>1.6){let e=0;for(let i=0;i<13;i++)e=Math.max(e,len(L.v[i]));if(e<.05||now-L.th>4)L.rest=1;}
  // back to the recorded movement: his feet stand where the body has put them
  const u=now-L.th;let k=0;if(!L.ko&&u>(m.rush?.04:L.wide?.62:.42)&&(m.rush||L.f.every(a=>!a.sw))||!L.ko&&u>1){if(!L.out){L.out=now;const P=read(M,m,O),dx=L.x[0][0]-P.x[0][0],dz=L.x[0][2]-P.x[0][2];m.sx=(m.sx||0)+dx;m.sz=(m.sz||0)+dz;m.x+=dx;m.z+=dz;if(m.B){m.B.px+=dx;m.B.pz+=dz;}const B=m.B;if(B&&B.F)L.f.forEach((a,i)=>{const b=i?12:9,X=qr(L.q[b],[1,0,0]);Object.assign(B.F[i],{x:a.p[0],z:a.p[2],yaw:Math.atan2(-X[2],X[0]),pl:hyp(a.p[0]-L.x[0][0],a.p[2]-L.x[0][2])<.42*sc?1:0,up:0,t:0,st:null,fly:0,x0:1});});}k=ss(0,m.rush?.07:.24,now-L.out);}
