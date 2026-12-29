@@ -3,7 +3,7 @@
 //   Two stacks instead of three: colour + height | slope x, slope y, rough, gaps. Metal is a number for each layer.
 //   SCAN.LIB, SCAN.FS: what the street shader does with them: true size, second size over it, patches, seams, tracks and puddles on the road; blends, sheets and joints, water that ran down and splash on the walls.
 (function(){
-const L=window.LIVE,G='../film/scan-ground/',D='data/';if(new URLSearchParams(location.search).get('mat')==='code')return;
+const L=window.LIVE,G=L.GROUND||'../film/scan-ground/',D=(L.DIR||'')+'data/';if(new URLSearchParams(location.search).get('mat')==='code')return;
 // [folder, picture, metres it covers, slope gain, contrast, mean colour]
 const layers={concrete:[D,'concrete_wall_006',2,1.5,1.5,[.201,.184,.160]],brick:[G,'brick_wall_10',1.9,1.4,1.35,[.064,.036,.027]],plaster:[D,'worn_plaster_wall',1.8,1.5,1.5,[.289,.263,.216]],paint:[G,'green_metal_rust',1,2.6,1.3,[.145,.139,.136]],rust:[G,'rusty_metal_02',1,2.4,1.3,[.148,.055,.015]],
  asphalt:[G,'asphalt_02',3,.8,1.25,[.119,.117,.111]],redbrick:[D,'factory_brick',1.5,1.4,1.45,[.298,.125,.066]],slabs:[G,'concrete_pavement_02',1.8,1.2,1.5,[.194,.184,.164]],shutter:[G,'rusted_shutter',1.8,1.1,1.1,[.201,.198,.194]]};
