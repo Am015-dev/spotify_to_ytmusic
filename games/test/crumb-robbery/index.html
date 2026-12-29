@@ -70,6 +70,7 @@ body[data-mode=title] #desk:before{display:none}body[data-mode=title] #top{visib
 @media(min-width:900px){#order{top:4px;height:30px;gap:4px}#order i{flex-basis:27px;height:27px;font-size:18px}#order svg{width:21px;height:21px}}
 @media(max-height:720px){#order{top:2px}}
 .dead{flex:none;align-self:center;display:grid;justify-items:center;gap:1px;padding:5px 4px;border-radius:5px;background:#6b6256;color:#fff3d6;font-size:15px;line-height:1.1;text-shadow:none;rotate:3deg;box-shadow:0 3px 6px #02040e99}.dead svg{width:24px;height:24px}.dead small{font-size:11.5px}
+@media(max-width:899px) and (max-height:640px){body{--k:78px}#foot{height:40px}#line{height:38px}#order{top:0;height:18px}#order i{flex-basis:17px;height:16px}#order svg{width:13px;height:13px}.planned{display:none}.dead{padding:2px 3px}.dead svg{width:18px;height:18px}}   /* short phone: the tiles with a white frame say what I planned */
 
 </style></head>
 <body data-mode="title">
@@ -968,7 +969,7 @@ const GAME = (() => {
     const B = S.V.b[b], N = S.V.cars.length, key = ([c, u]) => c * 2 + (u ? 1 : 0), once = L => [...new Map(L.map(p => [key(p), p])).values()], go = (k, L) => once(L.flatMap(([c, u]) => k === 'climb' ? [[c, !u]] : k === 'dash' ? S.V.cars.concat(0).slice(0, N).map((_, i) => i).filter(i => i !== c && Math.abs(i - c) <= (u ? 3 : 1)).map(i => [i, u]) : [[c, u]])); return plans.reduce((L, k) => go(k, L), [[B.car, B.roof]]);
   }
   const loot = L => ['bag', 'cherry', 'tin'].filter(k => Object.entries(S.V.spot).some(([t, p]) => p !== 'side' && S.V.kind[t] === k && L.some(([c, u]) => p[0] === c && !!p[1] === !!u)));   // what lies there now
-  const goods = L => loot(L).map(k => ART.S[k]).join('') || `<i>(none ${L.length > 1 ? 'near' : L[0][0] ? (L[0][1] ? 'on roof ' : 'in car ') + L[0][0] : 'at the engine'})</i>`;
+  const goods = L => loot(L).map(k => ART.S[k]).join('') || '<i>(none there)</i>';
   function planned() {   // my plans in their order, below the cards; with a grab stands what lies there now
     const P = S.V.b.flatMap((b, i) => b.seat ? [] : S.V.stack.filter(x => x.s === 0 && x.b === i).map((x, j, a) => SAY.ACT[x.k].name + (x.k === 'grab' ? ' ' + goods(places(i, a.slice(0, j).map(y => y.k))) : ''))); return P.length ? `<span class="planned">Planned: ${P.map(t => `<span>${t}</span>`).join(', ')}</span>` : '';
   }
