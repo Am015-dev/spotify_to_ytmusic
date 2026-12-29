@@ -37,14 +37,15 @@ vec3 airy(vec3 c,vec3 p,float d){float m=1.-exp(-d*den(p.y));return P[11]>.5?mix
   const VS = HEAD + `layout(location=0)in vec3 p;layout(location=1)in vec3 n;layout(location=2)in vec4 tn;layout(location=3)in vec2 uv;layout(location=4)in vec2 u2;layout(location=5)in float la;layout(location=6)in vec3 ti;layout(location=7)in vec3 em;
 uniform mat4 VP;uniform vec2 off;out vec3 W,N,Tn,Ti;out vec2 U,U2;flat out ivec2 l;flat out vec3 E;void main(){vec3 s=off.y>.5?vec3(-1,1,-1):vec3(1);W=p*s+vec3(0,0,off.x+(off.y>.5?LEN:0.));N=n*s;Tn=tn.xyz*s;Ti=ti;U=uv;U2=abs(u2);l=ivec2(la+.5,u2.x>=0.?1:0);E=em;gl_Position=VP*vec4(W,1.);}`;
   const FS = HEAD + NUM + LIT + `uniform sampler2DArray sC,sN,sR;uniform sampler2D sum,way;uniform vec4 mean[16];uniform float far;uniform vec2 off;in vec3 W,N,Tn,Ti;in vec2 U,U2;flat in ivec2 l;flat in vec3 E;out vec4 o;
+${L.SCAN?L.SCAN.LIB:''}
 void main(){vec3 V=eye-W;float d=length(V);V/=d;vec3 ng=normalize(N),t=normalize(Tn),b=cross(ng,t);bool small=l.y==0,up=ng.y>.8&&W.y<.5;int la=l.x;bool pane=la==GLASS,lit=max(E.r,max(E.g,E.b))>0.;
- vec3 q=vec3(U,float(la)),al,rm;vec4 nh=vec4(.5,.5,1.,.5);
+${L.SCAN?L.SCAN.FS:` vec3 q=vec3(U,float(la)),al,rm;vec4 nh=vec4(.5,.5,1.,.5);
  vec2 wv=abs(ng.x)>.5?W.zy:abs(ng.y)>.5?W.xz:W.xy;float big=texture(dice,wv*.021).r*.5+texture(dice,wv.yx*.0067+.3).g*.5,run=texture(dice,vec2(wv.x*.13,wv.y*.007)).b;
  if(P[2]>.5)al=texture(sC,q).rgb*(.62+.76*big);else al=mean[la].rgb;al*=Ti;
  rm=P[4]>.5?texture(sR,q).rgb:vec3(.6,0.,1.);nh=texture(sN,q);bool gives=la==LAMP||la==ROOM||la==FAR;if(gives)al*=.25;
  if(!up&&P[2]>.5&&!pane&&!lit){float k=smoothstep(.42,.72,run);al*=1.-.55*k;rm.r=mix(rm.r,rm.r*.6,k);}
  float wet=0.;if(up){wet=smoothstep(.40,.60,big*.80+(1.-nh.b)*.20);al*=mix(.62,.30,wet);rm.r=mix(rm.r*.62,.03,wet);rm.g=0.;}
- vec3 n=ng;if(P[3]>.5&&mode<.5){vec2 g=(nh.xy*2.-1.)*(up?mix(.75,.03,wet):1.)*(1.-smoothstep(60.,170.,d)*.6);n=normalize(ng+t*g.x+b*g.y);}
+ vec3 n=ng;if(P[3]>.5&&mode<.5){vec2 g=(nh.xy*2.-1.)*(up?mix(.75,.03,wet):1.)*(1.-smoothstep(60.,170.,d)*.6);n=normalize(ng+t*g.x+b*g.y);}`}
  // light worked out before: how much falls here and from where
  vec3 I,D;I=bulb(textureLod(sum,U2,0.).rgb);D=textureLod(way,U2,0.).rgb*2.-1.;if(off.y>.5)D.xz=-D.xz;if(small){I=mix(I,airL(W+ng*.5,n),.62);D*=.4;}if(far>.5){I=nightSky(ng)*3.;D=vec3(0);}
  if(P[1]<.5){I=vec3(.5);D=vec3(0);}
@@ -57,7 +58,7 @@ void main(){vec3 V=eye-W;float d=length(V);V/=d;vec3 ng=normalize(N),t=normalize
   c+=e*F*mix(ao,1.,.3)*(up?1.:mix(clamp(lum(I)*2.2,.25,1.),1.,.35))*(up?1.25:1.);}
  else c+=I*.3*F;
  c+=four(W,n,V,dif,f0,ro)*ao;
- if(lit)c=c*.35+E*(P[2]>.5?texture(sC,q).rgb:mean[la].rgb);
+ if(lit)c=c*.35+${L.SCAN?'(la==LAMP&&P[2]>.5?signC(q,E):E*texture(sC,q).rgb)':'E*(P[2]>.5?texture(sC,q).rgb:mean[la].rgb)'};
  if(mode>.5||far>.5)c=airy(c,W,d*(far>.5?2.:1.));
  o=outp(c,0.);}`;
   // ships and cars: 9 floats (place, normal, material + tone, part + edge, shade) or 11 (place, normal, colour, k, takes paint)
