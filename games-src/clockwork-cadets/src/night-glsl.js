@@ -94,14 +94,14 @@ void tin(inout S s,vec3 p,vec3 paint,float metal,float rough,float amount,float 
   float low=smoothstep(.75,0.,p.y),dirt=smoothstep(.44,.80,run*.8+.35*A.b+low*.25)*(1.-edge*.6);
   if(metal>.5){vec3 t=paint*(.62+.6*A.g)*(.85+.3*h);float tar=smoothstep(.42,.72,B.r*.7+A.r*.45-edge*.35);t=mix(t,t*vec3(.24,.22,.17),tar);t=mix(t,min(paint*1.4+.05,vec3(.8)),edge*smoothstep(.35,.6,B.g)*.6);s.base=t;s.metal=mix(1.,.65,tar);s.base*=mix(1.,.38,run2)*(1.+.7*chip);s.rough=clamp(rough+tar*.3+(K.b-.35)*.45+run2*.25,.14,1.);s.coat=.25;s.cr=.25;}
   else{   /* stoved enamel: calm and shiny; bare tin only on the bevel (marked in the mesh), broken by noise; rust in two or three large places a figure (big) with a dark primer ring */
-    float bev=smoothstep(.62,.92,edge+(big-.5)*1.3),pat=big*.86+B.r*.14+.06*low,rust,prim;
+    float bev=smoothstep(.62,.92,edge+(big-.5)*1.3)*smoothstep(.40,.62,B.g*.7+K.b*.45)*.8,pat=big*.86+B.r*.14+.06*low,rust,prim;
 #ifdef INST
     pat-=.05;
 #endif
     pat+=edge*.10+(fine-.5)*.05;rust=smoothstep(.655,.70,pat);prim=smoothstep(.635,.650,pat)*(1.-rust);
-    vec3 c=paint*(.74+.46*h)*(.94+.12*A.g);c=mix(c,vec3(.075,.022,.014),prim);c=mix(c,mix(vec3(.055,.020,.010),vec3(.21,.075,.026),B.b*.6+fine*.4),rust);c=mix(c,vec3(.50,.47,.43),bev*(1.-rust));float soot=smoothstep(.62,0.,p.y)*(.35+.5*A.b);c=mix(c,vec3(.050,.040,.032),soot*.55);
+    vec3 c=mix(vec3(dot(paint,vec3(.3,.59,.11))),paint,.80)*(.74+.46*h)*(.94+.12*A.g);c=mix(c,vec3(.075,.022,.014),prim);c=mix(c,mix(vec3(.055,.020,.010),vec3(.21,.075,.026),B.b*.6+fine*.4),rust);c=mix(c,vec3(.50,.47,.43),bev*(1.-rust));float soot=smoothstep(.62,0.,p.y)*(.35+.5*A.b);c=mix(c,vec3(.050,.040,.032),soot*.55);
     float rc=run2*(1.-rust);c=mix(c,c*vec3(.34,.27,.22),rc*.9);chip*=1.-max(rust,rc);c=mix(c,vec3(.46,.43,.39),chip);bev=max(bev,chip*.8);if(rough>.7)bev=rust=prim=0.;s.base=c;s.metal=bev*.85*(1.-rust);s.rough=mix(mix(.34+.38*K.b,.32,bev),.88,max(max(rust,rc*.8),soot*.8));s.coat=(1.-max(max(rust,prim),bev*.6))*(1.-soot)*(1.-rc)*mix(.42,.10,K.b);s.cr=.22+.30*K.b;if(rough>.7){s.base=paint*(.55+.7*B.r)*(.8+.4*fine);s.coat=.12;s.rough=.8;}}   /* leather, stick, drum skin */
-  if(ON(3.)){vec3 d=(vec3(A.b,B.b,A.r)-.5);vec3 dent=texture(uNoise,q*.55+id*.21).rgb-.5;dent+=sign(dent)*.16*smoothstep(.02,.10,abs(dent));s.N=normalize(s.N+dent*.62+(vec3(fine,B.r,B.g)-.5)*(metal>.5?.12:.03));s.Nc=normalize(s.Nc+dent*.50);vec3 p1=dFdx(vP),p2=dFdy(vP),r1=cross(p2,s.N),r2=cross(s.N,p1);float de=dot(p1,r1),hh=-K.g*.010-K.r*.004;vec3 gd=sign(de)*(dFdx(hh)*r1+dFdy(hh)*r2);if(abs(de)>1e-12){vec3 bn=normalize(abs(de)*s.N-gd);s.N=bn;s.Nc=normalize(s.Nc+(bn-normalize(vN))*.6);}}}
+  if(ON(3.)){vec3 d=(vec3(A.b,B.b,A.r)-.5);vec3 dent=texture(uNoise,q*.55+id*.21).rgb-.5;dent+=sign(dent)*.16*smoothstep(.02,.10,abs(dent));s.N=normalize(s.N+dent*.62+(vec3(fine,B.r,B.g)-.5)*(metal>.5?.12:.03));s.Nc=normalize(s.Nc+dent*.50);vec3 p1=dFdx(vP),p2=dFdy(vP),r1=cross(p2,s.N),r2=cross(s.N,p1);float de=rough>.7?0.:dot(p1,r1),hh=-K.g*.010-K.r*.004;vec3 gd=sign(de)*(dFdx(hh)*r1+dFdy(hh)*r2);if(abs(de)>1e-12){vec3 bn=normalize(abs(de)*s.N-gd);s.N=bn;s.Nc=normalize(s.Nc+(bn-normalize(vN))*.6);}}}
 `;
   N.fig = common + `
 uniform float uFade;void main(){if(uShadowPass>.5){o=vec4(1);return;}if(uMir>.5&&vP.y<.02)discard;if(uFade>.01){vec2 d=mod(floor(gl_FragCoord.xy),4.);float a=mod(d.x+2.*mod(d.x+d.y,2.)+4.*mod(floor(d.x*.5)+floor(d.y*.5),2.)+8.*mod(d.y,2.),16.)/16.;if(a<uFade)discard;}vec3 V=normalize(uCam-vP);   /* a suit that stands before the one who acts goes thin */
@@ -110,8 +110,8 @@ uniform float uFade;void main(){if(uShadowPass>.5){o=vec4(1);return;}if(uMir>.5&
   hot=mix(.8,1.9,vH);
 #endif
   if(vM.x>3.5&&vM.x<5.5){done(hot*vC*vM.y*(.3+.7*pow(max(0.,dot(normalize(vN),V)),1.6)));return;}
-  S s;s.N=s.Nc=normalize(vN);s.emit=vec3(0);s.ao=.72+.28*smoothstep(0.,.5,vP.y);tin(s,vO,vC,vM.z,vM.y,vM.w,vU.x,vU.y);  if(vM.x>5.5){vec4 F=texture(uNoise,vO.xy*.55);vec2 c0=vec2(abs(vO.x),vO.y-1.06);float fold=.5+.5*sin(atan(c0.y+.05,c0.x)*22.),out_=smoothstep(.05,.75,length(c0));s.base=vC*.16;s.metal=0.;s.rough=.95;s.coat=0.;if(dot(s.N,V)<0.)s.N=-s.N;s.Nc=s.N;
-    if(ON(7.))s.emit+=mix(vec3(1.5,.42,.09),vec3(1.9,1.05,.42),out_*.7+.3*fold)*(.62+.38*fold)*(.8+.4*F.g)*mix(.42,1.,roofs(vP))*.42;}
+  S s;s.N=s.Nc=normalize(vN);s.emit=vec3(0);s.ao=.72+.28*smoothstep(0.,.5,vP.y);tin(s,vO,vC,vM.z,vM.y,vM.w,vU.x,vU.y);  if(vM.x>5.5){vec4 F=texture(uNoise,vO.xy*.55);vec2 c0=vec2(abs(vO.x),vO.y-1.06);float fold=.5+.5*sin(atan(c0.y+.05,c0.x)*22.),out_=smoothstep(.05,.75,length(c0));s.base=vC*(.35+.35*F.g)*(.55+.45*fold)*(1.-.5*smoothstep(.55,.95,length(c0)));s.metal=0.;s.rough=.95;s.coat=0.;if(dot(s.N,V)<0.)s.N=-s.N;s.Nc=s.N;
+    if(ON(7.))s.emit+=mix(vec3(1.5,.42,.09),vec3(1.9,1.05,.42),out_*.7+.3*fold)*(.62+.38*fold)*(.8+.4*F.g)*mix(.42,1.,roofs(vP))*.17;}
 #ifdef BONES
 float gz=1.-max(dot(normalize(vN),V),0.);if(ON(10.)&&uMir<.5){vec3 kd=normalize(vec3(uKeyD.x,.45,uKeyD.z));float ed=smoothstep(.56,.80,gz)*smoothstep(.1,.5,dot(normalize(vN),kd))+.16*pow(gz,3.);s.emit+=uTint*ed*mix(.10,.13,uMe);}   /* own colour at the edge, whatever lamp is near */
 #endif
@@ -157,7 +157,7 @@ void main(){vec3 V=normalize(uCam-vP);vec2 q=vP.xz;S s;s.emit=vec3(0);s.metal=0.
   else{vec2 g=q*2.1+vec2(0.,0.);g+=(texture(uNoise,q*.02).rg-.5)*.8;d=stone(fract(g*.5),vec2(2.,2.),id,gr)*.6;id+=floor(g*.5)*5.;c=vec3(.095,.088,.085);e=0.;}
   float iron=0.;if(uTell.y>.5&&t>.5&&t<2.5){vec2 g=abs(q-6.*floor(q/6.+.5));vec2 inn=step(vec2(1.),q)*step(q,uSize-1.);g=mix(vec2(9.),g,inn);iron=smoothstep(.075,.062,min(g.x,g.y));}   /* iron bands where the big tiles of the yard meet */
   vec3 h=h23(id),c0=c;float top=smoothstep(.004,.030,d);
-  if(t>.5){float wide=texture(uNoise,q*.021+.4).r;c*=(.66+.62*h.x)*mix(vec3(1),vec3(1.05,.98,.90),h.y)*(.80+.28*B.r+.08*D.r)*mix(.68,1.2,smoothstep(.3,.7,wide));c=mix(c,vec3(.026,.024,.018),smoothstep(.13,.0,d+(B.b-.5)*.10)*.9);vec3 tl=h23(floor(q/6.)+4.7);c*=mix(vec3(.84,.95,1.10),vec3(1.10,1.02,.90),tl.x)*mix(.80,1.12,tl.y);vec2 bd=min(q,uSize-q);c*=mix(.45,1.,smoothstep(-.1,1.1,min(bd.x,bd.y)+(B.r-.5)*1.4));   /* each big tile of the yard has its own stone; dirt lies along the kerb */
+  if(t>.5){float wide=texture(uNoise,q*.021+.4).r;c*=(.66+.62*h.x)*mix(vec3(1),vec3(1.05,.98,.90),h.y)*(.70+.16*B.r+.05*D.r)*mix(.72,1.08,smoothstep(.3,.7,wide));c=mix(c,vec3(.026,.024,.018),smoothstep(.13,.0,d+(B.b-.5)*.10)*.9);vec3 tl=h23(floor(q/6.)+4.7);c*=mix(vec3(.84,.95,1.10),vec3(1.10,1.02,.90),tl.x)*mix(.80,1.12,tl.y);vec2 bd=min(q,uSize-q);c*=mix(.45,1.,smoothstep(-.1,1.1,min(bd.x,bd.y)+(B.r-.5)*1.4));   /* each big tile of the yard has its own stone; dirt lies along the kerb */
     float ck=smoothstep(.020,.006,abs(B.g-.5+.12*(D.g-.5)))*step(.55,h.z);c*=1.-.5*ck;c*=1.-.28*smoothstep(.50,.62,texture(uNoise,q*.11+.7).g);c=mix(c,vec3(.24,.205,.165)*(.7+.6*D.g),smoothstep(.58,.76,A.g*.7+B.b*.35)*.34);}   /* one slab a square: grime from the joints, moss */
   else c*=(.6+.75*h.x)*mix(vec3(1),vec3(1.12,.97,.82),h.y)*(.7+.6*D.r);c=mix(vec3(.010,.010,.011),c,top);if(!ON(2.))c=c0*mix(.35,1.,top);
   s.N=normalize(vec3(gr.x*1.5+(h.x-.5)*.30,1.,gr.y*1.5+(h.y-.5)*.30)+(D.rgb-.5)*(t>.5?.62:.40)+(B.rgb-.5)*.55+(texture(uNoise,q*6.1).rgb-.5)*.30);
