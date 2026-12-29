@@ -7,12 +7,16 @@ window.AVSHOTS={on:()=>!!(window.VOL&&VOL.yes),
   const PK=[3.6,.07,.52],eye=S.v.eye,hz=p=>Math.exp(-Math.max(0,Math.hypot(p[0]-eye[0],p[1]-eye[1],p[2]-eye[2])-30)*.009),mul=(c,k)=>c.map(v=>v*k);
   // where the nose of a foe is drawn, now
   const nose=e=>{const x=(e.y-270)*M,z=-e.x*M;let b=null,d=4;for(const a of hulls){if(a.a.me||a.brk)continue;const l=Math.hypot(a.p[0]-x,a.p[2]-z);if(l<d){d=l;b=a;}}const n=W3(e.x-VOL.nose(e),e.y);return b?[b.p[0]+(n[0]-x),b.p[1]+.1,b.p[2]+(n[2]-z)]:n;};
+  const u2=S.W<S.H?1.6:1;   // a phone is small: the warning is drawn larger there
   for(const q of VOL.q){if(q.i||!q.e)continue;const k=Math.min(1,Math.max(0,(t-q.t0)/VOL.TELL)),p=nose(q.e),h=hz(p);put(p,p,(.5+1.5*k)*(1+.12*Math.sin(t*70)),mul(PK,(.12+.5*k*k)*h),0);put(p,p,.25+.45*k,[5*k*h,3.4*k*h,3.8*k*h],0);
    for(let i=0;i<7;i++){const g=hsh(i,q.id)*6.283,r=(1-((k*1.6+hsh(i,3))%1))*2.6,w=[p[0]+Math.cos(g)*r,p[1]+Math.sin(g)*r*.7,p[2]+.3];put(w,add(p,sub(w,p),.72),.05,mul(PK,.55*k*h),3);}lamp(p,[1,.08,.22],1.6*k,5);}
   for(const f of VOL.flash){const a=t-f.t;if(a<0||a>.13)continue;const p=W3(f.x,f.y),k=1-a/.13,h=hz(p);put(p,p,2.6*k,mul(PK,.6*k*h),0);put(p,p,1.*k,[6*k*h,5*k*h,5*k*h],0);for(const[x,y]of[[1,0],[0,1]])put([p[0]-x*2.2*k,p[1]-y*1.6*k,p[2]],[p[0]+x*2.2*k,p[1]+y*1.6*k,p[2]],.09,mul(PK,.9*k*h),3);lamp(p,[1,.12,.25],3.2*k,8);}
-  for(const b of S.env.G.eb){if(!b.vol||b.dead)continue;const o=b.out?Math.max(0,1-(t-b.out)/VOL.GONE):1,u=VOL.tail(b),p=W3(b.x,b.y),q=W3(...u),d=sub(p,q),l=Math.hypot(...d);if(o<=0)continue;const n=l>.02?mul(d,1/l):[0,0,1],h=hz(p)*o,r=.30*(.4+.6*o);
-   body('ball',add(q,d,.5),n,r,r,Math.max(l/2,r*1.02),PK,5,0,h);put(add(p,n,-r),add(p,n,-r),1.05,mul(PK,.26*h),0);put(q,p,.62,mul(PK,.16*h),2);
-   const s=W3(b.x0,b.y0),age=t-b.t0;if(!b.out)put(s,q,.17,mul(PK,.15*Math.exp(-age*.9)*h),2);   // its way so far, back to the nose that fired it
+  for(const b of S.env.G.eb){if(!b.vol||b.dead)continue;const o=b.out?Math.max(0,1-(t-b.out)/VOL.GONE):1,u=VOL.tail(b),p=W3(b.x,b.y),q=W3(...u),d=sub(p,q),l=Math.hypot(...d);if(o<=0)continue;const n=l>.02?mul(d,1/l):[0,0,1],h=hz(p)*o*o,r=.30*(.4+.6*o);
+   body('ball',add(p,n,-Math.min(l*.2,.6)),n,r*1.15,r*1.15,Math.max(Math.min(l*.2,.6),r*1.2),PK,5,0,h);body('ball',add(q,d,.5),n,r*.5,r*.5,Math.max(l/2,r*.55),PK,5,0,h);   // head and tail: one sees which way it flies
+   put(add(p,n,-r),add(p,n,-r),1.05,mul(PK,.26*h),0);put(q,p,.42,mul(PK,.07*h),2);
+   const s=W3(b.x0,b.y0),age=t-b.t0;if(!b.out)put(s,q,.15,mul([1,.03,.16],(.16+.22*Math.exp(-age*1.4))*h),2);   // its way so far, back to the nose that fired it
+   // on its way to me: small dashes run along the rest of its line, and the place on my hull where it will end glows. Move aside and both are gone
+   const e=!b.out&&me&&VOL.lands(b);if(e){const w=add(W3(...e),[0,.5,0]),v=sub(w,p),L=Math.hypot(...v);for(let s=(t*14)%1.9+.6;s<L-.5;s+=1.9)put(add(p,v,s/L),add(p,v,Math.min(1,(s+.8)/L)),.085*u2,mul([2.6,.10,.42],.75*u2*hz(p)),3);const g=.8+.2*Math.sin(t*22);put(w,w,.95*g*u2,[1.5,.03,.22],0);put(w,w,.28*u2,[4,1.6,2],0);lamp(w,[1,.07,.2],.9,2.6);}
    lamp(p,[1,.07,.20],1.0*o,4.2);if(AVENUE.log)AVENUE.log.push({b,p,q});}
   for(const w of VOL.walls){const a=t-w.t;if(a<0||a>1.2)continue;const s=Math.sign(w.y-270),x=s*16.2,k=(Math.abs(x)-Math.abs((w.y-270)*M))/Math.max(.2,Math.abs(w.vy*M)),p=[x,HF,-(w.x+w.vx*k)*M+air*a],h=hz(p);if(p[2]>eye[2]-2)continue;
    if(a<.12)put(p,p,2.2*(1-a/.12),mul(PK,.7*h),0);put(p,p,.55,[2.6*h*Math.exp(-a*3),.5*h*Math.exp(-a*3),.12*h*Math.exp(-a*3)],0);lamp(p,[1,.35,.2],2*Math.exp(-a*8),6);

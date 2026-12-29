@@ -5,12 +5,13 @@
    Places are units of the field (960 x 540), x = away from me. b.x, b.y = tip of the shot; its body lies LEN behind it on the line it flies. */
 const VOL=window.VOL=(()=>{
   const Q=new URLSearchParams(location.search),YES=Q.get('shots')==='2'&&Q.get('sky')==='avenue'&&!!window.AVENUE;
-  const V={yes:YES,CAP:3,TELL:.4,EVERY:.5,REST:1.5,WANT:2,R:6,LEN:62,GONE:.12,MIN:250,WIDE:.45,q:[],n:0,last:-9,walls:[],flash:[],stat:{asked:0,none:0,fired:0,shots:0},
+  const V={yes:YES,CAP:3,TELL:.4,PACE:{phone:[.4,1,1,.5,44],laptop:[.3,1,1,.5,90]},WANT:4,R:6,LEN:62,GONE:.12,MIN:250,WIDE:.45,q:[],n:0,last:-9,walls:[],flash:[],stat:{asked:0,none:0,fired:0,shots:0},
     // kind: shots, speed, seconds between two shots, sideways step at my ship
     K:{line:{n:3,v:330,dt:.13,gap:0},pair:{n:2,v:300,dt:0,gap:0},fan:{n:3,v:270,dt:0,gap:1}}};
+  V.pace=()=>V.PACE[rotMode?'phone':'laptop'];   // seconds between two volleys, the rest of a foe after its own, speed, seconds of my movement the aim takes in, how far the two shots of a pair stand apart: set with qa/volley-fair.js so that I am hit as often as on 28 Dec 22:00
   V.on=()=>YES&&!!G&&G.live!==false&&!G.lab;
   // plan of my hull from above without the outer third of the wings, [forward, half width], phone; the laptop draws it .775 as large. Measured on the model (film/plated-ships.js)
-  const PLAN=[[79,3],[40,14],[28,42],[-12,45],[-32,60],[-78,60],[-88,40]];
+  const PLAN=[[79,3],[36,14],[24,42],[-12,47],[-23,60],[-78,60],[-88,40]];
   V.k=()=>rotMode?1:.775;
   V.core=()=>{const k=V.k(),a=PLAN.map(([x,y])=>[P.x+x*k,P.y+y*k]);return a.concat(PLAN.map(([x,y])=>[P.x+x*k,P.y-y*k]).reverse());};
   const near=(px,py,ax,ay,bx,by)=>{const dx=bx-ax,dy=by-ay,u=clamp(((px-ax)*dx+(py-ay)*dy)/(dx*dx+dy*dy||1),0,1),x=ax+dx*u,y=ay+dy*u;return[Math.hypot(px-x,py-y),x,y];};
@@ -22,6 +23,8 @@ const VOL=window.VOL=(()=>{
   V.tail=b=>{const v=Math.hypot(b.vx,b.vy)||1,l=Math.min(V.LEN,Math.hypot(b.x-b.x0,b.y-b.y0));return[b.x-b.vx/v*l,b.y-b.vy/v*l];};
   // for b.js: the number it compares with b.r + 3
   V.dd=b=>{const q=V.tail(b),d=V.dist(b.x,b.y,q[0],q[1]);b.at=[d[1],d[2]];if(b.out)return 1e3;if(d[0]<b.r)b.hitP=1;return d[0]+3;};
+  // where on my core a shot ends if I stay where I am; null = it passes
+  V.lands=b=>{const C=V.core(),v=Math.hypot(b.vx,b.vy)||1,X=b.vx/v*7,Y=b.vy/v*7;for(let x=b.x,y=b.y,i=0;i<130&&x>P.x-90;i++,x+=X,y+=Y)if(x<P.x+100&&V.dist(x,y,x,y,C)[0]<b.r)return[x,y];return null;};
   const alive=e=>!e.dead&&e.hp>0&&G.en.includes(e);
   V.nose=e=>{if(e.type==='boss')return e.r*.9;const k=window.FILMV&&FILMV.has(e);return k?ACTORS.bodyLen(k,PURL.foeLen(e).w*1.15)*(rotMode?1.22:1.62)*.47:e.r*2;};
   // may it fire: on the picture, clearly in front of me, not from the side
@@ -29,20 +32,21 @@ const VOL=window.VOL=(()=>{
   V.flying=()=>{const s=new Set();for(const b of G.eb)if(b.vol&&!b.dead&&!b.out)s.add(b.vol);return s;};
   V.kind=e=>e.type==='boss'||e.type==='carrier'||e.type==='gunship'||e.ldr?'fan':e.type==='turret'?'pair':'line';
   V.ask=e=>{V.stat.asked++;e.volW=G.t+V.WANT;};   // it wants to fire: it may as soon as it stands right, within WANT seconds
-  const next=()=>{const t=G.t,np=window.NP&&NP.run;if(t-V.last<V.EVERY||np&&t<NP.T)return;const f=V.flying();for(const q of V.q)f.add(q.id);if(f.size>=(np?1:V.CAP))return;
+  const next=()=>{const t=G.t,np=window.NP&&NP.run;if(t-V.last<V.pace()[0]||np&&t<NP.T)return;const f=V.flying();for(const q of V.q)f.add(q.id);if(f.size>=(np?1:V.CAP))return;
     let b=null;for(const e of G.en)if(alive(e)&&e.volW>t&&!(t<e.volT)&&!V.q.some(q=>q.e===e)&&V.sees(e)&&(!b||(e.volT||0)<(b.volT||0)))b=e;if(!b)return;
-    V.last=t;b.volW=0;V.q.push({id:++V.n,e:b,t0:t,at:t+V.TELL,k:V.kind(b),i:0});};
-  function shot(q,ox){const e=q.e,K=V.K[q.k],x=e.x-V.nose(e),y=e.y+ox,v=Math.min(BCAP,K.v*PW.bs*bsM());
+    V.last=t;V.q.push({id:++V.n,e:b,t0:t,at:t+V.TELL,k:V.kind(b),i:0});};
+  function shot(q,ox){const e=q.e,K=V.K[q.k],x=e.x-V.nose(e),y=e.y+ox,v=Math.min(BCAP,K.v*V.pace()[2]*PW.bs*bsM());
     const dx=q.to[0]-x,l=Math.hypot(dx,q.to[1]+q.side-y)||1,b={x,y,x0:x,y0:y,vx:dx/l*v,vy:(q.to[1]+q.side-y)/l*v,r:V.R,c:BULLET,g:false,sl:PW.bs!==1,hm:0,dmg:1,vol:q.id,src:e,t0:G.t};G.eb.push(b);V.stat.shots++;V.flash.push({e,x,y,t:G.t});if(window.FYS)FYS.ev('eshot');}
   V.tick=()=>{if(!V.on()){V.q.length=0;return;}const t=G.t;if(t<V.last-1){V.last=-9;V.q.length=0;V.flash.length=0;V.walls.length=0;}
     if(!G.dead)next();
-    V.q=V.q.filter(q=>{const e=q.e,K=V.K[q.k];if(!alive(e)||(!q.i&&!V.sees(e))){if(alive(e))e.arm=false;return false;}e.arm=t<q.at;if(t<q.at)return true;
-      if(!q.to){V.stat.fired++;e.volT=t+V.REST;const d=(e.x-P.x)/K.v*.5;q.to=[P.x,clamp(P.y+PV.y*Math.min(.5,d),30,H-30)];}   // aimed once, at the moment of the first shot, half a lead
+    V.q=V.q.filter(q=>{const e=q.e,K=V.K[q.k];if(!alive(e)||(!q.i&&!V.sees(e)))return false;if(t<q.at)return true;
+      if(!q.to){V.stat.fired++;e.volT=t+V.pace()[1];q.to=[P.x,clamp(P.y+PV.y*V.pace()[3],30,H-30)];}   // aimed once, at the moment of the first shot, with part of a lead
       const step=2*(62*V.k()+V.R)+64;   // between two shots of a fan my hull fits through with 32 units to spare on each side
       if(K.dt){q.side=0;shot(q,0);q.i++;q.at=t+K.dt;return q.i<K.n;}
-      for(let i=0;i<K.n;i++){const s=i-(K.n-1)/2;q.side=K.gap?s*step:s*44*V.k();shot(q,K.gap?0:s*44*V.k());}return false;});
+      for(let i=0;i<K.n;i++){const s=i-(K.n-1)/2;q.side=K.gap?s*step:s*V.pace()[4]*V.k();shot(q,K.gap?0:s*V.pace()[4]*V.k());}return false;});
     for(const b of G.eb){if(!b.vol){b.dead=1;V.stat.none++;continue;}
-      if(!b.out&&b.x<P.x-90*V.k())b.out=t;if(b.out&&t-b.out>V.GONE)b.dead=1;
+      if(!b.out&&(b.x<P.x-90*V.k()||!alive(b.src)))b.out=t;   // past me, or its shooter is gone: no shot without an owner
+      if(b.out&&t-b.out>V.GONE)b.dead=1;
       if((b.y<-14||b.y>H+14)&&!b.dead){b.dead=1;V.walls.push({x:b.x,y:b.y,t,vx:b.vx,vy:b.vy});}}
     if(G.eb.some(b=>b.dead))G.eb=G.eb.filter(b=>!b.dead);V.flash=V.flash.filter(f=>t-f.t<.3);V.walls=V.walls.filter(f=>t-f.t<1.2);
     for(const p of G.pk){if(p.t!=='shard')continue;const dx=P.x-p.x,dy=P.y-p.y,l=Math.hypot(dx,dy);if(l<150&&l>1&&!G.dead){p.vx+=dx/l*24;p.vy+=dy/l*24;}}};   // gems near me fly to me
