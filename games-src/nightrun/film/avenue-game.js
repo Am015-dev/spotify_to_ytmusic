@@ -67,7 +67,7 @@ ${LG?'':REAL?(DEEP?REAL.END.split('324.').join('156.'):REAL.END):SHOT?` {float z
   float tw=smoothstep(w+.0025,w,x)*step(.0,y)*step(y,.34)*fa*.62;c=mix(c,vec3(.006,.008,.014),tw*.9);c+=tw*(gB*1.6*step(.62,fract(y*46.))*step(x,w*.72)+gB*3.*smoothstep(w-.004,w-.001,x));
   c+=mix(gB,vec3(1.),.6)*4.*fa*(exp(-x*620.)*step(.035,y)*smoothstep(.62,.30,y)*.8);float g=length(vec2(x,y-.012));c+=mix(gB,vec3(1.),.35)*smoothstep(150.,300.,a.a)*(1.8*exp(-abs(g-.050)*420.)+.9*exp(-abs(g-.074)*520.))*step(-.012,y);}}`:''}
  if(EW.w>0.){float ed=length((P-EW.xyz)*vec3(1.,.6,1.))-EW.w,b=exp(-ed*ed*.035);c*=mix(1.,.10,EK*smoothstep(1.,-7.,ed));c+=(vec3(.05,.13,.27)+min(c,vec3(.5))*vec3(1.,2.2,4.))*b*min(EK,1.)*smoothstep(4.,22.,EW.w);}   // EMP: a front of light on walls and road, dark lamps behind it
-${DEEP?' {float z=max(-r.z,.05),e=smoothstep(75.,210.,a.a)*exp(-abs(r.y/z-.03)*4.5);c=mix(c,vec3(.135,.165,.215)+gA*.03,'+(LG?'.16':'.62')+'*e);}':''}
+${DEEP?' {float z=max(-r.z,.05),e=smoothstep(75.,210.,a.a)*exp(-abs(r.y/z-.03)*4.5);c=mix(c,vec3(.135,.165,.215)+gA*.03,'+(LG?'.06':'.62')+'*e);}':''}
  vec3 d=P-fl.xyz;c+=fc*fl.w*(.25+c*3.)*40./(40.+dot(d,d));
  vec4 z=VP*vec4(P,1.);gl_FragDepth=${LG?'abs(P.x)<16.&&P.y>2.?.999999:':''}clamp(z.z/z.w*.5+.5,0.,.999999);o=vec4(c,1);}`;
 // a hit on my hull: burnt plates round the point, glowing at first
@@ -193,7 +193,7 @@ function targets(){const{gl,s}=S,q=STEPS[S.q],W=S.W=gl.canvas.width,H=S.H=gl.can
  S.A=dep(s.fb(w,h));S.B=s.fb(w,h);S.C=s.fb(W,H);S.ms={f:gl.createFramebuffer(),w:W,h:H};rb(S.ms,W,H,aa,gl.COLOR_ATTACHMENT0);rb(S.ms,W,H,aa,gl.DEPTH_ATTACHMENT);
  S.mir=dep(s.fb(q.mir?Math.max(2,w/q.mir|0):2,q.mir?Math.max(2,h/q.mir|0):2,true));S.bl=[];for(let i=1,a=W>>1,b=H>>1;i<=q.bl&&Math.min(a,b)>6;i++,a>>=1,b>>=1){const f=s.fb(a,b);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT);S.bl.push(f);}S.fbs=[S.A,S.B,S.C,S.ms,S.mir,...S.bl];gl.bindFramebuffer(gl.FRAMEBUFFER,null);}
 // the rest of the start in small steps, so that the page can show how far it is: programs, then one ship at a time. Returns 0..1; an error is thrown at the end of the programs
-AV.load=()=>{const d=S.s.done(),n=PLATED.KINDS.length;if(d<1&&(S.t0=S.t0||performance.now())+25e3>performance.now())return d*.7;if(!S.ok){S.s.check();S.ok=1;return .72;}if(S.todo.length)PLATED.get(S.gl,S.todo.shift());const lv=LG?LG.load(S.gl):1;return S.todo.length?.72+.26*(1-S.todo.length/n):lv<1?.9+.09*lv:1;};
+AV.load=()=>{const d=S.s.done(),n=PLATED.KINDS.length;if(d<1&&(S.t0=S.t0||performance.now())+25e3>performance.now())return d*.7;if(!S.ok){S.s.check();S.ok=1;return .72;}if(S.todo.length)PLATED.get(S.gl,S.todo.shift());const lv=LG?LG.load(S.gl):1;if(LG&&lv===1&&S.s.wd){S.gl.deleteTexture(S.s.wd);S.s.wd=null;}   /* letters of the old street, 11 MB nobody sees; its light picture stays: the hulls mirror it */return S.todo.length?.72+.26*(1-S.todo.length/n):lv<1?.9+.09*lv:1;};
 AV.size=()=>{S.v=camera(S.gl.canvas.width,S.gl.canvas.height,S.lean[0],null,S.go[0]);targets();};
 AV.quality=q=>{if(q!==undefined&&q!==S.q){S.q=clamp(q,0,AV.LAST);targets();}return S.q;};
 AV.mood=()=>{};AV.front=()=>{};AV.at=(x,y)=>pos(x,y);
@@ -381,7 +381,7 @@ AV.follow=(x,y,dt,sk)=>{const w=clamp((y-GH/2)/(GH/2),-1,1),z=AT+(clamp(x,40,480
 const kick=(t,on)=>{const k=[0,0];if(on)for(const h of S.hits){const a=t-h.t,e=h.id==='me'&&!h.end?1:h.end?.38*Math.min(2,h.power||.5):0;if(!e||a<0||a>.45)continue;const g=on*e*.42*Math.exp(-a*9);k[0]+=g*Math.sin(a*62+h.t);k[1]+=g*Math.cos(a*51+h.t*3);}return k;};
 AV.draw=(t,scroll,o={})=>{const{gl,s}=S,P=s.P;if(S.W!==gl.canvas.width||S.H!==gl.canvas.height)targets();const q=STEPS[S.q],A=S.A,ms=S.ms,R=[A.w,A.h],RF=[S.W,S.H],met=scroll*MPS,sc=(met%800+800)%800,st=AV.stat={draws:0,tris:0,passes:0,ships:0};
  const dt=t-S.lt;if(dt<0||dt>.5){S.lean=[0,0];S.go=[AT,0];S.vs=36;}else if(dt>0){const v=(met-S.v0)/dt;if(v>=0&&v<200)S.vs+=(v-S.vs)*Math.min(1,dt*6);}S.lt=t;S.v0=met;
- S.calm=o.shake===0;{const on=S.env&&S.env.P.dashT>0&&!S.calm&&!!LOW;S.da=dt<0||dt>.5?0:clamp(S.da+(on?dt*9:-dt*3.2),0,1);}S.am=LOW&&!S.calm?S.vs*(LG?.0035:REAL?.018:.024)*(1+1.4*S.da):.26;
+ S.calm=o.shake===0;{const on=S.env&&S.env.P.dashT>0&&!S.calm&&!!LOW;S.da=dt<0||dt>.5?0:clamp(S.da+(on?dt*9:-dt*3.2),0,1);}S.am=LOW&&!S.calm?S.vs*(LG?.0012:REAL?.018:.024)*(1+1.4*S.da):.26;
  const me=S.hulls.find(a=>a.me),kk=kick(t,o.shake??1),v=AV.follow(me?(VH-me.y)/U:AT,me?me.x/U:GH/2,dt>0&&dt<=.5?dt:0,[(o.jx||0)*.02+kk[0],(o.jy||0)*.02+kk[1]]);
  S.near=[];for(const l of s.lamps){if(l.p<9)continue;const z=-(((l.d-sc+40)%800+800)%800-40);if(z>(DEEP?-160:-90))S.near.push({x:l.x,y:l.y,z,c:l.c,p:l.p});}
  const bind=(i,x,ar)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(ar?gl.TEXTURE_2D_ARRAY:gl.TEXTURE_2D,x);},to=f=>{gl.bindFramebuffer(gl.FRAMEBUFFER,f?f.f:null);gl.viewport(0,0,f?f.w:S.W,f?f.h:S.H);st.passes++;},full=()=>{gl.bindVertexArray(s.tri);gl.drawArrays(gl.TRIANGLES,0,3);st.draws++;st.tris++;};
@@ -404,7 +404,7 @@ AV.draw=(t,scroll,o={})=>{const{gl,s}=S,P=s.P;if(S.W!==gl.canvas.width||S.H!==gl
  // the ground of the flight, with the depth of the city
  to(ms);gl.depthFunc(gl.ALWAYS);bind(6,S.B.t);const f=glowOf(t),EM=window.AVARMS?AVARMS.wave(t):[[0,0,0,0],0];S.veil({S:6,EW:EM[0],EK:EM[1],FLD:8,...(SHOT?{gA:stretch(sc+60)[stretch(sc+60).rule],gB:stretch(sc+60)[stretch(sc+60).rule==='a'?'b':'a']}:{}),amt:S.am,smp:q.n,BD:S.bd||0,...rays,eye:v.eye,VP:v.VP,hf:HF,calm:LG?.10:REAL?.26:.6,lay:has(11)?1:0,fl:[...S.fl.p,f*.55],fc:S.fl.c});full();gl.depthFunc(gl.LEQUAL);
  // rain: behind everything that flies here, so that no hull looks like glass
- gl.depthMask(false);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.disable(gl.DEPTH_TEST);bind(5,S.bl[Math.min(4,S.bl.length-1)].t);P.rain({...F,fw:v.fw,wind:[3,-14,1],shut:(LOW&&!S.calm?1/34:1/70)*(1+S.da)});inst(s.rain,6,S.W<S.H?q.rain*.55|0:q.rain);gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.depthMask(true);
+ gl.depthMask(false);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.disable(gl.DEPTH_TEST);bind(5,S.bl[Math.min(4,S.bl.length-1)].t);P.rain({...F,fw:v.fw,wind:[3,-14,1],shut:(LOW&&!S.calm?1/34:1/70)*(1+S.da)});inst(s.rain,6,(S.W<S.H?q.rain*.55:q.rain)*(LG?.45:1)|0);gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.depthMask(true);
  // smoke first: it never hides a hull or a shot
  gl.depthMask(false);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
  if(X.F.length){const l=X.F.sort((a,b)=>(b[0]-a[0])*v.fw[0]+(b[1]-a[1])*v.fw[1]+(b[2]-a[2])*v.fw[2]).slice(0,q.puff);l.forEach((r,i)=>S.sq.d.set(r,i*12));gl.bindBuffer(gl.ARRAY_BUFFER,S.sq.b);gl.bufferSubData(gl.ARRAY_BUFFER,0,S.sq.d,0,l.length*12);S.puff({VP:v.VP,rt:v.rt,up:v.up,LB:6,FLD:8});bind(6,S.lb);gl.bindVertexArray(S.sq.a);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,l.length);st.draws++;}
