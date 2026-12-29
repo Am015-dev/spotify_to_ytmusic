@@ -2,7 +2,7 @@
 import sys, math, bpy, bmesh, numpy as np
 from mathutils import Vector as V, Matrix, noise
 from mathutils.bvhtree import BVHTree
-pre, who = sys.argv[1:3]; KAI = who == 'kai'; D = np.load(pre + 'body.npz'); P, own, head = D['p'], D['own'], D['head']; OUT = dict(p=[], n=[], s=[], c=[], b=[], w=[])
+pre, who = sys.argv[1:3]; KAI = who == 'kai'; G2 = who == 'gunner2'; who = 'gunner' if G2 else who; D = np.load(pre + 'body.npz'); P, own, head = D['p'], D['own'], D['head']; OUT = dict(p=[], n=[], s=[], c=[], b=[], w=[])
 def tree(k): T = P[k].reshape(-1, 3); return BVHTree.FromPolygons([tuple(p) for p in T], [(i, i + 1, i + 2) for i in range(0, len(T), 3)])
 tri = lambda k: np.repeat(k.reshape(-1, 3).all(1), 3)
 BODY = tree(tri(~head & np.isin(own, (0, 1)))); LEG = {s: tree(tri(np.isin(own, b) & (P[:, 2] * s > -.02))) for s, b in ((1, (0, 9, 10)), (-1, (0, 12, 13)))}
@@ -152,10 +152,11 @@ if who in ('grunt', 'gunner'):
     for s in (1, -1): bag(tuple((BODY.ray_cast(V((.5, 1.30, s * .095)), V((-1, 0, 0)))[0] or V((.13, 1.30, s * .095))) + V((.006, 0, 0))), (.010, .045, .042), .008, 6, 'pocket', UP, .004, 1, .002)   # breast pockets
     bag((float((BODY.ray_cast(V((.5, 1.022, 0)), V((-1, 0, 0)))[0] or V((.12, 0, 0))).x) + .016, 1.022, 0), (.006, .020, .028), .004, 8, 'metal', [(0, 1.)], 0, 0, 0, Matrix(), 1)
 c = V((EY[0] - .085, EY[1] + .035, 0))
-if who == 'grunt':   # a soft cap with a peak
+if who == 'grunt' or G2:   # a soft cap with a peak; the second gunman's is knitted, without
     def dome(u, v):
-        a = math.pi * u; t = math.pi / 2 * (v + 1) / 2; d = V((math.cos(a) * math.cos(t), math.sin(t), math.sin(a) * math.cos(t))); h = [HEAD.ray_cast(c + V((0, .012, 0)) + V((math.cos(a + q) * math.cos(t), math.sin(t), math.sin(a + q) * math.cos(t))) * .4, -V((math.cos(a + q) * math.cos(t), math.sin(t), math.sin(a + q) * math.cos(t))))[0] for q in (-.35, 0, .35)]; r = [(p - c).length for p in h if p]; return c + d * (max(r) if r else .11), d
-    shell(dome, 28, 8, 1, 'pack', [(2, 1.)], .010, .006, True, .012, lambda u, v: .004 * math.exp(-((abs(u * 3 % 1 - .5)) / .04) ** 2) + (.004 if v < -.80 else 0))
+        a = math.pi * u; t = math.pi / 2 * (v + 1) / 2; d = V((math.cos(a) * math.cos(t), math.sin(t), math.sin(a) * math.cos(t))); h = [HEAD.ray_cast(c + V((0, .012, 0)) + V((math.cos(a + q) * math.cos(t), math.sin(t), math.sin(a + q) * math.cos(t))) * .4, -V((math.cos(a + q) * math.cos(t), math.sin(t), math.sin(a + q) * math.cos(t))))[0] for q in (-.35, 0, .35)]; r = [(p - c).length for p in h if p]; return c + V((-.012, 0, 0)) * G2 + d * (1 / V((d.x / .106, d.y / .118, d.z / .084)).length if G2 else max(r) if r else .11), d
+    shell(dome, 28, 8, 1, 'pack', [(2, 1.)], .010, .006, True, .012, (lambda u, v: .0025 * math.sin(u * 60) + (.004 if v < -.60 else 0)) if G2 else lambda u, v: .004 * math.exp(-((abs(u * 3 % 1 - .5)) / .04) ** 2) + (.004 if v < -.80 else 0))
+if who == 'grunt':
     fr = HEAD.ray_cast(V((.5, c.y + .012, 0)), V((-1, 0, 0)))[0]; bm = bmesh.new(); R = []
     for k in range(5): R.append([bm.verts.new((fr.x + .012 - .055 * (abs(z) / .072) ** 2.2 + (.074 * (1 - (abs(z) / .080) ** 3)) * k / 4, c.y + .016 - .020 * (k / 4) ** 1.4 - .016 * (abs(z) / .072) ** 2, z)) for z in np.linspace(-.072, .072, 11)])
     for A, B in zip(R, R[1:]):
@@ -163,14 +164,18 @@ if who == 'grunt':   # a soft cap with a peak
     q = bmesh.ops.extrude_face_region(bm, geom=bm.faces[:]); [setattr(v, 'co', v.co - V((0, .006, 0))) for v in q['geom'] if isinstance(v, bmesh.types.BMVert)]; emit(bm, 1, 'gun', [(2, 1.)])
     bag((fr.x + .012, c.y + .050, 0), (.004, .011, .014), .003, 8, 'metal', [(2, 1.)], 0, 0, 0, Matrix(), 1)
 if who == 'gunner':   # scarf over nose and mouth, band, goggles on the brow, black spikes
-    MASK = round_(HEAD, (EY[0] - .085, 0), EY[1] - .125, EY[1] - .026, -118, 118, .3); shell(MASK, 26, 8, 1, 'coat', [(2, 1.)], .008, .004, False, .001, fold(6, .008))
+    if not G2: MASK = round_(HEAD, (EY[0] - .085, 0), EY[1] - .125, EY[1] - .026, -118, 118, .3); shell(MASK, 26, 8, 1, 'coat', [(2, 1.)], .008, .004, False, .001, fold(6, .008))
     shell(round_(ALL, (ncx, 0), 1.500, 1.550, 0, 360, .25), 26, 5, 1, 'coat', [(1, .5), (2, .5)], .008, .014, True, .002, fold(7, .016))
-    for s in (1, -1): bag((EY[0] - .195, EY[1] - .075 - .02 * s, .022 * s), (.012, .055, .020), .008, 1, 'coat', [(2, 1.)], .004, 2, .010, Matrix.Rotation(.35, 4, 'Z') @ Matrix.Rotation(.3 * s, 4, 'X'))
-    shell(round_(HEAD, (EY[0] - .085, 0), EY[1] + .036, EY[1] + .066, 0, 360, .3), 30, 2, 6, 'strap', [(2, 1.)], .006, .003, True, .002)
+    if G2:   # the scarf hangs down in front; the coat: two halves to the knee, open in front and behind, each goes with its leg
+        for s in (1, -1):
+            ribbon(path([(ncx + .07, 1.50, .035 * s), (.16, 1.40, .052 * s), (.16, 1.25, .060 * s), (.15, 1.13 + .05 * s, .055 * s)], 6), .028, .005, 1, 'coat', UP, BODY, .016)
+            for T_, y0, y1, sh in ((0, .80, 1.03, .35), (1, .54, .82, .72)): shell((lambda y0, y1: lambda u, v: (lambda a, y: (V((math.cos(a) * (.135 + .16 * (1.03 - y)), y, s * (.015 + math.sin(a) * (.165 + .15 * (1.03 - y))))), V((math.cos(a), .2, s * math.sin(a))).normalized()))(math.radians(22 + 150 * (u + 1) / 2), y0 + (y1 - y0) * (v + 1) / 2))(y0, y1), 16, 5, 4, 'pad', [((9 if s > 0 else 12), sh), (0, 1 - sh)], .004 if T_ else .010, .0, False, .004, lambda u, v: .010 * math.sin(u * 11 + v) + .006 * noise.noise(V((u * 4, v * 3, s))))
+    else: [bag((EY[0] - .195, EY[1] - .075 - .02 * s, .022 * s), (.012, .055, .020), .008, 1, 'coat', [(2, 1.)], .004, 2, .010, Matrix.Rotation(.35, 4, 'Z') @ Matrix.Rotation(.3 * s, 4, 'X')) for s in (1, -1)]
+    if not G2: shell(round_(HEAD, (EY[0] - .085, 0), EY[1] + .036, EY[1] + .066, 0, 360, .3), 30, 2, 6, 'strap', [(2, 1.)], .006, .003, True, .002)
     h = HEAD.ray_cast(V((.5, EY[1] + .05, 0)), V((-1, 0, 0)))[0]
-    for s in (1, -1): bag((h.x + .010, EY[1] + .052, s * .033), (.016, .021, .029), .012, 8, 'pad', [(2, 1.)], 0, 0, 0, Matrix.Rotation(-.18, 4, 'Z') @ Matrix.Rotation(-.22 * s, 4, 'Y'), 2); bag((h.x + .026, EY[1] + .050, s * .034), (.003, .014, .021), .002, 8, 'gun', [(2, 1.)], 0, 0, 0, Matrix.Rotation(-.18, 4, 'Z') @ Matrix.Rotation(-.22 * s, 4, 'Y'), 1)
+    for s in () if G2 else (1, -1): bag((h.x + .010, EY[1] + .052, s * .033), (.016, .021, .029), .012, 8, 'pad', [(2, 1.)], 0, 0, 0, Matrix.Rotation(-.18, 4, 'Z') @ Matrix.Rotation(-.22 * s, 4, 'Y'), 2); bag((h.x + .026, EY[1] + .050, s * .034), (.003, .014, .021), .002, 8, 'gun', [(2, 1.)], 0, 0, 0, Matrix.Rotation(-.18, 4, 'Z') @ Matrix.Rotation(-.22 * s, 4, 'Y'), 1)
     n = 0
-    for i in range(150):
+    for i in range(0 if G2 else 150):
         a, u = i * 2.39996, 1 - 1.0 * (i + .5) / 150; q = V((math.cos(a) * math.sqrt(max(0, 1 - u * u)), u, math.sin(a) * math.sqrt(max(0, 1 - u * u)))); h = HEAD.ray_cast(c + q * .3, -q)[0]
         if h is None or h.y < EY[1] + .058: continue
         lock(h - q * .008, q * .8 + V((.35, .45, 0)) + noise.noise_vector(h * 22) * .7, rng.uniform(.040, .070), rng.uniform(.012, .019), V((.012, .004, 0)), 4); n += 1
