@@ -39,6 +39,7 @@ const barH=()=>{const e=[...btns.children].pop()||hint;return bar.hidden?0:Math.
 const les=()=>typeof GXST!=='undefined'&&!!GXST.active();
 const dockTop=()=>R.classList.contains('gxst-dock-top')?parseFloat(R.style.getPropertyValue('--gxst-dock-h'))||0:0;   // the lesson card above the board
 function fit(pts,minW){if(!v3()||!pts.length)return;const C=V3.cam,cam=V3.camera,from=Object.assign({},C);const c=V3.r.domElement,Wd=c.clientWidth,Ht=c.clientHeight;
+  if(cam.view||cam.fov!==26){cam.clearViewOffset();cam.fov=26;cam.updateProjectionMatrix()}/* the near camera may still be on its way back: the table is measured with its own lens */
   const dh=dockTop();
   const tp=Math.max((WIDE()?64:50)+(G&&G.ms&&!WIDE()?Math.max(22,(e=>e&&!e.hidden?e.offsetTop+e.offsetHeight-60:0)($('bfms'))):0),dh+6),bt=tray()+(WIDE()?0:12)/* a ship's ring is wider than its hull */,sd=WIDE()?6+Wd*.165:8;
   let a=1e9,b=-1e9,d=1e9,e=-1e9;for(const p of pts){a=Math.min(a,p.x);b=Math.max(b,p.x);d=Math.min(d,p.y);e=Math.max(e,p.y)}
