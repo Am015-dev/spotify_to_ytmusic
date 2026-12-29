@@ -76,7 +76,7 @@ function drawMat(o) {
   var g = o.gear || v.gear, n = o.places != null ? o.places : Math.max(v.cards.length, 0), s = o.sum != null ? o.sum : sumOf(v), hd = '<b class="sum" id="sum"></b>';
   if (!$('#gears')) $('#mat').innerHTML = '<div class="gw">' + gate(g, 1) + '</div><p id="why"></p><div class="dial" role="img">' + dialSvg() + hd + '</div><div class="store" id="store"></div><div class="play"><div class="places" id="table"></div><div class="acts" id="acts"></div></div>';
   $('#foot').style.setProperty('--cc', COLS[G.cars[i].col].hex); setGate(g, o.opts, o.from); setDial(s);
-  var en = Math.max(0, v.eng - (o.paid || 0)), st = $('#store'), fill = st.querySelector('.thermo i'), was = fill && fill.style.height; st.innerHTML = pile('deck', v.deck, 'back', 'Draw pile') + engine(en) + thermo(en, v.max) + pile('disc', v.disc, v.top || 'back', 'Discard pile');
+  var en = v.eng, st = $('#store'), fill = st.querySelector('.thermo i'), was = fill && fill.style.height; st.innerHTML = pile('deck', v.deck, 'back', 'Draw pile') + engine(en) + thermo(en, v.max) + pile('disc', v.disc, v.top || 'back', 'Discard pile');
   if (was && !noAnim()) { fill = st.querySelector('.thermo i'); var to = fill && fill.style.height; if (fill && to !== was) fill.animate([{ height: was }, { height: to }], { duration: 500, easing: 'ease-out' }); }
   $('#table').innerHTML = o.cards || placesHtml(v, n); var ac = $('#acts'); if (ac.parentNode !== $('#line')) $('#line').prepend(ac); var di = $('#mat .dial'), pl = $('#mat .play'); if (phone() !== (di.parentNode === pl)) phone() ? pl.append(di) : $('#store').before(di);   /* phone: my speed lies in one tray with its cards */ ac.innerHTML = o.acts || ''; $('#foot').classList.toggle('done', !o.opts && !n);
 }
