@@ -12,7 +12,7 @@ window.CCBoard = (function () { 'use strict';
   function free() { return look.free ? look.free(W, H) : { t: 0, b: H }; }   /* the night yard lies under the panels too */
   function zoomed() { return view.k > home.k * 1.02; }
   function mine() { var s = G.suits[B.me]; return [s.r, s.c]; }
-  function near(p) { var F = free(), k = look.near || (look.name === '3d' ? 46 : 42), t = home.turn, c = look.name === '3d' ? Math.cos(36 * Math.PI / 180) : 1, a = W / 2 / k - .8, b = (F.b - F.t) / 2 / k / c - .8, hx = t ? b : a, hz = t ? a : b, cl = function (x, n, h) { h -= look.free ? .3 : 1.4; return h * 2 >= n ? n / 2 : Math.max(h, Math.min(n - h, x)); }; return { k: k, x: cl(p[1] + .5, G.W, hx), z: cl(p[0] + .5, G.H, hz), turn: t }; }
+  function near(p) { var F = free(), k = look.near || (look.name === '3d' ? 46 : 42), t = home.turn, c = look.name === '3d' ? Math.cos(36 * Math.PI / 180) : 1, a = W / 2 / k - .8, b = (F.b - F.t) / 2 / k / c - .8, hx = t ? b : a, hz = t ? a : b, cl = function (x, n, h) { h -= look.free ? .3 : 1.4; return h * 2 >= n ? n / 2 : Math.max(h, Math.min(n - h, x)); }; var to = look.aim && look.aim(p, k, t); return to ? { k: k, x: to.x, z: to.z, turn: t } : { k: k, x: cl(p[1] + .5, G.W, hx), z: cl(p[0] + .5, G.H, hz), turn: t }; }
   var seen = function (p, m) { var q = look.project(p[1] + .5, 0, p[0] + .5); m = m > 1 ? m : view.k * .7; var F = free(); return q.x > m && q.x < W - m && q.y > F.t + m && q.y < F.b - m && !(q.x > W - 124 && (look.free ? q.y > F.b - 70 : q.y < 70)); };   /* the corner is under the Whole yard button */
   /* glide only when what matters is out of sight; any: one of them in sight is enough */
   function see(pts, any, inner) {
@@ -72,7 +72,7 @@ window.CCBoard = (function () { 'use strict';
     if (!pts[e.pointerId]) return; var p = spot(e), o = pts[e.pointerId], n = Object.keys(pts).length; if (n === 1) { moved += Math.hypot(p[0] - o[0], p[1] - o[1]); if (moved < 9) { return; } pts[e.pointerId] = p; if (view.k > home.k * 1.02) pan(p[0] - o[0], p[1] - o[1]); return; }
     pts[e.pointerId] = p; moved = 99; var g = gap(), a = Object.values(pts); if (pinch) zoom(g / pinch, (a[0][0] + a[1][0]) / 2, (a[0][1] + a[1][1]) / 2); pinch = g;
   }
-  function ground(dx, dy, k) { var c = look.name === '3d' ? Math.cos(36 * Math.PI / 180) : 1, a = dx / k, b = dy / k / c, t = view.turn; return t === 1 ? [b, -a] : t === 2 ? [-b, a] : [a, b]; }
+  function ground(dx, dy, k) { if (look.slide) return look.slide(dx, dy, k, view.turn); var c = look.name === '3d' ? Math.cos(36 * Math.PI / 180) : 1, a = dx / k, b = dy / k / c, t = view.turn; return t === 1 ? [b, -a] : t === 2 ? [-b, a] : [a, b]; }
   function keep(v) { v.x = Math.max(0, Math.min(G.W, v.x)); v.z = Math.max(0, Math.min(G.H, v.z)); return v; }
   function pan(dx, dy) { var d = ground(dx, dy, view.k); setView(keep(Object.assign({}, view, { x: view.x - d[0], z: view.z - d[1] }))); }
   function zoom(f, x, y) { var k = Math.max(home.k, Math.min(home.k * 4, Math.max(view.k * f, home.k))); if (k <= home.k * 1.02) return whole(); var a = ground(x - W / 2, y - H / 2, view.k), b = ground(x - W / 2, y - H / 2, k); setView(keep(Object.assign({}, view, { k: k, x: view.x + a[0] - b[0], z: view.z + a[1] - b[1] }))); }
