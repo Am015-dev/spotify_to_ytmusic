@@ -10,8 +10,8 @@ int OFF = 0; bool on(int p) { return OFF != p; }
 const float PITCH = 17 * PI / 180, DIST = 10, RAFT = .30f; const V3 TGT(0, .3f, .1f); const V3 EYEP(TGT.x, TGT.y + DIST * std::sin(PITCH), TGT.z + DIST * std::cos(PITCH));
 struct Shot { int w, h; float unit, cx, cy; } SH; Shot shotOf(std::string s) { if (s == "tall") return {1360, 2225, 220, 680, 945}; if (s == "figs") return {1256, 2225, 220, 628, 945}; return {2048, 1152, 165, 1024, 705}; }   // unit: points of one unit at the raft; cx cy: where the feet on the raft lie
 // ---------- lamps: seen in the scene as things, here as numbers
-const V3 KEY(-4.3f, 6.3f, 4.1f), KEYTO(.2f, .3f, .1f); const float KEYR = .34f; V3 KEYC(1.f, .68f, .41f); float KEYI = 250;
-const V3 WIN(5.4f, 6.2f, -7.4f), WU(1.7f, 0, .9f), WV(0, 1.7f, 0); V3 WINC(.34f, .56f, 1.f); float WINI = 21;
+const V3 KEY(-5.7f, 4.3f, 1.5f), KEYTO(.4f, .5f, -.1f); const float KEYR = .34f; V3 KEYC(1.f, .65f, .38f); float KEYI = 245;
+const V3 WIN(5.4f, 6.2f, -7.4f), WU(1.7f, 0, .9f), WV(0, 1.7f, 0); V3 WINC(.34f, .56f, 1.f); float WINI = 50;
 struct Bulb { V3 p; float e = 1, r = .16f; }; vector<Bulb> bulbs; const V3 BULBC = V3(1.f, .55f, .20f) * 1.1f; const V3 AMB(.018f, .026f, .046f);
 
 Mesh S, F; Tree TS, TF;
@@ -55,7 +55,7 @@ void basis(V3 n, V3 &t, V3 &b) { t = norm(std::fabs(n.x) > .7f ? cross(n, V3(0, 
 float ggx(float nh, float a) { float a2 = a * a, d = nh * nh * (a2 - 1) + 1; return a2 / (PI * d * d); } float smithV(float nv, float nl, float a) { float a2 = a * a; return .5f / max(1e-5f, nl * std::sqrt(nv * nv * (1 - a2) + a2) + nv * std::sqrt(nl * nl * (1 - a2) + a2)); } float fr(float c) { c = 1 - sat(c); return c * c * c * c * c; }
 V3 brdf(const Surf &s, V3 V, V3 L) { float nl = dot(s.N, L); if (nl <= 0) return V3(); float nv = max(.02f, dot(s.N, V)); V3 H = norm(V + L); float vh = dot(V, H), nh = max(0.f, dot(s.N, H)); V3 f0 = mix(V3(.04f), s.base, s.metal), Fz = f0 + (V3(1) - f0) * fr(vh); float cf = s.coat * (.04f + .96f * fr(vh)), a = s.rough * s.rough; V3 r = s.base * ((1 - s.metal) / PI) + Fz * (ggx(nh, a) * smithV(nv, nl, a)); r = r * (1 - cf); if (s.coat > 0 && s.crough > .15f) { float c = s.crough * s.crough; r += V3(cf * ggx(nh, c) * smithV(nv, nl, c)); } return r * nl; }
 struct Lit { V3 d, e; float t; };
-Lit keyAt(V3 P, Rng &r) { float z = r() * 2 - 1, a = 2 * PI * r(), k = std::sqrt(1 - z * z) * KEYR; V3 q = KEY + V3(k * std::cos(a), z * KEYR, k * std::sin(a)), d = q - P; float l = len(d); d = d * (1 / l); float c = -dot(d, norm(KEYTO - KEY)), cone = smooth(.80f, .95f, c); return {d, KEYC * (KEYI * cone / (l * l)), l}; }
+Lit keyAt(V3 P, Rng &r) { float z = r() * 2 - 1, a = 2 * PI * r(), k = std::sqrt(1 - z * z) * KEYR; V3 q = KEY + V3(k * std::cos(a), z * KEYR, k * std::sin(a)), d = q - P; float l = len(d); d = d * (1 / l); float c = -dot(d, norm(KEYTO - KEY)), cone = smooth(.72f, .93f, c); return {d, KEYC * (KEYI * cone / (l * l)), l}; }
 Lit winAt(V3 P, Rng &r) { V3 q = WIN + WU * (r() * 2 - 1) + WV * (r() * 2 - 1), d = q - P; float l = len(d); d = d * (1 / l); return {d, WINC * (WINI * 11.f * max(0.f, dot(-d, norm(V3(-5.4f, -5.4f, 7.f)))) / (l * l)), l}; }
 V3 direct(V3 P, V3 G, V3 V, const Surf &s, Rng &r) { V3 o = P + G * .003f, out; for (int i = 0; i < 3; i++) { Lit l; if (i == 0) l = keyAt(P, r); else if (i == 1) { if (!on(10)) continue; l = winAt(P, r); } else { if (bulbs.empty() || !on(12)) continue; const Bulb &u = bulbs[min(int(bulbs.size()) - 1, int(r() * bulbs.size()))]; V3 q = u.p + V3(r() - .5f, r() - .5f, r() - .5f) * .1f; V3 d = q - P; float t = len(d); l = {d * (1 / t), BULBC * (u.e * bulbs.size() / max(.06f, t * t)), t - u.r}; }
         if (!on(1) && i < 2) l.e = V3(lum(l.e)); if (lum(l.e) < 1e-4f) continue; float g = dot(G, l.d); bool sh = i || on(6);
@@ -75,7 +75,7 @@ V3 trace(V3 o, V3 d, Rng &r, bool figOnly, float &cover) {
 #include "set.h"
 #include "figure.h"
 void rows(int h, std::function<void(int)> f) { std::atomic<int> y{0}; vector<std::thread> w; for (int i = 0; i < 4; i++) w.emplace_back([&] { int q; while ((q = y++) < h) f(q); }); for (auto &t : w) t.join(); }
-void shoot(vector<float> &im, int x0, int y0, int w, int h, float k, int spp, bool figOnly) { im.assign(size_t(w) * h * 4, 0); const V3 X(1, 0, 0), Y(0, std::cos(PITCH), -std::sin(PITCH)), Z(0, -std::sin(PITCH), -std::cos(PITCH)); const float f = SH.unit * DIST, lens = figOnly ? 0 : .046f, foc = DIST - .4f; int n = max(1, int(std::sqrt(float(spp)))); spp = n * n;
+void shoot(vector<float> &im, int x0, int y0, int w, int h, float k, int spp, bool figOnly) { im.assign(size_t(w) * h * 4, 0); const V3 X(1, 0, 0), Y(0, std::cos(PITCH), -std::sin(PITCH)), Z(0, -std::sin(PITCH), -std::cos(PITCH)); const float f = SH.unit * DIST, lens = figOnly ? 0 : .020f, foc = DIST - .4f; int n = max(1, int(std::sqrt(float(spp)))); spp = n * n;
     rows(h, [&](int y) { for (int x = 0; x < w; x++) { Rng r(hsh(x + x0, y + y0, 77)); for (int i = 0; i < 9; i++) r(); V3 c; float al = 0; for (int s = 0; s < spp; s++) { float px = (x0 + x + (s % n + r()) / n) / k, py = (y0 + y + (s / n + r()) / n) / k; V3 d = X * ((px - SH.cx) / f) + Y * ((SH.cy - py) / f) + Z, o = EYEP; if (lens > 0) { float a = 2 * PI * r(), q = lens * std::sqrt(r()); V3 at = o + d * foc; o = o + X * (q * std::cos(a)) + Y * (q * std::sin(a)); d = at - o; } float cv; V3 l = trace(o, norm(d), r, figOnly, cv); float m = max(l.x, max(l.y, l.z)); if (m > 8) l = l * (8 / m); if (std::isfinite(m)) c += l; al += cv; }
                 float *o = &im[(size_t(y) * w + x) * 4]; o[0] = c.x / spp; o[1] = c.y / spp; o[2] = c.z / spp; o[3] = al / spp; } }); }
 void save(const std::string &p, const vector<float> &v) { FILE *f = fopen(p.c_str(), "wb"); fwrite(v.data(), 4, v.size(), f); fclose(f); }

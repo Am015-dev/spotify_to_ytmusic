@@ -1,3 +1,5 @@
+WITHDRAWN 29 Dec 01:36. The owner: "I meant to use these to help you generate the codes". Scans and photos are only MEASURED; nothing of them goes into the game. Use nightrun-fit.md.
+
 BINDING, read first: games-src/orch/WORKER-PLAYBOOK.md (15 rules; without its table in your report the work is not accepted).
 
 First: git fetch origin alex/brave-carson-rbpmlk && git merge. Your prompt names your PART. Read CLAUDE.md, games-src/JUDGE.md (the scale at the top: our people and streets of today are 2), knowledge/3d-look/19-references.md (last section: target G6 and what is allowed), 17-twelve-passes.md, 7-code.md and 8 onwards, games-src/FREE-ASSETS.md.
