@@ -4,8 +4,8 @@
 const float R0 = .655f, H0 = .58f, LEG = .30f;
 struct Who { uint32_t pale, fried, limb, shoe; V sauce; int top; };   // sauce: how much light a unit of syrup swallows
 const Who WHO[7] = {
-    {0x9db0f5, 0x4a55b4, 0x2f3f9a, 0xf2b632, {20, 17, 8}, 0}, {0xbfe060, 0x6f9020, 0x4d7a20, 0xd8502a, {0, 0, 0}, 1}, {0xffa3aa, 0xc9484a, 0xa81f34, 0xf6ead8, {1.6f, 27, 24}, 2}, {0xffe58a, 0xd98a18, 0xa8620c, 0x23857e, {1.f, 6.f, 32}, 3},
-    {0xc994f2, 0x7c3fa6, 0x5c2388, 0xe89a34, {13, 25, 13}, 4}, {0x7d4b2c, 0x3a1c0d, 0x331609, 0xdf90ac, {8, 13, 19}, 5}, {0xf8dfa2, 0xc47a26, 0x96591c, 0x3f68c0, {2.4f, 9.5f, 26}, 6}};
+    {0xb4c6ff, 0x4668d8, 0x2f3f9a, 0xf2b632, {24, 15, 5}, 0}, {0xbfe060, 0x6f9020, 0x4d7a20, 0xd8502a, {0, 0, 0}, 1}, {0xffa3aa, 0xc9484a, 0xa81f34, 0xf6ead8, {1.6f, 27, 24}, 2}, {0xffe58a, 0xd98a18, 0xa8620c, 0x23857e, {1.f, 6.f, 32}, 3},
+    {0xa868d8, 0x64288c, 0x5c2388, 0xe89a34, {13, 25, 13}, 4}, {0x7d4b2c, 0x3a1c0d, 0x331609, 0xdf90ac, {8, 13, 19}, 5}, {0xf8dfa2, 0xc47a26, 0x96591c, 0x3f68c0, {2.4f, 9.5f, 26}, 6}};
 inline float prong(float x, float w) { x = fabsf(fract(x) - .5f) * 2; return 1 - ss(w, w + .45f, x); }   // rounded fingers of running syrup
 inline Part P_(int mat, V col, V col2 = V(0), float seed = 0) { Part p; p.mat = mat; p.col = col; p.col2 = col2; p.seed = seed; return p; }
 inline float cakeD(V q, float s) { float a = atan2f(q.z, q.x), r = hypotf(q.x, q.z), R = R0 * (1 + .018f * sinf(a * 3 + s) + .012f * sinf(a * 7 + s * 2.3f)); V n = q * 4 + V(s, s * 2, 0); return disc(r, q.y - .02f * sinf(a * 2 + s) * r, R, H0 * .5f, .17f) + .022f * fbm(n, 3) - .012f * ss(.10f, .0f, fabsf(q.y)) ; }

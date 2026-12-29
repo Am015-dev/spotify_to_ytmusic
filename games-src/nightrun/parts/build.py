@@ -38,6 +38,7 @@ _FF.insert(_FF.index('avenue-game.js'),'avenue-shots.js')   # ?shots=2
 _FF.insert(_FF.index('street-set.js'),'street-cars-fire.js');_FF.insert(_FF.index('street-set.js'),'street-cars-solid.js')   # ?shot=1: burnt car, lamps, barrier
 _FF.insert(_FF.index('avenue-game.js'),'avenue-real.js')   # ?shot=1: walls, road, ship, fire with real surfaces
 _FF.insert(_FF.index('avenue-street.js'),'street-real-glsl.js')   # ?shot=1: one material language, the fire as a lamp
+_FF.insert(_FF.index('avenue-street.js'),'scan-ground/scan-ground.js')   # ?shot=1: photo surfaces, ?scan=0 = without
 _FF.insert(_FF.index('avenue-street.js'),'scan/scan.js')   # ?shot=1: scanned people; their data goes into scan/ beside the page
 FILMJS='<script>\n'+''.join(open(_FD+f,encoding='utf8').read()+'\n' for f in _FF)+'</script>\n'
 assert FILMJS.count('</script')==1
@@ -96,6 +97,8 @@ import hashlib,datetime
 _h=hashlib.sha1(out.encode('utf8')).hexdigest()[:10]   # the stamp is filled in AFTER hashing, so it is the same hash that names the service worker caches
 out=out.replace('__STAMP__',_h+' '+datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M UTC'))
 open(OUT,'w',encoding='utf8').write(out)
+import glob,shutil;_SG=os.path.join(os.path.dirname(os.path.abspath(OUT)),'scan-ground');os.makedirs(_SG,exist_ok=True)
+for _f in glob.glob(_FD+'scan-ground/*.webp')+[_FD+'scan-ground/SOURCES.md']:shutil.copy(_f,_SG)   # the photos lie beside the page
 __import__('shutil').copytree(_FD+'scan/data',os.path.join(os.path.dirname(os.path.abspath(OUT)),'scan'),dirs_exist_ok=True)   # the scanned people (film/scan)
 if 'NR_OUT' not in os.environ:   # media/assets-index.json for the Lab ASSETS tab (labassets.js): the manifest plus every other media file, so the tab never goes stale
     import json
