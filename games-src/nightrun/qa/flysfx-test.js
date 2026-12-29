@@ -38,6 +38,8 @@ const dist = (a, b) => a.reduce((s, v, i) => s + Math.abs(v - b[i]), 0) / a.leng
     }
     const lvd = dist(bands(await render('pshot_pulse', 0, 1)), bands(await render('pshot_pulse', 0, 10)));
     ok(`weapon level changes the pulse shot (${lvd.toFixed(1)} dB >= 1)`, lvd >= 1);
+    const near = await p.evaluate(async () => { const o = {}, e0 = __wp.eq; for (const id in __ga.WPD) { __wp.eq = [id, null]; const q = FYS.shotId(), c = new OfflineAudioContext(1, 44100 * .5, 44100); FYS.synth(c, c.destination, q.id, 0, 0, 1, 1, q.w); o[id] = Array.from((await c.startRendering()).getChannelData(0)); } __wp.eq = e0; return o; }), ks = Object.keys(near), bn = ks.map(k => bands(near[k])); let mn = [99]; ks.forEach((a, i) => ks.forEach((c, j) => { if (j > i) { const d = dist(bn[i], bn[j]); if (d < mn[0]) mn = [d, a, c]; } }));
+    ok(`16 weapons, 16 voices: the two nearest are ${mn[1]} and ${mn[2]}, ${mn[0].toFixed(1)} dB (>= 4)`, ks.length === 16 && mn[0] >= 4);
     const rr = await p.evaluate(async () => { let rep = 0, prev = -1; const seen = new Set(); for (let i = 0; i < 60; i++) { FYS.play('xbig', { force: 1 }); const v = FYS.last.v; if (v === prev) rep++; prev = v; seen.add(v); await new Promise(r => setTimeout(r, 5)); } return { rep, n: seen.size }; });
     ok('live variant pick never repeats back to back, all 3 used', rr.rep === 0 && rr.n === 3, JSON.stringify(rr));
     const gap = await p.evaluate(async () => { await new Promise(r => setTimeout(r, 200)); const n = FYS.stat.played; for (let i = 0; i < 20; i++) FYS.play('pshot_pulse'); return FYS.stat.played - n; });

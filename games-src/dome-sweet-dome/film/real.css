@@ -1,9 +1,9 @@
 /* the buttons are wooden tiles let into the table: traced under the same lamp (trace/houses.h, boardmesh). maple = a choice, red paint = the one that does it */
 .real .go,.real .plate,.real .rest .plate,.real #detail,.real #now,.real #back{background:none;box-shadow:none;border:0 solid transparent;border-radius:12px;isolation:isolate;color:#2a1408;text-shadow:0 1px 0 #ffeec4b0}
-.real .go:before,.real .plate:before,.real #detail:before,.real #now:before,.real #back:before,.real #say:before,.real #pile:before{content:"";position:absolute;inset:-2px;z-index:-1;border-style:solid;border-width:17px;border-image:url(real/board0.webp?v=VER) 38 fill/17px stretch;border-radius:14px}
-.real #now,.real #pile,.real #say{position:relative;isolation:isolate}
-.real .go.main,.real #say,.real .now #say,.real #pile{color:#fff0cc;text-shadow:0 1px 2px #2a0503}
-.real .go.main:before,.real #say:before,.real #pile:before{border-image-source:url(real/board1.webp?v=VER)}
+.real .go:before,.real .plate:before,.real #detail:before,.real #now:before,.real #back:before,.real #goods .tray:before{content:"";position:absolute;inset:-2px;z-index:-1;border-style:solid;border-width:17px;border-image:url(real/board0.webp?v=VER) 38 fill/17px stretch;border-radius:14px}
+.real #now,.real #goods .tray{position:relative;isolation:isolate}
+.real .go.main{color:#fff0cc;text-shadow:0 1px 2px #2a0503}
+.real .go.main:before{border-image-source:url(real/board1.webp?v=VER)}
 .real #say,.real .now #say,.real #pile{background:none;box-shadow:none;-webkit-mask:none;mask:none;filter:none}
 .real .go.off,.real .plate.dim{filter:brightness(.62) saturate(.7)}
 .real .rest .plate.dim{filter:none}
@@ -12,7 +12,7 @@
 .real .plate:before{border-width:11px;border-image-width:11px}
 .real .plate.lit:before,.real .plate.open:before{box-shadow:0 0 0 2px #ffd36a,0 0 5px 1px #ffae4a}
 .real.real .tall #plates .plate{gap:.2rem}.real .tall #panel:not(.duo):not(.tiny) #plates .plate .pic:not(.ic){width:5.1rem;max-width:100%}
-.real #say:before,.real #pile:before,.real #now:before{border-width:12px;border-image-width:12px}
+.real #now:before{border-width:12px;border-image-width:12px}
 .real .sheet .go:before,.real .sheet .plate:before{clip-path:inset(4px round 10px)}
 .real .p-jobs .go em,.real .go em,.real #detail .nums,.real .see span:last-child:not(.pic){color:#5a2502}.real .go .have,.real #detail .have{color:#463006}.real #detail .note{color:#33260f}
 .real .go:before,.real .plate:before,.real #back:before{filter:drop-shadow(4px 6px 5px #000000b0)}
@@ -28,7 +28,26 @@
 .real body.three #win.result details summary{min-height:44px;font-size:1rem;margin:-.5rem 0}.real body.three #win.result .pair .go{min-height:44px;padding-block:.2rem}
 .real body.three #win.result .sheet:has(details[open]){top:auto;bottom:calc(100% - var(--t) - var(--h));height:auto;max-height:90%}
 /* the laptop: coins, line and tiles lie on the sloped desk of the picture, seen by the same eye (22 units away) */
-@media(min-width:900px){.real body:not(.tall) #goods>*,.real body:not(.tall) #say,.real body:not(.tall) #btns,.real body:not(.tall) #plates{transform:perspective(2000px) rotateX(11deg)}.real body:not(.tall) .go:before,.real body:not(.tall) .plate:before,.real body:not(.tall) #back:before,.real body:not(.tall) #detail:before,.real body:not(.tall) #say:before,.real body:not(.tall) #pile:before{filter:drop-shadow(0 2px 0 #6b4423) drop-shadow(0 1px 1px #000) drop-shadow(4px 5px 4px #000c)}.real .p-jobs #btns:has(.go:nth-child(5)){grid-template-columns:repeat(3,1fr)}.real body:not(.tall) .go .pic.ic{width:1.9em}}
+@media(min-width:900px){.real body:not(.tall) #goods>*,.real body:not(.tall) #say,.real body:not(.tall) #btns,.real body:not(.tall) #plates{transform:perspective(2000px) rotateX(11deg)}.real body:not(.tall) .go:before,.real body:not(.tall) .plate:before,.real body:not(.tall) #back:before,.real body:not(.tall) #detail:before{filter:drop-shadow(0 2px 0 #6b4423) drop-shadow(0 1px 1px #000) drop-shadow(4px 5px 4px #000c)}.real .p-jobs #btns:has(.go:nth-child(5)){grid-template-columns:repeat(3,1fr)}.real body:not(.tall) .go .pic.ic{width:1.9em}}
 @media(min-width:900px){.real body:not(.tall) #goods>*,.real body:not(.tall) #detail .go{min-height:47px}}
 /* lamp light on the board of the result: warm where the lantern stands, dusk on the far side */
 .real body.three #win.result .sheet:after{content:"";position:absolute;inset:.35rem;border-radius:14px;pointer-events:none;background:radial-gradient(120% 90% at 0 20%,#ffb04a4d,#0000 55%),linear-gradient(105deg,#0000 35%,#140a3073);mix-blend-mode:multiply}
+/* what only informs lies on slate (coins, meals, cards left) or is lettering on the table (the line); wood is for what I press */
+.real #goods .tray{display:flex;align-items:center;gap:1.1rem;padding:.1rem 1.1rem;min-height:3.1rem}.real #goods .tray:empty,.real #goods .tray:has(>#aim:only-child):before{display:none}.real #goods .tray:before{border-width:12px;border-image:url(real/board3.webp?v=VER) 38 fill/12px stretch;inset:-3px -2px;filter:drop-shadow(0 3px 3px #000a)}
+.real #goods .chip{text-shadow:0 1px 2px #000}.real #pile{padding:0;color:#e9e2cc;text-shadow:0 1px 2px #000;filter:none;transform:none;animation:none}.real #pile:not(:first-child){border-left:2px solid #8d979c55;padding-left:1rem;border-radius:0}.real #drawer{position:relative}
+.real #say,.real .now #say{color:#fff0cc;font-size:1.3rem;padding:.2em .4em;text-shadow:0 2px 2px #000,0 0 6px #000,0 0 14px #000}
+/* what the house does afterwards */
+.real .plate em{display:block;position:static;background:none;box-shadow:none;transform:none;white-space:normal!important;width:auto;max-width:100%;font:900 .84rem/1.02 litho,sans-serif;color:#5a2502;text-align:center;padding:0 .1rem;min-height:1.75em}.real .plate em .pic.ic{width:1.35em;margin:-.3em -.05em -.3em 0;display:inline-block;vertical-align:-.1em}
+.real .tall #plates .plate{justify-content:flex-end!important;gap:.15rem!important}.real .tall #panel:not(.duo):not(.tiny) .plate .pic:not(.ic){width:3.6rem}.tall .duo .plate em{display:none}
+/* the result: my bar blue like my signs, the others in the colours of their feet */
+.real.real body.three #win.result .rank .you span{background:linear-gradient(#5d93da,#1f4f92 38%,#0f2a56 88%)}.real.real #win.result .rank .r1 span{background:linear-gradient(#e8705c,#a3261a 38%,#5c0f09 88%)}.real.real #win.result .rank .r2 span{background:linear-gradient(#6cb487,#236344 38%,#0e3523 88%)}.real.real #win.result .rank .r3 span{background:linear-gradient(#f0c65a,#b9811c 38%,#6d470a 88%)}.real.real #win.result .rank .r4 span{background:linear-gradient(#b48ad0,#6a3f8e 38%,#371c50 88%)}
+.real.real body.three #win.result .sheet:not(:has(details[open]))>.pair{background:none}.real body.three #win.result h2{font-size:1.72rem;line-height:1.05}
+.riv.out+.tag{margin-top:-1.62rem;padding:0 .5rem;background:#efe0b8;color:#5a1008;text-shadow:none;border-radius:3px;box-shadow:0 2px 3px #000a;transform:translateX(2%) rotate(-5deg)}
+@media(min-width:900px){.real body.three #win.result h2{padding-left:.7rem}}
+/* the laptop: the tiles fill the desk */
+@media(min-width:900px) and (min-height:600px){.real body:not(.tall) #panel.nop #btns{align-content:stretch;grid-auto-rows:1fr!important}.real body:not(.tall) .p-jobs #btns{grid-auto-rows:1fr!important}.real body:not(.tall) #plates,.real body:not(.tall) .duo #plates,.real body:not(.tall) #detail{max-height:none;height:100%}.real body:not(.tall) .p-top .go .pic{width:6.4rem}.real body:not(.tall) .p-top .go b{font-size:1.7rem}.real body:not(.tall) .p-jobs .go b{font-size:1.45rem}.real body:not(.tall) .p-jobs .go small{font-size:1.15rem}.real .plate em{font-size:.95rem}}
+.real #goods .chip,.real #pile{min-height:46px}@media(min-width:900px){.real body:not(.tall) #goods .chip,.real body:not(.tall) #pile{min-height:50px}}.real .plate em{line-height:1.12}.real .plate>b{margin-top:.15rem}
+@media(max-height:600px) and (orientation:landscape){.real #goods .tray{min-height:0;padding:0 .8rem}.real.real #goods .chip,.real.real #pile{min-height:44px}.real #goods .tray:before{inset:2px -2px}.real #say,.real .now #say{font-size:1.1rem;padding:.1em .4em}}
+@media(min-width:900px){.real .duo .plate em{min-height:0}.real .duo .plate em br{display:none}.real body:not(.tall) .duo .plate .pic:not(.ic){width:3.5rem!important}.real body:not(.tall) .duo #plates{grid-template-rows:repeat(2,minmax(0,1fr))}.real .duo .plate{min-height:0}}
+#app:has(~#win.result:not([hidden])) #goods{visibility:hidden}   /* the end board lies there */
+.real #win.result{--cross:#2a1408}
