@@ -7,13 +7,13 @@ The line: alarm, thing on the road, the race itself, hint, pass, talk, in this o
 
 | fault | cause | repaired | before | after |
 |---|---|---|---|---|
-| up to 8 things at once in a race | every part of the game had its own box | one queue | most 8, mean 5.1 to 6.5 | most 3, mean 2.5 to 3.0 |
+| up to 8 things at once in a race | every part of the game had its own box | one queue | most 8, mean 4.8 to 6.0 (phone) | most 3, mean 2.5 to 3.0 |
 | up to 7 at once in a mission, city race | the same | the same | most 7 | most 3 |
-| words over one another (talk on points, event count on passes) | boxes at fixed places | one line | in 7 of 8 kinds of track race on the phone | 0 |
+| words over one another (talk on points, event count on passes) | boxes at fixed places | one line | in all 8 kinds of track race on the phone | 0 |
 | talk, points, hints in the middle, alarm and flying picture over the car | the same | upper edge; flying picture off | in all 8 | 0 |
-| empty weapon square | slot drawn without a weapon | not there while empty | always there | 0 of 1,070 looks |
+| empty weapon square | slot drawn without a weapon | not there while empty | always there | 0 looks with an empty square in three whole races (a look every 10 steps) |
 | WRONG WAY in the middle over the car | own box | red line with the arrow to the goal | 5 of 20 looks | 0 |
-| points cut at the right edge | wider than its box | points gone | in 5 kinds of race | 0 |
+| points cut at the right edge | wider than its box | points gone | in 4 of 8 kinds of race (phone) | 0 |
 | BACK TO ROAD stood on BOOST (phone) | fixed distance from below | 26 points higher | covered | free |
 | my own: the arrow to the goal was lost in missions | the mission name comes first in that box | read by name; now a red number in the check | 10 of 22 looks had a line | 22 of 22 |
 | my own: boost bar in the city hidden with its words | same box | only the words hidden | none | there |
