@@ -24,8 +24,12 @@ const FYS=window.FYS=(()=>{
   // layered explosion: crack (short bright noise) + low boom (sine sweep) + debris (long filtered noise); k scales length and weight
   const blast=(c,d,r,t,p,k,hi)=>{noise(c,d,r,t,'highpass',hi*p,0,.05+.03*k,.35+.1*k);osc(c,d,r,t,'sine',(120+20*k)*p,32,.18+.2*k,.5+.25*k);noise(c,d,r,t+.02,'lowpass',(1400+500*k)*p,300,.15+.28*k,.45+.15*k,.7);};
   // the sounds: S[id](c, d, rec, t, v, lv) with v = 0, 1, 2 (three tones / pitches) and lv = weapon level 1..10 (player shots only)
+  // the weapons that had no voice of their own (all sounded like the fan gun): [wave, from Hz, to Hz, seconds, volume, noise filter, noise from Hz, to Hz, noise volume]; deeper and longer with the level
+  const TONE={arc:['sawtooth',620,1900,.09,.14,'highpass',5200,0,.32],disc:['triangle',480,980,.16,.3,'bandpass',2000,3200,.12],beat:['sine',150,45,.2,.6,'lowpass',900,200,.3],rail:['sawtooth',2200,160,.16,.22,'highpass',4200,0,.3],shell:['triangle',330,70,.13,.45,'lowpass',2400,500,.35],frost:['sine',2100,1500,.1,.2,'highpass',6500,0,.12],
+    flame:['sawtooth',120,70,.12,.12,'bandpass',700,1500,.55],wave:['sine',240,620,.15,.36,'bandpass',900,2000,.08],drone:['square',1250,1250,.045,.12,'highpass',5000,0,.05],well:['sine',85,190,.24,.5,'lowpass',400,150,.15],
+    storm:['square',95,60,.09,.16,'highpass',2600,0,.42],orbit:['triangle',1700,2600,.07,.18,'bandpass',3800,5200,.16]};
   const S={
-    pshot_pulse:(c,d,r,t,v,lv)=>{const p=[1,.86,1.18][v]*(1-.025*(lv-1)),L=lv>=4?.12:0;osc(c,d,r,t,'triangle',900*p,300*p,.05,.3,4000);noise(c,d,r,t,'highpass',3000*p,0,.02,.18);if(L)osc(c,d,r,t,'sine',260*p,110*p,.07,L+(lv>=8?.1:0));},
+    pshot_pulse:(c,d,r,t,v,lv,w)=>{const q=TONE[w];if(q){const p=[1,.94,1.06][v]*(1-.025*(lv-1)),l=1+.05*(lv-1);osc(c,d,r,t,q[0],q[1]*p,q[2]*p,q[3]*l,q[4]);noise(c,d,r,t,q[5],q[6]*p,q[7]&&q[7]*p,q[3]*l*.8,q[8]);return;}const p=[1,.86,1.18][v]*(1-.025*(lv-1)),L=lv>=4?.12:0;osc(c,d,r,t,'triangle',900*p,300*p,.05,.3,4000);noise(c,d,r,t,'highpass',3000*p,0,.02,.18);if(L)osc(c,d,r,t,'sine',260*p,110*p,.07,L+(lv>=8?.1:0));},
     pshot_beam:(c,d,r,t,v,lv)=>{const p=[1,.84,1.2][v]*(1-.02*(lv-1));osc(c,d,r,t,'sawtooth',1400*p,500*p,.07,.16,3500);osc(c,d,r,t,'sine',700*p,260*p,.08,.2+.01*lv);},
     pshot_swarm:(c,d,r,t,v,lv)=>{const p=[1,.88,1.25][v]*(1-.02*(lv-1));noise(c,d,r,t,'bandpass',2400*p,1400*p,.04,.3,1.1);osc(c,d,r,t,'square',700*p,380*p,.04,.1,2600);},
     pshot_mine:(c,d,r,t,v,lv)=>{const p=[1,.82,1.25][v]*(1-.02*(lv-1));osc(c,d,r,t,'sine',210*p,60*p,.14,.55);noise(c,d,r,t,'lowpass',1600*p,500,.07,.3);},
@@ -45,9 +49,9 @@ const FYS=window.FYS=(()=>{
     multbreak:(c,d,r,t,v)=>{const p=[1,.85,1.2][v];osc(c,d,r,t,'sawtooth',520*p,150*p,.3,.2,1200);osc(c,d,r,t+.04,'triangle',390*p,110*p,.3,.2);}};
   // old AU.sfx names that this set replaces while flysfx is on and the run is a flight run -> the sound id (size ones are chosen by the game via FYS.next)
   const MAP={shot:'shot',hit:'ehit',boom:'xsmall',big:'xbig',graze:'graze',hurt:'phit',emp:'emp',dash:'dash',pick:'pickup',up:'medal'};
-  const shotId=()=>{const w=(window.WP&&WP.eq&&WP.eq[0])||'pulse',lv=window.WP&&WP.lvOf?WP.lvOf(w):1;
-    return{id:{laser:'pshot_beam',arc:'pshot_beam',swarm:'pshot_swarm',mine:'pshot_mine',disc:'pshot_mine'}[w]||'pshot_pulse',lv};};
-  const F={T,S,CAP,vox,MAP,stat:{played:0,gap:0,steal:0},bus:null,nextBoom:null,nextBig:null,nextHit:null,
+  const shotId=()=>{const w=(typeof WP!=='undefined'&&WP.eqIds()[0])||'pulse',lv=typeof WP!=='undefined'?WP.lvOf(w):1;   // (WP is no property of window: asked there, every weapon sounded like the fan gun at level 1)
+    return{id:{laser:'pshot_beam',swarm:'pshot_swarm',mine:'pshot_mine'}[w]||'pshot_pulse',lv,w};};
+  const F={T,S,shotId,CAP,vox,MAP,stat:{played:0,gap:0,steal:0},bus:null,nextBoom:null,nextBig:null,nextHit:null,
     has:id=>!!T[id],
     // true while the old flight sound of that name is replaced by this set (not on foot)
     owns:n=>!!RET.flysfx&&!!MAP[n]&&typeof running!=='undefined'&&!!running&&!(window.FOOT&&FOOT.on),
@@ -56,17 +60,17 @@ const FYS=window.FYS=(()=>{
       const g=c.createGain();g.gain.value=BUSG;const o=c.createGain();o.gain.value=.7;g.connect(lim);lim.connect(o);o.connect(dest);return g;},
     wire(){const a=typeof AU!=='undefined'&&AU.a;if(!a||!AU.sfxv)return false;if(this.bus&&this.ctx===a)return true;this.ctx=a;this.bus=this.chain(a,AU.sfxv);return true;},
     // renders sound id / variant v (weapon level lv) on any context at time t into dest (used by play() and by the offline probes)
-    synth(c,dest,id,v,t,level,lv){const g=c.createGain(),rec=[];g.gain.value=level==null?1:level;g.connect(dest);S[id](c,g,rec,t,v,lv||1);return{g,rec};},
+    synth(c,dest,id,v,t,level,lv,w){const g=c.createGain(),rec=[];g.gain.value=level==null?1:level;g.connect(dest);S[id](c,g,rec,t,v,lv||1,w);return{g,rec};},
     play(id,o){o=o||{};if(!RET.flysfx||!T[id]||!(o.force||(window.sndOn?sndOn('y_'+id):true)))return false;
       if(!this.wire()||AU.a.state!=='running')return false;const a=AU.a,t=a.currentTime+.005;
       if(!o.force&&t-(last[id]||-9)<T[id][1]){this.stat.gap++;return false;}last[id]=t;
       let v=o.v!=null?o.v:(Math.random()*3|0);if(o.v==null&&v===lastV[id])v=(v+1+(Math.random()*2|0))%3;lastV[id]=v;
       for(let i=vox.length-1;i>=0;i--)if(vox[i].end<t)vox.splice(i,1);
       while(vox.length>=CAP){const o2=vox.shift();this.stat.steal++;try{o2.g.gain.cancelScheduledValues(t);o2.g.gain.setTargetAtTime(0,t,.008);for(const s of o2.rec)s.stop(t+.04);}catch(e){}}
-      const vol=(window.SND&&SND.cfg?SND.cfg.vol:1)*T[id][2],x=this.synth(a,this.bus,id,v,t,vol,o.lv);x.end=t+(id==='bossdeath'?2.2:1.2);vox.push(x);this.stat.played++;this.last={id,v};return true;},
+      const vol=(window.SND&&SND.cfg?SND.cfg.vol:1)*T[id][2],x=this.synth(a,this.bus,id,v,t,vol,o.lv,o.w);x.end=t+(id==='bossdeath'?2.2:1.2);vox.push(x);this.stat.played++;this.last={id,v};return true;},
     // the old AU.sfx call -> this set. Returns true when the old sound must not play.
     sfx(n){if(!this.owns(n))return false;
-      if(n==='shot'){const s=shotId();this.play(s.id,{lv:s.lv});return true;}
+      if(n==='shot'){const s=shotId();this.play(s.id,{lv:s.lv,w:s.w});return true;}
       if(n==='boom'){const k=this.nextBoom||'xsmall';this.nextBoom=null;this.play(k);return true;}
       if(n==='hit'){const k=this.nextHit||'ehit';this.nextHit=null;this.play(k);return true;}
       if(n==='big'){const k=this.nextBig||'xbig';this.nextBig=null;this.play(k);return true;}
