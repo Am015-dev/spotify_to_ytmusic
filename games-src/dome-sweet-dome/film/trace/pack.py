@@ -13,10 +13,10 @@ for n in ('phone', 'laptop'):
 if have('glass'):
     a = blur(load(src + '/glass.f4'), .7); h, w = a.shape[:2]; k = w / 6.2; y, x = np.mgrid[0:h, 0:w]; oval = np.hypot((x / k - 3.1) / 1.46, (3.1 - y / k - 2.36) / .30); m = blur((oval < .86).astype(np.float32), 2.5)[..., None]; save(light(a * (1 - m) + blur(a, 7) * m), 'glass', 80, alpha_quality=90)   # the water's top: smooth, it has no grain
 if have('smallglass'): save(light(load(src + '/smallglass.f4')), 'smallglass', 86, alpha_quality=90)
-for k in (0, 1, 2):   # wooden buttons and the board of the result: the groove round them fades into the table
+for k in (0, 1, 2, 3):   # wooden buttons and the board of the result: the groove round them fades into the table
     if have(f'board{k}'):
-        a = curve(glow(clean(load(f'{src}/board{k}.f4')[..., :3])), (1.5, 1.2, 1.25)[k]); h, w = a.shape[:2]; y, x = np.mgrid[0:h, 0:w]; r = 26; m = 14; qx = np.abs(x - w / 2 + .5) - w / 2 + m + r; qy = np.abs(y - h / 2 + .5) - h / 2 + m + r; d = np.hypot(np.maximum(qx, 0), np.maximum(qy, 0)) + np.minimum(np.maximum(qx, qy), 0) - r; al = np.clip(1 - (d - 2) / 11, 0, 1) ** 1.5
-        save(u8(np.dstack([a, al])).resize((450, 270) if k < 2 else (1120, 760), Image.LANCZOS), f'board{k}', 80 if k < 2 else 72)
+        a = curve(glow(clean(load(f'{src}/board{k}.f4')[..., :3])), (1.5, 1.2, 1.25, 1.5)[k]); h, w = a.shape[:2]; y, x = np.mgrid[0:h, 0:w]; r = 26; m = 14; qx = np.abs(x - w / 2 + .5) - w / 2 + m + r; qy = np.abs(y - h / 2 + .5) - h / 2 + m + r; d = np.hypot(np.maximum(qx, 0), np.maximum(qy, 0)) + np.minimum(np.maximum(qx, qy), 0) - r; al = np.clip(1 - (d - 2) / 11, 0, 1) ** 1.5
+        save(u8(np.dstack([a, al])).resize((450, 270) if k != 2 else (1120, 760), Image.LANCZOS), f'board{k}', 80 if k != 2 else 72)
 info = {}; [info.update(json.load(open(f))) for f in glob.glob(src + '/info-*.json')]; pics = {}; out = {}; icons = {k[5:]: v for k, v in info.items() if k.startswith('icon-')}
 SOME = os.environ.get('SOME', '').split()   # only these pieces, for a trial
 for n, i in info.items():

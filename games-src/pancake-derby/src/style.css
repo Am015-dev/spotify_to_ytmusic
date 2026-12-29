@@ -87,7 +87,6 @@ body[data-scr=title] :is(#top,#dock){visibility:hidden}body:not([data-scr=title]
 [data-look=real] #dock .ln{text-decoration:none;min-width:150px;height:44px;border-radius:11px;color:#ffe9c4;background:var(--iron),linear-gradient(160deg,#4a4643,#211d1b 45%,#171412);box-shadow:inset 1.5px 1.5px 1px #cbb89a77,inset -1.5px -2px 2px #000a,3px 6px 10px #0009}
 [data-look=real] .pays em{font-style:normal;white-space:nowrap}
 [data-look=real] #dock .ln{height:40px;margin-top:4px}
-.many .tok u+.who{display:none}
 [data-look=real] #dock .pays.tip{font-size:18px;line-height:1.25;text-align:center;padding:0 18px}
 /* every button is a board baked in the table's own wood and light (bake.cpp plank); the letters are cut in */
 [data-look=real] :is(#dock,.wb,#title) .bt,[data-look=real] #dock :is(.sheet,.pays){background:url(art/real/plank-0.webp) center/100% 100% no-repeat!important;box-shadow:none!important;border-radius:9px;filter:drop-shadow(3px 7px 6px #000a);color:#2c1003;text-shadow:0 1px 0 #ffd79a88}
@@ -95,5 +94,12 @@ body[data-scr=title] :is(#top,#dock){visibility:hidden}body:not([data-scr=title]
 [data-look=real] :is(#dock,.wb,#title) .bt.go{background-image:url(art/real/red-0.webp)!important;color:#fff0d6;text-shadow:0 -1px 0 #4a0c04}
 [data-look=real] :is(#title .bt.go[data-t][data-t],.wb footer .bt.go:only-child){background-image:url(art/real/red-1.webp)!important}
 [data-look=real] :is(#dock,.wb,#title) :is(.bt:not(.go),.pays,.sheet) small{color:#421a05}[data-look=real] .slip+.slip::before{border-left-color:#6b371466}
-[data-look=real] #dock .pays.tip{background:none!important;filter:none;color:#ffe9c4;text-shadow:0 1px 3px #000}
+.tip{flex:1;display:flex;align-items:center;justify-content:center;gap:14px;font-size:17px;line-height:1.25;color:#ffe9c4;text-shadow:0 1px 3px #000}.tip b{font-weight:400;font-size:21px;color:#ffb45e}.tip b.minus{color:#c3bdf2}
 .five{display:flex;justify-content:center;margin:1px 0}.five .f{width:27px;height:27px;margin:0 -1px}
+
+/* hunt: on the shortest phone a lit slice lies under the score; the score gives way while a slice is chosen */
+#top{transition:opacity .2s}body:has(#spots .spot) #score{opacity:.3}
+/* hunt: eight seats: my own place is wider than the others by the word "You" */
+#seats.many{grid-template-columns:repeat(4,auto)}#seats.many .tok{padding:0 3px;gap:3px}#seats.many .tok .who{width:30px}
+/* hunt: four buttons in one row (partners): the small line wraps instead of leaving the screen */
+#dock .bt small{white-space:normal;line-height:1.05}

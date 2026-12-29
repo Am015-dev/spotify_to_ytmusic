@@ -12,7 +12,7 @@ const SAY = (() => {
     switch (e.e) {
       case 'step': return my ? `Run your plan: ${ACT[e.k].name}.` : `${w}: ${ACT[e.k].name}.`;
       case 'dash': return (my ? 'Run' : w + ' run') + ` to ${car(e.to, e.roof)}.`;
-      case 'climb': return (my ? 'Climb' : w + ' climb') + (e.roof ? ' onto the roof.' : ' down inside.');
+      case 'climb': return (my ? 'Climb' : w + ' climb') + (e.roof ? ' onto the roof.' : ' inside.');
       case 'flee': return my ? 'Flee! The Inspector caught you.' : `${w} flee from the Inspector.`;
       case 'ticket': return my ? 'Take a ticket: one useless card.' : `${w} get ${B.length > 1 ? 'tickets' : 'a ticket'}.`;
       case 'noticket': return 'Skip the tickets: too few are left.';

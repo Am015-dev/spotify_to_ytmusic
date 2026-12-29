@@ -32,7 +32,9 @@ const BOT = `(()=>{composer.render=()=>{};emit=()=>{};burst=()=>{};debris=()=>{}
    if(pl.finished){if(!fin)fin=raceT;if(ai.every(s=>s.finished||s.eliminated)||raceT>fin+1)break}if(state!=='race'&&state!=='finished')break}
   const left=s=>s.finished?s.finishTime:raceT+(RC.laps*TD.L-s.dist)/Math.max(20,(s.dist+60)/raceT),L=ai.map(left).sort((a,b)=>a-b);M.t=+left(pl).toFixed(2);M.dnf=pl.dnf||0;M.place=1+L.filter(t=>t<M.t).length;if(M.dnf)M.place=8;M.first=+L[0].toFixed(2);M.last=+L.at(-1).toFixed(2);M.field=+(L.reduce((a,t)=>a+t,0)/L.length).toFixed(2);M.vmean=+(RC.laps*TD.L/M.t).toFixed(1);M.vmax=+pl.maxSpeed.toFixed(1);M.laps=RC.laps;press(0,0,0);return JSON.stringify(M)};
  return JSON.stringify({ids:TRACK_DEFS.map(t=>t.id),cls:cls.id,sim:sim.toString().length})})()`.replace(',sim:sim.toString().length', '');
-module.exports = { BOT, ALL };
+/* in the city: follows the way on the road, the point 45 m ahead on it, slower before a bend (window.PH = phone buttons) */
+const FOLLOW = `window.__follow=()=>{if(state!=='roam')return;const c=RO.sp&&RO.sp.G&&RO.sp.G[RO.sp.gi],a=qvLook()||c||RO.wp;const e=a?angDiff(Math.atan2(a.x-RO.x,a.z-RO.z),RO.h):0,d=Math.abs(e)<.05?0:-Math.sign(e),slow=Math.abs(e)>.5&&RO.v>14;if(window.PH){TOUCH.on=TOUCH.used=true;TOUCH.dir=d;TOUCH.gas=!slow;TOUCH.brake=slow}else{K.KeyD=+(d>0);K.KeyA=+(d<0);K.KeyW=+!slow;K.KeyS=+slow}};0`;
+module.exports = { FOLLOW, BOT, ALL };
 if (require.main === module) srv.listen(0, async () => { const t0 = Date.now(), b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), errs = new Set(), jobs = []; let ids = null;
   const rob = rb === 'all' ? ALL : rb.split(','), rates = fps.split(',').map(Number);
   const work = async () => { const g = await open(b, q, true); await g.p.evaluate(() => { __hold(); }); const info = JSON.parse(await g.ev(BOT)); if (process.env.JS) await g.ev(process.env.JS + ';0');

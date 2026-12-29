@@ -28,3 +28,44 @@ Source files only. List = `proof/hunt/OPEN-hud.md`, all seven: the mission clock
 
 ## PART DOME-2 (dome-sweet-dome, test page of the same name)
 List = `games-src/dome-sweet-dome/proof/faults/OPEN.md`, all eleven, another way where a way is named as tried. SHELF-NEW puts the game live meanwhile: merge often, keep its build green, renew the test page only. Report `proof/faults/REPORT-2.md`.
+
+## HOLD, for SHELF-LOOKS and SHELF-NEW (04:14)
+`build-all.py --approve-visual`, `publish-cloud.sh` and any push to `ui-baselines` are the owner's approval of a game's screens: do NOT run them and do not get round the picture check (`--no-check`, copying pages by hand into games/). When only the picture comparison is red: everything prepared, everything else green, one sheet with the screens to approve (start, choice, crowded, end; phone and laptop) as `games-src/orch/reports/approve-<slug>.jpg`, the exact commands for after the yes in the report, stop.
+
+## PART NR-STEP (nightrun on foot, source files only)
+List = `games-src/nightrun/proof/move/OPEN.md`, 1 first: the owner calls the movement "spaghetti", both judges name the missing braking step and push-off. Free recorded clips (CC0/MIT, SOURCES.md): run to stop, plant and turn 180, start to run, hit and catch oneself, laid over the legs with the foot held where it stands; or build them by hand from key poses in Blender. Then 6 (hand on the pistol), 4 (recoil goes through shoulder and trunk), 5 (rucksack swings), 7, 8. NR-BLOWS owns blows (2, 3), NR-MEN the bodies: merge often. `qa/foot-bones.js` and `qa/foot-strip.js` before and after; strips of 8 for turn, stop, start, shoot to a fresh judge: "a man of 80 kilos": 7. Report `proof/move/REPORT-2.md`.
+
+## PART NR-FIGHTS (nightrun on foot, source files only)
+List = "Faults that remain" in `games-src/nightrun/proof/distance/REPORT-foot.md`. 2 first: every fight looks alike. The foes, weapons and rules of the game stay; what changes is where, who, from which side and what stands there: a car to duck behind, a stair, a shop window that breaks, a pair that splits, one who runs from the garage at the side, a gunman on a van, light that goes out; each of the seven sections its own picture and its own best answer. Coordinator's decision on 3: Kai 30 to 34 % high, camera a little higher, blows and the free road seen above the buttons; change LIM in play-judge.cjs to that. Then 1 (time that reads: the walk slows, a threat pose held .8 s, a sound), 4, 5, 6; dying at the boss starts at the last section reached, not at the beginning (the code for checkpoints exists, S.cp stays empty in this street). `play-judge` five seeds green, `qa/hunt-foot.cjs` green, balance runs as in the report. Report `proof/distance/REPORT-fights.md`.
+
+## PART OD-FEEL-2 (overdrive-film/next, source files only)
+List = `proof/hunt/OPEN-feel.md`, from the top; owner: "races are not fun at all compared to similar games". 2 (a rival near all the time, attack in the last 5 s), 3 (driving badly costs places) and 1 (the first great moment) before all others. OD-DRIVERS-2 owns 32-rivals.js and the pace, OD-HUD-2 owns 46-hud.js: agree through commits, touch only 47-feel.js and 43-race-fun.js. Robots by place on six circuits, then two fresh judges: "another race?" 7. Report `proof/hunt/REPORT-feel-2.md`.
+
+## PART OD-CITY-3 (overdrive-film/next, 89-live-city.js, source files only)
+List = `proof/live/OPEN.md` and what stands under it. First: the first picture of the city shows a goal one can see without reading (blue arch 100 to 150 m ahead of the start, things to take on the way, a rival who waits); from there the next goal is always in sight. Then lawn, loose bricks after a hit, hollow tower, lamps that light, mirror, smoke. OD-GROUND owns heights. Report `proof/live/REPORT-city-3.md`.
+
+## PART RUMPUS-2 (rumpus-cup, page rumpus-lamp)
+List = `games-src/rumpus-cup/proof/judge/OPEN.md`, 2 to 7. 1 waits for the owner: rules stay. Report `REPORT-2.md` in the same folder, test page renewed.
+
+## PART HOARD-3 (hoardbreakers, page hoardbreakers-new)
+List = `games-src/hoardbreakers/proof/live/OPEN.md`: 1, 2, 7 first (one lit choice, nobody under a panel, a sentence one understands), then 3 and 4 (shadows, walls that meet the floor), 5, 9. Report `REPORT-3.md` in the same folder, test page renewed.
+
+# Third set, 04:27 UTC. Every PART: its list is the OPEN file named; a way named as tried is not tried again; show the final state to a fresh judge; new open points into the same OPEN file.
+## PART NR-FOES-3 (nightrun flight, source files only)
+`nightrun/proof/distance/OPEN.md`, in the order 1, 3, 2, 5, 6. Nobody ever comes from behind or stands behind the ship (owner). 3 = one EVENT every 10 s that changes what I do: a low group between the cars, a carrier across the street, a tunnel, a chase of one marked foe, a light that fails. Foes at 80 m read as aircraft: solid engine and gun lights. Enemy shots at least 1.2 s on their way (measured 29 Dec 03:58: least .6). Pick-ups say what they are by shape.
+## PART NR-GUNS-2 (nightrun flight, source files only)
+`nightrun/proof/live/REPORT-guns.md`, "Faults first": 1 before all: the upgraded ship must be stronger but not have it easy: hits a minute of the strong ship at least 60 % of the plain one's in stages 3, 7, 11, clear rate as before the rule within 5 points (knobs LV, RUN, PERK in parts/weapons/guns.js, or tougher foes for a stronger ship if the game has that rule already). Then 3, 5, 6, 7 (each weapon recognised by a stranger in one second).
+## PART NR-BLOWS-2 (nightrun on foot, source files only)
+`nightrun/proof/foot-shot/OPEN.md`, 1, 2, 3, 5, 6, 8, 9. Decision on 5: the hit may come up to .15 s after the press. NR-STEP brings recorded clips, NR-FIGHTS places and camera.
+## PART NR-MEN-2 (nightrun on foot, source files only)
+The open list of "people round 3, end" (commit 8bfd8c127). Bodies, faces, clothes, weapons; not movement.
+## PART NR-LIVE-3 (nightrun flight, `?sky=live`, source files only)
+`nightrun/proof/live/OPEN.md` and the open lines in `REPORT-street.md`: 1 (no lit sign where the foes fly), 17, 15, 16, 3, 5, 12. Goal: wins the blind pair against `?sky=avenue` 4 of 5 with three judges; then line one of the report says SWITCH.
+## PART OD-TRACKS-3 (overdrive-film/next, source files only)
+`overdrive-film/next/proof/game/OPEN.md`, worst first. OD-CITY-3 works on 89-live-city.js, OD-FEEL-2 on 43 and 47.
+## PART CADETS-2 (clockwork-cadets, page clockwork-night)
+`clockwork-cadets/proof/live-2/OPEN.md`: 5, 4, 6, 10 (understanding) first, then 1 with Blender and 2 (weight), 3, 7, 8. SHELF-LOOKS prepares the same game for the shelf: merge often.
+## PART CRUMB-2 (crumb-robbery, page of the same name)
+`crumb-robbery/proof/light/OPEN.md`: 5 (which cars can I reach) first, then 1, 3, 4, 2, and the sentence "or more".
+## PART DOME-3 (dome-sweet-dome, page of the same name)
+`dome-sweet-dome/proof/faults/OPEN.md`: 1, 2, 7 (understanding) first, then 3, 5, 6, 4, 8, 9.
