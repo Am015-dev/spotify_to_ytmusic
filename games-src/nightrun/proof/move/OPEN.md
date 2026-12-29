@@ -19,3 +19,7 @@ F. Done by FOOT-BODY: old points 4, 6 (largest part), 8 (largest part), 11 (hips
 10. Upper arm in the wind-up of knife man and shield man: not touched; the measure is weak when the arm points backwards.
 11. Kai rammed: left elbow 155.5 degrees, limit 155 (2 pictures). Kai standing: shoulders against hips up to 6 pictures over 40 degrees.
 12. Gunman lying or standing: joints up to 27 mm apart (632 pictures); seen in the bone check, cause not looked for.
+
+## After FOOT-HITS 3 (REPORT-6.md)
+- Struck by a fist still NO (5): hinge at the belt, no catching step. Other way: a recorded blow to the head as goal.
+- A carrying foot in the air at the hit (punch, fist, shots). Hip line red (6), foot in the air line red (4), one forearm flip at 7.33 s.
