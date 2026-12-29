@@ -9,7 +9,7 @@ const fs = require('fs'), path = require('path'), { chromium } = require('playwr
   for (const n of require('../../src/figure-order.json')) await p.addScriptTag({ path: L('fig-' + n + '.js') }); await p.addScriptTag({ path: L('adapter.js') }); await p.addScriptTag({ path: path.join(D, 'src/coaches.js') }).catch(() => { });
   const cards = require('../../content/cards.json').cards, ids = [...new Set(await p.evaluate(L => L.map(RC.adapter.figure), cards.map(c => c.id)))].filter(i => !only || only.includes(i));
   for (const id of ids) {
-    const r = await p.evaluate(id => { const F = RCF.F[id]; if (!F) return null; const s = RCF.shapes(id, 0), g = x => x && ({ p: [...x.attributes.position.array].map(v => +v.toFixed(4)), c: [...x.attributes.color.array].map(v => +v.toFixed(3)), i: [...x.index.array] });
+    const r = await p.evaluate(id => { const F = RCF.F[id]; if (!F) return null; const own = { goose: '#f3e9d4', captain: '#2f56a0', crab: '#d9482b' }[id]; if (own) RCF.TEAMS[F.team] = { ...RCF.TEAMS[F.team], col: own }; /* four of the six starters were the same green; only on the lamp-lit table */ const s = RCF.shapes(id, 0), g = x => x && ({ p: [...x.attributes.position.array].map(v => +v.toFixed(4)), c: [...x.attributes.color.array].map(v => +v.toFixed(3)), i: [...x.index.array] });
       return { id, name: F.name, body: g(s.body), arms: s.arms.map(g), extra: g(s.extra), eyes: s.eyes.map(g), look: RCF.looks(id), at: { arms: F.arms, eyes: F.eyes, extra: F.home || F.extraAt || [0, 0, 0], hand: !!F.hand, badge: F.badge } }; }, id);
     if (!r) { console.log('no figure', id); continue; } fs.writeFileSync(`${out}/${id}.json`, JSON.stringify(r)); console.log(id, r.body.p.length / 3);
   }
