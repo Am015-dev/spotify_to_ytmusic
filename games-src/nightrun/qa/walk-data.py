@@ -123,7 +123,7 @@ if __name__=='__main__':
         out[n]=dict(v=round(m['v']/m['leg'],3),T=round(m['T'],3),on=round(a,3),off=round(b,3),src=c,c={q:[round(float(x),3) for x in u[q]] for q in CH+SD})
         print(n,c,'v %.2f T %.2f contact %.2f..%.2f duty %.2f flat %.0f'%(m['v'],m['T'],a,b,b-a,np.degrees(flat)),'foot at contact',np.degrees(ev(u['f'],np.array([a,b]))),'knee',np.degrees(ev(u['t'],np.array([a,b]))-ev(u['s'],np.array([a,b]))))
     one=[]   # single moves, a value every 0.1 s: trunk and pelvis lean, head, hip height, as the difference to the last one
-    for n,c,a,k in(('start','104_54',96,11),('stop','127_05',84,13)):
-        q=chans(c);i=a+12*np.arange(k);one.append(' %s:{src:"%s",%s}'%(n,c,','.join('%s:%s'%(h,json.dumps([round(float(x),3) for x in q[h][i]-(q[h][i[-1]] if n=='stop' else np.median(q[h][-40:]))],separators=(',',':')).replace('0.','.')) for h in('cp','hp','np','hh'))))
+    for n,c,a,k in(('start','104_54',96,11),('stop','127_05',84,13),('brake','127_20',106,10)):
+        q=chans(c);i=a+12*np.arange(k);one.append(' %s:{src:"%s",%s}'%(n,c,','.join('%s:%s'%(h,json.dumps([round(float(x),3) for x in q[h][i]-(q[h][i[-1]] if n in('stop','brake') else np.median(q[h][-40:]))],separators=(',',':')).replace('0.','.')) for h in('cp','hp','np','hh'))))
     o=HEAD+',\n'.join(' %s:{v:%s,T:%s,on:%s,off:%s,src:"%s",c:{%s}}'%(n,q['v'],q['T'],q['on'],q['off'],q['src'],','.join('%s:%s'%(k,json.dumps(v,separators=(',',':')).replace('0.','.')) for k,v in q['c'].items())) for n,q in out.items())+"},one:{\n"+',\n'.join(one)+"}};\nwindow.STREETMOVE=STREETMOVE;\n"
     p=__file__.rsplit('qa/',1)[0]+'film/street-motion-data.js';open(p,'w',encoding='utf8').write(o);print(p,len(o))

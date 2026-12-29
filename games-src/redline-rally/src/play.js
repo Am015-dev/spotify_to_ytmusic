@@ -82,7 +82,7 @@ function drawPlan() {
   var q = UI.sel.length ? planInfo() : null, stall = need < UI.gear;
   drawMat({ gear: UI.gear, from: c.gear, opts: opts, cards: h, sum: q ? (q.nx ? q.base + '+?' : q.speed) : '', paid: cost, acts: '<button class="btn go" id="goB"' + (full ? '' : ' disabled') + '>' + (full ? 'Ready' : UI.sel.length + ' of ' + need + ' laid') + '</button>' });
   now('plan'); $('#mat').classList.toggle('fresh', !UI.touched && !UI.sel.length); if (UI.hint) { var hb = $('#gears .g' + UI.hint.gear); if (hb) hb.classList.add('hint'); }
-  drawHand({ sel: UI.sel, live: true, lit: !full }); where();
+  drawHand({ sel: UI.sel, live: true, lit: !full }); $('#hand').classList.toggle('later', !UI.touched && !UI.hint && !UI.sel.length); where();   /* one thing at a time: the gears glow, the cards wait in a thin line */
   opts.forEach(function (o) { var b = $('#gears .g' + o.g); if (b) b.classList.toggle('lit', !UI.touched && !UI.hint); });   /* what I can touch now glows: gears and cards first, then the cards still missing, then Ready */
   if (q && full && !stall) { ghost({ i: c.i, from: c.pos, to: q.rest }); setTags(q.tags); peek(c.pos, q.rest); }
   else { ghost(null); var nc = nextCorner(c.pos), kk = nc && T(G).list.filter(function (z) { return z.idx === (c.pos + nc.d) % T(G).N; })[0]; setTags(kk && c.pos + nc.d <= total(G) ? [cornerTag(kk, 'Limit ' + nc.limit + ', ' + plural(nc.d, 'space') + ' ahead', 'name')] : []); }
