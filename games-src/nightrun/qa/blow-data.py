@@ -1,5 +1,5 @@
 """Makes film/street-blow-data.js: blows and a fall of recorded people (CMU motion capture database, terms in film/street-motion-data.js) in the words of PO (avenue-street-cast.js).
-   python3 qa/blow-data.py <folder with 14_01.bvh 90_18.bvh> ; source of the files as in qa/walk-data.py. Lean, crouch and stance at the contact are pulled half way to the owner's own frames (film/street-keys-men.js)."""
+   python3 qa/blow-data.py <folder with 14_01.bvh 90_18.bvh 90_17.bvh 127_23.bvh 76_11.bvh> ; source of the files as in qa/walk-data.py. Lean, crouch and stance at the contact are pulled half way to the owner's own frames (film/street-keys-men.js)."""
 import sys, os, re, json
 import numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); D = sys.argv[1]; sys.argv = ['x', '']
@@ -27,11 +27,16 @@ def ko(c, a, b, hz=30):   # the whole body, for the muscles of street-rag.js: pe
     for n in ('Hips', 'Spine1', 'Head'): V += [R[n][f] @ [0, 1, 0], R[n][f] @ [-1, 0, 0]]
     for s in ('Right', 'Left'): V += [u((P[s + j] - P[s + i])[f]) for i, j in (('Arm', 'ForeArm'), ('ForeArm', 'Hand'), ('UpLeg', 'Leg'), ('Leg', 'Foot'))] + [R[s + 'Foot'][f] @ (R[s + 'Foot'][k0].T @ X)]   # the foot is flat at the first row
     fl = min(P['LeftToeBase'][:60, 1].min(), P['RightToeBase'][:60, 1].min()); h = P['Hips'][:, 1] - fl; return {'src': c, 'at': a, 'hz': hz, 'h': [round(float(v), 3) for v in h[f] / h[:60].mean()], 'd': [[round(float(q), 2) for v in V for q in M @ v[i]] for i in range(len(f))]}
-B = {'punch1': punch('14_01', 44.71, 'R', 'punch1', 0), 'punch2': punch('14_01', 41.21, 'L', 'punch2', 0), 'punch3': punch('14_01', 13.46, 'R', 'punch3', 1), 'fall': fall('90_18', .60, 1.35), 'ko': ko('90_18', .56, 1.16)}
+def shove(c, a, b, hz=30):   # driven back: the body as in ko(), and f = right foot, left foot: ahead of the hips (metres), 1 = it carries
+    K = ko(c, a, b, hz); P, R = wd.load(c); k0 = int(a * 120); hl = P['RightUpLeg'][k0] - P['LeftUpLeg'][k0]; X = np.cross([0, 1, 0], hl); X[1] = 0; X /= np.linalg.norm(X); f = np.arange(k0, int(b * 120) + 1, 120 // hz); leg = np.linalg.norm(P['RightUpLeg'] - P['RightLeg'], axis=1).mean() + np.linalg.norm(P['RightLeg'] - P['RightFoot'], axis=1).mean(); o = []
+    for s in ('Right', 'Left'):
+        T = P[s + 'ToeBase']; v = np.linalg.norm(np.gradient(T, axis=0), axis=1) * 120; o += [((P[s + 'Foot'] - P['Hips']) @ X / leg * LEG)[f], (np.convolve(v, np.ones(5) / 5, 'same') < .55)[f]]
+    K['f'] = [[round(float(o[0][i]), 3), int(o[1][i]), round(float(o[2][i]), 3), int(o[3][i])] for i in range(len(f))]; K['go'] = [round(float((P['Hips'][j] - P['Hips'][k0]) @ X / leg * LEG), 3) for j in f]; return K
+B = {'punch1': punch('14_01', 44.71, 'R', 'punch1', 0), 'punch2': punch('14_01', 41.21, 'L', 'punch2', 0), 'punch3': punch('14_01', 13.46, 'R', 'punch3', 1), 'fall': fall('90_18', .60, 1.35), 'ko': ko('90_18', .56, 1.16), 'ko2': ko('90_17', 3.00, 3.54), 'ko3': ko('127_23', .17, .92), 'ram': shove('76_11', 1.78, 3.02)}
 p = H + '/../film/street-blow-data.js'
 open(p, 'w', encoding='utf8').write('''// Recorded blows and a recorded fall for the people on foot, for avenue-street-cast.js. Made by qa/blow-data.py, never by hand.
 // SOURCE: Carnegie Mellon University motion capture database, mocap.cs.cmu.edu, takes named in src, second of the contact in at. "The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217." Free for commercial projects (street-motion-data.js).
-// punch: k = the words of PO, a value every 1/30 s, hit = the row of the contact; lean and crouch there half way to the owner's frames. fall: backwards, rows as in FALL. ko: the same fall, whole body, for street-rag.js (ko() in blow-data.py says the order).
+// punch: k = the words of PO, a value every 1/30 s, hit = the row of the contact; lean and crouch there half way to the owner's frames. fall: backwards, rows as in FALL. ko: the same fall, whole body, for street-rag.js (ko() in blow-data.py says the order); ko2: a foot shoots away under him; ko3: headlong forwards, for who is struck from behind; ram: driven back in large steps (shove()).
 window.STREETBLOW=''' + json.dumps(B, separators=(',', ':')) + ';\n'); print(os.path.getsize(p))
 for a in ('punch1', 'punch2', 'punch3', 'fall'): print(a, {q: (y[B[a].get('hit', 0) - 4 if 0 else 0], y[B[a].get('hit', 3)], y[-1]) for q, y in B[a]['k'].items()})
 print({q: B['fall']['k'][q] for q in B['fall']['k']})
