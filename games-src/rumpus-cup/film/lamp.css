@@ -47,3 +47,6 @@
 .lamp .offer .pic::before{content:"";position:absolute;left:4%;right:-14%;bottom:-3px;height:17px;border-radius:50%;background:radial-gradient(#120609e6 25%,#12060900 70%)}.lamp .offer .pic .fi{position:relative}.lamp .offer .tx{margin-top:9px}
 @media(max-width:899px){.lamp #deck:not(:has(h2)) .shelf{margin-top:8px}.lamp #acts:has(.un) .pile small{white-space:normal}}
 @media(min-width:900px){.lamp body[data-scr=draft] #place{background-position:50% -20vh;background-repeat:no-repeat}}
+.lamp .offer .tx{background:none}.lamp .offer .nm{color:#fff1cf;text-shadow:0 2px 0 #2a1208,0 0 5px #000,0 0 9px #000c}.lamp .offer .sel .tx{background:var(--gold)}.lamp .offer .sel .nm{color:var(--ink);text-shadow:none}
+@media(max-width:899px){.lamp .fig .fi{width:54px;height:54px;position:absolute;top:0;left:50%;margin-left:-27px}.lamp .fig span{top:52px;min-height:29px;display:grid;place-items:center;padding-top:2px}}
+.lamp .offer{background:linear-gradient(#0000 calc(100% - 38px),#24130bf0 0);border-radius:12px}.lamp .btn.risk{background-color:#ef8069}

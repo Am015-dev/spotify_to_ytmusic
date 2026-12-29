@@ -96,7 +96,7 @@ WPX.upd=function(dt){const ids=WP.eqIds(),k=WP.fk();
         G.rings.push({x:o.x,y:o.y,l:.4,m:.4,c:WPD.well.c});burst(o.x,o.y,WPD.well.c,10,240,.4);AU.sfx('hit');}}}
   else WS.orb.length=0;
   if(ids.includes('flame')){const L=WP.lvOf('flame');WS.ft-=dt;WS.fa=Math.max(0,WS.fa-dt);
-    if(WS.ft<=0){WS.ft=.16;const R=110+4*L+(L>=3?10:0)+(L>=10?14:0),half=.5+.015*L+(L>=6?.06:0),dm=(.55+.025*L)*tpDmg()*k*(window.SC?SC.lk('flame',L):1);let any=false;
+    if(WS.ft<=0){WS.ft=.16;const R=110+4*L+(L>=3?10:0)+(L>=10?14:0)+(window.PFAR&&PFAR()?130:0),half=.5+.015*L+(L>=6?.06:0),dm=(.55+.025*L)*tpDmg()*k*(window.SC?SC.lk('flame',L):1);let any=false;
       for(const e of G.en){if(!WP.tgt(e)||e.x<P.x)continue;const dx=e.x-(P.x+10),dy=e.y-P.y,d=Math.hypot(dx,dy);if(d<R+e.r&&Math.abs(Math.atan2(dy,dx))<half+Math.atan2(e.r,Math.max(20,d))){WP.hurtE(e,dm);any=true;if(Math.random()<.5)burst(e.x,e.y,WPD.flame.c,2,100,.2);}}
       if(any)WS.fa=.25;WS.R=R;WS.half=half;}}
   if(ids.includes('storm')){for(let i=WS.fld.length-1;i>=0;i--){const f=WS.fld[i],L=WP.lvOf('storm');f.t+=dt;f.x+=f.vx*dt;f.zt-=dt;

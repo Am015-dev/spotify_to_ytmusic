@@ -35,11 +35,8 @@ if (!/[?&]feel=0/.test(location.search)) {
     let roll = clamp(ay * .0042 * d.roll, -.06, .06), dive = clamp(al * .0042 * d.dive, -.075, .036), yaw = clamp(ay * .0046 * d.yaw, -.13, .13) * go, off = 0, lamp = al < -5 ? .85 : 0;
     if (!s.isPlayer) { /* room = nobody beside: only then it uses the road; next to another car it is exactly where the game has it */
       let room = 1; for (const o of ships) if (o !== s && alive(o)) room = Math.min(room, Math.max(soft(5.5, 11, Math.abs(tdd(o.dist, s.dist))), soft(3, 5.5, Math.abs(o.x - s.x)))); b.room = room;
-      off = noise(FE.t * (.32 + .2 * hash(b.i, 9)), b.i + 20) * .3; yaw += noise(FE.t * (.7 + .3 * hash(b.i, 11)), b.i + 40) * .018 * go; const kk = kAt(TD, s.dist + v * .5), bend = soft(1 / 420, 1 / 130, Math.abs(kk));
-      const back = tdd(s.dist, pl.dist), dx = pl.x - s.x;
-      if (b.who === 'blocks' && state === 'race' && back > 2.5 && back < 26 && Math.abs(dx) < 9) { /* closes the door on the player and taps the brake */ const door = Math.sign(dx) * soft(.4, 2.5, Math.abs(dx)); off += door * .7; yaw += door * .055; roll -= door * .02; if (FE.t > (b.next || 0)) { b.tap = .24; b.next = FE.t + own(1.5, 2.6); } }
-      if (b.who === 'outside') { off -= Math.sign(kk) * bend * .8; if (bend > .3 && al > -5) lamp = Math.max(lamp, .4); }
-      if (b.who === 'late') { lamp = al < -10 ? 1 : 0; if (al < -8) { yaw += Math.sin(FE.t * 8.5 + b.i) * .045; b.lock = FE.t + .1; } }
+      /* no trembling hands: "npc drivers drive like drunk" (owner, 29 Dec) */ yaw = 0;
+      /* the lamps follow the foot */ lamp = s.bkA > .15 ? 1 : 0; if (b.who === 'late' && al < -8) b.lock = FE.t + .1;
       off = clamp(s.x + off * go, -MARGIN, MARGIN) - s.x; off *= room; yaw *= .35 + .65 * room; }
     b.hold = 0;
     /* engines on the grid: each its own rhythm; the start: each its own reaction */

@@ -17,5 +17,18 @@
 .real .p-jobs .go em,.real .go em,.real #detail .nums,.real .see span:last-child:not(.pic){color:#5a2502}.real .go .have,.real #detail .have{color:#463006}.real #detail .note{color:#33260f}
 .real .go:before,.real .plate:before,.real #back:before{filter:drop-shadow(4px 6px 5px #000000b0)}
 .real #bubble{background:none;box-shadow:none;border:0;color:#2a1408;text-shadow:0 1px 0 #ffeec4b0;isolation:isolate}.real #bubble:before{content:"";position:absolute;inset:-4px;z-index:-1;border-style:solid;border-width:11px;border-image:url(real/board0.webp?v=VER) 38 fill/11px stretch;border-radius:14px}
-/* the result leaves the winning globe in view */
-.real #win.result{background:linear-gradient(#0a050500 30%,#0a0505b0 62%)}.real .tall #win.result{align-items:end;padding-bottom:1.6rem}.real #win.result .sheet{max-height:55vh}
+/* the result: a traced wooden board with brass screws that lies where my choices lay; the globe and its counter stay free */
+.real #win.result{background:none;display:block;padding:0}
+.real #win.result .sheet{position:fixed;left:var(--l);top:var(--t);width:var(--w);height:var(--h);max-height:none;border-radius:0;background:url(real/board2.webp?v=VER) center/100% 100% no-repeat;box-shadow:none;filter:drop-shadow(0 3px 0 #8a5a2c) drop-shadow(0 2px 1px #000) drop-shadow(6px 6px 6px #000c);padding:1.05rem 1.9rem 1rem;gap:.15rem;align-content:space-between;color:#2a1408;text-shadow:0 1px 0 #ffeec4b0}
+.real #win.result h2{font-size:1.8rem}.real #win.result .sheet>p{line-height:1.1}
+.real #win.result .x{background:none;box-shadow:none;color:#2a1408;font-size:2rem;margin:-.5rem -.5rem -.5rem 0}
+.real #win.result .rank{background:none;padding:0;gap:0}.real #win.result .rank li{min-height:1.55rem}.real #win.result .rank b{font-size:1.1rem}.real #win.result .rank em{color:#2a1408;font-size:1.3rem}
+.real #win.result .rank span{height:.95rem;border-radius:.5rem;background:linear-gradient(#5fb0a4,#1f6f6b 38%,#0d3f3e 88%);box-shadow:0 2px 3px #0008,inset 0 -2px 3px #0006,inset 0 1px 1px #fff7}
+.real #win.result .rank .you span{background:linear-gradient(#e8705c,#a3261a 38%,#5c0f09 88%)}
+.real #win.result details summary{min-height:44px;font-size:1rem;margin:-.5rem 0}.real #win.result .pair .go{min-height:44px;padding-block:.2rem}
+.real #win.result .sheet:has(details[open]){top:auto;bottom:calc(100% - var(--t) - var(--h));height:auto;max-height:90%}
+/* the laptop: coins, line and tiles lie on the sloped desk of the picture, seen by the same eye (22 units away) */
+@media(min-width:900px){.real body:not(.tall) #goods>*,.real body:not(.tall) #say,.real body:not(.tall) #btns,.real body:not(.tall) #plates{transform:perspective(2000px) rotateX(11deg)}.real body:not(.tall) .go:before,.real body:not(.tall) .plate:before,.real body:not(.tall) #back:before,.real body:not(.tall) #detail:before,.real body:not(.tall) #say:before,.real body:not(.tall) #pile:before{filter:drop-shadow(0 2px 0 #6b4423) drop-shadow(0 1px 1px #000) drop-shadow(4px 5px 4px #000c)}.real .p-jobs #btns:has(.go:nth-child(5)){grid-template-columns:repeat(3,1fr)}.real body:not(.tall) .go .pic.ic{width:1.9em}}
+@media(min-width:900px){.real body:not(.tall) #goods>*,.real body:not(.tall) #detail .go{min-height:47px}}
+/* lamp light on the board of the result: warm where the lantern stands, dusk on the far side */
+.real #win.result .sheet:after{content:"";position:absolute;inset:.35rem;border-radius:14px;pointer-events:none;background:radial-gradient(120% 90% at 0 20%,#ffb04a4d,#0000 55%),linear-gradient(105deg,#0000 35%,#140a3073);mix-blend-mode:multiply}
