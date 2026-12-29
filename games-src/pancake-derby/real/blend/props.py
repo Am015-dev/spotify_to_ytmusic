@@ -40,7 +40,7 @@ ca = bpy.data.objects.new('c', bpy.data.cameras.new('c')); col.objects.link(ca);
 try: s.media_type = 'MULTI_LAYER_IMAGE'
 except Exception: pass
 s.file_format = 'OPEN_EXR_MULTILAYER'; s.color_depth = '32'; os.makedirs(W + '/props', exist_ok=True); os.makedirs(W + '/plank', exist_ok=True); RO, TR = Matrix.Rotation, Matrix.Translation
-jobs = [('cup', cup, 42, 300, 320, 150, 260)] + [(f'd{i}-{v}', lambda i=i, v=v: roll(i, v, TR((0, E, 0)) @ RO(.22, 4, 'Y')), 42, 260, 240, 130, 160) for i in range(7) for v in (1, 2, 3)] + [(f't{i}-{k}', lambda i=i, k=k: roll(i, 1, TR((0, E + .1, 0)) @ RO(k * 1.1 + .4, 4, 'Y') @ RO(k * 1.9 + .6, 4, 'X') @ RO(k * 2.3 + .5, 4, 'Z')), 42, 260, 240, 130, 160) for i in range(6) for k in range(5)]
+jobs = [('cup', cup, 50, 300, 320, 150, 260)] + [(f'd{i}-{v}', lambda i=i, v=v: roll(i, v, TR((0, E, 0)) @ RO(.22, 4, 'Y')), 50, 260, 240, 130, 160) for i in range(7) for v in (1, 2, 3)] + [(f't{i}-{k}', lambda i=i, k=k: roll(i, 1, TR((0, E + .1, 0)) @ RO(k * 1.1 + .4, 4, 'Y') @ RO(k * 1.9 + .6, 4, 'X') @ RO(k * 2.3 + .5, 4, 'Z')), 50, 260, 240, 130, 160) for i in range(6) for k in range(5)]
 jobs += [('plank-2', plate, 74, 400, 220, 200, 128)]
 for n_, f_, *a_ in jobs:
     if not ONLY or n_ in ONLY: shoot(n_, *a_, f_(), 200 if n_[:2] == 'pl' else 170)
