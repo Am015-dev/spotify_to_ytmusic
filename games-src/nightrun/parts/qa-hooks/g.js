@@ -293,7 +293,7 @@ const WP={eq:['pulse',null],lv:{},xp:{},pl:{pulse:1},vc:0,open:false,bl:[],mn:[]
     const ids=this.eqIds(),k=this.fk();
     for(const b of G.pb)if(b.wid==='disc'&&b.vx<0&&b.x<P.x+60&&!b.dead){b.dead=1;burst(b.x,b.y,WPD.disc.c,4,120,.2);}   // a disc that comes back from the far end breaks before my nose, it never flies past me
     if(ids.includes('orbit')){const L=this.lvOf('orbit'),n=2+(L>=3)+(L>=9),r=44+3*Math.min(L,6),a0=bpos()*Math.PI,dm=(.9+.015*(L-1))*tpDmg()*k*(window.SC?SC.lk('orbit',L):1);this.bl.length=n;
-      for(let i=0;i<n;i++){const a=a0+i*Math.PI*2/n,b=this.bl[i]=this.bl[i]||{};b.x=P.x+Math.cos(a)*r*(window.GUNS&&GUNS.on&&Math.cos(a)>0?4.5:1);b.y=P.y+Math.sin(a)*r;b.a=a;
+      for(let i=0;i<n;i++){const a=a0+i*Math.PI*2/n,b=this.bl[i]=this.bl[i]||{};b.x=P.x+Math.cos(a)*r*(window.GUNS&&GUNS.on&&Math.cos(a)>0?5.2:1);b.y=P.y+Math.sin(a)*r;b.a=a;
         for(const e of G.en){if(!this.tgt(e)||G.t-(e.ob||-9)<.28)continue;if(Math.hypot(e.x-b.x,e.y-b.y)<e.r+12){e.ob=G.t;this.hurtE(e,dm,'orbit');burst(b.x,b.y,WPD.orbit.c,2,120,.2);}}}}
     else this.bl.length=0;
     if(!ids.includes('mine'))this.mn.length=0;
