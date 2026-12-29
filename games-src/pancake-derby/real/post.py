@@ -5,7 +5,9 @@ OFF = int(os.environ.get('PASS', 0)); EXPO = float(os.environ.get('EXPO', 1.25))
 def load(f): b = open(f, 'rb'); w, h = np.frombuffer(b.read(8), np.int32); return np.frombuffer(b.read(), np.float32).reshape(h, w, 11).copy()
 def calm(a):   # single burning points: nothing may be far brighter than the middle of its neighbours
     l = a[..., :3].max(-1); p = np.pad(l, 1, 'edge'); H, W = l.shape; m = np.sort(np.stack([p[y:y + H, x:x + W] for y in range(3) for x in range(3)]), 0); lim = m[6] * 1.25 + .02; a[..., :3] *= np.minimum(1, lim / np.maximum(l, 1e-6))[..., None]; return a
-def quiet(a, n=3, s=.35):   # edge keeping blur of the light alone (the paint is divided out), led by paint, direction and share
+def quiet(a, n=3, s=.35):
+    if a[..., 4:7].max() == a[..., 4:7].min() == .5: return a[..., :3]   # from real/blend: calmed by Blender itself
+    # edge keeping blur of the light alone (the paint is divided out), led by paint, direction and share
     a = calm(a); alb = np.maximum(a[..., 4:7], .03); L = a[..., :3] / alb; g = np.concatenate([a[..., 4:7] * 9, a[..., 7:10] * 4, a[..., 3:4] * 8], -1).astype(np.float32); H, W = L.shape[:2]
     for i in range(n):
         d = 2 ** i; p = 2 * d; Lp = np.pad(L, ((p, p), (p, p), (0, 0)), 'edge'); gp = np.pad(g, ((p, p), (p, p), (0, 0)), 'edge'); l0 = np.log1p(L.mean(-1)); s0 = 0; w0 = 0; k = (.0625, .25, .375, .25, .0625)

@@ -66,7 +66,7 @@ WPX.fire.drone=(std,L)=>{if(WP.vc%2!==0)return;const l=WPX.last||{vx:900,vy:0,d:
   for(let i=0;i<n;i++){const o=Object.assign({},l.o,{x:WS.dr.x+12,y:WS.dr.y,col:'#e6a8ff'});if(l.o.px){o.px=new Set();}if(o.big){o.big=0;o.th=Math.min(o.th||4,5);}
     std(l.vx,l.vy+(i?(i%2?1:-1)*140*Math.ceil(i/2):0),(L>=10?.58:.5)*Math.min(l.d,2),o);}};
 WPX.fire.well=(std,L)=>{if(WP.vc%5!==0||WS.orb.length>=(L>=6?2:1))return;WS.orb.push({x:P.x+34,y:P.y,vx:170,t:0,life:2.2+.1*L,R:120+8*L+(L>=3?14:0),L,tk:0});};
-WPX.fire.storm=(std,L)=>{if(WP.vc%5!==0||Math.abs(P.y-WS.sly)<40)return;WS.sly=P.y;if(WS.fld.length>=1+(L>=6))WS.fld.shift();WS.fld.push({x:P.x-10,y:P.y,vx:window.GUNS&&GUNS.on?75:-30,t:0,life:4.5,R:70+4*L+(L>=3?10:0),L,zt:.15});};
+WPX.fire.storm=(std,L)=>{if(WP.vc%5!==0||Math.abs(P.y-WS.sly)<40&&(WS.fld.length||!(window.GUNS&&GUNS.on)))return;WS.sly=P.y;if(WS.fld.length>=1+(L>=6))WS.fld.shift();WS.fld.push({x:P.x-10,y:P.y,vx:window.GUNS&&GUNS.on?75:-30,t:0,life:4.5,R:70+4*L+(L>=3?10:0),L,zt:.15});};
 WP.hit=(h=>function(b,e){h.call(this,b,e);
   if(b.cl)e.chl=Math.max(e.chl||0,b.cl);
   if(b.sh&&!b.shd){b.shd=1;WPX.shell(b.x,b.y,b.sl||1,b);}
