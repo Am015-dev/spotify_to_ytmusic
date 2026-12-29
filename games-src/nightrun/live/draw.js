@@ -55,8 +55,8 @@ ${L.SCAN?L.SCAN.FS:` vec3 q=vec3(U,float(la)),al,rm;vec4 nh=vec4(.5,.5,1.,.5);
  vec3 c=dif/PI*I*way2*ao*sd;vec3 F=fres(f0,nv,ro);
  vec3 r=reflect(-V,n);
  if(mode<.5){c+=I*dl*spec(n,V,normalize(D+ng*.02),f0,max(ro,.28))*ao*sd*.8;
-  vec3 e;if(up&&P[8]>.5){vec2 s=gl_FragCoord.xy*px+n.xz*vec2(.10,.35)*(.25+ro);e=textureLod(mir,s,ro<.06?.6:1.+ro*5.5).rgb;float el=lum(e);}else e=env(W,r,ro);
-  c+=e*F*mix(ao,1.,.3)*(up?1.:mix(clamp(lum(I)*2.2,.25,1.),1.,.35))*(up?1.25:1.);}
+  vec3 e;if(up&&P[8]>.5){vec2 s=gl_FragCoord.xy*px+n.xz*vec2(.10,.35)*(.25+ro);float lo=ro<.06?.6:1.+ro*4.5;e=vec3(0);/* a wet road draws lamps out into long upright bands */for(int i=-2;i<=2;i++)e+=textureLod(mir,s+vec2(0.,float(i)*(.010+.05*min(ro,.4))),lo).rgb*(i==0?.32:abs(i)==1?.22:.12);}else e=env(W,r,ro);
+  c+=e*F*mix(ao,1.,.3)*(up?1.:mix(clamp(lum(I)*2.2,.25,1.),1.,.35))*(up?mix(5.,3.2,wet):1.);}
  else c+=I*.3*F;
  c+=four(W,n,V,dif,f0,ro)*ao;
  if(lit)c=c*.35+${L.SCAN?'(la==LAMP&&P[2]>.5?signC(q,E):E*texture(sC,q).rgb)':'E*(P[2]>.5?texture(sC,q).rgb:mean[la].rgb)'};
@@ -135,7 +135,7 @@ void main(){vec4 c=textureLod(a,u,0.);if(c.a<.5&&blur>0.){vec4 q=old*vec4(eye+ra
     S.gl = []; for (let i = 0, w = h(W), q = h(H); i < 6; i++, w = h(w), q = h(q)) S.gl.push(fbo(w, q, tex(w, q))); }
 
   // the street and what moves in it, from one eye
-  function scene(v, eye, c, o, movers) { const U = { dice: 13, P: PASS, LEN: S.len, T: c.t, eye, VP: v.m, air: 5, C0: 6, C1: 7, C2: 8, mir: 9, sC: 0, sN: 1, sR: 2, sum: 3, way: 4, lp: S.lp, lc: S.lc, sh: S.sh, px: [1 / S.W, 1 / S.H], mode: o.mode, mean: S.mean, rim: .9 };
+  function scene(v, eye, c, o, movers) { const U = { dice: 13, P: PASS, LEN: S.len, T: c.t, eye, VP: v.m, air: 5, C0: 6, C1: 7, C2: 8, mir: 9, sC: 0, sN: 1, sR: 2, sum: 3, way: 4, lp: S.lp, lc: S.lc, sh: S.sh, px: [1 / S.W, 1 / S.H], mode: o.mode, mean: S.mean, rim: 1.2 };
     gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.enable(gl.CULL_FACE); gl.frontFace(o.flip ? gl.CCW : gl.CW); S.over(U); S.street(U);
     const L0 = S.len, back = v.f[2] < 0 || o.mode ? o.reach : 34, k0 = Math.floor((eye[2] - back) / L0), k1 = Math.floor((eye[2] + (v.f[2] < 0 ? 34 : o.reach)) / L0), put = (m, off) => { const [lo, hi] = m.box, t = off[1], b = t ? [-hi[0], lo[1], L0 - hi[2] + off[0], -lo[0], hi[1], L0 - lo[2] + off[0]] : [lo[0], lo[1], lo[2] + off[0], hi[0], hi[1], hi[2] + off[0]]; if (hid(v.m, b)) return; (m.name === 'above' ? S.over : S.street)({ off, far: m.name === 'far' ? 1 : 0 }); gl.bindVertexArray(m.vao); gl.drawElements(gl.TRIANGLES, m.idx.length, gl.UNSIGNED_INT, 0); S.stat.calls++; S.stat.tris += m.idx.length / 3; };
     for (let k = k0; k <= k1; k++) for (const m of S.w.meshes) { if (m.name === 'far') continue; const t = k & 1, a = k * L0 + (t ? L0 - m.z1 : m.z0), d = Math.max(a - eye[2], eye[2] - a - S.w.cell, 0); if (d < o.reach && m.lod === +(d >= (Math.min(m.cut, o.near)))) put(m, [k * L0, t]); }
