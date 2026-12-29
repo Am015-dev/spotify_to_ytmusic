@@ -24,7 +24,7 @@ const CTR=window.CTR={get on(){return true;},
   charges(){return window.ABIL&&ABIL.on?ABIL.st().n:(P.dashCd<=0?1:0);},
   red(){return window.READ&&READ.D||'#ff2d78';},
   start(k){if(k==='seek')this.seek();else if(k==='wall')this.wall();else if(k==='curt')this.curt();else if(k==='ward')this.ward();},
-  seek(){const c=G.en.filter(e=>e.type!=='gate'&&e.type!=='boss'&&!e.gr&&!e.wpt&&e.x<W-40&&e.x>P.x+150&&e.hp>0&&!(e.al&&e.al.ph!=='on'));if(!c.length&&window.FRM&&FRM.on())return;   // new flight: only a foe one sees standing in its place fires it, never the haze
+  seek(){const c=G.en.filter(e=>e.type!=='gate'&&e.type!=='boss'&&!e.gr&&!e.wpt&&e.x<W-40&&e.x>P.x+150&&e.hp>0&&!(e.al&&!/^(on|sweep)$/.test(e.al.ph)));if(!c.length&&window.FRM&&FRM.on())return;   // new flight: only a foe one sees standing in its place fires it, never the haze
     const e=c.length?c[Math.floor(Math.random()*c.length)]:null,n=HARDS.includes(SET.diff)?2:1;
     for(let i=0;i<n;i++)this.tells.push({e,x:e?e.x:W-30,y:e?e.y:60+Math.random()*(H-120),t:.7+.45*i,T:.7+.45*i});this.stat.seek++;},
   fire(t){const x=t.e&&!t.e.dead&&t.e.hp>0?t.e.x-10:t.x,y=t.e&&!t.e.dead&&t.e.hp>0?t.e.y:t.y,k=G.eb.length;

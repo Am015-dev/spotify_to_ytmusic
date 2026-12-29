@@ -30,7 +30,7 @@ const VOL=window.VOL=(()=>{
   const alive=e=>!e.dead&&e.hp>0&&G.en.includes(e);
   V.nose=e=>{if(e.type==='boss')return e.r*.9;const k=window.FILMV&&FILMV.has(e);return k?ACTORS.bodyLen(k,PURL.foeLen(e).w*1.15)*(rotMode?1.22:1.62)*.47*FW:e.r*2;};
   // may it fire: on the picture, clearly in front of me, not from the side
-  V.sees=e=>{if(window.FRM&&FRM.on()&&!FRM.stood&&e.al&&e.al.ph==='in')return false;/* nobody fires before the first foe of the flight stands in its place: the first shot came 1.9 s after one first saw a foe */const x=e.x-V.nose(e),dx=x-P.x,s=window.AVENUE.field(x,e.y);return e.x<W-50&&e.y>16&&e.y<H-16&&dx>V.MIN&&Math.abs(e.y-P.y)<dx*V.pace()[7]&&s[0]>.06&&s[0]<.94&&s[1]>.1;};
+  V.sees=e=>{if(window.FRM&&FRM.on()&&e.al&&!/^(on|sweep)$/.test(e.al.ph))return false;/* new flight: only a foe on its run or its S fires, never one that still comes out of the haze */const x=e.x-V.nose(e),dx=x-P.x,s=window.AVENUE.field(x,e.y);return e.x<W-50&&e.y>16&&e.y<H-16&&dx>V.MIN&&Math.abs(e.y-P.y)<dx*V.pace()[7]&&s[0]>.06&&s[0]<.94&&s[1]>.1;};
   V.flying=()=>{const s=new Set();for(const b of G.eb)if(b.vol&&!b.dead&&!b.out)s.add(b.vol);return s;};
   V.kind=e=>e.type==='boss'||e.type==='carrier'||e.type==='gunship'||e.ldr?'fan':e.type==='turret'&&!V.pace()[6]?'pair':'line';
   V.ask=e=>{if(/^(gun|run|pick)$/.test(e.ev))return;/* the actor of an act has only the attack its act names: the gunship of the transport fired its ordinary fans at whoever stood in the way */V.stat.asked++;e.volW=G.t+V.WANT;};   // it wants to fire: it may as soon as it stands right, within WANT seconds
@@ -40,7 +40,7 @@ const VOL=window.VOL=(()=>{
   V.rest=e=>{const o=G.boss;return o&&!o.dead?(V.BOSS[SET.diff]||1.8)*(e===o?1:1.6):V.pace()[1];};
   V.busy=e=>{const o=G.boss;if(!o||o.dead)return false;const t=G.t,l=o.bp&&o.bp.arS,lit=z=>!z.mk&&!z.aim&&t<z.off&&z.on-t<.9;return BMV.hz.some(lit)||B2X.hz.some(lit)||!!(l&&l.on&&t<l.off&&l.on-t<.9)||e!==o&&V.flying().size+V.q.length>0;};
   const next=()=>{const t=G.t,np=window.NP&&NP.run;if(t-V.last<V.pace()[0]||np&&t<NP.T)return;const f=V.flying();for(const q of V.q)f.add(q.id);if(f.size>=(np?1:V.CAP))return;
-    let b=null;for(const e of G.en)if(alive(e)&&e.volW>t&&!(t<e.volT)&&!V.q.some(q=>q.e===e)&&!V.busy(e)&&V.sees(e)&&(!b||(e.volT||0)<(b.volT||0)))b=e;if(!b)return;
+    let b=null;for(const e of G.en)if(alive(e)&&e.volW>t&&!(t<e.volT)&&!V.q.some(q=>q.e===e)&&!V.busy(e)&&V.sees(e)&&!(window.FRM&&FRM.on()&&!FRM.fires(e))&&(!b||(e.volT||0)<(b.volT||0)))b=e;if(!b)return;
     V.last=t;V.q.push({id:++V.n,e:b,t0:t,at:t+V.TELL,k:V.kind(b),i:0});};
   function shot(q,ox){const e=q.e,K=V.K[q.k],x=e.x-V.nose(e),y=e.y+ox,v=Math.min(BCAP,K.v*V.pace()[2]*PW.bs*bsM());
     const dx=q.to[0]-x,l=Math.hypot(dx,q.to[1]+q.side-y)||1,b={x,y,x0:x,y0:y,vx:dx/l*v,vy:(q.to[1]+q.side-y)/l*v,r:V.R,c:BULLET,g:false,sl:PW.bs!==1,hm:0,dmg:1,vol:q.id,src:e,t0:G.t};G.eb.push(b);V.stat.shots++;V.flash.push({e,x,y,t:G.t});if(window.FYS)FYS.ev('eshot');}
