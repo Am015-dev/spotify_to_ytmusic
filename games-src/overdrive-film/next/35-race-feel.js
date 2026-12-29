@@ -2,7 +2,7 @@
    and nothing uses the game's dice. `?feel=0` = without this file. Method and spring numbers: skill film-look, wiki page 2 (after cab-9-chase, MIT, (c) 2026 Ez Jones).
    Works on top of the game's own lean (and of 50-cars.js, which makes that one softer). City courses move their rivals another way and are not touched. */
 if (!/[?&]feel=0/.test(location.search)) {
-  const FE = FILM.feel = { get calm() { return (matchMedia('(prefers-reduced-motion:reduce)').matches ? .3 : 1) * [.35, 1][+(SET.fx === 'full')]; }, t: 0, ms: 0, hits: 0 }, B = new WeakMap(), fr = mkF(), qa = new THREE.Quaternion(), ea = new THREE.Euler(), va = new THREE.Vector3(), vb = new THREE.Vector3(), white = new THREE.Color(1, 1, 1);
+  const LESS = matchMedia('(prefers-reduced-motion:reduce)') /* asked eight times a picture: the list stays, the answer is always the present one */, FE = FILM.feel = { get calm() { return (LESS.matches ? .3 : 1) * [.35, 1][+(SET.fx === 'full')]; }, t: 0, ms: 0, hits: 0 }, B = new WeakMap(), fr = mkF(), qa = new THREE.Quaternion(), ea = new THREE.Euler(), va = new THREE.Vector3(), vb = new THREE.Vector3(), white = new THREE.Color(1, 1, 1);
   const soft = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); }, hash = (a, b) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); };
   const noise = (x, k) => { const i = Math.floor(x), f = soft(0, 1, x - i); return lerp(hash(i, k), hash(i + 1, k), f) * 2 - 1; };
   let seed = 7; const own = (a, b) => { seed = seed * 48271 % 2147483647; return a + (b - a) * seed / 2147483647; };
