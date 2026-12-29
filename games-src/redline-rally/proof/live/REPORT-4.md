@@ -1,6 +1,6 @@
 # Redline Rally, round 4: what do I do, what does he do, things in the way (29 Dec). NOT PASSED
 1. **NOT PASSED. Last fresh judge: start understandable 7, rival's move understandable 5, looks driven 4, start picture 4, whole look 4 (7 needed). The judge before: 6, 4, 4, 5, 4.** Five repairs came after the last judge; nobody new has judged them.
-2. Worst: the rival's car still looks parked at the end of his move, paint and bumpers look like a toy, my own car is small at the start. Of the 27 lines 15 stay open, 7 of them new. The hunt's leftovers: see below.
+2. Worst: the rival's car still looks parked at the end of his move, paint and bumpers look like a toy, my own car is small at the start. Of the 28 lines 16 stay open, 8 of them new. The hunt's leftovers: see below.
 3. Closed: steps 1 and 2 are marked (11), panels off the cars (12), lights without a lamp (15), line in the sky (18), pale face (19).
 4. New check `qa/scene.cjs`: all ten circuits, phone and laptop, about 30 s without pictures: every car seen, lamps, things before the cars, stopping place in the picture.
 5. Only the test page was renewed: `games/test/redline-near/`. Not measured: speed on a real phone. No graphics card here.
@@ -17,7 +17,8 @@
 | 19 | bright sky against dark far sea | haze | hard edge | soft |
 
 ## The hunt's leftovers
-- Price note on my car, or over a sign (flat table, laptop): a grid of free places is searched as well when no place beside a thing is free. The short hunt is green; **the 30-minute run in which it was found (7 hits) was not repeated, so it is not proven.**
+- Price note on my car, or over a sign (flat table, laptop): a grid of free places is searched as well. Long run repeated on the last code (6 parts x 5 min, 2513 taps): 3 hits (1 on my car, 1 over a post letter, 1 over "Slip +1"), 7 before. **Better, not closed; cause not proven** (letters and marks are on the list of things to avoid already).
+- **The long run is not green: 6 lines.** New besides these three: "Skip to my turn" covered by a flying card for a moment (2 lines, one event), a limit note under the message right after Continue (1). All on the flat laptop table, each seen once. The 3D parts had no fault, but only 154 taps.
 - "Restart help" shows nothing: shared shell file, left out as ordered.
 
 ## PICTURES
@@ -29,7 +30,7 @@
 ## Tests
 On the last code: scene (ten circuits), near-check moor, hunt (short), golden (60 races unchanged), night-check. One small step earlier (only the stopping mark, the hold of the lens, grass and the glow of the gear changed since): rules, full, logic, turn, table on three sizes, lessons laptop. Lessons phone: before the last fade of the mark. Journey 402 and shop: before the second half of the work.
 night-check needs `RR_MODELS=games/test/redline-near/models`: without it, it loads the older files of the live game and fails.
-Not run: exp-table, full-table, newcomer, the long hunt; rain and snow not looked at.
+Not run: exp-table, full-table, newcomer; rain and snow not looked at.
 
 ## The 15 rules
 | rule | answer | proof |
@@ -53,4 +54,4 @@ Not run: exp-table, full-table, newcomer, the long hunt; rain and snow not looke
 ## Passes
 Not measured this round. The last measured values are in REPORT-3.md and are older than these changes.
 
-Karpathy: plan=6 steps, verified=5/6 (the price note is not proven), untraced changes=none
+Karpathy: plan=6 steps, verified=5/6 (the price note is not closed), untraced changes=none
