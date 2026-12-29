@@ -69,7 +69,7 @@ const WV=window.WV={
     for(const x of G.en.slice(n0))if(x!==e&&!x.wv&&x.type!=='boss'){x.wvX=1;this.log.culled++;}   // a variant pack's extra escorts: the table is the whole wave
     if(!e)return;if(!ZOO.T[type])e.zt=0;e.fp=null;e.x=ent.x;e.y=ent.y;e.wv={sx,sy,mv,ph:GR()*6.28,st:'in',t:0,wi,dash:0};if(type==='gate')e.gy=sy;
     const r=G.rings[G.rings.length-1];if(r&&r.x===W-14&&side&&side!=='r'){r.x=sx;r.y=side==='t'?8:H-8;}
-    if(this.cur){const q=this.cur;e.bq=q;q.sp++;if(q.t0==null)q.t0=G.t;}
+    if(this.cur){const q=this.cur;e.bq=q;q.sp++;if(q.t0==null)q.t0=G.t+(window.AL&&AL.on()&&AL.FAR?3:0);}
     this.st.foes.push(e);},
   /* ---- a wave starts: chip in the top band, foes enter one after another ---- */
   start(){const S=this.st,L=this.T[ST.n];S.i++;let wi,enc=false;
