@@ -1,4 +1,10 @@
 # The playbook for EVERY worker (one page; binding; owner 29 Dec 00:21: "tell all the workers to follow the playbook")
+
+**PICTURES (owner, 29 Dec 02:00: "not 100 screenshots of the same spot, they all look identical, how are you going to spot mistakes"). Overrules every brief that asks for more, or for "a picture every 2 s":**
+- At most 8 pictures a round, each a DIFFERENT situation: start, moving, first enemy or choice, hit, most crowded moment, another place, win or loss, menu. Never the same spot twice, except one pair before | after.
+- Before you take one, write what could be wrong in it. After looking, write one line for each: what is wrong and where. "Nothing" for more than two = you picked the wrong moments; go where it is crowded, fast, dark, at the edge.
+- What a number can find (overlap, cut text, size, distance, missing thing, frozen picture) is found by code while the game is played, not by eye. Take the picture at the moment the code reports a fault.
+- Run `python3 games-src/scripts/same-shots.py <folder or files>` before looking: it names pictures that are nearly the same. Throw those away unseen.
 Read this first, then your job. Where the job says something else, this page wins, except for the owner's own words.
 
 ## 1. Everybody
