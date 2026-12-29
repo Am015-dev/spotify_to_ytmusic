@@ -49,15 +49,15 @@ r3-push-before.jpg | the same push before | upright, walks behind the cart
 Number = how far the picture of a bite moves (0 to 255) without that pass; measured before the last changes to the push and the labels.
 | Pass | Seen? | Proof |
 |---|---|---|
-| 1 film curve and light | seen | 25.6 |
-| 2 noise | seen | 18.3 |
-| 3 bumps | seen | 7.2 |
-| 4 rough and shiny | seen | 7.0 |
-| 5 dark corners | seen | 6.9 |
-| 6 soft shadow | seen | 17.4 |
-| 7 light through thin things | not seen | 0.3 |
-| 8 mirror | seen | 6.3 |
+| 1 film curve and light | seen | moved 25.6 |
+| 2 noise | seen | moved 18.3 |
+| 3 bumps | seen | moved 7.2 |
+| 4 rough and shiny | seen | moved 7.0 |
+| 5 dark corners | seen | moved 6.9 |
+| 6 soft shadow | seen | moved 17.4 |
+| 7 light through thin things | not seen | moved 0.3 |
+| 8 mirror | seen | moved 6.3 |
 | 9 water light | does not fit | no water |
-| 10 rim light | not seen | 1.1 |
-| 11 haze | seen | 16.6 |
-| 12 glow | seen | 5.9 |
+| 10 rim light | not seen | moved 1.1 |
+| 11 haze | seen | moved 16.6 |
+| 12 glow | seen | moved 5.9 |
