@@ -44,7 +44,7 @@ function result(S) {
   board(); if (me && window.DSDStage && DSDStage.on) DSDStage.play({ k: 'mood', m: 'win' });
 }
 function paid(S) { var T = S.tale, h = 0, o = 0, C = T.cr || { laid: 0, used: 0 }; Object.keys(T.got).forEach(function (w) { if (K[w] && K[w].kind === 'building') h += T.got[w]; else o += T.got[w]; }); var got = ['people', 'coins', 'meals', 'plans'].filter(function (k) { return C[k]; }).map(function (k) { return W.n(C[k], k); }); if (C.saved) got.push(W.n(C.saved, 'people') + ' saved');
-  return 'Houses brought ' + W.n(h, 'people') + ', everything else ' + o + '. ' + (!C.laid ? 'You had no crates.' : 'Of ' + W.n(C.laid, 'crates') + ' you used ' + C.used + (got.length ? ', that brought ' + got.join(', ') : '') + (C.taken ? '; cards took ' + C.taken : '') + '.'); }
+  return 'Houses brought ' + W.n(h, 'people') + ', everything else ' + o + '. ' + (!C.laid ? S.G.p[0].b.some(function (b) { return b.cr; }) ? '' : 'You had no crates.' : 'Of ' + W.n(C.laid, 'crates') + ' you used ' + C.used + (got.length ? ', that brought ' + got.join(', ') : '') + (C.taken ? '; cards took ' + C.taken : '') + '.'); }
 // the end board lies where my choices lay; asked again when the screen turns or the bars come and go
 function board() { if ($('#win').className !== 'result') return;
   var q = $('#goods').getBoundingClientRect(), r = $('#panel').getBoundingClientRect(); $('#win').style.cssText = '--l:' + r.left + 'px;--t:' + q.top + 'px;--w:' + r.width + 'px;--h:' + (r.bottom - q.top) + 'px'; }

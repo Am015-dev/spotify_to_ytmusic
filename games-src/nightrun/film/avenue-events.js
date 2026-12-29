@@ -25,15 +25,15 @@ window.AVEV={gather({t,E,S,W3,put,body,lamp,add}){const P0=S.env.P;
  // the gap of a laser wall (counter.js): two green posts and a bar over and under them; nothing else in the street says where to go through; only the next wall has them
  const nw=CTR.walls.filter(w=>w.gap&&w.x>P0.x&&!w.done).sort((a,b)=>a.x-b.x)[0];for(const w of CTR.walls){if(w!==nw||w.x>930)continue;const h=(w.gap.h||96)/2,y=w.gap.y,f=w.warn>0?.5:1,A0=W3(w.x,y-h,0),B0=W3(w.x,y+h,0);for(const q of[A0,B0])body('ball',q,up,.24,.24,2.6,mul(G0,f),6);for(const j of[-2.6,2.6])put(add(A0,up,j),add(B0,up,j),.14,mul(G0,.7*f),2);lamp(W3(w.x,y,0),[.2,1,.45],1.2*f,8);}
  // our transport limps under my ship: three lamps at its tail = what it can still take. A gunship aims at it: the red line runs from its nose to the transport; I stand in the way and it ends at the shield before my nose
- const A=E.ally;if(A){const p=W3(A.x,A.y,-4.4),h=t-A.t<.5,B=E.gun;for(let i=0;i<3;i++)body('ball',at(p,(i-1)*1.3,-.7,2.6),rt,.24,.24,.55,i<A.hp?h?[2.8,.3,.1]:G0:[.10,.10,.10],i<A.hp?6:2);
+ const A=E.ally;if(A){const tall=S.W<S.H,lo=tall?-4.4:-2.5,big=tall?1:.62,p=W3(A.x,A.y,lo),h=t-A.t<.5,B=E.gun;for(let i=0;i<3;i++)body('ball',at(p,(i-1)*1.3,-.7,2.6),rt,.24,.24,.55,i<A.hp?h?[2.8,.3,.1]:G0:[.10,.10,.10],i<A.hp?6:2);
   for(let k=0;k<(3-A.hp)*4;k++){const u=(t*1.6+k*.27)%1;put(at(p,Math.sin(k*2.4)*.8,1+u*2.6,1+u*7),at(p,Math.sin(k*2.4)*.8,1.4+u*2.6,1.8+u*7),.5+u*1.1,k%4?[.16,.15,.15]:[1.8*(1-u),.6*(1-u),.1],0);}
   if(h){const f=1-(t-A.t)/.5;put(p,p,4*f,[2.4*f,1.1*f,.3*f],0);lamp(p,[1,.5,.15],3*f,12);}
   const g=A.sh=(A.sh||0)+(A.on-(A.sh||0))*.3,hit=Math.max(0,1-(t-A.ct)/.35),n=W3(P0.x+58,P0.y,.4);
   if(A.aim&&B&&!B.dead){const b=W3(B.x-46,B.y,0),z=A.on?n:p;put(b,z,.13,[2.2,.12,.08],2);if(!A.on)for(let k=0;k<4;k++){const c=k*1.5708+t*2;put(at(p,Math.cos(c)*3.1,Math.sin(c)*3.1),at(p,Math.cos(c)*2,Math.sin(c)*2),.2,[2.6,.15,.1],2);}}
   /* the shield: a blue glass dome over my ship AND the transport, open to the back; not a ring one flies through */
-  if(g>.05){const C=[.16,1.0,2.5],m=add(p,[P0.y===undefined?0:(n[0]-p[0])*.5,1.9,0]),dome=(a,b)=>{const x=Math.cos(b);return add(m,[Math.sin(a)*x*7.4,Math.sin(b)*5.6,-Math.cos(a)*x*9.5]);};
-   for(let i=-3;i<=3;i++)for(let k=0;k<5;k++)put(dome(i*.45,-.35+k*.34),dome(i*.45,-.35+(k+1)*.34),.07+.22*hit,mul(C,(.5+hit)*g),2);
-   for(let k=0;k<4;k++)for(let i=-3;i<3;i++)put(dome(i*.45,-.35+k*.44),dome((i+1)*.45,-.35+k*.44),.07+.22*hit,mul(C,(.5+hit)*g),2);
+  if(g>.05){const C=[.16,1.0,2.5],m=add(p,[P0.y===undefined?0:(n[0]-p[0])*.5,1.9,0]),dome=(a,b)=>{const x=Math.cos(b);return add(m,[Math.sin(a)*x*7.4*big,Math.sin(b)*5.6*big,-Math.cos(a)*x*9.5]);};
+   for(let i=-3;i<=3;i++)for(let k=0;k<5;k++)put(dome(i*.45,-.35+k*.34),dome(i*.45,-.35+(k+1)*.34),.07*big+.22*hit,mul(C,(.5+hit)*g),2);
+   for(let k=0;k<4;k++)for(let i=-3;i<3;i++)put(dome(i*.45,-.35+k*.44),dome((i+1)*.45,-.35+k*.44),.07*big+.22*hit,mul(C,(.5+hit)*g),2);
    if(hit>0){put(n,n,5*hit,[.5*hit,1.6*hit,3*hit],0);}lamp(n,[.3,.6,1],(.5+2.6*hit)*g,10);}
-  for(const s of E.gf){if(s.dead)continue;const q=W3(s.x,s.y,-4.4*Math.max(0,1-(s.x-A.x)/520)*(A.on?0:1)),r=add(q,[0,.3,-6]);body('ball',q,[0,0,1],.75,.75,1.1,[.02,.01,.01],2);put(q,q,1.5,[3,.35,.12],0);put(q,r,.42,[2.6,.25,.08],1);lamp(q,[1,.2,.1],1,7);}}
+  for(const s of E.gf){if(s.dead)continue;const q=W3(s.x,s.y,lo*Math.max(0,1-(s.x-A.x)/520)*(A.on?0:1)),r=add(q,[0,.3,-6]);body('ball',q,[0,0,1],.75,.75,1.1,[.02,.01,.01],2);put(q,q,1.5,[3,.35,.12],0);put(q,r,.42,[2.6,.25,.08],1);lamp(q,[1,.2,.1],1,7);}}
 }};
