@@ -23,7 +23,7 @@ Sources: the rule book (6 pages, all read), pictures of the board, tickets, card
 ## Running
 - Pancake dice: 1, 1, 2, 2, 3, 3. A pancake runs that many spaces forward.
 - Racers on one space are a stack. Who runs takes along everybody above; who is below stays. The unit lands on top of whoever is there.
-- The waffle die has 1, 2, 3 dark (Cocoa) and 1, 2, 3 light (Cream). The colour says who runs, backwards, with everybody on top. Two exceptions:
+- The waffle die has 1, 2, 3 dark (Cocoa) and 1, 2, 3 light (Butter). The colour says who runs, backwards, with everybody on top. Two exceptions:
   - If only one waffle has pancakes above it, that one runs, whatever the colour.
   - If one waffle lies directly on the other, the upper one runs.
 - A napkin works only on the space where a run ends, not on the way. Its owner gets 1 coin at once, then the unit goes one more:
