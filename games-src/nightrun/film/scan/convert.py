@@ -6,10 +6,10 @@ from PIL import Image
 from fbx import bodies
 src, name = sys.argv[1:3]; SIZE = 1024; here = os.path.dirname(os.path.abspath(__file__)) + '/data/'; os.makedirs(here, exist_ok=True)
 A = lambda *v: np.array(v, float); nrm = lambda v: v / np.linalg.norm(v); G = np.array([[0, 0, 1], [0, 1, 0], [-1, 0, 0.]]) * .01   # centimetres, z ahead -> metres, x ahead
-ms, par = bodies(next(f for f in glob.glob(src + '/Export/*.fbx') if 'facial' not in f)); m = max(ms, key=lambda q: len(q['v'])); L = {k: G @ q[0][:3, 3] for k, q in m['bones'].items()}
+ms, par = bodies(next(f for f in glob.glob(src + '/Export/*.fbx') if 'facial' not in f)); m = max(ms, key=lambda q: len(q['v'])); import wear as KAI; KAI.solid(m); L = {k: G @ q[0][:3, 3] for k, q in m['bones'].items()}
 F = next(iter(m['bones'].values()))[1]; V = (np.c_[m['v'], np.ones(len(m['v']))] @ F.T)[:, :3] @ G.T; R3 = F[:3, :3]; N = m['n'] @ np.linalg.inv(R3) @ G.T; N /= np.linalg.norm(N, axis=1)[:, None] + 1e-9
-import wear as KAI; MAN = KAI.WHO[name]
-V = KAI.face(src, m, V, G, L['Bip01 Head'], MAN)
+MAN = KAI.WHO[name]
+V = KAI.face(src, m, V, G, L['Bip01 Head'], MAN); LOOKS = KAI.looks(m, V, L); wide = A(MAN.get('wide', 1), 1, MAN.get('wide', 1)); V = V * wide; L = {k: q * wide for k, q in L.items()}; print({k[6:]: q.round(3).tolist() for k, q in L.items() if k[6:] in ('MJaw', 'Head')})
 j = lambda s: L['Bip01 ' + s]; a = A(0, -.766, .643); a = nrm(a)
 def turn(ax, t): ax = nrm(ax); K = np.array([[0, -ax[2], ax[1]], [ax[2], 0, -ax[0]], [-ax[1], ax[0], 0]]); return np.eye(3) + np.sin(t) * K + (1 - np.cos(t)) * K @ K
 def bring(u, w): u, w = nrm(u), nrm(w); c = np.cross(u, w); s = np.linalg.norm(c); return np.eye(3) if s < 1e-6 else turn(c, np.arctan2(s, u @ w))
@@ -56,12 +56,19 @@ eye = np.isin(I, np.unique(np.r_[m['bones']['Bip01 REye'][2], m['bones']['Bip01 
 kc, kn, kb, kbn, kl, kind = KAI.paint(src, m, V, j, SIZE, MAN); ct = m['uv'][m['tri']].mean(1); kt = kind[((1 - ct[:, 1]) * SIZE).astype(int).clip(0, SIZE - 1), (ct[:, 0] * SIZE).astype(int).clip(0, SIZE - 1)]; stuff = np.where(head, stuff, np.repeat(kt, 3))
 uv = m['uv'][c]; uv = np.c_[np.clip(uv[:, 0], .001, .999) * .5 + np.where(head, 0, .5), 1 - uv[:, 1]]
 top = np.argsort(-W18[I], 1)[:, :3]; w = np.take_along_axis(W18[I], top, 1); w /= w.sum(1)[:, None]; w8 = np.round(w * 255).astype(int); w8[:, 0] = 255 - w8[:, 1] - w8[:, 2]
-rec = np.zeros(len(I), np.dtype([('p', '<i2', 3), ('n', 'i1', 3), ('s', 'u1'), ('uv', '<u2', 2), ('b', 'u1', 3), ('w', 'u1', 3)])); rec['p'] = np.round(P[I] * 16000); rec['n'] = np.round(NN * 127); rec['s'] = stuff; rec['uv'] = np.round(np.clip(uv, 0, 1) * 65535); rec['b'] = top; rec['w'] = w8
+rec = np.zeros(len(I), np.dtype([('p', '<i2', 3), ('n', 'i1', 3), ('s', 'u1'), ('uv', '<u2', 2), ('b', 'u1', 3), ('w', 'u1', 3), ('e', 'i1', (2, 3))])); rec['p'] = np.round(P[I] * 16000); rec['n'] = np.round(NN * 127); rec['s'] = stuff; rec['uv'] = np.round(np.clip(uv, 0, 1) * 65535); rec['b'] = top; rec['w'] = w8; rec['e'] = LOOKS[:, I].transpose(1, 0, 2)
 # rucksack, straps, pads, hair: made on this body by wear-gear.py (Blender)
 lh = np.zeros((SIZE, SIZE)); spot = KAI.swatches(kc, lh, kn, MAN['gear']); tmp = os.environ['WEAR_TMP'] + f'/{name}-'; np.savez(tmp + 'body.npz', p=P[I], own=W18.argmax(1)[I], head=head, eye=np.repeat(eye, 3) & head)
-assert os.system(f"{os.environ['BPY']} {os.path.dirname(os.path.abspath(__file__))}/wear-gear.py {tmp} {name}") == 0; q = np.load(tmp + 'gear.npz'); x = np.zeros(len(q['p']), rec.dtype); x['p'] = np.round(q['p'] * 16000); x['n'] = np.round(q['n'] * 127); x['s'] = q['s']; x['uv'] = np.round(np.array([spot[k] for k in q['c']]) * 65535); x['b'] = q['b']; x['w'] = q['w']; rec = np.r_[rec, x]
-u, ix = np.unique(rec, return_inverse=True); ix = ix.ravel(); assert len(u) < 65536; h = json.dumps(dict(n=len(u), t=len(ix), g=len(I), rig=rig)).encode(); h += b' ' * (-len(h) % 4)
+assert os.system(f"{os.environ['BPY']} {os.path.dirname(os.path.abspath(__file__))}/wear-gear.py {tmp} {name}") == 0; q = np.load(tmp + 'gear.npz'); x = np.zeros(len(q['p']), rec.dtype); x['p'] = np.round(q['p'] * 16000); x['n'] = np.round(q['n'] * 127); x['s'] = q['s']; x['uv'] = np.round(np.array([spot[k] for k in q['c']]) * 65535); x['b'] = q['b']; x['w'] = q['w']; 
+if MAN.get('shut'): k = np.repeat(~(head & (P[I][:, 1] > 1.565)).reshape(-1, 3).any(1), 3); rec = rec[k]   # nothing under a closed helmet
+nb = len(rec); rec = np.r_[rec, x]; near = len(rec)
+# the light body for shadow, mirror and far away: wear-far.py (Blender)
+np.savez(tmp + 'near.npz', gear=np.arange(near) >= nb, **{k: rec[k] for k in rec.dtype.names}); assert os.system(f"{os.environ['BPY']} {os.path.dirname(os.path.abspath(__file__))}/wear-far.py {tmp} {2400 if name == 'kai' else 1800}") == 0
+q = np.load(tmp + 'far.npz'); x = np.zeros(len(q['p']), rec.dtype)
+for k in ('p', 'n', 's', 'uv', 'b', 'w'): x[k] = q[k]
+rec = np.r_[rec, x]
+u, ix = np.unique(rec, return_inverse=True); ix = ix.ravel(); assert len(u) < 65536; h = json.dumps(dict(n=len(u), t=len(ix), near=near, s=26, rig=rig)).encode(); h += b' ' * (-len(h) % 4)
 open(here + name + '.bin', 'wb').write(len(h).to_bytes(4, 'little') + h + u.tobytes() + ix.astype('<u2').tobytes())
 im = np.concatenate([np.concatenate([kc, kb], 1), 1 - .6 * np.concatenate([lh, kl], 1)[..., None]], 2); C = Image.fromarray((np.clip(im, 0, 1) * 255).astype('u1'), 'RGBA'); S = Image.fromarray((np.clip(np.concatenate([kn, kbn], 1), 0, 1) * 255).astype('u1')); C.save(here + name + '-c.webp', quality=86, method=6, exact=True)
 S.save(here + name + '-n.webp', quality=88, method=6)
-print(name, rig, len(u), 'points', len(ix) // 3, 'triangles', 'low', P[:, 1].min().round(3), 'high', P[:, 1].max().round(3), 'skin cloth shoe eye', np.bincount(stuff) // 3); os.system(f'ls -l {here}')
+print(name, rig, len(u), 'points', near // 3, 'triangles, of them body', nb // 3, 'far', (len(ix) - near) // 3, 'low', P[:, 1].min().round(3), 'high', P[:, 1].max().round(3), 'skin cloth shoe eye', np.bincount(stuff) // 3); os.system(f'ls -l {here}')

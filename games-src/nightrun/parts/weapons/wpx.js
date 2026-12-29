@@ -66,13 +66,13 @@ WPX.fire.drone=(std,L)=>{if(WP.vc%2!==0)return;const l=WPX.last||{vx:900,vy:0,d:
   for(let i=0;i<n;i++){const o=Object.assign({},l.o,{x:WS.dr.x+12,y:WS.dr.y,col:'#e6a8ff'});if(l.o.px){o.px=new Set();}if(o.big){o.big=0;o.th=Math.min(o.th||4,5);}
     std(l.vx,l.vy+(i?(i%2?1:-1)*140*Math.ceil(i/2):0),(L>=10?.58:.5)*Math.min(l.d,2),o);}};
 WPX.fire.well=(std,L)=>{if(WP.vc%5!==0||WS.orb.length>=(L>=6?2:1))return;WS.orb.push({x:P.x+34,y:P.y,vx:170,t:0,life:2.2+.1*L,R:120+8*L+(L>=3?14:0),L,tk:0});};
-WPX.fire.storm=(std,L)=>{if(WP.vc%5!==0||Math.abs(P.y-WS.sly)<40)return;WS.sly=P.y;if(WS.fld.length>=1+(L>=6))WS.fld.shift();WS.fld.push({x:P.x-10,y:P.y,vx:-30,t:0,life:4.5,R:70+4*L+(L>=3?10:0),L,zt:.15});};
+WPX.fire.storm=(std,L)=>{if(WP.vc%5!==0||Math.abs(P.y-WS.sly)<40)return;WS.sly=P.y;if(WS.fld.length>=1+(L>=6))WS.fld.shift();WS.fld.push({x:P.x-10,y:P.y,vx:window.GUNS&&GUNS.on?75:-30,t:0,life:4.5,R:70+4*L+(L>=3?10:0),L,zt:.15});};
 WP.hit=(h=>function(b,e){h.call(this,b,e);
   if(b.cl)e.chl=Math.max(e.chl||0,b.cl);
   if(b.sh&&!b.shd){b.shd=1;WPX.shell(b.x,b.y,b.sl||1,b);}
   if(b.ax&&!b.axd){b.axd=1;for(const o of G.en){if(o!==e&&this.tgt(o)&&Math.hypot(o.x-b.x,o.y-b.y)<46+o.r)this.hurtE(o,b.dm*.5);}G.rings.push({x:b.x,y:b.y,l:.2,m:.2,c:b.col||'#fff'});}})(WP.hit);
 WPX.shell=(x,y,L,b)=>{const n=4+Math.floor(L/2)+(L>=10),wide=.9+.03*L,k=WP.fk();
-  for(let i=0;i<n&&pbRoom();i++){const a=(n>1?i/(n-1)-.5:0)*wide;G.pb.push({x,y,vx:Math.cos(a)*650,vy:Math.sin(a)*650,dm:(.7+.03*L)*tpDmg()*k,pf:0,col:'#ffa94d',len:10,th:3,fz:1});}
+  for(let i=0;i<n&&pbRoom();i++){const a=(n>1?i/(n-1)-.5:0)*wide;G.pb.push({x,y,vx:Math.cos(a)*650,vy:Math.sin(a)*650,dm:(.7+.03*L)*tpDmg()*k,pf:0,col:'#ffa94d',len:10,th:3,fz:1,wid:'shell'});}
   G.rings.push({x,y,l:.3,m:.3,c:'#ffa94d'});burst(x,y,'#ffa94d',8,220,.35);AU.sfx('hit');if(b)b.dead=1;};
 WPX.railFire=(L)=>{const dm=DMG.hit((8+.3*L)*tpDmg()*WP.fk()*(window.SC?SC.lk('rail',L):1)),w=10+.6*L;let n=0;
   for(const e of G.en){if(!WP.tgt(e)||e.x<P.x||Math.abs(e.y-P.y)>e.r+w)continue;WP.hurtE(e,dm,'rail');n++;burst(e.x,e.y,WPD.rail.c,4,160,.25);}
@@ -92,12 +92,12 @@ WPX.upd=function(dt){const ids=WP.eqIds(),k=WP.fk();
   if(ids.includes('well')){const L=WP.lvOf('well');for(let i=WS.orb.length-1;i>=0;i--){const o=WS.orb[i];o.t+=dt;o.x+=o.vx*dt;o.vx=Math.max(60,o.vx-120*dt);o.tk-=dt;
       for(const e of G.en){if(!WP.tgt(e)||e.type==='boss')continue;const dx=o.x-e.x,dy=o.y-e.y,d=Math.hypot(dx,dy);if(d<o.R&&d>4){const pull=Math.min(d,(1-d/o.R)*(window.CHO?CHO.wellPull:240)*dt);e.x+=dx/d*pull;e.y+=dy/d*pull;}}
       if(o.tk<=0){o.tk=.3;for(const e of G.en)if(WP.tgt(e)&&Math.hypot(e.x-o.x,e.y-o.y)<o.R*.6+e.r)WP.hurtE(e,(.4)*tpDmg()*k*(window.SC?SC.lk('well',L):1),'well');}
-      if(o.t>=o.life||o.x>W-20){WS.orb.splice(i,1);const dm=3.4*tpDmg()*k*(window.SC?SC.lk('well',L):1);for(const e of G.en)if(WP.tgt(e)&&Math.hypot(e.x-o.x,e.y-o.y)<o.R*.8+e.r)WP.hurtE(e,dm);
+      if(o.t>=o.life||o.x>W-20){WS.orb.splice(i,1);const dm=3.4*tpDmg()*k*(window.SC?SC.lk('well',L):1);for(const e of G.en)if(WP.tgt(e)&&Math.hypot(e.x-o.x,e.y-o.y)<o.R*.8+e.r)WP.hurtE(e,dm,'well');
         G.rings.push({x:o.x,y:o.y,l:.4,m:.4,c:WPD.well.c});burst(o.x,o.y,WPD.well.c,10,240,.4);AU.sfx('hit');}}}
   else WS.orb.length=0;
   if(ids.includes('flame')){const L=WP.lvOf('flame');WS.ft-=dt;WS.fa=Math.max(0,WS.fa-dt);
-    if(WS.ft<=0){WS.ft=.16;const R=110+4*L+(L>=3?10:0)+(L>=10?14:0),half=.5+.015*L+(L>=6?.06:0),dm=(.55+.025*L)*tpDmg()*k*(window.SC?SC.lk('flame',L):1);let any=false;
-      for(const e of G.en){if(!WP.tgt(e)||e.x<P.x)continue;const dx=e.x-(P.x+10),dy=e.y-P.y,d=Math.hypot(dx,dy);if(d<R+e.r&&Math.abs(Math.atan2(dy,dx))<half+Math.atan2(e.r,Math.max(20,d))){WP.hurtE(e,dm);any=true;if(Math.random()<.5)burst(e.x,e.y,WPD.flame.c,2,100,.2);}}
+    if(WS.ft<=0){WS.ft=.16;const R=110+4*L+(L>=3?10:0)+(L>=10?14:0)+(window.PFAR&&PFAR()?130:0),half=.5+.015*L+(L>=6?.06:0),dm=(.55+.025*L)*tpDmg()*k*(window.SC?SC.lk('flame',L):1);let any=false;
+      for(const e of G.en){if(!WP.tgt(e)||e.x<P.x)continue;const dx=e.x-(P.x+10),dy=e.y-P.y,d=Math.hypot(dx,dy);if(d<R+e.r&&Math.abs(Math.atan2(dy,dx))<half+Math.atan2(e.r,Math.max(20,d))){WP.hurtE(e,dm,'flame');any=true;if(Math.random()<.5)burst(e.x,e.y,WPD.flame.c,2,100,.2);}}
       if(any)WS.fa=.25;WS.R=R;WS.half=half;}}
   if(ids.includes('storm')){for(let i=WS.fld.length-1;i>=0;i--){const f=WS.fld[i],L=WP.lvOf('storm');f.t+=dt;f.x+=f.vx*dt;f.zt-=dt;
       if(f.t>=f.life||f.x<-40){WS.fld.splice(i,1);continue;}

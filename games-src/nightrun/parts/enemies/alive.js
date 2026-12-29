@@ -25,7 +25,7 @@ const AL=window.AL={
   maxX(){return window.HB&&HB.on()?HB.maxX(22):W-50;},
   /* FAR (new view ?shot=1, &dist=0 = off; owner, 29 Dec: "enemies way too close"): a foe comes out of the haze in FIN s instead of .5, the group keeps the shape of its table and sways as one body,
      a ram is told .7 s ahead and flies at half the speed, because the field is now 125 m deep in the picture */
-  FAR:!!(window.AVENUE&&AVENUE.DEEP),FIN:4.3,TOUGH:1.6,
+  FAR:!!(window.AVENUE&&AVENUE.DEEP),FIN:4.6,TOUGH:1.6,
   init(e,i){const k=this.k(e),v=e.wv;
     e.al={ph:'in',t:0,x0:e.x,y0:e.y,ax:v.sx,ay:v.sy,tx:v.sx,ty:v.sy,dur:k[6]+GR()*.25,arc:(GR()<.5?-1:1)*(40+GR()*50),
       ofs:((i%5)-2)*H*.11,rp:.9+GR()*.6,cd:.6+GR()*1.2,fs:0,ft:0,fn:0,dg:0,dgc:0,cc:1.2+GR()*1.5,w:GR()*6.28};
@@ -81,11 +81,12 @@ const AL=window.AL={
 if(RET.alive){   // off: no wrapper at all, the old game runs untouched
   /* enemy bullets 1.25x faster (not the boss's patterns) */
   { const e0=eb;eb=function(x,y,a,sp){const s=eb.src;if(AL.on()&&running&&!(s&&s.type==='boss'))sp*=AL.BK;e0.src=s;const n=G.eb.length;try{return e0.apply(this,[x,y,a,sp].concat([].slice.call(arguments,4)));}finally{e0.src=null;
-        if(AL.FAR&&AL.on()&&s&&s.type!=='boss')for(let i=n;i<G.eb.length;i++){const b=G.eb[i],k=(b.x-P.x-50)/1.25/Math.max(1,-b.vx);if(b.vx<0&&k<1){const q=Math.max(k,.45);b.vx*=q;b.vy*=q;}}}}; }   // FAR: no shot reaches me sooner than 1.25 s after one could see it
+        if(AL.FAR&&(AL.on()&&s||window.FRM&&FRM.on())&&!(s&&s.type==='boss'))for(let i=n;i<G.eb.length;i++){const b=G.eb[i],k=(b.x-P.x-50)/1.25/Math.max(1,-b.vx);if(b.vx<0&&k<1){const q=Math.max(k,.45);b.vx*=q;b.vy*=q;}}}}; }   // FAR: no shot reaches me sooner than 1.25 s after one could see it
   /* the charge tell: a red dashed line to the spot it will ram (draw.js' own charger line stays off: e.aimL=0) */
   { const d0=drawEnemy;drawEnemy=function(e,t){const r=d0.apply(this,arguments);const a=e.al;
       if(a&&a.ph==='tell'&&a.gx!=null){ctx.save();ctx.strokeStyle='#ff3040';ctx.globalAlpha=.75;ctx.lineWidth=2;ctx.setLineDash([7,6]);ctx.beginPath();ctx.moveTo(e.x,e.y);ctx.lineTo(a.gx,a.gy);ctx.stroke();ctx.restore();}
       return r;}; }
+  DRAW.marks.push(()=>{for(const e of G.en){const a=e.al;if(a&&a.ph==='tell'&&a.gx!=null){ctx.save();ctx.strokeStyle='#ff3040';ctx.globalAlpha=.75;ctx.lineWidth=2;ctx.setLineDash([7,6]);ctx.beginPath();ctx.moveTo(e.x,e.y);ctx.lineTo(a.gx,a.gy);ctx.stroke();ctx.restore();}}});   // deep view: the line a ram will take
   NR.on('runStart',()=>{AL.pv={x:P.x,y:P.y,vx:0,vy:0};AL.rams=0;});
   NR.on('tick',dt=>AL.tick(dt));
 }

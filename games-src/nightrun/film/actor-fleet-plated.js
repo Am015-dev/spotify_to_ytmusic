@@ -69,7 +69,7 @@ var FOES = (function () { 'use strict';
   // the wedge: point, shoulders, back; six sides
   Yard.prototype.wedge = function (L) { return this.hull(L.map(function (q) { var x = q[0], w = q[1], t = q[2], b = q[3]; return [x, [[t, w * .34], [(t + b) * .5 + (t - b) * .06, w], [b, w * .42], [b, -w * .42], [(t + b) * .5 + (t - b) * .06, -w], [t, -w * .34]]]; }), function (i, j) { return j === 1 || j === 3 || j === 2 ? SHELL : PAINT; }, { h: .05 }); };
   var two = function (f) { f(1); f(-1); }, z = function (s, p) { return [p[0], p[1], p[2] * s]; }, BL = function (K, s, a, b, c, d, th, o) { K.blade(z(s, a), z(s, b), z(s, c), z(s, d), th, o); },
-    red = function (x, y, zz, k) { return [x, y, zz, 2.6, .14, .04, k || .22]; }, PT = { c0: [.030, .037, .050], c1: [.022, .026, .033], c2: [.20, .018, .014], S0: 5.2 }, look = function (q) { return Object.assign({}, PT, q); };
+    red = function (x, y, zz, k) { return [x, y, zz, 2.6, .14, .04, k || .22]; }, FAR = on && Q.get('dist') !== '0', RUST = [.36, .036, .012], SULF = [.46, .085, .012], BONE = [.17, .19, .23], PT = { c0: FAR ? RUST : [.030, .037, .050], c1: FAR ? [.050, .034, .030] : [.022, .026, .033], c2: [.20, .018, .014], S0: 5.2 }, look = function (q) { return Object.assign({}, PT, FAR ? q && q.ram ? { c0: SULF } : q && q.gun ? { c0: BONE, c1: RUST } : {} : q); };   // the far view: small ones are rust red, who rams is orange, the heavy guns are pale steel with red plates
   var BODY = {
     drone: function (K) { var F = [];
       K.wedge([[3.1, .10, -.30, -.42], [1.6, .62, .28, -.52], [-.4, .86, .72, -.50], [-2.1, .50, .74, -.10]]);
@@ -82,32 +82,32 @@ var FOES = (function () { 'use strict';
       two(function (s) { K.part = s > 0 ? 1 : 2; BL(K, s, [1.6, .20, .30], [-2.4, .66, .30], [-1.1, 3.2, 2.7], [-1.7, 3.35, 2.75], .44, { bow: .35, slit: 1 });
         K.part = s > 0 ? 3 : 4; BL(K, s, [.6, -.62, .30], [-2.3, -.02, .34], [2.6, -2.5, 2.7], [2.2, -2.45, 2.8], .40, { bow: -.35, bare: 1 }); K.part = 0; K.box([2.4, .26, .24 * s], [.7, .06, .10], GLOW, { b: 0 }); F.push(K.jet([-2.5, .05, .40 * s], .30)); });
       K.dress([.2, .62, 0], [1, 0, 0], [0, 0, 1], [0, 1, 0], 1.5, .5);
-      return { flames: F, fcol: [2.3, .55, .1], lamps: [red(2.8, .26, 0)], own: [[2.8, .5, 0, .5, .05, .02], [-2.9, 0, 0, 1.2, .4, .06]], look: look({ c0: [.036, .034, .046] }) }; },
+      return { flames: F, fcol: [2.3, .55, .1], lamps: [red(2.8, .26, 0)], own: [[2.8, .5, 0, .5, .05, .02], [-2.9, 0, 0, 1.2, .4, .06]], look: look({ c0: [.036, .034, .046], ram: 1 }) }; },
     turret: function (K) { var F = [], i;
       K.wedge([[2.0, .46, .60, -.60], [.9, 1.0, 1.0, -.86], [-1.0, 1.0, 1.0, -.76], [-1.9, .5, .60, -.40]]);
       two(function (s) { K.part = s > 0 ? 1 : 2; BL(K, s, [1.7, -1.25, .30], [-.5, 1.35, .30], [.1, -.30, 4.5], [-.2, .15, 4.5], .52, { bow: .3, slit: 1 }); K.part = 0; K.box([3.2, .04, .17 * s], [2.7, .22, .13], SHELL, { b: .025 }); K.box([4.7, .04, .20 * s], [.5, .32, .16], TRIM, { b: .03 }); });
       K.lathe([1.9, .04, 0], [1, 0, 0], [[0, .42, SHELL], [.5, .36, TRIM], [.6, .24, DARK], [2.2, .13, DARK], [2.2, .01, DARK]], 12); for (i = 0; i < 6; i++) K.box([2.6 + i * .28, .04, 0], [.09, .38, .48], TRIM, { b: .02 }); K.box([3.2, .04, 0], [2.4, .05, .06], GLOW, { b: 0 });
       K.lathe([-.2, .92, 0], [0, 1, 0], [[0, .7, TRIM], [.16, .7, PAINT], [.24, .5, DARK], [.40, .34, SHELL], [.5, .16, TRIM], [.5, .01, TRIM]], 14); K.dress([-1.2, 1.0, 0], [1, 0, 0], [0, 0, 1], [0, 1, 0], .9, .7); [[.6, .5], [.6, -.5], [-1, 0]].forEach(function (p) { K.lathe([p[0], -.72, p[1]], [0, -1, 0], [[0, .34, SHELL], [.3, .30, TRIM], [.46, .22, BURNT], [.46, .18, EMBER], [.2, .12, ENGINE], [.2, .01, ENGINE]], 10); F.push([p[0], -1.1, p[1], .16]); });
      
-      return { flames: F, down: 1, fcol: [2, .8, .16], lamps: [red(4.95, .04, 0, .26)], own: [[2.8, .7, 0, .7, .07, .02], [0, -1.7, 0, 1.2, .45, .08]], look: look({ c0: [.037, .038, .046] }) }; },
+      return { flames: F, down: 1, fcol: [2, .8, .16], lamps: [red(4.95, .04, 0, .26)], own: [[2.8, .7, 0, .7, .07, .02], [0, -1.7, 0, 1.2, .45, .08]], look: look({ c0: [.037, .038, .046], gun: 1 }) }; },
     gunship: function (K) { var F = [];
       K.wedge([[3.6, .16, -.20, -.55], [2.0, .74, .44, -.74], [-.6, .98, .86, -.70], [-2.8, .60, .80, -.20]]);
       two(function (s) { K.part = s > 0 ? 1 : 2; BL(K, s, [2.2, -.10, .40], [-2.6, .95, .40], [.9, 1.10, 2.9], [-1.5, 1.75, 2.9], .56, { u: [0, .4, .75, 1], slit: 1 }); BL(K, s, [.92, 1.08, 2.86], [-1.52, 1.74, 2.86], [1.5, -.95, 5.3], [1.1, -.75, 5.35], .22, { bow: .3, bare: 1 });
         K.part = s > 0 ? 3 : 4; K.box([.6, .52, 2.85 * s], [2.5, .56, .62], SHELL, { b: .10 }); K.dress([.4, .82, 2.85 * s], [1, 0, 0], [0, 0, 1], [0, 1, 0], 1.4, .44); K.gun([1.7, .46, 2.72 * s], 1.8, .07); K.gun([1.7, .46, 3.0 * s], 1.8, .07); K.box([1.87, .74, 2.85 * s], [.05, .06, .44], GLOW, { b: 0 }); K.part = 0; F.push(K.jet([-2.9, .34, .42 * s], .32)); });
       K.box([2.35, .28, 0], [.34, .09, .84], GLOW, { b: 0 }); K.dress([.2, .86, 0], [1, 0, 0], [0, 0, 1], [0, 1, 0], 1.6, .6);
-      return { flames: F, fcol: [2.1, .75, .14], lamps: [red(2.6, .28, 0, .28)], own: [[2.9, .6, 0, .7, .07, .02], [0, 1.3, 0, .3, .03, .01]], look: look({ c0: [.026, .036, .056] }) }; },
+      return { flames: F, fcol: [2.1, .75, .14], lamps: [red(2.6, .28, 0, .28)], own: [[2.9, .6, 0, .7, .07, .02], [0, 1.3, 0, .3, .03, .01]], look: look({ c0: [.026, .036, .056], gun: 1 }) }; },
     dart: function (K) { var F = [];
       K.wedge([[4.4, .05, -.05, -.14], [1.6, .44, .34, -.34], [-1.0, .60, .54, -.36], [-2.6, .36, .46, -.12]]);
       two(function (s) { K.part = s > 0 ? 1 : 2; BL(K, s, [2.8, -.22, .18], [-2.5, .66, .24], [-2.5, 1.30, 3.0], [-3.1, 1.50, 3.05], .38, { bow: .12, slit: 1 }); K.part = 0; });
       K.box([1.9, .33, 0], [.6, .06, .26], GLOW, { b: 0 }); K.dress([-.6, .54, 0], [1, 0, 0], [0, 0, 1], [0, 1, 0], 1.2, .4); F.push(K.jet([-2.7, .18, 0], .34));
-      return { flames: F, fcol: [2.3, .6, .1], lamps: [red(2.3, .36, 0)], own: [[2.2, .7, 0, .4, .04, .02]], look: look({ c0: [.037, .032, .042] }) }; },
+      return { flames: F, fcol: [2.3, .6, .1], lamps: [red(2.3, .36, 0)], own: [[2.2, .7, 0, .4, .04, .02]], look: look({ c0: [.037, .032, .042], ram: 1 }) }; },
     carrier: function (K) { var F = [], i;
       K.wedge([[5.2, .20, -.25, -.60], [3.0, 1.0, .56, -.95], [0, 1.45, 1.10, -1.10], [-3.6, .95, 1.0, -.60]]);
       two(function (s) { K.part = s > 0 ? 1 : 2; BL(K, s, [2.8, -.65, .6], [-2.8, .80, .6], [1.6, -1.8, 5.9], [1.0, -1.5, 6.0], .66, { bow: .25, slit: 1 }); K.part = s > 0 ? 3 : 4; BL(K, s, [.4, .80, .5], [-3.6, 1.35, .5], [-3.0, 3.5, 3.9], [-3.6, 3.7, 3.95], .50, { slit: 1, bare: 1 });
         K.part = 0; K.box([3.3, .30, .46 * s], [.8, .10, .46], GLOW, { b: 0 }); K.gun([2.2, -.98, .5 * s], 2, .08); for (i = 0; i < 4; i++) K.dress([1.6 - i * 1.1, 1.0, .62 * s], [1, 0, 0], [0, 0, 1], [0, 1, 0], .95, .5); [.42, -.24].forEach(function (y) { F.push(K.jet([-3.8, y, .5 * s], .34)); }); });
       K.part = 5; K.wedge([[-.2, .36, 1.7, 1.0], [-1.0, .50, 2.0, 1.0], [-2.4, .36, 1.6, 1.0]]); K.box([-.04, 1.5, 0], [.14, .09, .56], GLOW, { b: 0 }); K.tube([[-1.4, 1.9, .2], [-1.7, 2.9, .2]], .02, DARK, 4);
      
-      return { flames: F, fcol: [2.1, .75, .14], lamps: [red(3.8, .3, .4, .3), red(3.8, .3, -.4, .3)], own: [[4, .6, 0, .9, .09, .03], [0, 1.9, 0, .4, .04, .01]], look: look({ c0: [.026, .034, .048] }) }; } };
+      return { flames: F, fcol: [2.1, .75, .14], lamps: [red(3.8, .3, .4, .3), red(3.8, .3, -.4, .3)], own: [[4, .6, 0, .9, .09, .03], [0, 1.9, 0, .4, .04, .01]], look: look({ c0: [.026, .034, .048], gun: 1 }) }; } };
   // K.loose: plates that go, kept apart until the end
   function body(kind) { var K = new Yard(97 + kind.length * 31 + kind.charCodeAt(0)), L = []; K.loose = function (f) { var o = K.o; K.o = []; K.part = LOOSE + L.length; f(); L.push(K.o); K.o = o; }; var r = BODY[kind](K); return finish(K.o, L, r); }
 
@@ -147,14 +147,16 @@ var FOES = (function () { 'use strict';
     if (OFF === 12) m.OC = new Float32Array(9);
     m.look = Object.assign({ g0: [3.8, .20, .06], g1: [3.2, 1.05, .2], hotx: [m.len * -.28, m.len * -.52], S0: 2.4 }, r.look); return m; }
 
+  // the 26 outermost points of a hull: its true outline for the measurements (avenue-game.js stat.box); the corners of its box stick out far beyond a tilted hull
+  function reach(v, n) { var o = []; for (var i = 0; i < 27; i++) { if (i === 13) continue; var d = [i % 3 - 1, (i / 3 | 0) % 3 - 1, (i / 9 | 0) - 1], b = -1e9, q = 0; for (var k = 0; k < n; k += 9) { var e = v[k] * d[0] + v[k + 1] * d[1] + v[k + 2] * d[2]; if (e > b) { b = e; q = k; } } o.push([v[q], v[q + 1], v[q + 2]]); } return o; }
   var kept = new WeakMap(), FIT = { drone: 1.7, charger: 1.6, turret: 1.65, carrier: 1.6, gunship: 1.65, dart: 1.6 }, NEW = { gunship: 'gunship', dart: 'dart', 'rich-gunship': 'gunship', 'rich-fk-diver': 'dart', drone: 'drone', 'rich-drone': 'drone', charger: 'charger', turret: 'turret', carrier: 'carrier', 'rich-carrier': 'carrier', 'rich-ecarrier': 'carrier' };
   function get(gl, old, D) { var all = kept.get(gl), key = D.m, m; if (!all) kept.set(gl, all = {}); if (all[key]) return all[key]; var i;
-    { if (!NEW[key]) { if (!old.v) { old = Object.assign({}, old, { v: MODELS.fleet(key, 1).v }); } m = worn(old, D); } else m = body(NEW[key]); var b = gl.createBuffer(); m.vao = gl.createVertexArray(); gl.bindVertexArray(m.vao); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, m.v, gl.STATIC_DRAW); for (i = 0; i < 3; i++) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 3, gl.FLOAT, false, 36, i * 12); } gl.bindVertexArray(null); m.skin = PLATED.skin(m.v, m.ends[0] * 9); m.v = null; }
+    { if (!NEW[key]) { if (!old.v) { old = Object.assign({}, old, { v: MODELS.fleet(key, 1).v }); } m = worn(old, D); } else m = body(NEW[key]); var b = gl.createBuffer(); m.vao = gl.createVertexArray(); gl.bindVertexArray(m.vao); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, m.v, gl.STATIC_DRAW); for (i = 0; i < 3; i++) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 3, gl.FLOAT, false, 36, i * 12); } gl.bindVertexArray(null); m.skin = PLATED.skin(m.v, m.ends[0] * 9); m.sup = reach(m.v, m.ends[0] * 9); m.v = null; }
     m.street = m.vao; m.kind = 'foe-' + key; m.kindOf = NEW[key] || ''; return all[key] = m; }
 
   // b = the memory actor-fleet.js keeps of this foe, t = now, hits = its hits, far = 0 near .. 1 where it comes out of the haze
   function row(gl, a, b, t, hits, far) { var m = get(gl, a.m, a.D); if (!m.plated) return a; var f = m.kindOf ? a.m.len / Math.max(m.len, m.box[2] * .8) * FIT[m.kindOf] : 1, L = m.look, near = 1 - far, x = Object.create(m), g = m.lost, i; hits.forEach(function (h) { if (!h.end && h.t > (b.hitT || -9)) { b.hitT = h.t; b.hitN = (b.hitN || 0) + 1; if (b.hitN % 2 === 0 && (b.off || (b.off = [])).length < g) b.off.push(h.t); } });
-    var hz = OFF === 11 ? 0 : far, k = 1 - .6 * hz, air = function (c) { return c.map(function (v, i) { return v * (1 - .5 * hz) + [.040, .052, .080][i] * hz; }); }, hero = OFF === 10 ? 0 : a.sq ? .43 : .49; x.look = Object.assign({}, L, { hero: hero, lift: a.D.boss ? 1.4 : 1.05, key: (OFF === 1 ? [0, 0, 0] : [2.5, 2.9, 3.6]).map(function (v) { return v * k; }), c0: air(L.c0), c1: air(L.c1), c2: air(L.c2), g0: OFF === 12 ? [0, 0, 0] : (L.g0 || [3.8, .20, .06]).map(function (v) { return v * (.8 + .5 * far); }) }); if (OFF === 6) x.look.SVP = new Float32Array(16); if (OFF === 2) x.look.S0 = 400;
+    var hz = OFF === 11 ? 0 : far * (FAR ? .45 : 1), k = 1 - .6 * hz, air = function (c) { return c.map(function (v, i) { return v * (1 - .5 * hz) + [.040, .052, .080][i] * hz; }); }, hero = OFF === 10 ? 0 : a.sq ? .43 : .49; x.look = Object.assign({}, L, { hero: hero, lift: a.D.boss ? 1.4 : 1.05, key: (OFF === 1 ? [0, 0, 0] : [2.5, 2.9, 3.6]).map(function (v) { return v * k; }), c0: air(L.c0), c1: air(L.c1), c2: air(L.c2), g0: OFF === 12 ? [0, 0, 0] : (L.g0 || [3.8, .20, .06]).map(function (v) { return v * (.8 + .5 * far); }) }); if (OFF === 6) x.look.SVP = new Float32Array(16); if (OFF === 2) x.look.S0 = 400;
     // the picture models of the owner's art lie on their side by base; a body of ours stands upright
     if (NEW[a.D.m] && a.D.baseP) a = Object.assign({}, a, { R: ACTORS.mul(a.R, ACTORS.rx(a.D.baseP)) });
     // torn plates: the newest still flies (its part turns round a point beside the body), older ones are no longer drawn

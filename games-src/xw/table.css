@@ -305,4 +305,19 @@ html:has(#bfban:not([hidden]) [data-keep]) #tags{visibility:hidden}
 html.bf-wide .ph-ctl{right:auto!important;left:calc(16.5% + 12px)}
 /* near camera (film-near.js): what is drawn on the table belongs to the high view only */
 .xnear #bfsvg,.xnear #bfl,.xnear #tags>:not(.pop){visibility:hidden}
-.xnear.bf-wide #bfdice{left:calc(16.5% + 10px)!important;right:auto!important}
+/* laptop, near: the dice lie as one low strip on the bar, so that both ships stay free */
+html.xnear.bf-wide #bfdice,html.xnear.bf-wide #bfdice.slim{left:50%!important;right:auto!important;top:auto!important;bottom:calc(var(--nbar,116px) + 6px)!important;transform:translateX(-50%);width:max-content!important;max-width:64%!important;grid-template-columns:auto auto;column-gap:26px;row-gap:2px;padding:6px 16px!important}
+html.xnear.bf-wide #bfdice .bfd-r{grid-template-columns:auto auto!important}html.xnear.bf-wide #bfdice .bfd-out{grid-column:1/-1;margin:0;padding:2px 0 0}html.xnear.bf-wide #bfdice .dice{flex-wrap:nowrap;min-height:0}html.xnear.bf-wide #bfdice :is(.die,.die svg){width:36px!important;height:39px!important}
+/* phone, near: the bar is only as high as words and dice need */
+html.xnear.bf.bf-play:not(.bf-wide) #bfbar{top:calc(100% - var(--nbar,290px))}
+.xname{position:absolute;left:0;top:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .15s;font:700 16px/1 "Exo 2",sans-serif;padding:6px 10px;border-radius:8px;background:rgba(8,11,22,.78);border-bottom:2px solid;white-space:nowrap}.xname.y{color:#9cc6ff}.xname.e{color:#ff9aa6}.xname.e2{color:#8fe6ae}
+/* why there are more dice than the card says */
+.bfd-r .why{display:block;font:700 14px/1.1 "Exo 2",sans-serif;font-style:normal;color:#ffd27a;margin-top:2px}
+/* the new look: the ship on its card stands in the light and the colour of its side, as on the board */
+.xwf #bfside .scard img{aspect-ratio:2/1;padding:4px;box-sizing:border-box;background:radial-gradient(ellipse at 50% 45%,#2f5fae,#12234a 75%);filter:none}
+.xwf #bfside section.e .scard img{background:radial-gradient(ellipse at 50% 45%,#9a3440,#3a1420 75%)}
+.xwf #bfside section.e2 .scard img{background:radial-gradient(ellipse at 50% 45%,#2f7d50,#123322 75%)}
+.xwf #bfside .scard.dead img{filter:grayscale(1)}
+.bfd-out .eyes{display:block;font:600 14px/1.25 "Exo 2",sans-serif;color:#dfe3f2;margin-top:2px}
+/* near: the result is told when the shot has landed */
+.xwait #bfhint,.xwait #bfdice .bfd-out{visibility:hidden}
