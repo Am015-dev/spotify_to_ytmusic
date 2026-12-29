@@ -40,7 +40,7 @@ open(os.path.join(D, 'rumpus-cup.html'), 'w', encoding='utf-8').write(out)
 open(os.path.join(D, 'x.js'), 'w', encoding='utf-8').write('\n'.join(re.findall(r'<script[^>]*>(.*?)</script>', out, re.S)))
 # the test page: the same page with saves of its own and the fault box. python3 build.py --lamp
 if '--lamp' in sys.argv:
-    q = out.replace('media/', '../../rumpus-cup/media/').replace("'models/", "'../../rumpus-cup/models/"); live = rd(os.path.join(OUT, 'index.html')); q = q.replace('</head>', '<style>' + ''.join(re.findall(r"@font-face\{font-family:'Alegreya Sans'[^}]*\}", live)) + '</style>\n</head>', 1)
+    q = out.replace('media/', '../../rumpus-cup/media/').replace("'models/", "'../../rumpus-cup/models/"); live = rd(os.path.join(SP, '..', 'games', 'rumpus-cup', 'index.html')); q = q.replace('</head>', '<style>' + ''.join(re.findall(r"@font-face\{font-family:'Alegreya Sans'[^}]*\}", live)) + '</style>\n</head>', 1)
     mk = rd(os.path.join(SP, 'scripts', 'make-test-pages.py')); own = re.search(r"^HEAD = '(.*)'$", mk, re.M).group(1) + '<script>' + rd(os.path.join(SP, 'scripts', 'test-report.js')) + '</script>'; q = q.replace('<meta charset="utf-8">', '<meta charset="utf-8">' + own, 1); assert own in q
     open(os.path.join(T, 'index.html'), 'w', encoding='utf-8').write(q); print('rumpus-lamp', len(q.encode()), 'bytes,', len(d['f']), 'figures,', sum(os.path.getsize(p) for p in art) // 1024, 'KB pictures')
 print('rumpus-cup.html', len(out.encode()), 'bytes; stage3d.js', len(lazy.encode()), 'bytes;', len(pics), 'stills')
