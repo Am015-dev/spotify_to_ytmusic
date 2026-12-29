@@ -61,3 +61,5 @@
 .lamp .offer .nm.long{font-size:12.5px;letter-spacing:-.04em}.lamp .own{font-size:12.5px}
 /* no card of the rival seen yet: one line of words, not a narrow column over the cards */
 .lamp .knw.none>b{width:auto;flex:1}
+/* small numbers: 13 px at least, the first one inside the screen */
+.lamp .knw u{font-size:13px}@media(max-width:899px){.lamp [data-step=pick] .offer .slab:first-child .disc{translate:4px 0}}
