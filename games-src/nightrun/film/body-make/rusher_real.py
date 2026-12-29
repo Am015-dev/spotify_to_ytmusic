@@ -1,8 +1,8 @@
 """The knife man after his drawing: green hoodie with the hood on his back, headband with a plate, respirator at the throat, one harness, elbow shells, cargo trousers, low boots, tattooed bare hands."""
 from real import *
-from people import head,locks,hands
+from people import locks,hands
 def rusher():
-    m=Man();m.q=.41;GREEN=(66,92,48);PANT=(48,54,54);DARK=(40,44,46);WEB=(32,34,36);ch=one(CH)
+    m=Man();m.q=.40;GREEN=(66,92,48);PANT=(48,54,54);DARK=(40,44,46);WEB=(32,34,36);ch=one(CH)
     H1=[(-.115,1.42,.085),(-.03,1.500,.095),(.055,1.475,.100),(.115,1.38,.105),(.140,1.27,.108),(.130,1.17,.125),(.06,1.09,.170),(-.05,1.08,.170),(-.135,1.12,.110)]
     breeches(m,PANT,5600,12,1.0,.010,1.1);laced(m,DARK,(20,22,23),1700,.245,1.04,(96,100,98));knee(m,(76,90,96),460);cargo(m,(52,58,58),(44,50,50))
     # socks or gaiters over the low boots
@@ -14,7 +14,7 @@ def rusher():
     for s in(1,-1):seam(m,F,[(.15,1.035,.112*s),(.15,1.095,.076*s)],(40,56,30),wc,.0026)
     for s in(1,-1):sr=[(m.S+m.a*.012+X*.079*np.cos(t)+m.Z*.079*np.sin(t))*A(1,1,s) for t in np.linspace(-1.9,3.6,16)];seam(m,F,sr,(42,58,32),wc,.0028)
     hands(m,(212,160,134),None,1.02,.55,900)
-    f,H,FH=head(m,dict(jaw=.88,chin=.98,nose=1.0,gaunt=-.25,browt=.34),(216,164,136),3400,1.04,brow=(74,58,36),iris=(70,100,90),stub=.14)
+    f,H,FH=visage(m,dict(jaw=.90,chin=.95,nose=.92,gaunt=.5),(208,156,128),4300,1.04,brow=(74,58,36),iris=(70,100,90),stub=.14)
     C=hc(0,0,0);slack=slackhood(m,GREEN,2300)
     for s in(1,-1):m.line(F,[(.10,1.455,.040*s),(.13,1.38,.034*s),(.15,1.29+.02*s,.036*s)],.0028,ch,(150,150,136),CLOTH,.025,1.5);e=on_skin(F,[(.15,1.285+.02*s,.036*s)],.003)[0];m.add('tip',lambda p,e=e:cone(p,e,e-Y*.014,.0036,.0036),e-.025,e+.015,.0045,30,ch,(130,134,130),METAL)
     locks(m,H,FH,tufts(8,150,3.8,7.4,lambda d:(.75+.5*d[0],.55+.45*d[1],.75*d[2]) if d[1]>.12 else (-.45,-.8,.35*d[2]),.95,lambda d:d[1]<.30 and d[0]>-.30,.75),(128,108,72),3300,base=SCALP,k=.18,h=.0040)
@@ -22,7 +22,6 @@ def rusher():
     over(m,H(bf),'plate',H(lambda p:np.maximum(np.maximum(np.abs(p[:,1]-6.0)-1.35,np.abs(p[:,2]-1.0)-3.5),4.-p[:,0])),.0045,hc(3,3,-6),hc(12,9,8),.0044,300,one(HD),(104,140,136),METAL)
     kn=H(lambda p:U(egg(p,(-11.0,4.3,0),(1.2,1.3,1.5)),U(cone(p,(-11.2,4.,.5),(-14.,-.5,2.2),.55,1.0),cone(p,(-11.2,4.,-.5),(-13.4,-1.8,-1.4),.55,1.0),.2),.3));m.add('band',kn,hc(-17,-5,-4),hc(-8,8,5),.0052,260,one(HD),(38,60,58),CLOTH)
     TAT=(70,88,92)
-    lids(m,f)
     for P in([hc(1,-6,7),hc(.5,-8.5,6.6),hc(1.6,-11,6.2)],[hc(2.4,-6.5,6.6),hc(2,-9,6.2),hc(3,-10.8,5.6)],[hc(5.6,-1.4,6),hc(5.2,-2.6,6)],[hc(6.3,-1.6,5.6),hc(5.9,-2.6,5.7)]):scar(m,f,P,TAT,.0016)
     scar(m,f,[hc(7.5,-3.2,-4),hc(6.5,-5.6,-4.6)])
     # respirator: rubber mask with two ribbed filters and a strap round the neck

@@ -1,8 +1,8 @@
 """Kai as in his drawings, for a camera two metres behind him: short wet jacket with a high collar and piping, hood out of the collar, rucksack, holster on thigh straps, knee shells, laced boots."""
 from real import *
-from people import head,locks,gun,hands
+from people import locks,hands
 def kai():
-    m=Man();m.q=.525;TEAL=(70,255,205);NAVY=(40,52,72);PANT=(62,64,56);DARK=(32,34,40);WEB=(30,32,36)
+    m=Man();m.q=.50;TEAL=(70,255,205);NAVY=(40,52,72);PANT=(62,64,56);DARK=(32,34,40);WEB=(30,32,36)
     S=[(-.105,1.43,.095),(-.03,1.500,.100),(.055,1.475,.105),(.115,1.385,.110),(.140,1.28,.116),(.132,1.17,.135),(.06,1.10,.172),(-.05,1.095,.170),(-.135,1.13,.120)]
     TP=lambda y:[m.J+A(.085*np.cos(t),y+.030*np.cos(t),.082*np.sin(t)) for t in np.linspace(0,2*np.pi,13)]
     thigh=lambda q:sum(press(q,TP(y),.015,.0055) for y in(-.115,-.200))*(q[:,2]>0)
@@ -11,7 +11,7 @@ def kai():
     tr=[(.915,0,.124,.134,.178),(.935,0,.134,.144,.188),(.965,0,.146,.152,.198),(1.0,.002,.148,.148,.196),(1.05,.003,.144,.136,.184),(1.14,.004,.134,.120,.168),(1.24,.004,.136,.122,.174),(1.33,.002,.132,.124,.180),(1.40,-.004,.116,.118,.170),(1.45,-.012,.094,.104,.130),(1.49,-.014,.082,.090,.094),(1.515,-.014,.076,.082,.084)]
     sl=[(0,.076,.079,.072),(.07,.074,.077,.072),(.16,.068,.070,.066),(.25,.064,.067,.063),(.30,.064,.064,.062),(.38,.064,.065,.062),(.44,.064,.066,.062),(.475,.060,.061,.058),(.495,.048,.048,.047),(.515,.040,.040,.040)]
     throat=lambda p,d:cut(d,np.maximum(np.abs(p[:,2])-.052*ss(1.33,1.47,p[:,1]),np.maximum(1.33-p[:,1],.030-p[:,0])),.004)
-    F=jacket(m,NAVY,tr,sl,8800,1,LEATHER,strap=S,heavy=1.55,cutaway=throat);m.add('shirt',lambda p:np.maximum(loft(p,[(y,x,a-.013,b-.013,z-.013) for y,x,a,b,z in tr],2.35),np.maximum(.02-p[:,0],1.30-p[:,1])),(0,1.28,-.1),(.17,1.53,.1),.011,200,one(CH),(38,42,46),CLOTH);wc=m.wC;F0=m.fS;hem=HEM
+    F=jacket(m,NAVY,tr,sl,8800,1,CLOTH,strap=S,heavy=1.55,cutaway=throat);m.add('shirt',lambda p:np.maximum(loft(p,[(y,x,a-.013,b-.013,z-.013) for y,x,a,b,z in tr],2.35),np.maximum(.02-p[:,0],1.30-p[:,1])),(0,1.28,-.1),(.17,1.53,.1),.011,200,one(CH),(38,42,46),CLOTH);wc=m.wC;F0=m.fS;hem=HEM
     HE=ribhem(m,(30,38,52),(.133,.142,.188),.896,.024);cu=ribcuff(m,(30,38,52))
     hands(m,(206,152,122),(30,32,38),1.0,.55,900)
     for s in(1,-1):   # glove: strap with a plate, a pad on every knuckle
@@ -20,8 +20,8 @@ def kai():
     # the collar: high, stiff, lined, open in front, folded outwards at its rim
     def colr(p,o,i,tp=0):
         y=p[:,1]-1.440;r=np.hypot((p[:,0]+.012),p[:,2]*.97);t=np.arctan2(np.abs(p[:,2]),p[:,0]+.012);fl=.090+.16*np.clip(y,0,.12)+.10*np.clip(y-.07,0,1);top=.108+.014*np.cos(t)-tp;return np.maximum(np.maximum(np.maximum(r-fl-o,fl+i-r),np.maximum(-y-.005,y-top)),(.46-t+1.2*np.clip(y,0,1))*.10)
-    cl=lambda p:colr(p,.0065,-.0065)+lump(p,16,9)*.0012;m.add('collar',cl,(-.17,1.42,-.16),(.15,1.58,.16),.0066,1300,one(CH),NAVY,LEATHER)
-    f,H,FH=head(m,dict(jaw=.86,chin=.88,nose=.72,gaunt=-.75,browt=.30,browup=.12),(214,160,130),3200,.95,brow=(30,28,30),iris=(38,70,72))
+    cl=lambda p:colr(p,.0065,-.0065)+lump(p,16,9)*.0012;m.add('collar',cl,(-.17,1.42,-.16),(.15,1.58,.16),.0066,1300,one(CH),NAVY,CLOTH)
+    f,H,FH=visage(m,dict(jaw=.92,chin=.92,nose=.86),(206,150,120),4300,.95,brow=(30,28,30),iris=(38,70,72))
     ho=lambda p:p-A(.012,1.655,0);K=Folds()
     for s in(1,-1):
         for Pt,q in((((.045,-.060,.110),(-.03,-.052,.116),(-.10,-.018,.075)),.0100),(((.02,-.112,.10),(-.06,-.100,.092),(-.115,-.070,.03)),.0110),(((.080,.050,.100),(.02,.080,.095),(-.03,.075,.095)),.0065),(((-.03,.045,.108),(-.085,.020,.085),(-.125,-.035,.030)),.0080)):K.add([(A(v)+A(.006*s,.011*s*(q*100-.8),0))*A(1,1,s) for v in Pt],.0125,q*(1.15 if s>0 else .8),(0,1,.2*s),.8)
@@ -80,4 +80,4 @@ def kai():
     for y in(-.115,-.200):Q=TP(y);over(m,P0,'thighstrap',lambda p,Q=Q:np.maximum(path(p,Q,[.0125]*len(Q)),.004-p[:,2]),.0075,J+A(-.13,y-.06,-.13),J+A(.13,y+.06,.13),.0060,360,tl,WEB,LEATHER);g_=on_skin(P0,[J+A(.075,y+.028,.035)],.0095)[0];buckle(m,g_,(-.4,0,1),(0,1,0),.0150,.0150,(112,116,122),tl)
     hb=lambda p:cut(U(box(p,J+A(.0,-.155,.106),(.036,.082,.0185),rot(4),.010),box(p,J+A(.0,-.060,.100),(.014,.060,.006),None,.004),.008),box(p,J+A(.004,-.085,.108),(.024,.05,.0125),rot(4),.004),.003);m.add('holster',hb,J+A(-.06,-.26,.05),J+A(.06,.03,.15),.0056,560,tl,(36,38,44),LEATHER)
     over(m,lambda p:box(p,J+A(.0,-.155,.106),(.036,.082,.0185),rot(4),.010),'web',lambda p:np.abs(p[:,1]-J[1]+.130)-.008,.0040,J+A(-.06,-.15,.08),J+A(.06,-.11,.15),.0052,90,tl,WEB,LEATHER)
-    gun(m,(58,66,80),0);return m.done(nod=5)
+    pistol(m,1.08,(52,58,68),1500);return m.done(nod=5)

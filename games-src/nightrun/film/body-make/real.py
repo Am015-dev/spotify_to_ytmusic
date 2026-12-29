@@ -77,14 +77,14 @@ def slackhood(m,c,n,k=1.,seed=60,stuff=CLOTH):   # the hood lies on his back: a 
         return d+s+tuck(p,[(-.150,1.480,-.10),(-.168,1.452,-.02),(-.155,1.462,.09)],(0,-.018,0),.010,.0085)+tuck(p,[(-.13,1.44,.115),(-.165,1.405,.05),(-.168,1.385,-.03)],(0,-.018,0),.010,.0070)+tuck(p,[(-.12,1.41,-.112),(-.160,1.365,-.06),(-.158,1.345,.01)],(0,-.016,0),.009,.0065)+tuck(p,[(.03,1.49,.09),(-.04,1.47,.12),(-.10,1.44,.10)],(0,-.014,0),.007,.007)+tuck(p,[(.02,1.50,-.09),(-.05,1.485,-.12),(-.11,1.46,-.095)],(0,-.014,0),.007,.007)
     m.add('hoodback',f,(-.22,1.29,-.18),(.13,1.58,.18),.0078,n,one(CH),c,stuff);return f
 def lids(m,F,n=1):   # a fold over each eye and the shadow line under it
-    for s in(1,-1):m.line(F,[hc(8.0,1.55,1.6*s),hc(8.1,1.75,3.*s),hc(6.9,1.35,4.7*s)],.0011,one(HD),(120,78,66),SKIN,.008,.6)
+    for s in(1,-1):pass;m.line(F,[hc(8.0,1.55,1.6*s),hc(8.1,1.75,3.*s),hc(6.9,1.35,4.7*s)],.0011,one(HD),(120,78,66),SKIN,.008,.6)
 # ---------- a true little picture: a camera in metres, one hard warm lamp with shadow, cold sky, cloth with weave and wet. NOT the game's picture: only to judge the shape
 def nz3(p,f,seed):
     q=p*f+seed*17.3;i=np.floor(q).astype(np.int64);u=q-i;u=u*u*(3-2*u);o=0
     for c in range(8):
         k=[(c>>j)&1 for j in range(3)];H=(i[:,0]+k[0])*374761393+(i[:,1]+k[1])*668265263+(i[:,2]+k[2])*2147483647;H=(H^(H>>13))*1274126177;v=((H^(H>>16))&0xffff)/65535.;o=o+v*np.prod([u[:,j] if k[j] else 1-u[:,j] for j in range(3)],0)
     return o
-ROUGH={0:.62,1:.36,2:.40,3:.50,4:.42,5:.75,6:.25,7:.5,8:.10}
+ROUGH={0:.70,1:.46,2:.40,3:.50,4:.42,5:.75,6:.25,7:.5,8:.10}
 def photo(m,yaw,k='stand',dist=2.,at=(0,.93,0),fov=52,w=480,h=760,pitch=6,key=(.55,.62,.35),clay=False,real=True,s=2,warm=(1.,.62,.30),cold=(.30,.44,.85),power=1.):
     from lib import raster
     P,N=pose_of(m,stance(m,k));P=P-A(0,P[:,1].min(),0);R=rot(0,0,pitch)@rot(0,-yaw,0);ce=A(at);P=(P-ce)@R.T;N=N@R.T;W,H=w*s,h*s;fo=H/2/np.tan(np.radians(fov/2));z=dist-P[:,2];S=np.stack([W/2+P[:,0]/z*fo,H/2-P[:,1]/z*fo,1/z],1)
@@ -160,8 +160,11 @@ def breeches(m,c,n,seed=2,wide=1.,baggy=.006,heavy=1.,h=.0085,boot=.335,extra=No
     C=Folds();H=heavy;R=lambda t:.07
     for s in(1,-1):
         M=A(1,1,s);J,K=m.J*M,m.K*M;b1,b2=a1*M,a2*M
-        round_tube(C,J,b1,X,R,[(.075,.035,4,10,50,100,.045,.0105,.0085*H),(.085,.045,5,185,45,115,.040,.0110,.0100*H),(.20,.06,5,60,170,95,.045,.0115,.0068*H),(.31,.045,5,180,70,110,.030,.0100,.0080*H),(L-.045,.030,4,0,60,110,.026,.0095,.0085*H)],seed*10+s,s)
-        round_tube(C,K,b2,X,R,[(-.005,.035,5,180,40,140,.022,.0090,.0105*H),(.050,.025,3,0,70,130,.020,.0095,.0085*H),(.115,.040,7,90,180,170,.020,.0095,.0112*H),(.160,.028,6,200,180,170,.014,.0085,.0105*H)],seed*10+4+s,s)
+        round_tube(C,J,b1,X,R,[(.075,.035,3,10,50,75,.085,.0110,.0085*H),(.090,.050,4,185,45,85,.080,.0115,.0100*H),(.20,.07,4,60,170,65,.110,.0120,.0066*H),(.31,.050,4,180,70,75,.075,.0105,.0080*H),(L-.045,.030,3,0,60,80,.060,.0100,.0080*H)],seed*10+s,s)
+        round_tube(C,K,b2,X,R,[(-.005,.035,4,180,45,95,.050,.0090,.0105*H),(.050,.030,2,0,70,80,.070,.0100,.0080*H),(.110,.045,6,90,180,85,.065,.0105,.0110*H),(.160,.024,5,200,180,95,.035,.0090,.0100*H)],seed*10+4+s,s)
+        rr=np.random.RandomState(seed*10+7+s)   # long pulls down the leg
+        for o_,b_,t0,t1,g in((J,b1,.10,.32,150),(J,b1,.14,.38,215),(J,b1,.08,.30,70),(J,b1,.16,.36,-35),(K,b2,.03,.15,120),(K,b2,.02,.14,235),(K,b2,.05,.16,20)):
+            f=np.radians(g+30*rr.randn()*.5);Zb=np.cross(b_,X);Zb=Zb if Zb[2]*s>0 else -Zb;tw=.5*rr.randn();C.add([o_+b_*(t0+(t1-t0)*u)+(X*np.cos(f+tw*u)+Zb*np.sin(f+tw*u))*.07 for u in np.linspace(0,1,6)],.0125,.0080*H,-X*np.sin(f)+Zb*np.cos(f),.8)
         for P in(((.112,.915,.020),(.100,.872,.060),(.060,.835,.115)),((.106,.880,.012),(.092,.830,.052),(.070,.780,.095)),((-.125,.845,.030),(-.115,.806,.080),(-.060,.800,.140)),((-.118,.815,.020),(-.105,.772,.070),(-.050,.765,.130)),((-.060,.900,.130),(-.02,.860,.150),(.05,.850,.140))):C.add([A(q)*M for q in P],.0110,.0090*H,(0,1,0),.55)
         C.add([J+A(.02,-.04,.09*s),J+A(0,-.2,.085*s),K+A(0,.09,.066*s)],.0038,.0036,(1,0,0),.12)   # side seam
     C.add([(-.13,.96,.0),(-.13,.88,.0),(-.09,.80,.0),(-.03,.785,.0)],.0065,.0085,(0,0,1),.3);snap(C,F0)
@@ -228,3 +231,54 @@ def cargo(m,c,c2,n=360,sides=(1,-1)):   # a bellows pocket on the thigh with a f
 def one(b):return lambda v:(b,b,1.)
 def scar(m,F,P,c=(150,84,74),r=.0013,b=HD):m.line(F,P,r,one(b),c,SKIN,.008,1.1)
 def hc(x,y,z,hs=1.04):return A(.012,1.655,0)+A(x,y,z)*.01*hs   # centimetres of the head -> metres
+
+# ---------- a head: soft anatomy instead of planes; centimetres round the middle between the ears, x ahead
+def skull(o):
+    jaw=o.get('jaw',1.);ch=o.get('chin',1.);wi=o.get('wide',1.);no=o.get('nose',1.);age=o.get('age',0.);ga=o.get('gaunt',0.);lp=o.get('lips',1.)
+    def F(p):
+        q=side(p);S=egg
+        d=S(p,(-1.2,3.4,0),(9.4,8.4,7.4));d=U(d,loft(p,[(-10.6,3.4,3.6,3.2,2.2*jaw),(-9.2,3.0,4.7,3.8,3.6*jaw),(-7.,2.6,5.0,4.4,4.8*jaw),(-4.5,2.2,5.35,4.8,5.7*wi),(-2.,1.8,5.7,5.,6.25*wi),(1.,1.4,6.3,5.,6.45*wi),(4.,.9,7.3,5.,6.5),(7.,.2,6.4,5.,5.9)],2.05),2.2)
+        d=U(d,path(q,[A(-1.0,-3.2,5.5*wi),A(.6,-6.6,5.0*jaw),A(6.2,-9.6,1.6*jaw)],[1.0,1.2,1.3],1.),2.0);d=U(d,S(p,(7.0,-9.4,0),(1.65*ch,1.45,1.9*jaw)),1.6)
+        d=U(d,S(q,(5.1,-1.9,4.15*wi),(2.0,1.75,1.7),rot(0,-32,0)),2.0);d=U(d,path(q,[A(5.4,-.9,4.9*wi),A(2.4,-.5,6.0*wi),A(-.6,.1,6.5*wi)],[.75,.75,.5],.8),1.3)                # cheek and its bone
+        d=cut(d,S(q,(4.2,-4.9,6.5*wi),(2.8,2.2,1.1+.5*ga)),2.4);d=U(d,S(q,(6.1,-4.6,2.8),(1.5,1.7,1.5)),1.8)                                                       # under it, and round the mouth
+        d=U(d,path(q,[A(7.75,2.35,.9),A(7.75,2.95,2.9),A(5.7,2.7,5.2)],[.55,.80,.60],.5),1.3);d=cut(d,S(q,(8.5,.70,3.05),(1.9,1.25,1.9)),1.1)                     # brow, eye hollow
+        d=U(d,cone(p,(7.7,2.2,0),(8.95+.7*no,-1.9,0),.52,.80*no),1.05);d=U(d,S(p,(9.1+.75*no,-2.45,0),(1.05*no,.85*no,.95*no)),.5);d=U(d,S(q,(8.55+.3*no,-2.85,1.15*no),(1.05,.72,.62)),.40);d=cut(d,S(q,(9.0+.35*no,-3.55,.62),(.62,.42,.34)),.22)   # nose, wings, nostrils
+        d=d+.16*np.exp(-(p[:,2]/.32)**2-((p[:,1]+4.35)/.6)**2)*(p[:,0]>6)                                                                                          # groove over the lip
+        d=U(d,S(q,(7.75,-5.35,.62),(.95,.48*lp,1.35),rot(0,-16,7)),.45);d=U(d,S(p,(7.6,-6.45,0),(1.0,.58*lp,1.65)),.5);d=d+.40*np.exp(-((p[:,1]+5.86-.10*np.exp(-(p[:,2]/.55)**2)+.035*p[:,2]**2)/.26)**2-(p[:,2]/2.45)**6)*(p[:,0]>5.);d=cut(d,S(p,(9.0,-7.75,0),(1.2,.5,1.7)),.7)
+        d=d+(.10+.22*age)*np.exp(-(path(q,[A(8.0,-3.0,1.9),A(7.4,-4.7,2.75),A(6.6,-6.2,3.0)],[0,0,0])/.30)**2)+(.06+.18*age)*np.exp(-(path(q,[A(7.4,-.95,1.7),A(7.3,-1.5,2.9),A(6.4,-1.3,4.2)],[0,0,0])/.28)**2)+.20*age*np.exp(-(path(q,[A(8.6,2.0,.45),A(8.6,3.5,.55)],[0,0])/.22)**2)
+        E=q-A(6.05,.42,3.12);R=np.linalg.norm(E,axis=1);up=.33-.075*(E[:,2]+.1)**2-.02*E[:,2]-E[:,1];lo=E[:,1]+.42-.075*E[:,2]**2;L1=np.maximum(np.maximum(R-1.50,1.28-R),np.maximum(up,-E[:,0]-.2));L2=np.maximum(np.maximum(R-1.43,1.28-R),np.maximum(lo,-E[:,0]-.2));d=U(d,L1,.22);d=U(d,L2,.30)                                       # two lids that lie round the ball
+        d=cut(d,np.maximum(np.maximum(R-1.62,-up),np.maximum(-lo,-E[:,0]+.35)),.06)
+        d=d+.14*np.exp(-(path(q,[A(7.7,1.55,1.75),A(7.75,1.85,3.0),A(6.7,1.45,4.6)],[0,0,0])/.22)**2)                                                               # fold over the lid
+        e=(q-A(-1.6,-.1,6.9*wi))@rot(-10,-24,0);ea=S(e,(0,0,0),(1.75,3.1,.62));ea=cut(ea,S(e,(.15,.25,.75),(1.15,2.2,.62)),.2);ea=U(ea,path(e,[A(.9,-.9,.35),A(-.5,-1.1,.4),A(-.7,.6,.4),A(.3,1.3,.35)],[.22,.26,.26,.18],.1),.15);d=U(d,ea,.35)                                 # ear with its inner ridge
+        d=U(d,path(p,[A(-2.4,-5.,0),A(-3.4,-14.5,0)],[4.9*(.75+.25*jaw),5.7],0),1.8);d=U(d,path(q,[A(-2.4,-3.8,5.1),A(1.4,-13.,1.5)],[.75,.95]),1.8);d=U(d,S(p,(2.2,-10.6,0),(1.0,1.2,.9)),1.2);return d
+    return F
+def visage(m,o,skin,n,hs=.96,brow=(40,30,26),iris=(40,46,50),stub=0.,lash=(26,18,16)):
+    F0=skull(o);c=A(.012,1.655,0);H=head_at(hs);F=H(F0);L=lambda v:(v-c)/(.01*hs);g=lambda q,a,r:np.exp(-(((q-A(a))/A(r))**2).sum(1))
+    def paint(v,n_):
+        q=side(L(v));k=1-.22*g(q,(7,.4,3.1),(3,1.5,2.0))-.30*g(q,(8,-5.9,0),(3,.8,2.0))-stub*(.75+.5*(lump(L(v),1.1,5)*.5))*ss(-3.4,-5.6,q[:,1])*ss(-1.5,2,q[:,0])*ss(-12.5,-9.8,q[:,1])*(1-.6*g(q,(8,-5.9,0),(3,1.,2.2)));return np.clip(k+.05*lump(L(v),.35,6),.2,1.2)
+    m.add('head',F,c+A(-.12,-.20,-.10)*hs,c+A(.13,.135,.10)*hs,.0036,n,lambda v:(HD,CH,ss(1.475,1.535,v[:,1])),skin,SKIN,paint)
+    for s in(-1,1):
+        w=lambda x,y,z,s=s:c+A(x,y,z*s)*.01*hs;at=w(6.05,.42,3.12);z0=(3.02-3.12)*s/1.3
+        def dome(name,R,r0,ang,rings,col,x0=A(1,.015,z0)):   # a round cap that lies on the eyeball
+            d=nrm(x0);u=nrm(np.cross(Y,d));v=np.cross(d,u);k=12;D=[d]+[d*np.cos(ang*(i+1)/rings)+(u*np.cos(t)+v*np.sin(t))*np.sin(ang*(i+1)/rings) for i in range(rings) for t in np.arange(k)*2*np.pi/k];T=[[0,1+t,1+(t+1)%k] for t in range(k)]
+            for i in range(rings-1):
+                for t in range(k):a,b=1+i*k+t,1+i*k+(t+1)%k;T+=[[a,a+k,b],[b,a+k,b+k]]
+            D=A(D);m.put(name,at+D*R*.01*hs,np.array(T),D,one(HD),col,EYE)
+        dome('eye',1.30,0,1.05,2,(132,122,114),A(1,0,0));dome('iris',1.325,0,.46,1,iris);dome('pupil',1.345,0,.21,1,(5,5,7));dome('glint',1.365,0,.07,1,(230,230,235),A(1,.24,z0-.16))
+        m.line(F,[w(7.35,.74,1.95),w(7.6,.84,2.9),w(7.1,.74,3.9),w(6.5,.50,4.6)],.0013,one(HD),lash,HAIR,.005,1.3)
+        up=o.get('browup',0.);r=np.random.RandomState(9);B_=lambda t:(8.5-1.9*t*t,2.45+up*(1-t)+.62*np.sin(t*2.3),1.0+4.1*t)
+        for i in range(13):   # brows: hairs that lie along the bow, one over the other
+            t=i/12*.86;x,y,z=B_(t);x1,y1,z1=B_(min(1,t+.17));o1=.16*(1-.7*t)*r.randn();m.line(F,[w(x,y-.22*(1-t)+o1,z),w(x1,y1+.12*(1-t)+o1*.5,z1)],.0021*(1-.5*t)*o.get('browt',1.),one(HD),brow,HAIR,.02,.6)
+    return F,H,F0
+def pistol(m,k,c,n,lamp=None):
+    """slide with grooves on a frame, vents, sights, trigger and its guard, a slanting grip with a rough side"""
+    a=m.a;Z=np.cross(a,X);R=np.stack([a,X,Z],1);h=m.W+a*.06;at=lambda x,y,z=0:h+(a*x+X*y+Z*z)*k;lo,hi=h+A(-.12,-.30,-.07),h+A(.15,.10,.30)
+    def sl(p):
+        e=(p-h)@R/k;d=box(p,at(.085,.064),A(.118,.017,.0150)*k,R,.0035);d=U(d,box(p,at(.196,.088),A(.004,.007,.0025)*k,R,.001));d=U(d,box(p,at(-.022,.087),A(.006,.007,.008)*k,R,.001))
+        d=cut(d,np.maximum(np.maximum(np.abs((e[:,0]+.005)%.0085-.00425)-.0017,np.abs(e[:,0]+.004)-.022),.0135-np.abs(e[:,2]))*k,.0005);d=cut(d,np.maximum(np.maximum(np.abs(e[:,0]-.085)-.026,np.abs(e[:,1]-.072)-.0065),.0125-e[:,2])*k,.0005);return cut(d,np.maximum(np.hypot(e[:,1]-.064,e[:,2])-.0062,.170-e[:,0])*k,.0005)
+    m.add('weapon',sl,lo,hi,.0036,int(n*.45),one(HR),c,METAL)
+    def fr(p):
+        e=(p-h)@R/k;d=box(p,at(.078,.037),A(.098,.0095,.0125)*k,R,.003);d=U(d,box(p,at(-.013,-.012),A(.021,.053,.0135)*k,R@rot(-14),.007),.007);d=np.minimum(d,np.maximum(np.abs(np.hypot((e[:,0]-.044)/1.25,e[:,1]-.010)-.019)-.0028,np.abs(e[:,2])-.0048)*k);d=np.minimum(d,cone(p,at(.040,.026),at(.046,.004),.0032*k,.0026*k));d=cut(d,np.maximum(np.abs((e[:,0])%.012-.006)-.0022,np.maximum(np.abs(e[:,0]-.140)-.028,e[:,1]-.0305))*k,.0005);return U(d,box(p,at(-.028,-.066),A(.024,.005,.0150)*k,R@rot(-14),.002),.002)
+    m.add('weapon',fr,lo,hi,.0040,int(n*.45),one(HR),tuple(int(q*.62) for q in c),HARD)
+    if lamp is not None:
+        for s in(-1,1):m.add('lamp',lambda p,s=s:box(p,at(.085,.040,.0130*s),A(.045,.0028,.0016)*k,R,.001),lo,hi,.0040,30,one(HR),lamp,LIGHT)

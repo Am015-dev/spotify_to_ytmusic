@@ -1,6 +1,6 @@
 """The grunt after his drawing: rust brown leather jacket, torn and patched, dark hood under it, cap, stubble and a scar, radio on a shoulder strap, khaki cargo trousers, steel knee shells, muddy laced boots, a wound iron pipe."""
 from real import *
-from people import head,locks,hands
+from people import locks,hands
 def grunt():
     m=Man();m.q=.37;RUST=(122,66,34);OLIVE=(96,92,66);DARK=(56,46,38);HOOD=(40,44,46);WEB=(34,36,38);ch=one(CH)
     S1=[(-.125,1.42,-.105),(-.03,1.508,-.112),(.06,1.480,-.112),(.125,1.39,-.114),(.150,1.30,-.112)]
@@ -22,7 +22,7 @@ def grunt():
         m.add('hole',lambda p,c=c,u=u,v=v,k=k:np.maximum(np.maximum(F(p)-.0016,-F(p)-.004),(np.hypot((p-c)@u/.029,(p-c)@v/.0105)/k-1)*.010),c-.05*k,c+.05*k,.0046,90,wc,(26,20,18),CLOTH);m.line(F,L,.0024,wc,(168,120,82),CLOTH,.02,1.2,True)
     hands(m,(196,146,116),None,1.08,.35,900)
     wr=lambda p:(p-m.W)@m.a;hb=hand(m,False,0.,1.08);m.add('wrap',lambda p:np.maximum(hb(p)-.0042+.0013*np.cos((wr(p)+.35*p[:,0])*2*np.pi/.013),np.abs(wr(p)-.035)-.040),m.W+A(-.08,-.12,-.05),m.W+A(.08,.06,.13),.0056,460,one(HR),(150,134,104),CLOTH)
-    f,HH,FH=head(m,dict(jaw=1.10,chin=1.12,nose=1.15,wide=1.05,gaunt=.0,browup=-.20,browt=.42),(198,146,116),3600,1.06,brow=(52,42,34),iris=(60,60,56),stub=.42);lids(m,f);C=hc(0,0,0,1.06)
+    f,HH,FH=visage(m,dict(jaw=1.16,chin=1.15,nose=1.18,wide=1.04,age=1.,browup=-.25,browt=1.3),(190,138,108),4600,1.06,brow=(52,42,34),iris=(60,60,56),stub=.42);C=hc(0,0,0,1.06)
     scar(m,f,[hc(7.6,3.6,-3.4,1.06),hc(7.4,.4,-5.0,1.06),hc(6.6,-3.0,-5.2,1.06)],(226,170,146),.0016);scar(m,f,[hc(7.4,-1.6,4.6,1.06),hc(6.8,-3.4,5.2,1.06)],(120,52,44),.0018)
     for s in(1,-1):scar(m,f,[hc(8.6,-3.6,2.0*s,1.06),hc(7.9,-5.6,3.3*s,1.06)],(132,86,68),.0012)
     slack=slackhood(m,HOOD,2100,1.04,64)

@@ -1,8 +1,8 @@
 """The gunman after his drawing: open red leather jacket with a stiff high collar, red cloth over nose and mouth, goggles on the forehead, steel shoulder cap, harness, rolled cuffs, armoured fingerless gloves, buckled boots, a heavy pistol."""
 from real import *
-from people import head,locks,hands
+from people import locks,hands
 def gunner():
-    m=Man();m.q=.34;RED=(120,26,30);PANT=(40,46,56);DARK=(44,42,42);SK=(206,156,128);VIO=(205,70,255);WEB=(32,34,40);ch=one(CH);STEEL=(108,114,126)
+    m=Man();m.q=.315;RED=(120,26,30);PANT=(40,46,56);DARK=(44,42,42);SK=(206,156,128);VIO=(205,70,255);WEB=(32,34,40);ch=one(CH);STEEL=(108,114,126)
     S0=[(-.105,1.43,.100),(-.03,1.505,.105),(.06,1.475,.108),(.120,1.385,.112),(.142,1.28,.115),(.134,1.17,.136),(.06,1.10,.175),(-.05,1.095,.174),(-.135,1.13,.120)]
     TP=lambda y:[m.J*A(1,1,-1)+A(.085*np.cos(t),y+.030*np.cos(t),.082*np.sin(t)) for t in np.linspace(0,2*np.pi,13)]
     breeches(m,PANT,5400,32,1.0,.007,1.05,extra=lambda q:sum(press(q,TP(y),.014,.005) for y in(-.115,-.200))*(q[:,2]<0));cargo(m,(44,50,60),(38,44,54),400,(1,));laced(m,DARK,(26,24,24),1700,.365,1.04,(40,40,42));w2=lambda v:(np.where(v[:,2]>0,SR,SL),)*2+(1.,)
@@ -34,7 +34,7 @@ def gunner():
     cl=lambda p:colr(p)+lump(p,15,35)*.0012;m.add('collar',cl,(-.17,1.42,-.17),(.16,1.59,.17),.0066,1300,ch,RED,LEATHER);ct=np.linspace(.74,2*np.pi-.74,30)
     for dy,cc,rr in((-.001,(52,34,40),.0062),(.016,(62,14,18),.0024)):m.line(cl,[A(-.010+.121*np.cos(t),1.440+.104+.014*np.cos(t)-dy,.121*np.sin(t)) for t in ct],rr,ch,cc,LEATHER,.02,.9)
     for s in(1,-1):g=on_skin(cl,[A(.075,1.50,.088*s)],.003)[0];m.add('stud',lambda p,g=g:ball(p,g,.0068),g-.015,g+.015,.0045,40,ch,(70,255,235),LIGHT)
-    f,HH,FH=head(m,dict(jaw=.92,chin=.95,nose=.95,gaunt=-.3,browt=.36),SK,3000,1.03,brow=(24,22,26),iris=(70,60,80));lids(m,f);C=hc(0,0,0,1.03)
+    f,HH,FH=visage(m,dict(jaw=.94,chin=.95,nose=.92),SK,3400,1.03,brow=(24,22,26),iris=(70,60,80));C=hc(0,0,0,1.03)
     def mask(p):   # the cloth over nose and mouth: it hangs from the ears to the knot, falls in folds to a point
         d=U(FH(p)-.55,egg(p,(3.2,-5.6,0),(8.0,6.2,6.6)),1.);d=U(d,path(p,[A(5.,-9.,0),A(9.2,-19.,0)],[5.2,.7]),1.5)
         for P,h in(([(9.8,-2.6,0),(8.5,-3.8,3.5),(3,-3.4,6.6),(-4,-2.8,6.8)],.40),([(9.6,-4.6,-.6),(7.6,-6.4,-3.6),(2,-5.6,-6.8),(-4,-4,-6.8)],.42),([(9.4,-6.2,.6),(6.5,-8.4,4.2),(1,-7.6,6.8)],.40),([(9.2,-7.6,-.8),(6.5,-10.2,-4.0),(1,-9.6,-6.2)],.40),([(9.0,-9.4,.5),(7.5,-12.,3.2),(3.5,-12.5,5.)],.38),([(8.9,-11.2,0),(8.6,-14.,-1.6),(6.5,-14.8,-3.6)],.34),([(8.6,-2.2,-3.),(4,-1.8,-6.2),(-2,-1.8,-7.2)],.34)):d+=tuck(p,P,(0,-.95,0),.55,h)
@@ -59,10 +59,5 @@ def gunner():
     J=m.J*A(1,1,-1);tl=one(TL)
     for y in(-.115,-.200):Q=TP(y);over(m,m.fP0,'thighstrap',lambda p,Q=Q:np.maximum(path(p,Q,[.0125]*len(Q)),p[:,2]+.004),.0075,J+A(-.13,y-.06,-.13),J+A(.13,y+.06,.13),.0060,340,tl,WEB,LEATHER)
     hb=lambda p:cut(U(box(p,J+A(.0,-.155,-.106),(.036,.082,.0185),rot(4),.010),box(p,J+A(.0,-.060,-.100),(.014,.060,.006),None,.004),.008),box(p,J+A(.004,-.085,-.108),(.024,.05,.0125),rot(4),.004),.003);m.add('holster',hb,J+A(-.06,-.26,-.15),J+A(.06,.03,-.05),.0056,480,tl,(38,40,46),LEATHER)
-    a=m.a;Z=np.cross(a,X);R=np.stack([a,X,Z],1);h=m.W+a*.06;k=1.35;at=lambda x,y,z=0:h+(a*x+X*y+Z*z)*k
-    def pistol(p):   # slide with grooves over a frame, a barrel with vents, a trigger guard, a slanting grip
-        e=(p-h)@R/k;d=U(box(p,at(.085,.062),A(.115,.019,.0150)*k,R,.003),box(p,at(.075,.036),A(.095,.012,.0125)*k,R,.003));d=U(d,box(p,at(-.012,-.012),A(.022,.055,.0145)*k,R@rot(-12),.006),.004);d=U(d,box(p,at(.215,.062),A(.028,.012,.0110)*k,R,.003));d=U(d,box(p,at(.045,.086),A(.030,.006,.004)*k,R,.002))
-        g=np.maximum(np.abs(np.hypot((e[:,0]-.040)/1.2,e[:,1]-.012)-.017)-.0026,np.abs(e[:,2])-.0045)*k;d=np.minimum(d,g);d=cut(d,np.maximum(np.maximum(np.abs((e[:,0]+.005)%.0085-.00425)-.0016,np.abs(e[:,0]-.0)-.024),np.maximum(.050-e[:,1],.0135-np.abs(e[:,2])))*k,.0005);d=cut(d,np.maximum(np.maximum(np.abs((e[:,0])%.020-.010)-.0055,np.abs(e[:,0]-.150)-.030),np.maximum(np.abs(e[:,1]-.062)-.0065,.0125-np.abs(e[:,2])))*k,.0005);return cut(d,np.maximum(np.hypot(e[:,1]-.062,e[:,2])-.0062,.225-e[:,0])*k,.0005)
-    m.add('weapon',pistol,h+A(-.12,-.30,-.07),h+A(.15,.10,.30),.0042,1700,one(HR),(92,98,112),METAL)
-    for s in(-1,1):m.add('lamp',lambda p,s=s:box(p,at(.075,.038,.0132*s),A(.055,.0030,.0016)*k,R,.001),h+A(-.12,-.30,-.07),h+A(.15,.10,.30),.0040,30,one(HR),VIO,LIGHT)
+    pistol(m,1.35,(92,98,112),3600,VIO)
     return m.done(nod=8)
