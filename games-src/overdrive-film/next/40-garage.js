@@ -316,4 +316,6 @@ gbOpen=(f=>function(){if(!W.dom)dom();Object.assign(W,{sec:'cars',sel:null,base:
 gbClose=(f=>function(){if(W.dom)plain();return f.apply(this,arguments)})(gbClose);
 // the garage card on the map: everything it held (team, workshop steps, perks) is inside now
 garageUI=function(X){const b=document.createElement('button');b.className='go';b.style.cssText='width:100%;min-height:52px;font-size:18px';b.textContent='OPEN THE WORKSHOP';b.onclick=()=>gbOpen();X.appendChild(b)};
+// the brick table said "Build limit full" for every brick that does not fit, at 45 of 250 bricks: it says the real reason
+GS_tip=(f=>function(t,...a){return f.call(this,t==='Build limit full'&&GB_list().length<GB_MAX?B25.why||'It does not fit here':t,...a)})(GS_tip);
 FILM.garage={W,draw,sec,vals,cards:()=>L};
