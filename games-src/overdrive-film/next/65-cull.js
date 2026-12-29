@@ -1,28 +1,31 @@
 /* CULL: sends only what can be seen, and keeps the shadow of still things. Changes no picture, only the work behind it.
      ?cull=0         off, as before
-     FILM.cull.on    may be switched while the game runs     FILM.cull.keep   the same for the kept shadow alone     FILM.cull.st   numbers of the last test
+     FILM.cull.on    may be switched while the game runs     FILM.cull.keep   the same for the kept shadow alone (?keep=1; off since 29 Dec: its box is a fifth larger, so things further off got a shadow the game does not draw)     FILM.cull.st   numbers of the last test
    1 Still sets (houses, trees, wall parts) are tested piece by piece every .25 s, and at once when the camera has used up the margin of the last test: nothing can be missing.
      The game's own lists are never changed: a short copy takes their place while a picture is drawn.
    2 The shadow of still things is drawn once and kept; each picture copies it and adds only what moves. New when the sun, the place or a still thing changes.
    3 Races (28 Dec, owner's laptop, 15 pictures a second): the river's mirror drew the whole race a second time even when no river was in sight; all 192 places of the traffic were sent, 48 of them used; hidden parts of the cars were moved twice a picture. */
 /* OFF everywhere until repaired (owner's note 28 Dec 23:33, proof/iphone/note-2333.jpg): road and ground missing on the phone, windows and shop fronts on the laptop; ?cull=1 switches it on for tests */
 if (new URLSearchParams(location.search).get('cull') === '1') {
-  const Q = FILM.cull = { on: true, keep: true, step: 250, st: { sets: 0, inst: 0, seen: 0, tests: 0, ms: 0, max: 0, still: 0, live: 0, redraw: 0, prep: 0 } }, gl = renderer.getContext(), V = new THREE.Vector3(), M4 = new THREE.Matrix4(), SPH = new THREE.Sphere();
+  const Q = FILM.cull = { on: true, keep: new URLSearchParams(location.search).get('keep') === '1', step: 250, runs: 1, st: { sets: 0, inst: 0, seen: 0, tests: 0, ms: 0, max: 0, still: 0, live: 0, redraw: 0, prep: 0 } }, gl = renderer.getContext(), V = new THREE.Vector3(), M4 = new THREE.Matrix4(), SPH = new THREE.Sphere();
   const main = c => c === camera && !(typeof SP_S !== 'undefined' && SP_S.on);
   const solid = m => m && !Array.isArray(m) && !m.transparent && !m.isShaderMaterial && m.visible;
   const same = (a, b) => { for (let i = 0; i < 16; i++) if (a[i] !== b[i]) return false; return true; };
 
   /* ---- merged houses and ground: triangles sorted into fields of 64 m, once, before the game hands them to the card and forgets them ---- */
-  const CELLS = new WeakMap(), FIELD = 64, multi = renderer.extensions.get('WEBGL_multi_draw');
+  const CELLS = new WeakMap(), FIELD = 64;
+  /* merged houses and ground: triangles sorted into fields of 64 m, once, before the game hands them to the card and forgets them.
+     A geometry without index whose vertex count is a multiple of 36 moves whole blocks of 36 vertices (12 triangles): 60-ladder.js reads these shapes in blocks of 36 numbers, one box each, after the sorting */
   function sortCells(o) {
-    const g = o.geometry, P = g.attributes.position, I = g.index, n = (I ? I.count : P.count) / 3 | 0, p = P.array, ix = I && I.array, key = new Float64Array(n), ord = new Uint32Array(n);
-    for (let t = 0; t < n; t++) { let x = 0, z = 0; for (let k = 0; k < 3; k++) { const i = (ix ? ix[t * 3 + k] : t * 3 + k) * 3; x += p[i]; z += p[i + 2]; } key[t] = (Math.floor(x / 3 / FIELD) + 4096) * 8192 + Math.floor(z / 3 / FIELD) + 4096; ord[t] = t; }
+    const g = o.geometry, P = g.attributes.position, I = g.index, blk = !I && P.count % 36 === 0 ? 36 : 3, n = (I ? I.count : P.count) / blk | 0, p = P.array, ix = I && I.array, key = new Float64Array(n), ord = new Uint32Array(n);
+    for (let t = 0; t < n; t++) { let x = 0, z = 0; for (let k = 0; k < blk; k++) { const i = (ix ? ix[t * blk + k] : t * blk + k) * 3; x += p[i]; z += p[i + 2]; } key[t] = (Math.floor(x / blk / FIELD) + 4096) * 8192 + Math.floor(z / blk / FIELD) + 4096; ord[t] = t; }
     ord.sort((a, b) => key[a] - key[b] || a - b);
     const move = (A, w) => { const s = A.slice(); for (let t = 0; t < n; t++) { const f = ord[t] * w; for (let k = 0; k < w; k++) A[t * w + k] = s[f + k]; } };
-    if (ix) move(ix, 3); else for (const k in g.attributes) move(g.attributes[k].array, g.attributes[k].itemSize * 3);
-    const R = [], b = new THREE.Box3(), s = new THREE.Sphere();
-    for (let a = 0, t = 1; t <= n; t++) if (t === n || key[ord[t]] !== key[ord[a]]) { b.makeEmpty(); for (let i = a * 3; i < t * 3; i++) b.expandByPoint(V.fromArray(p, (ix ? ix[i] : i) * 3)); b.getBoundingSphere(s); R.push(a * 3, (t - a) * 3, s.center.x, s.center.y, s.center.z, s.radius); a = t; }
-    CELLS.set(g, { R, n: R.length / 6, type: ix && (ix.BYTES_PER_ELEMENT === 4 ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT), size: ix && ix.BYTES_PER_ELEMENT });
+    if (ix) move(ix, 3); else for (const k in g.attributes) move(g.attributes[k].array, g.attributes[k].itemSize * blk);
+    /* runs are counted in indices (with index) or in vertices (without); the bounding sphere is made from the real vertices */
+    const u = ix ? 3 : blk, R = [], b = new THREE.Box3(), s = new THREE.Sphere();
+    for (let a = 0, t = 1; t <= n; t++) if (t === n || key[ord[t]] !== key[ord[a]]) { b.makeEmpty(); for (let i = a * u; i < t * u; i++) b.expandByPoint(V.fromArray(p, (ix ? ix[i] : i) * 3)); b.getBoundingSphere(s); R.push(a * u, (t - a) * u, s.center.x, s.center.y, s.center.z, s.radius); a = t; }
+    CELLS.set(g, { R, n: R.length / 6 });
   }
   SM_upload = (f => async function () {
     const t0 = performance.now(), geos = new Map(), atts = new Map(), add = (m, k) => m.set(k, (m.get(k) || 0) + 1);
@@ -35,23 +38,20 @@ if (new URLSearchParams(location.search).get('cull') === '1') {
 
   /* ---- the list of sets ---- */
   const DATA = new WeakMap(); let SETS = [];
-  function hook(o, S) { /* several fields of one mesh: the first run goes the normal way, the others follow with everything still bound */
-    const a = o.onBeforeRender, b = o.onAfterRender;
-    o.onBeforeRender = function () { a.apply(this, arguments); S.go = S.swapped && S.k > 0; if (S.go) this.geometry.setDrawRange(S.st[0], S.ct[0]); };
-    o.onAfterRender = function (R) { if (S.go) { S.go = false; this.geometry.setDrawRange(0, Infinity); const n = S.k - 1, C = S.C, mode = gl.TRIANGLES;
-      if (n) { if (multi) { if (C.type) multi.multiDrawElementsWEBGL(mode, S.ct, 1, C.type, S.by, 1, n); else multi.multiDrawArraysWEBGL(mode, S.st, 1, S.ct, 1, n); } else for (let i = 1; i <= n; i++) C.type ? gl.drawElements(mode, S.ct[i], C.type, S.by[i]) : gl.drawArrays(mode, S.st[i], S.ct[i]);
-        let c = 0; for (let i = 1; i <= n; i++) c += S.ct[i]; R.info.update(c, mode, 1); } } b.apply(this, arguments); };
-  }
+  /* a mesh with cells is drawn run by run through the game's own draw. The game's memory saver replaces onAfterRender after one drawing, which lost the old per-object code: the mesh stayed at its first field */
+  const PART = { start: 0, count: 0, materialIndex: 0 }, draw = renderer.renderBufferDirect;
+  renderer.renderBufferDirect = function (cam, sc, g, m, o, group) { const S = group ? null : DATA.get(o); if (!S || !S.C || !S.swapped || !S.k || S.C !== CELLS.get(g)) return draw.apply(this, arguments);
+    for (let i = 0; i < S.k; i++) { PART.start = S.st[i]; PART.count = S.ct[i]; draw.call(this, cam, sc, g, m, o, PART); } };
   function find() {
     const L = []; scene.traverseVisible(o => { if (!o.isMesh || !solid(o.material)) return; const g = o.geometry, C = CELLS.get(g);
-      if (C && !o.isInstancedMesh) { let S = DATA.get(o); if (!S) { S = { o, C, st: new Int32Array(C.n), ct: new Int32Array(C.n), by: new Int32Array(C.n), k: 0, at: null }; DATA.set(o, S); hook(o, S); } L.push(S); return; }
+      if (C && !o.isInstancedMesh) { let S = DATA.get(o); if (!S || S.C !== C) { if (S && S.swapped) { o.layers.mask = S.lay; S.swapped = false; } S = { o, C, st: new Int32Array(C.n), ct: new Int32Array(C.n), k: 0, at: null }; DATA.set(o, S); } L.push(S); return; }
       if (!o.isInstancedMesh || o.instanceMatrix.usage !== THREE.StaticDrawUsage || o.count < 3 || o.userData.sky || HUB.cim && HUB.cim.includes(o)) return;
       const P = g.attributes.position; if (!P || (g.index || P).count / 3 * o.count < 600) return; let S = DATA.get(o); if (S && S.off) return;
       if (!S) { const ex = Object.keys(g.attributes).filter(k => g.attributes[k].isInstancedBufferAttribute); if (ex.length && !g.attributes.aDim) return; DATA.set(o, S = { o, ex, src: null, my: null, k: 0, cap: 0, sum: -1, at: null, late: 0, t: 0 }); }
       L.push(S); });
     SETS = L; Q.st.sets = L.length;
   }
-  const fresh = S => { const o = S.o; if (S.C) return S.at && same(S.at, o.matrixWorld.elements); return S.src === o.instanceMatrix && S.ver === o.instanceMatrix.version && S.n === o.count && S.g === o.geometry && S.cs === o.instanceColor && (!S.cs || S.cv === S.cs.version) && same(S.at, o.matrixWorld.elements); };
+  const fresh = S => { const o = S.o; if (S.C) return CELLS.get(o.geometry) === S.C && S.at && same(S.at, o.matrixWorld.elements); return S.src === o.instanceMatrix && S.ver === o.instanceMatrix.version && S.n === o.count && S.g === o.geometry && S.cs === o.instanceColor && (!S.cs || S.cv === S.cs.version) && same(S.at, o.matrixWorld.elements); };
   function read(S) { /* where every piece stands, in the world */
     const o = S.o, W = o.matrixWorld, g = o.geometry; S.at = Float32Array.from(W.elements); S.sum = -1;
     if (S.C) { const R = S.C.R, b = S.b = new Float32Array(S.C.n * 4); for (let i = 0; i < S.C.n; i++) { SPH.center.set(R[i * 6 + 2], R[i * 6 + 3], R[i * 6 + 4]); SPH.radius = R[i * 6 + 5]; SPH.applyMatrix4(W); b.set([SPH.center.x, SPH.center.y, SPH.center.z, SPH.radius + .5], i * 4); } S.at = Float64Array.from(W.elements); return; }
@@ -66,7 +66,9 @@ if (new URLSearchParams(location.search).get('cull') === '1') {
     const b = S.b, N = T.N, x0 = T.p.x, y0 = T.p.y, z0 = T.p.z, sn = Math.sin(T.a), far = camera.far * 1.5, C = S.C, n = C ? C.n : S.n; let k = 0, sum = 7;
     for (let i = 0; i < n; i++) { const j = i * 4, x = b[j] - x0, y = b[j + 1] - y0, z = b[j + 2] - z0, r = b[j + 3], l = Math.sqrt(x * x + y * y + z * z), m = r + T.d + (l + r) * sn;
       if (l - r > far || r < l * T.k || N[0] * x + N[1] * y + N[2] * z < -m || N[3] * x + N[4] * y + N[5] * z < -m || N[6] * x + N[7] * y + N[8] * z < -m || N[9] * x + N[10] * y + N[11] * z < -m) continue;
-      if (C) { const a = C.R[i * 6], c = C.R[i * 6 + 1]; if (k && S.st[k - 1] + S.ct[k - 1] === a) S.ct[k - 1] += c; else { S.st[k] = a; S.ct[k] = c; S.by[k] = a * (C.size || 0); k++; } } else { S.ix[k++] = i; sum = Math.imul(sum, 31) + i | 0; } }
+      if (C) { const a = C.R[i * 6], c = C.R[i * 6 + 1]; if (k && S.st[k - 1] + S.ct[k - 1] === a) S.ct[k - 1] += c; else { S.st[k] = a; S.ct[k] = c; k++; } } else { S.ix[k++] = i; sum = Math.imul(sum, 31) + i | 0; } }
+    /* at most Q.runs runs a mesh, each is one draw call: the two neighbours with the smallest gap between them are joined (the gap is drawn too: more is fine, less never) */
+    if (C) while (k > Q.runs) { let best = 0, gap = Infinity; for (let j = 0; j + 1 < k; j++) { const g2 = S.st[j + 1] - (S.st[j] + S.ct[j]); if (g2 < gap) { gap = g2; best = j; } } S.ct[best] = S.st[best + 1] + S.ct[best + 1] - S.st[best]; for (let j = best + 1; j + 1 < k; j++) { S.st[j] = S.st[j + 1]; S.ct[j] = S.ct[j + 1]; } k--; }
     S.k = k; if (C) return; Q.st.inst += n; Q.st.seen += k; if (sum === S.sum && k === S.kk) return; S.sum = sum; S.kk = k; S.all = k === n; if (!k || S.all) return;
     if (k > S.cap) { S.cap = Math.min(n, Math.ceil(k * 1.4) + 8); const mk = w => { const a = new THREE.InstancedBufferAttribute(new Float32Array(S.cap * w), w); a.setUsage(THREE.DynamicDrawUsage); return a; }; S.my = [mk(16)]; if (S.cs) S.my[1] = mk(S.cs.itemSize); S.mx = S.ex.map(e => mk(S.g.attributes[e].itemSize)); }
     const put = (A, B) => { const w = B.itemSize, s = A.array, d = B.array; for (let i = 0; i < k; i++) { const f = S.ix[i] * w, t = i * w; for (let c = 0; c < w; c++) d[t + c] = s[f + c]; } B.clearUpdateRanges(); B.addUpdateRange(0, k * w); B.needsUpdate = true; };
@@ -81,7 +83,8 @@ if (new URLSearchParams(location.search).get('cull') === '1') {
     for (const S of SETS) { const ok = fresh(S); if (!ok) { if (S.at && !S.C) { if (now - S.t < 2000 && ++S.late > 6) { S.off = true; S.all = true; continue; } if (now - S.t >= 2000) { S.t = now; S.late = 0; } } read(S); } if (bad || !ok) test(S); }   // a set the game writes again and again is left alone
     SETS = SETS.some(S => S.off) ? SETS.filter(S => !S.off) : SETS;
   }
-  const put = () => { for (const S of SETS) { if (S.swapped) continue; const o = S.o; S.swapped = true; S.lay = o.layers.mask; if (!S.k) { o.layers.mask = 0; continue; } if (S.C || S.all) continue; S.cnt = o.count; o.count = S.k; o.instanceMatrix = S.my[0]; if (S.cs) o.instanceColor = S.my[1]; S.ex.forEach((e, i) => { S.old = S.old || []; S.old[i] = S.g.attributes[e]; S.g.attributes[e] = S.mx[i]; }); S.sw = true; } raceOut(); };
+  const put = () => { for (const S of SETS) { if (S.swapped) continue; const o = S.o; S.swapped = true; S.lay = o.layers.mask; if (!S.k) { o.layers.mask = 0; continue; } if (S.C || S.all) continue; if (o.frustumCulled && !o.boundingSphere) o.computeBoundingSphere();   /* else three measures the short copy and keeps that */
+    S.cnt = o.count; o.count = S.k; o.instanceMatrix = S.my[0]; if (S.cs) o.instanceColor = S.my[1]; S.ex.forEach((e, i) => { S.old = S.old || []; S.old[i] = S.g.attributes[e]; S.g.attributes[e] = S.mx[i]; }); S.sw = true; } if (!Q.watch) raceOut(); };
   const back = () => { for (const S of SETS) { if (!S.swapped) continue; const o = S.o; S.swapped = false; o.layers.mask = S.lay; if (!S.sw) continue; S.sw = false; o.count = S.cnt; o.instanceMatrix = S.src; if (S.cs) o.instanceColor = S.cs; S.ex.forEach((e, i) => { S.g.attributes[e] = S.old[i]; }); } raceBack(); };
 
   /* ---- races ---- */
@@ -168,9 +171,40 @@ if (new URLSearchParams(location.search).get('cull') === '1') {
   let shown = 0; const deep = [];
   scene.onBeforeRender = (f => function (R, sc, cam) { f.apply(this, arguments); deep.push(shown);
     if (shown) { back(); shown = 0; return; }   // a mirror inside a picture sees everything
-    if (!Q.on || !main(cam)) { if (K.half && (!Q.on || cam === camera)) shadowLook(0); return; } const t = performance.now(); try { look(t); river(); if (inRace()) { M4.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); T.fr.setFromProjectionMatrix(M4); RC_.N = RC_.N || new Float64Array(12); for (let i = 0; i < 4; i++) T.fr.planes[i].normal.toArray(RC_.N, i * 3); } shadowLook(t); shown = 1; put(); } catch (e) { back(); shadowBack(); shown = 0; Q.on = false; console.error('film cull', e); }
+    if (!Q.on || !main(cam)) { if (K.half && (!Q.on || cam === camera) && !Q.watch) shadowLook(0); return; } const t = performance.now(); try { look(t); if (!Q.watch) river(); if (inRace()) { M4.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); T.fr.setFromProjectionMatrix(M4); RC_.N = RC_.N || new Float64Array(12); for (let i = 0; i < 4; i++) T.fr.planes[i].normal.toArray(RC_.N, i * 3); } if (!Q.watch) shadowLook(t); shown = 1; put(); } catch (e) { back(); shadowBack(); shown = 0; Q.on = false; console.error('film cull', e); }
     const d = performance.now() - t; Q.st.ms = Q.st.ms * .95 + d * .05; Q.st.max = Math.max(Q.st.max, d); })(scene.onBeforeRender);
   scene.onAfterRender = (f => function () { const was = deep.pop(); if (shown) { back(); shadowBack(); shown = 0; } else if (was) { shown = 1; put(); } return f.apply(this, arguments); })(scene.onAfterRender);
 
-  TUNE.shEvery = 1;   // the middle level drew its shadow in every second picture only; with the still part kept, moving things get theirs in each
+  const shOld = TUNE.shEvery; if (Q.keep) TUNE.shEvery = 1;   // the middle level drew its shadow in every second picture only; with the still part kept, moving things get theirs in each (shOld: back to this if the module is switched off)
+
+  /* ---- watchman: every 5 s (first one 1 s after a start on roam or race) the still sets are drawn to a 64 x 64 picture with and without this module.
+     More than 1 % of the 4096 points off by more than 24 in a channel, or a GL error, switches the module off for good ---- */
+  const WT = new THREE.WebGLRenderTarget(64, 64), WA = new Uint8Array(4096 * 4), WB = new Uint8Array(4096 * 4), WM = { was: '', next: 0 };
+  function cullOff(text) { Q.on = false; Q.dead = text; TUNE.shEvery = shOld; console.warn('film cull ' + text); if (window.__T) { window.__T.note.cull = text; window.__T.open = 1; } }
+  function run() {
+    const t0 = performance.now(), on0 = Q.on, prev = renderer.getRenderTarget(), auto = renderer.shadowMap.autoUpdate, need = renderer.shadowMap.needsUpdate, mask = camera.layers.mask, keep = [], lit = [];
+    scene.traverse(o => { if (o.isLight) lit.push(o); });
+    const who = lit.concat(SETS.map(S => S.o).filter(o => o.layers.test(camera.layers)));   // tested with the camera's own mask, before it changes
+    let k = 0, err = 0, fail = null, text = '';
+    try {
+      for (const o of who) { keep.push([o, o.layers.mask]); o.layers.enable(5); }
+      camera.layers.mask = 1 << 5; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = false;
+      Q.watch = true; renderer.setRenderTarget(WT);
+      Q.on = true; renderer.render(scene, camera); renderer.readRenderTargetPixels(WT, 0, 0, 64, 64, WA);
+      Q.on = false; renderer.render(scene, camera); renderer.readRenderTargetPixels(WT, 0, 0, 64, 64, WB);
+      for (let i = 0; i < 16384; i += 4) if (Math.abs(WA[i] - WB[i]) > 24 || Math.abs(WA[i + 1] - WB[i + 1]) > 24 || Math.abs(WA[i + 2] - WB[i + 2]) > 24) k++;
+      err = gl.getError();
+    } catch (e) { fail = e; }
+    finally { Q.watch = false; Q.on = on0; renderer.setRenderTarget(prev); renderer.shadowMap.autoUpdate = auto; renderer.shadowMap.needsUpdate = need; camera.layers.mask = mask; for (const [o, m] of keep) o.layers.mask = m; }
+    const share = k / 4096;
+    Q.st.watch = (Q.st.watch | 0) + 1; Q.st.watchDiff = share; Q.st.watchMs = performance.now() - t0;
+    if (fail) text = 'watch failed (' + fail.message + ')'; else if (err) text = 'GL error ' + err + ' since the last check'; else if (k > 40.96) text = 'the still sets differ in ' + (share * 100).toFixed(2) + ' % of points';
+    if (text) cullOff(text);
+    return text || 'same';
+  }
+  Q.look5 = run;
+  frame = (f => function (now) { const a = performance.now(), r = f.apply(this, arguments), d = performance.now() - a, t = performance.now();   // the picture is drawn by f; the check comes after it
+    if (state !== WM.was) { WM.was = state; if (state === 'roam' || state === 'race') WM.next = t + 1000; }
+    if (!(Q.on && !paused && !LD.on && (state === 'roam' || state === 'race')) || t < WM.next || d >= 12 && t - WM.next < 2000) return r;   // a busy frame waits for a quiet one, at most 2 s
+    WM.next = t + 5000; run(); return r; })(frame);
 }
