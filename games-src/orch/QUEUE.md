@@ -87,3 +87,4 @@ Status: ready, running, look (coordinator looks), owner (waits for his yes), blo
 | 80 | overdrive-real.md, after the owner's picture 00:55: LIGHT, CARS, WORLD, three workers | running from 00:59 | first sheets 01:20 |
 | 81 | nightrun-real-2.md: FOOT-LIGHT, FLIGHT-FOES 2, another way after two rounds that did not pass | running from 00:59 | first sheets 01:20 |
 | round 00:58 | handed in, NOT PASSED: foot A (3, 3), foot C (4, 4, 3), flight-real (6 6 6 6 6 5 5), flight-foes (4, 4). Repaired without table: wheels (36 cars), slopes (178 of 183 get out), cull (216 comparisons same, on for laptops only) | archived | - |
+| 82 | Owner 01:00 "Use some faces for reference they now look like blobs of clay": nightrun-faces.md, own worker; references outside the repo, only measures inside, no likeness | running from 01:02 | first heads 01:30 |
