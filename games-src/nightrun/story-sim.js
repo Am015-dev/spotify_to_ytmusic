@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Story balance bot: plays Nightrun Story stages headless in the real page, with the page stepped by hand (?sim=1: no audio, beat clock = game time at the real song tempo).
 //   NODE_PATH=$(npm root -g) node games-src/nightrun/story-sim.js
-//   env: RUNS=20 (per stage) STAGES=1,6,12 PC=.4 (chance that a fire tap lands on the beat) PAR=4 MAXT=420 (game seconds before a run counts as failed) HARD=1 (Hard Endless instead: STAGES ignored)
+//   env: RUNS=20 (per stage) STAGES=1,6,12 PC=.4 (chance that a fire tap lands on the beat) PAR=4 MAXT=420 (game seconds before a run counts as failed) SEE=1 (it reads the gaps of the laser walls of counter.js; without it, it flies blind into them) HARD=1 (Hard Endless instead: STAGES ignored)
 // Prints clear-rate, time, hits and perfects per stage. The bot is the sweep's decide() (dodge grid, dash when a shot is near, EMP when swamped) with a ~50 ms reaction.
 const PW = require(process.env.PW || 'playwright'), path = require('path'), net = require('net'), cp = require('child_process'), fs = require('fs'), os = require('os');
 const GAME_DIR = process.env.GAME_DIR || path.resolve(__dirname, '../../games/mainhattan-nightrun');
@@ -22,11 +22,13 @@ const BOT = (opts) => {
       for (const b of G.eb) { const px = b.x + b.vx * .14, py = b.y + b.vy * .14, d = Math.hypot(px - cx, py - cy); if (d < 70) c += (70 - d) * (70 - d) * (d < 26 ? 30 : 1); }
       if (G.boss && G.boss.lasers) for (const l of G.boss.lasers) { const vx = Math.cos(l.a), vy = Math.sin(l.a), px = cx - l.x, py = cy - l.y; if (px * vx + py * vy > -20) { const dl = Math.abs(px * vy - py * vx); if (dl < 40) c += (40 - dl) * 120; } }   // read the laser telegraph: stay off its line
       for (const e of G.en) { if (e.type === 'gate') { if (Math.abs(e.x - cx) < 60 && (cy < e.gy - e.gap / 2 + 12 || cy > e.gy + e.gap / 2 - 12)) c += 3000; continue; } const d = Math.hypot(e.x - cx, e.y - cy), r = e.r + 55; if (d < r) c += (r - d) * (r - d) * 3; }
+      if (opts.see && window.CTR) for (const w of CTR.walls) { if (!w.gap || w.x < P.x - 20 || w.warn > .3 || (w.x - P.x) / w.v > 1.1) continue; const o = Math.abs(cy - w.gap.y) - (w.gap.h / 2 - 16); if (o > 0) c += 400 + o * 60; }   // SEE=1: it reads the gap of a laser wall, as it reads a gate
       if (window.MM && MM.col) c += MM.cost(cx);   // the column strike (fair.js, must move), as a player sees it
       c += Math.abs(cy - ty) * .6 + Math.abs(cx - tx) * .15 + Math.hypot(ix, iy) * 4; if (c < bc) { bc = c; bx = cx; by = cy; }
     }
     const near = G.eb.some(b => Math.hypot(b.x + b.vx * .08 - P.x, b.y + b.vy * .08 - P.y) < 30);
-    return { bx, by, dash: near && P.dashCd <= 0 && rnd() < .5, emp: P.emp > 0 && (G.eb.length > 45 || (P.hp <= 1 && near)) };
+    const wall = opts.see && window.CTR && CTR.walls.some(w => !w.gap && w.warn <= 0 && w.x > P.x && (w.x - P.x) / w.v < .12);
+    return { bx, by, dash: wall || near && P.dashCd <= 0 && rnd() < .5, emp: P.emp > 0 && (G.eb.length > 45 || (P.hp <= 1 && near)) };
   };
   const causes = {}; let hb = 0, hw = 0, lh = 0, bt0 = -1, bt1 = -1, i = 0, lastBeat = -1, tapAt = -1, d = null, cleared = false, fail = false;
   const dt = 1 / 60;
@@ -56,7 +58,7 @@ const BOT = (opts) => {
   await Promise.all(Array.from({ length: PAR }, async () => {
     const p = await browser.newPage({ viewport: { width: 960, height: 540 } }); const errs = []; p.on('pageerror', e => errs.push(e.message));
     await p.goto(`http://127.0.0.1:${port}/index.html?sim=1&all=1${process.env.Q || ""}`); await p.waitForFunction(() => window.__mnr && window.__mnr.TR.list.length > 0, null, { timeout: 8000 }).catch(() => { }); if (process.env.CLASSIC) await p.evaluate(() => window.__mnr.ARC && window.__mnr.ARC.set(false));
-    while (next < jobs.length) { const n = jobs[next++]; const r = await p.evaluate(BOT, { n, PC, MAXT, endless: false, classic: CLASSIC, t2: process.env.T2 ? JSON.parse(process.env.T2) : null }); (res[n] = res[n] || []).push(r); if (errs.length) { console.log('PAGE ERROR', errs[0]); errs.length = 0; } }
+    while (next < jobs.length) { const n = jobs[next++]; const r = await p.evaluate(BOT, { n, PC, MAXT, see: !!process.env.SEE, endless: false, classic: CLASSIC, t2: process.env.T2 ? JSON.parse(process.env.T2) : null }); (res[n] = res[n] || []).push(r); if (errs.length) { console.log('PAGE ERROR', errs[0]); errs.length = 0; } }
     await p.close();
   }));
   await browser.close(); srv.kill();
