@@ -106,7 +106,7 @@ R.END=` {float z=max(-r.z,.05),x=abs(r.x/z-BD*324.),y=r.y/z,fa=smoothstep(230.,3
   float w=y<.13?.034:y<.21?.026:y<.27?.016:.0022,tw=smoothstep(w+.0015,w,x)*smoothstep(-.01,.16,y)*step(y,.345)*fa*.75;c=mix(c,c*.42+vec3(.006,.007,.012),tw*.85);vec2 g=vec2(r.x/z-BD*324.,y)*vec2(210.,150.);vec2 q=floor(g);float h=fract(sin(dot(q,vec2(12.9,78.2)))*43758.5);c+=tw*step(y,.26)*step(.80,h)*step(.3,fract(g.x))*step(.35,fract(g.y))*mix(vec3(1.,.6,.3),vec3(.7,.88,1.),step(.93,h))*.16;
   for(int i=0;i<3;i++){float e=length(vec2(x,y-(i==0?.345:i==1?.272:.21)));c+=vec3(1.,.05,.03)*fa*(3.*exp(-e*900.)+.35*exp(-e*130.));}}}`;
 // text = the shader of the still scene with fields and air already put in; everything behind the tools is ours
-R.boxF=(text,HF)=>{const i=text.indexOf('// a room behind each window');if(i<0)throw Error('avenue-real: text not found');return text.slice(0,i).replace('flat in vec4 K,X;','flat in vec4 K,X;flat in float ax;')+R.WALL.replace(/FH/g,HF.toFixed(1));};
+R.boxF=(text,HF,has)=>{const g=(n,a)=>has(n)?'':a;const i=text.indexOf('// a room behind each window');if(i<0)throw Error('avenue-real: text not found');return text.slice(0,i).replace('flat in vec4 K,X;','flat in vec4 K,X;flat in float ax;')+R.WALL.replace(/FH/g,HF.toFixed(1)).replace('nb=normalize(nb);float di',g(3,'nb=n;')+g(4,'rough=.5;spec=.8;')+g(5,'ao=1.;')+'nb=normalize(nb);float di').replace('else if(sh==3){',g(7,'else if(sh==3){}')+'else if(sh==3){');};
 R.boxV=t=>t.replace('flat out vec4 K,X;','flat out vec4 K,X;flat out float ax;').replace('{L=vec3','{ax=A.x;L=vec3');
 
 /* ---- what stands out from the house fronts: near = the small things, drawn only close by; big = the rest. Nothing reaches nearer than 14.4 m to the middle below the eye: no foe can be hidden ---- */
@@ -158,7 +158,7 @@ R.world=(wd,HF,stretch)=>{const o=[],nr=[],W=17,b=wd.box;let q=0,to=nr;const r=(
 // from the first to the last box that stands between d0 and d1 (sorted by the way along the street)
 R.range=(l,d0,d1)=>{const f=d=>{let a=0,b=l.n;while(a<b){const m=a+b>>1;l.v[m*16+2]<d?a=m+1:b=m;}return a;};const a=f(d0);return[a,f(d1)-a];};
 /* ---- road: old asphalt, patches with tar round them, joints, worn paint, polished tracks, skid marks, drains; the mirror is whole only in puddles, everywhere else it is torn and drawn long ---- */
-R.gndF=t=>{const i=t.indexOf('void main(){'),a=t.indexOf('for(int k=0;k<6;k++)'),b=t.indexOf('sh*=1.;l=l*sh+hl;');if(i<0||a<0||b<0)throw Error('avenue-real: road text not found');
+R.gndF=(t,has)=>{const i=t.indexOf('void main(){'),a=t.indexOf('for(int k=0;k<6;k++)'),b=t.indexOf('sh*=1.;l=l*sh+hl;');if(i<0||a<0||b<0)throw Error('avenue-real: road text not found');
  const loop=t.slice(a,b).replace('float a=(mod(d-(','float a=(mod(d+lagK(d,lane[k].z)-(').replace('x=dx-(c.x-.5)*.5;','x=dx-(c.x-.5)*.5-swK(d,lane[k].x);');
  return t.slice(0,i)+R.SWERVE+`void main(){W=W_;W.x-=bend(W.z);vec3 V=W-eye;float dist=length(V);V/=dist;float d=-W.z;vec2 q=vec2(W.x,d+S_);float ax=abs(W.x),cz=abs(mod(q.y+50.,100.)-50.);bool cr=cz<7.;float road=cr?1.:step(ax,11.),px=max(fwidth(q.x),fwidth(q.y)*.5),nk=1.-smoothstep(.03,.14,px);
  float nA=fb(q*.012),nB=fb(q*.09),nC=nz(q*1.3).z,nG=nz(q*4.1).x,nD=nz(q*.011+.4).x;vec3 bc=mix(vec3(.017,.017,.019),vec3(.056,.054,.054),nB)*(.45+1.1*mix(.5,nC,nk))*(.75+.5*mix(.5,nG,nk));
@@ -175,10 +175,10 @@ R.gndF=t=>{const i=t.indexOf('void main(){'),a=t.indexOf('for(int k=0;k<6;k++)')
  bc=mix(bc,vec3(.010),tar*.8);
  float rut=exp(-pow((lat-1.8)*1.3,2.))*0.+exp(-pow((ax-10.3)*.8,2.)),pud=smoothstep(.455,.56,nD*.55+nA*.42+.10*rut-.035*trk+.02*nB)*mix(.55,1.,road);
  vec3 l=groundL(d,W.x,0.);l=mix(vec3(dot(l,vec3(.3,.55,.15)))*vec3(.96,.98,1.08),l,.52)*.80+vec3(.060,.062,.074);float sh=1.;vec3 hl=vec3(0);
- `+loop+`l=l*sh*kerb+hl*.85;float sd=under(W);l=l*.80+fieldL(W)*3.4;
+ `+loop+`${has(5)?'':'sh=1.;kerb=1.;'}l=l*sh*kerb+hl*.85;float sd=under(W);l=l*.80+fieldL(W)*3.4;
  vec2 g=vec2(0),g2;if(dist<95.){ringWave(q*1.7,T,11u,g);ringWave(q*2.9+9.,T+.37,12u,g2);g=(g+g2)*smoothstep(95.,45.,dist);}
  vec2 n1=nz(q*.33+T*.01).xy-.5,n2=nz(q*1.9).xy-.5,n3=nz(q*.05).xy-.5;float wet=mix(.55,1.,trk*.0+smoothstep(.35,.65,nz(vec2(q.x*.35,q.y*.028)).x)),ro=mix(.80,.07,pud);ro=mix(ro,.35,max(tar,hole)*(1.-pud));vec2 rip=n1*mix(.10,.012,pud)+n2*mix(.11,.006,pud)+n3*.03;
- float vn=max(-V.y,0.);vec2 sc=gl_FragCoord.xy/R,of=(rip+g*mix(.010,.034,pud))*(40./(dist+20.))*vec2(.42,1.9);vec3 rs=vec3(0);float ws=0.;for(int i=0;i<7;i++){float a=float(i-3)*.36,w=exp(-a*a*1.1);vec3 m=textureLod(MR,sc+of+vec2(n2.x*ro*.010,(a+.25*ro)*ro*.15*60./(dist+20.)),ro*3.4).rgb;rs+=min(m,vec3(6.))*w;ws+=w;}rs/=ws;
+ ${has(3)?'':'rip=vec2(0.);g=vec2(0.);'}${has(4)?'':'ro=.5;'}float vn=max(-V.y,0.);vec2 sc=gl_FragCoord.xy/R,of=(rip+g*mix(.010,.034,pud))*(40./(dist+20.))*vec2(.42,1.9);vec3 rs=vec3(0);float ws=0.;for(int i=0;i<7;i++){float a=float(i-3)*.36,w=exp(-a*a*1.1);vec3 m=textureLod(MR,sc+of+vec2(n2.x*ro*.010,(a+.25*ro)*ro*.15*60./(dist+20.)),ro*3.4).rgb;rs+=min(m,vec3(6.))*w;ws+=w;}rs/=ws;
  float F=.024+.976*pow(1.-vn,5.),kf=min(1.,F*mix(2.0,2.6,pud)+mix(.075,.26,pud)*wet);vec3 c=bc*l*2.1*mix(1.,.45,pud)+rs*kf*mix(.35,1.,sh)*2.5*kerb+fieldL(W)*wet*mix(.05,.16,pud)+hl*mix(.030,.085,pud)*wet;
  vec3 nl=wallL(-1.,d+8.,9.,2.),nr=wallL(1.,d+8.,9.,2.);float br=smoothstep(.40,.66,nz(vec2(q.x*.55,q.y*.040)).x*.6+nz(vec2(q.x*2.1,q.y*.16)).y*.4);c+=(nl*exp(-(W.x+12.)*.15)+nr*exp((W.x-12.)*.15))*br*wet*mix(.10,.22,pud)*sh;   // lamps drawn long on the wet stones
  c*=mix(.10,1.,sd);o=vec4(min(fog(c,W,dist),vec3(30)),dist);}`;};
@@ -239,6 +239,8 @@ vec3 env0(vec3 r,float ro){`],
  ['env(r,cr)*co*(.05+.95*F1)*.8*aa','env(rw,cr*.45)*max(co,.55*hero)*(mix(.055,.125,hero)+.875*pow(1.-max(dot(nw,V),.04),5.))*mix(1.,3.1,hero)*aa*mix(1.,.3+.7*smoothstep(.0,.5,B.g*.6+A.b*.5),hero)+env(rw,.04)*be*.22*hero'],
  ['c=c/(1.+max(max(c.r,max(c.g,c.b))-.9,0.)*.6);','{float q=length(eye-W);c=mix(c,vec3(.075,.074,.098),1.-exp(-max(q-6.,0.)*.0075));}c=c/(1.+max(max(c.r,max(c.g,c.b))-.9,0.)*.6);'],
  ['vec3(.50,.68,1.),hero)*rim*(.42+.3*hero)','vec3(.62,.74,.95),hero)*rim*mix(.62,.14,hero)']];
+// the passes a hull can do without, one by one (?pass=N)
+R.ship=has=>[...R.SHIP.map(([a,b])=>[a,a.startsWith('vec3 r=reflect')&&!has(10)?b.replace('*2.4*hero*aa','*0.'):a.startsWith('vec3(.50')&&!has(10)?'vec3(.62,.74,.95),hero)*0.':b]),...(has(3)?[]:[['n=normalize(n+M*bump);','n=normalize(n);']]),...(has(4)?[]:[['n=normalize(n+M*bump);','ro=.5;cr=.3;co=.3;n=normalize(n+M*bump);']]),...(has(5)?[]:[['aa=ao*(.15+.85*ao)*(1.-.75*jo)','aa=1.']])];
 /* ---- smoke and fire: lobes that turn over, dark outside, fire only where the skin tears open. b: seed, age, heat, density ---- */
 R.SF=`void main(){float r=length(q),a0=b.x*6.283+b.y*.7,ca=cos(a0),sa=sin(a0);vec2 u=mat2(ca,sa,-sa,ca)*q;vec2 o0=b.x*vec2(3.7,7.1);vec4 k=texture(LB,u*(.17+.09*fract(b.x*17.3))*(1.-.18*b.y)+o0),k2=texture(LB,u*.47+o0.yx+k.yz*.05-vec2(0.,b.y*.10));vec2 g=mat2(ca,-sa,sa,ca)*((k.yz*2.-1.)+.6*(k2.yz*2.-1.));float H=k.x*.66+k2.x*.34;
  float ed=1.-r+(H-.55)*.85-b.y*b.y*.55,m=smoothstep(0.,.34+.50*b.y,ed);if(m<.01)discard;vec3 N=normalize(vec3(q*.8+g*1.35,.28+sqrt(max(1.-r*r,0.))*.65));float li=max(dot(N,normalize(vec3(-.35,.85,.30))),0.),ao=mix(.16,1.,smoothstep(.10,.72,H));vec3 F=texture(FLD,vec2((W.x+20.)/40.,(10.-W.z)/90.)).rgb;F*=F;
