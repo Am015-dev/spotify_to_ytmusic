@@ -15,6 +15,8 @@ const LOOK = `(()=>{const out=[],deg=a=>Math.round(a*57.3),G=FILM.city.goal,W=FI
   o.line=document.querySelector('#hd46 span').textContent;o.say=Object.fromEntries(Object.entries(say).map(([k,v])=>[k,deg(angDiff(v,0))]));o.bad=[];
   const K=Object.keys(say);for(let i=0;i<K.length;i++)for(let j=0;j<i;j++)if(Math.abs(angDiff(say[K[i]],say[K[j]]))>1.05)o.bad.push(K[j]+'/'+K[i]);
   const lr=/^(?:Bear|Turn) (left|right)/i.exec(o.line);if(lr&&say.line!=null&&Math.sin(say.line)*(lr[1].toLowerCase()==='left'?1:-1)<.2)o.bad.push('word/line');
+  /* the sign over the bend: there when the line speaks of a bend, and to the same side */const word=/(left|right)/i.exec(o.line);o.sign=W.sign==null?null:deg(W.sign);if(o.sign!==null&&word&&Math.sign(o.sign)!==(word[1].toLowerCase()==='left'?1:-1))o.bad.push('bend sign/line');const T=W.turn(),D=W.dir();if(kind==='bend'&&T&&D&&/on|turn/.test(D.k)&&T.d>10&&T.d<105&&o.sign===null)o.bad.push('bend without a sign');
+  /* flat rings of the old city lie there without a word */const pads=HUB.grp.children.find(q=>q.name==='ring');if(pads&&pads.visible&&G.m)o.bad.push('ring without a sign');
   if((beside||kind==='against')&&!o.over)o.bad.push('no way back');if(!beside&&/on|bend/.test(kind)&&o.over)o.bad.push('arrow over the car though on the way');out.push(o)}
  return JSON.stringify(out)})()`;
 /* the name over the rival: seen in the open, away behind a wall. He is set to a place behind the nearest house and back */

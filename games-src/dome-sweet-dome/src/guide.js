@@ -1,7 +1,7 @@
 // guide.js: the first game in four stages (DSDGuide). A whole real game; only the deal is a kept one. One bubble when something is met for the first time.
 window.DSDGuide = (function () { 'use strict';
 var H = DSDShow, W = DSDWords, SEED = 285304, RULES = ['present', 'mugs'], $ = function (s) { return document.querySelector(s); }, kept = {}, press = null, AIM = { 1: 40, 3: 40 };
-var ST = { 1: ['Fill the dome', 'You have three turns. Get 40 people under your dome.', 'Everybody starts with 30. Most people at the end wins.'], 2: ['Dinner is served', 'Lose nobody at Dinner Time.', 'Dinner costs one meal for every building you have.'], 3: ['Trouble arrives', 'After your next two turns, have at least 40 people.', 'It comes again every round and takes people from everybody. Build before it does.'], 4: ['To the end', 'Have the most people when the first dome is empty.', 'More bad cards join every round. Tap the dark board to see them.'] };
+var ST = { 1: ['Fill the dome', 'You have three turns. Get 40 people under your dome.', 'Everybody starts with 30. Most people at the end wins.'], 2: ['Dinner is served', 'Dinner comes now: every house eats one meal.', 'A missing meal costs 1 person. All fed: 2 people move in. Keep meals for it, it comes every round.'], 3: ['Trouble arrives', 'After your next two turns, have at least 40 people.', 'It comes again every round and takes people from everybody. Build before it does.'], 4: ['To the end', 'Have the most people when the first dome is empty.', 'More bad cards join every round. Tap the dark board to see them.'] };
 function start() { DSDGame.start({ seats: 4, level: 'easy', seed: SEED, rules: RULES, first: { stage: 1, seen: {}, ate: 0 } }); }
 function sheet(html, ok) { return new Promise(function (go) { DSDTitle.win(html, 'stagew'); press = function (v) { press = null; DSDTitle.shut(1); go(v); }; if (H.isFast) press(ok); }); }
 function intro(n, who, took) { return sheet('<p>Stage ' + n + ' of 4</p><h2>' + (who ? who + ' is here' : ST[n][0]) + '</h2>' + (took ? '<p>It just took ' + W.n(took, 'people') + ' from you.</p>' : '') + '<p class="aim">' + ST[n][1] + '</p><p>' + ST[n][2] + '</p><button type="button" class="go main" data-guide="go"><b>' + (n === 1 ? 'Open the dome' : 'Go on') + '</b></button>', 'go'); }
@@ -10,7 +10,7 @@ async function end(S, n, good, text) { DSDSound.play(good ? 'win' : 'bad'); var 
   if (v === 'retry') { DSDGame.back(kept[n]); return; } S.first.stage = n + 1; H.aim(); }
 // what ends a stage, asked before the next card is turned over
 function hook(S) {
-  var F = S.first, due = function (F, e) { return e.e !== 'flip' ? 0 : F.stage === 1 && F.shifts === 3 ? 1 : F.stage === 2 && F.ate === 1 ? 2 : F.stage === 3 && F.help && !F.told ? 25 : F.stage === 3 && F.told && e.id === 'shift' && F.after === 1 ? 3 : 0; };
+  var F = S.first, due = function (F, e) { return e.e !== 'flip' ? 0 : F.stage === 1 && F.shifts === 3 ? 1 : F.stage === 2 && F.ate === 1 ? 2 : F.stage === 3 && F.help && !F.told ? 25 : F.stage === 3 && F.told && F.after === 2 ? 3 : 0; };
   var step = function (F, e) { if (e.e !== 'flip') return; if (e.id === 'shift') { F.shifts = (F.shifts || 0) + 1; if (F.help) F.after = (F.after || 0) + 1; } if (e.id === 'dinner' && !F.ate) F.ate = 1; if (DSDEngine.K[e.id].kind === 'helper' && F.stage >= 3 && !F.help) { F.help = 1; F.id = e.id; F.who = DSDEngine.K[e.id].name; } };
   var f = { end: async function (e) { var n = due(F, e), me = H.total(H.shown.p[0]);
     if (n === 1) await end(S, 1, me >= AIM[1], me + ' people live under your dome.' + (me >= AIM[1] ? ' It was 30.' : ' Buildings with a high number at the upper right bring more.'));
@@ -36,5 +36,5 @@ function bubble(el, text) { var b = $('#bubble'), L = H.L, r = el.getBoundingCli
 function quiet() { $('#bubble').hidden = true; }
 addEventListener('resize', quiet);   // its place belongs to the old screen
 document.addEventListener('click', function (e) { var g = e.target.closest && e.target.closest('[data-guide]'); if (g && press) { DSDSound.play('tap'); press(g.dataset.guide); } });
-return { start: start, begin: begin, hook: hook, ask: ask, page: page, quiet: quiet, aim: function (S) { return ['', H.total(H.shown.p[0]) >= AIM[1] ? 'Stage 1 of 4: 40 reached' : 'Stage 1 of 4: get 40', 'Stage 2 of 4: feed all', S.first.told ? 'Stage 3 of 4: get 40' : 'Stage 3 of 4: build up', ''][S.first.stage]; }, done: function () { kept = {}; }, SEED: SEED };
+return { start: start, begin: begin, hook: hook, ask: ask, page: page, quiet: quiet, aim: function (S) { return ['', H.total(H.shown.p[0]) >= AIM[1] ? 'Stage 1 of 4: 40 reached' : 'Stage 1 of 4: get 40', 'Stage 2 of 4: dinner', S.first.told ? 'Stage 3 of 4: get 40' : 'Stage 3 of 4: build up', ''][S.first.stage]; }, done: function () { kept = {}; }, SEED: SEED };
 })();
