@@ -29,3 +29,4 @@ background:radial-gradient(60% 118% at 34% 4%,#ffe2b8 0,#f0b987 26%,#a5786c 58%,
 /* laptop: room for the words of a card (the next one lies on .28 of it), Show again in the row of the order, never over the floor */
 @media(min-width:900px){.hbw #pack{width:calc(206*var(--u))}.hbw #hand{left:calc(700*var(--u));width:calc(796*var(--u));--w:calc(204*var(--u));--st:calc(148*var(--u))}.hbw #piles{right:calc(134*var(--u))}.hbw #bowl{left:auto;right:calc(8*var(--u));width:calc(136*var(--u))}.hbw .card:not(.sel):not(:last-child) :is(.nm,.tx,.ft){padding-right:calc(58*var(--u))}
 .hbw #acts :is([data-a=undo],[data-a=again]){position:fixed;right:calc(224*var(--u));bottom:calc(328*var(--u))}}
+/* the monster's throw is no monster card: no empty sheet behind the die */.hbw #stage#stage.foe{background:none;box-shadow:none}
