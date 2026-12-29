@@ -18,7 +18,7 @@ B = swap(B, 'const kn=kAt(TD,at+v*(.12+P.hold))', `{const calm=km<1/260;let aim=
    if(!s.item&&aim==null||no.box){let b=null,bd=80;for(const p of pads)if(p.type==='item'&&!(p.cd>0)){const a=tdd(p.s,at);if(a>4&&a<80){if(no.box){if(Math.abs(want-p.x)<3.8)want=p.x+(want>p.x?4.2:-4.2)}else if(calm&&sees(p)&&Math.abs(p.x-s.x)<bd){bd=Math.abs(p.x-s.x);b=p.x}}}if(b!=null)aim=b}
    if(!no.plate&&aim==null&&calm){let bd=99;for(const p of pads)if(p.type==='boost'){const a=tdd(p.s,at);if(a>4&&a<170&&a<bd*2&&Math.abs(p.x)<MARGIN-3&&Math.abs(p.x-s.x)<8&&sees(p)){bd=a/2;aim=p.x}}}
    if(!no.tow&&aim==null&&calm){let d=FILM.touch&&s.sl>=0&&FILM.touch.sprint.on?120:34;for(const o of ships){const a=o.dist-s.dist;if(o!==s&&!(o.dead>0)&&!o.air&&!o.finished&&a>9&&a<d&&Math.abs(o.x-s.x)<9&&sees(o)){d=a;aim=o.x}}}
-   {const rt=no.way||!TRK.open?null:window.__rt15(s);if(!rt)way=0;else if(!way)way=dice()<P.aim?1:-1;if(way>0)aim=rt.want}
+   {const rt=no.way||!TRK.open?null:window.__rt15(s);if(!rt)way=0;else if(!way)way=dice()<P.aim?1:-1;if(way>0&&!(rt.dd>25))aim=rt.want}
    if(no.tow)for(const o of ships){const a=o.dist-s.dist;if(o!==s&&!(o.dead>0)&&a>4&&a<34&&Math.abs(o.x-want)<4)want=o.x+(want>=o.x?4.6:-4.6)}
    if(aim!=null)want=clamp(aim,B[0]+2.5,B[1]-2.5);
    if(s.item&&!no.box){had=had||t;const k=s.item,A=ships.filter(o=>o!==s&&!(o.dead>0)&&!o.finished).map(o=>o.dist-s.dist),h=t-had;const w=document.querySelector('#bx41w');if(h>.4&&(pads.some(p=>p.type==='item'&&tdd(p.s,at)>0&&tdd(p.s,at)<90)||k==='turbo'?calm&&!s.nitro:k==='wall'?A.some(a=>a<-5&&a>-40)||h>9:k==='shield'?w&&!w.hidden||h>12:k==='emp'?A.some(a=>Math.abs(a)<36)||h>9:A.some(a=>a>8&&a<300)))pressed.fire=true}else had=0}
