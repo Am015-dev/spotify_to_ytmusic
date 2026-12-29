@@ -12,15 +12,16 @@ function nameOf(i) { var c = G.cars[i]; return c.human && !G.hot ? 'You' : c.nam
 /* the race from behind my car (road3d.js) is the normal look: one extra file, fetched after the title stands. The flat table stays for a browser without WebGL, a missing or late file,
    a machine that is too slow for it (remembered for a week), and ?look=flat. ?look=3d = 3D however slow it is (tests) */
 var LOOK3 = { film: /[?&]look=(film|night)/.test(location.search) || !/[?&]look=/.test(location.search) && lsGet('rr_look') === 'night', force: /[?&]look=(3d|film|night)/.test(location.search), state: 'idle', wait: [] };   /* film: night and rain over the same race (film3d.js). Off until chosen in the settings, or with ?look=night */
+function scans3() { if (!(window.RR_POOLS || /[?&]pools=1/.test(location.search)) || window.SCAN3DATA || /[?&]scan=0/.test(location.search)) return; var s = document.createElement('script'); s.src = 'models/scan3d.js'; s.async = false; document.head.appendChild(s); }   /* the scanned people and grounds: only with the new light, asked for before film3d.js; without them the drawn ones stand there */
 function setLook(night) {   /* Settings > Look. The race goes on where it is, only the drawing changes */
   lsSet('rr_look', night ? 'night' : 'day'); LOOK3.film = night; if (LOOK3.state !== 'ready') return; var go = function () { if (LOOK3.film !== night) return; if (UI.busy) return setTimeout(go, 300); ROAD3D.look(night); };
-  if (!night || window.NIGHT3) return go(); var s = document.createElement('script'); s.src = 'models/film3d.js'; s.onload = function () { var N = window.NIGHT3; window.FILM3 = null; if (N) go(); }; s.onerror = function () { lsSet('rr_look', 'day'); LOOK3.film = false; if (!$('#modal').hidden && $('#lookT')) settings(); }; document.head.appendChild(s);
+  if (!night || window.NIGHT3) return go(); scans3(); var s = document.createElement('script'); s.src = 'models/film3d.js'; s.async = false; s.onload = function () { var N = window.NIGHT3; window.FILM3 = null; if (N) go(); }; s.onerror = function () { lsSet('rr_look', 'day'); LOOK3.film = false; if (!$('#modal').hidden && $('#lookT')) settings(); }; document.head.appendChild(s);
 }
 if (/[?&]look=flat/.test(location.search) || !LOOK3.force && Date.now() - (+lsGet('rr_flat3') || 0) < 6048e5) LOOK3.state = 'flat';
 function on3() { return !!(window.ROAD3D && ROAD3D.on); }
 function load3() {
   if (LOOK3.state !== 'idle') return; LOOK3.state = 'loading'; var s = document.createElement('script'), done = function (st) { if (LOOK3.state !== 'loading') return; LOOK3.state = st; if (st === 'ready' && G) buildMap(); LOOK3.wait.splice(0).forEach(function (f) { f(); }); };
-  if (LOOK3.film) { var fs = document.createElement('script'); fs.src = 'models/film3d.js'; fs.async = s.async = false; document.head.appendChild(fs); }
+  if (LOOK3.film) { scans3(); var fs = document.createElement('script'); fs.src = 'models/film3d.js'; fs.async = s.async = false; document.head.appendChild(fs); }
   s.src = 'models/race3d.js'; s.onload = function () { if (LOOK3.state === 'flat') ROAD3D.hold = true; done('ready'); }; s.onerror = function () { done('flat'); }; setTimeout(function () { done('flat'); }, LOOK3.force ? 60000 : 6000); document.head.appendChild(s);
 }
 function wait3(f) {   /* a race begins when the road is there or will not come: true = f is called then */
