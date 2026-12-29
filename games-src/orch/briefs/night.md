@@ -103,3 +103,17 @@ The open list of "people round 3, end" (commit 8bfd8c127). Bodies, faces, clothe
 `proof/hunt/OPEN-drivers.md` 1, 2, 3 and `OPEN-feel.md` 1, 2, 3, 4, 6. Six other drivers one can tell apart from behind: own braking point, own lane, own kind of attack; one of them always in the picture; the last 5 s are a duel I can see. One pace table at the end, all circuits. Strips to fresh judges: "another race?" 7.
 ## PART CADETS-3 (clockwork-cadets, page clockwork-night)
 `clockwork-cadets/proof/live-2/OPEN.md` 3, 4, 5 and brightness (beetles dark on dark, named by the shelf worker) first; then 1 (own baked map for each suit, three materials) and 2 (recorded human push).
+
+# Seventh set, 05:38 UTC. Same rules as the third and fifth set; clone: see the sixth set.
+## PART NR-MEN-3 (nightrun on foot, source files only)
+`nightrun/proof/scan/OPEN.md`. First the shield man: he reads as a blue toy; a big man in worn riot gear, matt, scuffed, in the light of the street, his way of attack seen from his stance. Then the faces, worst first, by another way than tuning colours (other scans, other light).
+## PART NR-FIGHTS-2 (nightrun on foot, source files only; joins fights and blows)
+`nightrun/proof/distance/OPEN-fights.md` and `proof/foot-shot/OPEN.md`, the three lines each named by most judges. First: no foe hidden behind Kai (play-judge "a foe over Kai", seeds 1 to 5, under 5 %; seed 1 has 10 %) and the shield man: the honest robot stands before him for 20 s; a newcomer must see in 3 s what to do and be able to do it.
+## PART NR-GUNS-3 (nightrun flight, source files only)
+`nightrun/proof/live/OPEN-guns.md`, worst first; stages 7, 9, 10 set together with the foes of NR-FOES-4.
+## PART OD-TRACKS-4 (overdrive-film/next, source files only)
+`overdrive-film/next/proof/game/OPEN.md`, worst first, by the ways named there as next; one circuit to 7 before the others.
+## PART REDLINE-5 (redline-rally, page redline-near)
+Another way than round 1 to 4: three fresh judges PLAY by pictures as newcomers (first race, every step: what do I do, why, what happened?) and the six lines left of the long hunt. Look only where it hinders understanding. `redline-rally/proof/live/OPEN.md`.
+## PART CRUMB-4 (crumb-robbery, page of the same name)
+Another way than the light rounds: three fresh judges PLAY by pictures as newcomers (first game, all four stages): plan, chaos, laugh? What is not understood or not funny is repaired: timing, faces, sound, the one great mishap per round. Look only where it hinders. `crumb-robbery/proof/light/OPEN.md` stays the list for the look.
