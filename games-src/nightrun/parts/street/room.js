@@ -14,6 +14,7 @@ const R=F.RM={WIDE:22.5*M,FAR:15.3*M,COME:3,THREAT:.8,RANGE:8*M,THROW:1.35,SLOW:
   EYE:3.95,OFF:.97,SIDE:.09,OUT:6,FAN:[-6.2,-.2,4.6,-11]};   // the eye stands EYE metres behind him and OFF to his right; each man walks on his own ray of that fan (degrees), so nobody hides behind Kai or another man
 // a phone held upright has room for the attacker and one more beside Kai; the group for the bomb stands behind, all three fit
 R.max=()=>{const L=F._in.L();return L&&L.mode==='port'?2:3;};R.FAN2=[-6.2,2.2,4.6,-11];R.FAN3=[-6.2,-1.7,4.6,-11];
+F.BRAKE=Q.get('brake')==='0'?0:[.15,.18];   // seconds to stop from a run and to turn round in it (foot.js brakes); ?brake=0 = in one picture, as before
 const Pz=()=>F.S.P.z==null?.6:F.S.P.z;
 // his lane (0 = houses, 1 = front, 4.2 m wide) from his ray and his distance
 const NEAR={rusher:2.7,guard:2.6,heavy:4.3,shound:4.2,sninja:3.4},SLOWV=95,HOLD=.8,FG=()=>F.FG&&F.ROOM;   // fights.js: he walks up slowly, stands and shows the blow for .8 s with a sound, only then his own ai strikes
