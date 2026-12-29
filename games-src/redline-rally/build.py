@@ -34,5 +34,5 @@ open(os.path.join(D, 'x.js'), 'w', encoding='utf-8').write('\n'.join(re.findall(
 M3 = os.environ.get('RR_MODELS') or os.path.join(D, '..', '..', 'games', 'redline-rally', 'models')   # RR_MODELS: try the 3D race without touching the live page's files
 os.makedirs(M3, exist_ok=True); three = rd(os.path.join(SP, 'node_modules', 'three', 'build', 'three.min.js')); three = '!' + three[three.index('),') + 2:]   # without its console note, as in the other games
 open(os.path.join(M3, 'race3d.js'), 'w', encoding='utf-8').write('\n;\n'.join([three] + [rd(os.path.join(S, f)) for f in ('scenery3d.js', 'places3d.js', 'marks3d.js', 'road3d.js')]) + '\n')
-open(os.path.join(M3, 'film3d.js'), 'w', encoding='utf-8').write(rd(os.path.join(S, 'cars3d.js')) + '\n;\n' + rd(os.path.join(S, 'side3d.js')) + '\n;\n' + rd(os.path.join(S, 'film3d.js')))   # night and rain, asked for only when Settings > Look says night, or with ?look=night
+open(os.path.join(M3, 'film3d.js'), 'w', encoding='utf-8').write(rd(os.path.join(S, 'pools3d.js')) + '\n;\n' + rd(os.path.join(S, 'cars3d.js')) + '\n;\n' + rd(os.path.join(S, 'side3d.js')) + '\n;\n' + rd(os.path.join(S, 'film3d.js')))   # night and rain, asked for only when Settings > Look says night, or with ?look=night
 print('redline-rally.html', len(out.encode('utf-8')), 'bytes;', len(have), 'pictures present')

@@ -1,0 +1,198 @@
+// LIVE.world(): 120 m of the avenue as real shapes, made by code (?live=1). Metres, x right, y up, z forward. The data has the shape written at the top of test-street.js, plus:
+//   light a triangle gives off = emit * colour of the texture (rooms and signs are drawn on their layers). tint 3 = times the colour. box = [low, high] of a mesh
+//   uv2: x >= 0 = an own place in the atlas. x < 0 = a small thing that hangs on a wall: do not bake it; its wall's place is (-x, y), or light it by the points in the air
+//   charts: each place of the atlas is one flat piece: texel (i, j) lies at o + U*i/(w-1) + V*j/(h-1), normal n; x, y, w, h in texels of atlas. So the bake need not search. Outside of a triangle = cross(b-a, c-a)
+//   pick(eye z) = what to draw: near cells full, far cells simple; off = [metres to add to z, turned]: turned = first half a turn, (x, z) -> (-x, 120 - z), so that the 120 m do not repeat at once
+(function(){
+const LIVE=window.LIVE=window.LIVE||{},LEN=120,ATLAS=1024,X=17,ROAD=11,CELL=30;
+LIVE.LAYERS=['concrete','brick','plaster','paint','rust','asphalt','glass','emit','redbrick','slabs','shutter','room','far'];
+LIVE.TILE={concrete:6,brick:1.9,plaster:6,paint:4.8,rust:2.6,asphalt:3,glass:2.6,emit:1,redbrick:1.4,slabs:3,shutter:1.6,room:1,far:28};   // metres of one tile
+const LAY=Object.fromEntries(LIVE.LAYERS.map((k,i)=>[k,i])),TILE=LIVE.LAYERS.map(k=>LIVE.TILE[k]),WHITE1=[.002,.002,.008,.008];LAY.sign=LAY.emit;
+const signUV=(tall,i)=>LIVE.signUV?LIVE.signUV[tall?'tall':'wide'](i):[0,0,1,1];   // surf.js, where the letters are drawn
+const add=(a,b,k=1)=>[a[0]+b[0]*k,a[1]+b[1]*k,a[2]+b[2]*k],sub=(a,b)=>add(a,b,-1),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],len=a=>Math.hypot(...a),nrm=a=>{const l=len(a)||1;return[a[0]/l,a[1]/l,a[2]/l];},mul=(a,k)=>[a[0]*k,a[1]*k,a[2]*k];
+const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+
+LIVE.world=()=>{
+const quads=[],charts=[],byKey=new Map(),lamps=[];let lod=0,group='front';
+// ---- pieces. o: {l: layer, t: tint (1 = as is), t2: tint at the far end of V, e: emission, ch: chart to borrow, d: texels a metre, uv: [u0,v0,u1,v1]}
+const chart=(o,U,V,d)=>{const k=[...o,...U,...V].map(v=>Math.round(v*200)).join();let c=byKey.get(k);if(!c){c={o,U,V,n:nrm(cross(U,V)),w:Math.max(2,Math.ceil(len(U)*d)+1),h:Math.max(2,Math.ceil(len(V)*d)+1),x:0,y:0};byKey.set(k,c);charts.push(c);}return c;};
+const quad=(o,U,V,m)=>{quads.push({o,U,V,m,own:m.ch?m.flat?1:0:1,ch:m.ch||chart(o,U,V,m.d||4),lod,group});};
+// a rounded thing: rings (y, radius) round a middle, normals smooth
+const smooth=(rings,n,m,at)=>{for(let k=0;k+1<rings.length;k++)for(let i=0;i<n;i++){const p=[[i+1,k],[i,k],[i,k+1],[i+1,k+1]].map(([a,b])=>at(a%n,b)),g=(a,b)=>{const q=(x,y)=>at((x+n)%n,Math.max(0,Math.min(rings.length-1,y)));return nrm(cross(sub(q(a-1,b),q(a+1,b)),sub(q(a,b+1),q(a,b-1))));},ns=[[i+1,k],[i,k],[i,k+1],[i+1,k+1]].map(([a,b])=>g(a,b));quads.push({o:p[0],U:sub(p[1],p[0]),V:sub(p[3],p[0]),P4:p,ns,m,own:0,ch:m.ch,lod,group});}};
+const bag=(c,r,R)=>{const j=[...Array(40)].map(()=>R()*.24+.88),rg=lod?[[0,.8],[.9,.75],[1.5,.1]]:[[0,.75],[.25,1],[.7,1],[1.05,.7],[1.25,.25],[1.35,.10],[1.55,.17]],n=lod?4:9,ch=chart(add(c,[-r,.01,r]),[2*r,0,0],[0,0,-2*r],3);smooth(rg,n,{l:LAY.asphalt,t:.35,ch},(i,k)=>{const a=i/n*6.2832,q=rg[k][1]*r*j[(i*3+k*7)%40];return[c[0]+Math.cos(a)*q,c[1]+rg[k][0]*r,c[2]+Math.sin(a)*q];});};
+// a parked car: 13 cuts along its length, each a line of 9 points from sill to sill; wheels, lamps, bumpers
+const car=(x,z,dir,R,y=0)=>{const T=R(),L=4.35+.5*T,wd=.86+.07*T,hb=.86+.06*T,hr=1.38+.12*R()+(T>.7?.22:0),tc=[[.10,.11,.12],[.34,.34,.33],[.22,.03,.025],[.03,.07,.14],[.45,.30,.04],[.05,.05,.05]][R()*6|0].map(v=>v*5.5);
+ // place along the car 0..1, half width, belt, top, half width of the top
+ const van=T>.7,C=lod?[[0,.7,.62,.62,.6],[.12,1,.92,.92,.8],[.30,1,1,1,.76],[.45,1,1,1.01,.74],[van?.93:.72,1,1,1.01,.72],[1,.85,.86,.86,.6]]:[[0,.70,.60,.60,.58],[.015,.86,.74,.74,.72],[.06,.95,.86,.86,.82],[.22,1,.94,.94,.80],[.27,1,.96,.96,.80],[.41,1,1,'r',.70],[.50,1,1,'R',.69],[van?.84:.66,1,1,'R',.69],[van?.93:.73,1,1,'r',.68],[van?.95:.86,1,1,1,.78],[.95,.96,.98,.98,.80],[.99,.86,.90,.90,.72],[1,.74,.66,.66,.60]];
+ const pt=(i,k)=>{const[u,w,b,t,tw]=C[k],B=hb*b,H=t==='R'?hr:t==='r'?hr-.05:hb*t,W=wd*w,up=typeof t==='string',q=[[W*.96,.24],[W,.50],[W*.985,B*.93],[W*.94,B],[up?wd*tw:W*tw,up?H-.05:B+.012],[0,up?H:B+.03]],s=i>5?-1:1,a=q[i>5?10-i:i];return[x+s*a[0]*dir,y+a[1],z+(u-.5)*L*dir];};
+ const ch=chart([x-wd,y+.02,z+L/2],[2*wd,0,0],[0,0,-L],3),body={l:LAY.emit,uv:WHITE1,t:.075,tc,ch},glass={l:LAY.glass,t:1,ch};
+ const nn=(i,k)=>{const q=(a,b)=>pt(Math.max(0,Math.min(10,a)),Math.max(0,Math.min(C.length-1,b)));return nrm(cross(sub(q(i+1,k),q(i-1,k)),sub(q(i,k+1),q(i,k-1))));};
+ for(let k=0;k+1<C.length;k++)for(let i=0;i<10;i++){const up=typeof C[k][3]==='string'||typeof C[k+1][3]==='string',pane=up&&(i===3||i===6||((i===4||i===5)&&(typeof C[k][3]!==typeof C[k+1][3]))),id=[[i,k],[i+1,k],[i+1,k+1],[i,k+1]],p=id.map(a=>pt(...a));if(len(cross(sub(p[1],p[0]),sub(p[3],p[0])))<1e-5&&len(cross(sub(p[2],p[1]),sub(p[3],p[2])))<1e-5)continue;quads.push({o:p[0],U:sub(p[1],p[0]),V:sub(p[3],p[0]),P4:p,ns:pane?null:id.map(a=>nn(...a)),m:pane?glass:body,own:0,ch,lod,group});}
+ // front and back closed, under side dark
+ for(const k of[0,C.length-1]){const e=k?1:-1;for(let i=0;i<5;i++){const p=[pt(i,k),pt(i+1,k),pt(9-i,k),pt(10-i,k)];if(dot(cross(sub(p[1],p[0]),sub(p[2],p[0])),[0,0,e*dir])<0)p.reverse();quads.push({o:p[0],U:sub(p[1],p[0]),V:sub(p[3],p[0]),P4:p,m:{...body,t:.2},own:0,ch,lod,group});}}
+ const F=frame([x+wd*dir,y,z-L/2*dir],[dir,0,0]);for(const u of[.19,.80])for(const s of[-1,1]){const c=[x+s*(wd-.09),y+.33,z+(u-.5)*L*dir];bar(add(c,[-.12,0,0]),add(c,[.12,0,0]),.33,lod?6:14,{l:LAY.asphalt,t:.4,ch});if(!lod){disk(add(c,[s*.122,0,0]),[s,0,0],.33,14,{l:LAY.asphalt,t:.3,ch});disk(add(c,[s*.128,0,0]),[s,0,0],.21,10,{l:LAY.shutter,t:.8,ch});}}
+ if(!lod)for(const s of[-1,1])for(const[e,c]of[[-1,[.35,.012,.008]],[1,[.5,.5,.45]]]){const G=frame([x+s*wd*.62,y+.60,z+e*dir*(L/2-.03)],[0,0,e*dir]);G.box(-.17,.17,0,.13,-.1,.045,{l:LAY.glass,ch,t:2,tc:c.map(v=>v*8)},'flrt');}};
+// a frame on a wall: a along it, y up, d out of it
+const frame=(O,N)=>{const A=[N[2],0,-N[0]],Y=[0,1,0],P=(a,y,d)=>[O[0]+A[0]*a+N[0]*d,O[1]+y,O[2]+A[2]*a+N[2]*d];
+ return{O,N,A,P,
+  face:(a0,a1,y0,y1,d,m)=>quad(P(a0,y0,d),mul(A,a1-a0),mul(Y,y1-y0),m),
+  // faces of a box by letter: f front, l r sides, t top, b bottom, k back
+  box(a0,a1,y0,y1,d0,d1,m,fs='flrtb'){const w=mul(A,a1-a0),h=[0,y1-y0,0],t=mul(N,d1-d0),q=(p,U,V)=>quad(p,U,V,m);
+   if(fs.includes('f'))q(P(a0,y0,d1),w,h);if(fs.includes('k'))q(P(a1,y0,d0),mul(w,-1),h);if(fs.includes('l'))q(P(a0,y0,d0),t,h);if(fs.includes('r'))q(P(a1,y0,d1),mul(t,-1),h);if(fs.includes('t'))q(P(a0,y1,d1),w,mul(t,-1));if(fs.includes('b'))q(P(a0,y0,d0),w,t);}};};
+// a round bar with n sides from p to q
+const bar=(p,q,r,n,m)=>{const z=nrm(sub(q,p)),x=nrm(cross(Math.abs(z[1])>.9?[1,0,0]:[0,1,0],z)),y=cross(z,x),L=sub(q,p),at=i=>{const a=i/n*6.2832;return add(add(p,x,Math.cos(a)*r),y,Math.sin(a)*r);};for(let i=0;i<n;i++){const a=at(i),b=at(i+1);quad(a,sub(b,a),L,m);}};
+const pipe=(pts,r,n,m)=>{for(let i=1;i<pts.length;i++)bar(pts[i-1],pts[i],r,n,m);};
+const wire=(a,b,sag,r,m,n=10)=>{const P=[];for(let i=0;i<=n;i++){const t=i/n,p=add(a,sub(b,a),t);p[1]-=sag*4*t*(1-t);P.push(p);}pipe(P,r,3,m);};
+const disk=(c,N,r,n,m)=>{const x=[N[2],0,-N[0]],y=[0,1,0];for(let i=0;i<n;i+=2){const p=k=>{const a=k/n*6.2832;return add(add(c,x,Math.cos(a)*r),y,Math.sin(a)*r);};const a=p(i),b=p(i+1),d=p(i+2);quads.push({o:c,U:sub(a,c),V:sub(d,c),W:sub(b,c),m,own:0,ch:m.ch,lod,group});}};
+const cell=(i,n)=>{const u=(i%n)/n,v=1-(Math.floor(i/n)+1)/n;return[u+.002,v+.002,u+1/n-.002,v+1/n-.002];};
+const WARM=[[1,.50,.19],[1,.64,.33],[1,.78,.52]],COOL=[[.62,.82,1],[.80,1,.93]],NEON=[[1,.12,.20],[.10,.75,1],[1,.42,.08],[.16,1,.62],[1,.16,.62]];
+const DARK={l:LAY.paint,t:.42},RUST={l:LAY.rust,t:.75};
+
+// ---- one window: reveal, frame, pane or a real little room behind it
+function windowAt(F,ch,R,a,y,w,h,rev,wall,S){const r=R(),lit=r<S.lit,tone=lit?(R()<(S.cool||.12)?COOL[R()*2|0]:WARM[R()*3|0]):null,pw=lit?.5+2.6*R()*R():0,ri=R()*16|0,ty=R(),cur=R(),mk=R(),ac=R(),side=R();
+ if(lod){F.face(a,a+w,y,y+h,.03,lit?{l:LAY.room,ch,uv:cell(ri,4),e:mul(tone,pw*1.6)}:{l:LAY.glass,ch});return;}
+ const m={...wall,t:(wall.t||1)*.8,d:3},P=F.P,A=F.A;
+ quad(P(a,y,-rev),mul(F.N,rev),[0,h,0],m);quad(P(a+w,y,0),mul(F.N,-rev),[0,h,0],m);quad(P(a,y,0),mul(A,w),mul(F.N,-rev),m);quad(P(a,y+h,-rev),mul(A,w),mul(F.N,rev),m);
+ const fr={l:S.frame||LAY.paint,t:S.ft||.6,ch},b=.075,q=-rev+.06;
+ F.face(a,a+w,y,y+b,q,fr);F.face(a,a+w,y+h-b,y+h,q,fr);F.face(a,a+b,y+b,y+h-b,q,fr);F.face(a+w-b,a+w,y+b,y+h-b,q,fr);
+ const cols=w>1.9?Math.round(w/1.05):S.sash?1:2;for(let i=1;i<cols;i++)F.box(a+w*i/cols-.03,a+w*i/cols+.03,y+b,y+h-b,-rev-.03,q,fr,'flr');if(S.sash||w<=1.9){const sy=y+h*(S.sash?.5:.72);F.box(a+b,a+w-b,sy-.03,sy+.03,-rev-.03,q+.02,fr,'ftb');}
+ const g=-rev-.02;
+ if(!lit){F.face(a,a+w,y,y+h,g,{l:LAY.glass,ch,t:.8+.5*ty});if(cur<.4)F.face(a+b,a+w-b,y+h*(1-.25-.6*mk),y+h-b,g+.012,{l:LAY.shutter,ch,t:.55});return;}
+ const D=2.4,k=.55,e=v=>mul(tone,pw*v),in_={l:LAY.plaster,ch,e:e(1.3)},x0=a-k,x1=a+w+k,y0=y-.5,y1=y+h+.35;
+ F.face(x0,x1,y0,y1,-rev-D,{l:LAY.room,ch,uv:cell(ri,4),e:e(3.2)});quad(P(x0,y0,-rev-.02),mul(F.N,-D),[0,y1-y0,0],in_);quad(P(x1,y0,-rev-D),mul(F.N,D),[0,y1-y0,0],in_);quad(P(x0,y1,-rev-D-.02),mul(A,x1-x0),mul(F.N,D),{...in_,e:e(2.4)});quad(P(x0,y0,-rev-.02),mul(A,x1-x0),mul(F.N,-D),{...in_,e:e(.4)});
+ F.box(a+w*.5-.25,a+w*.5+.25,y1-.12,y1-.02,-rev-1.5,-rev-1,{l:LAY.sign,ch,uv:WHITE1,e:e(9)},'fblr');
+ if(cur<.35){const c={l:LAY.plaster,ch,t:.8,e:e(.55)},cw=w*(.12+.2*mk);F.face(a+b,a+b+cw,y+b,y+h-b,g+.01,c);F.face(a+w-b-cw,a+w-b,y+b,y+h-b,g+.01,c);}else if(cur<.62)F.face(a+b,a+w-b,y+h*(.75-.45*mk),y+h-b,g+.01,{l:LAY.shutter,ch,e:e(.5)});}
+
+function ac(F,ch,a,y,m,R){F.box(a,a+.85,y,y+.6,.10,.52,{...m,d:3},'flrtb');if(lod)return;disk(F.P(a+.32,y+.30,.525),F.N,.23,8,{l:LAY.shutter,ch,t:.25});F.box(a+.62,a+.8,y+.08,y+.5,.52,.54,{l:LAY.shutter,ch,t:.5},'flr');bar(F.P(a+.05,y-.02,.05),F.P(a+.05,y-.02,.55),.025,3,{...RUST,ch});bar(F.P(a+.8,y-.02,.05),F.P(a+.8,y-.02,.55),.025,3,{...RUST,ch});pipe([F.P(a+.7,y+.5,.1),F.P(a+.95,y+.45,.06),F.P(a+.95,y-1.2,.06)],.02,3,{...DARK,ch});}
+function balcony(F,ch,a0,a1,y,out,wall,R){F.box(a0,a1,y-.18,y,0,out,{...wall,d:3},'flrtb');const r={...DARK,ch},P=F.P,top=y+1.05;
+ if(lod){F.face(a0,a1,y,top,out-.03,{l:LAY.shutter,ch,t:.3});return;}
+ if(R()<.4){F.box(a0,a1,y,top,out-.06,out,{l:LAY.paint,t:.7,d:3},'fkt');}else{const n=Math.round((a1-a0)/.16);for(let i=0;i<=n;i++){const a=a0+.04+(a1-a0-.08)*i/n;bar(P(a,y,out-.05),P(a,top,out-.05),.012,3,r);}}
+ pipe([P(a0+.03,top,0),P(a0+.03,top,out-.05),P(a1-.03,top,out-.05),P(a1-.03,top,0)],.03,5,r);for(const a of[a0+.03,a1-.03])for(let i=1;i<6;i++)bar(P(a,y,out*i/6),P(a,top,out*i/6),.012,3,r);
+ for(let i=0;i<2;i++){const a=a0+.3+R()*(a1-a0-1),h=.3+.6*R();F.box(a,a+.3+.4*R(),y,y+h,.15,.55,{l:[LAY.paint,LAY.rust,LAY.plaster][R()*3|0],ch,t:.4+.6*R()},'flrt');}}
+function escape(F,ch,a0,y0,fh,n,R){const w=3.4,out=1.25,r={...RUST,ch},P=F.P;for(let k=0;k<n;k++){const y=y0+k*fh;
+  if(lod){F.box(a0,a0+w,y-.08,y,.05,out,{...RUST,ch},'fbt');F.face(a0,a0+w,y,y+1,out,{l:LAY.shutter,ch,t:.18});continue;}
+  F.box(a0,a0+w,y-.10,y,out-.06,out,r,'fkb');F.box(a0,a0+w,y-.10,y,.02,.08,r,'fb');for(let i=0;i<=11;i++)F.box(a0+w*i/11-.02,a0+w*i/11+.05,y-.03,y,.05,out,r,'tblr');
+  for(let i=0;i<=9;i++)bar(P(a0+w*i/9,y,out-.03),P(a0+w*i/9,y+1,out-.03),.014,3,r);for(const h of[.5,1])pipe([P(a0,y+h,0),P(a0,y+h,out-.03),P(a0+w,y+h,out-.03),P(a0+w,y+h,0)],.02,4,r);for(const a of[a0+.1,a0+w-.1])bar(P(a,y-.95,.02),P(a,y-.08,out-.1),.03,4,r);
+  if(k<n-1){const s=k%2?1:-1,b=a0+w/2-s*1.25,c=a0+w/2+s*1.25;for(const d of[.35,.95]){bar(P(b,y,d),P(c,y+fh,d),.035,4,r);bar(P(b,y+.9,d),P(c,y+fh+.9,d),.018,3,r);}for(let i=1;i<12;i++){const a=b+(c-b)*i/12,yy=y+fh*i/12;F.box(a-.12,a+.12,yy-.02,yy+.01,.35,.95,r,'tbf');}}}}
+// a blade sign on brackets, its two faces bright, its box dark with a rim
+function blade(F,a,y0,h,w,i,col,p,small){const P=F.P,t=small?.14:.28,uv=signUV(1,i),b=small?.04:.09,m={l:LAY.paint,t:.35,d:3};F.box(a-t/2,a+t/2,y0,y0+h,.5,.5+w,m,'ftb');const N=F.N,A=F.A,H=[0,h,0];
+ for(const s of[-1,1]){const o=P(a+s*t/2,y0,s<0?.5:.5+w),U=mul(N,s<0?w:-w);quad(o,U,H,m);const Ui=mul(N,(s<0?1:-1)*(w-2*b));quad(add(add(add(o,nrm(U),b),[0,1,0],b),A,s*.02),Ui,[0,h-2*b,0],{l:LAY.sign,uv,e:mul(col,p),d:3});
+  if(!lod)for(const[d,yy,dd,hh]of[[.5,y0,w,.06],[.5,y0+h-.06,w,.06]])F.box(a+(s<0?-t/2-.05:t/2),a+(s<0?-t/2:t/2+.05),yy,yy+hh,d,d+dd,{...m,ch:chart(o,U,H,3)},'lrtbf');}
+ for(const y of small?[y0+h-.2]:[y0+.4,y0+h-.4]){bar(P(a,y,0),P(a,y,.5),.045,5,DARK2);if(!lod)bar(P(a,y+.9,0),P(a,y,.5+w*.5),.012,3,DARK2);}
+ if(!small)lamps.push({kind:'sign',p:P(a,y0+h/2,.5+w/2),rgb:mul(col,p*.25),w,h});}
+const DARK2={...DARK,d:2};
+
+function house(b){const R=rng(b.seed),s=b.s,N=[-s,0,0],W=b.z1-b.z0,F=frame([s*(X+b.back),0,s<0?b.z1:b.z0],N),S=b.S,wall={l:b.l,t:b.t,tc:b.l===LAY.redbrick?[.62,.92,1.25]:b.tc},H=b.g+b.n*b.fh,P=F.P;
+ const ch=chart(P(0,0,0),mul(F.A,W),[0,H+1.2,0],4.2),wm={...wall,ch,flat:1},n=Math.max(1,Math.round((W-1)/b.p)),p=(W-1)/n,w=b.w,h=b.h,at=i=>.5+i*p+(p-w)/2,sy=k=>b.g+k*b.fh+b.sill;
+ // bays: some columns of windows stand out of the front, from the first floor to the roof
+ const out=[...Array(n)].map((_,i)=>S.bay&&(i%S.bay[0]>=S.bay[1])?S.bay[2]:0),segs=[];for(let i=0;i<n;i++){const g=segs[segs.length-1];if(g&&g.d===out[i])g.i1=i+1;else segs.push({d:out[i],i0:i,i1:i+1});}
+ for(const g of segs){g.a0=g.i0?.5+g.i0*p:0;g.a1=g.i1<n?.5+g.i1*p:W;g.F=g.d?frame(P(0,0,g.d),N):F;g.ch=g.d?chart(g.F.P(g.a0,b.g,0),mul(F.A,g.a1-g.a0),[0,H+1.1-b.g,0],4.2):ch;g.m={...wm,ch:g.ch};}
+ const seg=i=>segs.find(g=>i>=g.i0&&i<g.i1);for(const g of segs)if(g.d)F.box(g.a0,g.a1,b.g+.05,H+1.1,0,g.d,{...wall,t:b.t*.8,d:3},'lrtb');
+ for(const g of segs){if(lod){g.F.face(g.a0,g.a1,b.g,H+1.1,0,g.m);continue;}for(let k=0;k<=b.n;k++){const y0=k?sy(k-1)+h:b.g,y1=k<b.n?sy(k):H+1.1;g.F.face(g.a0,g.a1,y0,y1,0,{...g.m,t:b.t*1.06,t2:b.t*.74});}
+  for(let k=0;k<b.n;k++)for(let i=g.i0;i<=g.i1;i++)g.F.face(i>g.i0?at(i-1)+w:g.a0,i<g.i1?at(i):g.a1,sy(k)-.004,sy(k)+h+.004,0,{...g.m,t:b.t});}
+ for(let k=0;k<b.n;k++)for(let i=0;i<n;i++){const y=sy(k),a=at(i),{F:Fw,ch:cw}=seg(i);windowAt(Fw,cw,rng(b.seed*977+k*131+i),a,y,w,h,b.rev,wall,S);if(lod)continue;
+  if(S.sill){Fw.box(a-.12,a+w+.12,y-.14,y,0,.16,{l:LAY.concrete,t:.7,ch:cw});Fw.box(a-.10,a+w+.10,y+h,y+h+.24,0,.07,{l:S.sill,t:.8,ch:cw});}
+  if(S.fin)F.box(a-.32,a-.12,y-b.sill,y+b.fh-b.sill,0,.38,{l:LAY.concrete,t:.8,d:2},'flr');}
+ // storeys marked by ledges, the top by a cornice on brackets, the roof edge by a parapet
+ for(let k=0;k<=b.n;k++)if(S.ledge&&(k%S.ledge===0||k===b.n))F.box(0,W,b.g+k*b.fh-.22,b.g+k*b.fh+.02,0,k===b.n?.75:.24,{l:LAY.concrete,t:.62,d:2});
+ if(S.ledge)for(const g of segs)if(g.d)for(let k=0;k<=b.n;k++)g.F.box(g.a0-.06,g.a1+.06,b.g+k*b.fh-.2,b.g+k*b.fh+.0,0,k===b.n?.3:.12,{l:LAY.concrete,t:.62,ch:g.ch});
+ if(!lod&&S.sill)for(let a=.3;a<W;a+=.95)F.box(a,a+.22,H-.75,H-.22,0,.55,{l:LAY.concrete,t:.55,ch},'flrb');
+ F.box(-.05,W+.05,H+1.1,H+1.3,-.35,.12,{l:LAY.concrete,t:.7,d:2});
+ // ends of the house and its flat roof
+ const deep=16,side={...wall,t:b.t*.8,d:1};quad(P(0,0,-deep),mul(N,deep),[0,H+1.1,0],side);quad(P(W,0,0),mul(N,-deep),[0,H+1.1,0],side);quad(P(0,H,0),mul(F.A,W),mul(N,-deep),{l:LAY.asphalt,t:1.2,d:1});
+ // ground floor: piers, shops with a deep window, shutters, doors, a band for the names
+ const gm={l:S.base||LAY.concrete,t:.55,ch,flat:1},bays=Math.max(2,Math.round(W/4.6)),bw=W/bays;F.face(0,W,b.g-1.15,b.g,0,gm);
+ for(let i=0;i<=bays;i++){const a=Math.min(Math.max(i*bw-.3,0),W-.6);F.box(a,a+.6,0,b.g-1.15,-.5,.10,{l:gm.l,t:.6,d:3},'flr');}
+ for(let i=0;i<bays;i++){const a=i*bw+.3,e=(i+1)*bw-.3,top=b.g-1.15,r=R(),nm=R()*16|0,open=r<.42,tone=R()<.5?WARM[R()*3|0]:COOL[R()*2|0],pw=1.6+2.4*R(),neon=NEON[R()*5|0];
+  if(open){const D=lod?.5:3.2,em=v=>mul(tone,pw*v);F.face(a,e,.55,top,-D,{l:LAY.room,ch,uv:cell(nm,4),e:em(2.6)});F.box(a,e,0,.55,-.45,-.2,{l:LAY.paint,t:.5,d:3},'ft');
+   if(!lod){quad(P(a,0,-.45),mul(N,-D),[0,top,0],{l:LAY.plaster,ch,e:em(.9)});quad(P(e,0,-D),mul(N,D),[0,top,0],{l:LAY.plaster,ch,e:em(.9)});quad(P(a,top,-D),mul(F.A,e-a),mul(N,D),{l:LAY.plaster,ch,e:em(1.9)});quad(P(a,.02,-.2),mul(F.A,e-a),mul(N,-D),{l:LAY.slabs,ch,e:em(.4)});
+    for(let j=0;j<=3;j++)F.box(a+(e-a)*j/3-.035,a+(e-a)*j/3+.035,.55,top,-.34,-.26,{...DARK,ch},'flr');F.box(a,e,top-.75,top-.68,-.34,-.26,{...DARK,ch},'ftb');for(let j=0;j<2;j++)F.box(a+.5,e-.5,1+j*.8,1.05+j*.8,-1.2,-.8,{l:LAY.paint,t:.9,ch},'ftb');}
+   lamps.push({kind:'shop',p:P((a+e)/2,2.2,.4),rgb:mul(tone,pw*1.2),w:e-a,h:top});}
+  else if(r<.86){F.face(a,e,0,top,-.28,{l:LAY.shutter,ch,t:.5+.5*R()});if(!lod){F.box(a,e,top-.4,top,-.28,.02,{l:LAY.paint,t:.5,ch},'fb');F.box(a,e,0,.12,-.28,-.20,{...DARK,ch},'ft');}}
+  else{F.face(a,e,0,top,-.9,{...gm,t:.4});F.box(a+.5,a+1.6,0,2.3,-.9,-.84,{l:LAY.paint,t:.7,ch},'flrt');F.box(a+.75,a+1.35,2.5,2.62,-.9,-.6,{...DARK,ch});F.face(a+.78,a+1.32,2.48,2.6,-.58,{l:LAY.sign,uv:WHITE1,ch,e:[7,5,3]});}
+  if(R()<.62){const sg=R()*16|0,k=(open?5:2.4)*(R()<.75?1:0.02);F.box(a+.1,e-.1,b.g-1.0,b.g-.12,0,.26,{l:LAY.paint,t:.4,d:3});F.face(a+.2,e-.2,b.g-.92,b.g-.2,.275,{l:LAY.sign,uv:signUV(0,sg+b.seed),d:3,e:mul(neon,k)});if(k>1)lamps.push({kind:'sign',p:P((a+e)/2,b.g-.55,.7),rgb:mul(neon,k*.25),w:e-a,h:.7});
+   if(!lod&&R()<.5){const y=b.g-1.12,m={l:LAY.plaster,t:[.35,.5,.7][R()*3|0],d:3};quad(P(a,y-.75,1.5),mul(F.A,e-a),sub(P(a,y,.05),P(a,y-.75,1.5)),m);quad(P(a,y-.02,.05),mul(F.A,e-a),sub(P(a,y-.78,1.5),P(a,y-.02,.05)),m);F.face(a,e,y-.95,y-.75,1.5,{...m,t:m.t*.8});for(const z of[a+.05,e-.05])bar(P(z,y-.75,0),P(z,y-.75,1.5),.02,4,{...DARK,ch});}}}
+ // a small sign over every second door, a line of light up one edge, letters on the roof
+ for(let i=0;i<bays;i++)if(R()<.45)blade(F,i*bw+.05,b.g-1.6-.3*R(),1.9,.55,R()*8|0,NEON[R()*5|0],4,1);
+ if(b.tube)for(const[a,y0,y1]of[[b.tube>0?W-.3:.3,b.g+1,H]]){const m={l:LAY.sign,uv:WHITE1,ch,t:.3,e:mul(NEON[Math.abs(b.tube)-1],5)};bar(P(a,y0,.2),P(a,y1,.2),.035,lod?3:5,m);lamps.push({kind:'tube',p:P(a,(y0+y1)/2,.4),rgb:mul(NEON[Math.abs(b.tube)-1],1.2),w:.07,h:y1-y0});}
+ if(b.roof){const[i,c]=b.roof,w=Math.min(W-2,15),h=w*.19,a=(W-w)/2,y=H+2.6;F.face(a,a+w,y,y+h,-.6,{l:LAY.sign,uv:signUV(0,i),d:2,e:mul(NEON[c],5)});F.box(a-.1,a+w+.1,y-.12,y+h+.12,-.95,-.62,{l:LAY.paint,t:.3,d:2},'flrtbk');for(let q=0;q<=5;q++){const x=a+.2+(w-.4)*q/5;bar(P(x,H,-.8),P(x,y+h,-.8),.06,4,DARK2);bar(P(x,H,-3),P(x,y+h*.7,-.9),.05,3,DARK2);}lamps.push({kind:'sign',p:P(W/2,y+h/2,0),rgb:mul(NEON[c],2.5),w,h});}
+ // what people added over the years
+ if(S.escape&&n>2){const i=1+Math.floor(R()*(n-2));if(!out[i])escape(F,ch,Math.max(.2,at(i)+w/2-1.7),b.g+.55,b.fh,Math.min(b.n,9),R);}
+ if(S.balcony)for(let k=0;k<b.n;k++)for(let i=0;i<n;i++)if((i+b.seed)%3!==0){const a=at(i);balcony(F,ch,a-.35,a+w+.35,sy(k)-.3,1.15,{l:LAY.concrete,t:.6},rng(b.seed*31+k*17+i));}
+ for(let k=0;k<b.n;k++)for(let i=0;i<n;i++)if(R()<(S.ac||.14))ac(seg(i).F,seg(i).ch,at(i)+R()*Math.max(.05,w-.9),sy(k)-.82,{l:LAY.paint,t:.8+.5*R()},R);
+ const np=2+(W/9|0);for(let i=0;i<np;i++){const a=[.22,W-.22][i]??(at(i%n)-(p-w)/2+.02),m={l:R()<.5?LAY.rust:LAY.paint,t:.6,ch},r=.05+.05*R(),y1=H*(.55+.45*R());if(lod&&r<.08)continue;pipe([P(a,b.g-1.2,.16),P(a,y1,.16),P(a,y1+.2,-.1)],r,lod?3:7,m);if(!lod)for(let y=b.g+1;y<y1;y+=3.1)F.box(a-r-.03,a+r+.03,y,y+.07,0,.16+r+.02,{...RUST,ch},'flrtb');}
+ if(S.duct){const a=S.duct*W,y1=H+2.2;F.box(a,a+.95,b.g+.6,y1,.12,.95,{l:LAY.paint,t:.9,d:3},'flrt');if(!lod)for(let y=b.g+1.6;y<y1;y+=1.5)F.box(a-.05,a+1,y,y+.09,.1,1,{l:LAY.paint,t:.6,ch});}
+ if(!lod)for(let i=0;i<5;i++){const y=b.g+R()*(H-b.g),a=R()*W*.5;wire(P(a,y,.12),P(a+W*(.3+.2*R()),y-1+2*R(),.12),.35*R(),.014,{...DARK,ch},8);}
+ for(const g of b.signs||[])blade(F,g[0]*W,g[1],g[2],g[3],g[4],NEON[g[5]],g[6]);
+ // roof: tank on legs, huts, masts
+ const ra=W*(.25+.4*R()),T=(a,y,d)=>P(a,H+y,d);if(b.tank){const c=T(ra,3.2,-4.5),m={l:LAY.rust,t:.7,d:2};bar(c,add(c,[0,3.6,0]),1.7,lod?6:12,m);if(!lod){for(const[i,j]of[[-1,-1],[1,-1],[-1,1],[1,1]])bar(T(ra+i*1.2,0,-4.5+j*1.2),T(ra+i*1.2,3.2,-4.5+j*1.2),.09,4,DARK2);for(const y of[.5,1.8,3.1])bar(add(c,[0,y,0]),add(c,[0,y+.07,0]),1.74,12,m);}for(let i=0;i<8;i++){const q=k=>add(add(c,[0,3.6,0]),[Math.cos(k*.7854)*1.8,0,Math.sin(k*.7854)*1.8]),t=add(c,[0,4.8,0]);quads.push({o:t,U:sub(q(i+1),t),V:sub(q(i),t),W:null,m,own:0,ch,lod,group});}}
+ F.box(W*.62,W*.62+3,H,H+2.6,-6,-2.6,{...wall,d:2},'flrt');bar(T(W*.2,1,-1),T(W*.2,7+4*R(),-1),.05,4,DARK2);if(b.H2){lamps.push({kind:'mast',p:T(W*.2,10,-1),rgb:[2,.05,.03],w:.2,h:.2});}}
+
+// ---- the 120 m: left and right, no two the same; back = how far behind the building line
+const T0B={sill:LAY.concrete,ledge:1,sash:1,lit:.24,ac:.12,bay:[4,2,1.1]},T0={sill:LAY.concrete,ledge:4,sash:1,lit:.24,escape:1,ac:.16},T1={ledge:1,fin:1,lit:.38,cool:.55,frame:LAY.paint,base:LAY.concrete,ac:.02},T2={ledge:0,balcony:1,lit:.30,ac:.22},T3={ledge:3,lit:.16,cool:.5,duct:.12,ac:.10,base:LAY.concrete};
+const HOUSES=[
+ {s:-1,z0:0,z1:21,back:0,l:LAY.redbrick,t:.62,n:9,fh:3.4,g:5,p:2.9,w:1.35,h:2,sill:.75,rev:.28,S:T0,tank:1,signs:[[.12,8,9,1.5,0,0,6]]},
+ {s:-1,z0:21,z1:40,back:.9,l:LAY.concrete,t:.75,n:13,fh:3.7,g:5.6,p:3.6,w:2.7,h:2.1,sill:.85,rev:.40,S:T1,roof:[0,1],tube:2,signs:[[.9,19,12,1.9,1,1,5]]},
+ {s:-1,z0:43.5,z1:62,back:.3,l:LAY.plaster,t:.62,n:10,fh:3.1,g:4.8,p:3.3,w:1.9,h:2.15,sill:.35,rev:.24,S:T2,signs:[[.5,7.5,6,1.3,2,2,6]]},
+ {s:-1,z0:62,z1:84,back:-.5,l:LAY.brick,t:1.5,n:7,fh:3.8,g:5.2,p:3.4,w:1.9,h:2.4,sill:.7,rev:.34,S:{...T0B,sash:0,ledge:2,bay:[3,2,1.2]},tank:1,roof:[7,0],signs:[[.08,20,8,1.6,3,4,6],[.93,7,6,1.2,4,1,5]]},
+ {s:-1,z0:84,z1:103,back:.6,l:LAY.paint,t:.9,n:12,fh:3.5,g:5.6,p:3.1,w:1.7,h:1.7,sill:.9,rev:.22,S:T3,tube:-1,signs:[[.6,14,10,1.7,5,2,5]]},
+ {s:-1,z0:106,z1:120,back:0,l:LAY.redbrick,t:.5,n:8,fh:3.3,g:4.8,p:2.8,w:1.3,h:1.95,sill:.75,rev:.28,S:T0,signs:[[.85,8,7,1.4,6,3,5]]},
+ {s:1,z0:0,z1:16,back:.4,l:LAY.plaster,t:.5,n:11,fh:3.1,g:4.8,p:3.2,w:1.8,h:2.1,sill:.35,rev:.24,S:T2,signs:[[.85,9,8,1.4,7,1,6]]},
+ {s:1,z0:16,z1:38,back:0,l:LAY.brick,t:1.7,n:8,fh:3.5,g:5.1,p:2.8,w:1.4,h:2.05,sill:.75,rev:.30,S:T0,tank:1,signs:[[.1,16,10,1.6,8,2,6],[.95,7,6.5,1.3,9,4,5]]},
+ {s:1,z0:41,z1:58,back:-.4,l:LAY.concrete,t:.62,n:14,fh:3.6,g:5.8,p:3.3,w:2.45,h:2.1,sill:.8,rev:.38,S:{...T1,fin:0},tube:-5,signs:[[.88,8,12,1.8,10,0,6]]},
+ {s:1,z0:58,z1:77,back:.8,l:LAY.redbrick,t:.72,n:9,fh:3.4,g:5,p:3,w:1.4,h:2,sill:.75,rev:.28,S:T0B,roof:[12,2],signs:[[.03,8,8,1.4,11,3,6]]},
+ {s:1,z0:77,z1:97,back:0,l:LAY.paint,t:.7,n:10,fh:3.8,g:5.6,p:3.9,w:2.6,h:1.9,sill:1,rev:.25,S:{...T3,duct:.9},signs:[[.2,17,9,1.6,12,1,5]]},
+ {s:1,z0:97,z1:120,back:.5,l:LAY.plaster,t:.7,n:8,fh:3.3,g:5,p:3.2,w:1.6,h:2.1,sill:.6,rev:.32,S:{...T0,escape:1,sash:0,sill:LAY.plaster},tank:1,signs:[[.5,8,9,1.5,13,2,5]]}];
+
+function street(){const R=rng(4711),road=[],G=(x0,x1,z0,z1,y,m)=>quad([x0,y,z1],[x1-x0,0,0],[0,0,z0-z1],m);
+ // the road falls 1.5 percent to its gutters; kerb 15 cm of stone; slabs behind it. In pieces of 30 m, so that each cell is drawn alone
+ for(let z=0;z<LEN;z+=CELL)for(const s of[-1,1]){const x=s*ROAD,A=s<0?[x,-.10,z+CELL]:[0,.06,z+CELL],U=s<0?[ROAD,.16,0]:[ROAD,-.16,0],c=chart(A,U,[0,0,-CELL],4.2);road.push({s,z,c});quad(A,U,[0,0,-CELL],{l:LAY.asphalt,ch:c,flat:1});
+  const K=frame([s*ROAD,0,s<0?z:z+CELL],[-s,0,0]),F=frame([s*ROAD,0,s<0?z+CELL:z],[-s,0,0]);
+  for(let i=0;i<(lod?1:15);i++){const n=lod?1:15,j=CELL/n*i;F.box(j+.006,j+CELL/n-.006,-.12,.06,-.30,0,{l:LAY.concrete,t:.8+.3*R(),d:lod?1:2},'ft');}
+  const px0=s<0?-X-1.2:ROAD+.3,px1=s<0?-ROAD-.3:X+1.2,pc=chart([px0,.055,z+CELL],[px1-px0,0,0],[0,0,-CELL],4.2);G(px0,px1,z,z+CELL,.055,{l:LAY.slabs,ch:pc,flat:1});}
+ const on=(x0,x1,z0,z1,m)=>{const r=road.find(r=>r.s===(x0+x1<0?-1:1)&&(z0+z1)/2>=r.z&&(z0+z1)/2<r.z+CELL),Y=x=>.06-.16*Math.abs(x)/ROAD+.012;quad([x0,Y(x0),z1],[x1-x0,Y(x1)-Y(x0),0],[0,0,z0-z1],{...m,ch:r.c});},WHITE={l:LAY.plaster,t:1.25},YEL={l:LAY.plaster,t:1};
+ for(let z=1.5;z<LEN;z+=6)for(const x of[-7.3,-3.7,3.7,7.3])on(x-.07,x+.07,z,z+3,WHITE);for(let z=0;z<LEN;z+=10)for(const x of[-.22,.10])on(x,x+.12,z,z+10,{...YEL,tc:[1.35,.85,.18]});
+ for(let i=-10;i<10;i++)on(i*1.05+.1,i*1.05+.65,41.6,44.6,WHITE);on(-10.5,-.4,46,46.4,WHITE);on(.4,10.5,39.8,40.2,WHITE);
+ if(!lod){for(let i=0;i<34;i++){const x=(R()-.5)*19,z=R()*(LEN-6),w=.6+2.2*R(),h=.8+4*R();if(x*(x+w)<0)continue;if(Math.floor(z/CELL)!==Math.floor((z+h)/CELL))continue;on(x,x+w,z,z+h,{l:LAY.asphalt,t:.55+.7*R()});}
+  for(const s of[-1,1])for(let z=8;z<LEN;z+=22)on(s*10.75-.22,s*10.75+.22,z,z+.9,{l:LAY.shutter,t:.25});
+  for(let i=0;i<9;i++){const x=(i%2?-1:1)*(1.9+3.6*(i%3)),z=6+i*13;for(let k=0;k<12;k++){const a=k*.5236,c=road.find(r=>r.s===Math.sign(x)&&z>=r.z&&z<r.z+CELL).c,y=.075-.16*Math.abs(x)/ROAD,q=t=>[x+Math.cos(t)*.36,y,z+Math.sin(t)*.36];quads.push({o:[x,y,z],U:sub(q(a+.5236),[x,y,z]),V:sub(q(a),[x,y,z]),W:null,m:{l:LAY.shutter,t:.30,ch:c},own:0,ch:c,lod,group});}}}
+ // lamps: pole, arm, a real housing with the light under it
+ for(let z=9,i=0;z<LEN;z+=17,i++){const s=i%2?1:-1,x=s*(ROAD+.7),m={...DARK,t:.5,d:2};bar([x,0,z],[x,8.6,z],.09,lod?4:8,m);bar([x,0,z],[x,1.1,z],.16,lod?4:8,m);pipe([[x,8.4,z],[x-s*.8,9.05,z],[x-s*2.6,9.2,z]],.05,lod?3:6,m);const F=frame([x-s*2.4,9.02,z],[-s,0,0]);F.box(-.19,.19,0,.17,0,.95,m,'flrtk');F.box(-.14,.14,-.035,0,.1,.85,{l:LAY.sign,uv:WHITE1,e:[46,27,12],d:4},'flrbk');lamps.push({kind:'lamp',p:[x-s*2.9,8.9,z],rgb:[30,17,7.5],w:.28,h:.75,dir:[0,-1,0]});}
+ // traffic lights at the crossing
+ for(const s of[-1,1]){const x=s*(ROAD+.8),z=s<0?47:39,m={...DARK,d:2};bar([x,0,z],[x,6.4,z],.10,lod?4:8,m);bar([x,6.1,z],[x-s*6.4,6.5,z],.07,lod?3:6,m);for(const k of[3,6.2]){const F=frame([x-s*k+.2*0,5.35,z],[0,0,-1]);F.box(-.19,.19,0,1.15,-.12,.16,{l:LAY.paint,t:.3,d:4},'flrtbk');if(!lod)for(let i=0;i<3;i++){const c=F.P(0,.2+i*.37,.17);disk(c,F.N,.13,8,{...(i===2?{l:LAY.sign,uv:WHITE1,t:.2,e:[7,.30,.12]}:{l:LAY.glass}),ch:chart(F.P(-.19,0,.16),mul(F.A,.38),[0,1.15,0],4)});F.box(-.16,.16,.33+i*.37,.36+i*.37,.16,.36,{...m,ch:chart(F.P(-.19,0,.16),mul(F.A,.38),[0,1.15,0],4)},'ftb');}}}
+ // parked cars, with gaps
+ for(const s of[-1,1])for(let z=4+R()*3;z<LEN-3;z+=5.4+R()*1.2)if(R()<.66&&Math.abs(z-43)>6.5)car(s*(ROAD-1.25),z,s*(R()<.1?-1:1),R,-.085);
+ // things on the pavement
+ for(let i=0;i<30;i++){const s=R()<.5?-1:1,z=1+R()*(LEN-4),F=frame([s*(R()<.6?ROAD+1.1:X-.75),.06,z],[-s,0,0]),k=R();if(k<.3){const m={l:LAY.paint,t:.7,tc:R()<.5?[.5,.9,.55]:[.6,.75,1.2],d:3};F.box(0,1.7,.12,1.05,-.5,.45,m,'flrk');for(const j of[0,.86])quad(F.P(j,1.05,.5),mul(F.A,.84),sub(F.P(j,1.3,-.55),F.P(j,1.05,.5)),{...m,t:.35});quad(F.P(0,1.05,.45),mul(F.N,-.95),[0,.24,0],{...m,t:.4});F.box(-.06,1.76,.98,1.05,.45,.5,m,'ftb');}else if(k<.6){bar(F.P(0,0,0),F.P(0,.95,0),.28,lod?5:10,{l:LAY.paint,t:.5,d:3});if(!lod)bar(F.P(0,.95,0),F.P(0,1,0),.31,10,{...DARK2});}else if(k<.8)F.box(0,.55,0,1.25,-.2,.25,{l:LAY.paint,t:.8,d:3},'flrtk');else for(let j=0;j<4;j++)bag(F.P(j*.52+R()*.2,0,(R()-.5)*.5),.30+.12*R(),R);}}
+
+// what crosses the street: a closed walkway, a truss with pipes, a sign bridge, cables
+function above(){const R=rng(99),W=2*X,B=(z,y,h,d)=>{const F=frame([X+1,y,z],[0,0,-1]),w=W+2,c={l:LAY.paint,t:.6,d:2};F.box(0,w,0,.45,-d,0,c,'ftbk');F.box(0,w,h-.4,h,-d,0,c,'ftbk');const n=12;for(const[g,s]of[[F,0],[frame([-X-1,y,z+d],[0,0,1]),1]])for(let i=0;i<n;i++){const a=w*i/n,lit=(i*7+s)%5<3;g.face(a,a+w/n,.45,h-.4,-.25,{l:lit?LAY.room:LAY.glass,uv:lit?cell((i*5+s)%16,4):0,e:lit?[1.1,1.6,1.9]:0,d:2});g.box(a-.08,a+.08,.45,h-.4,-.25,.06,{...DARK,d:2},'flr');if(!lod){const m={...RUST,d:2};bar(g.P(a,.4,.09),g.P(a+w/n,h-.4,.09),.05,4,m);}}
+  for(const x of[-9,0,9])F.box(X+1-x-.3,X+1-x+.3,-.14,-.02,-d/2-.3,-d/2+.3,{l:LAY.sign,uv:WHITE1,e:[6,8,9],d:3},'flrbk');lamps.push({kind:'bridge',p:[0,y-.4,z+d/2],rgb:[5,7,8],w:20,h:.4});};
+ B(41.2,20.5,3.8,3.2);
+ {const z=88,y=26,m={...RUST,d:2};for(const[yy,zz]of[[y,z],[y,z+1.8],[y+2,z],[y+2,z+1.8]])bar([-X-1,yy,zz],[X+1,yy,zz],.10,lod?3:5,m);for(let i=0;i<14;i++){const x=-X+i*2.43,k=i%2;for(const zz of[z,z+1.8])bar([x,y+2*k,zz],[x+2.43,y+2-2*k,zz],.05,3,m);if(!lod)bar([x,y,z],[x,y,z+1.8],.05,3,m);}for(const[zz,r]of[[.45,.28],[1.2,.36]])bar([-X-1,y+.4,z+zz],[X+1,y+.4,z+zz],r,lod?5:10,{l:LAY.paint,t:.8,d:2});}
+ for(let i=0;i<22;i++){const z=3+R()*112,y=17+R()*16,q=z+(R()-.5)*9;wire([-X-.3,y,z],[X+.3,y+(R()-.5)*5,Math.min(119,Math.max(1,q))],1+1.6*R(),lod?.03:.022,{...DARK,d:1},lod?6:14);}}
+
+// second depth: towers behind the first row; third: the far city, simple blocks (group far, stands still around the camera)
+function towers(){const R=rng(7);for(const s of[-1,1])for(let z=-2;z<LEN-8;){const w=16+R()*14,h=62+R()*58,x=X+17+R()*9,z1=Math.min(z+w,LEN),F=frame([s*x,0,s<0?z1:z],[-s,0,0]),W=z1-z,m={l:LAY.far,d:.6,t:.7+.6*R(),e:[.9,.75,.55]};F.box(0,W,20,h,-20,0,m,'flrt');for(let i=0;i<=W/5;i++)F.box(Math.min(i*5,W-.5),Math.min(i*5,W-.5)+.5,20,h+1.5,0,.7,{l:LAY.concrete,t:.4,d:.6},'flrt');if(R()<.6)F.box(W*.2,W*.8,h,h+9,-14,-3,m,'flrt');bar(F.P(W*.5,h,-8),F.P(W*.5,h+22,-8),.25,4,DARK2);z=z1+2+R()*5;}}
+function far(){const R=rng(12);for(let i=0;i<150;i++){const s=i%2?1:-1,z=(R()*900)-150,x=(X+58+R()*330),w=18+R()*34,h=50+Math.pow(R(),2)*210,F=frame([s*x,0,s<0?z+w:z],[-s,0,0]),m={l:LAY.far,d:.12,t:.6+.6*R(),e:[.8,.72,.6]};F.box(0,w,0,h,-w,0,m,'flrt');}
+ for(let i=0;i<16;i++){const x=(R()-.5)*300,F=frame([x+20,0,640+R()*240],[0,0,-1]),w=26+R()*30,h=90+R()*200;F.box(0,w,0,h,-w,0,{l:LAY.far,d:.12,t:1,e:[.8,.72,.6]},'flrt');}}
+
+for(lod=0;lod<2;lod++){const L=lamps.length;group='front';HOUSES.forEach((b,i)=>house({...b,seed:i*37+11}));group='road';street();group='above';above();group='back';towers();if(lod)lamps.length=L;}
+lod=1;group='far';far();
+
+// ---- places in the atlas: rows, tallest first
+charts.sort((a,b)=>b.h-a.h||b.w-a.w);let cx=0,cy=0,rh=0;for(const c of charts){if(c.w>ATLAS)c.w=ATLAS;if(cx+c.w>ATLAS){cx=0;cy+=rh;rh=0;}if(!rh)rh=c.h;c.x=cx;c.y=cy;cx+=c.w;}const used=cy+rh;if(used>ATLAS)console.error('LIVE.world: atlas too small, rows',used);
+// ---- meshes = group x lod x cell of 30 m
+const sets=new Map();for(const q of quads){const z=q.o[2]+(q.U[2]+q.V[2])/2,k=q.group==='far'?'far 1 0':q.group+' '+q.lod+' '+Math.max(0,Math.min(3,Math.floor(z/CELL)));(sets.get(k)||sets.set(k,[]).get(k)).push(q);}
+const meshes=[];for(const[k,Q]of sets){const[name,l,c]=k.split(' '),nv=Q.reduce((a,q)=>a+(q.W===null?3:4),0),F=j=>new Float32Array(nv*j),lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9],g={name,lod:+l,z0:c*CELL,z1:(+c+1)*CELL,cut:name==='far'?undefined:name==='back'?10:45,box:[lo,hi],pos:F(3),nor:F(3),tan:F(4),uv:F(2),uv2:F(2),layer:F(1),emit:F(3),tint:F(3),idx:new Uint32Array(Q.reduce((a,q)=>a+(q.W===null?3:6),0))};let v=0,i=0;
+ for(const q of Q){let{o,U,V,m}=q;if(q.P4){U=sub(q.P4[1],q.P4[0]);if(len(U)<1e-4)U=sub(q.P4[2],q.P4[3]);V=sub(q.P4[3],q.P4[0]);if(len(V)<1e-4)V=sub(q.P4[2],q.P4[1]);}const n=nrm(cross(U,V)),t=nrm(U),b=cross(n,t),T=TILE[m.l],C=q.ch,CU=dot(C.U,C.U),CV=dot(C.V,C.V),v0=v,tc=m.tc||[1,1,1];
+  // corners; W given: a fan of four round o; W null: a triangle
+  for(const s of q.W===undefined?[[0,0],[1,0],[1,1],[0,1]]:q.W===null?[[0,0],[1,0],[0,1]]:[[0,0],[1,0],0,[0,1]]){const ci=v-v0,p=q.P4?q.P4[ci]:s?add(add(o,U,s[0]),V,s[1]):add(o,q.W),d=sub(p,C.o),cs=Math.max(0,Math.min(1,dot(d,C.U)/CU)),ct=Math.max(0,Math.min(1,dot(d,C.V)/CV)),x=(C.x+.5+cs*(C.w-1))/ATLAS;
+   for(let a=0;a<3;a++){lo[a]=Math.min(lo[a],p[a]);hi[a]=Math.max(hi[a],p[a]);g.tint[v*3+a]=((s&&s[1]&&m.t2)||m.t||1)*tc[a];}
+   g.pos.set(p,v*3);g.nor.set(q.ns?q.ns[ci]:n,v*3);g.tan.set([...t,1],v*4);g.uv.set(m.uv?[s[0]?m.uv[0]:m.uv[2],s[1]?m.uv[3]:m.uv[1]]:[dot(p,t)/T,dot(p,b)/T],v*2);g.uv2.set([q.own?x:-x,(C.y+.5+ct*(C.h-1))/ATLAS],v*2);g.layer[v]=m.l;if(m.e)g.emit.set(m.e,v*3);v++;}
+  const I=q.W===null?[v0,v0+1,v0+2]:[v0,v0+1,v0+2,v0,v0+2,v0+3];g.idx.set(I,i);i+=I.length;}
+ meshes.push(g);}
+return{len:LEN,atlas:ATLAS,cell:CELL,used,meshes,charts,lamps,
+ pick(z,seen){const out=[],k0=Math.floor(z/LEN);for(let k=k0-1;k<=k0+4;k++){const turned=k&1;for(const m of meshes){if(m.name==='far')continue;const a=k*LEN+(turned?LEN-m.z1:m.z0),d=Math.max(a-z,z-a-CELL,0);if(a+CELL<z-4||m.lod!==(d<m.cut?0:1))continue;const x={m,off:[k*LEN,turned]};if(!seen||seen(x))out.push(x);}}for(const m of meshes)if(m.name==='far')out.push({m,off:[k0*LEN,0]});return out;}};};
+if(typeof module!=='undefined')module.exports=LIVE;
+})();

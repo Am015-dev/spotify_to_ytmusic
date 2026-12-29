@@ -1,4 +1,4 @@
-WITHDRAWN 29 Dec 01:36. The owner: "I meant to use these to help you generate the codes". Scans and photos are only MEASURED; nothing of them goes into the game. Use nightrun-fit.md.
+VALID AGAIN since 29 Dec 02:05 (owner: "Scans and blender is allowed").
 
 BINDING, read first: games-src/orch/WORKER-PLAYBOOK.md (15 rules; without its table in your report the work is not accepted).
 
