@@ -443,7 +443,7 @@ function debris(m,n,k){const src=m.userData.mdl;let hm=null;src.traverse(o=>{if(
     if(i%2===0){const ember=glow(0xff8030,1.2,1);d.add(ember)}}}
 function boom(m){const p=m.position.clone().add(new THREE.Vector3(0,3.6,0));flash(p,0xffe0a0,30,.8);fire(p,18,1.3);ring(m.position.clone().setY(1),0xffb060,26);sparks(m.position,0xffc070,50);sparks(m.position,0xff4020,30);debris(m,16,1.2);V3.shake=1.6}
 function pop(m,text,cls){const el=document.createElement('div');el.className='pop '+cls;el.textContent=text;document.getElementById('tags').appendChild(el);const v=m.position.clone().add(new THREE.Vector3(0,XWF.on?12:6,0));el._v=v;el.style.setProperty('--dx',(Math.random()*40-20)+'px');setTimeout(()=>el.remove(),1500);placeEl(el,v)}
-function placeEl(el,v){const p=v.clone().project(V3.camera),c=V3.r.domElement;el.style.left=((p.x+1)/2*c.clientWidth)+'px';el.style.top=((1-p.y)/2*c.clientHeight)+'px';el.style.display=p.z<1?'':'none'}
+function placeEl(el,v){const p=v.clone().project(V3.camera),c=V3.r.domElement;el.style.left=((p.x+1)/2*c.clientWidth)+'px';el.style.top=Math.max(XWF.near&&XWF.near.on?96:-1e4,(1-p.y)/2*c.clientHeight)+'px';el.style.display=p.z<1?'':'none'}
 // ---- guides: dial preview templates, arcs and range bands for the selected ship, target lines ----
 function clearGuides(){while(V3.guide.children.length){const c=V3.guide.children.pop();c.traverse(o=>{if(o.geometry)o.geometry.dispose()})}}
 // translucent glowing ribbon: bright edges, a soft core and chevrons flowing along the maneuver
@@ -553,14 +553,14 @@ function renderFrame(){const r=V3.r,cam=V3.camera;r.info.autoReset=false;r.info.
     P.blur.uniforms.t.value=src;P.blur.uniforms.dir.value.set(1/w,0);pass(P.blur,L.b);P.blur.uniforms.t.value=L.b.texture;P.blur.uniforms.dir.value.set(0,1/h);pass(P.blur,L.a);src=L.a.texture});
   const u=P.comp.uniforms;u.tS.value=P.rt.texture;u.b0.value=P.lv[0].a.texture;u.b1.value=P.lv[1].a.texture;u.b2.value=P.lv[2].a.texture;u.time.value=(V3.t*60)%100;pass(P.comp,null)}
 // ---- offscreen portraits: 3D eight-sided dice faces (for the dice rows) and ship art (for the pilot cards), tone-mapped on the CPU ----
-function portrait(obj,cam,S,lights){const r=V3.r;const rt=new THREE.WebGLRenderTarget(S,S,{type:THREE.FloatType,samples:r.capabilities.isWebGL2?4:0});const ps=new THREE.Scene();ps.environment=V3.env;
+function portrait(obj,cam,S,lights,trim){const r=V3.r;const rt=new THREE.WebGLRenderTarget(S,S,{type:THREE.FloatType,samples:r.capabilities.isWebGL2?4:0});const ps=new THREE.Scene();ps.environment=V3.env;
   (lights||[[0x9fb0ff,0x201030,1.2,'h'],[0xfff0dc,4,[-3,6,5]],[0xff4f9a,2.6,[5,2,-4]],[0x4fb8ff,2,[-5,1,-4]]]).forEach(L=>{if(L[3]==='h')ps.add(new THREE.HemisphereLight(L[0],L[1],L[2]));else{const d=new THREE.DirectionalLight(L[0],L[1]);d.position.set(...L[2]);ps.add(d)}});ps.add(obj);
   const buf=new Float32Array(S*S*4);const ex=r.toneMappingExposure/.6;const cc=r.getClearColor(new THREE.Color()),ca=r.getClearAlpha();const sh=r.shadowMap.enabled;r.shadowMap.enabled=false;r.setClearColor(0,0);r.setRenderTarget(rt);r.clear();r.render(ps,cam);r.readRenderTargetPixels(rt,0,0,S,S,buf);r.setRenderTarget(null);r.setClearColor(cc,ca);r.shadowMap.enabled=sh;ps.remove(obj);rt.dispose();
   const aces=(R,G,B)=>{R*=ex;G*=ex;B*=ex;let r1=.59719*R+.35458*G+.04823*B,g1=.076*R+.90834*G+.01566*B,b1=.0284*R+.13383*G+.83777*B;const f=v=>(v*(v+.0245786)-.000090537)/(v*(.983729*v+.432951)+.238081);r1=f(r1);g1=f(g1);b1=f(b1);
     return [1.60475*r1-.53108*g1-.07367*b1,-.10208*r1+1.10813*g1-.00605*b1,-.00327*r1-.07276*g1+1.07602*b1].map(v=>{v=Math.max(0,Math.min(1,v));return 255*(v<=.0031308?12.92*v:1.055*Math.pow(v,1/2.4)-.055)})};
   const c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d');const img=x.createImageData(S,S);
   for(let j=0;j<S;j++)for(let i=0;i<S;i++){const s=((S-1-j)*S+i)*4,d=(j*S+i)*4;const a=Math.max(0,Math.min(1,buf[s+3]));if(a<=0)continue;const [R,G,B]=aces(buf[s]/a,buf[s+1]/a,buf[s+2]/a);img.data[d]=R;img.data[d+1]=G;img.data[d+2]=B;img.data[d+3]=a*255}
-  x.putImageData(img,0,0);return c.toDataURL('image/png')}
+  x.putImageData(img,0,0);if(trim){/* the ship fills its picture */let a=S,b=S,e=0,f=0;for(let j=0;j<S;j++)for(let i=0;i<S;i++)if(img.data[(j*S+i)*4+3]>24){a=Math.min(a,i);e=Math.max(e,i);b=Math.min(b,j);f=Math.max(f,j)}if(e>a){const o=document.createElement('canvas');o.width=e-a+3;o.height=f-b+3;o.getContext('2d').drawImage(c,1-a,1-b);return o.toDataURL('image/png')}}return c.toDataURL('image/png')}
 // the eight-sided die: an octahedron (flattened like the real ones) with each face's symbol engraved: recessed via a normal map and paint-filled
 const DIE_SYM={hit:'hit',crit:'crit',focus:'focus',evade:'evade',blank:''};
 function symPath(x,k,s){x.save();x.scale(s,s);x.beginPath();
@@ -590,8 +590,8 @@ function makePortraits(){if(!V3.on||V3.portraitsDone)return;V3.portraitsDone=tru
   // ship art for the pilot cards (one per model and faction colour set)
   V3.art={};const scam=new THREE.PerspectiveCamera(28,1,.1,80);scam.position.set(4.2,3.4,8.2);scam.lookAt(0,-.2,0);
   const todo=[];for(const t in SHIPS){const T=SHIPS[t];if(T.tok)continue;for(const col of [0,1])todo.push([t,col]);if(Object.values(PILOTS).some(P=>P.ship===t&&P.fac===2))todo.push([t,2])}
-  const next=()=>{const it=todo.shift();if(!it){if(typeof renderRoster==='function')try{renderRoster()}catch(e){}return}const [t,col]=it;const T=SHIPS[t];try{const m=XWF.near&&XWF.ship&&XWF.ship(t,{side:col})||(MODELS[T.model]||MODELS.lance)(FACCOL[col]);/* a hull without a painted card shows the very ship of the board */const bb=new THREE.Box3().setFromObject(m);const sz=bb.getSize(new THREE.Vector3()).length();m.scale.setScalar((XWF.near?6.9:5.2)/sz);const ct=new THREE.Box3().setFromObject(m).getCenter(new THREE.Vector3());m.position.sub(ct);m.rotation.y=.35;
-      V3.art[t+':'+col]=portrait(m,scam,160,XWF.near&&[[0x6f93d8,0x241c18,5,'h'],[0xffd9ae,15,[-3,5,6]],[0xffc58a,7,[4,3,-5]],[0x5f93ff,4,[-5,-2,-2]]])}catch(e){}setTimeout(next,16)};
+  const next=()=>{const it=todo.shift();if(!it){if(typeof renderRoster==='function')try{renderRoster()}catch(e){}return}const [t,col]=it;const T=SHIPS[t];try{const m=XWF.near&&XWF.ship&&XWF.ship(t,{side:col})||(MODELS[T.model]||MODELS.lance)(FACCOL[col]);/* a hull without a painted card shows the very ship of the board */const bb=new THREE.Box3().setFromObject(m);const sz=bb.getSize(new THREE.Vector3()).length();m.scale.setScalar((XWF.near?6.9:5.2)/sz);const ct=new THREE.Box3().setFromObject(m).getCenter(new THREE.Vector3());m.position.sub(ct);m.rotation.y=XWF.near?-.25:.35;
+      if(XWF.near)m.traverse(o=>{if(o.material&&o.material.blending===THREE.AdditiveBlending)o.visible=false});V3.art[t+':'+col]=portrait(m,scam,XWF.near?224:160,XWF.near&&[[0x6f93d8,0x241c18,7,'h'],[0xffd9ae,22,[-3,5,6]],[0xffc58a,9,[4,3,-5]],[0x5f93ff,5,[-5,-2,-2]]],!!XWF.near)}catch(e){}setTimeout(next,16)};
   if(!V3.soft||V3.pinned)setTimeout(next,200)}
 function shipArt(s){const k=s&&V3.art?V3.art[s.type+':'+(XWF.near?sideIx(s.side):FACTIONS[facOf(s)].col)]||V3.art[s.type+':'+FACTIONS[facOf(s)].col]:null;return k||null}
 // ---- animation loop ----
