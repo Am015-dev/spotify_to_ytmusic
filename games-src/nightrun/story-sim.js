@@ -16,7 +16,7 @@ const BOT = (opts) => {
   const dec = () => {
     const G = m.G, P = m.P; let ty = 270 + 140 * Math.sin(G.t * .9), tx = 220 + 70 * Math.sin(G.t * .55), bd = 1e9;   // a real player never parks: the anti-idle beam would hit the bot
     for (const e of G.en) { if (e.type === 'boss') { if (e.x < 960) ty = e.y; continue; } const dx = e.x - P.x; if (dx > 0 && dx < bd && e.x < 940) { bd = dx; ty = e.type === 'gate' ? e.gy : e.y; } }
-    const A = opts.acts && window.EVS && EVS.k && !EVS.wait ? EVS : null; if (A) { const o = A.rings.filter(o => !o.got && !o.miss).sort((a, b) => a.x - b.x)[0], M = A.mir; tx = 170; if (o) ty = o.y; if (A.ally) ty = A.ally.y; if (M) ty = M.open ? M.y : P.y > M.y && M.y < 380 || M.y < 160 ? M.y + 120 : M.y - 120; }   // ACTS=1: it does what the act of the stage asks (enemies/events.js)
+    const A = opts.acts && window.EVS && EVS.k && !EVS.wait ? EVS : null; if (A) { const o = A.rings.filter(o => !o.got && !o.miss).sort((a, b) => a.x - b.x)[0], M = A.mir; tx = 170; if (o) ty = o.y; if (A.ally) ty = A.ally.sy; if (M) ty = M.open ? M.y : P.y > M.y && M.y < 380 || M.y < 160 ? M.y + 120 : M.y - 120; }   // ACTS=1: it does what the act of the stage asks (enemies/events.js)
     let bc = 1e18, bx = P.x, by = P.y;
     for (let ix = -5; ix <= 5; ix++) for (let iy = -5; iy <= 5; iy++) {
       const cx = P.x + ix * 24, cy = P.y + iy * 24; if (cx < 30 || cx > 900 || cy < 40 || cy > 480) continue; let c = 0;

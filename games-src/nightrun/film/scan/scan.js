@@ -40,7 +40,7 @@ void scan(){int k=int(col.a-39.5);float cv=1.,wet_=0.;vec2 uv=col.xy;vec3 V=norm
  if(hero<.5&&k==4&&s.b.r>12.*s.b.g){float j=fract(seed*7.31);float l=dot(s.b,vec3(.3,.59,.11));if(j>.66)s.b=mix(vec3(l),s.b,.66);else if(j>.33)s.b=s.b*.86+l*vec3(.18,.14,.12);}
  if(hero<.5&&k==4&&s.b.r>1.6*s.b.g&&s.b.r<9.*s.b.g&&s.b.g>2.2*s.b.b)s.b*=vec3(1.25,1.36,.22);   // the bat man's jacket: orange that no lamp turns into the gunman's red
    // no two red jackets alike (a faded orange one looks like bare skin): as his sheet, grey, faded; as light as his sheet, else he is lost in the dark; scarf and cap keep the sign of his kind
- if(hero<.5&&k!=3&&k!=0){float m=fb(q*1.3+seed*5.);s.b=mix(vec3(dot(s.b,vec3(.3,.59,.11))),s.b,k==4?.84:.66)*mix(.72,1.05,smoothstep(.32,.62,m))*mix(.62,1.,smoothstep(.5,1.35,Q.y));}   // worn cloth: dirty in patches, darker to the ground
+ if(hero<.5&&k!=3&&k!=0){float m=fb(q*1.3+seed*5.);s.b=mix(vec3(dot(s.b,vec3(.3,.59,.11))),s.b,k==4?.76:.66)*mix(.72,1.05,smoothstep(.32,.62,m))*mix(.62,1.,smoothstep(.5,1.35,Q.y));}   // worn cloth: dirty in patches, darker to the ground
  if(k==1||k==4||k==6){float an=atan(Q.z,Q.x),rn=nz(vec2(an*2.3+seed,Q.y*.22)).x,wt=smoothstep(.30,.75,n.y+.35*(n2-.5))+smoothstep(.50,.66,rn)*smoothstep(.95,1.45,Q.y)*.9;wt=clamp(wt,0.,1.)*smoothstep(.75,1.15,Q.y)*(on(2.)?1.:0.);s.b*=mix(1.,.46,wt);wet_=wt;s.co=max(s.co,.75*wt);s.cr=mix(s.cr,.20,wt);}   // the rain has soaked shoulders and chest: dark, glossy, running down in streaks
  if(on(5.))s.ao*=mix(.45,1.,smoothstep(0.,.45,P.y+.12*n.y));
  r=lit(s,P,n,V,1.);r+=(s.b*.18+.010)*CO*hero*s.ao;}
@@ -63,10 +63,10 @@ window.STREETGLSL={...GS,FIGV:V,FIGF:F};
 const G2={g_idle:{hy:-.03,hp:-.04,sp:-.02,sy:-.20,np:.06,yaw:-.20,rx:.10,ry:-.40,rz:.30,lx:.20,ly:-.10,lz:-.06,w:-1.05,fr:.09,fl:-.09,fz:.06},g_aim:{hy:-.05,hp:.02,sp:.02,sy:.62,np:-.04,yaw:-1.0,rx:.66,ry:.06,rz:.05,lx:-.02,ly:-.42,lz:-.26,fr:.18,fl:-.17,fz:.04}};
 // everybody comes straight at the camera: a weapon that points at Kai or lies behind the body is not seen. So each kind holds his across the picture, in a shape of its own
 //   knife man: low, blade down at his side, then up; bat man: upright, bat on the shoulder, then over the head with both hands; first gunman: pistol up before the face, both hands; second: one arm bent, pistol beside the head
-const OWN={rusher:{k_idle:{hy:-.15,hp:.34,sp:.32,np:-.48,rx:.14,ry:-.40,rz:.46,w:-1.05,fr:-.34,fl:.28,fz:.08},k_run:{rx:.14,ry:-.38,rz:.44,w:-1.0},k_wind:{hy:-.19,hp:.42,sp:.36,np:-.55,sy:-.35,rx:.04,ry:.20,rz:.46,w:1.75,lx:.46,ly:-.10,lz:-.16,fr:-.46,fl:.36,fz:.07}},
+const OWN={rusher:{k_idle:{hy:-.15,hp:.34,sp:.32,np:-.48,rx:.16,ry:-.34,rz:.44,w:-.95,wz:-.8,fr:-.34,fl:.28,fz:.08},k_run:{rx:.18,ry:-.32,rz:.42,w:-.9,wz:-.8},k_wind:{hy:-.17,hp:.36,sp:.34,np:-.50,sy:-.75,sr:-.12,rx:-.02,ry:.17,rz:.30,w:1.9,wz:.5,lx:.42,ly:-.16,lz:-.20,fr:-.46,fl:.36,fz:.07}},
  grunt:{k_idle:{hy:-.01,hp:-.03,sp:-.02,np:0,sy:-.10,yaw:-.30,rx:.17,ry:-.15,rz:.25,w:2.25,lx:.10,ly:-.44,lz:-.36,fr:-.15,fl:.15,fz:.10},k_run:{hy:-.01,hp:.03,sp:.04,np:-.04,rx:.17,ry:-.15,rz:.25,w:2.25,lx:.14,ly:-.40,lz:-.36},k_wind:{hy:-.05,hp:-.08,sp:-.10,np:-.06,sy:-.25,rx:.06,ry:.34,rz:.12,w:1.95,wz:.55,lx:.06,ly:.28,lz:.04,fr:-.34,fl:.30,fz:.05},k_hit:{hy:-.20,hp:.50,sp:.34,np:-.46,sy:.25,hx:.10,rx:.56,ry:-.16,rz:.08,lx:.50,ly:-.20,lz:-.02,w:-.30,fr:-.50,fl:.40}},
- gunner:{g_idle:{hy:-.04,hp:.02,sp:.02,np:-.02,sy:-.05,yaw:-.30,rx:.30,ry:-.02,rz:.15,w:1.45,lx:.29,ly:-.07,lz:.03,fr:-.22,fl:.20,fz:.06}},
- gunner2:{g_idle:{rx:.16,ry:.05,rz:.36,w:1.50}}};
+ gunner:{g_idle:{hy:-.04,hp:.02,sp:.02,np:-.02,sy:-.05,yaw:-.30,rx:.30,ry:-.05,rz:.15,w:1.25,wz:.45,lx:.29,ly:-.10,lz:.03,fr:-.22,fl:.20,fz:.06}},
+ gunner2:{g_idle:{rx:.20,ry:-.02,rz:.34,w:1.25,wz:.45}}};
 // the shield man stands behind his shield, left foot ahead, both hands on it: RIM = the place of the second hand on the shield, rest pose, metres. His ram: ram.js
 const SM={s_idle:{hx:0,hy:-.12,hp:.14,sp:.12,sy:-.30,np:-.16,rx:.30,ry:-.24,rz:.02,lx:.42,ly:-.30,lz:-.24,w:.9,fr:-.32,fl:.28,fz:.07}},RIM=/^s_(idle|wind|hit)$/;
 // the rim he holds: his right edge of the pane (wear-guard.py pane()), a little over the band; the wrist is a hand's length behind it
@@ -82,7 +82,7 @@ function points(b,bag){const h=new DataView(b).getUint32(0,true),I=JSON.parse(ne
 const get=async f=>{const r=await fetch(DIR+f);if(!r.ok)throw Error(f+' '+r.status);return r;},pic=async f=>createImageBitmap(await(await get(f)).blob(),{colorSpaceConversion:'none',premultiplyAlpha:'none'});
 for(const kind in MEN){const n=MEN[kind];Promise.all([get(n+'.bin').then(r=>r.arrayBuffer()).then(b=>points(b,kind==='kai')),pic(n+'-c.webp'),pic(n+'-n.webp')]).then(([p,c,m])=>{
   B['scan_'+kind]=lib=>{const o=Object.assign({},lib.T[kind]||lib.T.gunner,p.rig),rig=(kind==='grunt'&&(o.way='grunt',o.bat=1),o.gun&&kind!=='kai'&&(o.gun=1.08,o.steel=1),lib.rigOf(o)),g=[],hand=[0,1,2].map(i=>rig.W[i]+rig.a[i]*.075),own=kind==='guard';if(own)LIB.rim=rimOf(rig);   // his shield is in his own data (wear-guard.py)
-   if(!own)lib.weapon(lib.hard(g),o,hand,rig.a,[1,0,0],rig);if(kind!=='kai')for(let i=0;i<g.length;i+=16)for(let c=0;c<3;c++)g[i+c]=hand[c]+(g[i+c]-hand[c])*(o.gun?1.08:1.3);for(let i=0;i<g.length;i+=16)if(kind!=='kai'&&(g[i+12]===LIB.HR||g[i+12]===17))for(let c=6;c<9;c++)g[i+c]=Math.max(.28,g[i+c]*2.6);   // a foe's weapon is a third larger and of bright steel: what he holds must be read at once
+   if(!own)lib.weapon(lib.hard(g),o,hand,rig.a,[1,0,0],rig);if(kind!=='kai')for(let i=0;i<g.length;i+=16)for(let c=0;c<3;c++)g[i+c]=hand[c]+(g[i+c]-hand[c])*(o.gun?1.08:o.knife?1.08:1.2);for(let i=0;i<g.length;i+=16)if(kind!=='kai'&&(g[i+12]===LIB.HR||g[i+12]===17))for(let c=6;c<9;c++)g[i+c]=Math.max(.28,g[i+c]*2.6);   // a foe's weapon is a third larger and of bright steel: what he holds must be read at once
    const f=STREETFAR(new Float32Array(g)),n=p.near*16,L=p.v.length+g.length,v=new Float32Array(L+f.v.length-g.length);v.set(p.v.subarray(0,n));v.set(g,n);v.set(p.v.subarray(n),n+g.length);v.set(f.v.subarray(g.length),L);
    return{v,n:(n+g.length)/16,nf:(v.length-n-g.length)/16,rig,o,a2c:own||p.cards,scan:{c,m,kind}};};   // far, shadow, mirror: the light body of wear-far.py
  SC.ready[kind]=1;},e=>{SC.failed=e.message;console.warn('scan: '+e.message);});}
