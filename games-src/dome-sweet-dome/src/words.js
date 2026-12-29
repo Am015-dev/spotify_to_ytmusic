@@ -49,5 +49,6 @@ function after(id, d, turn) { // what the card did to me. d = my changes {people
   if (d.people < 0) return (WHY[id] || (K[id] && K[id].kind === 'helper' ? '# lost to ' + K[id].name + '.' : LOST[turn % LOST.length])).replace('#', n(-d.people, 'people')); if (d.people > 0) return GOT[turn % GOT.length].replace('#', n(d.people, 'people'));
   var L = ['coins', 'meals', 'plans', 'crates'].filter(function (k) { return d[k]; }).map(function (k) { return (d[k] > 0 ? '+' : '-') + n(Math.abs(d[k]), k); }); return L.length ? L.join(', ') + '.' : 'Nothing for you this time.';
 }
-return { taker: taker, need: need, n2: n2, KIND: KIND, ACT: ACT, n: n, step: step, steps: steps, line: line, may: may, gain: gain, cost: cost, after: after, cap: cap, crate: CRATE, effect: effect, trade: trade, EFF: EFF };
+var BRIEF = { dinner: 'Each house eats 1 meal. A missing meal costs 1 person.', forms: 'Draw 1 plan, throw away 2. Houses are safe.', uhoh: 'It adds one more mishap for every round.', newhelper: 'It adds a troublemaker for every round.' };   // a new card on the line: two lines at most
+return { brief: BRIEF, taker: taker, need: need, n2: n2, KIND: KIND, ACT: ACT, n: n, step: step, steps: steps, line: line, may: may, gain: gain, cost: cost, after: after, cap: cap, crate: CRATE, effect: effect, trade: trade, EFF: EFF };
 })();
