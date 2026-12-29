@@ -31,4 +31,5 @@ never main. COORDINATOR: first `games-src/COORDINATOR-PROTOCOL.md`. Next: `games
   joined ui.js. Edit the file that owns the function.
 - Prove a change on one game, owner says yes, roll out. Shared/shell changes: all games in ONE build-all call.
 - Stamp deployed files (stamp-copyright.py). Deploys that pass their checks are pre-approved.
+- EVERY worker: first `games-src/orch/WORKER-PLAYBOOK.md`; its table in the report or the work is not accepted (`scripts/playbook-check.py`).
 - Skills, you and every worker: karpathy-guidelines, ponytail, i-have-adhd (read its SKILL.md).

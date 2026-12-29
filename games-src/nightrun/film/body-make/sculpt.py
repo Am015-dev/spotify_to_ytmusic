@@ -46,7 +46,7 @@ def side(p):return p*A(1,1,0)+np.abs(p[:,2:3])*A(0,0,1)   # both sides at once
 PAL=[]
 class Man:
     def __init__(s,sw=.19,hw=.10,ua=.28,fa=.26):
-        a=A(0,-.766,.643);s.a=a;s.S=A(0,1.42,sw);s.E=s.S+a*ua;s.W=s.E+a*fa;s.K=A(.012,.50,hw+.02);s.N=A(0,.09,hw+.025);s.J=A(0,.93,hw);s.ua,s.fa=ua,fa;s.V=[];s.NN=[];s.B=[];s.T=[];s.M=[];s.C=[];s.O=[];s.F=[];s.n=0;s.pal=[];s.names=[];s.q=.79
+        a=A(0,-.766,.643);s.a=a;s.S=A(0,1.42,sw);s.E=s.S+a*ua;s.W=s.E+a*fa;s.K=A(.012,.50,hw+.02);s.N=A(0,.09,hw+.025);s.J=A(0,.93,hw);s.ua,s.fa=ua,fa;s.V=[];s.NN=[];s.B=[];s.T=[];s.M=[];s.C=[];s.O=[];s.F=[];s.n=0;s.pal=[];s.names=[];s.parts=[];s.q=.79
         s.Z=np.cross(a,A(1,0,0));s.Z=s.Z if s.Z[2]>0 else -s.Z   # outer side of the right arm
     def col(s,c,m):
         k=(tuple(c),m)
@@ -65,9 +65,9 @@ class Man:
         g=G(v);return v,t,g/(np.linalg.norm(g,axis=1)[:,None]+1e-9)
     def put(s,name,v,t,n,w,c,m,paint=None,f=None):
         """w(v) -> bone a, bone b, share of a. c = colour 0..255, m = stuff; paint(v,n) -> shade 0..1.4"""
-        a,b,k=w(v);z=np.zeros(len(v));s.V.append(v);s.NN.append(n);s.B.append(np.stack([z+a,z+b,z+k],1));s.C.append(np.full(len(v),s.col(c,m)));s.O.append(np.ones(len(v)) if paint is None else paint(v,n)*np.ones(len(v)));s.T.append(t+s.n);s.n+=len(v);s.names.append((name,len(t)))
+        a,b,k=w(v);z=np.zeros(len(v));s.V.append(v);s.NN.append(n);s.B.append(np.stack([z+a,z+b,z+k],1));s.C.append(np.full(len(v),s.col(c,m)));s.O.append(np.ones(len(v)) if paint is None else paint(v,n)*np.ones(len(v)));s.T.append(t+s.n);s.n+=len(v);s.names.append((name,len(t)));s.parts.append((s.n-len(v),s.n,f,m))
         if f is not None:s.F.append((f,v.min(0)-.06,v.max(0)+.06))
-    def add(s,name,f,lo,hi,h,tris,w,c,m,paint=None,shade=True):s.put(name,*s.net(f,lo,hi,h,tris),w,c,m,paint,f if shade else None)
+    def add(s,name,f,lo,hi,h,tris,w,c,m,paint=None,shade=True):s.put(name,*s.net(f,lo,hi,h,tris),w,c,m,paint,f if shade else None);s.parts[-1]=(*s.parts[-1][:2],f,m)
     def line(s,f,pts,r,w,c,m=7,step=.035,flat=.6,closed=False):
         """a thin cord that lies on the surface of f along pts"""
         P=[];pts=[A(q) for q in pts]+([A(pts[0])] if closed else [])
@@ -114,7 +114,7 @@ class Man:
                 I=np.where(((P>lo-h)&(P<hi+h)).all(1))[0]
                 if len(I):d[I]=np.minimum(d[I],f(P[I]))
             k-=g*np.clip(1-d/h,0,1)*ao
-        s.O=s.O*np.clip(k,.18,1)
+        s.paint=s.O;s.O0=np.clip(k,0,1);s.V0,s.N0=s.V.copy(),s.NN.copy();s.O=s.O*np.clip(k,.18,1)
         k=np.where(s.B[:,0]==HD,s.B[:,2],0.)[:,None];R=rot(-nod);o=A(0,1.53,0);s.V=s.V+k*((s.V-o)@R.T+o-s.V);n=s.NN+k*(s.NN@R.T-s.NN);s.NN=n/(np.linalg.norm(n,axis=1)[:,None]+1e-9);return s
 # ---------- a hand that holds something thick along the arm line, thumb up; open = how far the fingers are stretched
 def hand(m,left=False,open_=0.,g=1.,cover=None):
