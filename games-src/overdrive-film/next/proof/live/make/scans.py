@@ -14,6 +14,6 @@ g=Image.open('leafy_grass_Diffuse.jpg').convert('RGB').resize((640,640),Image.LA
 a=Image.open('aerial_asphalt_01_Diffuse.jpg').convert('L').resize((640,640),Image.LANCZOS); T=np.asarray(a).astype(float); T=np.clip(128+(T-T.mean())*2.,0,255); print('arcs',T.std()); a=Image.fromarray(T.astype('uint8'))
 out={'arcs':j2(a,62),'asph':j(A,62),'turf':j(g,70)}
 for k,v in out.items(): print(k,len(v)//1024,'KB')
-sm=open('/tmp/claude-0/s/670609979145/scratchpad/smoke.webp','rb').read()
+sm=open('/tmp/od-scans/smoke.webp','rb').read()
 t="/* SCANS for 89-live-city.js, made by code from three free pictures (CC0): see proof/live/SOURCES.md. asph: r = grain of old asphalt, g b = its slope, 3 m wide. arcs: 30 m of old airfield, tyre marks and joints. turf: worn lawn with leaves, 2 m wide.\n   smoke: not a scan, 4 clouds young (above) and old, worked out as a volume; r g b = lit from the left, the right, above, alpha = thickness */\nvar LC_SCAN = {"+", ".join(f"{k}: 'data:image/jpeg;base64,{base64.b64encode(v).decode()}'" for k,v in out.items())+f", smoke: 'data:image/webp;base64,{base64.b64encode(sm).decode()}'"+"};\n"
 open('/home/user/spotify_to_ytmusic/games-src/overdrive-film/next/87-scans.js','w').write(t)

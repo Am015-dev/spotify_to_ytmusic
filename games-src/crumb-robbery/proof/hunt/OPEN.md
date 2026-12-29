@@ -1,1 +1,2 @@
 - Short phone (375x553), somebody on a front roof: the robber in the lowest car can still stand behind the line (2 of 36 robot runs). Needs less room for the line and cards, or a smaller train: a looks decision.
+- Seen once, not reproduced: at 375x553 the run stood for 30 s on "Flee! The Inspector caught you." (two reruns of the same robot clean).

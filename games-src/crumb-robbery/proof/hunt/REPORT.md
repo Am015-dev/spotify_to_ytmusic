@@ -1,5 +1,5 @@
 # Crumb Robbery: hunt (29 Dec)
-Not passed, first: one fault is still open (OPEN.md). Not checked: a real phone, sound, the painted loot and cat (only the robbers' places are read), the run of a round while it moves (checked only when I am asked for something).
+Not passed, first: one fault is still open and one stand-still was seen once (OPEN.md). Not checked: a real phone, sound, the painted loot and cat (only the robbers' places are read), the run of a round while it moves (checked only when I am asked for something).
 
 | Fault | Cause | Repaired | Before | After |
 |---|---|---|---|---|
