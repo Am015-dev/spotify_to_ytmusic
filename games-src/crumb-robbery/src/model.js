@@ -11,7 +11,7 @@ const SHOW = (() => {
     const b = V.b[e.b], x = V.b[e.at];
     switch (e.e) {
       case 'dash': b.car = e.to; break; case 'climb': b.roof = e.roof; break; case 'flee': b.roof = true; break; case 'slide': b.car = e.to; break; case 'inspector': V.insp = e.to; break;
-      case 'grab': delete V.spot[e.tok]; b.n[e.k]++; b.sum += G.tok[e.tok].v; break; case 'pop': b.corks = e.left; x.hit++; break; case 'ticket': b.hit++; break;
+      case 'grab': delete V.spot[e.tok]; b.n[e.k]++; b.sum += G.tok[e.tok].v; break; case 'pop': b.corks = e.left; x.hit++; x.stuck = (x.stuck || 0) + 1; break; case 'ticket': b.hit++; b.fined = 1; break;   // stuck, fined: what sticks on his face until the round ends
       case 'drop': b.n[e.k]--; b.sum -= G.tok[e.tok].v; V.spot[e.tok] = [e.car, e.roof]; break; case 'snatch': V.b[e.from].n.bag--; b.n.bag++; V.b[e.from].sum -= G.tok[e.tok].v; b.sum += G.tok[e.tok].v; break;
       case 'tin': V.spot[e.tok] = [e.car, false]; break; case 'fine': b.n.bag--; b.sum -= G.tok[e.tok].v; break; case 'tip': b.tip = 250; b.sum += 250; break;
       case 'step': V.step = e.i; if (V.stack[e.i]) { V.stack[e.i].seen = true; V.stack[e.i].k = e.k; V.stack[e.i].b = e.b; } break; case 'round': V.stack = []; V.step = 0; V.round = e.n - 1; break;
