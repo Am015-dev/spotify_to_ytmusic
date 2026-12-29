@@ -79,7 +79,7 @@ const FILMV=window.FILMV=(()=>{
     if(k&&ed._t!==F.hurt){ed._t=F.hurt;const m=Math.max(Math.abs(F.side[0]),Math.abs(F.side[1]))||1;ed.style.background='radial-gradient(ellipse '+(Math.abs(F.side[0])>Math.abs(F.side[1])?'22% 75%':'75% 20%')+' at '+(50+50*F.side[0]/m)+'% '+(50+50*F.side[1]/m)+'%,#ff2a2ad0,#ff202070 50%,transparent)';}ed.style.opacity=k.toFixed(2);};
   const draw=(t,sh)=>{if(t<F.last){F.hits=[];F.n=0;F.eb=[];F.pb=[];F.hq=0;F.gz=null;F.hurt=-9;F.hp=P.hp;}F.last=t;const L=F.rows;L.length=0;if(F.cold.length&&!G.en.length&&!G.eb.length)F.A.warm([F.cold.shift()]);   // models are built one a picture, behind the title or between fights, not at first sight
    
-    for(const e of G.en){const k=F.has(e);if(!k)continue;let m=K.get(e);if(!m)K.set(e,m={id:++F.n,hp:e.hp,t:-1,vx:0,x:e.x,u:t,ph:e.ph||1});
+    for(const e of G.en){const k=e.al&&e.al.ph==='wait'?'':F.has(e);if(!k)continue;let m=K.get(e);if(!m)K.set(e,m={id:++F.n,hp:e.hp,t:-1,vx:0,x:e.x,u:t,ph:e.ph||1});
       if(t>m.u){m.vx=(e.x-m.x)/(t-m.u);m.x=e.x;m.u=t;}m.now=ACTORS.intent(e,m,t,P,e.type==='boss'&&BPL.k(e)>=1);
       if(e.type==='boss'&&e.ph>m.ph){m.ph=e.ph;m.pt=t;F.hits.push(push({kind:'hit',act:1,t,id:m.id,power:5},e.x-e.r*.6,e.y-e.r*.5,1,0));}   // a plate goes: the giant staggers
      if(e.type!=='boss')e._fs=0;

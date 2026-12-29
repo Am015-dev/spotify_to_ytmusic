@@ -221,7 +221,7 @@ function kill(e){const D=DISTRICTS[G.di];G.kills++;NR.emit('kill',{e,boss:false}
 // a dash waiting for its beat already protects the ship (P.dq)
 /* DASH direction with no input (and no move in the last 0.3 s): never a stale heading. Picks the 8-way direction whose landing spot has the most free space,
    away from bullets and foes (predicted .25 s ahead) and from walls; ties go up the screen (world right, the way the ship faces). */
-function dashSafeDir(){const L=210,x0=P.x,y0=P.y,x1=rotMode?64:24,x2=W-60,y1=36,y2=H-54;let best=[1,0],bs=-1e9;
+function dashSafeDir(){const L=210,x0=P.x,y0=P.y,x1=rotMode?64:24,x2=window.PMAXX?PMAXX():W-60,y1=36,y2=H-54;let best=[1,0],bs=-1e9;
   for(let i=0;i<8;i++){const a=i*Math.PI/4,dx=Math.round(Math.cos(a)),dy=Math.round(Math.sin(a)),n=Math.hypot(dx,dy);const ux=dx/n,uy=dy/n;
     const ex=clamp(x0+ux*L,x1,x2),ey=clamp(y0+uy*L,y1,y2);let sc=ux*.15-Math.hypot(x0+ux*L-ex,y0+uy*L-ey)/L*2;
     for(const b of G.eb){const d=Math.hypot(b.x+b.vx*.25-ex,b.y+b.vy*.25-ey);if(d<150)sc-=(150-d)/150;}
@@ -380,7 +380,7 @@ function update(dt){
   for(const b of G.pb){const hk=Math.min(3,Math.max(b.hk||0,SH.hm||(SET.aim?.6:0)));if(hk)SH.steer(b,sdt,hk);b.x+=b.vx*sdt;b.y+=b.vy*sdt;
     for(const e of G.en){if(e.hp<=0||e.dying||e.gr)continue;let hit=false;
       if(e.type==='gate'){hit=Math.abs(b.x-e.x)<14&&(Math.abs(b.y-(e.gy-e.gap/2))<16||Math.abs(b.y-(e.gy+e.gap/2))<16);}
-      else hit=(b.x-e.x)**2+(b.y-e.y)**2<(e.r+4+(b.rad||0))**2;
+      else hit=(b.x-e.x)**2+(e.hy?Math.max(0,Math.abs(b.y-e.y)-e.hy):b.y-e.y)**2<(e.r+4+(b.rad||0))**2;   // hy (forms.js): the wings one sees count too
       if(hit&&b.px&&b.px.has(e))continue;
       if(hit&&e.zt&&window.ZOO&&ZOO.block(b,e)){b.dead=1;if(Math.random()<.5)burst(b.x,b.y,'#4ad1ff',3,120,.25);AU.sfx('hit');break;}   // zoo.js: a shield absorbs the shot
       if(hit&&(e.type!=='boss'||e.x<W-20)){e.hp-=DMG.hit(b.dm*(b.pf?SH.sharp:1),b,e)*(e.shl?.45:1);e.flash=.06;e.pf=b.pf;if(b.tm)e.dk=G.t;if(b.wid)e._wk=b.wid;if(b.px){b.px.add(e);if(b.pn!=null&&--b.pn<0)b.dead=1;}else b.dead=1;G.score+=2;if(b.sp||b.zp||b.cl||b.ax||b.sh||b.fg)WP.hit(b,e);if(Math.random()<.1)burst(b.x,b.y,'#ffffff',2,120,.2);if(G.t-(e.sk||0)>.1&&ART.fx.length<14){e.sk=G.t;ART.boom(FXW.hk(b,'hit-spark'),b.x,b.y,30,.16);if(e.type==='boss'&&RET.sprites&&FXW.has('hitconfirm'))ART.boom('hitconfirm',b.x,b.y,44,.4);}if(e.type==='boss'&&window.FYS)FYS.ev('bosshit');AU.sfx('hit');break;}}
