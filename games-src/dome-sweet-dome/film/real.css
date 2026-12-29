@@ -63,3 +63,8 @@
 .tall #goods #now{white-space:normal;min-width:0;flex:0 1 auto}.tall #goods{gap:.8rem}
 .tall .duo #plates:has(.plate:nth-child(11)) .plate em{display:none}   /* more than ten plans: no room, the effect shows when a card is touched */
 @media(max-height:620px){.tall .duo .plate em{display:none}}
+/* beside coins and meals while I choose a job or a plan: what the round still takes */
+.real #pile.brief{display:grid;gap:.1rem;align-content:center;font:900 .98rem/1.05 litho;text-align:left}.brief i{font-style:normal}.brief .bad{color:#ffb29a}
+@media(max-width:899px){.real .tall #goods .tray:has(.brief){gap:.7rem;padding-inline:.8rem}.real .tall #pile.brief{padding-left:.7rem!important;font-size:.94rem}}
+.real .tall .p-jobs .go em{font-size:.92rem}
+@media(min-width:900px) and (min-height:600px){.real body:not(.tall) #pile.soon{font-size:1.2rem;gap:.15rem 1.6rem;padding:.4rem 1.1rem}.real body:not(.tall) .soon>b{font-size:1.15rem!important}.real body:not(.tall) .soon>span{font-size:1.15rem!important}.real body:not(.tall) #pile.brief{font-size:1.12rem}}
