@@ -53,6 +53,7 @@ ${L.SCAN?L.SCAN.FS:` vec3 q=vec3(U,float(la)),al,rm;vec4 nh=vec4(.5,.5,1.,.5);
  vec3 I,D;I=bulb(textureLod(sum,U2,0.).rgb);D=textureLod(way,U2,0.).rgb*2.-1.;if(off.y>.5)D.xz=-D.xz;if(small){I=mix(I,airL(W+ng*.5,n),.62);D*=.4;}if(far>.5){I=nightSky(ng)*3.+vec3(.62,.34,.24)*exp(-max(W.y,0.)*.022)*(.35+.65*max(-ng.z,abs(ng.x)*.7));D=vec3(0);}
  // light that runs along the front: it comes up and down the street and grazes the wall, so joints, plates and bricks show from the ship
  if(!up&&mode<.5&&far<.5&&!pane&&!lit&&abs(ng.y)<.6&&P[3]>.5){vec3 n2=normalize(ng+(n-ng)*2.4),q=W+ng*1.6;vec3 a=vec3(0);for(int i=0;i<2;i++){float z=i==0?1.:-1.;a+=airL(q,vec3(0.,0.,z))*max(dot(n2,normalize(vec3(ng.x*.42,.10,z+ng.z*.4))),0.);}a+=airL(q,vec3(0,-1,0))*max(dot(n2,normalize(ng*.5+vec3(0,-1,0))),0.)*.8;float r=(lum(airL(q,n2))+.01)/(lum(airL(q,ng))+.01);I=I*clamp(r,.4,2.2)*1.2+a*1.15;}
+ if(!up&&!lit){float q=max(I.r,max(I.g,I.b));I=mix(vec3(lum(I)),I,1.-.35*smoothstep(1.,5.,q))/(1.+max(q-1.5,0.)*.30);}   // beside a strong sign a wall stays a wall: its light is capped and less coloured, so that brick and joints show
  if(P[1]<.5){I=vec3(.5);D=vec3(0);}
  float dl=min(length(D),.96),way2=(1.-dl+dl*4.*max(dot(n,D/max(dl,.01)),0.)*.5)/(1.-dl+dl*4.*max(dot(ng,D/max(dl,.01)),.12)*.5);way2=min(way2,2.6);float ao=P[5]>.5?rm.b:1.,sd=mode<.5?shade(W,ng):1.;
  float hs=1.;if(up&&hero.w>0.&&mode<.5){   // my ship keeps the light of the street from the road: hull and wings, softer the higher it flies
@@ -61,7 +62,7 @@ ${L.SCAN?L.SCAN.FS:` vec3 q=vec3(U,float(la)),al,rm;vec4 nh=vec4(.5,.5,1.,.5);
  vec3 c=dif/PI*I*way2*ao*sd;vec3 F=fres(f0,nv,ro);
  vec3 r=reflect(-V,n);
  if(mode<.5){c+=I*dl*spec(n,V,normalize(D+ng*.02),f0,max(ro,.28))*ao*sd*.8;
-  vec3 e;if(up&&P[8]>.5){vec2 s=gl_FragCoord.xy*px+n.xz*vec2(.10,.35)*(.25+ro);float lo=max(.6+ro*6.,la==SLAB?2.6:pane?.6:1.9);e=vec3(0);/* a wet road draws lamps out into long upright bands */for(int i=-2;i<=2;i++)e+=textureLod(mir,s+vec2(0.,float(i)*(.001+.055*min(ro,.4))),lo).rgb*(i==0?.32:abs(i)==1?.22:.12);}else e=env(W,r,ro);
+  vec3 e;if(up&&P[8]>.5){vec2 s=gl_FragCoord.xy*px+n.xz*vec2(.10,.35)*(.25+ro);float lo=max(.6+ro*6.,la==SLAB?2.6:pane?.6:1.9);e=vec3(0);/* a wet road draws lamps out into long upright bands */for(int i=-2;i<=2;i++)e+=textureLod(mir,s+vec2(0.,float(i)*(.001+.055*min(ro,.4))),lo).rgb*(i==0?.32:abs(i)==1?.22:.12);if(la==SLAB)e*=.35+.65*wet;/* dry slabs hold no lamps */}else e=env(W,r,ro);
   c+=e*F*mix(ao,1.,.3)*(up?1.:mix(clamp(lum(I)*2.2,.25,1.),1.,.35))*(up?mix(2.6,3.2,wet)*(pane?1.:.45+1.1*texture(dice,W.xz*vec2(.45,.21)).g)*mix(1.,.38,smoothstep(35.,150.,d)):1.);}
  else c+=I*.3*F;
  c=c*hs+four(W,n,V,dif,f0,ro)*ao;
