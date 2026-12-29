@@ -32,7 +32,8 @@ if(DIET.on){
   {const g0=G_;G_=function(x,y,r,c,a=1){return g0.call(this,x,y,r,c,DIET.inPB?a*DIET.PA:a);};}
   {const sd=shotDraw;shotDraw=function(){DIET.inPB++;try{return sd.apply(this,arguments);}finally{DIET.inPB--;}};}
   if(window.FXW&&FXW.bullet){const fb=FXW.bullet;FXW.bullet=function(){DIET.inPB++;const a=ctx.globalAlpha;ctx.globalAlpha=a*DIET.PA;try{return fb.apply(this,arguments);}finally{DIET.inPB--;ctx.globalAlpha=a;}};}
-  DIET.thin=L=>{const out=[];for(const b of L){if(b._dk===undefined)b._dk=DIET.seq++;if(b.big||b.pf||b.hv||b._dk%2===0)out.push(b);}
+  DIET.thin=L=>{if(window.GUNS&&GUNS.on)return L;   // new flight view (?shot=1): every shot that can hit is drawn; every second rocket, fan shot and splinter was invisible
+    const out=[];for(const b of L){if(b._dk===undefined)b._dk=DIET.seq++;if(b.big||b.pf||b.hv||b._dk%2===0)out.push(b);}
     if(out.length>DIET.PBMAX){const keep=out.filter(b=>b.big||b.pf||b.hv),rest=out.filter(b=>!(b.big||b.pf||b.hv));return keep.concat(rest.slice(-Math.max(0,DIET.PBMAX-keep.length)));}return out;};
   {const rd=render;render=function(t,dt){if(!running||!G)return rd.apply(this,arguments);if(DIET.capC){DIET.capC(vctx);DIET.capC(wctx);}
     const pb=G.pb,pt=G.pt,fx=[],rm=DIET.ringMax();DIET.st.fr++;DIET.st.minCss=1e9;DIET.st.ens=0;
