@@ -18,6 +18,6 @@ for col in range(4):
         trans=np.exp(-np.flip(np.cumsum(np.flip(d,2),2),2)*h); wgt=trans*(1-np.exp(-d*h)); A=wgt.sum(2)
         out=np.dstack([(L*wgt).sum(2)/np.maximum(A,1e-4) for L in light]+[A]); fill=np.clip(A/.06,0,1)[...,None]; out[...,:3]=out[...,:3]*fill+.55*(1-fill); im=np.stack([np.asarray(Image.fromarray((np.clip(out[...,k],0,1).T[::-1]*255).astype('uint8')).resize((128,128),Image.BICUBIC)) for k in range(4)],-1)
         atlas[row*128:(row+1)*128,col*128:(col+1)*128]=im
-A=atlas.astype('uint8'); Image.fromarray(A,'RGBA').save('/tmp/claude-0/s/670609979145/scratchpad/smoke.webp',quality=82,alpha_quality=85,exact=True)
-v=np.zeros((256,512,3)); a=atlas[...,3:]/255; v=(atlas[...,:1]*.6+atlas[...,2:3]*.4)*a+np.array([60,58,56])*(1-a); Image.fromarray(v.astype('uint8')).resize((1024,512)).save('/tmp/claude-0/s/670609979145/scratchpad/smoke.jpg'); print(time.time()-t0)
-import os; print(os.path.getsize('/tmp/claude-0/s/670609979145/scratchpad/smoke.webp'), atlas[...,:3].mean((0,1)))
+A=atlas.astype('uint8'); Image.fromarray(A,'RGBA').save('/tmp/od-scans/smoke.webp',quality=94,alpha_quality=100,exact=True)
+v=np.zeros((256,512,3)); a=atlas[...,3:]/255; v=(atlas[...,:1]*.6+atlas[...,2:3]*.4)*a+np.array([60,58,56])*(1-a); Image.fromarray(v.astype('uint8')).resize((1024,512)).save('/tmp/od-scans/smoke.jpg'); print(time.time()-t0)
+import os; print(os.path.getsize('/tmp/od-scans/smoke.webp'), atlas[...,:3].mean((0,1)))
