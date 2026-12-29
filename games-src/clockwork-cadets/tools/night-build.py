@@ -5,6 +5,6 @@ live = os.path.join(D, '..', '..', 'games', 'clockwork-cadets', 'models', 'yard3
 os.makedirs(O, exist_ok=True)
 three = re.sub(r"^console\.warn\([^)]*\),", '!', rd(os.path.join(D, '..', 'node_modules', 'three', 'build', 'three.min.js')), count=1).strip()
 import json
-js = '\n;\n'.join([three] + [rd(os.path.join(S, f)) for f in ('night-glsl.js', 'night-set.js', 'night-cast.js')] + ['CCN.css=%s;' % json.dumps(rd(os.path.join(S, 'night.css')))] + [rd(os.path.join(S, 'night.js'))])
+js = '\n;\n'.join([three] + [rd(os.path.join(S, f)) for f in ('night-glsl.js', 'night-set.js', 'night-cast.js', 'night-plates.js')] + ['CCN.css=%s;' % json.dumps(rd(os.path.join(S, 'night.css')))] + [rd(os.path.join(S, 'night.js'))])
 open(os.path.join(O, 'night3d.js'), 'w', encoding='utf-8').write(js); open(os.path.join(D, 'night', 'index.html'), 'w', encoding='utf-8').write(rd(os.path.join(D, 'clockwork-cadets.html')))
 print('night/models/night3d.js', len(js.encode()), 'bytes,', len(js.encode()) - len(three.encode()), 'of them ours')

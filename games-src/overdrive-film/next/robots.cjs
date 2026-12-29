@@ -22,7 +22,7 @@ const BOT = `(()=>{composer.render=()=>{};emit=()=>{};burst=()=>{};debris=()=>{}
    if(!FILM.rd&&SET.assist!=='off')u=(des-bp*.35)/Math.min(.3,SENS().lat/Math.max(40,v));else u=(kn*v+(des-bp)*(2.6-P.r*2))/(FILM.rd?FILM.rd.turn(s):(1.32-.52*vr)*st.han);
    since+=dt;const on=dir?.18:.42;let nd=Math.abs(u)>on?Math.sign(u):0;if(nd!==dir&&since>=P.hold+.04){dir=nd;since=0}
    brk=v>vb+(brk?-1:2)?1:0;
-   if(P.slide&&FILM.rd){if(!sl&&dir&&Math.abs(kin)>1/110&&Math.sign(kin)===dir&&Math.abs(kq)>1/160&&v>22&&dice()<P.slide*.5)sl=dir,slT=0;if(sl){slT+=dt;brk=1;{const q=(kAt(TD,at+v*.2)*v+(des-bp)*2.2)*sl*Math.max(1,v)/FILM.rd.grip(s);dir=q>1.2?sl:q<.5?-sl:0}if((Math.abs(kAt(TD,at+v*.35))<1/260&&slT>.35)||Math.sign(kAt(TD,at+v*.3))===-sl||slT>3.5){sl=0;brk=0}}}
+   if(P.slide&&FILM.rd){const ka=kAt(TD,at+v*.4);if(!sl&&dir&&Math.sign(ka)===dir&&Math.abs(ka)>1/125&&v>22&&!s.hbDir&&!TOUCH.brake&&dice()<P.slide*.5)sl=dir,slT=0;if(sl){slT+=dt;brk=1;{const q=(kAt(TD,at+v*.2)*v+(des-bp)*2.2)*sl*Math.max(1,v)/FILM.rd.grip(s);dir=s.hbDir!==sl||q>1.2?sl:q<.5?-sl:0}if((Math.abs(kAt(TD,at+v*.35))<1/260&&slT>.35)||Math.sign(kAt(TD,at+v*.4))===-sl||slT>.12&&s.hbDir!==sl||slT>4){sl=0;brk=0}}}
    bst=!brk&&km<.0045&&s.bm>(FILM.rd?33:bst?2:P.boost<1?45:22)&&t>2&&(bst||dice()<P.boost*.2)?1:0;if(FILM.rd)bst=bst&&!s.nitro&&!TOUCH.boost?1:0;
    press(dir,brk,bst)}};
  window.__robot=(track,who,seed,rate)=>{__seed(seed);menuTab='quick';menuTrack=track;T=0;acc=0;startRace();state='race';cdT=0;CC=null;slowmo=0;SP_S.on=false;for(const k in K)K[k]=0;
