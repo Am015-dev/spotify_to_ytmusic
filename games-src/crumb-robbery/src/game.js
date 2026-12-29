@@ -40,7 +40,7 @@ const GAME = (() => {
   function you() {   // "You" stays with my raccoon all the time; while plans are laid it carries mine, in their order
     document.querySelectorAll('.you').forEach(e => e.remove()); if (S.mode === 'title' || !S.view || !S.built) return; S.view.moved = () => { if (S.asking) S.asking.draw(); };
     const L = S.V.b.map((b, i) => { if (b.seat) return null; const e = document.createElement('span'); e.className = 'you'; e.innerHTML = 'You' + (S.mode === 'plan' ? S.V.stack.filter(x => x.s === 0 && x.b === i).map(x => ART.glyph(x.k)).join('') : ''); e.style.setProperty('--c', ART.COL[b.who]); $('#marks').prepend(e); return [i, e, e.offsetWidth]; }).filter(Boolean);
-    S.view.after = () => L.forEach(([i, e, w]) => { const p = S.view.fig(i), foot = p.low && p.wall, x = foot ? p.x - w / 2 : p.low ? p.x + p.side * p.h * .47 - (p.side > 0 ? 0 : w) : p.x - w / 2, at = Math.max(4, Math.min(innerWidth - w - 4, x)); e.style.visibility = p.crowd ? 'hidden' : ''; e.classList.toggle('under', !!p.low && !foot); e.classList.toggle('foot', !!foot); e.classList.toggle('left', p.low && !foot && p.side < 0); e.style.setProperty('--tip', p.x - at + 'px'); e.style.transform = foot ? `translate(${at}px,${p.y + p.h + 9}px)` : p.low ? `translate(${at}px,${p.y + p.h * .72}px) translate(0,-50%)` : `translate(${at}px,${p.y + 3}px) translate(0,-100%)`; }); S.view.after();
+    S.view.after = () => L.forEach(([i, e, w]) => { const p = S.view.fig(i), foot = p.low && p.wall, x = foot ? p.x - w / 2 : p.low ? p.x + p.side * p.h * .47 - (p.side > 0 ? 0 : w) : p.x - w / 2, at = Math.max(4, Math.min(innerWidth - w - 4, x)); e.style.visibility = p.crowd ? 'hidden' : ''; e.classList.toggle('under', !!p.low && !foot); e.classList.toggle('beneath', !!foot); e.classList.toggle('left', p.low && !foot && p.side < 0); e.style.setProperty('--tip', p.x - at + 'px'); e.style.transform = foot ? `translate(${at}px,${p.y + p.h + 9}px)` : p.low ? `translate(${at}px,${p.y + p.h * .72}px) translate(0,-50%)` : `translate(${at}px,${p.y + 3}px) translate(0,-100%)`; }); S.view.after();
   }
   function all() { document.body.dataset.mode = S.mode; seats(); S.mode === 'run' ? runCards() : hand(); you(); }
   const clearPops = () => document.querySelectorAll('.pop').forEach(e => e.remove());   // a sign belongs to its own card
@@ -63,7 +63,7 @@ const GAME = (() => {
     if (d.done) return end({ a: 'keep', cards: [...S.kept] });
     if (S.G.phase === 'keep') { const g = groups().find(g => g.key === d.g), n = g.L.filter(c => S.kept.has(c)).length; g.L.forEach((c, i) => i < (n ? n - 1 : g.L.length) ? S.kept.add(c) : S.kept.delete(c)); SND.play('pick'); return hand(); }
     if (d.lay) return S.sel === 'deck' ? end({ a: 'draw' }) : lay(!!d.down);
-    S.sel = d.back ? null : d.draw ? 'deck' : d.g; SND.play('pick'); say(d.back ? S.asked : d.draw ? 'Draw, or go back.' : 'Lay it, or go back.', true); hand();
+    S.sel = d.back ? null : d.draw ? 'deck' : d.g; SND.play('pick'); say(d.back ? S.asked : d.draw ? 'Draw, or go back.' : d.g.startsWith('dash') ? 'Lay it: pick the stop later.' : 'Lay it, or go back.', true); hand();
   });
   // drag a card up to the train: the same as two taps
   let drag = null; $('#hand').addEventListener('pointerdown', e => { const c = e.target.closest('[data-g]'); if (c && S.turn && S.G.phase === 'plan') drag = { y: e.clientY, x: e.clientX, g: c.dataset.g, c }; });

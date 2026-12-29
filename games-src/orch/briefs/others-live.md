@@ -25,3 +25,10 @@ Look worker was stopped at its third judge; take his pushed state (commit 31e87f
 First race on the phone: camera slightly to the side in straights, square in bends; lower third not empty (own shadow, tyre marks, wet or dust thrown up by those ahead, kerbs); smoke in torn sheets, not balls; the slide angle fades only after the brake is let go; bubble and boards never cover the road. Races decided as they are now, run the 960 again only if you touch driving.
 ## PART OVERDRIVE-CITY (overdrive-film/next, own new file 89-live-city.js)
 First 40 seconds of the city: trees from a few large leaf pieces; brown triangles on the tower, cyan ring at 19 and 22 h and grey shards at the kerb gone; red car body mirrors sky and road; dark contact under tyres; houses of the town in the same material as the towers; cars-test.cjs green or its cause proven.
+
+# ROUND 2, 29 Dec 02:55: Blender and scans, after the scanned men in Nightrun's street were clearly better than the ones by code
+Same rules as above. 60 minutes, test page renewed, report proof/live/REPORT-2.md, then stop. Read your game's proof/live/REPORT.md first; its "next way" is this job.
+## PART REDLINE-2
+People at the rail from the free people library (how: games-src/nightrun/film/scan/, SOURCES there), at least 8 clothes and builds, drawn in few calls, seen in the lamp light; grass, asphalt, boards from scans; night with form: far hills, stands, haze lit by the lamps instead of black fog. The rival's move: one clear low shot in front of the others.
+## PART HOARD-2
+Heroes and monsters modelled in Blender by script after our own cards (cloth folds, beard, leather, dents, eyes), light and shade of the torches on them; cave from scanned rock with cracks, dust, wet places, no square lumps; portraits rendered from the same figures, so that card, portrait and board are one maker.

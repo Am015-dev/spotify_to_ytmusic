@@ -47,6 +47,7 @@
   "games-src/nightrun/film/street-people-a.js": 652142,
   "games-src/nightrun/film/street-people-b.js": 557679,
   "games-src/nightrun/sweep.js": 160000,
+  "games-src/overdrive-film/next/45-race-town-data.js": 421391,
   "games-src/short-fuse/kit/kit.js": 172201,
   "games-src/thornbound/game/src/engine.js": 133661,
   "games-src/thornbound/kit/kit.js": 207583
@@ -357,6 +358,7 @@
    "xw/campaigns.js",
    "xw/sound.js",
    "xw/film-space.js",
+   "xw/film-lamps.js",
    "xw/film-deep.js",
    "xw/three3d.js",
    "xw/hulls.js",
@@ -364,6 +366,7 @@
    "xw/film-plates.js",
    "xw/film-ships.js",
    "xw/film-act.js",
+   "xw/film-near.js",
    "xw/net.js",
    "xw/shell.js",
    "xw/story.js",
@@ -1108,6 +1111,7 @@
   ],
   "hoardbreakers": [
    "hoardbreakers/src/scn.js",
+   "hoardbreakers/src/worn.js",
    "hoardbreakers/src/paper.js",
    "hoardbreakers/src/pen.js",
    "hoardbreakers/src/things.js",
