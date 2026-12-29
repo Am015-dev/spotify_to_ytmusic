@@ -269,7 +269,7 @@ html,body,#hb{background-color:var(--tab)}html{color-scheme:dark}#ledge{height:c
 #mat>.cds{left:4px;bottom:60px}
 #mates{top:5px;right:60px;flex-direction:row;gap:6px}.mate,.n3 .mate,.n4 .mate{width:44px;height:44px}.mate:before{content:'';position:absolute;inset:0;border-radius:50%;background:var(--grain),#37908a;background-size:240px;box-shadow:var(--rim),var(--up1)}.mate.act{transform:none}.mate.act:before{box-shadow:0 0 0 3px #f8da86,var(--up1)}.mate .bust{position:absolute;left:0;top:0;width:44px;height:44px;object-fit:cover;object-position:50% 0;border-radius:50%;filter:none}.mate.down .bust{filter:grayscale(.8) brightness(.6)}.pl{position:absolute;right:-7px;bottom:-7px;margin:0;padding:0;background:none!important;box-shadow:none!important}.pl .nm{display:none}.mate .cds{left:-6px;top:-4px}.mate .cds .tok{width:18px}
 .talk{display:none}
-#goal{display:none}#goal.new{display:flex;flex-direction:column;gap:2px;position:fixed;top:56px;left:8px;right:8px;max-width:none;justify-content:center;text-align:center;font-size:19px;padding:8px 14px;outline:0}#goal.new .aimb{min-height:0;justify-content:center}
+#goal{display:none}#goal.new{display:flex;flex-direction:column;gap:2px;position:fixed;top:56px;left:8px;right:8px;max-width:none;justify-content:center;text-align:center;font-size:19px;padding:8px 14px;outline:0}#goal.new .aimb{min-height:28px;justify-content:center}
 #foes:not(.point){visibility:hidden}#foes.point{outline:0}
 #piles{right:8px;bottom:var(--row);width:54px;height:54px;z-index:7}#piles>*{visibility:hidden}#piles>.lit,#piles>.point,#piles>.bump{visibility:visible}#hb:has(#stage.dice) #piles>*,#hb.watch #piles>.lit{visibility:hidden}.pile{left:0!important;right:0;bottom:0;width:54px;height:54px;display:grid;place-items:center}.pile .n{display:none}.pile .lb,#pEnc .lb{font-size:0!important;line-height:0}.pile .lb:after,#pEnc .lb:after{content:'End'!important;font-size:15px!important;line-height:15px;color:#2e1f30;text-shadow:none}.stk{width:25px;margin:0}.stk i{display:none}.pile.point{outline-offset:-2px}.cord{right:4px;bottom:62px}
 #bowl{left:auto;right:30px;bottom:calc(var(--row) + 60px);visibility:hidden}
@@ -302,3 +302,10 @@ html,body,#hb{background-color:var(--tab)}html{color-scheme:dark}#ledge{height:c
 @media(max-width:899px) and (min-height:601px) and (max-height:700px) and (orientation:portrait){#page.setup.tall .pc{height:102px}#page.setup.tall .hintl{bottom:258px}}
 /* a phone held sideways: the card of the adventure fits, its Close button too */
 @media(max-height:500px) and (orientation:landscape){.peek .bigc.place{max-height:96vh;overflow:auto}.peek .bigc.place>img,.peek .bigc.place>.pic{height:80px;object-fit:cover;flex:none}}
+/* hunt: a long card name wraps inside its card; on the laptop the picture gives way, not the line of text */
+.pc .nm{overflow-wrap:anywhere;hyphens:auto}
+@media(min-width:900px){.card:not(.sel) .pic{flex:0 1 auto;min-height:0}.card:not(.sel) .tx{flex:none}}
+@media(min-width:900px){.card:not(:last-child):not(.sel) .nm{padding-right:calc(40*var(--u))}}
+/* hunt: the way out of the pack sheet stays on the screen; a long rug or hand of the setup scrolls sideways instead of leaving a narrow phone */
+.camp>.btn{position:sticky;bottom:0;z-index:5}
+@media(max-width:899px){.tall .rug.many,.tall .fan{overflow-x:auto!important;justify-content:safe center!important;padding:8px 0}}
