@@ -47,7 +47,7 @@ if ((q => q === '1' || q !== '0' && matchMedia('(pointer:fine)').matches)(new UR
       if (C && !o.isInstancedMesh) { let S = DATA.get(o); if (!S || S.C !== C) { if (S && S.swapped) { o.layers.mask = S.lay; S.swapped = false; } S = { o, C, st: new Int32Array(C.n), ct: new Int32Array(C.n), k: 0, at: null }; DATA.set(o, S); } L.push(S); return; }
       if (!o.isInstancedMesh || o.instanceMatrix.usage !== THREE.StaticDrawUsage || o.count < 3 || o.userData.sky || HUB.cim && HUB.cim.includes(o)) return;
       const P = g.attributes.position; if (!P || (g.index || P).count / 3 * o.count < 600) return; let S = DATA.get(o); if (S && S.off) return;
-      if (!S) { const ex = Object.keys(g.attributes).filter(k => g.attributes[k].isInstancedBufferAttribute); if (ex.length && !g.attributes.aDim) return; DATA.set(o, S = { o, ex, src: null, my: null, k: 0, cap: 0, sum: -1, at: null, late: 0, t: 0 }); }
+      if (!S) { const ex = Object.keys(g.attributes).filter(k => g.attributes[k].isInstancedBufferAttribute && !k.startsWith('aSee') /* one value for the whole shape: 92-see-car.js */); if (ex.length && !g.attributes.aDim) return; DATA.set(o, S = { o, ex, src: null, my: null, k: 0, cap: 0, sum: -1, at: null, late: 0, t: 0 }); }
       L.push(S); });
     SETS = L; Q.st.sets = L.length;
   }
