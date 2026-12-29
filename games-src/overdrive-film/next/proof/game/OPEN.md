@@ -1,13 +1,16 @@
-# OPEN after OD-TRACKS-4, 29 Dec 06:10 UTC (worst first; what was tried, the next way)
-1. **Crowd reads as coloured specks from the driver's seat** (named by all four judges, 2, 3, 3, 3). Tried: persons near, now full rows on platforms, five skin tones, words, flags. Near by they are people (tracks4-7), but the road is 48 m wide, they stand 25 m aside. Do not tune figures again. Next: bring them nearer to the lens: a footbridge full of people over the road at 6 to 9 m, a stand at the end of each straight that one drives towards.
-2. **Lower third is bare road under the buttons** (all four judges, all after the first change). Tried: the car stands at 0.73 to 0.78 of the height instead of 0.5, a third larger, camera higher. Do not move the camera again. Next: something in that strip: ground streaks at speed, own shadow, sparks; or smaller, clearer buttons.
-3. **Smoke is a milky sheet.** Tried: cotton, ribbon, puffs of noise, now baked clouds at the tyre; made a third thinner after the last judge, not judged. Next: fewer single puffs with a dark lower side, gone after 0.6 s.
-4. **Speed is not seen on straights** (213 km/h looks parked). Next: posts, boards and arches close to the edge, streaks on the tar. Stills only were judged: a strip of 8 first.
-5. **One house alone with a large blank roof on the first circuit at 20 s, airship stuck to its top.** Next: close the row there or take the house out; roof with dormers; airship elsewhere.
-6. **House rows**: smooth printed walls, few studs. Next: brick courses and studs as real shapes on the eight houses within 66 m.
-7. **Open circuits**: rivals cut off at both edges, spectators 50 m from the tar. Done: gravel edge, posts, sand without gold scraps.
-8. **Cost**: with the town 34 % more calls and 76 % more triangles than without on the meadow circuit (277 against 206 calls, 1.84 against 1.05 million). First circuit: number without the town came out empty twice. No real phone tried. Switches: `?rtoff=` n, v, q, k, e, p (people and platforms), g (clear colours).
-9. Squares in the wheel ruts behind the start of the meadow circuit and the thin blue line on the beach: not looked for.
-10. Not tried: night and rain by eye with the new camera, driving backwards, built tracks, strips of 8, a person.
+# OPEN after OD-TRACKS-5, 29 Dec 06:48 UTC (worst first; what was tried, the next way)
+1. **Crowd reads as specks until the last moment** (bridge 4, 4; stand 3, 3). Done: footbridges over the straights, stands in the bends. Do not add more people. Next: movement one sees from afar (whole bridge raises arms and flags when I come), larger heads and colours in blocks at the stand.
+2. **Smoke: two cotton columns that end cut off** (4, 4, 5). Tried: sheets, ribbon, noise, baked clouds, now single clouds that are eaten from thin places. Next: a low cloud that STAYS on the road behind and is seen when the car turns; begins small, not at full size.
+3. **Speed** 6 of 10 (was 4). Tar, flags and edges run. Next: things close to the wall that are not flat (posts, kerb), a clean pair of strips (same second, same rivals) for the next judge.
+4. **Flying car has no readable shadow on the road** (two judges, pana jump) and **the striped ramp is a flat carpet** that fills the lower half: thickness, edges, wear. 43-race-fun.js.
+5. **Rival near the lens is larger than my car and lies under WALL and BRAKE** (two judges): fade it or keep it out of the button corner.
+6. **Own driver has no helmet in the first picture** of most strips, brown head, then red: see whether that is the tool or the game.
+7. Blank cream wall and bare houses beside the river straight of the first small circuit (nord).
+8. **House rows**: smooth printed walls, few studs. Next: brick courses and studs as real shapes on the eight houses within 66 m.
+9. **Open circuits**: rivals cut off at both edges, spectators 50 m from the tar.
+10. **Cost**: triangles a little below the state before, calls 2 to 24 more. The tar at speed costs more looks into pictures; no real phone tried. Switches: `?rtoff=` z (tar at speed), b (bridges, stands, flags), the others in 45-race-town.js. Count: town-tris.cjs.
+11. sky has no footbridge, ath_akti no stand (no free place by the rules in crowd()). Whole laps by robot on 9 circuits not driven to the end.
+12. hud-check.cjs with all jobs and sizes stops with an error of its own; in parts it is green.
+13. Not tried: night and rain by eye, driving backwards, built tracks, a person. Squares in the wheel ruts of the meadow circuit and the thin blue line on the beach: not looked for.
 
-Named by judges, belongs to others: name plates too small and over the cars (3 judges), red arrow on the road not explained, message covers START FINISH.
+Ticked: lone house and airship on the roofs (first circuit). Named by judges, belongs to others: name plates over the cars, red arrow on the road not explained.

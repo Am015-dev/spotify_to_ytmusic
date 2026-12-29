@@ -20,7 +20,7 @@
   PLATED.VS = cut(cut(PLATED.VS, 'centroid out float ao,edge;', 'centroid out float ao,edge;centroid out vec2 uvm;flat out float bk;'), 'ao=a.z;', 'bk=0.;uvm=vec2(0);if(a.z>1.5){bk=a.z>3.5?-1.:1.;uvm=vec2((a.x-floor(a.x+.5))/.9+.5,a.z-(bk>0.?2.:4.));tone=0.;edge=0.;}ao=min(a.z,1.);');
   // the surface comes from the pictures; light: the street as a room round the ship (two walls with signs and windows, dark sky, wet road), once blurred for paint, once sharp for gloss; the moon side with its own shadow; lamps
   const FN = `
-vec3 room(vec3 r,float ro){float up=smoothstep(-.10-ro*.7,.12+ro*.7,r.y),side=smoothstep(.0,.35+ro*.5,abs(r.x));vec3 wall=r.x<0.?RA:RB;wall=mix(vec3(dot(wall,vec3(.33))),wall,.62);vec3 sky=mix(vec3(.060,.075,.115),vec3(.030,.042,.085),clamp(r.y,0.,1.)),road=vec3(.050,.040,.036);
+vec3 room(vec3 r,float ro){float up=smoothstep(-.10-ro*.7,.12+ro*.7,r.y),side=smoothstep(.0,.35+ro*.5,abs(r.x));vec3 wall=r.x<0.?RA:RB;wall=max(mix(vec3(dot(wall,vec3(.33))),wall,1.35),0.);vec3 sky=mix(vec3(.060,.075,.115),vec3(.030,.042,.085),clamp(r.y,0.,1.)),road=vec3(.050,.040,.036);
  float t=17./max(abs(r.x),.06),h=W.y+r.y*t,z=W.z+r.z*t-S_;float k=1.-smoothstep(.12,.55,ro);vec2 g=vec2(z/3.1,h/3.6),f=fract(g);vec3 q=h33(ivec3(ivec2(floor(g)),r.x<0.?3:8));float win=step(q.x,.30)*smoothstep(0.,.10,f.x-.22)*smoothstep(0.,.10,.80-f.x)*smoothstep(0.,.10,f.y-.25)*smoothstep(0.,.10,.80-f.y);
  float b=floor(z/19.),bz=fract(z/19.);vec3 e=h33(ivec3(int(b),r.x<0.?5:6,2));float w0=.02+ro*.35,sign=smoothstep(-w0,w0,bz-.28)*smoothstep(-w0,w0,.52+.2*e.y-bz)*smoothstep(-9.*ro-.6,9.*ro+.6,h-9.-6.*e.x)*smoothstep(-9.*ro-.6,9.*ro+.6,24.+8.*e.z-h);
  vec3 c=vec3(.030,.032,.042)+wall*(.10+sign*mix(2.6,1.15,smoothstep(.1,.7,ro)))+mix(vec3(1.,.62,.32),vec3(.6,.8,1.),step(.7,q.y))*win*.7*k;c*=exp(-t*.006);c=mix(c,sky,smoothstep(34.,70.,h)*(1.-.5*ro));return mix(road+wall*.06,mix(sky,c,side),up);}
@@ -33,17 +33,17 @@ void myShip(){vec2 dx=dFdx(uvm),dy=dFdy(uvm);vec3 cc=textureGrad(MC,uvm,dx,dy).r
  vec3 fr=f0+(max(vec3(1.-ro),f0)-f0)*F1;c+=room(r,ro)*fr*mix(a,1.,.25)*SPE_;                               // bare metal and satin mirror it
  float co=m==4?1.:(1.-me)*.55;c+=room(r,.09)*co*(.04+.70*F1)*a*COA_;                                       // wet clear skin on paint and glass
  vec3 k=normalize(kd);float s=lit(gn)*smoothstep(.0,.25,dot(gn,k)),nl=max(dot(n,k),0.);vec3 H=normalize(k+V);float nh=max(dot(n,H),0.);c+=vec3(.62,.74,1.)*KEY_*s*nl*(df+(f0+(1.-f0)*pow(1.-max(dot(H,V),0.),5.))*min(D(nh,max(ro,.16)),14.)*.25+co*.05*min(D(nh,.16),24.)*.25);
- for(int i=0;i<4;i++){if(dot(NC[i],NC[i])<1e-5)continue;vec3 q=NP[i]-W;float d=length(q);q/=d;vec3 e=mix(vec3(dot(NC[i],vec3(.33))),NC[i],.6)*SIG_/(1.+d*d*.006),h=normalize(q+V);c+=e*max(dot(n,q)*.85+.15,0.)*(df+f0*min(D(max(dot(n,h),0.),max(ro,.24)),7.)*.30)*a;}
+ for(int i=0;i<4;i++){if(dot(NC[i],NC[i])<1e-5)continue;vec3 q=NP[i]-W;float d=length(q);q/=d;vec3 e=mix(vec3(dot(NC[i],vec3(.33))),NC[i],1.2)*SIG_/(1.+d*d*.006),h=normalize(q+V);c+=e*max(dot(n,q)*.85+.15,0.)*(df+f0*min(D(max(dot(n,h),0.),max(ro,.24)),7.)*.30)*a;}
  for(int i=0;i<6;i++){vec3 q=LP[i]-W;float d=dot(q,q);q/=sqrt(d);vec3 e=LC[i]/(d+10.);c+=e*max(dot(n,q),0.)*(df+f0*min(D(max(dot(n,normalize(q+V)),0.),max(ro,.25)),7.)*.3)*a*.8;}
  {vec2 u=vec2((W.x+n.x*1.6+20.)/40.,(10.-W.z-n.z*2.2)/90.);vec3 f=texture(FLD,clamp(u,.01,.99)).rgb;f*=f;c+=f*(df*2.2+f0*.5)*(.35+.65*max(-n.y*.6-n.z*.4+.3,0.))*a;}      // shots, fire
  c+=(df+f0*.6)*g1*(exp(-max(P.x-hotx.y+.55,0.)*2.6)*smoothstep(.55,-.5,l.x)*1.25);                  // its own fire on its tail
  float z=abs(fract((-W.z+S_-20.)/33.+.5)-.5)*33.;c+=(df*.9+f0*.35)*vec3(.75,.88,1.)*smoothstep(6.,.5,z)*max(n.y,0.)*a*.7;   // a lamp overhead goes by
  if(brk>0.)c=mix(c,vec3(dot(c,vec3(.33)))*vec3(.5,.42,.38)+vec3(.012),min(brk*5.,.96));
- c+=RIM_*pow(1.-nv,2.6)*(mix(RA,RB,smoothstep(-.3,.3,n.x))*.75+vec3(.16,.20,.28))*smoothstep(-.3,.4,n.y)*a*(1.-smoothstep(.25,.9,length(fwidth(gn))));   // upper edges stand before the street
+ c+=RIM_*pow(1.-nv,3.6)*(mix(RA,RB,smoothstep(-.3,.3,n.x))+vec3(.05,.07,.11))*smoothstep(-.3,.4,n.y)*a*(1.-smoothstep(.25,.9,length(fwidth(gn))));   // upper edges stand before the street
  {float u=max(-n.y*.8+.35,0.)*a;vec2 g=vec2(W.x/3.6,(W.z-S_*1.35)/9.);vec3 h=h33(ivec3(ivec2(floor(g)),77));float b=smoothstep(.5,.1,length(fract(g)-.5));c+=UND_*u*(df*1.6+f0*.6)*(vec3(.30,.22,.15)+(h.x<.45?vec3(1.5,.16,.05):vec3(1.3,1.15,.90))*b*1.4*step(h.y,.75));}   // the cars under it: warm and red light runs along its belly and flanks
  float q=smoothstep(1.45,.25,length((W-SCO.xyz)*vec3(1.,.3,1.))+(vn(P*9.).r-.5)*.5);c=mix(c,c*vec3(.07,.055,.05),q*SCO.w);c+=vec3(3.2,.62,.06)*q*q*SCE;c+=hit*(.10+1.5*exp(-dot((W-SCO.xyz)*vec3(1.,.4,1.),(W-SCO.xyz)*vec3(1.,.4,1.))*.38))*(vec3(2.1,.80,.20)*.9+col*2.);
  if(m==4)c+=(vec3(.10,.17,.24)*pow(1.-nv,1.5)+vec3(.35,.20,.09)*smoothstep(.55,.0,abs(l.z))*smoothstep(.75,.2,l.y)*.35)*a;   // glass: pale at its rim, the light of the dials inside
  c=c/(1.+max(max(c.r,max(c.g,c.b))-.9,0.)*.6);o=vec4(clamp(c,0.,2.6),1);}
-`.replace(/(PAINT|GREY|UND|DIF|SPE|COA|KEY|SIG|RIM)_/g, (q, k) => ({ GREY: '.66', PAINT: '.42', DIF: '2.4', SPE: '2.6', COA: '3.0', KEY: '1.7', SIG: '.20', RIM: '.75', UND: '1.0' })[k]);
+`.replace(/(PAINT|GREY|UND|DIF|SPE|COA|KEY|SIG|RIM)_/g, (q, k) => ({ GREY: '.45', PAINT: '.40', DIF: '1.25', SPE: '2.8', COA: '3.4', KEY: '1.35', SIG: '.27', RIM: '1.0', UND: '1.1' })[k]);
   PLATED.FS = cut(cut(PLATED.FS, 'centroid in float ao,edge;', 'centroid in float ao,edge;centroid in vec2 uvm;flat in float bk;uniform sampler2D MC,MM,MN;uniform vec3 NP[4],NC[4];uniform float MINE;'), 'void main(){vec3 n=normalize(N)', FN + 'void main(){if(abs(bk)>.5||MINE>.5&&hero>.5&&(m==0||m==1||m==3||m==10||m==13)){myShip();return;}vec3 n=normalize(N)');
 })();

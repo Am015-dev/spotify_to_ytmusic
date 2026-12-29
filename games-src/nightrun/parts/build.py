@@ -35,6 +35,7 @@ _FF+=['street-cars-data.js','street-cars.js','street-build.js','street.js','stre
 _FF+=['still-world.js','still-glsl.js','still.js','plated-ships.js','avenue-arms.js','avenue-game.js']   # ?sky=avenue: runs only with the switch
 _FF+=['street-motion-data.js','street-blow-data.js','avenue-street-cast.js','street-rag.js','street-keys-men.js','avenue-street-world.js','avenue-street-glsl.js','street-body-men.js','street-people-a.js','street-people-b.js','street-big-guard.js','street-big-heavy.js','street-big-bigheavy.js','street-big-sninja.js','street-big-shound.js','street-body-big.js','street-keys-big.js','street-figs-glsl.js','street-impact.js','street-set.js','avenue-street.js','street-drawn.js']   # ?street=new&sky=avenue: the first street as one 3D world
 _FF.insert(_FF.index('avenue-game.js'),'avenue-shots.js')   # ?shots=2
+_FF.insert(_FF.index('avenue-game.js'),'avenue-parts.js')   # ?shot=1: a hit takes a wing off a foe
 _FF.insert(_FF.index('avenue-game.js'),'avenue-events.js')   # ?shot=1: rings, mirror, transport
 _FF.insert(_FF.index('street-set.js'),'street-cars-fire.js');_FF.insert(_FF.index('street-set.js'),'street-cars-solid.js')   # ?shot=1: burnt car, lamps, barrier
 _FF.insert(_FF.index('avenue-game.js'),'avenue-real.js')   # ?shot=1: walls, road, ship, fire with real surfaces
