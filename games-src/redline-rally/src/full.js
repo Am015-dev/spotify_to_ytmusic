@@ -99,7 +99,7 @@ function draftCost(c, n) { var q = c.pl2, o = outcome(c, q.from, c.pos + n, q.sp
 function costAt(c, add) { var q = c.pl2, L = landing(G, c, c.pos + add), o = outcome(c, q.from, L, q.speed + add, q.lim, c.eng - q.heat, ''); o.txt = o.spin ? 'you would spin!' : o.paid ? o.paid + ' heat in the corner' : 'no heat'; return o; }
 function due(k, c) {   /* the first game: boost and throwing cards away come one at a time, each in the turn where it is first needed. 'known', 'now' or '' (not yet). Everywhere else both are there from the start */
   if (!UI.stage || noAnim() || lsGet('rr_t_' + k)) return 'known'; if (UI.newAt && UI.newAt.G === G && UI.newAt.r === G.round) return '';
-  if (k === 'boost') { var o = boostCost(c, 1); return UI.stage.n > 1 && !o.spin || UI.stage.n > 2 ? 'now' : ''; }
+  if (k === 'boost') { var o = boostCost(c, 1); return UI.stage.n > 1 && !o.spin || UI.stage.n > 3 ? 'now' : ''; }
   return UI.stage.n > 1 && lsGet('rr_t_boost') && c.pos < total(G) && (unfit(c).length > 1 || UI.stage.n > 3 && unfit(c).length) ? 'now' : '';
 }
 function unfit(c) { var far = nextCorner(c.pos).d > 7, a = []; c.hand.forEach(function (x, j) { if ((far ? ['0', '1', '2'] : ['4', '5']).indexOf(x) >= 0) a.push(j); }); return a; }   /* cards that do not suit the road ahead: low ones before a straight, high ones before a corner */
@@ -129,7 +129,7 @@ async function fullAsk() {
     var far = p.opts[p.opts.length - 1], fo = outcome(c, p.from, far.L, p.speed, p.lim, c.eng, ''), so = costAt(c, 0);
     ghost({ i: c.i, from: p.L0, to: far.L }); setTags(fo.ks.length ? fo.tags : []); peek(p.L0, far.L); var ld = G.cars.filter(function (o) { return o.i !== c.i && !gone(G, o) && (o.pos === p.L0 || o.pos === p.L0 + 1); })[0], more = fo.paid - so.paid, n1 = far.L - p.L0;
     say('Go ' + (p.opts.length > 1 ? 'up to ' : '') + plural(n1, 'space') + ' further, or stay. You are ' + (ld ? (ld.pos === p.L0 ? 'beside ' : 'behind ') + nameOf(ld.i) : 'in a slipstream') + ': ' + (fo.spin ? 'you would spin.' : more > 0 ? 'it costs ' + more + ' heat more.' : 'it costs nothing.'), fo.spin || more > 0 && !phone() ? 'warn' : '', (ld ? (ld.pos === p.L0 ? 'Beside ' : 'Behind ') + nameOf(ld.i) + ': drive ' : 'Drive ') + (p.opts.length > 1 ? 'up to ' : '') + n1 + ' further, or stay.');
-    id = await strip(p.opts.map(function (y) { var u = outcome(c, p.from, y.L, p.speed, p.lim, c.eng, ''); return { id: y.n, t: 'Slipstream ' + plural(y.L - p.L0, 'space'), s: u.spin ? 'you would spin' : u.paid > so.paid ? (u.paid - so.paid) + ' more heat' : 'free' }; }), [{ id: 'end', t: 'Stay', s: 'where you are' }]); return fullSlip(G, id === 'end' ? 0 : +id);
+    id = await strip(p.opts.map(function (y) { var u = outcome(c, p.from, y.L, p.speed, p.lim, c.eng, ''); return { id: y.n, t: 'Slipstream ' + plural(y.L - p.L0, 'space'), s: u.spin ? 'you would spin' : u.paid > so.paid ? (u.paid - so.paid) + ' more heat' : UI.stage ? 'free, adds no speed' : 'free' }; }), [{ id: 'end', t: 'Stay', s: 'where you are' }]); return fullSlip(G, id === 'end' ? 0 : +id);
   }
   if (p.t === 'back') { say(p.cards.length > 1 ? 'Which cards come back to your hand?' : 'Take back ' + UPG[upgId(p.cards[0])].name + ', or discard it.'); var L = p.cards.map(function (x, k) { return { id: k, t: (p.cards.length > 1 ? 'Only ' : 'Take back ') + UPG[upgId(x)].name + ' ' + valOf(x) }; }); if (L.length > 1) L.unshift({ id: 'all', t: 'All of them' }); id = await strip(L, [{ id: 'end', t: 'Discard' }]); return fullBack(G, id === 'end' ? [] : id === 'all' ? p.cards : [p.cards[+id]]); }
   /* reactions, in any order. The button on the dashboard does what is still open (cool, pay, scrap, throw stress away) and drives on */
@@ -139,7 +139,7 @@ async function fullAsk() {
     if (y.id === 'boost' && !bd) return;
     if (y.id === 'heat') list.push({ id: 'heat', t: 'Pay ' + y.n + ' heat', s: y.ok ? 'for your cards' : 'cool first', off: !y.ok });
     if (y.id === 'scrap') list.push({ id: 'scrap', t: 'Scrap ' + y.n, s: 'from your deck' });
-    if (y.id === 'cool') list.push({ id: 'cool', t: 'Cool ' + y.n, s: 'from hand to engine' });
+    if (y.id === 'cool') list.push({ id: 'cool', t: 'Cool ' + y.n, s: UI.stage ? 'free: hand to engine' : 'from hand to engine' });
     if (y.id === 'calm') list.push({ id: 'calm', t: 'Drop ' + y.n + ' stress' });
     if (y.id === 'dig') list.push({ id: 'dig', t: 'Salvage ' + y.n, s: 'from your discard' });
     if (y.id === 'ice') list.push({ id: 'ice', t: 'Deep cool ' + y.n, s: 'from your discard' });
