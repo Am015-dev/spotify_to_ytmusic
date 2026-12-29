@@ -19,7 +19,7 @@ FIRST.forEach(function (s) {
     if (G.over) { lsSet('rr_first', 'done'); UI.stage = null; $('#skipB').hidden = true; showResult(); return true; }
     if (c.fin) return false; while (nx.goal && c.pos >= nx.goal) nx = FIRST[nx.n]; if (nx === s) return false;
     var d = s.done(c); sfx('win'); say(d[0] + '!', 'good');
-    sheet('<h2>' + d[0] + '</h2><p>You are ' + ord(rankList(G).indexOf(0) + 1) + ' of ' + G.cars.length + '. ' + d[1] + '</p><p><b>' + d[2] + '</b></p><div class="col"><button class="btn go" id="nextP">Drive on</button></div>', true); $('#nextP').onclick = function () { closeModal(); toStage(nx.n); }; return true;
+    sheet('<h2>' + d[0] + '</h2><p>You are ' + ord(rankList(G).indexOf(0) + 1) + ' of ' + G.cars.length + ', ' + (total(G) - c.pos) + ' spaces from the finish. ' + d[1] + '</p><p><b>' + d[2] + '</b></p><div class="col"><button class="btn go" id="nextP">Drive on</button></div>', true); $('#nextP').onclick = function () { closeModal(); toStage(nx.n); }; return true;
   };
 });
 function toStage(n) {   /* the same race goes on, only the words change. After the last part it is an ordinary race */
@@ -27,3 +27,25 @@ function toStage(n) {   /* the same race goes on, only the words change. After t
 }
 function firstAt() { var v = lsGet('rr_first'); return v === 'done' ? 5 : Math.max(1, Math.min(4, +v || 1)); }
 function firstGame(n) { var s = FIRST[(n || 1) - 1]; lsSet('rr_first', String(s.n)); startGame({ stage: s, track: 'canyon', laps: 1, hum: 1, opp: 3, diff: 'easy', seed: UI.seedArg != null ? UI.seedArg : undefined }); }
+
+/* Boost is shown once before it is offered: the engine plays it on a copy of the race, first here on the road ahead, then with too little heat before a corner. Nothing of it counts */
+function curtain(t, s) { var e = $('#shown'); if (!e) { $('#mapw').insertAdjacentHTML('beforeend', '<div id="shown"></div>'); e = $('#shown'); } e.innerHTML = '<div><b>' + t + '</b><p>' + s + '</p></div>'; e.className = 'on'; return wait(700 + 260 * (t + ' ' + s).split(' ').length); }
+async function showBoost(c) {
+  var real = G, tok = UI.rtok, V = JSON.stringify(UI.vis), i = c.i, off = function () { return UI.rtok !== tok; };
+  var stand = function (g, vis) { G = window.G = g; UI.vis = vis; G.cars.forEach(function (q) { placeCar(q.i); }); if (window.R3 && R3.cam) R3.cam.H = 0; lookAtMe(true); drawMat({ acts: '' }); drawHand(); ranks(); };
+  var top = function (d, x) { [d.deck, d.disc, d.hand].some(function (a) { var j = a.indexOf(x); if (j >= 0) d.deck.push(a.splice(j, 1)[0]); return j >= 0; }); };
+  var clear = function (g, vis, p) { g.cars.forEach(function (o, n) { if (n !== i) o.pos = vis[n].p = Math.max(0, p - 14 - n * 2); }); };
+  var act = async function (title, text, card, spin) {
+    await curtain(title, text); if (off()) return; var g = JSON.parse(JSON.stringify(real)), d = g.cars[i], vis = JSON.parse(V);
+    if (!spin && nextCorner(d.pos).d < 8) { var C = T(g).list, w = 0; C.forEach(function (q, n) { if (n && q.idx - C[n - 1].idx > w) { w = q.idx - C[n - 1].idx; d.pos = C[n - 1].idx + 1; } }); vis[i].p = d.pos; d.pl2.from = d.pos - d.pl2.speed; clear(g, vis, d.pos); }   /* no room here: shown on the longest straight */
+    if (spin) { var L = T(g).list, k = L.filter(function (q) { return q.idx > d.pos; })[0] || L[L.length - 1], lim = climit(g, k.limit); clear(g, vis, k.idx); d.pos = k.idx - 2; d.pl2.from = d.pos - lim; d.pl2.speed = lim; while (d.eng > 1) { d.eng--; d.disc.push('H'); }
+      vis[i].p = d.pos; vis[i].cards = lim > 4 ? [{ x: '4', v: 4 }, { x: String(lim - 4), v: lim - 4 }] : [{ x: String(lim), v: lim }]; }
+    vis[i].eng = d.eng; vis[i].sp = d.pl2.speed; top(d, card); vis[i].deck = d.deck.length; stand(g, vis); $('#shown').className = 'act'; say(spin ? 'Limit ' + lim + ', speed ' + lim + ', 1 heat left.' : 'Speed ' + d.pl2.speed + '. Now Boost.'); UI.hurry = false; g.pend = { t: 'react', car: i, opts: [], end: true }; await wait(700); if (off()) return;
+    var ev = fullDo(g, 'boost'); if (spin && g.pend) { ev = ev.concat(fullDo(g, 'end')); if (g.pend && g.pend.t === 'slip') ev = ev.concat(fullSlip(g, 0)); }
+    await playEvents(ev.filter(function (e) { return /^(boost|move|spin)$/.test(e.t); }), off); if (!off()) await wait(700);
+  };
+  UI.shown = true; setTags([]); once('boost'); UI.newAt = { G: G, r: G.round };
+  await act('New: Boost', '1 heat turns over one more card. Watch, this does not count.', '3'); if (!off()) await act('The same before a corner', 'Only 1 heat left.', '4', true);
+  UI.shown = false; if (off()) { if ($('#shown')) $('#shown').remove(); return; }
+  await curtain('Your turn', boostCost(c, 1).spin ? 'You may boost now. The button says when you would spin.' : 'You may boost now. The corner is far enough away.'); if (off()) return; stand(real, JSON.parse(V)); say(''); setTags([]); $('#shown').remove(); UI.hurry = false;
+}

@@ -32,7 +32,7 @@ FG.place=(e,how,b)=>{const m=e._rm;if(!m||!how)return;const S=F.S;
   else if(how==='split')m.split=S.E.some(q=>q!==e&&!q.dead&&q._rm&&q._rm.split===-1)?1:-1;};
 /* the glass or the shutter goes */
 FG.burst=(e,m)=>{const S=F.S;(S.gone=S.gone||{})[m.tag]=1;e._hid=0;m.b0=S.time;m.ph='come';m.t=0;snd(FG.BOOTH[m.tag].glass?'glass':'impact');if(window.AVST&&AVST.smash)AVST.smash(FG.BOOTH[m.tag].x/M,!!FG.BOOTH[m.tag].glass);};
-const tall=()=>{const L=IN.L();return L&&L.mode==='port';},leftZ=e=>clamp(.06+.045*(5-abs(e.x-F.S.P.x)/M),.05,.17);   // the lane on the houses' side in which one sees a man left of Kai, not behind him: only on a phone held upright
+const tall=()=>{const L=IN.L();return L&&L.mode==='port';},right=e=>e._sr=F.S.P.z<(e._sr?.62:.42),leftZ=(e,two)=>!two&&right(e)?F.S.P.z+.32:clamp(.06+.045*(5-abs(e.x-F.S.P.x)/M),.05,.17)+Math.max(0,F.S.P.z-.6);   // Kai himself near the houses: no room there, they come on his other side. Else the lane on the houses' side in which one sees a man left of Kai, not behind him: only on a phone held upright
 const inVan=(x,g=0)=>abs(x-FG.VAN.x)<FG.VAN.half+g;
 const ps=F.post;F.post=function(S,dt){ps.apply(this,arguments);if(!on())return;const P=S.P,V=FG.VAN,W=S.way;
   /* the station: he waits at the foot of the stair until the man is down. He ran on to the door, and the man stood inside him or behind his back */
@@ -50,11 +50,11 @@ const ps=F.post;F.post=function(S,dt){ps.apply(this,arguments);if(!on())return;c
     else if(e._fx!=null){e.x=e._fx;e.vx=0;e.z=m.cz=0;}
     else if(e._st){e._up=stairUp(e.x);e._sd=.45*ss(0,.5,e._up);if(e._up>0)e.z=m.cz=0;else if(e.x<FG.STAIR.x-20){e._st=0;e._sd=e._up=0;}}
     else if(m.b0!=null&&e._sd>0)e._sd=1.7*(1-ss(0,1,S.time-m.b0));
-    if(e.id==='guard'&&!m.split&&m.tag&&!m.nr&&tall()&&e.state==='wind')e.z=m.cz=e.z+clamp(P.z-.22-e.z,-.5*dt,.5*dt);
-    else if(e.id==='guard'&&!m.split&&(m.nr||!m.tag||!tall())&&(/^(wait|near|hold)$/.test(m.ph)||e.state==='wind')){const z=P.z>.72?P.z-.42:P.z+.28;e._left=false;e.z=m.cz=e.z+clamp(z-e.z,-1.2*dt,1.2*dt);}   // from his second blow on the shield man shows it at Kai's free side: at the left, so near, he stood half outside the picture
+    if(e.id==='guard'&&!m.split&&m.tag&&!m.nr&&tall()&&e.state==='wind'){const z=right(e)?P.z+.24:Math.max(P.z-.40,.14);e.z=m.cz=e.z+clamp(z-e.z,-.5*dt,.5*dt);}
+    else if(e.id==='guard'&&!m.split&&(m.nr||!m.tag||!tall())&&(/^(wait|near|hold)$/.test(m.ph)||e.state==='wind')){m.lf=P.z>(m.lf?.66:.86);const z=m.lf?P.z-.42:Math.min(1,P.z+.28);e._left=false;e.z=m.cz=e.z+clamp(z-e.z,-1.2*dt,1.2*dt);}   // from his second blow on the shield man shows it at Kai's free side: at the left, so near, he stood half outside the picture
     else if(m.tag&&!e._hid){e._left=tall()&&!m.nr&&m.ph!=='free';if(e._left){const z=leftZ(e);e.z=m.cz=e.z+clamp(z-e.z,-1.4*dt,1.4*dt);}}   // who broke out at the side stays on that side until his first blow
     if(e.id==='shound'&&tall()){e._left=m.ph!=='round';if(e._left&&m.ph!=='free')e.z=m.cz=e.z+clamp(leftZ(e)+.10-e.z,-1.4*dt,1.4*dt);}   // it leaps from the houses' side: it waits there too, else it crosses behind Kai in the dark just before the leap
-    if(m.split&&m.ph!=='free')e._left=m.split<0,e.z=m.cz=clamp(e.z+clamp((m.split<0?tall()?leftZ(e):.42:.98)-e.z,-1.4*dt,1.4*dt),0,1);}
+    if(m.split&&m.ph!=='free')e._left=m.split<0,e.z=m.cz=clamp(e.z+clamp((m.split<0?tall()?leftZ(e,1):.42:.98)-e.z,-1.4*dt,1.4*dt),0,1);}
   /* a shot from above comes down to where he stands, his own goes up */
   for(const b of S.eb)if(b.src==='gunner'){if(b._g===undefined){b._g=S.E.find(e=>!e.dead&&e._fx!=null&&abs(e.x-b.x)<90)||null;b._d=Math.max(60,abs(b.x-P.x));b._gx=b.x;}
     if(b._g){const k=1-clamp(abs(b.x-b._gx)/b._d,0,1);b._up=b._g._up*k;b._sd=b._g._sd*k;}}
