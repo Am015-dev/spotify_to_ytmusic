@@ -1,0 +1,12 @@
+# [NIGHTRUN] FOOT-HITS 3: the punch and the man who is hit, nothing else
+BINDING, read first: games-src/orch/WORKER-PLAYBOOK.md and games-src/styles/street-fight.md. Then Skills karpathy-guidelines, ponytail (full), i-have-adhd. Model: SONNET (cause and way are known).
+Owner, 29 Dec: "The on foot is horrible they move like macaroni"; "you have to use judge and you do the work". Run 7, turn 6.5 and shield man 7 have the judge's YES: DO NOT TOUCH THEM.
+Repo branch alex/brave-carson-rbpmlk. Start: `cd games-src && npm ci --ignore-scripts`. Read only `nightrun/proof/move/REPORT-5.md` and points A to D of `OPEN.md`, look at `side-5.jpg` rows 3 to 5. Files: `nightrun/film/street-rag.js`, `avenue-street-cast.js` (blow part), `street-blow-data.js`, `avenue-street.js` (only `aim` and `lx`), `street-impact.js`. NEVER write into `games/`. Trial build: first lines of `orch/check/round.sh`.
+## Three moments, in this order, one push each
+1. PUNCH: the fist goes up past the head with a bent elbow. Aim at the CHIN, not the middle of the head (`aim`, 1.635). The struck man is set at arm's length BEFORE the fist goes; Kai does not jump at the contact. At the contact: elbow 10 to 25 degrees from straight, fist at shoulder height, rear heel up, hip ahead of the rear foot; then the arm comes back the way it went.
+2. HIT BY A FIST: head, then chest, then hips give within .1 s, trunk at least 20 degrees back or to the side the fist drives him, pistol or knife arm drops, one step. If he was shot in the last .2 s the fist starts from that pose and goes further, never the same pose again.
+3. HIT BY SHOTS: no held pose. Every shot jolts the shoulder it hits, the front knee gives 15 degrees, a short step back at every second shot; after .5 s without a hit he comes back up.
+## Done when
+- One fresh judge a round, side strip and game camera, no report, one question: "do these three moments have bones and weight? what bends wrongly, where?": YES for each.
+- foot-bones: nothing worse than REPORT-5, wrist and hip lines green again. `hunt-foot.cjs` green with SEED 99 and 7. Run, turn, shield man strips unchanged.
+At most TWO rounds, stop at 250k tokens. Push after each moment. Report `nightrun/proof/move/REPORT-6.md`: faults first, the judge's words, table of the 15 rules, `## PICTURES`. No attribution, no model names, commit author as in the branch. Never ask, never wait. Last act: 5 lines to the session that started you.
