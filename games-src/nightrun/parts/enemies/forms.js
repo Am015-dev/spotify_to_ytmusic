@@ -7,7 +7,8 @@
    - The target (tgt) fires more often, the others less: who kills it first gets a pause. It is the one the picture marks (film/avenue-game.js).
    - Places are pixels of the game's field: x = depth (.13 m), y = across (.048 m). Room is measured in the picture (over, plan, apart). ---------- */
 if(AL.FAR){
-const FRM=window.FRM={TW:4.5,TF:2.2,REACH:795,PASS:6.5,is:!/[?&]forms=0/.test(location.search),CAP:innerWidth<innerHeight?5:4,WIDE:innerWidth>=innerHeight,k:0,n:0,t0:0,flip:1,tgt:null,tt:0,grp:null,list:[],log:[],
+// Nobody comes from behind (owner, 29 Dec 05:01: foes behind and beside his ship, "so close I can not shoot them"). PASS stays off; ?pass=1 to look at it.
+const FRM=window.FRM={TW:4.5,TF:2.2,REACH:795,PASS:/[?&]pass=1/.test(location.search)?8:1e9,is:!/[?&]forms=0/.test(location.search),CAP:innerWidth<innerHeight?5:4,WIDE:innerWidth>=innerHeight,k:0,n:0,t0:0,flip:1,tgt:null,tt:0,grp:null,list:[],log:[],
   /* name, hi = way in (metres up per metre still to go: over the roofs +, out of the traffic -), at(i, t) = place i after t seconds, atk = who attacks how */
   /* at(i, t, f, w): w = a wide screen; its camera sees the field flatter, so the places stand further apart to the side and there are four, not five */
   F:[{n:'wedge',hi:.15,at:(i,t,f,w)=>{const p=(w?[[530,333],[560,48],[560,492],[736,161]]:[[505,270],[560,55],[560,485],[745,372],[745,168]])[i];return[p[0],p[1]+18*Math.sin(t*.9)];},atk:'lead'},
@@ -56,7 +57,7 @@ const FRM=window.FRM={TW:4.5,TF:2.2,REACH:795,PASS:6.5,is:!/[?&]forms=0/.test(lo
     if(!bs&&(this.grp===null||(g?g!==this.grp:G.t-this.gt>3.2))&&L.length<=2&&G.t-this.t0>(e.wv.fr?3.5:5)){this.grp=g||G.t;this.next();const J=L.slice().sort((x,y)=>x.x-y.x);J.forEach(o=>o.al.s=-1);J.forEach(o=>this.seat(o,L));}
     /* every PASS s one comes from BEHIND: it overtakes me low and close, on the side where I am not, turns round and takes its place */
     if(!bs&&!this.big(e)&&!e.gnd&&e.type!=='mine'&&L.length&&G.t-this.bh>this.PASS){const t=G.t-this.t0,i=[...Array(this.slots()).keys()].find(i=>!L.some(o=>o.al.s===i));if(i!==undefined){this.bh=G.t;this.gt=G.t;Q.shift();const x=Math.max(-10,P.x-165),y=P.y<270?450:90;Object.assign(a,{ph:'pass',s:i,t:0,dur:3.2,x0:x,y0:y,X:x,Y:y,px:x,py:y,hi:0});e.wv.st='in';e.wv.hi=0;L.push(e);return;}}
-    const O=G.en.filter(o=>o!==e&&!o.dead&&o.hp>0&&o.type!=='gate'&&(!o.al||o.al.ph!=='wait')),b=this.plan(e,L,O);if(!b||b.c>.55&&(bs||G.t-a.w0<(a.w1=a.w1||0)+(L.some(o=>this.big(o))?6:e.wv.fr?1.6:3.5)))return;   // nobody slides in behind a large one unless nothing else is free for long
+    const O=G.en.filter(o=>o!==e&&!o.dead&&o.hp>0&&o.type!=='gate'&&(!o.al||o.al.ph!=='wait')),b=this.plan(e,L,O);if(!b||b.c>.55&&(bs||G.t-a.w0<(a.w1=a.w1||0)+(this.big(e)||L.some(o=>this.big(o))?99:e.wv.fr?1.6:3.5)))return;   // nobody slides in behind a large one, and a large one waits for a free way
     this.gt=G.t;Q.shift();Object.assign(a,b.a,{ph:'in',px:b.a.x0,py:b.a.y0,X:b.a.x0,Y:b.a.y0});e.wv.st='in';e.wv.hi=a.hi;for(const o of Q)o.al.w1=G.t-o.al.w0;L.push(e);},
   /* a new formation: whoever is left takes the nearest place of it */
   seat(e,L){let b=-1,v=1e9;if(this.big(e)){e.al.s=6+[0,1,2].find(i=>!L.some(o=>o!==e&&o.al.s===6+i));return;}const t=G.t-this.t0+1;for(let i=0;i<this.slots();i++){if(L.some(o=>o!==e&&o.al.s===i))continue;const p=this.place(i,t),c=Math.hypot(p[0]-e.x,(p[1]-e.y)*1.5);if(c<v){v=c;b=i;}}e.al.s=b;},
@@ -76,7 +77,7 @@ const FRM=window.FRM={TW:4.5,TF:2.2,REACH:795,PASS:6.5,is:!/[?&]forms=0/.test(lo
       if(e.al.ph==='wait')Q.push(e);else if(!this.gone(e))L.push(e);}
     Q.sort((x,y)=>x.al.w0-y.al.w0);while(Q.length>7&&Q[Q.length-1].wv.fr){const e=Q.pop();e.dead=1;}
     for(const e of Q){e.x=W+700;e.y=e.by=270;e.bf=99;e.t=0;}
-    if(this.guest())for(const e of L)if((e.al.s>1||e.al.s<0||e.al.ph==='in'&&e.x>620)&&/^(in|on)$/.test(e.al.ph)){this.seat(e,L);if(e.al.s<0||e.al.s>1||this.big(e)||e.x>720){e.wv.st='out';e.al.ph='out';e.al.t=0;e.arm=false;e.wv.hi=1.2;}}   // a carrier or a boss comes: two may stay in front at the sides, the others make room
+    if(this.guest())for(const e of L)if((e.al.s>1||e.al.s<0||e.al.ph==='in'&&e.x>620)&&/^(in|on)$/.test(e.al.ph)){this.seat(e,L);if(e.al.s<0||e.al.s>1||this.big(e)||e.x>720){e.wv.st='out';e.al.ph='out';e.al.t=0;e.arm=false;e.wv.hi=2.4;}}   // a carrier or a boss comes: two may stay in front at the sides, the others make room
     this.gate(L,Q);this.mark(L);const t=G.t-this.t0,F=this.F[this.k],bs=this.boss();let busy=0;for(const e of L)if(/tell|charge|sweep/.test(e.al.ph))busy++;
     for(const e of A){const a=e.al,k=AL.k(e);if(a.ph==='wait')continue;if(a.X!==undefined){e.x=a.X;e.y=a.Y;}a.t+=dt;if(AL.K[e.type])e.bf=99;else if(a.ph==='in'||a.ph==='out')e.bf=Math.max(e.bf,3);e.t=Math.min(e.t,6);
       if(a.ph==='out'){e.arm=false;e.x+=(300+a.t*320)*dt;e.by=e.y;if(e.x>W+240)e.dead=1;continue;}
@@ -91,9 +92,9 @@ const FRM=window.FRM={TW:4.5,TF:2.2,REACH:795,PASS:6.5,is:!/[?&]forms=0/.test(lo
         else if(a.cc<-3)a.cc=.6;}
       if(a.ph==='pass'){const u=Math.min(1,a.t/a.dur),r=this.place(a.s,t+a.dur-a.t),s=u*u*(3-2*u),v=Math.max(0,(u-.4)/.6);e.arm=false;e.x=a.x0+(r[0]-a.x0)*s;let y=a.y0+(r[1]-a.y0)*v*v*(3-2*v);if(e.x<P.x+110&&Math.abs(y-P.y)<125)y=P.y+(y<P.y?-125:125);a.Y0=a.Y0===undefined?y:a.Y0+clamp(y-a.Y0,-330*dt,330*dt);e.y=e.by=clamp(a.Y0,30,H-30);
         if(u>=1){a.ph='on';a.t=0;a.px=e.x;a.py=e.y;e.wv.st='on';}continue;}
-      if(a.ph==='tell'){const g=AL.lead(.45);a.gx=g.x;a.gy=g.y;e.x+=(GR()-.5)*3;if(a.t>=.7){a.ph='charge';a.t=0;const dx=a.gx-e.x,dy=a.gy-e.y,l=Math.hypot(dx,dy)||1,v=(e.type==='charger'?820:720)*.75;a.vx=dx/l*v;a.vy=dy/l*v;a.left=Math.min(l+60,680);}e.by=e.y;continue;}
+      if(a.ph==='tell'){const g=AL.lead(.45);a.gx=g.x;a.gy=g.y;e.x+=(GR()-.5)*3;if(a.t>=.7){a.ph='charge';a.t=0;const dx=a.gx-e.x,dy=a.gy-e.y,l=Math.hypot(dx,dy)||1,v=(e.type==='charger'?820:720)*.75;a.vx=dx/l*v;a.vy=dy/l*v;a.left=l+260;}e.by=e.y;continue;}
       if(a.ph==='charge'){if(Math.hypot(P.x-e.x,P.y-e.y)<(e.r||14)+16&&!(P.inv>0)){const h0=P.hp;hurt(2);if(P.hp<h0)AL.rams++;}
-        const s=Math.hypot(a.vx,a.vy)*dt;e.x+=a.vx*dt;e.y=e.by=clamp(e.y+a.vy*dt,24,H-24);a.left-=s;if(a.left<=0||e.x<60||a.t>1.6)this.home(e,1.9);continue;}
+        const s=Math.hypot(a.vx,a.vy)*dt;e.x+=a.vx*dt;e.y=e.by=clamp(e.y+a.vy*dt,24,H-24);a.left-=s;if(e.x<Math.max(8,P.x-90)||a.left<=0||a.t>2.2){if(e.x>P.x+120)this.home(e,1.9);else{a.ph='wait';a.w0=G.t;a.s=-1;a.cc=2.5;a.X=a.Y=undefined;a.fs=0;e.arm=false;}}continue;}   // it missed: it is gone and comes again from the front, never back from behind me
       if(a.ph==='sweep'){const u=Math.min(1,a.t/1.35),s=u*u*(3-2*u);e.x=a.sx+(a.nx-a.sx)*s;e.y=e.by=a.sy+(a.ny-a.sy)*s;e.arm=a.t>.55&&a.n<2;
         if(a.t>.95+a.n*.16&&a.n<2){a.n++;AL.fire(e,a.n);}if(a.t>1.9){e.arm=false;this.home(e,2);}continue;}
       if(a.ph==='back'){const u=Math.min(1,a.t/a.dur),s=u*u*(3-2*u),r=this.place(Math.max(0,a.s),t+a.dur-a.t);e.x=a.x0+(r[0]-a.x0)*s;e.y=e.by=clamp(a.y0+(r[1]-a.y0)*s+Math.sin(Math.PI*u)*a.arc,30,H-30);if(u>=1){a.ph='on';a.t=0;a.px=e.x;a.py=e.y;a.ox=a.oy=0;}continue;}

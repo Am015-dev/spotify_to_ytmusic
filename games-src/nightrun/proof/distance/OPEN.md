@@ -1,8 +1,8 @@
-# OPEN, flight foes (from REPORT-flight-2.md, 29 Dec 04:10). Start here
+# OPEN, flight foes (from REPORT-flight-2.md, 29 Dec 04:18). Start here: show the final build to a fresh judge first
 1. **foes thin dark slivers of 35 to 60 points, lost among sparks, smoke, red tower lamps.** Tried: light of their own, three colours, a third thicker, nose down, white tower lamps, wrecks gone. Next: engine and gun lights as solid shapes at 80 m; dim the red of the tail lights in the avenue (BLENDER and WALLS own the cars); the limit of 28 % of my ship stands in the way of larger foes: ask the coordinator.
 2. **nobody stands out as the first target.** Tried: frame on the attacker, then the shooter, then the nearest; frames the overtaking foe earlier (after the last judge). Next: show the judge flight2 again; the frame turns red when its foe fires.
-3. **60 seconds look the same.** Tried: six formations, S on the way in, crossing runs, one from behind, moving carrier. Next: not more formations. One EVENT every 10 s that changes the place: a low group between the cars, a bridge to duck under, a tunnel of foes on both walls; judge a film strip, not eight stills.
-4. **overlap (limit 5).** Phone 2 to 6 %, laptop 6 to 9 %. What is left: foes that enter or leave behind a gunship or the carrier. Next: no way in behind a large foe at all; the large ones a little lower.
-5. **bosses still spawn the old way.** Next: a way in for the boss itself, its weak place lit, on the laptop lower than the bar; stage 10 easier (33 against 63 %), first find out which walls hit.
+3. **60 seconds look the same.** Tried: six formations, S on the way in, crossing runs, moving carrier; one from behind was good for the picture but the owner forbade it (`?pass=1` to look at it). Next: not more formations. One EVENT every 10 s that changes the place: a low group between the cars, a bridge to duck under, foes along both walls; judge a film strip, not eight stills. Foes are still 51 to 57 % of the time on their way in.
+4. **overlap (limit 5): under 5 % in all runs of the last two builds.** Watch: a foe that makes room for the carrier, a foe on its way back.
+5. **bosses still spawn the old way.** Next: a way in for the boss itself, its weak place lit, on the laptop lower than the bar. Stages 9 and 10: 30 runs each against `&forms=0`; stage 6 takes 25 s too long (goal in kills, `kv*.75` in forms.js).
 6. Shots pink on red lights: shot colour is in avenue-shots.js. Pick-ups are not understood (gold bowl, green crystals). "CHAIN BROKEN", "FAN GUN 1" unexplained. Text over the fight on the laptop.
-7. Owner's yes or no: foes that come near for a moment (`FRM.PASS`, `a.nx` in forms.js).
+7. The hull at hand is flat ("tiled plates"); needs surfaces, not light.
