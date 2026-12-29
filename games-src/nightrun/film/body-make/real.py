@@ -62,6 +62,8 @@ def marks(m):
         for h,g in(((.003,.9),(.007,.5)) if hard else ((.007,.7),(.014,.6))):
             b=sum(np.clip(f(V+d*h)/h,-1,1) for d in(t,-t,u,-u))/4-f(V)/h;ed[v0:v1]+=g*np.clip(b*3.-.15,0,1);gp[v0:v1]+=g*np.clip(-b*3.-.10,0,1)
     for v0,v1,e_ in getattr(m,'given',[]):ed[v0:v1]=e_
+    for v0,v1,f,st in parts:
+        if st==HAIR:ed[v0:v1]=0;gp[v0:v1]=np.maximum(gp[v0:v1],.62)   # loose hair scatters the light, it does not mirror it
     m.edge=np.clip(ed,0,1);m.gap=np.clip(np.maximum(gp,(1-m.O0)*1.05),0,1);return m
 def tufts(seed,n,L0,L1,dirf,w=1.25,skip=None,jit=.8):
     """hair as locks that lie the same way, each a little different. dirf(d) -> which way a lock at d on the skull goes"""
@@ -90,7 +92,7 @@ def photo(m,yaw,k='stand',dist=2.,at=(0,.93,0),fov=52,w=480,h=760,pitch=6,key=(.
     from lib import raster
     P,N=pose_of(m,stance(m,k));P=P-A(0,P[:,1].min(),0);R=rot(0,0,pitch)@rot(0,-yaw,0);ce=A(at);P=(P-ce)@R.T;N=N@R.T;W,H=w*s,h*s;fo=H/2/np.tan(np.radians(fov/2));z=dist-P[:,2];S=np.stack([W/2+P[:,0]/z*fo,H/2-P[:,1]/z*fo,1/z],1)
     zb,i,b=raster(S[m.T],W,H);M=i>=0;t=i[M];u=np.stack([b[M][:,0],b[M][:,1],1-b[M].sum(1)],1);zz=z[m.T[t]];u=u/zz;u/=u.sum(1)[:,None];g=lambda a:(a[m.T[t]]*(u[:,:,None] if a.ndim==2 else u)).sum(1)
-    n=g(N);n/=np.linalg.norm(n,axis=1)[:,None]+1e-9;pp=g(P);Q=g(m.V);V=nrm3(A(0,0,dist)-pp);L=nrm(key);ci=m.C[m.T[t][:,0]];pc=(A([c for c,_ in m.pal])/255)**2.2;mt=np.array([q for _,q in m.pal])[ci];c=pc[ci]*g(m.paint)[:,None]
+    n=g(N);n/=np.linalg.norm(n,axis=1)[:,None]+1e-9;pp=g(P);Q=g(m.V);V=nrm3(A(0,0,dist)-pp);L=nrm(key);ci=m.C[m.T[t][:,0]];pc=(A([c for c,_ in m.pal])/255)**2.2;mt=np.array([q for _,q in m.pal])[ci];c=g(pc[m.C])*g(m.paint)[:,None]
     E,G=(g(m.edge),g(m.gap)) if hasattr(m,'edge') else (np.zeros(len(t)),np.clip(1-g(m.O),0,1))
     if clay:c=np.full_like(c,.26);mt=np.zeros_like(mt)
     ro=np.vectorize(ROUGH.get)(mt).astype(float)
@@ -235,19 +237,20 @@ def hc(x,y,z,hs=1.04):return A(.012,1.655,0)+A(x,y,z)*.01*hs   # centimetres of 
 
 # ---------- a head: soft anatomy instead of planes; centimetres round the middle between the ears, x ahead
 def skull(o):
-    jaw=o.get('jaw',1.);ch=o.get('chin',1.);wi=o.get('wide',1.);no=o.get('nose',1.);age=o.get('age',0.);ga=o.get('gaunt',0.);lp=o.get('lips',1.)
+    jaw=o.get('jaw',1.);ch=o.get('chin',1.);wi=o.get('wide',1.);no=o.get('nose',1.);age=o.get('age',0.);ga=o.get('gaunt',0.);lp=o.get('lips',1.);sq=o.get('squint',0.);mo=o.get('mouth',0.);bn=o.get('broken',0.);hb=o.get('heavybrow',0.)
     def F(p):
+        if bn:p=p+np.stack([0*p[:,0],0*p[:,0],bn*np.exp(-((p[:,1]+.2)/1.3)**2)*(p[:,0]>7.4)],1)
         q=side(p);S=egg
         d=S(p,(-1.2,3.4,0),(9.4,8.4,7.4));d=U(d,loft(p,[(-10.6,3.4,3.6,3.2,2.2*jaw),(-9.2,3.0,4.7,3.8,3.6*jaw),(-7.,2.6,5.0,4.4,4.8*jaw),(-4.5,2.2,5.35,4.8,5.7*wi),(-2.,1.8,5.7,5.,6.25*wi),(1.,1.4,6.3,5.,6.45*wi),(4.,.9,7.3,5.,6.5),(7.,.2,6.4,5.,5.9)],2.05),2.2)
         d=U(d,path(q,[A(-1.0,-3.2,5.5*wi),A(.6,-6.6,5.0*jaw),A(6.2,-9.6,1.6*jaw)],[1.0,1.2,1.3],1.),2.0);d=U(d,S(p,(7.0,-9.4,0),(1.65*ch,1.45,1.9*jaw)),1.6)
         d=U(d,S(q,(5.1,-1.9,4.15*wi),(2.0,1.75,1.7),rot(0,-32,0)),2.0);d=U(d,path(q,[A(5.4,-.9,4.9*wi),A(2.4,-.5,6.0*wi),A(-.6,.1,6.5*wi)],[.75,.75,.5],.8),1.3)                # cheek and its bone
         d=cut(d,S(q,(4.2,-4.9,6.5*wi),(2.8,2.2,1.1+.5*ga)),2.4);d=U(d,S(q,(6.1,-4.6,2.8),(1.5,1.7,1.5)),1.8)                                                       # under it, and round the mouth
-        d=U(d,path(q,[A(7.75,2.35,.9),A(7.75,2.95,2.9),A(5.7,2.7,5.2)],[.55,.80,.60],.5),1.3);d=cut(d,S(q,(8.5,.70,3.05),(1.9,1.25,1.9)),1.1)                     # brow, eye hollow
+        d=U(d,path(q,[A(7.75,2.35,.9),A(7.75,2.95,2.9),A(5.7,2.7,5.2)],[.55+hb,.80+hb,.60+.5*hb],.5),1.3);d=cut(d,S(q,(8.5,.70,3.05),(1.9,1.25,1.9)),1.1)                     # brow, eye hollow
         d=U(d,cone(p,(7.7,2.2,0),(8.95+.7*no,-1.9,0),.52,.80*no),1.05);d=U(d,S(p,(9.1+.75*no,-2.45,0),(1.05*no,.85*no,.95*no)),.5);d=U(d,S(q,(8.55+.3*no,-2.85,1.15*no),(1.05,.72,.62)),.40);d=cut(d,S(q,(9.0+.35*no,-3.55,.62),(.62,.42,.34)),.22)   # nose, wings, nostrils
         d=d+.16*np.exp(-(p[:,2]/.32)**2-((p[:,1]+4.35)/.6)**2)*(p[:,0]>6)                                                                                          # groove over the lip
-        d=U(d,S(q,(7.75,-5.35,.62),(.95,.48*lp,1.35),rot(0,-16,7)),.45);d=U(d,S(p,(7.6,-6.45,0),(1.0,.58*lp,1.65)),.5);d=d+.40*np.exp(-((p[:,1]+5.86-.10*np.exp(-(p[:,2]/.55)**2)+.035*p[:,2]**2)/.26)**2-(p[:,2]/2.45)**6)*(p[:,0]>5.);d=cut(d,S(p,(9.0,-7.75,0),(1.2,.5,1.7)),.7)
+        d=U(d,S(q,(7.75,-5.35,.62),(.95,.48*lp,1.35),rot(0,-16,7)),.45);d=U(d,S(p,(7.6,-6.45,0),(1.0,.58*lp,1.65)),.5);d=d+.40*np.exp(-((p[:,1]+5.86+mo*(np.abs(p[:,2])/2.2)**2-.10*np.exp(-(p[:,2]/.55)**2)+.035*p[:,2]**2)/.26)**2-(p[:,2]/2.45)**6)*(p[:,0]>5.);d=cut(d,S(p,(9.0,-7.75,0),(1.2,.5,1.7)),.7)
         d=d+(.10+.22*age)*np.exp(-(path(q,[A(8.0,-3.0,1.9),A(7.4,-4.7,2.75),A(6.6,-6.2,3.0)],[0,0,0])/.30)**2)+(.06+.18*age)*np.exp(-(path(q,[A(7.4,-.95,1.7),A(7.3,-1.5,2.9),A(6.4,-1.3,4.2)],[0,0,0])/.28)**2)+.20*age*np.exp(-(path(q,[A(8.6,2.0,.45),A(8.6,3.5,.55)],[0,0])/.22)**2)
-        E=q-A(6.05,.42,3.12);R=np.linalg.norm(E,axis=1);up=.33-.075*(E[:,2]+.1)**2-.02*E[:,2]-E[:,1];lo=E[:,1]+.42-.075*E[:,2]**2;L1=np.maximum(np.maximum(R-1.50,1.28-R),np.maximum(up,-E[:,0]-.2));L2=np.maximum(np.maximum(R-1.43,1.28-R),np.maximum(lo,-E[:,0]-.2));d=U(d,L1,.22);d=U(d,L2,.30)                                       # two lids that lie round the ball
+        E=q-A(6.05,.42,3.12);R=np.linalg.norm(E,axis=1);up=.33-sq-.075*(E[:,2]+.1)**2-.02*E[:,2]-E[:,1];lo=E[:,1]+.42-.6*sq-.075*E[:,2]**2;L1=np.maximum(np.maximum(R-1.50,1.28-R),np.maximum(up,-E[:,0]-.2));L2=np.maximum(np.maximum(R-1.43,1.28-R),np.maximum(lo,-E[:,0]-.2));d=U(d,L1,.22);d=U(d,L2,.30)                                       # two lids that lie round the ball
         d=cut(d,np.maximum(np.maximum(R-1.62,-up),np.maximum(-lo,-E[:,0]+.35)),.06)
         d=d+.14*np.exp(-(path(q,[A(7.7,1.55,1.75),A(7.75,1.85,3.0),A(6.7,1.45,4.6)],[0,0,0])/.22)**2)                                                               # fold over the lid
         e=(q-A(-1.6,-.1,6.9*wi))@rot(-10,-24,0);ea=S(e,(0,0,0),(1.75,3.1,.62));ea=cut(ea,S(e,(.15,.25,.75),(1.15,2.2,.62)),.2);ea=U(ea,path(e,[A(.9,-.9,.35),A(-.5,-1.1,.4),A(-.7,.6,.4),A(.3,1.3,.35)],[.22,.26,.26,.18],.1),.15);d=U(d,ea,.35)                                 # ear with its inner ridge
@@ -258,6 +261,12 @@ def visage(m,o,skin,n,hs=.96,brow=(40,30,26),iris=(40,46,50),stub=0.,lash=(26,18
     def paint(v,n_):
         q=side(L(v));k=1-.22*g(q,(7,.4,3.1),(3,1.5,2.0))-.30*g(q,(8,-5.9,0),(3,.8,2.0))-stub*(.75+.5*(lump(L(v),1.1,5)*.5))*ss(-3.4,-5.6,q[:,1])*ss(-1.5,2,q[:,0])*ss(-12.5,-9.8,q[:,1])*(1-.6*g(q,(8,-5.9,0),(3,1.,2.2)));return np.clip(k+.05*lump(L(v),.35,6),.2,1.2)
     m.add('head',F,c+A(-.12,-.20,-.10)*hs,c+A(.13,.135,.10)*hs,.0036,n,lambda v:(HD,CH,ss(1.475,1.535,v[:,1])),skin,SKIN,paint)
+    q=side(L(m.V[-1]));r_=np.random.RandomState(o.get('seed',1));C=m.C[-1];mix=lambda b,k:tuple(int(a+(d-a)*k) for a,d in zip(skin,b));ran=lambda k:r_.rand(len(q))*0+lump(L(m.V[-1]),.55,o.get('seed',1)+3)>k
+    C[(g(q,(7.4,-2.2,3.6),(2.6,1.7,2.2))>.42)|(g(q,(9.2,-2.4,0),(1.6,1.6,1.6))>.4)|(g(q,(-1.5,0,7.2),(2.2,3.2,1.2))>.45)]=m.col(mix((176,84,66),.38),SKIN)   # blood under cheeks, nose, ears
+    C[g(q,(6.6,.35,3.1),(2.2,1.35,2.1))>.45]=m.col(mix((92,60,66),.42),SKIN)                                                                   # tired eyes
+    C[(g(q,(8.2,-5.9,0),(2.,1.05,2.1))>.42)]=m.col(mix((146,70,66),.55),SKIN)                                                                    # lips
+    if stub>.05:C[(q[:,1]<-3.6)&(q[:,1]>-11.5)&(q[:,0]>-.5)&(g(q,(8.2,-5.9,0),(2.,1.0,2.1))<.42)&(q[:,1]<-2.6-.35*np.abs(q[:,2]-1.5))]=m.col(mix((58,52,54),min(.62,stub*1.3)),SKIN)
+    if o.get('dirt',0):C[ran(.62)&(q[:,1]>-9)]=m.col(mix((70,54,42),o['dirt']),SKIN)
     for s in(-1,1):
         w=lambda x,y,z,s=s:c+A(x,y,z*s)*.01*hs;at=w(6.05,.42,3.12);z0=(3.02-3.12)*s/1.3
         def dome(name,R,r0,ang,rings,col,x0=A(1,.015,z0)):   # a round cap that lies on the eyeball
@@ -360,3 +369,22 @@ def hose(m,pts,r,w,c,stuff=RUBBER,k=6,n=None,rib=0.):
     V,N,T=np.concatenate(V),np.concatenate(N),np.array(T);q=V[T]
     if (np.cross(q[:,1]-q[:,0],q[:,2]-q[:,0])*N[T[:,0]]).sum()<0:T=T[:,::-1]
     m.put('hose',V,T,N,w,c,stuff);m.given=getattr(m,'given',[])+[(m.n-len(V),m.n,np.tile([.25*(1+rib*0)],len(V)))]
+
+def strands(m,seed,n,cols,dirf,L,hs,wd=.62,skip=None,c=(.012,1.655,0),seg=3,jit=.55,lift=.9):
+    """hair out of many thin flat locks that bend, taper and lie over one another; each takes one of the colours"""
+    rs=np.random.RandomState(seed);g=np.pi*(3-5**.5);c=A(c);sk=lambda d:A(-1.2,3.7,0)+d*A(9.5,8.5,7.7)
+    for i in range(n):
+        u_=1-(i+.4)/n*1.42;rr=np.sqrt(max(0,1-u_*u_));t=i*g+rs.rand()*.7;d=A(np.cos(t)*rr,u_,np.sin(t)*rr)
+        if skip and skip(d):continue
+        v=nrm(A(dirf(d))+(rs.rand(3)-.5)*jit);l=(L[0]+(L[1]-L[0])*rs.rand())*(1.1-.35*(1-max(u_,0)));P=[sk(d)*1.0]
+        v=nrm(v-d*(v@d)*.75+d*.30*lift)
+        for k in range(seg):P.append(P[-1]+v*l/seg);v=nrm(v+A(.10,-.20,0)*(k+.6)*.55+(rs.rand(3)-.5)*.18)
+        P=A(P);V=[];N=[];T=[];w0=wd*(.65+.7*rs.rand())
+        for k in range(seg):
+            f=nrm(P[k+1]-P[k]);s_=nrm(np.cross(f,d)+(rs.rand(3)-.5)*.05);up=np.cross(s_,f);up=up if up@d>0 else -up;w=w0*(1-.55*(k/seg)**1.4)
+            for q,nn in((s_*w,s_*.8+up*.5),(up*w*.42,up),(-s_*w,-s_*.8+up*.5)):V.append(P[k]+q);N.append(nrm(nn+d*.35))
+            if k:
+                for j in(0,1):b=(k-1)*3+j;T+=[[b,b+1,b+3],[b+1,b+4,b+3]]
+        V.append(P[-1]);N.append(d);b=(seg-1)*3;T+=[[b,b+1,b+3],[b+1,b+2,b+3]];V=c+A(V)*.01*hs;N=A(N);T=np.array(T);e=V[T]
+        flip=(np.cross(e[:,1]-e[:,0],e[:,2]-e[:,0])*N[T[:,0]]).sum(1)<0;T[flip]=T[flip][:,::-1];m.put('hair',V,T,N,one(HD),cols[rs.randint(len(cols))],HAIR,lambda v,n_:np.linspace(.50,.86,len(v)))
+def under(m,H,col,n=420):m.add('hair',H(lambda p:SCALP(p)-.42+lump(p,.45,77)*.16),(-.14,1.58,-.11),(.10,1.80,.11),.0062,n,one(HD),col,HAIR,lambda v,n_:.55)

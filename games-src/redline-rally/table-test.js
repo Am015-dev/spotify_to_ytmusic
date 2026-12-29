@@ -1,5 +1,5 @@
 // Plays the built page with real taps: the four parts of the first game, then a full race, on the phone and on the laptop.
-// node table-test.js [url], or LOOK=3d node table-test.js for the race in 3D   (python3 build.py first; default = the file next to this one). Exit 1 on any fail.
+// node table-test.js [url], or LOOK=3d node table-test.js for the race in 3D   (ONLY='laptop 1366' = one size; python3 build.py first; default = the file next to this one). Exit 1 on any fail.
 const { chromium } = require('playwright'), path = require('path'), look = require('./look-test.js');
 const URL0 = process.argv[2] || look.url();
 let bad = 0; const ok = (c, t) => { if (!c) { bad++; console.log('FAIL', t); } };
@@ -37,4 +37,4 @@ async function play(b, name, vp, phone) {
   await tap('#menuB'); ok(await p.evaluate(() => document.querySelectorAll('.sheet .btn').length) === 7, 'menu entries'); await tap('#mn1');
   await round(p, tap, log); if (!phone) await tap('#menuB'), await tap('#mn6'); console.log(name, 'rounds per part', rounds.join(' '), JSON.stringify(log)); await p.close();
 }
-(async () => { const b = await look.launch(chromium); await look.all([['phone 402', { width: 402, height: 724 }, true], ['phone 375', { width: 375, height: 667 }, true], ['laptop', { width: 2048, height: 1085 }], ['laptop 1366', { width: 1366, height: 768 }]].filter(q => !process.env.ONLY || q[0] === process.env.ONLY).map(q => () => play(b, ...q))); await b.close(); console.log(bad ? bad + ' FAIL' : 'PASS table-test'); process.exit(bad ? 1 : 0); })();
+(async () => { const b = await look.launch(chromium); await look.all([['phone 402', { width: 402, height: 724 }, true], ['phone 375', { width: 375, height: 667 }, true], ['laptop', { width: 2048, height: 1085 }], ['laptop 1366', { width: 1366, height: 768 }]].filter(q => !process.env.ONLY || q[0] === process.env.ONLY).filter(q => !process.env.ONLY || q[0] === process.env.ONLY).map(q => () => play(b, ...q))); await b.close(); console.log(bad ? bad + ' FAIL' : 'PASS table-test'); process.exit(bad ? 1 : 0); })();
