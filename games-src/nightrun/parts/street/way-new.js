@@ -147,6 +147,7 @@ function lesson(S,W){const P=S.P,D=W.done,L=S.E.filter(e=>!e.dead&&e.seen&&inPic
   if(!D.step&&(e=L.find(q=>q.id==='gunner'&&(q.tele>0||q.state==='pop'))))return ['step','STEP OUT OF HIS LINE',e];
   if(!D.knife&&W.next>2&&(e=near('rusher',135)))return ['knife','PUNCH HIM',e];
   if(!D.jump&&W.bar.some(b=>b.x>P.x&&b.x-P.x<300))return ['jump','JUMP OVER THE BARRIER',null];
+  if(!D.shoot&&(e=near('rusher',120)))return ['knife','PUNCH HIM',e];   // at arm's length nobody is told to shoot
   if(!D.shoot&&(e=L[0])&&!(F.autoOn&&F.autoOn()))return ['shoot','SHOOT HIM',e];
   if(!D.walk&&S.time>.4)return ['walk',window.AVST&&AVST.live?'RUN DOWN THE STREET':'GO RIGHT',null];
   return null;}
@@ -160,8 +161,8 @@ const NAME={heal:'HEART',bomb:'BOMBS',w_hmg:'FAST GUN',w_shot:'SHOTGUN'};
 /* WHEN: a ring closes round the lit button and meets its edge at the blow. Out of his line, behind the van: the stick is lit, with an arrow up and an arrow down */
 function ring(L,k,v){let r=L.ringEl;if(!r){r=L.ringEl=document.createElement('div');r.style.cssText='position:absolute;pointer-events:none;border-radius:50%;box-sizing:border-box;border:5px solid #fff;z-index:9';r.setAttribute('aria-hidden','true');L.root.appendChild(r);const a=L.armEl=document.createElement('div');a.style.cssText='position:absolute;pointer-events:none;border-radius:50%;box-shadow:0 0 0 4px #fff,0 0 22px #fff;color:#fff;font:900 30px/1 monospace;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:4px 0;box-sizing:border-box;text-shadow:0 0 6px #000,0 0 3px #000;z-index:9';a.innerHTML='<b>\u25B2</b><b>\u25BC</b>';a.setAttribute('aria-hidden','true');L.root.appendChild(a);}
   const over=(d,b,g)=>{const show=!!b&&!b.hidden&&b.offsetWidth>0;d.style.display=show?d===r?'block':'flex':'none';if(show){d.style.left=b.offsetLeft-g+'px';d.style.top=b.offsetTop-g+'px';d.style.width=b.offsetWidth+2*g+'px';d.style.height=b.offsetHeight+2*g+'px';}};
-  const b=k&&v!=null&&k!=='hit'&&BTN[k]?L.btn[BTN[k]]:null;over(r,b,4+38*(v||0));if(b){r.style.borderColor=v<.3?'#ff5a46':'#fff';r.style.opacity=.55+.45*(1-v);}
-  over(L.armEl,k==='step'||k==='cover'?L.stick:null,0);}
+  const side=k==='step'&&v!=null,b=k&&v!=null&&k!=='hit'&&BTN[k]?L.btn[BTN[k]]:null;over(r,b||(side?L.stick:null),4+28*(v||0));if(b||side){r.style.borderColor=v<.3?'#ff5a46':'#fff';r.style.opacity=.55+.45*(1-v);}
+  over(L.armEl,k==='step'||k==='cover'?L.stick:null,0);if(k==='step'||k==='cover'){const S=F.S,g=k==='step'&&S.E.find(e=>!e.dead&&e.id==='gunner'&&e._lz!=null),z=S.P.z,up=k==='cover'||(g&&Math.abs(z-g._lz)>.06?z<g._lz:z>.45),a=L.armEl.children;a[0].style.opacity=up?1:.15;a[1].style.opacity=up?.15:1;}}   // only the side with room is lit; once he has started that way it stays
 function lamp(k,v){const L=IN.L();if(!L||!L.touch)return;ring(L,k,v);for(const n in L.btn){const s=L.btn[n].style,v=k&&BTN[k]===n?'0 0 0 4px #fff, 0 0 22px #fff':'';if(s.boxShadow!==v)s.boxShadow=v;}}
 function wayDraw(c,o){const S=F.S,W=S&&S.way,L=IN.L();if(!W||!L)return;const u=o.u,vw=o.vw,P=S.P,cam=S.camX,touch=L.touch,t=S.time;
   const m=S.win>0?null:bossWord(S)||(S.bossOn?null:lesson(S,W));lamp(m&&!S.end?m[0]:null,m&&m[3]);if(S.end)return;
