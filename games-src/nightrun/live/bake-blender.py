@@ -2,7 +2,7 @@
 """The avenue in Blender (python with bpy). First: node blender-dump.js <work> and the cars (bake-cars.py), all in the same work folder.
   bake-blender.py <work> <cars folder> look <out.png> [rays 48] [size 1]   Blender's own picture from the eye of cam.json
   bake-blender.py <work> <cars folder> light [rays 64]                      light.npz; then calm-light.py makes light.raw + air.raw for bake-pack.py
-  bake-blender.py <work> <cars folder> cubes [rays 64]                      three mirror pictures, 6 sides each, wet road: cubes.raw
+  bake-blender.py <work> <cars folder> cubes [rays 64]                      three mirror pictures, 6 sides each, wet road: mirrors.webp
 Page (x right, y up, z ahead) = here (x, z ahead, y up). Light a lamp SHOWS and light it GIVES are two numbers, as in bake-world.js."""
 import bpy, sys, json, math, time, numpy as np
 from mathutils import Matrix, Vector
@@ -102,6 +102,11 @@ elif MODE == 'light':
 else:   # mirror pictures: what a wet or shiny thing sees, x y z of the page as in draw.js
     cy.samples = int(sys.argv[4]) if len(sys.argv) > 4 else 64; cy.use_denoising = True; Z = 128; sc.render.resolution_x = sc.render.resolution_y = Z; sc.render.image_settings.file_format = 'OPEN_EXR'; sc.view_settings.view_transform = 'Raw'; F = []
     for i in range(3):
-        for d, u in (((1, 0, 0), (0, 1, 0)), ((-1, 0, 0), (0, 1, 0)), ((0, 1, 0), (0, 0, -1)), ((0, -1, 0), (0, 0, 1)), ((0, 0, 1), (0, 1, 0)), ((0, 0, -1), (0, 1, 0))):
-            c = camera([0, 11, i * 40 + 20], d, u, 90); sc.render.filepath = W + '/cube.exr'; bpy.ops.render.render(write_still=True); I = bpy.data.images.load(W + '/cube.exr'); a = np.empty(Z * Z * 4, np.float32); I.pixels.foreach_get(a); bpy.data.images.remove(I); F.append(a.reshape(Z, Z, 4)[::-1, :, :3])
-    np.stack(F).astype(np.float32).tofile(W + '/cubes.raw'); say('mirror pictures')
+        # sides as a cube wants them: row 0 = top of the picture as WebGL counts, page axes: right of the picture (s) and down (t) for each side
+        for d, s_, t_ in (((1, 0, 0), (0, 0, -1), (0, -1, 0)), ((-1, 0, 0), (0, 0, 1), (0, -1, 0)), ((0, 1, 0), (1, 0, 0), (0, 0, 1)), ((0, -1, 0), (1, 0, 0), (0, 0, -1)), ((0, 0, 1), (1, 0, 0), (0, -1, 0)), ((0, 0, -1), (-1, 0, 0), (0, -1, 0))):
+            u = tuple(-v for v in t_); c = camera([0, 11, i * 40 + 20], d, u, 90); f = np.cross(np.array(d, float)[[0, 2, 1]], np.array(u, float)[[0, 2, 1]])[[0, 2, 1]]; turn = float(f @ np.array(s_, float)) < 0   # my right against the side's right
+            sc.render.filepath = W + '/cube.exr'; bpy.ops.render.render(write_still=True); I = bpy.data.images.load(W + '/cube.exr'); a = np.empty(Z * Z * 4, np.float32); I.pixels.foreach_get(a); bpy.data.images.remove(I); a = a.reshape(Z, Z, 4)[::-1, :, :3]; F.append(a[:, ::-1] if turn else a)
+    np.save(W + '/cubes.npy', np.stack(F).astype(np.float32)); say('mirror pictures')
+    try:
+        from PIL import Image; import os; a = np.stack(F).reshape(3, 6, Z, Z, 3).transpose(0, 2, 1, 3, 4).reshape(3 * Z, 6 * Z, 3); Image.fromarray((np.clip(a / 24, 0, 1) ** (1 / 3) * 255 + .5).astype(np.uint8)).save(os.path.dirname(os.path.abspath(__file__)) + '/mirrors.webp', quality=90, method=5)
+    except ImportError: pass

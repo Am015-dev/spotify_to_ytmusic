@@ -177,9 +177,9 @@ lod=1;group='far';far();
 
 // ---- places in the atlas: rows, tallest first
 charts.sort((a,b)=>b.h-a.h||b.w-a.w);let cx=0,cy=0,rh=0;for(const c of charts){if(c.w>ATLAS)c.w=ATLAS;if(cx+c.w>ATLAS){cx=0;cy+=rh;rh=0;}if(!rh)rh=c.h;c.x=cx;c.y=cy;cx+=c.w;}const used=cy+rh;if(used>ATLAS)console.error('LIVE.world: atlas too small, rows',used);
-// ---- meshes = group x lod x cell of 30 m
-const sets=new Map();for(const q of quads){const z=q.o[2]+(q.U[2]+q.V[2])/2,k=q.group==='far'?'far 1 0':q.group+' '+q.lod+' '+Math.max(0,Math.min(3,Math.floor(z/CELL)));(sets.get(k)||sets.set(k,[]).get(k)).push(q);}
-const meshes=[];for(const[k,Q]of sets){const[name,l,c]=k.split(' '),nv=Q.reduce((a,q)=>a+(q.W===null?3:4),0),F=j=>new Float32Array(nv*j),lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9],g={name,lod:+l,z0:c*CELL,z1:(+c+1)*CELL,cut:name==='far'?undefined:name==='back'?10:40,box:[lo,hi],pos:F(3),nor:F(3),tan:F(4),uv:F(2),uv2:F(2),layer:F(1),emit:F(3),tint:F(3),idx:new Uint32Array(Q.reduce((a,q)=>a+(q.W===null?3:6),0))};let v=0,i=0;
+// ---- meshes = group x lod x cell of 30 m, fronts left and right apart: beside the eye they are out of the picture
+const sets=new Map();for(const q of quads){const z=q.o[2]+(q.U[2]+q.V[2])/2,k=q.group==='far'?'far 1 0':q.group+' '+q.lod+' '+Math.max(0,Math.min(3,Math.floor(z/CELL)))+(q.group==='front'?q.o[0]<0?' l':' r':'');(sets.get(k)||sets.set(k,[]).get(k)).push(q);}
+const meshes=[];for(const[k,Q]of sets){const[name,l,c]=k.split(' '),nv=Q.reduce((a,q)=>a+(q.W===null?3:4),0),F=j=>new Float32Array(nv*j),lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9],g={name,lod:+l,z0:c*CELL,z1:(+c+1)*CELL,cut:name==='far'?undefined:name==='back'?10:name==='front'?56:40,box:[lo,hi],pos:F(3),nor:F(3),tan:F(4),uv:F(2),uv2:F(2),layer:F(1),emit:F(3),tint:F(3),idx:new Uint32Array(Q.reduce((a,q)=>a+(q.W===null?3:6),0))};let v=0,i=0;
  for(const q of Q){let{o,U,V,m}=q;if(q.P4){U=sub(q.P4[1],q.P4[0]);if(len(U)<1e-4)U=sub(q.P4[2],q.P4[3]);V=sub(q.P4[3],q.P4[0]);if(len(V)<1e-4)V=sub(q.P4[2],q.P4[1]);}const n=nrm(cross(U,V)),t=nrm(U),b=cross(n,t),T=TILE[m.l],C=q.ch,CU=dot(C.U,C.U),CV=dot(C.V,C.V),v0=v,tc=m.tc||[1,1,1];
   // corners; W given: a fan of four round o; W null: a triangle
   for(const s of q.W===undefined?[[0,0],[1,0],[1,1],[0,1]]:q.W===null?[[0,0],[1,0],[0,1]]:[[0,0],[1,0],0,[0,1]]){const ci=v-v0,p=q.P4?q.P4[ci]:s?add(add(o,U,s[0]),V,s[1]):add(o,q.W),d=sub(p,C.o),cs=Math.max(0,Math.min(1,dot(d,C.U)/CU)),ct=Math.max(0,Math.min(1,dot(d,C.V)/CV)),x=(C.x+.5+cs*(C.w-1))/ATLAS;
