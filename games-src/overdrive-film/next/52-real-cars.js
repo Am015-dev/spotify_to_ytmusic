@@ -20,6 +20,8 @@ if (!/[?&](real|cars)=0/.test(location.search) && FILM.cars) {
     const t = new THREE.DataTexture(out, N, N, THREE.RGBAFormat); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true; return t; };
   const U = { tRC: { value: bake() }, uRX: { value: RC.x }, tRS: { value: null }, uRM: { value: RC.sun.m }, uRS: { value: new Float32Array([0]) }, uRL: { value: [new THREE.Vector4(), new THREE.Vector4()] } };
 
+  FC.pMax = .055;   // nose down when braking, but the tail no longer rises off its wheels (was .085)
+
   /* ---------- the surface ---------- */
   const put = (k, a, b) => { if (FC[k].split(a).length !== 2) throw Error('50-cars.js has changed: ' + a.slice(0, 50)); FC[k] = FC[k].replace(a, () => b); };
   put('vp', 'vFC=vec4(uFC.xyz,fcR(fP.w)); ', 'vFC=vec4(uFC.xyz,fcR(fP.w)+(fP.w>9990.?5.:0.)); ');   // 9999 = the driver
@@ -41,13 +43,13 @@ float rcTap(vec2 p,float z){ return smoothstep(-.004,.0015,texture2D(tRS,p).r-z)
         float hot=smoothstep(.1,.95,vFP.z/max(vFH.z,.05))*step(max(vFH.x,vFH.y)*1.5,vFH.z); roughnessFactor=mix(roughnessFactor,clamp(.16+.34*rb.a*rt.a*2.+.35*rt.r,.1,.7),uRX[4]); diffuseColor.rgb*=mix(vec3(1.),mix(vec3(.90,.62,.34),vec3(.42,.44,.66),smoothstep(.45,.9,hot)),hot*.75*uRX[4]*vFC.x); diffuseColor.rgb*=1.-.45*uRX[2]*smoothstep(.45,.8,rb.a)*rt.a; rh-=rt.r*.002*uRX[3]; }
       else { /* plastic */
         float top=smoothstep(.55,.95,fo.y),lowk=smoothstep(1.35,.25,vFO.y)*(1.-top),de=vFH.x>0.?smoothstep(.16,.0,min(min(vFH.x-abs(vFP.x)+step(.6,an.x)*9.,vFH.y-abs(vFP.y)+step(.6,an.y)*9.),vFH.z-abs(vFP.z)+step(.6,an.z)*9.)):0.;
-        float dust=(top*(.02+.07*smoothstep(.5,.85,rb.a))*(.4+rt.a)+lowk*(.12+.55*smoothstep(.38,.8,rb.a))*(.45+.9*rt.a)+de*.12*rt.a*(1.-lowk))*(vFC.x>.5?.62:.80); dust=clamp(dust-.30*rt.g*top,0.,.55)*uRX[2];   // a finger wipes the dust away
+        float dust=(top*(.02+.07*smoothstep(.5,.85,rb.a))*(.4+rt.a)+lowk*(.08+.40*smoothstep(.38,.8,rb.a))*(.45+.9*rt.a)+de*.12*rt.a*(1.-lowk))*(vFC.x>.5?.62:.80); dust=clamp(dust-.30*rt.g*top,0.,.55)*uRX[2];   // a finger wipes the dust away
         diffuseColor.rgb=mix(diffuseColor.rgb,rDust*(.35+.65*max(diffuseColor.r,max(diffuseColor.g,diffuseColor.b))),dust);
         if(vFH.x>0.){ float foot=smoothstep(.30,.0,vFP.y+vFH.y)*(1.-top),nook=smoothstep(.10,.0,min(vFH.x-abs(vFP.x)+step(.6,an.x)*9.,vFH.z-abs(vFP.z)+step(.6,an.z)*9.)); diffuseColor.rgb*=1.-uRX[5]*(.42*foot+.30*nook*(1.-foot)+.35*smoothstep(-.3,-.9,fo.y)); }   // each brick stands dark on the one below, light dies in the joints
         float cut=rt.r*rn; diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*1.25+.045,cut*.70*uRX[4]);
         diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*1.5+.07,smoothstep(.55,1.,de)*smoothstep(.50,.72,rt.a)*.55*rn*uRX[2]);   // corners rubbed pale by many hands
         roughnessFactor=mix(roughnessFactor,clamp(.17+.20*rt.a*rb.a+.30*cut+.22*rt.g+.9*dust,.1,.85),uRX[4]); fcKeep*=1.-uRX[4]*clamp(.35*cut+.40*rt.g+1.3*dust,0.,.9);
-        rh+=((rt.b-.5)*.0011-cut*.0032+rt.g*.0009)*uRX[3];
+        rh+=((rt.b-.5)*.0003-cut*.0010+rt.g*.0003)*uRX[3];
         /* where the plastic was poured in: a small ring in the middle of a large face, never on studs */
         if(vFH.x>0.&&an.y<.6){ vec2 c=an.x>an.z?vFP.zy:vFP.xy,h=an.x>an.z?vFH.zy:vFH.xy; if(min(h.x,h.y)>.16&&fract(vFC.w*53.7)<.35){ c-=vec2((step(.5,fract(vFC.w*36.55+.85))-.5)*h.x,0.); float r=length(c),g=smoothstep(.018+px*.6,.004,abs(r-.075)); rh-=g*.0024*uRX[3]; } }
 #if NUM_DIR_LIGHTS > 0
