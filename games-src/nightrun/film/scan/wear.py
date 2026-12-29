@@ -1,4 +1,4 @@
-"""The clothes and faces of WHO for convert.py: a face of his own (three men mixed point by point; every head of the library has the same map), colours after the owner's sheets, lines of light, gloves. Bind pose in metres: x ahead, y up, z his right.
+"""The clothes and faces of WHO for convert.py: a face of his own (one whole head of the library; three mixed point by point gave a mask, only Kai under his hood still has that; every head has the same map), colours after the owner's sheets, lines of light, gloves. Bind pose in metres: x ahead, y up, z his right.
 Rucksack, straps, pads, boots and hair come from wear-gear.py (Blender), fitted on this very body."""
 import glob, numpy as np
 from PIL import Image, ImageFilter
@@ -7,17 +7,20 @@ WHO = {
  'kai': dict(mix=(('Male_Adult_01', .46), ('Male_Adult_10', .34), ('Male_Adult_09', .20)), hood=1, lines=1, gloves=1, coat=(.125, .215, .245), legs=(.235, .245, .225), leather=1, sleeves='Male_Adult_04', hair=(.42, .42, .50),
   gear={'pack': (.20, .215, .20), 'pocket': (.155, .175, .175), 'strap': (.10, .105, .105), 'metal': (.55, .57, .58), 'glow': (.16, .95, .78), 'hair': (.060, .050, .052), 'pad': (.17, .19, .20), 'gun': (.10, .11, .12), 'boot': (.135, .12, .11)}),
  # the knife man: green hooded pullover with the hood down, fair spiky hair, band round the brow, goggles at the neck, small pack
- 'runner': dict(mix=(('Male_Adult_11', .50), ('Male_Adult_20', .30), ('Male_Adult_07', .20)), hood=0, lines=0, gloves=0, coat=(.215, .305, .150), legs=(.23, .25, .27), leather=0, sleeves='', hair=(1.05, 1.0, .72),
+ 'runner': dict(mix=(('Male_Adult_20', 1.),), hood=0, lines=0, gloves=0, coat=(.215, .305, .150), legs=(.23, .25, .27), leather=0, sleeves='', hair=(1.05, 1.0, .72),
   gear={'pack': (.17, .19, .21), 'pocket': (.13, .15, .17), 'strap': (.11, .115, .12), 'metal': (.55, .57, .58), 'glow': (.95, .10, .05), 'hair': (.46, .40, .24), 'pad': (.30, .33, .36), 'gun': (.30, .52, .48), 'boot': (.15, .15, .16)}, bare=1),
  # the bat man: orange bomber jacket, spotted cap and trousers, high boots, stubble
- 'grunt': dict(mix=(('Male_Adult_03', .50), ('Male_Adult_05', .30), ('Male_Adult_18', .20)), hood=0, lines=0, gloves=0, coat=(.52, .215, .02), legs=(.33, .335, .22), leather=1, sleeves='Male_Adult_04', hair=(.45, .40, .36), plain=1, camo=((.20, .215, .13), (.40, .385, .25), (.12, .125, .095)), shoe=(.20, .145, .10),
+ 'grunt': dict(mix=(('Male_Adult_05', 1.),), hood=0, lines=0, gloves=0, coat=(.52, .215, .02), legs=(.33, .335, .22), leather=1, sleeves='Male_Adult_04', hair=(.45, .40, .36), plain=1, camo=((.20, .215, .13), (.40, .385, .25), (.12, .125, .095)), shoe=(.20, .145, .10),
   gear={'pack': (.33, .335, .22), 'pocket': (.26, .27, .17), 'strap': (.13, .115, .10), 'metal': (.55, .57, .58), 'glow': (.95, .45, .08), 'coat': (.47, .19, .015), 'pad': (.12, .13, .125), 'gun': (.21, .22, .135), 'boot': (.21, .15, .105)}),
  # the gunman: red jacket with a high collar, red scarf over nose and mouth, black spikes, goggles on the brow
- 'gunner': dict(mix=(('Male_Adult_17', .60), ('Male_Adult_10', .40)), hood=0, lines=2, gloves=1, coat=(.44, .055, .062), legs=(.17, .18, .21), leather=1, sleeves='Male_Adult_04', hair=(.45, .45, .50), plain=1, shoe=(.13, .13, .14),
+ 'gunner': dict(mix=(('Male_Adult_10', 1.),), hood=0, lines=2, gloves=1, coat=(.44, .055, .062), crease=.35, legs=(.17, .18, .21), leather=1, sleeves='Male_Adult_04', hair=(.45, .45, .50), plain=1, shoe=(.13, .13, .14),
   gear={'pocket': (.15, .15, .17), 'strap': (.12, .12, .13), 'metal': (.60, .60, .62), 'glow': (.95, .16, .62), 'coat': (.40, .040, .048), 'hair': (.040, .038, .045), 'pad': (.115, .12, .14), 'gun': (.20, .46, .50), 'boot': (.14, .14, .15)}),
+ # the second gunman: brown leather long coat, red collar and scarf hanging open, full beard, knitted cap
+ 'gunner2': dict(mix=(('Male_Adult_15', 1.),), hood=0, lines=0, gloves=1, coat=(.33, .285, .235), crease=.5, legs=(.21, .19, .165), leather=1, sleeves='Male_Adult_04', hair=(.6, .6, .6), plain=1, shoe=(.13, .13, .14), wide=1.05,
+  gear={'pocket': (.15, .15, .17), 'strap': (.20, .17, .13), 'metal': (.60, .60, .62), 'glow': (.95, .16, .10), 'coat': (.56, .17, .14), 'hair': (.040, .038, .045), 'pad': (.31, .27, .22), 'gun': (.20, .46, .50), 'boot': (.14, .14, .15), 'pack': (.52, .13, .11)}),
  # the shield man: blue plates over a padded suit, a closed helmet with a lit slit; broader than the others
  'guard': dict(mix=(('Male_Adult_05', 1.),), hood=0, lines=0, gloves=1, coat=(.095, .15, .29), legs=(.075, .11, .20), leather=0, sleeves='', hair=(.3, .3, .3), plain=1, shoe=(.12, .15, .22), wide=1.13, shut=1,
-  gear={'pack': (.12, .20, .40), 'pocket': (.11, .14, .21), 'strap': (.10, .115, .15), 'metal': (.52, .60, .70), 'glow': (.16, .85, 1.), 'pad': (.17, .27, .48), 'gun': (.06, .075, .10), 'boot': (.12, .19, .37)})}
+  gear={'pack': (.12, .20, .40), 'pocket': (.11, .14, .21), 'strap': (.10, .115, .15), 'metal': (.52, .60, .70), 'glow': (.16, .85, 1.), 'pad': (.17, .27, .48), 'gun': (.06, .075, .10), 'boot': (.12, .19, .37), 'helm': (.46, .55, .68)})}
 def solid(m): k = np.array([('head' in q) or ('body' in q) for q in m['mats']])[m['mat']]; m['tri'] = m['tri'][k]; m['mat'] = m['mat'][k]; return m   # without lashes and hair cards
 ss = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1)); lum = lambda c: c @ np.array([.3, .59, .11])
 def load(d, G):
@@ -65,7 +68,7 @@ def paint(src, m, V, j, SIZE, man):
     C[legs] = (base * (.3 + .7 * det[..., None] ** 1.5))[legs]; C[shoe] = (np.array(man['shoe']) * (.4 + .6 * det[..., None]) if 'shoe' in man else np.clip(b * [.75, .72, .70] + .02, 0, 1))[shoe]
     skin = pic('Male_Adult_01', 'body', 'color'); tip = ss(.088, .096, wrist); bare = jacket & False if not man.get('bare') else jacket & sleeve & (b[..., 0] > .42) & (b[..., 0] - b[..., 2] > .13); C[bare] = b[bare]; tip = tip if man['gloves'] else tip * 0 + 1; C[hand] = (skin * tip[..., None] + np.array([.12, .13, .14]) * (.7 + .5 * lum(skin)[..., None]) * (1 - tip[..., None]))[hand]
     # leather creases: the sleeves of another jacket over his own
-    n4 = pic(man['sleeves'], 'body', 'normal') if man['sleeves'] else nb * 0 + .5; sl = (v > .47) & (v < .77) & ((u < .30) | (u > .70)); nb[..., :2] = np.clip(.5 + (nb[..., :2] - .5) * np.where(jacket, 1.5, 1.)[..., None] + np.where(sl & jacket, 1.1, 0.)[..., None] * (n4[..., :2] - .5), 0, 1); g = np.where(jacket, .45 + .3 * g, g)
+    n4 = pic(man['sleeves'], 'body', 'normal') if man['sleeves'] else nb * 0 + .5; sl = (v > .47) & (v < .77) & ((u < .30) | (u > .70)); nb[..., :2] = np.clip(.5 + (nb[..., :2] - .5) * np.where(jacket, 1.5, 1.)[..., None] + np.where(sl & jacket, man.get('crease', 1.1), 0.)[..., None] * (n4[..., :2] - .5), 0, 1); g = np.where(jacket, .45 + .3 * g, g)
     # lines of light
     line = lambda d, w: np.clip((w - abs(d)) / .0016 + .5, 0, 1); hem = np.percentile(y[jacket & ~sleeve & (abs(u - .5) < .17)], .5); L = np.zeros((SIZE, SIZE)); mid = np.interp(arm, [0, (El - Sh) @ ax, aL], [Sh[0], El[0], Wr[0]]); up_ = off[..., 1] > .012 + np.interp(arm, [0, (El - Sh) @ ax, aL], [0, (El - Sh - ((El - Sh) @ ax) * ax)[1], 0])
     L = np.maximum(L, (line(x - mid - .011, .0034) + line(x - mid + .011, .0034)) * sleeve * up_ * (wrist < -.045)); body = jacket & ~sleeve & (y < j('Neck')[1]) & (z < Sh[2] - .02); L = np.maximum(L, line(y - hem - .066, .0042) * body); L = np.maximum(L, line(y - j('Neck')[1] - .022 - .25 * np.maximum(x, 0), .0042) * jacket * ~sleeve * (x < .05)); L = np.maximum(L, line(wrist + .040, .0045) * jacket * (z > .3)); L = np.maximum(L, line(at[..., 2], .0035) * body * (x > .03) * (y > hem + .066))

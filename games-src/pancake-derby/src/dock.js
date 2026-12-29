@@ -5,7 +5,7 @@ window.PDD = (function () { 'use strict';
   function line(say) { $('#say').textContent = say || ''; }
   function no(t) { PDS.play('no'); line(t); var s = $('#sign'); s.classList.remove('no'); void s.offsetWidth; s.classList.add('no'); }
   // everybody's coins, me first; the rest of a player (tickets, shakes, napkin, race cards) is one touch away
-  function seats() { var S = $('#seats'); S.className = G.seats > 5 ? 'many' : ''; S.innerHTML = G.p.map(function (p, i) { return '<button type="button" class="tok' + (G.turn === i ? ' turn' : '') + '" data-seat="' + i + '" aria-label="' + W.P(i) + ', ' + W.coin(p.coins) + '">' + (i || !window.PD_SEAT ? '' : '<u>You</u>') + W.who(i) + '<b>' + p.coins + '</b></button>'; }).join(''); }
+  function seats() { var S = $('#seats'); S.className = G.seats > 4 ? 'many' : ''; S.innerHTML = G.p.map(function (p, i) { return '<button type="button" class="tok' + (G.turn === i ? ' turn' : '') + '" data-seat="' + i + '" aria-label="' + W.P(i) + ', ' + W.coin(p.coins) + '">' + (i || !window.PD_SEAT ? '' : '<u>You</u>') + W.who(i) + '<b>' + p.coins + '</b></button>'; }).join(''); }
   function bt(a, t, small, cls, law) { return '<button type="button" class="bt ' + (cls || '') + '" data-a="' + a + '" data-law="' + (law || 'lit') + '">' + t + (small ? '<small>' + small + '</small>' : '') + '</button>'; }
   var sheet = function (h) { return '<div class="sheet">' + h + '</div>'; };
   function draw(g, my) {

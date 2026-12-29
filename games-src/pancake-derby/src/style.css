@@ -112,3 +112,7 @@ body[data-scr=title] :is(#top,#dock){visibility:hidden}body:not([data-scr=title]
  #title .tb{width:min(34vw,440px);justify-self:end;align-self:center}.logo{justify-self:end;width:min(40vw,520px)}}
 @media(min-aspect-ratio:5/4) and (min-height:950px){#dock,[data-look=real] #dock{width:min(29vw,560px);grid-template-rows:auto 250px 56px}#row1{grid-auto-rows:119px}#row1:not(:has(>:nth-child(3),>.go)){grid-auto-rows:180px}}
 @media(min-aspect-ratio:5/4) and (max-height:560px){#dock,[data-look=real] #dock{width:min(36vw,330px);right:max(10px,env(safe-area-inset-right));grid-template-rows:auto 158px 44px;gap:6px}#row1,#row1:not(:has(>:nth-child(3),>.go)){grid-auto-rows:76px;gap:6px}#sign{min-height:46px}}
+/* hunt: up to 430 px the score gets exactly the room beside the menu; more than four seats go into two rows */
+@media(max-width:430px){#score{min-width:0;flex:0 1 auto}[data-look] #seats .tok,#seats .tok{min-width:0;padding:0 2px;gap:2px}#seats .tok .who{width:28px}#seats.many,[data-look] #seats.many{display:grid;grid-template-columns:repeat(4,auto)}}
+/* hunt: the order line lets the tap through to a lit slice behind it */
+body:has(#spots .spot) #say{pointer-events:none}
