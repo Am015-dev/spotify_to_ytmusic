@@ -13,6 +13,7 @@ window.AVSHOTS={on:()=>!!(window.VOL&&VOL.yes),
    for(let i=0;i<7;i++){const g=hsh(i,q.id)*6.283,r=(1-((k*1.6+hsh(i,3))%1))*2.6,w=[p[0]+Math.cos(g)*r,p[1]+Math.sin(g)*r*.7,p[2]+.3];put(w,add(p,sub(w,p),.72),.05,mul(PK,.55*k*h),3);}lamp(p,[1,.08,.22],1.6*k,5);}
   for(const f of VOL.flash){const a=t-f.t;if(a<0||a>.13)continue;const p=W3(f.x,f.y),k=1-a/.13,h=hz(p);put(p,p,2.6*k,mul(PK,.6*k*h),0);put(p,p,1.*k,[6*k*h,5*k*h,5*k*h],0);for(const[x,y]of[[1,0],[0,1]])put([p[0]-x*2.2*k,p[1]-y*1.6*k,p[2]],[p[0]+x*2.2*k,p[1]+y*1.6*k,p[2]],.09,mul(PK,.9*k*h),3);lamp(p,[1,.12,.25],3.2*k,8);}
   for(const b of S.env.G.eb){if(!b.vol||b.dead)continue;const o=b.out?Math.max(0,1-(t-b.out)/VOL.GONE):1,u=VOL.tail(b),p=W3(b.x,b.y),q=W3(...u),d=sub(p,q),l=Math.hypot(...d);if(o<=0)continue;const e=!b.out&&me&&VOL.lands(b),n=l>.02?mul(d,1/l):[0,0,1],h=hz(p)*o*o*(e?1:.42),r=(e?.36:.25)*(.4+.6*o);
+   {const z=S.v.fw,w=add(add(p,q,1).map(v=>v/2),z,.9);body('ball',w,n,r*1.9,r*1.9,l/2+r*2.1,[.003,.003,.005],6,0,1);}   // a black shell behind it: before signs and brake lights the red keeps an edge
    body('ball',add(p,n,-Math.min(l*.2,.6)),n,r*1.15,r*1.15,Math.max(Math.min(l*.2,.6),r*1.2),PK,5,0,h);body('ball',add(q,d,.5),n,r*.5,r*.5,Math.max(l/2,r*.55),PK,5,0,h);   // head and tail: one sees which way it flies
    put(add(p,n,-r),add(p,n,-r),1.05,mul(PK,.26*h),0);
    const s=W3(b.x0,b.y0),age=t-b.t0;if(!b.out)ray(s,q,.04*u2,[1.5,.34,.6],(e?.9:.7)*(.5+.5*Math.exp(-age*1.4))*hz(p));   // its way so far, back to the nose that fired it

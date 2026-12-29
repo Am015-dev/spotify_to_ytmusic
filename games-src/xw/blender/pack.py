@@ -4,7 +4,7 @@ from PIL import Image
 d = sys.argv[1]; BLOB = []; H = {}
 def dif(a): d = np.diff(a.astype('i4'), prepend=0); assert abs(d).max() < 32768; d = np.where(d >= 0, d * 2, -d * 2 - 1); return np.column_stack([d & 255, d >> 8 & 255]).astype('u1')   # steps from one to the next, small ones near zero: packs far better
 def put(b): b += b'\0' * (-len(b) % 4); at = sum(map(len, BLOB)); BLOB.append(b); return at
-for n in ('talon', 'talonx', 'lancer', 'razor', 'warden', 'maul'):
+for n in ('talon', 'talonx', 'lancer', 'razor', 'warden', 'maul', 'brute'):
     z = np.load(f'{d}/{n}.npz'); L = []; k = max(np.abs(z[f'v{q}'][:, :3]).max() for q in (0, 1, 2))
     for q in (0, 1, 2):
         A = z[f'v{q}']; a, b, c = A[0::3, :3], A[1::3, :3], A[2::3, :3]; ok = np.repeat(np.linalg.norm(np.cross(b - a, c - a), axis=1) > 1e-7, 3); A = A[ok]
