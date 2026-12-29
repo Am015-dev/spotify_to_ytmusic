@@ -96,3 +96,6 @@ if(AL.FAR){const Q=[];NR.on('runStart',()=>{Q.length=0;});
     for(const p of G.pk)if(!free(p)&&!p._on&&!p.dead){if(!one){one=p;p._on=1;p.vx=Math.min(p.vx,-110);}else{Q.push(p);p._q=1;}}
     if(G.pk.some(p=>p._q))G.pk=G.pk.filter(p=>!p._q);
     if(!one&&Q.length&&!G.pk.some(p=>p.t!=='shard')){const p=Q.shift();p._q=0;p._on=1;p.dead=0;p.x=W-40;p.vx=-130;p.vy=0;p.y=clamp(p.y,80,H-80);G.pk.push(p);}});}
+/* The deep field (?shot=1): my ship stays in the front third, always before the front row (545). Owner, 29 Dec 05:01: he flew forward as "fly in close" told him, four foes stood behind his ship and could not be shot */
+window.PFAR=()=>!!(window.AVENUE&&AVENUE.DEEP);
+window.PMAXX=()=>PFAR()?330:W-60;

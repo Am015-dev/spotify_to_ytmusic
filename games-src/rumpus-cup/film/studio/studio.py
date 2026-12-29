@@ -35,11 +35,14 @@ def setp(which, spp, off=0, scale=1.):
     build(); w, h = (int(SHOT[which][i] * scale + .5) for i in (0, 1)); raw = f'{W}/{which}{off}.raw'; subprocess.run([BIN, 'set', which, raw, str(scale), str(spp), str(off)], check=True)
     a = calm(np.fromfile(raw, np.float32).reshape(h, w, 4)[..., :3].copy()); far = np.fromfile(raw, np.float32).reshape(h, w, 4)[..., 3:]; a = a + (blur(a, 2 * scale + .5) - a) * np.clip(blur(np.repeat(far, 3, 2), 2)[..., :1] * 2 - 1, 0, 1); y, x = np.mgrid[0:h, 0:w]
     if off != 12: hot = np.clip(a - .9, 0, 9); a = a + .10 * blur(hot, w / 160) + .10 * blur(hot, w / 45) + .05 * blur(hot, w / 14)
-    v = 1 - .55 * np.clip(((x / w - .5) / .75) ** 2 + ((y / h - (.38 if which == 'tall' else .5)) / .62) ** 2, 0, 1.3) ** 1.3; c = curve(a * v[..., None], off).astype(np.float32); one = np.ones_like(c[..., :1]); c = clean(c, one); c = c + (clean(c, one, (2, 4), .05) - c) * np.clip(blur(np.repeat(far, 3, 2), 2)[..., :1] * 2 - 1, 0, 1); c = c + np.random.RandomState(1).normal(0, .008, c.shape[:2])[..., None]
+    v = 1 - .55 * np.clip(((x / w - .5) / .75) ** 2 + ((y / h - (.38 if which == 'tall' else .5)) / .62) ** 2, 0, 1.3) ** 1.3; c = curve(a * v[..., None], off).astype(np.float32); one = np.ones_like(c[..., :1]); 
+    if spp >= 60: c = c + (clean(c, one, (1,), .035) - c) * .6   # enough light samples: keep the grain of wood and water, no brush strokes
+    else: c = clean(c, one)
+    c = c + (clean(c, one, (2, 4), .05) - c) * np.clip(blur(np.repeat(far, 3, 2), 2)[..., :1] * 2 - 1, 0, 1); c = c + np.random.RandomState(1).normal(0, .008, c.shape[:2])[..., None]
     im = Image.fromarray((np.clip(c, 0, 1) * 255 + .5).astype(np.uint8)); n = which + (f'-{off}' if off else ''); im.save(f'{W}/{n}.png'); im.save(f'{ART}/{n}.webp', quality=78 if not off else 70, method=6); print(n, im.size, os.path.getsize(f'{ART}/{n}.webp') // 1024, 'KB')
 def land(art):   # hands the numbers and pictures of WORK/art to the test page
     import shutil; J = f'{art}/lamp.json'; D = json.load(open(J)); P = 17 * np.pi / 180; s, c = float(np.sin(P)), float(np.cos(P))
-    for n in ('tall', 'wide'): w, h, u, cx, cy = SHOT[n]; D['cam'][n] = dict(o=[0, .3 + 10 * s, .1 + 10 * c], x=[1, 0, 0], y=[0, c, -s], z=[0, s, c], f=u * 10, c=[cx, cy], w=w, ht=h, **(dict(band=[165, 1480], see=985) if n == 'tall' else {}))
+    for n in ('tall', 'wide'): w, h, u, cx, cy = SHOT[n]; D['cam'][n] = dict(o=[0, .3 + 10 * s, .1 + 10 * c], x=[1, 0, 0], y=[0, c, -s], z=[0, s, c], f=u * 10, c=[cx, cy], w=w, ht=h, **(dict(band=[160, 1440], see=985) if n == 'tall' else {}))
     for f in os.listdir(ART):
         if f.endswith('.webp') or f == 'fx.json': shutil.copyfile(f'{ART}/{f}', f'{art}/{f}')
     D.setdefault('off', {})
