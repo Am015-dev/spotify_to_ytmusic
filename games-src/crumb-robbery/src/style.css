@@ -76,3 +76,4 @@ body[data-mode=title] #desk:before{display:none}body[data-mode=title] #top{visib
 #order .new{animation:new .5s 2 alternate}@keyframes new{to{translate:0 -5px;box-shadow:0 0 0 2px #ffd24a}}
 @media(min-width:900px) and (min-height:721px){#order{top:-10px;height:48px}#order i{flex-basis:34px;height:44px}}
 #order img{object-fit:cover;object-position:50% 12%}@media(max-width:899px) and (max-height:720px){.q{--h:calc(var(--k)*.92)}.q0{--h:var(--k)}.q>em{font-size:11px;line-height:14px;padding:0 5px;top:-8px}.q .card b{font-size:12px}}
+#marks.cutting .you{opacity:0}   /* the large head needs the sky */
