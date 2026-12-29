@@ -12,7 +12,7 @@ if (!/[?&]rivals=0/.test(location.search)) {
     outside: { brave: 1, late: .9, err: .015, side: -1, defend: .4, dive: 0, lean: .3 },
     late: { brave: 1.02, late: 1.08, err: .05, side: 1, defend: .5, dive: 1, lean: .6 } };
   /* own lane through a bend, own foot. in = where he drives in a bend, from -1 (outer edge) to 1 (inner kerb), none = wide, apex, wide; late = how hard and late he brakes; roll = speed he carries through instead */
-  const WAYS = { late0: { late: 1.12, roll: .97 }, late1: { in: [.6, .95], late: 1.08, roll: .98 }, late2: { in: [.05, .3], late: 1.16, roll: .97 },
+  const WAYS = { late0: { late: 1.06, roll: .97 }, late1: { in: [.6, .95], late: 1.02, roll: .98 }, late2: { in: [.05, .3], late: 1.08, roll: .97 },
     hunts0: { in: [-.22, 0], late: 1, roll: 1 }, hunts1: { in: [.34, .55], late: .94, roll: 1.01 }, hunts2: { in: [-.6, -.35], late: .97, roll: 1 },
     outside0: { in: [-1, -.7], late: .84, roll: 1.03 }, outside1: { in: [-.62, -.4], late: .9, roll: 1.02 }, outside2: { in: [-.3, .02], late: .78, roll: 1.03 },
     blocks0: { in: [.8, 1], late: .7, roll: 1.05 }, blocks1: { in: [.2, .46], late: .76, roll: 1.04 }, blocks2: { in: [-.12, .12], late: .66, roll: 1.05 } };
