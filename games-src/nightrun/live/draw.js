@@ -36,7 +36,7 @@ vec3 airy(vec3 c,vec3 p,float d){float m=1.-exp(-d*den(p.y));return P[11]>.5?mix
   const NUM = `const int LAMP=${L.LAY.emit},ROOM=${L.LAY.room},GLASS=${L.LAY.glass},FAR=${L.LAY.far},CONC=${L.LAY.concrete},RUST=${L.LAY.rust},PAINT=${L.LAY.paint},SLAB=${L.LAY.slabs};\n`;
   const VS = HEAD + `layout(location=0)in vec3 p;layout(location=1)in vec3 n;layout(location=2)in vec4 tn;layout(location=3)in vec2 uv;layout(location=4)in vec2 u2;layout(location=5)in float la;layout(location=6)in vec3 ti;layout(location=7)in vec3 em;
 uniform mat4 VP;uniform vec2 off;uniform float slide,wpx;uniform vec3 eye2;out vec3 W,N,Tn,Ti;out vec2 U,U2;flat out ivec2 l;flat out vec3 E;void main(){vec3 s=off.y>.5?vec3(-1,1,-1):vec3(1);W=p*s+vec3(0,0,off.x+(off.y>.5?LEN:0.));N=n*s;W.x+=slide;if(tn.w<.9)W+=N*max(0.,length(W-eye2)*wpx-tn.w);Tn=tn.xyz*s;Ti=ti*4.;U=uv;U2=abs(u2);l=ivec2(la*255.+.5,u2.x>=0.?1:0);E=em;gl_Position=VP*vec4(W,1.);}`;
-  const FS = HEAD + NUM + LIT + `uniform sampler2DArray sC,sN,sR;uniform sampler2D sum,way;uniform vec4 mean[16],hero;uniform float far;uniform vec2 off;in vec3 W,N,Tn,Ti;in vec2 U,U2;flat in ivec2 l;flat in vec3 E;out vec4 o;
+  const FS = HEAD + NUM + LIT + `uniform sampler2DArray sC,sN,sR;uniform sampler2D sum,way;uniform vec4 mean[16],hero;uniform float far,dim;uniform vec2 off;in vec3 W,N,Tn,Ti;in vec2 U,U2;flat in ivec2 l;flat in vec3 E;out vec4 o;
 ${L.SCAN?L.SCAN.LIB:''}
 void main(){vec3 V=eye-W;float d=length(V);V/=d;vec3 ng=normalize(N),t=normalize(Tn),b=cross(ng,t);bool small=l.y==0,up=ng.y>.8&&W.y<.5;int la=l.x;bool pane=la==GLASS,lit=max(E.r,max(E.g,E.b))>0.;
 ${L.SCAN?L.SCAN.FS:` vec3 q=vec3(U,float(la)),al,rm;vec4 nh=vec4(.5,.5,1.,.5);
@@ -58,11 +58,11 @@ ${L.SCAN?L.SCAN.FS:` vec3 q=vec3(U,float(la)),al,rm;vec4 nh=vec4(.5,.5,1.,.5);
  vec3 c=dif/PI*I*way2*ao*sd;vec3 F=fres(f0,nv,ro);
  vec3 r=reflect(-V,n);
  if(mode<.5){c+=I*dl*spec(n,V,normalize(D+ng*.02),f0,max(ro,.28))*ao*sd*.8;
-  vec3 e;if(up&&P[8]>.5){vec2 s=gl_FragCoord.xy*px+n.xz*vec2(.10,.35)*(.25+ro);float lo=.6+ro*6.;e=vec3(0);/* a wet road draws lamps out into long upright bands */for(int i=-2;i<=2;i++)e+=textureLod(mir,s+vec2(0.,float(i)*(.001+.055*min(ro,.4))),lo).rgb*(i==0?.32:abs(i)==1?.22:.12);}else e=env(W,r,ro);
-  c+=e*F*mix(ao,1.,.3)*(up?1.:mix(clamp(lum(I)*2.2,.25,1.),1.,.35))*(up?mix(5.,3.2,wet):1.);}
+  vec3 e;if(up&&P[8]>.5){vec2 s=gl_FragCoord.xy*px+n.xz*vec2(.10,.35)*(.25+ro);float lo=max(.6+ro*6.,la==SLAB?2.6:0.);e=vec3(0);/* a wet road draws lamps out into long upright bands */for(int i=-2;i<=2;i++)e+=textureLod(mir,s+vec2(0.,float(i)*(.001+.055*min(ro,.4))),lo).rgb*(i==0?.32:abs(i)==1?.22:.12);}else e=env(W,r,ro);
+  c+=e*F*mix(ao,1.,.3)*(up?1.:mix(clamp(lum(I)*2.2,.25,1.),1.,.35))*(up?mix(5.,3.2,wet)*mix(1.,.38,smoothstep(35.,150.,d)):1.);}
  else c+=I*.3*F;
  c+=four(W,n,V,dif,f0,ro)*ao;
- if(lit)c=c*.35+${L.SCAN?'(la==LAMP&&P[2]>.5?signC(q,E):E*texture(sC,q).rgb)':'E*(P[2]>.5?texture(sC,q).rgb:mean[la].rgb)'};
+ if(lit)c=c*.35+dim*${L.SCAN?'(la==LAMP&&P[2]>.5?signC(q,E):E*(la==PLAS?textureLod(sC,q,6.).rgb:texture(sC,q).rgb))':'E*(P[2]>.5?texture(sC,q).rgb:mean[la].rgb)'};
  if(mode>.5)c=airy(c,W,d);
  o=outp(c,0.);}`;
   // ships and cars: 9 floats (place, normal, material + tone, part + edge, shade) or 11 (place, normal, colour, k, takes paint)
@@ -143,8 +143,8 @@ void main(){vec4 c=textureLod(a,u,0.);if(c.a<.5&&blur>0.){vec4 q=old*vec4(eye+ra
   // the street and what moves in it, from one eye
   function scene(v, eye, c, o, movers) { const U = { dice: 13, P: PASS, LEN: S.len, T: c.t, eye, VP: v.m, air: 5, C0: 6, C1: 7, mir: 9, sC: 0, sN: 1, sR: 2, sum: 3, way: 4, lp: S.lp, lc: S.lc, sh: S.sh, px: [1 / S.W, 1 / S.H], mode: o.mode, mean: S.mean, rim: 1.2 };
     gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.enable(gl.CULL_FACE); gl.frontFace(o.flip ? gl.CCW : gl.CW); S.street({ ...U, eye2: eye, wpx: o.mode ? 0 : v.ty / S.H * 1.1, hero: S.hero });
-    const L0 = S.len, back = v.f[2] < 0 || o.mode ? o.reach : 34, k0 = Math.floor((eye[2] - back) / L0), k1 = Math.floor((eye[2] + (v.f[2] < 0 ? 34 : o.mode ? 330 : 880)) / L0), put = (m, off, slide = 0) => { let [lo, hi] = m.box; const t = off[1]; if (slide) { lo = [lo[0] + (t ? -slide : slide), lo[1], lo[2]]; hi = [hi[0] + (t ? -slide : slide), hi[1], hi[2]]; } const b = t ? [-hi[0], lo[1], L0 - hi[2] + off[0], -lo[0], hi[1], L0 - lo[2] + off[0]] : [lo[0], lo[1], lo[2] + off[0], hi[0], hi[1], hi[2] + off[0]]; if (hid(v.m, b)) return; const ci = mirrors((m.z0 + m.z1) / 2); S.street({ off, far: /far|mark/.test(m.name) ? 1 : 0, slide, ci }); gl.bindVertexArray(m.vao); gl.drawElements(gl.TRIANGLES, m.n, gl.UNSIGNED_INT, 0); S.stat.calls++; S.stat.tris += m.n / 3; };
-    for (let k = k0; k <= k1; k++) for (const m of S.w.meshes) { const t = 0, a = k * L0 + m.z0, d = Math.max(a - eye[2], eye[2] - a - (m.z1 - m.z0), 0);
+    const L0 = S.len, back = v.f[2] < 0 || o.mode ? o.reach : 34, k0 = Math.floor((eye[2] - back) / L0), k1 = Math.floor((eye[2] + (v.f[2] < 0 ? 34 : o.mode ? 330 : 880)) / L0), put = (m, off, slide = 0) => { let [lo, hi] = m.box; const t = off[1]; if (slide) { lo = [lo[0] + (t ? -slide : slide), lo[1], lo[2]]; hi = [hi[0] + (t ? -slide : slide), hi[1], hi[2]]; } const b = t ? [-hi[0], lo[1], L0 - hi[2] + off[0], -lo[0], hi[1], L0 - lo[2] + off[0]] : [lo[0], lo[1], lo[2] + off[0], hi[0], hi[1], hi[2] + off[0]]; if (hid(v.m, b)) return; const ci = mirrors((m.z0 + m.z1) / 2); S.street({ off, far: /far|mark/.test(m.name) ? 1 : 0, slide, ci, dim: c.only && m.name === 'above' ? .4 : 1 }); gl.bindVertexArray(m.vao); gl.drawElements(gl.TRIANGLES, m.n, gl.UNSIGNED_INT, 0); S.stat.calls++; S.stat.tris += m.n / 3; };
+    for (let k = k0; k <= k1; k++) for (const m of S.w.meshes) { if (m.name === 'wire' && c.only) continue; const t = 0, a = k * L0 + m.z0, d = Math.max(a - eye[2], eye[2] - a - (m.z1 - m.z0), 0);
       if (m.cut === undefined) { if (m.name === 'mark' + (k + 1 & 1)) continue; if (m.name.startsWith('train')) { if (d < o.reach) put(m, [k * L0, t], train(m.name === 'train1' ? 1 : -1, c.t)); } else if (d < (o.mode ? 330 : 880)) put(m, [k * L0, t]); continue; }
       if (d < o.reach && m.lod === +(d >= (Math.min(m.cut, o.near)))) put(m, [k * L0, t]); }
     gl.disable(gl.CULL_FACE); if (S.fleet) { if (!o.mode) { S.dark({ VP: v.m }); gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.ZERO, gl.SRC_COLOR, gl.ZERO, gl.ONE); gl.depthMask(false); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(-2, -4); L.fleetDraw(120, true, S.stat); gl.disable(gl.POLYGON_OFFSET_FILL); gl.depthMask(true); gl.disable(gl.BLEND); } mirrors(S.at); S.car({ ...U, ci: S.ci, cC: 0, cN: 1, cR: 2 }); L.fleetDraw(o.mode ? 60 : 200, false, S.stat); }

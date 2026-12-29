@@ -21,4 +21,5 @@ body.night #tray.pool .cd[data-law]:not(:has(.mini)){width:76px;height:100%;back
 body.night #sheet.over{animation:overin .01s 3s both}body.night #sheet.over .paper{animation:overup .45s 3s both}@keyframes overin{from{background:transparent;pointer-events:none}}@keyframes overup{from{transform:translateY(60px);opacity:0}}
 body.night:has(#sheet.over:not([hidden])) :is(.whole,.edges){display:none}
 body.night .tag.floor{background:rgba(12,15,23,.82);color:#ffe9c4;box-shadow:0 0 0 1px #c8963f;font-size:14px;line-height:20px;height:20px;padding:0 6px;white-space:nowrap;transform:translate(-50%,-50%)}
-body.night .tag.goal.at{transform:translate(-50%,-50%)}.tags .lead{position:absolute;height:2px;margin-top:-1px;background:#6fe8d2;transform-origin:0 50%}
+body.night .tag.goal.at{transform:translate(-50%,-50%)}.tags .lead,.names .lead{position:absolute;height:2px;margin-top:-1px;background:#6fe8d2;transform-origin:0 50%}
+.names .lead{background:#c8963f}
