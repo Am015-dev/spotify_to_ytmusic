@@ -37,8 +37,8 @@ const EVS=window.EVS={ON:!!(window.AVENUE&&AVENUE.DEEP)&&!/[?&](events|forms)=0/
     if(!this.k){if(other){this.next=Math.max(this.next,G.t+5);return;}if(this.next>1e8&&L.some(e=>e.al.ph==='on'))this.next=G.t+5;   // the first one 5 s after the first foe stands in its place
       if(G.t>=this.next){const k=this.ONLY||this.L[(ST.n-1+this.n)%this.L.length];this.n++;this.start(k);this.next=G.t+this.EVERY;}return;}
     if(other&&this.k!=='hall'){this.end();return;}
-    if(this.wait){if(this.k==='pick')for(const p of G.pk)if(!p.dead&&p.t!=='shard'&&p.x>P.x)p.vx=Math.min(p.vx,-330);
-      if(!L.length&&!(this.k==='pick'&&G.pk.some(p=>!p.dead&&p.t!=='shard'&&p.x>P.x))||G.t-this.w0>4){this.clear(L);this.go();}return;}   // whoever is left makes room
+    if(this.shut&&G.t-this.w0<3.5)for(const p of G.pk)if(!p.dead&&!p.evh&&p.t!=='shard'&&p.x>P.x+40&&!(this.box.some(e=>e.pk===p)))p.vx=Math.min(p.vx,-420);   // a sign left over comes to me at once: none hangs before the scene
+    if(this.wait){if(!L.length&&!(this.k==='pick'&&G.pk.some(p=>!p.dead&&p.t!=='shard'&&p.x>P.x))||G.t-this.w0>4){this.clear(L);this.go();}return;}   // whoever is left makes room
     const a=this.age();
     if(this.k==='run'){const e=this.run;if(!e||e.dead||e.hp<=0){this.end();this.next=Math.max(this.next,G.t+this.REST);return;}
       const u=Math.min(1,a/2.2),s=u*(2-u),o=a>this.DUR.run-1.2?a-this.DUR.run+1.2:0,y=270+170*Math.sin(a*.95+e.sd)*(.45+.55*s);e.t=0;e.bf=99;e.arm=false;e.x=W+240-(W+240-535)*s+24*Math.sin(a*2.1)+o*o*420;e.y=e.by=clamp(y,45,495);e.hp=e._h;   /* only the rings bring it down */
@@ -65,5 +65,6 @@ if(EVS.ON){
   NR.on('kill',o=>{const e=o&&o.e;if(!e||!/^(run|mir|pick)$/.test(e.ev))return;if(e.ev==='pick'){const k=e.pk;k.evh=0;k.vx=-150;k._on=1;return;}floater(e.x,e.y-20,e.ev==='run'?'CAUGHT':'BROKEN','#7dffb0');EVS.gift(e.x,e.y);});
   if(window.CTR){const b=CTR.bar;CTR.bar=function(){if(FRM.on()&&(EVS.k||EVS.next-G.t<2))return;return b.apply(this,arguments);};}   // counter.js: its laser walls never come in an event (they swept through the tunnel: 59 of 76 hits in stages 6 and 7)
   {let ac=0,q=0;NR.on('tick',dt=>{if(!running||!G||G.dead||EVS.k)return;let d=0;for(const e of G.en){if(e.ev||e.gnd)continue;const h=e._eq===undefined?e.hp:e._eq;if(e.hp<h)d+=Math.min(h-Math.max(0,e.hp),40);e._eq=e.hp;}if(d>0||ac>0){q+=d;ac+=dt;}if(ac>1.5){EVS.dps=EVS.dps*.6+.4*q/ac*1.6;ac=q=0;}});}   // what I do a second to a foe in my line
+  if(window.LEAK&&LEAK.rdy){const r=LEAK.rdy;LEAK.rdy=function(on){return r.call(this,on&&!EVS.k);};NR.on('tick',()=>{const e=EVS.k&&document.getElementById('retReady');if(e&&e.style.display!=='none')e.style.display='none';});}   // NEXT WAVE is never written across an event
   NR.on('hurt',()=>{if(G)G.hurtN=(G.hurtN||0)+1;});
 }
