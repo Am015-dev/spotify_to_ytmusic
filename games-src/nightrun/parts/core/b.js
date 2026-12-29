@@ -221,7 +221,7 @@ function kill(e){const D=DISTRICTS[G.di];G.kills++;NR.emit('kill',{e,boss:false}
 // a dash waiting for its beat already protects the ship (P.dq)
 /* DASH direction with no input (and no move in the last 0.3 s): never a stale heading. Picks the 8-way direction whose landing spot has the most free space,
    away from bullets and foes (predicted .25 s ahead) and from walls; ties go up the screen (world right, the way the ship faces). */
-function dashSafeDir(){const L=210,x0=P.x,y0=P.y,x1=rotMode?64:24,x2=W-60,y1=36,y2=H-54;let best=[1,0],bs=-1e9;
+function dashSafeDir(){const L=210,x0=P.x,y0=P.y,x1=rotMode?64:24,x2=window.PMAXX?PMAXX():W-60,y1=36,y2=H-54;let best=[1,0],bs=-1e9;
   for(let i=0;i<8;i++){const a=i*Math.PI/4,dx=Math.round(Math.cos(a)),dy=Math.round(Math.sin(a)),n=Math.hypot(dx,dy);const ux=dx/n,uy=dy/n;
     const ex=clamp(x0+ux*L,x1,x2),ey=clamp(y0+uy*L,y1,y2);let sc=ux*.15-Math.hypot(x0+ux*L-ex,y0+uy*L-ey)/L*2;
     for(const b of G.eb){const d=Math.hypot(b.x+b.vx*.25-ex,b.y+b.vy*.25-ey);if(d<150)sc-=(150-d)/150;}
@@ -329,7 +329,7 @@ function update(dt){
     else if(touch){const sk=SENS[SET.sens-1]||1.5,tx=touch.px+(touch.x-touch.sx)*sk,ty=touch.py+(touch.y-touch.sy)*sk;const ddx=tx-P.x,ddy=ty-P.y,l=Math.hypot(ddx,ddy);
       if(l>3){P.dx=ddx/l;P.dy=ddy/l;P.mvT=G.t;}const s=Math.min(l,520*pdt);if(l>0){P.x+=ddx/l*s;P.y+=ddy/l*s;}}
     else{const l=Math.hypot(mx,my)||1;P.x+=mx/l*300*pdt;P.y+=my/l*300*pdt;}
-    const cx=clamp(P.x,rotMode?64:(RET.bossfix!==false?44:24),W-60),cy=clamp(P.y,36,H-54);   // portrait keeps the ship above the tier meter
+    const cx=clamp(P.x,rotMode?64:(RET.bossfix!==false?44:24),window.PMAXX?PMAXX():W-60),cy=clamp(P.y,36,H-54);   // portrait keeps the ship above the tier meter
     if(touch){if(cx!==P.x||P.dashT>0){touch.sx=touch.x;touch.px=cx;}if(cy!==P.y||P.dashT>0){touch.sy=touch.y;touch.py=cy;}}   // finger past the edge: re-anchor, no dead zone
     P.x=cx;P.y=cy;
     P.tilt+=(clamp((P.y-py0)/(pdt*300||1),-1,1)*.25-P.tilt)*Math.min(1,dt*10);
