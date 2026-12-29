@@ -18,6 +18,13 @@ def clean(c, n=1):   # lone bright points go, edges stay
     for _ in range(n):
         p = np.pad(c, ((1, 1), (1, 1), (0, 0)), 'edge'); s = np.stack([p[1 + y:p.shape[0] - 1 + y, 1 + x:p.shape[1] - 1 + x] for y in (-1, 0, 1) for x in (-1, 0, 1) if x or y]); l = s.max(-1); o = np.sort(l, 0)[-2]; m = c.max(-1); k = np.minimum(1, (o * 1.15 + .004) / np.maximum(m, 1e-6)); c = c * k[..., None]
     return c
+def even(c, r=3, s=.30):   # grain goes: each point becomes the mean of the neighbours that are about as bright; edges stay
+    q = np.log(blur(c, 1.0).mean(-1) + .01); l = np.log(c.mean(-1) + .01); S = np.zeros_like(c); W = np.zeros(c.shape[:2] + (1,), np.float32); h, w = l.shape; P = np.pad(c, ((r, r), (r, r), (0, 0)), 'edge'); L = np.pad(l, r, 'edge')
+    for y in range(-r, r + 1):
+        for x in range(-r, r + 1):
+            if x * x + y * y > r * r + 1: continue
+            k = np.exp(-((L[r + y:r + y + h, r + x:r + x + w] - q) / s) ** 2 * .5)[..., None]; S += P[r + y:r + y + h, r + x:r + x + w] * k; W += k
+    return S / np.maximum(W, 1e-4)
 def png(a, bg=None): c = curve(glow(clean(a[..., :3]))); return Image.fromarray(np.dstack([c * 255, a[..., 3:] * 255]).round().clip(0, 255).astype(np.uint8))
 if __name__ == '__main__':
     for f in sys.argv[1:]: png(load(f)).save(f[:-2] + 'png')

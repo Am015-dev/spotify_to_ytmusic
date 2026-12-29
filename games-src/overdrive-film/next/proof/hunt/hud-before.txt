@@ -1,0 +1,286 @@
+phone lastout: 20 looks, most 7, mean 5.2
+   RED more than 3 19x: odNew+r3h.pl+r3h.sp+funC ; radio+r3h.pl+r3h.sp+funC ; feed+radio+r3h.pl+r3h.sp+funC
+   RED in the middle 35x: radio 🇩🇪 VOSS You scratched my paint last time. ; feed PERFECT START+300 +300 ; feed HIT PERFECT START+300 +300
+   RED over one another 12x: radio/feed
+   RED cut 1x: HIT PERFECT START+300 +300
+   RED over the car 4x: bx41f 
+   RED over the road ahead 2x: bx41f 
+     odNew 1x [152,838,283,853] New in v90m-beta.171
+     r3h.pl 20x [96,6,151,47] 1 st /8
+     r3h.sp 20x [209,8,265,38] 0 km/h | 81 km/h | 104 km/h | 125 km/h | 143 km/h
+     funC 20x [103,72,299,122] Every 9 seconds the last car is out | 8 cars left 14 s | 8 cars left 13 s | 8 cars left 12 s | 8 cars left 11 s
+     radio 18x [48,201,344,235] 🇩🇪 VOSS You scratched my paint last time.
+     feed 12x [223,188,394,207] PERFECT START+300 +300 | HIT PERFECT START+300 +300
+     r3h.nt 7x [103,120,299,168] Stay on this lineGoods train Goods train
+     bx41f 5x [136,286,220,370] 
+phone race: 20 looks, most 6, mean 4.8
+   RED more than 3 19x: odNew+r3h.pl+r3h.sp+r3h.lp ; radio+r3h.pl+r3h.sp+r3h.lp ; feed+radio+r3h.pl+r3h.sp+r3h.lp
+   RED in the middle 28x: radio 🇩🇪 VOSS You scratched my paint last time. ; feed PERFECT START+300 +300 ; feed CLOSE PASS+90 +90 PERFECT START+300 +300
+   RED over one another 9x: radio/feed
+     odNew 1x [152,838,283,853] New in v90m-beta.171
+     r3h.pl 20x [96,6,152,47] 8 th /8 | 7 th /8 | 6 th /8 | 4 th /8 | 3 rd /8
+     r3h.sp 20x [209,8,265,38] 0 km/h | 81 km/h | 49 km/h | 52 km/h | 75 km/h
+     r3h.lp 20x [319,18,379,43] Lap 1/1 1
+     radio 15x [48,201,344,235] 🇩🇪 VOSS You scratched my paint last time. | 🇩🇪 VOSS Inside line, thanks.
+     feed 12x [223,188,394,207] PERFECT START+300 +300 | CLOSE PASS+90 +90 PERFECT START+300 +300 | CLOSE PASS+90 +90 CLOSE PASS+90 +90 PERFECT START+300 +300 | CLOSE PASS+90 +90 CLOSE PASS+90 +90
+     r3h.nt 8x [147,70,255,89] Voss close! close! | Stay on this lineGoods train Goods train | Voss
+     bx41w 1x [24,549,183,587] GET AWAY!
+laptop race: 20 looks, most 8, mean 5.8
+   RED more than 3 20x: hBL+odNew+r3h.pl+r3h.sp+r3h.lp ; hBL+r3h.pl+r3h.sp+r3h.lp ; hBL+radio+r3h.pl+r3h.sp+r3h.lp
+   RED in the middle 31x: radio 🇩🇪 VOSS You scratched my paint last time. ; feed PERFECT START+300 +300 ; feed CLOSE PASS+90 +90 PERFECT START+300 +300
+   RED over the car 1x: bx41w GET AWAY!
+     hBL 20x [28,542,178,692] 
+     odNew 1x [1030,684,1161,699] New in v90m-beta.171
+     r3h.pl 20x [37,18,121,86] 8 th /8 | 7 th /8 | 6 th /8 | 4 th /8 | 3 rd /8
+     r3h.sp 20x [1154,600,1242,672] 0 km/h | 81 km/h | 49 km/h | 52 km/h | 75 km/h
+     r3h.lp 20x [1163,27,1244,63] Lap 1/1 1
+     radio 18x [487,201,783,235] 🇩🇪 VOSS You scratched my paint last time. | 🇩🇪 VOSS Inside line, thanks.
+     feed 12x [1142,149,1272,202] PERFECT START+300 +300 | CLOSE PASS+90 +90 PERFECT START+300 +300 | CLOSE PASS+90 +90 CLOSE PASS+90 +90 PERFECT START+300 +300 | CLOSE PASS+90 +90 CLOSE PASS+90 +90
+     r3h.nt 4x [609,30,671,51] Voss
+     bx41w 1x [538,453,732,497] GET AWAY!
+laptop elim: 20 looks, most 7, mean 6.1
+   RED more than 3 20x: hBL+radio+r3h.pl+r3h.sp+r3h.lp+r3h.nt ; hBL+radio+r3h.pl+r3h.sp+r3h.lp ; feed+hBL+radio+r3h.pl+r3h.sp+r3h.lp
+   RED in the middle 32x: radio 🇩🇪 VOSS You scratched my paint last time. ; feed PERFECT START+300 +300 ; feed CLOSE PASS+90 +90 PERFECT START+300 +300
+     hBL 20x [28,542,178,692] 
+     radio 20x [487,201,783,235] 🇩🇪 VOSS You scratched my paint last time.
+     r3h.pl 20x [37,18,121,86] 8 th /8 | 7 th /8 | 6 th /8 | 5 th /8 | 4 th /8
+     r3h.sp 20x [1154,600,1242,672] 0 km/h | 80 km/h | 46 km/h | 58 km/h | 81 km/h
+     r3h.lp 20x [1163,27,1244,63] Lap 1/1 1
+     r3h.nt 10x [609,30,671,51] Voss | Stay on this lineGoods train Goods train
+     feed 12x [1144,149,1274,202] PERFECT START+300 +300 | CLOSE PASS+90 +90 PERFECT START+300 +300 | CLOSE PASS+90 +90 CLOSE PASS+90 +90 PERFECT START+300 +300
+phone elim: 20 looks, most 7, mean 5.1
+   RED more than 3 20x: radio+r3h.pl+r3h.sp+r3h.lp+r3h.nt ; radio+r3h.pl+r3h.sp+r3h.lp ; feed+radio+r3h.pl+r3h.sp+r3h.lp
+   RED in the middle 34x: radio 🇩🇪 VOSS You scratched my paint last time. ; feed PERFECT START+300 +300 ; feed CLOSE PASS+90 +90 PERFECT START+300 +300
+   RED over one another 12x: radio/feed
+     radio 20x [48,201,344,235] 🇩🇪 VOSS You scratched my paint last time.
+     r3h.pl 20x [95,3,153,46] 8 th /8 | 7 th /8 | 6 th /8 | 5 th /8 | 4 th /8
+     r3h.sp 20x [209,8,265,38] 0 km/h | 81 km/h | 46 km/h | 57 km/h | 142 km/h
+     r3h.lp 20x [319,18,379,43] Lap 1/1 1
+     r3h.nt 8x [174,70,228,89] Voss | Stay on this lineGoods train Goods train
+     feed 12x [223,188,394,207] PERFECT START+300 +300 | CLOSE PASS+90 +90 PERFECT START+300 +300 | CLOSE PASS+90 +90 CLOSE PASS+90 +90 PERFECT START+300 +300 | CLOSE PASS+90 +90 CLOSE PASS+90 +90
+     bx41f 2x [312,286,396,370] 
+laptop chase: 20 looks, most 7, mean 6.6
+   RED more than 3 20x: hBL+radio+r3h.pl+r3h.sp+r3h.nt+funC ; feed+hBL+radio+r3h.pl+r3h.sp+r3h.nt+funC
+   RED in the middle 32x: radio 🇩🇪 VOSS You scratched my paint last time. ; feed PERFECT START+300 +300 ; feed HIT PERFECT START+300 +300
+     hBL 20x [28,542,178,692] 
+     radio 20x [487,201,783,235] 🇩🇪 VOSS You scratched my paint last time. | 🇩🇪 VOSS Inside line, thanks.
+     r3h.pl 20x [37,18,126,86] 2 nd /2
+     r3h.sp 20x [1154,600,1242,672] 0 km/h | 80 km/h | 105 km/h | 127 km/h | 147 km/h
+     r3h.nt 20x [542,120,738,168] Stay on this lineGoods train Goods train
+     funC 20x [538,72,742,122] Touch Voss twice within 60 seconds | 64 m ahead 58 s | 48 m ahead 57 s | 32 m ahead 56 s | 19 m ahead 56 s
+     feed 12x [1147,149,1277,202] PERFECT START+300 +300 | HIT PERFECT START+300 +300
+phone relay: 20 looks, most 7, mean 5.3
+   RED more than 3 20x: r3h.pl+r3h.sp+r3h.nt+funC ; radio+r3h.pl+r3h.sp+r3h.nt+funC ; radio+r3h.pl+r3h.sp+funC
+   RED in the middle 33x: radio 🇩🇪 VOSS You scratched my paint last time. ; feed PERFECT START+300 +300 ; feed CLOSE PASS+90 +90 PERFECT START+300 +300
+   RED over one another 12x: radio/feed
+   RED over the car 3x: bx41f 
+     r3h.pl 20x [96,6,152,47] 6 th /6 | 5 th /6 | 3 rd /6 | 2 nd /6
+     r3h.sp 20x [209,8,265,38] 0 km/h | 80 km/h | 48 km/h | 57 km/h | 164 km/h
+     r3h.nt 12x [103,120,299,168] Stay on this lineGoods train Goods train | Nakamura
+     funC 20x [74,72,328,122] Three cars, one race. Finish in the first three | Light car 3290 m | Light car 3260 m | Light car 3230 m | Light car 3200 m
+     radio 18x [48,201,344,235] 🇩🇪 VOSS You scratched my paint last time.
+     feed 12x [223,188,394,207] PERFECT START+300 +300 | CLOSE PASS+90 +90 PERFECT START+300 +300 | CLOSE PASS+90 +90
+     bx41f 3x [255,281,339,365] 
+phone chase: 20 looks, most 6, mean 5.2
+   RED more than 3 20x: r3h.pl+r3h.sp+r3h.nt+funC ; radio+r3h.pl+r3h.sp+r3h.nt+funC ; radio+r3h.pl+r3h.sp+funC
+   RED in the middle 30x: radio 🇩🇪 VOSS You scratched my paint last time. ; feed PERFECT START+300 +300 ; feed HIT PERFECT START+300 +300
+   RED over one another 12x: radio/feed
+     r3h.pl 20x [96,6,155,47] 2 nd /2
+     r3h.sp 20x [209,8,265,38] 0 km/h | 80 km/h | 105 km/h | 127 km/h | 147 km/h
+     r3h.nt 14x [103,120,299,168] Stay on this lineGoods train Goods train
+     funC 20x [99,72,303,122] Touch Voss twice within 60 seconds | 64 m ahead 58 s | 48 m ahead 57 s | 32 m ahead 56 s | 19 m ahead 56 s
+     radio 18x [48,201,344,235] 🇩🇪 VOSS You scratched my paint last time. | 🇩🇪 VOSS Better luck next corner.
+     feed 12x [223,188,395,207] PERFECT START+300 +300 | HIT PERFECT START+300 +300
+laptop takedown: 20 looks, most 8, mean 7.0
+   RED more than 3 20x: hBL+radio+r3h.pl+r3h.sp+r3h.nt+funC ; hBL+radio+r3h.pl+r3h.sp+r3h.nt+rvTip+funC ; feed+hBL+radio+r3h.pl+r3h.sp+r3h.nt+funC
+   RED in the middle 37x: radio 🇩🇪 VOSS You scratched my paint last time. ; feed PERFECT START+300 +300 ; feed CLOSE PASS+90 +90 PERFECT START+300 +300
+   RED over the car 4x: bx41f  ; bx41w USE SHIELD!
+   RED over the road ahead 2x: bx41f 
+     hBL 20x [28,542,178,692] 
+     radio 20x [487,201,783,235] 🇩🇪 VOSS You scratched my paint last time.
+     r3h.pl 20x [31,6,127,84] 8 th /8 | 7 th /8 | 6 th /8
+     r3h.sp 20x [1154,600,1242,672] 0 km/h | 80 km/h | 105 km/h | 127 km/h | 207 km/h
+     r3h.nt 20x [542,120,738,168] Stay on this lineGoods train Goods train | Moreau close! close! | Ferreira
+     funC 20x [503,72,777,122] Boost into the back of 4 rivals within 75 seconds | 0 of 4 hit 73 s | 0 of 4 hit 72 s | 0 of 4 hit 71 s | 0 of 4 hit 70 s
+     rvTip 3x [594,670,686,690] TAP BOOST
+     feed 12x [1147,149,1277,202] PERFECT START+300 +300 | CLOSE PASS+90 +90 PERFECT START+300 +300 | BRICKS +5+50 +50 CLOSE PASS+90 +90 PERFECT START+300 +300 | HIT BRICKS +5+50 +50 CLOSE PASS+90 +90 PERFECT START+300 +300
+     bx41f 4x [690,280,774,364] 
+     bx41w 1x [534,453,736,497] USE SHIELD!
+phone takedown: 20 looks, most 8, mean 6.0
+   RED more than 3 20x: radio+r3h.pl+r3h.sp+r3h.nt+funC ; radio+r3h.pl+r3h.sp+r3h.nt+rvTip+funC ; feed+radio+sub+r3h.pl+r3h.sp+r3h.nt+rvTip+funC
+   RED in the middle 45x: radio 🇩🇪 VOSS You scratched my paint last time. ; rvTip TAP BOOST ; feed PERFECT START+300 +300
+   RED cut 3x: PERFECT START+300 +300 ; CLOSE PASS+90 +90 PERFECT START+300 +300 ; BRICKS +5+50 +50 CLOSE PASS+90 +90 PERFECT START+300 +300
+   RED over one another 17x: radio/feed ; sub/radio
+   RED over the car 3x: bx41f 
+   RED over the road ahead 2x: bx41f 
+     radio 20x [48,201,344,235] 🇩🇪 VOSS You scratched my paint last time.
+     r3h.pl 20x [93,-2,155,43] 8 th /8 | 7 th /8 | 6 th /8
+     r3h.sp 20x [209,8,265,38] 0 km/h | 80 km/h | 105 km/h | 127 km/h | 207 km/h
+     r3h.nt 15x [103,120,299,168] Stay on this lineGoods train Goods train | Ferreira
+     funC 20x [64,72,338,122] Boost into the back of 4 rivals within 75 seconds | 0 of 4 hit 73 s | 0 of 4 hit 72 s | 0 of 4 hit 71 s | 0 of 4 hit 70 s
+     rvTip 3x [155,628,247,648] TAP BOOST
+     feed 14x [243,188,415,207] PERFECT START+300 +300 | CLOSE PASS+90 +90 PERFECT START+300 +300 | BRICKS +5+50 +50 CLOSE PASS+90 +90 PERFECT START+300 +300 | HIT BRICKS +5+50 +50 CLOSE PASS+90 +90 PERFECT START+300 +300
+     sub 3x [104,206,265,225] PERFECT START
+     bx41f 4x [239,287,323,371] 
+     bx41w 2x [24,549,190,587] USE SHIELD!
+phone deliver: 20 looks, most 7, mean 5.5
+   RED more than 3 20x: radio+r3h.pl+r3h.sp+r3h.nt+funC ; radio+r3h.pl+r3h.sp+funC ; feed+radio+sub+r3h.pl+r3h.sp+funC
+   RED over one another 19x: funC/r3h.nt ; radio/feed ; sub/radio
+   RED in the middle 39x: radio 🇩🇪 VOSS You scratched my paint last time. ; feed PERFECT START+300 +300 ; sub PERFECT START
+   RED cut 1x: PERFECT START+300 +300
+   RED over the car 5x: bx41f 
+     radio 20x [48,201,344,235] 🇩🇪 VOSS You scratched my paint last time.
+     r3h.pl 20x [96,6,152,47] 5 th /5 | 4 th /5
+     r3h.sp 20x [209,8,265,38] 0 km/h | 80 km/h | 103 km/h | 124 km/h | 143 km/h
+     r3h.nt 10x [103,120,299,168] Stay on this lineGoods train Goods train | Brandt
+     funC 20x [77,72,325,146] Bring the glass 2.6 km in 62 seconds. Five knocks and it is gone | ●●●●● 60 s | ●●●●● 59 s | ●●●●● 58 s | ●●●●● 57 s
+     feed 13x [233,188,405,207] PERFECT START+300 +300
+     sub 1x [104,206,265,225] PERFECT START
+     bx41f 5x [250,287,334,371] 
+phone time: 20 looks, most 7, mean 5.5
+   RED more than 3 20x: radio+r3h.pl+r3h.sp+r3h.nt+funC ; radio+r3h.pl+r3h.sp+funC ; feed+radio+r3h.pl+r3h.sp+funC
+   RED over one another 19x: funC/r3h.nt ; radio/feed
+   RED in the middle 35x: radio 🇩🇪 VOSS You scratched my paint last time. ; feed PERFECT START+300 +300 ; feed CLOSE PASS+90 +90 PERFECT START+300 +300
+   RED cut 1x: CLOSE PASS+90 +90 PERFECT START+300 +300
+   RED over the car 4x: bx41f 
+     radio 20x [48,201,344,235] 🇩🇪 VOSS You scratched my paint last time.
+     r3h.pl 20x [96,6,152,47] 4 th /4 | 3 rd /4 | 1 st /4
+     r3h.sp 20x [209,8,265,38] 0 km/h | 80 km/h | 45 km/h | 66 km/h | 90 km/h
+     r3h.nt 14x [168,118,234,137] Brandt | Stay on this lineGoods train Goods train
+     funC 20x [91,72,311,122] Ten gates. Every gate gives you time | Gate 0/10 8.5 s | Gate 0/10 7.8 s | Gate 0/10 7.1 s | Gate 0/10 6.3 s
+     feed 11x [227,188,399,207] PERFECT START+300 +300 | CLOSE PASS+90 +90 PERFECT START+300 +300
+     bx41f 4x [241,287,325,371] 
+laptop lastout: 20 looks, most 7, mean 5.3
+   RED more than 3 20x: hBL+odNew+r3h.pl+r3h.sp+funC ; hBL+r3h.pl+r3h.sp+funC ; hBL+radio+r3h.pl+r3h.sp+funC
+   RED in the middle 19x: radio 🇩🇪 VOSS You scratched my paint last time. ; feed PERFECT START+300 +300 ; bx41f 
+   RED over the car 3x: bx41f 
+   RED over the road ahead 2x: bx41f 
+     hBL 20x [28,542,178,692] 
+     odNew 1x [1030,684,1161,699] New in v90m-beta.171
+     r3h.pl 20x [37,18,119,86] 1 st /8
+     r3h.sp 20x [1154,600,1242,672] 0 km/h | 80 km/h | 103 km/h | 124 km/h | 142 km/h
+     funC 20x [542,72,738,122] Every 9 seconds the last car is out | 8 cars left 14 s | 8 cars left 13 s | 8 cars left 12 s | 8 cars left 11 s
+     radio 9x [487,201,783,235] 🇩🇪 VOSS You scratched my paint last time.
+     feed 5x [1142,149,1272,202] PERFECT START+300 +300 | HIT
+     r3h.nt 7x [542,120,738,168] Stay on this lineGoods train Goods train
+     bx41f 5x [569,279,653,363] 
+laptop relay: 20 looks, most 8, mean 6.2
+   RED more than 3 20x: hBL+r3h.pl+r3h.sp+r3h.nt+funC ; hBL+radio+r3h.pl+r3h.sp+r3h.nt+funC ; hBL+radio+r3h.pl+r3h.sp+funC
+   RED in the middle 33x: radio 🇩🇪 VOSS You scratched my paint last time. ; feed PERFECT START+300 +300 ; feed CLOSE PASS+90 +90 PERFECT START+300 +300
+   RED cut 1x: CLOSE PASS+90 +90 PERFECT START+300 +300
+   RED over the car 2x: bx41w GET AWAY!
+     hBL 20x [28,542,178,692] 
+     r3h.pl 20x [37,18,121,86] 6 th /6 | 5 th /6 | 3 rd /6 | 2 nd /6
+     r3h.sp 20x [1154,600,1242,672] 0 km/h | 81 km/h | 49 km/h | 57 km/h | 165 km/h
+     r3h.nt 11x [542,120,738,168] Stay on this lineGoods train Goods train | Nakamura
+     funC 20x [513,72,767,122] Three cars, one race. Finish in the first three | Light car 3310 m | Light car 3290 m | Light car 3260 m | Light car 3230 m
+     radio 19x [487,201,783,235] 🇩🇪 VOSS You scratched my paint last time.
+     feed 12x [1147,149,1277,202] PERFECT START+300 +300 | CLOSE PASS+90 +90 PERFECT START+300 +300
+     bx41w 2x [538,453,732,497] GET AWAY!
+laptop deliver: 20 looks, most 8, mean 6.3
+   RED more than 3 20x: hBL+radio+r3h.pl+r3h.sp+r3h.nt+funC ; hBL+radio+r3h.pl+r3h.sp+funC ; feed+hBL+radio+r3h.pl+r3h.sp+funC
+   RED over one another 5x: funC/r3h.nt
+   RED over the car 1x: radio 🇩🇪 VOSS You scratched my paint last time.
+   RED in the middle 37x: radio 🇩🇪 VOSS You scratched my paint last time. ; feed PERFECT START+300 +300 ; bx41f 
+     hBL 20x [28,542,178,692] 
+     radio 20x [487,201,783,235] 🇩🇪 VOSS You scratched my paint last time.
+     r3h.pl 20x [37,18,121,86] 5 th /5 | 4 th /5
+     r3h.sp 20x [1154,600,1242,672] 0 km/h | 80 km/h | 103 km/h | 124 km/h | 143 km/h
+     r3h.nt 9x [542,120,738,168] Stay on this lineGoods train Goods train | Brandt
+     funC 20x [516,72,764,146] Bring the glass 2.6 km in 62 seconds. Five knocks and it is gone | ●●●●● 60 s | ●●●●● 59 s | ●●●●● 58 s | ●●●●● 57 s
+     feed 12x [1151,149,1280,202] PERFECT START+300 +300
+     bx41f 5x [752,285,836,369] 
+laptop time: 20 looks, most 8, mean 6.5
+   RED more than 3 20x: hBL+radio+r3h.pl+r3h.sp+r3h.nt+funC ; hBL+radio+r3h.pl+r3h.sp+funC ; feed+hBL+radio+sub+r3h.pl+r3h.sp+funC
+   RED in the middle 39x: radio 🇩🇪 VOSS You scratched my paint last time. ; feed PERFECT START+300 +300 ; sub PERFECT START
+   RED cut 3x: PERFECT START+300 +300 ; CLOSE PASS+90 +90 PERFECT START+300 +300 ; +6.2 SECONDS CLOSE PASS+90 +90 PERFECT START+300 +300
+     hBL 20x [28,542,178,692] 
+     radio 20x [487,201,783,235] 🇩🇪 VOSS You scratched my paint last time.
+     r3h.pl 20x [37,18,121,86] 4 th /4 | 3 rd /4 | 1 st /4
+     r3h.sp 20x [1154,600,1242,672] 0 km/h | 80 km/h | 45 km/h | 66 km/h | 90 km/h
+     r3h.nt 12x [601,120,679,141] Brandt | Stay on this lineGoods train Goods train
+     funC 20x [530,72,750,122] Ten gates. Every gate gives you time | Gate 0/10 8.5 s | Gate 0/10 7.8 s | Gate 0/10 7.1 s | Gate 0/10 6.3 s
+     feed 13x [1158,149,1287,202] PERFECT START+300 +300 | CLOSE PASS+90 +90 PERFECT START+300 +300 | +6.2 SECONDS CLOSE PASS+90 +90 PERFECT START+300 +300
+     sub 2x [508,234,669,253] PERFECT START
+     bx41f 4x [737,286,821,370] 
+phone ride: 20 looks, most 4, mean 2.9
+   RED over one another 8x: b2kM/roamGauge
+   RED more than 3 4x: roamGauge+hitPop+roamMini+b2kM ; roamGauge+roamMini+b2kM+juPop
+     roamGauge 20x [24,138,111,179] 17 KM/H | 35 KM/H | 67 KM/H | 81 KM/H | 90 KM/H
+     roamMini 20x [15,87,57,129] 
+     fdHint 1x [125,13,277,30] Hold GAS · steer ◀ ▶
+     b2kM 8x [12,160,108,182] +8 BOOST | FULL BOOST! | +8 BOOST FULL BOOST!
+     hitPop 6x [293,100,394,121] 💥 SMASH!
+     juPop 3x [275,114,395,156] CHAIN 7 ×1+14 STUDS +14 STUDS
+phone mission: 20 looks, most 7, mean 5.4
+   RED more than 3 20x: roamArrow+roamGauge+raceW+qTrk+roamMini+b2kM ; roamArrow+roamGauge+raceW+roamMini ; roamArrow+roamGauge+npcSay+hitPop+raceW+roamMini
+   RED over one another 21x: b2kM/roamGauge ; b2kM/qTrk ; hitPop/npcSay
+   RED over the road ahead 2x: npcSay Coach Kai ▸ tap for more Ring 1/15 · finish in Nordend ; roamArrow CHECKPOINT RUSH · 1/9 · ➤ Go → 1413 m
+   RED over the car 18x: wrongWay ↺ WRONG WAY ; roamArrow CHECKPOINT RUSH · 1/9 · ➤ Go → 1302 m ; roamArrow CHECKPOINT RUSH · 1/9 · ➤ Go · right in 40 m
+   RED in the middle 5x: wrongWay ↺ WRONG WAY
+     roamArrow 20x [134,114,268,133] ➤ Go · right in 70 m | ➤ Go · right in 40 m | CHECKPOINT RUSH · 1/9 · ➤ Go · right in 20 m | CHECKPOINT RUSH · 1/9 · ➤ Go · left in 130 m | CHECKPOINT RUSH · 1/9 · ➤ Go · left in 120 m
+     roamGauge 20x [24,138,137,179] 120 KM/H | 128 KM/H | 147 KM/H | 133 KM/H | 139 KM/H
+     raceW 12x [94,12,219,45] STAGE 1/9 01:02.1 | STAGE 1/9 01:01.5 | 01:00.8 | 01:00.2 | 00:59.5
+     qTrk 2x [134,154,293,171] ⭕ CHECKPOINT RUSH 1/9
+     roamMini 20x [15,87,57,129] 
+     b2kM 16x [83,157,197,178] FULL BOOST! | FULL BOOST! +8 BOOST | +8 BOOST | +7 BOOST +6 BOOST
+     npcSay 3x [141,113,379,186] Coach Kai ▸ tap for more Ring 1/15 · finish in Nordend
+     hitPop 7x [293,100,394,121] 💥 SMASH! | 🚔 CHASERS! RAM THEM FOR +8 s
+     wrongWay 5x [125,340,262,463] ↺ WRONG WAY
+     juPop 3x [275,114,395,156] CHAIN 7 ×1+14 STUDS +14 STUDS
+phone cityrace: 20 looks, most 5, mean 4.4
+   RED more than 3 20x: r3h.pl+r3h.sp+r3h.lp+r3h.cn ; roamArrow+r3h.pl+r3h.sp+r3h.lp+r3h.cn ; roamArrow+r3h.pl+r3h.sp+r3h.lp
+   RED over the road ahead 10x: r3h.cn 2 ; r3h.cn 1 ; roamArrow CHECKPOINT RUSH · 1/9 · ➤ Go · 1800 m
+   RED over one another 7x: r3h.gp/roamArrow
+     r3h.pl 20x [96,6,152,47] 5 th /5
+     r3h.sp 20x [209,8,265,38] 0 km/h | 8 km/h | 25 km/h | 26 km/h | 33 km/h
+     r3h.lp 20x [312,18,379,43] Gate 1/5 1
+     r3h.cn 5x [173,131,229,232] 3 | 2 | 1 | Go
+     roamArrow 16x [80,71,342,88] CHECKPOINT RUSH · 1/9 · ➤ Go · 1840 m | CHECKPOINT RUSH · 1/9 · ➤ Go · 1830 m | CHECKPOINT RUSH · 1/9 · ➤ Go · 1820 m | CHECKPOINT RUSH · 1/9 · ➤ Go · 1810 m | CHECKPOINT RUSH · 1/9 · ➤ Go · 1800 m
+     r3h.gp 7x [128,70,274,89] Jana Weber 0.6 s 0.6 s | Jana Weber 0.7 s 0.7 s | Jana Weber 0.9 s 0.9 s | Jana Weber 0.5 s 0.5 s | Jana Weber 0.3 s 0.3 s
+phone foot: 20 looks, most 4, mean 4.0
+   RED more than 3 20x: roamArrow+r3h.pl+r3h.sp+r3h.lp
+     roamArrow 20x [80,71,380,88] CHECKPOINT RUSH · 1/9 · ➤ Garage → 1952 m | ➤ Garage → 1952 m
+     r3h.pl 20x [96,6,152,47] 5 th /5
+     r3h.sp 20x [209,8,265,38] 0 km/h
+     r3h.lp 20x [312,18,379,43] Gate 1/5 1
+laptop ride: 20 looks, most 4, mean 2.9
+   RED more than 3 5x: roamGauge+roamMini+fdHint+ogAsk ; roamGauge+hitPop+roamMini+ogAsk
+     roamGauge 20x [1161,656,1244,697] 18 KM/H | 35 KM/H | 50 KM/H | 66 KM/H | 81 KM/H
+     roamMini 20x [23,525,195,697] 
+     fdHint 1x [572,13,708,30] Hold ↑ / W to drive
+     ogAsk 11x [527,54,753,71] 👻 GHOST RACE · TAP TO START
+     hitPop 6x [1171,100,1272,121] 💥 SMASH!
+laptop mission: 20 looks, most 5, mean 4.3
+   RED more than 3 17x: roamArrow+roamGauge+raceW+qTrk+roamMini ; roamArrow+roamGauge+raceW+roamMini ; roamArrow+roamGauge+npcSay+raceW+roamMini
+   RED over the road ahead 4x: roamArrow ➤ Go · right in 70 m ; npcSay Coach Kai ▸ tap for more Ring 1/15 · finish in Nordend ; roamArrow CHECKPOINT RUSH · 1/9 · ➤ Go → 1199 m
+   RED in the middle 2x: qTrk ⭕ CHECKPOINT RUSH 1/9 Ring 1/15 · finish in Nordend 📍 1.4 km ★★★ ⏱ 01:02.1 🚔 0 chasing ; wrongWay ↺ WRONG WAY
+     roamArrow 20x [568,114,711,133] ➤ Go · right in 70 m | CHECKPOINT RUSH · 1/9 · ➤ Go · right in 50 m | CHECKPOINT RUSH · 1/9 · ➤ Go · right in 30 m | CHECKPOINT RUSH · 1/9 · ➤ Go · left in 130 m | CHECKPOINT RUSH · 1/9 · ➤ Go · left in 120 m
+     roamGauge 20x [1146,656,1244,697] 112 KM/H | 121 KM/H | 129 KM/H | 135 KM/H | 139 KM/H
+     raceW 12x [505,13,785,54] STAGE 1/9 01:02.1 ★★★ | 01:01.5 | 01:00.8 | 01:00.1 | 00:59.5
+     qTrk 1x [29,211,313,298] ⭕ CHECKPOINT RUSH 1/9 Ring 1/15 · finish in Nordend 📍 1.4 km ★★★ ⏱ 01:02.1 🚔 0 chasing
+     roamMini 20x [23,525,195,697] 
+     npcSay 2x [456,93,825,183] Coach Kai ▸ tap for more Ring 1/15 · finish in Nordend
+     roamDist 9x [578,85,702,102] 📍 ALTSTADT
+     hitPop 2x [1046,100,1272,142] 🚔 CHASERS! RAM THEM FOR +8 s
+     wrongWay 1x [506,282,774,323] ↺ WRONG WAY
+laptop cityrace: 20 looks, most 7, mean 5.8
+   RED more than 3 20x: hitPop+roamMini+r3h.pl+r3h.sp+r3h.lp+r3h.cn ; roamMini+r3h.pl+r3h.sp+r3h.lp+r3h.cn ; roamDist+roamMini+r3h.pl+r3h.sp+r3h.lp+r3h.cn
+   RED over the road ahead 4x: r3h.cn 2 ; r3h.cn 1 ; roamArrow CHECKPOINT RUSH · 1/9 · ➤ Go · 1840 m
+   RED over one another 14x: r3h.cn/roamDist ; roamDist/roamArrow
+     hitPop 1x [1046,100,1272,142] 🚔 CHASERS! RAM THEM FOR +8 s
+     roamMini 20x [23,525,195,697] 
+     r3h.pl 20x [37,18,121,86] 5 th /5
+     r3h.sp 20x [1154,600,1242,672] 0 km/h
+     r3h.lp 20x [1153,27,1244,63] Gate 1/5 1
+     r3h.cn 5x [584,97,696,298] 3 | 2 | 1 | Go
+     roamDist 13x [544,85,736,102] 📍 SACHSENHAUSEN
+     roamArrow 16x [506,70,774,89] CHECKPOINT RUSH · 1/9 · ➤ Go · 1840 m
+laptop foot: 20 looks, most 5, mean 5.0
+   RED more than 3 20x: roamArrow+roamMini+r3h.pl+r3h.sp+r3h.lp
+     roamArrow 20x [486,70,794,89] CHECKPOINT RUSH · 1/9 · ➤ Garage → 1986 m | ➤ Garage → 1986 m | ➤ Garage → 1987 m
+     roamMini 20x [23,525,195,697] 
+     r3h.pl 20x [37,18,121,86] 5 th /5
+     r3h.sp 20x [1154,600,1242,672] 0 km/h
+     r3h.lp 20x [1153,27,1244,63] Gate 1/5 1
+80 RED, 90 s
