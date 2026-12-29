@@ -58,9 +58,9 @@ vec3 lit(Su s,vec3 P,vec3 G,vec3 V,float body){if(gy>.5)s.b=vec3(dot(s.b,vec3(.3
  gF=FR.w>.01?fireSh(P,G):1.;
  for(int i=0;i<${NL};i++){if(gy>.5)break;vec3 l=LP[i].xyz-P;float d2=dot(l,l),rc=rch(LP[i].w,d2);if(rc<.002)continue;l/=sqrt(d2);float a=LP[i].w/(d2+.6)*rc;if(FR.w>.01){vec3 q=LP[i].xyz-FR.xyz;if(dot(q,q)<.2)a=LP[i].w*1.35*gF/(d2+5.)*rch(34.,d2);else if(LP[i].z<-7.&&LP[i].w>40.)a*=smoothstep(-3.5,-7.,P.z);}   // the second lamp of the fire is for the house fronts only
  one(s,V,l,LC[i]*a,bk,D,S,C);}
- for(int i=0;i<${NF};i++){if(FP[i].w<=0.)continue;vec3 l=FP[i].xyz-P;float d2=dot(l,l);l/=sqrt(d2);one(s,V,l,FC[i]*FP[i].w/(d2+.35),bk,D,S,C);}
+ for(int i=0;i<${NF};i++){if(FP[i].w<=0.)continue;vec3 l=FP[i].xyz-P;float d2=dot(l,l),rc=max(0.,1.-d2/(1.5+FP[i].w*.22));if(rc<=0.)continue;l/=sqrt(d2);one(s,V,l,FC[i]*FP[i].w/(d2+.35)*rc*rc,bk,D,S,C);}
  if(!on(1.))D=vec3(dot(D,vec3(.33)))*.3+.5;
- float up=s.n.y*.5+.5,nv=max(dot(s.n,V),0.),wv=max(dot(s.w,V),0.);vec3 sky=mix(CO,vec3(dot(CO,vec3(.3,.5,.2))),.45),A=sky*(.035+.13*up*up+body*(.22+.30*up))+.008+.05*body;A+=gL(P.x,P.z,2.5)*(.035+.16*(1.-up)+.16*body*body)*exp(-max(P.y,0.)*.55);   // cold sky, warm light thrown back by the ground
+ float up=s.n.y*.5+.5,nv=max(dot(s.n,V),0.),wv=max(dot(s.w,V),0.);vec3 sky=mix(CO,vec3(dot(CO,vec3(.3,.5,.2))),.45),A=sky*(.05+mix(.24,.13,min(body*3.,1.))*up*up+body*(.22+.30*up))+.008+.05*body;A+=gL(P.x,P.z,2.5)*(.035+.16*(1.-up)+.16*body*body)*exp(-max(P.y,0.)*.55);   // cold sky, warm light thrown back by the ground
  vec3 f0=mix(vec3(.04),s.b,s.me),F=f0+(1.-f0)*pow(1.-nv,5.)*(1.-s.ro);float Fc=(.03+.97*pow(1.-wv,5.)*(1.-.85*sqrt(s.cr)))*s.co;float wet=on(4.)?mix(1.,.62,min(s.co,1.)*(1.-s.me)):1.;
  vec3 r=s.b*wet*(1.-s.me)*(D+A)*s.ao;r+=min(S,vec3(14.))*F*s.ao;r+=env(P,reflect(-V,s.n),s.ro)*F*(1.2-s.ro)*s.ao*(1.+s.me);r=r*(1.-Fc*.8);r+=min(C,vec3(40.))*Fc+env(P,reflect(-V,s.w),s.cr)*Fc*2.2*eK*mix(.4,1.,s.ao);
  if(on(10.)&&body>.5){float ed=1.-max(dot(G,V),0.),fz=smoothstep(.55,.95,s.ro),w=mix(pow(ed,5.),pow(ed,2.),fz)*mix(1.,.8,fz);vec3 q=vec3(0);   // light that grazes the outline: broad on fuzzy cloth, a narrow line on leather, nothing on rubber
@@ -210,7 +210,7 @@ void clean(){int k=int(col.a-19.5);vec3 V=normalize(eye-P),n=normalize(N),c=col.
  else{s.b=c;s.ro=.2;s.co=1.;s.cr=.05;}
  if(dist<6.&&(k==2||k==6||k==8))drops(s,F,q,dist,.30);
  if(k!=0&&on(2.))s.b*=1.-.65*gap;s.co*=1.-.6*gap;if(on(5.))s.ao*=mix(.45,1.,smoothstep(0.,.45,P.y+.12*n.y))*(1.-.62*gap);
- vec3 r=lit(s,P,n,V,1.);r+=s.b*CO*.10*hero*s.ao;if(k==6)r+=vec3(1.,.09,.02)*dang*dang*1.6;if(k==8)r+=c*.05;
+ vec3 r=lit(s,P,n,V,1.);r+=(s.b*.18+.010)*CO*hero*s.ao;if(k==6)r+=vec3(1.,.09,.02)*dang*dang*1.6;if(k==8)r+=c*.05;
  r=mix(r,vec3(1.5,1.35,1.1)*(.35+.65*max(dot(n,V),0.)),hit*.6);r+=vec3(1.,.05,.02)*dang*.10*pow(1.-max(dot(n,V),0.),2.);r*=1.-.45*dim;o=vec4(air(min(r,vec3(24)),P),1);}
 // crates, barrels, pick-ups: colour, rough and metal as their maker gave them
 void thing(){vec3 V=normalize(eye-P),n=normalize(N),c=col.rgb;float dist=length(eye-P),me=mt.x,g=mt.y;vec3 rn=normalize(cross(dFdx(Q),dFdy(Q)));mat2x3 F=frame(n,P,Q,rn);vec2 q=flat2(Q,rn);Su s=Su(n,n,c,col.a,me,.5,.3,1.,0.);float low=smoothstep(.6,.0,Q.y);

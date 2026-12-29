@@ -28,7 +28,7 @@ uniform sampler2D tRC; uniform float uRX[13]; uniform sampler2D tRS; uniform mat
 float rcTap(vec2 p,float z){ return smoothstep(-.004,.0015,texture2D(tRS,p).r-z); }
 `;
   /* 50's own mottling made each body one even tone and lit it from inside; joints and edges stay */
-  put('fm', 'diffuseColor.rgb*=.97+.06*fract(vFC.w*7.31+.17)+.10*vFC.x; diffuseColor.rgb*=mix(.74,1.10,smoothstep(.1,2.2,vFO.y));', 'float rk=fract(vFC.w*7.31+.17); { float m=max(diffuseColor.r,max(diffuseColor.g,diffuseColor.b)); diffuseColor.rgb=diffuseColor.rgb*mix(1.,.44,smoothstep(.02,.35,m))+.007; } /* real plastic gives back less than half of the light, else each face burns to the same red */ diffuseColor.rgb*=mix(1.,.86+.26*rk,uRX[2]); diffuseColor.rgb*=mix(1.,mix(.50,1.06,smoothstep(.15,1.5,vFO.y)),uRX[5]);');
+  put('fm', 'diffuseColor.rgb*=.97+.06*fract(vFC.w*7.31+.17)+.10*vFC.x; diffuseColor.rgb*=mix(.74,1.10,smoothstep(.1,2.2,vFO.y));', 'float rk=fract(vFC.w*7.31+.17); { float m=max(diffuseColor.r,max(diffuseColor.g,diffuseColor.b)); diffuseColor.rgb=diffuseColor.rgb*mix(1.,.80,smoothstep(.02,.35,m))+.007; } /* real plastic never gives all light back, else each lit face burns to the same red */ diffuseColor.rgb*=mix(1.,.86+.26*rk,uRX[2]); diffuseColor.rgb*=mix(1.,mix(.62,1.10,smoothstep(.15,1.5,vFO.y)),uRX[5]);');
   const a = FC.fm.indexOf('#if ! defined( FC_LITE ) && ! defined( FC_BASE )'), b = FC.fm.indexOf('#endif', a) + 6; if (a < 0 || b < a) throw Error('50-cars.js has changed: scratches');
   FC.fm = FC.fm.slice(0, a) + `
     { vec4 rt=texture2D(tRC,u*.085+fract(vFC.w*vec2(7.31,3.17))),rb=texture2D(tRC,u*.031+vec2(.37,.11)); float rn=smoothstep(.075,.012,px),rh=0.; vec3 rDust=vec3(.50,.41,.30);
@@ -41,7 +41,7 @@ float rcTap(vec2 p,float z){ return smoothstep(-.004,.0015,texture2D(tRS,p).r-z)
         float hot=smoothstep(.1,.95,vFP.z/max(vFH.z,.05))*step(max(vFH.x,vFH.y)*1.5,vFH.z); roughnessFactor=mix(roughnessFactor,clamp(.16+.34*rb.a*rt.a*2.+.35*rt.r,.1,.7),uRX[4]); diffuseColor.rgb*=mix(vec3(1.),mix(vec3(.90,.62,.34),vec3(.42,.44,.66),smoothstep(.45,.9,hot)),hot*.75*uRX[4]*vFC.x); diffuseColor.rgb*=1.-.45*uRX[2]*smoothstep(.45,.8,rb.a)*rt.a; rh-=rt.r*.002*uRX[3]; }
       else { /* plastic */
         float top=smoothstep(.55,.95,fo.y),lowk=smoothstep(1.35,.25,vFO.y)*(1.-top),de=vFH.x>0.?smoothstep(.16,.0,min(min(vFH.x-abs(vFP.x)+step(.6,an.x)*9.,vFH.y-abs(vFP.y)+step(.6,an.y)*9.),vFH.z-abs(vFP.z)+step(.6,an.z)*9.)):0.;
-        float dust=(top*(.02+.10*smoothstep(.5,.85,rb.a))*(.4+rt.a)+lowk*(.05+.30*smoothstep(.4,.85,rb.a))*(.45+.9*rt.a)+de*.12*rt.a*(1.-lowk))*(vFC.x>.5?.62:.80); dust=clamp(dust-.30*rt.g*top,0.,.55)*uRX[2];   // a finger wipes the dust away
+        float dust=(top*(.02+.07*smoothstep(.5,.85,rb.a))*(.4+rt.a)+lowk*(.05+.30*smoothstep(.4,.85,rb.a))*(.45+.9*rt.a)+de*.12*rt.a*(1.-lowk))*(vFC.x>.5?.62:.80); dust=clamp(dust-.30*rt.g*top,0.,.55)*uRX[2];   // a finger wipes the dust away
         diffuseColor.rgb=mix(diffuseColor.rgb,rDust*(.35+.65*max(diffuseColor.r,max(diffuseColor.g,diffuseColor.b))),dust);
         float cut=rt.r*rn; diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*1.25+.045,cut*.40*uRX[4]);
         roughnessFactor=mix(roughnessFactor,clamp(.17+.20*rt.a*rb.a+.30*cut+.22*rt.g+.9*dust,.1,.85),uRX[4]); fcKeep*=1.-uRX[4]*clamp(.35*cut+.40*rt.g+1.3*dust,0.,.9);
@@ -54,7 +54,7 @@ float rcTap(vec2 p,float z){ return smoothstep(-.004,.0015,texture2D(tRS,p).r-z)
         if(vFC.w>4.5){ /* the driver's print: back of the suit with a yoke, two stripes and a badge; a stripe over the helmet */
           vec2 q=vec2(vFP.x/max(vFH.x,.05),vFP.y/max(vFH.y,.05)); float back=step(.4,vFN.z)*step(q.y,.18),ink=max(smoothstep(.05,.02,abs(abs(q.x)-.34)),smoothstep(.045,.02,abs(q.y-.08))); float rd=length(vec2(vFP.x,vFP.y+.12*vFH.y)); ink=max(ink*step(.17,rd),smoothstep(.15,.13,rd)*(1.-smoothstep(.05,.03,abs(vFP.x+(vFP.y+.12*vFH.y)*.35))*step(rd,.10)));
           diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.80,.78,.72),ink*back*.92); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.80,.78,.72),step(.30,q.y)*smoothstep(.10,.075,abs(q.x))*.92); }
-        totalEmissiveRadiance-=diffuseColor.rgb*.16*uRX[5];   /* the game lets every brick shine a little from inside: that made them flat */
+        totalEmissiveRadiance-=diffuseColor.rgb*.06*uRX[5];   /* the game lets every brick shine a little from inside: that made them flat */
       }
       if(uRX[3]>.5){ vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),r1=cross(sy,normal),r2=cross(normal,sx); float dt=dot(sx,r1); normal=normalize(abs(dt)*normal-sign(dt)*(dFdx(rh)*r1+dFdy(rh)*r2)*rn); }
     }` + FC.fm.slice(b);
@@ -65,7 +65,7 @@ float rcTap(vec2 p,float z){ return smoothstep(-.004,.0015,texture2D(tRS,p).r-z)
   if(uFK<1.5&&(fcCoat>.5||fcKeep<.99)){ vec3 V=normalize(vViewPosition),R=(vec4(reflect(-V,normal),0.)*viewMatrix).xyz; float F=.045+.955*pow(1.-max(dot(V,normal),0.),5.),sk=smoothstep(-.03,.10,R.y); vec3 lo=hemisphereLights[0].groundColor*.10,hi=mix(hemisphereLights[0].skyColor*.62+vec3(.35,.26,.18),hemisphereLights[0].skyColor*.38,smoothstep(.0,.55,R.y));
     totalEmissiveRadiance+=mix(lo,hi,sk)*F*fcCoat*clamp(fcKeep,0.,1.)*uRX[8]*mix(.75,.30,smoothstep(.6,.95,(vec4(normal,0.)*viewMatrix).y));
 #if NUM_DIR_LIGHTS > 0
-    float r=1.-abs(dot(normal,V)); r*=r*r; float sun=max(dot(normal,directionalLights[0].direction),0.); totalEmissiveRadiance+=(directionalLights[0].color*sun*.10+hemisphereLights[0].skyColor*.05)*r*uRX[10]*(1.-.7*step(roughnessFactor,.0))*(fcCoat>.5?1.:.25);
+    float r=1.-abs(dot(normal,V)); r*=r*r; float sun=max(dot(normal,directionalLights[0].direction)*.7+.3,0.); /* with a low sun ahead the edge towards it glows */ totalEmissiveRadiance+=(directionalLights[0].color*sun*.10+hemisphereLights[0].skyColor*.05)*r*uRX[10]*(1.-.9*smoothstep(.5,.95,(vec4(normal,0.)*viewMatrix).y))*(fcCoat>.5?1.:.25);
 #endif
   }
 #endif
@@ -100,4 +100,12 @@ float rcTap(vec2 p,float z){ return smoothstep(-.004,.0015,texture2D(tRS,p).r-z)
   const mine = s => { for (const m of s.fcMine || []) if ((m.isMeshPhysicalMaterial || m.isMeshStandardMaterial) && !(m.defines && 'FC_MINE' in m.defines)) { m.defines = Object.assign({}, m.defines, { FC_MINE: '' }); m.needsUpdate = true; } };
   FC.dress = (f => function (s) { const r = f.apply(this, arguments); if (s === pl) mine(s); return r; })(FC.dress);
   composer.render = (f => function () { try { const t = performance.now(); RC.look(); RC.ms = RC.ms * .95 + (performance.now() - t) * .05; } catch (e) { if (!RC.err) console.error('film real cars', RC.err = e); } return f.apply(this, arguments); })(composer.render);
+
+  /* ---------- traffic keeps its wheels: at quality low (every phone) the game's list saver sorted wheels and glass by what is in view (PC_*), then its car saver (WB_pre) took wheel number j for car number j:
+     near cars got the wheels of others or none. WB_pre already leaves out what is not in view, so traffic stays out of PC. Brake lamp, tint and way driven of each car (fI) follow the new order too ---------- */
+  PC_scan = (f => function () { const r = f.apply(this, arguments); PC.L = PC.L.filter(C => { if (!C.dyn) return true; const im = C.im; for (const k of ['setMatrixAt', 'getMatrixAt', 'setColorAt', 'getColorAt', 'raycast', 'computeBoundingSphere', 'computeBoundingBox']) delete im[k];
+    im.instanceMatrix.array.set(C.src); if (C.col && im.instanceColor) im.instanceColor.array.set(C.col); for (const a of [im.instanceMatrix, im.instanceColor]) if (a) { a.clearUpdateRanges(); a.needsUpdate = true; } im.count = C.n; delete im.userData.pc; return false; }); return r; })(PC_scan);
+  const rows = []; WB_pre = (f => function () { const r = f.apply(this, arguments); rows.length = 0; for (const [im, n] of WB.act) { const I = im.userData.fcI, M = WB.bk.get(im.instanceMatrix), m = im.instanceMatrix.array; if (!I || !M) continue; const a = I.array, was = a.slice(); rows.push([I, was]);
+    for (let q = 0, j = 0; q < im.count; q++, j++) { while (j < n && (M[j * 16 + 12] !== m[q * 16 + 12] || M[j * 16 + 14] !== m[q * 16 + 14])) j++; if (j >= n) break; for (let k = 0; k < 4; k++) a[q * 4 + k] = was[j * 4 + k]; } I.needsUpdate = true; } return r; })(WB_pre);
+  WB_post = (f => function () { for (const [I, was] of rows) I.array.set(was); rows.length = 0; return f.apply(this, arguments); })(WB_post);
 }
