@@ -65,3 +65,5 @@
 @media (min-width:900px) and (min-aspect-ratio:5/4){#mat.fresh .gate{transform:scale(1.42);transform-origin:100% 78%}#mat.fresh .gw::before{left:-46px;top:-36px}#hand.later::before{left:-6px;top:-14px}}
 #mat.fresh .gate:has(.gb.on.lit) .knob{box-shadow:0 0 0 3px #ffd35a,0 3px 6px #0008}   /* staying in this gear is a choice too */
 #react .btn.warnb{background:linear-gradient(#fffaf0,#f4dfb4)}#react .btn.warnb small{color:#a5210f}
+#shown{position:absolute;inset:0;z-index:4;display:grid;place-items:center;pointer-events:none;background:#120d1ce6;opacity:0;transition:opacity .25s;color:#fff6e2;text-align:center}#shown.on{opacity:1}#shown>div{max-width:min(84%,560px)}#shown.act{opacity:1;background:none;place-items:end center}#shown.act p{display:none}#shown.act b{font-size:20px;margin-bottom:14px;padding:4px 14px;border-radius:9px;background:#120d1cd9}#shown.act b::before{content:'Watch. '}#shown b{display:block;font-size:clamp(32px,4.4vw,60px);line-height:1.05}#shown p{margin:.5em 0 0;font-size:clamp(19px,2vw,26px);line-height:1.3}
+.rm .places .sum small{font-size:.62em;margin-left:2px;color:#ffd35a}

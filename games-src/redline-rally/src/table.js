@@ -121,7 +121,7 @@ function drawRivals() {
     var e = $('#m' + c.i), v = UI.vis[c.i], s = sumOf(v), tw = e.querySelector('.tw'), n = v.eng, t = tw && tw.firstChild; e.className = 'rm' + (c.legend ? ' auto' : '') + (UI.act === c.i ? ' act' : '') + (v.gone ? ' home' : '') + (v.ready ? ' ready' : ''); e.dataset.mood = v.mood || '';
     e.setAttribute('aria-label', nameOf(c.i) + ', ' + ord(rank.indexOf(c.i) + 1) + ': gear ' + v.gear + ', ' + plural(v.eng, 'heat card')); e.querySelector('.knob').textContent = v.gear; e.querySelector('.rk').textContent = ord(rank.indexOf(c.i) + 1);
     if (tw && !t) { tw.innerHTML = thermo(n, v.max); } else if (tw) { t.className = 'thermo' + (n <= 1 ? ' hot' : ''); t.firstChild.style.height = Math.round((1 - Math.min(v.max, n) / v.max) * 100) + '%'; }
-    e.querySelector('.places').innerHTML = v.cards.length ? placesHtml(v, v.cards.length) + (s != null ? '<b class="sum">' + s + '</b>' : '') : v.ready ? card('back') : '';
+    e.querySelector('.places').innerHTML = v.cards.length ? placesHtml(v, v.cards.length) + (s != null ? '<b class="sum">' + s + (v.extra ? '<small>+' + v.extra + '</small>' : '') + '</b>' : '') : v.ready ? card('back') : '';
   });
 }
 function rivalMat(i) {   /* a rival's whole table, in the window that opens when I tap his face */

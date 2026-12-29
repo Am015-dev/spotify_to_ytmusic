@@ -1,7 +1,7 @@
 // guide.js: the first game in four stages (DSDGuide). A whole real game; only the deal is a kept one. One bubble when something is met for the first time.
 window.DSDGuide = (function () { 'use strict';
 var H = DSDShow, W = DSDWords, SEED = 205238, RULES = ['present', 'whipround'], $ = function (s) { return document.querySelector(s); }, kept = {}, press = null, AIM = { 1: 42, 3: 38 };
-var ST = { 1: ['Fill the dome', 'You have three turns. Get 42 people under your dome.', 'Everybody starts with 30. Most people at the end wins.'], 2: ['Dinner is served', 'Lose nobody at Dinner Time.', 'Dinner costs one meal for every building you have.'], 3: ['Help arrives', 'Still have 38 people after the first helper.', 'Helpers mean well. Everybody loses people. Nobody knows which one comes.'], 4: ['To the end', 'Have the most people when the first dome is empty.', 'More bad cards join every round. Tap the dark board to see them.'] };
+var ST = { 1: ['Fill the dome', 'You have three turns. Get 42 people under your dome.', 'Everybody starts with 30. Most people at the end wins.'], 2: ['Dinner is served', 'Lose nobody at Dinner Time.', 'Dinner costs one meal for every building you have.'], 3: ['Trouble arrives', 'A troublemaker comes. At your second turn after it, still have 38 people.', 'Troublemakers mean well. Everybody loses people. Nobody knows which one comes.'], 4: ['To the end', 'Have the most people when the first dome is empty.', 'More bad cards join every round. Tap the dark board to see them.'] };
 function start() { DSDGame.start({ seats: 4, level: 'easy', seed: SEED, rules: RULES, first: { stage: 1, seen: {}, ate: 0 } }); }
 function sheet(html, ok) { return new Promise(function (go) { DSDTitle.win(html, 'stagew'); press = function (v) { press = null; DSDTitle.shut(1); go(v); }; if (H.isFast) press(ok); }); }
 function intro(n) { return sheet('<p>Stage ' + n + ' of 4</p><h2>' + ST[n][0] + '</h2><p class="aim">' + ST[n][1] + '</p><p>' + ST[n][2] + '</p><button type="button" class="go main" data-guide="go"><b>' + (n === 1 ? 'Open the dome' : 'Go on') + '</b></button>', 'go'); }
@@ -10,13 +10,14 @@ async function end(S, n, good, text) { DSDSound.play(good ? 'win' : 'bad'); var 
   if (v === 'retry') { DSDGame.back(kept[n]); return; } S.first.stage = n + 1; H.aim(); }
 // what ends a stage, asked before the next card is turned over
 function hook(S) {
-  var F = S.first, due = function (e) { return e.e !== 'flip' ? 0 : F.stage === 1 && F.shifts === 3 ? 1 : F.stage === 2 && F.ate === 1 ? 2 : F.stage === 3 && F.help === 1 ? 3 : 0; };
-  var f = async function (e) { var n = due(e), me = H.total(H.shown.p[0]);
+  var F = S.first, due = function (F, e) { return e.e !== 'flip' ? 0 : F.stage === 1 && F.shifts === 3 ? 1 : F.stage === 2 && F.ate === 1 ? 2 : F.stage === 3 && e.id === 'shift' && F.after === 1 ? 3 : 0; };
+  var step = function (F, e) { if (e.e !== 'flip') return; if (e.id === 'shift') { F.shifts = (F.shifts || 0) + 1; if (F.help) F.after = (F.after || 0) + 1; } if (e.id === 'dinner' && !F.ate) F.ate = 1; if (DSDEngine.K[e.id].kind === 'helper' && F.stage >= 3 && !F.help) { F.help = 1; F.who = DSDEngine.K[e.id].name; } };
+  var f = { end: async function (e) { var n = due(F, e), me = H.total(H.shown.p[0]);
     if (n === 1) await end(S, 1, me >= AIM[1], me + ' people live under your dome.' + (me >= AIM[1] ? ' It was 30.' : ' Buildings with a high number at the upper right bring more.'));
     if (n === 2) { var l = S.tale.lost.dinner || 0; await end(S, 2, !l, l ? W.n(l, 'people') + ' left hungry. One meal for every building next time.' : 'All fed. Two more moved in for the food.'); }
-    if (n === 3) await end(S, 3, me >= AIM[3], me + ' people are left.' + (me >= AIM[3] ? ' ' + F.who + ' cost everybody people. Nothing stops a helper: have enough people.' : ' ' + F.who + ' cost everybody people. Nothing stops a helper, only more buildings before it comes.'));
-    if (e.e === 'flip' && S === DSDGame.S) { if (e.id === 'shift') F.shifts = (F.shifts || 0) + 1; if (e.id === 'dinner' && !F.ate) F.ate = 1; if (DSDEngine.K[e.id].kind === 'helper' && F.stage >= 3 && !F.help) { F.help = 1; F.who = DSDEngine.K[e.id].name; } } };
-  f.stops = function (e) { return due(e) > 0; }; f.mine = function (e) { if (e.e === 'crate') F.crate = 1; }; return f;
+    if (n === 3) await end(S, 3, me >= AIM[3], me + ' people are left.' + (me >= AIM[3] ? ' ' + F.who + ' cost everybody people. Nothing stops a troublemaker: have enough people.' : ' ' + F.who + ' cost everybody people. Nothing stops a troublemaker, only more buildings before it comes.')); },
+    step: function (e) { step(F, e); }, mine: function (e) { if (e.e === 'crate') F.crate = 1; },
+    cut: function (list, from) { var C = Object.assign({}, F); for (var i = 0; i < list.length; i++) { if (i >= from && due(C, list[i])) return i; step(C, list[i]); } return -1; } }; return f;   // where a stage ends in this list
 }
 function topic(S, q) { // the first thing on the table that was not met yet
   var F = S.first, s = F.seen, p = S.G.p[0], one = function (k, sel, t) { return s[k] || !$(sel) ? null : [k, sel, t]; };

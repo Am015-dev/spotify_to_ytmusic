@@ -69,3 +69,9 @@ function naTick(){const chip=document.getElementById('phchip');
   naRule()}
 document.addEventListener('pointerdown',e=>{const o=document.getElementById('narule');if(o&&!o.contains(e.target)&&G&&G.na){G.na.told[o.dataset.rule]=1;o.remove()}},true);   // a tap on the game itself means: read
 setInterval(naTick,250);
+
+// the first game only: the rivals fly where a beginner's marked moves can meet them (they never see the move that was picked). Rules, dice and ships stay. Measured with bench-first-battle.js
+{const plan=aiPlan;aiPlan=function(k){plan(k);if(!G.first||k!==1)return;const me=alive().find(s=>s.side===0);if(!me)return;
+  const b=B(me),L=dialOf(me),aims=aimMoves(me),safe=L.map((m,i)=>i).filter(i=>exColor(me,L[i]).c!=='r'&&!rockHits(me,L[i])&&!offBoard(finalPose(me,b,L[i]),b)),marked=safe.filter(i=>aims[i]),ends=(marked.length?marked:safe).map(i=>finalPose(me,b,L[i]));if(!ends.length)return;
+  for(const s of alive().filter(s=>s.side===1)){const D=dialOf(s),meet=m=>{const p=finalPose(s,B(s),m);return ends.filter(q=>{const r=arcReach(q,b,p,B(s),me.arc);return r&&rangeOf(r.d)<=3}).length/ends.length};
+    let top=meet(D[s.dial])+.1;D.forEach((m,i)=>{if(exColor(s,m).c==='r'||!dialOK(s,m)||rockHits(s,m)||offBoard(finalPose(s,B(s),m),B(s)))return;const v=meet(m);if(v>top){top=v;s.dial=i}})}}}
