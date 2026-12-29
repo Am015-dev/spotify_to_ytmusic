@@ -1,6 +1,6 @@
 // Which look the browser tests play in: the flat table (default, no 3D file is asked for) or LOOK=3d node <test>.js = the race from behind the car. Both must pass. LOOK=film = the same at night in the rain.
 // Both: table-test, full-table-test, exp-table-test, lessons-test. journey-test and extras-check-ui need the flat table (rules, sheets and boxes only; they switch WebGL off or serve no 3D file).
-const fs = require('fs'), path = require('path'), FILM = process.env.LOOK === 'film', L3 = FILM || process.env.LOOK === '3d', FILE = path.join(__dirname, '..', '..', 'games', 'redline-rally', 'models', 'race3d.js');
+const fs = require('fs'), path = require('path'), FILM = process.env.LOOK === 'film', L3 = FILM || process.env.LOOK === '3d', FILE = path.join(process.env.RR_MODELS || path.join(__dirname, '..', '..', 'games', 'redline-rally', 'models'), 'race3d.js');
 const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'];
 exports.L3 = L3; exports.slow = L3 ? 12 : 1;   // without a graphics chip a picture takes long: patience, not another result
 exports.query = 'look=' + (FILM ? 'film' : L3 ? '3d' : 'flat');
