@@ -61,7 +61,7 @@ function setGate(gear, opts, from) {
   if (old !== gear && !noAnim() && !CALM) { var a = GXY[old], b = GXY[gear], f = function (x, y) { return { left: x + '%', top: y + '%' }; }; kn.animate(a[0] === b[0] ? [f(a[0], a[1]), f(b[0], b[1])] : [f(a[0], a[1]), f(a[0], 50), f(b[0], 50), f(b[0], b[1])], { duration: a[0] === b[0] ? 150 : 260, easing: 'cubic-bezier(.3,0,.2,1)' }); }
 }
 function engine(n) { var h = ''; for (var k = 0; k < n; k++) h += card('H'); return '<div class="engine' + (n <= 1 ? ' low' : '') + '" aria-label="Engine: ' + plural(n, 'heat card') + '"><div class="heat">' + h + '</div><b class="en">' + n + '</b></div>'; }
-function thermo(n, max) { max = max || ENGINE0; return '<span class="thermo' + (n <= 1 ? ' hot' : '') + '"><i style="height:' + Math.round((1 - Math.min(max, n) / max) * 100) + '%"></i></span>'; }   /* spent heat rises in the glass */
+function thermo(n, max, was) { var h = ''; max = Math.min(8, max || ENGINE0); for (var k = 0; k < max; k++) h += '<i class="' + (k < n ? 'on' : '') + (was != null && (k < n) !== (k < was) ? ' new' : '') + '"></i>'; return '<span class="thermo" data-n="' + n + '">' + h + '</span>'; }   /* the same row of fires as on the back of the car: one for each Heat card left */
 function placesHtml(v, n) {   /* as many places as the gear */
   var h = ''; for (var k = 0; k < n; k++) { var c = v.cards[k]; h += '<span class="place">' + (c ? c.back ? card('back') : card(c.x, c.fresh ? 'turn' : '', c.x === 'X' ? c.v : null) : '') + '</span>'; } return h;
 }
@@ -76,8 +76,7 @@ function drawMat(o) {
   var g = o.gear || v.gear, n = o.places != null ? o.places : Math.max(v.cards.length, 0), s = o.sum != null ? o.sum : sumOf(v), hd = '<b class="sum" id="sum"></b>';
   if (!$('#gears')) $('#mat').innerHTML = '<div class="gw">' + gate(g, 1) + '</div><p id="why"></p><div class="dial" role="img">' + dialSvg() + hd + '</div><div class="store" id="store"></div><div class="play"><div class="places" id="table"></div><div class="acts" id="acts"></div></div>';
   $('#foot').style.setProperty('--cc', COLS[G.cars[i].col].hex); setGate(g, o.opts, o.from); setDial(s);
-  var en = v.eng, st = $('#store'), fill = st.querySelector('.thermo i'), was = fill && fill.style.height; st.innerHTML = pile('deck', v.deck, 'back', 'Draw pile') + engine(en) + thermo(en, v.max) + pile('disc', v.disc, v.top || 'back', 'Discard pile');
-  if (was && !noAnim()) { fill = st.querySelector('.thermo i'); var to = fill && fill.style.height; if (fill && to !== was) fill.animate([{ height: was }, { height: to }], { duration: 500, easing: 'ease-out' }); }
+  var en = v.eng, st = $('#store'), was = st.querySelector('.thermo'); st.innerHTML = pile('deck', v.deck, 'back', 'Draw pile') + engine(en) + thermo(en, v.max, was && !noAnim() ? +was.dataset.n : null) + pile('disc', v.disc, v.top || 'back', 'Discard pile');
   $('#table').innerHTML = o.cards || placesHtml(v, n); var ac = $('#acts'); if (ac.parentNode !== $('#line')) $('#line').prepend(ac); var di = $('#mat .dial'), pl = $('#mat .play'); if (phone() !== (di.parentNode === pl)) phone() ? pl.append(di) : $('#store').before(di);   /* phone: my speed lies in one tray with its cards */ ac.innerHTML = o.acts || ''; $('#foot').classList.toggle('done', !o.opts && !n);
 }
 /* a card that leaves my hand leaves its place empty: the others lie still until cards are drawn or a new turn begins (UI.places = null) */
@@ -120,7 +119,7 @@ function drawRivals() {
   R.forEach(function (c) {
     var e = $('#m' + c.i), v = UI.vis[c.i], s = sumOf(v), tw = e.querySelector('.tw'), n = v.eng, t = tw && tw.firstChild; e.className = 'rm' + (c.legend ? ' auto' : '') + (UI.act === c.i ? ' act' : '') + (v.gone ? ' home' : '') + (v.ready ? ' ready' : ''); e.dataset.mood = v.mood || '';
     e.setAttribute('aria-label', nameOf(c.i) + ', ' + ord(rank.indexOf(c.i) + 1) + ': gear ' + v.gear + ', ' + plural(v.eng, 'heat card')); e.querySelector('.knob').textContent = v.gear; e.querySelector('.rk').textContent = ord(rank.indexOf(c.i) + 1);
-    if (tw && !t) { tw.innerHTML = thermo(n, v.max); } else if (tw) { t.className = 'thermo' + (n <= 1 ? ' hot' : ''); t.firstChild.style.height = Math.round((1 - Math.min(v.max, n) / v.max) * 100) + '%'; }
+    if (tw && (!t || +t.dataset.n !== n || t.children.length !== Math.min(8, v.max || ENGINE0))) tw.innerHTML = thermo(n, v.max, t && !noAnim() ? +t.dataset.n : null);
     e.querySelector('.places').innerHTML = v.cards.length ? placesHtml(v, v.cards.length) + (s != null ? '<b class="sum">' + s + (v.extra ? '<small>+' + v.extra + '</small>' : '') + '</b>' : '') : v.ready ? card('back') : '';
   });
 }

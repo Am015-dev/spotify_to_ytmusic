@@ -1,3 +1,12 @@
+# OPEN after OD-RIVALS-5 (REPORT-rivals-5.md; judge: finish 5, who I fight 6, drivers from above 5)
+a. When I lead, nobody is within 30 m 29 % of the last 10 s (about 12 % before): the calmer field falls back. Pace alone costs the wins (1.12 and quick 1.36: 38 %). Another way: only the one opponent keeps closer, seen in the mirror.
+b. Mistakes about 7.5 a race, 13 rings in two laps look drunk. Halving the chance did not help: find out which come from weapons, which are pushed, which are his own.
+c. Turns back 1.43 per 10 s (wanted 1), worst 2.3 (wanted 1.5). Left: things on the road, short cuts, weaving on grand at 6600 to 6800 m, green on nord in the last fifth.
+d. Mirror: cost on a phone not measured; a name at 3 s without a car one can see; the shooter is not marked in it.
+e. After a crash the news line praises a slide; "Boat mode" says nothing; bricks fly over the steering button.
+f. Middling robot: 5th and 4th on sachs, 5th twice on akro.
+Done: a behind me and unseen, b one name, c red streaks (out), e groups halved and lamps, f walls on sachs 9.5 to 3.75.
+
 # OPEN after OD-RIVALS-4 (REPORT-rivals-4.md; judge: finish 4 and 5, drivers from above 5)
 a. I lead and he is 9 to 30 m behind, outside the picture. Tried: wake, more grip in it, later braking, eye further back. Another way: show him (a mirror strip at the upper edge, or his nose at the lower edge), or start the wake a whole lap before the end.
 b. The rival who fights me changes his name up to three times in 5 s: one name until the line (46-hud.js and `foe` in 47-feel.js).
