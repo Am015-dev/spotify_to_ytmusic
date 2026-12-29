@@ -7,13 +7,14 @@ const L=window.LIVE,G='../film/scan-ground/',D='data/';if(new URLSearchParams(lo
 // [folder, picture, metres it covers, slope gain, contrast, mean colour]
 const layers={concrete:[D,'concrete_wall_006',2,1.5,1.5,[.201,.184,.160]],brick:[G,'brick_wall_10',1.9,1.4,1.35,[.064,.036,.027]],plaster:[D,'worn_plaster_wall',1.8,1.5,1.5,[.289,.263,.216]],paint:[G,'green_metal_rust',1,2.6,1.3,[.145,.139,.136]],rust:[G,'rusty_metal_02',1,2.4,1.3,[.148,.055,.015]],
  asphalt:[G,'asphalt_02',3,.8,1.25,[.119,.117,.111]],redbrick:[D,'factory_brick',1.5,1.4,1.45,[.298,.125,.066]],slabs:[G,'concrete_pavement_02',1.8,1.2,1.5,[.194,.184,.164]],shutter:[G,'rusted_shutter',1.8,1.1,1.1,[.201,.198,.194]]};
-const extra=[['air',[D,'aerial_asphalt_01',30,1,2.2,[.2,.2,.2]]],['concrete2',[G,'concrete_wall_007',2.16,3,1.8,[.215,.200,.176]]],['plaster2',[G,'damaged_plaster',1.85,1.3,1.4,[.289,.263,.216]]],['signs2'],['signs3'],['signs4']];
+const extra=[['air',[D,'aerial_asphalt_01',30,1,2.2,[.2,.2,.2]]],['concrete2',[G,'concrete_wall_007',2.16,3,1.8,[.215,.200,.176]]],['plaster2',[G,'damaged_plaster',1.85,1.3,1.4,[.289,.263,.216]]],['signs2'],['signs3'],['signs4'],['props1',1],['props2',1]];
+const THINGS=[[G,'metal_trash_can'],[G,'trashbag'],[G,'exterior_aircon_unit'],[G,'fire_hydrant'],[G,'utility_box_02'],[G,'cardboard_box_01'],[G,'wooden_crate_01'],[D,'concrete_road_barrier']];   // four on a layer, 512 each
 const pic=async f=>{const r=await fetch(f);if(!r.ok)throw Error(f+' '+r.status);return createImageBitmap(await r.blob(),{premultiplyAlpha:'none',colorSpaceConversion:'none'});};
 const SCAN=L.SCAN={layers,extra,names:[...L.LAYERS,...extra.map(e=>e[0])],
- of:k=>layers[k]||(extra.find(e=>e[0]===k)||[])[1],
- load:async()=>{const o={},all=[...Object.entries(layers),...extra.filter(e=>e[1])];await Promise.all(all.map(async([k,[d,n]])=>{o[k]=await Promise.all([pic(d+n+'-c.webp'),k==='air'?pic(D+'marks.webp'):pic(d+n+'-n.webp')]);}));return o;}};
-const id=k=>SCAN.names.indexOf(k),num=v=>(+v).toFixed(4),base={concrete2:'concrete',plaster2:'plaster'},ratio=SCAN.names.map(k=>{const q=SCAN.of(k);return q&&k!=='air'?L.TILE[base[k]||k]/q[2]:1;});
-SCAN.LIB=`const float SM[${ratio.length}]=float[](${ratio.map(num)});const int ASPH=${id('asphalt')},PLAS=${id('plaster')},SHUT=${id('shutter')},BRI=${id('brick')},RBR=${id('redbrick')},AIRL=${id('air')},CON2=${id('concrete2')},PLA2=${id('plaster2')},SIG2=${id('signs2')};
+ things:THINGS,of:k=>layers[k]||(extra.find(e=>e[0]===k)||[])[1],
+ load:async()=>{const o={},all=[...Object.entries(layers),...extra.filter(e=>e[1]&&e[1]!==1)];for(const s of[0,1])o['props'+(s+1)]=await Promise.all(['c','n'].map(async t=>{const q=await Promise.all(THINGS.slice(s*4,s*4+4).map(([d,n])=>pic(d+'p-'+n+'-'+t+'.webp'))),h=t==='c'?1:2,c=new OffscreenCanvas(1024,1024*h),g=c.getContext('2d');q.forEach((m,i)=>{for(let k=0;k<h;k++)g.drawImage(m,0,512*k,512,512,(i&1)*512,(i>>1)*512+k*1024,512,512);});return c;}));await Promise.all(all.map(async([k,[d,n]])=>{o[k]=await Promise.all([pic(d+n+'-c.webp'),k==='air'?pic(D+'marks.webp'):pic(d+n+'-n.webp')]);}));return o;}};
+const num=v=>(+v).toFixed(4),id=k=>SCAN.names.indexOf(k),base={concrete2:'concrete',plaster2:'plaster'},ratio=SCAN.names.map(k=>{const q=SCAN.of(k);return q&&q!==1&&k!=='air'?L.TILE[base[k]||k]/q[2]:1;});
+SCAN.LIB=`const float SM[${ratio.length}]=float[](${ratio.map(num)});const int ASPH=${id('asphalt')},PLAS=${id('plaster')},SHUT=${id('shutter')},BRI=${id('brick')},RBR=${id('redbrick')},AIRL=${id('air')},CON2=${id('concrete2')},PLA2=${id('plaster2')},SIG2=${id('signs2')},PRO=${id('props1')};
 struct Sf{vec3 c;float h;vec2 g;float ro,ao;};
 Sf ph(vec2 u,int l){vec3 k=vec3(u*SM[l],float(l));vec4 a=texture(sC,k),b=texture(sN,k);return Sf(a.rgb,a.a,b.xy*2.-1.,b.z,b.w);}
 Sf mx(Sf a,Sf b,float k){return Sf(mix(a.c,b.c,k),mix(a.h,b.h,k),mix(a.g,b.g,k),mix(a.ro,b.ro,k),mix(a.ao,b.ao,k));}
@@ -30,16 +31,18 @@ Sf road(vec2 r,vec2 u,bool walk,out float wet){Sf s=ph(u,walk?SLAB:ASPH);float a
   // where the wheels run and where the oil drips
   float la=mod(ax-.1,3.6)-1.8,tr=exp(-pow((abs(la)-.80)/.30,2.)),oil=exp(-la*la/.16)*ss(.30,.70,n.r);s.c*=(1.+.30*tr)*(1.-.60*oil);s.ro-=.10*tr+.15*oil;low+=.09*tr;
   float br=mk.b*ss(.50,.62,m.b+n.r*.25);s.c*=1.+.75*br*(s.h-.1);s.g*=1.+br;low+=.16*br+.24*ss(8.2,10.9,ax);}
- else{s.c*=1.-.55*ss(.60,.72,n.g*.6+m.r*.5);low+=.08*ss(12.5,11.3,ax);}
- s.c*=pow(clamp(a1,.3,2.),1.1)*pow(clamp(a2,.4,1.8),.5)*(.70+.60*n.r)*vec3(.94,1.,1.08);
+ else{vec2 z=vec2(1.2,.8),c=vec2(0.,floor(r.y/z.y));c.x=floor(r.x/z.x+.5*mod(c.y,2.));vec2 e=z*.5-abs((fract(vec2(r.x/z.x+.5*mod(c.y,2.),r.y/z.y))-.5)*z);float pw=length(fwidth(r)),h=h21(c+9.),j=ss(.012+pw*.8,.0,min(e.x,e.y));
+  s.c*=(h>.93?.45:.72+.5*h)*(1.-.75*j);s.ao*=1.-.4*j;s.g+=(vec2(h,fract(h*7.))-.5)*.05;s.c*=1.-.55*ss(.60,.72,n.g*.6+m.r*.5);low+=.08*ss(12.5,11.3,ax);}
+ if(!walk)s.c*=pow(clamp(a1,.3,2.),1.1)*pow(clamp(a2,.4,1.8),.5);s.c*=(walk?.5+.4*n.r:.70+.60*n.r)*vec3(.94,1.,1.08);
  // pools have calm outlines, only the stones at the rim break them
- float lv=textureLod(dice,r.yx*.0131+.3,2.).r*.45+textureLod(dice,r*vec2(.031,.021),2.6).g*.45+low+(1.-a1)*.10-(s.h-.5)*.07;wet=ss(.520,.550,lv);float damp=ss(.34,.51,lv);
+ float lv=textureLod(dice,r.yx*.0131+.3,2.).r*.45+textureLod(dice,r*vec2(.031,.021),2.6).g*.45+low-(s.h-.5)*.05;wet=ss(.505,.535,lv);float damp=ss(.33,.50,lv);
  s.c*=mix(1.3,.50,damp)*mix(1.,.75,wet);s.ro=mix(mix(s.ro*.85,.20,damp),.02,wet);s.g*=mix(mix(1.1,.20,damp),.01,wet);s.ao=mix(s.ao,1.,wet);return s;}
 // a wall: w = metres along and up
 Sf wall(vec2 w,vec2 u,int l,bool small,float side){Sf s=ph(u,l);vec4 n=texture(dice,w*.031),m=texture(dice,w.yx*.0083+.3);
  if(l==CONC)s=mx(s,ph(u,CON2),ss(.45,.60,m.r+(n.g-.5)*.3));if(l==PLAS)s=mx(s,ph(u.yx,PLA2),ss(.42,.58,m.r+(n.r-.5)*.4));
  float pw=length(fwidth(w));
- if(!small&&l==PLAS){Sf b=ph(w/${num(L.TILE.brick)},BRI);b.c=b.c*2.2;float e=texture(dice,w*.047+.6).g+(n.b-.5)*.35,k=ss(.60,.62,e);s.c*=1.-.45*ss(.57,.60,e)*(1.-k);s=mx(s,b,k);}
+ if(side<0.&&l==PLAS)s=Sf(vec3(.28,.26,.22)*(.8+.4*fract(w.x*1.6)),.5,vec2(sin(w.x*9.)*.12,0.),.7,1.);   // awnings are cloth
+ else if(!small&&l==PLAS){Sf b=ph(w/${num(L.TILE.brick)},BRI);b.c=b.c*2.2;float e=texture(dice,w*.047+.6).g+(n.b-.5)*.35,k=ss(.60,.62,e);s.c*=1.-.45*ss(.57,.60,e)*(1.-k);s=mx(s,b,k);}
  if(l==BRI||l==RBR){float co=floor(w.y/.075),st=h21(vec2(floor(w.x/.24+.5*mod(co,2.)),co)),far=ss(.05,.02,pw);s.c*=(.62+.76*texture(dice,w*.35).r)*mix(1.,.60+.8*st,far);s.c=mix(s.c,vec3(.36,.34,.30)*(.4+s.h),.60*ss(.58,.72,m.b+(n.g-.5)*.5));
   if(!small){float c=floor(w.x/5.3),h=h21(vec2(c,floor(w.y/6.8)));vec2 f=abs((fract(w/vec2(5.3,6.8))-.5)*vec2(5.3,6.8))-vec2(1.+h,1.4+h);s.c*=mix(1.,h>.8?.55:h>.62?1.6:1.,ss(.05,-.05,max(f.x,f.y)+(n.r-.5)*.25));}}
  if(!small&&l==CONC){vec2 z=vec2(2.4,1.8),e=z*.5-abs((fract(w/z)-.5)*z);float j=ss(.02+pw,.0,min(e.x,e.y));s.c*=(.78+.44*h21(floor(w/z)))*(1.-.65*j);s.ao*=1.-.5*j;}
@@ -47,12 +50,14 @@ Sf wall(vec2 w,vec2 u,int l,bool small,float side){Sf s=ph(u,l);vec4 n=texture(d
   Sf r=ph(u,RUST);float k=ss(.60,.72,n.r*.55+m.g*.35+.28*ss(.4,.0,d));s=mx(s,r,k);vec2 v=vec2(d-.07,(fract((e.x<e.y?w.y:w.x)*4.)-.5)*.25);s.c*=1.-.8*j;s.ao*=1.-.7*j;s.g+=v/.02*ss(.022,.012,length(v))*.4;}
  // black water from above, wet and shiny in its middle; soot; the street splashes up
  float a=texture(sN,vec3(w.x*.31,w.y*.13,float(AIRL))).r,b=texture(sN,vec3(w.x*.47+.3,w.y*.21,float(AIRL))).g,q=clamp(a*ss(.35,.6,n.b)+b*ss(.4,.65,n.a),0.,1.),run=ss(.42,.74,texture(dice,vec2(w.x*.13,w.y*.007)).b);
- s.c*=1.9*(1.-.78*q)*(1.-.5*run)*(.55+.90*n.r);s.ro=mix(s.ro,.16,q*.8);s.ro=mix(s.ro,s.ro*.6,run);if(!small)s.c*=1.-.55*ss(2.6+n.g*2.,.0,w.y);
+ s.c*=1.9*(1.-.78*q)*(1.-.5*run)*(.55+.90*n.r);s.ro=mix(s.ro*mix(.52,.72,n.b),.16,q*.8);s.g*=1.35;   // rain: the whole front shines at a flat angle, the relief breaks it
+ s.ro=mix(s.ro,s.ro*.6,run);if(!small)s.c*=1.-.55*ss(2.6+n.g*2.,.0,w.y);
  return s;}`;
 SCAN.FS=`vec3 q=vec3(U,float(la)),al=vec3(0),rm=vec3(.6,0.,1.);bool gives=la==LAMP||la==ROOM||la==FAR;float wet=0.;vec3 n=ng;
- {vec2 wv=abs(ng.x)>.5?W.zy:abs(ng.y)>.5?W.xz:W.xy;Sf s;if(gives||pane){s=ph(U,la);if(gives)s.c*=.25;}
+ {vec2 wv=abs(ng.x)>.5?W.zy:abs(ng.y)>.5?W.xz:W.xy;Sf s;if(gives||pane||mode>.5){s=ph(U,la);if(gives)s.c*=.25;}   // in mirrors the plain picture is enough
   else if(up&&la==ASPH)s=road(W.xz,U,false,wet);else if(up&&la==SLAB)s=road(W.xz,U,true,wet);
   else if(up&&la==PLAS){float x;Sf r=road(W.xz,W.xz/3.,false,x);s=r;float wo=ss(.30,.62,texture(dice,W.xz*.31).r*.55+texture(dice,W.xz*.06).g*.5+(r.h-.5)*.5);s.c=mix(vec3(.32,.31,.28)*(.4+r.h),r.c/max(Ti,vec3(.05)),1.-wo);wet=x;}
-  else s=wall(wv,U,la,small,abs(ng.x));
-  al=(P[2]>.5?s.c:mean[la].rgb)*Ti;if(P[4]>.5)rm=vec3(s.ro,la==RUST?.10:la==SHUT?.30:la==PAINT?.10:0.,s.ao);if(P[3]>.5&&mode<.5){vec2 g=s.g*(1.-ss(60.,170.,d)*.6);n=normalize(ng+t*g.x+b*g.y);}}`;
+  else if(la>=PRO){s=ph(U,la);s.c*=(.55+.9*texture(dice,wv*.21).r)*mix(1.,.45,ss(.35,.0,W.y)*ss(.3,.7,texture(dice,wv*.4).g));s.ro*=mix(1.,.45,clamp(ng.y,0.,1.));}
+  else s=wall(wv,U,la,small,abs(ng.y)>.2?-1.:abs(ng.x));
+  al=(P[2]>.5?s.c:mean[la].rgb)*Ti;if(P[4]>.5)rm=vec3(s.ro,la==RUST?.10:la==SHUT?.30:la==PAINT?.10:la>=PRO?s.h:0.,s.ao);if(P[3]>.5&&mode<.5){vec2 g=s.g*(1.-ss(60.,170.,d)*.6);n=normalize(ng+t*g.x+b*g.y);}}`;
 })();

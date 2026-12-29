@@ -186,7 +186,7 @@ const ST2=new Map();function stone(m){if(!ST2.has(m)){const c=m.clone(),P=n=>X.p
    h.fragmentShader='varying vec3 vRo,vUp;vec2 rG;float rBowl,rFine;'+NOISE.replace('float h3(','float h3(')+`
    // bowls: the nearest place in every cell of a grid, x = height, y = how deep inside
    vec2 crat(vec3 p){vec3 i=floor(p-.5),f=p-i;vec2 o=vec2(0.);for(int k=0;k<8;k++){vec3 g=vec3(float(k&1),float((k>>1)&1),float(k>>2)),c=g+.5+(vec3(h3(i+g),h3(i+g+17.3),h3(i+g+41.7))-.5)*.55;float r=.22+.36*h3(i+g+5.1)*h3(i+g+63.),d=length(f-c)/r;o.x+=r*(d<1.?(d*d-1.)*.55:0.)+r*.24*exp(-pow((d-1.05)*3.6,2.));o.y=max(o.y,1.-smoothstep(.2,1.,d));}return o;}\nfloat crk(vec3 p){return 1.-smoothstep(.0,.045,abs(vn(p*.62+3.)-.5+(vn(p*2.3)-.5)*.16));}
-   float RH(vec3 p,float fw){float l=dot(p,vec3(.32,1.05,.21))*1.7+vn(p*.55)*2.2,s=fract(l);return (smoothstep(.0,.22,s)-smoothstep(.55,1.,s))*.05-crk(p)*.03*smoothstep(.5,.62,vn(p*.4+11.))+crat(p*.62+9.).x*.30*(1.-smoothstep(.25,.7,fw))+(vn(p*1.1)-.5)*.22+(vn(p*3.7)-.5)*.13*(1.-smoothstep(.15,.5,fw));}\n`+h.fragmentShader
+   float RH(vec3 p,float fw){float l=dot(p,vec3(.32,1.05,.21))*1.7+vn(p*.55)*2.2,s=fract(l);return (smoothstep(.0,.22,s)-smoothstep(.55,1.,s))*.018-crk(p)*.03*smoothstep(.5,.62,vn(p*.4+11.))+crat(p*.62+9.).x*.30*(1.-smoothstep(.25,.7,fw))+(vn(p*1.1)-.5)*.22+(vn(p*3.7)-.5)*.13*(1.-smoothstep(.15,.5,fw));}\n`+h.fragmentShader
    .replace('#include <color_fragment>',`#include <color_fragment>
    {float fw=length(fwidth(vRo)),fi=1.-smoothstep(.10,.35,fw);vec2 a=vec2(0.),b=crat(vRo*.62+9.);float ck=crk(vRo);float n1=fb(vRo*.55,4),n2=vn(vRo*3.1),n4=mix(.5,vn(vRo*11.),fi);rFine=n4;rBowl=max(a.y,b.y*.7);
    float h0=RH(vRo,fw);rG=vec2(RH(vRo+dFdx(vRo),fw)-h0,RH(vRo+dFdy(vRo),fw)-h0);

@@ -6,7 +6,7 @@ const srv = http.createServer((q, s) => { const u = decodeURIComponent(q.url.spl
 setTimeout(() => { console.log('stopped after 100 s'); process.exit(1); }, 100000).unref();
 srv.listen(0, async () => { const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), ph = size === 'phone';
   const p = await (await b.newContext(ph ? { viewport: { width: 402, height: 874 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2, userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1' } : { viewport: { width: 1366, height: 768 } })).newPage(); p.on('pageerror', e => console.log('ERROR', e.message));
-  await p.addInitScript(() => { let s = 11; Math.random = () => (s = s * 16807 % 2147483647) / 2147483647; }); await p.clock.install();
+  await p.addInitScript(s => { Math.random = () => (s = s * 16807 % 2147483647) / 2147483647; }, +process.env.SEED || 11); await p.clock.install();
   await p.goto('http://localhost:' + srv.address().port + '/?gfx=' + (ph ? 'medium' : 'high') + '&' + query, { waitUntil: 'domcontentloaded' });
   for (let i = 0; i < 60; i++) { await p.clock.runFor(100); if (await p.evaluate(() => typeof V3 !== 'undefined' && V3.on && V3.glbOK && typeof BF !== 'undefined')) break; await new Promise(r => setTimeout(r, 150)); }
   await p.evaluate(() => { V3.soft = false; V3.pinned = 1; window.__draw = renderFrame; window.renderFrame = renderFrame = () => 0; XWF.gate = () => true; XWF.slower = () => { }; XWF.guard.px = 1; setQuality(V3.q); });

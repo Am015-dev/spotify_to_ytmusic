@@ -10,6 +10,8 @@ All CC0 1.0 (public domain: sale and public copy allowed, no credit needed, give
 | marks.webp, red | https://ambientcg.com/a/Leaking016A | CC0 1.0 | water that ran down walls | rough map turned into a mask |
 | marks.webp, green | https://ambientcg.com/a/Leaking017A | CC0 1.0 | the same, second | the same |
 | marks.webp, blue | https://ambientcg.com/a/AsphaltDamageSet001 | CC0 1.0 | broken places in the road | only its outline |
+| barrier.bin, p-concrete_road_barrier | https://polyhaven.com/a/concrete_road_barrier | CC0 1.0 | barriers in the middle of the road | cut down to two sizes by ../../film/scan-ground/models.mjs; pictures to 512 webp by pack-scan.py |
 
 The other nine pictures (asphalt, dark brick, second concrete, second plaster, painted and rusty sheet, slabs, shutter) are read from `../film/scan-ground/`, sources there.
 Not taken: a manhole cover from the same page (a maker's name is cast into it).
+Hydrant, bin, air unit, switch box, rubbish, cardboard, crate: `../film/scan-ground/props.bin` and its pictures, sources there.

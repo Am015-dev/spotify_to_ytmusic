@@ -72,7 +72,7 @@ if (!/[?&]rivals=0/.test(location.search)) {
     for (const [q, a] of N) if (a > 0 && a < 95 && Math.abs(q.x - s.x) < WID + .25) { const free = a - LEN - .3; cap = Math.min(cap, free < 0 ? q.v - 1 : Math.sqrt(q.v * q.v + 2 * 12 * cls.mul * free)); }
     for (const c of traffic) { if (c.wreck) continue; const a = tdd(c.dist, d); if (a > 0 && a < (v - c.v) * 1.6 + 25 && Math.abs(c.x - x) < c.wid / 2 + 3) { const l = c.x - c.wid / 2 - 3.4, r = c.x + c.wid / 2 + 3.4; x = (Math.abs(l - s.x) < Math.abs(r - s.x) && l > -MARGIN) || r > MARGIN ? l : r; urgent = true; if (a < 14 && Math.abs(c.x - s.x) < c.wid / 2 + 2.2) cap = Math.min(cap, c.v); } }
     const was = x; x = R15_aiXt(s, x); if (x !== was) { D.pass = D.def = null; x = lo > hi ? x : clamp(x, lo, hi); }
-    D.xt = clamp(x, B0[0] + .2, B0[1] - .2); D.cap = Math.max(cap, 6); /* never both waiting for each other */ D.urgent = urgent;
+    if (RV.way) { const w = RV.way(s, x); if (Math.abs(w - x) > .3) urgent = true; x = w; } /* 43-race-fun.js: things on the road */ D.xt = clamp(x, B0[0] + .2, B0[1] - .2); D.cap = Math.max(cap, 6); /* never both waiting for each other */ D.urgent = urgent;
     /* nobody waits: at most 2 percent slower when more than 60 m ahead, never faster */
     if (pl && !pl.finished) { const want = 1 - .02 * clamp((d - pl.dist - 60) / 150, 0, 1); D.pace += clamp(want - D.pace, -.01 * dt, .01 * dt); }
     /* boost: a full tank is spent on a straight, for a pass, to answer one, or when it is brim full */
