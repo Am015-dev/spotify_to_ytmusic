@@ -39,6 +39,8 @@ def tube(p,o,a,X,rows,e=2.1,r0=0):
     k=((np.abs(x)/f)**e+(np.abs(w)/z)**e)**(1/e);d=(k-1)*np.minimum(f,z);return np.maximum(d,np.maximum(T[0,0]-t,t-T[-1,0]))
 def fold(p,pts,r,h):   # a crease (h > 0) or a ridge (h < 0) along a line: add it to a field
     d=path(p,[A(q) for q in pts],[0]*len(pts));return h*np.exp(-(d/r)**2)
+def tuck(p,pts,off,r,h):   # cloth laid over itself: a deep line with a raised edge beside it, so light breaks there like on a plane
+    o=A(off);return fold(p,pts,r*1.2,h*.85)-fold(p,[A(q)+o for q in pts],r*1.6,h*.8)
 def side(p):return p*A(1,1,0)+np.abs(p[:,2:3])*A(0,0,1)   # both sides at once
 # ---------- a man: parts put together
 PAL=[]
@@ -103,7 +105,8 @@ class Man:
         def w(v):
             q=side(v);t=(q-s.S)@s.a;arm=ss(-.035,.055,fT(v)-fA(v))*ss(-.09,.0,t);el=ss(s.ua-.055,s.ua+.055,t);on=(t>.12)&(arm>.5);a=np.where(on,FR,UR);b=np.where(on,UR,CH);k=np.where(on,el,arm);hip=arm<.02;a=np.where(hip,CH,a);b=np.where(hip,HIP,b);k=np.where(hip,ss(.95,1.12,v[:,1]),k);r=v[:,2]>0;return np.where(r,a,MIR[a]),np.where(r,b,MIR[b]),k
         return w
-    def done(s,ao=1.):
+    def done(s,ao=1.,nod=0.):
+        """nod: degrees the head is bent down; he looks at the one he fights, not over him"""
         s.V,s.NN,s.B,s.C,s.O,s.T=[np.concatenate(x) for x in(s.V,s.NN,s.B,s.C,s.O,s.T)];k=np.ones(len(s.V))   # the painted shade in the hollows: what else of him stands close before the skin
         for h,g in((.012,.35),(.035,.35),(.075,.30)):
             P=s.V+s.NN*h;d=np.full(len(P),h)
@@ -111,7 +114,8 @@ class Man:
                 I=np.where(((P>lo-h)&(P<hi+h)).all(1))[0]
                 if len(I):d[I]=np.minimum(d[I],f(P[I]))
             k-=g*np.clip(1-d/h,0,1)*ao
-        s.O=s.O*np.clip(k,.18,1);return s
+        s.O=s.O*np.clip(k,.18,1)
+        k=np.where(s.B[:,0]==HD,s.B[:,2],0.)[:,None];R=rot(-nod);o=A(0,1.53,0);s.V=s.V+k*((s.V-o)@R.T+o-s.V);n=s.NN+k*(s.NN@R.T-s.NN);s.NN=n/(np.linalg.norm(n,axis=1)[:,None]+1e-9);return s
 # ---------- a hand that holds something thick along the arm line, thumb up; open = how far the fingers are stretched
 def hand(m,left=False,open_=0.,g=1.,cover=None):
     a,X,Z=m.a,A(1,0,0),m.Z;W=m.W
@@ -135,14 +139,14 @@ def face(o):
         d=U(d,path(q,[A(-1.2,-3.4,5.5*wi),A(.4,-6.9,5.2*jaw),A(7.3,-10.2,1.5*jaw)],[1.0,1.15,1.1],.8),1.6)                 # jaw line
         d=U(d,egg(p,(7.3,-9.9,0),(1.7*ch,1.5,2.2*jaw)),1.2)                                                                      # chin
         d=U(d,path(q,[A(6.6,-1.3,4.1),A(3.2,-.9,5.7*wi),A(-.8,.1,6.6*wi)],[1.15,1.15,.7],.8),1.4)                               # cheekbone
-        d=cut(d,egg(q,(5.4,-5.0,6.2*wi),(3.2,2.3,1.4+gaunt)),1.6)                                                               # hollow cheek
+        d=cut(d,egg(q,(5.4,-5.0,6.2*wi),(3.4,2.6,1.35+gaunt)),2.6)                                                               # hollow cheek
         d=U(d,path(q,[A(8.0,2.5,.6),A(8.0,3.0,2.8),A(5.6,2.7,5.2)],[.75,1.0,.75],.5),.9)                                          # brow
-        d=cut(d,egg(q,(9.1,.75,3.15),(2.2,1.45,2.1)),.9)                                                                         # eye hollow
+        d=cut(d,egg(q,(9.1,.75,3.15),(2.3,1.55,2.2)),.7)                                                                         # eye hollow
         d=U(d,egg(q,(6.35,.55,3.15),(1.55,1.35,1.75)),.35)                                                                       # lids
         d=cut(d,egg(q,(8.0,.42,3.2),(1.0,.46,1.32),rot(0,-14,-6)),.12)                                                         # open between them
         n=U(cone(p,(8.0,2.1,0),(8.9+1.5*nose,-2.3,0),.62,.88),egg(q,(8.9,-2.75,.95),(1.15,.72,.72)),.55);d=U(d,n,.75)
         d=cut(d,egg(q,(9.4,-3.75,.62),(.7,.42,.36)),.25)
-        d=U(d,egg(p,(7.9,-5.3,0),(1.15,.62,2.3)),.55);d=U(d,egg(p,(7.75,-6.55,0),(1.15,.66,1.9)),.55);d=cut(d,egg(p,(9.1,-5.92,0),(1.3,.17,2.5)),.18);d=cut(d,egg(p,(9.3,-7.95,0),(1.3,.55,1.8)),.6)
+        d=U(d,egg(p,(7.9,-5.3,0),(1.15,.62,2.3)),.55);d=U(d,egg(p,(7.75,-6.55,0),(1.15,.66,1.9)),.55);d=d+.34*np.exp(-((p[:,1]+5.92+.05*p[:,2]**2)/.34)**2-(p[:,2]/2.35)**4)*(p[:,0]>5.5);d=cut(d,egg(p,(9.3,-7.95,0),(1.3,.55,1.8)),.6)
         d=U(d,egg(q,(-1.5,.1,7.0*wi),(1.75,3.0,.75),rot(-10,-16,0)),.45);d=cut(d,egg(q,(-1.1,.3,7.75*wi),(1.05,2.0,.55),rot(-10,-16,0)),.3)   # ear
         d=U(d,path(p,[A(-2.4,-5.,0),A(-3.4,-14.5,0)],[5.2*(.7+.3*jaw),5.8],0),1.6);d=U(d,path(q,[A(-2.6,-3.6,5.),A(1.2,-13.,1.5)],[.9,1.0]),1.4);return d   # neck and its strong cord
     return F

@@ -11,7 +11,7 @@ const SETS = {
   hafen: { ...FRA, wall: ['#1668c4', '#f4f1e8'], air: 'gulls', trees: [C.grn, C.lime], fac: [0xc9563c, 0xb8482f, 0xe8c98c, 0x4c86b8, 0xd9d2c2, 0xe39a3c] },
   fraport: { ...FRA, wall: ['#ffc20a', '#3f434b'], air: 'none', trees: [C.grn, C.lime], fac: [0xe9e6dc, 0xb9c4cc, 0x5fa3cf, 0xd9d2c2, 0xffc94a] },
   sky: { ...FRA, wall: ['#4fa8e0', '#f4f1e8'], air: 'confetti', trees: [C.grn, C.lime], fac: [0x8fc7e8, 0xf0e8d6, 0xe8a0b8, 0xffd56a, 0x9fd08a, 0xc9b0e0] },
-  nord: { ...FRA, wall: ['#2f9a35', '#f4f1e8'], air: 'rain', road: '#5f646c', trees: [C.grn, 0x1f6d34], fac: [0xc9563c, 0xe8c98c, 0xf0e8d6, 0xb8482f, 0x7fb35a] },
+  nord: { ...FRA, wall: ['#2f9a35', '#f4f1e8'], air: 'leaves', road: '#5f646c', trees: [C.grn, 0x1f6d34], fac: [0xc9563c, 0xe8c98c, 0xf0e8d6, 0xb8482f, 0x7fb35a] },
   sachs: { ...FRA, wall: ['#f07018', '#f4f1e8'], air: 'leaves', trees: [C.org, C.red, C.yel], fac: [0xc9563c, 0xf0e8d6, 0xe8c98c, 0x8a5a3a, 0xe39a3c], lawn: '#7da23a' },
   akro: { road: '#8a7a66', wall: ['#e9dcc0', '#c8643c'], air: 'none' }, synt: { wall: ['#1668c4', '#f6f3ec'], air: 'confetti' }, kifi: { wall: ['#e8609f', '#f6f3ec'], air: 'none' }, pana: { road: '#84766a', wall: ['#f1e8d2', '#1668c4'], air: 'embers' },
   fra_ufer: { wall: ['#d01712', '#f4f1e8'], air: 'gulls', open: 1 }, ath_akti: { wall: ['#1668c4', '#f6f3ec'], air: 'gulls', open: 1 } };
