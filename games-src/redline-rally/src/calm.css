@@ -75,3 +75,4 @@
 @media not all and (min-width:900px) and (min-aspect-ratio:5/4){.asks #shown.act b{margin-bottom:88px}}
 #react span.btn{display:grid;place-content:center;text-align:center;max-width:150px!important;margin:auto}
 #react [data-id=boost]{flex-grow:2!important}
+#hand.later .cd.dead{filter:brightness(.5) saturate(.45)}   /* Heat is no card to play */
