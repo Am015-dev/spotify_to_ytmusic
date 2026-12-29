@@ -5,8 +5,8 @@ const SAY = (() => {
   const me = i => i !== undefined && mine(i);
   const car = (c, roof) => c ? (roof ? 'roof ' : 'car ') + c : 'the engine', LOOT = { bag: 'a bag of crumbs', cherry: 'a cherry', tin: 'the Cake Tin' };
   const PLAN = { dash: 'Run one car along. On a roof, up to three.', climb: 'Go up to the roof, or back inside.', pop: 'Shoot a rival in the next car; on a roof, any distance. The cork clogs their hand.', grab: 'Take one piece of loot from your car or roof.', shove: 'Push a raccoon beside you to the next car. They drop loot.', whistle: 'Move the cat, the Inspector, one car. Whoever he catches gets a useless card.' };
-  const AFTER = { inspector: 'Avoid the Inspector\'s roof at the end.', branch: 'Expect roofs swept to the last car.', brake: 'Expect roofs to slide towards the engine.', tin: 'Expect a second Cake Tin afterwards.', uproar: 'End on a roof: tickets inside.', alone: 'End alone by a bag: free.', fine: 'Avoid the Inspector\'s roof at the end.', tip: 'End at the engine: 250 crumbs.' };
-  const HAPPENS = { inspector: 'Watch the Inspector check his own roof.', branch: 'Duck! A low lamp sweeps the roofs.', brake: 'Hold on! A cat on the line.', tin: 'Watch the Inspector find another tin.', uproar: 'Listen: everybody inside wakes up!', alone: 'Look around: who stands alone?', fine: 'Watch the Inspector fine his roof.', tip: 'Look: who rides on the engine?' };   // what the event does, in words
+  const AFTER = { inspector: 'Avoid the Inspector\'s roof at the end.', branch: 'Expect roofs swept to the last car.', brake: 'Expect roofs to slide towards the engine.', tin: 'Expect another Cake Tin after this round.', uproar: 'End on a roof: tickets inside.', alone: 'End alone by a bag: free.', fine: 'Avoid the Inspector\'s roof at the end.', tip: 'End at the engine: 250 crumbs.' };
+  const HAPPENS = { inspector: 'The Inspector tickets everybody on his roof.', branch: 'Duck! A low lamp sweeps the roofs.', brake: 'Hold on! A cat on the line.', tin: 'Watch the Inspector find another tin.', uproar: 'Listen: everybody inside wakes up!', alone: 'Look around: who stands alone?', fine: 'Watch the Inspector fine his roof.', tip: 'Look: who rides on the engine?' };   // what the event does, in words
   const EVENT = {}; CREngine.R.cards.forEach(c => EVENT[c.event] = c.name.replace('Station: ', ''));
   const tell = t => t.replace(/^Watch (the Inspector|the second Cake Tin|\d+ raccoons|\w+)(: | (\w+))/, (_, who, x, v) => who[0].toUpperCase() + who.slice(1) + (v ? ' ' + (/raccoons|swept/.test(who + v) ? v : v === 'do' ? 'does' : v + 's') : x));   // a rival's deed is told, not ordered: "Dimple grabs a cherry"
   const event = L => tell(line(L) || '');
@@ -16,7 +16,7 @@ const SAY = (() => {
       case 'step': return my ? `Run your plan: ${ACT[e.k].name}.` : `${w}: ${ACT[e.k].name}.`;
       case 'dash': return (my ? 'Run' : w + ' run') + ` to ${car(e.to, e.roof)}.`;
       case 'climb': return (my ? 'Climb' : w + ' climb') + (e.roof ? ' onto the roof.' : ' inside.');
-      case 'flee': return my ? 'Caught! You flee from the Inspector.' : `${w} flee from the Inspector.`;
+      case 'flee': if (e.sent && B.length < 2) { const by = me(e.sent.by) ? 'you' : N(e.sent.by), s = /whistle/.test(e.sent.how); return my ? `Caught! ${by} ${s ? 'whistled the cat here' : 'sent you to him'}.` : `Caught! ${by === 'you' ? 'You' : by} ${s ? 'whistled the cat onto' : 'sent'} ${N(i)}${s ? '' : ' to the cat'}.`; } return my ? 'Caught! You flee from the Inspector.' : `${w} flee from the Inspector.`;
       case 'ticket': return my ? 'You get a ticket: one useless card.' : `${w} get ${B.length > 1 ? 'tickets' : 'a ticket'}.`;
       case 'noticket': return 'Skip the tickets: too few are left.';
       case 'grab': return `${my ? 'Grab' : w + ' grab'} ${LOOT[e.k]}.`;
