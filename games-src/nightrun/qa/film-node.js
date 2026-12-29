@@ -1,0 +1,4 @@
+/* The real bodies of the 3D street in plain node: no browser, no card.  const w = require('./film-node.js')();  w.STREETCAST.build('kai') */
+const fs=require('fs'),vm=require('vm'),F=require('path').join(__dirname,'../film/');
+module.exports=(shot=1)=>{const w={location:{search:'?shot=1&look=new&street=new&sky=avenue'},console,URLSearchParams,atob,Image:class{},document:{createElement:()=>({})}};w.setTimeout=()=>0;w.window=w;w.STREETSHOT=shot;vm.createContext(w);
+ for(const f of['city-glsl.js','still-glsl.js','street-motion-data.js','street-blow-data.js','avenue-street-cast.js','street-rag.js','street-keys-men.js','avenue-street-glsl.js','street-body-men.js','street-people-a.js','street-people-b.js','street-big-guard.js','street-big-heavy.js','street-big-bigheavy.js','street-big-sninja.js','street-body-big.js','street-figs-glsl.js'])if(fs.existsSync(F+f))vm.runInContext(fs.readFileSync(F+f,'utf8'),w,{filename:f});return w;};
