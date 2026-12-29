@@ -215,7 +215,9 @@ const PLATED = (() => { 'use strict';
     m.C = C.map((a, i) => a.map(x => x / (q[i] || 1))); m.Cf = new Float32Array(m.C.flat()); m.len = hi[0] - lo[0]; m.box = hi.map((h, k) => h - lo[k]); m.look.hotx = m.look.hotx.map(x => x - c[0]); m.flames = o.flames.map(sh); m.lamps = o.lamps.map(sh); m.OP = new Float32Array(9); m.OC = new Float32Array(9); o.own.map(sh).forEach((w, i) => { m.OP.set(w.slice(0, 3), i * 3); m.OC.set(w.slice(3), i * 3); });
     m.J = new Float32Array(96); m.K = new Float32Array(96); m.A = new Float32Array(96); for (const i in o.move || {}) { const w = o.move[i]; m.J.set([...sh(w.at), MOVE[w.m] || 0], i * 4); m.K.set([w.r || 0, w.a || 0, w.p || 0, w.gone || 0], i * 4); m.A.set([...(w.ax || [0, 1, 0]), w.k || 0], i * 4); } m.solid = [0, n / 9]; m.glass = [n / 9, 0]; m.tris = n / 27; return m; }
   const kept = new WeakMap();
-  function get(gl, kind) { let all = kept.get(gl); if (!all) kept.set(gl, all = {}); if (all[kind]) return all[kind]; const m = all[kind] = build(kind), b = gl.createBuffer(); m.vao = gl.createVertexArray(); gl.bindVertexArray(m.vao); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, m.v, gl.STATIC_DRAW); for (let i = 0; i < 3; i++) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 3, gl.FLOAT, false, 36, i * 12); } gl.bindVertexArray(null); return m; }
+  function get(gl, kind) { let all = kept.get(gl); if (!all) kept.set(gl, all = {}); if (all[kind]) return all[kind]; return all[kind] = up(gl, build(kind)); }
+  // a finished model goes to the card
+  function up(gl, m) { const b = gl.createBuffer(); m.vao = gl.createVertexArray(); gl.bindVertexArray(m.vao); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, m.v, gl.STATIC_DRAW); for (let i = 0; i < 3; i++) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 3, gl.FLOAT, false, 36, i * 12); } gl.bindVertexArray(null); return m; }
 
   /* ---- the material ---- */
   const HEAD = '#version 300 es\nprecision highp float;precision highp int;precision highp sampler2D;precision highp sampler2DShadow;\n';
@@ -223,11 +225,11 @@ const PLATED = (() => { 'use strict';
 centroid out vec3 P,N,W,own;centroid out float ao,edge;flat out int m;flat out float tone;
 vec3 rot(vec3 v,vec3 k,float g){float c=cos(g),s=sin(g);return v*c+cross(k,v)*s+k*dot(k,v)*(1.-c);}
 void main(){m=int(a.x+.5);tone=(a.x-float(m))*2.5;int pt=int(a.y+.05);edge=clamp((a.y-float(pt))*2.5,0.,1.);ao=a.z;P=p;vec3 q=p,k=n;vec4 j=uJ[pt],kk=uK[pt];vec3 ax=uA[pt].xyz;
- if(j.w>.5&&j.w<2.5){float s=T*kk.x+kk.z+sd*6.283,g=j.w<1.5?s:kk.y*sin(s);q=j.xyz+rot(q-j.xyz,ax,g);k=rot(k,ax,g);}
+ if(j.w>.5&&j.w<2.5){float s=T*kk.x+kk.z+sd*6.283,g=j.w<1.5?s:kk.y*sin(s);q=j.xyz+rot(q-j.xyz,ax,g);k=rot(k,ax,g);}else if(j.w>3.5)q+=ax*kk.x;   // 4 = slides along its axis (recoil)
  if(brk>0.){float id=float(pt)+floor(sd*31.);vec3 h=fract(sin(vec3(id,id+1.7,id+3.1)*127.1)*43758.5),c=Cc[pt],z=normalize(h-.48);float g=brk*(1.+5.*h.x);q=c+rot(q-c,z,g);k=rot(k,z,g);q+=(normalize(c+vec3(.01,.02,.01))*(1.5+3.*h.y)+(h-.5)*3.)*(1.-exp(-1.7*brk))*1.2;}
  own=vec3(0);for(int i=0;i<3;i++){vec3 d=OP[i]-q;float e=dot(d,d);own+=OC[i]*(.15+.85*max(dot(k,d)/sqrt(e+1e-4),0.))/(.3+e);}N=M*k;W=pos+M*q*scale;gl_Position=VP*vec4(W,1);}`;
   // c0 paint, c1 second plates, c2 warning colour, g0 the ship's own light, g1 fire of the engine, hotx from where to where the metal is burnt, S0 size of the painted plates
-  const FS = HEAD + `centroid in vec3 P,N,W,own;centroid in float ao,edge;flat in int m;flat in float tone;out vec4 o;uniform mat3 M;uniform mat4 SVP;uniform vec3 eye,LP[6],LC[6],key,kd,c0,c1,c2,g0,g1;uniform vec2 hotx;uniform float T,S0,seed,hit,hero,brk,sq,scale,lift,arm;uniform highp sampler2DShadow SH;
+  const FS = HEAD + `centroid in vec3 P,N,W,own;centroid in float ao,edge;flat in int m;flat in float tone;out vec4 o;uniform mat3 M;uniform mat4 SVP;uniform vec3 eye,LP[6],LC[6],key,kd,c0,c1,c2,g0,g1;uniform vec2 hotx;uniform vec4 WD[4],GF;uniform vec3 GC;uniform float T,S0,seed,hit,hero,brk,sq,scale,lift,arm;uniform highp sampler2DShadow SH;
 uvec3 pcg(uvec3 v){v=v*1664525u+1013904223u;v.x+=v.y*v.z;v.y+=v.z*v.x;v.z+=v.x*v.y;v^=v>>16u;v.x+=v.y*v.z;v.y+=v.z*v.x;v.z+=v.x*v.y;return v;}
 vec3 h33(ivec3 p){return vec3(pcg(uvec3(p))>>8u)/16777216.;}
 vec3 vn(vec3 p){ivec3 i=ivec3(floor(p));vec3 f=fract(p);f=f*f*(3.-2.*f);ivec2 e=ivec2(1,0);return mix(mix(mix(h33(i),h33(i+e.xyy),f.x),mix(h33(i+e.yxy),h33(i+e.xxy),f.x),f.y),mix(mix(h33(i+e.yyx),h33(i+e.xyx),f.x),mix(h33(i+e.yxx),h33(i+e.xxx),f.x),f.y),f.z);}
@@ -263,12 +265,16 @@ void main(){vec3 n=normalize(N),V=normalize(eye-W),gn=abs(normalize(cross(dFdx(P
  else if(m==11){base=vec3(.03);ro=.8;E=g1*(.22+.5*B.r*A.g);}
  else if(m==5){base=vec3(.02);E=g0*(.35+1.1*pow(max(dot(n,V),0.),2.))*(1.+.9*arm);}
  else if(m==6){base=vec3(0);E=mix(g1,vec3(3.2,2.6,2.),.35)*(.75+.5*vn(vec3(P.yz*9.,T*8.)).r);}
+ else if(m==12){base=vec3(.02);E=GC*(.35+.65*pow(max(dot(n,V),0.),2.));}
  else{E=(hero>.5?vec3(3.2,.18,.10):g0)*(.4+.6*smoothstep(-.2,.4,sin(T*6.9+seed*6.28)));}
+ // where my shots landed (own space of the hull, metres; w = when): a dent with a burst rim that glows and cools, scorched round it; the flash lights the plates near it
+ vec3 wl=vec3(0);for(int i=0;i<4;i++){float a=T-WD[i].w;if(WD[i].w<=0.||a<0.||a>7.)continue;vec3 e=P-WD[i].xyz;float d=length(e)*scale,r=.46+.10*(C.r-.5)+.30*(B.g-.5),x=d/r;vec3 u=e/max(length(e),1e-3);float in_=smoothstep(1.05,.75,x),rim=smoothstep(.60,.95,x)*smoothstep(1.45,1.0,x),so=smoothstep(3.2,.8,x+1.2*(B.b-.5)),h=exp(-a*2.1);
+  base*=1.-.86*max(in_,so*.75);me=mix(me,1.,in_);ro=mix(ro,.55,in_);co*=1.-so;bump+=u*(rim*.75-in_*.95);base=mix(base,vec3(.42,.40,.38),rim*.7);E+=(vec3(3.4,1.05,.13)*(in_*(.35+.9*G.r)+rim*.8)*h+vec3(2.6,2.4,2.2)*in_*exp(-a*13.)+vec3(.8,.14,.012)*rim*exp(-a*.9));wl+=vec3(.35,.75,1.9)*exp(-a*20.)*3.2/(.6+d*d);}
  n=normalize(n+M*bump);vec3 kv=dot(kd,kd)>.1?normalize(kd):normalize(vec3(-.58,.72,.38));float nv=max(dot(n,V),.04),aa=ao*(.15+.85*ao)*(1.-.75*jo),kv2=length(fwidth(N));ro=max(ro,min(kv2*.6,.7));vec3 f0=mix(vec3(.045),base,me),df=base*(1.-me*.85),c=vec3(0);
  // one hard light, then the boards of the street as coloured lights, then almost nothing
  float sh=lit(normalize(N)),nl=max(dot(n,kv),0.);sh*=smoothstep(.02,.30,dot(normalize(N),kv));vec3 hv=normalize(kv+V);float nh=max(dot(n,hv),0.),fr=pow(1.-max(dot(hv,V),0.),5.);c+=key*lift*1.6*sh*nl*(df*1.25+(f0+(1.-f0)*fr)*min(D(nh,ro),9.)*.42/(nv*.6+.4)+co*.05*min(D(nh,cr),30.));
  for(int i=0;i<6;i++){vec3 l=LP[i]-W;float d=dot(l,l);l/=sqrt(d);vec3 k=LC[i]/(d+10.)*.55;float e=max(dot(n,l)*.95+.05,0.),g=max(dot(n,normalize(l+V)),0.);c+=k*e*mix(.4,1.,aa)*(df+f0*min(D(g,max(ro,.3)),6.)*.8+co*.05*min(D(g,.2),12.));}
- vec3 r=reflect(-V,n);float F1=pow(1.-nv,5.);c+=env(r,ro)*(f0+(max(vec3(1.-ro),f0)-f0)*F1)*aa*mix(.75,1.35,smoothstep(-.3,.6,n.y))+env(r,cr)*co*(.05+.95*F1)*.8*aa;c+=df*mix(vec3(.034,.024,.020),vec3(.045,.062,.110),n.y*.5+.5)*aa;c+=(df+f0*.4)*own*mix(aa,1.,.3)*.55;
+ vec3 r=reflect(-V,n);float F1=pow(1.-nv,5.);c+=env(r,ro)*(f0+(max(vec3(1.-ro),f0)-f0)*F1)*aa*mix(.75,1.35,smoothstep(-.3,.6,n.y))+env(r,cr)*co*(.05+.95*F1)*.8*aa;c+=df*mix(vec3(.034,.024,.020),vec3(.045,.062,.110),n.y*.5+.5)*aa;c+=(df+f0*.4)*own*mix(aa,1.,.3)*.55;c+=(df+f0*.5+.012)*wl*aa;if(GF.w>0.){vec3 l=GF.xyz-P;float d=dot(l,l);c+=GC*GF.w*(df*2.+f0+.01)*(max(dot(n,M*l/sqrt(d)),0.)*.9+.1)*aa*7./(1.5+d);}
  // edge of light on the side away from the camera, so that the ship stands off the street
  float rim=pow(1.-nv,3.)*smoothstep(-.35,.5,n.y)*(1.-smoothstep(.25,.9,kv2));c+=mix(mix(vec3(1.,.62,.34),vec3(2.6,1.5,.15),sq),vec3(.50,.68,1.),hero)*rim*(.42+.3*hero)*aa*mix(.5,1.,sh);
  if(brk>0.){float z=vn(P*3.+seed*9.).r*.5+vn(P*8.+seed*5.).g*.3+vn(P*21.).b*.2;c=mix(c,c*vec3(.10,.085,.08)+vec3(.012),min(brk*5.,.96));c+=vec3(1.7,.36,.04)*smoothstep(.60,.76,z+.10*exp(-brk*4.))*exp(-brk*.9);E*=1.-min(brk*3.,1.);}
@@ -277,6 +283,8 @@ void main(){vec3 n=normalize(N),V=normalize(eye-W),gn=abs(normalize(cross(dFdx(P
   const KD = [-.58, .72, .38], FIT = { ship: 1, dart: 1.2, drone: 1.2, gunship: 1.15 }, OF = { ship: 'ship', dart: 'dart', drone: 'drone', gunship: 'gunship', 'rich-fk-diver': 'dart', 'rich-drone': 'drone', 'rich-gunship': 'gunship' };
   // a row for AV.hull (actor.js, actor-fleet.js) -> the same row with the plated model; other models pass through
   const row = (gl, a) => { const k = OF[a.m.kind || a.kind]; if (!k) return a; const m = get(gl, k); return { ...a, m, sc: a.sc * a.m.len / m.len * FIT[k] }; };
-  return { get, build, row, VS, FS, KD, FIT, OF, KINDS: Object.keys(SHIPS) };
+  // middle and outward side of every triangle, for the place where a shot lands (avenue-arms.js)
+  const skin = (v, n) => { const o = new Float32Array(n / 27 * 6); for (let i = 0, j = 0; i < n; i += 27, j += 6) for (let k = 0; k < 3; k++) { o[j + k] = (v[i + k] + v[i + 9 + k] + v[i + 18 + k]) / 3; o[j + 3 + k] = v[i + 3 + k]; } return o; };
+  return { get, build, up, skin, Yard, row, VS, FS, KD, FIT, OF, KINDS: Object.keys(SHIPS) };
 })();
 if (typeof module !== 'undefined') module.exports = PLATED;
