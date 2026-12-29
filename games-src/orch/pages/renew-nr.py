@@ -20,3 +20,4 @@ def plain(name, src, extra, sub, back=True):   # a trial page with files of its 
 d = T / 'nightrun-new'; d.mkdir(parents=True, exist_ok=True); subprocess.run(['python3', S / 'nightrun/parts/build.py'], env={**os.environ, 'NR_OUT': str(d / 'index.html')}, check=True)
 h = (d / 'index.html').read_text('utf8'); m = re.search(r'<head(\s[^>]*)?>', h); assert m
 (d / 'index.html').write_text(head(h[:m.end()] + '<base href="../../mainhattan-nightrun/">' + h[m.end():]), 'utf8')
+import subprocess as _s; _s.run(['python3','games-src/orch/pages/fresh.py','nightrun-new'],check=True)
