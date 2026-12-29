@@ -42,6 +42,18 @@ const REACH = () => {
   { P.x = MX; P.y = 270; const e = en('drone', { x: 545, y: 270 }); e.x = 545; e.y = 270; e.gr = 0; out.push(['close-range bonus and repair: reachable against the front row', RWD.close({}, e) > 0, 'bonus ' + RWD.close({}, e).toFixed(2)]);
     P.x = 100; out.push(['close-range bonus: none from the back of the field', RWD.close({}, e) === 0, '']); }
   { const l = []; for (const L of [1, 5]) { const e = en('drone', { x: 545, y: 270 }); e.hp = e.max = 999; e.gr = 0; e.x = 545; e.y = 270; G.en = [e]; P.x = MX; P.y = 270; const eq0 = WP.eq.slice(), l0 = WP.lvOf; WP.eq = ['flame', null]; WP.lvOf = () => L; WPX.upd(.2); if (e.hp >= 999) l.push('flame L' + L + ' does not reach'); e.hp = 999; WP.arcZap(L); if (e.hp >= 999) l.push('lightning L' + L + ' does not reach (d ' + Math.hypot(e.x - P.x, e.y - P.y).toFixed(0) + ', foe ' + e.x + ' hp ' + e.hp + ')'); WP.eq = eq0; WP.lvOf = l0; } G.en = []; bad('short weapons (flame, lightning) reach the front row from the front', l); }
+  // 6. every warning and every place to fly to is drawn in the deep view (the flat layer goes onto nothing there)
+  { const l = []; let n = 0; const real = ctx, at = FILMV.at, rec = { save() { }, restore() { }, beginPath() { }, closePath() { }, moveTo() { }, lineTo() { }, setLineDash() { }, fillText() { }, stroke() { n++; }, fill() { n++; } };
+    const seen = (name, set) => { m.abort(); m.startStory(2); G.en = []; const undo = set(); n = 0; ctx = rec; FILMV.at = (x, y) => [x, y]; try { DRAW.ground(1); } finally { ctx = real; FILMV.at = at; } if (!n) l.push(name); if (undo) undo(); };
+    seen('flight school ring', () => { m.abort(); startTut(); for (let i = 0; i < 90; i++) m.step(1 / 60); return () => m.abort(); });
+    seen('edge warning', () => { WARN.push({ kind: 'rain', x: 200, b: m.G.bp }); return () => { WARN.length = 0; }; });
+    seen('flanker tell', () => { FLK.tells.push({ k: 'diver', x: 200, t: .5 }); return () => { FLK.tells = []; }; });
+    seen('anti-camp tell', () => { AC.tells = [{ k: 'rear', y: 200, n: 1, t: .5 }]; return () => { AC.tells = []; }; });
+    seen('static beam', () => { STILL.beam = { y: 200, n: 2, fire: 0 }; return () => { STILL.beam = null; }; });
+    seen('crossfire column', () => { LEG.ln = { m: { x: 200, t: .5 }, t: 0, cd: 0 }; const a = LEG.act; LEG.act = () => true; return () => { LEG.ln = null; LEG.act = a; }; });
+    seen('boss signal rings', () => { m.G.boss = { bmG: { rings: [{ x: 200, y: 200, ok: 0 }] } }; return () => { m.G.boss = null; }; });
+    seen('ram line', () => { m.G.en = [{ al: { ph: 'tell', gx: 100, gy: 200 }, x: 600, y: 100 }]; return () => { m.G.en = []; }; });
+    bad('warnings and places are drawn in the deep view', l); }
   return out;
 };
 
