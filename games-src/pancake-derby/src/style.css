@@ -118,10 +118,12 @@ body[data-scr=title] :is(#top,#dock){visibility:hidden}body:not([data-scr=title]
 body:has(#spots .spot) #say{pointer-events:none}
 /* the smaller moves stand beside each other, each with what it does */
 #row2 .ln small{display:flex;align-items:center;gap:2px}
-#dock #row2{display:flex;gap:8px;justify-content:center}#dock #row2 .ln{flex:0 1 180px;min-width:0;padding:0 6px;font-size:16px;line-height:1.05;white-space:nowrap;display:grid;place-content:center;justify-items:center}#row2 .ln small{font-size:12.5px;opacity:.92}#dock #row2 .ln.re{flex:0 0 46px}.ln svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#dock #row2{display:flex;gap:8px;justify-content:center}#dock #row2 .ln{flex:0 1 180px;min-width:0;padding:0 6px;font-size:16px;line-height:1.05;white-space:nowrap;display:grid;place-content:center;justify-items:center}#row2 .ln small{font-size:12.5px;opacity:.92}#dock #row2 .ln.re{flex:0 0 52px}.ln.re svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 /* "More moves": a small plate of the griddle's iron (real/blend/props.py plank-2) */
 [data-look=real] #dock .ln{background:url(art/real/plank-2.webp) center/100% 100% no-repeat;box-shadow:none;border-radius:9px;filter:drop-shadow(3px 5px 5px #000a);text-shadow:0 1px 2px #000}
 [data-look=real] .logo p{background:#1c1512c4;border-radius:10px;padding:5px 12px;margin-top:4px}
 [data-look=real] #dock .bt em{font-style:normal;font-size:.72em}
 
 .slip u{position:absolute;left:5px;top:4px;font-size:13px;text-decoration:none;color:#fff3da;background:#4a270e;border-radius:6px;padding:1px 4px}#row2 .ln small .f{width:20px;height:20px;flex:none}.stay{color:var(--soft);font-size:17px}.sum .it .f+.f{margin-left:-6px}
+/* what everybody has bet on this leg hangs under the score */
+#seats .tok{position:relative}#seats .tok s{position:absolute;top:100%;left:0;right:0;margin:1px auto 0;width:max-content;display:flex;padding:1px 3px;border-radius:0 0 8px 8px;background:#171412d9}#seats .tok s .f{width:17px;height:17px;margin:0 -2px}
