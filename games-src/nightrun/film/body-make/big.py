@@ -3,6 +3,8 @@ Bones, places and reach are those of street-body-big.js; only the shape is new. 
 import sys,json,base64,os
 import sculpt
 from sculpt import *
+import real
+from real import lump as lump_
 import people as M4   # trousers, boots, coat and face of the four men: used, not changed
 X,Y,Z3=A(1,0,0),A(0,1,0),A(0,0,1)
 CLOTH,LEATHER,HARD,SKIN,HAIR,RUBBER,METAL,LIGHT,EYE,GLASS=range(10)
@@ -119,7 +121,7 @@ def guard():
     for s in(1,-1):sheet([(s*.12,-.186),(s*.12,.186),(s*.555,.186),(s*.61,.13),(s*.61,-.13),(s*.555,-.186)],.001,(84,176,236),GLASS)
     ht=lambda p:(lambda q:both(both(np.abs(q[:,0])-.030,np.abs(q[:,1])-.125,.010),both(np.abs(q[:,2])-.225,(np.abs(q[:,1])+np.abs(q[:,2]))*.707-.215,.004),.012)+groove(np.maximum(np.abs(q[:,1])/.085,np.abs(q[:,2])/.165)*.1-.1,.006,.008)*(q[:,0]>0))(p-c)
     m.add('heart',ht,c-A(.05,.15,.25),c+A(.05,.15,.25),.0095,420,of,BLUE,HARD,shade=False);m.line(ht,[c+A(.03,y,z) for y,z in((-.072,-.150),(-.072,.150),(.072,.150),(.072,-.150))],.0055,of,PINK,closed=True,step=.05)
-    m.add('grip',lambda p:box(p,c+A(-.055,0,0),(.045,.028,.030),None,.012),c-A(.12,.04,.04),c+A(0,.04,.04),.010,70,of,DARK,HARD,shade=False);return m.done()
+    m.add('grip',lambda p:box(p,c+A(-.055,0,0),(.045,.028,.030),None,.012),c-A(.12,.04,.04),c+A(0,.04,.04),.010,70,of,DARK,HARD,shade=False);real.dress(m,31,((34,40,54),(10,12,18),(120,130,146)),13,5,20);return m.done()
 # ---------------------------------------------------------------- the hound: one lean mass of muscle and cable, few big rusty plates
 def lx(p,rows,e=2.2):return loft(p[:,[1,0,2]],rows,e)   # a body along x. rows: x, middle height, up, down, half width
 def shound():
@@ -189,20 +191,23 @@ def shound():
         m.add('paw',paw,A(o[0]-.06,0,-o[2]-.08),A(o[0]+.15,.16,o[2]+.08),.0078,520,(lambda b,k:lambda v:(np.where(v[:,2]>0,b,DOGM[b]),np.where(v[:,2]>0,k,DOGM[k]),1-ss(.075,.115,v[:,1])))(b,k),RUS2,HARD)
         for s in(1,-1):
             for z,l in((-.040,.088),(-.014,.108),(.014,.108),(.040,.088)):fang(A(o[0]+l+.010,.024,(o[2]+z*1.05)*s),A(1,-.52,0),.036,.0085,b if s>0 else DOGM[b]);m.C[-1][:]=m.col((168,160,148),HARD)
-    m.add('tail',lambda p:path(p,[A(-.38,.76,0),A(-.50,.76,0),A(-.62,.70,0),A(-.74,.72,0)],[.032,.020,.014,.007],.01),(-.78,.66,-.05),(-.34,.82,.05),.0085,170,lambda v:(16,0,ss(-.40,-.47,v[:,0])),CAB,RUBBER);return m.done()
+    m.add('tail',lambda p:path(p,[A(-.38,.76,0),A(-.50,.76,0),A(-.62,.70,0),A(-.74,.72,0)],[.032,.020,.014,.007],.01),(-.78,.66,-.05),(-.34,.82,.05),.0085,170,lambda v:(16,0,ss(-.40,-.47,v[:,0])),CAB,RUBBER);real.dress(m,34,((40,36,38),(12,10,10),(130,118,104)),10,4,22);return m.done()
 # ---------------------------------------------------------------- the bruiser: a barrel of a man, one arm is a machine
 def heavy():
     m=Man(.315,.135,.34,.42);VEST=(72,44,82);VES2=(46,32,56);PANT=(46,46,52);BOOT=(34,32,38);STEEL=(76,86,92);DARK=(44,48,54);SK=(196,142,116);T_=(64,238,226);a=m.a;U0=m.ua
     J,K,N=m.J,m.K,m.N;a1=nrm(K-J)
     def fo(p):q=side(p);return fold(q,[(.13,.82,.05),(.13,.78,.14),(.05,.75,.24)],.018,.010)+fold(q,[K+A(.0,.13,-.1),K+A(.12,.11,0),K+A(.02,.10,.11)],.016,.010)+fold(q,[K+A(-.11,.03,-.06),K+A(-.12,.02,.04),K+A(-.02,.0,.11)],.015,.013)
     th=[(-.04,.12,.15,.10),(.10,.150,.158,.128),(.28,.138,.140,.124),(.45,.112,.110,.106)];sh=[(-.03,.11,.10,.10),(.08,.104,.106,.100),(.16,.112,.120,.108),(.20,.100,.108,.096),(.24,.09,.10,.09)]
-    F=lambda p:U(U(tube(side(p),J,a1,X,th),tube(side(p),K,nrm(N-K),X,sh),.04),loft(p,[(.78,0,.08,.09,.12),(.86,0,.180,.180,.235),(.96,0,.200,.185,.250),(1.06,0,.19,.17,.24)],2.4),.05)+fo(p);m.add('pants',F,(-.25,.22,-.36),(.26,1.08,.36),.0125,1500,m.legw,PANT,CLOTH)
+    F=lambda p:U(U(tube(side(p),J,a1,X,th),tube(side(p),K,nrm(N-K),X,sh),.04),loft(p,[(.78,0,.08,.09,.12),(.86,0,.180,.180,.235),(.96,0,.200,.185,.250),(1.06,0,.19,.17,.24)],2.4),.05);C1=real.Folds();RR=lambda t:.12
+    for s in(1,-1):
+        M=A(1,1,s);b1,b2=a1*M,nrm(N-K)*M;real.round_tube(C1,J*M,b1,X,RR,[(.12,.05,4,10,60,70,.12,.017,.012),(.13,.06,4,185,50,80,.12,.017,.014),(.28,.09,5,60,170,60,.14,.017,.010),(.40,.05,4,180,70,75,.10,.015,.012)],50+s,s);real.round_tube(C1,K*M,b2,X,RR,[(-.005,.05,4,180,60,95,.08,.014,.014),(.09,.05,5,60,180,85,.09,.015,.013),(.17,.03,5,200,180,95,.05,.012,.013)],54+s,s)
+    F1=F;real.snap(C1,F1);F=lambda p:(lambda d:d+np.where(np.abs(d)<.06,C1(p)+lump_(p,8,51)*.003,0))(F1(p));m.add('pants',F,(-.25,.22,-.36),(.26,1.08,.36),.0105,3300,m.legw,PANT,CLOTH)
     big_boots(m,BOOT,(14,14,17),1.62,.31,760);kp=lambda p:(lambda q:facet(box(q,K+A(.088,.0,0),(.042,.078,.076),rot(3),.024),q-K,(1,.0,.8),.148,.010)+groove(q[:,1]-K[1]+.030,.007,.008))(side(p));m.add('pad',kp,(.02,.38,-.27),(.16,.62,.27),.010,340,bone(SR),(66,62,78),HARD)
     bag=lambda p:(lambda q:U(box(q,J+A(-.01,-.20,.145),(.075,.095,.034),rot(3),.018),box(q,J+A(-.01,-.125,.150),(.080,.030,.038),rot(3),.010),.005))(side(p));m.add('cargo',bag,(-.12,.58,-.34),(.10,.86,.34),.0105,360,bone(TR),(54,54,60),CLOTH)
     C=[(.93,.02,.226,.190,.262),(1.00,.034,.272,.205,.286),(1.12,.044,.300,.216,.306),(1.26,.036,.290,.230,.326),(1.40,.006,.245,.236,.326),(1.49,-.018,.185,.205,.272),(1.54,-.022,.13,.16,.20)]
     def vest(p):   # belly plate, breast plate, sides
-        q=side(p);d=loft(p,C,2.7);d=facet(d,q,(1,.50,.40),.880,.018);fr=ss(.04,.10,q[:,0]);w=ss(.215,.195,q[:,2])*fr;d-=.012*w;d+=fr*groove(q[:,1]-1.235-.18*np.maximum(q[:,2]-.10,0),.012,.022)+groove(q[:,2]-.215,.010,.014)*fr+(1-fr)*groove(q[:,2]-.10,.012,.012);return d
-    m.add('vest',vest,(-.27,.92,-.36),(.37,1.56,.36),.0125,1500,m.one(CH),VEST,LEATHER)
+        q=side(p);d=loft(p,C,2.7);d=facet(d,q,(1,.50,.40),.880,.018);fr=ss(.04,.10,q[:,0]);w=ss(.215,.195,q[:,2])*fr;d-=.012*w;d+=fr*groove(q[:,1]-1.235-.18*np.maximum(q[:,2]-.10,0),.012,.022)+groove(q[:,2]-.215,.010,.014)*fr+(1-fr)*groove(q[:,2]-.10,.012,.012);return d+lump_(p,7,52)*.004+lump_(p,19,53)*.0018+real.press(p,[(-.2,1.5,.15),(-.24,1.3,.15),(-.24,1.1,.15)],.026,.007)*0+groove((q[:,1]-1.0)%.095-.0475,.008,.006)*(1-fr)*(q[:,1]>1.0)
+    m.add('vest',vest,(-.27,.92,-.36),(.37,1.56,.36),.0115,2300,m.one(CH),VEST,LEATHER)
     st=lambda p:(lambda q:np.maximum(vest(p)-.012,np.abs(q[:,2]-.150-.10*(1.40-q[:,1])*0)-.024))(side(p));m.add('strap',lambda p:both(st(p),slab(p[:,1],1.10,1.50),.004),(-.30,1.08,-.20),(.38,1.52,.20),.0115,520,m.one(CH),(36,34,40),LEATHER)
     po=[(.332,1.070,.072),(.300,1.070,.180)];pf=lambda p:(lambda q:np.minimum.reduce([U(box(q,A(c),(.040,.068,.048),None,.018),box(q,A(c)+A(.004,.040,0),(.043,.028,.052),None,.010),.004) for c in po]))(side(p));m.add('pouch',pf,(.20,.98,-.26),(.38,1.17,.26),.0095,560,m.one(CH),(60,54,62),LEATHER)
     bl=lambda p:both(loft(p,[(.85,.01,.222,.200,.266),(1.0,.01,.222,.200,.266)],2.6),slab(p[:,1],.890,.940),.008);m.add('belt',bl,(-.22,.87,-.29),(.25,.96,.29),.0115,240,m.one(HIP),(36,33,36),LEATHER);m.plate('buckle',[(-.040,-.028),(.040,-.028),(.040,.028),(-.040,.028)],(.236,.915,0),Z3,Y,.010,m.one(HIP),(120,124,130),METAL,edge=.12)
@@ -211,15 +216,15 @@ def heavy():
         t=np.arctan2(np.abs(p[:,2]),p[:,0]+.02);y=p[:,1]-1.44;r=np.hypot((p[:,0]+.02)*.98,p[:,2]*.92);top=.125+.080*ss(.6,2.3,t);d=np.abs(r-(.178+.34*np.clip(y,0,.2)))-(.017+.05*np.clip(y-.09,0,.05));return np.maximum(both(d,slab(y,-.02,top),.010),(.50-1.6*y*0-t)*.17)
     m.add('collar',col,(-.33,1.40,-.33),(.28,1.68,.33),.0115,900,m.one(CH),VES2,LEATHER)
     # head: small, sunk between the shoulders
-    c=(.040,1.660,0);f,H,F0=M4.head(m,dict(jaw=1.22,chin=1.35,nose=1.25,wide=1.08,gaunt=.8,browup=-.45),SK,1500,1.02,c,brow=(40,32,30),iris=(60,60,60),stub=.30);c_=A(c)
+    c=(.040,1.660,0);f,H,F0=real.visage(m,dict(jaw=1.24,chin=1.25,nose=1.25,wide=1.06,gaunt=.5,age=1.,browup=-.35,browt=1.4),SK,2600,1.02,c=c,brow=(40,32,30),iris=(60,60,60),stub=.30);c_=A(c)
     ha=H(lambda p:np.maximum(egg(p,(-1.3,3.4,0),(9.85,8.9,7.85)),np.maximum(-1.6-p[:,1],np.maximum(p[:,0]-5.6+.0*p[:,1],(p[:,0]-.4-.9*(p[:,1]-2.0))))));m.add('hair',ha,c_+A(-.13,-.04,-.10),c_+A(.09,.14,.10),.0075,300,m.one(HD),(44,38,38),HAIR)
     gl=H(lambda p:both(loft(p,[(-.6,-.6,9.9,9.,7.9),(2.2,-.6,10.2,9.,7.9)],2.5),np.maximum(slab(p[:,1],-.75,2.1),2.4-p[:,0]),.25));m.add('goggle',gl,c_+A(.01,-.02,-.10),c_+A(.12,.04,.10),.0062,260,m.one(HD),(30,34,40),HARD)
     for s in(1,-1):e=H(lambda p,s=s:both(loft(p,[(-.6,-.6,10.15,9.,8.1),(2.2,-.6,10.45,9.,8.1)],2.5),np.maximum(slab(p[:,1],-.05,1.45),np.maximum(4.0-p[:,0],np.abs(p[:,2]*s-3.6)-2.2)),.1));m.add('lens',e,c_+A(.03,-.012,.036*s-.045),c_+A(.12,.03,.036*s+.045),.0045,110,m.one(HD),T_,LIGHT,shade=False)
     disc(m,'ear',c_+A(-.012,.006,.080),Z3,.030,.014,HD,(84,90,98),n=80)
     # left arm: cloth and a glove
-    at=lambda t,x,o:m.S+a*t+X*x+m.Z*o;L=lambda p:tube(p*A(1,1,-1),m.S,a,X,[(-.02,.105,.105,.100),(.10,.108,.110,.102),(.22,.095,.096,.090),(U0,.080,.082,.078),(U0+.10,.086,.088,.082),(U0+.34,.060,.062,.058),(U0+.39,.05,.05,.05)])+fold(p*A(1,1,-1),[at(U0-.03,.09,-.03),at(U0-.01,.05,.08)],.015,.012)+fold(p*A(1,1,-1),[at(U0+.04,.09,-.03),at(U0+.03,.05,.08)],.015,.010)
+    at=lambda t,x,o:m.S+a*t+X*x+m.Z*o;C2=real.Folds();real.round_tube(C2,m.S*A(1,1,-1),a*A(1,1,-1),X,lambda t:.088 if t<U0+.15 else .07,[(.16,.06,4,20,150,80,.09,.014,.012),(U0,.06,6,0,60,100,.05,.012,.013),(U0+.20,.08,6,60,180,80,.08,.013,.011),(U0+.32,.03,4,200,180,110,.03,.010,.010)],56,-1);L=lambda p:tube(p*A(1,1,-1),m.S,a,X,[(-.02,.105,.105,.100),(.10,.108,.110,.102),(.22,.095,.096,.090),(U0,.080,.082,.078),(U0+.10,.086,.088,.082),(U0+.34,.060,.062,.058),(U0+.39,.05,.05,.05)])+fold(p*A(1,1,-1),[at(U0-.03,.09,-.03),at(U0-.01,.05,.08)],.015,.012)+fold(p*A(1,1,-1),[at(U0+.04,.09,-.03),at(U0+.03,.05,.08)],.015,.010)+C2(p)+lump_(p,9,55)*.003
     def aw(v):t=(v*A(1,1,-1)-m.S)@a;return FL,UL,ss(U0-.05,U0+.05,t)
-    o=m.W*A(1,1,-1);m.add('sleeve',L,(-.14,o[1]-.05,o[2]-.10),(.14,1.56,-.18),.0115,460,aw,PANT,CLOTH);sp=lambda p:(lambda q:both(both(egg(q,m.S+A(0,.010,.020),(.155,.145,.138)),(q-m.S)@a-.085,.012),-((q-m.S)@m.Z+.10),.01))(p*A(1,1,-1));m.add('shoulder',sp,(-.19,1.24,-.50),(.19,1.60,-.18),.0115,360,m.one(UL),VEST,LEATHER)
+    o=m.W*A(1,1,-1);m.add('sleeve',L,(-.14,o[1]-.05,o[2]-.10),(.14,1.56,-.18),.0100,1300,aw,PANT,CLOTH);sp=lambda p:(lambda q:both(both(egg(q,m.S+A(0,.010,.020),(.155,.145,.138)),(q-m.S)@a-.085,.012),-((q-m.S)@m.Z+.10),.01))(p*A(1,1,-1));m.add('shoulder',sp,(-.19,1.24,-.50),(.19,1.60,-.18),.0115,360,m.one(UL),VEST,LEATHER)
     fists(m,(34,33,38),1.45,470,sides=(1,))
     # right arm: the machine
     def ball_(p):t,x,o=arm(m,p);d=egg(p,m.S+A(0,.020,.040),(.205,.195,.185));d=facet(d,p,(0,1,.55),1.492,.014);d=facet(d,p,(1,.6,.35),1.052,.014);d=facet(d,p,(-1,.6,.35),1.052,.014);return both(both(d,t-.120,.014),-(o+.12),.01)+groove(t-.066,.008,.012)
@@ -233,7 +238,7 @@ def heavy():
     c1=m.S+a*(U0+.215);fr=nrm(X+a*.16)   # the same light seen from the front
     for k,col,mt,d in((1.22,(22,26,30),HARD,.139),(1.,(40,196,190),LIGHT,.144)):m.plate('core',[(-.070*k,-.052*k),(.058*k,-.052*k),(.074*k,-.030*k),(.074*k,.052*k),(-.055*k,.052*k),(-.070*k,.034*k)],c1+X*d-a*0,a-X*.16,m.Z,.006,m.one(FR),col,mt,edge=.06)
     fists(m,(70,80,86),2.35,760,HARD,(0,),0.,(0,));m.add('wrist',lambda p:cone(p,at(U0+.36,0,0),at(U0+.45,0,0),.062,.066),m.W-.14,m.W+.14,.012,100,m.one(HR),DARK,HARD)
-    return m.done()
+    real.dress(m,32,((44,44,48),(12,12,14),(134,126,116)),8,3,24);return m.done()
 # ---------------------------------------------------------------- the big one at the end of the street: horns, gold, red plates, a cape and a broad blade
 def bigheavy():
     m=Man(.315,.135,.34,.36);RED=(118,20,30);GOLD=(158,106,42);BLK=(28,34,38);CAPE=(30,42,44);SUIT=(24,24,28);a=m.a;U0=m.ua;J,K,N=m.J,m.K,m.N;a1=nrm(K-J);at=lambda t,x,o:m.S+a*t+X*x+m.Z*o
@@ -278,15 +283,15 @@ def bigheavy():
     m.add('cape',cape,(-.62,.12,-.44),(.10,1.56,.44),.0140,1000,lambda v:(CH,HIP,ss(.75,1.25,v[:,1])),CAPE,CLOTH)
     # blade
     h=m.W+a*.085;m.plate('weapon',[(.115,-.050),(.62,-.062),(.88,.030),(.74,.066),(.115,.058)],h,a,X,.013,m.one(HR),(232,176,64),METAL,edge=.20);m.plate('weapon',[(.13,-.014),(.52,-.018),(.56,.006),(.52,.022),(.13,.022)],h,a,X,.0145,m.one(HR),(92,66,30),METAL,edge=.05)
-    m.plate('grip',[(.085,-.100),(.118,-.085),(.118,.085),(.085,.100),(.070,.05),(.070,-.05)],h,a,X,.024,m.one(HR),GOLD,HARD,edge=.12);m.add('grip',lambda p:np.minimum(cone(p,h-a*.17,h+a*.08,.020,.020),ball(p,h-a*.18,.032)),h+A(-.05,-.10,-.20),h+A(.05,.20,.12),.0105,120,m.one(HR),(56,46,34),LEATHER,shade=False);return m.done()
+    m.plate('grip',[(.085,-.100),(.118,-.085),(.118,.085),(.085,.100),(.070,.05),(.070,-.05)],h,a,X,.024,m.one(HR),GOLD,HARD,edge=.12);m.add('grip',lambda p:np.minimum(cone(p,h-a*.17,h+a*.08,.020,.020),ball(p,h-a*.18,.032)),h+A(-.05,-.10,-.20),h+A(.05,.20,.12),.0105,120,m.one(HR),(56,46,34),LEATHER,shade=False);real.dress(m,33,((44,40,38),(14,10,10),(150,132,96)),12,4,24);return m.done()
 # ---------------------------------------------------------------- the ninja: all line, a slit of light, the long blade
 def sninja():
     m=Man(.205,.100,.28,.26);CL=(44,48,48);PL=(58,64,70);PL2=(40,44,50);DK=(22,24,28);PUR=(226,60,255);a=m.a;U0=m.ua;at=lambda t,x,o:m.S+a*t+X*x+m.Z*o;J,K,N=m.J,m.K,m.N;a1=nrm(K-J)
-    M4.trousers(m,(48,50,48),None,1.0,.006,1300);M4.boots(m,DK,(12,12,15),.34,.98,620)
+    real.breeches(m,(48,50,48),3300,42,1.0,.006);real.laced(m,DK,(12,12,15),1000,.34,.98,(40,42,48))
     kp=lambda p:facet(box(side(p),K+A(.050,.006,0),(.028,.074,.050),rot(4),.014),side(p)-K,(1,0,.9),.090,.006);m.add('pad',kp,(-.02,.40,-.20),(.12,.62,.20),.0085,240,bone(SR),PL,HARD)
     sg=lambda p:(lambda q:facet(both(both(tube(q,K,nrm(N-K),X,[(.0,.066,.066,.062),(.10,.068,.074,.066),(.24,.056,.062,.054),(.34,.054,.056,.052)],2.4)-.010,slab(p[:,1]-.3*np.maximum(q[:,0],0),.185,.400),.010),-(q[:,0]+.030),.008),q-A(0,0,N[2]),(1,0,.75),.078,.006))(side(p));m.add('shin',sg,(-.06,.16,-.21),(.12,.46,.21),.0085,360,bone(SR),PL2,HARD)
     tr=[(.950,0,.104,.106,.146),(.970,0,.114,.114,.156),(1.02,.002,.112,.108,.150),(1.10,.004,.108,.102,.144),(1.20,.006,.120,.110,.162),(1.32,.004,.128,.120,.184),(1.40,-.004,.112,.116,.178),(1.45,-.012,.090,.102,.136),(1.49,-.014,.078,.088,.094),(1.515,-.014,.072,.080,.082)];sl=[(0,.070,.072,.066),(.07,.068,.070,.065),(.16,.060,.061,.058),(.25,.053,.055,.052),(.30,.052,.052,.050),(.38,.049,.050,.047),(.46,.041,.042,.040),(.50,.036,.036,.035),(.515,.03,.03,.03)]
-    F=M4.coat(m,CL,tr,sl,1700);hem=lambda v:(CH,HIP,.0);M4.band(m,lambda p:loft(p,[(.90,0,.118,.120,.160),(1.0,0,.118,.120,.160)],2.35),'belt',.945,.990,0,DK,LEATHER,hem);m.plate('buckle',[(-.026,-.020),(.026,-.020),(.026,.020),(-.026,.020)],(.121,.968,0),Z3,Y,.008,m.one(HIP),(110,116,124),METAL,edge=.15)
+    F=real.jacket(m,CL,tr,sl,4200,43,heavy=1.25);hem=lambda v:(CH,HIP,.0);M4.band(m,lambda p:loft(p,[(.90,0,.118,.120,.160),(1.0,0,.118,.120,.160)],2.35),'belt',.945,.990,0,DK,LEATHER,hem);m.plate('buckle',[(-.026,-.020),(.026,-.020),(.026,.020),(-.026,.020)],(.121,.968,0),Z3,Y,.008,m.one(HIP),(110,116,124),METAL,edge=.15)
     br=lambda p:(lambda q:both(both(facet(loft(p,tr,2.35)-.017,q,(1,.35,.35),.590,.010),slab(q[:,1]-.35*np.maximum(q[:,2]-.02,0)*-.3,1.235,1.425),.010),np.maximum(.03-q[:,0],q[:,2]-.158+.55*(1.41-q[:,1])),.010)+groove(p[:,2],.007,.012))(side(p));m.add('breast',br,(-.0,1.20,-.19),(.18,1.45,.19),.0085,460,m.one(CH),PL,HARD)
     for y0,y1 in((1.165,1.222),(1.095,1.152)):m.add('breast',lambda p,y0=y0,y1=y1:both(both(loft(p,tr,2.35)-.013,slab(p[:,1]-.25*np.abs(p[:,2]),y0,y1),.006),np.maximum(.03-p[:,0],np.abs(p[:,2])-.095),.008),(.0,1.08,-.12),(.17,1.27,.12),.0085,170,m.one(CH),PL2,HARD)
     sp=lambda p:(lambda t,x,o:facet(both(both(m.fA(p)-.017,slab(t+.25*np.abs(x),-.03,.105),.010),-(o-.005),.008),side(p)-m.S,(0,.6,1),.092,.008))(*arm(m,p));m.add('shoulder',sp,(-.11,1.27,-.38),(.11,1.53,.38),.0085,380,bone(UR),PL,HARD)
@@ -312,7 +317,7 @@ def sninja():
     h=m.W+a*.055;n=9;up=[];lo=[]
     for i in range(n):u=i/(n-1);x=.145+.90*u;b_=.075*u**2.1;up.append((x,b_+.016-.004*u));lo.append((x,b_-.018+.004*u))
     V=lo[:-1]+[(1.06,.088)]+up[::-1][1:];m.plate('weapon',V,h,a,X,.0062,m.one(HR),(196,206,216),METAL,edge=.0,taper=lambda x,y:.9)
-    m.plate('grip',[(.132,-.042),(.146,-.042),(.146,.042),(.132,.042)],h,a,X,.030,m.one(HR),(96,88,70),HARD,edge=.15);m.add('grip',lambda p:cone(p,h-a*.12,h+a*.135,.0165,.0165)+.002*np.sin(((p-h)@a)*190),h+A(-.04,-.16,-.12),h+A(.04,.14,.13),.0075,170,m.one(HR),(40,34,46),LEATHER,shade=False);return m.done()
+    m.plate('grip',[(.132,-.042),(.146,-.042),(.146,.042),(.132,.042)],h,a,X,.030,m.one(HR),(96,88,70),HARD,edge=.15);m.add('grip',lambda p:cone(p,h-a*.12,h+a*.135,.0165,.0165)+.002*np.sin(((p-h)@a)*190),h+A(-.04,-.16,-.12),h+A(.04,.14,.13),.0075,170,m.one(HR),(40,34,46),LEATHER,shade=False);real.dress(m,35,((36,38,44),(10,10,13),(120,126,136)),4,2,12);return m.done()
 FOE=dict(guard=guard,shound=shound,heavy=heavy,bigheavy=bigheavy,sninja=sninja)
 def dog_stance(m,k):
     if k=='rest':return{}
@@ -370,12 +375,12 @@ def pack(m):   # the same small numbers as people.py pack; STREETFIGS.flat reads
     for c in m.C[o]:
         if run and run[-1][0]==int(c):run[-1][1]+=1
         else:run.append([int(c),1])
-    return dict(v=2,n=len(m.T),p=b64(np.round(m.V[o]*16000).astype('<i2')),q=b64(np.round(m.NN[o]*127).astype(np.int8)),w=b64(np.stack([B[:,0],B[:,1],np.round(B[:,2]*255)],1).astype(np.uint8)),o=b64(np.clip(np.round(m.O[o]*160),0,255).astype(np.uint8)),c=sum(run,[]),l=[[*c,k] for c,k in m.pal],i=b64(np.array(ix,np.uint8)))
+    return dict(v=2,n=len(m.T),p=b64(np.round(m.V[o]*16000).astype('<i2')),q=b64(np.round(m.NN[o]*127).astype(np.int8)),w=b64(np.stack([B[:,0],B[:,1],np.round(B[:,2]*255)],1).astype(np.uint8)),o=b64(np.clip(np.round(m.paint[o]*160),0,255).astype(np.uint8)),e=b64(np.round(m.edge[o]*255).astype(np.uint8)),h=b64(np.round(m.gap[o]*255).astype(np.uint8)),c=sum(run,[]),l=[[*c,k] for c,k in m.pal],i=b64(np.array(ix,np.uint8)))
 def write(m,w):
-    assert len(m.T)<=13000,(w,len(m.T));assert np.abs(m.V).max()<2.04;d=pack(m);d['way']=WAY[w];s="// "+w+" as a smooth solid body in flat colours; made by body-make/big.py pack (never by hand). Put into the street by the end of street-body-big.js, only with ?shot=1.\n(window.STREETBIG=window.STREETBIG||{})."+w+"="+json.dumps(d,separators=(',',':'))+";\n"
+    assert len(m.T)<=18000,(w,len(m.T));assert np.abs(m.V).max()<2.04;d=pack(m);d['way']=WAY[w];s="// "+w+" as a smooth solid body with marks for wear and dirt; made by body-make/big.py pack (never by hand). Put into the street by the end of street-body-big.js, only with ?shot=1.\n(window.STREETBIG=window.STREETBIG||{})."+w+"="+json.dumps(d,separators=(',',':'))+";\n"
     open(os.path.dirname(os.path.abspath(__file__))+'/../street-big-'+w+'.js','w').write(s);return w,len(m.T),len(s)//1024
 def pack1(w):return write(make(w),w)
-def make(w):m=FOE[w]();m.F=[];m.__dict__={k:v for k,v in m.__dict__.items() if not callable(v)};return m   # fields cannot travel between processes
+def make(w):m=real.marks(FOE[w]());m.parts=[];m.F=[];m.__dict__={k:v for k,v in m.__dict__.items() if not callable(v)};return m   # fields cannot travel between processes
 if __name__=='__main__':
     if sys.argv[1]=='look':look(*sys.argv[2:])
     if sys.argv[1]=='pack':
