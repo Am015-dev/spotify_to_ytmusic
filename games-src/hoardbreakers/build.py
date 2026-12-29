@@ -7,7 +7,8 @@ h = rd(os.path.join(S, 'head.html')).replace('/*CSS*/', face(400) + face(700) + 
 body = re.sub(r'<script src="([^"]+)"></script>', lambda m: '<script>\n' + rd(os.path.join(SH if m[1].startswith('gx-') else S, m[1])).replace('</script', '<\\/script') + '\n</script>', rd(os.path.join(S, 'body.html')))
 # ?look=3d: three + the two 3D files go into games/hoardbreakers/models/look3d.js, fetched only on demand (src/look3d.js)
 look = re.sub(r"^console\.warn\([^)]*\),", '!', rd(os.path.join(D, '..', 'node_modules', 'three', 'build', 'three.min.js')), count=1).strip() + '\n;\n' + rd(os.path.join(D, '..', '..', '.claude', 'skills', 'film-look', 'code', 'motion.js')) + '\n;\n' + '\n;\n'.join(rd(os.path.join(S, f)) for f in ('cave3d.js', 'dungeon3d.js', 'fold3d.js', 'figures3d.js', 'act3d.js', 'moments3d.js') if os.path.exists(os.path.join(S, f)))
-M = os.path.join(D, '..', '..', 'games', 'hoardbreakers', 'models'); os.makedirs(M, exist_ok=True); open(os.path.join(M, 'look3d.js'), 'w', encoding='utf-8').write(look)
+M = os.environ.get('HB_MODELS') or os.path.join(D, '..', '..', 'games', 'hoardbreakers', 'models');   # HB_MODELS: a trial build beside the live one
+os.makedirs(M, exist_ok=True); open(os.path.join(M, 'look3d.js'), 'w', encoding='utf-8').write(look)
 body = body.replace('@V@', hashlib.md5(look.encode()).hexdigest()[:8])
 out = h + body
 open(os.path.join(D, 'hoardbreakers.html'), 'w', encoding='utf-8').write(out)
