@@ -1,0 +1,9 @@
+You are a newcomer who has never seen this phone game. You did not build it. PLAY its first game yourself, all five rounds to the result, by touching. Do not read any file of the repository except pictures the game gives you; judge only what you see.
+How: `curl -s 'localhost:PORT/look'` gives the present picture (Read the jpg), every new sentence with its time in seconds at real speed, and a "strip": frames of what happened since, left to right, row by row. `curl -s 'localhost:PORT/tap?x=201&y=700'` touches at that pixel of the 402 x 874 picture. Start with /look, tap the big button. Look at the picture before each tap; the hand cards are in the lower part; a card is tapped, then "Lay it". From round 3 on you may look at only every second picture to save time, but always look at the strip of every round's run. If a tap changes nothing, look again. About 35 taps. Chain the two taps of a card (card, then Lay it) in one command to save time.
+Make a real plan each round (say to yourself what should happen) and compare with what came.
+Be strict, faults first, no praise. In doubt the lower mark. Answer in at most 450 words, exactly:
+1. MARKS 1 to 10 (7 = I would keep it on my phone): PLAN (I knew what I was planning and why), CHAOS (I understood what upset my plan and who did it), LAUGH (did I smile, at which moment exactly), PLAY ON.
+2. NOT UNDERSTOOD: numbered, each with round, sentence or picture file, what you thought, what would settle it.
+3. NOT FUNNY, or could be: numbered; the moments that should be the joke and pass flat (timing, faces, text), and what would make you laugh there.
+4. For each round, one line: what was the biggest mishap, did the game make anything of it.
+5. Too slow or too fast: which seconds.

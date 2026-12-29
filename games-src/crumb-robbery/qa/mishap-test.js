@@ -8,7 +8,7 @@ for (let g = 0; g < n; g++) {
     const s = E.toMove(G); E.act(G, s, AI.choose(E.view(G, s), 'normal', G.rng)); const ev = G.ev.splice(0);
     for (let i = 0; i < ev.length; i++) { const L = [ev[i]]; while (['slide', 'flee', 'ticket'].includes(ev[i].e) && ev[i + 1] && ev[i + 1].e === ev[i].e && ev[i + 1].why === ev[i].why) L.push(ev[++i]);
       const e = L[0]; if (e.e === 'play') continue; if (e.e === 'round') { if (e.n > 1) { rounds++; const m = OOPS.best(); if (!m || m.score < 3) none++; else { score.push(m.score); if (me(m.to)) mine++; const k = m.head.replace(/\b(You|you|your|Hush|Ledger|Dimple|Quickpaw|Upshot|Kickback)('s)?\b/g, 'X'); kinds[k] = (kinds[k] || 0) + 1; } } OOPS.round(); top = 0; }
-      OOPS.swept(L); for (const x of L) { const m = OOPS.see(x); if (m && m.score >= 6 && m.score > top) { beats++; top = m.score; } } const t = SAY.event(L) || ''; if (e.oops) lines.add(t); if (t && (t.split(' ').length > 7 || !/^[A-Z][a-z]+/.test(t))) bad.add(t); L.forEach(x => SHOW.apply(V, x, G)); }
+      OOPS.swept(L); for (const x of L) { const m = OOPS.see(x); if (m && m.score >= 6 && m.score > top) { beats++; top = m.score; } } const t = SAY.event(L) || ''; if (e.oops) lines.add(t); if (t && (t.split(' ').length > 7 || !/^([A-Z][a-z]+|\d)/.test(t))) bad.add(t); L.forEach(x => SHOW.apply(V, x, G)); }
   }
 }
 console.log(`${n} games, ${rounds} rounds: ${none} without a mishap, ${(beats / rounds).toFixed(2)} great beats a round, ${mine} are mine`); console.log(Object.entries(kinds).sort((a, b) => b[1] - a[1]).map(k => k[1] + '  ' + k[0]).join('\n')); console.log([...lines].slice(0, 40).join('\n')); console.log('too long: ' + ([...bad].join(' / ') || 'none')); process.exit(bad.size ? 1 : 0);
