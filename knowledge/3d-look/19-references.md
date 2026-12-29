@@ -40,10 +40,12 @@ Our flight, 22:37 on the phone: colour strength .37 (F1 .58 to .77, F3 .55 to .8
 `python3 games-src/scripts/look-refs.py load <folder outside the repo> race`
 | Set | What it fixes |
 |---|---|
-| **D1 drive, still and moving = TARGET for the drive** | bright, simple shapes like ours, and still alive: the car stands ACROSS the road in a slide, smoke in lumps behind the wheels, black skid marks that stay, camera low, swinging out and rolling, rivals beside the car |
+| **D5 = THE OWNER'S OWN REFERENCE (29 Dec 00:12), D5-owner-2 (two players) is the race picture to reach** | car low and close, a third of the width; each rear wheel draws a long bright trail in a slide and a boost; large glowing arrows and round signs stand close to the outer edge of every bend; the bend itself is tight; rails, kerbs, trees near; warm low light, dark road |
+| D1 drive, still and moving | bright, simple shapes like ours, and still alive: the car stands ACROSS the road in a slide, smoke in lumps behind the wheels, black skid marks that stay, camera low, swinging out and rolling, rivals beside the car |
 | **D2 toy cars** | our cars: small toys photographed close; deep colour, clear coat, thick tyres, blurred near and far ground |
 | D3 light | low warm sun, long shadows, cool shade; crowd and trees as calm masses |
 | D4 slide | smoke, light trails, smeared walls |
+How D5 drives (reviews and guides, in our words): one button holds the slide, no steering against it needed; the slide fills a second meter that turns into boost the moment one lets go; small things beside the road burst when driven through, fill the boost and repair the car; a jump and a very quick turn are own buttons; boost held for more than three seconds pushes rivals away; the tank also fills slowly by itself. Known weakness there: rivals catch up by magic. We do not copy that.
 Overdrive 23:03: median .60 to .65, **.50 to .72 of the picture brighter than .6; the games .27 to .51 and .03 to .32**. Ours is washed out: that is a measured fault, first to be repaired. Seen: the car always stands straight behind a level camera; no smoke, no marks, no lean; roadsides full of small things of the same brightness.
 
 ## What the measuring said (480x270, mean of frames)

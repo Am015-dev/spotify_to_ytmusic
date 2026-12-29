@@ -11,10 +11,10 @@ void clean(){int k=int(col.a-19.5);vec3 V=normalize(eye-P),n=normalize(N),c=col.
  float ro=k==0?.85:k==1?.46:k==2?.42:k==3?.60:k==4?.48:k==5?.8:k==6?.26:.14,me=k==6?.55:0.;
  vec3 D,S;lights(P,n,V,ro,.10,1.,D,S);float l=dot(D,vec3(.35,.5,.15)),up=n.y*.5+.5,nv=max(dot(n,V),0.);
  float lit=smoothstep(.05,.42,l);D=D/(l+.10)*mix(.16*smoothstep(0.,.06,l),.62+.38*min(l,1.6),lit);   // the soft step: no slow grey run from light to dark
- vec3 G=groundL(P.x,P.z,3.),cool=AM*(2.2+2.6*up)+vec3(.022,.034,.058)*(.6+up)+TINT*.10*(.4+up)+G*(.05+.09*(1.-up));
+ vec3 G=groundL(P.x,P.z,3.),cool=AM*(2.2+2.6*up)+vec3(.022,.034,.058)*(.6+up)+TINT*.10*(.4+up)+G*(.05+.09*(1.-up));cool*=1.+.7*hero;   // the hero is always seen from behind, on his dark side
  vec3 r=c*(1.-me*.5)*(D+cool)+min(S,vec3(5.))*mix(vec3(.035),c*1.4,me)*(k==0?.25:k==3?.40:.85);
  float w=pow(1.-nv,2.6);vec3 rim=vec3(0);for(int i=0;i<${G.NL};i++){vec3 q=LP[i].xyz-P;float d2=dot(q,q);q/=sqrt(d2);rim+=LC[i]*LP[i].w/(d2+1.5)*max(dot(n,q),0.)*smoothstep(.35,-.45,dot(q,V));}rim+=KC*max(dot(n,KD),0.)*smoothstep(.35,-.45,dot(KD,V))*gS*.6+TINT*.22*up;
- r+=min(rim,vec3(2.2))*w*(c*.8+.16);
+ r+=min(rim,vec3(2.2))*w*(c*.8+.16+.08*hero);
  if(k==6)r+=vec3(1.,.09,.02)*dang*dang*1.6;if(k==8)r+=c*.05;
  r*=on(5.)?mix(.62,1.,smoothstep(0.,.45,P.y+.12*n.y)):1.;
  r=mix(r,vec3(1.5,1.35,1.1)*(.35+.65*nv),hit*.75);r+=vec3(1.,.05,.02)*dang*.10*pow(1.-nv,2.);r*=1.-.45*dim;o=vec4(fog(min(r,vec3(24)),P),1);}
