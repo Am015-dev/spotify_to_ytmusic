@@ -6,6 +6,8 @@ Check: `node rumpus-cup/qa/hunt.cjs` (shared part: `scripts/hunt-lib.js`; pictur
 
 ## Open
 
+- Red in the last run, after another worker's newest match film: figure buttons (`film>button.ff`) lie past the left edge on 402x874 (seen 20 and 30 times). Not traced, not excluded from the check.
+
 - No 30-minute green run; the last long runs still found new faults, so more are likely.
 - The check does not see things in the 3D picture itself (parts apart, standing in the air, true size).
 - shell/gx-boxes.js changed: other games get it at their next build; not tried there.
