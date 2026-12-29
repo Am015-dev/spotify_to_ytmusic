@@ -3,9 +3,9 @@
    Plain 2D drawing, no WebGL. TB.sync(G) lays out any moment; the other calls play one event and give back a promise. */
 (function () {
   'use strict';
-  var QS = new URLSearchParams(location.search), OFF = +QS.get('pass') || 0, REAL = QS.get('look') === 'real' && !!window.PD_REAL;   // ?look=real: the table made by code only (not passed yet, proof/real/REPORT.md); ?pass=1..12: one pass of the look switched off
+  var QS = new URLSearchParams(location.search), OFF = +QS.get('pass') || 0, WANT = QS.get('look') || window.PD_LOOK, LIVE = WANT === 'live' && !!window.PD_REAL && !!window.PDLive, REAL = LIVE || WANT === 'real' && !!window.PD_REAL;   // ?look=real: the table made by code only (not passed yet, proof/real/REPORT.md); ?look=live: the same table, the runners drawn live as bodies (real/live.js); ?pass=1..12: one pass of the look switched off
   var A0 = REAL ? window.PD_REAL : window.PD_FILM, SH = A0.sheet, SW = A0.shadow, clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; }, lerp = function (a, b, u) { return a + (b - a) * u; }, ease = function (u) { u = clamp(u); return u * u * (3 - 2 * u); };
-  var BACK = REAL ? .27 : .20, RS = A0.rs || .88, HALF = A0.half || .62, CS = A0.cs || 1, DS = A0.ds || 1, VW = A0.view || [33, 42, 37.5], LAY = .564 * RS, LEG = .3 * RS, TAU = Math.PI * 2, IMG = {}, P, cv, c, WW, HH, dpr = 1, v = { k: 1, x: 0, y: 0 }, bg, dark, mask, tmp, len, raf = 0, last = 0, lastDraw = 0, now = 0, busyTo = 0, idleTo = 0, jobs = [], still = false, frames = 0;
+  var BACK = REAL ? .27 : .20, RS = A0.rs || .88, HALF = A0.half || .62, CS = A0.cs || 1, DS = A0.ds || 1, VW = A0.view || [33, 42, 37.5], LAY = (LIVE ? .74 : .564) * RS, LEG = .3 * RS, TAU = Math.PI * 2, IMG = {}, P, cv, c, WW, HH, dpr = 1, v = { k: 1, x: 0, y: 0 }, bg, dark, mask, tmp, len, raf = 0, last = 0, lastDraw = 0, now = 0, busyTo = 0, idleTo = 0, jobs = [], still = false, frames = 0;
   var A = [], st = {}, go = null, fx = {}, mood = {}, naps = {}, out = [], piles = { first: [], last: [] }, die = null, cup = { x: 0, y: 0, r: 0 }, glow = [], bits = [], puff = null, back = [], cards = 0;   // back: racers I hold a ticket for; cards: the race bets are seen until then
   var TB = window.TB = { speed: 1, on: function () { }, flat: false, ready: false, err: '' };
   if (REAL) { document.body.dataset.look = 'real'; for (var fi = 0; fi < 7; fi++) PD_ART[fi] = 'art/real/face-' + fi + '.webp?v=' + A0.v; }
@@ -13,7 +13,10 @@
   function side() { return innerWidth < innerHeight * 1.05 ? 'phone' : 'laptop'; }
   var OFFS = REAL && OFF && A0.passes && A0.passes[OFF] !== undefined;   // the proof: the table and the runners of my turn without this pass (phone only)
   TB.load = function (s) { s = s || side(); return loadAll(s).then(function (r) { if (!OFFS || s !== 'phone') return r; var R = A0.passes[OFF]; return Promise.all(['pass-' + OFF].concat(R ? 'passr-' + OFF : []).map(pic)).then(function () { IMG['phone-sun'] = IMG['pass-' + OFF]; }); }); };
-  function loadAll(s) { return Promise.all([s + '-sun', s + '-shade', 'racers', 'props'].concat(A0[s].steam ? 'steam' : []).map(pic)); }
+  /* no 3D on this machine: the painted runners take over */
+  function runners() { if (!LIVE || PDLive.ready) return LIVE ? null : pic('racers'); PDLive.lost = plain; return PDLive.load('art/real/runners.bin?v=' + PD_RUN_V, PD_RUN).catch(function (e) { TB.why = e.message; return plain(); }); }
+  function plain() { return pic('racers').then(function () { LIVE = false; LAY = .564 * RS; A.forEach(function (a) { a.y = a.y0 = a.i * LAY; }); wake(.3); }); }
+  function loadAll(s) { return Promise.all([s + '-sun', s + '-shade', 'props'].concat(A0[s].steam ? 'steam' : []).map(pic).concat(runners())); }
 
   /* ---- places ---- */
   function sq(v) { return Math.sign(v) * Math.pow(Math.abs(v), 2 / (P.e || 2)); } function sn(v) { return Math.sign(v) * Math.pow(Math.abs(v), 2 - 2 / (P.e || 2)); }   // e: how square the ring is, 2 is an ellipse
@@ -67,7 +70,14 @@
     }
     if (mood[id] === 'down' && !g && i === n - 1) o.r += .07;
     if (!g && ld && ld.slot !== a.slot && !still && (dt = t - ld.T - .02 * Math.abs(ld.slot - a.slot)) > 0 && dt < .34) o.y += .13 / (1 + .35 * Math.abs(ld.slot - a.slot)) * Math.sin(dt / .34 * Math.PI) * ld.w;   // a heavy landing lifts the others for a moment
-    o.y = P.top + (o.y - P.top) * (o.s / RS); o.dx = sway * i * .15 + (n > 1 ? (i % 2 ? .045 : -.03) : 0); o.r += sway * (i ? .10 : n === 1 ? .10 : .02); o.v = Math.atan2(P.cam.o[1] - o.y, P.cam.o[2] - o.z) * 57.3 < VW[2] ? VW[0] : VW[1]; return o;
+    o.y = P.top + (o.y - P.top) * (o.s / RS); o.dx = sway * i * .15 + (n > 1 ? (i % 2 ? .045 : -.03) : 0); o.r += sway * (i ? .10 : n === 1 ? .10 : .02); o.v = Math.atan2(P.cam.o[1] - o.y, P.cam.o[2] - o.z) * 57.3 < VW[2] ? VW[0] : VW[1]; if (LIVE) alive(o, a, g); return o;
+  }
+  /* the body drawn live: which way it turns, where its eyes go, when it blinks, how it breathes. In a stack each one sits a little behind and beside the one below */
+  function alive(o, a, g) {
+    var t = still ? 0 : now, i = o.i, q = pos(a.slot + .02), p = pos(a.slot), to, bl = (t * .31 + o.id * .37) % 1; if (a.n > 1) { o.z -= i * .15 * o.s; o.lean = i ? .20 : .12; o.dx += (i % 2 ? .07 : -.05) * o.s; }
+    if (g) { var h = pos(g.slot + .05 * g.dir), e = pos(g.slot); o.yaw = Math.max(-1, Math.min(1, Math.atan2(h.x - e.x, h.z - e.z + .0001))) * (a.n > 1 ? .4 : .85); if (g.type === 'slide') o.yaw *= .4; o.ph = (g.odd + g.u) * Math.PI; to = pos(g.slot + g.dir * 1.6); to = [to.x - o.x, -.2, to.z - o.z + 2]; }
+    else { o.yaw = (a.n > 1 ? .05 : .16) * (q.x > p.x ? 1 : -1) + (a.n > 1 ? .10 * (i % 2 ? -1 : 1) : 0); if (go) { var m = pos(go.slot); to = [m.x - o.x, go.y + 1 - o.y, m.z - o.z + 1.5]; } else if (die) to = [die.x - o.x, die.y - o.y, die.z - o.z + 1.5]; else { var k = Math.floor(t * .22 + o.id * .7) % 3; to = k === 1 ? [-o.x, .2, 3 - o.z * .3] : k === 2 ? [(q.x - p.x) * 90, 0, 3] : [-.15 * o.x, 11, 9]; } }
+    o.yaw += .02 * Math.sin(t * .9 + o.id * 2); o.look = to; o.lid = bl > .972 ? 1.1 : mood[o.id] === 'down' ? .5 : o.id === 5 && !g ? .22 : 0; o.br = Math.sin(t * 2.1 + o.id * 1.7);
   }
   /* a stack that would reach the cards at the top of the page is shown a little smaller */
   function room4(slot, n) { if (n < 2 || !TB.box) return 1; var p = pos(slot), q = at(p.x, P.top, p.z - BACK); return Math.max(.5, Math.min(1, (q[1] - TB.box[1] + 4) / ((n * LAY + .5) * q[2] * .82))); }
@@ -76,14 +86,15 @@
     c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.drawImage(bg, 0, 0);
     /* shadows: every outline into one mask, then the picture without sun shows through it */
     m.setTransform(1, 0, 0, 1, 0, 0); m.clearRect(0, 0, mask.width, mask.height); var yr = P.top; if (OFF === 6) m.globalAlpha = 0; else m.globalAlpha = 1;
-    L.forEach(function (o) { shadow(m, 's' + (o.id > 4 ? 5 : 0) + '-' + o.p, o.x + o.dx, o.y, o.z, yr, o.s); }); shadow(m, 's-cup', P.cup[0] + cup.x, cup.y, P.cup[1], 0, CS); D().forEach(function (d) { shadow(m, 's-die', d.x, d.y, d.z, 0, d.s * DS); });
+    if (!LIVE) L.forEach(function (o) { shadow(m, 's' + (o.id > 4 ? 5 : 0) + '-' + o.p, o.x + o.dx, o.y, o.z, yr, o.s); }); shadow(m, 's-cup', P.cup[0] + cup.x, cup.y, P.cup[1], 0, CS); D().forEach(function (d) { shadow(m, 's-die', d.x, d.y, d.z, 0, d.s * DS); });
     if (P.steam && !REAL) { var ma = at(P.steam[0] - .54, P.steam[1] - .10, P.steam[2]), mb = at(P.steam[0] + .54, .1, P.steam[2]); m.setTransform(1, 0, 0, 1, 0, 0); m.globalCompositeOperation = 'destination-out'; m.beginPath(); m.roundRect(ma[0], ma[1] - 4, mb[0] - ma[0], mb[1] - ma[1] + 6, 8); m.fill(); m.globalCompositeOperation = 'source-over'; }   // the mug stands up: a shadow on the cloth does not climb it
-    var q = tmp.getContext('2d'); q.globalCompositeOperation = 'copy'; q.drawImage(mask, 0, 0, tmp.width, tmp.height); q.globalCompositeOperation = 'source-in'; q.drawImage(dark, 0, 0); c.drawImage(tmp, 0, 0);
+    var q = tmp.getContext('2d'); q.globalCompositeOperation = 'copy'; q.drawImage(mask, 0, 0, tmp.width, tmp.height); q.globalCompositeOperation = 'source-in'; q.drawImage(dark, 0, 0); c.drawImage(tmp, 0, 0); if (LIVE) c.drawImage(PDLive.under(L, now), 0, 0);
     glow.forEach(function (s) { lit(s); }); numbers(); arrows(); var S = []; Object.keys(naps).forEach(function (k) { S.push([pos(naps[k].at).z - .29, function () { nap(naps[k]); }]); });
     if (now < cards) ['first', 'last'].forEach(function (on) { piles[on].forEach(function (e, i) { S.push([P[on][1] - .9 + i * .001, function () { sprite('props', 'c' + e.s, at(P[on][0] + (i % 3 - 1) * .05, .12 + i * .035 + (e.y || 0), P[on][1] - .14 + (i % 2) * .04), 1); }]); }); });
     S.push([P.cup[1], function () { blot(P.cup[0], 0, P.cup[1], .55 * CS, .30 * (1 - clamp(cup.y))); sprite('props', 'cup', at(P.cup[0] + cup.x, cup.y, P.cup[1]), CS, { r: cup.r, y0: .45 }); inside(); }]);
-    D().forEach(function (d) { S.push([d.z + (d.top ? .4 : 0), function () { if (d.y < .2) blot(d.x, 0, d.z, .42 * d.s * DS, .35); sprite('props', d.pic, at(d.x, d.y, d.z), d.s * DS, { r: d.r || 0 }); }]); });
-    L.forEach(function (o) { S.push([o.z0 + o.i * .001 + (go && go.g.indexOf(o.id) >= 0 && go.over ? .5 : 0), function () { if (!o.i) { var h = o.y - P.top, d = 1 - h * 2; if (d > 0) { if (REAL) blot(o.x + .16, P.top, o.z + .05, .74 * o.s, .5 * d); blot(o.x + .05, P.top, o.z + .04, .78 * o.s, .55 * d); if (/stand|up|run|car/.test(o.p)) blot(o.x, P.top, o.z + .05, .42 * o.s, .75 * d); else blot(o.x + .03, P.top, o.z + .10, .70 * o.s, .60 * d); } if (back.some(function (b) { return A[b].slot === A[o.id].slot; }) && !go) lit(A[o.id].slot, 1); } sprite('racers', o.id + '-' + o.p + '-' + o.v, at(o.x + o.dx, o.y, o.z), o.s, { r: o.r, sq: o.sq, flip: o.flip, y0: o.p === 'stand' || o.p === 'up' ? 0 : .2 }); }]); });
+    D().forEach(function (d) { S.push([d.z + (d.top ? LIVE ? 60 : .4 : 0), function () { if (d.y < .2) blot(d.x, 0, d.z, .42 * d.s * DS, .35); sprite('props', d.pic, at(d.x, d.y, d.z), d.s * DS, { r: d.r || 0 }); }]); });
+    if (LIVE) { if (!go) back.forEach(function (b) { lit(A[b].slot, 1); }); S.push([50, function () { c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(PDLive.over(), 0, 0); }]); }
+    else L.forEach(function (o) { S.push([o.z0 + o.i * .001 + (go && go.g.indexOf(o.id) >= 0 && go.over ? .5 : 0), function () { if (!o.i) { var h = o.y - P.top, d = 1 - h * 2; if (d > 0) { if (REAL) blot(o.x + .16, P.top, o.z + .05, .74 * o.s, .5 * d); blot(o.x + .05, P.top, o.z + .04, .78 * o.s, .55 * d); if (/stand|up|run|car/.test(o.p)) blot(o.x, P.top, o.z + .05, .42 * o.s, .75 * d); else blot(o.x + .03, P.top, o.z + .10, .70 * o.s, .60 * d); } if (back.some(function (b) { return A[b].slot === A[o.id].slot; }) && !go) lit(A[o.id].slot, 1); } sprite('racers', o.id + '-' + o.p + '-' + o.v, at(o.x + o.dx, o.y, o.z), o.s, { r: o.r, sq: o.sq, flip: o.flip, y0: o.p === 'stand' || o.p === 'up' ? 0 : .2 }); }]); });
     var K = L.filter(function (o) { return o.id < 5; }).sort(function (a, b) { return A[b.id].slot - A[a.id].slot || b.i - a.i; })[0]; if (K && !go) S.push([99, function () { crown(K); }]);
     if (P.steam) S.push([P.steam[2] + .3, steam]); S.sort(function (a, b) { return a[0] - b[0]; }).forEach(function (s) { s[1](); }); strands(); puffs(); c.setTransform(1, 0, 0, 1, 0, 0);
   }
@@ -100,7 +111,7 @@
   function crown(o) {   // who leads, seen at a glance
     var q = at(o.x + o.dx, o.y + ((o.i ? 1.2 : 1.52) + (REAL ? .34 : 0)) * o.s, o.z), k = q[2] * .20 * dpr, i; c.setTransform(k, 0, 0, k, dpr * q[0], dpr * (q[1] + (still ? 0 : Math.sin(now * 2.2) * 1.5))); c.beginPath(); [[-1.1, 0], [-1.25, -1.15], [-.55, -.55], [0, -1.45], [.55, -.55], [1.25, -1.15], [1.1, 0]].forEach(function (p, i) { i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]); }); c.closePath(); c.lineJoin = 'round'; c.lineWidth = .34; c.strokeStyle = '#3a1a05'; c.stroke(); c.fillStyle = '#ffd23f'; c.fill(); c.fillStyle = '#fff2b0'; c.fillRect(-1, -.26, 2, .16);
   }
-  function arrows() { if (P !== A0.phone && !REAL) return; for (var i = 0; i < 3; i++) { var x = -.3 + i * .3, z = P.rz - (REAL ? 1.55 : 1.1), a = at(x - .08, .05, z - .14), b = at(x + .08, .05, z), d = at(x - .08, .05, z + .14); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.lineTo(d[0], d[1]); c.lineWidth = b[2] * .07; c.lineCap = c.lineJoin = 'round'; c.strokeStyle = REAL ? '#8f7a62' : '#73819a'; c.stroke(); } }   // this way round
+  function arrows() { if (P !== A0.phone && !REAL) return; for (var i = 0; i < 3; i++) { var x = -.3 + i * .3, z = P.rz - (LIVE ? 1.85 : REAL ? 1.55 : 1.1), a = at(x - .08, .05, z - .14), b = at(x + .08, .05, z), d = at(x - .08, .05, z + .14); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.lineTo(d[0], d[1]); c.lineWidth = b[2] * .07; c.lineCap = c.lineJoin = 'round'; c.strokeStyle = REAL ? '#8f7a62' : '#73819a'; c.stroke(); } }   // this way round
   function numbers() {   // only where a racer stands or a napkin may lie: written on the front of the slice
     for (var s = 1; s <= 16; s++) { if (!(st[s] || []).length && glow.indexOf(s) < 0) continue; var p = pos(s), q = at(p.x + (REAL ? .34 * p.x / P.rx * (Math.abs(p.z) < P.rz * .9 ? 1 : 0) : 0), P.top + .02, p.z + .40 * HALF / .62), k = q[2] * dpr * HALF / .62; c.setTransform(k, 0, 0, k * .74, dpr * q[0], dpr * q[1]); c.scale(.01, .01); c.font = '46px Lilita'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = 'rgba(34,12,3,.88)'; c.fillText(s, 0, 0); }
   }
@@ -124,7 +135,7 @@
     for (i = 1; i <= 16; i++) { var p = pos(i); grow(p.x - HALF - .04, 0, p.z + HALF); grow(p.x + HALF + .04, 0, p.z + HALF); grow(p.x, 1.6, p.z - .2); }
     v.k = Math.min((b[2] - b[0]) / (X[2] - X[0]), (b[3] - b[1]) / (X[3] - X[1])); v.k = Math.max(v.k, WW / K.w, HH / K.h); v.x = (b[0] + b[2]) / 2 - (X[0] + X[2]) / 2 * v.k; v.y = (b[1] + b[3]) / 2 - (X[1] + X[3]) / 2 * v.k; v.y += REAL ? -13 : Math.max(0, Math.min(30, (b[3] - b[1] - (X[3] - X[1]) * v.k) / 2)); v.x = Math.min(0, Math.max(WW - K.w * v.k, v.x)); v.y = Math.min(0, Math.max(HH - K.h * v.k, v.y));
     dpr = Math.min(devicePixelRatio || 1, 2, Math.sqrt(3.4e6 / (WW * HH))); var w = Math.round(WW * dpr), h = Math.round(HH * dpr); sheet(cv, w, h); bg = sheet(bg, w, h); dark = sheet(dark, w, h); tmp = sheet(tmp, w, h); mask = sheet(mask, WW, HH);
-    [[bg, '-sun'], [dark, '-shade']].forEach(function (e) { var x = e[0].getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(IMG[n + e[1]], v.x * dpr, v.y * dpr, K.w * v.k * dpr, K.h * v.k * dpr); });
+    [[bg, '-sun'], [dark, '-shade']].forEach(function (e) { var x = e[0].getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(IMG[n + e[1]], v.x * dpr, v.y * dpr, K.w * v.k * dpr, K.h * v.k * dpr); }); if (LIVE) PDLive.stage(P, v, WW, HH, dpr, dark, Array.from({ length: 16 }, function (_, i) { return pos(i + 1); }), P !== A0.phone);
   }
 
   /* ---- what the page asks ---- */
@@ -135,7 +146,7 @@
   TB.who = function (x, y) { var best = -1, d = 34; A.forEach(function (_, id) { if (id > 4) return; var a = A[id], p = TB.at(a.slot, a.i * LAY + .45), q = Math.hypot(p[0] - x, p[1] - y); if (q < d) { d = q; best = id; } }); return best; };
   TB.mine = function (L) { back = L || []; wake(.1); };
   TB.onCup = function (x, y) { var p = at(P.cup[0], .45, P.cup[1]); return Math.hypot(p[0] - x, p[1] - y) < 34; };
-  TB.frames = function () { return frames; }; TB.info = function () { return { frames: frames, ratio: dpr, k: v.k, set: P === A0.phone ? 'phone' : 'laptop' }; };
+  TB.frames = function () { return frames; }; TB.info = function () { return { frames: frames, ratio: dpr, k: v.k, set: P === A0.phone ? 'phone' : 'laptop', live: LIVE, why: TB.why, gl: LIVE ? PDLive.info() : null }; };
 
   /* ---- what the game calls ---- */
   TB.sync = function (G) { put(G.track); naps = {}; G.p.forEach(function (p, i) { if (p.nap) naps[i] = { s: i, at: p.nap.at, side: p.nap.side }; }); out = G.out.map(function (o) { return { d: o.d, n: o.n, light: o.light }; }); piles = { first: G.first.map(function (c) { return { s: c.s }; }), last: G.last.map(function (c) { return { s: c.s }; }) }; glow = []; mood = {}; bits = []; puff = null; die = null; cup = { x: 0, y: 0, r: 0 }; wake(.3); };
