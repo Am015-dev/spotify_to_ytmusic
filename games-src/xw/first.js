@@ -31,7 +31,7 @@ const NA_RULES=[
   {id:'dial',when:()=>G.phase==='plan'&&!!document.querySelector('#bfdial'),say:'Green moves are easy. Red ones cost your next action.',at:'#bfdial'},
   {id:'stress',when:()=>G.ships.some(s=>s.side===0&&s.stress),say:'Stressed by a red move: no action until a green one.',at:'#bfside section.y .scard'},
   {id:'arc',when:()=>G.na.stage===2&&G.phase==='plan',say:'Guns fire forward, range 1 to 3. Closer hits harder.',at:'.bfring[data-bfship="s1"]'},
-  {id:'dice',when:()=>!!document.querySelector('.bfd-r .die'),say:'Red dice attack, green dice dodge. A dodge cancels a hit.',at:'.bfd-r .die'}];
+  {id:'dice',when:()=>!!document.querySelector('.bfd-r .die'),say:'Red dice attack, green dice dodge. A dodge cancels a hit.',at:'#bfdice'}];
 function naRect(sel){const r=[...document.querySelectorAll(sel)].map(e=>e.getBoundingClientRect()).filter(r=>r.width>4&&r.height>4);if(!r.length)return null;
   const l=Math.max(2,Math.min(...r.map(x=>x.left))-4),t=Math.max(2,Math.min(...r.map(x=>x.top))-4);return {left:l,top:t,width:Math.min(innerWidth-2,Math.max(...r.map(x=>x.right))+4)-l,height:Math.min(innerHeight-2,Math.max(...r.map(x=>x.bottom))+4)-t}}
 function naRule(){let o=document.getElementById('narule');

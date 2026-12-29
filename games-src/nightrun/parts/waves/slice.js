@@ -62,7 +62,7 @@ const SL=window.SL={
       if(!e.wv||e.wv.st==='in')continue;s.t+=dt;
       if(s.t>=s.life&&!s.out){s.out=1;if(e.wv.mv==='dash'){e.wv.mv='hold';e.aimL=0;}if(e.wv.mv==='sit')e.stop=-1;}
       if(e.wv.st==='out'){e.wv.st='on';s.out=1;if(e.wv.mv==='dash'){e.wv.mv='hold';e.aimL=0;}}   // waves.js' fast retreat becomes the slow drift
-      if(s.out){e.wv.sx+=this.DRIFT*dt;if(e.x>W+30){e.dead=1;r.t1=G.t;r.how='left';}}}
+      if(s.out){e.wv.sx+=this.DRIFT*dt;if(e.x>W+(window.FRM?230:30)){e.dead=1;r.t1=G.t;r.how='left';}}}
     const pk=this.st.pk;if(pk&&!G.pk.includes(pk)){this.st.pk=null;const d=this.log.dec[this.log.dec.length-1];if(d&&Math.hypot(pk.x-P.x,pk.y-P.y)<80)d.got=1;}
     const ld=this.st.lead;if(ld&&(ld.dead||ld.hp<=0)){this.st.lead=null;if(ld.hp<=0){for(const e of this.alive())e.sl.t=e.sl.life;floater(W*.55,H*.5,'LEADER DOWN: THE ESCORT SCATTERS','#ffd23d');const d=this.log.dec[this.log.dec.length-1];if(d)d.got=1;}}}};
 {

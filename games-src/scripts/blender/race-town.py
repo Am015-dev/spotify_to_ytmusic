@@ -22,7 +22,8 @@ def mat(name, hexc, ident=.5, brick=0, rough=.8, noise=.18, em=0):
     sp = N('SeparateXYZ'); l.new(bu.outputs[0], sp.inputs[0]); hx, hz = [], []
     co = N('CombineXYZ')
     for o, i in ((0, 0), (2, 1)): q = N('Math'); q.operation = 'MULTIPLY_ADD'; q.inputs[1].default_value = .5; q.inputs[2].default_value = .5; l.new(sp.outputs[o], q.inputs[0]); l.new(q.outputs[0], co.inputs[i])
-    co.inputs[2].default_value = ident; e2 = N('Emission'); l.new(co.outputs[0], e2.inputs['Color']); o = N('OutputMaterial'); l.new((e if em else d).outputs[0], o.inputs[0]); m['d'] = (e if em else d).name; m['e2'] = e2.name; m['o'] = o.name; MATS[name] = m; return name
+    co.inputs[2].default_value = ident; e2 = N('Emission'); l.new(co.outputs[0], e2.inputs['Color']); o = N('OutputMaterial'); l.new((e if em else d).outputs[0], o.inputs[0]); ps = N('SeparateXYZ'); l.new(g.outputs['Position'], ps.inputs[0]); dp = N('Math'); dp.operation = 'MULTIPLY_ADD'; dp.inputs[1].default_value = -1 / 5.6; dp.inputs[2].default_value = 3.2 / 5.6; l.new(ps.outputs[1], dp.inputs[0]); e3 = N('Emission'); l.new(dp.outputs[0], e3.inputs['Color']); m['e3'] = e3.name   # how far out of the wall: 0 = 3.2 m inside, 1 = 2.4 m out
+    m['d'] = (e if em else d).name; m['e2'] = e2.name; m['o'] = o.name; MATS[name] = m; return name
 def add(m, v, f): V, F = GEO.setdefault(m, ([], [])); k = len(V); V += [(x + OX, -y, z + OZ) for x, z, y in v]; F += [tuple(k + i for i in q) for q in f]
 def box(m, x0, x1, z0, z1, y0, y1): add(m, [(x, z, y) for x in (x0, x1) for z in (z0, z1) for y in (y0, y1)], [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)])
 def cyl(m, x, z0, z1, y, r, n=14): add(m, [(x + r * math.cos(i * 6.2832 / n), z, y + r * math.sin(i * 6.2832 / n)) for z in (z0, z1) for i in range(n)], [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)] + [tuple(range(n, 2 * n))])
@@ -70,9 +71,15 @@ def goods(x0, x1, z0, z1, k):
     for sh in range(k):
         z = z0 + .16 + sh * (z1 - z0 - .5) / k; x = x0 + .12
         while x < x1 - .4: w = R.uniform(.18, .5); h = R.uniform(.25, .6); c = R.choice(COL); (disc(c, x + w / 2, z + w / 2, w / 2, -.9, -.6) if R.random() < .35 else box(c, x, x + w, z, z + h, -.95, -.6)); x += w + R.uniform(.03, .14)
+def inside(a, b, z1):
+    """the room behind the goods: shelves on the back wall, a counter, somebody who serves, a lamp"""
+    for k in range(3):
+        z = .9 + k * .75; box(WOOD, a, b, z, z + .06, -2.9, -2.5); x = a + .1
+        while x < b - .3: w = R.uniform(.12, .34); box(R.choice(COL), x, x + w, z + .06, z + .06 + R.uniform(.2, .5), -2.85, -2.55); x += w + R.uniform(.02, .12)
+    c = (a + b) / 2 + R.uniform(-.5, .5); box(WOOD, c - .9, c + .9, 0, 1.15, -2.2, -1.8); box(R.choice(COL), c - .24, c + .24, 1.1, 1.72, -2.42, -2.2); cyl(YEL, c, 1.72, 1.98, -2.3, .14); cyl(DK, c, 1.96, 2.06, -2.3, .16); box(WARM, c - .5, c + .5, z1 - .3, z1 - .2, -1.9, -1.4)
 def shop(z1, wins, doors, m, awn=None, awy=1.6, sign=None, sz=None, back=CREAM, shelf=2, lit=1):
     H = []
-    for a, b in wins: H.append((a, b, .55, z1 - 1.15)); hole(a, b, .55, z1 - 1.15, 1.5, back, frame=DK, bars=(max(1, round((b - a) / 1.6)), 1), lit=lit); goods(a, b, .55, z1 - 1.15, shelf)
+    for a, b in wins: H.append((a, b, .55, z1 - 1.15)); hole(a, b, .55, z1 - 1.15, 2.9, back, frame=DK, bars=(max(1, round((b - a) / 1.6)), 1), lit=lit); goods(a, b, .55, z1 - 1.15, shelf); inside(a, b, z1 - 1.15)
     for a, b, c in doors: H.append((a, b, .0, 2.6)); hole(a, b, 1., 2.6, .5, ROOM, frame=c, fw=.16, lit=lit); box(c, a, b, 0, 1., -.3, -.12); box(YEL, b - .3, b - .2, 1., 1.25, -.12, .0); box(STONE, a - .2, b + .2, 0, .14, 0, .5)
     face(m, 0, z1, H); box(STONE, -5, 5, 0, .4, 0, .07)
     if sign:
@@ -158,3 +165,6 @@ t = time.time(); pane.hide_render = True; cy.samples = SPP; cy.use_denoising = T
 pane.hide_render = False; cy.samples = 8; cy.use_denoising = False; sc.view_settings.view_transform = 'Raw'
 for m in MATS.values(): nt = m.node_tree; nt.links.new(nt.nodes[m['e2']].outputs[0], nt.nodes[m['o']].inputs[0])
 sc.render.filepath = out + '/msk.png'; bpy.ops.render.render(write_still=True); print('mask', round(time.time() - t, 1), 's', sum(map(len, PARTS)), 'parts')
+pane.hide_render = True
+for m in MATS.values(): nt = m.node_tree; nt.links.new(nt.nodes[m['e3']].outputs[0], nt.nodes[m['o']].inputs[0])
+sc.render.filepath = out + '/dep.png'; bpy.ops.render.render(write_still=True); print('depth', round(time.time() - t, 1), 's')
