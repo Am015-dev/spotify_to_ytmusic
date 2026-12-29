@@ -65,7 +65,7 @@ window.CCBoard = (function () { 'use strict';
   }
   function paintTags() {   /* numbers that belong to a figure hang on it */
     if (!view || !look) return; edges(); var h = '', t = function (p, c, x) { h += '<span class="tag ' + c + '" style="left:' + p.x.toFixed(1) + 'px;top:' + p.y.toFixed(1) + 'px">' + x + '</span>'; };
-    goals().forEach(function (g) { if (g[0][0] < G.wall && !(G.bomb.r === g[0][0] && G.bomb.c === g[0][1]) && E.see.suitAt(G, g[0][0], g[0][1]) < 0) { var c = cen(g[0][0], g[0][1]); t({ x: c[0], y: c[1] - Math.max(view.k * .42, 15) }, 'goal', g[1]); } });
+    goals().forEach(function (g) { if (g[0][0] < G.wall && !(G.bomb.r === g[0][0] && G.bomb.c === g[0][1]) && E.see.suitAt(G, g[0][0], g[0][1]) < 0) { var c = cen(g[0][0], g[0][1]); t({ x: c[0], y: c[1] + (look.night ? view.k * .48 : -Math.max(view.k * .42, 15)) }, 'goal', g[1]); } });
     if (G.bomb) { var hb = look.up(G.bomb.r, G.bomb.c); if (E.see.suitAt(G, G.bomb.r - 1, G.bomb.c) >= 0) hb = { x: hb.x, y: hb.y + view.k * 1.25 }; }   /* never over a suit behind the heart */
     if (G.bomb) t(hb, 'hp', CCPics.icon('heart') + G.bomb.hp);
     if (G.boss) { var p = look.project(G.boss.c + 1, 2.7, G.boss.r + 1); if (!zoomed() || p.x > 0 && p.x < W && p.y > -20 && p.y < H) t({ x: p.x, y: Math.max(26, p.y) }, 'king', G.m === 10 && !E.see.superOff(G) ? 'safe behind glass' : CCPics.icon('heart') + G.boss.hp + '<i>' + 'RGYB'.split('').map(function (c) { return '<b class="sh ' + (G.rune[c] ? 'on' : '') + '" style="--c:' + CCPics.C[CCPics.RE[c]] + '">' + '</b>'; }).join('') + '</i>'); }
