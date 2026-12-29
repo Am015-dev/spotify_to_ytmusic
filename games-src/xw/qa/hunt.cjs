@@ -25,7 +25,7 @@ const T={
         const c=V3.r.domElement.getBoundingClientRect(),bar=document.getElementById('bfbar').getBoundingClientRect().top;V3.camera.updateMatrixWorld();
         return [G.phase,alive().map(s=>{const g=V3.ships[s.id].position.clone().project(V3.camera);return [(g.x+1)/2*c.width+c.left|0,(1-g.y)/2*c.height+c.top|0]}),innerWidth,c.top|0,Math.min(bar,c.bottom)|0]});
       ok(r[0]==='plan'&&r[1].every(([x,y])=>x>0&&x<r[2]&&y>r[3]&&y<r[4]),w+' round 2 shows every ship: '+JSON.stringify(r))}},
-  async play(){for(const [k,o] of [['d2',L.PHONE],['m4',L.DESK],['m8',L.PHONE],['h1',L.PHONE]]){const p=await open(o);const r=await p.evaluate(k=>{if(k==='d2')duel(2,9);else{DEFSEED=7;startMission(k)}return HUNT({seed:3,sec:7})},k);ok(r.taps>8&&!Object.keys(r.bad).length,'robot '+k+': '+r.taps+' taps '+JSON.stringify(r.bad));await p.context().close()}},
+  async play(){for(const [k,o] of [['d2',L.PHONE],['m4',L.DESK],['m8',L.PHONE],['h1',L.PHONE],['first',L.PHONE]]){const p=await open(o);const r=await p.evaluate(k=>{if(k==='d2')duel(2,9);else if(k==='first')document.querySelector('[data-first]').click();else{DEFSEED=7;startMission(k)}return HUNT({seed:3,sec:7})},k);ok(r.taps>8&&!Object.keys(r.bad).length,'robot '+k+': '+r.taps+' taps '+JSON.stringify(r.bad));await p.context().close()}},
 };
 (async()=>{await L.start();const k=Object.keys(T).filter(k=>!process.argv[2]||process.argv[2].split(',').includes(k));
   await Promise.all(k.map(async k=>{try{await T[k]()}catch(e){ok(false,k+' threw: '+e.message.split('\n')[0])}}));
