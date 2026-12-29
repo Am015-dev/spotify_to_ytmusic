@@ -12,5 +12,5 @@ function load(id, o) { var left = 4, end = function () { if (!--left && !o.bad) 
 return { get: function (id, v, ok) { var o = done[id]; if (!o) { o = done[id] = { scan: 1, ok: [] }; load(id, o); } if (!o.ready && !o.bad && ok) o.ok.push(ok); return o.ready ? o : null; },
   has: function (id) { return !!S.has[id]; }, done: done,
   /* its material: HB_SCAN in real3d.js reads the three pictures. v = which of the three of a kind */
-  mat: function (o, foe, v) { var m = K.soft(new T.MeshLambertMaterial({ map: o.A.t, color: S.tint[v || 0] || '#ffffff' }), { fill: .3, thin: .1, fig: foe ? 2 : 1, key: 'scan' + (foe ? 2 : 1), scan: 1, uniforms: { uSN: { value: o.n }, uSO: { value: o.o } } }); return m; },
+  mat: function (o, foe, v) { var m = K.soft(new T.MeshLambertMaterial({ map: o.A.t, color: foe ? ['#b9c6de', '#cdb9ae', '#9fb4ea'][v || 0] : '#ffffff' }), { fill: .3, thin: .1, fig: foe ? 2 : 1, key: 'scan' + (foe ? 2 : 1), scan: 1, uniforms: { uSN: { value: o.n }, uSO: { value: o.o } } }); return m; },
   end: function () { for (var k in done) { var o = done[k]; [o.near, o.empty, o.A && o.A.t, o.n, o.o].forEach(function (x) { if (x) x.dispose(); }); delete done[k]; } } }; };

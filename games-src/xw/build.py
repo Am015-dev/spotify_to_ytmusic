@@ -15,6 +15,8 @@ for f in ['gx-scenario.js','scn.js','gx-skin.js','perfhud.js','gameaudio.js','au
 b=b.replace('</body>','<script>\n'+open('dev.js').read()+'\n</script>\n<script>\n'+open('../shell/gx-devreport.js').read()+'\n</script>\n</body>',1)   # dev bug notes: inert unless ?dev=1
 if '<script>\n'+open('film-hulls.js').read() in b:   # the hulls made in Blender (blender/all.sh), inside the page
     import base64; b=b.replace('<script>\n'+open('film-hulls.js').read(),'<script>\nwindow.XWHULLS="'+base64.b64encode(open('media/hulls.bin','rb').read()).decode()+'";\n</script>\n<script>\n'+open('film-hulls.js').read(),1)
+if '<script>\n'+open('film-blast.js').read() in b:   # the burst worked out by blender/fire.py
+    import base64; b=b.replace('<script>\n'+open('film-blast.js').read(),'<script>\nwindow.XWFIRE="'+base64.b64encode(open('media/fire.bin','rb').read()).decode()+'";\n</script>\n<script>\n'+open('film-blast.js').read(),1)
 out=h+b
 open('nebula.html','w').write(out)
 js='\n'.join(x for x in re.findall(r'<script>(.*?)</script>',out,re.S) if not x.lstrip().startswith('!function'))

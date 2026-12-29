@@ -90,7 +90,7 @@ const CAR=S1F.CAR={LIFE:24,X:.76,PHP:36,CHP:84,
   on(){return S1F.on()&&!!RET.s1carrier;},
   spawn(){WV.own++;try{this.mk();}finally{WV.own--;}},
   mk(){const c=en('carrier',{x:W+90,y:H*.5,r:30,hp:9999,score:2500});c.el=0;c.carC=1;c.hp=c.max=9999;c.open=0;c.t0=G.t;c.bf=99;
-    c.pl=this.PL.map((p,i)=>{const e=en('turret',{x:W+90+p[1],y:H*p[0],stop:1e9});e.el=0;e.r=20;e.hp=e.max=this.PHP;e.score=400;e.carP=1;e.pat=p[2];e.col=p[3];e.cy=p[0];e.cx=p[1];e.car=c;e.nb=(G.bc|0)+(window.AL&&AL.FAR?6:3)+i;e.bf=99;return e;});
+    c.pl=this.PL.map((p,i)=>{const e=en('turret',{x:W+90+p[1],y:H*p[0],stop:1e9});e.el=0;e.r=20;e.hp=e.max=this.PHP;e.score=400;e.carP=1;e.pat=p[2];e.col=p[3];e.cy=p[0];e.cx=p[1];e.car=c;e.nb=(G.bc|0)+(window.AL&&AL.FAR?8:3)+i;e.bf=99;return e;});
     S1F.car={t0:+G.t.toFixed(1),open:-1,t1:-1,how:'',plates:[]};this.c=c;},
   alive(e){return e&&!e.dead&&e.hp>0;},
   /* every beat: each live plate fires on its own rhythm (a glow beat first: e.arm), the open core fires rings */
