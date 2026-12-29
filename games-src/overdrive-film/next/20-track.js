@@ -45,7 +45,8 @@ function plastic(night) { let m = new THREE.MeshStandardMaterial({ color: 0xffff
     sh.fragmentShader = 'varying vec3 vTkP;varying vec3 vTkN;\n' + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
       {vec3 n=abs(vTkN);vec2 q=n.y>.6?vTkP.xz/vec2(3.):vec2((n.x>n.z?vTkP.z:vTkP.x)/3.,vTkP.y/1.2);if(n.y<=.6)q.x+=.5*mod(floor(q.y+.001),2.);vec2 w=fwidth(q),f=abs(fract(q+.5)-.5);vec2 l=(1.-smoothstep(vec2(.014)+w*.4,vec2(.03)+w*1.3,f))*(1.-smoothstep(.12,.4,w));
       float id=fract(sin(dot(floor(q),vec2(12.9,78.2)))*437.5);diffuseColor.rgb*=(1.-.34*max(l.x,l.y))*(.965+.07*id*(1.-smoothstep(.12,.5,max(w.x,w.y))));
-      ${FILM.mat ? 'vec2 e=fract(q);float v=1.-smoothstep(.1,.35,max(w.x,w.y));fmLaid=vec3((id-.5)*v,(smoothstep(.95,1.,e.x)-smoothstep(.05,0.,e.x))*.4*v,n.y>.6?0.:(smoothstep(.9,1.,e.y)-smoothstep(.1,0.,e.y))*.45*v);' : ''}}`); };
+      ${FILM.mat ? 'vec2 e=fract(q);float v=1.-smoothstep(.1,.35,max(w.x,w.y));fmLaid=vec3((id-.5)*v,(smoothstep(.95,1.,e.x)-smoothstep(.05,0.,e.x))*.4*v,n.y>.6?0.:(smoothstep(.9,1.,e.y)-smoothstep(.1,0.,e.y))*.45*v);' : ''}}`)
+      /* flat tops threw the low sun straight into the lens: shoulders, hat brims, kerbs and walls were burnt white stripes */ .replace('#include <lights_physical_fragment>', 'float tkUp=smoothstep(.5,.9,vTkN.y);roughnessFactor=max(roughnessFactor,mix(roughnessFactor,.88,tkUp));diffuseColor.rgb*=mix(1.,.80,tkUp);\n#include <lights_physical_fragment>\nmaterial.specularColor*=1.-.8*tkUp;material.specularF90*=1.-.8*tkUp;'); };
   m.customProgramCacheKey = () => 'tkplastic' + (FILM.mat ? 1 : 0); return m; }
 
 /* ---- the box of pieces: everything is an instance in a 320 m cell, so far cells cost nothing ---- */
