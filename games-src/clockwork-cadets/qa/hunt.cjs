@@ -1,6 +1,6 @@
-// node qa/hunt.cjs [steps]: a curious player presses everything in the live test page (games/test/clockwork-night) and every step is checked by numbers. Parts run side by side.
+// node qa/hunt.cjs [steps] (SEED=n: other presses, other game): a curious player presses everything in the live test page (games/test/clockwork-night) and every step is checked by numbers. Parts run side by side.
 const fs = require('fs'), path = require('path'), http = require('http'), { chromium } = require('playwright');
-const ROOT = path.join(__dirname, '../../../games/test/clockwork-night'), STEPS = +process.argv[2] || 90, SHOTS = process.env.SHOTS;
+const ROOT = path.join(__dirname, '../../../games/test/clockwork-night'), STEPS = +process.argv[2] || 90, SEED = +process.env.SEED || 0, SHOTS = process.env.SHOTS;
 const TYPE = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript' };
 const srv = http.createServer((q, r) => { const f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0]).replace(/\/$/, '/index.html')); if (!fs.existsSync(f)) { r.statusCode = 404; return r.end(); } r.setHeader('content-type', TYPE[path.extname(f)] || 'application/octet-stream'); fs.createReadStream(f).pipe(r); });
 const PHONE = { viewport: { width: 402, height: 760 }, isMobile: true, hasTouch: true, userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/19.0 Mobile/15E148 Safari/604.1' };
@@ -10,7 +10,7 @@ const flag = (k, where) => { (red[k] = red[k] || { n: 0, where }).n++; };
 /* everything that can be checked on one still picture of the page */
 function look() {
   const out = [], W = innerWidth, H = innerHeight, sheet = document.querySelector('#sheet'), gx = [...document.querySelectorAll('#gxr,#gxBoxes,.gxc,.gxj-scrim,.gxs-card,[class*=gxj],[class*=gxs]')].filter(e => e.getClientRects().length);
-  const vis = e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 1 && r.height > 1 && s.visibility !== 'hidden' && +s.opacity > .1; };
+  const vis = e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 1 && r.height > 1 && s.visibility !== 'hidden' && +s.opacity > .1 && e.checkVisibility({ opacityProperty: true }); };   /* the end sheet waits 3 s unseen, so that the last move is seen */
   const name = e => (e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (e.getAttribute('data-a') ? '[' + e.getAttribute('data-a') + ']' : '') + (typeof e.className === 'string' && e.className ? '.' + e.className.trim().split(/\s+/)[0] : ''));
   const onTop = (e, x, y) => { const t = document.elementFromPoint(x, y); return t && (t === e || e.contains(t)); };
   const scrolls = e => { for (let p = e.parentElement; p; p = p.parentElement) if (/auto|scroll/.test(getComputedStyle(p).overflowY + getComputedStyle(p).overflowX) && (p.scrollHeight > p.clientHeight + 1 || p.scrollWidth > p.clientWidth + 1)) return true; return false; };
@@ -79,16 +79,16 @@ function act([rnd, wish]) {
   const e = L[Math.floor(rnd * L.length)]; free(e); const r = e.getBoundingClientRect();   /* scroll it back: looking at the others moved the sheet */
   return { x: r.x + r.width / 2, y: r.y + r.height / 2, on: e.matches('.cd.sel'), what:   /* a card that is the only one stays chosen */ (e.getAttribute('data-a') || e.getAttribute('aria-label') || e.className.baseVal || e.className) + ' "' + (e.textContent || '').trim().slice(0, 30) + '"', sig: null };
 }
-const sig = () => { const c = window.CCBoard, U = window.CC && CC.ui; return document.body.innerHTML.length + '|' + document.body.className + '|' + document.body.innerText + '|' + [...document.querySelectorAll('[class]')].map(e => e.getAttribute('class')).join() + '|' + (document.querySelector('.tags') || {}).innerHTML + (document.querySelector('.marks') || {}).innerHTML + (U ? JSON.stringify([U.sel, U.hold, CC.g && CC.g.ans.length, U.scrap, U.first]) : ''); };
+const sig = () => { const c = window.CCBoard, U = window.CC && CC.ui; return document.body.innerHTML + '|' + document.body.className + '|' + document.body.innerText + '|' + [...document.querySelectorAll('[class]')].map(e => e.getAttribute('class')).join() + '|' + (document.querySelector('.tags') || {}).innerHTML + (document.querySelector('.marks') || {}).innerHTML + (U ? JSON.stringify([U.sel, U.hold, CC.g && CC.g.ans.length, U.scrap, U.first]) : ''); };
 
 async function part(b, P) {
   const cx = await b.newContext(Object.assign({}, PHONE, P.size ? { viewport: P.size } : {}, P.lap ? { isMobile: false, hasTouch: false, userAgent: undefined, viewport: { width: 1366, height: 700 } } : {})), p = await cx.newPage();
   if (!SHOTS) await cx.addInitScript(() => { for (const C of [window.WebGL2RenderingContext, window.WebGLRenderingContext]) for (const k of ['drawArrays', 'drawElements', 'drawArraysInstanced', 'drawElementsInstanced']) if (C && C.prototype[k]) C.prototype[k] = function () { }; });   /* the rules and the page are checked, the picture is not drawn */
-  let n = 0, seed = P.seed; const rnd = () => (seed = (seed * 48271) % 2147483647) / 2147483647, log = [];
+  let n = 0, seed = P.seed + SEED; const rnd = () => (seed = (seed * 48271) % 2147483647) / 2147483647, log = [];
   p.on('pageerror', e => flag('page error', P.name + ': ' + e.message.slice(0, 120) + ' | ' + log.slice(-4).join(' > ')));
   p.on('console', m => { if (m.type() === 'error' && !/favicon|Failed to load resource/.test(m.text())) flag('console error', P.name + ': ' + m.text().slice(0, 120)); });
   p.on('response', r => { if (r.status() >= 400 && !/favicon|gx-devreport/.test(r.url())) flag('missing file', r.url().split('/').pop()); });
-  await p.goto(`http://localhost:${srv.address().port}/?look=${P.look || 'night'}&fast=1&q=0&seed=${P.seed}`);
+  await p.goto(`http://localhost:${srv.address().port}/?look=${P.look || 'night'}&fast=1&q=0&seed=${P.seed + SEED}`);
   await p.waitForFunction(() => window.CC && window.CCTitle);
   if (P.look !== 'flat') await p.waitForFunction(() => CCBoard.look() && CCBoard.look().night, null, { timeout: 30000 }).catch(() => flag('night look did not start', P.name));
   if (P.go) await p.evaluate(P.go);
