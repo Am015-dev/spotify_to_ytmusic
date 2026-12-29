@@ -148,7 +148,7 @@ void solid(int k,vec3 q,vec3 on_,float w,float dist,float sd,inout vec3 c,inout 
  if(k==10){float ht=smoothstep(-.9,1.5,q.x)*.55+smoothstep(.55,1.35,q.y)*.42+(n1-.5)*1.05+(n2-.5)*.45+.20;   // how hot it was here
   vec3 pa=vec3(.030,.048,.054)*(.75+.5*n1);float s=smoothstep(.20,.36,ht),b=smoothstep(.40,.68,ht+(n3-.5)*.42),ash=smoothstep(.72,.92,ht+(n2-.5)*.3);
   c=mix(pa,vec3(.012,.011,.010)*(.6+.9*n3),s);ro=mix(.30,.88,s);me=0.;
-  float bl=0.;if(dist<16.){vec2 g=u*46.;vec3 r=hash32(g,17u);vec2 f=fract(g)-.5-(r.yz-.5)*.4;bl=smoothstep(.42,.10,length(f))*step(r.x,.62)*smoothstep(.12,.30,ht)*(1.-b);}h+=bl*.0022+(n3-.5)*.0012*s;c*=1.+bl*.5;
+  float bl=0.;if(dist<16.){vec2 g=u*46.;vec3 r=hash32(g,17u);vec2 f=fract(g)-.5-(r.yz-.5)*.4;bl=smoothstep(.42,.10,length(f))*step(r.x,.62)*smoothstep(.12,.30,ht)*(1.-b);}h+=(n3-.5)*.0012*s;c*=1.+bl*.35;
   vec3 bare=mix(RUST*(.7+.8*n1),vec3(.20,.18,.165)*(.6+.7*n3),ash*.7);c=mix(c,bare,b);ro=mix(ro,mix(.9,.74,ash),b);me=mix(me,.15,b);h-=b*.0016;h+=(n2-.5)*.004;
   float ru=smoothstep(.56,.74,run)*smoothstep(.95,.35,q.y)*(1.-b);c=mix(c,RUST*.8,ru*.6);c=mix(c,vec3(.010),smoothstep(.55,.72,run+.15*b)*.55*smoothstep(.45,1.2,q.y));   // rust and soot follow the water
   float mud=smoothstep(.62,.22,q.y+(n2-.5)*.3);c=mix(c,vec3(.050,.038,.028)*(.6+.8*n3),mud*.8);ro=mix(ro,.92,mud);c=mix(c,STEEL*.6,ed*.7*(1.-.6*s));ro=mix(ro,.36,ed*.7);me=mix(me,.85,ed*.7);}
@@ -179,7 +179,7 @@ void solid(int k,vec3 q,vec3 on_,float w,float dist,float sd,inout vec3 c,inout 
  else if(k==31){c=vec3(.012,.040,.020)*(.8+.5*n3);ro=.08;}
  else if(k==32){vec3 r=hash32(floor(P.xz*28.),6u);c=mix(vec3(.10,.095,.09),vec3(.22,.20,.18),r.x)*(.6+.8*n3);ro=.7;}
  else if(k==33){c=mix(vec3(.11,.055,.018),vec3(.20,.17,.12),hash32(floor(P.xz*5.),6u).x)*(.6+.7*n3);ro=.75;}
- if(on(4.)){float wet=smoothstep(.2,.9,on_.y)*.85+.18*smoothstep(.45,.7,run);ro=mix(ro,ro*.38,wet*(k==16?0.:.8));c*=1.-.30*wet;if(dist<9.&&k!=14&&k!=21){vec2 g=u*34.;vec3 r=hash32(g,23u);float dr=smoothstep(.26,.10,length(fract(g)-.5-(r.yz-.5)*.45))*step(r.x,.34)*smoothstep(9.,5.,dist);h+=dr*.0014;ro=mix(ro,.40,dr);}}
+ if(on(4.)){float wet=smoothstep(.2,.9,on_.y)*.85+.18*smoothstep(.45,.7,run);ro=mix(ro,ro*.38,wet*(k==16?0.:.8));c*=1.-.30*wet;}
  if(!on(2.)){c=k==18?vec3(.4):k==17||k==25||k==29?vec3(.15,.11,.08):vec3(.10);if(k==16)em*=0.;}}
 void thing(){vec3 V=eye-P;float dist=length(V);V/=dist;float ln=length(N),w=ln-1.,ro=.6,me=0.,h=0.,ao=1.;vec3 n=N/ln,g=n,q=vec3(Q.x,Q.y-.14,Q.z),on_=normalize(vec3(dot(n,U3),n.y,dot(n,W3))),c=vec3(.1),em=vec3(0);int k=int(m+.01);if(k==16&&fract(m)>.25){k=15;}
  if(k==21||k==20){float r=length(q.xz-vec2(0.,1.33)),wl=step(2.,q.y),nn=nz(q.xz*3.+q.y*2.).x;vec3 L0=mix(WA,vec3(1.,.93,.80),.35);   // a bowl of dirty glass, the core shines through it
@@ -233,7 +233,7 @@ const GLOWF=sub(sub(GS.GLOWF,'else if(t==3){',`else if(t==6){   // the burning c
  vec3 rd=normalize(P-eye),O=(eye-c.rgb)/sd;float hl=dot(rd.xz,rd.xz),t0=-dot(O.xz,rd.xz)/hl,tt=T/sqrt(sd);vec2 fw=normalize(rd.xz),sx=vec2(-fw.y,fw.x);vec3 C=vec3(0);float tr=1.;
  for(int i=0;i<7;i++){float a=float(i),o1=(a-3.)*.17,s=t0+o1/sqrt(hl);vec3 p=O+rd*s;float ks=1.-.13*abs(a-3.)+.10*sin(a*2.4),x=dot(p.xz,sx)-(fract(a*.618+c.r)-.5)*1.25;vec2 q2=vec2(x/(2.15*ks)*(mod(a,2.)<.5?1.:-1.)-.10*p.y*p.y*.12,(p.y+.32)/(3.9*ks));if(s<.3||abs(q2.x)>.5||q2.y<0.||q2.y>1.)continue;
   float h=heat(vec2(q2.x+.5,q2.y),tt*(21.+a*1.3)+a*11.3);h+=(nz2(vec2(x*1.9+a,p.y*1.1-tt*1.7))-.5)*.16*smoothstep(.05,.3,h);float k=smoothstep(.10,.42,h),hot=smoothstep(.40,.96,h)*(1.-.35*q2.y);vec3 e=mix(vec3(1.15,.33,.030),mix(vec3(2.5,.95,.10),vec3(6.2,3.3,.95),smoothstep(.45,1.,hot)),smoothstep(.0,.45,hot));C+=tr*e*k*.95;tr*=1.-k*.62;}
- float dm=length(O.xz+rd.xz*t0),L=sqrt(max(6.8-dm*dm,.0)/hl);int N=R.y>620.?20:11;float dt=2.*L/float(N),s=t0-L+dt*fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00584))));vec3 B=vec3(0);float ts=1.;
+ float dm=length(O.xz+rd.xz*t0),L=sqrt(max(6.8-dm*dm,.0)/hl);int N=R.y>620.?26:13;float dt=2.*L/float(N),s=t0-L+dt*(.35+.3*fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00584)))));vec3 B=vec3(0);float ts=1.;
  for(int i=0;i<N;i++,s+=dt){if(s<.3||ts<.03||dt<.001)continue;vec3 p=O+rd*s;float y=p.y;if(y<.5||y>6.6)continue;p.x-=.030*y*y;float d=length(p.xz*vec2(.80,1.25)),rs=min(.55+.46*y,2.0);if(d>rs+.6)continue;
   vec4 b=n3(vec3(p.x,y*.80-tt*.62,p.z)*.33+c.b),b2=n3(vec3(p.x,y*.85-tt*.85,p.z)*1.05+7.+(b.xyz-.5)*.6);
   float a=smoothstep(.05,.70,(rs-d)*.75+(b.y-.5)*2.4+(b2.x-.5)*1.0-.10)*smoothstep(rs+.6,rs-.2,d)*smoothstep(1.0,2.4,y+(b.x-.5)*1.2)*(1.-smoothstep(4.6,6.5,y));
