@@ -1,19 +1,24 @@
 /* WHAT IS EACH SKILL WORTH? The good (or middling) robot drives whole races at machine speed, then the same races with ONE skill taken away; the difference is what that skill pays, in seconds a lap.
-   python3 build.py && node fun-skill.cjs <tracks,...> [base=good] [races=6] [skills=line,slide,boost,jump,box,tow] [query] [out.jsonl]    W=4 pages, SEED=1 first seed
+   python3 build.py && node fun-skill.cjs <tracks,...> [base=good] [races=6] [skills=line,slide,boost,jump,box,tow,plate,way] [query] [out.jsonl]    W=4 pages, SEED=1 first seed
    line  bends from the inside kerb (off: middle of the road)   slide  BRAKE + turn   boost  the BOOST button   jump  takes the ramps (off: drives round them)
    box  takes boxes and uses what is in them (off: drives past, never uses)   tow  sits behind the car ahead (off: never lines up)
+   plate  drives over the push plates beside its way (off: takes them by chance only)
+   way    takes the side routes of the two wide courses (off: stays on the main road). The short cuts of the closed circuits cost time (hafen 3.6 s, 29 Dec): no robot takes them
+   A middling robot sees every second ramp, box, plate, side route and slipstream (aim .5), the good one all.
    'plain' = steers and brakes, none of the six. 'nothing' and 'gas' as in robots.cjs. SOLO=1 takes the rivals away. +- = standard error of the mean difference, same seeds */
 const { open, srv, chromium } = require('./drive-lab.cjs'), { BOT } = require('./robots.cjs'), fs = require('fs');
-const [tr = 'nord', base = 'good', n = '6', sk = 'line,slide,boost,jump,box,tow', q = '', out = ''] = process.argv.slice(2), WORK = +(process.env.W || 4), S0 = +(process.env.SEED || 1);
+const [tr = 'nord', base = 'good', n = '6', sk = 'line,slide,boost,jump,box,tow,plate,way', q = '', out = ''] = process.argv.slice(2), WORK = +(process.env.W || 4), S0 = +(process.env.SEED || 1);
 const swap = (s, a, b) => { if (s.split(a).length !== 2) throw Error('robots.cjs has moved: ' + a); return s.replace(a, () => b); };
-let B = swap(BOT, 'P=KIND[who],Q=[]', `[base,...offs]=who.split('-'),no={},P=who.startsWith('nothing')||who==='gas'?undefined:Object.assign({},KIND[base],{line:Math.min(.6,KIND[base].line)},${process.env.KIND||'{}'}),Q=[]`);
-B = swap(B, 'return()=>{const s=pl,t=raceT;', `for(const o of offs)no[o]=1;if(no.plain)for(const o of ['line','slide','boost','jump','box','tow'])no[o]=1;if(P){if(no.line)P.line=0;if(no.slide)P.slide=0;if(no.boost)P.boost=-1}let had=0;
+let B = swap(BOT, 'P=KIND[who],Q=[]', `[base,...offs]=who.split('-'),no={},see=new Map(),sees=p=>{if(!see.has(p))see.set(p,dice()<P.aim);return see.get(p)},P=who.startsWith('nothing')||who==='gas'?undefined:Object.assign({},KIND[base],{line:Math.min(.6,KIND[base].line),aim:base==='good'?1:.5},${process.env.KIND||'{}'}),Q=[]`);
+B = swap(B, 'return()=>{const s=pl,t=raceT;', `for(const o of offs)no[o]=1;if(no.plain)for(const o of ['line','slide','boost','jump','box','tow','plate','way'])no[o]=1;if(P){if(no.line)P.line=0;if(no.slide)P.slide=0;if(no.boost)P.boost=-1}let had=0,way=0;
   return()=>{const s=pl,t=raceT;`);
 /* where he wants to be: a ramp, a box, the car ahead; only on straights, the bend keeps its line */
 B = swap(B, 'const kn=kAt(TD,at+v*(.12+P.hold))', `{const calm=km<1/260;let aim=null;
-   for(const p of FILM.fun?FILM.fun.P:[])if(p.kind==='ramp'){const a=tdd(p.s,at);if(a>0&&a<130){if(no.jump)aim=p.x+(p.x>0?-9:9);else if(calm||a<70)aim=p.x}}
-   if(!s.item&&aim==null||no.box){let b=null,bd=80;for(const p of pads)if(p.type==='item'&&!(p.cd>0)){const a=tdd(p.s,at);if(a>4&&a<80){if(no.box){if(Math.abs(want-p.x)<3.8)want=p.x+(want>p.x?4.2:-4.2)}else if(calm&&Math.abs(p.x-s.x)<bd){bd=Math.abs(p.x-s.x);b=p.x}}}if(b!=null)aim=b}
-   if(!no.tow&&aim==null&&calm){let d=FILM.touch&&s.sl>=0&&FILM.touch.sprint.on?120:34;for(const o of ships){const a=o.dist-s.dist;if(o!==s&&!(o.dead>0)&&!o.air&&!o.finished&&a>9&&a<d&&Math.abs(o.x-s.x)<9){d=a;aim=o.x}}}
+   for(const p of FILM.fun?FILM.fun.P:[])if(p.kind==='ramp'&&(no.jump||sees(p))){const a=tdd(p.s,at);if(a>0&&a<130){if(no.jump)aim=p.x+(p.x>0?-9:9);else if(calm||a<70)aim=p.x}}
+   if(!s.item&&aim==null||no.box){let b=null,bd=80;for(const p of pads)if(p.type==='item'&&!(p.cd>0)){const a=tdd(p.s,at);if(a>4&&a<80){if(no.box){if(Math.abs(want-p.x)<3.8)want=p.x+(want>p.x?4.2:-4.2)}else if(calm&&sees(p)&&Math.abs(p.x-s.x)<bd){bd=Math.abs(p.x-s.x);b=p.x}}}if(b!=null)aim=b}
+   if(!no.plate&&aim==null&&calm){let bd=99;for(const p of pads)if(p.type==='boost'){const a=tdd(p.s,at);if(a>4&&a<170&&a<bd*2&&Math.abs(p.x)<MARGIN-3&&Math.abs(p.x-s.x)<8&&sees(p)){bd=a/2;aim=p.x}}}
+   if(!no.tow&&aim==null&&calm){let d=FILM.touch&&s.sl>=0&&FILM.touch.sprint.on?120:34;for(const o of ships){const a=o.dist-s.dist;if(o!==s&&!(o.dead>0)&&!o.air&&!o.finished&&a>9&&a<d&&Math.abs(o.x-s.x)<9&&sees(o)){d=a;aim=o.x}}}
+   {const rt=no.way||!TRK.open?null:window.__rt15(s);if(!rt)way=0;else if(!way)way=dice()<P.aim?1:-1;if(way>0)aim=rt.want}
    if(no.tow)for(const o of ships){const a=o.dist-s.dist;if(o!==s&&!(o.dead>0)&&a>4&&a<34&&Math.abs(o.x-want)<4)want=o.x+(want>=o.x?4.6:-4.6)}
    if(aim!=null)want=clamp(aim,B[0]+2.5,B[1]-2.5);
    if(s.item&&!no.box){had=had||t;const k=s.item,A=ships.filter(o=>o!==s&&!(o.dead>0)&&!o.finished).map(o=>o.dist-s.dist),h=t-had;const w=document.querySelector('#bx41w');if(h>.4&&(pads.some(p=>p.type==='item'&&tdd(p.s,at)>0&&tdd(p.s,at)<90)||k==='turbo'?calm&&!s.nitro:k==='wall'?A.some(a=>a<-5&&a>-40)||h>9:k==='shield'?w&&!w.hidden||h>12:k==='emp'?A.some(a=>Math.abs(a)<36)||h>9:A.some(a=>a>8&&a<300)))pressed.fire=true}else had=0}
