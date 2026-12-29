@@ -39,18 +39,21 @@ def tube(p,o,a,X,rows,e=2.1,r0=0):
     k=((np.abs(x)/f)**e+(np.abs(w)/z)**e)**(1/e);d=(k-1)*np.minimum(f,z);return np.maximum(d,np.maximum(T[0,0]-t,t-T[-1,0]))
 def fold(p,pts,r,h):   # a crease (h > 0) or a ridge (h < 0) along a line: add it to a field
     d=path(p,[A(q) for q in pts],[0]*len(pts));return h*np.exp(-(d/r)**2)
+def tuck(p,pts,off,r,h):   # cloth laid over itself: a deep line with a raised edge beside it, so light breaks there like on a plane
+    o=A(off);return fold(p,pts,r*1.2,h*.85)-fold(p,[A(q)+o for q in pts],r*1.6,h*.8)
 def side(p):return p*A(1,1,0)+np.abs(p[:,2:3])*A(0,0,1)   # both sides at once
 # ---------- a man: parts put together
 PAL=[]
 class Man:
     def __init__(s,sw=.19,hw=.10,ua=.28,fa=.26):
-        a=A(0,-.766,.643);s.a=a;s.S=A(0,1.42,sw);s.E=s.S+a*ua;s.W=s.E+a*fa;s.K=A(.012,.50,hw+.02);s.N=A(0,.09,hw+.025);s.J=A(0,.93,hw);s.ua,s.fa=ua,fa;s.V=[];s.NN=[];s.B=[];s.T=[];s.M=[];s.C=[];s.O=[];s.F=[];s.n=0;s.pal=[];s.names=[]
+        a=A(0,-.766,.643);s.a=a;s.S=A(0,1.42,sw);s.E=s.S+a*ua;s.W=s.E+a*fa;s.K=A(.012,.50,hw+.02);s.N=A(0,.09,hw+.025);s.J=A(0,.93,hw);s.ua,s.fa=ua,fa;s.V=[];s.NN=[];s.B=[];s.T=[];s.M=[];s.C=[];s.O=[];s.F=[];s.n=0;s.pal=[];s.names=[];s.q=.79
         s.Z=np.cross(a,A(1,0,0));s.Z=s.Z if s.Z[2]>0 else -s.Z   # outer side of the right arm
     def col(s,c,m):
         k=(tuple(c),m)
         if k not in s.pal:s.pal.append(k)
         return s.pal.index(k)
     def net(s,f,lo,hi,h,tris):
+        tris=tris*s.q
         lo,hi=A(lo),A(hi);n=np.ceil((hi-lo)/h).astype(int)+1;g=[lo[i]+h*np.arange(n[i]) for i in range(3)];P=np.stack(np.meshgrid(*g,indexing='ij'),-1).reshape(-1,3);D=np.concatenate([f(P[i:i+400000]) for i in range(0,len(P),400000)]).reshape(n)
         v,t,_,_=marching_cubes(D,0.);v=v*h+lo
         if len(t)>tris:v,t=fs.simplify(v.astype(np.float32),t.astype(np.int64),target_count=int(tris),agg=3);v=v.astype(float)
@@ -65,7 +68,7 @@ class Man:
         a,b,k=w(v);z=np.zeros(len(v));s.V.append(v);s.NN.append(n);s.B.append(np.stack([z+a,z+b,z+k],1));s.C.append(np.full(len(v),s.col(c,m)));s.O.append(np.ones(len(v)) if paint is None else paint(v,n)*np.ones(len(v)));s.T.append(t+s.n);s.n+=len(v);s.names.append((name,len(t)))
         if f is not None:s.F.append((f,v.min(0)-.06,v.max(0)+.06))
     def add(s,name,f,lo,hi,h,tris,w,c,m,paint=None,shade=True):s.put(name,*s.net(f,lo,hi,h,tris),w,c,m,paint,f if shade else None)
-    def line(s,f,pts,r,w,c,m=7,step=.02,flat=.6,closed=False):
+    def line(s,f,pts,r,w,c,m=7,step=.035,flat=.6,closed=False):
         """a thin cord that lies on the surface of f along pts"""
         P=[];pts=[A(q) for q in pts]+([A(pts[0])] if closed else [])
         for a,b in zip(pts[:-1],pts[1:]):k=max(1,int(np.linalg.norm(b-a)/step));P+=[a+(b-a)*i/k for i in range(k)]
@@ -81,6 +84,19 @@ class Man:
         T=np.array(T);e1,e2=V[T[:,1]]-V[T[:,0]],V[T[:,2]]-V[T[:,0]]
         if (np.cross(e1,e2)*Q[T[:,0]]).sum()<0:T=T[:,::-1]
         s.put('line',V,T,Q,w,c,m)
+    def plate(s,name,pts,o,ax,ay,th,w,c,m,edge=0.,taper=None):
+        """a flat shape: outline pts (x, y) on the axes ax, ay from o; th = half thickness; edge = how far the outline is pulled in on the faces; taper(x, y) -> thickness 0..1"""
+        Q=A(pts);n=len(Q);ax,ay=nrm(ax),nrm(ay);az=np.cross(ax,ay);mid=Q.mean(0);I=mid+(Q-mid)*(1-edge);tp=np.ones(n) if taper is None else A([taper(x,y) for x,y in I]);V=[];N=[];T=[]
+        at=lambda q,z:A(o)+ax*q[0]+ay*q[1]+az*z
+        def face(P):
+            P=A(P);g=np.cross(P[1]-P[0],P[2]-P[0]);g/=np.linalg.norm(g)+1e-12;k=len(V);V.extend(P);N.extend([g]*len(P));T.extend([[k,k+i,k+i+1] for i in range(1,len(P)-1)])
+        ar=sum(Q[i][0]*Q[(i+1)%n][1]-Q[(i+1)%n][0]*Q[i][1] for i in range(n));q=list(range(n)) if ar>0 else list(range(n))[::-1]
+        def cap(sg):
+            c=at(mid,sg*th*(1 if taper is None else taper(*mid)))
+            for i in range(n):a,b=q[i],q[(i+1)%n];P=[c,at(I[a],sg*th*tp[a]),at(I[b],sg*th*tp[b])];face(P if sg>0 else P[::-1])
+        cap(1);cap(-1)
+        for i in range(n):a,b=q[i],q[(i+1)%n];face([at(I[a],-th*tp[a]),at(Q[a],0),at(Q[b],0),at(I[b],-th*tp[b])][::1]);face([at(Q[a],0),at(I[a],th*tp[a]),at(I[b],th*tp[b]),at(Q[b],0)][::-1])
+        s.put(name,A(V),np.array(T),A(N),w,c,m)
     # ---- who follows which bone
     def one(s,b):return lambda v:(b,b,1.)
     def legw(s,v):
@@ -89,7 +105,8 @@ class Man:
         def w(v):
             q=side(v);t=(q-s.S)@s.a;arm=ss(-.035,.055,fT(v)-fA(v))*ss(-.09,.0,t);el=ss(s.ua-.055,s.ua+.055,t);on=(t>.12)&(arm>.5);a=np.where(on,FR,UR);b=np.where(on,UR,CH);k=np.where(on,el,arm);hip=arm<.02;a=np.where(hip,CH,a);b=np.where(hip,HIP,b);k=np.where(hip,ss(.95,1.12,v[:,1]),k);r=v[:,2]>0;return np.where(r,a,MIR[a]),np.where(r,b,MIR[b]),k
         return w
-    def done(s,ao=1.):
+    def done(s,ao=1.,nod=0.):
+        """nod: degrees the head is bent down; he looks at the one he fights, not over him"""
         s.V,s.NN,s.B,s.C,s.O,s.T=[np.concatenate(x) for x in(s.V,s.NN,s.B,s.C,s.O,s.T)];k=np.ones(len(s.V))   # the painted shade in the hollows: what else of him stands close before the skin
         for h,g in((.012,.35),(.035,.35),(.075,.30)):
             P=s.V+s.NN*h;d=np.full(len(P),h)
@@ -97,7 +114,8 @@ class Man:
                 I=np.where(((P>lo-h)&(P<hi+h)).all(1))[0]
                 if len(I):d[I]=np.minimum(d[I],f(P[I]))
             k-=g*np.clip(1-d/h,0,1)*ao
-        s.O=s.O*np.clip(k,.18,1);return s
+        s.O=s.O*np.clip(k,.18,1)
+        k=np.where(s.B[:,0]==HD,s.B[:,2],0.)[:,None];R=rot(-nod);o=A(0,1.53,0);s.V=s.V+k*((s.V-o)@R.T+o-s.V);n=s.NN+k*(s.NN@R.T-s.NN);s.NN=n/(np.linalg.norm(n,axis=1)[:,None]+1e-9);return s
 # ---------- a hand that holds something thick along the arm line, thumb up; open = how far the fingers are stretched
 def hand(m,left=False,open_=0.,g=1.,cover=None):
     a,X,Z=m.a,A(1,0,0),m.Z;W=m.W
@@ -121,14 +139,14 @@ def face(o):
         d=U(d,path(q,[A(-1.2,-3.4,5.5*wi),A(.4,-6.9,5.2*jaw),A(7.3,-10.2,1.5*jaw)],[1.0,1.15,1.1],.8),1.6)                 # jaw line
         d=U(d,egg(p,(7.3,-9.9,0),(1.7*ch,1.5,2.2*jaw)),1.2)                                                                      # chin
         d=U(d,path(q,[A(6.6,-1.3,4.1),A(3.2,-.9,5.7*wi),A(-.8,.1,6.6*wi)],[1.15,1.15,.7],.8),1.4)                               # cheekbone
-        d=cut(d,egg(q,(5.4,-5.0,6.2*wi),(3.2,2.3,1.4+gaunt)),1.6)                                                               # hollow cheek
+        d=cut(d,egg(q,(5.4,-5.0,6.2*wi),(3.4,2.6,1.35+gaunt)),2.6)                                                               # hollow cheek
         d=U(d,path(q,[A(8.0,2.5,.6),A(8.0,3.0,2.8),A(5.6,2.7,5.2)],[.75,1.0,.75],.5),.9)                                          # brow
-        d=cut(d,egg(q,(9.1,.75,3.15),(2.2,1.45,2.1)),.9)                                                                         # eye hollow
+        d=cut(d,egg(q,(9.1,.75,3.15),(2.3,1.55,2.2)),.7)                                                                         # eye hollow
         d=U(d,egg(q,(6.35,.55,3.15),(1.55,1.35,1.75)),.35)                                                                       # lids
         d=cut(d,egg(q,(8.0,.42,3.2),(1.0,.46,1.32),rot(0,-14,-6)),.12)                                                         # open between them
         n=U(cone(p,(8.0,2.1,0),(8.9+1.5*nose,-2.3,0),.62,.88),egg(q,(8.9,-2.75,.95),(1.15,.72,.72)),.55);d=U(d,n,.75)
         d=cut(d,egg(q,(9.4,-3.75,.62),(.7,.42,.36)),.25)
-        d=U(d,egg(p,(7.9,-5.3,0),(1.15,.62,2.3)),.55);d=U(d,egg(p,(7.75,-6.55,0),(1.15,.66,1.9)),.55);d=cut(d,egg(p,(9.1,-5.92,0),(1.3,.17,2.5)),.18);d=cut(d,egg(p,(9.3,-7.95,0),(1.3,.55,1.8)),.6)
+        d=U(d,egg(p,(7.9,-5.3,0),(1.15,.62,2.3)),.55);d=U(d,egg(p,(7.75,-6.55,0),(1.15,.66,1.9)),.55);d=d+.34*np.exp(-((p[:,1]+5.92+.05*p[:,2]**2)/.34)**2-(p[:,2]/2.35)**4)*(p[:,0]>5.5);d=cut(d,egg(p,(9.3,-7.95,0),(1.3,.55,1.8)),.6)
         d=U(d,egg(q,(-1.5,.1,7.0*wi),(1.75,3.0,.75),rot(-10,-16,0)),.45);d=cut(d,egg(q,(-1.1,.3,7.75*wi),(1.05,2.0,.55),rot(-10,-16,0)),.3)   # ear
         d=U(d,path(p,[A(-2.4,-5.,0),A(-3.4,-14.5,0)],[5.2*(.7+.3*jaw),5.8],0),1.6);d=U(d,path(q,[A(-2.6,-3.6,5.),A(1.2,-13.,1.5)],[.9,1.0]),1.4);return d   # neck and its strong cord
     return F

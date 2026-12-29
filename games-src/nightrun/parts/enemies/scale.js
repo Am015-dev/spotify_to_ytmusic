@@ -16,7 +16,10 @@ const SC=window.SC={get on(){return!!RET.scale;},k:.6,ref:4,lvTop:.8,
   proj:['pulse','laser','swarm','disc','frost','wave','shell','drone'],      // the weapons whose shots go through WP.shots (g.js): their damage per shot follows lvW; blades, arc, mines, rail, flame, wells, storms and the beat cannon keep their old growth
   scaled(id){return this.on&&this.proj.includes(id);},
   lvW(L){return 1+(this.on?this.lvTop:1.5)*(L-1)/9;},                  // the number the Garage card shows: x power of a weapon level
-  wk(id){if(!this.scaled(id))return 1;const L=WP.lvOf(id);return this.lvW(L)/(1+1.5*(L-1)/9);}};   // damage per shot of weapon id: its new curve over the old one
+  // what a volley of the weapon grows to by itself (more shots, a little more each, see WP.fire1 / WPX.fire), against level 1
+  raw:{pulse:L=>(L>=10?8:L>=6?6:4)/4*(.82+.012*(L-1))/.82,laser:L=>(L>=8?2:L>=4?4/3:1)*(1+.02*(L-1)),swarm:L=>(L>=6?2:1)*(.85+.015*(L-1))/.85,disc:L=>(L>=6?.8:1)*(.95+.02*(L-1))/.95,
+    frost:L=>(.7+.02*L+(L>=10?.7:0))/.72,wave:L=>L>=10?1.5:1,shell:()=>1,drone:L=>(L>=6?2:1)*(L>=10?1.16:1)},
+  wk(id){if(!this.scaled(id))return 1;const L=WP.lvOf(id);return this.lvW(L)/this.raw[id](L);}};   // 28 Dec: a level gives the weapon the power its card shows (lvW), all shots together. Before, a growth the guns never had was divided out and every level made them weaker (proof/flight-weapons/TABLE.md)
 window.__scale={SC,en:(t,o)=>en(t,o||{}),spawnBoss:o=>spawnBoss(o),UPS,upsCalc};
 
 /* hardest tiers (story): a higher stage level and tougher hulls than the old table, no mercy, the first shot of an enemy one beat sooner (SC.firstShot).
