@@ -1,15 +1,16 @@
-# OPEN after OD-CITY round 4 (look 4 of 10 by two fresh judges, not passed). Files: next/89-live-*.js, 91-city-way.js
+# OPEN after OD-CITY round 5 (look 4, 4 and 3 of 10 by three fresh judges, not passed). Files: next/89-live-*.js, 91-city-way.js
 | fault | tried | next way |
 |---|---|---|
-| 1 crash pieces are plain slabs in one ball at the moment of the hit | studs and bricks low, along my way, shadow spots (round 4); lie down (round 3) | studded pieces in the colour of the car that was hit, started at its corners and not in one point |
-| 2 shops open on a dark lawn, no pavement; signs of the house climb the tower, unreadable | 272 real fronts on measured walls (round 4) | slabs of pavement 3 m deep before each front; the signs above the first floor away (they are not from 89-live-shops.js) |
-| 3 road arrows: seen edge-on they are a heap behind my driver | flat (round 2), tipped .34, tipped .2 and from 32 m on (round 4): named by three judges, not tuned again | leave the near ones out; arrows on posts at the kerb of a bend |
-| 4 lawn: blurry carpet, blades beside brick trees are two styles | scan (2), short grass at the kerb (4) | one style: studs of green plates near, the scan only far away |
-| 5 yellow plates mean money, distance and gate in one style | one shape for each (4) | another colour for the gate |
-| 6 smoke rises from the tyres on some lawns at the start | foot ways left out (4) | which road cityAt() finds there: lawn of the tower at x 660, z 445 |
-| 7 mirror on the lid: faint streaks | not worked on | small live picture of the surroundings, 128 points, every 10th picture |
-| 8 blank side walls, bare pillars, empty junctions | not worked on | 84-real-world.js |
-| 9 the same orange brick on every wall | not worked on | 84-real-world.js |
-| 10 laptop: the yellow button covers the line of news | not looked at | look on the newest state |
-| 11 yellow ramp of the city race looks like the yellow signs | not worked on | another colour for ramps |
-| 12 the green ring of a mission is not explained | the line says "Follow the arrows" (4) | name the ring in the line, with metres |
+| 1 look: flat box houses, towers with patchy tiles, blurry mustard and green blocks, grid on the airship | rooms behind lit panes, straight joints, glare gone (5) | real window frames and ledges as shapes near the road (60-ladder.js), one brick size |
+| 2 beside the road nothing shows the way back: arrows lie only on roads | - | one arrow from my car to the nearest point of the way when I am more than 5 m off it |
+| 3 small arrow in the line, black sign and road arrows can point three ways | sign named only with the way (5) | one source for all three: W.side() |
+| 4 yellow is also lane lines, coins, crane, ramp | gate white, metres black, money yellow (5) | crane and lane lines in another colour |
+| 5 blue and green rings on the road are not explained | - | a picture of what they do over the ring, or away while there is a goal |
+| 6 name plate over a rival who cannot be seen ("Beat Rui", but no Rui) | - | plate away when a wall is before the car; his gap in metres in the line |
+| 7 tall walls beside the road end bare, seen from the pavement a pillar | pavement narrower, so they stand behind it (5) | end piece for the wall, 84-real-world.js |
+| 8 pink sign and red shell at x 193, z 92 look unfinished | - | which part of the game draws them |
+| 9 big picture boards all orange with the same cross | tint of the whole board made the letters green (5, taken out) | second and third board shape |
+| 10 smoke at the tyres on some lawns at the start, haze over my car | foot ways left out (4) | which road cityAt() finds at x 660, z 445 |
+| 11 signs of the house climb the tower, unreadable | - | signs above the first floor away (60-ladder.js) |
+| 12 mirror on the lid: faint streaks | - | small live picture of the surroundings, 128 points, every 10th picture |
+| 13 list of start programs (04-start-programs.js) is older than the surfaces of rounds 4 and 5 | - | start-record.cjs once, after OD-SPEED |

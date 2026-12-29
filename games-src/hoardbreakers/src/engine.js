@@ -177,7 +177,7 @@ function pick(G, k, d, low) {   // the next tile; one that would close the last 
   if (!others && S.length > 1 && !G.c.closing) { var fits = function (id) { var t = E.make(id, 0, 0, (((d + 2) % 4) - 2 + 4) % 4), n = nb(k, d); return D.TILE[id].kind === 'gate' || D.TILE[id].kind === 'exit' && (G.c.win === 'leave' || G.c.win === 'carry') || t.ex.split('').some(function (c) { return !G.tiles[nb(n, SIDE.indexOf(c))]; }); }; if (!fits(S[i])) { var j = S.findIndex(fits); if (j >= 0) i = j; } }
   return S.splice(i, 1)[0]; }
 function explore(G, h, k, d, low) {   // a new tile and all that comes with it; true = a black arrow
-  var n = nb(k, d), id = pick(G, k, d, low), t = lay(G, k, d, id), T = D.TILE[id], black = t.arrow === 'black', s; G.laid++; if (G.c.box) E.AT.tile(G, h, n, black);
+  var n = nb(k, d), id = pick(G, k, d, low), t = lay(G, k, d, id), T = D.TILE[id], black = t.arrow === 'black', s; G.laid++; if (G.tut && h && !h.i) G.tut.own = 1; if (G.c.box) E.AT.tile(G, h, n, black);
   if (G.c.strew && G.c.strew.indexOf(G.laid) >= 0) mark(G, G.c.thing, n);
   if (T.door || T.bar) shutDoor(G, n); if (T.kind === 'gate' && G.c.sealed && G.doors.length) { shutDoor(G, n); t.sealed = 1; }
   else if (T.kind === 'gate') { chamber(G, h, n, T.set); if (G.c.rift) mark(G, 'rift', n); } else fill(G, h, n); if (G.c.pairs && black) spawn(G, h, n);

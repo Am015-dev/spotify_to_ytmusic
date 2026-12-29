@@ -99,7 +99,7 @@ D.MON = {
   newt: { nm: 'Tunnel Newt', ac: 16, hp: 1, xp: 1, fam: 'scale', watch: 1, o: [{ at: 'adj', do: 'hit', b: [7, 1], t: 'Next to a hero: stabs. +7, 1 damage' }, { at: 'edge', do: 'open', t: 'Alone at an open edge: lets a friend in' }] },
   archer: { nm: 'Tusk Archer', ac: 13, hp: 1, xp: 1, fam: 'tusk', o: [{ at: 'adj', do: 'hit', b: [6, 1], t: 'Next to a hero: punches. +6, 1 damage' }, { at: 2, do: 'hit', b: [6, 2, 1], shot: 1, t: 'Within 2 tiles: shoots. +6, 2 damage, miss 1' }] },
   brute: { nm: 'Tusk Brute', ac: 15, hp: 2, xp: 2, fam: 'tusk', o: [{ at: 1, do: 'step', b: [9, 1], t: 'Within 1 tile: steps up and clubs. +9, 1 damage' }] },
-  cultist: { nm: 'Red Hood', ac: 14, hp: 1, xp: 1, fam: 'hood', o: [{ at: 1, do: 'step', b: [6, 1, 0, 'poison'], t: 'Within 1 tile: steps up, wet knife. +6, 1 damage, poison' }] },
+  cultist: { nm: 'Dark Hood', ac: 14, hp: 1, xp: 1, fam: 'hood', o: [{ at: 1, do: 'step', b: [6, 1, 0, 'poison'], t: 'Within 1 tile: steps up, wet knife. +6, 1 damage, poison' }] },
   digger: { nm: 'Deep Digger', ac: 16, hp: 2, xp: 2, fam: 'deep', watch: 1, o: [{ at: 'adj', do: 'hit', b: [8, 1], t: 'Next to a hero: hammers. +8, 1 damage' }, { at: 'edge', do: 'open', t: 'Alone at an open edge: lets a friend in' }] },
   jelly: { nm: 'Drift Jelly', ac: 15, hp: 2, xp: 2, fam: 'odd', o: [{ at: 'adj', do: 'hit', b: [7, 1, 1, 'poison'], t: 'Next to a hero: stings. +7, 1 damage, poison, miss 1' }, { at: 1, do: 'step', b: [7, 1, 0, 'daze'], t: 'Within 1 tile: floats up and grabs. +7, 1 damage, dazed' }] },
   murmur: { nm: 'Murmur', ac: 14, hp: 2, xp: 3, fam: 'odd', o: [{ at: 1, do: 'all', b: [8, 1, 0, 'daze'], t: 'Within 1 tile: babbles at all heroes. +8, 1 damage, dazed' }] },
@@ -248,7 +248,7 @@ D.ROOMS = [   // the 14 published cards. fam: a monster of no such family goes a
 ];
 // chambers of our own, for our own places only
 D.ROOMX = [R('cells', 'The Cells', 'A Digger holds the keys. Beat all who stand here.', { add: ['digger'] }), R('camp', 'War Camp', 'Tusks round a fire. Beat all who stand here.', { add: ['brute', 'archer'] }), R('bears', 'Bear Den', 'It smells of honey and worse. Beat all who stand here.', { add: ['bear', 'bear'] }),
-  R('choir', 'The Choir', 'Red Hoods sing to the dragon. Beat all who stand here.', { add: ['cultist', 'cultist'] }), R('nest', 'Cold Nest', 'The floor moves. Beat all who stand here.', { add: ['viper', 'viper'] }), R('heap', 'The Heap', 'Something mumbles on the treasure. Beat all who stand here.', { add: ['murmur'] })];
+  R('choir', 'The Choir', 'Dark Hoods sing to the dragon. Beat all who stand here.', { add: ['cultist', 'cultist'] }), R('nest', 'Cold Nest', 'The floor moves. Beat all who stand here.', { add: ['viper', 'viper'] }), R('heap', 'The Heap', 'Something mumbles on the treasure. Beat all who stand here.', { add: ['murmur'] })];
 D.ROOM = {}; D.ROOMS.concat(D.ROOMX).forEach(function (r) { D.ROOM[r.id] = r; });
 // ---- treasures. n = copies. atk/ac = lasting bonus (only the best counts)
 var I = function (id, nm, txt, o) { o = o || {}; o.id = id; o.nm = nm; o.txt = txt; o.n = o.n || 1; return o; };
@@ -336,7 +336,7 @@ D.ADV = {
     ask: { q: 'Where does his lamp go?', a: [{ id: 'lamp-us', t: 'With you' }, { id: 'lamp-gate', t: 'Down to the gate' }] } },
   gate: { no: 11, nm: 'The Red Gate', where: 'The Bone Gate', goal: 'Beat the guards, then push the Red Gate shut. Pushes needed: {n}.', rule: ['It stands open', 'Every {every} rounds a monster comes through the gate, until it is closed.'], size: 11, tile: 't29', room: ['cells', 'camp', 'bears', 'choir', 'nest', 'heap'], thing: 'rift', rift: 1, enca: ['song', 'flare'], win: 'work',
     tune: { easy: { surge: 1, at: [2, 3], n: [1, 1, 1, 2, 3], every: 9, room: ['cells', 'choir'] }, normal: { at: [2, 3], n: [1, 1, 1, 2, 3], every: 6, room: ['cells', 'camp', 'choir', 'nest'] }, hard: { at: [2, 4], n: [1, 1, 2, 3, 4], every: 3 } },
-    before: ['Red Hoods hold a gate open for the dragon\'s guards.', 'Clear the hall and close it.'], after: 'The gate is shut, and far above you the bell is ringing.', lost: 'The gate stands open, and more are coming.' },
+    before: ['Dark Hoods hold a gate open for the dragon\'s guards.', 'Clear the hall and close it.'], after: 'The gate is shut, and far above you the bell is ringing.', lost: 'The gate stands open, and more are coming.' },
   night: { no: 12, nm: 'The Long Night', where: 'Emberhold', goal: 'Hold the yard for {n} rounds.', rule: ['No way on', 'No tiles tonight. Every turn a monster climbs in, from round {wave} on two. Every second turn an encounter comes too.'], size: 0, laid: [['0,-1', 't16', 0], ['1,-1', 't04', 0], ['0,1', 't11', 2], ['1,1', 't03', 2]], siege: 1, win: 'last',
     tune: { easy: { n: [10, 7, 6, 6, 6], wave: [5, 5, 5, 6, 6] }, normal: { n: [11, 7, 6, 6, 6], wave: [5, 5, 5, 6, 6] }, hard: { n: [11, 7, 6, 5, 5], wave: [5, 5, 5, 5, 5] } },
     before: ['All that still walks is at the walls of Emberhold.', 'Hold the yard until morning.'], after: 'The sun comes up, and the mountain opens one eye.', lost: 'The bell rings on, but nobody hears it.' },
@@ -356,7 +356,7 @@ D.ADV.smoke.says = { teller: 'miner', in: ['hero', 'The stairs are gone. Keep to
 D.ADV.king.says = { teller: 'miner', in: ['hero', 'He sits on the only stair. Let him sleep as long as you can.'], thing: ['hero', 'The seal breaks, and one eyelid moves.'], foe: ['statue', 'WHO COUNTS MY SEALS?'] };
 D.ADV.vault.says = { teller: 'odile', in: ['hero', 'Every heap has a name on it. These are the miners\' wages.'], thing: ['hero', 'Something under the gold has opened an eye.'], half: ['hero', 'Half of it. My back says all of it.'] };
 D.ADV.lamp.says = { teller: 'tam', in: ['shade', 'I know your names. Come without a light.'], thing: ['hero', 'He was a miner once. His name is on this lamp.'], foe: ['shade', 'Who lit my lamp?'] };
-D.ADV.gate.says = { teller: 'miner', in: ['hero', 'The Red Hoods sing, and the gate listens.'], mid: ['hero', 'They feed it the toll money. A whole winter of it.'], thing: ['hero', 'It moves! Once more!'] };
+D.ADV.gate.says = { teller: 'miner', in: ['hero', 'The Dark Hoods sing, and the gate listens.'], mid: ['hero', 'They feed it the toll money. A whole winter of it.'], thing: ['hero', 'It moves! Once more!'] };
 D.ADV.night.says = { teller: 'odile', in: ['odile', 'The whole village stands behind you. So does my kitchen.'], mid: ['tam', 'There are more of them behind the fence!'], half: ['tam', 'The sky is getting grey!'] };
 D.ADV.dragon.says = { teller: 'odile', in: ['hero', 'Quiet now. It counts noises in its sleep.'], mid: ['hero', 'Old shields on the wall, melted on one side.'], foe: ['dragon', 'You are the ones who rang that bell.'] };
 // ---- the road: the thirteen published adventures (goal, set-up, special rule, villain and printed numbers), told as one story of our own. pub = their number.
@@ -364,7 +364,7 @@ D.ADV.dragon.says = { teller: 'odile', in: ['hero', 'Quiet now. It counts noises
 D.ROADS = {
   alone: { no: 1, pub: 1, max: 1, nm: 'Left Behind', where: 'Somewhere below the mine', goal: 'Find the tunnel. Beat Chief Skrit there, then climb out.', rule: ['You are alone', 'One hero only. The tunnel is the seventh tile, and Skrit stands in it.'], tile: 't38', at: [7, 7], win: 'leave', foe: 'chief', need: 'foe', exits: ['t38'],
     before: ['You wake up in the dark, and the others are gone.', 'Somewhere ahead you feel cold air.'], after: 'Snow! And at the mouth of the tunnel lies a rope that somebody has cut.', lost: 'The cold air was only a crack in the rock.' },
-  dozen: { no: 2, pub: 2, nm: 'Twelve Before Dawn', where: 'The caves under the village', goal: 'Beat {n} monsters before dawn.', rule: ['Every figure counts', 'Fiends count one by one. A figure you have beaten does not come back.'], win: 'hunt', n: 12, figures: 1,
+  dozen: { no: 2, pub: 2, nm: 'Twelve Before Dawn', where: 'The caves under the village', goal: 'Beat {n} monsters.', rule: ['Every figure counts', 'Fiends count one by one. A figure you have beaten does not come back.'], win: 'hunt', n: 12, figures: 1,
     before: ['Now they come up at night and scratch at the cellar doors.', 'Odile counts them: twelve.'], after: 'The cellars are quiet, and Tam asks for his father\'s satchel.', lost: 'At dawn Odile nails the cellar doors shut.' },
   satchel: { no: 3, pub: 3, nm: 'The Satchel', where: 'The deep vault', goal: 'Find the vault. Beat its guards and take the satchel.', rule: ['Alarm', 'Two guards wait in the vault. Once it is open, every turn brings an encounter.'], tile: 't40', at: [9, 12], win: 'fetch', vault: 2, late: 1,
     before: ['Tam\'s father left his satchel in the deep vault, with the only map of the mountain.', 'Bring it back.'], after: 'The map shows two gates. Behind both of them he wrote: do not.', lost: 'The bells are still ringing down there.' },

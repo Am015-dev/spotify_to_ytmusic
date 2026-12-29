@@ -38,7 +38,8 @@ NR.on('tick',()=>{if(!G.live||G.di===UIK._di)return;UIK._di=G.di;const nm=ART.bo
 
 /* ---------- boss movement by body: media/anim-boss.json "move" = ground (legs, wheels, tracks: walks / rolls on the road line, shadow under it, hops when it fires),
    water (rides the water surface, ripples), air (flies, the old bob). Portrait is a view from above: there the sideways patrol stays, only the hover bob goes. ---------- */
-UIK.moveOf=e=>{const A=UIK.boss[ART.bossN[ART.artK(e)]];return A&&A.move||'air';};
+UIK.FLY=()=>!!(window.AVENUE&&AVENUE.DEEP)&&!/[?&]jets=0/.test(location.search);   // the new flight: all ten bosses have flying hulls of their own, none walks, none needs a stand-in
+UIK.moveOf=e=>{if(UIK.FLY())return'air';const A=UIK.boss[ART.bossN[ART.artK(e)]];return A&&A.move||'air';};
 UIK.groundY=()=>{let y=H-70;if(G&&G.lab&&!rotMode&&labEl&&!labEl.hidden&&!LAB.min){const f=frame.getBoundingClientRect(),p=labEl.getBoundingClientRect();if(f.height>0&&p.height>0)y=Math.min(y,(p.top-f.top)/f.height*H-6);}return y;};   // the LAB panel covers the road: stand above it
 UIK.bossMove=(e,dt,mv)=>{const dh=e._dh||130;
   if(e.x>bossX()){e.x-=110*dt;e.y=UIK.groundY()-dh/2;return;}
@@ -47,9 +48,9 @@ UIK.bossMove=(e,dt,mv)=>{const dh=e._dh||130;
   e.x+=sk;e.y=UIK.groundY()-dh/2+(mv==='water'?Math.sin(e.t*1.3)*3:0);e.my=-dh*.12;};
 /* portrait is a view from above: there is no road line, so a ground boss would float. Each one has a flyer of the same stage tier that takes its place (same HP, same patterns, new name and art). */
 UIK.SUB={'tresor-wart':{ak:2,nm:'ZENTRAL-ICE',lbl:'Z'},'bruecken-waechter':{ak:9,nm:'MESSE-WÄCHTER',lbl:'M'},'hoplite':{ak:2,nm:'ZENTRAL-ICE',lbl:'Z'},'talos':{ak:3,nm:'KRONOS',lbl:'K'}};
-UIK.subOf=e=>{if(!rotMode||(G&&G.lab))return null;const nm=ART.bossN[ART.artK(e)],A=UIK.boss[nm];return A&&A.move==='ground'&&UIK.SUB[nm]||null;};
+UIK.subOf=e=>{if(!rotMode||UIK.FLY()||(G&&G.lab))return null;const nm=ART.bossN[ART.artK(e)],A=UIK.boss[nm];return A&&A.move==='ground'&&UIK.SUB[nm]||null;};
 UIK.portraitSwap=e=>{const s=UIK.subOf(e);if(!s)return false;e.ak=s.ak;e.nm=s.nm;e.lbl=s.lbl;e.sub=1;return true;};
-UIK.pname=(nm,k)=>{if(!rotMode||(G&&G.lab))return nm;const o=UIK.SUB[ART.bossN[ART.artK({k,nm})]];return o&&UIK.boss[ART.bossN[ART.artK({k,nm})]].move==='ground'?o.nm:nm;};
+UIK.pname=(nm,k)=>{if(!rotMode||UIK.FLY()||(G&&G.lab))return nm;const o=UIK.SUB[ART.bossN[ART.artK({k,nm})]];return o&&UIK.boss[ART.bossN[ART.artK({k,nm})]].move==='ground'?o.nm:nm;};
 // shadow: one soft ellipse on the road line right under the boss (a cached radial-gradient sprite, no per-frame filter); flyers throw a smaller, fainter one the higher they are
 UIK._sh=null;
 UIK.bossShadow=(e,mv,wd)=>{const dh=e._dh||130,dw=(e._dw||wd)*.8,gy=UIK.groundY(),h=Math.max(0,gy-(e.y+dh/2)),y=gy-e.y+1;ctx.save();
