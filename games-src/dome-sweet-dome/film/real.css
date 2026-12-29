@@ -100,3 +100,5 @@
 @media(max-height:600px) and (orientation:landscape){.stretchw .sheet{width:min(100%,50rem);gap:.3rem;padding:.5rem .8rem}.stretchw ul{grid-template-columns:1fr 1fr;gap:.2rem 1rem;align-items:start}.stretchw .turn{grid-column:1/-1;min-height:1.6rem}.stretchw h2{font-size:1.25rem}.stretchw .go{min-height:2.75rem}}
 .stretchw .mine{color:#23130c}
 @media(max-height:620px) and (orientation:portrait){.stretchw .others small{display:none}.stretchw .sheet{gap:.3rem;padding:.6rem .8rem}.stretchw li .art{height:2.1rem}.stretchw .go{min-height:2.75rem}}
+.result .paid{display:none}@media(min-height:840px) and (max-width:899px),(min-width:900px) and (min-height:600px){.result .paid{display:block;font-size:1rem!important;line-height:1.1!important}.result .paidin,.result .sheet:has(details[open]) .paid{display:none}.result .sheet:has(details[open]) .paidin{display:block}}
+@media(min-height:840px) and (max-width:899px){.real.real body.three #win.result .sheet{top:auto;bottom:calc(100% - var(--t) - var(--h));height:auto;max-height:90%;padding-bottom:1.3rem}}   /* the line about houses and crates needs its room: the board grows upwards */
