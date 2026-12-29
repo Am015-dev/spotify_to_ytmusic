@@ -6,7 +6,7 @@ for k in ${KIND:-phone laptop}; do [ $k = phone ] && S=$P || S=$L
   is light && "$R/trace" $k $S 1 "$R/$k" probe=1 && cp "$R/$k-light.json" "$D/pics/"; is base && "$R/trace" $k $S $N "$R/$k"; is lit && "$R/trace" $k $S $M "$R/$k-lit" lit=1; if is base || is lit; then python3 "$D/pack.py" "$R" $k $S "$D/pics"; fi
   if is off && [ $k = phone ]; then for n in ${PASSES:-1 2 3 4 5 6 7 8 10 11 12}; do "$R/trace" phone 987 1748 16 "$R/phone-off$n" off=$n; done; python3 "$D/offs.py" "$R" "$D/pics"; fi; done
 for k in ${KIND:-phone laptop}; do [ $k = phone ] && { S="1110 1967"; G="370 656"; } || { S="1536 864"; G="512 288"; }   # the rolling track, six pictures
-  if is roll; then "$R/trace" $k $G 48 "$R/$k-g"; for n in 0 1 2 3 4 5; do GLOW="$R/$k-g.glow:$(echo $G | tr ' ' :)" "$R/trace" $k $S 32 "$R/$k-roll$n" roll=$(python3 -c "print($n/6)") move=.05; done; python3 "$D/rolls.py" "$R" $k $S "$D/pics"; fi; done
+  if is roll; then "$R/trace" $k $G 48 "$R/$k-g"; python3 "$D/glow.py" "$R" $k $G "$D/pics"; for n in 0 1 2 3 4 5; do GLOW="$R/$k-g.glow:$(echo $G | tr ' ' :)" "$R/trace" $k $S 32 "$R/$k-roll$n" roll=$(python3 -c "print($n/6)") move=.05; done; python3 "$D/rolls.py" "$R" $k $S "$D/pics"; fi; done
 if is contact; then "$R/trace" contact "$R/c.raw"; python3 -c "import sys; from PIL import Image; Image.frombytes('L', (448, 64), open(sys.argv[1] + '/c.raw', 'rb').read()).convert('RGB').save(sys.argv[2] + '/contact.webp', quality=92, method=5)" "$R" "$D/pics"; fi
 if is figs; then "$R/trace" phone 1206 2622 ${FRAYS:-64} "$R/a" figs=1; python3 "$D/figs.py" "$R" "$D/pics"; fi
 if is back; then "$R/trace" back 4800 1200 0 "$R/b"; python3 "$D/strips.py" "$R" "$D/pics"; fi

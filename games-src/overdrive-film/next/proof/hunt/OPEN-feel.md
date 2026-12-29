@@ -10,5 +10,5 @@
 9. Push: both cars visibly jolt and stay in the picture.
 10. Start: the gate slabs cover the countdown.
 11. Slide: speed hardly falls at 295 km/h, the tail should swing wider.
-12. feel-touch.cjs, line "no finger": measures while the car is at the wall of kifi; measure earlier or on a straight.
+12. (done, OD-HUNT-2) feel-touch.cjs, line "no finger".
 13. Listen on a real phone; measure the cost of a picture.
