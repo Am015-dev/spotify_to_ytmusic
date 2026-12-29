@@ -14,6 +14,8 @@ const R=F.RM={WIDE:22.5*M,FAR:15.3*M,COME:3,THREAT:.8,RANGE:8*M,THROW:1.35,SLOW:
   EYE:3.95,OFF:.97,SIDE:.09,OUT:6,FAN:[-6.2,-.2,4.6,-11]};   // the eye stands EYE metres behind him and OFF to his right; each man walks on his own ray of that fan (degrees), so nobody hides behind Kai or another man
 // a phone held upright has room for the attacker and one more beside Kai; the group for the bomb stands behind, all three fit
 R.max=()=>{const L=F._in.L();return L&&L.mode==='port'?2:3;};R.FAN2=[-6.2,2.2,4.6,-11];R.FAN3=[-6.2,-1.7,4.6,-11];
+F.BRAKE=Q.get('brake')==='0'?0:[.18,.18];   // .15 to stop: 139 of 160 good robots arrive, .18: 149, none: 144
+  // seconds to stop from a run and to turn round in it (foot.js brakes); ?brake=0 = in one picture, as before
 const Pz=()=>F.S.P.z==null?.6:F.S.P.z;
 // his lane (0 = houses, 1 = front, 4.2 m wide) from his ray and his distance
 const NEAR={rusher:2.7,guard:2.6,heavy:4.3,shound:4.2,sninja:3.4},SLOWV=95,HOLD=.8,FG=()=>F.FG&&F.ROOM;   // fights.js: he walks up slowly, stands and shows the blow for .8 s with a sound, only then his own ai strikes
@@ -34,7 +36,7 @@ const ATK=/^(crouch|lunge|wind|bash|charge|dash|pounce|set|pop)$/,busy=e=>e.tele
 const near=e=>abs(e.x-F.S.P.x);
 /* whose turn: nobody new while one is out; then the one who waited longest */
 function turn(S){if(S._rmT===S.time)return;S._rmT=S.time;for(const s of[-1,1])S.E.filter(e=>!e.dead&&e._rm&&e._fx==null&&e._rm.s===s).sort((a,b)=>a._rm.r-b._rm.r).forEach((e,i)=>{const m=e._rm;m.r=i;m.ring=ringOf(e.id,m.pack,i)*(m.nr?.74:1);});   // one is down: the others move up one place, nobody crosses
-  const L=S.E.filter(e=>!e.dead&&!e.boss&&e._rm&&e.id!=='gunner'),out=L.find(e=>/^(near|hold|free)$/.test(e._rm.ph)&&!(e._rm.split&&S.time-e._rm.f0>1.1&&L.some(q=>q._rm.split&&q._rm.ph==='wait'))),wait=L.filter(e=>e._rm.ph==='wait');
+  const L=S.E.filter(e=>!e.dead&&!e.boss&&e._rm&&e.id!=='gunner'),out=L.find(e=>/^(near|hold|free)$/.test(e._rm.ph)&&!(e._rm.split&&S.time-e._rm.f0>1.1+(F.BRAKE?F.BRAKE[0]:0)&&L.some(q=>q._rm.split&&q._rm.ph==='wait'))),wait=L.filter(e=>e._rm.ph==='wait');
   if(out){const m=out._rm;if(m.ph!=='free')return;if(busy(out))m.did=1;else if(m.s0*(out.x-S.P.x)<-20&&!fixed(out)){m.ph='round';m.did=0;m.t=0;}   // he ran past Kai: he walks round him, back to where one sees him
     else if(FG()&&m.did&&!fixed(out)&&!m.split){m.nr=1;m.ph='wait';m.w=S.time;m.did=0;S._rmN=S.time+R.REST;}   // after each blow he goes back to his place: so every blow is announced
     else if(m.did&&!fixed(out)&&wait.length&&S.time-m.f0>R.OUT){m.ph='wait';m.w=S.time;m.did=0;S._rmN=S.time+R.REST;}return;}

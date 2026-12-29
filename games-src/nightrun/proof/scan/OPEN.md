@@ -1,15 +1,16 @@
-# Open after people round 3 (NR-MEN), word for word from four fresh judges; what was tried; the next way
-1. **"Faces are masks: flat skin, dead eyes" (mark 2, all four judges).** Tried: mouth, brows and eyes move; sockets and shade painted into the map; half the light on skin. Next way: other heads, not more shade: one head of 4 000 triangles for the nearest foe only, a light point in each eye, and the camera nearer when he strikes. At 25 points a face cannot say more than its outline.
-2. **"Recoil: whole-body twitch" (4th judge); "no visible recoil through the body" (3rd).** Tried: arm only, then chest and hips, then a middle value; no judge has seen the middle value. Next way: a recorded pistol shot as a clip in place of a push on four numbers (`rec` in avenue-street-cast.js).
-3. **"Three red men are one man copied, same stance".** Tried: jacket red, grey or faded by dice. Next way: a second body for the gunman (one more entry in WHO: Male_Adult_17 or 12) and two different `g_idle` poses.
-4. **"Enemies' clothes glow evenly, pasted on the night."** Tried: light from one side, dirt, darker to the ground. It pulls against the rule of +25. Next way: take Kai's lamp off them (`reach`, scan.js) and put a real lamp of the street behind each place where they fight.
-5. **"Hardly any contact shadow" under foes far away.** Tried: dark spot under each sole, also on the shine of the wet road. Seen under Kai, weak at 100 points of height. Next way: the shadow map covers 13 m round the camera; a second small one for the fight.
-6. **"Shield man is smooth plastic", "shield burns out white".** Tried: flat plates with seams, chips, dirt; flash halved. Still white when Kai fires at arm's length (people-3-laptop.jpg). Next way: a top limit for light in `pane()` (street-body-big.js).
-7. **"Weapons vanish against the clothes."** Tried: foes' weapons twice as bright, knife held ahead. Next way: larger weapons, barrel at the player in g_idle.
-8. **"Player's legs cross, narrow, while he shoots and runs."** Not tried: the steps come from the recorded gait.
-0. **Rule of +25:** shield man median +23, gunman 6 of 9 moments. The pane at 1.4 times its old colour gave +9, at 4.5 times +23 (`scan.js`, `4.5:1`). Next way: his helmet above the edge of the pane, a lamp on it.
-For NR-BLOWS (street-rag.js), found here and not touched:
-9. "Green man folds double, arms dangling like a puppet"; "red man aims at the sky": while he is struck again and again the simulated body throws his hands to 1.6 m (23.7 to 23.9 s, dice 4321).
-10. "Fallen man is an unreadable black heap."
-For whoever changed parts/ since 03:22:
-11. `qa/people-same-rules.js` is red: "cb is not a function" in the classic look, 2 of 3 lines. It is red without my files too (built from the same commit with my files of before).
+# Open after people round 4 (NR-MEN-2), words of three fresh judges; what was tried; the next way. Marks 2 to 5, needed 7
+Ticked in round 4: red men are copies (3); shield man +25 (0); white patches on knees and chest; the shield white and solid (6, half).
+1. **Armour "inflated, smooth and lumpy, like clay or pillows" (2).** Tried: plates laid on the body by ray, smooth, thicker, thinner; then few flat faces with sharp edges: "raw boxes", lost the blind pair clearly, taken back (people-4-plates-tried.jpg). Next way: plates modelled as things of their own in Blender (curved sheet with thickness, rolled rim, screws, straps, gap to the cloth), fine shape baked into a normal map; never derived from the muscles under them. The gear has only one flat colour a piece: it needs a painted map of its own.
+2. **"Mask: flat orange skin, painted angry eyes, no lids" (faces 2).** Tried: mixed heads, shade painted in; now one whole library head each, light from above, a point of light in the eye, less warm lamp on skin. The last lowering of the lamp was seen by no judge. Next way: a head of 4 000 triangles with lids and its own 1024 map (the library's head has half of a shared 1024), effort less strong (`looks`, wear.py), camera nearer when he strikes.
+3. **Hair "stiff black spikes, like a brush", "leafy clump" (2).** Tried: 150 thick locks, 300 thin ones. Next way: strand cards with alpha to coverage (the switch exists now in avenue-street.js, used for the shield).
+4. **Hands: "grip hand hardly closes, the other floats at mid forearm" (gunman aiming).** Not tried. The second hand is only led to the pistol for Kai (`m.gw`, avenue-street-cast.js).
+5. **Pistol "nearly as long as his forearm".** 1.3 times was too large; now 1.08 on the old 1.35, seen by no judge. Judge 1 said "vanishes against dark clothes", judge 2 "oversized": size is not the way, light on the metal is.
+6. **Shield glass "flat, nearly opaque cyan" (2 to 3).** pane() never ran before (the test for painted things came first); now it does, with alpha to coverage. Next way: less fill (`c=.46`), mirror of the street, bright edge with thickness.
+7. **Feet "weak, smeared shadow, foes hover slightly" (3).** Tried: larger dark spot from 5 m on, sole over the road gets no light. Second shadow map for the fight still not tried.
+8. **Clothes "one soft, felt-like surface, no wetness" (3).** Not tried: wet shine per cloth, folds at the joints.
+9. **+25 for the gunmen: 2 of 6 moments** (16, 33, 20, -16, 35, 19), knife and bat man 7 of 12. Black hair before grey haze. Next way: lamp or haze behind the head, not lighter clothes.
+10. **"Dark smoky blob at his shin"** (phone, 22 and 42 s before 05:00): not from the bodies as far as seen, cause not found.
+11. **White specks with black rings round heads far away:** drops on heads now stop at 9 m; sparks and the edge smoothing in FINF still make them.
+For the street (not people):
+12. **Triangles on the phone 260 660 and 273 618** (dice 4321, 777; limit 260 000). With last round's bodies in the same build 260 698 and 273 598: the growth came with the street since 04:21.
+For NR-STEP / NR-BLOWS: kick, crossed legs, puppet arms (old 2, 8, 9, 10) not touched here.
