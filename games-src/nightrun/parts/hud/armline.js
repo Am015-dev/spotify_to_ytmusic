@@ -14,7 +14,7 @@
   id(){return WP.eqIds()[0]||'pulse';},
   draw(p){const k=p?HK:HKL,w=p?PW_:W,h=p?PH_:H;
     // icon, name, level: under the hull blocks
-    const id=this.id(),d=AVARMS.W[id],up=this.up&&G.t-this.up<1.2&&G.t>=this.up,X=p?w-10*k:20*k,Y=p?(G.boss?68:31.5)*k:H-8*k;ctx.save();if(d){const col='rgb('+d[2].map(v=>Math.round(255*Math.min(1,.35+v*.55))).join()+')',s=d[0]+' '+WP.lvOf(id),n=WP_NEED[WP.runOf(id)-1]||0,x=WP.xp[id]|0;
+    const id=this.id(),d=AVARMS.W[id],up=this.up&&G.t-this.up<1.2&&G.t>=this.up,X=p?w-10*k:20*k,Y=p?(G.boss||typeof PB!=='undefined'&&PB.hid?68:31.5)*k:H-8*k;ctx.save();if(d){const col='rgb('+d[2].map(v=>Math.round(255*Math.min(1,.35+v*.55))).join()+')',s=d[0]+' '+WP.lvOf(id),n=WP_NEED[WP.runOf(id)-1]||0,x=WP.xp[id]|0;
       ctx.font=`700 ${(up?13:11.5)*k}px "Chakra Petch",sans-serif`;ctx.textAlign=p?'right':'left';ctx.fillStyle=up&&Math.sin(G.t*26)>0?'#ffffff':col;const tw=ctx.measureText(s).width,x0=p?X-tw-8*k:X;ctx.fillText(s,p?X:X+20*k,Y);
       for(const g of[-1,1]){ctx.fillRect(x0-(p?10:-2)*k,Y-4.4*k+g*2.6*k-1.2*k,9*k,2.4*k);}   // the icon: two barrels
       for(let i=0;i<n&&WP.canGain();i++){ctx.globalAlpha=i<x?1:.28;ctx.fillRect((p?x0-15*k-(n-i)*5*k:X+26*k+tw+i*5*k),Y-6*k,3.4*k,5*k);}ctx.globalAlpha=1;}   // steps to the next level
