@@ -1,0 +1,75 @@
+  0 s  foes 3  drone 136m 14%, charger 178m 11%, drone 195m 10%  | overlap 0 % | height 59 % | shots 0 | things 0
+  1 s  foes 3  drone 86m 19%, charger 120m 13%, drone 137m 11%  | overlap 1 % | height 48 % | shots 0 | things 0
+  2 s  foes 4  drone 59m 17%, charger 90m 18%, drone 96m 17%, charger 180m 10%  | overlap 23 % RED | height 48 % | shots 1 | things 0
+  3 s  foes 3  charger 78m 21%, drone 78m 14%, charger 103m 15%  | overlap 0 % | height 37 % | shots 1 | things 0
+  4 s  foes 3  charger 73m 19%, charger 167m 11%, drone 70m 19%  | overlap 9 % | height 55 % | shots 7 | things 0
+  5 s  foes 3  charger 52m 24%, charger 98m 16%, rich-gwalker 177m 11%  | overlap 0 % | height 40 % | shots 11 | things 0
+  6 s  foes 2  charger 74m 22%, rich-gwalker 121m 13%  | overlap 0 % | height 45 % | shots 5 | things 0
+  7 s  foes 2  charger 54m 22%, rich-gwalker 90m 18%  | overlap 0 % | height 37 % | shots 3 | things 0
+  8 s  foes 1  rich-gwalker 76m 20% RED  | overlap 0 % | height 31 % | shots 1 | things 0
+  9 s  foes 1  rich-gwalker 76m 20% RED  | overlap 0 % | height 35 % | shots 0 | things 0
+ 10 s  foes 3  rich-gturret 134m 5%, rich-shielder 159m 10%, rich-shielder 193m 4%  | overlap 0 % | height 52 % | shots 6 | things 0
+ 11 s  foes 4  rich-gturret 85m 8%, rich-shielder 94m 8%, rich-shielder 135m 12%, swarm 153m 7%  | overlap 0 % | height 47 % | shots 6 | things 0
+ 12 s  foes 4  rich-gturret 57m 10%, rich-shielder 66m 14%, rich-shielder 95m 10%, swarm 101m 7%  | overlap 0 % | height 38 % | shots 6 | things 0
+ 13 s  foes 5  rich-gturret 45m 11% RED, rich-shielder 45m 21%, rich-shielder 77m 13%, swarm 82m 16%, charger 206m 9%  | overlap 0 % | height 51 % | shots 0 | things 0
+ 14 s  foes 5  rich-gturret 45m 12% RED, rich-shielder 44m 13% RED, rich-shielder 77m 13%, swarm 62m 20%, charger 149m 12%  | overlap 0 % | height 47 % | shots 15 | things 0
+ 15 s  foes 5  rich-gturret 46m 13%, rich-shielder 46m 20%, charger 101m 17%, drone 156m 11%, charger 189m 10%  | overlap 0 % | height 50 % | shots 17 | things 0
+ 16 s  foes 5  rich-gturret 56m 11% RED, rich-shielder 56m 10% RED, charger 94m 18%, drone 114m 14%, charger 142m 13%  | overlap 0 % | height 49 % | shots 16 | things 0
+ 17 s  foes 5  rich-gturret 45m 13%, rich-shielder 45m 17%, charger 79m 19%, drone 84m 18%, charger 94m 18%  | overlap 0 % | height 34 % | shots 6 | things 0
+ 18 s  foes 5  rich-gturret 43m 13% RED, rich-shielder 43m 18% RED, drone 62m 20%, charger 75m 22%, charger 152m 12%  | overlap 0 % | height 48 % | shots 2 | things 0
+ 19 s  foes 5  rich-gturret 44m 13% RED, rich-shielder 47m 16%, drone 27m 30% RED, charger 75m 20%, charger 99m 18%  | overlap 16 % RED | height 37 % | shots 14 | things 0
+ 20 s  foes 6  rich-gturret 44m 13% RED, rich-shielder 46m 31% RED, charger 76m 17%, charger 81m 20%, drone 202m 9%, drone 36m 30% RED  | overlap 1 % | height 55 % | shots 16 | things 1
+ 21 s  foes 5  rich-gturret 45m 13%, rich-shielder 45m 23%, charger 10m 61%, charger 76m 20%, drone 146m 10%  | overlap 9 % | height 50 % | shots 13 | things 1
+ 22 s  foes 4  rich-shielder 45m 19%, drone 98m 17%, rich-shielder 166m 9%, charger 74m 20%  | overlap 98 % RED | height 48 % | shots 6 | things 1
+ 23 s  foes 3  drone 78m 19%, rich-shielder 108m 9%, charger 162m 13%  | overlap 0 % | height 51 % | shots 6 | things 1
+ 24 s  foes 3  rich-shielder 84m 14%, charger 105m 16%, drone 64m 20%  | overlap 0 % | height 41 % | shots 7 | things 1
+ 25 s  foes 4  rich-shielder 74m 13%, charger 85m 21%, swarm 132m 9%, drone 174m 11%  | overlap 0 % | height 47 % | shots 7 | things 1
+ 26 s  foes 4  charger 75m 22%, swarm 83m 8%, drone 117m 13%, rich-shielder 75m 20%  | overlap 0 % | height 45 % | shots 11 | things 1
+ 27 s  foes 4  charger 124m 14%, swarm 56m 19%, drone 88m 18%, charger 169m 11%  | overlap 0 % | height 52 % | shots 11 | things 1
+ 28 s  foes 3  charger 81m 19%, drone 75m 20%, charger 112m 13%  | overlap 0 % | height 41 % | shots 11 | things 1
+ 29 s  foes 4  charger 52m 25%, drone 37m 28% RED, charger 86m 17%, charger 164m 11%  | overlap 10 % | height 47 % | shots 10 | things 1
+ 30 s  foes 3  charger 76m 19%, charger 107m 15%, drone 198m 9%  | overlap 24 % RED | height 49 % | shots 7 | things 1
+ 31 s  foes 3  charger 76m 21%, charger 85m 18%, drone 140m 10%  | overlap 0 % | height 47 % | shots 3 | things 1
+ 32 s  foes 4  charger 76m 20%, drone 96m 17%, swarm 157m 8%, drone 191m 11%  | overlap 0 % | height 54 % | shots 9 | things 1
+ 33 s  foes 4  drone 77m 20%, swarm 92m 10%, drone 134m 11%, charger 42m 29%  | overlap 0 % | height 45 % | shots 8 | things 1
+ 34 s  foes 5  swarm 65m 26%, drone 94m 18%, charger 186m 10%, drone 202m 9%, drone 61m 22%  | overlap 0 % | height 54 % | shots 7 | things 1
+ 35 s  foes 5  swarm 44m 31%, drone 76m 21%, charger 128m 14%, drone 117m 13%, charger 183m 10%  | overlap 0 % | height 47 % | shots 8 | things 1
+ 36 s  foes 5  charger 97m 16%, drone 84m 19%, charger 131m 12%, einterceptor 173m 11%, rich-shielder 204m 5%  | overlap 0 % | height 56 % | shots 10 | things 1
+ 37 s  foes 5  charger 77m 16%, drone 52m 24%, charger 93m 16%, einterceptor 97m 13%, rich-shielder 144m 10%  | overlap 0 % | height 46 % | shots 7 | things 1
+ 38 s  foes 5  charger 60m 25%, drone 45m 28%, charger 77m 20%, einterceptor 69m 26%, rich-shielder 98m 7%  | overlap 0 % | height 37 % | shots 7 | things 1
+ 39 s  foes 4  charger 79m 19%, einterceptor 47m 21%, rich-shielder 81m 12%, swarm 188m 6%  | overlap 9 % | height 47 % | shots 6 | things 1
+ 40 s  foes 4  charger 39m 23%, rich-shielder 78m 8% RED, swarm 129m 7%, einterceptor 51m 25%  | overlap 0 % | height 42 % | shots 3 | things 1
+ 41 s  foes 2  swarm 93m 10%, drone 166m 12%  | overlap 0 % | height 47 % | shots 3 | things 1
+ 42 s  foes 2  drone 95m 17%, rich-gwalker 194m 10%  | overlap 6 % | height 53 % | shots 2 | things 1
+ 43 s  foes 2  drone 67m 23%, rich-gwalker 135m 12%  | overlap 0 % | height 46 % | shots 0 | things 1
+ 44 s  foes 1  boss-sek-adler 109m 81%  | overlap 0 % | height 47 % | shots 0 | things 1
+ 45 s  foes 1  boss-sek-adler 90m 95%  | overlap 0 % | height 50 % | shots 0 | things 1
+ 46 s  foes 1  boss-sek-adler 69m 118%  | overlap 0 % | height 51 % | shots 0 | things 1
+ 47 s  foes 1  boss-sek-adler 67m 117%  | overlap 0 % | height 47 % | shots 0 | things 1
+ 48 s  foes 1  boss-sek-adler 68m 118%  | overlap 0 % | height 46 % | shots 3 | things 1
+ 49 s  foes 1  boss-sek-adler 71m 113%  | overlap 0 % | height 52 % | shots 5 | things 1
+ 50 s  foes 1  boss-sek-adler 75m 108%  | overlap 0 % | height 52 % | shots 10 | things 1
+ 51 s  foes 1  boss-sek-adler 83m 95%  | overlap 0 % | height 44 % | shots 23 | things 1
+ 52 s  foes 1  boss-sek-adler 73m 106%  | overlap 0 % | height 45 % | shots 12 | things 1
+ 53 s  foes 1  boss-sek-adler 68m 113%  | overlap 0 % | height 48 % | shots 3 | things 1
+ 54 s  foes 1  boss-sek-adler 68m 112%  | overlap 0 % | height 48 % | shots 6 | things 1
+ 55 s  foes 1  boss-sek-adler 69m 112%  | overlap 0 % | height 49 % | shots 10 | things 1
+ 56 s  foes 1  boss-sek-adler 76m 106%  | overlap 0 % | height 51 % | shots 9 | things 1
+ 57 s  foes 1  boss-sek-adler 68m 109%  | overlap 0 % | height 43 % | shots 6 | things 1
+ 58 s  foes 1  boss-sek-adler 68m 111%  | overlap 0 % | height 46 % | shots 5 | things 1
+ 59 s  foes 1  boss-sek-adler 68m 108%  | overlap 0 % | height 41 % | shots 6 | things 1
+RED width of a small foe at its place / my ship     0.13   wanted 0.12 to 0.28, outside 21 % (at most 5)  least 0.08 most 0.31
+RED width of a big foe at its place / my ship       0.20   wanted 0.35 to 0.5, outside 100 % (at most 5)  least 0.19 most 0.20
+ok  width of the boss / my ship                     1.10   wanted 0 to 1.5, outside 0 % (at most 5)  least 0.61 most 1.21
+    attack runs nearer than 45 m: in 9 % of the time, at most 1 at once, nearest 1 m
+RED metres before my ship, fighting foes           46.00   wanted 45 to 90, outside 25 % (at most 5)  least 41.00 most 84.00
+ok  two hulls over each other (share of smaller)    0.00   wanted 0 to 0.15, outside 2 % (at most 5)  least 0.00 most 0.97
+ok  picture height from my nose to the highest foe    0.48   wanted 0.3 to 1  rows with something in them 0.28
+ok  seconds from first sight to its place, middle    3.30   wanted 3 to 5  15 foes, first seen at 204.18 m
+RED seconds from first foe seen to first danger     2.70   wanted 3 to 99  
+ok  seconds each foe is seen before its danger      3.30   wanted 1.5 to 99, outside 0 % (at most 5)  least 1.60 most 7.40
+ok  seconds of an enemy shot on its way to me       1.58   wanted 1.2 to 99, outside 5 % (at most 5)  least 1.15 most 2.27
+ok  seconds of my shots to a foe, middle            0.28   wanted 0.25 to 0.5  1405 hits
+ok  pick-ups in the picture at once                 1.00   wanted 0 to 1, outside 0 % (at most 5)  least 0.00 most 1.00
+    hits on me 6 (2 by a body), foes 33, most at once 6
+RED flight 402x874 seed 1: 4 numbers broken: width of a small foe at its place / my ship; width of a big foe at its place / my ship; metres before my ship, fighting foes; seconds from first foe seen to first danger   (41 s)

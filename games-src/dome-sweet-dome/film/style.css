@@ -72,3 +72,7 @@ body:not(.three):not(.tall) .riv{justify-content:center;padding-bottom:.9rem}bod
 @media(max-height:600px){.real.real #win.result .sheet{max-height:calc(100vh - 2rem);gap:.4rem}.result .rank{gap:.2rem;padding:.3rem .6rem}.result .rank li{min-height:1.5rem}.result .rank span{height:1.3rem}}
 @media(max-height:620px){body.tall.two #say{font-size:.95rem!important;line-height:1.08;padding-block:.2em}}   /* two lines on a short phone ran under the button */
 .real.real #win.result .sheet:has(details[open]){max-height:calc(100vh - 2rem)}   /* the opened list lay half under the buttons */
+/* the close cross is drawn: the font has no such letter and some devices showed an empty box */
+.sheet .x{color:transparent!important}.x:before,.x:after{content:"";position:absolute;left:50%;top:50%;width:1.5rem;height:.26rem;margin:-.13rem 0 0 -.75rem;border-radius:2px;background:var(--cross,#fff);transform:rotate(45deg)}.x:after{transform:rotate(-45deg)}
+/* the look before (?look=shelf) and the flat table: no tray, and no effect sign over the house */
+html:not(.real) .tray{display:contents}html:not(.real) .p-plans .plate em{display:none}
