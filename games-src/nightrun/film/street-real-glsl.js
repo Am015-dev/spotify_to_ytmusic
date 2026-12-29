@@ -145,7 +145,13 @@ void main(){if(flip<0.&&P.y<-.02)discard;vec3 V=normalize(eye-P),N=normalize(Nn)
  o=vec4(air(min(r+em,vec3(24)),P),1);}`;
 /* ---------- cars ---------- */
 let CARF=pass(head(GS.CARF,'void main(){if(flip'))+MAT+`
-void main(){if(flip<0.&&P.y<-.02)discard;vec3 V=normalize(eye-P),n=normalize(N),em=vec3(0),q=vec3(Q.x,Q.y-.14,Q.z);bool van=col.a>32.;float dist=length(eye-P),fw=dist*.0012,burnt=U3.x<.99&&U3.x>.95?1.:0.;
+// the solid things: solid() of street-set.js says what each part is made of, the light is the common one
+void solids(){vec3 V=eye-P;float dist=length(V);V/=dist;float ln=length(N),w=ln-1.,ro=.6,me=0.,h=0.,ao=1.;vec3 n=N/ln,g=n,q=vec3(Q.x,Q.y-.14,Q.z),on_=normalize(vec3(dot(n,U3),n.y,dot(n,W3))),c=vec3(.1),em=vec3(0);int k=int(m+.01);if(k==16&&fract(m)>.25)k=15;if(k==21||k==20){thing();return;}
+ solid(k,q,on_,w,dist,k==18||k==17?floor(q.y*3.+.2)*1.7+col.a:col.a*.37,c,ro,me,h,em,ao);if(on(3.)&&dist<24.)n=bump(n,P,h*(1.-smoothstep(12.,24.,dist)));
+ float soot=k==10||k==11?smoothstep(.45,.9,ro):0.,up=clamp(on_.y,0.,1.);Su s=Su(n,n,c,max(ro,.25),me,k==14?1.5:k==16||k==12||k==24?.3:mix(.9,.28,soot)*(.55+.45*up),k==14?.06:mix(.12,.36,max(soot,smoothstep(.5,.9,ro)))+.10*(1.-up),ao,0.);
+ mat2x3 F=frame(g,P,Q,on_);vec2 uv=flat2(Q,on_);if(dist<9.&&k!=16)drops(s,F,uv,dist,.7*(1.-.7*soot));if(!on(5.))s.ao=1.;else s.ao*=mix(.35,1.,smoothstep(.0,.45,q.y+max(g.y,0.)));
+ vec3 r=lit(s,P,g,V,.35);o=vec4(air(min(r+em*(on(12.)?1.:.3),vec3(24)),P),1);}
+void main(){if(flip<0.&&P.y<-.02)discard;if(m>9.5){solids();return;}vec3 V=normalize(eye-P),n=normalize(N),em=vec3(0),q=vec3(Q.x,Q.y-.14,Q.z);bool van=col.a>32.;float dist=length(eye-P),fw=dist*.0012,burnt=U3.x<.99&&U3.x>.95?1.:0.;
  vec3 ln=vec3(dot(n,U3),n.y,dot(n,W3));float sd=abs(ln.z);mat2x3 F=frame(n,P,Q,ln);vec2 uv=flat2(Q,ln);Su s=Su(n,n,vec3(.02),.8,0.,.6,.25,1.,0.);bool gls=m>.5&&m<1.5;
  float cv=length(fwidth(n))/max(length(fwidth(P)),1e-4),edge=smoothstep(5.,16.,cv);float soot=burnt*smoothstep(-1.3,.7,q.x+.4*q.y+.8*(n3(q*.8)-.5));
  if(m<.5){float wh=min(length(q.xy-vec2(1.40,.33)),length(q.xy-vec2(-1.42,.33))),jt=0.,j=min(abs(q.x-.92),min(abs(q.x+.12),abs(q.x+1.12)));if(sd>.6&&q.y>.34)jt=smoothstep(.009+fw,.004,j);if(sd>.5)jt=max(jt,smoothstep(.007+fw,.003,abs(q.y-.36))*step(abs(q.x),1.05));if(!van&&n.y>.6){jt=max(jt,smoothstep(.009+fw,.004,min(abs(q.x-1.16),abs(q.x+1.76))));jt=max(jt,smoothstep(.009+fw,.004,abs(abs(q.z)-.70))*step(1.15,abs(q.x)));}

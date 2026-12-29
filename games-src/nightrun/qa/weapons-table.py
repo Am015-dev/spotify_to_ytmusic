@@ -25,12 +25,22 @@ for r in now:
     if r['id'] in RULE and not(r['kind']=='weapon'):ch.append('rule: '+RULE[r['id']])
     see=sorted(set(r['look'])&OWN)
     bad=''
-    if r['kind']=='weapon':
+    if r['kind']=='weapon' and r['id'] in lv1 or r['kind']=='weapon' and r['l']==1:
         if r['l']==1:lv1[r['id']]=o
-        elif o['n']*o['dm']<lv1[r['id']]['n']*lv1[r['id']]['dm']-.05:bad='level does not work: weaker than level 1'
-        elif abs(o['dps']-lv1[r['id']]['dps'])<.15:bad='level: no gain on the dummies'
-    seen=bool(see) or r['kind'] in('drop',) or (two and r.get('seen'))
+        else:
+            f=lambda q:q['n']*q['dm'];was='weaker than level 1' if f(o)<f(lv1[r['id']])-.05 else '';is_=f(r)<f(lv1[r['id']])-.05
+            if was and two and not is_:bad='REPAIRED: level was '+was
+            elif was:bad='level does not work: '+was
+            elif abs(r['dps']-lv1[r['id']]['dps'])<.15:bad='level: no gain on the dummies'
+    # after: the drawer itself counts bodies, glow and lamps (pix); a sum over 3.3 % away from the plain TWIN GUN ship = something else is on the picture (upgrades that certainly draw nothing, such as interest, stay under 3.1 %); words = what the screen says
+    new=[] 
+    if two:
+        ref=B[1]['pix'];d=max(abs(a-c)/max(c,1) for a,c in zip(r['pix'],ref));own=r['kind']=='weapon' or d>.033
+        new=(['its own parts, shots, light'] if own else [])+(['words: '+r['said']] if r.get('said') else [])
+        if r['kind']=='drop':new=['large shape of its family, ring, words']
+        if r['id'] in('dash','emp'):new=['see '+r['id']+'.jpg, words']
+    seen=bool(new) if two else bool(see) or r['kind']=='drop'
     v=bad+(', ' if bad else '')+('works and seen' if seen else 'works, not seen')if not bad else bad+(', seen' if seen else ', not seen')
     n[v]=n.get(v,0)+1
-    print('|',' | '.join([r['kind'],f"{r['id']} {r['l']}".strip(),HOW[r['kind']],arm('dps'),arm('n'),'; '.join(ch) or '-',' '.join(see) or ('its badge' if r['kind']=='drop' else 'the same bolts'),v]),'|')
+    print('|',' | '.join([r['kind'],f"{r['id']} {r['l']}".strip(),HOW[r['kind']],arm('dps'),arm('n'),'; '.join(ch) or '-',('; '.join(new) or 'no difference in the stand') if two else ' '.join(see) or ('its badge' if r['kind']=='drop' else 'the same bolts'),v]),'|')
 print('\nSum: '+', '.join(f'{v} x {k}' for k,v in sorted(n.items(),key=lambda a:-a[1])))

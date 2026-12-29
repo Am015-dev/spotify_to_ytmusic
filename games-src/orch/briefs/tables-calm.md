@@ -1,3 +1,5 @@
+BINDING, read first: games-src/orch/WORKER-PLAYBOOK.md (15 rules; without its table in your report the work is not accepted).
+
 First: git fetch origin alex/brave-carson-rbpmlk && git merge. Your prompt names ONE game (dome-sweet-dome or crumb-robbery). Read CLAUDE.md, games-src/<game>/REPORT.md, games-src/<game>/laws.json, games-src/pancake-derby/proof/calm/REPORT.md and round-1/2/3.jpg there: that game got calm this evening, it is your pattern.
 
 THE OWNER, 28 Dec, about these 3D tables on his iPhone (402x874): "Very cluttered", "Lot of clutter", "Texts and box overlap"; about teaching: "what is the aim".

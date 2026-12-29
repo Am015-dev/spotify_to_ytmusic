@@ -1,3 +1,5 @@
+BINDING, read first: games-src/orch/WORKER-PLAYBOOK.md (15 rules; without its table in your report the work is not accepted).
+
 First: git fetch origin alex/brave-carson-rbpmlk && git merge. Read CLAUDE.md, games-src/JUDGE.md, knowledge/3d-look/19-references.md (load `look-refs.py load <folder outside the repo> flight`; F3 and F4 for shots), games-src/nightrun/proof/near/HIT-REPORT.md.
 
 THE OWNER, 28 Dec 23:35 UTC, playing the flight on his iPhone (proof/flight-shots/note-2335.jpg, ?look=new&street=new&sky=avenue&film=0, FLIGHT): "Bullets make no sense they are everywhere and different directions flying, the whole game is like layers on photoshop not merging well".
