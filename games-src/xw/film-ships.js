@@ -159,7 +159,7 @@
   // ---------- the material ----------
   const TIME = { value: 0 };
   function metal(side, k) { const H = hullMaps(), m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, metalness: 1, normalMap: H.nor, normalScale: new THREE.Vector2(.35, .35), envMapIntensity: .32 });
-    const u = m.userData.u = { uSide: { value: C3(SIDE[side].paint) }, uGlow: { value: C3(SIDE[side].glow) }, uDanger: { value: C3(0xff6a1c) }/* torn metal burns orange: magenta stays the colour of shots at me */, uPow: { value: 1 }, uRim: { value: 0 }, uHot: { value: 0 }, uMet: { value: 1 }, uCard: { value: 0 }, uForm: { value: .5 }, uHit: { value: [0, 1, 2].map(() => new THREE.Vector4(0, 0, 0, -1)) } };
+    const u = m.userData.u = { uSide: { value: C3(SIDE[side].paint) }, uGlow: { value: C3(SIDE[side].glow) }, uDanger: { value: C3(0xff6a1c) }/* torn metal burns orange: magenta stays the colour of shots at me */, uPow: { value: 1 }, uRim: { value: 0 }, uHot: { value: 0 }, uMet: { value: 1 }, uCard: { value: 0 }, uNk: X.nearK, uForm: { value: .5 }, uHit: { value: [0, 1, 2].map(() => new THREE.Vector4(0, 0, 0, -1)) } };
     if (!pass(8)) m.envMapIntensity = 0; if (k) { m.normalMap = null; m.envMapIntensity = pass(8) ? 1.25 : 0; return X.plateMat(m, u, k); }
     m.onBeforeCompile = sh => { Object.assign(sh.uniforms, u);
       sh.vertexShader = 'attribute vec4 aM,aE;varying vec4 vM,vE;varying vec3 vO;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvM=aM;vE=aE;vO=position;');

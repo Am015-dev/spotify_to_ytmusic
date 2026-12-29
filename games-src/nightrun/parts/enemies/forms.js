@@ -9,30 +9,31 @@
 if(AL.FAR){
 const FRM=window.FRM={is:!/[?&]forms=0/.test(location.search),CAP:innerWidth<innerHeight?5:4,WIDE:innerWidth>=innerHeight,k:0,n:0,t0:0,flip:1,tgt:null,tt:0,grp:null,list:[],log:[],
   /* name, hi = way in (metres up per metre still to go: over the roofs +, out of the traffic -), at(i, t) = place i after t seconds, atk = who attacks how */
-  F:[{n:'wedge',hi:.15,at:(i,t)=>{const s=Math.sin(t*.9)*18,p=[[505,270],[560,55],[560,485],[775,372],[775,168]][i];return[p[0],p[1]+s];},atk:'lead'},
-     {n:'wall',hi:1.15,at:(i,t)=>{const p=[[765,270],[775,94],[775,446],[500,55],[500,485]][i];return[p[0]+9*Math.sin(t*1.3+i),p[1]];},atk:'sweep'},
-     {n:'wheel',hi:-1,tall:1,at:(i,t)=>{const a=t*.62+[0,2,4,1,3][i]*1.2566+Math.PI;return[635+145*Math.cos(a),270+215*Math.sin(a)];},atk:'turn'},
-     {n:'pincer',hi:.8,at:(i,t)=>{const q=.5-.5*Math.cos(t*.8),p=[[500,60],[500,480],[775,78],[775,462],[775,270]][i];return[p[0]+(i<2?12*q:0),p[1]+(i>3?0:(i%2?-1:1)*22*q)];},atk:'cross'},
-     {n:'wave',hi:-1.15,at:(i,t)=>i<3?[(i?500:520)+15*Math.sin(t*1.35+[0,2.1,4.2][i]),[270,60,480][i]]:[775,i===3?109:431],atk:'ram'},
-     {n:'stair',hi:.55,at:(i,t,f)=>{const p=[[511,480],[640,345],[760,195],[740,60],[500,178]][i],s=14*Math.sin(t*.8);return[p[0],270+f*(p[1]-270+s)];},atk:'ripple'}],
+  /* at(i, t, f, w): w = a wide screen; its camera sees the field flatter, so the places stand further apart to the side and there are four, not five */
+  F:[{n:'wedge',hi:.15,at:(i,t,f,w)=>{const p=(w?[[530,333],[560,48],[560,492],[736,161]]:[[505,270],[560,55],[560,485],[745,372],[745,168]])[i];return[p[0],p[1]+18*Math.sin(t*.9)];},atk:'lead'},
+     {n:'wall',hi:1.15,at:(i,t,f,w)=>{const p=(w?[[702,292],[742,125],[723,450],[500,48]]:[[738,270],[748,94],[748,446],[500,55],[500,485]])[i];return[p[0]+(w?5:9)*Math.sin(t*1.3+i),p[1]];},atk:'sweep'},
+     {n:'wheel',hi:-1,tall:1,max:4,at:(i,t)=>{const a=t*.62+[0,2,1,3][i]*1.5708+Math.PI;return[620+135*Math.cos(a),270+215*Math.sin(a)];},atk:'turn'},
+     {n:'pincer',hi:.8,at:(i,t,f,w)=>{const q=.5-.5*Math.cos(t*.8),p=(w?[[500,48],[500,492],[743,180],[745,359]]:[[500,60],[500,480],[745,78],[745,462],[745,270]])[i];return[p[0]+(i<2?12*q:0),p[1]+(i>(w?1:3)?0:(i%2?-1:1)*22*q)];},atk:'cross'},
+     {n:'wave',hi:-1.15,at:(i,t,f,w)=>i<3?[(w?[550,500,509]:[520,500,500])[i]+15*Math.sin(t*1.35+[0,2.1,4.2][i]),(w?[330,48,492]:[270,60,480])[i]]:[745,w?155:i===3?109:431],atk:'ram'},
+     {n:'stair',hi:.55,at:(i,t,f,w)=>{const p=(w?[[511,480],[640,345],[745,195],[740,60]]:[[500,490],[640,381],[745,215],[739,52],[500,55]])[i],s=(w?14:6)*Math.sin(t*.8);return[p[0],270+f*(p[1]-270+s)];},atk:'ripple'}],
   /* with a boss in the street its escort flies before it, at the sides */
-BOSS:[[470,52],[470,488]],
-  BIG:[[760,270],[760,110],[760,430]],
+  BOSS:[[470,52],[470,488]],
+  BIG:[[740,270],[740,110],[740,430]],
   boss(){return G.boss&&!G.boss.dead?G.boss:null;},
   guest(){return this.boss()||CARC();},
   on(){return this.is&&AL.FAR&&RET.alive&&!G.lab&&!G.tut;},
   /* stages 7 and up, challenges, endless, escorts: a flying foe of the director is taken over, everything on rails or on the ground is left alone */
-  free(e){return!e.al&&!e.wv&&!e.carC&&!e.carP&&!e.sub&&!e.dead&&e.hp>0&&!/^(boss|gate|zdrn)$/.test(e.type);},
+  free(e){return!e.al&&!e.wv&&!e.carC&&!e.carP&&!e.sub&&!e.dead&&e.hp>0&&!/^(boss|gate)$/.test(e.type);},
   big(e){return(e.r||14)>=26;},
   live(e){return!e.dead&&e.hp>0&&!!e.al;},
   gone(e){return e.al.ph==='out';},
-    place(i,t){if(i>5)return this.BIG[i-6];return this.guest()?this.BOSS[i]:this.F[this.k].at(i,t,this.flip);},
-  slots(){return this.guest()?2:5;},
+    place(i,t){if(i>5)return this.BIG[i-6];return this.guest()?this.BOSS[i]:this.F[this.k].at(i,t,this.flip,this.WIDE);},
+  slots(){return this.guest()?2:this.WIDE?4:this.F[this.k].max||5;},
   start(e){const v=e.wv||(e.wv={sx:700,sy:e.y,mv:'hold',ph:GR()*6.28,st:'in',t:0,wi:-1,dash:0,fr:1});e.fp=null;e.aimL=0;e.arm=false;
     e.al={ph:'wait',t:0,w0:G.t,cd:.5+GR()*.9,fs:0,ft:0,fn:0,cc:1+GR()*1.6,s:-1,ox:0,oy:0,dgc:0,dg:0,life:0,q:e.bq||null,hi:0};e.x=W+700;
     if(!this.big(e)&&!e.ldr&&!e.bty&&!v.fr){e.hp=Math.ceil(e.hp*AL.TOUGH);e.max=e.hp;if(e.hq!=null)e.hq=e.hp;}   // under fire on its long way in
     if(this.big(e))e.hy=60;else e.hy=22;},   // the shots of mine that touch the drawn wings count (b.js): half length of the bar along the span
-  next(){const a=this.k;this.n++;const big=G.en.some(e=>e.al&&!e.dead&&this.big(e));do this.k=(this.k+1+(this.n%3===2?1:0))%this.F.length;while(this.k===a||this.WIDE&&this.F[this.k].tall||big&&/wheel|wall|stair/.test(this.F[this.k].n));   // a large one stands in the middle of the back: only the shapes that leave it room
+  next(){const a=this.k;this.n++;const big=G.en.some(e=>e.al&&!e.dead&&this.big(e));let st=this.n%3===2?2:1;do{this.k=(this.k+st)%this.F.length;st=1;}while(this.k===a||this.WIDE&&this.F[this.k].tall||big&&/wheel|wall|stair/.test(this.F[this.k].n));   // a large one stands in the middle of the back: only the shapes that leave it room
     this.flip=-this.flip;this.t0=G.t;this.log.push([+G.t.toFixed(1),this.F[this.k].n]);},
   /* THE PICTURE: where a place of the field is seen (AVENUE.pic: sideways, up, 1/metres) and how large a hull is there; two hulls touch when over() < 1 */
   size(e){const r=e.r||14,b=r>=26,k=this.WIDE?.86:1;return e.type==='boss'?[14,13]:e.carC?[9.7,8.7]:b?[8,8.4]:e.type==='swarm'?[2.8,3.2]:[4.1*k,(e.type==='turret'?3.2:4.4)*k];},
@@ -62,7 +63,7 @@ BOSS:[[470,52],[470,488]],
     let b=null,v=1e9;for(const e of A){let q=e.x+(e.al.ph==='in'?150:0)-(e.ldr?220:0)+Math.abs(e.y-P.y)*.25;if(e===c&&hold<9)q+=400;if(q<v){v=q;b=e;}}
     if(b!==this.tgt){this.tgt=b;this.tt=G.t;}else if(b)this.tt=G.t;},
   gun(e,k,dt){const a=e.al;if(!AL.K[e.type])return;   // the kinds of later stages keep their own guns
-    AL.gun(e,a,k,dt*(e===this.tgt?1.9:.62));},
+    AL.gun(e,a,k,dt*(e===this.tgt?2.3:.85));},
   tick(dt){if(!running||G.dead||ST.over||!dt)return;
     const p=AL.pv;if(p.t){p.vx+=((P.x-p.x)/dt-p.vx)*Math.min(1,dt*6);p.vy+=((P.y-p.y)/dt-p.vy)*Math.min(1,dt*6);}p.x=P.x;p.y=P.y;p.t=1;
     for(const e of G.en){if(e.al)continue;if(e.wv||this.free(e))this.start(e);}
@@ -70,9 +71,9 @@ BOSS:[[470,52],[470,488]],
       if(e.al.ph==='wait')Q.push(e);else if(!this.gone(e))L.push(e);}
     Q.sort((x,y)=>x.al.w0-y.al.w0);while(Q.length>7&&Q[Q.length-1].wv.fr){const e=Q.pop();e.dead=1;}
     for(const e of Q){e.x=W+700;e.y=e.by=270;e.bf=99;e.t=0;}
-    if(this.guest())for(const e of L)if((e.al.s>1||e.al.s<0)&&/^(in|on)$/.test(e.al.ph)){this.seat(e,L);if(e.al.s<0||e.al.s>1||this.big(e)){e.wv.st='out';e.al.ph='out';e.al.t=0;e.arm=false;e.wv.hi=1.2;}}   // a carrier or a boss comes: two may stay in front at the sides, the others make room
+    if(this.guest())for(const e of L)if((e.al.s>1||e.al.s<0||e.al.ph==='in'&&e.x>620)&&/^(in|on)$/.test(e.al.ph)){this.seat(e,L);if(e.al.s<0||e.al.s>1||this.big(e)||e.x>720){e.wv.st='out';e.al.ph='out';e.al.t=0;e.arm=false;e.wv.hi=1.2;}}   // a carrier or a boss comes: two may stay in front at the sides, the others make room
     this.gate(L,Q);this.mark(L);const t=G.t-this.t0,F=this.F[this.k],bs=this.boss();let busy=0;for(const e of L)if(/tell|charge|sweep/.test(e.al.ph))busy++;
-    for(const e of A){const a=e.al,k=AL.k(e);if(a.ph==='wait')continue;if(a.X!==undefined){e.x=a.X;e.y=a.Y;}a.t+=dt;if(AL.K[e.type])e.bf=99;e.t=Math.min(e.t,6);
+    for(const e of A){const a=e.al,k=AL.k(e);if(a.ph==='wait')continue;if(a.X!==undefined){e.x=a.X;e.y=a.Y;}a.t+=dt;if(AL.K[e.type])e.bf=99;else if(a.ph==='in'||a.ph==='out')e.bf=Math.max(e.bf,3);e.t=Math.min(e.t,6);
       if(a.ph==='out'){e.arm=false;e.x+=(170+a.t*160)*dt;e.by=e.y;if(e.x>W+240)e.dead=1;continue;}
       if(a.s<0||a.s<6&&a.s>=this.slots())this.seat(e,L);const q=a.s>=0?this.place(a.s,t+(a.ph==='in'?Math.max(0,a.dur-a.t):0)):[a.px,a.py];
       if(a.ph==='in'){const u=Math.min(1,a.t/a.dur),s=u*(1.6-.6*u);a.px=a.x0+(q[0]-a.x0)*s;a.py=a.y0+(q[1]-a.y0)*u;if(u>=1){a.ph='on';a.t=0;e.wv.st='on';e.wv.t=0;}if(a.t>3.7)this.gun(e,k,dt);}
@@ -98,5 +99,6 @@ BOSS:[[470,52],[470,488]],
       for(const[o,k]of[[a,1],[b,-1]]){if(!free(o))continue;const g=free(a)&&free(b)?1:1.8;o.al.oy=clamp(o.al.oy+k*sy*f*g,-120,120);if(o.al.ph==='on')o.al.ox=clamp(o.al.ox+k*sx*f*.5,-60,60);}}}};
 const CARC=()=>window.S1F&&S1F.CAR.c&&!S1F.CAR.c.dead;
 {const t0=AL.tick;AL.tick=function(dt){if(!FRM.on())return t0.call(this,dt);return FRM.tick(dt);};}
+if(window.DENS){const b0=DENS.beat;DENS.beat=function(){if(FRM.on()&&!G.en.some(e=>e.al&&/^(on|tell|charge|sweep)$/.test(e.al.ph)))return;return b0.apply(this,arguments);};}   // no rain of shots before the first foe of a wave stands in its place
 NR.on('runStart',()=>{FRM.k=5;FRM.n=0;FRM.t0=-9;FRM.grp=null;FRM.gt=-9;FRM.tgt=null;FRM.last=-9;FRM.log=[];});
 }

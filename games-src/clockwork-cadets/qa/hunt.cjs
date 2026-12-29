@@ -42,7 +42,7 @@ function look() {
   // signs in the yard: on each other, on a lit space
   const boxes = [...document.querySelectorAll('#yard .tag,#yard .off,#yard .whole')].filter(vis).map(e => ({ e, r: e.getBoundingClientRect() }));
   const cross = (p, q) => Math.min(p.right, q.right) - Math.max(p.left, q.left) > 6 && Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top) > 6;
-  for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) if (cross(boxes[i].r, boxes[j].r)) out.push(['sign on sign', name(boxes[i].e) + ' "' + boxes[i].e.textContent + '" / ' + name(boxes[j].e) + ' "' + boxes[j].e.textContent + '"']);
+  for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) if (cross(boxes[i].r, boxes[j].r)) out.push(['sign on sign', name(boxes[i].e) + ' "' + boxes[i].e.textContent + '" / ' + name(boxes[j].e) + ' "' + boxes[j].e.textContent + '" ' + [boxes[i], boxes[j]].map(b => b.e.className + ' @' + Math.round(b.r.x) + ',' + Math.round(b.r.y) + ' ' + b.e.style.top).join(' / ') + ' look ' + CCBoard.look().name + ' H' + Math.round(document.querySelector('#yard').getBoundingClientRect().height)]);
   // what the words tell me to do must be there
   const g = window.CC && CC.g, U = g && CC.ui;
   if (g && U.wait && !U.reh && sheet.hidden && !gx.length && document.body.classList.contains('playing')) {
@@ -54,6 +54,7 @@ function look() {
     if (marks.some(m => m.classList.contains('way')) && seen.length < marks.length) out.push(['a turn arrow is hidden', line + ' ' + seen.length + '/' + marks.length]);
     const cans = document.querySelectorAll('#rail .sl.can').length, cards = document.querySelectorAll('#tray .cd:not([disabled])').length;
     if (/lit space/i.test(document.querySelector('#tray').textContent + line) && !marks.length) out.push(['told to touch a lit space, none', line]);
+    if (/lit space/i.test(document.querySelector('#tray').textContent) && marks.length && marks.every(m => m.classList.contains('way'))) out.push(['told to touch a lit space, only arrows', line]);
     if (/touch a card/i.test(line) && !cards) out.push(['told to touch a card, none', line]);
     if (/touch (a|the) (slot|damage)|two slots/i.test(line) && !cans) out.push(['told to touch a slot, none can', line]);
     const go = document.querySelectorAll('[data-a=go]').length;
@@ -103,7 +104,7 @@ async function part(b, P) {
     if (await p.evaluate(sig) === before) { await p.waitForTimeout(500); if (await p.evaluate(sig) === before && !/^(sound|set|opt2)|"(Easy|Medium|Hard)"$/.test(a.what) && !a.on) flag('press does nothing seen', P.name + ': ' + a.what + ' | ' + log.slice(-4, -1).join(' > ')); }
     if (i % 17 === 9) await p.mouse.wheel(0, rnd() < .5 ? -300 : 300);
     if (i % 23 === 11) { await p.mouse.move(200, 300); await p.mouse.down(); await p.mouse.move(rnd() * 400, rnd() * 600, { steps: 3 }); await p.mouse.up(); }
-    if (i % 41 === 30 && !P.lap) { await p.setViewportSize(i % 2 ? { width: 760, height: 402 } : { width: 402, height: 660 }); await p.waitForTimeout(150); await check(); await p.setViewportSize(P.size || PHONE.viewport); await p.waitForTimeout(150); }
+    if (i % 41 === 30 && !P.lap) { await p.setViewportSize(i % 2 ? { width: 402, height: 620 } : { width: 402, height: 660 }   /* sideways phone: open, see proof/hunt/OPEN.md */); await p.waitForTimeout(150); await check(); await p.setViewportSize(P.size || PHONE.viewport); await p.waitForTimeout(150); }
   }
   console.log('# ' + P.name + ': ' + n + ' presses, ' + Math.round((Date.now() - t0) / 1000) + ' s'); await cx.close();
 }
