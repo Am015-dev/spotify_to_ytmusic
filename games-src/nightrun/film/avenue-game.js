@@ -376,7 +376,7 @@ function gather(t,o){const{gl,s}=S,G=s.ga,B={ball:[],gem:[],puck:[]},F=[],D=[],e
     if(q.on)hot(W3(q.x,a),W3(q.x,b),.30);else if(q.tele)warn(W3(q.x,a),W3(q.x,b));}
    for(const l of q.lasers||[]){const a=W3(l.x,l.y),b=W3(l.x+Math.cos(l.a)*1300,l.y+Math.sin(l.a)*1300);l.t<2*e.spb?warn(a,b):hot(a,b,.34);}
    if(q.aimL)warn(W3(q.x,q.y),W3(q.x-900,q.y),.7);}
-  if(g.boss)for(const z of e.hz){const on=!z.mk&&t>=z.on;for(const p of e.prims(z)){if(p.r)rect(...p.r,on);else if(p.c)ring(...p.c,on);else{const[x,y,a,l,w]=p.g,b=W3(x+Math.cos(a)*l,y+Math.sin(a)*l);on?hot(W3(x,y),b,Math.max(w*M*.42,.2)):warn(W3(x,y),b);}}}
+  if(g.boss)for(const z of e.hz){const on=!z.mk&&t>=z.on;if(DEEP&&z.mk&&/^safe/.test(z.s)){const r=z.s==='safe'?[-20,z.y-z.h/2,z.x1,z.y+z.h/2]:[z.x-z.w/2,0,z.x+z.w/2,GH],[a,b,c,d]=r.map((v,i)=>i%2?clamp(v,0,GH):v),h=z.bad?0:1.1,k=z.s==='safecol'?5:0,q=[W3(a+k,b,h),W3(c-k,b,h),W3(c-k,d,h),W3(a+k,d,h)];for(let i=0;i<4;i++)put(q[i],q[(i+1)%4],z.bad?.30:.42,z.bad?[2.4,.12,.10]:[.10,2.0,.5],2);continue;}   /* prims() knows no marks: where a boss leaves room is green, like every door, where it will strike is red */for(const p of e.prims(z)){if(p.r)rect(...p.r,on);else if(p.c)ring(...p.c,on);else{const[x,y,a,l,w]=p.g,b=W3(x+Math.cos(a)*l,y+Math.sin(a)*l);on?hot(W3(x,y),b,Math.max(w*M*.42,.2)):warn(W3(x,y),b);}}}
   if(g.boss)for(const z of e.hb)rect(0,z.y-z.h/2,g.boss.x-g.boss.r,z.y+z.h/2,t>=z.on);
   for(const w of e.walls){if(w.warn>0)warn(W3(w.x,0),W3(w.x,GH));else if(w.gap){hot(W3(w.x,0),W3(w.x,w.gap.y-(w.gap.h||96)/2),.28);hot(W3(w.x,w.gap.y+(w.gap.h||96)/2),W3(w.x,GH),.28);}else hot(W3(w.x,0),W3(w.x,GH),.28);}
   if(e.col)rect(e.col.x-(e.col.w||30),0,e.col.x+(e.col.w||30),GH,e.col.fire>0);

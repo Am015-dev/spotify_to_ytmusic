@@ -86,7 +86,7 @@ const FRM=window.FRM={WAY:1.5,TW:4.5,TF:2.2,REACH:795,PASS:/[?&]pass=1/.test(loc
     for(const e of A){const a=e.al,k=AL.k(e);if(a.ph==='wait')continue;if(a.X!==undefined){e.x=a.X;e.y=a.Y;}a.t+=dt;if(AL.K[e.type])e.bf=99;else if(a.ph==='in'||a.ph==='out')e.bf=Math.max(e.bf,3);e.t=Math.min(e.t,6);
       if(a.ph==='out'){e.arm=false;e.x+=(300+a.t*320)*dt;e.by=e.y;if(e.x>W+240)e.dead=1;continue;}
       if(a.s<0||a.s<6&&a.s>=this.slots())this.seat(e,L);const q=a.s>=0?this.place(a.s,t+(a.ph==='in'?Math.max(0,a.dur-a.t):0)):[a.px,a.py];
-      if(a.ph==='in'){const u=Math.min(1,a.t/a.dur),s=u;a.px=a.x0+(q[0]-a.x0)*s;a.py=this.bow(a,u,q);if(u>=1){a.ph='on';a.t=0;e.wv.st='on';e.wv.t=0;if(G.t-(this.sw||-9)>2.5)a.cc=.15;}e.arm=false;if(a.t>a.dur-.6)this.gun(e,k,dt);}
+      if(a.ph==='in'){const u=Math.min(1,a.t/a.dur),s=u;a.px=a.x0+(q[0]-a.x0)*s;a.py=this.bow(a,u,q);if(u>=1){a.ph='on';a.t=0;e.wv.st='on';e.wv.t=0;if(G.t-(this.sw||-9)>2.5)a.cc=.15;}e.arm=false;}   /* it loads only when it stands in its place: 3 s from first sight to first danger */
       else if(a.ph==='on'){e.wv.st='on';const m=(e.type==='turret'?200:e.type==='gunship'?150:270)*dt,dx=q[0]-a.px,dy=q[1]-a.py,l=Math.hypot(dx,dy),s=Math.min(1,m/(l||1));a.px+=dx*s;a.py+=dy*s;
         if(a.dgc>0)a.dgc-=dt;else if(!this.big(e)&&e.type!=='turret')for(const b of G.pb)if(b.x<e.x&&b.x>e.x-230&&Math.abs(b.y-e.y)<(e.r||14)+12){a.dg=(b.y<e.y?1:-1)*45;a.dgc=1.1;break;}
         a.dg*=Math.pow(.05,dt);a.oy+=a.dg*dt;this.gun(e,k,dt);a.cc-=dt;if(e.wv.fr){a.life+=dt;if(a.life>16){e.wv.st='out';continue;}}

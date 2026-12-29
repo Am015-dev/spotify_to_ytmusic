@@ -1,6 +1,6 @@
 /* Clockwork Cadets by night: the four suits. Their pieces are modelled in Blender by tools/suits-blender.py (src/suits/); here they are put on the bones of N.PIV: one thigh, shin, boot, shoulder and forearm serve all, stretched and mirrored; trunk and head are each suit's own. */
 (function (N) { 'use strict';
-  var T3 = THREE, SECOND = { okko: '#2c1d66', dorrit: '#7d6c44', fenja: '#5d1533', wexley: '#2b2f35' }, FAT = { okko: .96, dorrit: 1.10, fenja: 1.0, wexley: 1.04 }, buf = null, done = {};
+  var T3 = THREE, SECOND = { okko: '#2c1d66', dorrit: '#7d6c44', fenja: '#5d1533', wexley: '#2b2f35' }, FAT = { okko: { thigh: .80, shin: .78, boot: .88, shoulder: 1.02, forearm: .84 }, dorrit: { thigh: 1.24, shin: 1.22, boot: 1.20, shoulder: .92, forearm: 1.12 }, fenja: { thigh: .92, shin: .84, boot: .94, shoulder: 1.0, forearm: .88 }, wexley: { thigh: .98, shin: 1.12, boot: 1.12, shoulder: 1.26, forearm: 1.32 } }, buf = null, done = {};
   Object.keys(N.PIV).forEach(function (k) { [4, 5, 7, 8, 9, 10].forEach(function (i) { N.PIV[k][i][0] *= 1.2; }); });   /* a wider stand */
   var KEY = { okko: [0, 1.055, .215], dorrit: [0, .90, .275], fenja: [-.02, .93, .245], wexley: [0, .915, .27] }; Object.keys(KEY).forEach(function (k) { N.PIV[k][6] = KEY[k]; }); N.STACK = { okko: [.062, 1.36, .262], dorrit: [-.19, 1.50, .28], fenja: [.185, 1.62, .20], wexley: [-.115, 1.70, .235] };
   /* the shapes come deflated (tools/suits_pack.py) */
@@ -25,7 +25,7 @@
   N.WING = [[-.10, 1.345, .235], [.10, 1.345, .235]];
   N.PIV.okko.push(N.WING[0], N.WING[1]);   /* 11, 12: Okko's wings */
   N.suit = function (id) {
-    if (done[id]) return done[id]; var P = N.PIV[id], W = FAT[id], L = [[id + '0', 0], [id + '1', 1], ['key', 6, 1, P[6]]]; [-1, 1].forEach(function (s, j) { var hip = P[4 + j], kn = P[7 + j], an = P[9 + j]; L.push(['thigh', 4 + j, s, [hip[0], kn[1], 0], W, (hip[1] - kn[1]) / .30], ['shin', 7 + j, s, [kn[0], an[1], 0], W, (kn[1] - an[1]) / .30], ['boot', 9 + j, s, [an[0], 0, 0], W, 1], ['shoulder', 2 + j, s, P[2 + j], W, 1], [id === 'fenja' && s > 0 ? 'gun' : 'forearm', 2 + j, s, P[2 + j], W, 1]); });
+    if (done[id]) return done[id]; var P = N.PIV[id], F = FAT[id], L = [[id + '0', 0], [id + '1', 1], ['key', 6, 1, P[6]]]; [-1, 1].forEach(function (s, j) { var hip = P[4 + j], kn = P[7 + j], an = P[9 + j]; L.push(['thigh', 4 + j, s, [hip[0], kn[1], 0], F.thigh, (hip[1] - kn[1]) / .30], ['shin', 7 + j, s, [kn[0], an[1], 0], F.shin, (kn[1] - an[1]) / .30], ['boot', 9 + j, s, [an[0], 0, 0], F.boot, 1], ['shoulder', 2 + j, s, P[2 + j], F.shoulder, 1], [id === 'fenja' && s > 0 ? 'gun' : 'forearm', 2 + j, s, P[2 + j], F.forearm, 1]); });
     if (id === 'okko') L.push(['wing', 11, -1, P[11]], ['wing', 12, 1, P[12]]); return done[id] = join(L, N.PAINT[id], SECOND[id]); };
   ['cart', 'cage', 'core'].forEach(function (k) { N[k] = function () { return join([[k, 0]], '#fff', '#fff'); }; });
   function join(L, first, second) {
