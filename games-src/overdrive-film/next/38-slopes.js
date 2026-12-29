@@ -23,6 +23,9 @@ if (!/[?&]slopes=0/.test(location.search)) {
     SL.grass -= dt; if (SL.grass <= 0 && s && !pl.air && RO.terr === 'dirt' && c.thr && Math.abs(RO.v) > .5 && (RO.v < 11 || s.a > .25)) { SL.grass = lowGfx ? .08 : .05; const X = Math.sin(RO.h), Z = Math.cos(RO.h), q = SL.side = -(SL.side || 1), k = RO.v < 0 ? -1 : 1; debris(V3(RO.x - X * 1.5 * k + Z * q, RO.y + .3, RO.z - Z * 1.5 * k - X * q), V3(0, 0, 0), 2, GRASS, .45, RO.y); for (const d of DEB ? DEB.list.slice(-2) : []) d.v.set(-X * 6 * k + rr(-1.5, 1.5), rr(3, 6), -Z * 6 * k + rr(-1.5, 1.5)); }
     watch(dt, 2.5); return r; })(roamStep);
   roamStep = (f => function (dt) { const n = Math.ceil(dt * 30 - .05); if (!(n > 1)) return f.call(this, dt); try { for (let i = 1; i <= n && roam(); i++) { sub = i < n; f.call(this, dt / n); } } finally { sub = false; } })(roamStep);   // outermost: all of the above in small steps too
+  /* no sinking in: the car lies on the slope under its middle; in a dip its corners were up to half a metre in the ground. Lifted by what the four corners need */
+  let lift = 0; roamPose = (f => function (s, dt) { const r = f.apply(this, arguments); if (s !== pl || !roam() || !car()) return r; let need = 0; const N = RO.trN; if (N && !s.air && !RO.trDeck && RO.terr !== 'water') { const X = Math.sin(RO.h), Z = Math.cos(RO.h); for (const a of [-2.1, 2.1]) for (const b of [-1.3, 1.3]) { const x = X * a + Z * b, z = Z * a - X * b; need = Math.max(need, groundY(RO.x + x, RO.z + z) - RO.y + (N.x * x + N.z * z) / N.y); } }
+    lift += (Math.min(need, .7) - lift) * Math.min(1, (dt || 0) * 14); if (lift > .01) s.mesh.position.y += lift; SL.lift = lift; return r; })(roamPose);
   const GRASS = ['#3f9a22', '#57b52e', '#6b4a2a'].map(c => new THREE.Color(c));
   /* the game's own lifts push the car back after 1.2 s and take it away without asking after 2.5 s: first the button, they come later */
   SKH.t1 = 4; SKH.t2 = 7; ESC.keep = 9; ESC.pin.t = 6.5; ESC.pin.t2 = 8; ESC.rock.t = 8;
