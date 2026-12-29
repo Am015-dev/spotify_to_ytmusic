@@ -171,7 +171,8 @@ function manPose(M,me,q,dt){if(!KN.length)knots();const m=me.B||(me.B={});m.x=me
  mixGait(m,Math.max(m.vs,.35),W_);const F=m.cf;m.v=v;
  // which way the hips look: along the way he goes, at most 65 degrees off the fight; going backwards the steps run backwards
  let lx=q.vx,lz=q.vz;if(lx<-.35*Math.hypot(lx,lz)&&v>.3)m.rev=(m.rev||0)+dt;else m.rev=0;const rev=m.rev>(q.st==='hurt'?.02:.14);if(rev){lx=-lx;lz=-lz;}const off=go?clamp(Math.atan2(-lz,Math.max(lx,.05)),-1.15,1.15)*clamp(v,0,1)*(lo?1:.6):0;
- {const d=base0+off-m.hd;if(jump){m.hd=base0+off;m.hv=0;}else{m.hv=mix(m.hv,clamp(d*13,-11,11),ease(30));m.hd+=m.hv*dt;}}
+ {const d=base0+off-m.hd;if(jump){m.hd=base0+off;m.hv=0;}else{m.hv=mix(m.hv,clamp(d*13,-11,11),ease(30));m.hd+=m.hv*dt;}
+  const g=go?abs(near1(Math.atan2(-m.gz,m.gx)-m.hd,0)):0,t=Math.max(ss(3,8,abs(m.hv)),ss(1.2,2.2,Math.min(g,PI-g)*2));m.trn=mix(m.trn||0,t,jump?1:ease(t>(m.trn||0)?30:9));}   // trn: he turns round, or goes sideways: short low steps, no leg thrown out
  const lh=near1(m.hd,fa),sd=own?side:cf,yawP=lh+c.yaw*sd*(1-a);   // sd: which side he shows, it goes round with him
 
  if(go){const g=v*sc||1,k=jump?1:ease(18),s=rev?-1:1;m.gx=mix(m.gx,s*vwx/g,k);m.gz=mix(m.gz,s*vwz/g,k);}
@@ -184,7 +185,8 @@ function manPose(M,me,q,dt){if(!KN.length)knots();const m=me.B||(me.B={});m.x=me
  const fo=XS?m.fo*(m.fk=mix(m.fk??1,/_hit|_charge|_dash/.test(q.st)?.2:1,ease(30))):0,fh=XS?m.fh*m.fk:0,dv_=XS?m.dv*XS:0,rn_=XS*al*clamp(v/3.4,0,1.2);
  m.t0+=dt;m.t1+=dt;
  const ON=window.STREETMOVE.one,s0=m.k0*ss(0,.13,m.t0),s1=m.k1*ss(0,.12,m.t1),one=n=>(m.t0<1?lane(ON.start[n],m.t0)*s0:0)+(m.t1<1.2?lane(ON.stop[n],m.t1)*s1*(n==='cp'?.42:n==='hh'?.8:1):0);   // recorded start and sudden stop
- spring(m,'y','vy',0,13,.62,dt);m.y=clamp(m.y,-.34,.10);spring(m,'ln','lv',0,7.5,.50,dt);spring(m,'lz','lzv',0,8,.6,dt);spring(m,'bk','bkv',0,10,.45,dt);spring(m,'tw','twv',0,11,.42,dt);m.sk=mix(m.sk||0,m.y,ease(16));   // sk: the trunk answers a landing a moment after the knees
+ spring(m,'y','vy',0,13,.62,dt);m.y=clamp(m.y,-.34,.10);spring(m,'ln','lv',0,7.5,.50,dt);spring(m,'lz','lzv',0,8,.6,dt);if(!me.rag)for(const n of['ln','lz'])if(abs(m[n])>.34){m[n]=Math.sign(m[n])*.34;m[n+'v']*=.5;}   // turning at full speed he leans 20 degrees into it, he does not lie down
+ spring(m,'bk','bkv',0,10,.45,dt);spring(m,'tw','twv',0,11,.42,dt);m.sk=mix(m.sk||0,m.y,ease(16));   // sk: the trunk answers a landing a moment after the knees
  m.tl=clamp(m.tl,-1.3,1.3);spring(m,'tl','tv',-.12*(1+.6*XS)*q.vx+air*.9+XS*m.vy*.35,9.5,.37-.1*XS,dt);
  const lnF=(m.ln*cf-m.lz*sf)*(XS&&/_hit/.test(q.st)?.3:1),lnS=m.ln*sf+m.lz*cf;   // the lean, seen from him: ahead, to the right
  // the clock of the steps
@@ -204,7 +206,7 @@ function manPose(M,me,q,dt){if(!KN.length)knots();const m=me.B||(me.B={});m.x=me
  for(let i=0;i<2;i++){const f=m.F[i],s=i?-1:1,B=i?BL:BR,p=i?frac(w+.5):w;
   let tx,tz,tu,tp;const ty=m.hd+(rest?c.yaw*sd*rest*.5:0)-s*(.10+W_.wide);
   // where the recorded leg has it now
-  const ga=()=>{const t=E('t',B),l=E('s',B),pt=E('f',B),y=THI*Math.cos(t)*Math.cos(E('ta',B))+SHA*Math.cos(l)*Math.cos(E('sa',B)),u=frac(p-m.on),D=m.off-m.on,x=THI*Math.sin(t)+SHA*Math.sin(l)+E('hx')*LEG+m.ld*(u<D?1:ss(D+(1-D)*.45,1,u)),fo=footOf(x,E('hh')*LEG-y,pt),zz=s*(G.J[2]+W_.wide+THI*Math.sin(E('ta',B))+SHA*Math.sin(E('sa',B))),z=s*Math.max(s*zz,.035);return[X+(fo[0]*m.gx)*sc+(z*Math.sin(m.hd))*sc,Z+(fo[0]*m.gz)*sc+(z*Math.cos(m.hd))*sc,Math.max(0,fo[1])*(W_.flat||1),pt*(u<D?1:W_.flat||1)];};
+  const ga=()=>{const t=E('t',B),l=E('s',B),pt=E('f',B),y=THI*Math.cos(t)*Math.cos(E('ta',B))+SHA*Math.cos(l)*Math.cos(E('sa',B)),u=frac(p-m.on),D=m.off-m.on,x=THI*Math.sin(t)+SHA*Math.sin(l)+E('hx')*LEG+m.ld*(u<D?1:ss(D+(1-D)*.45,1,u)),fo=footOf(x,E('hh')*LEG-y,pt),zz=s*(G.J[2]+W_.wide+THI*Math.sin(E('ta',B))+SHA*Math.sin(E('sa',B))),z=s*Math.max(s*zz,.035);const tn=1-.62*(m.trn||0);return[X+(fo[0]*tn*m.gx)*sc+(z*Math.sin(m.hd))*sc,Z+(fo[0]*tn*m.gz)*sc+(z*Math.cos(m.hd))*sc,Math.max(0,fo[1])*(W_.flat||1)*tn,pt*(u<D?1:(W_.flat||1)*tn)];};
   if(fly){const j=q.legs||(leap?[[-.62,.24,-1.1],[.66,.17,.20]]:q.st==='hurt'?[[mix(.10,.36,ss(0,.3,stT)),mix(.10,.26,ss(0,.22,stT)),mix(-.2,.35,ss(0,.25,stT))],[mix(-.05,-.40,ss(0,.3,stT)),mix(.16,.05,ss(.05,.3,stT)),mix(-.7,-.15,ss(.05,.3,stT))]]:[[.20,.30,-.2],[-.24,.14,-.7]]),dn=yy>0&&q.st==='fall'?ss(.75,.08,yy/sc):0,l=j[i].map((e,n)=>n===1?e*.82*(1-dn):n===2?mix(e,-.12,dn):e*(1-dn*.35)),[gx,gz]=toW(l[0],s*(G.A[2]*.9+W_.wide));f.pl=0;f.st=null;const k=ease(26);f.x=jump?gx:gx+(f.x-gx)*(1-k)+vwx*dt*(1-k);f.z=mix(f.z,gz,jump?1:k);f.up=mix(f.up,l[1],k);f.t=mix(f.t,l[2],k);f.yaw=ty;f.fly=1;}
   else if(go){[tx,tz,tu,tp]=ga();const D=m.off-m.on,u=frac(p-m.on);f.st=null;   // u < D: this foot carries
    if(jump){f.x=tx;f.z=tz;f.up=u<D?0:tu;f.t=tp;f.yaw=ty;f.pl=u<D?1:0;f.rx=f.rz=f.ru=f.rp=0;f.fly=0;f.u0=u;}
@@ -234,7 +236,7 @@ function manPose(M,me,q,dt){if(!KN.length)knots();const m=me.B||(me.B={});m.x=me
  const hy0=H[1];for(let n=0;n<2;n++)for(let i=0;i<2;i++){if(!m.F[i].pl||fallen)continue;const A=ank(res[i]),J=jn(i?-1:1),d=Math.hypot(J[0]-A[0],J[2]-A[2]),mx=Math.sqrt(Math.max(.05,L*L-d*d)),b=J[1]-A[1]-mx;if(b>0){if(m.F[i].pl&&a>.3&&d>.45&&res[i][3]>-1.2&&res[i][3]<=.02&&!fallen){const need=Math.min(.25,b*.9);res[i][3]-=need;}const A2=ank(res[i]),d2=Math.hypot(J[0]-A2[0],J[2]-A2[2]),b2=J[1]-A2[1]-Math.sqrt(Math.max(.05,L*L-d2*d2));if(b2>.13&&go){m.F[i].pl=0;m.F[i].x0=1;}else if(b2>0)H[1]-=b2;}}
  {const d=hy0-H[1];m.dr=jump?d:d>m.dr?Math.min(d,m.dr+(go?9:1.8)*dt):Math.max(d,m.dr*Math.exp(-dt*16));H[1]=hy0-m.dr;}   // the hips come up again softly
  // ---------- trunk and head
- const po=c.hp*.55+c.sp,cp=mix(po,E('cp')+W_.lean,al)+lnF*.55+one('cp')+m.bk*.55-m.sk*.9+rn_*.20-fo*1.15+dv_*.06+wind*.12-br*.022*rest-(q.rec||0)*(XS?.21:.035),cyw_=mix(c.yaw*sd*(1-al)+c.sy*(1-m.lc*a),E('cy')*(.5+.5*W_.arm)*(1+.45*XS),al)+lh*mix(0,.55,al)-wind*.30*side*(q.st==='h_wind'||q.st==='k_wind'?1:0)+m.tw-(q.rec||0)*(XS?.17:.05),hyw=yawP+hy+m.tw*.35,cdy=near1(cyw_+(1-al)*E('cy')*a*1.1,hyw),cda=abs(cdy),cyw=hyw+Math.sign(cdy)*(cda<.44?cda:.44+.25*Math.tanh((cda-.44)/.25)),cr=E('cr')*a*W_.roll*(m.lc*.6+.4);
+ const po=c.hp*.55+c.sp,cp_=mix(po,E('cp')+W_.lean,al)+lnF*.55+one('cp')+m.bk*.55-m.sk*.9+rn_*.20-fo*1.15+dv_*.06+wind*.12-br*.022*rest-(q.rec||0)*(XS?.21:.035),cp=lo&&!fallen&&cp_>.5?.5+.3*Math.tanh((cp_-.5)/.3):cp_,cyw_=mix(c.yaw*sd*(1-al)+c.sy*(1-m.lc*a),E('cy')*(.5+.5*W_.arm)*(1+.45*XS),al)+lh*mix(0,.55,al)-wind*.30*side*(q.st==='h_wind'||q.st==='k_wind'?1:0)+m.tw-(q.rec||0)*(XS?.17:.05),hyw=yawP+hy+m.tw*.35,cdy=near1(cyw_+(1-al)*E('cy')*a*1.1,hyw),cda=abs(cdy),cyw=hyw+Math.sign(cdy)*(cda<.44?cda:.44+.25*Math.tanh((cda-.44)/.25)),cr=E('cr')*a*W_.roll*(m.lc*.6+.4);
  const Rc=mul(mul(rY((cyw)*(1-fw_*mix(.55,.9,thA))),rZ(-(fallen?mix(mix(mix(cp,key(FA.c,ft),fw_)+flc*.75,fd?1.45:-1.18,fll),thF-thB,thA):cp))),rX(c.sr*(1-al)*(1-fw_)-cr+lnS*.5+m.tw*.12+flip*.24*ss(.25,.8,ft)));
  if(bl&&q.bl.at){const r=q.bl.n!==2,at=q.bl.at.map(k=>k/sc),e=q.bl.e,S0=add(add(H,ap(Rh,sub(G.waist,G.org[HIP]))),ap(Rc,sub(r?G.S:mir(G.S),G.waist))),d=sub(at,S0),l=len(d),o_=(l-(G.U+G.V)*.985)*e;me.need=o_;if(o_>0){const g=Math.min(o_,.66);H[0]+=d[0]/l*g;H[2]+=d[2]/l*g;H[1]+=d[1]/l*g*.5;}}   // the hips bring the fist the last bit, not a longer arm
  put(O,HIP,Rh,G.org[HIP],H);const W=add(H,ap(Rh,sub(G.waist,G.org[HIP])));put(O,CH,Rc,G.waist,W);const nk=add(W,ap(Rc,sub(G.neck,G.waist)));
