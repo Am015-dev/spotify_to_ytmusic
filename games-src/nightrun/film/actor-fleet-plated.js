@@ -149,7 +149,7 @@ var FOES = (function () { 'use strict';
 
   var kept = new WeakMap(), FIT = { drone: 1.7, charger: 1.6, turret: 1.65, carrier: 1.6, gunship: 1.65, dart: 1.6 }, NEW = { gunship: 'gunship', dart: 'dart', 'rich-gunship': 'gunship', 'rich-fk-diver': 'dart', drone: 'drone', 'rich-drone': 'drone', charger: 'charger', turret: 'turret', carrier: 'carrier', 'rich-carrier': 'carrier', 'rich-ecarrier': 'carrier' };
   function get(gl, old, D) { var all = kept.get(gl), key = D.m, m; if (!all) kept.set(gl, all = {}); if (all[key]) return all[key]; var i;
-    { if (!NEW[key]) { if (!old.v) { old = Object.assign({}, old, { v: MODELS.fleet(key, 1).v }); } m = worn(old, D); } else m = body(NEW[key]); var b = gl.createBuffer(); m.vao = gl.createVertexArray(); gl.bindVertexArray(m.vao); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, m.v, gl.STATIC_DRAW); for (i = 0; i < 3; i++) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 3, gl.FLOAT, false, 36, i * 12); } gl.bindVertexArray(null); m.v = null; }
+    { if (!NEW[key]) { if (!old.v) { old = Object.assign({}, old, { v: MODELS.fleet(key, 1).v }); } m = worn(old, D); } else m = body(NEW[key]); var b = gl.createBuffer(); m.vao = gl.createVertexArray(); gl.bindVertexArray(m.vao); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, m.v, gl.STATIC_DRAW); for (i = 0; i < 3; i++) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 3, gl.FLOAT, false, 36, i * 12); } gl.bindVertexArray(null); m.skin = PLATED.skin(m.v, m.ends[0] * 9); m.v = null; }
     m.street = m.vao; m.kind = 'foe-' + key; m.kindOf = NEW[key] || ''; return all[key] = m; }
 
   // b = the memory actor-fleet.js keeps of this foe, t = now, hits = its hits, far = 0 near .. 1 where it comes out of the haze

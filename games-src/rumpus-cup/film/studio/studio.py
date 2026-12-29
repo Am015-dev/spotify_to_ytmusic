@@ -62,7 +62,8 @@ def figs(ids, spp, off=0, poses=ALL):
         jobs = [(p, s) for p in poses for s in (0, 1) if (p, s) != ('card', 0)]; tag = lambda p, s: f'{W}/f/{id}{off}.{p}{s}'
         [subprocess.run([BIN, 'fig', f'{W}/bin/{id}.bin', str(k), str(n), str(off)], input=''.join(f'{p} {s} {tag(p, s)}\n' for p, s in jobs if (p in BIG) == (k == 1)), text=True, check=True, stdout=subprocess.DEVNULL) for k, n in ((1, spp), (.72, max(9, spp * 2 // 3)))]; pics, out, hx, top = {}, {}, {}, 0; fx, fy = SHOT['figs'][3:]
         for p, s in jobs:
-            k = 1 if p in BIG else .72; x, y, w, h, sx, sy, sw, sh = map(int, open(tag(p, s) + '.txt').read().split()); a = np.fromfile(tag(p, s) + '.raw', np.float32).reshape(h, w, 4); al = a[..., 3:]; c = curve(calm(a[..., :3] / np.maximum(al, 1e-3)), off); im = Image.fromarray((np.clip(np.dstack([c, al]), 0, 1) * 255 + .5).astype(np.uint8)); n = p + str(s); pics[n] = im; out[n] = [0, 0, w, h, round(x / k - fx, 1), round(y / k - fy, 1), round(1 / k, 3)]
+            k = 1 if p in BIG else .72; x, y, w, h, sx, sy, sw, sh = map(int, open(tag(p, s) + '.txt').read().split()); a = np.fromfile(tag(p, s) + '.raw', np.float32).reshape(h, w, 4); al = a[..., 3:]; c = curve(calm(a[..., :3] / np.maximum(al, 1e-3)), off); q = blur(np.repeat(al, 3, 2), 1) + 1e-3; c = c + (blur(c * al, 1) / q - c) * np.clip(1.5 - c.max(2, keepdims=True) * 2.6, 0, .85)   # grain in the dark parts is smoothed
+            im = Image.fromarray((np.clip(np.dstack([c, al]), 0, 1) * 255 + .5).astype(np.uint8)); n = p + str(s); pics[n] = im; out[n] = [0, 0, w, h, round(x / k - fx, 1), round(y / k - fy, 1), round(1 / k, 3)]
             q = al[:max(4, h // 9), :, 0].sum(0); hx[n] = int(round((float((q * np.arange(w)).sum() / q.sum()) + x) / k - fx))
             if p == 'stand': top = max(top, (fy - y / k) / 220 / .956)
             if p not in AIR:
