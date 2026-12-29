@@ -65,3 +65,7 @@ Status: ready, running, look (coordinator looks), owner (waits for his yes), blo
 | 50 | foot action part 3: NOT PASSED (average 4.7), stopped by the loop rule 23:46; next way: camera swings to the side at a blow, recorded blows | ready as part 6 when 48 has ended | Opus |
 | 59 | foot part 5: big foes in the look of G1 | running | proof/foot-shot/big.jpg about 00:20 |
 | 60 | full-screen note covered the buttons on foot (iPhone) | done 23:57, seen | - |
+| 61 | overdrive-slopes: owner 00:05 "Slopes impossible to drive out"; also 13 pictures a second on his phone with the draw-less module off (row 57 brings it back) | running | map about 00:30 |
+| 48, 49 | foot part 1 shot: NOT PASSED (last 6 5 3 4 6 6 4), part 2 set: NOT PASSED (5 6 6 5 6 6) | ended 23:55 | parts 6 and 7 |
+| 53 | flight-shot: NOT PASSED by a hair (6 6 7 7 6 6), phone as fair as before | ended 00:04 | next: large single buildings, my ship laid on, signs; after 56 and 58 |
+| 62, 63 | foot part 6 blows with the camera at the side, part 7 house fronts | running | about 00:35 |
