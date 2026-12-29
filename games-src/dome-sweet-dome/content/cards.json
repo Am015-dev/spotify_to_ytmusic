@@ -148,7 +148,7 @@
   {"id": "forklift", "name": "The Forklift", "kind": "helper", "lose": 7, "n": 1, "do": [["empty"]], "text": "Lose 7 people. 1 crate on a building that has none.", "source": "photo, second reading"},
   {"id": "dinner", "name": "Dinner Time", "kind": "mishap", "no": 1, "n": 1, "do": [["dinner"]], "text": "Pay 1 meal for every building you have. Lose 1 person for every meal you did not pay, all at once. If you lose nobody: 2 people move in.", "source": "photo, second reading"},
   {"id": "forms", "name": "Forms in Triplicate", "kind": "mishap", "no": 2, "n": 1, "do": [["forms"]], "text": "Draw 1 plan, discard 2 plans.", "source": "photo, second reading"},
-  {"id": "newhelper", "name": "A Helper Arrives", "kind": "mishap", "no": 3, "n": 1, "do": [["helper1"]], "text": "Add a helper (one, not one each).", "source": "photo, second reading"},
+  {"id": "newhelper", "name": "A Helper Arrives", "kind": "mishap", "no": 3, "n": 1, "do": [["helper1"]], "text": "One new helper joins the cards. It takes people every round.", "source": "photo, second reading"},
   {"id": "hiss1", "name": "Hiss", "kind": "mishap", "no": 4, "n": 1, "do": [["lose", 4]], "text": "Lose 4 people.", "source": "photo, second reading"},
   {"id": "queue", "name": "Fight in the Queue", "kind": "mishap", "no": 5, "n": 1, "do": [["lose", 2]], "text": "Lose 2 people.", "source": "photo, second reading"},
   {"id": "oops1", "name": "Oops", "kind": "mishap", "no": 6, "n": 1, "do": [["oops", 3]], "text": "Lose 3 people.", "source": "photo, second reading"},
@@ -175,7 +175,7 @@
   {"id": "f-coins", "name": "Favour: coins", "kind": "favour", "n": 5, "do": [["coins", 2]], "text": "2 coins, only for you.", "source": "photo, second reading"},
   {"id": "f-people", "name": "Favour: people", "kind": "favour", "n": 5, "do": [["people", 2]], "text": "2 people, only for you.", "source": "photo, second reading"},
   {"id": "shift", "name": "Shift", "kind": "start", "n": 4, "do": [["work"]], "text": "Do any action: Build, Grow, Dig, Study or Stock up.", "source": "photo, second reading"},
-  {"id": "uhoh", "name": "Uh-Oh", "kind": "start", "n": 2, "do": [["mishap1"]], "text": "Add the next mishap (one, not one each).", "source": "photo, second reading"},
+  {"id": "uhoh", "name": "Uh-Oh", "kind": "start", "n": 2, "do": [["mishap1"]], "text": "One new mishap joins the cards. It comes back every round.", "source": "photo, second reading"},
   {"id": "nobody", "name": "Nobody to Talk To", "kind": "start", "n": 1, "do": [["alone"]], "text": "Only alone: 3 people for every building with the good mark, then lose 3 people for every building with the bad mark.", "source": "photo, second reading"}
  ]
 }
