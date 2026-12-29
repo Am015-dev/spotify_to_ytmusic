@@ -286,7 +286,7 @@ if(typeof location!=='undefined'&&/[?&]street=new/.test(location.search)&&window
 if(!/[?&]shot=1/.test(location.search))return;
 const B=window.STREETBODY,G=window.STREETGLSL,D=window.STREETBIG||{},m='void main(){if(flip<0.&&P.y<0.)discard;';
 if(!G.FIGF.includes(m))throw Error('street-body-big: text of avenue-street-glsl.js has changed');
-G.FIGF=G.FIGF.replace(m,`void pane(){vec3 V=normalize(eye-P);float s=Q.y*.8+Q.z,g=smoothstep(.030,.0,abs(fract(s*1.55+.15)-.5)-.10)*.30+smoothstep(.012,.0,abs(fract(s*1.55+.42)-.5)-.02)*.30,e=smoothstep(.155,.19,abs(Q.z+.671))*.35,c=.13+g+e+.35*pow(1.-abs(V.z),4.)+.5*hit+.35*dang;
+G.FIGF=G.FIGF.replace(m,`void pane(){vec3 V=normalize(eye-P);float s=Q.y*.8+Q.z,g=smoothstep(.030,.0,abs(fract(s*1.55+.15)-.5)-.10)*.30+smoothstep(.012,.0,abs(fract(s*1.55+.42)-.5)-.02)*.30,e=smoothstep(.155,.19,abs(Q.z+.671))*.35,c=.07+g+e+.30*pow(1.-abs(V.z),4.)+.4*hit+.10*dang;
  ivec2 i=ivec2(gl_FragCoord.xy)&3;int t=(i.x^i.y)&1,h=((i.x^i.y)>>1)&1;float d=(float(t*8+(i.y&1)*4+h*2+(i.y>>1))+.5)/16.;if(c<d)discard;
  o=vec4(fog(col.rgb*(.35+1.3*g+.8*e)*(1.-dim)*1.1+vec3(1.,.08,.03)*dang*.8+hit*.6,P),1);}
 void main(){if(flip<0.&&P.y<0.)discard;if(col.a>1.1&&col.a<1.4){pane();return;}`);
