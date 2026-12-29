@@ -69,3 +69,5 @@ Status: ready, running, look (coordinator looks), owner (waits for his yes), blo
 | 48, 49 | foot part 1 shot: NOT PASSED (last 6 5 3 4 6 6 4), part 2 set: NOT PASSED (5 6 6 5 6 6) | ended 23:55 | parts 6 and 7 |
 | 53 | flight-shot: NOT PASSED by a hair (6 6 7 7 6 6), phone as fair as before | ended 00:04 | next: large single buildings, my ship laid on, signs; after 56 and 58 |
 | 62, 63 | foot part 6 blows with the camera at the side, part 7 house fronts | running | about 00:35 |
+| 54 | overdrive drive part 1: NOT PASSED, ended 00:06 (`proof/alive/REPORT-drive.md`) | - | 64 |
+| 64 | overdrive-feel: owner 00:09 "The boost and driving on races is horrible"; steering, boost, speed seen, pictures a second | running | TABLE.md about 00:38 |
