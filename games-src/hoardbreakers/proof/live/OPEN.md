@@ -1,14 +1,15 @@
-# Hoardbreakers cave look: what is still open (29 Dec, after HOARD-6), worst first
+# Hoardbreakers cave look: what is still open (29 Dec, after HOARD-7), worst first
 1. Figures: still "clay toys" for seven judges. Tried and NOT to be tried again: dull shader, dirt, long shadows, scanned linen and leather, folded cloth, smaller heads, animal eyes. Left: a really scanned head (CC0 or MIT), or give up "real" for the figures.
-2. "I understand what happened" 4 of 10, three sets in a row, though the paper says more each time. Another way than words is due: after End five to seven things happen in a row while the view jumps. Show them slower and fewer, or as small pictures (who, on whom, how much) in the paper instead of sentences.
-3. The repairs after the judges of HOARD-6 are seen by no fresh eye: figures at walls, red edge of enemies, button off the paper, one step in the order, longer blows on me.
-4. The heap: 1.5 % of the figures behind another now. Left: who lies down is still covered; the die and the texts of the attack cover figures; three guards look alike.
-5. The first game is lost in 41 % through a companion one does not steer (owner's word: rules stay). The warning is there; whether it helps nobody has measured.
-6. The companion's fight is off the screen at my turn on the laptop: only two faces at the rim.
-7. Come and Get It asks three times (use it, where, whom). Left and Right does not say which of its two blows missed. "+8" on the card, "+9" in the line: the line now says why, the card does not.
-8. Coin, skulls, arrows, the red bag, the statue on the floor: no word until touched. Monsters with one heart show no number: two judges had to guess.
-9. Phone, first turn: the board is a strip (8 spaces in 402 px).
+2. "I understand what happened": 4 of 10 from both judges of HOARD-7, on the page with three moments and a paper sorted by weight. Both asked for the same: a true record in time order, one cause a row, hearts before and after, everything on it. That is built and seen by NO fresh judge: first job of the next round. "12 more" is a long list; a heading "Anselm's turn / the monsters' turn" is not there. Monsters of one name cannot be told apart.
+3. Two kinds of dwarf: Deep Digger (foe) looks like Berta and Anselm; Tusk Brute, bear and fiends are dark on a dark floor. A red ring means "monster" and "can be hit".
+4. Companion takes my part: hides me (Not Yet), pays our experience, kills what I uncovered. It is on the paper now; whether that is enough nobody has judged.
+5. The first game is lost in 41 % through a companion one does not steer (owner's word: rules stay).
+6. What ends my turn is unclear: at an open edge the tile pile ends it, without one an encounter comes. Neither pile says its price. First game, from turn 6: no word where the next open edge is.
+7. Somebody's Pack: one does not see on which space one has to stand, nor who got the treasure. Dazed says "one thing", Rush In says "you may still move". The label of an attack and its die cover the attacker (r7-attack).
+8. Coin, arrows, red bag, statue on the floor: no word until touched (the skull is explained once a game). "The skull" points at the small one of the new tile.
+9. Phone, first turn: the board is a strip (8 spaces in 402 px). The start is two tiles side by side by the rules' numbers; turning it needs another start position with new tests. Left alone.
 10. Title, setup and end scenes, trap cards and the carpet are flat cloth and paper; so are the later boxes. "Next adventure" opens the map, not the adventure.
 11. What a hero wears does not show on the first five heroes; faces do not change when hit or down.
-12. 82 drawings with 14 monsters (ordinary crowd 54 to 69), up to 766,000 triangles, 15 MB of files. No real phone tried.
-Tools: `proof/live/heap.js` (who is hidden, cost), `proof/live/same.js` (always the same crowd on a picture), `proof/live/told.js` (each paper and throw line as text, says when a number is wrong), `proof/newcomer/play.js`, `proof/newcomer/touch.js`: run touch.js after every change of the camera.
+12. 82 drawings with 14 monsters (ordinary crowd 54 to 69), up to 766,000 triangles, 15 MB of files. No real phone tried. Hearts on every monster are new: a crowd of 14 with them was not looked at.
+13. Older errors, the same on the page before: adventure `village` "no picture for qcreep"; `p6` a villager's blow without a name (`froll`). `act-test.js` 1 of 10 red (cultist), `play-test.js` stops at an "end" that cannot be seen.
+Tools: `after.js` (seconds, lines, dice, jumps between End and my move), `boxes.js` (adventures of every box by robot: errors, standstill), `at.js` (picture at my turn N of a seed), `friend.js` (is the friend off the picture), `heap.js`, `same.js`, `told.js` (all in `proof/live/`), `proof/newcomer/play.js`, `proof/newcomer/touch.js`: run touch.js after every change of the camera.
