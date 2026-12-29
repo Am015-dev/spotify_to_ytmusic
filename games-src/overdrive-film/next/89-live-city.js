@@ -58,8 +58,14 @@ if (!/[?&](city|real)=0/.test(location.search) && FILM.world && FILM.cars && FIL
   float pane=0.;   /* the far houses are one body with painted corners: no list of panes */
   #endif
   vec3 stone=vec3(.300,.215,.150);
+  #ifdef USE_EMISSIVEMAP
+  float LCK=1.;
+  #else
+  float LCK=mix(.35,1.,smoothstep(.10,.30,hi)); stone*=LCK;
+  #endif
+ 
   if(abs(up.y)<.5){ vec2 t=normalize(vec2(up.z,-up.x)),q=vec2(dot(W.xz,t),W.y),w=max(fwidth(q)*1.3,vec2(.004)),g=q/vec2(2.88,1.2); g.x+=.5*mod(floor(g.y),2.); vec2 i=floor(g),e=fract(g); float near=smoothstep(.55,.14,max(w.x,w.y)),h=fmH(i);
-    vec3 wall=mix(stone,c/max(hi,.05)*mix(.24,.44,smoothstep(.1,.8,hi)),.86); wall*=mix(1.,.80+.36*h,smoothstep(1.3,.3,w.y)); vec2 j=smoothstep(vec2(.045,.09)+w/vec2(2.88,1.2),vec2(.0),min(e,1.-e)); float jo=max(j.x,j.y)*near; wall*=1.-.55*jo;
+    vec3 wall=mix(stone,c/max(hi,.05)*LCK*mix(.24,.44,smoothstep(.1,.8,hi)),.86); wall*=mix(1.,.80+.36*h,smoothstep(1.3,.3,w.y)); vec2 j=smoothstep(vec2(.045,.09)+w/vec2(2.88,1.2),vec2(.0),min(e,1.-e)); float jo=max(j.x,j.y)*near; wall*=1.-.55*jo;
     float run=fmN(vec2(q.x*1.1,q.y*.045))*.6+fmN(vec2(q.x*3.1,q.y*.10+5.))*.4; wall*=1.-.16*smoothstep(.45,.72,run); wall*=.90+.20*fmN(q*.07+9.); wall=mix(wall,wall*1.45+.02,smoothstep(.70,.80,fmN(q*vec2(.9,1.3)+23.))*near*.5);
     vec3 V=normalize((vec4(-vViewPosition,0.)*viewMatrix).xyz),R=reflect(V,up); vec3 glass=mix(vec3(.10,.058,.034),vec3(.012,.024,.055),smoothstep(-.05,.45,R.y))*(.5+.8*fmN(q*.4));
     diffuseColor.rgb=mix(wall,glass,pane); roughnessFactor=mix(mix(.88,.70,h),.12,pane); metalnessFactor=0.; normal=normalize(normal+(viewMatrix*vec4(vec3(t.x,0.,t.y)*(fmH(i+5.)-.5)*.16+vec3(0.,(e.y>.5?1.:-1.)*j.y*.55,0.),0.)).xyz*near*(1.-pane)); }
@@ -92,7 +98,7 @@ if (!/[?&](city|real)=0/.test(location.search) && FILM.world && FILM.cars && FIL
       vec3 gn=normalize(vNormal)*(gl_FrontFacing?1.:-1.),un=(vec4(gn,0.)*viewMatrix).xyz; /* the clean face, not its scratches: they broke the mirror into noise */ float flat_=vFH.y>0.?clamp(vFP.y/max(vFH.y,.05),-1.,1.):0.; vec3 nn=normalize(gn+(viewMatrix*vec4(0.,1.,0.,0.)).xyz*(1.-abs(un.y))*(.12+.30*flat_)); vec3 Q=(vec4(reflect(-V,nn),0.)*viewMatrix).xyz; vec3 P=cameraPosition+(vec4(-vViewPosition,0.)*viewMatrix).xyz;
       vec4 k=texture2D(tLCs,vec2(atan(Q.z,Q.x)*.15915494+.5,max(Q.y,.002))); vec3 sky=mix(uLCh*1.25,mix(uLCm,uLCt,smoothstep(.25,.9,Q.y)),smoothstep(.0,.34,Q.y)); sky=mix(sky,uLCh*1.5+.12,max(k.r*.7,k.g*.8));
       vec2 g=P.xz+Q.xz*min(1.2/max(-Q.y,.01),60.); vec3 road=(hemisphereLights[0].groundColor*.10+uLCh*.12)*(.45+.9*fmN(g*.9))*mix(.55,1.5,smoothstep(-.5,-.04,Q.y)); float az=atan(Q.z,Q.x),roofs=.05+.13*fmH(vec2(floor(az*9.),3.)); vec3 far=mix(uLCh*.16,uLCm*.10,.5);
-      vec3 m=mix(road,far,smoothstep(-.035,-.015,Q.y)); m=mix(m,sky,smoothstep(roofs-.01,roofs+.012,Q.y)); sky=mix(vec3(dot(sky,vec3(.3,.59,.11))),sky,.45)*vec3(1.08,1.,.92); m=mix(m,sky,smoothstep(roofs-.01,roofs+.012,Q.y)); float f=.26+.74*pow(1.-max(dot(V,nn),0.),4.); f*=clamp(.45+.55*fcKeep,0.,1.)*uRX[8]*(1.-.45*smoothstep(.7,.95,un.y)); diffuseColor.rgb*=1.-.75*f; totalEmissiveRadiance+=m*f*1.25; }`);
+      vec3 m=mix(road,far,smoothstep(-.035,-.015,Q.y)); m=mix(m,sky,smoothstep(roofs-.01,roofs+.012,Q.y)); sky=mix(vec3(dot(sky,vec3(.3,.59,.11))),sky,.45)*vec3(1.08,1.,.92); m=mix(m,sky,smoothstep(roofs-.01,roofs+.012,Q.y)); float f=.26+.74*pow(1.-max(dot(V,nn),0.),4.); f*=clamp(.65+.35*fcKeep,0.,1.)*uRX[8]*(1.-.20*smoothstep(.7,.95,un.y)); diffuseColor.rgb*=1.-.75*f; totalEmissiveRadiance+=m*f*1.25; }`);
     const done = new WeakSet(), skin = m => { if (!m || done.has(m) || !m.isMeshStandardMaterial) return m; done.add(m); const f = m.onBeforeCompile, k = m.customProgramCacheKey; m.onBeforeCompile = function (sh, r) { f.call(this, sh, r); Object.assign(sh.uniforms, U); }; m.customProgramCacheKey = function () { return k.call(this) + '|city'; }; m.needsUpdate = true; return m; };
     FC.patch = (f => function (m) { const had = m && FC.U.has(m), r = f.apply(this, arguments); return had ? r : skin(r); })(FC.patch);
     FC.own = (f => function (m) { const c = f.apply(this, arguments); if (done.has(m)) done.add(c); else skin(c); return c; })(FC.own); for (const m of FC.mats) skin(m); }
@@ -105,11 +111,14 @@ if (!/[?&](city|real)=0/.test(location.search) && FILM.world && FILM.cars && FIL
   C.project_vertex += '\n#if defined( LC_CAP ) && defined( USE_INSTANCING )\nif(distance((modelMatrix*instanceMatrix*vec4(0.,0.,0.,1.)).xz,cameraPosition.xz)>LC_CAP)gl_Position=vec4(2.,2.,2.,1.);\n#endif';
 
   /* lit arrows were 3.4 times white: with the glow of a computer they flooded the evening */
-  C.normal_fragment_maps = swap(C.normal_fragment_maps, 'vec3(3.4,1.75,.22)*uRW[12]', 'vec3(1.25,.66,.08)*uRW[12]');
+  C.normal_fragment_maps = swap(C.normal_fragment_maps, 'vec3(3.4,1.75,.22)*uRW[12]', 'vec3(.85,.45,.05)*uRW[12]');
   /* a dark wall of 84-real-world.js on the very place of a tree: its crown came through the plates. There the wall stays away */
   let filled = -1; const clear = () => { const w = FILM.world.im && FILM.world.im.high; if (!w || !HUB.pgrid || w.instanceMatrix.version === filled) return; const a = w.instanceMatrix.array; let n = 0;
     for (let i = 0; i < w.count; i++) { const o = i * 16, x = a[o + 12], z = a[o + 14], kx = Math.floor(x / 16), kz = Math.floor(z / 16); let hit = false; for (let p = -1; p < 2 && !hit; p++) for (let q = -1; q < 2 && !hit; q++) hit = (HUB.pgrid.get((kx + p) * 10000 + kz + q) || []).some(t => /^tree/.test(t.t) && Math.hypot(t.x - x, t.z - z) < 5.2); if (hit) { a.fill(0, o, o + 15); n++; } }
     if (n) w.instanceMatrix.needsUpdate = true; filled = w.instanceMatrix.version; LC.st.walls = n; };
+
+  /* 160 flying cars of the game's first days, bare boxes with a shining plate: over this city they were stray chips in the sky */
+  let air = null; const chips = on => { if (!air) { air = []; for (const o of scene.children) if (o.isInstancedMesh && o.instanceMatrix.count === 160 && o.geometry.type === 'BoxGeometry' && /^3(\.1)?,/.test(Object.values(o.geometry.parameters).join())) air.push(o); LC.st.air = air.length; } for (const o of air) if (o.visible === on) o.visible = !on; };
 
   let ask = 0;
   /* ---------- SHADE under the tyres: one draw call, flat soft spots that lie on the ground ---------- */
@@ -125,5 +134,5 @@ if (!/[?&](city|real)=0/.test(location.search) && FILM.world && FILM.cars && FIL
         for (let i = 0; i < im.count; i++) { const o = i * 16; if (!a[o] && !a[o + 2] || Math.hypot(a[o + 12] - RO.x, a[o + 14] - RO.z) > 85) continue; im.getMatrixAt(i, HM); for (const x of [b.min.x + r * .35, b.max.x - r * .35]) for (const z of [b.min.z + r, b.max.z - r]) lay(HM, x, b.min.y, z, r * 1.0, r * 1.6); } }
       spot.count = count; spot.visible = count > 0; spot.instanceMatrix.needsUpdate = true; LC.st.spots = count; }, HM = new THREE.Matrix4();
 
-  composer.render = (f => function () { try { const on = state === 'roam' && RO.on && !!HUB.grp && HUB.grp.visible; if (on) { if (spot.parent !== scene) scene.add(spot); if (LC.on.marks) marks(); steps(); caps(); clear(); if (LC.houses && !LC.st.far && ask < 40 && !(ask++ % 4)) LC.houses(); /* the far houses are joined after the loading */ shade(); } else spot.visible = false; } catch (e) { spot.visible = false; bad(e); } return f.apply(this, arguments); })(composer.render);
+  composer.render = (f => function () { try { const on = state === 'roam' && RO.on && !!HUB.grp && HUB.grp.visible; chips(on && CID === 'fra'); if (on) { if (spot.parent !== scene) scene.add(spot); if (LC.on.marks) marks(); steps(); caps(); clear(); if (LC.houses && !LC.st.far && ask < 7200 && !(ask++ % 60)) LC.houses(); /* the far houses are joined some time after the loading, on a computer later than on a phone */ shade(); } else spot.visible = false; } catch (e) { spot.visible = false; bad(e); } return f.apply(this, arguments); })(composer.render);
 }
