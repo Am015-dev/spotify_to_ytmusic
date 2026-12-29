@@ -134,9 +134,9 @@ class Ship:
         s.part = p0; return B
     def stern(s, x, y, z, w, h):   # what is seen from behind: a dark field with blocks, pipes and a hatch
         if not s.Q: return
-        for i in range(4 if s.Q > 1 else 2):
-            for j in range(3 if s.Q > 1 else 1):
-                d = s.R.uniform(.02, .07); s.box((x - d / 2, y + (j - 1) * h * .62, z + (i - 1.5) * w * .47), (d / 2 + .02, h * .27 * s.R.uniform(.7, 1), w * .20), s.R.choice(['gun', 'trim', 'steel', 'gun']), .008, 1, (1, .9))
+        for i in range(4):
+            for j in range(3):
+                d = s.R.uniform(.02, .07); s.box((x - d / 2, y + (j - 1) * h * .62, z + (i - 1.5) * w * .47), (d / 2 + .02, h * .27 * s.R.uniform(.7, 1), w * .20), s.R.choice(['gun', 'trim', 'steel', 'gun']), .008 if s.Q > 1 else 0, 1, (1, .9))
         if s.Q > 1:
             for q in (-1, 1): s.pipe([(x, y + q * h * .3, z - w * .9), (x - .09, y + q * h * .3, z - w * .7), (x - .09, y + q * h * .3, z + w * .7), (x, y + q * h * .3, z + w * .9)], .016, 'bronze', 6)
     def pair(s): s.mir = 1; s.part = 1
