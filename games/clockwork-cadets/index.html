@@ -17,7 +17,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cu
 #steps{display:flex;align-items:center;gap:6px;height:32px;padding:0 8px;background:#6b3a22;color:#f6dcae}.plates{flex:1;display:flex;height:32px;align-items:center;gap:3px;min-width:0}.plates span{padding:3px 7px;border-radius:6px;font-size:15px;line-height:1.2;color:#e9cba0;white-space:nowrap}.plates .done{color:#c9a67e}.plates .next{color:#fff3d2;box-shadow:inset 0 0 0 1.5px #c9935a}.plates .now{background:#f3cd7c;color:var(--ink);font-weight:700}.gears{display:flex;align-items:center;gap:4px;height:32px}.gears svg{width:21px}.gears b{font-size:18px;color:#fff3d2}.gears i{display:flex;gap:2px}.gears u{width:7px;height:14px;border-radius:3px;background:#3f2012}.gears u.on{background:#f3cd7c}
 /* the yard */
 #yard{position:relative;overflow:hidden;background:var(--wood);min-height:0}.look,.tags,.marks{position:absolute;inset:0;width:100%;height:100%}.tags{pointer-events:none;overflow:hidden}.marks{touch-action:none}
-.whole{position:absolute;right:8px;top:8px;min-height:44px;padding:0 14px;border-radius:12px;background:var(--paper);font-weight:700;box-shadow:0 2px 0 #5b2d18,inset 0 0 0 2px #7d5317}
+.edges{position:absolute;inset:0;pointer-events:none}.off{position:absolute;pointer-events:auto;display:flex;align-items:center;gap:3px;min-height:44px;min-width:44px;justify-content:center;padding:2px 5px;border-radius:12px;background:var(--paper);box-shadow:0 2px 0 #5b2d18,inset 0 0 0 2px #7d5317;font-weight:700;font-size:15px}.off.e0,.off.e1{flex-direction:column}.off em{font-style:normal;padding:0 5px;border-radius:8px;background:#2f6f7d;color:#fff}.off i{font-style:normal;font-size:14px}.off span{display:flex;align-items:center;gap:1px}.off svg{width:18px;height:18px}.off b.lit{width:14px;height:14px;border-radius:4px;background:#fff06a;box-shadow:0 0 0 2px #7d5317}.tag.chalked{margin-top:-26px;outline:2px dashed #fff;outline-offset:1px;opacity:.95}.whole{position:absolute;right:8px;top:8px;min-height:44px;padding:0 14px;border-radius:12px;background:var(--paper);font-weight:700;box-shadow:0 2px 0 #5b2d18,inset 0 0 0 2px #7d5317}
 .tag{position:absolute;transform:translate(-50%,-70%);display:flex;align-items:center;gap:3px;padding:1px 7px 1px 4px;border-radius:9px;background:var(--paper);box-shadow:0 0 0 1.5px var(--ink);font-weight:700;font-size:16px;line-height:20px;white-space:nowrap}.tag svg{width:17px}.tag.goal{padding:0 6px;background:#4d8f96;color:#fff;font-size:14px;line-height:17px}.tag i{display:flex;gap:2px;margin-left:3px}.sh{width:10px;height:13px;border-radius:2px 2px 6px 6px;box-shadow:inset 0 0 0 2px var(--c);opacity:.55}.sh.on{background:var(--c);opacity:1}
 .mk{cursor:pointer}.mk polygon{fill:rgba(255,240,106,.36);stroke:var(--lit);stroke-width:3;stroke-linejoin:round}.mk.hit polygon{fill:rgba(255,80,40,.2);stroke:#ff4a24}.mk.hit circle,.mk.hit path{fill:none;stroke:#fff;stroke-width:3}.mk.hit circle{stroke:#ff4a24}.mk.way circle,.mk.go circle{fill:var(--lit);stroke:var(--ink);stroke-width:2.5}.mk.way path{fill:var(--ink)}.mk text{font:700 16px var(--body);text-anchor:middle;fill:var(--ink)}.marks .chalk{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;filter:drop-shadow(0 1px 1px rgba(0,0,0,.5));pointer-events:none}
 /* the bench */
@@ -40,7 +40,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cu
 .info{display:flex;align-items:center;gap:12px;padding:6px 0;text-align:left;width:100%}.info>svg{flex:none;width:58px}.info>.dmg{width:74px}.info p{margin:0;flex:1}.info.now{background:#f7dc9b;border-radius:10px;padding:6px 8px;margin:0 -8px;width:calc(100% + 16px)}.info.used{opacity:.55}.pickme{min-height:64px;padding:6px 10px;margin:6px 0;border-radius:12px;box-shadow:inset 0 0 0 2px #b98230;background:#fff8e6}.pickme>svg{width:46px}.pickme em{font-style:normal;background:#a3200f;color:#fff;border-radius:6px;padding:0 7px;font-size:14px;white-space:nowrap}.dim{color:#6e5642;white-space:nowrap}.lab{font-weight:700;margin:12px 0 4px!important}.seg{display:flex;gap:4px}.seg button{flex:1;min-height:46px;border-radius:10px;box-shadow:inset 0 0 0 2px #b98230;background:#fff8e6;padding:2px 4px;line-height:1.1}.seg .on{background:#eec46e;font-weight:700;box-shadow:inset 0 0 0 3px #6b3f08}.folk{display:flex;justify-content:center;gap:8px}.folk svg{width:66px}.pick button{padding:5px 3px;border-radius:12px;min-width:72px}.pick .on{background:#eec46e;box-shadow:inset 0 0 0 3px #6b3f08;font-weight:700}.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:12px}.btns.col{flex-direction:column}.in .big{font-size:20px;font-weight:700;text-align:center}.over .in>p{text-align:center}.kl{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}.kl svg{width:56px;margin:0 auto}.kl small{font-size:14px;line-height:1.1;display:block}
 /* title: the yard itself, a tin sign and big buttons */
 #title{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:max(16px,env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom));pointer-events:none}#title>*{pointer-events:auto}.sign{width:min(460px,100%);padding:12px 18px 14px;text-align:center;border-radius:14px;background:linear-gradient(#b0633b,#8a4324);color:#fff0cf;box-shadow:inset 0 0 0 3px #f0c56c,inset 0 0 0 6px #6d3218,0 6px 14px rgba(40,18,8,.5)}.sign h1{margin:0;font-size:clamp(27px,8.2vw,40px);line-height:1.05}.sign p{margin:6px 0 0;font-size:17px}.doors{display:flex;flex-direction:column;gap:11px;width:min(400px,100%)}.doors .btn{flex:1;flex-direction:column;gap:1px;min-height:52px;font-size:18px}.doors>.main{min-height:60px;font-size:23px}.doors small{font-size:15px;font-weight:400}.row2{display:flex;gap:11px}
-.home #top,.home #steps,.home #dock{display:none}.home #app{grid-template-rows:minmax(0,1fr)}.home #yard{pointer-events:none}.home .tags{display:none}
+.home #top,.home #steps,.home #dock{display:none}.home #app{grid-template-rows:minmax(0,1fr)}.home #yard{pointer-events:none}.home .tags,.home .edges,.home .whole{display:none!important}body.night #tray.pool .cd u{top:1px;right:1px}
 /* laptop: the same bench, partners left, me right */
 @media(min-width:900px){#top{height:52px;padding:0 14px}#aim>b{font-size:20px}#aim span{font-size:18px}#steps{height:36px;padding:0 14px}.plates span{font-size:17px;padding:4px 12px}.plates{gap:6px}
 #dock{display:grid;grid-template:"m l r" 58px "m t r" 100px "m s r" 104px/minmax(0,1fr) minmax(0,720px) minmax(0,1fr);gap:0 18px;padding:2px 14px 8px}#mates,#mates.n1,#mates.n3{grid-area:m;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;height:auto;gap:8px}.mate,#mates.n3 .mate{width:min(100%,250px);height:62px;padding:4px 8px;gap:8px}.mate>svg,#mates.n3 .mate>svg{width:50px}.mate b{font-size:17px;line-height:20px}.ms,#mates.n3 .ms{width:26px;height:27px}.ms svg,#mates.n3 .ms svg{width:25px}#line{grid-area:l;height:58px;justify-content:center}.words{flex:0 1 auto;min-width:380px;max-width:560px;padding:2px 16px}.words b{font-size:19px}.words small{font-size:16px}#line .btn{max-width:170px;font-size:17px}#tray{grid-area:t;height:100px;gap:10px}#rail{grid-area:s;height:104px;gap:10px;padding:6px 10px}.sl{height:92px}.sl .card{max-width:70px;max-height:92px}.edge{width:69px;height:90px}.patch{left:12px;right:12px}.cd,.cd .card{width:72px}.two .cd,.two .mini{width:92px}.two{max-width:620px;margin:auto}.tell{font-size:17px;flex:0 1 250px}.tell b{font-size:19px}.sl .say{font-size:16px;line-height:20px}
@@ -57,6 +57,9 @@ body .gxs-root{--gxs-room:#3a2014;--gxs-paper:#fbf0d6;--gxs-ink:#2e2018;--gxs-go
 
 #line{position:relative}body.sand #line::after{content:'';position:absolute;left:0;bottom:0;height:4px;width:100%;border-radius:2px;background:#ffcc33;transform-origin:left;animation:sand 40s linear forwards}@keyframes sand{to{transform:scaleX(0)}}
 @media(max-width:420px){#top{height:auto;min-height:46px}#aim{line-height:1.05}#aim>b{font-size:16px}#aim span{font-size:14px}}
+/* a small phone: the step bar must not widen the page and push the menu button out */
+#app{grid-template-columns:minmax(0,1fr)}@media(max-width:400px){.plates{gap:1px}.plates span{padding:3px 3px;font-size:13.5px}.gears u{width:5px}}
+body.night #tray.pool .cd[data-law]:not(:has(.mini)){min-width:0;flex-shrink:1}
 /* gx-rules.css: the rules book. Plain light page, one left edge, one text size. A game sets only colours (--gxr-*) and its title font (GXR.init). */
 .gxr{--gxr-paper:#f8f8f5;--gxr-ink:#1c1d22;--gxr-soft:#4c4e58;--gxr-line:#d3d4d6;--gxr-head:#2b3040;--gxr-headInk:#fff;--gxr-go:#ffd166;--gxr-goInk:#1c1d22;--gxr-font:inherit;--t:18px;--pad:40px;--p:72px;--q:72px}
 #gxr#gxr.gxr{position:fixed;inset:0;z-index:2147482000;display:grid;place-items:center;margin:0;padding:0;background:rgba(8,10,18,.62);font:400 var(--t)/1.5 "Atkinson Hyperlegible","Exo 2",Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--gxr-ink);color-scheme:light;letter-spacing:0;text-align:left;text-transform:none;text-shadow:none;zoom:1;-webkit-user-select:text;user-select:text;cursor:auto;pointer-events:auto;font-variant-numeric:lining-nums}
@@ -2344,6 +2347,7 @@ window.CCFlat = function () { 'use strict';
     if (heart) { var p = project(heart.x, 0, heart.z); dot(g, p.x + k * .03, p.y + k * .06, k * .46, 'rgba(40,20,10,.3)'); dot(g, p.x, p.y, k * .45, '#dff1f5', '#8d5a24', k * .07); pic(g, 'love', p.x, p.y + k * .02, k * .68); }
     if (king) { p = project(king.x, king.y || 0, king.z); dot(g, p.x + k * .06, p.y + k * .12, k * .94, 'rgba(40,20,10,.35)'); pic(g, 'king', p.x, p.y, k * 1.94); }
     if (ghost) { g.strokeStyle = '#fff'; g.lineWidth = Math.max(2, k * .08); g.setLineDash([k * .14, k * .12]); g.beginPath(); (ghost.path || []).forEach(function (c, n) { var q = project(c[1] + .5, 0, c[0] + .5); n ? g.lineTo(q.x, q.y) : g.moveTo(q.x, q.y); }); g.stroke(); g.setLineDash([]); }
+    if (ghost && ghost.heart && ghost.heart.length > 1) { var H = ghost.heart.map(function (c) { return project(c[1] + .5, 0, c[0] + .5); }), end = H[H.length - 1]; g.strokeStyle = '#fff'; g.lineWidth = Math.max(2, k * .08); g.setLineDash([k * .07, k * .1]); g.beginPath(); H.forEach(function (q, n) { n ? g.lineTo(q.x, q.y) : g.moveTo(q.x, q.y); }); g.stroke(); g.setLineDash([]); g.globalAlpha = .8; dot(g, end.x, end.y, k * .45, 'rgba(255,255,255,.7)', '#fff', k * .08); pic(g, 'love', end.x, end.y + k * .02, k * .68); g.globalAlpha = 1; }
     suits.map(function (q) { return q; }).sort(function (a, b) { return a.z - b.z; }).forEach(function (q) { suit(q); }); if (ghost) suit({ i: ghost.i, x: ghost.c + .5, z: ghost.r + .5, a: ghost.f * HP }, 1);
     fx.forEach(function (f) { if (f.t < 0) return; var t = f.t / f.ms, a = project(f.x0, 0, f.z0), b = project(f.x, 0, f.z), x = a.x + (b.x - a.x) * t, y = a.y + (b.y - a.y) * t; g.save(); if (f.k === 'bolt') { g.strokeStyle = '#ffe45c'; g.lineWidth = k * .12; g.lineJoin = 'round'; g.beginPath(); g.moveTo(a.x, a.y); for (var i = 1; i < 6; i++) g.lineTo(a.x + (b.x - a.x) * i / 6 + (rnd(i) - .5) * k * .4, a.y + (b.y - a.y) * i / 6 + (rnd(i * 3) - .5) * k * .4); g.lineTo(b.x, b.y); g.stroke(); }
       else if (f.k === 'burst') { g.translate(b.x, b.y); g.scale(.5 + t, .5 + t); g.globalAlpha = 1 - t * .6; for (i = 0; i < 8; i++) { g.rotate(Math.PI / 4); g.fillStyle = f.c || (i % 2 ? '#ffd23f' : '#fff7dc'); g.beginPath(); g.moveTo(k * .16, -k * .07); g.lineTo(k * .52, 0); g.lineTo(k * .16, k * .07); g.fill(); } } else if (f.k === 'flame') { g.globalAlpha = .9; pic(g, 'runeR', b.x, b.y, 0); [['#e2431c', .46], ['#ff8a1f', .34], ['#ffe27a', .2]].forEach(function (z) { var h = k * z[1] * (1 + Math.sin(t * 12) * .15); g.fillStyle = z[0]; g.beginPath(); g.moveTo(b.x, b.y - h * 1.3); g.quadraticCurveTo(b.x + h * 1.4, b.y + h * .3, b.x, b.y + h); g.quadraticCurveTo(b.x - h * 1.4, b.y + h * .3, b.x, b.y - h * 1.3); g.fill(); }); } else pic(g, f.k === 'saw' ? 'runeB' : 'runeG', x, y, k * .5, t * 14); g.restore(); });
@@ -2484,39 +2488,88 @@ window.CCSound = (function () { 'use strict';
 <script>
 /* Clockwork Cadets: the yard on the page. Holds one look (CCFlat, or CCYard when 3D is ready), zoom and pan, the lit spaces, tags and chalk. window.CCBoard */
 window.CCBoard = (function () { 'use strict';
-  var E = CC_ENGINE, host, svg, tags, look = null, view = null, home = null, W = 0, H = 0, G = null, list = [], chalk = [], pts = {}, moved = 0, pinch = 0, B = { onmark: null, ontap: null, busy: false };
-  function start(el, g) { host = el; host.innerHTML = '<div class="look"></div><div class="tags"></div><svg class="marks" aria-label="Yard" data-gx-skip></svg><button type="button" class="whole" hidden>Whole yard</button>'; svg = host.querySelector('.marks'); tags = host.querySelector('.tags'); G = g; mount(window.GXL3 && GXL3.state === 'ready' && window.CCYard && !B.flat ? CCYard : CCFlat);
-    svg.addEventListener('pointerdown', down); svg.addEventListener('pointermove', drag); svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up); svg.addEventListener('wheel', wheel, { passive: false }); host.querySelector('.whole').onclick = whole; }
-  function mount(F) { var old = look, v = view; try { look = F(); look.mount(host.querySelector('.look'), G); } catch (e) { if (F === CCFlat) throw e; look = CCFlat(); host.querySelector('.look').innerHTML = ''; look.mount(host.querySelector('.look'), G); old = null; } if (old) old.dispose(); look.onlost = function () { B.flat = true; mount(CCFlat); }; view = null; if (W) size(W, H); }
+  var E = CC_ENGINE, host, svg, tags, look = null, view = null, home = null, W = 0, H = 0, G = null, list = [], chalk = [], pts = {}, moved = 0, pinch = 0, gl = 0, goingTo = null, B = { onmark: null, ontap: null, busy: false, me: 0 };
+  function start(el, g) { host = el; host.innerHTML = '<div class="look"></div><div class="tags"></div><svg class="marks" aria-label="Yard" data-gx-skip></svg><div class="edges"></div><button type="button" class="whole" hidden>Whole yard</button>'; svg = host.querySelector('.marks'); tags = host.querySelector('.tags'); G = g; mount(window.GXL3 && GXL3.state === 'ready' && window.CCYard && !B.flat ? CCYard : CCFlat);
+    if (window.ResizeObserver) new ResizeObserver(function () { if (view && look.free) setView(view); }).observe(document.querySelector('#dock'));   /* the panels grow after the yard was measured: the button and the signs follow them */
+    svg.addEventListener('pointerdown', down); svg.addEventListener('pointermove', drag); svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up); svg.addEventListener('wheel', wheel, { passive: false }); host.querySelector('.whole').onclick = function () { B.wide = !zoomed() ? false : true; if (B.wide || !close()) whole(); else { setView(near(mine())); } };
+    host.querySelector('.edges').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; B.wide = false; var p = [+b.dataset.r, +b.dataset.c], to = close() ? near(p) : keep(Object.assign({}, view, { x: p[1] + .5, z: p[0] + .5 })); if (Math.hypot(to.x - view.x, to.z - view.z) < .2 && Math.abs(to.k - view.k) < 1) to = Object.assign({}, home); glide(to); };   /* a sign that is pressed always moves the picture */ }
+  function mount(F) { if (window.CCNight) { cancelAnimationFrame(gl); goingTo = null; } var old = look, v = view; try { look = F(); look.mount(host.querySelector('.look'), G); } catch (e) { if (F === CCFlat) throw e; look = CCFlat(); host.querySelector('.look').innerHTML = ''; look.mount(host.querySelector('.look'), G); old = null; } if (old) old.dispose(); look.onlost = function () { B.flat = true; mount(CCFlat); }; view = null; if (W) size(W, H); }
   function use(three) { B.flat = !three; if (host && three && window.CCYard && look.name !== '3d') mount(CCYard); if (host && !three && look.name !== 'flat') mount(CCFlat); }
-  function size(w, h) { if (!w || !h) return; W = w; H = h; svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); home = look.fit(W, H); setView(Object.assign({}, home)); }
-  function setView(v) { view = v; var z = v.k > home.k * 1.02; host.querySelector('.whole').hidden = !z; look.setView(v, W, H); paint(); }
+  function size(w, h) { if (!w || !h) return; if (view && w === W && h === H) return; var old = view && zoomed() ? view : null; W = w; H = h; svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); home = look.fit(W, H); setView(old && !(look.free && old.turn !== home.turn) ? Object.assign({}, old) : close() && !B.wide ? near(mine()) : Object.assign({}, home)); }   /* a dock that grows by a few px must not move what I am looking at */
+  /* a phone cannot hold a big yard at a readable size: open close up (a space about 34 px or more) and say at the edges what lies outside */
+  function close() { return W < 700 && home.k < (look.close || 24); }
+  function free() { return look.free ? look.free(W, H) : { t: 0, b: H }; }   /* the night yard lies under the panels too */
+  function zoomed() { return view.k > home.k * 1.02; }
+  function mine() { var s = G.suits[B.me]; return [s.r, s.c]; }
+  function near(p, far) { var F = free(), k = look.near && look.near * (far || 1) || (look.name === '3d' ? 46 : 42), t = home.turn, c = look.name === '3d' ? Math.cos(36 * Math.PI / 180) : 1, a = W / 2 / k - .8, b = (F.b - F.t) / 2 / k / c - .8, hx = t ? b : a, hz = t ? a : b, cl = function (x, n, h) { h -= look.free ? .3 : 1.4; return h * 2 >= n ? n / 2 : Math.max(h, Math.min(n - h, x)); }; var to = look.aim && look.aim(p, k, t); return to ? { k: k, x: to.x, z: to.z, turn: t } : { k: k, x: cl(p[1] + .5, G.W, hx), z: cl(p[0] + .5, G.H, hz), turn: t }; }
+  var seen = function (p, m) { var q = look.project(p[1] + .5, 0, p[0] + .5); m = m > 1 ? m : view.k * .7; var F = free(); return q.x > m && q.x < W - m && q.y > F.t + m && q.y < F.b - m && !(q.x > W - 124 && (look.free ? q.y > F.b - 70 : q.y < 70)); };   /* the corner is under the Whole yard button */
+  /* glide only when what matters is out of sight; any: one of them in sight is enough */
+  function see(pts, any, inner) {
+    if (!view || !close() || B.wide || !pts.length) return; var z = zoomed(); var ok = function (p) { return seen(p, inner ? 72 : 0); }; var some = z && any && pts.some(ok); if (z && pts.every(ok) || some && !look.free) return;   /* the night yard lies under the panels: one lit space may be half under a bar, so show all when one view can */
+    var rs = pts.map(function (p) { return p[0]; }), cs = pts.map(function (p) { return p[1]; }), mid = [(Math.min.apply(0, rs) + Math.max.apply(0, rs)) / 2, (Math.min.apply(0, cs) + Math.max.apply(0, cs)) / 2], was = view, to, fits = false; (look.aim ? any ? [1, .88, 0] : [1, .88] : [1]).forEach(function (far) { if (fits) return; view = to = far ? near(mid, far) : Object.assign({}, home);   /* 0: things to touch that do not fit close up are shown with the whole yard, never under a panel */
+      look.setView(to, W, H); fits = pts.every(function (p) { return seen(p); }); }); view = was; look.setView(was, W, H); if (!fits) { if (some || z && seen(pts[0])) return; to = near(pts[0]); } glide(to);
+  }
+  function glide(to) { cancelAnimationFrame(gl); goingTo = null; var a = Object.assign({}, view), t0 = performance.now(); if (B.still || matchMedia('(prefers-reduced-motion: reduce)').matches) return setView(to); goingTo = to; (function step(now) { var u = Math.min(1, Math.max(0, now - t0) / 350), e = u * u * (3 - 2 * u); setView({ k: a.k + (to.k - a.k) * e, x: a.x + (to.x - a.x) * e, z: a.z + (to.z - a.z) * e, turn: to.turn, y: to.y === undefined ? a.y : a.y === undefined ? to.y : a.y + (to.y - a.y) * e }); if (u < 1) gl = requestAnimationFrame(step); else { goingTo = null; if (to.y === undefined) view.y = undefined; } })(t0); }
+  /* night look, phone: a move, a push, a bite is seen from near by. The camera only goes when what matters is not in the picture */
+  function watch(P) {
+    if (!P.length) return; var F = free(), ok = function (p) { var q = look.project(p[1] + .5, 0, p[0] + .5), k = view.k; return q.x > k * .5 && q.x < W - k * .5 && q.y > F.t + k * 1.3 && q.y < F.b - k * .3 && !(q.x > W - 124 && q.y > F.b - 60); }, was = view, to = null, r = P.map(function (p) { return p[0]; }), c = P.map(function (p) { return p[1]; }), m = [(Math.min.apply(0, r) + Math.max.apply(0, r)) / 2, (Math.min.apply(0, c) + Math.max.apply(0, c)) / 2];
+    if (goingTo) { view = goingTo; look.setView(view, W, H); }   /* a camera on its way is judged by where it will stand */
+    var fine = view.k > look.near * 1.2 && P.every(ok) && !look.covered(G, P); if (fine) { view = was; look.setView(was, W, H); return; } var S = look.sides(), fits = [0, 1].some(function (any) { return [1.75, 1.5, 1.25].some(function (far) { return S.some(function (y) { view = to = look.mid(m, far, home.turn, y); look.setView(to, W, H); return P.every(ok) && (any || !look.covered(G, P)); }); }); }); view = was; look.setView(was, W, H); if (fits) glide(to); else see(P);
+  }
+  function goals() { var M = E.D.MISSION[G.m]; return G.m === 5 ? M.pads.slice(G.pads).map(function (p, n) { return [p, 'pad ' + (G.pads + n + 1)]; }) : G.m === 8 ? [[M.deploy, 'goal']] : G.m === 1 ? [[[3, 9], 'goal']] : []; }
+  function edges() {
+    var el = host.querySelector('.edges'); if (!zoomed() || look.watch && view.k > look.near * 1.2 && !list.length) { el.innerHTML = ''; return; } var F = free(), S = {}, add = function (r, c, kind, pic) { var q = look.project(c + .5, 0, r + .5), o = [-q.x, q.x - W, F.t - q.y, q.y - F.b], i = o.indexOf(Math.max.apply(0, o)); if (o[i] <= 0) return; var s = S[i] = S[i] || { x: 0, y: 0, n: 0, k: {}, at: null, d: 1e9 }, d = o[i] + (kind === 'heart' ? -1e5 : kind === 'lit' ? -2e5 : 0); s.x += q.x; s.y += q.y; s.n++; (s.k[kind] = s.k[kind] || { pic: pic, n: 0 }).n++; if (d < s.d) { s.d = d; s.at = [r, c]; } };
+    list.forEach(function (m) { if (m.kind !== 'way') add(m.r, m.c, 'lit', '<b class="lit"></b>'); });
+    if (G.bomb) add(G.bomb.r, G.bomb.c, 'heart', CCPics.icon('heart'));
+    if (G.boss) add(G.boss.r + .5, G.boss.c + .5, 'king', CCPics.kingFace());
+    if (!look.free) for (var k in G.bt) { var p = k.split(',').map(Number); add(p[0], p[1], 'beetle', CCPics.beetle()); }
+    G.suits.forEach(function (s, i) { add(s.r, s.c, 'suit' + i, CCPics.face(s.id)); });
+    (G.shards || []).forEach(function (s) { if (s.st === 'board' || s.st === 'locked') add(s.r, s.c, 'glass', CCPics.icon(G.m === 0 || G.m === 6 || G.m === 10 ? 'heart' : 'glass')); });
+    goals().slice(0, 1).forEach(function (g) { add(g[0][0], g[0][1], 'goal', '<em>' + g[1] + '</em>'); });
+    if (G.wall < G.H) add(G.wall, mine()[1], 'slag', CCPics.icon('slag'));
+    el.innerHTML = Object.keys(S).map(function (i) { var s = S[i]; return '<button type="button" class="off e' + i + '" data-r="' + s.at[0] + '" data-c="' + s.at[1] + '" aria-label="Look ' + ['left', 'right', 'up', 'down'][i] + '"><i>' + '◀▶▲▼'[i] + '</i>' + Object.keys(s.k).map(function (n) { return '<span>' + s.k[n].pic + (s.k[n].n > 1 ? s.k[n].n : '') + '</span>'; }).join('') + '</button>'; }).join('');
+    /* each sign stands at its edge, as near to what it points at as it can without crowding anything lit (a finger beside a lit space must not land on a sign) */
+    var me = look.aim && W < 700 && G.suits[B.me].r >= 0 ? look.project(mine()[1] + .5, 0, mine()[0] + .5) : null;   /* a sign keeps off me too, but a lit thing comes first */
+    Object.keys(S).forEach(function (i, n) { var b = el.children[n], w = b.offsetWidth, h = b.offsetHeight, side = +i < 2, len = side ? F.b - F.t - h : W - w, want = Math.max(0, Math.min(len, (side ? S[i].y / S[i].n - F.t - h / 2 : S[i].x / S[i].n - w / 2))), fix = +i === 0 ? 2 : +i === 2 ? F.t + 2 : (side ? W - w - 2 : F.b - h - 2), best = null, d = 1e9;
+      for (var p = 0; p <= len; p += 8) { var x = side ? fix : p, y = side ? F.t + p : fix, hit = x + w > W - 124 && (look.free ? y + h > F.b - 56 : y < 62) || list.some(function (m) { return m.at && m.at[0] > x - 30 && m.at[0] < x + w + 30 && m.at[1] > y - 30 && m.at[1] < y + h + 30; }), onme = me && me.x > x - .7 * view.k && me.x < x + w + .7 * view.k && me.y > y && me.y - 1.9 * view.k < y + h, on = [].slice.call(el.children, 0, n).some(function (o) { return o.offsetLeft < x + w + 2 && o.offsetLeft + o.offsetWidth > x - 2 && o.offsetTop < y + h + 2 && o.offsetTop + o.offsetHeight > y - 2; }), q = Math.abs(p - want) + (on ? 3e4 : 0) + (hit ? 1e4 : 0) + (onme ? 3e3 : 0); if (q < d) { d = q; best = [x, y]; } }
+      if (best) { b.style.left = best[0] + 'px'; b.style.top = best[1] + 'px'; } });
+  }
+  function setView(v) { view = v; var z = zoomed(), b = host.querySelector('.whole'); b.hidden = !z && !close(); b.textContent = z ? 'Whole yard' : 'Close up'; b.style.top = look.free ? free().b - 50 + 'px' : ''; look.setView(v, W, H); paint(); }
   function whole() { setView(Object.assign({}, home)); }
-  function reset(g) { G = g; look.show(g, { ms: 0 }); size(W, H); }
-  function show(g, o) { G = g; paintTags(); return look.show(g, o); }
+  function reset(g) { G = g; look.show(g, { ms: 0 }); view = null; B.wide = false; size(W, H); }
+  function show(g, o) { var was = G && mine().join(), ev = look.close && o && o.ev, watched = ev && look.watch ? look.watch(ev, g) : null, near0 = look.night; G = g; paintTags(); var done = look.show(g, o); var W1 = ev && look.watch && close() && !B.wide && zoomed() && near0; if (W1) { var pw = watched; if (!pw) { if (/^(new|beetle)$/.test(ev.e) && view.k > look.near * 1.05) glide(near(mine())); } else watch(pw); } else if (ev) { var a = G.suits[ev.who], P = []; if (/^(hit|smash|kinghit)$/.test(ev.e) && ev.r >= 0) P.push([ev.r, ev.c]); if (a && a.r >= 0) P.push([a.r, a.c]); if (G.over && G.bomb) P = [[G.bomb.r, G.bomb.c]]; if (G.suits[B.me].r >= 0) P.push(mine()); see(P); } else if (mine().join() !== was && G.suits[B.me].r >= 0) see([mine()]); if (look.aim && G.phase === 'draft' && phase !== 'draft') turnBegins(); phase = G.phase; return done; }
+  var phase = '';   /* night look, phone: once a round, when it is my pick, the picture follows me if I have walked into its upper half; else half of it is the road behind me */
+  function turnBegins() { if (!view || !close() || !zoomed() || B.wide || G.suits[B.me].r < 0) return; var F = free(), q = look.project(mine()[1] + .5, 0, mine()[0] + .5); if (view.k > look.near * 1.05 || q.y < F.t + (F.b - F.t) * .56) glide(near(mine())); }
 
   /* lit spaces: {i, r, c, t (text on it), kind: 'space' | 'hit' | 'go' | 'way' (an arrow round r,c towards d) | 'tile', d} */
-  function marks(L) { list = L || []; paint(); }
+  function marks(L) {
+    list = L || []; paint(); var w = look.aim && list.find(function (m) { return m.kind === 'way'; });   /* four arrows round a suit at the edge of the picture lie on one another: give them room */
+    if (w && view && close() && !B.wide && !seen([w.r, w.c], 95)) glide(Object.assign(near([w.r, w.c]), { x: w.c + .5, z: w.r + .5 }));
+  }
   function cross(L) { chalk = L || []; paint(); }
   var cen = function (r, c) { var p = look.space(r, c), x = 0, y = 0; p.forEach(function (q) { x += q[0] / 4; y += q[1] / 4; }); return [x, y]; };
   function paint() {
     if (!view) return; var s = '', small = Math.min(1, view.k / 34), big = Math.max(1, Math.min(1.6, view.k / 62));
     list.forEach(function (m, n) {
-      if (m.kind === 'way') { var a = cen(m.r, m.c), b = cen(m.r + E.DR[m.d], m.c + E.DC[m.d]), dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, far = Math.max(l * (m.big ? 1.6 : 1), 40), x = Math.max(20, Math.min(W - 20, a[0] + dx / l * far)), y = Math.max(20, Math.min(H - 20, a[1] + dy / l * far)); m.at = [x, y]; s += '<g class="mk way" data-law="lit" data-n="' + n + '" role="button" aria-label="' + (m.t || 'this way') + '" transform="translate(' + x + ' ' + y + ') scale(' + big + ')"><circle r="19"/><path transform="rotate(' + Math.atan2(dy, dx) * 180 / Math.PI + ')" d="M-9-5H1V-11L12 0 1 11V5H-9Z"/></g>'; return; }
+      if (m.kind === 'way') { var a = cen(m.r, m.c), b = cen(m.r + E.DR[m.d], m.c + E.DC[m.d]), dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, far = Math.max(l * (m.big ? 1.6 : 1), 40), x = Math.max(20, Math.min(W - 20, a[0] + dx / l * far)), F = free(), y = Math.max(F.t + 20, Math.min(F.b - 20, a[1] + dy / l * far)); if (look.free && W < 700 && x > W - 144) y = Math.min(y, F.b - 74); m.at = [x, y]; s += '<g class="mk way" data-law="lit" data-n="' + n + '" role="button" aria-label="' + (m.t || 'this way') + '" transform="translate(' + x + ' ' + y + ') scale(' + big + ')"><circle r="19"/><path transform="rotate(' + Math.atan2(dy, dx) * 180 / Math.PI + ')" d="M-9-5H1V-11L12 0 1 11V5H-9Z"/></g>'; return; }
       var P = look.space(m.r, m.c); if (m.kind === 'tile') { var q = [look.space(m.r, m.c)[0], look.space(m.r, m.c + 5)[1], look.space(m.r + 5, m.c + 5)[2], look.space(m.r + 5, m.c)[3]]; P = q; }
       var x0 = 0, y0 = 0; P.forEach(function (p) { x0 += p[0] / 4; y0 += p[1] / 4; }); m.at = [x0, y0];
       s += '<g class="mk ' + m.kind + '" data-law="lit" data-n="' + n + '" role="button" aria-label="' + (m.t || (m.kind === 'hit' ? 'target' : 'space')) + '"><polygon points="' + P.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') + '"/>' + (m.kind === 'hit' ? '<circle cx="' + x0 + '" cy="' + y0 + '" r="' + (13 * small + 3) + '"/><path d="M' + x0 + ' ' + (y0 - 20 * small - 2) + 'v' + 9 * small + 'm0 ' + 23 * small + 'v' + 9 * small + 'M' + (x0 - 20 * small - 2) + ' ' + y0 + 'h' + 9 * small + 'm' + 23 * small + ' 0h' + 9 * small + '"/>' : m.t && m.kind === 'go' ? '<circle cx="' + x0 + '" cy="' + y0 + '" r="' + 12 * big + '"/><text x="' + x0 + '" y="' + (y0 + 5.5 * big) + '" style="font-size:' + 16 * big + 'px">' + m.t + '</text>' : '') + '</g>'; });
     chalk.forEach(function (c) { var p = cen(c[0], c[1]), z = Math.max(6, view.k * .26); s += '<path class="chalk" d="M' + (p[0] - z) + ' ' + (p[1] - z) + 'l' + 2 * z + ' ' + 2 * z + 'm0 ' + -2 * z + 'l' + -2 * z + ' ' + 2 * z + '"/>'; });
-    svg.innerHTML = s; paintTags();
+    svg.innerHTML = s; paintTags(); if (look.wake) look.wake();   /* the names move off the new numbers */
   }
   function paintTags() {   /* numbers that belong to a figure hang on it */
-    if (!view || !look) return; var h = '', t = function (p, c, x) { h += '<span class="tag ' + c + '" style="left:' + p.x.toFixed(1) + 'px;top:' + p.y.toFixed(1) + 'px">' + x + '</span>'; };
-    var M = E.D.MISSION[G.m], goal = G.m === 5 ? M.pads.slice(G.pads).map(function (p, n) { return [p, 'pad ' + (G.pads + n + 1)]; }) : G.m === 8 ? [[M.deploy, 'goal']] : G.m === 1 ? [[[3, 9], 'goal']] : [];
-    goal.forEach(function (g) { if (g[0][0] < G.wall && !(G.bomb.r === g[0][0] && G.bomb.c === g[0][1]) && E.see.suitAt(G, g[0][0], g[0][1]) < 0) { var c = cen(g[0][0], g[0][1]); t({ x: c[0], y: c[1] - Math.max(view.k * .42, 15) }, 'goal', g[1]); } });
+    if (!view || !look) return; edges(); var F = free(), off = function (r, c) { var q = look.project(c + .5, 0, r + .5); return zoomed() && (q.x < 0 || q.x > W || q.y < F.t || q.y > F.b); }, h = '', t = function (p, c, x) { h += '<span class="tag ' + c + '" style="left:' + p.x.toFixed(1) + 'px;top:' + p.y.toFixed(1) + 'px">' + x + '</span>'; };
+    goals().forEach(function (g) { if (!off(g[0][0], g[0][1]) && g[0][0] < G.wall && !(G.bomb.r === g[0][0] && G.bomb.c === g[0][1]) && E.see.suitAt(G, g[0][0], g[0][1]) < 0) { var c = cen(g[0][0], g[0][1]); if (look.spot) { var sp = W < 700 && view.k > look.near * 1.2 && !list.length ? null : look.spot(G, g[0][0], g[0][1], g[1].length * 8 + 16, 22); if (look.mark) look.mark(sp); if (sp) { var dx = sp.px - sp.x, dy = sp.py - sp.y, l = Math.hypot(dx, dy); if (l > sp.k * .4) h += '<i class="lead" style="left:' + sp.x.toFixed(1) + 'px;top:' + sp.y.toFixed(1) + 'px;width:' + (l - sp.k * .3).toFixed(1) + 'px;transform:rotate(' + Math.atan2(dy, dx).toFixed(3) + 'rad)"></i>'; t(sp, 'goal at', g[1]); } } else t({ x: c[0], y: c[1] - Math.max(view.k * .42, 15) }, 'goal', g[1]); } });
     if (G.bomb) { var hb = look.up(G.bomb.r, G.bomb.c); if (E.see.suitAt(G, G.bomb.r - 1, G.bomb.c) >= 0) hb = { x: hb.x, y: hb.y + view.k * 1.25 }; }   /* never over a suit behind the heart */
-    if (G.bomb) t(hb, 'hp', CCPics.icon('heart') + G.bomb.hp);
-    if (G.boss) { var p = look.project(G.boss.c + 1, 2.7, G.boss.r + 1); t({ x: p.x, y: Math.max(26, p.y) }, 'king', G.m === 10 && !E.see.superOff(G) ? 'safe behind glass' : CCPics.icon('heart') + G.boss.hp + '<i>' + 'RGYB'.split('').map(function (c) { return '<b class="sh ' + (G.rune[c] ? 'on' : '') + '" style="--c:' + CCPics.C[CCPics.RE[c]] + '">' + '</b>'; }).join('') + '</i>'); }
+    if (G.bomb && !off(G.bomb.r, G.bomb.c)) t(hb, 'hp', CCPics.icon('heart') + G.bomb.hp);
+    if (G.boss) { var p = look.project(G.boss.c + 1, 2.7, G.boss.r + 1); if (!off(G.boss.r + .5, G.boss.c + .5)) t(p, 'king', G.m === 10 && !E.see.superOff(G) ? 'safe behind glass' : CCPics.icon('heart') + G.boss.hp + '<i>' + 'RGYB'.split('').map(function (c) { return '<b class="sh ' + (G.rune[c] ? 'on' : '') + '" style="--c:' + CCPics.C[CCPics.RE[c]] + '">' + '</b>'; }).join('') + '</i>'); }
+    var gh = B.gh; if (gh && gh.heart && G.bomb) { var e = gh.heart[gh.heart.length - 1]; if (gh.heart.length > 1 || gh.hp !== G.bomb.hp) t(look.up(e[0], e[1]), 'hp chalked', CCPics.icon('heart') + gh.hp); }
     tags.innerHTML = h;
+    Array.prototype.forEach.call(tags.querySelectorAll('.tag:not(.at)'), function (e) { var w = e.offsetWidth / 2 + 3, v = e.offsetHeight; if (!v) return; e.style.left = Math.max(w, Math.min(W - w, parseFloat(e.style.left))) + 'px'; e.style.top = Math.max(F.t + v * .7 + 2, Math.min(F.b - v, parseFloat(e.style.top))) + 'px'; });   /* a number stays whole and under the top bars */
+    var signs = [].map.call(host.querySelectorAll('.off'), function (o) { return o.getBoundingClientRect(); });
+    var nums = tags.querySelectorAll('.tag:not(.at)'); Array.prototype.forEach.call(nums, function (e, n) { signs.concat([].slice.call(nums, 0, n).map(function (o) { return o.getBoundingClientRect(); })).forEach(function (q) { var r = e.getBoundingClientRect(); if (r.width && r.left < q.right && r.right > q.left && r.top < q.bottom && r.bottom > q.top) e.style.top = parseFloat(e.style.top) + (q.top < host.getBoundingClientRect().top + H / 2 ? q.bottom - r.top + 3 : q.top - r.bottom - 3) + 'px'; }); var v = e.offsetHeight; if (v) e.style.top = Math.max(v * .7 + 2, Math.min(H - v, parseFloat(e.style.top))) + 'px'; });   /* and not under a sign at the edge */
+    Array.prototype.forEach.call(tags.querySelectorAll('.tag.at'), function (e) { var r = e.getBoundingClientRect(); if (signs.concat([].map.call(nums, function (o) { return o.getBoundingClientRect(); })).some(function (q) { return r.left < q.right && r.right > q.left && r.top < q.bottom && r.bottom > q.top; })) { var l = e.previousElementSibling; if (l && l.className === 'lead') l.remove(); e.remove(); } });   /* the goal word gives way to the sign that already says it */
   }
   var spot = function (e) { var r = host.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; };
   function down(e) { pts[e.pointerId] = spot(e); try { svg.setPointerCapture(e.pointerId); } catch (x) { } if (Object.keys(pts).length === 1) moved = 0; else pinch = gap(); }
@@ -2525,7 +2578,7 @@ window.CCBoard = (function () { 'use strict';
     if (!pts[e.pointerId]) return; var p = spot(e), o = pts[e.pointerId], n = Object.keys(pts).length; if (n === 1) { moved += Math.hypot(p[0] - o[0], p[1] - o[1]); if (moved < 9) { return; } pts[e.pointerId] = p; if (view.k > home.k * 1.02) pan(p[0] - o[0], p[1] - o[1]); return; }
     pts[e.pointerId] = p; moved = 99; var g = gap(), a = Object.values(pts); if (pinch) zoom(g / pinch, (a[0][0] + a[1][0]) / 2, (a[0][1] + a[1][1]) / 2); pinch = g;
   }
-  function ground(dx, dy, k) { var c = look.name === '3d' ? Math.cos(36 * Math.PI / 180) : 1, a = dx / k, b = dy / k / c, t = view.turn; return t === 1 ? [b, -a] : t === 2 ? [-b, a] : [a, b]; }
+  function ground(dx, dy, k) { if (look.slide) return look.slide(dx, dy, k, view.turn); var c = look.name === '3d' ? Math.cos(36 * Math.PI / 180) : 1, a = dx / k, b = dy / k / c, t = view.turn; return t === 1 ? [b, -a] : t === 2 ? [-b, a] : [a, b]; }
   function keep(v) { v.x = Math.max(0, Math.min(G.W, v.x)); v.z = Math.max(0, Math.min(G.H, v.z)); return v; }
   function pan(dx, dy) { var d = ground(dx, dy, view.k); setView(keep(Object.assign({}, view, { x: view.x - d[0], z: view.z - d[1] }))); }
   function zoom(f, x, y) { var k = Math.max(home.k, Math.min(home.k * 4, Math.max(view.k * f, home.k))); if (k <= home.k * 1.02) return whole(); var a = ground(x - W / 2, y - H / 2, view.k), b = ground(x - W / 2, y - H / 2, k); setView(keep(Object.assign({}, view, { k: k, x: view.x + a[0] - b[0], z: view.z + a[1] - b[1] }))); }
@@ -2534,7 +2587,7 @@ window.CCBoard = (function () { 'use strict';
     var p = pts[e.pointerId], n = Object.keys(pts).length; delete pts[e.pointerId]; pinch = 0; if (!p || n > 1 || moved >= 9 || e.type === 'pointercancel') return; var best = null, d = 1e9; list.forEach(function (m) { var q = Math.hypot(m.at[0] - p[0], m.at[1] - p[1]); if (q < d) { d = q; best = m; } });
     if (best && (d <= Math.max(26, view.k * .75) || best.kind === 'tile' && d < view.k * 4)) return B.onmark && B.onmark(best); var c = null; d = 1e9; for (var r = 0; r < G.H; r++) for (var x = 0; x < G.W; x++) { if (G.cell[r][x] === ' ') continue; var z = cen(r, x), g = Math.hypot(z[0] - p[0], z[1] - p[1]); if (g < d) { d = g; c = [r, x]; } } if (B.ontap) B.ontap(c && d < view.k ? c : null);
   }
-  Object.assign(B, { start: start, use: use, size: size, reset: reset, show: show, marks: marks, cross: cross, whole: whole, finish: function () { look.finish(); }, ghost: function (s) { look.ghost(s); paint(); }, look: function () { return look; }, list: function () { return list; }, at: cen });
+  Object.assign(B, { start: start, use: use, size: size, reset: reset, show: show, marks: marks, cross: cross, whole: whole, finish: function () { look.finish(); }, ghost: function (s) { B.gh = s; look.ghost(s); if (s) see([[s.r, s.c]]); paint(); }, see: see, look: function () { return look; }, list: function () { return list; }, at: cen });
   return B;
 })();
 
@@ -2566,12 +2619,12 @@ window.CCDock = (function () { 'use strict';
     var a = U.ask, q = U.g.q, h = '', cl = '', L = a ? a.go : [], side = L.filter(function (g) { return !g.big && !g.small; }), max = innerWidth > 900 ? 2 : 1;
     if (U.reh) { cl = 'chalk'; h = '<div class="note">' + P.icon('ghost') + '<p>The chalk suit walks your line on the board <b>as it stands now</b>. Beetles and partners have not moved yet.</p></div>'; if (U.reh.R && U.reh.R.L && U.act) { var x = G.suits[U.me].line[U.act.slot], t = x && S.top(x); if (x && x.dmg) h = '<div class="stage bad">' + P.dmg(x.dmg) + '<div><b>' + esc(D.DMG[x.dmg].name) + '</b><p>' + esc(D.DMG[x.dmg].text) + '</p></div></div>'; else if (t) h = '<div class="stage">' + P.card(t.k, x.st.length) + '<div><b>' + esc(W.card(t.k)) + '</b><p>' + esc(text(t.k, x.st.length)) + '</p></div></div>'; } if (side.length > max) h = '<div class="row">' + side.map(function (g) { return go(g, L.indexOf(g)); }).join('') + '</div>'; if (!U.ask) h += '<button type="button" class="btn" data-a="stop">Stop</button>'; return put(h, cl); }
     if (G.pool && G.pool.length && (G.phase === 'draft')) { var ks = [], n = {}; G.pool.forEach(function (k) { if (!n[k]) ks.push(k); n[k] = (n[k] || 0) + 1; }); var mineNow = U.wait && q.k === 'pick', op = mineNow ? q.opts : []; cl = 'pool ' + (ks.length > 5 ? 'two' : ''); if (U.wait && a && q.k !== 'pick') { return put('<div class="row">' + L.map(go).join('') + '</div>', ''); }
-      ks.forEach(function (k) { var i = op.findIndex(function (o) { return o.k === k; }); h += '<button type="button" class="cd' + (i >= 0 && i === U.sel ? ' sel' : '') + (a && a.tip && a.tip.k === k ? ' tip' : '') + '" data-a="card" data-n="' + i + '" ' + (mineNow ? 'data-law="lit"' : 'disabled') + ' aria-label="' + W.card(k) + '">' + (ks.length > 5 ? '<span class="mini el-' + D.CARD[k].el + '" style="--c:' + P.C[D.CARD[k].el] + '">' + P.el(D.CARD[k].el) + P.art(k, 1) + '</span>' : P.card(k, 1)) + (n[k] > 1 ? '<u>×' + n[k] + '</u>' : '') + '</button>'; }); return put(h, cl); }
+      ks.forEach(function (k) { var i = op.findIndex(function (o) { return o.k === k; }); h += '<button type="button" class="cd' + (i >= 0 && i === U.sel ? ' sel' : '') + (a && a.tip && a.tip.k === k ? ' tip' : '') + '" data-a="card" data-n="' + i + '" ' + (mineNow && i >= 0 ? 'data-law="lit"' : 'disabled') + ' aria-label="' + W.card(k) + '">' + (ks.length > 5 ? '<span class="mini el-' + D.CARD[k].el + '" style="--c:' + P.C[D.CARD[k].el] + '">' + P.el(D.CARD[k].el) + P.art(k, 1) + '</span>' : P.card(k, 1)) + (n[k] > 1 ? '<u>×' + n[k] + '</u>' : '') + '</button>'; }); return put(h, cl); }
     if (U.wait && q.k === 'place') { cl = 'hand'; if (U.hold !== null) return put(side.length > max ? '<div class="row">' + side.map(function (g) { return go(g, L.indexOf(g)); }).join('') + '</div>' : '<div class="note">' + P.icon('key') + '<p>All cards are placed. Undo takes the last one back.</p></div>', cl); var H = CCTable.hand(q); if (U.scrap) { h = '<div class="row">' + side.map(function (g) { return go(g, L.indexOf(g)); }).join('') + '</div>'; return put(h, cl); }
       H.forEach(function (c, i) { h += '<button type="button" class="cd' + (i === U.sel ? ' sel' : '') + '" data-a="card" data-n="' + i + '" data-law="lit" data-drag="1" aria-label="' + W.card(c.k) + '">' + P.card(c.k, 1) + '</button>'; }); var sel = H[U.sel]; if (sel) h += '<div class="tell"><b>' + esc(W.card(sel.k)) + '</b><p>' + esc(text(sel.k, 1)) + '</p></div>'; else h += '<div class="tell"></div>'; if (a.scrap) h += '<button type="button" class="scrap" data-a="scrap" data-law="lit" aria-label="Scrap this card">' + P.icon('scrap') + '<span>Scrap</span></button>'; var u2 = L.filter(function (g) { return /^Under/.test(g.t); }); if (side.length > max) u2 = side; if (u2.length) h += '<div class="col">' + u2.map(function (g) { return go(g, L.indexOf(g)); }).join('') + '</div>'; return put(h, cl); }
     var many = side.length > max, bigs = L.filter(function (g) { return g.big || g.small; }); if (U.stage && !many && !bigs.length) { var s = U.stage; h = '<div class="stage' + (s.bad ? ' bad' : '') + (s.die ? ' die' : '') + '">' + s.pic + '<div><b>' + esc(s.t) + '</b><p>' + esc(s.s || '') + '</p></div>' + (s.who !== undefined && s.who !== U.me && G.suits[s.who] ? P.face(G.suits[s.who].id, { mood: s.bad ? 'hurt' : '' }) : '') + '</div>'; return put(h, ''); }
     if (many) h += side.map(function (g) { return go(g, L.indexOf(g)); }).join(''); h += bigs.map(function (g) { return go(g, L.indexOf(g)); }).join(''); if (h) return put('<div class="row">' + h + '</div>', '');
-    if (U.act && G.suits[U.act.who] && U.act.who !== U.me) return put('<div class="big6">' + slots(G, U.act.who) + '</div>', ''); if (a && a.marks.length) return put('<div class="note">' + (U.act && U.act.slot >= 0 && S.top(G.suits[U.me].line[U.act.slot]) ? P.card(S.top(G.suits[U.me].line[U.act.slot]).k, G.suits[U.me].line[U.act.slot].st.length) : P.icon('eye')) + '<p>Touch a lit space in the yard.</p></div>', '');
+    if (U.act && G.suits[U.act.who] && U.act.who !== U.me) return put('<div class="big6">' + slots(G, U.act.who) + '</div>', ''); if (a && a.marks.length) return put('<div class="note">' + (U.act && U.act.slot >= 0 && S.top(G.suits[U.me].line[U.act.slot]) ? P.card(S.top(G.suits[U.me].line[U.act.slot]).k, G.suits[U.me].line[U.act.slot].st.length) : P.icon('eye')) + '<p>Touch ' + (a.marks.every(function (m) { return m.kind === 'way'; }) ? 'an arrow' : 'a lit space') + ' in the yard.</p></div>', '');
     put('', '');
   }
   function put(h, c) { set('#tray', h); $('#tray').className = c; }
@@ -2632,7 +2685,7 @@ window.CCTable = (function () { 'use strict';
     U.key = KEY; U.guide = null; U.play = Object.assign(U.play, o || {}); keepSet(); var all = ['okko', 'dorrit', 'fenja', 'wexley'], C = [U.play.me].concat(all.filter(function (c) { return c !== U.play.me; })).slice(0, U.play.seats);
     var seed = +(Q.get('seed') || 0) || Math.floor(Math.random() * 1e9) + 1; if (o && o.seed) seed = o.seed; open(E.newGame({ mission: U.play.mission, level: U.play.level, cadets: C, seed: seed, sand: U.set.sand, snap: 1 }), []);
   }
-  function open(g, log) { U.run++; W.me = U.me = 0; U.g = g; U.V = g.G; U.log = log || []; U.news = []; U.faults = []; clear(); U.back = []; U.act = null; U.stage = null; U.skip = false; U.mean = {}; document.body.classList.add('playing'); CCDock.sheet(null); CCTitle.hide(); CCBoard.reset(g.G); CCDock.draw(U); CCDock.fit(); keep(); loop(U.run); }
+  function open(g, log) { U.run++; W.me = U.me = 0; U.g = g; U.V = g.G; U.log = log || []; U.news = []; U.faults = []; clear(); U.back = []; U.act = null; U.stage = null; U.skip = false; U.mean = {}; document.body.classList.add('playing'); CCDock.sheet(null); CCTitle.hide(); CCBoard.me = U.me; CCBoard.still = fast0; U.looked = null; CCBoard.reset(g.G); CCDock.draw(U); CCDock.fit(); keep(); loop(U.run); }
   function keep() { if (window.GXS && GXS.active) return; try { if (U.key === 'none') return; if (!U.g.q) localStorage.removeItem(U.key); else localStorage.setItem(U.key, JSON.stringify({ g: E.save(U.g), log: U.log.slice(-80), play: U.play, guide: U.guide ? U.guide.keep() : undefined })); } catch (e) { } }
   function saved(k) { try { return JSON.parse(localStorage.getItem(k || KEY)); } catch (e) { return null; } }
   function resume(k, guide) { var s = saved(k); if (!s) return false; U.key = k || KEY; U.guide = guide || null; try { if (!k) Object.assign(U.play, s.play); open(E.load(s.g, { snap: 1 }), s.log); return true; } catch (e) { localStorage.removeItem(U.key); return false; } }
@@ -2685,10 +2738,12 @@ window.CCTable = (function () { 'use strict';
   function present(run) {
     var q = U.g.q; U.wait = true; U.say = null; U.V = U.g.G; U.act = q.k === 'place' || q.k === 'pick' ? null : U.act; if (q.k !== 'place') U.back = []; else if (!U.back.length) U.back = [U.g.ans.length]; if (q.k === 'place' || q.k === 'pick') U.stage = null;
     if (q.k === 'place') { var H = q.hand; if (H.length === 1 && !U.g.q.opts.some(function (o) { return o.plan; })) U.sel = 0; }
-    U.ask = build(q, U.g.G, act); if (U.g.G.round === 1 && /^(start|face|pick)$/.test(q.k) && U.g.opt.level !== 'hard' && JOB[U.g.G.m]) U.ask.sub = JOB[U.g.G.m]; if (q.k === 'pick' && U.faults.length) { var names = U.faults.map(function (f) { return W.card(f.id); }).filter(function (v, i, a) { return a.indexOf(v) === i; }), moved = U.faults.some(function (f) { return /^(swap|mirror)/.test(f.id); }); U.ask.sub = 'Last round: ' + names.join(', ') + ' hit your suit.' + (moved ? ' Slots may have moved.' : ''); } else if (q.k === 'pick' && U.news.length) { var n = U.news.reduce(function (a, b) { return a + b; }, 0); U.ask.sub = 'Last round: ' + n + ' damage to you.'; } if (q.k === 'pick' && q.timed) { document.body.classList.add('sand'); if (!U.ask.sub) U.ask.sub = 'Sand glass: 40 seconds.'; var t0 = Date.now() + 40000; U.until = t0; if (!U.ask.sub) U.ask.sub = 'Sand glass: 40 seconds.'; document.body.classList.add('sand'); U.clock = setTimeout(function () { if (run === U.run && U.wait) { clear(); var L = E.timeUp(U.g); keep(); play(L, run).then(function () { strip(L); if (run === U.run) loop(run); }); } }, 40000); }
+    if (q.k === 'place' || q.k === 'pick') look(); U.ask = build(q, U.g.G, act); if (U.g.G.round === 1 && /^(start|face|pick)$/.test(q.k) && U.g.opt.level !== 'hard' && JOB[U.g.G.m]) U.ask.sub = JOB[U.g.G.m]; if (q.k === 'pick' && U.faults.length) { var names = U.faults.map(function (f) { return W.card(f.id); }).filter(function (v, i, a) { return a.indexOf(v) === i; }), moved = U.faults.some(function (f) { return /^(swap|mirror)/.test(f.id); }); U.ask.sub = 'Last round: ' + names.join(', ') + ' hit your suit.' + (moved ? ' Slots may have moved.' : ''); } else if (q.k === 'pick' && U.news.length) { var n = U.news.reduce(function (a, b) { return a + b; }, 0); U.ask.sub = 'Last round: ' + n + ' damage to you.'; } if (q.k === 'pick' && q.timed) { document.body.classList.add('sand'); if (!U.ask.sub) U.ask.sub = 'Sand glass: 40 seconds.'; var t0 = Date.now() + 40000; U.until = t0; if (!U.ask.sub) U.ask.sub = 'Sand glass: 40 seconds.'; document.body.classList.add('sand'); U.clock = setTimeout(function () { if (run === U.run && U.wait) { clear(); var L = E.timeUp(U.g); keep(); play(L, run).then(function () { strip(L); if (run === U.run) loop(run); }); } }, 40000); }
     refresh(); if (q.k === 'plan' || q.k === 'search') CCDock.choose(q, act); if (U.guide && U.guide.turn) U.guide.turn(q);
   }
-  function refresh() { if (U.guide && U.guide.ask && U.ask && !U.reh && U.g.q) U.guide.ask(U.g.q, U.g.G, U.ask, U); CCDock.draw(U); CCBoard.marks(U.ask ? U.ask.marks : []); }
+  function refresh() { if (U.guide && U.guide.ask && U.ask && !U.reh && U.g.q) U.guide.ask(U.g.q, U.g.G, U.ask, U); CCDock.draw(U); CCBoard.marks(U.ask ? U.ask.marks : []); if (U.ask) CCBoard.see(U.ask.marks.filter(function (m) { return m.kind !== 'way' && m.kind !== 'tile'; }).map(function (m) { return [m.r, m.c]; }), true); }
+  /* once a round, as my pick starts: me (and the heart, where both fit) */
+  function look() { var G = U.V, k = G.m + ',' + G.round, s = G.suits[U.me]; if (U.looked === k || s.r < 0) return; U.looked = k; CCBoard.see(G.bomb ? [[s.r, s.c], [G.bomb.r, G.bomb.c]] : [[s.r, s.c]], false, true); }
 
   function build(q, G, act) {   /* act(i) answers; the same for a rehearsal */
     var a = W.ask(q, G), i = q.who, s = G.suits[i], o = q.opts, A = { k: q.k, line: a.line, sub: '', go: a.go.map(function (x) { return { t: x.t, i: x.i }; }), marks: [], slots: {}, act: act }, M = function (f) { o.forEach(function (x, n) { var m = f(x); if (m) { m.i = n; m.kind = m.kind || 'space'; A.marks.push(m); } }); }, way = function (r, c, big) { return function (x) { var d = x.way !== undefined ? x.way : x.face; return { kind: 'way', r: r, c: c, d: d, big: big, t: x.face !== undefined && x.face === s.f ? 'stay' : W.turnOf(s.f, d) }; }; };
@@ -2735,12 +2790,12 @@ window.CCTable = (function () { 'use strict';
 
   /* ---------- Show my line: a chalk ghost walks it on the board as it stands. No advice. ---------- */
   function showLine() {
-    if (!U.wait || U.reh) return; var G = U.V, s = G.suits[U.me], Z = U.reh = { keep: { sel: U.sel, hold: U.hold, scrap: U.scrap }, G: G, path: [[s.r, s.c]], hits: [], R: null, stop: false }; U.sel = -1; U.scrap = false; U.first = -1; CCBoard.marks([]);
-    if (U.guide && U.guide.shown) U.guide.shown(); Z.act = function (i) { U.ask = null; U.first = -1; CCBoard.marks([]); CCDock.draw(U); walkGhost(Z, Z.R.step(i)); }; CCBoard.ghost({ i: U.me, r: s.r, c: s.c, f: s.f, path: Z.path }); U.ask = null; walkGhost(Z, E.rehearse(G, U.me));
+    if (!U.wait || U.reh) return; var G = U.V, s = G.suits[U.me], Z = U.reh = { keep: { sel: U.sel, hold: U.hold, scrap: U.scrap }, G: G, path: [[s.r, s.c]], heart: G.bomb ? [[G.bomb.r, G.bomb.c]] : null, hp: G.bomb ? G.bomb.hp : 0, hits: [], R: null, stop: false }; U.sel = -1; U.scrap = false; U.first = -1; CCBoard.marks([]);
+    if (U.guide && U.guide.shown) U.guide.shown(); Z.act = function (i) { U.ask = null; U.first = -1; CCBoard.marks([]); CCDock.draw(U); walkGhost(Z, Z.R.step(i)); }; CCBoard.ghost({ i: U.me, r: s.r, c: s.c, f: s.f, path: Z.path, heart: Z.heart, hp: Z.hp }); U.ask = null; walkGhost(Z, E.rehearse(G, U.me));
   }
   async function walkGhost(Z, R) {
-    Z.R = R; var T = function (ms) { return rest(U.set.speed === 'touch' ? ms : ms); }, me = U.me; for (var n = 0; n < R.L.length; n++) { if (Z.stop) return; var e = R.L[n], s = e.G.suits[me]; if (e.e === 'slot' || e.e === 'faulty') U.act = { who: me, slot: e.slot, chalk: 1 }; if (e.e === 'move' && e.who === me || e.e === 'tow' && e.whom === me) Z.path.push([s.r, s.c]); if (/^(hit|smash|trample|kinghit)$/.test(e.e) && e.r !== undefined) { Z.hits.push([e.r, e.c]); }
-      var t = W.why(e, e.G); if (t || e.e === 'move' || e.e === 'turn') { if (t && e.e !== 'line') say(t, me); CCBoard.cross(Z.hits); CCBoard.ghost({ i: me, r: s.r, c: s.c, f: s.f, path: Z.path }); CCDock.draw(U); await rest(e.e === 'move' || e.e === 'turn' ? 330 : e.e === 'card' ? 600 : 420); } }
+    Z.R = R; var T = function (ms) { return rest(U.set.speed === 'touch' ? ms : ms); }, me = U.me; for (var n = 0; n < R.L.length; n++) { if (Z.stop) return; var e = R.L[n], s = e.G.suits[me]; if (e.e === 'slot' || e.e === 'faulty') U.act = { who: me, slot: e.slot, chalk: 1 }; if (e.e === 'move' && e.who === me || e.e === 'tow' && e.whom === me) Z.path.push([s.r, s.c]); if (/^(hit|smash|trample|kinghit)$/.test(e.e) && e.r !== undefined) { Z.hits.push([e.r, e.c]); } var hb = e.G.bomb; if (Z.heart && hb) { var last = Z.heart[Z.heart.length - 1]; if (hb.r !== last[0] || hb.c !== last[1]) Z.heart.push([hb.r, hb.c]); Z.hp = hb.hp; }
+      var t = W.why(e, e.G); if (t || e.e === 'move' || e.e === 'turn' || e.e === 'heart') { if (t && e.e !== 'line') say(t, me); CCBoard.cross(Z.hits); CCBoard.ghost({ i: me, r: s.r, c: s.c, f: s.f, path: Z.path, heart: Z.heart, hp: Z.hp }); CCDock.draw(U); await rest(e.e === 'move' || e.e === 'turn' ? 330 : e.e === 'card' ? 600 : 420); } }
     if (Z.stop) return; if (R.q) { U.say = null; U.ask = build(R.q, R.G, Z.act); U.ask.go.push({ t: 'Stop', f: stopLine }); refresh(); return; }
     U.act = null; U.say = null; U.ask = { line: R.how === 'dice' ? 'Here a die decides. Go on.' : R.how === 'card' ? 'Here a hidden card comes. Go on.' : R.how === 'end' ? 'Here the mission would end. Go on.' : 'That was your line. Go on.', sub: 'Beetles and partners may still move.', go: [{ t: 'Go on', f: stopLine, main: 1 }], marks: [], slots: {}, act: Z.act }; refresh();
   }
@@ -2774,9 +2829,9 @@ window.CCTitle = (function () { 'use strict';
   function menu() { CCDock.sheet('Menu', '<div class="btns col">' + [['close', 'Continue'], ['rules', 'How to play'], ['practise', 'Practise one rule'], ['log', 'What happened'], ['settings', 'Settings'], ['more', 'New game'], ['leave', 'Leave to the title']].filter(function (x) { return x[0] !== 'more' || !CCTable.U.guide; }).concat(CCJourney.active() ? [['jmap', 'Leave to the journey']] : []).map(function (x, i) { return '<button type="button" class="btn' + (i ? '' : ' main') + '" data-a="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>'); }
   function help() { CCDock.sheet('Help', '<div class="btns col">' + [['rules', 'How to play'], ['practise', 'Practise one rule'], ['first', 'First game: learn in 4 stages'], ['boxes', 'Boxes and cards']].map(function (x) { return '<button type="button" class="btn" data-a="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>'); }
   function settings() { var s = CCTable.U.set, seg = function (k, L) { return '<div class="seg">' + L.map(function (x) { return '<button type="button" class="' + (s[k] === x[0] ? 'on' : '') + '" data-a="opt2" data-k="' + k + '" data-v="' + x[0] + '" aria-pressed="' + (s[k] === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>'; };
-    CCDock.sheet('Settings', '<p class="lab">Speed of the lines and beetles</p>' + seg('speed', [['calm', 'Calm'], ['normal', 'Normal'], ['fast', 'Fast'], ['touch', 'Wait for me']]) + '<p class="lab">Sound</p>' + seg('sound', [[true, 'On'], [false, 'Off']]) + '<p class="lab">Yard</p>' + seg('look', [['3d', '3D'], ['flat', 'Drawn']]) + '<p class="lab">Sand glass: 40 seconds for a pick (next game)</p>' + seg('sand', [[false, 'Off'], [true, 'As printed']]) + '<p class="lab">Credits</p><p>All pictures, figures and sounds are our own, made in code. Drawn in 3D with three.js (MIT licence). Letters: Alegreya Sans and Cinzel (SIL Open Font Licence).</p>'); }
+    CCDock.sheet('Settings', '<p class="lab">Speed of the lines and beetles</p>' + seg('speed', [['calm', 'Calm'], ['normal', 'Normal'], ['fast', 'Fast'], ['touch', 'Wait for me']]) + '<p class="lab">Sound</p>' + seg('sound', [[true, 'On'], [false, 'Off']]) + '<p class="lab">Look</p>' + seg('look', [['3d', 'New'], ['classic', 'Classic'], ['flat', 'Drawn']]) + '<p class="lab">Sand glass: 40 seconds for a pick (next game)</p>' + seg('sand', [[false, 'Off'], [true, 'As printed']]) + '<p class="lab">Credits</p><p>All pictures, figures and sounds are our own, made in code. Drawn in 3D with three.js (MIT licence). Letters: Alegreya Sans and Cinzel (SIL Open Font Licence).</p>'); }
   function press(a, b) { var T = CCTable, v = b.dataset.v; if (a === 'play') return T.begin({ mission: 1, level: 'easy', me: T.U.play.me, seats: 3 }); if (a === 'first') { CCDock.sheet(null); return CCStages.go(); } if (a === 'journey' || a === 'jmap') { CCDock.sheet(null); if (a === 'jmap') T.leave(); return CCJourney.open(); } if (a === 'jback') return CCJourney.back(); if (a === 'help') return help(); if (a === 'practise') return CCStages.list(); if (a === 'rule') return CCStages.practise(b.dataset.r); if (a === 'resume') return T.resume() || show(); if (a === 'more') return more(); if (a === 'rules') { CCDock.sheet(null); return window.GXR && GXR.open(); } if (a === 'settings') return settings(); if (a === 'menu') return menu(); if (a === 'log') return CCDock.log(); if (a === 'leave') return T.leave(); if (a === 'same') return T.begin({}); if (a === 'mission') return T.begin({ mission: +b.dataset.m });
-    if (a === 'set') { T.U.play[b.dataset.k] = b.dataset.k === 'seats' ? +v : v; T.keepSet(); var y = $('#sheet .in').scrollTop; more(); $('#sheet .in').scrollTop = y; } if (a === 'opt2') { T.U.set[b.dataset.k] = v === 'true' ? true : v === 'false' ? false : v; T.keepSet(); if (b.dataset.k === 'look') { if (v === '3d' && window.CC3D) CC3D(true); else CCBoard.use(v === '3d'); } settings(); } }
+    if (a === 'set') { T.U.play[b.dataset.k] = b.dataset.k === 'seats' ? +v : v; T.keepSet(); var y = $('#sheet .in').scrollTop; more(); $('#sheet .in').scrollTop = y; } if (a === 'opt2') { T.U.set[b.dataset.k] = v === 'true' ? true : v === 'false' ? false : v; T.keepSet(); if (b.dataset.k === 'look') { if (v === 'flat') CCBoard.use(false); else CC3D(v); } settings(); } }
   return { show: show, hide: hide, press: press, menu: menu };
 })();
 
@@ -3465,7 +3520,7 @@ function GXBOX(C){
     const chip=(k,l,c)=>`<button data-bpkind="${k}" aria-pressed="${kind===k}">${esc(l)} <i>${c}</i></button>`,all=kind==='all';
     el.className=list?'list':'cards';
     el.innerHTML=`<header><button class="bpb" data-bpback>‹ Back</button><h2>${list?'Boxes and cards':esc(b.n)}</h2><span class="bpsum" role="status">${sum()}</span>${title&&C.play?'<button class="bpb go" data-bpplay>Play</button>':''}</header>
-     <div class="bplist"><div class="bpq"><button class="bpb" data-bpall="base">Base box only</button><button class="bpb" data-bpall="on">All expansions</button></div>${title?'':'<p>Your choice counts from the next game.</p>'}${C.boxes.map(row).join('')}</div>
+     <div class="bplist">${EX.length?'<div class="bpq"><button class="bpb" data-bpall="base">Base box only</button><button class="bpb" data-bpall="on">All expansions</button></div>':''}${title?'':'<p>Your choice counts from the next game.</p>'}${C.boxes.map(row).join('')}</div>
      <div class="bpcards"><div class="bph"><div><h2>${esc(b.n)}</h2><p>${of(b)}${b.k?o?part(b)?', partly in the game':', in the game':', not in the game':', '+esc(b.inT||'always on the table')}</p>${b.print?`<p>${esc(b.print)}</p>`:''}</div>${b.k?`<button class="bpb${o?'':' go'}" data-bpsw="${box}">${o?'Leave it out':'Play with it'}</button>`:''}</div>
       <div class="bpk" role="group" aria-label="Kind of card">${chip('all','All cards',total(box))}${b.tilesN?chip('tiles',TL,b.tilesN):''}${gs.length>1?gs.map(g=>chip(g.k,g.l,g.ids.length)).join(''):''}</div>
       ${b.tilesN&&(all||kind==='tiles')?`<h3>${esc(TL)}</h3><div class="bpm">${b.tiles()}</div>`:''}
@@ -3616,20 +3671,28 @@ window.CCBOX = (function () { 'use strict';
 
 </script>
 <script>
-/* Clockwork Cadets: starts the page. ?mission= &level= &seats= &me= &seed= opens a game at once; ?look=flat|3d, ?fast=1. */
+/* Clockwork Cadets: starts the page. ?mission= &level= &seats= &me= &seed= opens a game at once; ?look=flat|3d (Classic)|night (New), ?fast=1. */
 (function () { 'use strict';
-  var Q = CCTable.Q, s = CCTable.U.set; if (Q.get('look') === 'flat' || Q.get('look') === '3d') s.look = Q.get('look'); document.getElementById('menu').innerHTML = CCPics.icon('menu'); document.getElementById('menu').dataset.a = 'menu'; CCBoard.flat = s.look !== '3d';
+  var Q = CCTable.Q, s = CCTable.U.set; var L = { flat: 'flat', '3d': 'classic', night: '3d' }[Q.get('look')]; if (L) s.look = L; document.getElementById('menu').innerHTML = CCPics.icon('menu'); document.getElementById('menu').dataset.a = 'menu'; CCBoard.flat = s.look === 'flat';
   CCBoard.start(document.getElementById('yard'), CC_ENGINE.init({ mission: 1, level: 'easy', cadets: ['okko', 'dorrit', 'fenja', 'wexley'], seed: 5 })); CCDock.start(); var o = {}; ['mission', 'seats'].forEach(function (k) { if (Q.get(k)) o[k] = +Q.get(k); }); ['level', 'me'].forEach(function (k) { if (Q.get(k)) o[k] = Q.get(k); });
   if (Q.get('mission')) CCTable.begin(o); else CCTitle.show(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(CCDock.fit);
 })();
 
 </script>
 <script>
-/* 3D is the normal look; the shared decision and all ways out stand in shell/gx-look3d.js. models/yard3d.js = three + yard3d.js (build.py), fetched only through GXL3. */
+/* Settings > Look. New = the yard by night (src/night.js), the standard. Classic = the wooden yard (yard3d.js): chosen, or by itself where New cannot run or stays too slow. Drawn = flat.js: chosen, or where no 3D can start.
+   Saved as '3d' (the standard of before, now New), 'classic', 'flat'. ?look=night = New, ?look=3d = Classic, both also on a machine without a graphics card (tests).
+   Both files are fetched only through shell/gx-look3d.js (it knows every way out); each is remembered as too slow on its own. */
 (function () { 'use strict';
-  var DEFAULT_3D = true, asked = false, want = function () { return CCTable.U.set.look === '3d'; };
-  function begin(force) { if (asked && GXL3.state !== 'idle' && GXL3.state !== 'flat') { if (GXL3.state === 'ready') CCBoard.use(true); return; } asked = true; GXL3.start({ id: 'clockwork-cadets', on: DEFAULT_3D, src: 'models/yard3d.js?v=a23f03dc', ready: function () { if (want()) CCBoard.use(true); GXL3.run(function () { CCBoard.use(false); }, function () { return CC.busy(); }); } }); }
-  window.CC3D = begin; if (want() || CCTable.Q.get('look') === 'flat') begin();
+  var NEW = 'models/night3d.js?v=b4f8d54f', run = 0, Q = CCTable.Q.get('look'), set = function () { return CCTable.U.set.look; };
+  function gone() { CCBoard.use(false); try { localStorage.setItem('gx_flat3_clockwork-cadets-new', String(Date.now())); } catch (e) { } load('classic'); }   /* card lost or too slow: a week of Classic, then New is tried again */
+  function newer() { CCBoard.use(false); CCBoard.use(true); if (!CCBoard.look().night) return load('classic'); CCBoard.look().onlost = gone; }
+  function load(k) { var me = ++run, still = function (f) { return function () { if (me === run && set() !== 'flat') f(); }; };
+    if (k === 'classic') return GXL3.start({ id: 'clockwork-cadets', on: true, src: 'models/yard3d.js?v=48546cf1', ready: still(function () { CCBoard.use(false); CCBoard.use(true); GXL3.run(function () { CCBoard.use(false); }, function () { return CC.busy(); }); }) });
+    var old = still(function () { load('classic'); });
+    if (Q === 'night') { var s = document.createElement('script'); s.src = NEW; s.onload = still(newer); s.onerror = old; document.head.appendChild(s); return; }
+    if (!GXL3.start({ id: 'clockwork-cadets-new', on: true, src: NEW, ready: still(newer), flat: old })) old(); }
+  window.CC3D = load; if (set() !== 'flat') load(set());
 })();
 
 </script>
@@ -3654,7 +3717,7 @@ window.CCBOX = (function () { 'use strict';
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
   var BUILD = '__GX_BUILD_MD5__', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
-  var SKIP = '[data-gxdev]';
+  var SKIP = '[data-gxdev]', starting = false, nextFrame = window.requestAnimationFrame.bind(window);
 
   window.__devState = function () {
     var s = { url: location.href, scn: q.get('scn') || null, build: BUILD, t: new Date().toISOString(),
@@ -3663,23 +3726,102 @@ window.CCBOX = (function () { 'use strict';
     return s;
   };
 
-  /* ---------- capture: freeze synchronously, render later ---------- */
-  function freeze() {
-    var live = D.documentElement, c = live.cloneNode(true);
-    var lc = live.querySelectorAll('canvas'), cc = c.querySelectorAll('canvas');
-    for (var i = 0; i < lc.length; i++) { try { var im = D.createElement('img'); im.src = lc[i].toDataURL(); im.style.cssText = lc[i].style.cssText; im.className = lc[i].className;
-      im.width = lc[i].clientWidth || lc[i].width; im.height = lc[i].clientHeight || lc[i].height; cc[i].parentNode.replaceChild(im, cc[i]); } catch (e) { } }
-    var li = live.querySelectorAll('input,textarea,select'), ci = c.querySelectorAll('input,textarea,select');
-    for (i = 0; i < li.length; i++) { if (li[i].tagName === 'TEXTAREA') ci[i].textContent = li[i].value; else if (li[i].tagName === 'SELECT') { if (ci[i].options[li[i].selectedIndex]) ci[i].options[li[i].selectedIndex].setAttribute('selected', ''); }
-      else { ci[i].setAttribute('value', li[i].value); if (li[i].checked) ci[i].setAttribute('checked', ''); } }
-    [].forEach.call(c.querySelectorAll('script,noscript,' + SKIP), function (e) { e.parentNode.removeChild(e); });
-    var scrolled = [];   // keep scrolled panels where they were
-    [].forEach.call(live.querySelectorAll('*'), function (e) { if (e.scrollTop || e.scrollLeft) scrolled.push(e); });
-    scrolled.forEach(function (e) { var p = pathOf(e), t = byPath(c, p); if (t) { t.setAttribute('data-gxdev-st', e.scrollTop); t.setAttribute('data-gxdev-sl', e.scrollLeft); } });
-    return { el: c, w: innerWidth, h: innerHeight, sx: scrollX, sy: scrollY, state: window.__devState() };
+  /* ---------- capture: freeze synchronously, render later ----------
+     Safari draws canvases, blur and shadows wrongly (or not at all) inside an SVG page copy. So three layers: (1) the page copy
+     with canvas/img/video hidden, (2) those pictures drawn straight onto the output, (3) a second page copy with only what
+     is painted ABOVE them. */
+  var BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+  var WEBKIT = /AppleWebKit/.test(navigator.userAgent) && !/Chrome\/|Chromium|Edg\//.test(navigator.userAgent);
+  var all = function (root) { return [].slice.call(root.querySelectorAll('*')); };
+
+  function seen(e) {   // rect and opacity of a picture element that is really on screen, else null
+    var r = e.getBoundingClientRect(), cs = getComputedStyle(e);
+    if (cs.visibility !== 'visible' || r.width < 1 || r.height < 1 || r.right <= 0 || r.bottom <= 0 || r.left >= innerWidth || r.top >= innerHeight) return null;
+    var op = 1, clip = [0, 0, innerWidth, innerHeight], turned = false;
+    for (var a = e; a && a.nodeType === 1; a = a.parentElement) {
+      var s = getComputedStyle(a), m = /^matrix\(([^)]+)\)/.exec(s.transform); op *= +s.opacity;
+      if (/matrix3d/.test(s.transform) || (m && Math.abs(+m[1].split(',')[1]) > 0.01) || (s.rotate && s.rotate !== 'none')) turned = true;
+      if (a !== e && a !== D.body && a !== D.documentElement && s.overflow !== 'visible') { var q = a.getBoundingClientRect();
+        clip = [Math.max(clip[0], q.left), Math.max(clip[1], q.top), Math.min(clip[2], q.right), Math.min(clip[3], q.bottom)]; }
+    }
+    return op > 0.01 && clip[2] > clip[0] && clip[3] > clip[1] ? { r: r, cs: cs, op: op, clip: clip, turned: turned } : null;
   }
-  function pathOf(e) { var p = []; while (e && e !== D.documentElement) { var i = 0, s = e; while ((s = s.previousElementSibling)) i++; p.unshift(i); e = e.parentElement; } return p; }
-  function byPath(root, p) { var e = root; for (var i = 0; i < p.length && e; i++) e = e.children[p[i]]; return e; }
+  function pos(v, free) { return /%$/.test(v) ? free * parseFloat(v) / 100 : parseFloat(v) || 0; }
+  function snap(e, v) {   // copy the pixels NOW (same frame) and remember where they sit
+    var iw = e.videoWidth || e.naturalWidth || e.width, ih = e.videoHeight || e.naturalHeight || e.height;
+    if (!iw || !ih) return null;
+    var cs = v.cs, px = function (k) { return parseFloat(cs[k]) || 0; };
+    var bx = v.r.left + px('borderLeftWidth') + px('paddingLeft'), by = v.r.top + px('borderTopWidth') + px('paddingTop');
+    var bw = v.r.width - px('borderLeftWidth') - px('paddingLeft') - px('borderRightWidth') - px('paddingRight');
+    var bh = v.r.height - px('borderTopWidth') - px('paddingTop') - px('borderBottomWidth') - px('paddingBottom');
+    var fit = cs.objectFit, sc = Math.min(bw / iw, bh / ih), dw = bw, dh = bh;
+    if (fit === 'cover') sc = Math.max(bw / iw, bh / ih); else if (fit === 'none') sc = 1; else if (fit === 'scale-down') sc = Math.min(1, sc);
+    if (fit !== 'fill' && fit) { dw = iw * sc; dh = ih * sc; }
+    var at = (cs.objectPosition || '50% 50%').split(' ');
+    try {
+      var c = D.createElement('canvas'), k = Math.min(1, 1600 / Math.max(iw, ih)); c.width = Math.max(1, Math.round(iw * k)); c.height = Math.max(1, Math.round(ih * k));
+      var x = c.getContext('2d'); x.drawImage(e, 0, 0, c.width, c.height); x.getImageData(0, 0, 1, 1);   // throws on a cross-origin picture
+      return { pic: c, x: bx + pos(at[0], bw - dw), y: by + pos(at[1] || '50%', bh - dh), w: dw, h: dh, op: v.op, bg: cs.backgroundColor, box: [bx, by, bw, bh], clip: v.clip };
+    } catch (err) { return null; }
+  }
+  function stacking(media) {   // hit test a grid: which pictures lie under which, and which other elements are painted above them
+    var st = D.createElement('style'); st.setAttribute('data-gxdev', ''); st.textContent = '*{pointer-events:auto!important}'; D.head.appendChild(st);
+    var els = media.map(function (m) { return m.el; }), above = new Set();
+    media.forEach(function (m) {
+      var r = m.el.getBoundingClientRect(), under = new Set();
+      for (var i = 0; i < 9; i++) for (var j = 0; j < 9; j++) {
+        var x = r.left + r.width * (i + 0.5) / 9, y = r.top + r.height * (j + 0.5) / 9, stack = D.elementsFromPoint(x, y), at = stack.indexOf(m.el);
+        if (at < 0) at = stack.length;   // an inert page behind a menu is not hit at all: what is hit lies above
+        for (var k = 0; k < at; k++) { var e = stack[k], n = els.indexOf(e); if (n >= 0) under.add(n); else if (!e.closest(SKIP)) above.add(e); }
+      }
+      m.over = under;   // pictures painted over this one
+    });
+    st.remove();
+    var parents = new Set(); els.forEach(function (e) { for (var a = e.parentElement; a; a = a.parentElement) parents.add(a); });
+    var over = new Set();
+    above.forEach(function (e) { if (parents.has(e)) return; [e].concat(all(e)).forEach(function (d) { if (!parents.has(d) && els.indexOf(d) < 0 && getComputedStyle(d).visibility === 'visible') over.add(d); }); });
+    return over;
+  }
+  function visibleList() {   // what was on screen, so the moment can be rebuilt
+    var out = [], els = all(D.body);
+    for (var i = 0; i < els.length && out.length < 60; i++) {
+      var e = els[i], t = '';
+      for (var n = e.firstChild; n; n = n.nextSibling) if (n.nodeType === 3) t += n.nodeValue;
+      t = t.replace(/\s+/g, ' ').trim();
+      if (!t || /^(SCRIPT|STYLE|NOSCRIPT)$/i.test(e.tagName) || e.closest(SKIP) || !seen(e)) continue;
+      var r = e.getBoundingClientRect();
+      out.push({ text: t.slice(0, 60), el: e.tagName.toLowerCase() + (e.id ? '#' + e.id : ''), x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) });
+    }
+    return out;
+  }
+  function freeze() {
+    var live = D.documentElement, c = live.cloneNode(true), la = all(live), ca = all(c), media = [];   // same order: index = twin
+    la.forEach(function (e, i) {
+      var tag = e.tagName.toLowerCase(); if (!/^(canvas|img|video)$/.test(tag) || e.closest(SKIP)) return;
+      var v = seen(e), m = v && !(tag === 'img' && v.turned) ? snap(e, v) : null;
+      if (m) { m.el = e; m.i = i; media.push(m); ca[i].setAttribute('data-gxdev-media', ''); }
+      if (tag === 'img') return;
+      var t = D.createElement('img'), s = getComputedStyle(e);   // keeps id, class and place: CSS by id must still match
+      [].forEach.call(ca[i].attributes, function (a) { t.setAttribute(a.name, a.value); });
+      t.setAttribute('src', BLANK);
+      ['position', 'left', 'top', 'right', 'bottom', 'display', 'margin'].forEach(function (k) { t.style[k] = s[k]; });
+      if (e.offsetWidth) { t.style.width = e.offsetWidth + 'px'; t.style.height = e.offsetHeight + 'px'; }
+      ca[i].parentNode.replaceChild(t, ca[i]); ca[i] = t;
+    });
+    var over = stacking(media);
+    media.sort(function (a, b) { return b.over.size - a.over.size; });   // lowest first
+    la.forEach(function (e, i) {
+      if (over.has(e)) ca[i].setAttribute('data-gxdev-over', '');
+      var now = getComputedStyle(e);   // the copy restarts CSS animations (a fade-in starts invisible): pin what is shown now
+      if (now.animationName !== 'none' && ca[i].style) { ca[i].style.setProperty('animation', 'none', 'important'); ca[i].style.opacity = now.opacity; ca[i].style.transform = now.transform; }
+      if (e.tagName === 'TEXTAREA') ca[i].textContent = e.value; else if (e.tagName === 'SELECT') { if (ca[i].options[e.selectedIndex]) ca[i].options[e.selectedIndex].setAttribute('selected', ''); }
+      else if (e.tagName === 'INPUT') { ca[i].setAttribute('value', e.value); if (e.checked) ca[i].setAttribute('checked', ''); }
+      if (e.scrollTop || e.scrollLeft) [].forEach.call(ca[i].children, function (kid) { kid.style.translate = (-e.scrollLeft) + 'px ' + (-e.scrollTop) + 'px'; });   // no scroll in an SVG image
+    });
+    [].forEach.call(c.querySelectorAll('script,noscript,' + SKIP), function (e) { e.parentNode.removeChild(e); });
+    var state = window.__devState(); state.visible = visibleList();
+    return { el: c, w: innerWidth, h: innerHeight, sx: scrollX, sy: scrollY, state: state, media: media, over: over.size };
+  }
 
   function toData(u) {
     if (cache[u]) return cache[u];
@@ -3690,7 +3832,7 @@ window.CCBOX = (function () { 'use strict';
   function inlineCss(txt) {
     var us = [], m; URLRE.lastIndex = 0;
     while ((m = URLRE.exec(txt))) if (!/^(data:|#)/.test(m[2])) us.push(m[2]);
-    return Promise.all(us.map(function (u) { return toData(new URL(u, location.href).href); })).then(function (ds) {
+    return Promise.all(us.map(function (u) { return toData(new URL(u, D.baseURI).href); })).then(function (ds) {
       var k = 0; return txt.replace(URLRE, function (all, qq, u) { if (/^(data:|#)/.test(u)) return all; var d = ds[k++]; return d ? 'url("' + d + '")' : 'none'; }); });
   }
   function render(f) {
@@ -3698,32 +3840,51 @@ window.CCBOX = (function () { 'use strict';
     [].forEach.call(c.querySelectorAll('style'), function (s) { jobs.push(inlineCss(s.textContent).then(function (t) { s.textContent = t; })); });
     [].forEach.call(c.querySelectorAll('[style*="url("]'), function (e) { jobs.push(inlineCss(e.getAttribute('style')).then(function (t) { e.setAttribute('style', t); })); });
     [].forEach.call(c.querySelectorAll('img[src]'), function (e) { var s = e.getAttribute('src'); e.removeAttribute('srcset'); e.removeAttribute('loading');
-      if (!/^data:/.test(s)) jobs.push(toData(e.src || new URL(s, location.href).href).then(function (d) { e.setAttribute('src', d || 'data:,'); })); });
-    [].forEach.call(c.querySelectorAll('image'), function (e) { var s = e.getAttribute('href') || e.getAttribute('xlink:href'); if (s && !/^data:|^#/.test(s)) jobs.push(toData(new URL(s, location.href).href).then(function (d) { e.setAttribute('href', d); e.removeAttribute('xlink:href'); })); });
+      if (!/^data:/.test(s)) jobs.push(toData(e.src || new URL(s, D.baseURI).href).then(function (d) { e.setAttribute('src', d || 'data:,'); })); });
+    [].forEach.call(c.querySelectorAll('image'), function (e) { var s = e.getAttribute('href') || e.getAttribute('xlink:href'); if (s && !/^data:|^#/.test(s)) jobs.push(toData(new URL(s, D.baseURI).href).then(function (d) { e.setAttribute('href', d); e.removeAttribute('xlink:href'); })); });
     [].forEach.call(c.querySelectorAll('link'), function (e) { e.parentNode.removeChild(e); });
     return Promise.all(jobs).then(function () {
-      var head = c.querySelector('head'), st = D.createElement('style');   // scrolled panels: shift their content (no scroll in an SVG image)
-      st.textContent = 'html{width:' + f.w + 'px;height:' + f.h + 'px;overflow:hidden}';
-      head && head.appendChild(st);
-      [].forEach.call(c.querySelectorAll('[data-gxdev-st]'), function (e) { var y = +e.getAttribute('data-gxdev-st'), x = +e.getAttribute('data-gxdev-sl'), first = e.firstElementChild;
-        if (first) first.style.transform = 'translate(' + (-x) + 'px,' + (-y) + 'px)'; });
-      if (f.sy || f.sx) { var b = c.querySelector('body'); if (b) b.style.transform = 'translate(' + (-f.sx) + 'px,' + (-f.sy) + 'px)'; }
-      var xml = new XMLSerializer().serializeToString(c);
-      var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + f.w + '" height="' + f.h + '" viewBox="0 0 ' + f.w + ' ' + f.h + '"><foreignObject x="0" y="0" width="100%" height="100%">' + xml + '</foreignObject></svg>';
-      var url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-      return new Promise(function (res) {
-        var im = new Image();
-        im.onload = function () {
-          var k = Math.min(2, devicePixelRatio || 1), cv = D.createElement('canvas'); cv.width = Math.round(f.w * k); cv.height = Math.round(f.h * k);
-          var x = cv.getContext('2d'); x.fillStyle = getComputedStyle(D.body).backgroundColor || '#fff'; x.fillRect(0, 0, cv.width, cv.height); x.scale(k, k);
-          var n = 0, bg = x.fillStyle;
+      var head = c.querySelector('head') || c, st = D.createElement('style');
+      head.appendChild(st);
+      if (f.sy || f.sx) { var body = c.querySelector('body'); if (body) body.style.translate = (-f.sx) + 'px ' + (-f.sy) + 'px'; }
+      var base = 'html{width:' + f.w + 'px;height:' + f.h + 'px;overflow:hidden}' + (WEBKIT ? '*,*::before,*::after{box-shadow:none!important;text-shadow:none!important;filter:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}' : '');
+      function page(extra) {
+        st.textContent = base + extra;
+        var xml = new XMLSerializer().serializeToString(c);
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="' + f.w + '" height="' + f.h + '" viewBox="0 0 ' + f.w + ' ' + f.h + '"><foreignObject x="0" y="0" width="100%" height="100%">' + xml + '</foreignObject></svg>');
+      }
+      var under = page('[data-gxdev-media]{visibility:hidden!important}');
+      var top = f.media.length && f.over ? page('html,body{background:transparent!important}html,html *{visibility:hidden!important}html [data-gxdev-over]{visibility:visible!important}') : null;
+      var load = function (u) { return new Promise(function (res) { if (!u) return res(null); var im = new Image(); im.onload = function () { res(im); }; im.onerror = function () { res(null); }; im.src = u; }); };
+      return Promise.all([load(under), load(top)]).then(function (ims) {
+        var k = f.w <= 600 ? 1000 / f.w : Math.min(2, devicePixelRatio || 1), bg = getComputedStyle(D.body).backgroundColor;
+        if (!bg || /^rgba\(.*, 0\)$|^transparent$/.test(bg)) bg = '#fff';
+        function compose(below, above) {
+          var cv = D.createElement('canvas'); cv.width = Math.round(f.w * k); cv.height = Math.round(f.h * k);
+          var x = cv.getContext('2d'); x.scale(k, k); x.fillStyle = bg; x.fillRect(0, 0, f.w, f.h);
+          if (below) x.drawImage(below, 0, 0, f.w, f.h);
+          if (above !== false) f.media.forEach(function (m) {
+            x.save(); x.beginPath(); x.rect(m.clip[0], m.clip[1], m.clip[2] - m.clip[0], m.clip[3] - m.clip[1]); x.clip();
+            x.beginPath(); x.rect(m.box[0], m.box[1], m.box[2], m.box[3]); x.clip();
+            x.globalAlpha = m.op; x.fillStyle = m.bg; x.fillRect(m.box[0], m.box[1], m.box[2], m.box[3]); x.drawImage(m.pic, m.x, m.y, m.w, m.h); x.restore();
+          });
+          if (above) x.drawImage(above, 0, 0, f.w, f.h);
+          return cv.toDataURL('image/png');
+        }
+        return new Promise(function (res) {
+          var n = 0;
           (function draw() {   // WebKit decodes the images inside a foreignObject late: redraw a few times, keep the last
-            try { x.fillStyle = bg; x.fillRect(0, 0, f.w, f.h); x.drawImage(im, 0, 0, f.w, f.h); if (++n < 4) return setTimeout(draw, 200); res({ png: cv.toDataURL('image/png') }); }
-            catch (e) { res({ svg: url }); }   // tainted canvas: keep the SVG itself
+            var out = null;
+            try { if (ims[0]) out = { png: compose(ims[0], ims[1]) }; } catch (e) { }   // tainted or refused
+            if (out && ++n < 4) return setTimeout(draw, 200);
+            try {
+              var alone = compose(null);
+              if (!out) out = { png: alone, err: 'page copy failed', extra: [], svg: under };
+              if (WEBKIT && !out.err) out.extra = [{ name: 'canvases', png: alone }, { name: 'page', png: compose(ims[0], false) }];
+            } catch (e) { out = out || { svg: under, err: String(e && e.message) }; }
+            res(out);
           })();
-        };
-        im.onerror = function () { res({ svg: url, err: 'svg image failed to load' }); };
-        im.src = url;
+        });
       });
     });
   }
@@ -3752,8 +3913,11 @@ window.CCBOX = (function () { 'use strict';
   function safe(p) { return new Promise(function (res) { var t = setTimeout(function () { res(NOSHOT); }, 12000); p.then(function (v) { clearTimeout(t); res(v); }, function () { clearTimeout(t); res(NOSHOT); }); }); }
   var pending = null;   // the frame frozen at F1 / Bug tap, rendering in the background
   function startNote() {
-    if (box) return;
-    closeAll();
+    if (box || starting) return;
+    closeAll(); starting = true;
+    nextFrame(function () { starting = false; openNote(); });   // right after the game drew its frame
+  }
+  function openNote() {
     var f = freeze(); f.shot = safe(render(f));   // frozen before the box exists
     box = el('div', 'gxdev-box'); box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Bug note');
     var h = el('h3', '', 'Bug note #' + (queue.length + 1)), ta = el('textarea'), row = el('div', 'gxdev-row'), add = el('button', '', 'Add'), sendNow = el('button', 'gxdev-pri', 'Add + Send'), cancel = el('button', '', 'Cancel');
@@ -3786,13 +3950,25 @@ window.CCBOX = (function () { 'use strict';
   }
   function batch() {
     return Promise.all(queue.map(function (it) { return it.shot ? it.shot : new Promise(function (res) { var t = setInterval(function () { if (it.shot) { clearInterval(t); res(it.shot); } }, 50); }); })).then(function () {
-      return { build: BUILD, sent: new Date().toISOString(), page: location.pathname, items: queue.map(function (it, i) { return { n: i + 1, note: it.note, png: it.shot.png || null, svg: it.shot.png ? null : it.shot.svg, state: it.state }; }) };
+      return { build: BUILD, sent: new Date().toISOString(), page: location.pathname, items: queue.map(function (it, i) { return { n: i + 1, note: it.note, png: it.shot.png || null, svg: it.shot.png ? null : it.shot.svg, extra: it.shot.extra || [], err: it.shot.err, state: it.state }; }) };
     });
   }
-  function shrink(u) {   // png data URL -> small jpeg, so a GET-chunk upload stays short
+  function shrink(u, w, max) {   // png data URL -> jpeg of at most `max` characters, so a GET-chunk upload stays short
     return new Promise(function (res) { if (!u || !/^data:image\/png/.test(u)) return res(u);
-      var im = new Image(); im.onload = function () { var k = Math.min(1, 720 / im.width), cv = D.createElement('canvas'); cv.width = Math.round(im.width * k); cv.height = Math.round(im.height * k);
-        cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); res(cv.toDataURL('image/jpeg', 0.5)); }; im.onerror = function () { res(null); }; im.src = u; });
+      var im = new Image(); im.onload = function () {
+        var out, q = 0.6, k = Math.min(1, w / im.width);
+        for (var n = 0; n < 8; n++) {
+          var cv = D.createElement('canvas'); cv.width = Math.round(im.width * k); cv.height = Math.round(im.height * k);
+          cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); out = cv.toDataURL('image/jpeg', q);
+          if (out.length <= max) break;
+          if (q > 0.35) q -= 0.12; else k *= 0.82;
+        }
+        res(out); }; im.onerror = function () { res(null); }; im.src = u; });
+  }
+  function small(it) {   // 1000 points wide for phones; a whole note stays near 320 KB of pictures
+    var w = it.state.viewport.w <= 600 ? 1000 : 720;
+    return Promise.all([shrink(it.png, w, 220000)].concat((it.extra || []).map(function (e) { return shrink(e.png, 500, 50000).then(function (j) { return { name: e.name, png: j }; }); })))
+      .then(function (r) { return Object.assign({}, it, { png: r[0], svg: null, extra: r.slice(1) }); });
   }
   /* Endpoint candidates, tried in order (first that answers wins): works top-level, in the shelf iframe and behind a path-prefix proxy.
      All are resolved against the page URL, so a prefix like /p/8780/ is kept. */
@@ -3807,7 +3983,7 @@ window.CCBOX = (function () { 'use strict';
       return get(u + '?ping=1').then(function () { return (epBase = u); }, function (e) { errs.push(why(e, u)); throw 0; }); }); }, Promise.reject()).catch(function () { throw new Error(errs.join(' ; ')); });
   }
   function postChunks(b) {   // small GETs: some preview proxies drop POST bodies
-    return Promise.all(b.items.map(function (it) { return shrink(it.png).then(function (j) { return Object.assign({}, it, { png: j, svg: null }); }); })).then(function (items) {
+    return Promise.all(b.items.map(small)).then(function (items) {
       var txt = JSON.stringify(Object.assign({}, b, { items: items })), enc = btoa(unescape(encodeURIComponent(txt))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''),
         id = Date.now().toString(36), N = 1800, n = Math.ceil(enc.length / N), i = 0, last = null;
       return findBase().then(function (base) {
