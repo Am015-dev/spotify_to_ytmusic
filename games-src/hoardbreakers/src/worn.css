@@ -20,7 +20,7 @@
 #cavelight{display:none}.hbw #cavelight{display:block;position:absolute;z-index:12;left:0;right:0;bottom:0;pointer-events:none;mix-blend-mode:multiply;
 background:radial-gradient(60% 118% at 34% 4%,#ffe2b8 0,#f0b987 26%,#a5786c 58%,#5d5a78 100%);height:calc(430*var(--u));-webkit-mask-image:linear-gradient(transparent,#000 34%);mask-image:linear-gradient(transparent,#000 34%)}
 @media(max-width:899px){.hbw #cavelight{height:calc(var(--row) + 74px);background:radial-gradient(95% 130% at 40% 0,#ffe9c9 0,#f3c79a 34%,#a98274 78%,#7d728c 100%)}}
-.hbw .port .bust{filter:brightness(.86) drop-shadow(5px 8px 7px rgba(3,2,4,.8))}
+.hbw .port .bust{filter:brightness(1.15) drop-shadow(5px 8px 7px rgba(3,2,4,.8))}
 /* the layer already darkens: cards that cannot be used now are not darkened a second time; what I may do and the order stay above it */
 .hbw .card:not(.can):not(.sel) .fr{filter:brightness(1.05) saturate(.6)}.hbw .card .fr,.hbw #mates .pl{color:#140803}
 @media(max-width:899px){.hbw #say,.hbw #piles{z-index:13}.hbw .card.can{z-index:14!important}.hbw .card:not(.can):not(.sel) .fr{filter:brightness(1.4) saturate(.5)}}
