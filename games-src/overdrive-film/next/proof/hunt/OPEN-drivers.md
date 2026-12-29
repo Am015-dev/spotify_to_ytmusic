@@ -1,8 +1,10 @@
-# OPEN after OD-DRIVERS
-1. Turns back on straights: 1.2 to 2.5 per 10 s and rival, wanted 1. What is left: things on the road, short cuts, passes, the turn-in (`WHY=1 node drivers-check.cjs grand 1`).
-2. `grand`: judge 6, not 7. The barge in the tunnel still throws one car aside in a lap (43-race-fun.js moves it 6 m in one step: let it slide there).
-3. The pack brakes inside the bend and behind each other on straights (three judges). An earlier braking point (.22 s) made the field slower by about 5 percent; it needs a new pace for each circuit with it.
-4. Mistakes and spins: 0 to 1.0 per rival and lap, most of them weapon hits and the "forced" mistakes of 47-feel.js.
-5. City traffic: 5 to 9 percent of the time more than .3 m off the lane (after corners); right lamp before 7 of 10 turns, the wrong one before 1 of 10; two cars overlap at crossings (old fault, 7 to 40 car-seconds a minute in the whole city, large scatter).
-6. City rivals: a slow field, the last one up to 1.1 km behind a good driver (old). Not judged by eye.
-7. ath_akti: the good robot came 5th once in two races.
+# OPEN after OD-DRIVERS-2 (ticked: barge, city field, braking for nothing on straights)
+1. Judge 5, wanted 7. The field is a train: same line, same braking point. Another way: each driver his own braking point and his own lane through the bend, wide enough apart to see.
+2. Bends driven down the middle, never to the inside kerb. A softer limit for the "outside" driver did not help: look at who keeps his lane (`keep`, `room` in 32-rivals.js) when the bend begins.
+3. From behind no steering is seen: body flat, wheels hardly turn (35-race-feel.js).
+4. Turns back on straights 1.5 per 10 s, wanted 1: short cuts, passes, side by side.
+5. Weapon spins: up to 7 a race among the rivals; they are most of the black rings. Mistakes and spins .9 per rival and lap.
+6. Wall hits: sachs still about 15 to 20 a race, many on the way out of the short cut.
+7. City traffic: 21 car-seconds of overlap a minute (43 before), lane 7 % of the time off by .3 m, wrong lamp before 1 of 20 turns.
+8. City rivals touch each other more now (3.5 to 23.5 contacts a race); not judged by eye; a good driver is still .9 km ahead at times.
+9. Pace after every change of 47-feel.js again: good robot won 18 of 24, middling often 7th or 8th on nord, sachs, synt, pana, sky.

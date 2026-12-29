@@ -133,6 +133,7 @@ const inPic=e=>!(window.AVST&&AVST.live&&AVST.on)||AVST.on(e);
 /* the one thing to say now: [action, words, the thing it is about]. The words always stand in one place, under the way at the top: never over a figure or a thing; the thing itself gets a small arrow */
 function lesson(S,W){const P=S.P,D=W.done,L=S.E.filter(e=>!e.dead&&e.seen&&inPic(e)),near=(id,d)=>L.filter(e=>e.id===id&&abs(e.x-P.x)<d).sort((a,b)=>abs(a.x-P.x)-abs(b.x-P.x))[0];let e;
   if(!D.hit&&(e=L.find(q=>q.id==='guard'&&q.open||q.id==='heavy'&&q.state==='stun')))return ['hit','HE IS OPEN: SHOOT',e];
+  if(F.FG&&F.ROOM&&(e=L.find(q=>q._rm&&HOLDW[q.id]&&(q._rm.ph==='hold'||q._rm.ph==='free'&&!q.open&&(q.tele>0||/^(wind|crouch|set|charge)$/.test(q.state))))))return [...HOLDW[e.id],e];   // each announced blow says its answer and lights its button, not only the first
   if(!D.guard&&(e=L.find(q=>q.id==='guard'&&q.state==='wind')))return ['guard','GUARD HIS BLOW',e];
   if(!D.dash&&(e=L.find(q=>q.id==='heavy'&&(q.state==='wind'||q.state==='charge'))))return ['dash','DASH THROUGH HIM',e];
   if(!D.shound&&(e=L.find(q=>q.id==='shound')))return ['jump','JUMP OVER THE DOG',e];
@@ -146,6 +147,7 @@ function lesson(S,W){const P=S.P,D=W.done,L=S.E.filter(e=>!e.dead&&e.seen&&inPic
   if(!D.shoot&&(e=L[0])&&!(F.autoOn&&F.autoOn()))return ['shoot','SHOOT HIM',e];
   if(!D.walk&&S.time>.4)return ['walk',window.AVST&&AVST.live?'RUN DOWN THE STREET':'GO RIGHT',null];
   return null;}
+const HOLDW={rusher:['knife','PUNCH HIM'],guard:['guard','GUARD HIS BLOW'],heavy:['dash','DASH THROUGH HIM'],shound:['jump','JUMP OVER THE DOG'],sninja:['step','STEP ASIDE, THEN HIT']};
 const ANS={swing:['guard','GUARD HIS FIST'],charge:['dash','DASH THROUGH HIM'],pound:['jump','JUMP HIS SHOCK WAVE']};
 /* the boss: his own words lay over each other above his head; the same answers, one at a time, in the one place */
 function bossWord(S){const SB=F.SB,e=SB.on;if(!e||e.dead||S.boss!==e)return null;if(e.state==='sb_tel'){const a=ANS[e.atk];return [a[0],a[1],e,clamp(e.sbT/1.1,0,1)];}if(e.state==='stun')return ['hit','HE IS OPEN: SHOOT',e,clamp(1-e.sT/e.stun,0,1)];const f=SB.fx[SB.fx.length-1];return f&&!/!$/.test(f.t)?['','THAT HURT. '+f.t.replace(/^.*: /,'')+' NEXT TIME',null]:null;}
