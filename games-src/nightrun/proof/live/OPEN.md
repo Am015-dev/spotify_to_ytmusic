@@ -1,5 +1,5 @@
 # Open after NR-LIVE-2 (29 Dec): words of the judges | tried | next way
-1. OPEN "signs behind the enemies pull the eye off the fight" (judge 3: foes easier in the OLD street in 4 of 4 pairs, though they stand off 41 against 36 by number) | far air dark and cool, far lamps dimmed | no lit sign within 8 degrees of the place where foes fly (world.js, NR-STREET)
+1. OPEN "signs behind the enemies pull the eye off the fight" (judges 2 and 3: foes easier in the OLD street in 4 of 4 pairs, though they stand off 41 against 36 by number) | far air dark and cool, far lamps dimmed | no lit sign within 8 degrees of the place where foes fly (world.js, NR-STREET)
 2. TICKED red kept for danger: red and pink of the street turn amber or violet, on signs, walls, wet road and my ship (KEEP in `avenue-game.js`)
 3. OPEN "a fireball with a burning strip, no wing or hull" (judges 1 to 3) | solid sections in four, turning slowly, paint and hot edges, flame behind them | cause seen: the fire covers the wreck for its first .3 s and it is only 9 to 20 points wide: hold it larger, throw the wings out of the fire, less smoke
 4. OPEN "big gold ring with two yellow tubes. Pickup or foe?" | nothing | pick-up shape, NR-FOES
