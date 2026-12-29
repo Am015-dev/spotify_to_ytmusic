@@ -49,3 +49,5 @@
 .real #goods .chip,.real #pile{min-height:46px}@media(min-width:900px){.real body:not(.tall) #goods .chip,.real body:not(.tall) #pile{min-height:50px}}.real .plate em{line-height:1.12}.real .plate>b{margin-top:.15rem}
 @media(max-height:600px) and (orientation:landscape){.real #goods .tray{min-height:0;padding:0 .8rem}.real.real #goods .chip,.real.real #pile{min-height:44px}.real #goods .tray:before{inset:2px -2px}.real #say,.real .now #say{font-size:1.1rem;padding:.1em .4em}}
 @media(min-width:900px){.real .duo .plate em{min-height:0}.real .duo .plate em br{display:none}.real body:not(.tall) .duo .plate .pic:not(.ic){width:3.5rem!important}.real body:not(.tall) .duo #plates{grid-template-rows:repeat(2,minmax(0,1fr))}.real .duo .plate{min-height:0}}
+#app:has(~#win.result:not([hidden])) #goods{visibility:hidden}   /* the end board lies there */
+.real #win.result{--cross:#2a1408}
