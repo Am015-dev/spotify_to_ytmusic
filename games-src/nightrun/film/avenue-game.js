@@ -390,8 +390,8 @@ function gather(t,o){const{gl,s}=S,G=s.ga,B={ball:[],gem:[],puck:[]},F=[],D=[],e
      else for(let n=0;n<3;n++){const dir=(n+Math.floor(t/((e.spb||.5)*8)))%2?1:-1,y=GH/3*(n+(dir>0?u:1-u)),x=140+i*180;put(W3(x-20,y-dir*24),W3(x,y),.2,YE,2);put(W3(x+20,y-dir*24),W3(x,y),.2,YE,2);}}
    for(const z of e.bh)if(z.aim)warn(W3(z.x,z.y),W3(P.x,P.y),.7);
    if(h&&h.up){if(h.m==='back')round(o.x,o.y,o.r+22,BL,.7,h.sa-.94,6);else round(o.x,o.y,o.r+16,BL,.4);
-    for(const x of h.tg)if(!x.dead&&x.hp>0){put(W3(x.x,x.y),W3(o.x,o.y),.22,BL,2);round(x.x,x.y,30,x.bpOpen?YE:BL,.34);for(const s of[-1,1])put(W3(40,x.y+s*52),W3(330,x.y+s*52),.3,GR,2);}   /* between the two green lines my shots open it (60 to its side, bossplay.js) */
-    if(h.orb&&t>=h.orb.on-.8){const p=W3(h.orb.x,h.orb.y);body('ball',p,[0,1,0],.9,.9,.9,YE,6);lamp(p,[1,.8,.2],.9,5);if(!h.orb.back)round(P.x,P.y,56,YE,.16);}}}
+    for(const x of h.tg)if(!x.dead&&x.hp>0){put(W3(x.x,x.y),W3(o.x,o.y),.22,BL,2);round(x.x,x.y,30,x.bpOpen?YE:BL,.34);body('ball',W3(x.x,x.y),[0,1,0],1.5,1.5,1.5,x.bpOpen?YE:BL,6);lamp(W3(x.x,x.y),x.bpOpen?[1,.7,.1]:[.1,.5,1],.8,6);if(x===h.tg.find(o=>!o.dead&&o.hp>0)&&!e.shut(x.y))for(const s of[-1,1])put(W3(40,x.y+s*52),W3(330,x.y+s*52),.3,GR,2);}   /* between the two green lines my shots open the next one (60 to its side, bossplay.js); no green where the barrier burns */
+    if(h.orb&&t>=h.orb.on-.8){const p=W3(h.orb.x,h.orb.y);body('ball',p,[0,1,0],.9,.9,.9,YE,6);lamp(p,[1,.8,.2],.9,5);}}}
   for(const w of e.walls){if(w.warn>0)warn(W3(w.x,0),W3(w.x,GH));else if(w.gap){hot(W3(w.x,0),W3(w.x,w.gap.y-(w.gap.h||96)/2),.28);hot(W3(w.x,w.gap.y+(w.gap.h||96)/2),W3(w.x,GH),.28);}else hot(W3(w.x,0),W3(w.x,GH),.28);}
   if(e.col)rect(e.col.x-(e.col.w||30),0,e.col.x+(e.col.w||30),GH,e.col.fire>0);
   // light of my guns at the nose

@@ -143,12 +143,14 @@ BPL.resolve=(e,how)=>{const b=e.bp,g=b&&b.g;if(!g||!g.up)return;const s=BPL.stat
 /* test / assist hook: a player that does the thing (?bpauto=1 or BPL.auto = seconds of reaction) */
 BPL.solve=e=>BPL.resolve(e,'auto');
 /* where a player should be: the live node / medic (its row), or the far side of the turning shield (for bots and the aim assist) */
-BPL.target=()=>{const e=G.boss,g=e&&e.bp&&e.bp.g;if(!g||!g.up)return null;const x=g.tg.find(q=>!q.dead&&q.hp>0&&G.en.includes(q));if(x)return x;
+BPL.target=()=>{const e=BPL.e(),g=e&&e.bp&&e.bp.g;if(!g||!g.up)return null;const x=g.tg.find(q=>!q.dead&&q.hp>0&&G.en.includes(q));if(x)return x;
   if(g.m==='back'&&g.sy!=null){if(g.go==null||Math.abs(P.y-g.go)<30&&Math.abs(P.y-g.sy)<=110)g.go=g.sy<H/2?H-50:50;return{x:P.x,y:g.go};}return null;};   // one side until the shield has followed there, then across (it flipped at every crossing of the middle: nobody got past it)
 /* the word under a shielded boss in the deep view: what opens him, and which way */
+BPL.e=()=>G.boss||G.en.find(e=>e.type==='boss')||null;   // G.boss is hidden while the bars and words are drawn (pureboss.js)
+BPL.shut=y=>{const b=(BPL.e()||{}).bp||{},s=b.ar==='slab'&&b.arS;return!!(s&&s.on-G.t<.9&&G.t<s.off&&(s.top?y<s.h+20:y>H-s.h-20));};   // the barrier burns, or is about to, where I would have to go
 BPL.word=e=>{const g=e&&e.bp&&e.bp.g;if(!g||!g.up)return'';const go=y=>y<P.y?'\u25c4 GO LEFT':'GO RIGHT \u25ba';
   if(g.m==='emp')return P.emp>0?'SHIELD: PRESS EMP':'SHIELD: DASH AT IT';if(g.m==='parry')return'DASH WHEN THE ORB IS AT YOU';if(g.m==='back'){const t=BPL.target();return!t||Math.abs(P.y-t.y)<30?'STAY BESIDE THE SHIELD':go(t.y)+' OF THE SHIELD';}
-  const x=g.tg.find(q=>!q.dead&&q.hp>0);return!x?'':x.bpOpen?'NOW SHOOT IT':go(x.y)+(g.m==='medic'?': SHOOT THE MEDIC':': SHOOT THE NODE');};
+  const x=g.tg.find(q=>!q.dead&&q.hp>0);if(x&&BPL.shut(x.y))return'WAIT: THE BARRIER GOES OUT';return!x?'':x.bpOpen?'NOW SHOOT IT':go(x.y)+(g.m==='medic'?': SHOOT THE MEDIC':': SHOOT THE NODE');};
 BPL.front=()=>!!(window.PFAR&&PFAR()&&P.x>PMAXX()-60);   // deep field: the boss stands past where the ship can fly, a dash from the front edge at its height counts
 /* ---- every frame ---- */
 NR.on('tick',dt=>{if(!BPL.on)return;const e=G.boss;if(!e||!e.bp||e.dead){if(BPL.hz.length)BPL.hz=[];return;}const b=e.bp,g=b.g,t=G.t,s=BPL.stat(),sb=BT.spb||.5;
