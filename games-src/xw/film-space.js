@@ -90,7 +90,7 @@ function bake(){const M=MOODS[X.mood],S=V3.q==='low'?512:1024,up=V3.camera.aspec
   const r=V3.r,ot=r.getRenderTarget();rts.forEach((t,i)=>{u.lay.value=i;t.scissorTest=true;for(let k=0;k<4;k++){t.scissor.set(0,k*S/4,S,S/4);r.setRenderTarget(t);r.render(sc,cam);r.getContext().flush()}t.scissorTest=false});r.setRenderTarget(ot);m.dispose();pl.geometry.dispose();
   const b=bg.material.uniforms;b.a.value=rts[0].texture;b.b.value=rts[1].texture;b.c.value=rts[2].texture;b.core.value.copy(X.core);b.starC.value.set(M.sun);b.lift.value.set(M.sky).lerp(C(M.gas),.10).multiplyScalar(X.pass(11)?.8:0);{const R=1.15,a=up?[.22,-.975]:[.33,-.944],k=C2=>C2;b.wr.value=X.pass(11)&&X.opt('world')?R:0;b.airC.value.set(M.far).lerp(C(0x3f8cff),.55);/* its middle lies far below on the right: the star stands exactly on its edge */const t=V(0,0,0).addScaledVector(V(1,0,0),a[0]).addScaledVector(V(0,.418,-.909),a[1]);t.addScaledVector(X.core,-t.dot(X.core)).normalize();b.wc.value.copy(X.core).multiplyScalar(Math.cos(R)).addScaledVector(t,Math.sin(R)).normalize()}b.tight.value=up?1.9:1;if(X.yard)X.yard(M,up,X.core,rts[2].texture,V3.q==='low'?0:1);
   X.sun.color.set(M.sun);V3.key.color.set(M.sun);V3.hemi.color.set(M.cold);V3.hemi.groundColor.set(M.ramp[1]);if(X.L){X.L.cold.color.set(M.cold);X.L.warm.color.set(M.ramp[2])}
-  if(shapes)placeShapes(M,up);
+  if(shapes)placeShapes(M,up);X.farPlace(M,up);
   if(V3.gridMat)V3.gridMat.uniforms.ice.value.set(M.plate);X.makeEnv()}
 // ---- reflections: the same nebula all round, plus the sun as a hard warm lamp and one cold window opposite
 X.makeEnv=function(){if(!rts.length)return;const es=new THREE.Scene(),m=bgMat();m.uniforms.mid.value.set(0,0,0);['a','b','c'].forEach((k,i)=>m.uniforms[k].value=rts[i].texture);m.uniforms.k.value=1.5;
@@ -130,9 +130,10 @@ function makeDust(n){return points(n,R=>[-30+R()*150,14+R()*95,-20+R()*140,.25+R
 X.dm=new THREE.Vector2(1,.7);/* strength of lines and veil: blended in linear light on High, in screen light below */
 X.plate=function(){const g=new THREE.Group(),M=91.4,W0=MATX/10,O=7,sm=SEAM?[SEAM[0]/10,SEAM[1]/10]:[-1,-1],F=[0,1,2].map(()=>new THREE.Vector4(0,0,0,0));V3.matW=MATX;
   const m=V3.gridMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,side:THREE.DoubleSide,
-    uniforms:{c0:{value:C(0x1457d9)},c1:{value:C(0xd3182c)},c2:{value:C(0x16904a)},ed:{value:new THREE.Vector4(1,2,0,0)},W:{value:W0},sm:{value:new THREE.Vector2(...sm)},ice:{value:C(MOODS[X.mood].plate)},fp:{value:F},fc:{value:[C(0),C(0),C(0)]},dm:{value:X.dm},act:{value:V(0,0,0)}},
+    uniforms:{c0:{value:C(0x1457d9)},c1:{value:C(0xd3182c)},c2:{value:C(0x16904a)},ed:{value:new THREE.Vector4(1,2,0,0)},W:{value:W0},sm:{value:new THREE.Vector2(...sm)},ice:{value:C(MOODS[X.mood].plate)},fp:{value:F},fc:{value:[C(0),C(0),C(0)]},dm:{value:X.dm},act:{value:V(0,0,0)},...X.LU},
     vertexShader:'varying vec2 vP;void main(){vP=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader:`uniform vec3 c0,c1,c2,ice,fc[3];uniform vec4 ed,fp[3];uniform float W;uniform vec2 sm,dm;uniform vec3 act;varying vec2 vP;
+    fragmentShader:`uniform vec3 c0,c1,c2,ice,fc[3];uniform vec4 ed,fp[3];uniform float W;uniform vec2 sm,dm;uniform vec3 act;varying vec2 vP;${X.LG}
+      float hs(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}float ns(vec2 x){vec2 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}
       float ln(float v,float w){float d=abs(fract(v)-.5),f=fwidth(v);return 1.-smoothstep(w,w+f*1.25,.5-d);}
       float box(vec2 p,float a,float b){vec2 q=vec2(max(a-p.x,p.x-b),max(-p.y,p.y-91.4));return length(max(q,0.))+min(max(q.x,q.y),0.);}
       void main(){vec2 p=vP;float M=91.4;float d=sm.x>0.?min(box(p,0.,sm.x),box(p,sm.y,W)):box(p,0.,W);float fw=fwidth(d);float in1=1.-smoothstep(-fw,fw,d);
@@ -144,6 +145,8 @@ X.plate=function(){const g=new THREE.Group(),M=91.4,W0=MATX/10,O=7,sm=SEAM?[SEAM
         vec4 a=smoothstep(.34+fw*.5,.1,abs(vec4(p.y,M-p.y,p.x,W-p.x)-10.))*step(.5,ed)*in1;
         for(int i=0;i<4;i++){vec3 e=ed[i]<1.5?c0:ed[i]<2.5?c1:c2;c=mix(c,e*.8,a[i]*.7);}
         for(int i=0;i<3;i++){float r=length(p-fp[i].xy);c+=fc[i]*fp[i].w*(1./(1.+r*r*.035)+.0*r)*(.10+.55*g)*in1;}
+        // fine dust lies in the sheet: every lamp shows it, in torn shreds, strongest close by
+        {vec3 s=vec3(0.);for(int i=0;i<10;i++){if(i>=lpN)break;vec2 e=p-lpW[i].xy;float f=lpW[i].w/(lpW[i].w+dot(e,e)*1.1);s+=lpC[i]*f*f*f;}float du=ns(p*.17+3.)*.55+ns(p*.45)*.3+ns(p*1.3)*.15;c+=s*(.022+.27*smoothstep(.40,.80,du)+.10*g)*in1;}
         gl_FragColor=vec4(c*dm.x,in1*dm.y);
         #include <colorspace_fragment>
       }`});m.extensions={derivatives:true};
@@ -153,12 +156,12 @@ X.aim=function(){const k=V3.key,c=MATX/20;k.target.position.set(c,0,MID);k.posit
 // ---- rocks hang IN the sheet: every rock is pulled into the exact outline the rules measure (rockPoly), drawn as a thin warm line; the upper half is flat enough for ships, the lower half goes on below
 const GET=['getX','getY','getZ','getW'];
 const polyR=(o,P)=>a=>{const dx=Math.cos(a),dy=Math.sin(a);let m=0;for(let i=0;i<P.length;i++){const p=P[i],q=P[(i+1)%P.length],px=p.x-o.x,py=p.y-o.y,ex=q.x-p.x,ey=q.y-p.y,D=dx*ey-dy*ex;if(Math.abs(D)<1e-9)continue;const t=(px*ey-py*ex)/D,u=(px*dy-py*dx)/D;if(t>0&&u>=0&&u<=1)m=Math.max(m,t)}return m/10};
-X.rock=function(m,o){const g=new THREE.Group(),N=48,sil=new Float32Array(N),R=polyR(o,rockPoly(o)),parts=[];m.position.set(0,0,0);m.rotation.y=o.rot||0;m.updateMatrixWorld(true);
+X.rock=function(m,o){m=X.recut(m,o);const g=new THREE.Group(),N=48,sil=new Float32Array(N),R=polyR(o,rockPoly(o)),parts=[];m.position.set(0,0,0);m.rotation.y=o.rot||0;m.updateMatrixWorld(true);
   const bx=new THREE.Box3().setFromObject(m),c=bx.getCenter(V(0,0,0)),hh=(bx.max.y-bx.min.y)/2||1,ang=(x,z)=>((Math.atan2(-z,x)/6.28318+1)%1)*N;
   m.traverse(x=>{if(!x.isMesh)return;const src=x.geometry,geo=new THREE.BufferGeometry();if(src.index)geo.setIndex(src.index);for(const k in src.attributes){const A=src.attributes[k],f=new Float32Array(A.count*A.itemSize);for(let i=0;i<A.count;i++)for(let j=0;j<A.itemSize;j++)f[i*A.itemSize+j]=A[GET[j]](i);geo.setAttribute(k,new THREE.BufferAttribute(f,A.itemSize))}
     geo.applyMatrix4(x.matrixWorld);geo.translate(-c.x,-c.y+hh*.12,-c.z);parts.push([geo,x.material]);const P=geo.attributes.position;for(let i=0;i<P.count;i++){const a=Math.floor(ang(P.getX(i),P.getZ(i)))%N,d=Math.hypot(P.getX(i),P.getZ(i));if(d>sil[a])sil[a]=d}});
   let mx=0;sil.forEach(v=>mx=Math.max(mx,v));const S=sil.map((v,i)=>Math.max(mx*.35,(sil[(i+N-1)%N]+2*v+sil[(i+1)%N])/4)),mean=S3(o.r)*.8;
-  for(const [geo,mat] of parts){const P=geo.attributes.position,n=geo.attributes.normal;for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i),a=ang(x,z),i0=Math.floor(a)%N,f=a-Math.floor(a),k=R(a/N*6.28318)/(S[i0]*(1-f)+S[(i0+1)%N]*f),ky=(y>0?1.6:mean*1.2)/hh;
+  for(const [geo,mat] of parts){const P=geo.attributes.position,n=geo.attributes.normal;for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i),a=ang(x,z),i0=Math.floor(a)%N,f=a-Math.floor(a),k=R(a/N*6.28318)/(S[i0]*(1-f)+S[(i0+1)%N]*f),ky=(y>0?2.2:mean*1.2)/hh;
       P.setXYZ(i,x*k,y*ky+(y>0?.35*Math.min(1,y*ky*4):0)/* above the arcs, which lie at .3 */,z*k)}/* the light still sees the round stone: its own directions stay */
     geo.computeBoundingSphere();const q=new THREE.Mesh(geo,stone(mat));q.castShadow=q.receiveShadow=true;g.add(q)}
   g.position.copy(W(o.x,o.y,.12));return g};
@@ -182,29 +185,30 @@ const ST2=new Map();function stone(m){if(!ST2.has(m)){const c=m.clone(),P=n=>X.p
   c.onBeforeCompile=h=>{h.vertexShader='varying vec3 vRo,vUp;\n'+h.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvRo=position+modelMatrix[3].xyz*.37;vUp=normal;');
    h.fragmentShader='varying vec3 vRo,vUp;vec2 rG;float rBowl,rFine;'+NOISE.replace('float h3(','float h3(')+`
    // bowls: the nearest place in every cell of a grid, x = height, y = how deep inside
-   vec2 crat(vec3 p){vec3 i=floor(p-.5),f=p-i;vec2 o=vec2(0.);for(int k=0;k<8;k++){vec3 g=vec3(float(k&1),float((k>>1)&1),float(k>>2)),c=g+.5+(vec3(h3(i+g),h3(i+g+17.3),h3(i+g+41.7))-.5)*.55;float r=.22+.36*h3(i+g+5.1)*h3(i+g+63.),d=length(f-c)/r;o.x+=r*(d<1.?(d*d-1.)*.55:0.)+r*.24*exp(-pow((d-1.05)*3.6,2.));o.y=max(o.y,1.-smoothstep(.2,1.,d));}return o;}\nfloat RH(vec3 p,float fw){return crat(p*.36).x*2.6+crat(p*.95+9.).x*.85*(1.-smoothstep(.25,.7,fw))+(vn(p*.7)-.5)*.9+(vn(p*2.9)-.5)*.16;}\n`+h.fragmentShader
+   vec2 crat(vec3 p){vec3 i=floor(p-.5),f=p-i;vec2 o=vec2(0.);for(int k=0;k<8;k++){vec3 g=vec3(float(k&1),float((k>>1)&1),float(k>>2)),c=g+.5+(vec3(h3(i+g),h3(i+g+17.3),h3(i+g+41.7))-.5)*.55;float r=.22+.36*h3(i+g+5.1)*h3(i+g+63.),d=length(f-c)/r;o.x+=r*(d<1.?(d*d-1.)*.55:0.)+r*.24*exp(-pow((d-1.05)*3.6,2.));o.y=max(o.y,1.-smoothstep(.2,1.,d));}return o;}\nfloat crk(vec3 p){return 1.-smoothstep(.0,.045,abs(vn(p*.62+3.)-.5+(vn(p*2.3)-.5)*.16));}
+   float RH(vec3 p,float fw){float l=dot(p,vec3(.32,1.05,.21))*1.7+vn(p*.55)*2.2,s=fract(l);return (smoothstep(.0,.22,s)-smoothstep(.55,1.,s))*.05-crk(p)*.07+crat(p*.62+9.).x*.30*(1.-smoothstep(.25,.7,fw))+(vn(p*1.1)-.5)*.22+(vn(p*3.7)-.5)*.13*(1.-smoothstep(.15,.5,fw));}\n`+h.fragmentShader
    .replace('#include <color_fragment>',`#include <color_fragment>
-   {float fw=length(fwidth(vRo)),fi=1.-smoothstep(.10,.35,fw);vec2 a=crat(vRo*.36),b=crat(vRo*.95+9.);float n1=fb(vRo*.55,4),n2=vn(vRo*3.1),n4=mix(.5,vn(vRo*11.),fi);rFine=n4;rBowl=max(a.y,b.y*.7);
+   {float fw=length(fwidth(vRo)),fi=1.-smoothstep(.10,.35,fw);vec2 a=vec2(0.),b=crat(vRo*.62+9.);float ck=crk(vRo);float n1=fb(vRo*.55,4),n2=vn(vRo*3.1),n4=mix(.5,vn(vRo*11.),fi);rFine=n4;rBowl=max(a.y,b.y*.7);
    float h0=RH(vRo,fw);rG=vec2(RH(vRo+dFdx(vRo),fw)-h0,RH(vRo+dFdy(vRo),fw)-h0);
    float lum=dot(diffuseColor.rgb,vec3(.3,.6,.1));vec3 s=mix(vec3(.105,.088,.078),vec3(.215,.165,.125),smoothstep(.32,.66,n1));s=mix(s,vec3(.075,.082,.098),smoothstep(.5,.72,vn(vRo*.8+30.)));s*=.80+.8*n2*n4;
-   diffuseColor.rgb=mix(vec3(.15,.125,.108),mix(s,diffuseColor.rgb*.55,.12)*(.85+.5*min(lum,.6)),${P(2)});
+   diffuseColor.rgb=mix(vec3(.15,.125,.108),mix(s,diffuseColor.rgb*.42,.45)*(.80+.5*min(lum,.6))*(1.-.62*ck),${P(2)});
    float du=smoothstep(.35,.95,vUp.y*.75+rBowl*.35+(n2-.5)*.7);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.235,.205,.18)*(.8+.4*n4),du*.5*${P(2)});diffuseColor.rgb*=1.-.40*rBowl*(1.-du*.5)*${P(5)};}`)
    .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
    {vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),r1=cross(sy,normal),r2=cross(normal,sx);float det=dot(sx,r1);vec3 gr=sign(det)*(rG.x*r1+rG.y*r2);normal=normalize(abs(det)*normal-gr*.72*${P(3)});}`)
    .replace('#include <roughnessmap_fragment>',`float roughnessFactor=mix(.6,.80+.2*rFine,${P(4)});`)
    .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
    {float e=1.-abs(dot(normal,normalize(vViewPosition)));totalEmissiveRadiance+=diffuseColor.rgb*vec3(.24,.32,.44)*.30+diffuseColor.rgb*vec3(.5,.8,1.2)*smoothstep(.45,1.,e)*1.3*${P(10)};}`)};
-  c.customProgramCacheKey=()=>'xwf-stone2';ST2.set(m,c)}return ST2.get(m)}
+  c.customProgramCacheKey=()=>'xwf-stone2';ST2.set(m,X.lit(c))}return ST2.get(m)}
 let peb=null,gid=null,line=null,lid=null;
 function places(){gid=V3.gid;const R=rng(41),P=(G&&G.rocks||[]).filter(o=>!o.sat);
   // a dark lid inside every rock: no arc or line on the sheet can shine through its cracks
   {const f=[];for(const o of P)if(!o.wreck&&!o.deb){const Q=rockPoly(o),c=W(o.x,o.y,.36),q=p=>W(o.x+(p.x-o.x)*.95,o.y+(p.y-o.y)*.95,.36);Q.forEach((p,i)=>f.push(...c,...q(p),...q(Q[(i+1)%Q.length])))}
     if(lid){V3.mat.remove(lid);lid.geometry.dispose()}const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(f,3));lid=new THREE.Mesh(lg,X.dk||(X.dk=new THREE.MeshBasicMaterial({color:0x0b0807,side:THREE.DoubleSide})));lid.frustumCulled=false;V3.mat.add(lid)}
   const v=[],k=[],w=.16;for(const o of P){const Q=rockPoly(o),n=Q.length,c=Q.reduce((a,q)=>({x:a.x+q.x/n,y:a.y+q.y/n}),{x:0,y:0}),out=(q,d)=>{const l=Math.hypot(q.x-c.x,q.y-c.y);return W(q.x+(q.x-c.x)/l*d*10,q.y+(q.y-c.y)/l*d*10,.09)};
-    for(let i=0;i<n;i++){const a=Q[i],b=Q[(i+1)%n];for(const [d0,d1,k0,k1] of [[-w*.4,w*.6,1,1],[w*.6,.8,.16,0]]){const A=out(a,d0),B2=out(b,d0),D=out(b,d1),E=out(a,d1);v.push(...A,...B2,...D,...A,...D,...E);k.push(k0,k0,k1,k0,k1,k1)}/* fine dust round every rock: the star shines through it, strongest on the far side from the eye of the star */if(X.pass(7)){const l0=V3.post?1:.45,l=(q)=>{const x=q.x-c.x,y=q.y-c.y,n=Math.hypot(x,y)||1;return l0*(.10+.42*Math.max(0,(x/n*X.sun.dir.x-y/n*X.sun.dir.z)/Math.hypot(X.sun.dir.x,X.sun.dir.z)))},la=l(a),lb=l(b),A=out(a,.1),B2=out(b,.1),M1=out(a,1.1),M2=out(b,1.1),D=out(b,3.4),E=out(a,3.4);v.push(...A,...B2,...M2,...A,...M2,...M1,...M1,...M2,...D,...M1,...D,...E);k.push(la,lb,lb*.42,la,lb*.42,la*.42,la*.42,lb*.42,0,la*.42,0,0)}}}
+    for(let i=0;i<n;i++){const a=Q[i],b=Q[(i+1)%n];for(const [d0,d1,k0,k1] of [[-w*.4,w*.6,1,1],[w*.6,.8,.16,0]]){const A=out(a,d0),B2=out(b,d0),D=out(b,d1),E=out(a,d1);v.push(...A,...B2,...D,...A,...D,...E);k.push(k0,k0,k1,k0,k1,k1)}/* fine dust round every rock: the star shines through it, strongest on the far side from the eye of the star */if(X.pass(7)){const l0=V3.post?1:.45,l=(q)=>{const x=q.x-c.x,y=q.y-c.y,n=Math.hypot(x,y)||1;return l0*(.01+.40*Math.max(0,(x/n*X.sun.dir.x-y/n*X.sun.dir.z)/Math.hypot(X.sun.dir.x,X.sun.dir.z)))},la=l(a),lb=l(b),A=out(a,.1),B2=out(b,.1),M1=out(a,1.1),M2=out(b,1.1),D=out(b,3.4),E=out(a,3.4);v.push(...A,...B2,...M2,...A,...M2,...M1,...M1,...M2,...D,...M1,...D,...E);k.push(la,lb,lb*.42,la,lb*.42,la*.42,la*.42,lb*.42,0,la*.42,0,0)}}}
   if(line){V3.mat.remove(line);line.geometry.dispose()}const lg3=new THREE.BufferGeometry();lg3.setAttribute('position',new THREE.Float32BufferAttribute(v,3));lg3.setAttribute('color',new THREE.Float32BufferAttribute(k.flatMap(x=>[x,x*.7,x*.42]),3));
-  line=new THREE.Mesh(lg3,X.lm||(X.lm=new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:.17,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,toneMapped:false})));line.renderOrder=-1;line.frustumCulled=false;V3.mat.add(line);
-  if(!peb){peb=new THREE.InstancedMesh(rockGeo(1,9,1,null),new THREE.MeshStandardMaterial({color:0x8a7566,roughness:1,metalness:0,envMapIntensity:.2,flatShading:true}),120);peb.frustumCulled=false;V3.scene.add(peb)}
+  line=new THREE.Mesh(lg3,X.lm||(X.lm=new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:.11,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,toneMapped:false})));line.renderOrder=-1;line.frustumCulled=false;V3.mat.add(line);
+  if(!peb){peb=new THREE.InstancedMesh(rockGeo(1,9,1,null),X.lit(new THREE.MeshStandardMaterial({color:0x8a7566,roughness:1,metalness:0,envMapIntensity:.2,flatShading:true})),120);peb.frustumCulled=false;V3.scene.add(peb)}
   const o3=new THREE.Object3D();let n=0;for(const o of P)for(let i=0;i<9&&n<120;i++){const a=R()*6.283,r=(o.wreck?5:S3(o.r))*(.75+R()*.42),s=.1+R()*R()*.42,p=W(o.x,o.y,-1.2-R()*3.4);o3.position.set(p.x+Math.cos(a)*r,p.y,p.z+Math.sin(a)*r);o3.rotation.set(R()*6,R()*6,R()*6);o3.scale.set(s,s*.7,s*.85);o3.updateMatrix();peb.setMatrixAt(n++,o3.matrix)}
   peb.count=n;peb.instanceMatrix.needsUpdate=true}
 // ---- guides keep their meaning, in the bright partner of today's dark ink
@@ -221,6 +225,7 @@ const INK={0x24324f:0xcfe6ff,0x0a7a3c:0x35e07c,0xc3142a:0xff4a52,0xe08a00:0xffb5
 const FL=[];
 X.flash=function(x,z,col,pw,t){const n=FL.filter(f=>t-f.t<1&&f.full).length,calm=reduceMotion(),full=n<2;FL.push({x,z,c:C(col),p:pw*(full?1:.3)*(calm?.3:1),t,full});if(FL.length>12)FL.shift();V3.flashT=Math.max(V3.flashT||0,.01)};
 const fade=(f,t)=>{const k=(t-f.t)/.7;return k<0||k>1?0:f.p*Math.pow(1-k,1.6)};
+X.fl=t=>FL.map(f=>({x:f.x,z:f.z,c:f.c,k:fade(f,t)})).sort((a,b)=>b.k-a.k).slice(1,4);/* the strongest one is the point light itself */
 X.light=function(x,z,t){const M=MOODS[X.mood],l=Math.hypot(...M.at),w=Math.max(0,Math.min(1,.5+((x-MID)*M.at[0]-(z-MID)*M.at[1])/l/110))/* 1 on the side of the glow */,a=C(M.cold).multiplyScalar(.10*(1-w)).add(C(M.ramp[2]).multiplyScalar(.14*w));
   for(const f of FL){const k=fade(f,t);if(k)a.add(f.c.clone().multiplyScalar(k/(1+((x-f.x)**2+(z-f.z)**2)*.03)))}return {r:a.r,g:a.g,b:a.b}};
 // ---- the guard of the loop: one unfinished picture on the card at most, ten a second at rest, none on a hidden page, fewer points and then a lower level when it stays slow
@@ -239,11 +244,12 @@ window.addEventListener('pagehide',()=>{if(!V3.r||GD.left)return;GD.left=true;tr
 window.addEventListener('pageshow',e=>{if(e.persisted&&GD.left)location.reload()});
 // ---- hooks called from three3d.js
 X.begin=function(sc,rim,rim2){V3.r.domElement.addEventListener('webglcontextrestored',()=>{baked='';GD.sync=null});V3.r.setClearColor(0x05070f,1);V3.r.toneMappingExposure=1.05;V3.key.intensity=X.sun.power;rim.intensity=.4;rim.position.set(MID-40,-30,MID-60);rim2.intensity=.7;rim2.position.set(MID+90,62,MID+40);X.L={warm:rim,cold:rim2};
-  bg=new THREE.Mesh(new THREE.SphereGeometry(4000,24,16),bgMat());bg.position.set(MID,0,MID);bg.frustumCulled=false;bg.renderOrder=-10;sc.add(bg);stars=makeStars();stars.renderOrder=-9;sc.add(stars);dust=makeDust(70);dust.renderOrder=4;sc.add(dust);if(X.opt('haze')&&X.pass(11)){shapes=new THREE.Mesh(new THREE.BufferGeometry(),new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,toneMapped:false}));shapes.frustumCulled=false;shapes.renderOrder=-8;sc.add(shapes)}
+  bg=new THREE.Mesh(new THREE.SphereGeometry(4000,24,16),bgMat());bg.position.set(MID,0,MID);bg.frustumCulled=false;bg.renderOrder=-10;sc.add(bg);stars=makeStars();stars.renderOrder=-9;sc.add(stars);dust=makeDust(70);dust.renderOrder=4;sc.add(dust);if(X.opt('haze')&&X.pass(11)){shapes=new THREE.Mesh(new THREE.BufferGeometry(),new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false/* its mist cut a hole into the cruiser's fire */,toneMapped:false}));shapes.frustumCulled=false;shapes.renderOrder=-8;sc.add(shapes)}
+  X.farBegin(sc);
   const im=under=new THREE.InstancedMesh(rockGeo(1,5,2,null),new THREE.MeshStandardMaterial({color:0x3a3230,roughness:1,metalness:0,envMapIntensity:.25,flatShading:true}),64),R=rng(77),o=new THREE.Object3D();
   for(let i=0;i<64;i++){const y=-30-R()*110,s=.12+R()*R()*.5;o.position.set(MID+(R()-.5)*(190-y),y,MID+(R()-.5)*(150-y));o.rotation.set(R()*6,R()*6,R()*6);o.scale.set(s,s*(.6+R()*.4),s*(.7+R()*.5));o.updateMatrix();im.setMatrixAt(i,o.matrix)}im.frustumCulled=false;sc.add(im);X.aim()};
 X.quality=function(ql){X.fan=V3.post?.7:1.7;X.dm.set(V3.post?.85:.44,V3.post?.5:.46);const lo=ql==='low';V3.hemi.intensity=lo?1.1:.13;bg.material.uniforms.two.value=lo?0:1;bg.material.uniforms.sat.value=V3.post?1.08:1.22;bg.material.uniforms.toe.value=V3.post?.035:.1;bg.material.uniforms.k.value=V3.post?.72:.75;if(!V3.post&&X.opt('deep')){bg.material.uniforms.toe.value=.2;bg.material.uniforms.k.value=.27}if(!X.pass(1)){V3.r.toneMapping=THREE.NoToneMapping;V3.key.intensity=1.6;V3.hemi.intensity=2.4}if(!X.pass(6))V3.key.castShadow=false;dust.visible=!lo;shadowPl&&(shadowPl.visible=!lo);const pr=V3.r.getPixelRatio();stars.material.uniforms.pr.value=dust.material.uniforms.pr.value=pr;X.mood=moodNow();bake()};
-X.tick=function(t,reduce){if(!X.print&&V3.mat)for(const o of V3.mat.children)if(o!==V3.plate&&o.material&&o.material.isMeshBasicMaterial&&o.material.map){X.print=o;o.material.blending=THREE.AdditiveBlending;o.material.opacity=.02}/* the owner's floor painting stays: a breath of light on the sheet */
+X.tick=function(t,reduce){X.lamps(t);if(!X.print&&V3.mat)for(const o of V3.mat.children)if(o!==V3.plate&&o.material&&o.material.isMeshBasicMaterial&&o.material.map){X.print=o;o.material.blending=THREE.AdditiveBlending;o.material.opacity=.02}/* the owner's floor painting stays: a breath of light on the sheet */
   const m=moodNow();X.mood=m;bake();/* works only when mood, level or upright/wide changed */
   if(V3.gid!==gid&&G)places();
   {const a=V3.gridMat.uniforms.act.value,id=G&&(G.phase!=='plan'&&G.cur||typeof UI!=='undefined'&&UI.sel),m=id&&V3.ships[id];if(m&&m.visible){a.x=m.position.x;a.y=91.4-m.position.z}a.z+=((m&&m.visible?1:0)-a.z)*(reduce?1:.12)}
