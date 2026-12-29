@@ -39,5 +39,6 @@ const SAY = (() => {
       default: return '';
     }
   }
-  return { set, event, PLAN, AFTER, NAME, ACT, EVENT };
+  const plans = L => L.length === 1 ? L[0].k ? `${NAME[L[0].who]} plans to ${ACT[L[0].k].name.toLowerCase()}.` : `${NAME[L[0].who]} ${L[0].draw ? 'draws cards.' : 'hides a plan.'}` : 'Plans: ' + L.map(x => `${NAME[x.who]} ${x.k ? ACT[x.k].name.toLowerCase() : x.draw ? 'none' : 'hidden'}`).join(', ') + '.';   // what the rivals laid, in one sentence
+  return { set, event, plans, PLAN, AFTER, NAME, ACT, EVENT };
 })();
