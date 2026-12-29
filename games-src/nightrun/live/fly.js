@@ -1,6 +1,6 @@
 /* Nightrun live, the test page: my ship flown by hand through the lit avenue. Finger or mouse: the ship follows it; arrows or WASD; space or a second finger = dash.
    No enemies and no shots here: those belong to the game (nightrun-distance.md).
-   ?t=12 a still at that second, on its own way | ?stat=1 numbers | ?k=.7 size of the picture | ?ms=4 samples | ?n=1024 size of the surfaces | ?step=N, ?pass=N the twelve passes */
+   ?t=12 a still at that second, on its own way | ?stat=1 numbers | ?k=.7 size of the picture | ?ms=4 samples | ?n=1024 size of the surfaces | ?air=1 cars in the air too (the game has none: a player takes them for foes) | ?step=N, ?pass=N the twelve passes */
 (async () => {
   const Q = new URLSearchParams(location.search), q = (n, d) => Q.get(n) === null ? d : +Q.get(n), c = document.getElementById('c'), note = document.getElementById('n'), L = window.LIVE, still = Q.get('t') !== null;
   const fail = e => { document.title = 'error'; note.textContent = 'This device cannot show the street: ' + (e.message || e).slice(0, 200); console.error(e.message || e); };
@@ -9,7 +9,7 @@
     const fit = () => { const r = q('dpr', Math.min(devicePixelRatio || 1, 3)); c.width = Math.round(innerWidth * r); c.height = Math.round(innerHeight * r); }; fit(); addEventListener('resize', fit);
     const T0 = performance.now(), w = L.world(gl), surf = await L.surf(gl, { n: q('n', 640) }), light = await L.light(gl, w); if (L.things) await L.things(w); L.start(gl, w, surf, light, { scale: q('k', .62), samples: q('ms', 4) });
     // my ship out of its plates; nose along +z
-    const ship = PLATED.build ? PLATED.build('ship') : PLATED.get(gl, 'ship'); L.mover('ship', ship.v, 9, { pal: new Float32Array([.040, .036, .085, .075, .075, .09, .19, .185, .185, .035, .035, .04, .02, .022, .03, .9, 3.2, 5, 9, 4.2, 1.7, 6, 1, .4, .30, .06, .02, .03, .03, .03, .14, .11, .12, 3, .8, .2]) });
+    const ship = PLATED.build ? PLATED.build('ship') : PLATED.get(gl, 'ship'); L.mover('ship', ship.v, 9, { pal: new Float32Array([.040, .036, .085, .075, .075, .09, .070, .074, .088, .035, .035, .04, .02, .022, .03, .9, 3.2, 5, 9, 4.2, 1.7, 6, 1, .4, .30, .06, .02, .03, .03, .03, .14, .11, .12, 3, .8, .2]) });
     await L.cars(gl);
     note.textContent = 'Hold and move: the ship follows'; setTimeout(() => note.style.opacity = 0, 3500); const built = performance.now() - T0;
     // where everything is at second t, traffic too: a pure function, so that a still can be drawn again
@@ -23,12 +23,12 @@
     let cam = null;
     const view = (dt) => { const tall = c.width < c.height, D = tall ? 25 : 17, goal = [S.x * .80, S.y + (tall ? 5.2 : 3.4), S.z - D], look = [S.x * .55, S.y + (tall ? 3.0 : 2.2), S.z + 60]; if (!cam || still) cam = { eye: goal, at: look, roll: 0 }; const k = 1 - Math.exp(-dt * 9); for (let i = 0; i < 2; i++) { cam.eye[i] += (goal[i] - cam.eye[i]) * k; cam.at[i] += (look[i] - cam.at[i]) * k; } cam.eye[2] = goal[2] - (S.speed - 34) * .05; cam.at[2] = look[2]; cam.roll += (S.vx * .010 - cam.roll) * (still ? 1 : k); return cam; };
     const picture = (dt, keep) => { const C = view(dt), t = S.t, tall = c.width < c.height; if (still) { S.bank = -S.vx * .062; S.pitch = S.vy * .022; } const me = mat([S.x, S.y, S.z], S.vx * .012, S.pitch, S.bank), movers = [{ kind: 'ship', m: me, size: 5 }], lines = [], lamps = [];
-      const heat = 1 + (S.speed - 34) * .02, e = pt(me, [-6.5, 0, 0]); lamps.push({ p: e, c: [60 * heat, 28 * heat, 10 * heat], r: 42 }); for (const s of [-1, 1]) { const a = pt(me, [-5, .08, s * 1.68]), f = Math.sin(t * 61 + s) * .15 + 1; lines.push({ a, b: pt(me, [-5 - 3.2 * heat * f, .08, s * 1.68]), w: .36, c: [9, 6.6, 4.6], jet: 1 }, { a, b: pt(me, [-5 - 8.5 * heat * f, .08, s * 1.68]), w: .62, c: [2.2, .95, .34], jet: 1 }, { a, b: a, w: 1.5, c: [.20, .085, .03] }); }
-      const run = L.traffic(w, S.z, t, C.eye[2], true), cars = run.list; lines.push(...run.lines);
+      const heat = 1 + (S.speed - 34) * .02, e = pt(me, [-6.5, 0, 0]); lamps.push({ p: e, c: [60 * heat, 28 * heat, 10 * heat], r: 42 }); for (const s of [-1, 1]) { const a = pt(me, [-5, .08, s * 1.68]), f = Math.sin(t * 61 + s) * .15 + 1; lines.push({ a, b: pt(me, [-5 - 3.2 * heat * f, .08, s * 1.68]), w: .36, c: [9, 6.6, 4.6], jet: 1 }, { a, b: pt(me, [-5 - 6.5 * heat * f, .08, s * 1.68]), w: .60, c: [4.2, 1.8, .6], jet: 1 }, { a, b: a, w: 1.5, c: [.20, .085, .03] }); } { const a = pt(me, [-5.3, 0, 0]); lines.push({ a, b: pt(me, [-9.5 * heat, 0, 0]), w: .5, c: [.9, 1.9, 3.4], jet: 1 }); }
+      const run = L.traffic(w, S.z, t, C.eye[2], q('air', 0) > 0), cars = run.list; lines.push(...run.lines);
       run.near.slice(0, 3).forEach(o => lamps.push({ p: pt(o.m, [3.8, .7, 0]), c: [5, 4.4, 3.4], r: 13 }));
       // rain: threads that belong to places in the air, longer the faster we are
       for (let i = 0; i < 150; i++) { const X = (hash(i) - .5) * 26 + S.x * .8, y = ((hash(i + 200) * 22 - t * 17) % 22 + 22) % 22 + C.eye[1] - 10, span = 46, z = C.eye[2] + 1.5 + (((hash(i + 400) * span - C.eye[2]) % span) + span) % span; lines.push({ a: [X, y, z], b: [X, y - .55, z + .55 * S.speed / 34], w: .010, c: [.10, .11, .13] }); }
-      const up = [Math.sin(C.roll), Math.cos(C.roll), 0]; return L.draw({ eye: C.eye, at: C.at, up, fov: (tall ? 66 : 50) + (S.speed - 34) * .28, t, blur: q('blur', .22), lamps, lines, cars, keep }, movers); };
+      const up = [Math.sin(C.roll), Math.cos(C.roll), 0]; return L.draw({ eye: C.eye, at: C.at, up, fov: (tall ? 66 : 50) + (S.speed - 34) * .28, t, bend: [q('bend', .00048) * (Math.sin(S.z * .0052) + .55 * Math.sin(S.z * .0021 + 2)), 45], blur: q('blur', .22), lamps, lines, cars, keep }, movers); };
     const show = st => { const s = document.getElementById('s'); s.textContent = `calls ${st.calls} (mirror ${st.mirror})\ntriangles ${Math.round(st.tris / 1000)}k\n${L.S.W} x ${L.S.H}\nbuilt in ${Math.round(built)} ms`; };
     window.PAGE = { S, gl, built, still: (t, warm = 1) => { cam = null; L.S.old = null; for (let i = warm; i >= 0; i--) { auto(t - i / 30); picture(1 / 30); } return { ...L.S.stat, W: L.S.W, H: L.S.H, built }; }, step, picture, auto };
     if (still) { const st = PAGE.still(q('t', 0)); if (Q.get('stat')) show(st); note.remove(); document.title = 'done'; return; }
