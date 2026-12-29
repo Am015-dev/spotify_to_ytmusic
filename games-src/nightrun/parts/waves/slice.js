@@ -43,10 +43,12 @@ const SL=window.SL={
     if(f[0]==='B'){e.ldr=1;e.score=200;e.bty=1;}
     if(f[0]==='L'){e.ldr=1;e.el=1;this.st.lead=e;}
     if(o&&o.dec==='power'&&R[0]==='turret'){const p={t:'pw',k:PW.pick(),x:f[1]*W-70,y:f[2]*H,vx:-14,vy:0,bob:0,slp:1};G.pk.push(p);this.st.pk=p;}},
+  /* the far field (AL.FAR) is wide and shows who comes: a small group brings one more drone, never a nearer one */
+  more(g){if(!(window.AL&&AL.FAR)||g[1].length>3||g[1].some(f=>f[0]==='K'||f[0]==='B'))return g;return[g[0],g[1].concat([['P',.66,g[1][0][2]<.5?.85:.15]]),g[2]];},
   /* every beat: groups whose bar has come enter one foe per beat */
   beat(i){const S=this.st,L=this.T[ST.n];if(!L||ST.over)return;
     const bar=Math.floor(i/4)-S.off;
-    while(S.gi<L.g.length&&L.g[S.gi][0]<=bar&&i%4===0){const g=L.g[S.gi++],bq=WV.bopen(g[1].length);g[1].forEach((f,k)=>S.q.push({b:i+k,f,o:g[2],first:k===0,bq}));}
+    while(S.gi<L.g.length&&L.g[S.gi][0]<=bar&&i%4===0){const g=this.more(L.g[S.gi++]),bq=WV.bopen(g[1].length);g[1].forEach((f,k)=>S.q.push({b:i+k,f,o:g[2],first:k===0,bq}));}
     if(S.gi>=L.g.length&&L.loop&&bar>=L.loop[1]){S.gi=L.g.findIndex(g=>g[0]>=L.loop[0]);S.off+=L.loop[1]-L.loop[0];}
     let on=0;for(const e of G.en)if(e.type!=='boss'&&e.hp>0&&!e.dead)on++;
     for(let k=S.q.length-1;k>=0;k--){const q=S.q[k];if(q.b>i)continue;if(on>=this.CAP){q.b=i+1;continue;}on++;S.q.splice(k,1);
