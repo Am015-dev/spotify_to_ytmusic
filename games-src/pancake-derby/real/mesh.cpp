@@ -17,7 +17,7 @@ void put(const std::string &name, Scene &S, const Scene &round, bool front) {   
 #pragma omp parallel for schedule(dynamic, 64)
     for (int j = 0; j < m; j++) { int i = ord[j]; const Part &p = S.parts[part[i]]; V x = S.P[i], q = S.Q[i], N = S.N[i]; Mat M = paint(p, q, N, norm(nl[i]), x);
         if (M.diel) {   // syrup: the cake under it, seen through what lies above
-            int w = (int)((p.seed - .4f) / 1.7f + .5f); Part c = P_(w > 4 ? WAFFLE : CAKE, hex(WHO[w].pale), hex(WHO[w].fried), p.seed); c.k[0] = R0; c.k[1] = H0; float d = w > 4 ? waffD(q, p.seed) : cakeD(q, p.seed); V under = paint(c, q, N, norm(nl[i]), x).base; M.base = under * vexp(-M.absorb * clampf(d * 1.7f, .02f, .10f)) * 1.15f + vexp(-M.absorb * .06f) * .10f; M.rough = .30f; M.coat = 1; M.tr = .45f; }
+            int w = (int)((p.seed - .4f) / 1.7f + .5f); Part c = P_(w > 4 ? WAFFLE : CAKE, hex(WHO[w].pale), hex(WHO[w].fried), p.seed); c.k[0] = R0; c.k[1] = H0; float d = w > 4 ? waffD(q, p.seed) : cakeD(q, p.seed); V under = paint(c, q, N, norm(nl[i]), x).base; M.base = under * vexp(-M.absorb * clampf(d * 2.4f, .03f, .13f)) * 1.25f + vexp(-M.absorb * .12f) * .16f; M.rough = .30f; M.coat = 1; M.tr = .45f; }
         if (p.mat == ICING) M.base = p.col;
         Rng r{(uint64_t)i * 7919 + 13}; r.next(); int hit = 0; const int K = 64; for (int k = 0; k < K; k++) { V d = dirIn(N, sqrtf(1 - r.f()), 1, r.f()); Hit h; h.t = 1.1f; hit += round.ray(x + N * .006f, d, h, [&](const Part &) { return true; }); }
         for (int k = 0; k < 3; k++) { pos[j * 3 + k] = lrintf(clampf(x[k], -2.7f, 2.7f) * 4000); b[j * 9 + k] = (uint8_t)(int8_t)(lrintf(clampf(M.n[k], -1, 1) * 63) * 2); b[j * 9 + 4 + k] = lrintf(sqrtf(clampf(M.base[k])) * 127) * 2; }
@@ -31,6 +31,6 @@ int main(int, char **a) {
     out = fopen(a[1], "wb"); HK = 1.85f; const char *N = "UFL"; const int PO[3] = {STAND, RIDE, LOAD};
     for (int w = 0; w < 7; w++) { std::string id = std::to_string(w);
         for (int k = 0; k < 3; k++) { Scene S, R; PARTS = 0; figure(S, w, PO[k]); PARTS = 6; HK = 2.6f; figure(R, w, PO[k]); HK = 1.85f; PARTS = 7; R.build(); put(id + N[k], S, R, true); }
-        HK = 1.8f; Scene T; topping(T, w, M4(), w * 1.7f + .4f); Scene R = T; R.build(); put(id + "T", T, R, true); HK = 1.85f; }
+        HK = 1.45f; Scene T; topping(T, w, M4(), w * 1.7f + .4f); Scene R = T; R.build(); put(id + "T", T, R, true); HK = 1.85f; }
     { Scene S; HK = 1.5f; S.shape([](V h) { float d = ell(h, V(.105f, .10f, .09f)); d = smin(d, caps(h, {0, -.09f, 0}, {0, -.03f, 0}, .058f, .058f), .04f); return smin(d, caps(h, {-.03f, .03f, .02f}, {-.085f, .10f, .05f}, .038f, .034f), .02f) + .008f * noise(h * 14); }, V(-.2f), V(.2f), .015f, P_(DOUGH, V(1), V(.45f), 1)); put("hand", S, S, false); }
     { Scene S; HK = 1.2f; shoe(S, 5, {0, 0, 0}, 0, 0); for (auto &p : S.parts) if (p.mat == SHOE) p.col = V(1); put("shoe", S, S, false); } printf("}\n"); fclose(out); }
