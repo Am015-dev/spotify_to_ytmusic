@@ -361,7 +361,7 @@ function shipMesh(s){const g=new THREE.Group();const b=S3(B(s));const fc=sideCol
   const shield=new THREE.Mesh(new THREE.SphereGeometry(1,40,24),shieldMat());shield.scale.set(b*1.05,b*.7,b*1.05);shield.position.y=3.6;shield.renderOrder=5;g.add(shield);
   // twins of one side carry a number on the hull
   const tw=G.ships.filter(o=>o.side===s.side&&o.type===s.type);if(tw.length>1){const n=tw.indexOf(s)+1;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:canvasTex(64,64,x=>{x.fillStyle='#fff';x.beginPath();x.arc(32,32,30,0,7);x.fill();x.fillStyle='#10131f';x.font='800 46px "Exo 2",sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(n,32,35)}),depthTest:false,toneMapped:false}));sp.renderOrder=6;mdl.add(sp);sp.scale.setScalar(2/mdl.scale.x);sp.position.set(-1/mdl.scale.x,.8/mdl.scale.x,0)}
-  g.userData={half:Math.max(sz.x,sz.z)/2,mdl,shield,pick,rim,blob,bob:Math.random()*6,sel:0};return g}
+  g.userData={half:Math.max(sz.x,sz.z)/2,mdl,shield,pick,rim,blob,bob:Math.random()*6,sel:0};if(fs&&XWF.ring)XWF.ring(g.userData,g,mdl.glowC);return g}
 // ---- asteroids: an icosphere displaced by fbm with sculpted impact craters (bowls with raised rims), keeping the rule footprint; PBR rock ----
 function mergeVerts(g){const P=g.attributes.position;const map=new Map(),pos=[],idx=[];for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i);const key=Math.round(x*1e4)+','+Math.round(y*1e4)+','+Math.round(z*1e4);let k=map.get(key);if(k===undefined){k=pos.length/3;map.set(key,k);pos.push(x,y,z)}idx.push(k)}
   const o=new THREE.BufferGeometry();o.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));o.setIndex(idx);return o}
@@ -590,10 +590,10 @@ function makePortraits(){if(!V3.on||V3.portraitsDone)return;V3.portraitsDone=tru
   // ship art for the pilot cards (one per model and faction colour set)
   V3.art={};const scam=new THREE.PerspectiveCamera(28,1,.1,80);scam.position.set(4.2,3.4,8.2);scam.lookAt(0,-.2,0);
   const todo=[];for(const t in SHIPS){const T=SHIPS[t];if(T.tok)continue;for(const col of [0,1])todo.push([t,col]);if(Object.values(PILOTS).some(P=>P.ship===t&&P.fac===2))todo.push([t,2])}
-  const next=()=>{const it=todo.shift();if(!it){if(typeof renderRoster==='function')try{renderRoster()}catch(e){}return}const [t,col]=it;const T=SHIPS[t];try{const m=(MODELS[T.model]||MODELS.lance)(FACCOL[col]);const bb=new THREE.Box3().setFromObject(m);const sz=bb.getSize(new THREE.Vector3()).length();m.scale.setScalar(5.2/sz);const ct=new THREE.Box3().setFromObject(m).getCenter(new THREE.Vector3());m.position.sub(ct);m.rotation.y=.35;
+  const next=()=>{const it=todo.shift();if(!it){if(typeof renderRoster==='function')try{renderRoster()}catch(e){}return}const [t,col]=it;const T=SHIPS[t];try{const m=XWF.near&&XWF.ship&&XWF.ship(t,{side:col})||(MODELS[T.model]||MODELS.lance)(FACCOL[col]);/* a hull without a painted card shows the very ship of the board */const bb=new THREE.Box3().setFromObject(m);const sz=bb.getSize(new THREE.Vector3()).length();m.scale.setScalar(5.2/sz);const ct=new THREE.Box3().setFromObject(m).getCenter(new THREE.Vector3());m.position.sub(ct);m.rotation.y=.35;
       V3.art[t+':'+col]=portrait(m,scam,160)}catch(e){}setTimeout(next,16)};
   if(!V3.soft||V3.pinned)setTimeout(next,200)}
-function shipArt(s){const k=s&&V3.art?V3.art[s.type+':'+FACTIONS[facOf(s)].col]:null;return k||null}
+function shipArt(s){const k=s&&V3.art?V3.art[s.type+':'+(XWF.near?sideIx(s.side):FACTIONS[facOf(s)].col)]||V3.art[s.type+':'+FACTIONS[facOf(s)].col]:null;return k||null}
 // ---- animation loop ----
 const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 const _v=new THREE.Vector3();
@@ -602,7 +602,7 @@ function loop3D(now){(PH?PH.raf:requestAnimationFrame)(loop3D);if(!V3.on||XWF.on
   for(let i=V3.later.length-1;i>=0;i--){if(now>=V3.later[i].t){const f=V3.later[i].fn;V3.later.splice(i,1);try{f()}catch(e){}}}
   const cur=G&&G.cur,sel=typeof UI!=='undefined'?UI.sel:null;let nMove=0,easing=false;
   // a miniature never gets shorter than about 50 px (80 on a laptop; owner 28 Dec: 84 and 116 looked huge on the map, a big hull a quarter more), however far the camera is; its base keeps the true size
-  const pxu=(V3.h||600)/(2*Math.max(1,V3.camera.position.distanceTo(_v.set(V3.cam.tx,0,V3.cam.tz)))*Math.tan(V3.camera.fov*Math.PI/360)),mini=(U,s)=>Math.max(1,Math.min(3.4,(innerWidth>=1200?80:50)*(s&&s.base==='L'?1.25:1)/(pxu*2*U.half)));
+  const nr=XWF.near&&XWF.near.on,pxu=(V3.h||600)/(2*Math.max(1,nr?V3.cam.dist:V3.camera.position.distanceTo(_v.set(V3.cam.tx,0,V3.cam.tz)))*Math.tan((nr?26:V3.camera.fov)*Math.PI/360)),mini=(U,s)=>Math.max(1,Math.min(3.4,(innerWidth>=1200?80:50)*(s&&s.base==='L'?1.25:1)/(pxu*2*U.half)));
   // ships never lie over each other: two that stand close share the space between them, so the enlarged miniatures stop halfway (never smaller than the printed base)
   if(G)for(const s of G.ships){const m=V3.ships[s.id];if(!m||!s.alive)continue;const b=S3(B(s));let free=1e9;for(const o of G.ships){const n=V3.ships[o.id];if(o===s||!o.alive||!n)continue;free=Math.min(free,Math.hypot(m.position.x-n.position.x,m.position.z-n.position.z)*b/(b+S3(B(o)))*.96)}m.userData.free=Math.max(b*.48,free)}
   for(const id in V3.ships){const m=V3.ships[id],a=V3.anim[id];const s=G?ship(id):null;const U=m.userData;// G is null in an online lobby between battles
@@ -632,13 +632,14 @@ function loop3D(now){(PH?PH.raf:requestAnimationFrame)(loop3D);if(!V3.on||XWF.on
   if(V3.flashT>0){V3.flashT=Math.max(0,V3.flashT-dt*2.2);V3.flashL.intensity=V3.flashT*V3.flashT*2400}else V3.flashL.intensity=0;
   V3.shake=reduce?0:Math.max(0,V3.shake-dt*2);const sx=(Math.random()-.5)*V3.shake,sy=(Math.random()-.5)*V3.shake;
   if(V3.debugCam){V3.camera.position.copy(V3.debugCam.pos);V3.camera.lookAt(V3.debugCam.look)}
+  else if(XWF.near&&XWF.near.place(now));
   else if(V3.ez){const e=V3.ez,k=Math.min(1,(now-e.t0)/e.dur),q=ease(k);const C={};for(const n of ['yaw','pitch','dist','tx','tz'])C[n]=e.from[n]+(V3.cam[n]-e.from[n])*q;placeCam(sx,sy,C);if(k>=1)V3.ez=null}
   else placeCam(sx,sy);
-  if(XWF.act)XWF.act.tick(now,t,reduce);if(XWF.on)XWF.tick(t,reduce);
+  if(XWF.act)XWF.act.tick(now,t,reduce);if(XWF.on){if(XWF.rings)XWF.rings();XWF.tick(t,reduce)}
   renderFrame();if(XWF.on)XWF.drawn();
   // what the player should see smoothly: ship moves, bolts and explosions, delayed hits, camera glides and drags, shake, flash, the speed test
   const anyAnim=Object.keys(V3.anim).length>0;
-  V3.busy=!!(XWF.act&&XWF.act.busy||anyAnim||easing||V3.fxq.length||V3.later.length||V3.ez||V3.drag||V3.shake>0||V3.flashT>0||PH&&PH.testing);
+  V3.busy=!!(XWF.act&&XWF.act.busy||XWF.near&&XWF.near.on||anyAnim||easing||V3.fxq.length||V3.later.length||V3.ez||V3.drag||V3.shake>0||V3.flashT>0||PH&&PH.testing);
   engineBed(nMove>0);
   const low=document.documentElement.classList.contains('bf')&&V3.view==='top',L=[];
   if(low)placePlates(now);else for(const s of (G?G.ships:[])){const el=V3.labels[s.id],m=V3.ships[s.id];if(el&&m&&s.alive){placeEl(el,m.position.clone().add(new THREE.Vector3(0,8.4,0)));if(el.style.display!=='none')L.push({el,x:parseFloat(el.style.left),y:parseFloat(el.style.top),w:el.offsetWidth,h:el.offsetHeight})}}
