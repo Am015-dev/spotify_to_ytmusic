@@ -28,12 +28,12 @@ window.PDG = (function () { 'use strict';
       else if (e.e === 'move') { if (e.why === 'die' && e.carries.length) tell(W.say({ e: 'carry', who: e.who, carries: e.carries })); await TB.move(e); alive(g); if (e.why === 'crumbs' && was.track) { var u = TB.track().find(function (q) { return q.indexOf(e.who) >= 0; }); if (u && u.length > e.carries.length + 1) { pop('under the pile', beside(TB.head(e.who))); await rest(900, g); } } H.track = TB.track(); D.draw(H, false); }
       else if (e.e === 'napkin') { tell(t); var p = TB.at(e.at, .8); p = beside(p); pop(e.owner ? W.P(e.owner) + '\u2019s napkin: +1' : 'Your napkin: +1', p, 'good'); await rest(550, g); await fly(p, place(e.owner), '<i class="c1"></i>+1'); alive(g); }
       else if (e.e === 'pay' && e.why === 'napkin') { H.p[e.seat].coins = e.coins; PDS.play('coin'); D.draw(H, false); document.querySelector('[data-seat="' + e.seat + '"]').classList.add('hit'); }
-      else if (e.e === 'cross') { tell(t); PDS.play('bell'); await rest(1100, g); var f = lead(H.track); if (e.way === 'finish' && f !== e.who) { tell('Watch ' + W.R(f) + ' win, riding on ' + W.R(e.who) + '!'); await rest(1300, g); } }
+      else if (e.e === 'cross') { tell(t); PDS.play('bell'); var f = lead(H.track); if (e.way !== 'finish') { await rest(1100, g); continue; } document.body.dataset.fin = '1'; TB.mood((function (o) { o[f] = 'up'; return o; })({})); await TB.near(17, 2); alive(g); PDS.play('win'); TB.party(17, W.RACER[f].c); var c = document.createElement('div'); c.className = 'champ'; c.innerHTML = W.img(f) + '<b>' + W.R(f) + ' wins the race!</b>' + (f !== e.who ? '<small>It sits on top of ' + W.R(e.who) + ', so it is ahead.</small>' : ''); $('#pops').appendChild(c); try { await rest(2600, g); } finally { c.remove(); } await TB.near(17, 1); }
       alive(g);
     }
     if (ev.some(function (e) { return e.e === 'shake'; })) { await TB.keep(); alive(g); var l = lead(H.track); if (l !== before) { TB.mood((function (o) { o[l] = 'up'; o[before] = 'down'; return o; })({})); if (!ev.some(function (e) { return e.e === 'cross'; })) { var q = H.track.find(function (q) { return q.indexOf(l) >= 0; }), under = q.slice(0, q.indexOf(l)).replace(/[56]/g, '').slice(-1), mineToo = H.p[0].tickets.some(function (t) { return t.c === l; }); pop(W.R(l) + ' leads now' + (under ? ', on ' + W.R(+under) : '') + (mineToo ? ': your bet' : ''), beside(TB.head(l)), mineToo ? 'good' : ''); } } }
   }
-  function lastRun(ev) { var s = ev.find(function (e) { return e.e === 'shake'; }), m = ev.find(function (e) { return e.e === 'move'; }); return s && m ? 'Leg over. Last run: ' + W.R(m.who) + ' ' + s.n + (s.seat ? ', shaken by ' + W.P(s.seat) : ', shaken by you') : ''; }
+  function lastRun(ev) { var s = ev.find(function (e) { return e.e === 'shake'; }), m = ev.find(function (e) { return e.e === 'move'; }); return s && m ? 'Leg over. Last run: ' + W.R(m.who) + ' ' + s.n : ''; }
   function backs(H) { TB.mine(H.p[0].tickets.map(function (t) { return t.c; })); }   // my racers glow at their feet
   async function act(x) {
     var g = gen, was = JSON.parse(JSON.stringify(G)), me = G.turn === 0; if (me) D.did(); my = false; busy = true; TB.light([]); if (me) TB.speed = PDT.speed(); D.set('act');
@@ -92,6 +92,6 @@ window.PDG = (function () { 'use strict';
   function begin(o) { stop(); cfg = o; G = E.newGame({ seats: o.seats, seed: o.seed }); sum = G.p.map(function () { return { ticket: 0, nap: 0, race: 0 }; }); save(); table(); }
   function resume() { var s = saved(); if (!s) return; stop(); G = s.G; cfg = s.cfg; sum = s.sum; table(); }
   async function table() { var g = gen; document.body.dataset.scr = 'play'; D.set('act'); D.line(''); D.draw(G, false); TB.sync(G); backs(G); TB.speed = PDT.speed(); if (cfg.first) { await PDF.stage(Math.min(4, G.leg)); if (g !== gen) return; } next(g); }
-  function stop() { gen++; undo = null; D.undo(false); seen = []; my = false; busy = false; PDC.shut('left'); TB.drop(); TB.light([]); TB.ghost(); TB.mine(); }
+  function stop() { delete document.body.dataset.fin; gen++; undo = null; D.undo(false); seen = []; my = false; busy = false; PDC.shut('left'); TB.drop(); TB.light([]); TB.ghost(); TB.mine(); }
   return { begin: begin, resume: resume, stop: stop, saved: saved, wire: wire, G: function () { return G; }, cfg: function () { return cfg; }, mine: function () { return my && !PDC.isOpen(); } };
 })();

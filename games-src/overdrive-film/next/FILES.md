@@ -31,6 +31,7 @@ Split 29 Dec: the old 45-race-town.js (121 KB) is now two files; they share name
 | 45-race-world.js | 61 | circuits: footbridges, stands and flags (`crowd`, `stands_`), road material (rubber, joints, shade, tyre marks), smoke, clouds and skies, airship and the large things (`KIND`), `Bricks`; `road late`, the wrap of drawTraffic |
 | 46-hud.js | 19 | AT MOST THREE THINGS on the screen beside the buttons: place, speed with boost, ONE line of news at the upper edge |
 | 47-feel.js | 42 | FEEL: every thing the car does or touches is felt differently, in picture, sound and speed; the first ten seconds of a race have one great moment; rivals can be pushed off and make mistakes  |
+| 47-pays.js | 7 | PAYS: inside line, slipstream, box and hits pay a push or a boost and say so; the one-line hints of the first race. `?pays=0` = without it |
 | 48-race-tidy.js | 4 | RACE TIDY: no text over another text, a button or a card |
 | 50-cars.js | 29 | CARS: every car, traffic car and boat of the game in real plastic |
 | 52-real-cars.js | 22 | REAL CARS: my car, rivals, traffic as real toy bricks photographed as if they were large |
@@ -64,6 +65,6 @@ Split 29 Dec: the old 45-race-town.js (121 KB) is now two files; they share name
 | 98-start.js | 11 | START (28 Dec, owner's laptop: 15.4 s until the menu, and he waits again at 80 %) |
 | 99-carcheck.js | 6 | CARCHECK (28 Dec: on the owner's iPhone his own car was not drawn, no error; no machine here did that) |
 
-Tools: town-shoot.cjs (pictures at a metre of the lap), feel-strip.cjs (8 pictures while driving: straight, slide, start ...), town-check.cjs (laps by robot, houses in the way, cost), town-tris.cjs (triangles by name), near-buttons.cjs (rivals under a button), live-race-same.cjs (rules untouched).
+Tools: fun-skill.cjs (what each skill is worth in seconds a lap), fun-lines.cjs (what a new player reads, second by second), town-shoot.cjs (pictures at a metre of the lap), feel-strip.cjs (8 pictures while driving: straight, slide, start ...), town-check.cjs (laps by robot, houses in the way, cost), town-tris.cjs (triangles by name), near-buttons.cjs (rivals under a button), live-race-same.cjs (rules untouched).
 
 Checks of the way in the city: `way-check.cjs` (all pointers agree, way back, name plate), `sign-check.cjs` (place signs over the goal), `way-shoot.cjs` (pictures).

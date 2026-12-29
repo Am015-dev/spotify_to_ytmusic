@@ -2,7 +2,7 @@
 const FIRST = (() => {
   const E = CREngine, ST = [
     { name: 'Plan and grab', goal: 'Hold 2 pieces of loot', test: F => F.loot >= 2, show: F => `You hold ${F.sum} crumbs.` },
-    { name: 'Corks and tunnels', goal: 'Hit a rival with Pop or Shove', tag: 'Hit a rival', test: F => F.hits > 0, show: F => F.hits ? `You hit ${F.hits} time${F.hits === 1 ? '' : 's'} this round.` : 'You hit nobody: they had moved away.' },
+    { name: 'Corks and tunnels', goal: 'Hit a rival with Pop or Shove', tag: 'Hit a rival', test: F => F.hits > 0, show: F => F.hits ? `Your Pops and Shoves this round: ${F.hits} hit${F.hits === 1 ? '' : 's'}.` : 'You hit nobody: they had moved away.' },
     { name: 'The Inspector', goal: 'Take no ticket this round', tag: 'Take no ticket', test: F => !F.tix, show: F => F.tix ? `You took ${F.tix} ticket${F.tix === 1 ? '' : 's'}.` : 'You took no ticket.' },
     { name: 'Two rounds on your own', goal: 'Most crumbs after round 5' }];
   const INTRO = [
