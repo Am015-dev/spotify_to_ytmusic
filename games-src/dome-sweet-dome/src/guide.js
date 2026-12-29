@@ -1,6 +1,6 @@
 // guide.js: the first game in four stages (DSDGuide). A whole real game; only the deal is a kept one. One bubble when something is met for the first time.
 window.DSDGuide = (function () { 'use strict';
-var H = DSDShow, W = DSDWords, SEED = 15248, RULES = ['present', 'whipround'], $ = function (s) { return document.querySelector(s); }, kept = {}, press = null, AIM = { 1: 42, 3: 38 };
+var H = DSDShow, W = DSDWords, SEED = 205238, RULES = ['present', 'whipround'], $ = function (s) { return document.querySelector(s); }, kept = {}, press = null, AIM = { 1: 42, 3: 38 };
 var ST = { 1: ['Fill the dome', 'You have three turns. Get 42 people under your dome.', 'Everybody starts with 30. Most people at the end wins.'], 2: ['Dinner is served', 'Lose nobody at Dinner Time.', 'Dinner costs one meal for every building you have.'], 3: ['Help arrives', 'Still have 38 people after the first helper.', 'Helpers mean well. Everybody loses people. Nobody knows which one comes.'], 4: ['To the end', 'Have the most people when the first dome is empty.', 'More bad cards join every round. Tap the dark board to see them.'] };
 function start() { DSDGame.start({ seats: 4, level: 'easy', seed: SEED, rules: RULES, first: { stage: 1, seen: {}, ate: 0 } }); }
 function sheet(html, ok) { return new Promise(function (go) { DSDTitle.win(html, 'stagew'); press = function (v) { press = null; DSDTitle.shut(1); go(v); }; if (H.isFast) press(ok); }); }

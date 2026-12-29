@@ -17,7 +17,7 @@ async function loop(me) {
   }
 }
 function mine() { var G = S.G, L = E.legal(G, 0), q = G.p[0].ask; if (S.plan !== null && q.k === 'build') { var x = L.find(function (y) { return y.a === 'build' && y.c === S.plan; }); S.plan = null; if (x) return Promise.resolve(x); } S.plan = null;
-  if (q.k === 'discard') { var t = G.p[0].q[G.p[0].q.length - 1], n = t && t.d[0] === 'discard' && t.w === q.w ? t.d[1] + 1 : 1; if (n >= G.p[0].hand.length && L.every(function (y) { return y.a === 'discard'; })) { H.say('Your last plans are thrown away.'); return H.wait(900).then(function () { return L[0]; }); } } // nothing to choose: all of them go
+  if (q.k === 'discard') { var t = G.p[0].q[G.p[0].q.length - 1], n = t && t.d[0] === 'discard' && t.w === q.w ? t.d[1] + 1 : 1; if (n >= G.p[0].hand.length && L.every(function (y) { return y.a === 'discard'; })) { H.say('Thrown away: ' + G.p[0].hand.map(function (c) { return E.K[G.k[c]].name; }).join(', ') + '.'); return H.wait(900).then(function () { return L[0]; }); } } // nothing to choose: all of them go
   if (q.k === 'order' && q.of.every(function (o) { return o.w === q.of[0].w; })) return Promise.resolve(L[0]);   // the same house twice: nothing to choose
   return new Promise(function (ok) { DSDHand.ask(q, L, function (x) { if (x.plan !== undefined) { S.plan = x.plan; x = { a: 'act', act: 'build' }; } if (window.DSDGuide) DSDGuide.quiet(); H.answered(q.k); ok(x); }); if (window.DSDGuide && S.first) DSDGuide.ask(S, q); }); }
 function stop() { run++; S = API.S = null; DSDHand.clear(); document.body.classList.remove('play'); }

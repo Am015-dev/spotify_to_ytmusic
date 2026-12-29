@@ -83,10 +83,11 @@ if(uRealA.x>.01){ vec2 P=(cameraPosition+(vec4(-vViewPosition,0.)*viewMatrix).xy
 
   /* ---- finish: the edges run past, the car and the road ahead stay sharp; shade turns violet, light warm ---- */
   const uF = FX.uniforms.uRealF = { value: new THREE.Vector4(1, 1, .60, 0) }; { const m = FX.material; m.uniforms.uRealF = uF; let s = m.fragmentShader;
-    s = need(s, 'uniform float uExp;', 'uniform float uExp;uniform vec4 uRealF;'); s = need(s, 'vec2 d=vUv-vec2(.5,.47);', 'vec2 d=vUv-vec2(.5,mix(.47,uRealF.z,uRealF.x));');
+    FX.uniforms.uPunch = { value: 0 }; /* set by 45-race-town.js */
+    s = need(s, 'uniform float uExp;', 'uniform float uExp;uniform float uPunch;uniform vec4 uRealF;'); s = need(s, 'vec2 d=vUv-vec2(.5,.47);', 'vec2 d=vUv-vec2(.5,mix(.47,uRealF.z,uRealF.x));');
     s = need(s, 'float ab=(', `if(uRealF.x>.01){vec2 rc=(vUv-vec2(.5,.44))/vec2(.36,.17);k=uRealF.w*smoothstep(.10,.50,length(d*vec2(1.,.8)))*smoothstep(.55,3.2,length(rc))*mix(1.,.35,smoothstep(.02,.22,d.y));}float ab=(`); s = need(s, 'for(int i=0;i<TAPS;i++){', 'for(int i=0;i<10;i++){'); s = need(s, 'col+=vec3(texture2D(tDiffuse,uv+o).r,texture2D(tDiffuse,uv).g,texture2D(tDiffuse,uv-o).b);}col/=float(TAPS);', 'col+=texture2D(tDiffuse,uv).rgb;}col/=10.;');
     s = need(s, 'float t=float(i)/float(TAPS-1);', 'float t=(float(i)+uRealF.x*(h(vUv*vec2(913.,1571.))-.5)*.9)/9.;');
-    s = need(s, 'col=pow(max(mix(vec3(fl),col,1.24),0.),vec3(1./2.2));', 'col=max(mix(vec3(fl),col,1.24),0.);col*=mix(vec3(1.),mix(vec3(.97,.95,1.20),vec3(1.09,1.,.86),smoothstep(.0,.42,fl)),uRealF.y);col=mix(col,col*col*(3.-2.*col),.42*uRealF.y);col*=1.-uRealF.y*.36*smoothstep(.55,1.25,length((vUv-vec2(.5,.52))*vec2(1.,1.15))*1.7);col=pow(col,vec3(1./2.2));'); m.fragmentShader = s; m.needsUpdate = true; }
+    s = need(s, 'col=pow(max(mix(vec3(fl),col,1.24),0.),vec3(1./2.2));', 'col=max(mix(vec3(fl),col,1.24+.10*uPunch),0.);/* uPunch = a race by day: cleaner white, less violet in the shade, less dark at the rim */col*=mix(vec3(1.),mix(vec3(.97,.95,1.20),vec3(1.09,1.,.86),smoothstep(.0,.42,fl)),uRealF.y*(1.-.55*uPunch));col=mix(col,col*col*(3.-2.*col),(.42+.18*uPunch)*uRealF.y);col*=1.-uRealF.y*(.36-.20*uPunch)*smoothstep(.55,1.25,length((vUv-vec2(.5,.52))*vec2(1.,1.15))*1.7);col=pow(col,vec3(1./2.2));'); m.fragmentShader = s; m.needsUpdate = true; }
 
   /* ---- camera: a longer lens further back and lower. Runs after 36-drive.js and gives the camera back to it before the next picture ---- */
   const still = matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 1;
