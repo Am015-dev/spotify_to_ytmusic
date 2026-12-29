@@ -159,3 +159,26 @@ NEWCOMERS PLAY as in the eighth set; then `clockwork-cadets/proof/live-2/OPEN.md
 `dome-sweet-dome/proof/faults/OPEN.md` 1 (one stretch = ONE picture with one sum), 3, 5, 6, 4, 7, 8. 2: "Helper" is OUR name for the card: decide a better word, action unchanged, keep one list of the old and new word in the report. Then the two worst of the old list (houses that cover each other, scaffold in the snow).
 ## PART RUMPUS-5 (rumpus-cup, page rumpus-lamp)
 `rumpus-cup/proof/newcomer/OPEN.md` 2 to 11 in that order; 1 only as a switch that is OFF by default (`?hand=1`: my own hand turns the cards), prepared for the owner's yes, with pictures of both ways side by side.
+
+# Twelfth set, 07:05 UTC. Same rules as before. Three judges at most; not better after two tries = another way, not another number.
+Nightrun, judge pictures: the page opened from a file draws MY SHIP BLACK (its map does not load); take pictures over http (a small server) or the judge marks a fault that no player sees. If your check needs the file way, repair that first.
+## PART NR-LIVE-6 (nightrun flight, `?sky=live`, source files only)
+`nightrun/proof/live/OPEN.md`: every OPEN and HALF line, REPORT-5's worst first. Plus the two numbers play-judge has red: first danger 3 s or more after the first foe is seen (2.5 now), hulls over each other at most 5 % of the looks (40 % seen once). Plus the file way of the ship (above).
+## PART NR-FIGHTS-3 (nightrun on foot, source files only)
+`nightrun/proof/foot-shot/OPEN.md` 2 (fall: recorded knock-out until the hips are at .5 m, then the muscles), 3, 1, 6, 5; then `nightrun/proof/distance/OPEN-fights.md` 1, 2, 4, 6. Owner: "npc and main character move like spaghetti".
+## PART OD-TRACKS-6 (overdrive-film/next, source files only)
+`overdrive-film/next/proof/game/OPEN.md` 5 (rival never under the buttons), 4 (shadow of the flying car, a ramp with thickness), 2, 1, 3, 6, 7. Triangles may not grow.
+## PART OD-CITY-6 (overdrive-film/next, source files only)
+`overdrive-film/next/proof/live/OPEN.md` 2, 3, 6 (the way: one source, one arrow, always clear what next), then the goal line that touches the Garage sign on the phone (hud: one of them gives way), then 1 (window frames and ledges near the road), 5, 4, 7, 8, 9.
+## PART PANCAKE-4 (pancake-derby, test page only)
+`pancake-derby/proof/live/OPEN.md` from the top; newcomers as in the eighth set. Rules unchanged.
+## PART NEBULA-4 (nebula-aces, test page only)
+Newest OPEN.md under `xw/proof` (or where round 3 put it), from the top; newcomers as in the eighth set. Rules unchanged.
+
+# Thirteenth set, 07:15 UTC. Same rules as before. Three judges at most; not better after two tries = another way, not another number.
+## PART RUMPUS-6 (rumpus-cup, page rumpus-lamp)
+`rumpus-cup/proof/newcomer/OPEN.md` 3, 2, 4, 5, 6, 7, 8, 9, 10, 11. Fewer words, not more: a line that two judges did not believe or understand goes out, its place takes what was SEEN. Line 1 stays a switch, OFF.
+## PART HOARD-6 (hoardbreakers, page hoardbreakers-new)
+`hoardbreakers/proof/live/OPEN.md` 2 by the way not tried (push neighbours apart when drawing, fade what stands before a figure), 3, 5, 7, 6, 8, 9, 12 (at most 70 drawings a picture). 4: rules stay, warn when the companion is low. 1 rests. Run touch.js after every change of the camera.
+## PART NR-FOES-6 (nightrun flight, source files only)
+`nightrun/proof/distance/OPEN.md` from the top, newest report REPORT-flight-5.md. First what the PLAYER does in a stage: three stages in a row must ask for three different answers of the thumb (dodge, wait, stand in the way, fly through, chase), shown in strips of 8 with no words in the picture to a fresh judge: "what must I do now?". Not another tuning of foe size.

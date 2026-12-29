@@ -28,7 +28,8 @@ const FILMV=window.FILMV=(()=>{
   F.busy=()=>{if(!sync)return false;if(gl.getSyncParameter(sync,gl.SYNC_STATUS)!==gl.SIGNALED)return true;gl.deleteSync(sync);sync=null;return false;};
   F.sent=down=>{if(PIN>=0)return;const s=sync=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);gl.flush();setTimeout(()=>{if(document.hidden)return;if(sync!==s||!F.busy()){late=0;return;}if(++late>1){late=0;down(250);}},250);};
   F.want=()=>Q.has('look')?Q.get('look')!=='classic':SET.look!=='classic'&&!mem.slow;
-  F.load=0;F.wants=()=>!!AVE&&!AVE.OLD&&F.want()&&!F.why&&!lost;   // is the new flight coming? (art/preload.js waits for it instead of for the flat pictures)
+  F.load=0;if(AVE&&mem.slow){mem.slow=0;save(MEM,mem);}   // saved by an older version after ONE slow picture: the owner then saw the old game for good
+  F.wants=()=>!!AVE&&!AVE.OLD&&F.want()&&!F.why&&!lost;   // is the new flight coming? (art/preload.js waits for it instead of for the flat pictures)
   const drop=why=>{F.on=F.live=false;document.documentElement.classList.remove('aveF');F.why=why||'';F.C=F.A=null;if(c)c.remove();if(gl){const x=gl.getExtension('WEBGL_lose_context');if(x)x.loseContext();}c=gl=sync=null;F.lent=0;F.lk='';late=0;};
   function boot(){booting=0;if(F.on||F.away||document.hidden||!F.want()||lost)return;port=wcv!==cv;tall=port||!!AVE;U=tall?402/H:1440/W;
     c=document.createElement('canvas');c.id='film';lay();[c.width,c.height]=capped(cv.width*BOX[2],cv.height*BOX[3]);F.menu=false;
@@ -38,14 +39,14 @@ const FILMV=window.FILMV=(()=>{
     // three parts: the city, then (?sky=avenue: spread over many short steps, F.load = 0..1 for the loading screen) programs and ships, then the actors and the trial picture
     const fail=e=>{F.C=null;console.warn('film look: '+e.message);lost=9;drop('no film look here');};
     try{F.C=CITY.make(gl,Object.assign({mood:MOOD.get(G.di)||'bank',quality:PIN>=0?PIN:mem.q||(AVE&&port?AVE.PHONE:0)},o));}catch(e){return fail(e);}if(!F.C)return fail(Error('not possible'));
-    const end=()=>{try{F.A=ACTORS.make(gl,Object.assign({quality:port?2:1},o));}catch(e){return fail(e);}F.q=CITY.quality();cv.after(c);if(PIN<0&&F.ms===undefined&&!trial())return;F.load=1;F.on=true;
+    const end=()=>{if(!F.A)try{F.A=ACTORS.make(gl,Object.assign({quality:port?2:1},o));}catch(e){return fail(e);}F.q=CITY.quality();cv.after(c);if(PIN<0&&F.ms===undefined){const g=trial();if(g===2){booting=1;setTimeout(()=>{booting=0;F.ms=undefined;if(me===c)end();},1500);return;}if(!g)return;}F.load=1;F.on=true;
       F.cold=['ship',...ACTORS.types()].filter(k=>AVE||!PLAIN.test(k)||MODELS.TYPES[k].rich);};
     if(!AVE)return end();booting=1;F.load=.25;const step=()=>{if(me!==c){booting=0;return;}try{const k=AVE.load();F.load=.25+.65*k;if(k<1)return setTimeout(step,16);}catch(e){booting=0;return fail(e);}setTimeout(()=>{booting=0;if(me===c)end();},16);};setTimeout(step,16);}
   // the page tries itself once behind the title: a picture is drawn and one pixel asked for, so the time is the real one. Later (feed) it only steps down between fights
   function trial(){const px=new Uint8Array(4),one=()=>{const t=performance.now();CITY.draw(1,900,{still:1});gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);return performance.now()-t;};
-    for(one();;){const ms=Math.min(one(),one());F.ms=ms;if(ms<(port?24:12))break;if(F.q>=CITY.LAST){if(ms>(AVE?400:30)){slow(ms,AVE?400:30);return false;}break;}step(ms,port?24:12);}return true;}
+    for(one();;){const ms=Math.min(one(),one());F.ms=ms;if(ms<(port?24:12))break;if(F.q>=CITY.LAST){if(AVE&&ms>400&&!F.again){F.again=1;return 2;}if(ms>(AVE?400:30)){slow(ms,AVE?400:30);return false;}break;}step(ms,port?24:12);}return true;}
   const step=(ms,want)=>{F.q=CITY.quality(F.q+1);console.info('film look: step '+F.q+' of '+CITY.LAST+', a picture took '+ms.toFixed(0)+' ms, goal '+want+' ms');mem.q=F.q;save(MEM,mem);F.dts.length=0;};
-  const slow=(ms,max)=>{console.warn('film look: classic look from now on, the lightest step took '+ms.toFixed(0)+' ms a picture, limit '+max+' ms (Settings > Look > New tries again)');mem.slow=2;save(MEM,mem);drop('too slow');if(typeof syncSet==='function')try{syncSet();}catch(e){}};
+  const slow=(ms,max)=>{console.warn('film look: classic look from now on, the lightest step took '+ms.toFixed(0)+' ms a picture, limit '+max+' ms (Settings > Look > New tries again)');if(!AVE){mem.slow=2;save(MEM,mem);}drop('too slow');if(typeof syncSet==='function')try{syncSet();}catch(e){}};
   function feed(){const n=performance.now(),d=n-(F.ln||n);F.ln=n;if(AVE&&!paused&&running&&!document.hidden&&(PIN<0||Q.get('weak')==='1')&&AVE.rate(n))lite('under 25 pictures a second for 5 s');if(d<=0||d>400||paused||!running)return;F.dts.push(d);if(F.dts.length>90)F.dts.shift();F.fps=1000/(F.dts.reduce((a,b)=>a+b,0)/F.dts.length);
     if(PIN>=0||F.dts.length<45||G.en.length||G.eb.length)return;   // never in the middle of a fight
     const m=F.dts.slice().sort((a,b)=>a-b)[F.dts.length>>1],want=port||SET.fps===30?33.4:16.8;if(m>want*1.2&&F.q<CITY.LAST)step(m,want);else if(F.q>=CITY.LAST&&m>36&&!AVE)slow(m,36);}
@@ -70,7 +71,8 @@ const FILMV=window.FILMV=(()=>{
     const q=B?{w:e._dw||e.r*4,m:{}}:PURL.foeLen(e);o.len=ACTORS.bodyLen(k,q.w*U*(B?1:1.15));o.rot=q.m.rot?q.m.rot(e,t):0;return[push(o,e.x,e.y)];};
   // where the ship still has to go (finger, not yet there): it leans before the turn. View pixels
   const lead=()=>{if(!touch||P.dashT>0)return[0,0];const k=SENS[SET.sens-1]||1.5,x=touch.px+(touch.x-touch.sx)*k,y=touch.py+(touch.y-touch.sy)*k;return[X(x,y)-X(P.x,P.y),Y(x,y)-Y(P.x,P.y)];};
-  F.draw=(t,sh)=>{if(F.busy())return;try{draw(t,sh);F.sent(ms=>AVE&&AVE.live()?lite('a picture took over '+ms+' ms'):F.q<CITY.LAST?step(ms,port?24:12):slow(ms,250));}catch(e){console.warn('film look: '+e.message);lost=9;drop('a drawing error');}};   // never stops the game: the next picture is classic
+  let jn=0,jt=0;const jam=ms=>{const n=performance.now();jn=n-jt>6e3?1:jn+1;jt=n;if(jn>7)slow(ms,250);};   // a short jam is no reason to change the game in the middle of a flight
+  F.draw=(t,sh)=>{if(F.busy())return;try{draw(t,sh);F.sent(ms=>AVE&&AVE.live()?lite('a picture took over '+ms+' ms'):F.q<CITY.LAST?step(ms,port?24:12):AVE?jam(ms):slow(ms,250));}catch(e){console.warn('film look: '+e.message);lost=9;drop('a drawing error');}};   // never stops the game: the next picture is classic
   const paint=(x,p,t)=>{const o=ctx;ctx=x;try{if(p.t==='pw')PW.coin(p.k,16);else pkPaint(p,t);}finally{ctx=o;}};   // one pick-up picture of the owner on another canvas
   // ?sky=avenue: the field lies in the depth of the street, up = forward on every screen. at(): where a place of the game is seen (HUD units), pick(): where on the field a finger points
   F.up=()=>!!AVE&&F.live;F.at=(x,y)=>{const f=AVE.field(x,y),q=[BOX[0]+f[0]*BOX[2],BOX[1]+f[1]*BOX[3]];return port?[q[0]*H,q[1]*W]:[q[0]*W,q[1]*H];};F.pick=(u,v)=>AVE.game((u-BOX[0])/BOX[2],(v-BOX[1])/BOX[3]);

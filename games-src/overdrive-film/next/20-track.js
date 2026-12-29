@@ -39,7 +39,8 @@ function plastic(night) { let m = new THREE.MeshStandardMaterial({ color: 0xffff
       #ifdef USE_INSTANCING
       vTkP=position*vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));
       if(move>0.){vec3 q=instanceMatrix[3].xyz;float ph=fract(sin(dot(q.xz,vec2(12.98,78.2)))*437.5),near=1.-smoothstep(30.,150.,distance(q,uMe));
-        transformed.y+=move*uAmp*max(0.,sin(uTk*(4.+ph*3.)+ph*6.28))*(.07+.24*near);}
+        transformed.y+=move*uAmp*max(0.,sin(uTk*(4.+ph*3.)+ph*6.28))*(.07+.24*near);
+        /* the wave: rows of people rise one after the other when I come, seen from 200 m */float wave=pow(max(0.,sin(uTk*4.2-dot(q.xz,vec2(.21,.17)))),3.)*(1.-smoothstep(120.,230.,distance(q,uMe)));transformed.y+=move*uAmp*wave*.42;}
       #endif`);
     /* brick joints: courses 1.2 m high, bricks 3 m long, every second course shifted; they fade before they shimmer */
     sh.fragmentShader = 'varying vec3 vTkP;varying vec3 vTkN;\n' + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>

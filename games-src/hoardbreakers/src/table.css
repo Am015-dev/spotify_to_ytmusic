@@ -320,3 +320,10 @@ html,body,#hb{background-color:var(--tab)}html{color-scheme:dark}#ledge{height:c
 /* laptop: the found thing lies above its answers, over neither them nor the order */
 @media(min-width:900px) and (max-height:900px){#stage .find{flex-direction:row}#stage .find .ch{width:170px;height:170px}#stage .find .sg{max-width:240px}}
 @media(max-width:899px){#pSurge.point{outline-width:2px;outline-offset:-3px}.odds b{line-height:1.05}}
+@media(max-width:899px){#stage.show>.bigc,#stage.show>.find{max-width:100%;margin-right:8px;box-sizing:border-box}}
+@media(min-width:900px){
+/* my hearts are always there: as a row while the shield with the new number is still being cut */
+.myhp:has(.shield>img[src^="data:"]){min-height:calc(212*var(--u))}#stage.dice:not([style*=left]):not([style*=right]){left:auto;right:12px;bottom:calc(400*var(--u));width:max-content}.myhp:has(.shield>img[src^="data:"]) .hrow{display:block;position:absolute;left:8%;right:8%;top:40%}
+/* question, then its answers under it: neither lies on the other */
+#stage.show.ask:not(.pickp):not(.loot){top:auto;bottom:calc(392*var(--u))}#stage.show.ask:not(.pickp):not(.loot) .btns{position:static;transform:none}#hb:has(#stage.show.ask:not(.pickp):not(.loot)) #say{visibility:hidden}
+.odds{max-width:min(300px,34vw);text-align:center}}
