@@ -1,8 +1,9 @@
 /* ?street=new: three simple robots over the whole street (STREET-PLAN.md, WAY). RUNS=10 node qa/street-way.js [walk,random,right[,walkjump]] ; GAME_DIR=<test build>. Stepped, no drawing.
    walk = holds fire and right (must fail); random = random presses (must fail); right = the right action at the right foe, 0.2-0.35 s late, misses 1 in 8 (must mostly arrive); walkjump = walk + a jump every 1.2 s (shows what stops a walker behind the barriers).
    right-guard, right-dash, right-bomb, right-knife, right-step = the good robot without that one action on the street (the boss still gets his right answers): is the action needed?
+   FIRST=10 starts at the 11th dice, so many runs can be split over several processes.
    SHOTS=<prefix> W=402 H=670 Q='look=new&film=1' N=60 STEP=1 SKIP=0 node qa/street-way.js right : pictures of one run, one every STEP s. */
-const L = require('./lib.js'), RUNS = +process.env.RUNS || 10, kinds = (process.argv[2] || 'walk,random,right').split(','), SH = process.env.SHOTS;
+const L = require('./lib.js'), RUNS = +process.env.RUNS || 10, FIRST = +process.env.FIRST || 0, kinds = (process.argv[2] || 'walk,random,right').split(','), SH = process.env.SHOTS;
 const BOT = (kind) => { const no = kind.split('-')[1] || '', F = FOOT, R = Math.random; let k = 0, A = {}, held = {}; const seen = new WeakMap();
   const clr = I => { for (const a of ['l', 'r', 'u', 'd', 'fire', 'jump', 'melee', 'dash', 'bomb', 'guard']) I[a] = 0; };
   const P1 = (I, a) => { I[a] = 1; if (!held[a]) I[a + 'P'] = 1; held[a] = 2; };
@@ -36,7 +37,7 @@ const BOT = (kind) => { const no = kind.split('-')[1] || '', F = FOOT, R = Math.
     if (SH) { await start(4321); await L.sleep(2500); await start(4321); if (process.env.SKIP) await p.evaluate(s => { FOOT.sim(s, 1 / 60); FOOT.S.paused = true; }, +process.env.SKIP);
       for (let i = 0; i < (+process.env.N || 20); i++) { const s = await p.evaluate(st => { const F = FOOT; F.S.paused = false; F.sim(st, 1 / 60); F.S.paused = true; const S = F.S, W = S.way || {}; return [S.time.toFixed(1), Math.round(S.P.x), 'hp' + S.P.hp, W.word || '-', S.E.filter(e => !e.dead).map(e => e.id + ':' + e.state).join(',')].join(' | '); }, +process.env.STEP || 1); console.log(i, s); await L.sleep(60); await p.screenshot({ path: SH + String(i).padStart(2, '0') + '.jpg', type: 'jpeg', quality: 78 }); if (await p.evaluate(() => !!FOOT.S.end)) break; }
       console.log('errors', p.errs.length, p.errs[0] || ''); return null; }
-    for (let i = 0; i < RUNS; i++) { await start(4321 + i * 7919); out.push(await p.evaluate(() => { const S = FOOT.sim(300, 1 / 60) || FOOT.S, W = S.way; return { ok: !!(S.end && S.end.cleared), t: Math.round(S.time), m: Math.round(S.P.maxX), beat: W.next, end: !!S.end, hits: (S.hlog || []).join(' '), log: W.log, hp: S.P.hp }; })); }
+    for (let i = 0; i < RUNS; i++) { await start(4321 + (FIRST + i) * 7919); out.push(await p.evaluate(() => { const S = FOOT.sim(300, 1 / 60) || FOOT.S, W = S.way; return { ok: !!(S.end && S.end.cleared), t: Math.round(S.time), m: Math.round(S.P.maxX), beat: W.next, end: !!S.end, hits: (S.hlog || []).join(' '), log: W.log, hp: S.P.hp }; })); }
     return { kind, out, errs: p.errs }; }));
   for (const r of rows.filter(Boolean)) { const n = r.out.filter(o => o.ok).length, md = a => a.slice().sort((x, y) => x - y)[a.length >> 1]; console.log(`\n${r.kind}: arrived ${n}/${r.out.length}  median time ${md(r.out.map(o => o.t))} s  median place ${Math.round(100 * md(r.out.map(o => o.m)) / 7700)}%  errors ${r.errs.length}`);
     if (process.env.V) for (const o of r.out) console.log('  ', o.ok ? 'ARRIVED' : o.end ? 'down' : 'NOT FINISHED', o.t + ' s', 'x' + o.m, 'beat ' + o.beat, 'hearts ' + o.hp, '|', o.hits, '| open ' + o.log.open + ' block ' + o.log.block + ' stab ' + o.log.stab + ' bomb ' + o.log.bombs, process.env.V > 1 ? JSON.stringify(o.log.t) : ''); }

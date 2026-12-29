@@ -5,7 +5,7 @@ const shoot = async who => {
   black.getContext('2d').fillRect(0, 0, 4, 4);
   const e = []; for (let x = 0; x < 5; x++) for (let h = 0; h < 3; h++) e.push(.20, .22, .30, .34, .25, .17, .34, .33, .36, .13, .09, .06, .52, .45, .38, .05, .05, .07);
   const place = { e, see: Array(15).fill(0).map((v, i) => i % 3 === 2 ? .35 : 1) }, light = { lamps: [[-1.25, 2.25, .86, 5.2, 3.9, 2.6], [1.1, 1.7, 2.6, 4.2, 3.9, 3.6]] }; for (const k of ['r', 'i']) for (let c = 0; c < 2; c++) light[k + c] = place;
-  const A = { cam: { o, x: [1, 0, 0], y: [0, z[2], -z[1]], z, h: (toy ? .36 : .82) / 7, w: N, ht: N }, C: [[0, -2.22, 0], [0, -2.22, 0]] }, V = LIVE.open(A, light, { set: black, part: black, deep: black, car: black });
+  const A = { cam: { o, x: [1, 0, 0], y: [0, z[2], -z[1]], z, h: (toy ? .36 : .82) / 7, w: N, ht: N }, C: [[0, -2.22, 0], [0, -2.22, 0]] }, V = LIVE.open(A, light, { set: black, part: black, deep: black, car: black, under: black, glow: black });
   const POSE = { stand: 'stand', run: 'run1', climb: 'climb1', grab: 'cheer', bonk: 'swing', stars: 'stars', cork: 'aim' }, R = [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0];
   const one = (id, who, at, size, pose) => { const f = { id, who, at, h: 0, rz: 0, sy: 1, size, yaw: who === 'cat' ? 0 : -.12, car: 1, up: true, pose, flip: 1 }; LIVE.ease(f, 0, true); return f; };
   for (const p of toy ? ['loot'] : Object.keys(POSE)) { const list = toy ? [one('T', who, [0, .245, 0], .9, 'stand')] : [one(0, who, [p === 'cork' ? (who === 'toots' ? -.36 : -.30) : 0, .13, 0], who === 'toots' && p === 'cork' ? .64 : .8, POSE[p])]; if (p === 'grab') list.push(one('T', 'bag', [.40, .80, .26], .62, 'stand'));

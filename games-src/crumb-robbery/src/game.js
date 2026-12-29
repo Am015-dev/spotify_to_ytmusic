@@ -28,8 +28,9 @@ const GAME = (() => {
     const B = S.V.b[b], N = S.V.cars.length, key = ([c, u]) => c * 2 + (u ? 1 : 0), once = L => [...new Map(L.map(p => [key(p), p])).values()], go = (k, L) => once(L.flatMap(([c, u]) => k === 'climb' ? [[c, !u]] : k === 'dash' ? S.V.cars.concat(0).slice(0, N).map((_, i) => i).filter(i => i !== c && Math.abs(i - c) <= (u ? 3 : 1)).map(i => [i, u]) : [[c, u]])); return plans.reduce((L, k) => go(k, L), [[B.car, B.roof]]);
   }
   const loot = L => ['bag', 'cherry', 'tin'].filter(k => Object.entries(S.V.spot).some(([t, p]) => p !== 'side' && S.V.kind[t] === k && L.some(([c, u]) => p[0] === c && !!p[1] === !!u)));   // what lies there now
+  const goods = L => loot(L).map(k => ART.S[k]).join('') || `<i>(no loot ${L.length > 1 ? 'near' : L[0][0] ? (L[0][1] ? 'on roof ' : 'in car ') + L[0][0] : L[0][1] ? 'on the engine' : 'in the engine'} yet)</i>`;
   function planned() {   // my plans in their order, below the cards; with a grab stands what lies there now
-    const P = S.V.b.flatMap((b, i) => b.seat ? [] : S.V.stack.filter(x => x.s === 0 && x.b === i).map((x, j, a) => SAY.ACT[x.k].name + (x.k === 'grab' ? ' ' + (loot(places(i, a.slice(0, j).map(y => y.k))).map(k => ART.S[k]).join('') || '<i>(nothing there yet)</i>') : ''))); return P.length ? `<span class="planned">Planned: ${P.map(t => `<span>${t}</span>`).join(', ')}</span>` : '';
+    const P = S.V.b.flatMap((b, i) => b.seat ? [] : S.V.stack.filter(x => x.s === 0 && x.b === i).map((x, j, a) => SAY.ACT[x.k].name + (x.k === 'grab' ? ' ' + goods(places(i, a.slice(0, j).map(y => y.k))) : ''))); return P.length ? `<span class="planned">Planned: ${P.map(t => `<span>${t}</span>`).join(', ')}</span>` : '';
   }
   function lead(g) {   // the card I hold: where it would lead, after the plans I have laid already
     const b = g.b, N = S.V.cars.length, mine = S.V.stack.filter(x => x.s === 0 && x.b === b), L = places(b, mine.map(x => x.k));
