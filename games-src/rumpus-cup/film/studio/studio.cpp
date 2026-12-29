@@ -11,7 +11,7 @@ const float PITCH = 17 * PI / 180, DIST = 10, RAFT = .30f; const V3 TGT(0, .3f, 
 struct Shot { int w, h; float unit, cx, cy; } SH; Shot shotOf(std::string s) { if (s == "tall") return {1360, 2225, 220, 680, 945}; if (s == "figs") return {1256, 2225, 220, 628, 945}; return {2048, 1152, 165, 1024, 705}; }   // unit: points of one unit at the raft; cx cy: where the feet on the raft lie
 // ---------- lamps: seen in the scene as things, here as numbers
 const V3 KEY(-4.3f, 6.3f, 4.1f), KEYTO(.2f, .3f, .1f); const float KEYR = .34f; V3 KEYC(1.f, .68f, .41f); float KEYI = 250;
-const V3 WIN(5.4f, 6.2f, -7.4f), WU(1.7f, 0, .9f), WV(0, 1.7f, 0); V3 WINC(.34f, .56f, 1.f); float WINI = 21;
+const V3 WIN(5.4f, 6.2f, -7.4f), WU(1.7f, 0, .9f), WV(0, 1.7f, 0); V3 WINC(.34f, .56f, 1.f); float WINI = 50;
 struct Bulb { V3 p; float e = 1, r = .16f; }; vector<Bulb> bulbs; const V3 BULBC = V3(1.f, .55f, .20f) * 1.1f; const V3 AMB(.018f, .026f, .046f);
 
 Mesh S, F; Tree TS, TF;
@@ -75,7 +75,7 @@ V3 trace(V3 o, V3 d, Rng &r, bool figOnly, float &cover) {
 #include "set.h"
 #include "figure.h"
 void rows(int h, std::function<void(int)> f) { std::atomic<int> y{0}; vector<std::thread> w; for (int i = 0; i < 4; i++) w.emplace_back([&] { int q; while ((q = y++) < h) f(q); }); for (auto &t : w) t.join(); }
-void shoot(vector<float> &im, int x0, int y0, int w, int h, float k, int spp, bool figOnly) { im.assign(size_t(w) * h * 4, 0); const V3 X(1, 0, 0), Y(0, std::cos(PITCH), -std::sin(PITCH)), Z(0, -std::sin(PITCH), -std::cos(PITCH)); const float f = SH.unit * DIST, lens = figOnly ? 0 : .046f, foc = DIST - .4f; int n = max(1, int(std::sqrt(float(spp)))); spp = n * n;
+void shoot(vector<float> &im, int x0, int y0, int w, int h, float k, int spp, bool figOnly) { im.assign(size_t(w) * h * 4, 0); const V3 X(1, 0, 0), Y(0, std::cos(PITCH), -std::sin(PITCH)), Z(0, -std::sin(PITCH), -std::cos(PITCH)); const float f = SH.unit * DIST, lens = figOnly ? 0 : .020f, foc = DIST - .4f; int n = max(1, int(std::sqrt(float(spp)))); spp = n * n;
     rows(h, [&](int y) { for (int x = 0; x < w; x++) { Rng r(hsh(x + x0, y + y0, 77)); for (int i = 0; i < 9; i++) r(); V3 c; float al = 0; for (int s = 0; s < spp; s++) { float px = (x0 + x + (s % n + r()) / n) / k, py = (y0 + y + (s / n + r()) / n) / k; V3 d = X * ((px - SH.cx) / f) + Y * ((SH.cy - py) / f) + Z, o = EYEP; if (lens > 0) { float a = 2 * PI * r(), q = lens * std::sqrt(r()); V3 at = o + d * foc; o = o + X * (q * std::cos(a)) + Y * (q * std::sin(a)); d = at - o; } float cv; V3 l = trace(o, norm(d), r, figOnly, cv); float m = max(l.x, max(l.y, l.z)); if (m > 8) l = l * (8 / m); if (std::isfinite(m)) c += l; al += cv; }
                 float *o = &im[(size_t(y) * w + x) * 4]; o[0] = c.x / spp; o[1] = c.y / spp; o[2] = c.z / spp; o[3] = al / spp; } }); }
 void save(const std::string &p, const vector<float> &v) { FILE *f = fopen(p.c_str(), "wb"); fwrite(v.data(), 4, v.size(), f); fclose(f); }
