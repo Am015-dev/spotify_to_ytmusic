@@ -57,6 +57,7 @@ function roundFrame(whole){BF.frR=G.round;const pts=[{x:0,y:0},{x:MATX,y:MAT}],c
   if(!whole){pts.length=0;for(const s of alive()){const b=B(s),ps=[XY(s),...dialOf(s).map(m=>finalPose(s,b,m))];for(const p of ps)for(const q of around(p,b*.5+30))pts.push({x:cl(q.x,MATX),y:cl(q.y)})}for(const t of G.ms?satsLeft().concat(G.toks||[],afoot()):[])pts.push(...around(t,SAT_R+20))}
   const hull=(s,p)=>({x:p.x,y:p.y,s,hull:(WIDE()?80:50)*(s.base==='L'?1.25:1)/2+3});for(const s of alive()){pts.push(hull(s,XY(s)));if(!whole)for(const m of dialOf(s)){const p=finalPose(s,B(s),m);if(!offBoard(p,B(s)))pts.push(hull(s,p))}}
   BF.fitP=1;requestAnimationFrame(()=>{BF.fitP=0;if(G&&pts.length)fit(pts,520)})}
+function outView(s){V3.camera.updateMatrixWorld();const c=V3.r.domElement,q=px(s.x,s.y),r=shipR(s);return q[0]<r||q[0]>c.clientWidth-r||q[1]<r+(WIDE()?64:50)||q[1]>c.clientHeight-tray()-r}
 function tapFrame(){if(G.phase==='plan'&&G.round>1&&BF.frR!==G.round)roundFrame()}
 // ---- what is going on ----
 function ctx(){if(!G)return 'none';if(G.winner&&!BF.wave)return 'over';
@@ -230,6 +231,8 @@ function bfRender(){dropOld();const on=want();if(on!==BF.on){BF.on=on;R.classLis
   const sheet=k==='ask'&&G.q.key!=='envoy'&&!WIDE()&&!inStrip(G.q)||(!!PHN.pop&&PHN.pop.kind==='info');R.classList.toggle('bf-sheet',sheet);
   topLine(k);
   {const dh=dockTop();if(BF.dhS!==G.seed){BF.dhS=G.seed;BF.dh=0}if(dh>(BF.dh||0)+12)BF.dh=dh;const fk=[G.seed,G.ships.length,G.round<1,BF.dh].join('|');if(fk!==BF.fkey){BF.fkey=fk;roundFrame(G.round<1&&!les())}}
+  // a new round: the camera stands still (until the first tap) only while it still shows every ship; one under the buttons or past an edge is framed at once
+  if(k==='plan'&&!BF.wave&&G.round>1&&BF.frR!==G.round&&!BF.fitP&&!V3.ez&&!(window.XWF&&XWF.near&&XWF.near.on)&&alive().some(outView))roundFrame();
   if(key===BF.key)return;BF.key=key;clear();dice.hidden=true;
   BF.fingT=null;if(G.ms){for(const t of satsLeft()){const c=satPoly(t);pathW(c.concat([c[0]]),'bfsat')}for(const t of (G.toks||[]).filter(t=>!t.on)){const c=tokPoly(t);pathW(c.concat([c[0]]),'bfsat'+(t.own==null?'':sideOf(t.own)===me()?' own':' foe'))}
     if(MX()&&MX().out&&G.round>0){const c=MX().out(),x=c.x>MATX/2?-1:1,y=c.y>MAT/2?-1:1,P=[V(c.x,c.y)];for(let i=0;i<=8;i++){const a=i*Math.PI/16;P.push(V(c.x+x*2*RANGE*Math.cos(a),c.y+y*2*RANGE*Math.sin(a)))}pathW(P.concat([P[0]]),'bfsat out');item('EXIT','bfexit',{x:c.x+x*80,y:c.y+y*80,tag:'div'})}}
@@ -404,7 +407,7 @@ function onClick(e){if(e.target.closest('#bfdice')&&!e.target.closest('[data-bfq
   if(ds.bfm!=null){const s=ship(BF.sel);if(!s)return;UI.draft[s.id]=+ds.bfm;UI.sel=s.id;BF.selAt=performance.now();sfx('token');try{GX.buzz(12)}catch(e){}const my=planShips(s.side);const nx=my.find(x=>UI.draft[x.id]==null);BF.sel=nx?nx.id:null;render();return}
   if(ds.bfa!=null){const s=ship(G.cur);if(!s)return;if(ds.bfa==='skip'){uiAct({act:'action',a2:'skip'});return}const a=actionsFor(s).find(x=>x.a===ds.bfa);if(!a)return;
     if(a.targets&&a.targets.length===1){uiAct({act:'action',a2:a.a,arg:a.targets[0]});return}
-    if(a.targets||a.opts){BF.sub={a:a.a,targets:a.targets,opts:a.opts};BF.key='';render();return}
+    if(a.targets||a.opts){BF.sub={a:a.a,l:a.l,targets:a.targets,opts:a.opts};BF.key='';render();return}
     uiAct({act:'action',a2:a.a});return}
   if(ds.bfarg!=null){const a=BF.sub;if(!a)return;BF.sub=null;uiAct({act:'action',a2:a.a,arg:a.targets?ds.bfarg:+ds.bfarg});return}
   if(ds.bfw!=null){uiAct({act:'fire',w:ds.bfw,t:ds.bft});return}
