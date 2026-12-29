@@ -34,7 +34,7 @@ window.CCStages = (function () { 'use strict';
       if (d.st === 2) return !d.lv2 ? 'No level 2 yet: put a card on one of the same colour.' : !t.length ? 'Now a card that turns, in a slot before a walking card.' : !w.length ? 'Now a walking card, in a slot after the turn.' : 'It walked before it turned. The turn must lie in an earlier slot.';
       return ''; }
     X = { keep: function () { return d; }, choose: choose,
-      strip: function (G) { var g = d.st === 1 ? 'Goal: walk' : d.st === 2 ? 'Goal: ' + ([d.lv2 ? '' : 'a level 2 card', d.order ? '' : 'turn first, then walk'].filter(Boolean).join('; ') || 'done') : d.st === 3 ? 'Goal: ' + (G.waves ? 'fell 2 beetles (' + Math.min(2, d.felled || 0) + ')' : 'break ' + pl(G.shards.filter(function (s) { return s.st !== 'gone'; }).length, 'heart') + ', then fell 2 beetles') + (d.shown ? '' : '; Show my line') : ''; return { aim: 'Stage ' + d.st + ' of 4: ' + NAME[d.st], lose: g }; },
+      strip: function (G) { var g = d.st === 1 ? (d.walked ? 'Goal reached ✓' : 'Goal: walk') : d.st === 2 ? 'Goal: ' + ([d.lv2 ? '' : 'a level 2 card', d.order ? '' : 'turn first, then walk'].filter(Boolean).join('; ') || 'done') : d.st === 3 ? 'Goal: ' + (G.waves ? 'fell 2 beetles (' + Math.min(2, d.felled || 0) + ')' : 'break ' + pl(G.shards.filter(function (s) { return s.st !== 'gone'; }).length, 'heart') + ', then fell 2 beetles') + (d.shown ? '' : '; Show my line') : ''; return { aim: 'Stage ' + d.st + ' of 4: ' + NAME[d.st], lose: g }; },
       event: function (e) { var me = e.who === 0;
         if (e.e === 'line' && me) { run = { t: false }; d.bump = 0; d.now = 0; } if (e.e === 'bump' && me) d.bump = 1;
         if (e.e === 'turn' && me && D.CARD[e.why] && run) run.t = true;
