@@ -62,7 +62,7 @@ window.CCTable = (function () { 'use strict';
   function think(g) { return CC_AI.choose(g, g.opt.help || g.opt.level, U.me); }
   function strip(L) { L.forEach(function (e) { delete e.G; }); }
   async function act(i) { if (!U.wait || !U.g.q || U.g.q.who !== U.me) return; var run = U.run; clear(); var L = E.answer(U.g, i); keep(); CCDock.draw(U); await play(L, run); strip(L); if (run === U.run) loop(run); }
-  function clear() { document.body.classList.remove('sand'); U.wait = false; U.ask = null; U.sel = -1; U.scrap = false; U.first = -1; U.hold = null; U.say = null; clearTimeout(U.clock); CCBoard.marks([]); CCBoard.cross([]); }
+  function clear() { document.body.classList.remove('sand'); U.wait = false; U.ask = null; U.sel = -1; U.scrap = false; U.first = -1; U.hold = null; U.say = null; clearTimeout(U.clock); CCBoard.plan(null); CCBoard.marks([]); CCBoard.cross([]); }
 
   /* what I am asked: {line, sub, go: [{t, i | f}], marks, slots: {j: {t, i | f}}} */
   function present(run) {
@@ -71,7 +71,31 @@ window.CCTable = (function () { 'use strict';
     if (q.k === 'place' || q.k === 'pick') look(); U.ask = build(q, U.g.G, act); if (U.g.G.round === 1 && /^(start|face|pick)$/.test(q.k) && U.g.opt.level !== 'hard' && JOB[U.g.G.m]) U.ask.sub = JOB[U.g.G.m]; if (q.k === 'pick' && U.faults.length) { var names = U.faults.map(function (f) { return W.card(f.id); }).filter(function (v, i, a) { return a.indexOf(v) === i; }), moved = U.faults.some(function (f) { return /^(swap|mirror)/.test(f.id); }); U.ask.sub = 'Last round: ' + names.join(', ') + ' hit your suit.' + (moved ? ' Slots may have moved.' : ''); } else if (q.k === 'pick' && U.news.length) { var n = U.news.reduce(function (a, b) { return a + b; }, 0); U.ask.sub = 'Last round: ' + n + ' damage to you.'; } if (q.k === 'pick' && q.timed) { document.body.classList.add('sand'); if (!U.ask.sub) U.ask.sub = 'Sand glass: 40 seconds.'; var t0 = Date.now() + 40000; U.until = t0; if (!U.ask.sub) U.ask.sub = 'Sand glass: 40 seconds.'; document.body.classList.add('sand'); U.clock = setTimeout(function () { if (run === U.run && U.wait) { clear(); var L = E.timeUp(U.g); keep(); play(L, run).then(function () { strip(L); if (run === U.run) loop(run); }); } }, 40000); }
     refresh(); if (q.k === 'plan' || q.k === 'search') CCDock.choose(q, act); if (U.guide && U.guide.turn) U.guide.turn(q);
   }
-  function refresh() { if (U.guide && U.guide.ask && U.ask && !U.reh && U.g.q) U.guide.ask(U.g.q, U.g.G, U.ask, U); CCDock.draw(U); CCBoard.marks(U.ask ? U.ask.marks : []); if (U.ask) CCBoard.see(U.ask.marks.filter(function (m) { return m.kind !== 'way' && m.kind !== 'tile'; }).map(function (m) { return [m.r, m.c]; }), true); }
+  var hintAt = '', hintIs = 0; function hint() { var k = U.g.opt.seed + ',' + U.g.ans.length; if (hintAt !== k) { hintAt = k; hintIs = think(U.g); } return hintIs; }   /* round 1 only: the card a partner would take in my place */
+
+  /* ---------- drawn in the yard while I pick and slot: the reach of the touched card, and where the line as it lies now can take me and the heart (every way I may choose) ---------- */
+  function ways(G, i) {
+    var out = { me: {}, heart: {}, ends: {}, hend: null, lost: {}, far: 0 }, todo = [[]], n = 0, K = function (a, b) { return a.concat(b).join(); };
+    while (todo.length && n++ < 40) {
+      var a = todo.shift(), R = E.rehearse(G, i), L = R.L, s = G.suits[i], p = [s.r, s.c], f = s.f, h = G.bomb && [G.bomb.r, G.bomb.c], cut = 0; a.forEach(function (x) { R = R.step(x); L = L.concat(R.L); });
+      L.forEach(function (e) { var t = e.G.suits[i], b = e.G.bomb; if (t.r !== p[0] || t.c !== p[1]) { out.me[K(p, [t.r, t.c])] = [p, [t.r, t.c]]; p = [t.r, t.c]; } f = t.f; if (h && b && (b.r !== h[0] || b.c !== h[1])) { out.heart[K(h, [b.r, b.c])] = [h, [b.r, b.c]]; h = [b.r, b.c]; } if (e.e === 'heart' && e.n < 0) { cut -= e.n; out.lost[h.join()] = [h, -e.n]; } });
+      if (R.q && a.length < 8) { (/^(turn|way|far|tow|face)$/.test(R.q.k) ? R.q.opts : [0]).forEach(function (x, k) { todo.push(a.concat(k)); }); continue; }
+      out.ends[p.concat(f).join()] = { r: p[0], c: p[1], f: f, open: R.how === 'dice' || R.how === 'card' };
+    }
+    out.me = Object.values(out.me); out.heart = Object.values(out.heart); out.ends = Object.values(out.ends); out.lost = Object.values(out.lost); return out;
+  }
+  function reach(G, i, k) {
+    var s = G.suits[i], d = s.f, l = (d + 3) % 4, r = (d + 1) % 4, at = function (L) { return L.reduce(function (p, q) { return [p[0] + E.DR[q], p[1] + E.DC[q]]; }, [s.r, s.c]); }, in_ = function (p) { return S.cell(G, p[0], p[1]) !== ' '; }, free = function (p) { return in_(p) && !S.solid(G, p[0], p[1]); }, A = [[d], [l], [r], [(d + 2) % 4]], X = [[d, l], [d, r], [(d + 2) % 4, l], [(d + 2) % 4, r]], run = function (n) { var o = []; for (var j = 1, p; j <= n && free(p = at(Array(j).fill(d))); j++) o.push(p); return o; }, w = [], h = [];
+    if (k === 'lance') w = run(1); if (k === 'tilt') w = run(2); if (k === 'side') w = [[d], [l], [r]].map(at).filter(free); if (k === 'dash') { w = run(1); if (w.length) h = X.slice(0, 2).map(at); }
+    if (k === 'fan') h = [[d], [d, d]].map(at); if (k === 'dart' || k === 'sickle') h = A.concat(X).map(at); if (k === 'coil') h = X.map(at); if (k === 'arc') h = [[d], [d, l], [d, r]].map(at);
+    if (k === 'saw') for (var p = at([d]); free(p); p = [p[0] + E.DR[d], p[1] + E.DC[d]]) { if (S.suitAt(G, p[0], p[1]) >= 0 || S.bombAt(G, p[0], p[1])) break; h.push(p); if (G.bt[p.join()] || S.bossAt(G, p[0], p[1])) break; }
+    return { me: [s.r, s.c, s.f], walk: w, hit: h.filter(in_), turn: D.CARD[k].kind === 'turn' };
+  }
+  function chalkIn(q, G) {   /* what refresh() draws, and one line that says what it is */
+    if (!U.wait || U.reh || !q || q.who !== U.me || !/^(pick|place)$/.test(q.k) || G.suits[U.me].r < 0) return null; if (q.k === 'pick' && U.sel >= 0 && q.opts[U.sel]) return { reach: reach(G, U.me, q.opts[U.sel].k) };
+    if (!G.suits[U.me].line.some(function (x) { return x.st.length || x.dmg; })) return null; var w = ways(G, U.me); if (q.k === 'place' && (U.sel < 0 || U.hold !== null) && !U.scrap) { var n = w.lost.reduce(function (a, x) { return a + x[1]; }, 0); w.say = !w.me.length ? 'Your line does not walk yet.' : (w.heart.length ? 'Your line can push the heart' + (n ? ', over a beetle: −1' : '') + '.' : w.ends.length > 1 ? 'Dotted: where your line can take you.' : 'Dotted: where your line takes you.'); } return w;
+  }
+  function refresh() { var way = U.g.q && chalkIn(U.g.q, U.V); if (way && way.say && U.ask) U.ask.sub = way.say + (innerWidth > 900 && U.ask.sub ? ' ' + U.ask.sub : ''); CCBoard.plan(way); if (U.guide && U.guide.ask && U.ask && !U.reh && U.g.q) U.guide.ask(U.g.q, U.g.G, U.ask, U); CCDock.draw(U); CCBoard.marks(U.ask ? U.ask.marks : []); if (U.ask) CCBoard.see(U.ask.marks.filter(function (m) { return m.kind !== 'way' && m.kind !== 'tile'; }).map(function (m) { return [m.r, m.c]; }), true); }
   /* once a round, as my pick starts: me (and the heart, where both fit) */
   function look() { var G = U.V, k = G.m + ',' + G.round, s = G.suits[U.me]; if (U.looked === k || s.r < 0) return; U.looked = k; CCBoard.see(G.bomb ? [[s.r, s.c], [G.bomb.r, G.bomb.c]] : [[s.r, s.c]], false, true); }
 
@@ -88,7 +112,7 @@ window.CCTable = (function () { 'use strict';
       case 'swap': pairs(A, o.map(function (x, n) { return { p: x.swap, i: n }; }), act); break; case 'colour': A.go = o.map(function (x, n) { return { pic: P.rune(x.c), t: '', i: n, say: 'colour ' + P.RE[x.c] }; }); break;
       case 'order': A.go = o.map(function (x, n) { return { pic: P.king(x.k), t: W.card(x.k), i: n, big: 1 }; }); break; case 'unslot': A.go = o.map(function (x, n) { return { pic: P.king(x.k), t: W.card(x.k), i: n, big: 1 }; }); break;
       case 'slot': o.forEach(function (x, n) { A.slots[x.put] = A.slots[x.put] || { t: W.slotSay(x, G, i), i: n }; }); break; case 'scrapfor': scrapping(A, o, q.k0 || q.k, i, G, act); break;
-      case 'pick': if (U.sel >= 0 && o[U.sel]) { var c = D.CARD[o[U.sel].k]; A.line = 'Take ' + c.name + '?'; A.sub = c.lv[0]; A.go = [{ t: 'Take it', i: U.sel, main: 1 }]; } break;
+      case 'pick': if (U.sel < 0 && G.round === 1 && !U.guide && U.g.opt.level !== 'hard') { A.tip = { k: o[hint()].k }; A.line = 'Touch a card to see its reach. Try ' + W.card(A.tip.k) + '.'; } if (U.sel >= 0 && o[U.sel]) { var c = D.CARD[o[U.sel].k]; A.line = 'Take ' + c.name + '?'; A.sub = c.lv[0]; A.go = [{ t: 'Take it', i: U.sel, main: 1 }]; } break;
       case 'place': placing(A, q, G, act); break;
     } return A;
   }
@@ -120,7 +144,7 @@ window.CCTable = (function () { 'use strict';
 
   /* ---------- Show my line: a chalk ghost walks it on the board as it stands. No advice. ---------- */
   function showLine() {
-    if (!U.wait || U.reh) return; var G = U.V, s = G.suits[U.me], Z = U.reh = { keep: { sel: U.sel, hold: U.hold, scrap: U.scrap }, G: G, path: [[s.r, s.c]], heart: G.bomb ? [[G.bomb.r, G.bomb.c]] : null, hp: G.bomb ? G.bomb.hp : 0, hits: [], R: null, stop: false }; U.sel = -1; U.scrap = false; U.first = -1; CCBoard.marks([]);
+    if (!U.wait || U.reh) return; var G = U.V, s = G.suits[U.me], Z = U.reh = { keep: { sel: U.sel, hold: U.hold, scrap: U.scrap }, G: G, path: [[s.r, s.c]], heart: G.bomb ? [[G.bomb.r, G.bomb.c]] : null, hp: G.bomb ? G.bomb.hp : 0, hits: [], R: null, stop: false }; U.sel = -1; U.scrap = false; U.first = -1; CCBoard.plan(null); CCBoard.marks([]);
     if (U.guide && U.guide.shown) U.guide.shown(); Z.act = function (i) { U.ask = null; U.first = -1; CCBoard.marks([]); CCDock.draw(U); walkGhost(Z, Z.R.step(i)); }; CCBoard.ghost({ i: U.me, r: s.r, c: s.c, f: s.f, path: Z.path, heart: Z.heart, hp: Z.hp }); U.ask = null; walkGhost(Z, E.rehearse(G, U.me));
   }
   async function walkGhost(Z, R) {
@@ -142,5 +166,5 @@ window.CCTable = (function () { 'use strict';
 
   function end() { U.wait = false; U.act = null; U.stage = null; U.say = null; CCDock.draw(U); if (window.CCSound) CCSound.play(U.g.G.over.win ? 'win' : 'lose'); if (U.guide && U.guide.over) U.guide.over(U.g.G); else CCDock.over(U); }
   window.CC = { get g() { return U.g; }, get G() { return U.g && U.g.G; }, get shown() { return U.V; }, get ui() { return U; }, busy: function () { return !U.wait && !!(U.g && U.g.q); }, table: null, board: CCBoard };
-  return CC.table = { U: U, JOB: JOB, begin: begin, start: start, moment: moment, halt: halt, think: think, again: again, refresh: refresh, resume: resume, saved: saved, leave: leave, keep: keep, hurry: hurry, skip: skipOn, press: press, slot: slot, card: card, scrap: scrapIt, undo: undo, canUndo: canUndo, hand: hand, keepSet: keepSet, act: act, open: open, Q: Q, stopLine: stopLine };
+  return CC.table = { U: U, JOB: JOB, begin: begin, start: start, moment: moment, halt: halt, think: think, again: again, ways: ways, reach: reach, refresh: refresh, resume: resume, saved: saved, leave: leave, keep: keep, hurry: hurry, skip: skipOn, press: press, slot: slot, card: card, scrap: scrapIt, undo: undo, canUndo: canUndo, hand: hand, keepSet: keepSet, act: act, open: open, Q: Q, stopLine: stopLine };
 })();

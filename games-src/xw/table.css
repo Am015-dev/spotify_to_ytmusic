@@ -310,7 +310,7 @@ html.xnear.bf-wide #bfdice,html.xnear.bf-wide #bfdice.slim{left:50%!important;ri
 html.xnear.bf-wide #bfdice .bfd-r{grid-template-columns:auto auto!important}html.xnear.bf-wide #bfdice .bfd-out{grid-column:1/-1;margin:0;padding:2px 0 0}html.xnear.bf-wide #bfdice .dice{flex-wrap:nowrap;min-height:0}html.xnear.bf-wide #bfdice :is(.die,.die svg){width:36px!important;height:39px!important}
 /* phone, near: the bar is only as high as words and dice need */
 html.xnear.bf.bf-play:not(.bf-wide) #bfbar{top:calc(100% - var(--nbar,290px))}
-.xname{position:absolute;left:0;top:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .15s;font:700 16px/1 "Exo 2",sans-serif;padding:6px 10px;border-radius:8px;background:rgba(8,11,22,.78);border-bottom:2px solid;white-space:nowrap}.xname.y{color:#9cc6ff}.xname.e{color:#ff9aa6}.xedge{display:flex;align-items:center;gap:7px}.xedge b{width:0;height:0;border:7px solid transparent;border-left:12px solid currentColor;border-right:0}.xname.e2{color:#8fe6ae}
+.xname{position:absolute;left:0;top:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .15s;font:700 16px/1 "Exo 2",sans-serif;padding:6px 10px;border-radius:8px;background:rgba(8,11,22,.78);border-bottom:2px solid;white-space:nowrap}.xname.y{color:#9cc6ff}.xname.e{color:#ff9aa6}.xedge{display:flex;align-items:center;gap:7px}.xedge b{width:0;height:0;border:5px solid transparent;border-left:17px solid currentColor;border-right:0}.xname.e2{color:#8fe6ae}
 /* why there are more dice than the card says */
 .bfd-r .why{display:block;font:700 14px/1.1 "Exo 2",sans-serif;font-style:normal;color:#ffd27a;margin-top:2px}
 /* the new look: the ship on its card stands in the light and the colour of its side, as on the board */

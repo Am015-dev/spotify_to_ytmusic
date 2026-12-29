@@ -66,7 +66,7 @@ vec3 light(S s,vec3 P,vec3 V){
   c+=df*vec3(1.,.84,.66)*1.0*max(0.,dot(s.N,normalize(V+vec3(0.,.5,0.))));   /* the light of the lit shops behind the viewer: a figure in the shade keeps its own colour */
 #endif
 #ifdef INST
-  c+=df*vec3(1.,.86,.70)*.8*max(0.,dot(s.N,normalize(V+vec3(0.,.6,0.))));
+  c+=df*vec3(1.,.86,.70)*1.25*max(0.,dot(s.N,normalize(V+vec3(0.,.6,0.))));
 #endif
   c+=df*s.ao*mix(vec3(.030,.040,.080),vec3(.085,.150,.29),s.N.y*.5+.5)*1.6;vec3 r=reflect(-V,s.N);c+=env(r,s.rough)*F0*s.ao*1.6*(.6+2.2*s.metal);
 #ifndef GROUND
@@ -91,15 +91,19 @@ void worn(inout S s,vec3 p,vec3 paint,float metal,float rough,float amount){   /
 void tin(inout S s,vec3 p,vec3 paint,float metal,float rough,float amount,float edge,float id){   /* one sheet: own shade, paint chipped at the rim down to primer and bare tin, scratches, grime drawn downwards, soot at the feet */
   if(!ON(2.)){s.base=paint;s.metal=metal;s.rough=rough;s.coat=1.;s.cr=.12;return;}
   vec2 q=flatp(p,vN);vec4 A=texture(uNoise,q*.42+id*.137),B=texture(uNoise,q*1.6+id*.071);float big=texture(uNoise,q*.27+.31).r;float fine=texture(uNoise,q*5.3).b,run=texture(uNoise,vec2((p.x+p.z*.8)*2.3+id*.11,p.y*.22)).a,sc=texture(uNoise,vec2(q.x*.35+q.y*2.7,q.y*.3-q.x*5.1)+id*.31).a,h=h21(vec2(id,3.7));vec3 K=texture(uTin,q*.85+vec2(id*.37,id*.19)).rgb;float run2=smoothstep(.22,.85,K.r),chip=smoothstep(.30,.62,K.g);
-  float low=smoothstep(.75,0.,p.y),dirt=smoothstep(.44,.80,run*.8+.35*A.b+low*.25)*(1.-edge*.6);
+  float fy=p.y;
+#ifdef INST
+  fy=p.y*4.;   /* a beetle is .4 high: measured like a suit it lay in the soot of the feet up to its back */
+#endif
+  float low=smoothstep(.75,0.,fy),dirt=smoothstep(.44,.80,run*.8+.35*A.b+low*.25)*(1.-edge*.6);
   if(metal>.5){vec3 t=paint*(.62+.6*A.g)*(.85+.3*h);float tar=smoothstep(.42,.72,B.r*.7+A.r*.45-edge*.35);t=mix(t,t*vec3(.24,.22,.17),tar);t=mix(t,min(paint*1.4+.05,vec3(.8)),edge*smoothstep(.35,.6,B.g)*.6);s.base=t;s.metal=mix(1.,.65,tar);s.base*=mix(1.,.30,run2)*(1.+.7*chip)*(.62+.38*smoothstep(.30,.62,B.g*.6+K.b*.5));s.rough=clamp(rough+tar*.3+(K.b-.35)*.45+run2*.25,.14,1.);s.coat=.25;s.cr=.25;}
   else{   /* stoved enamel: calm and shiny; bare tin only on the bevel (marked in the mesh), broken by noise; rust in two or three large places a figure (big) with a dark primer ring */
     float bev=smoothstep(.62,.92,edge+(big-.5)*1.3)*smoothstep(.40,.62,B.g*.7+K.b*.45)*.8,pat=big*.86+B.r*.14+.06*low,rust,prim;
 #ifdef INST
-    pat-=.05;
+    pat-=.12;
 #endif
     pat+=edge*.10+(fine-.5)*.05;rust=smoothstep(.655,.70,pat);prim=smoothstep(.635,.650,pat)*(1.-rust);
-    vec3 c=mix(vec3(dot(paint,vec3(.3,.59,.11))),paint,.80)*(.74+.46*h)*(.94+.12*A.g);c=mix(c,vec3(.075,.022,.014),prim);c=mix(c,mix(vec3(.055,.020,.010),vec3(.21,.075,.026),B.b*.6+fine*.4),rust);c=mix(c,vec3(.50,.47,.43),bev*(1.-rust));float soot=smoothstep(.62,0.,p.y)*(.35+.5*A.b);c=mix(c,vec3(.050,.040,.032),soot*.55);
+    vec3 c=mix(vec3(dot(paint,vec3(.3,.59,.11))),paint,.80)*(.74+.46*h)*(.94+.12*A.g);c=mix(c,vec3(.075,.022,.014),prim);c=mix(c,mix(vec3(.055,.020,.010),vec3(.21,.075,.026),B.b*.6+fine*.4),rust);c=mix(c,vec3(.50,.47,.43),bev*(1.-rust));float soot=smoothstep(.62,0.,fy)*(.35+.5*A.b);c=mix(c,vec3(.050,.040,.032),soot*.55);
     float rc=run2*(1.-rust);c=mix(c,c*vec3(.34,.27,.22),rc*.9);chip*=1.-max(rust,rc);c=mix(c,vec3(.46,.43,.39),chip);bev=max(bev,chip*.8);if(rough>.7)bev=rust=prim=0.;s.base=c;s.metal=bev*.85*(1.-rust);s.rough=mix(mix(.34+.38*K.b,.32,bev),.88,max(max(rust,rc*.8),soot*.8));s.coat=(1.-max(max(rust,prim),bev*.6))*(1.-soot)*(1.-rc)*mix(.42,.10,K.b);s.cr=.22+.30*K.b;if(rough>.7){s.base=paint*(.55+.7*B.r)*(.8+.4*fine);s.coat=.12;s.rough=.8;}}   /* leather, stick, drum skin */
   float cv=smoothstep(.20,.75,vK+(B.r-.5)*.35+(K.r-.4)*.12);s.base=mix(s.base,s.base*vec3(.20,.16,.13)+vec3(.010,.006,.003),cv*.92);s.metal*=1.-cv*.6;s.rough=mix(s.rough,.80,cv);s.coat*=1.-cv*.9;s.ao*=1.-.55*cv;   /* oil and dirt sit in the joints and along the seams */
   if(ON(3.)){vec3 d=(vec3(A.b,B.b,A.r)-.5);vec3 dent=texture(uNoise,q*.55+id*.21).rgb-.5;dent+=sign(dent)*.16*smoothstep(.02,.10,abs(dent));s.N=normalize(s.N+dent*.62+(vec3(fine,B.r,B.g)-.5)*(metal>.5?.12:.03));s.Nc=normalize(s.Nc+dent*.50);vec3 p1=dFdx(vP),p2=dFdy(vP),r1=cross(p2,s.N),r2=cross(s.N,p1);float de=rough>.7?0.:dot(p1,r1),hh=-K.g*.010-K.r*.004;vec3 gd=sign(de)*(dFdx(hh)*r1+dFdy(hh)*r2);if(abs(de)>1e-12){vec3 bn=normalize(abs(de)*s.N-gd);s.N=bn;s.Nc=normalize(s.Nc+(bn-normalize(vN))*.6);}}}

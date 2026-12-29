@@ -62,7 +62,7 @@
 @media(max-height:600px) and (orientation:landscape){.real .duo .plate em{min-height:0;font-size:.86rem;line-height:1}.real .duo .plate em br{display:none}.real .duo .plate .pic:not(.ic){width:1.7rem!important}}
 .tall #goods #now{white-space:normal;min-width:0;flex:0 1 auto}.tall #goods{gap:.8rem}
 .tall .duo #plates:has(.plate:nth-child(11)) .plate em{display:none}   /* more than ten plans: no room, the effect shows when a card is touched */
-@media(max-height:620px){.tall .duo .plate em{display:none}}
+@media(max-height:800px){.tall .duo .plate em{display:none}}@media(max-height:620px){.tall #plates .plate em{display:none!important}}
 /* beside coins and meals while I choose a job or a plan: what the round still takes */
 .real #pile.brief{display:grid;gap:.1rem;align-content:center;font:900 .98rem/1.05 litho;text-align:left}.brief i{font-style:normal}.brief .bad{color:#ffb29a}
 @media(max-width:899px){.real .tall #goods .tray:has(.brief){gap:.7rem;padding-inline:.8rem}.real .tall #pile.brief{padding-left:.7rem!important;font-size:.94rem}}

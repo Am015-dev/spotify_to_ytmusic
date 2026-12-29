@@ -26,3 +26,4 @@
 25. [ ] New: phone start, the note "Limit 5" floats over the road, its sign is above the picture.
 26. [ ] New: the flame on gear 3 is explained only after a tap.
 27. [ ] New: brake smoke hides the rival for a moment when the lens goes home (lagoon, `rival-strip-4.jpg`, second last picture).
+28. [ ] New: flat table, laptop, long hunt (`MIN=5 node qa/hunt.cjs`): 6 lines in 2513 taps: price note on my car, over a post letter, over "Slip +1"; "Skip to my turn" under a flying card; limit note under the message after Continue. Tried: nearest free spot, then a grid of free places.
