@@ -1,0 +1,5 @@
+- Phone held sideways (760x402): the panels leave about 50 px of yard, night and drawn look. Needs a side panel layout and the camera told about it. The robot does not turn the phone sideways.
+- Test page: the build time stamp lies over the bottom of the card slots.
+- 50 ms slow pictures and pause in the middle of an animation are not tested.
+- The robot does not count: buttons under a story card or a window's shade, a pressed choice that is already chosen, the only card that is already chosen.
+- Still red in about 1 run of 3: on the 375 phone the "You" name lies over the number on a "go" space (the names are placed before the number is painted).

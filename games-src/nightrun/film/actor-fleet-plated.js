@@ -69,7 +69,7 @@ var FOES = (function () { 'use strict';
   // the wedge: point, shoulders, back; six sides
   Yard.prototype.wedge = function (L) { return this.hull(L.map(function (q) { var x = q[0], w = q[1], t = q[2], b = q[3]; return [x, [[t, w * .34], [(t + b) * .5 + (t - b) * .06, w], [b, w * .42], [b, -w * .42], [(t + b) * .5 + (t - b) * .06, -w], [t, -w * .34]]]; }), function (i, j) { return j === 1 || j === 3 || j === 2 ? SHELL : PAINT; }, { h: .05 }); };
   var two = function (f) { f(1); f(-1); }, z = function (s, p) { return [p[0], p[1], p[2] * s]; }, BL = function (K, s, a, b, c, d, th, o) { K.blade(z(s, a), z(s, b), z(s, c), z(s, d), th, o); },
-    red = function (x, y, zz, k) { return [x, y, zz, 2.6, .14, .04, k || .22]; }, FAR = on && Q.get('dist') !== '0', RUST = [.36, .036, .012], SULF = [.42, .19, .025], PT = { c0: FAR ? RUST : [.030, .037, .050], c1: FAR ? [.050, .034, .030] : [.022, .026, .033], c2: [.20, .018, .014], S0: 5.2 }, look = function (q) { return Object.assign({}, PT, FAR ? q && q.ram ? { c0: SULF } : {} : q); };   // the far view: who shoots is rust red, who rams is sulphur yellow, both on grey steel
+    red = function (x, y, zz, k) { return [x, y, zz, 2.6, .14, .04, k || .22]; }, FAR = on && Q.get('dist') !== '0', RUST = [.36, .036, .012], SULF = [.42, .19, .025], BONE = [.17, .19, .23], PT = { c0: FAR ? RUST : [.030, .037, .050], c1: FAR ? [.050, .034, .030] : [.022, .026, .033], c2: [.20, .018, .014], S0: 5.2 }, look = function (q) { return Object.assign({}, PT, FAR ? q && q.ram ? { c0: SULF } : q && q.gun ? { c0: BONE, c1: RUST } : {} : q); };   // the far view: small ones are rust red, who rams is sulphur yellow, the heavy guns are pale steel with red plates
   var BODY = {
     drone: function (K) { var F = [];
       K.wedge([[3.1, .10, -.30, -.42], [1.6, .62, .28, -.52], [-.4, .86, .72, -.50], [-2.1, .50, .74, -.10]]);
@@ -89,13 +89,13 @@ var FOES = (function () { 'use strict';
       K.lathe([1.9, .04, 0], [1, 0, 0], [[0, .42, SHELL], [.5, .36, TRIM], [.6, .24, DARK], [2.2, .13, DARK], [2.2, .01, DARK]], 12); for (i = 0; i < 6; i++) K.box([2.6 + i * .28, .04, 0], [.09, .38, .48], TRIM, { b: .02 }); K.box([3.2, .04, 0], [2.4, .05, .06], GLOW, { b: 0 });
       K.lathe([-.2, .92, 0], [0, 1, 0], [[0, .7, TRIM], [.16, .7, PAINT], [.24, .5, DARK], [.40, .34, SHELL], [.5, .16, TRIM], [.5, .01, TRIM]], 14); K.dress([-1.2, 1.0, 0], [1, 0, 0], [0, 0, 1], [0, 1, 0], .9, .7); [[.6, .5], [.6, -.5], [-1, 0]].forEach(function (p) { K.lathe([p[0], -.72, p[1]], [0, -1, 0], [[0, .34, SHELL], [.3, .30, TRIM], [.46, .22, BURNT], [.46, .18, EMBER], [.2, .12, ENGINE], [.2, .01, ENGINE]], 10); F.push([p[0], -1.1, p[1], .16]); });
      
-      return { flames: F, down: 1, fcol: [2, .8, .16], lamps: [red(4.95, .04, 0, .26)], own: [[2.8, .7, 0, .7, .07, .02], [0, -1.7, 0, 1.2, .45, .08]], look: look({ c0: [.037, .038, .046] }) }; },
+      return { flames: F, down: 1, fcol: [2, .8, .16], lamps: [red(4.95, .04, 0, .26)], own: [[2.8, .7, 0, .7, .07, .02], [0, -1.7, 0, 1.2, .45, .08]], look: look({ c0: [.037, .038, .046], gun: 1 }) }; },
     gunship: function (K) { var F = [];
       K.wedge([[3.6, .16, -.20, -.55], [2.0, .74, .44, -.74], [-.6, .98, .86, -.70], [-2.8, .60, .80, -.20]]);
       two(function (s) { K.part = s > 0 ? 1 : 2; BL(K, s, [2.2, -.10, .40], [-2.6, .95, .40], [.9, 1.10, 2.9], [-1.5, 1.75, 2.9], .56, { u: [0, .4, .75, 1], slit: 1 }); BL(K, s, [.92, 1.08, 2.86], [-1.52, 1.74, 2.86], [1.5, -.95, 5.3], [1.1, -.75, 5.35], .22, { bow: .3, bare: 1 });
         K.part = s > 0 ? 3 : 4; K.box([.6, .52, 2.85 * s], [2.5, .56, .62], SHELL, { b: .10 }); K.dress([.4, .82, 2.85 * s], [1, 0, 0], [0, 0, 1], [0, 1, 0], 1.4, .44); K.gun([1.7, .46, 2.72 * s], 1.8, .07); K.gun([1.7, .46, 3.0 * s], 1.8, .07); K.box([1.87, .74, 2.85 * s], [.05, .06, .44], GLOW, { b: 0 }); K.part = 0; F.push(K.jet([-2.9, .34, .42 * s], .32)); });
       K.box([2.35, .28, 0], [.34, .09, .84], GLOW, { b: 0 }); K.dress([.2, .86, 0], [1, 0, 0], [0, 0, 1], [0, 1, 0], 1.6, .6);
-      return { flames: F, fcol: [2.1, .75, .14], lamps: [red(2.6, .28, 0, .28)], own: [[2.9, .6, 0, .7, .07, .02], [0, 1.3, 0, .3, .03, .01]], look: look({ c0: [.026, .036, .056] }) }; },
+      return { flames: F, fcol: [2.1, .75, .14], lamps: [red(2.6, .28, 0, .28)], own: [[2.9, .6, 0, .7, .07, .02], [0, 1.3, 0, .3, .03, .01]], look: look({ c0: [.026, .036, .056], gun: 1 }) }; },
     dart: function (K) { var F = [];
       K.wedge([[4.4, .05, -.05, -.14], [1.6, .44, .34, -.34], [-1.0, .60, .54, -.36], [-2.6, .36, .46, -.12]]);
       two(function (s) { K.part = s > 0 ? 1 : 2; BL(K, s, [2.8, -.22, .18], [-2.5, .66, .24], [-2.5, 1.30, 3.0], [-3.1, 1.50, 3.05], .38, { bow: .12, slit: 1 }); K.part = 0; });
@@ -107,7 +107,7 @@ var FOES = (function () { 'use strict';
         K.part = 0; K.box([3.3, .30, .46 * s], [.8, .10, .46], GLOW, { b: 0 }); K.gun([2.2, -.98, .5 * s], 2, .08); for (i = 0; i < 4; i++) K.dress([1.6 - i * 1.1, 1.0, .62 * s], [1, 0, 0], [0, 0, 1], [0, 1, 0], .95, .5); [.42, -.24].forEach(function (y) { F.push(K.jet([-3.8, y, .5 * s], .34)); }); });
       K.part = 5; K.wedge([[-.2, .36, 1.7, 1.0], [-1.0, .50, 2.0, 1.0], [-2.4, .36, 1.6, 1.0]]); K.box([-.04, 1.5, 0], [.14, .09, .56], GLOW, { b: 0 }); K.tube([[-1.4, 1.9, .2], [-1.7, 2.9, .2]], .02, DARK, 4);
      
-      return { flames: F, fcol: [2.1, .75, .14], lamps: [red(3.8, .3, .4, .3), red(3.8, .3, -.4, .3)], own: [[4, .6, 0, .9, .09, .03], [0, 1.9, 0, .4, .04, .01]], look: look({ c0: [.026, .034, .048] }) }; } };
+      return { flames: F, fcol: [2.1, .75, .14], lamps: [red(3.8, .3, .4, .3), red(3.8, .3, -.4, .3)], own: [[4, .6, 0, .9, .09, .03], [0, 1.9, 0, .4, .04, .01]], look: look({ c0: [.026, .034, .048], gun: 1 }) }; } };
   // K.loose: plates that go, kept apart until the end
   function body(kind) { var K = new Yard(97 + kind.length * 31 + kind.charCodeAt(0)), L = []; K.loose = function (f) { var o = K.o; K.o = []; K.part = LOOSE + L.length; f(); L.push(K.o); K.o = o; }; var r = BODY[kind](K); return finish(K.o, L, r); }
 

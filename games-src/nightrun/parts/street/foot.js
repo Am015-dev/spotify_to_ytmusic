@@ -367,7 +367,7 @@ function stepPickups(dt){const P=S.P,mg=P.pw.magnet?[0,140,220,320][P.pw.magnet.
   for(const f of S.fx){f.l-=dt;if(f.vx!=null){f.vy+=600*dt;f.x+=f.vx*dt;f.y+=f.vy*dt;}}
   S.fx=S.fx.filter(f=>f.l>0);for(const p of S.pop){p.l-=dt;p.y-=40*dt;}S.pop=S.pop.filter(p=>p.l>0);
   for(const p of S.pr)if(p.fl>0)p.fl-=dt;S.pr=S.pr.filter(p=>!p.gone||p.fl>0);}
-function ftUpdate(rdt){if(!S||S.paused||S.end||F.hold&&F.hold(S))return;
+function ftUpdate(rdt){if(!S||S.paused||S.end||F.waitPic&&F.waitPic(S))return;
   let dt=Math.min(rdt,.05);if(S.hf>0)S.hf-=rdt;if(S.hs>0){S.hs-=rdt;dt*=.05;}
   if(F.ctl)try{F.ctl(S,I);}catch(e){}
   S.time+=dt;if(S.note.t>0)S.note.t-=rdt;if(S.shake>0)S.shake=Math.max(0,S.shake-rdt*30);if(S.feverT>0)S.feverT-=dt;S.hintT+=rdt;
