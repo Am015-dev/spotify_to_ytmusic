@@ -57,17 +57,35 @@ def marks(m):
     parts=m.parts
     for v0,v1,f,st in parts:
         if f is None:continue
-        V,N=m.V0[v0:v1],m.N0[v0:v1];hs=(.0035,.008) if st in(HARD,METAL,RUBBER,LEATHER) else (.006,.013)
-        for h,g in zip(hs,(.6,.55)):
-            ed[v0:v1]+=g*np.clip((1+f(V-N*h)/h)*1.6-.12,0,1);gp[v0:v1]+=g*np.clip((1-f(V+N*h)/h)*1.6-.06,0,1)
+        V,N=m.V0[v0:v1],m.N0[v0:v1];hard=st in(HARD,METAL,RUBBER,LEATHER) and v1-v0<2500   # the bend is felt along the skin: a probe into the depth would come out behind a thin strap
+        t=np.cross(N,np.where(np.abs(N[:,1:2])<.8,A(0,1,0),A(1,0,0)));t/=np.linalg.norm(t,axis=1)[:,None]+1e-9;u=np.cross(N,t)
+        for h,g in(((.003,.9),(.007,.5)) if hard else ((.007,.7),(.014,.6))):
+            b=sum(np.clip(f(V+d*h)/h,-1,1) for d in(t,-t,u,-u))/4-f(V)/h;ed[v0:v1]+=g*np.clip(b*3.-.15,0,1);gp[v0:v1]+=g*np.clip(-b*3.-.10,0,1)
+    for v0,v1,e_ in getattr(m,'given',[]):ed[v0:v1]=e_
     m.edge=np.clip(ed,0,1);m.gap=np.clip(np.maximum(gp,(1-m.O0)*1.05),0,1);return m
+def tufts(seed,n,L0,L1,dirf,w=1.25,skip=None,jit=.8):
+    """hair as locks that lie the same way, each a little different. dirf(d) -> which way a lock at d on the skull goes"""
+    rs=np.random.RandomState(seed);sp=[];g=np.pi*(3-5**.5)
+    for i in range(n):
+        u=1-(i+.4)/n*1.45;rr=np.sqrt(max(0,1-u*u));t=i*g+rs.rand()*.5;d=A(np.cos(t)*rr,u,np.sin(t)*rr)
+        if skip and skip(d):continue
+        b=A(-1.0,3.9,0)+d*A(8.3,7.7,7.0);v=nrm(A(dirf(d))+(rs.rand(3)-.5)*jit);L=L0+(L1-L0)*rs.rand()*(.5+.5*max(u,0));e=b+v*L;sp.append((b-d*.6,(b+e)/2+d*.55,e,w*(.75+.5*rs.rand())))
+    return sp
+SCALP=lambda p:np.maximum(egg(p,(-1.3,3.5,0),(9.8,8.7,7.8)),np.maximum(6.4-p[:,1],-9.)*ss(-3.,-1.,p[:,0])+(1-ss(-3.,-1.,p[:,0]))*(-4.2-p[:,1]))   # down to the nape
+def slackhood(m,c,n,k=1.,seed=60,stuff=CLOTH):   # the hood lies on his back: a thick roll round the neck, a flat bag that sags to one side
+    def f(p):
+        q=p-A(-.03,1.475,0);t=np.arctan2(p[:,2],-(p[:,0]+.01));r=np.hypot(q[:,0]*.95,q[:,2]);y=q[:,1]-.02*np.cos(t);d=np.hypot(r-.092*k,(y-.012)*.72)-(.027+.013*ss(1.6,.0,np.abs(t)));d=U(d,egg(p,(-.120,1.405,.006),(.046,.088,.106*k),rot(-12)),.045);d=cut(d,egg(p,(-.035,1.545,0),(.062,.058,.066)),.014);s=lump(p,11,seed)*.0026
+        return d+s+tuck(p,[(-.150,1.480,-.10),(-.168,1.452,-.02),(-.155,1.462,.09)],(0,-.018,0),.010,.0085)+tuck(p,[(-.13,1.44,.115),(-.165,1.405,.05),(-.168,1.385,-.03)],(0,-.018,0),.010,.0070)+tuck(p,[(-.12,1.41,-.112),(-.160,1.365,-.06),(-.158,1.345,.01)],(0,-.016,0),.009,.0065)+tuck(p,[(.03,1.49,.09),(-.04,1.47,.12),(-.10,1.44,.10)],(0,-.014,0),.007,.007)+tuck(p,[(.02,1.50,-.09),(-.05,1.485,-.12),(-.11,1.46,-.095)],(0,-.014,0),.007,.007)
+    m.add('hoodback',f,(-.22,1.29,-.18),(.13,1.58,.18),.0078,n,one(CH),c,stuff);return f
+def lids(m,F,n=1):   # a fold over each eye and the shadow line under it
+    for s in(1,-1):pass;m.line(F,[hc(8.0,1.55,1.6*s),hc(8.1,1.75,3.*s),hc(6.9,1.35,4.7*s)],.0011,one(HD),(120,78,66),SKIN,.008,.6)
 # ---------- a true little picture: a camera in metres, one hard warm lamp with shadow, cold sky, cloth with weave and wet. NOT the game's picture: only to judge the shape
 def nz3(p,f,seed):
     q=p*f+seed*17.3;i=np.floor(q).astype(np.int64);u=q-i;u=u*u*(3-2*u);o=0
     for c in range(8):
         k=[(c>>j)&1 for j in range(3)];H=(i[:,0]+k[0])*374761393+(i[:,1]+k[1])*668265263+(i[:,2]+k[2])*2147483647;H=(H^(H>>13))*1274126177;v=((H^(H>>16))&0xffff)/65535.;o=o+v*np.prod([u[:,j] if k[j] else 1-u[:,j] for j in range(3)],0)
     return o
-ROUGH={0:.62,1:.36,2:.40,3:.50,4:.42,5:.75,6:.25,7:.5,8:.10}
+ROUGH={0:.70,1:.46,2:.40,3:.50,4:.42,5:.75,6:.25,7:.5,8:.10}
 def photo(m,yaw,k='stand',dist=2.,at=(0,.93,0),fov=52,w=480,h=760,pitch=6,key=(.55,.62,.35),clay=False,real=True,s=2,warm=(1.,.62,.30),cold=(.30,.44,.85),power=1.):
     from lib import raster
     P,N=pose_of(m,stance(m,k));P=P-A(0,P[:,1].min(),0);R=rot(0,0,pitch)@rot(0,-yaw,0);ce=A(at);P=(P-ce)@R.T;N=N@R.T;W,H=w*s,h*s;fo=H/2/np.tan(np.radians(fov/2));z=dist-P[:,2];S=np.stack([W/2+P[:,0]/z*fo,H/2-P[:,1]/z*fo,1/z],1)
@@ -125,7 +143,7 @@ def jacket(m,c,trunk,sleeve,n,seed=1,stuff=CLOTH,strap=None,k=.045,cutaway=None,
         round_tube(C,o,ar,X,R,[(.085,.050,5,-70,60,120,.030,.0100,.0080*H),(.17,.045,4,20,110,110,.035,.0100,.0062*H),(e-.005,.050,7,0,35,140,.022,.0088,.0105*H),(e-.01,.045,4,180,50,90,.028,.0095,.0060*H),(e+.085,.035,4,60,150,120,.030,.0090,.0070*H),(w-.075,.045,6,40,180,150,.016,.0088,.0088*H),(w-.052,.020,4,200,150,140,.010,.0080,.0080*H)],seed*10+s,s)
         S=m.S*M;Zs=Zl*M   # pulled from the armpit across breast and back
         for i,(x,y,z,x1,y1,z1) in enumerate(((.075,1.335,.165,.125,1.21,.085),(.080,1.300,.168,.130,1.13,.055),(.060,1.270,.172,.115,1.08,.120),(-.085,1.340,.160,-.120,1.24,.060),(-.080,1.300,.166,-.120,1.15,.075),(-.055,1.265,.170,-.105,1.08,.125))):C.add([A(x,y,z*s),A((x+x1)/2,(y+y1)/2+.012,(z+z1)/2*s),A(x1,y1,z1*s)],.0115,.0068*H,(0,1,.4*s),.6)
-    ring_folds(C,ell,[(hem+.075,.035,7,0,180,75,.05,.0105,.0088*H),(hem+.070,.035,5,180,60,80,.05,.0105,.0088*H),(1.09,.04,5,90,40,70,-.07,.011,.0075*H),(1.09,.04,5,-90,40,70,.07,.011,.0075*H),(1.20,.05,3,20,60,50,.10,.012,.0052*H)],seed+3)
+    ring_folds(C,ell,[(hem+.075,.035,7,0,180,75,.05,.0105,.0088*H),(hem+.070,.035,5,180,60,80,.05,.0105,.0088*H),(1.09,.04,5,90,40,70,-.07,.011,.0075*H),(1.09,.04,5,-90,40,70,.07,.011,.0075*H),(1.20,.05,3,20,60,50,.10,.012,.0052*H),(1.17,.09,5,165,35,50,.16,.013,.0085*H),(1.19,.09,5,200,35,50,-.17,.013,.0080*H),(1.33,.03,3,180,30,60,.03,.013,.0060*H)],seed+3)
     gather(C,ell,hem+.012,hem+.065,34,.0062,.0066*H,seed+5);snap(C,F0)
     def F(p):
         d=F0(p);I=np.where(np.abs(d)<.05)[0];q=p[I];e=C(q)+lump(q,9,seed)*.0022+lump(q,22,seed+1)*.0012
@@ -143,8 +161,11 @@ def breeches(m,c,n,seed=2,wide=1.,baggy=.006,heavy=1.,h=.0085,boot=.335,extra=No
     C=Folds();H=heavy;R=lambda t:.07
     for s in(1,-1):
         M=A(1,1,s);J,K=m.J*M,m.K*M;b1,b2=a1*M,a2*M
-        round_tube(C,J,b1,X,R,[(.075,.035,4,10,50,100,.045,.0105,.0085*H),(.085,.045,5,185,45,115,.040,.0110,.0100*H),(.20,.06,5,60,170,95,.045,.0115,.0068*H),(.31,.045,5,180,70,110,.030,.0100,.0080*H),(L-.045,.030,4,0,60,110,.026,.0095,.0085*H)],seed*10+s,s)
-        round_tube(C,K,b2,X,R,[(-.005,.035,5,180,40,140,.022,.0090,.0105*H),(.050,.025,3,0,70,130,.020,.0095,.0085*H),(.115,.040,7,90,180,170,.020,.0095,.0112*H),(.160,.028,6,200,180,170,.014,.0085,.0105*H)],seed*10+4+s,s)
+        round_tube(C,J,b1,X,R,[(.075,.035,3,10,50,75,.085,.0110,.0085*H),(.090,.050,4,185,45,85,.080,.0115,.0100*H),(.20,.07,4,60,170,65,.110,.0120,.0066*H),(.31,.050,4,180,70,75,.075,.0105,.0080*H),(L-.045,.030,3,0,60,80,.060,.0100,.0080*H)],seed*10+s,s)
+        round_tube(C,K,b2,X,R,[(-.005,.035,4,180,45,95,.050,.0090,.0105*H),(.050,.030,2,0,70,80,.070,.0100,.0080*H),(.110,.045,6,90,180,85,.065,.0105,.0110*H),(.160,.024,5,200,180,95,.035,.0090,.0100*H)],seed*10+4+s,s)
+        rr=np.random.RandomState(seed*10+7+s)   # long pulls down the leg
+        for o_,b_,t0,t1,g in((J,b1,.10,.32,150),(J,b1,.14,.38,215),(J,b1,.08,.30,70),(J,b1,.16,.36,-35),(K,b2,.03,.15,120),(K,b2,.02,.14,235),(K,b2,.05,.16,20)):
+            f=np.radians(g+30*rr.randn()*.5);Zb=np.cross(b_,X);Zb=Zb if Zb[2]*s>0 else -Zb;tw=.5*rr.randn();C.add([o_+b_*(t0+(t1-t0)*u)+(X*np.cos(f+tw*u)+Zb*np.sin(f+tw*u))*.07 for u in np.linspace(0,1,6)],.0125,.0080*H,-X*np.sin(f)+Zb*np.cos(f),.8)
         for P in(((.112,.915,.020),(.100,.872,.060),(.060,.835,.115)),((.106,.880,.012),(.092,.830,.052),(.070,.780,.095)),((-.125,.845,.030),(-.115,.806,.080),(-.060,.800,.140)),((-.118,.815,.020),(-.105,.772,.070),(-.050,.765,.130)),((-.060,.900,.130),(-.02,.860,.150),(.05,.850,.140))):C.add([A(q)*M for q in P],.0110,.0090*H,(0,1,0),.55)
         C.add([J+A(.02,-.04,.09*s),J+A(0,-.2,.085*s),K+A(0,.09,.066*s)],.0038,.0036,(1,0,0),.12)   # side seam
     C.add([(-.13,.96,.0),(-.13,.88,.0),(-.09,.80,.0),(-.03,.785,.0)],.0065,.0085,(0,0,1),.3);snap(C,F0)
@@ -192,12 +213,16 @@ def knee(m,c,n=420,stuff=HARD,rim=None,h=.0058):
 # ---------- what all of them wear
 HEM=lambda v:(CH,HIP,.0)
 arm=lambda v:(np.where(v[:,2]>0,FR,FL),)*2+(1.,)
-def ribhem(m,c,r,y=.900,h=.021,n=820,stuff=CLOTH,ribs=78):   # r: front, back, side
-    H=lambda p:loft(p,[(.80,0,*r),(1.05,0,*r)],2.35);m.add('hem',lambda p:np.maximum(H(p)+.0016*np.cos(np.arctan2(p[:,2]*.72,p[:,0])*ribs),np.abs(p[:,1]-y)-h),(-.22,y-h-.01,-.24),(.22,y+h+.01,.24),.0072,n,HEM,c,stuff);return H
+def ribhem(m,c,r,y=.900,h=.021,n=820,stuff=CLOTH,ribs=44):   # r: front, back, side
+    H=lambda p:loft(p,[(.80,0,*r),(1.05,0,*r)],2.35);m.add('hem',lambda p:np.maximum(H(p)+.0021*np.cos(np.arctan2(p[:,2]*.72,p[:,0])*ribs),np.abs(p[:,1]-y)-h),(-.22,y-h-.01,-.24),(.22,y+h+.01,.24),.0072,n,HEM,c,stuff);return H
 def ribcuff(m,c,t=.512,r=.0425,h=.019,n=560,stuff=CLOTH,ribs=30):
     def f(p):q=side(p);v=q-m.S;s=v@m.a;v=v-s[:,None]*m.a;return np.maximum(np.linalg.norm(v,axis=1)-r+.0013*np.cos(np.arctan2(v@m.Z,v@X)*ribs),np.abs(s-t)-h)
     o=m.S+m.a*t;m.add('cuff',f,(-r-.02,o[1]-.07,-o[2]-.07),(r+.02,o[1]+.07,o[2]+.07),.0062,n,arm,c,stuff);return f
-def strap_on(m,F,pts,r,out,c,w,n,stuff=LEATHER,h=.0060,name='strap'):Q=[A(q) for q in pts];over(m,F,name,ribbon(Q,r),out,np.min(Q,0)-r-.015,np.max(Q,0)+r+.015,h,n,w,c,stuff)
+def laid(F,pts,step=.028):   # a path on the cloth, close enough that it never leaves it
+    P=[A(q) for q in pts];o=[]
+    for a,b in zip(P[:-1],P[1:]):k=max(1,int(np.linalg.norm(b-a)/step));o+=[a+(b-a)*i/k for i in range(k)]
+    return list(on_skin(F,o+[P[-1]],.003))
+def strap_on(m,F,pts,r,out,c,w,n,stuff=LEATHER,h=.0060,name='strap'):Q=laid(F,pts);over(m,F,name,ribbon(Q,r),out,np.min(Q,0)-r-.015,np.max(Q,0)+r+.015,h,n,w,c,stuff)
 def loop_pts(o,a,Xd,r,n=13,a0=0,a1=2*np.pi):a=nrm(a);Xd=nrm(A(Xd)-a*(A(Xd)@a));Z=np.cross(a,Xd);return [A(o)+(Xd*np.cos(t)+Z*np.sin(t))*r for t in np.linspace(a0,a1,n)]
 def cargo(m,c,c2,n=360,sides=(1,-1)):   # a bellows pocket on the thigh with a flap and two studs
     for s in sides:
@@ -206,4 +231,132 @@ def cargo(m,c,c2,n=360,sides=(1,-1)):   # a bellows pocket on the thigh with a f
         for x in(-.030,.030):g=o+A(x,.040,.0265*s);m.add('stud',lambda p,g=g:egg(p,g,(.0062,.0062,.0045)),g-.012,g+.012,.0045,26,one(b),(120,118,110),METAL)
 def one(b):return lambda v:(b,b,1.)
 def scar(m,F,P,c=(150,84,74),r=.0013,b=HD):m.line(F,P,r,one(b),c,SKIN,.008,1.1)
-def hc(x,y,z,hs=.96):return A(.012,1.655,0)+A(x,y,z)*.01*hs   # centimetres of the head -> metres
+def hc(x,y,z,hs=1.04):return A(.012,1.655,0)+A(x,y,z)*.01*hs   # centimetres of the head -> metres
+
+# ---------- a head: soft anatomy instead of planes; centimetres round the middle between the ears, x ahead
+def skull(o):
+    jaw=o.get('jaw',1.);ch=o.get('chin',1.);wi=o.get('wide',1.);no=o.get('nose',1.);age=o.get('age',0.);ga=o.get('gaunt',0.);lp=o.get('lips',1.)
+    def F(p):
+        q=side(p);S=egg
+        d=S(p,(-1.2,3.4,0),(9.4,8.4,7.4));d=U(d,loft(p,[(-10.6,3.4,3.6,3.2,2.2*jaw),(-9.2,3.0,4.7,3.8,3.6*jaw),(-7.,2.6,5.0,4.4,4.8*jaw),(-4.5,2.2,5.35,4.8,5.7*wi),(-2.,1.8,5.7,5.,6.25*wi),(1.,1.4,6.3,5.,6.45*wi),(4.,.9,7.3,5.,6.5),(7.,.2,6.4,5.,5.9)],2.05),2.2)
+        d=U(d,path(q,[A(-1.0,-3.2,5.5*wi),A(.6,-6.6,5.0*jaw),A(6.2,-9.6,1.6*jaw)],[1.0,1.2,1.3],1.),2.0);d=U(d,S(p,(7.0,-9.4,0),(1.65*ch,1.45,1.9*jaw)),1.6)
+        d=U(d,S(q,(5.1,-1.9,4.15*wi),(2.0,1.75,1.7),rot(0,-32,0)),2.0);d=U(d,path(q,[A(5.4,-.9,4.9*wi),A(2.4,-.5,6.0*wi),A(-.6,.1,6.5*wi)],[.75,.75,.5],.8),1.3)                # cheek and its bone
+        d=cut(d,S(q,(4.2,-4.9,6.5*wi),(2.8,2.2,1.1+.5*ga)),2.4);d=U(d,S(q,(6.1,-4.6,2.8),(1.5,1.7,1.5)),1.8)                                                       # under it, and round the mouth
+        d=U(d,path(q,[A(7.75,2.35,.9),A(7.75,2.95,2.9),A(5.7,2.7,5.2)],[.55,.80,.60],.5),1.3);d=cut(d,S(q,(8.5,.70,3.05),(1.9,1.25,1.9)),1.1)                     # brow, eye hollow
+        d=U(d,cone(p,(7.7,2.2,0),(8.95+.7*no,-1.9,0),.52,.80*no),1.05);d=U(d,S(p,(9.1+.75*no,-2.45,0),(1.05*no,.85*no,.95*no)),.5);d=U(d,S(q,(8.55+.3*no,-2.85,1.15*no),(1.05,.72,.62)),.40);d=cut(d,S(q,(9.0+.35*no,-3.55,.62),(.62,.42,.34)),.22)   # nose, wings, nostrils
+        d=d+.16*np.exp(-(p[:,2]/.32)**2-((p[:,1]+4.35)/.6)**2)*(p[:,0]>6)                                                                                          # groove over the lip
+        d=U(d,S(q,(7.75,-5.35,.62),(.95,.48*lp,1.35),rot(0,-16,7)),.45);d=U(d,S(p,(7.6,-6.45,0),(1.0,.58*lp,1.65)),.5);d=d+.40*np.exp(-((p[:,1]+5.86-.10*np.exp(-(p[:,2]/.55)**2)+.035*p[:,2]**2)/.26)**2-(p[:,2]/2.45)**6)*(p[:,0]>5.);d=cut(d,S(p,(9.0,-7.75,0),(1.2,.5,1.7)),.7)
+        d=d+(.10+.22*age)*np.exp(-(path(q,[A(8.0,-3.0,1.9),A(7.4,-4.7,2.75),A(6.6,-6.2,3.0)],[0,0,0])/.30)**2)+(.06+.18*age)*np.exp(-(path(q,[A(7.4,-.95,1.7),A(7.3,-1.5,2.9),A(6.4,-1.3,4.2)],[0,0,0])/.28)**2)+.20*age*np.exp(-(path(q,[A(8.6,2.0,.45),A(8.6,3.5,.55)],[0,0])/.22)**2)
+        E=q-A(6.05,.42,3.12);R=np.linalg.norm(E,axis=1);up=.33-.075*(E[:,2]+.1)**2-.02*E[:,2]-E[:,1];lo=E[:,1]+.42-.075*E[:,2]**2;L1=np.maximum(np.maximum(R-1.50,1.28-R),np.maximum(up,-E[:,0]-.2));L2=np.maximum(np.maximum(R-1.43,1.28-R),np.maximum(lo,-E[:,0]-.2));d=U(d,L1,.22);d=U(d,L2,.30)                                       # two lids that lie round the ball
+        d=cut(d,np.maximum(np.maximum(R-1.62,-up),np.maximum(-lo,-E[:,0]+.35)),.06)
+        d=d+.14*np.exp(-(path(q,[A(7.7,1.55,1.75),A(7.75,1.85,3.0),A(6.7,1.45,4.6)],[0,0,0])/.22)**2)                                                               # fold over the lid
+        e=(q-A(-1.6,-.1,6.9*wi))@rot(-10,-24,0);ea=S(e,(0,0,0),(1.75,3.1,.62));ea=cut(ea,S(e,(.15,.25,.75),(1.15,2.2,.62)),.2);ea=U(ea,path(e,[A(.9,-.9,.35),A(-.5,-1.1,.4),A(-.7,.6,.4),A(.3,1.3,.35)],[.22,.26,.26,.18],.1),.15);d=U(d,ea,.35)                                 # ear with its inner ridge
+        d=U(d,path(p,[A(-2.4,-5.,0),A(-3.4,-14.5,0)],[4.9*(.75+.25*jaw),5.7],0),1.8);d=U(d,path(q,[A(-2.4,-3.8,5.1),A(1.4,-13.,1.5)],[.75,.95]),1.8);d=U(d,S(p,(2.2,-10.6,0),(1.0,1.2,.9)),1.2);return d
+    return F
+def visage(m,o,skin,n,hs=.96,brow=(40,30,26),iris=(40,46,50),stub=0.,lash=(26,18,16),c=(.012,1.655,0)):
+    F0=skull(o);c=A(c);H=head_at(hs,c);F=H(F0);L=lambda v:(v-c)/(.01*hs);g=lambda q,a,r:np.exp(-(((q-A(a))/A(r))**2).sum(1))
+    def paint(v,n_):
+        q=side(L(v));k=1-.22*g(q,(7,.4,3.1),(3,1.5,2.0))-.30*g(q,(8,-5.9,0),(3,.8,2.0))-stub*(.75+.5*(lump(L(v),1.1,5)*.5))*ss(-3.4,-5.6,q[:,1])*ss(-1.5,2,q[:,0])*ss(-12.5,-9.8,q[:,1])*(1-.6*g(q,(8,-5.9,0),(3,1.,2.2)));return np.clip(k+.05*lump(L(v),.35,6),.2,1.2)
+    m.add('head',F,c+A(-.12,-.20,-.10)*hs,c+A(.13,.135,.10)*hs,.0036,n,lambda v:(HD,CH,ss(1.475,1.535,v[:,1])),skin,SKIN,paint)
+    for s in(-1,1):
+        w=lambda x,y,z,s=s:c+A(x,y,z*s)*.01*hs;at=w(6.05,.42,3.12);z0=(3.02-3.12)*s/1.3
+        def dome(name,R,r0,ang,rings,col,x0=A(1,.015,z0)):   # a round cap that lies on the eyeball
+            d=nrm(x0);u=nrm(np.cross(Y,d));v=np.cross(d,u);k=12;D=[d]+[d*np.cos(ang*(i+1)/rings)+(u*np.cos(t)+v*np.sin(t))*np.sin(ang*(i+1)/rings) for i in range(rings) for t in np.arange(k)*2*np.pi/k];T=[[0,1+t,1+(t+1)%k] for t in range(k)]
+            for i in range(rings-1):
+                for t in range(k):a,b=1+i*k+t,1+i*k+(t+1)%k;T+=[[a,a+k,b],[b,a+k,b+k]]
+            D=A(D);m.put(name,at+D*R*.01*hs,np.array(T),D,one(HD),col,EYE)
+        dome('eye',1.30,0,1.05,2,(132,122,114),A(1,0,0));dome('iris',1.325,0,.46,1,iris);dome('pupil',1.345,0,.21,1,(5,5,7));dome('glint',1.365,0,.07,1,(230,230,235),A(1,.24,z0-.16))
+        m.line(F,[w(7.35,.74,1.95),w(7.6,.84,2.9),w(7.1,.74,3.9),w(6.5,.50,4.6)],.0013,one(HD),lash,HAIR,.005,1.3)
+        up=o.get('browup',0.);r=np.random.RandomState(9);B_=lambda t:(8.5-1.9*t*t,2.45+up*(1-t)+.62*np.sin(t*2.3),1.0+4.1*t)
+        for i in range(13):   # brows: hairs that lie along the bow, one over the other
+            t=i/12*.86;x,y,z=B_(t);x1,y1,z1=B_(min(1,t+.17));o1=.16*(1-.7*t)*r.randn();m.line(F,[w(x,y-.22*(1-t)+o1,z),w(x1,y1+.12*(1-t)+o1*.5,z1)],.0021*(1-.5*t)*o.get('browt',1.),one(HD),brow,HAIR,.02,.6)
+    return F,H,F0
+def pistol(m,k,c,n,lamp=None):
+    """slide with grooves on a frame, vents, sights, trigger and its guard, a slanting grip with a rough side"""
+    a=m.a;Z=np.cross(a,X);R=np.stack([a,X,Z],1);h=m.W+a*.06;at=lambda x,y,z=0:h+(a*x+X*y+Z*z)*k;lo,hi=h+A(-.12,-.30,-.07),h+A(.15,.10,.30)
+    def sl(p):
+        e=(p-h)@R/k;d=box(p,at(.085,.064),A(.118,.017,.0150)*k,R,.0035);d=U(d,box(p,at(.196,.088),A(.004,.007,.0025)*k,R,.001));d=U(d,box(p,at(-.022,.087),A(.006,.007,.008)*k,R,.001))
+        d=cut(d,np.maximum(np.maximum(np.abs((e[:,0]+.005)%.0085-.00425)-.0017,np.abs(e[:,0]+.004)-.022),.0135-np.abs(e[:,2]))*k,.0005);d=cut(d,np.maximum(np.maximum(np.abs(e[:,0]-.085)-.026,np.abs(e[:,1]-.072)-.0065),.0125-e[:,2])*k,.0005);return cut(d,np.maximum(np.hypot(e[:,1]-.064,e[:,2])-.0062,.170-e[:,0])*k,.0005)
+    m.add('weapon',sl,lo,hi,.0036,int(n*.45),one(HR),c,METAL)
+    def fr(p):
+        e=(p-h)@R/k;d=box(p,at(.078,.037),A(.098,.0095,.0125)*k,R,.003);d=U(d,box(p,at(-.013,-.012),A(.021,.053,.0135)*k,R@rot(-14),.007),.007);d=np.minimum(d,np.maximum(np.abs(np.hypot((e[:,0]-.044)/1.25,e[:,1]-.010)-.019)-.0028,np.abs(e[:,2])-.0048)*k);d=np.minimum(d,cone(p,at(.040,.026),at(.046,.004),.0032*k,.0026*k));d=cut(d,np.maximum(np.abs((e[:,0])%.012-.006)-.0022,np.maximum(np.abs(e[:,0]-.140)-.028,e[:,1]-.0305))*k,.0005);return U(d,box(p,at(-.028,-.066),A(.024,.005,.0150)*k,R@rot(-14),.002),.002)
+    m.add('weapon',fr,lo,hi,.0040,int(n*.45),one(HR),tuple(int(q*.62) for q in c),HARD)
+    if lamp is not None:
+        for s in(-1,1):m.add('lamp',lambda p,s=s:box(p,at(.085,.040,.0130*s),A(.045,.0028,.0016)*k,R,.001),lo,hi,.0040,30,one(HR),lamp,LIGHT)
+
+# ---------- armour the way the ships are dressed: on every calm place of a plate something small, by chance but always the same
+def dress(m,seed,cols,plates=14,vents=5,bolts=26,gap=.085,only=(HARD,),joints=18):
+    """cols: louvre, joint, bolt. Layers in the paint of the plate they lie on, dark joints that run over the surface and turn once, louvres, bolts; hidden or strongly bent places stay empty"""
+    r=np.random.RandomState(seed);P=[];VV,BB,CC=(np.concatenate(x) for x in(m.V,m.B,m.C));F_=list(m.F)
+    def open_(p):return min([9.]+[float(g(p[None])[0]) for g,lo,hi in F_ if ((p>lo)&(p<hi)).all()])
+    for v0,v1,f,st in list(m.parts):
+        if f is None or st not in only or v1-v0<90:continue
+        V=VV[v0:v1];e=.002;N=np.stack([f(V+np.eye(3)[i]*e)-f(V-np.eye(3)[i]*e) for i in range(3)],1);N/=np.linalg.norm(N,axis=1)[:,None]+1e-9;t=np.cross(N,np.where(np.abs(N[:,1:2])<.9,A(0,1,0),A(1,0,0)));t/=np.linalg.norm(t,axis=1)[:,None]+1e-9;u=np.cross(N,t)
+        bend=lambda R:np.max([np.abs(f(V+(t*np.cos(a)+u*np.sin(a))*R)) for a in np.arange(8)*np.pi/4],0);b1,b2=bend(.014),bend(.042);out=V+N*.024;free=np.full(len(V),9.)
+        for g,lo,hi in F_:
+            I=np.where(((out>lo)&(out<hi)).all(1))[0]
+            if len(I):free[I]=np.minimum(free[I],g(out[I]))
+        for i in np.where((free>.015)&(b1<.0042))[0]:P.append((r.rand(),V[i],N[i],t[i],u[i],b2[i]<.0135,f,BB[v0+i],st,m.pal[CC[v0+i]][0]))
+    P.sort(key=lambda x:x[0]);got=[];n=dict(plate=0,vent=0,bolt=0,joint=0);lim=dict(plate=plates,vent=vents,bolt=bolts)
+    def bolt(o,w,rr=.0055):m.add('bolt',lambda p:egg(p,o,(rr,rr,rr)),o-rr*1.6,o+rr*1.6,rr*.75,18,w,cols[2],METAL)
+    norm=lambda f,p:nrm([float((f((p+d*.002)[None])-f((p-d*.002)[None]))[0]) for d in np.eye(3)])
+    for _,o,N_,t,u,calm,f,B,st,hc_ in P:
+        kind='plate' if calm and n['plate']<plates and (n['plate']<=2*n['vent'] or n['vent']>=vents) else 'vent' if calm and n['vent']<vents else 'bolt'
+        d=min([np.linalg.norm(o-q) for q,_ in got] or [9]);need=dict(plate=gap*1.35,vent=gap*1.1,bolt=gap*.6)[kind]
+        if n[kind]>=lim[kind] or d<need:continue
+        got.append((o,kind));n[kind]+=1;w=lambda v,B=B:(int(B[0]),int(B[1]),float(B[2]));R=np.stack([t,u,N_],1)
+        if kind=='bolt':bolt(o,w);continue
+        a,b=(.044+.016*r.rand(),.030+.012*r.rand()) if kind=='plate' else (.034,.021)
+        if r.rand()<.5:a,b=b,a
+        if kind=='vent':a,b=.034,.021
+        c1,c2=r.rand(2)<.6;mk=lambda p,o=o,R=R,a=a,b=b:(lambda q:np.maximum(np.maximum(np.maximum(np.abs(q[:,0])-a,np.abs(q[:,1])-b),np.maximum((q[:,0]+q[:,1]-a-b+(.026 if c1 else .008))*.7,(-q[:,0]-q[:,1]-a-b+(.026 if c2 else .008))*.7)),np.abs(q[:,2])-.026))((p-o)@R)
+        if kind=='plate':
+            k=.78+.40*r.rand();over(m,f,'subplate',mk,.0062,o-.075,o+.075,.0056,130,w,tuple(int(min(255,q*k)) for q in hc_),st,.003)
+            for x,y in((1,-1),(-1,1)):bolt(on_skin(f,[o+t*(a-.010)*x+u*(b-.010)*y],.0062)[0],w,.0040)
+        else:
+            sf=lambda p,o=o,R=R,mk=mk,f=f:np.maximum(np.maximum(f(p)-.0062+.0075*(np.abs((((p-o)@R)[:,0]+.1)%.0125-.00625)<.0030),-f(p)-.003),mk(p));m.add('vent',sf,o-.055,o+.055,.0040,190,w,cols[0],METAL)
+    used=[]
+    for _,o,N_,t,u,calm,f,B,st,hc_ in P[::-1]:   # joints: walk over the surface from here, turn once, stop where another part begins
+        if n['joint']>=joints:break
+        if min([np.linalg.norm(o-q) for q in used] or [9])<.055:continue
+        L=[o];D=t if r.rand()<.5 else u;turn=r.randint(4,8)
+        for k in range(12):
+            q=on_skin(f,[L[-1]+D*.020])[0];nn=norm(f,q)
+            if open_(q+nn*.012)<.007 or np.linalg.norm(q-L[-1])<.010:break
+            L.append(q);D=nrm(D-nn*(D@nn))
+            if k==turn:D=np.cross(nn,D)*(1 if r.rand()<.5 else -1)
+        if len(L)<5:continue
+        n['joint']+=1;used+=L;m.line(f,L,.0032,lambda v,B=B:(int(B[0]),int(B[1]),float(B[2])),cols[1],RUBBER,.03,.25)
+    return n
+
+# ---------- machine parts turned on a lathe and drawn as tubes: hubs, pistons, hoses. No field needed, sharp steps
+def _frame(a):a=nrm(a);u=nrm(np.cross(a,Y if abs(a[1])<.9 else X));return a,u,np.cross(a,u)
+def lathe(m,name,o,a,prof,w,c,stuff=METAL,k=14,worn=.42):
+    """prof: (along, radius) from one end to the other; every step gets its own sharp ring"""
+    a,u,v=_frame(a);o=A(o);V=[];N=[];T=[];E=[];t=np.arange(k)*2*np.pi/k;D=u*np.cos(t)[:,None]+v*np.sin(t)[:,None]
+    for (x0,r0),(x1,r1) in zip(prof[:-1],prof[1:]):
+        n2=nrm((r0-r1,x1-x0));b=len(V)*0+sum(len(q) for q in V)
+        for x,r in((x0,r0),(x1,r1)):V.append(o+a*x+D*r);N.append(D*n2[1]+a*n2[0]);E.append(np.full(k,worn if r>1e-4 else 0))
+        for i in range(k):j=(i+1)%k;T+=[[b+i,b+j,b+k+i],[b+j,b+k+j,b+k+i]]
+    V,N,T=np.concatenate(V),np.concatenate(N),np.array(T);q=V[T];ar=np.linalg.norm(np.cross(q[:,1]-q[:,0],q[:,2]-q[:,0]),axis=1);T=T[ar>1e-10];q=V[T]
+    if (np.cross(q[:,1]-q[:,0],q[:,2]-q[:,0])*N[T[:,0]]).sum()<0:T=T[:,::-1]
+    m.put(name,V,T,N,w,c,stuff);m.given=getattr(m,'given',[])+[(m.n-len(V),m.n,np.concatenate(E))]
+def hub(m,o,a,r,h,w,c,dark,k=16):   # a joint: housing, a cut ring, a raised middle with a slot
+    lathe(m,'hub',o,a,[(-h*.4,r*.96),(h*.55,r),(h*.80,r*.93),(h*.80,r*.78),(h*.35,r*.74),(h*.35,r*.60),(h,r*.56),(h*1.12,r*.48),(h*1.12,r*.24),(h*.7,r*.20),(h*.7,0)],w,c,METAL,k)
+    a_,u,v=_frame(a)
+    for i in range(6 if r>.05 else 0):t=i*np.pi/3+.3;p=A(o)+a_*h*.80+(u*np.cos(t)+v*np.sin(t))*r*.855;lathe(m,'bolt',p,a_,[(0,r*.075),(h*.12,r*.065),(h*.12,0)],w,dark,METAL,6)
+def piston(m,p,q,r,w,c,rod,k=10):
+    p,q=A(p),A(q);L=np.linalg.norm(q-p);lathe(m,'piston',p,q-p,[(0,0),(0,r*1.15),(.10*L,r*1.15),(.10*L,r),(.55*L,r),(.55*L,r*1.18),(.62*L,r*1.18),(.62*L,r*.55)],w,c,METAL,k);lathe(m,'piston',p+(q-p)*.60,q-p,[(0,r*.55),(.32*L,r*.55),(.32*L,r*.95),(.40*L,r*.95),(.40*L,0)],w,rod,METAL,k)
+def hose(m,pts,r,w,c,stuff=RUBBER,k=6,n=None,rib=0.):
+    """a cable through the points, evenly round; rib = corrugated"""
+    P=A([A(q) for q in pts]);P=np.r_[[2*P[0]-P[1]],P,[2*P[-1]-P[-2]]];O=[];n=n or max(3,int(np.linalg.norm(np.diff(P[1:-1],axis=0),axis=1).sum()/.030/(len(P)-3))+1)
+    for i in range(1,len(P)-2):
+        for t in np.arange(n)/n:O.append(.5*(2*P[i]+(P[i+1]-P[i-1])*t+(2*P[i-1]-5*P[i]+4*P[i+1]-P[i+2])*t*t+(3*P[i]-P[i-1]-3*P[i+1]+P[i+2])*t**3))
+    O=A(O+[P[-2]]);D=np.gradient(O,axis=0);D/=np.linalg.norm(D,axis=1)[:,None]+1e-9;u=_frame(D[0])[1];V=[];N=[];T=[];th=np.arange(k)*2*np.pi/k
+    for i,(p,d) in enumerate(zip(O,D)):
+        u=nrm(u-d*(u@d));v=np.cross(d,u);R=u*np.cos(th)[:,None]+v*np.sin(th)[:,None];V.append(p+R*r*(1+rib*(i%2)));N.append(R)
+        if i:
+            for j in range(k):l=(j+1)%k;b=(i-1)*k;T+=[[b+j,b+l,b+k+j],[b+l,b+k+l,b+k+j]]
+    V,N,T=np.concatenate(V),np.concatenate(N),np.array(T);q=V[T]
+    if (np.cross(q[:,1]-q[:,0],q[:,2]-q[:,0])*N[T[:,0]]).sum()<0:T=T[:,::-1]
+    m.put('hose',V,T,N,w,c,stuff);m.given=getattr(m,'given',[])+[(m.n-len(V),m.n,np.tile([.25*(1+rib*0)],len(V)))]

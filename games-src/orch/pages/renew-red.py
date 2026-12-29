@@ -6,3 +6,4 @@ for f in('film3d.js','race3d.js'):shutil.copy(L/f,d/'models')
 h=(S/'redline-rally/redline-rally.html').read_text('utf8');h,n=re.subn(r"'models/(film3d|race3d)\.js'",r"'../test/redline-near/models/\1.js'",h);assert n==3,n
 h=g['head'](h);h=h.replace(g['HEAD'],g['HEAD']+'<base href="../../redline-rally/">',1);(d/'index.html').write_text(h,'utf8')
 subprocess.run(['git','checkout','-q','--','games/redline-rally'],cwd=R,check=True)
+import subprocess as _s; _s.run(['python3','games-src/orch/pages/fresh.py','redline-near'],check=True)
