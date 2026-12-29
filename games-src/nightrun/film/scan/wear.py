@@ -1,4 +1,4 @@
-"""The clothes and faces of WHO for convert.py: a face of his own (three men mixed point by point; every head of the library has the same map), colours after the owner's sheets, lines of light, gloves. Bind pose in metres: x ahead, y up, z his right.
+"""The clothes and faces of WHO for convert.py: a face of his own (one whole head of the library; three mixed point by point gave a mask, only Kai under his hood still has that; every head has the same map), colours after the owner's sheets, lines of light, gloves. Bind pose in metres: x ahead, y up, z his right.
 Rucksack, straps, pads, boots and hair come from wear-gear.py (Blender), fitted on this very body."""
 import glob, numpy as np
 from PIL import Image, ImageFilter
@@ -7,14 +7,17 @@ WHO = {
  'kai': dict(mix=(('Male_Adult_01', .46), ('Male_Adult_10', .34), ('Male_Adult_09', .20)), hood=1, lines=1, gloves=1, coat=(.125, .215, .245), legs=(.235, .245, .225), leather=1, sleeves='Male_Adult_04', hair=(.42, .42, .50),
   gear={'pack': (.20, .215, .20), 'pocket': (.155, .175, .175), 'strap': (.10, .105, .105), 'metal': (.55, .57, .58), 'glow': (.16, .95, .78), 'hair': (.060, .050, .052), 'pad': (.17, .19, .20), 'gun': (.10, .11, .12), 'boot': (.135, .12, .11)}),
  # the knife man: green hooded pullover with the hood down, fair spiky hair, band round the brow, goggles at the neck, small pack
- 'runner': dict(mix=(('Male_Adult_11', .50), ('Male_Adult_20', .30), ('Male_Adult_07', .20)), hood=0, lines=0, gloves=0, coat=(.215, .305, .150), legs=(.23, .25, .27), leather=0, sleeves='', hair=(1.05, 1.0, .72),
+ 'runner': dict(mix=(('Male_Adult_20', 1.),), hood=0, lines=0, gloves=0, coat=(.215, .305, .150), legs=(.23, .25, .27), leather=0, sleeves='', hair=(1.05, 1.0, .72),
   gear={'pack': (.17, .19, .21), 'pocket': (.13, .15, .17), 'strap': (.11, .115, .12), 'metal': (.55, .57, .58), 'glow': (.95, .10, .05), 'hair': (.46, .40, .24), 'pad': (.30, .33, .36), 'gun': (.30, .52, .48), 'boot': (.15, .15, .16)}, bare=1),
  # the bat man: orange bomber jacket, spotted cap and trousers, high boots, stubble
- 'grunt': dict(mix=(('Male_Adult_03', .50), ('Male_Adult_05', .30), ('Male_Adult_18', .20)), hood=0, lines=0, gloves=0, coat=(.52, .215, .02), legs=(.33, .335, .22), leather=1, sleeves='Male_Adult_04', hair=(.45, .40, .36), plain=1, camo=((.20, .215, .13), (.40, .385, .25), (.12, .125, .095)), shoe=(.20, .145, .10),
+ 'grunt': dict(mix=(('Male_Adult_05', 1.),), hood=0, lines=0, gloves=0, coat=(.52, .215, .02), legs=(.33, .335, .22), leather=1, sleeves='Male_Adult_04', hair=(.45, .40, .36), plain=1, camo=((.20, .215, .13), (.40, .385, .25), (.12, .125, .095)), shoe=(.20, .145, .10),
   gear={'pack': (.33, .335, .22), 'pocket': (.26, .27, .17), 'strap': (.13, .115, .10), 'metal': (.55, .57, .58), 'glow': (.95, .45, .08), 'coat': (.47, .19, .015), 'pad': (.12, .13, .125), 'gun': (.21, .22, .135), 'boot': (.21, .15, .105)}),
  # the gunman: red jacket with a high collar, red scarf over nose and mouth, black spikes, goggles on the brow
- 'gunner': dict(mix=(('Male_Adult_17', .60), ('Male_Adult_10', .40)), hood=0, lines=2, gloves=1, coat=(.44, .055, .062), legs=(.17, .18, .21), leather=1, sleeves='Male_Adult_04', hair=(.45, .45, .50), plain=1, shoe=(.13, .13, .14),
+ 'gunner': dict(mix=(('Male_Adult_10', 1.),), hood=0, lines=2, gloves=1, coat=(.44, .055, .062), legs=(.17, .18, .21), leather=1, sleeves='Male_Adult_04', hair=(.45, .45, .50), plain=1, shoe=(.13, .13, .14),
   gear={'pocket': (.15, .15, .17), 'strap': (.12, .12, .13), 'metal': (.60, .60, .62), 'glow': (.95, .16, .62), 'coat': (.40, .040, .048), 'hair': (.040, .038, .045), 'pad': (.115, .12, .14), 'gun': (.20, .46, .50), 'boot': (.14, .14, .15)}),
+ # the second gunman: black long coat, red collar and scarf hanging open, full beard, knitted cap
+ 'gunner2': dict(mix=(('Male_Adult_15', 1.),), hood=0, lines=0, gloves=1, coat=(.115, .115, .13), legs=(.21, .19, .165), leather=1, sleeves='Male_Adult_04', hair=(.6, .6, .6), plain=1, shoe=(.13, .13, .14), wide=1.05,
+  gear={'pocket': (.15, .15, .17), 'strap': (.20, .17, .13), 'metal': (.60, .60, .62), 'glow': (.95, .16, .10), 'coat': (.50, .15, .13), 'hair': (.040, .038, .045), 'pad': (.135, .135, .15), 'gun': (.20, .46, .50), 'boot': (.14, .14, .15), 'pack': (.34, .085, .08)}),
  # the shield man: blue plates over a padded suit, a closed helmet with a lit slit; broader than the others
  'guard': dict(mix=(('Male_Adult_05', 1.),), hood=0, lines=0, gloves=1, coat=(.095, .15, .29), legs=(.075, .11, .20), leather=0, sleeves='', hair=(.3, .3, .3), plain=1, shoe=(.12, .15, .22), wide=1.13, shut=1,
   gear={'pack': (.12, .20, .40), 'pocket': (.11, .14, .21), 'strap': (.10, .115, .15), 'metal': (.52, .60, .70), 'glow': (.16, .85, 1.), 'pad': (.17, .27, .48), 'gun': (.06, .075, .10), 'boot': (.12, .19, .37)})}

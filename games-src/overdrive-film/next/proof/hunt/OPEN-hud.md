@@ -1,8 +1,12 @@
-# Open after OD-HUD
-1. No fresh judge yet: show race-before-after.jpg and a strip of a race, ask "what do you do next?".
-2. Mission clock is hidden after about 5 s (it was so before 46-hud.js): it should stay, it decides the mission.
-3. Hints HOLD BRAKE / LET GO / TAP BOOST come up to 10 times in one race until eight slides are driven: fewer.
-4. Free ride and race have two layouts on the phone (speed on the left under the map, speed at the top).
-5. The way "4 rivals · 2 routes · park | cut · grab the ? bricks" is cut in two: shorter text in the game.
-6. The city race calls itself "quick race" twice.
-7. Lap, damage and the arena, zone and duel modes: written, not seen by the check.
+# Open after OD-HUD-2
+1. City race: the line and a number over the gate show the way, no arrows on the road (it has two ways; the game's own way finder does not know the course).
+2. City race: the blue BACK TO ROAD sign is large, stands near BOOST and is read as a warning; the blue looping beside the course looks like the gate.
+3. SHORTCUT signs of the circuits: one behind the other, and the turn-off itself is not seen yet when they are read.
+4. BRAKE and BOOST stand at other places in the city (four buttons) than on a circuit (gas goes by itself).
+5. The game's old road arrows were drawn but never seen; the cause was not found, 91-city-way.js draws its own.
+6. The plate over the goal shows the pay for one star of three.
+7. On arrival at speed the plate over the goal is cut at the edge of the picture: it should stay at the edge as an arrow with metres.
+8. Mission: the line says the bend, never what one wins or what the clock is for.
+9. Takedown: rivals are specks and not marked; BOOST is grey and nothing says how it fills.
+10. Zone, fastest lap: nothing says what one gets; the lap has no time to beat before the first one is driven.
+11. The nearest road arrow is partly behind my own car.
