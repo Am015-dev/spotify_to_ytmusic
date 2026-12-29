@@ -51,7 +51,7 @@ function hit(M,m,O,h){const L=m.rag||start(M,m,O,h.t);if(h.ko&&!L.ko&&L.x[0][1]<
  if(h.ko&&head&&h.way==='spin'){const s=(h.tw<0?-1:1)*(Math.sign(d[0])||1);for(const[i,k]of[[0,5],[1,7.5],[2,9],[3,6],[5,6]])L.w[i]=add(L.w[i],[0,s*k,0]);}   // the hook turns him about himself
  if(h.tw&&head){const s=Math.sign(d[0])||1;L.w[2]=add(L.w[2],[0,s*h.tw*2.4,0]);L.w[1]=add(L.w[1],[0,s*h.tw,0]);L.w[0]=add(L.w[0],[0,s*h.tw*.4,0]);}   // the head turns with the fist, the shoulders after it
  // the muscles let go, most of all beside the place that was struck
- L.tone=JN.map(j=>h.ko?j[2]==='neck'?.10:j[2]==='waist'?head?.34:.10:/hip|knee/.test(j[2])?(head?.34:.36):.14:j[2]==='neck'?(head?.12:.6):j[2]==='waist'?(head?.22:.08):/shoulder|elbow/.test(j[2])?.12:.6);return L;}
+ L.tone=JN.map(j=>h.ko?j[2]==='neck'?.10:j[2]==='waist'?head?.34:.10:/hip|knee/.test(j[2])?(head?.34:.36):.14:j[2]==='neck'?(head?.12:.6):j[2]==='waist'?(head?.22:.08):/shoulder|elbow/.test(j[2])?(h.wide?.5:.12):.6);return L;}
 /* one step of 1/600 s */
 // until his hips are half a metre over the road the muscles follow the recorded fall, then they let go
 // late: a leg that holds him higher than the recorded man is gives way
