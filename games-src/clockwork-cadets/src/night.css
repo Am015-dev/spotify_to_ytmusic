@@ -31,3 +31,4 @@ body.night #tray .nm i{display:block;font-style:normal;font-size:13px;line-heigh
 body.night #tray.pool .cd:not(:has(.mini)) u{top:auto;bottom:19px}
 body.night .words.long{pointer-events:none;align-self:flex-end;height:auto;max-height:none;min-height:46px;padding-top:4px;padding-bottom:4px;z-index:6;background:rgb(15,19,29)}body.night .scrap i{display:block;font-style:normal;font-size:13px;line-height:14px;font-weight:400}
 body.night .cd.sel{transform:none}
+body.night .gears em{font-style:normal;font-size:14px;color:#d9cdb8;margin-right:3px}@media(max-width:400px){body.night .gears em{display:none}}
