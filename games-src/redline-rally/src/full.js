@@ -97,6 +97,12 @@ function strip(list, ends) {   /* one row of equal buttons beside the line. list
 }
 function draftCost(c, n) { var q = c.pl2, o = outcome(c, q.from, c.pos + n, q.speed, q.lim, c.eng - q.heat, ''); o.txt = o.spin ? 'you would spin!' : o.paid ? o.paid + ' heat in the corner' : 'no speed, no heat'; return o; }
 function costAt(c, add) { var q = c.pl2, L = landing(G, c, c.pos + add), o = outcome(c, q.from, L, q.speed + add, q.lim, c.eng - q.heat, ''); o.txt = o.spin ? 'you would spin!' : o.paid ? o.paid + ' heat in the corner' : 'no heat'; return o; }
+function due(k, c) {   /* the first game: boost and throwing cards away come one at a time, each in the turn where it is first needed. 'known', 'now' or '' (not yet). Everywhere else both are there from the start */
+  if (!UI.stage || noAnim() || lsGet('rr_t_' + k)) return 'known'; if (UI.newAt && UI.newAt.G === G && UI.newAt.r === G.round) return '';
+  if (k === 'boost') { var o = boostCost(c, 1); return UI.stage.n > 1 && !o.spin || UI.stage.n > 2 ? 'now' : ''; }
+  return UI.stage.n > 1 && lsGet('rr_t_boost') && c.pos < total(G) && (unfit(c).length > 1 || UI.stage.n > 3 && unfit(c).length) ? 'now' : '';
+}
+function unfit(c) { var far = nextCorner(c.pos).d > 7, a = []; c.hand.forEach(function (x, j) { if ((far ? ['0', '1', '2'] : ['4', '5']).indexOf(x) >= 0) a.push(j); }); return a; }   /* cards that do not suit the road ahead: low ones before a straight, high ones before a corner */
 function boostCost(c, pay) {   /* the worst of a boost: 4 more, after its own heat */
   var q = c.pl2, at = function (a) { return outcome(c, q.from, landing(G, c, c.pos + a), q.speed + a, q.lim, c.eng - q.heat - (pay ? 1 : 0), ''); }, o = at(4), sp = [1, 2, 3, 4].filter(function (a) { return at(a).spin; })[0]; o.txt = (pay ? '1 heat' : 'free') + ', +1 to +4' + (sp ? sp === 1 ? ': you spin' : ': from +' + sp + ' you spin' : o.paid > costAt(c, 0).paid ? ': corner up to ' + o.paid + ' heat' : ''); return o;
 }
@@ -115,7 +121,7 @@ function choices(list, slip) {   /* the line begins with what I can do */
 async function fullAsk() {
   var p = G.pend, c = G.cars[p.car], id, o;
   if (UI.fast) return slipChoice(G, false);
-  if (p.t === 'disc') { id = await askDiscard(); return discardChoice(G, c.i, id); }
+  if (p.t === 'disc') { var dn = due('swap', c); if (!dn) return discardChoice(G, c.i, []); id = await askDiscard(dn === 'now'); return discardChoice(G, c.i, id); }
   if (p.t === 'value') {
     say('Choose the speed of ' + UPG[p.id].name + '. The rest makes ' + p.speed + '.'); id = await strip(p.vals.map(function (v) { o = valCost(c, v); return { id: v, t: 'Speed ' + (p.speed + v), s: o.txt, cls: o.spin ? 'warnb' : '' }; }), null); return fullValue(G, +id);
   }
@@ -127,8 +133,10 @@ async function fullAsk() {
   }
   if (p.t === 'back') { say(p.cards.length > 1 ? 'Which cards come back to your hand?' : 'Take back ' + UPG[upgId(p.cards[0])].name + ', or discard it.'); var L = p.cards.map(function (x, k) { return { id: k, t: (p.cards.length > 1 ? 'Only ' : 'Take back ') + UPG[upgId(x)].name + ' ' + valOf(x) }; }); if (L.length > 1) L.unshift({ id: 'all', t: 'All of them' }); id = await strip(L, [{ id: 'end', t: 'Discard' }]); return fullBack(G, id === 'end' ? [] : id === 'all' ? p.cards : [p.cards[+id]]); }
   /* reactions, in any order. The button on the dashboard does what is still open (cool, pay, scrap, throw stress away) and drives on */
-  var q = c.pl2, has = function (k) { return p.opts.filter(function (y) { return y.id === k; })[0]; }, list = [], o2;
+  var q = c.pl2, has = function (k) { return p.opts.filter(function (y) { return y.id === k; })[0]; }, list = [], o2, bd = has('boost') ? due('boost', c) : '', g0 = G;
+  if (bd === 'now') { await showBoost(c); if (G !== g0) return []; }
   p.opts.forEach(function (y) {
+    if (y.id === 'boost' && !bd) return;
     if (y.id === 'heat') list.push({ id: 'heat', t: 'Pay ' + y.n + ' heat', s: y.ok ? 'for your cards' : 'cool first', off: !y.ok });
     if (y.id === 'scrap') list.push({ id: 'scrap', t: 'Scrap ' + y.n, s: 'from your deck' });
     if (y.id === 'cool') list.push({ id: 'cool', t: 'Cool ' + y.n, s: 'from hand to engine' });
@@ -145,7 +153,7 @@ async function fullAsk() {
   if (!list.length) return fullDo(G, 'end'); var price = costAt(c, 0), nc = nextCorner(c.pos); ghost(null); setTags(price.ks.length ? price.tags : phone() && nc && c.pos + nc.d <= total(G) ? [cornerTag(cornerAt((c.pos + nc.d) % T(G).N), 'Limit ' + (nc.limit + q.lim) + ', ' + plural(nc.d, 'space') + ' ahead', 'name')] : []);
   var seq = ['heat', 'scrap', 'cool', 'ice', 'calm', 'dig', 'boost', 'draft', 'adr', 'adrcool']; list.sort(function (x, y) { return (seq.indexOf(x.id) + 1 || 99) - (seq.indexOf(y.id) + 1 || 99); });
   say(choices(list, slipOpts(G, c).length) + situation(c), !phone() && (price.spin || price.paid) ? 'warn' : '');
-  var swap = c.hand.some(function (x) { return x !== 'H' && x !== 'X'; }) && c.pos < total(G);   /* keeping every card is said with Finish, not in a question of its own */
+  var swap = c.hand.some(function (x) { return x !== 'H' && x !== 'X'; }) && c.pos < total(G) && due('swap', c) === 'known';   /* keeping every card is said with Finish, not in a question of its own */
   id = await strip(list, [{ id: 'end', t: phone() ? 'End turn' : 'Finish', s: slipOpts(G, c).length ? 'then slipstream' : swap ? 'keep cards' : '' }].concat(swap ? [{ id: 'swap', t: 'Swap cards', s: phone() ? 'then end turn' : 'then finish' }] : []));
   if (id === 'end' || id === 'swap') { UI.keepAll = id === 'end' && swap; id = 'end'; }
   if (id === 'end') {   /* Done: the musts (heat, scrap of garage cards) first, then drive on. Cooling is never done here */
