@@ -24,7 +24,7 @@ p=modelMatrix*p;vP=p.xyz;vN=normalize(mat3(modelMatrix)*n);vC=color;vM=mat;vU=uv
 #define NL ${N.NL}
 uniform vec3 uCam,uTint;uniform float uT,uMir,uShadowPass,uQ,uStep;uniform vec4 uL[NL*3];uniform sampler2D uNoise,uIcons;uniform sampler2DShadow uShadow;uniform mat4 uSM;uniform vec3 uKeyD,uKeyC;uniform vec2 uRes;
 in vec3 vP,vN,vO,vC;in vec4 vM;in vec2 vU;layout(location=0) out vec4 o;
-uniform float uMe;uniform vec4 uHeart;
+uniform float uMe;
 #ifdef INST
 in float vH;
 #endif
@@ -63,7 +63,7 @@ vec3 light(S s,vec3 P,vec3 V){
 #endif
   c+=uKeyC*sh*(df*.32*nl+F0*min(ggx(max(dot(s.N,H),0.),max(a0,.02)),40.)*.25*nl+kc*s.coat*fc*min(ggx(max(dot(s.Nc,H),0.),max(c0,.03)),7.)*.3*max(0.,dot(s.Nc,uKeyD)));}
 #ifdef BONES
-  c+=df*vec3(1.,.84,.66)*.42*max(0.,dot(s.N,normalize(V+vec3(0.,.5,0.))));   /* the light of the lit shops behind the viewer: a figure in the shade keeps its own colour */
+  c+=df*vec3(1.,.84,.66)*.70*max(0.,dot(s.N,normalize(V+vec3(0.,.5,0.))));   /* the light of the lit shops behind the viewer: a figure in the shade keeps its own colour */
 #endif
   c+=df*s.ao*mix(vec3(.030,.040,.080),vec3(.085,.150,.29),s.N.y*.5+.5)*1.6;vec3 r=reflect(-V,s.N);c+=env(r,s.rough)*F0*s.ao*1.6*(.6+2.2*s.metal);
 #ifndef GROUND
@@ -95,16 +95,13 @@ void tin(inout S s,vec3 p,vec3 paint,float metal,float rough,float amount,float 
 #ifdef INST
     pat-=.05;
 #endif
-    rust=smoothstep(.605,.615,pat);prim=smoothstep(.580,.590,pat)*(1.-rust);
-    vec3 c=paint*(.74+.46*h)*(.94+.12*A.g);c=mix(c,vec3(.075,.022,.014),prim);c=mix(c,mix(vec3(.10,.034,.014),vec3(.30,.11,.035),B.b),rust);c=mix(c,vec3(.50,.47,.43),bev*(1.-rust));float soot=smoothstep(.62,0.,p.y)*(.35+.5*A.b);c=mix(c,vec3(.020,.017,.015),soot*.75);
-    s.base=c;s.metal=bev*.85*(1.-rust);s.rough=mix(mix(.42,.30,bev),.88,max(rust,soot*.8));s.coat=(1.-max(max(rust,prim),bev*.6))*(1.-soot)*1.9;s.cr=.075+.05*A.g;}
+    pat+=edge*.10+(fine-.5)*.05;rust=smoothstep(.655,.70,pat);prim=smoothstep(.635,.650,pat)*(1.-rust);
+    vec3 c=paint*(.74+.46*h)*(.94+.12*A.g);c=mix(c,vec3(.075,.022,.014),prim);c=mix(c,mix(vec3(.055,.020,.010),vec3(.21,.075,.026),B.b*.6+fine*.4),rust);c=mix(c,vec3(.50,.47,.43),bev*(1.-rust));float soot=smoothstep(.62,0.,p.y)*(.35+.5*A.b);c=mix(c,vec3(.020,.017,.015),soot*.75);
+    if(rough>.7)bev=rust=prim=0.;s.base=c;s.metal=bev*.85*(1.-rust);s.rough=mix(mix(.42,.30,bev),.88,max(rust,soot*.8));s.coat=(1.-max(max(rust,prim),bev*.6))*(1.-soot)*1.35;s.cr=.075+.05*A.g;if(rough>.7){s.base=paint*(.55+.7*B.r)*(.8+.4*fine);s.coat=.12;s.rough=.8;}}   /* leather, stick, drum skin */
   if(ON(3.)){vec3 d=(vec3(A.b,B.b,A.r)-.5);vec3 dent=texture(uNoise,q*.55+id*.21).rgb-.5;s.N=normalize(s.N+dent*.30+(vec3(fine,B.r,B.g)-.5)*(metal>.5?.12:.03));s.Nc=normalize(s.Nc+dent*.22);}}
 `;
   N.fig = common + `
 void main(){if(uShadowPass>.5){o=vec4(1);return;}if(uMir>.5&&vP.y<.02)discard;vec3 V=normalize(uCam-vP);
-#ifdef BONES
-  if(uHeart.w>0.&&uMir<.5){vec3 q=uHeart.xyz-uCam;float T=length(uCam-vP),w=length(cross(V,q));if(T<length(q)-.25&&fract(52.9829*fract(dot(floor(gl_FragCoord.xy),vec2(.06711,.00584))))>mix(.26,1.,smoothstep(.34,.46,w)))discard;}   /* a suit between eye and heart turns to gauze there */
-#endif
   float hot=1.;
 #ifdef INST
   hot=mix(.8,1.9,vH);
@@ -113,7 +110,7 @@ void main(){if(uShadowPass>.5){o=vec4(1);return;}if(uMir>.5&&vP.y<.02)discard;ve
   S s;s.N=s.Nc=normalize(vN);s.emit=vec3(0);s.ao=.5+.5*smoothstep(0.,.55,vP.y);tin(s,vO,vC,vM.z,vM.y,vM.w,vU.x,vU.y);  if(vM.x>5.5){vec4 F=texture(uNoise,vO.xy*.55);vec2 c0=vec2(abs(vO.x),vO.y-1.06);float fold=.5+.5*sin(atan(c0.y+.05,c0.x)*22.),out_=smoothstep(.05,.75,length(c0));s.base=vC*.16;s.metal=0.;s.rough=.95;s.coat=0.;if(dot(s.N,V)<0.)s.N=-s.N;s.Nc=s.N;
     if(ON(7.))s.emit+=mix(vec3(1.5,.42,.09),vec3(1.9,1.05,.42),out_*.7+.3*fold)*(.62+.38*fold)*(.8+.4*F.g)*mix(.42,1.,roofs(vP))*1.15;}
 #ifdef BONES
-float gz=1.-max(dot(normalize(vN),V),0.);if(ON(10.)&&uMir<.5){vec3 kd=normalize(vec3(uKeyD.x,.45,uKeyD.z));float ed=smoothstep(.56,.80,gz)*smoothstep(.1,.5,dot(normalize(vN),kd))+.16*pow(gz,3.);s.emit+=uTint*ed*mix(2.6,2.4,uMe);}   /* own colour at the edge, whatever lamp is near */
+float gz=1.-max(dot(normalize(vN),V),0.);if(ON(10.)&&uMir<.5){vec3 kd=normalize(vec3(uKeyD.x,.45,uKeyD.z));float ed=smoothstep(.56,.80,gz)*smoothstep(.1,.5,dot(normalize(vN),kd))+.16*pow(gz,3.);s.emit+=uTint*ed*mix(.55,.9,uMe);}   /* own colour at the edge, whatever lamp is near */
 #endif
 #ifdef INST
 if(ON(10.))s.emit+=vec3(.55,.80,1.10)*smoothstep(.55,.85,1.-max(dot(normalize(vN),V),0.))*smoothstep(-.1,.5,normalize(vN).y)*mix(.75,1.1,vH)*step(vM.x,.5)*(1.-uMir);
@@ -184,6 +181,9 @@ void main(){vec3 V=normalize(uCam-vP);vec2 q=vP.xz;S s;s.emit=vec3(0);s.metal=0.
   col+=R*fr*13.*pud*mix(.35,1.,occ);done(col);}`;
 
   N.quad = `in vec3 position;out vec2 v;void main(){v=position.xy*.5+.5;gl_Position=vec4(position.xy,0.,1.);}`;
+  N.edge = `precision highp float;in vec2 v;out vec4 o;uniform sampler2D uA;uniform vec2 uRes;uniform float uOn;float L(vec3 c){return dot(c,vec3(.299,.587,.114));}
+void main(){vec2 p=1./uRes;vec3 m=texture(uA,v).rgb;float a=L(texture(uA,v+vec2(-.5,-.5)*p).rgb),b=L(texture(uA,v+vec2(.5,-.5)*p).rgb),c=L(texture(uA,v+vec2(-.5,.5)*p).rgb),d=L(texture(uA,v+vec2(.5,.5)*p).rgb),e=L(m),lo=min(e,min(min(a,b),min(c,d))),hi=max(e,max(max(a,b),max(c,d)));if(uOn<.5||hi-lo<max(.05,hi*.12)){o=vec4(m,1.);return;}
+  vec2 g=vec2((c+d)-(a+b),(a+c)-(b+d));g=clamp(g/(min(abs(g.x),abs(g.y))+max((a+b+c+d)*.03,.008)),-8.,8.)*p;vec3 A=.5*(texture(uA,v-g/6.).rgb+texture(uA,v+g/6.).rgb),B=A*.5+.25*(texture(uA,v-g*.5).rgb+texture(uA,v+g*.5).rgb);float l=L(B);o=vec4(l<lo||l>hi?A:B,1.);}`;   /* the last look: steps along bright edges are drawn out along the edge */
   N.down = `precision highp float;in vec2 v;out vec4 o;uniform sampler2D uA;uniform vec2 uPx;uniform float uCut;void main(){vec3 c=vec3(0);for(int y=0;y<2;y++)for(int x=0;x<2;x++){vec3 a=texture(uA,v+(vec2(x,y)-.5)*uPx*2.).rgb;if(uCut>0.){float l=max(a.r,max(a.g,a.b));a*=max(0.,l-uCut)/max(l,.001);a=min(a,vec3(12.));}c+=a;}o=vec4(c*.25,1.);}`;
   N.up = `precision highp float;in vec2 v;out vec4 o;uniform sampler2D uA;uniform vec2 uPx;uniform float uK;void main(){vec3 c=texture(uA,v).rgb*4.;for(int i=0;i<4;i++){vec2 d=vec2(i<2?-1.:1.,i%2==0?-1.:1.);c+=texture(uA,v+d*uPx).rgb*2.+texture(uA,v+vec2(d.x*1.6,0.)*uPx).rgb*.5+texture(uA,v+vec2(0.,d.y*1.6)*uPx).rgb*.5;}o=vec4(c/16.*uK,1.);}`;
   N.finish = `precision highp float;in vec2 v;out vec4 o;uniform sampler2D uA,uBloom,uBlur,uAO;uniform vec2 uRes,uAOs;uniform float uT,uRain,uExp,uStep,uOff;
