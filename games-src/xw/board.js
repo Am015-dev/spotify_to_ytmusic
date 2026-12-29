@@ -470,6 +470,7 @@ function loop(){requestAnimationFrame(loop);if(!BF.on||!ov||ov.hidden||!v3()||!G
   svg.setAttribute('viewBox',`0 0 ${Wd} ${Ht}`);for(const p of BF.paths){const d=p.pts.map((q,i)=>{const v=px(q.x,q.y,p.h);return (i?'L':'M')+v[0].toFixed(1)+' '+v[1].toFixed(1)}).join('');if(p.el._d!==d){p.el._d=d;p.el.setAttribute('d',d)}}
   ov.style.setProperty('--tray',tray()+'px');
   if(bar)ov.style.setProperty('--nbar',(WIDE()?bar.offsetHeight:Math.min(tray(),barH()+(dice.hidden?(e=>e&&!e.hidden?e.offsetHeight:0)($('bfside')):dice.offsetHeight)+16))+'px');/* near camera: table.css */
+  if(again&&!again.hidden&&!WIDE())again.style.top=(ov.clientHeight-tray()+barH()+2)+'px';/* the bar has another height while the near camera stands: follow it */
   if(!dice.hidden){const k=WIDE()?1:Math.min(1,(tray()-barH()-6)/dice.offsetHeight);dice.style.transform=k<1?`scale(${k.toFixed(3)})`:''}   // phone: the dice never reach up over the buttons
  ov.style.setProperty('--dbar',(bar?bar.offsetHeight:70)+'px');
   if(BF.fing&&document.body.contains(BF.fing)&&BF.fing.offsetParent&&!BF.fing.querySelector('.msub,small')/* a button full of words: its colour marks it, a hand would cover them */&&!(window.GXH&&GXH.state().cur&&GXH.state().cur.kind==='bulb')){const b=BF.fing.getBoundingClientRect(),o=ov.getBoundingClientRect();fing.hidden=false;const L=b.left-o.left,T=b.top-o.top,low=T+b.height+34>o.height,cy=T+b.height/2;
