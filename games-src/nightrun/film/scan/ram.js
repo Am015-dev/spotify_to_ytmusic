@@ -28,12 +28,12 @@ window.STREETRAM=(me,q,dt)=>{const st=q.st,B=me.B,r=me.ramS||(me.ramS={st:'',t:0
  const d=q.face<0?-1:1,sc=me.sc||1,F=r.f||(r.f=B.F.map((f,i)=>({x:f.x,z:f.z,up:f.up||0,p:f.t||0,x0:f.x,u0:f.up||0,z1:me.z+(i?-1:1)*.20*sc*d})));   // B.F: right, left, as the walk left them
  if(r.z!==undefined)F.forEach(f=>{f.z+=me.z-r.z;f.z1+=me.z-r.z;});r.z=me.z;   // the street may put him into Kai's lane within a few pictures: his feet go with him, or his legs stand in two lanes
  const[R,L]=F,k=e=>1-Math.exp(-dt*e);
- if(st==='s_wind'){if(!r.s)r.step=(L.x-me.x)*d<.05*sc||(L.x-me.x)*d>.26*sc;const t=r.t,n=Math.min(1,r.l0/.7),e=r.step?ss(.14*n,.38*n,r.s):ss(.05*n,.30*n,r.s),g=ss(0,.15*n,r.s);if(e<1||R.x1===undefined)R.x1=me.x+d*BACK*sc;R.x=mx(R.x0,R.x1,e);R.up=mx(R.u0,0,e)+.07*Math.sin(Math.PI*e);R.p=-.30*Math.sin(Math.PI*e);R.z+=(R.z1-R.z)*k(e<1?14:0);
+ if(st==='s_wind'){if(!r.s)r.step=(L.x-me.x)*d<.05*sc||(L.x-me.x)*d>.26*sc;const t=r.t,n=Math.min(1,r.l0/.7),e=r.step?ss(.14*n,.38*n,r.s):ss(.05*n,.30*n,r.s),g=ss(0,.15*n,r.s);if(e<1||R.x1===undefined)R.x1=me.x+d*BACK*sc;R.x=mx(R.x0,R.x1,e);R.up=mx(R.u0,0,e)+.07*Math.sin(Math.PI*e);R.p=-.30*Math.sin(Math.PI*e);R.z+=(R.z1-R.z)*k(e>0&&e<1?14:0);
   if(r.step){if(g<1||L.x1===undefined)L.x1=me.x+d*.15*sc;L.x=mx(L.x0,L.x1,g);L.up=mx(L.u0,0,g)+.07*Math.sin(Math.PI*g);L.z+=(L.z1-L.z)*k(g<1?18:0);}else L.up*=1-k(20);L.p=.30*ss(.30,.46,t)*ss(.70,.60,t);}   // the front foot goes ahead first if the walk left it behind; its toes come up while he sits on the rear one
- else{const t=r.t;if(t<=dt*1.5&&!r.go){r.go=1;L.x0=L.x;L.dn=0;R.x1=L.x1=undefined;R.off=0;}
+ else{const t=r.t;if(t<=dt*1.5&&!r.go){r.go=1;L.x0=L.x;L.dn=0;R.x1=L.x1=undefined;R.off=0;R.set=0;}
   const e=ss(0,LAND,t);if(!L.dn){L.x=mx(L.x0,me.x+d*(.32*sc+Math.min(5,Math.abs(q.vx))*Math.max(0,GO-t)),e);L.up=Math.max(.006,.10*Math.sin(Math.PI*e));L.p=.34*ss(0,.10,t);if(t>=LAND){L.dn=1;L.up=0;}}else{L.up=0;L.p*=1-k(34);}
-  if(t<OFF)R.p=-.75*ss(0,OFF,t);else{if(!R.off){R.off=1;R.x0=R.x;}const u=ss(OFF,DRAG,t);R.x=mx(R.x0,me.x+d*-.42*sc,u);R.up=u<1?.012+.02*Math.sin(Math.PI*u):0;R.p=mx(-.75,-.45,u);}
-  const far=me.x+d*((me.hip?me.hip[0]:0)-.56)*sc;if(t>=OFF&&(R.x-far)*d<0)R.x=far;}   // the toe of the pushing leg is dragged after him, heel up
+  if(t<OFF)R.p=-.75*ss(0,OFF,t);else{if(!R.off){R.off=1;R.x0=R.x;}const u=ss(OFF,DRAG,t);if(!R.set)R.x=mx(R.x0,me.x+d*-.42*sc,u);if(u>=1)R.set=1;R.up=u<1?.012+.02*Math.sin(Math.PI*u):0;R.p=mx(-.75,-.45,u);}
+  const far=me.x+d*((me.hip?me.hip[0]:0)-.56)*sc;if(t>=OFF&&(R.x-far)*d<0){R.x=far;R.up=Math.max(R.up,.010);}}   // the toe of the pushing leg is dragged after him, heel up
  if(st!=='s_hit'&&!r.tail)r.go=0;if(st==='s_wind')r.go=0;
  if(F.some(f=>Math.abs(f.x-me.x)>1.1*sc)){r.f=null;return null;}q.feet=F.map(f=>[f.x,f.z,f.up,f.p]);q.sp=60;const o=at(st==='s_wind'?WIND:RAM,r.t);return o;};
 })();
