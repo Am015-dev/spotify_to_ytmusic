@@ -301,10 +301,14 @@ BMV.draw=tm=>{const e=G.boss;if(!e||!e.bm)return;const t=G.t;ctx.save();
   ctx.globalAlpha=1;
   for(const gh of BMV.gh){const k=clamp((t-gh.t0)/Math.max(.01,gh.on-gh.t0),0,1);ctx.globalAlpha=.25+.3*k;ctx.fillStyle=e.col||'#ffcf4a';ctx.strokeStyle='#e8f4ff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(gh.x,gh.y,e.r,0,7);ctx.fill();ctx.stroke();}
   const g=e.bmG;if(g){ctx.globalAlpha=.5+.2*Math.sin(t*10);ctx.strokeStyle='#19e3ff';ctx.lineWidth=4;ctx.beginPath();ctx.arc(e.x,e.y,e.r+16,0,7);ctx.stroke();
-    if(g.rings)for(const r of g.rings){ctx.globalAlpha=r.ok?.25:.85;ctx.strokeStyle='#3dffb0';ctx.lineWidth=4;ctx.beginPath();ctx.arc(r.x,r.y,34,0,7);ctx.stroke();if(!r.ok)break;}
-    if(g.blocks){ctx.globalAlpha=.9;for(const b of g.blocks){ctx.fillStyle='#3a2a5e';ctx.fillRect(b.x-b.w/2,b.y-b.h/2,b.w,b.h);ctx.strokeStyle='#ffcf4a';ctx.lineWidth=2;ctx.strokeRect(b.x-b.w/2,b.y-b.h/2,b.w,b.h);}}
+    BMV.places(g);
     if(g.tg)for(const x of g.tg)if(!x.dead){ctx.globalAlpha=.9;ctx.strokeStyle=x.bmGold?'#ffe14d':'#19e3ff';ctx.lineWidth=3;ctx.beginPath();ctx.arc(x.x,x.y,x.r+8+2*Math.sin(t*12),0,7);ctx.stroke();}}
   ctx.restore();};
+BMV.places=g=>{
+    if(g.rings)for(const r of g.rings){ctx.globalAlpha=r.ok?.25:.85;ctx.strokeStyle='#3dffb0';ctx.lineWidth=4;ctx.beginPath();ctx.arc(r.x,r.y,34,0,7);ctx.stroke();if(!r.ok)break;}
+    if(g.blocks){ctx.globalAlpha=.9;for(const b of g.blocks){ctx.fillStyle='#3a2a5e';ctx.fillRect(b.x-b.w/2,b.y-b.h/2,b.w,b.h);ctx.strokeStyle='#ffcf4a';ctx.lineWidth=2;ctx.strokeRect(b.x-b.w/2,b.y-b.h/2,b.w,b.h);}}
+};
+DRAW.marks.push(()=>{const g=G.boss&&G.boss.bmG;if(g){ctx.save();BMV.places(g);ctx.restore();}});   // deep view: the signals to fly through, the stalls to hide behind
 window.__bmv={BMV,BMT,VB};
 /* bossvis.js (loads later) names the phase by its first verb: give the new verbs readable names there */
 NR.on('runStart',()=>{const V=window.BV;if(!V||!V.NAMES)return;for(const k in VB)if(!V.NAMES[k])V.NAMES[k]=k.replace(/_/g,' ').toUpperCase();});

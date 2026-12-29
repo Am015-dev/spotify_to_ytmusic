@@ -11,17 +11,18 @@ X.LG=`uniform vec4 lpV[${N}],lpW[${N}];uniform vec3 lpC[${N}];uniform int lpN;\n
 const ADD=`{vec3 lE=normalize(vViewPosition),lS=vec3(0.),lD=vec3(0.);for(int i=0;i<${N};i++){if(i>=lpN)break;vec3 l=lpV[i].xyz+vViewPosition;float d2=dot(l,l);l*=inversesqrt(d2+.01);float f=lpV[i].w/(lpV[i].w+d2);f*=f;float nl=max(0.,dot(normal,l)*.82+.18);lD+=lpC[i]*f*nl;lS+=lpC[i]*f*pow(max(0.,dot(normal,normalize(l+lE))),mix(60.,8.,roughnessFactor))*step(.18,nl);}
   totalEmissiveRadiance+=diffuseColor.rgb*(1.-.5*metalnessFactor)*lD*4.5+lS*mix(vec3(.05),diffuseColor.rgb*1.6+.05,metalnessFactor)*(1.-roughnessFactor*.7)*1.6;}\n`;
 X.lit=(m,dim)=>{if(!on)return m;const f=m.onBeforeCompile,k=m.customProgramCacheKey;m.onBeforeCompile=function(sh,r){f.call(m,sh,r);Object.assign(sh.uniforms,LU);sh.fragmentShader=X.LG+sh.fragmentShader.replace('#include <lights_fragment_begin>',(dim?ADD.replace('float f=','float f='+dim+'*'):ADD)+'#include <lights_fragment_begin>')};const key=k===THREE.Material.prototype.customProgramCacheKey?f.toString():k.call(m);m.customProgramCacheKey=()=>key+'+lit';return m};
-const _p=V(0,0,0),L=[];const put=(x,y,z,r,c,k,dr)=>{if(k>.01)L.push({x,y,z,r,c,k,dr:dr||r})};/* dr = how far the dust shows it */
+const _p=V(0,0,0),L=[],sm3=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)};const put=(x,y,z,r,c,k,dr)=>{if(k>.01)L.push({x,y,z,r,c,k,dr:dr||r})};/* dr = how far the dust shows it */
 const beat=t=>{const a=t%8.5;return a<.12?a/.12:Math.exp(-(a-.12)*1.5)};// the cruiser burns through once in 8.5 s
-X.lamps=function(t){if(!on||!V3.scene)return;L.length=0;const now=performance.now(),calm=reduceMotion();
+X.lamps=function(t){if(!on||!V3.scene)return;const nk=X.near?X.near.k:0;L.length=0;const now=performance.now(),calm=reduceMotion();
   for(const id in V3.ships){const m=V3.ships[id],g=m.userData.mdl;if(!m.visible||!g||!g.engines||!g.engines.length||!g.visible)continue;const s=m.userData.half*(g.scale.x/(m.userData.mk0||g.scale.x));g.updateWorldMatrix(true,false);_p.set(0,0,0);let r=0;for(const e of g.engines){_p.add(e.position);r=Math.max(r,e.userData.r)}_p.divideScalar(g.engines.length);_p.x-=r*2.2;_p.y+=r*.6;g.localToWorld(_p);
-    const p=(g.power?g.power():1)*(calm?1:.92+.08*Math.sin(t*23+s*9)+.05*Math.sin(t*41));put(_p.x,_p.y,_p.z,s*1.5,C(g.glowC||0xffffff),3.2*p*(1-.65*(X.near?X.near.k:0))/* near by the paint must show */,s*(g.glowC===0xff3a30?1.0:1.35))}
-  const R=X.act&&X.act.R;if(R)for(const a of R.shots){const g=(now-a.t-(a.n-1)*a.gap*.5)/a.dur;if(g<0||g>1)continue;const q=a.mz[0];put(q[0]+(a.p1[0]-q[0])*g,4.4,q[2]+(a.p1[2]-q[2])*g,a.ra*1.5,a.col,5.5)}
+    const p=(g.power?g.power():1)*(calm?1:.92+.08*Math.sin(t*23+s*9)+.05*Math.sin(t*41));put(_p.x,_p.y,_p.z,s*1.5,C(g.glowC||0xffffff),3.2*p*(1-.9*(X.near?X.near.k:0))/* near by the paint must show */,s*(g.glowC===0xff3a30?1.0:1.35))}
+  const R=X.act&&X.act.R;if(R)for(const a of R.shots){const g=(now-a.t-(a.n-1)*a.gap*.5)/a.dur;if(g<0||g>1)continue;const q=a.mz[0];put(q[0]+(a.p1[0]-q[0])*g,4.4,q[2]+(a.p1[2]-q[2])*g,a.ra*(1.5-.6*nk),a.col,5.5*(1-nk*(1-.75*sm3(g*1.6-.3))))}
+  if(R)for(const h of R.hits){if(h.near||h.miss||!(h.hull||h.crit||h.dead))continue;const g=(now-h.t)/1000;if(g<0||g>2)continue;put(h.at[0],h.at[1]+1.2,h.at[2],h.R*(h.dead?3.4:1.5),C(0xff7a2c),(h.dead?(g<.62?1.6:5.5*Math.exp(-(g-.62)*2.1)):1.5*Math.exp(-g*3))*(calm?.4:1))}/* the fire lights every hull and rock round it */
   if(X.fl)for(const f of X.fl(t))put(f.x,5,f.z,9,f.c,f.k*3.2);
-  if(cruiser&&cruiser.at)put(cruiser.at[0],-4,cruiser.at[1],62,C(0xff6a24),(calm?.6:.62+1.3*beat(t)),13);/* the great fire reaches every hull and rock on the side that looks at it */
+  if(cruiser&&cruiser.at)put(cruiser.at[0],-4,cruiser.at[1],62,C(0xff6a24),(calm?.6:.62+1.3*beat(t))*(1-.88*nk)/* its place on the sheet is worked out for the high view */,13);/* the great fire reaches every hull and rock on the side that looks at it */
   L.sort((a,b)=>b.k*b.r-a.k*a.r);const n=Math.min(N,L.length),cam=V3.camera;cam.updateMatrixWorld();LU.lpN.value=n;
   for(let i=0;i<n;i++){const l=L[i];_p.set(l.x,l.y,l.z).applyMatrix4(cam.matrixWorldInverse);LU.lpV.value[i].set(_p.x,_p.y,_p.z,l.r*l.r);LU.lpW.value[i].set(l.x,91.4-l.z,l.y,l.dr*l.dr);LU.lpC.value[i].copy(l.c).multiplyScalar(l.k)}
-  if(cruiser){cruiser.u.t.value=calm?3:t;cruiser.u.b.value=calm?.2:beat(t)}};
+  if(cruiser){cruiser.u.t.value=calm?3:t;cruiser.u.b.value=(calm?.2:beat(t))*(1-nk)-.18*nk/* near by the fire of the shot is the only big one */}};
 // ---- rocks: the owner's model gives the outline and the colours; it is cut again as stone breaks: flat faces, one slipped fault, layers, a few large bowls
 const FORM=new Map();
 function form(m){let key=null;m.traverse(o=>{if(o.isMesh&&!key)key=o.geometry});if(FORM.has(key))return FORM.get(key);const A=24,B=12,r=new Float32Array(A*B),col=new Float32Array(A*B*3),cnt=new Float32Array(A*B);m.updateMatrixWorld(true);const inv=m.matrixWorld.clone().invert(),p=V(0,0,0),bx=new THREE.Box3();const all=[];
@@ -61,7 +62,7 @@ function hull(){const p=[],nn=[],k=[],R=rng(4711),a=V(0,0,0),b=V(0,0,0),c=V(0,0,
   box(-.93,.0,0,.16,.11,.21,.8,0);for(const z of [-.07,0,.07])beam([-1.0,0,z],[-1.07,0,z],.022,.022,.030,.030,.6,0);
   for(let i=0;i<46;i++){const e=i%2,x=-1.0+R()*.14,z=(R()*2-1)*.10;box(x,e?.055+R()*.012:(R()-.5)*.10,e?z:.105,.01+R()*.05,.006+R()*.02,.008+R()*.03,.5+R()*.8,i%15===0?2:0)}
   for(let i=0;i<130;i++){const x=-.9+R()*1.75;if(Math.abs(x-.11)<.12)continue;const z=(R()*2-1)*W(x)*.72,y=H(x)*Math.sqrt(Math.max(0,1-Math.pow(z/W(x),2)));const lit=R()<.06;box(x,y,z,lit?.008:.012+R()*R()*.09,.008+R()*.022,lit?.006:.008+R()*.026,.5+R()*.9,lit?2:0)}
-  for(let i=0;i<14;i++){const x=.10+(R()-.5)*.4,s=.006+R()*R()*.03;box(x,(R()-.3)*.22,(R()-.5)*.42,s*1.6,s*.4,s,.7,3)}// pieces that drift off
+  for(let i=0;i<14;i++){const x=.10+(R()-.5)*.4,s=.006+R()*R()*.03;box(x,(R()-.3)*.22,(R()-.5)*.42,s*1.6,s*.4,s,.22,3)}// pieces that drift off
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nn,3));g.setAttribute('k',new THREE.Float32BufferAttribute(k,2));return g}
 const NS=`float h2(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}float n2(vec2 x){vec2 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}`;
 X.farBegin=function(sc){if(!X.opt('far')||!X.pass(11))return;const u={t:{value:0},b:{value:0},sun:{value:V(0,1,0)},sunC:{value:C(0xffd3a0)},cold:{value:C(0x3f6fd0)},hz:{value:C(0x0a1c38)},px:{value:1}};
@@ -74,7 +75,7 @@ X.farBegin=function(sc){if(!X.opt('far')||!X.pass(11))return;const u={t:{value:0
       float d=distance(vL,vec3(.11,0.,0.)),burn=smoothstep(.36,.08,d+(n2(q*30.)-.5)*.16);a*=1.-.8*burn;
       float nl=max(0.,dot(N,sun)),rim=pow(1.-abs(dot(N,E)),3.);vec3 o=a*(sunC*nl*nl*2.9+cold*(.16+.22*max(0.,N.y))+cold*rim*1.1)+sunC*pow(max(0.,dot(N,normalize(sun+E))),24.)*.10*sm;
       // its own fire lights the walls of the break and the blades beside it
-      vec3 fl=vec3(.11,.02,0.)-vL;float k=(.75+.25*sin(t*7.)*sin(t*3.1)+3.*b)*max(0.,dot(O,normalize(fl))*.65+.35)*.045/(.045+dot(fl,fl));o+=(a+.030)*vec3(1.,.33,.08)*k*k*(18.+60.*k);
+      vec3 fl=vec3(.11,.02,0.)-vL;float k=(.75+.25*sin(t*7.)*sin(t*3.1)+3.*b)*max(0.,dot(O,normalize(fl))*.65+.35)*.045/(.045+dot(fl,fl));o+=min((a+.030)*vec3(1.,.33,.08)*k*k*(18.+60.*k),vec3(.62,.20,.045));
       o+=vec3(1.,.30,.06)*burn*pow(n2(q*190.+t*.2)*.6+n2(q*70.)*.5,7.)*(5.+9.*b);
       if(vK.y>1.5&&vK.y<2.5)o+=vec3(1.,.40,.16)*.8;
       // rows of windows, dark towards the break
@@ -88,7 +89,7 @@ X.farBegin=function(sc){if(!X.opt('far')||!X.pass(11))return;const u={t:{value:0
   for(let i=0;i<16;i++){const s=R();add([.06+R()*.12,.02+R()*.03,(R()-.5)*.08],[-.10-.22*R(),.20+R()*.16,(R()-.5)*.24],[2,s,9+R()*4,.055+R()*.05])}
   for(let i=0;i<9;i++)add([.03+R()*.17,-.01+R()*.03,(R()-.5)*.10],[(R()-.5)*.05,.05+R()*.05,(R()-.5)*.04],[3,R(),1.6+R()*1.6,.028+R()*.034]);/* flames in the break: they swell when it burns through */
   add([.11,0,0],[0,0,0],[1,.0,-1,.62]);/* the glow of the break in the haze */
-  for(let i=0;i<9;i++){const near=i<3;add(near?[-.8+i*.62,.06,(R()-.5)*.14]:[(R()-.5)*2.9,(R()-.5)*.8,(R()-.5)*1.9],[0,0,0],[1,R(),8+R()*6,near?.06:.03+R()*.045])}
+  for(let i=0;i<0/* the far bursts were read as lamps of the game */;i++){const near=i<3;add(near?[-.8+i*.62,.06,(R()-.5)*.14]:[(R()-.5)*2.9,(R()-.5)*.8,(R()-.5)*1.9],[0,0,0],[1,R(),8+R()*6,near?.06:.03+R()*.045])}
   for(let i=0;i<0/* the far shots looked like marks of the game that mean nothing */;i++){const s=[(R()-.5)*3,(R()-.4)*.8,(R()-.5)*2.4],w=R()*6.283,l=.6+R()*.7,red=R()<.55?1:0,T=5+R()*6,ph=R();for(let j=0;j<3;j++)add(s,[Math.cos(w)*l,(R()-.5)*.1,Math.sin(w)*l],[red?0:.4,ph-j*.018,T,.022])}
   const fg=new THREE.BufferGeometry();for(const [n,a,s] of [['position',A,3],['d',D,3],['k',K,4],['uv',U,2]])fg.setAttribute(n,new THREE.Float32BufferAttribute(a,s));
   const fx=new THREE.Mesh(fg,new THREE.ShaderMaterial({uniforms:u,transparent:true,depthWrite:false,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,
