@@ -23,6 +23,9 @@ for a, b in (("g.position.set(x,0,z);RO.grp.add(g);ch.objs.push({x,z,", "g.posit
              # birds over the river stood on air at height 0: such a place is none
              ("return{x,z,y:Math.max(0,groundAt(x,z,(RO.y||0)+20))}}\nconst LV_PF", "const y=groundAt(x,z,(RO.y||0)+20);if(y<-1)return null;return{x,z,y:Math.max(0,y)}}\nconst LV_PF"),
              ("b.y=F.gull?s.y+rr(26,40):Math.max(0,groundAt(b.x,b.z,s.y+3))", "if(!F.gull&&groundAt(b.x,b.z,s.y+3)<-1){b.x=s.x;b.z=s.z}b.y=F.gull?s.y+rr(26,40):Math.max(0,groundAt(b.x,b.z,s.y+3))"),
+             # the green strip between two ways lay flat on the asphalt and began out of nowhere: a rim of pale stones round it, closed at both ends
+             ("quad(MP,[e[0],e[1]-.2,e[2]],e,f,[f[0],f[1]-.2,f[2]]);for(let k=0;k<6;k++)MC.push(.85,.83,.8)}nm++;", "quad(MP,[e[0],e[1]-.2,e[2]],[e[0],e[1]+.07,e[2]],[f[0],f[1]+.07,f[2]],[f[0],f[1]-.2,f[2]]);const s=e===a?-1:1,n=.26*s,g=nm%2?.60:.68;quad(MP,[e[0],e[1]+.07,e[2]],[e[0]-p.tz*n,e[1]+.07,e[2]+p.tx*n],[f[0]-o.tz*n,f[1]+.07,f[2]+o.tx*n],[f[0],f[1]+.07,f[2]]);for(let k=0;k<12;k++)MC.push(g,g*.97,g*.92)}"
+              "{const cap=(l,r,t,y)=>{const u=[t.tx*y,t.tz*y],h=.07;quad(MP,[l[0],l[1]+h,l[2]],[r[0],r[1]+h,r[2]],[r[0]+u[0],r[1]+h,r[2]+u[1]],[l[0]+u[0],l[1]+h,l[2]+u[1]]);quad(MP,[l[0]+u[0],l[1]+h,l[2]+u[1]],[r[0]+u[0],r[1]+h,r[2]+u[1]],[r[0]+u[0],r[1]-.2,r[2]+u[1]],[l[0]+u[0],l[1]-.2,l[2]+u[1]]);for(let k=0;k<12;k++)MC.push(.64,.62,.58)};const e=CV.mk;if(!(e&&e[0]===S&&e[1]===i)){if(e)cap(e[2],e[3],e[4],.3);cap(a,b,p,-.3)}CV.mk=[S,i+2,d,c,o]}nm++;"),
              # pigeons on the ground asked once, when they came; the hill under them may be laid later
              ("*dt*.8;y=b.y;fl=.05}", "*dt*.8;if((LV.fr+b.k)%20===0)b.y=groundAt(b.x,b.z,b.y+2);y=b.y;fl=.05}"),
              # a car guessed its height for 1.5 m of way and stood .4 m over the top of a steep street: now asked every .5 m (the question itself is 2.6 times quicker, 08-ground.js)
