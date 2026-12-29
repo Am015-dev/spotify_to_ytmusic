@@ -16,6 +16,9 @@ for a, b in (("g.position.set(x,0,z);RO.grp.add(g);ch.objs.push({x,z,", "g.posit
              ("<5&&RO.y<6){o.done=true", "<5&&RO.y-(o.m.position.y-2.2)<6){o.done=true"), ("ball.position.set(s0[0],4,s0[1])", "ball.position.set(s0[0],groundY(s0[0],s0[1])+4,s0[1])"),
              ("b.m.position.set(b.x,4,b.z)", "b.m.position.set(b.x,groundY(b.x,b.z)+4,b.z)"), ("d<7.5&&RO.y<6&&", "d<7.5&&RO.y-groundY(b.x,b.z)<6&&")):
     assert page.count(a) == 1, a; page = page.replace(a, b)
+# the city race said its own name twice, and its way in a line too long for a phone; the ways stand on the signs at the road
+for a, b in (("C.kind==='quick'?'QUICK RACE · ':", "C.kind==='quick'?'':"), ("who+' · 2 ROUTES'+(C.off?' · PARK CUT':'')+(C.water?' · RIVER BOAT':'')+' · GRAB THE ? BRICKS'", "who+' · GRAB THE ? BRICKS'")):
+    assert page.count(a) == 1, a; page = page.replace(a, b)
 start = page.rindex('<script type="module">'); end = page.index('</script>', start)
 files = [f for f in sorted(HERE.glob('*.js')) if not sys.argv[1:] or f.name in sys.argv[1:]]
 code = ''.join(f"\n/* {f.name} */\nif(FILM.on)try{{\n{f.read_text(encoding='utf8')}\n}}catch(e){{console.error('film {f.name}',e)}}\n" for f in files)
