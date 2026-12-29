@@ -34,15 +34,20 @@ const VOL=window.VOL=(()=>{
   V.flying=()=>{const s=new Set();for(const b of G.eb)if(b.vol&&!b.dead&&!b.out)s.add(b.vol);return s;};
   V.kind=e=>e.type==='boss'||e.type==='carrier'||e.type==='gunship'||e.ldr?'fan':e.type==='turret'&&!V.pace()[6]?'pair':'line';
   V.ask=e=>{V.stat.asked++;e.volW=G.t+V.WANT;};   // it wants to fire: it may as soon as it stands right, within WANT seconds
+  /* A boss: every shot of his patterns asks here, so he wanted to fire all the time and sent a fan (gap 180, my hull 136) every 1.35 s over his own lanes and beams, on Easy as on Hard; stages 5, 8 and 13 were won in 0 of 36 flights (29 Dec).
+     Now one danger at a time: no volley while a lane, beam or barrier is lit or about to be, and BOSS seconds of rest; his nodes and escort rest as long and fire only when nothing of his is on its way */
+  V.BOSS={easy:3.4,normal:2.6,hard:2.1};
+  V.rest=e=>{const o=G.boss;return o&&!o.dead?(V.BOSS[SET.diff]||1.8)*(e===o?1:1.6):V.pace()[1];};
+  V.busy=e=>{const o=G.boss;if(!o||o.dead)return false;const t=G.t,l=o.bp&&o.bp.arS,lit=z=>!z.mk&&!z.aim&&t<z.off&&z.on-t<.9;return BMV.hz.some(lit)||B2X.hz.some(lit)||!!(l&&l.on&&t<l.off&&l.on-t<.9)||e!==o&&V.flying().size+V.q.length>0;};
   const next=()=>{const t=G.t,np=window.NP&&NP.run;if(t-V.last<V.pace()[0]||np&&t<NP.T)return;const f=V.flying();for(const q of V.q)f.add(q.id);if(f.size>=(np?1:V.CAP))return;
-    let b=null;for(const e of G.en)if(alive(e)&&e.volW>t&&!(t<e.volT)&&!V.q.some(q=>q.e===e)&&V.sees(e)&&(!b||(e.volT||0)<(b.volT||0)))b=e;if(!b)return;
+    let b=null;for(const e of G.en)if(alive(e)&&e.volW>t&&!(t<e.volT)&&!V.q.some(q=>q.e===e)&&!V.busy(e)&&V.sees(e)&&(!b||(e.volT||0)<(b.volT||0)))b=e;if(!b)return;
     V.last=t;V.q.push({id:++V.n,e:b,t0:t,at:t+V.TELL,k:V.kind(b),i:0});};
   function shot(q,ox){const e=q.e,K=V.K[q.k],x=e.x-V.nose(e),y=e.y+ox,v=Math.min(BCAP,K.v*V.pace()[2]*PW.bs*bsM());
     const dx=q.to[0]-x,l=Math.hypot(dx,q.to[1]+q.side-y)||1,b={x,y,x0:x,y0:y,vx:dx/l*v,vy:(q.to[1]+q.side-y)/l*v,r:V.R,c:BULLET,g:false,sl:PW.bs!==1,hm:0,dmg:1,vol:q.id,src:e,t0:G.t};G.eb.push(b);V.stat.shots++;V.flash.push({e,x,y,t:G.t});if(window.FYS)FYS.ev('eshot');}
   V.tick=()=>{if(!V.on()){V.q.length=0;return;}const t=G.t;if(t<V.last-1){V.last=-9;V.q.length=0;V.flash.length=0;V.walls.length=0;}
     if(!G.dead)next();
     V.q=V.q.filter(q=>{const e=q.e,K=V.K[q.k];if(!alive(e)||(!q.i&&!V.sees(e)))return false;if(t<q.at)return true;
-      if(!q.to){V.stat.fired++;e.volT=t+V.pace()[1];q.to=[P.x,clamp(P.y+PV.y*V.pace()[3],30,H-30)];}   // aimed once, at the moment of the first shot, with part of a lead
+      if(!q.to){V.stat.fired++;e.volT=t+V.rest(e);q.to=[P.x,clamp(P.y+PV.y*V.pace()[3],30,H-30)];}   // aimed once, at the moment of the first shot, with part of a lead
       const step=2*(62*V.k()+V.R)+V.pace()[5];   // my hull fits through between two shots of a fan, with this many units to spare
       if(K.dt){q.side=0;shot(q,0);q.i++;q.at=t+K.dt;return q.i<K.n;}
       for(let i=0;i<K.n;i++){const s=i-(K.n-1)/2;q.side=K.gap?s*step:s*V.pace()[4]*V.k();shot(q,K.gap?0:s*V.pace()[4]*V.k());}return false;});

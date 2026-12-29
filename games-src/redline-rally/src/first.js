@@ -1,10 +1,10 @@
 /* The first game: one real race, one lap against three easy rivals, with the whole table from the first second. Flags on the way part it in four: each part explains one thing when it matters. */
 var FIRST = [
   { n: 1, goal: 15,
-    say: function (first) { return 'Choose a gear, then lay that many cards. ' + (first ? 'Pass the corner, to the yellow flag. It costs 1 heat for each speed above its limit.' : 'They add up to your speed.'); },
+    say: function (first, c) { return 'Choose a gear, then lay that many cards. ' + (first ? 'Pass the corner, to the yellow flag ' + (15 - c.pos) + ' ahead. Each speed above the limit costs 1 heat.' : 'They add up to your speed.'); },
     done: function (c) { return ['You are past the first corner', c.stats.spins ? 'You spun on the way: the corner cost more heat than you had.' : c.stats.heat ? 'You have paid ' + c.stats.heat + ' heat so far, ' + c.eng + ' are left.' : 'You paid no heat.', !c.eng ? 'Your engine is empty: stay within the limits. ' + (c.hand.indexOf('H') >= 0 ? 'Gear 1 or 2 puts the Heat card in your hand back.' : 'When a Heat card comes into your hand, gear 1 or 2 puts it back.') : 'Next: spend heat. Faster than a limit is fine as long as you can pay. If you cannot, you spin.']; } },
   { n: 2, goal: 38, at: 16,
-    say: function (first, c) { return 'Choose a gear, then lay cards. ' + (!c.eng ? 'No heat left: stay within the limit.' + (c.hand.indexOf('H') >= 0 ? ' Gear 1 or 2 puts your Heat card back.' : '') : first ? 'Drive to the next yellow flag: heat lets you go faster than a limit.' : c.hand.indexOf('H') >= 0 ? (once('H'), heatHere(c)) : 'Heat is there to be spent.'); },
+    say: function (first, c) { return 'Choose a gear, then lay cards. ' + (!c.eng ? 'No heat left: stay within the limit.' + (heats(c) ? (once('H'), ' ' + heatHere(c)) : '') : first ? 'Drive to the next yellow flag: heat lets you go faster than a limit.' : c.hand.indexOf('H') >= 0 ? (once('H'), heatHere(c)) : 'Heat is there to be spent.'); },
     done: function (c) { return ['You are through the hairpin', c.stats.spins ? 'A spin costs all your heat and about a turn.' : 'You have paid ' + c.stats.heat + ' heat so far, ' + c.eng + ' are left.', 'Next: slipstream. Stop beside or right behind a car and you may go 2 spaces further.']; } },
   { n: 3, goal: 54, at: 39,
     say: function (first) { return 'Choose a gear, then lay cards. ' + (first ? 'Stop beside or right behind a car: then you may drive 2 further for free.' : gapLine()); },
@@ -40,12 +40,20 @@ async function showBoost(c) {
     if (!spin) { var w = 1e9, tk = T(g), at = d.pos; for (var p = 4; p < tk.N - 9; p++) { var b = 0; for (var q = 1; q < 9; q++) b += Math.abs(Math.sin(tk.at((p + q) * tk.seg).a - tk.at((p + q - 1) * tk.seg).a)); if (nextCorner(p).d > 8 && b < w) { w = b; at = p; } } d.pos = vis[i].p = at; d.pl2.from = at - d.pl2.speed; clear(g, vis, at); }   /* always on the straightest piece, so that the two cases do not look alike */
     if (spin) { var L = T(g).list, k = L.filter(function (q) { return q.idx > d.pos; })[0] || L[L.length - 1], lim = climit(g, k.limit); clear(g, vis, k.idx); d.pos = k.idx - 2; d.pl2.from = d.pos - lim; d.pl2.speed = lim; while (d.eng > 1) { d.eng--; d.disc.push('H'); }
       vis[i].p = d.pos; vis[i].cards = lim > 4 ? [{ x: '4', v: 4 }, { x: String(lim - 4), v: lim - 4 }] : [{ x: String(lim), v: lim }]; }
-    vis[i].eng = d.eng; vis[i].sp = d.pl2.speed; top(d, card); vis[i].deck = d.deck.length; stand(g, vis); say(spin ? 'Limit ' + lim + ', speed ' + lim + ', 1 heat left.' : 'Now Boost.'); var nc = nextCorner(d.pos); setTags([cornerTag(cornerAt(nc.p % T(g).N), 'Limit ' + nc.limit + ', ' + plural(nc.d, 'space') + ' ahead', 'name')]); await up; if (off()) return; $('#shown').className = 'act'; UI.hurry = false; g.pend = { t: 'react', car: i, opts: [], end: true }; await wait(700); await read(); if (off()) return;
+    vis[i].eng = d.eng; vis[i].sp = d.pl2.speed; top(d, card); vis[i].deck = d.deck.length; stand(g, vis); say(spin ? 'Limit ' + lim + ', speed ' + lim + ', 1 heat left.' : 'Now Boost.'); var nc = nextCorner(d.pos); setTags([cornerTag(cornerAt(nc.p % T(g).N), 'Limit ' + nc.limit + ', ' + plural(nc.d, 'space') + ' ahead', spin ? 'bad' : 'name')]); await up; if (off()) return; $('#shown').className = 'act'; UI.hurry = false; g.pend = { t: 'react', car: i, opts: [], end: true }; await wait(700); await read(); if (off()) return; await pressed('Boost', '1 heat'); if (off()) return;
     var show = function (z) { return playEvents(z.filter(function (e) { return /^(boost|move|spin)$/.test(e.t); }), off); }, ev = fullDo(g, 'boost'), sp0 = ev.findIndex(function (e) { return e.t === 'spin'; }); if (sp0 >= 0) { ev = [ev.slice(0, sp0), ev.slice(sp0)]; } else ev = [ev, []]; while (spin && g.pend && /^(react|slip)$/.test(g.pend.t)) ev[1] = ev[1].concat(g.pend.t === 'slip' ? fullSlip(g, 0) : fullDo(g, 'end'));
-    await show(ev[0]); if (off()) return; say(spin ? 'Boost took your last heat, now the corner wants more.' : 'Far from the corner it costs only this 1 heat.'); await read(); if (off()) return; if (spin) await show(ev[1]); if (!off()) await wait(500);
+    await show(ev[0]); if (off()) return; say(spin ? 'Boost took your last heat: 0 left for the corner.' : 'Far from the corner it costs only this 1 heat.'); await read(); if (off()) return; if (spin) await show(ev[1]); if (!off()) await wait(500);
   };
-  UI.shown = true; setTags([]); once('boost'); UI.newAt = { G: G, r: G.round };
+  UI.shown = true; $('#game').classList.add('staged'); setTags([]); once('boost'); UI.newAt = { G: G, r: G.round };
   await act('New: Boost far from a corner', '1 heat turns over one more card. Watch, this does not count.', '3'); if (!off()) await act('The same before a corner', 'Only 1 heat left.', '4', true);
-  UI.shown = false; if (off()) { if ($('#shown')) $('#shown').remove(); return; }
+  UI.shown = false; $('#game').classList.remove('staged'); if (off()) { if ($('#shown')) $('#shown').remove(); return; }
   var last = curtain('Your turn', 'Nothing was lost. Boost to get further. ' + (boostCost(real.cars[i], 1).spin ? 'The button says when you would spin.' : 'Here you cannot spin.')); await wait(300); if (off()) return; stand(real, JSON.parse(V)); say(''); setTags([]); await last; if (off()) return; $('#shown').remove(); UI.hurry = false;
+}
+async function pressed(t, s) {   /* a button of the show goes down by itself: this is what I will tap */
+  var box = $('#react'); $('#game').classList.add('asks'); now('ask'); drawMat({ acts: '' }); box.innerHTML = '<span class="btn">' + t + '<small>' + s + '</small></span>'; box.hidden = false; await wait(900); if (box.firstChild) box.firstChild.classList.add('down'); sfx('card'); await wait(500); box.innerHTML = ''; box.hidden = true; $('#game').classList.remove('asks'); now('drive');
+}
+/* The first swap is the real one, slowly: the cards go to the pile by name */
+async function swapOut(c, pick) {
+  var h = c.hand, v = UI.vis[c.i], pile = spot('Discard pile'); say((pick.length > 1 ? 'They go' : 'It goes') + ' to your discard pile.');
+  for (var k = pick.length - 1; k >= 0; k--) { var e = $('#hand .cd[data-i="' + pick[k] + '"]'); sfx('card'); if (e) e.style.visibility = 'hidden'; await fly(h[pick[k]], e, pile.firstChild, 450); } await read(); pile.remove(); UI.swapped = pick.length;
 }
