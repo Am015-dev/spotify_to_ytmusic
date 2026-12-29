@@ -3,7 +3,7 @@
    LIVE.fleet(list) once a picture, list = [{ m: Float32Array 16, kind: 0..3, paint: [r, g, b], on: 0 | 1 lamps }] nearest first: one call for each kind, near and far. */
 (function () {
   const L = window.LIVE; let gl, kinds, inst = [], tx;
-  L.cars = async (g, dir = '') => { gl = g; const get = async f => { const r = await fetch(dir + 'data/' + f); if (!r.ok) throw Error(f + ' ' + r.status); return r; }, pic = async f => createImageBitmap(await (await get(f)).blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
+  L.cars = async (g, dir = '', n = 1024) => { gl = g; const get = async f => { const r = await fetch(dir + 'data/' + f); if (!r.ok) throw Error(f + ' ' + r.status); return r; }, pic = async f => createImageBitmap(await (await get(f)).blob(), { resizeWidth: n, resizeHeight: n, resizeQuality: 'high', premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
     const [j, b, ...p] = await Promise.all([get('cars.json').then(r => r.json()), get('cars.bin').then(r => r.arrayBuffer()), ...['c', 'n', 'r'].map(k => pic('cars-' + k + '.webp'))]), nv = j.corners * 16, vb = gl.createBuffer(), ib = gl.createBuffer();
     gl.bindVertexArray(null); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferData(gl.ARRAY_BUFFER, new Uint8Array(b, 0, nv), gl.STATIC_DRAW);
     kinds = j.parts.map(([at, n], k) => { const a = gl.createVertexArray(), q = gl.createBuffer(); gl.bindVertexArray(a); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.vertexAttribPointer(0, 4, gl.SHORT, false, 16, 0); gl.vertexAttribPointer(1, 3, gl.BYTE, true, 16, 8); gl.vertexAttribPointer(2, 2, gl.UNSIGNED_SHORT, true, 16, 12); [0, 1, 2].forEach(i => gl.enableVertexAttribArray(i));
