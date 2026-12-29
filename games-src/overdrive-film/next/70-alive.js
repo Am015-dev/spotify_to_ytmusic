@@ -1,6 +1,6 @@
 /* ALIVE: drivers with a character and a street that reacts to me. Free ride only: with a mission, a sprint or a race running everything is as before. `?alive=0` = without this file.
-   Four characters from the car's own number: calm (long gap, slow bends, blinks early), hurried (close behind, quick, blinks late), lost (slows for no reason, blinks the wrong side first, forgets it on),
-   show-off (spurts, sways in the lane, tune as a horn). The game's own rules for right of way, queues and gaps stay in force: a character only asks for a speed, the rules may always lower it. */
+   Four characters from the car's own number: calm (long gap, slow bends, blinks early), hurried (close behind, quick, blinks late), careful (slow, blinks in time),
+   show-off (tune as a horn). All of them keep their lane and blink the right side (owner, 29 Dec: "npc drivers drive like drunk"). The game's own rules for right of way, queues and gaps stay in force: a character only asks for a speed, the rules may always lower it. */
 if (new URLSearchParams(location.search).get('alive') !== '0') {
   const AL = FILM.alive = { t: 0, who: ['calm', 'hurried', 'lost', 'show-off'], log: [], horns: [], ms: 0, n: 0, only: null }, still = matchMedia('(prefers-reduced-motion:reduce)').matches;
   let seed = 4711; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647, rng = (a, b) => a + (b - a) * rnd();
@@ -19,29 +19,27 @@ if (new URLSearchParams(location.search).get('alive') !== '0') {
       const back = -rx * ox - rz * oz; if (back > 1 && o.k * 99 + o.j > id && !(o.alY > 3)) continue;
       for (const t of [.4, .8, 1.2]) { const qx = rx + (ox * o.cv - hx * me) * t, qz = rz + (oz * o.cv - hz * me) * t; if (Math.abs(qx * hx + qz * hz) < 5.2 && Math.abs(qx * hz - qz * hx) < 2.6) return true; } } return false; };
   function drive(dt) { const N = HUB.nodes;
-    for (const c of HUB.cars) { c.alV0 = null; if (gone(c) || !c.CVn || c.CVhx == null) { c.alS = 0; continue; } const A = N[c.a], B = N[c.b]; if (!A || !B || A.ab) { c.alS = 0; continue; }
-      const w = who(c), id = c.j * 7 + c.k * 3, L = Math.hypot(B.x - A.x, B.z - A.z) || 1, now = c.cv || 0, side = turn(c); c.alRem = L * (1 - (c.t || 0));
+    for (const c of HUB.cars) { c.alV0 = null; if (gone(c) || !c.CVn || c.CVhx == null) continue; const A = N[c.a], B = N[c.b]; if (!A || !B || A.ab) continue;
+      const w = who(c), L = Math.hypot(B.x - A.x, B.z - A.z) || 1, now = c.cv || 0; c.alRem = L * (1 - (c.t || 0)); /* he knows his way 45 m before the corner, so the lamp can tell it in time */ if (c.alRem < 45 && !c.CVr) HT_peek(c, N); const side = turn(c);
       if (c.alE !== c.b) { c.alE = c.b; if (c.alT) { c.alLs = c.alT; c.alL = 5; } c.alT = 0; } if (side != null) c.alT = side; c.alL = Math.max(0, (c.alL || 0) - dt); c.alTn = c.alL > 0 && L - c.alRem < 12;
-      const box = c.alRem < 28 || c.CVin; let v = c.v * (box ? Math.min(1, PACE[w]) : PACE[w]); c.alQ = 0;   /* at a crossing nobody is faster than before */
-      if (w === 2 && !box) { const u = (AL.t + id * 1.7) % 11; if (u < 2.6) { v *= .5; c.alQ = 1; } }          /* lost: is it here? */
-      if (w === 3 && !box) v *= (AL.t + id) % 7 < 3 ? 1.4 : .8;                                              /* show-off: a spurt, then coasting */
+      const box = c.alRem < 28 || c.CVin; let v = c.v * (box ? Math.min(1, PACE[w]) : PACE[w]);   /* at a crossing nobody is faster than before */
       if (BEND[w] && (side || c.alTn)) v = Math.min(v, Math.sqrt(BEND[w] ** 2 + 4.4 * (c.alTn ? 0 : Math.max(0, c.alRem - 6))));
       const o = c.CVl; if (GAP[w] && o && !(o.dead > 0)) { const al = (o.x - c.x) * c.CVhx + (o.z - c.z) * c.CVhz, lv = o.cv || 0; if (al > 0) v = Math.min(v, Math.max(lv * .85, lv + Math.sqrt(8 * Math.max(0, al - 8.5)) - GAP[w] * 2.2 * Math.min(1, now / 6)), Math.max(lv * .85, (al - 8.5) / GAP[w] + 1.5)); }
       if (c.alCut > AL.t && w !== 1) v = Math.min(v, now * .6);
-      const sw = w === 3 && !still ? .55 * Math.sin(AL.t * 1.5 + id) : w === 2 ? .3 * Math.sin(AL.t * .7 + id) : 0, room = !c.alTn && c.alRem > 14 && c.t * L > 8 && !(o && !(o.dead > 0)) && now > 4 ? 1 : 0; c.alK = (c.alK || 0) + clamp(room - (c.alK || 0), -dt, dt * .6); c.alS = sw * c.alK;
       if (box && !(c.alY > 3) && cross(c)) { c.alY = (c.alY || 0) + dt; c.alYs = 1; } else { c.alYs = 0; c.alY = c.alY > 3 && c.alY < 7 ? c.alY + dt : 0; }
       if (c.alYs) c.cv = Math.max(0, now - 10 * dt);
       c.alV0 = c.v; c.v = c.alV = c.alYs ? Math.min(c.v, .01) : Math.max(Math.min(c.v, 1.5), v); } }
   function rest() { for (const c of HUB.cars) if (c.alV0 != null) { if (c.v === c.alV) c.v = c.alV0; c.alV0 = null; } }
-  HT_laneOff = (f => function (c) { const r = f.apply(this, arguments); return c.alS ? r + c.alS : r; })(HT_laneOff);
 
   /* blinkers: the game's own yellow blocks, filled here so that each character has its own moment */
   const M4 = new THREE.Matrix4(), QQ = new THREE.Quaternion(), Q2 = new THREE.Quaternion(), P3 = new THREE.Vector3(), S3 = new THREE.Vector3(), E3 = new THREE.Euler(), UP = new THREE.Vector3(0, 1, 0);
-  const blinks = c => { const w = who(c), r = c.alRem ?? 99, lane = c.CViT > 0 ? c.CVi : 0;
-    if (w === 0) return c.alT && r < 60 ? c.alT : lane;
-    if (w === 1) return c.alT && r < 7 ? c.alT : c.alTn ? c.alLs : 0;
-    if (w === 2) return c.alL > 0 ? c.alLs : c.alT && r < 48 ? (r > 22 ? -c.alT : c.alT) : c.alQ ? (c.j & 1 ? 1 : -1) : lane;
-    return c.alT && r < 14 ? c.alT : c.alTn ? c.alLs : lane; };
+  const SOON = [45, 22, 40, 30], blinks = c => c.alT && (c.alRem ?? 99) < SOON[who(c)] ? c.alT : c.alTn ? c.alLs : c.CViT > 0 ? c.CVi : 0;
+  /* nobody turns on the spot: a car turns only as far as it rolls (a circle of 5.5 m, 3.6 m to turn round). The game turns it at once where a corner has no curve */
+  const SX = new THREE.Vector3(), SU = new THREE.Vector3(), SF = new THREE.Vector3();
+  CR_susp = (f => function (c, dx, dz, dt, im, M) { if (c.pk || c.tr || c.dead > 0) { c.alH0 = null; return f.apply(this, arguments); } const h = Math.atan2(dx, dz), ds = c.alH0 == null ? 99 : Math.hypot(c.x - c.alX, c.z - c.alZ); c.alX = c.x; c.alZ = c.z; if (ds > 8) { c.alH0 = h; return f.apply(this, arguments); }
+    const e = angDiff(h, c.alH0), n = c.alH0 += clamp(e, -ds / (Math.abs(e) > 1.7 ? 3.6 : 5.5), ds / (Math.abs(e) > 1.7 ? 3.6 : 5.5)); if (Math.abs(angDiff(h, n)) < .01) return f.apply(this, arguments);
+    const x = Math.sin(n), z = Math.cos(n); c.hdx = x; c.hdz = z; M.makeBasis(SX.set(z, 0, -x), SU.set(0, 1, 0), SF.set(x, 0, z)).setPosition(c.x, c.y, c.z); return f.call(this, c, x, z, dt, im, M); })(CR_susp);
+  AL.blinkOf = blinks;
   /* 80-near.js moves the body of a darting car to the side: its lamps go with it */
   const aside = c => FILM.near && c.neT > FILM.near.t - .1 ? [c.neX || 0, c.neZ || 0] : [0, 0];
   function blink(im, dt) { let n = 0; const on = (CV.t * 3 | 0) % 2 === 0, slow = (CV.t * 2.2 | 0) % 2;

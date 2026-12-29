@@ -154,6 +154,8 @@ R.world=(wd,HF,stretch)=>{const o=[],nr=[],W=17,b=wd.box;let q=0,to=nr;const r=(
  for(let i=0;i<o.length;i+=16){const k=o[i+3];if(k===3||k===4||k===6){const c=two(0,o[i+2]);o[i+8]=c[0];o[i+9]=c[1];o[i+10]=c[2];}else if(k===2&&Math.abs(o[i])>9){const c=hsh(i,8)<.5?warm:cold;o[i+8]=c[0];o[i+9]=c[1];o[i+10]=c[2];}}
  for(const l of wd.lamps)if(l.c==='S')l.c=two(0,l.d);else if(l.c!==warm&&l.c!==cold)l.c=l.y<3?(hsh(l.d,3)<.55?warm:cold):two(l.c,l.d);
  R.bins=[];const sorted=a=>{const n=a.length/16,id=Array.from({length:n},(_,i)=>i).sort((x,y)=>a[x*16+2]-a[y*16+2]),v=new Float32Array(a.length);id.forEach((i,j)=>{for(let c=0;c<16;c++)v[j*16+c]=a[i*16+c];});return{v,n,reach:0};};
+ // the far view: foes fly 40 m high at the end of their field, so nothing above 11 m may stand further in than 14.6 m from the middle: it would hide the foe behind it. Bridges (34 m wide) stay
+ if(!/[?&]dist=0/.test(location.search)){R.pushed=0;for(const l of[o,nr])for(let i=0;i<l.length;i+=16){const x=Math.abs(l[i]),w=l[i+4];if(w<30&&x>4&&x-w/2<14.6&&l[i+1]+l[i+5]>11){l[i]=Math.sign(l[i])*(14.6+w/2);R.pushed++;}}}
  R.near=sorted(nr);const B=sorted(o);R.big=B;wd.box=B.v;wd.n=B.n;return wd;};
 // from the first to the last box that stands between d0 and d1 (sorted by the way along the street)
 R.range=(l,d0,d1)=>{const f=d=>{let a=0,b=l.n;while(a<b){const m=a+b>>1;l.v[m*16+2]<d?a=m+1:b=m;}return a;};const a=f(d0);return[a,f(d1)-a];};
