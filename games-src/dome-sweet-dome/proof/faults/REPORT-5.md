@@ -1,7 +1,7 @@
 # Dome Sweet Dome, PART DOME-5, 29 Dec 2026. NOT PASSED: newcomers play. Coded signs were left out where words do not fit (named by every judge)
 1. **Not passed:** no mark reached 7. Means of three fresh newcomers each, old build / second set / third set: I know what to do 5.0 / 5.7 / 6.0; I understand what happened 4.3 / 4.7 / 5.0; my choice mattered 4.3 / 5.0 / 5.3; I want to play on 4.3 / 5.7 / 5.7. Judges are strangers by role, not real people.
 2. **Not shown to a newcomer again:** everything after build v5 (coins and meals at every choice, "in sum", dinner after building, crates that save a meal, Doorbot line, result added up by name).
-3. **Not played as asked:** only 1 of 9 played the first game to its end; nobody played a whole normal game from first card to last. Three saw an end by a jump into a late game (`/late`).
+3. **Not played as asked:** only 1 of 9 played the first game to its end; nobody played a whole normal game from first card to last. Four saw an end by a jump into a late game (`/late`).
 4. One robot fault came once in each of two runs and not in the repeat: the first touch on the title just after loading ("cannot be touched: first"). Cause not looked for.
 5. Not measured: a real phone, four laws, sound, waits by clock, how hard the new first deal is for people. Only the test page was renewed. Still open: `OPEN.md`, twelve lines.
 
