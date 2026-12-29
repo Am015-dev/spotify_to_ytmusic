@@ -1,7 +1,7 @@
 // Six moments of one seeded race, played with real taps in the built page: gear, cards laid, start, corner, overtaking, finish.
 // node night-shoot.js <dir> <look: night|3d> <size: phone|laptop> [circuit=riviera] [only some: 1,2,5] [seed=21]. The page runs on a clock of its own, so a slow machine shows the same as a fast one; a picture says nothing about speed.
-const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), [OUT, LK = 'night', SZ = 'laptop', TR = 'riviera', ONLY = '1,2,3,4,5,6', SEED = 21] = process.argv.slice(2), M = path.join(__dirname, '../../games/redline-rally/models');
-const VP = { phone: { width: 402, height: 670 }, laptop: { width: 1366, height: 768 } }[SZ], want = ONLY.split(',').map(Number), t0 = Date.now(), NAMES = ['', 'gear', 'cards', 'start', 'corner', 'pass', 'finish'];
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), [OUT, LK = 'night', SZ = 'laptop', TR = 'riviera', ONLY = '1,2,3,4,5,6', SEED = 21] = process.argv.slice(2), M = process.env.RR_MODELS || path.join(__dirname, '../../games/redline-rally/models');
+const VP = { phone: { width: 402, height: +process.env.H || 670 }, laptop: { width: 1366, height: 768 } }[SZ], want = ONLY.split(',').map(Number), t0 = Date.now(), NAMES = ['', 'gear', 'cards', 'start', 'corner', 'pass', 'finish'];
 (async () => {
   fs.mkdirSync(OUT, { recursive: true }); const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), ph = SZ === 'phone', p = await b.newPage({ viewport: VP, isMobile: ph, hasTouch: ph, deviceScaleFactor: +process.env.DPR || (ph ? 2 : 1) });
   p.on('pageerror', e => console.log('PAGE ERROR', e.message)); p.on('console', m => { if (/WebGLProgram|INVALID|shader/i.test(m.text())) console.log(m.text().slice(0, 700)); }); await p.clock.install(); await p.addInitScript(t => { localStorage.setItem('rr_first', 'done'); }, TR);
