@@ -108,5 +108,5 @@ if(uRealA.x>.01){ vec2 P=(cameraPosition+(vec4(-vViewPosition,0.)*viewMatrix).xy
     for (const s of [-1, 1]) { const w = [[0, .06, .24], [0, .06, -.14], [s * .55, .22, .30], [s * .55, .22, -.06], [s * 1.25, .10, -.22]]; for (const [a, b, c] of [[0, 1, 2], [1, 3, 2], [2, 3, 4]]) { tri(...w[a], ...w[b], ...w[c]); tri(...w[a], ...w[c], ...w[b]); } } const wing = geo(); B.b.geometry = body; B.w.geometry = wing; }
 
   composer.render = (f => function () { fresh = 1; if (uF.value.x !== RL.on.smear) uF.value.x = RL.on.smear; if (speedLines && speedLines.mesh) speedLines.mesh.visible = !RL.on.smear;   /* the game's loose white lines stood in the sky like scratches */ uF.value.y = RL.on.curve * Math.max(.35, RL.w); { const v = Math.abs(city() ? RO.v || 0 : pl && state === 'race' ? pl.v : 0); uF.value.w = RL.on.smear * still * fxK() * (.15 * ss(10, 52, v) + .25 * FX.uniforms.uBoost.value); } if (RL.on.birds) birds(); return f.apply(this, arguments); })(composer.render);
-  if (FILM.raceTown && FILM.raceTown.surface) FILM.raceTown.surface();   // 45-race-town.js: the road of the circuits, on top of this one
+  if (FILM.raceTown && FILM.raceTown.surface) FILM.raceTown.surface();   // 45-race-world.js: the road of the circuits, on top of this one
 }
