@@ -63,6 +63,8 @@ fist-5.jpg | gunman struck by a fist, phone | 2 to 6: hardly moves from the spot
 shot-5.jpg | knife man shot while he runs, phone | 5 to 8: left arm held out stiffly
 shield-5.jpg | shield man's wind-up and ram, phone | 1 to 6: a barrier covers his legs, the dip can hardly be seen
 
+## Rules
+
 | rule | yes / no / does not apply | proof |
 |---|---|---|
 | 1 | yes | karpathy-guidelines, ponytail, fun-game-design, i-have-adhd read |
