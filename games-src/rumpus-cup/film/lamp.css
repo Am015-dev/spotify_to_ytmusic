@@ -81,6 +81,23 @@
 .lamp .offer .slab:first-child .disc::before{content:"strength";position:absolute;left:0;bottom:calc(100% + 3px);font:700 14px/1 var(--read);color:#fff1cf;text-shadow:0 1px 3px #000,0 0 6px #000}
 @media(min-width:900px) and (max-height:820px){.lamp .shelf button>span{font-size:13px!important;line-height:.95!important}}
 /* more names than seats: the six seats stay empty at the back, the names stand loose in front of them. Nobody sits before I have chosen */
-@media(max-width:899px){.lamp .shelf.packed::before{content:"";position:absolute;left:0;right:0;top:-3px;height:22px;background:radial-gradient(50% 50%,#f0b53a 62%,#b9761c 88%,#0000 92%) 0 0/calc(100%/6) 16px repeat-x,linear-gradient(#8a5a2c,#4a2a12) 0 9px/100% 9px no-repeat}.lamp .shelf.packed[data-over]::after{bottom:-7px}.lamp .shelf.packed .fig::before{display:none}.lamp .shelf.packed .fig .fi{bottom:16px}.lamp .shelf.packed .fig:nth-child(even) .fi{bottom:10px}.lamp .shelf.packed .fig .disc{top:14px}
+@media(max-width:899px){.lamp .shelf.packed::before{content:"";position:absolute;left:0;right:0;top:-3px;height:22px;background:radial-gradient(50% 50%,#f0b53a 62%,#b9761c 88%,#0000 92%) 0 0/calc(100%/6) 16px repeat-x,linear-gradient(#8a5a2c,#4a2a12) 0 9px/100% 9px no-repeat}.lamp .shelf.packed[data-over]::after{bottom:-7px}.lamp .shelf.packed .fig::before{display:none}.lamp .shelf.packed .fig .fi{bottom:25px}.lamp .shelf.packed .fig:nth-child(even) .fi{bottom:18px}.lamp .shelf.packed .fig .disc{top:4px}.lamp .shelf.packed{background:linear-gradient(#0000 55px,#c98a4c 55px 57px,#9a6232 57px 66px,#5b3417 66px 73px,#0000 73px)}
 /* what the number means, once on my shelf too */
 .lamp .shelf:not(.packed) .fig:first-child .disc::before{content:"strength";position:absolute;left:0;bottom:calc(100% + 1px);font:700 13px/1 var(--read);color:#fff1cf;text-shadow:0 1px 3px #000,0 0 6px #000}}
+
+/* a card is touched, phone: its sentence stands in its own panel, over the button, and the strip below gives its place; the rival's row comes only now, those it beats lie down */
+.lamp .pi .sy{display:none}.lamp .knw .down .fi{rotate:78deg;translate:0 9px;filter:brightness(.55)}.lamp .knw .down .disc{opacity:.6}
+@media(max-width:899px){.lamp .pi .sy{display:block;font-size:17px}.lamp [data-step=pick] #main{overflow:visible}.lamp [data-step=pick] .pi.on{margin-bottom:-51px;position:relative}.lamp [data-step=pick] #app:has(.pi.on) #line{opacity:0}.lamp [data-step=pick] #app:has(.pi.on) .hb{visibility:hidden}.lamp [data-step=pick] #app:not(:has(.pi.on)) .knw{visibility:hidden}}
+
+/* newcomers: a star = this card has an effect; the number of copies stands with the name; "strength" never over the count of names */
+.star{color:#c23a1c;font-family:var(--read);font-weight:700}.lamp .offer .pic .star,.lamp .tile .star{position:absolute;z-index:1;display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#c23a1c;color:#ffe9a0;font-size:16px;line-height:1;box-shadow:0 1px 3px #000a}.lamp .tile .star{right:3px;top:3px}.lamp .offer .pic .star{left:3px;top:42px}
+.lamp .slab.big .pic .star,.lamp .ask .pic .star{display:none}.lamp .pi .fx.no{color:var(--soft)}
+.lamp .fig .cp{top:auto;bottom:29px;right:-1px;font-size:13px;padding:3px 3px 1px;z-index:1}.lamp .shelf.packed .cp{bottom:20px}.lamp .tile .cp{position:static;background:none;color:inherit;padding:0;font-size:inherit;text-decoration:none;white-space:nowrap}
+@media(max-width:899px){.lamp #deck:has(h2) .fig .disc::before{content:none!important}.lamp #deck .mr{display:none}.lamp .offer .own{top:-22px}}
+@media(min-width:900px){.lamp .offer .pic .star{left:calc(12% + 8px);top:calc(20% + 62px);width:32px;height:32px;font-size:22px}}
+.lamp body[data-scr=rival].lake #place{visibility:visible}
+@media(min-width:900px){.lamp .shelf[data-over]::after{top:auto;bottom:-24px}}
+/* small phones: the five stand higher, the panel keeps only what decides */
+@media(max-width:899px) and (max-height:690px){.lamp body[data-scr=draft]{--ty:-44px}.lamp .pi.on p:first-child{display:none}.lamp .pi .sy,.lamp .pi .fx{font-size:16px;line-height:1.05}}
+@media(max-width:899px) and (max-height:600px){.lamp body[data-scr=draft]{--ty:-81px}.lamp [data-step=pick] .knw,.lamp [data-step=pay] .knw{display:none}.lamp .pi{padding:5px 10px 4px}.lamp .pi .btn{min-height:40px;padding:4px 8px 2px;margin-top:3px}.lamp [data-step=pick] .pi.on{margin-bottom:-39px;min-height:0}.lamp .pi .sy,.lamp .pi .fx{font-size:15px}.lamp .offer .own{font-size:12px}}
+@media(max-width:899px) and (min-height:691px) and (max-height:760px){.lamp [data-step=pick] .knw{display:flex}}
