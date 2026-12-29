@@ -1,4 +1,4 @@
-/* Pictures and small signs (global ART). Figures are the path traced photographs from film/art/cards; signs are drawn here. */
+/* Pictures and small signs (global ART). Figures are the live robbers in studio light, film/art/cards (real/cards.js); signs are drawn here. */
 const ART = (() => {
   const LOOK = { hush: 'pip', ledger: 'sackville', dimple: 'dumpling', quickpaw: 'hattie', upshot: 'toots', kickback: 'lank', insp: 'cat' }, COL = { hush: '#c9703a', ledger: '#2a7fd4', dimple: '#f06fa8', quickpaw: '#d62f26', upshot: '#e9ab12', kickback: '#38963c' }, DARK = { dimple: 1, upshot: 1 };
   const POSE = { dash: 'run', climb: 'climb', pop: 'cork', grab: 'grab', shove: 'bonk', whistle: 'cat' };
@@ -19,7 +19,7 @@ const ART = (() => {
     pop: '<path d="M88 62h8M88 76h10M90 48l7-4"/><path d="M106 52h22v26h-22z" fill="#d9a566" stroke="#6b4320" stroke-width="4"/>', grab: '<path d="M14 18v16M6 26h16M124 108v16M116 116h16"/>', whistle: '<path d="M34 122H10M20 112L8 122L20 132M106 122H130M120 112L132 122L120 132"/>' };
   const GLYPH = { climb: '<path d="M8 3v18M16 3v18M8 7h8M8 12h8M8 17h8"/>', dash: '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M3 12h18"/>', pop: '<path d="M12 9l8-2.500v11L12 15z" fill="#d9a566"/><path d="M4 8h4M2 12h6M4 16h4"/>', grab: '<path d="M7 12V6M10.500 11V4M14 11V5M17 12V7M7 12c-3-2-4 0-2 3l3 5h8l2-5v-3"/>', shove: '<path d="M3 12h11M10 7l5 5-5 5M20 4v16"/>', whistle: '<circle cx="9" cy="14" r="6"/><path d="M9 8h12v4h-6M9 14h.1M4 3l1 2M9 2v2M14 3l-1 2"/>' };
   const glyph = k => `<svg class="gl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${GLYPH[k]}</svg>`;
-  function photo(who, k) { const p = POSE[k]; if (k === 'whistle') return `<img alt="" src="${src('insp', 'stand')}">`; if (k === 'pop') return `<img alt="" class="${LOOK[who] === 'toots' ? '' : 'left'}" src="${src(who, LOOK[who] === 'toots' ? 'cork' : 'stand')}">`; return `<img alt="" src="${src(who, p)}">`; }
+  function photo(who, k) { const p = POSE[k]; if (k === 'whistle') return `<img alt="" src="${src('insp', 'stand')}">`; if (k === 'pop') return `<img alt="" src="${src(who, 'cork')}">`; return `<img alt="" src="${src(who, p)}">`; }
   const face = (who, k) => photo(who, k) + (k === 'pop' && LOOK[who] === 'toots' ? '' : `<svg class="ink" viewBox="0 0 140 140" aria-hidden="true">${INK[k]}</svg>`);
   const loot = k => `<img class="loot" alt="" src="media/loot_${k}.webp">`;
   return { LOOK, COL, DARK, S, loot, src, face, glyph, svg };

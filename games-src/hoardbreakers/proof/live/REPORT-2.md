@@ -12,7 +12,7 @@ Page: `games/test/hoardbreakers-new/`, the short link shows it; `?fig=0` shows t
 | round 1 | 4 | 4 | 4 | 4 | 3 | 6 | 4 |
 | round 2 | 5 | 4 | 4 | 5 | 3 | 6 | 4 |
 
-Two judge rounds, not three: the hour was over. Tests: whole first games by robot on phone, first screen to the end, random moves lose (four of four), no page error, no missing file; movement test 10 of 10; drawing test (every picture of every box, old look): still running at hand-in. Rules files unchanged, their tests not run again.
+Two judge rounds, not three: the hour was over. Tests: whole first games by robot on phone, first screen to the end, random moves lose (five of five), no page error, no missing file; movement test 10 of 10; drawing test (every picture of every box, old look): 18,253 pictures, all fine. Rules files unchanged, their tests not run again.
 
 ## PICTURES
 - before-after-2.jpg | first turn, phone and laptop, before and after | board hovers over the ground; phone: upper third empty; every space lit
