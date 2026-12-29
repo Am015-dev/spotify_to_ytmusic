@@ -3,6 +3,8 @@ Bones, places and reach are those of street-body-big.js; only the shape is new. 
 import sys,json,base64,os
 import sculpt
 from sculpt import *
+import real
+from real import lump as lump_
 import people as M4   # trousers, boots, coat and face of the four men: used, not changed
 X,Y,Z3=A(1,0,0),A(0,1,0),A(0,0,1)
 CLOTH,LEATHER,HARD,SKIN,HAIR,RUBBER,METAL,LIGHT,EYE,GLASS=range(10)
@@ -27,10 +29,10 @@ def fists(m,c,g,n=520,stuff=LEATHER,sides=(0,1),open_=0.,empty=(1,)):
         F=hand(m,left,open_ if left else 0.,g);
         if left in empty:F=(lambda F0,s:lambda p:U(F0(p),cone(p*A(1,1,s),m.W+m.a*.060*g+X*.034*g-m.Z*.018*g,m.W+m.a*.066*g-X*.026*g-m.Z*.018*g,.021*g,.021*g),.008*g))(F,-1 if left else 1)   # nothing in it: a closed fist
         W=m.W*A(1,1,-1 if left else 1);b=HL if left else HR;e=.17*g;m.add('hand',F,W-A(e*.6,e,e),W+A(e*.7,e*.5,e),.0055*g,n,m.one(b),c,stuff)
-def big_boots(m,c,sole,g=1.3,top=.24,n=620):
+def big_boots(m,c,sole,g=1.3,top=.24,n=620,stuff=HARD):
     N=m.N;loc=lambda p:(side(p)-A(N[0],0,N[2]))/A(g,1,g)
     F=lambda p:np.maximum(U(loft(loc(p),[(.05,-.014,.050,.058,.044),(.12,-.012,.047,.054,.044),(top,-.012,.056,.064,.054)],2.4),U(box(loc(p),(-.02,.062,0),(.075,.044,.046),None,.032),box(loc(p),(.092,.050,.003),(.062,.032,.049),rot(-9),.028),.03),.05),.022-p[:,1])*.9
-    w=lambda v:(np.where(v[:,2]>0,OR,OL),np.where(v[:,2]>0,SR,SL),1-ss(.12,.20,v[:,1]));m.add('boot',F,(-.22,0,-.36),(.30,top+.02,.36),.0095,n,w,c,LEATHER)
+    w=lambda v:(np.where(v[:,2]>0,OR,OL),np.where(v[:,2]>0,SR,SL),1-ss(.12,.20,v[:,1]));m.add('boot',F,(-.22,0,-.36),(.30,top+.02,.36),.0095,n,w,c,stuff)
     S=lambda p:(lambda e:np.maximum(both(box(e*A(1,0,1),(.030,0,.002),(.128,.2,.053),None,.045),np.abs(p[:,1]-.018)-.017,.006),groove(e[:,0]-.028,.012,.012)-p[:,1]))(loc(p));m.add('sole',S,(-.22,-.01,-.36),(.30,.05,.36),.0095,260,w,sole,RUBBER);return F
 def disc(m,name,c0,ax,r,th,b,c,stuff=HARD,n=70,inner=None):
     """a round joint with a ring cut into it, on both sides of him"""
@@ -42,7 +44,7 @@ def lamps(m,f,pts,r,b,c,**k):
 # ---------------------------------------------------------------- the shield man: weight, clean blue armour, a pane of light in his left hand
 PINK=(255,58,214);TEAL=(70,250,228)
 def guard():
-    m=Man(.285,.125,.30,.30);BLUE=(48,72,116);MID=(27,39,68);SUIT=(24,28,40);DARK=(36,40,52);U0=m.ua
+    m=Man(.285,.125,.30,.30);m.q=0.678;BLUE=(48,72,116);MID=(27,39,68);SUIT=(24,28,40);DARK=(36,40,52);U0=m.ua
     limbs(m,SUIT,[(-.04,.11,.12,.09),(.10,.12,.125,.10),(.30,.095,.10,.085),(.45,.08,.085,.075)],[(-.03,.075,.08,.07),(.12,.078,.09,.074),(.30,.07,.075,.062),(.40,.055,.06,.052)],[(-.02,.085,.085,.08),(.14,.080,.082,.076),(.30,.066,.068,.064),(.40,.072,.072,.068),(.59,.052,.052,.050)],1000)
     C=[(1.00,.012,.170,.155,.215),(1.06,.015,.200,.170,.236),(1.14,.022,.232,.182,.258),(1.24,.028,.258,.194,.288),(1.33,.026,.262,.200,.306),(1.41,.012,.236,.196,.300),(1.47,-.006,.180,.172,.250),(1.52,-.014,.130,.140,.170)]
     seam=lambda q:q[:,1]-(1.225+.16*np.maximum(q[:,2]-.02,0)-.05*ss(.05,-.1,q[:,0]))
@@ -119,11 +121,16 @@ def guard():
     for s in(1,-1):sheet([(s*.12,-.186),(s*.12,.186),(s*.555,.186),(s*.61,.13),(s*.61,-.13),(s*.555,-.186)],.001,(84,176,236),GLASS)
     ht=lambda p:(lambda q:both(both(np.abs(q[:,0])-.030,np.abs(q[:,1])-.125,.010),both(np.abs(q[:,2])-.225,(np.abs(q[:,1])+np.abs(q[:,2]))*.707-.215,.004),.012)+groove(np.maximum(np.abs(q[:,1])/.085,np.abs(q[:,2])/.165)*.1-.1,.006,.008)*(q[:,0]>0))(p-c)
     m.add('heart',ht,c-A(.05,.15,.25),c+A(.05,.15,.25),.0095,420,of,BLUE,HARD,shade=False);m.line(ht,[c+A(.03,y,z) for y,z in((-.072,-.150),(-.072,.150),(.072,.150),(.072,-.150))],.0055,of,PINK,closed=True,step=.05)
-    m.add('grip',lambda p:box(p,c+A(-.055,0,0),(.045,.028,.030),None,.012),c-A(.12,.04,.04),c+A(0,.04,.04),.010,70,of,DARK,HARD,shade=False);return m.done()
+    m.add('grip',lambda p:box(p,c+A(-.055,0,0),(.045,.028,.030),None,.012),c-A(.12,.04,.04),c+A(0,.04,.04),.010,70,of,DARK,HARD,shade=False)
+    for s_ in(1,-1):
+        real.hose(m,[A(-.30,1.565,.115*s_),A(-.22,1.64,.17*s_),A(-.02,1.60,.175*s_),A(.115,1.555,.085*s_)],.017,lambda v:(HD,CH,ss(-.12,.06,v[:,0])),(30,32,38),RUBBER,8,6,.2);real.hose(m,[A(-.24,1.08,.16*s_),A(-.20,1.0,.23*s_),A(-.02,.97,.262*s_)],.013,lambda v:(CH,HIP,ss(.98,1.08,v[:,1])),(30,32,38),RUBBER,7)
+        real.hub(m,(m.S+m.a*U0+m.Z*.070)*A(1,1,s_),m.Z*A(1,1,s_),.054,.030,m.one(FR if s_>0 else FL),(58,64,76),(44,48,56),14);real.hub(m,(K+A(-.012,0,.092))*A(1,1,s_),Z3*s_,.048,.024,m.one(SR if s_>0 else SL),(58,64,76),(44,48,56),14)
+        for y_ in(1.23,1.40):real.lathe(m,'ring',A(-.285,y_,.115*s_),Y,[(-.012,.090),(-.010,.0985),(.010,.0985),(.012,.090)],m.one(CH),(70,76,86),METAL,16)
+    real.dress(m,31,((34,40,54),(10,12,18),(120,130,146)),13,5,20);return m.done()
 # ---------------------------------------------------------------- the hound: one lean mass of muscle and cable, few big rusty plates
 def lx(p,rows,e=2.2):return loft(p[:,[1,0,2]],rows,e)   # a body along x. rows: x, middle height, up, down, half width
 def shound():
-    m=Man();m.dog=1;RUST=(92,70,54);RUS2=(58,49,46);CAB=(38,36,40);RED=(255,36,22);HRR,HRK,HRP,FRR,FRK,FRP=4,5,6,10,11,12;J1,K1,A1=A(.225,.715,.165),A(.205,.415,.168),A(.295,.085,.1815);J0,K0,A0=A(-.225,.705,.135),A(-.395,.345,.143),A(-.345,.085,.1485);kn=A(-.150,.470,.140);dg=lambda b:bone(b,DOGM)
+    m=Man();m.q=0.628;m.dog=1;RUST=(74,66,60);RUS2=(50,47,46);CAB=(38,36,40);RED=(255,36,22);HRR,HRK,HRP,FRR,FRK,FRP=4,5,6,10,11,12;J1,K1,A1=A(.225,.715,.165),A(.205,.415,.168),A(.295,.085,.1815);J0,K0,A0=A(-.225,.705,.135),A(-.395,.345,.143),A(-.345,.085,.1485);kn=A(-.150,.470,.140);dg=lambda b:bone(b,DOGM)
     B=[(-.42,.735,.03,.04,.04),(-.36,.735,.085,.10,.090),(-.24,.740,.112,.125,.112),(-.10,.738,.092,.080,.084),(.02,.735,.110,.115,.104),(.14,.738,.165,.190,.142),(.26,.748,.185,.225,.155),(.36,.762,.165,.195,.140),(.44,.775,.110,.120,.105),(.49,.780,.040,.050,.045)]
     def core(p):   # chest, waist, haunch: muscle that runs from the ribs into the thigh
         q=side(p);d=lx(p,B,2.1);d=U(d,path(q,[A(.10,.60,.085),A(-.10,.665,.070),A(-.26,.640,.095)],[.050,.032,.055],.02),.05);w=ss(-.24,-.16,p[:,0])*ss(.10,.0,p[:,0]);an=np.arctan2(q[:,2],p[:,1]-.735);return d+w*.011*np.cos(an*9+p[:,0]*16)+(1-w)*0
@@ -189,20 +196,34 @@ def shound():
         m.add('paw',paw,A(o[0]-.06,0,-o[2]-.08),A(o[0]+.15,.16,o[2]+.08),.0078,520,(lambda b,k:lambda v:(np.where(v[:,2]>0,b,DOGM[b]),np.where(v[:,2]>0,k,DOGM[k]),1-ss(.075,.115,v[:,1])))(b,k),RUS2,HARD)
         for s in(1,-1):
             for z,l in((-.040,.088),(-.014,.108),(.014,.108),(.040,.088)):fang(A(o[0]+l+.010,.024,(o[2]+z*1.05)*s),A(1,-.52,0),.036,.0085,b if s>0 else DOGM[b]);m.C[-1][:]=m.col((168,160,148),HARD)
-    m.add('tail',lambda p:path(p,[A(-.38,.76,0),A(-.50,.76,0),A(-.62,.70,0),A(-.74,.72,0)],[.032,.020,.014,.007],.01),(-.78,.66,-.05),(-.34,.82,.05),.0085,170,lambda v:(16,0,ss(-.40,-.47,v[:,0])),CAB,RUBBER);return m.done()
+    m.add('tail',lambda p:path(p,[A(-.38,.76,0),A(-.50,.76,0),A(-.62,.70,0),A(-.74,.72,0)],[.032,.020,.014,.007],.01),(-.78,.66,-.05),(-.34,.82,.05),.0085,170,lambda v:(16,0,ss(-.40,-.47,v[:,0])),CAB,RUBBER)
+    STL=(62,58,55);ow=lambda b:(lambda v:dg(b)(v))
+    for s_ in(1,-1):
+        z=A(1,1,s_);Zs=A(0,0,s_)
+        for o_,r_,h_,b_ in((A(.225,.735,.262),.078,.034,FRR),(A(-.245,.725,.250),.070,.032,HRR),(K1+A(0,0,.036),.042,.024,FRK),(K0+A(0,0,.034),.040,.024,HRK),(kn+A(0,0,.044),.040,.022,HRR),(A1+A(0,.012,.022),.028,.018,FRP),(A0+A(0,.012,.022),.028,.018,HRP)):real.hub(m,o_*z,Zs,r_,h_,ow(b_),STL,(40,38,38),12 if r_>.05 else 8)
+        for K_,A_2,b_ in((K1,A1,FRK),(K0,A0,HRK)):d_=nrm(A_2-K_);real.piston(m,(K_+A(.040,-.02,.012))*z,(A_2+A(.034,.05,.010))*z,.0115,ow(b_),(44,42,42),(150,146,140),6)
+        real.piston(m,A(.15,.80,.150)*z,A(.02,.70,.110)*z,.018,m.one(1),(48,45,44),(150,146,140),6)
+    rr=np.random.RandomState(6)   # the mane: cables from the collar to the skull
+    for i in range(20):
+        t=(i/19*1.7-.85)*np.pi*.62+np.pi/2;R0=.128+.014*rr.rand();p0_=A(.36,.80+np.sin(t)*R0,np.cos(t)*R0*.95);p3=A(.655,.915+np.sin(t)*.076,np.cos(t)*.078);mid=(p0_+p3)/2+A(0,np.sin(t),np.cos(t))*(.034+.030*rr.rand())+A(0,-.018*rr.rand(),0);real.hose(m,[p0_,p0_*.7+mid*.3+A(0,.006,0),mid,p3],.0075+.0050*rr.rand(),lambda v:(2,1,ss(.40,.62,v[:,0])),((34,33,35),(50,46,44),(62,50,44))[i%3],RUBBER,5,2,.25*(i%3==0))
+    for i in range(10):z_=(-1)**i;y_=.60+.022*(i//2);real.hose(m,[A(.10,y_+.02,.105*z_),A(-.03,y_+.02+.012*rr.randn(),.092*z_),A(-.17,y_+.035,.098*z_)],.008+.003*rr.rand(),lambda v:(1,0,ss(-.14,.04,v[:,0])),(36,34,36),RUBBER,5,2)
+    real.dress(m,34,((40,36,38),(12,10,10),(130,118,104)),10,4,22);return m.done()
 # ---------------------------------------------------------------- the bruiser: a barrel of a man, one arm is a machine
 def heavy():
-    m=Man(.315,.135,.34,.42);VEST=(72,44,82);VES2=(46,32,56);PANT=(46,46,52);BOOT=(34,32,38);STEEL=(76,86,92);DARK=(44,48,54);SK=(196,142,116);T_=(64,238,226);a=m.a;U0=m.ua
+    m=Man(.315,.135,.34,.42);m.q=0.46;VEST=(72,44,82);VES2=(46,32,56);PANT=(46,46,52);BOOT=(34,32,38);STEEL=(92,100,104);DARK=(44,48,54);SK=(196,142,116);T_=(64,238,226);a=m.a;U0=m.ua
     J,K,N=m.J,m.K,m.N;a1=nrm(K-J)
     def fo(p):q=side(p);return fold(q,[(.13,.82,.05),(.13,.78,.14),(.05,.75,.24)],.018,.010)+fold(q,[K+A(.0,.13,-.1),K+A(.12,.11,0),K+A(.02,.10,.11)],.016,.010)+fold(q,[K+A(-.11,.03,-.06),K+A(-.12,.02,.04),K+A(-.02,.0,.11)],.015,.013)
     th=[(-.04,.12,.15,.10),(.10,.150,.158,.128),(.28,.138,.140,.124),(.45,.112,.110,.106)];sh=[(-.03,.11,.10,.10),(.08,.104,.106,.100),(.16,.112,.120,.108),(.20,.100,.108,.096),(.24,.09,.10,.09)]
-    F=lambda p:U(U(tube(side(p),J,a1,X,th),tube(side(p),K,nrm(N-K),X,sh),.04),loft(p,[(.78,0,.08,.09,.12),(.86,0,.180,.180,.235),(.96,0,.200,.185,.250),(1.06,0,.19,.17,.24)],2.4),.05)+fo(p);m.add('pants',F,(-.25,.22,-.36),(.26,1.08,.36),.0125,1500,m.legw,PANT,CLOTH)
-    big_boots(m,BOOT,(14,14,17),1.62,.31,760);kp=lambda p:(lambda q:facet(box(q,K+A(.088,.0,0),(.042,.078,.076),rot(3),.024),q-K,(1,.0,.8),.148,.010)+groove(q[:,1]-K[1]+.030,.007,.008))(side(p));m.add('pad',kp,(.02,.38,-.27),(.16,.62,.27),.010,340,bone(SR),(66,62,78),HARD)
+    F=lambda p:U(U(tube(side(p),J,a1,X,th),tube(side(p),K,nrm(N-K),X,sh),.04),loft(p,[(.78,0,.08,.09,.12),(.86,0,.180,.180,.235),(.96,0,.200,.185,.250),(1.06,0,.19,.17,.24)],2.4),.05);C1=real.Folds();RR=lambda t:.12
+    for s in(1,-1):
+        M=A(1,1,s);b1,b2=a1*M,nrm(N-K)*M;real.round_tube(C1,J*M,b1,X,RR,[(.12,.05,4,10,60,70,.12,.017,.012),(.13,.06,4,185,50,80,.12,.017,.014),(.28,.09,5,60,170,60,.14,.017,.010),(.40,.05,4,180,70,75,.10,.015,.012)],50+s,s);real.round_tube(C1,K*M,b2,X,RR,[(-.005,.05,4,180,60,95,.08,.014,.014),(.09,.05,5,60,180,85,.09,.015,.013),(.17,.03,5,200,180,95,.05,.012,.013)],54+s,s)
+    F1=F;real.snap(C1,F1);F=lambda p:(lambda d:d+np.where(np.abs(d)<.06,C1(p)+lump_(p,8,51)*.003,0))(F1(p));m.add('pants',F,(-.25,.22,-.36),(.26,1.08,.36),.0110,2300,m.legw,PANT,CLOTH)
+    real.laced(m,BOOT,(18,18,20),1500,.32,1.60,(58,56,60));kp=lambda p:(lambda q:facet(box(q,K+A(.088,.0,0),(.042,.078,.076),rot(3),.024),q-K,(1,.0,.8),.148,.010)+groove(q[:,1]-K[1]+.030,.007,.008))(side(p));m.add('pad',kp,(.02,.38,-.27),(.16,.62,.27),.010,340,bone(SR),(66,62,78),HARD)
     bag=lambda p:(lambda q:U(box(q,J+A(-.01,-.20,.145),(.075,.095,.034),rot(3),.018),box(q,J+A(-.01,-.125,.150),(.080,.030,.038),rot(3),.010),.005))(side(p));m.add('cargo',bag,(-.12,.58,-.34),(.10,.86,.34),.0105,360,bone(TR),(54,54,60),CLOTH)
     C=[(.93,.02,.226,.190,.262),(1.00,.034,.272,.205,.286),(1.12,.044,.300,.216,.306),(1.26,.036,.290,.230,.326),(1.40,.006,.245,.236,.326),(1.49,-.018,.185,.205,.272),(1.54,-.022,.13,.16,.20)]
     def vest(p):   # belly plate, breast plate, sides
-        q=side(p);d=loft(p,C,2.7);d=facet(d,q,(1,.50,.40),.880,.018);fr=ss(.04,.10,q[:,0]);w=ss(.215,.195,q[:,2])*fr;d-=.012*w;d+=fr*groove(q[:,1]-1.235-.18*np.maximum(q[:,2]-.10,0),.012,.022)+groove(q[:,2]-.215,.010,.014)*fr+(1-fr)*groove(q[:,2]-.10,.012,.012);return d
-    m.add('vest',vest,(-.27,.92,-.36),(.37,1.56,.36),.0125,1500,m.one(CH),VEST,LEATHER)
+        q=side(p);d=loft(p,C,2.7);d=facet(d,q,(1,.50,.40),.880,.018);fr=ss(.04,.10,q[:,0]);w=ss(.215,.195,q[:,2])*fr;d-=.012*w;d+=fr*groove(q[:,1]-1.235-.18*np.maximum(q[:,2]-.10,0),.012,.022)+groove(q[:,2]-.215,.010,.014)*fr+(1-fr)*groove(q[:,2]-.10,.012,.012);return d+lump_(p,7,52)*.004+lump_(p,19,53)*.0018+real.press(p,[(-.2,1.5,.15),(-.24,1.3,.15),(-.24,1.1,.15)],.026,.007)*0+groove((q[:,1]-1.0)%.095-.0475,.008,.006)*(1-fr)*(q[:,1]>1.0)
+    m.add('vest',vest,(-.27,.92,-.36),(.37,1.56,.36),.0115,2300,m.one(CH),VEST,LEATHER)
     st=lambda p:(lambda q:np.maximum(vest(p)-.012,np.abs(q[:,2]-.150-.10*(1.40-q[:,1])*0)-.024))(side(p));m.add('strap',lambda p:both(st(p),slab(p[:,1],1.10,1.50),.004),(-.30,1.08,-.20),(.38,1.52,.20),.0115,520,m.one(CH),(36,34,40),LEATHER)
     po=[(.332,1.070,.072),(.300,1.070,.180)];pf=lambda p:(lambda q:np.minimum.reduce([U(box(q,A(c),(.040,.068,.048),None,.018),box(q,A(c)+A(.004,.040,0),(.043,.028,.052),None,.010),.004) for c in po]))(side(p));m.add('pouch',pf,(.20,.98,-.26),(.38,1.17,.26),.0095,560,m.one(CH),(60,54,62),LEATHER)
     bl=lambda p:both(loft(p,[(.85,.01,.222,.200,.266),(1.0,.01,.222,.200,.266)],2.6),slab(p[:,1],.890,.940),.008);m.add('belt',bl,(-.22,.87,-.29),(.25,.96,.29),.0115,240,m.one(HIP),(36,33,36),LEATHER);m.plate('buckle',[(-.040,-.028),(.040,-.028),(.040,.028),(-.040,.028)],(.236,.915,0),Z3,Y,.010,m.one(HIP),(120,124,130),METAL,edge=.12)
@@ -211,32 +232,46 @@ def heavy():
         t=np.arctan2(np.abs(p[:,2]),p[:,0]+.02);y=p[:,1]-1.44;r=np.hypot((p[:,0]+.02)*.98,p[:,2]*.92);top=.125+.080*ss(.6,2.3,t);d=np.abs(r-(.178+.34*np.clip(y,0,.2)))-(.017+.05*np.clip(y-.09,0,.05));return np.maximum(both(d,slab(y,-.02,top),.010),(.50-1.6*y*0-t)*.17)
     m.add('collar',col,(-.33,1.40,-.33),(.28,1.68,.33),.0115,900,m.one(CH),VES2,LEATHER)
     # head: small, sunk between the shoulders
-    c=(.040,1.660,0);f,H,F0=M4.head(m,dict(jaw=1.22,chin=1.35,nose=1.25,wide=1.08,gaunt=.8,browup=-.45),SK,1500,1.02,c,brow=(40,32,30),iris=(60,60,60),stub=.30);c_=A(c)
+    c=(.040,1.660,0);f,H,F0=real.visage(m,dict(jaw=1.24,chin=1.25,nose=1.25,wide=1.06,gaunt=.5,age=1.,browup=-.35,browt=1.4),SK,2600,1.02,c=c,brow=(40,32,30),iris=(60,60,60),stub=.30);c_=A(c)
     ha=H(lambda p:np.maximum(egg(p,(-1.3,3.4,0),(9.85,8.9,7.85)),np.maximum(-1.6-p[:,1],np.maximum(p[:,0]-5.6+.0*p[:,1],(p[:,0]-.4-.9*(p[:,1]-2.0))))));m.add('hair',ha,c_+A(-.13,-.04,-.10),c_+A(.09,.14,.10),.0075,300,m.one(HD),(44,38,38),HAIR)
     gl=H(lambda p:both(loft(p,[(-.6,-.6,9.9,9.,7.9),(2.2,-.6,10.2,9.,7.9)],2.5),np.maximum(slab(p[:,1],-.75,2.1),2.4-p[:,0]),.25));m.add('goggle',gl,c_+A(.01,-.02,-.10),c_+A(.12,.04,.10),.0062,260,m.one(HD),(30,34,40),HARD)
     for s in(1,-1):e=H(lambda p,s=s:both(loft(p,[(-.6,-.6,10.15,9.,8.1),(2.2,-.6,10.45,9.,8.1)],2.5),np.maximum(slab(p[:,1],-.05,1.45),np.maximum(4.0-p[:,0],np.abs(p[:,2]*s-3.6)-2.2)),.1));m.add('lens',e,c_+A(.03,-.012,.036*s-.045),c_+A(.12,.03,.036*s+.045),.0045,110,m.one(HD),T_,LIGHT,shade=False)
     disc(m,'ear',c_+A(-.012,.006,.080),Z3,.030,.014,HD,(84,90,98),n=80)
     # left arm: cloth and a glove
-    at=lambda t,x,o:m.S+a*t+X*x+m.Z*o;L=lambda p:tube(p*A(1,1,-1),m.S,a,X,[(-.02,.105,.105,.100),(.10,.108,.110,.102),(.22,.095,.096,.090),(U0,.080,.082,.078),(U0+.10,.086,.088,.082),(U0+.34,.060,.062,.058),(U0+.39,.05,.05,.05)])+fold(p*A(1,1,-1),[at(U0-.03,.09,-.03),at(U0-.01,.05,.08)],.015,.012)+fold(p*A(1,1,-1),[at(U0+.04,.09,-.03),at(U0+.03,.05,.08)],.015,.010)
+    at=lambda t,x,o:m.S+a*t+X*x+m.Z*o;C2=real.Folds();real.round_tube(C2,m.S*A(1,1,-1),a*A(1,1,-1),X,lambda t:.088 if t<U0+.15 else .07,[(.16,.06,4,20,150,80,.09,.014,.012),(U0,.06,6,0,60,100,.05,.012,.013),(U0+.20,.08,6,60,180,80,.08,.013,.011),(U0+.32,.03,4,200,180,110,.03,.010,.010)],56,-1);L=lambda p:tube(p*A(1,1,-1),m.S,a,X,[(-.02,.105,.105,.100),(.10,.108,.110,.102),(.22,.095,.096,.090),(U0,.080,.082,.078),(U0+.10,.086,.088,.082),(U0+.34,.060,.062,.058),(U0+.39,.05,.05,.05)])+fold(p*A(1,1,-1),[at(U0-.03,.09,-.03),at(U0-.01,.05,.08)],.015,.012)+fold(p*A(1,1,-1),[at(U0+.04,.09,-.03),at(U0+.03,.05,.08)],.015,.010)+C2(p)+lump_(p,9,55)*.003
     def aw(v):t=(v*A(1,1,-1)-m.S)@a;return FL,UL,ss(U0-.05,U0+.05,t)
-    o=m.W*A(1,1,-1);m.add('sleeve',L,(-.14,o[1]-.05,o[2]-.10),(.14,1.56,-.18),.0115,460,aw,PANT,CLOTH);sp=lambda p:(lambda q:both(both(egg(q,m.S+A(0,.010,.020),(.155,.145,.138)),(q-m.S)@a-.085,.012),-((q-m.S)@m.Z+.10),.01))(p*A(1,1,-1));m.add('shoulder',sp,(-.19,1.24,-.50),(.19,1.60,-.18),.0115,360,m.one(UL),VEST,LEATHER)
+    o=m.W*A(1,1,-1);m.add('sleeve',L,(-.14,o[1]-.05,o[2]-.10),(.14,1.56,-.18),.0100,1300,aw,PANT,CLOTH);sp=lambda p:(lambda q:both(both(egg(q,m.S+A(0,.010,.020),(.155,.145,.138)),(q-m.S)@a-.085,.012),-((q-m.S)@m.Z+.10),.01))(p*A(1,1,-1));m.add('shoulder',sp,(-.19,1.24,-.50),(.19,1.60,-.18),.0115,360,m.one(UL),VEST,LEATHER)
     fists(m,(34,33,38),1.45,470,sides=(1,))
     # right arm: the machine
     def ball_(p):t,x,o=arm(m,p);d=egg(p,m.S+A(0,.020,.040),(.205,.195,.185));d=facet(d,p,(0,1,.55),1.492,.014);d=facet(d,p,(1,.6,.35),1.052,.014);d=facet(d,p,(-1,.6,.35),1.052,.014);return both(both(d,t-.120,.014),-(o+.12),.01)+groove(t-.066,.008,.012)
-    m.add('machine',ball_,(-.23,1.15,.14),(.23,1.69,.58),.0115,760,m.one(UR),STEEL,HARD)
-    bar=lambda p:np.minimum(cone(p,at(.05,0,0),at(U0,0,0),.070,.062),np.minimum(cone(p,at(.10,.085,.03),at(U0-.02,.055,.03),.028,.028),cone(p,at(.10,-.085,.03),at(U0-.02,-.055,.03),.028,.028)));m.add('piston',bar,(-.14,1.05,.24),(.14,1.45,.62),.0110,300,m.one(UR),DARK,HARD)
-    m.add('joint',lambda p:both(np.hypot((p-m.E)@a,p[:,0])-.084,np.abs((p-m.E)@m.Z)-.100,.012)+groove(np.hypot((p-m.E)@a,p[:,0])-.050,.008,.012),m.E-.16,m.E+.16,.0105,300,m.one(FR),DARK,HARD)
-    R=np.stack([a,X,m.Z],1);q0=lambda p:(p-m.S-a*(U0+.215))@R
-    def case(p):q=q0(p);w=.128+.10*ss(.02,-.19,q[:,0])*0-.16*(q[:,0]);d=both(both(np.abs(q[:,1])-w-.012,np.abs(q[:,2])-.112+.08*q[:,0],.030),slab(q[:,0]-.30*np.abs(q[:,1])*0,-.165,.165),.014);return cut(d,both(both(np.abs(q[:,0]-.005)-.088,np.abs(q[:,1])-.064+.12*(q[:,0]-.0),.012),.078-q[:,2],.004),.004)+groove(q[:,0]-.125,.008,.012)
-    m.add('machine',case,m.S+a*(U0+.215)-.28,m.S+a*(U0+.215)+.28,.0105,900,m.one(FR),STEEL,HARD)
-    core=lambda p:(lambda q:both(np.abs(q[:,0]-.005)-.094,np.maximum(np.abs(q[:,1])-.070+.12*q[:,0],np.abs(q[:,2]-.070)-.018),.004)+.006*np.sin(q[:,0]*70+q[:,1]*50+3*np.sin(q[:,1]*60)))(q0(p));m.add('core',core,m.S+a*(U0+.215)-.17,m.S+a*(U0+.215)+.17,.0085,180,m.one(FR),(40,196,190),LIGHT,shade=False)
-    c1=m.S+a*(U0+.215);fr=nrm(X+a*.16)   # the same light seen from the front
-    for k,col,mt,d in((1.22,(22,26,30),HARD,.139),(1.,(40,196,190),LIGHT,.144)):m.plate('core',[(-.070*k,-.052*k),(.058*k,-.052*k),(.074*k,-.030*k),(.074*k,.052*k),(-.055*k,.052*k),(-.070*k,.034*k)],c1+X*d-a*0,a-X*.16,m.Z,.006,m.one(FR),col,mt,edge=.06)
-    fists(m,(70,80,86),2.35,760,HARD,(0,),0.,(0,));m.add('wrist',lambda p:cone(p,at(U0+.36,0,0),at(U0+.45,0,0),.062,.066),m.W-.14,m.W+.14,.012,100,m.one(HR),DARK,HARD)
-    return m.done()
+    m.add('machine',ball_,(-.23,1.15,.14),(.23,1.69,.58),.0115,900,m.one(UR),STEEL,HARD);u1,f1,h1=m.one(UR),m.one(FR),m.one(HR);Zz=m.Z;RUB=(26,27,30);ROD=(150,156,160)
+    real.hub(m,at(-.02,.150,.075),nrm(X*.8+Zz*.6),.062,.030,u1,(74,80,84),(60,64,68))
+    real.piston(m,at(.085,.010,.095),at(U0-.02,-.010,.085),.030,u1,DARK,ROD,12);real.piston(m,at(.10,-.075,.02),at(U0-.01,-.050,.02),.020,u1,(66,72,78),ROD);m.add('piston',lambda p:cone(p,at(.05,0,0),at(U0,0,0),.056,.050),(-.14,1.05,.24),(.14,1.45,.62),.0130,160,u1,(34,36,40),RUBBER)
+    pl=lambda p:(lambda q:both(both(np.abs(q[:,1]-.095+.10*np.abs(q[:,2]))-.012,(np.abs(q[:,0])*.8+np.abs(q[:,2])*.75)-.078,.004),np.abs(q[:,0])-.080,.006))((p-at(.195,0,.01))@np.stack([a,X,Zz],1));m.add('machine',pl,at(.195,.09,.01)-.13,at(.195,.09,.01)+.13,.0080,300,u1,STEEL,HARD)
+    for k,(x0,o0,x1,o1,c_) in enumerate(((-.12,.05,-.10,.06,RUB),(-.10,.09,-.075,.10,RUB),(-.135,-.01,-.11,.02,(40,120,118)),(.10,-.05,.09,-.04,RUB))):real.hose(m,[at(.10,x0*.8,o0),at(.18,x0*1.35-.02,o0+.02),at(U0-.02,x1*1.55-.02,o1+.03),at(U0+.09,x1,o1)],.0135-.002*(k%2),lambda v:(FR,UR,ss(U0-.10,U0+.06,(v-m.S)@a)),c_,RUBBER,7,None,.22 if k<2 else 0)
+    for s_ in(1,-1):real.hub(m,m.E+Zz*.070*s_,Zz*s_,.092,.046,f1,(70,76,80),(56,60,64),18)
+    m.add('joint',lambda p:both(np.hypot((p-m.E)@a,p[:,0])-.070,np.abs((p-m.E)@Zz)-.075,.008),m.E-.16,m.E+.16,.0125,140,f1,DARK,HARD)
+    R=np.stack([a,X,Zz],1);c1=m.S+a*(U0+.215);q0=lambda p:(p-c1)@R
+    def case(p):   # a flared cuff with a fin behind, a waist, a deep window, a ring at the wrist
+        q=q0(p);t=q[:,0];r_=.098+.052*ss(-.02,-.15,t)+.010*ss(.07,.12,t);d=both(np.maximum(np.maximum(np.abs(q[:,1])-r_,np.abs(q[:,2])-r_*.92),(np.abs(q[:,1])+np.abs(q[:,2]))*.72-r_*1.02),slab(t+.35*np.maximum(q[:,1],0),-.150,.165),.010)
+        d=U(d,both(np.maximum(np.abs(q[:,2])-.048+.10*np.maximum(-.05-q[:,1]-.10,0),slab(q[:,1]+.45*t,-.235,-.085)),slab(t,-.215,-.02),.006),.010);d+=groove(t+.055-.25*np.abs(q[:,1]),.006,.012)+groove(t-.105,.006,.012)
+        w_=np.maximum(np.maximum(np.abs(t-.030)-.062,np.abs(q[:,1]+.005)-.052+.18*(t-.03)),(np.abs(t-.03)+np.abs(q[:,1]))*.72-.066);d=cut(d,np.maximum(w_,.040-q[:,2]),.003);w2=np.maximum(np.maximum(np.abs(t-.030)-.055,np.abs(q[:,2])-.050),(np.abs(t-.03)+np.abs(q[:,2]))*.72-.060);return cut(d,np.maximum(w2,.048-q[:,1]),.003)
+    m.add('machine',case,c1-.28,c1+.28,.0088,2100,f1,STEEL,HARD)
+    for n_,uu in((Zz,X),(X,Zz)):   # in the windows: a lit core behind dark coils
+        g=c1+a*.030;lathe_=real.lathe;lathe_(m,'core',g+n_*.030-a*.060,a,[(0,.030),(.120,.030)],f1,(36,190,184),LIGHT,12,0)
+        for i in range(5):lathe_(m,'coil',g+n_*.030+a*(-.050+.024*i),a,[(-.004,.0335),(-.003,.0385),(.003,.0385),(.004,.0335)],f1,(30,44,48),METAL,12,.5)
+        for q in(-.034,.034):real.hose(m,[g+n_*.058+uu*q-a*.055,g+n_*.070+uu*q*.6-a*.01,g+n_*.060+uu*q*.9+a*.055],.0045,f1,(60,200,196) if q<0 else RUB,LIGHT if q<0 else RUBBER,5)
+    real.piston(m,at(U0+.06,.128,-.045),at(U0+.40,.066,-.040),.018,f1,DARK,ROD);real.piston(m,at(U0+.06,.128,.045),at(U0+.40,.066,.040),.018,f1,DARK,ROD)
+    lathe_(m,'ring',at(U0+.365,0,0),a,[(-.012,.070),(-.012,.092),(.012,.092),(.016,.086),(.016,.060)],f1,(70,76,80),METAL,18)
+    for i in range(7):t=i*2*np.pi/7;d_=X*np.cos(t)+Zz*np.sin(t);real.hose(m,[at(U0+.37,0,0)+d_*.056,at(U0+.40,0,0)+d_*.064,at(U0+.445,0,0)+d_*.050],.010,h1,(40,150,146) if i%3==0 else RUB,RUBBER,5,2)
+    fists(m,(52,58,63),2.2,700,HARD,(0,),0.,(0,))
+    for u_ in(.034,.012,-.012,-.034):   # steel over the back of the hand and the fingers
+        k=2.2;c_=m.W+a*.094*k+X*u_*k+Zz*.030*k;m.add('knuckle',lambda p,c_=c_:box(p,c_,(.026,.0215,.012),R,.007),c_-.045,c_+.045,.0085,70,h1,STEEL,HARD);c2_=m.W+a*.118*k+X*u_*k+Zz*.004*k;m.add('knuckle',lambda p,c2_=c2_:box(p,c2_,(.011,.0195,.024),R,.006),c2_-.04,c2_+.04,.0085,60,h1,STEEL,HARD)
+    c3=m.W+a*.045*2.2+Zz*.034*2.2;m.add('knuckle',lambda p:both(box(p,c3,(.052,.074,.014),R,.008),(np.abs((p-c3)@X)+np.abs((p-c3)@a))-.100,.005),c3-.10,c3+.10,.0085,190,h1,STEEL,HARD)
+    real.dress(m,32,((44,44,48),(12,12,14),(134,126,116)),8,3,24);return m.done()
 # ---------------------------------------------------------------- the big one at the end of the street: horns, gold, red plates, a cape and a broad blade
 def bigheavy():
-    m=Man(.315,.135,.34,.36);RED=(118,20,30);GOLD=(158,106,42);BLK=(28,34,38);CAPE=(30,42,44);SUIT=(24,24,28);a=m.a;U0=m.ua;J,K,N=m.J,m.K,m.N;a1=nrm(K-J);at=lambda t,x,o:m.S+a*t+X*x+m.Z*o
+    m=Man(.315,.135,.34,.36);m.q=0.702;RED=(82,20,24);GOLD=(118,88,48);BLK=(28,34,38);CAPE=(30,42,44);SUIT=(24,24,28);a=m.a;U0=m.ua;J,K,N=m.J,m.K,m.N;a1=nrm(K-J);at=lambda t,x,o:m.S+a*t+X*x+m.Z*o
     limbs(m,SUIT,[(-.04,.11,.12,.09),(.10,.122,.126,.106),(.30,.100,.104,.092),(.45,.085,.088,.080)],[(-.03,.08,.085,.075),(.12,.08,.092,.078),(.30,.068,.074,.064),(.40,.058,.062,.055)],[(-.02,.095,.095,.09),(.14,.092,.094,.088),(.30,.078,.080,.074),(.44,.080,.080,.074),(.65,.055,.056,.052)],1050)
     ab=lambda p:loft(p,[(.96,.006,.165,.155,.215),(1.06,.01,.172,.158,.216),(1.18,.016,.196,.170,.240),(1.26,.02,.21,.18,.26)],2.6)+.010*np.cos((p[:,1]-.02*0)*95+2.5*np.abs(p[:,2]))*ss(.02,.1,p[:,0]);m.add('belly',ab,(-.20,.96,-.28),(.27,1.27,.28),.0115,520,m.one(CH),BLK,HARD)
     C=[(1.13,.02,.17,.16,.23),(1.20,.026,.235,.190,.276),(1.31,.026,.262,.206,.312),(1.41,.008,.232,.204,.312),(1.48,-.012,.172,.180,.250),(1.53,-.018,.12,.14,.17)]
@@ -249,17 +284,17 @@ def bigheavy():
     boss=lambda p:egg(side(p),(.205,1.440,.205),(.030,.044,.044));m.add('stud',boss,(.15,1.38,-.27),(.25,1.50,.27),.010,120,m.one(CH),GOLD,HARD)
     # forearm: red shell, gold rims
     fa=lambda p:(lambda t,x,o:both(both(tube(side(p),m.S,a,X,[(U0,.108,.112,.100),(U0+.10,.114,.118,.106),(U0+.30,.080,.082,.074)],2.8),slab(t-.35*np.maximum(-x,0)*-1,U0+.045,U0+.285),.012),-(o+.075),.01))(*arm(m,p));m.add('forearm',fa,(-.17,.90,-.72),(.17,1.26,.72),.0110,560,bone(FR),RED,HARD)
-    for t0 in(.050,.270):rm=lambda p,t0=t0:(lambda t,x,o:both(tube(side(p),m.S,a,X,[(U0,.120,.124,.112),(U0+.10,.126,.130,.118),(U0+.30,.092,.094,.086)],2.8),slab(t,U0+t0-.014,U0+t0+.014),.006))(*arm(m,p));m.add('rim',rm,(-.17,.88,-.76),(.17,1.26,.76),.0110,200,bone(FR),GOLD,HARD)
+    for t0 in(.050,.270):rm=lambda p,t0=t0:(lambda t,x,o:both(tube(side(p),m.S,a,X,[(U0,.113,.117,.105),(U0+.10,.119,.123,.111),(U0+.30,.085,.087,.079)],2.8),slab(t,U0+t0-.014,U0+t0+.014),.006))(*arm(m,p));m.add('rim',rm,(-.17,.88,-.76),(.17,1.26,.76),.0110,200,bone(FR),GOLD,HARD)
     fists(m,(30,30,34),1.5,430)
     # belt, front cloth, hip plates
     bl=lambda p:both(loft(p,[(.88,.004,.200,.186,.250),(1.1,.004,.200,.186,.250)],2.7),slab(p[:,1],.955,1.020),.010);m.add('belt',bl,(-.21,.93,-.28),(.23,1.04,.28),.011,250,m.one(HIP),RED,HARD);m.plate('buckle',[(-.062,.0),(-.036,-.052),(.036,-.052),(.062,0),(.036,.052),(-.036,.052)],(.212,.985,0),Z3,Y,.016,m.one(HIP),GOLD,HARD,edge=.16)
     cl=lambda p:both(np.abs(p[:,0]-.175-.05*(.95-p[:,1])-.012*np.cos(p[:,2]*70))-.007,both(slab(p[:,1]+.10*np.abs(p[:,2])*0-.02*np.sin(p[:,2]*60),.52,.96),np.abs(p[:,2])-.075-.05*(.95-p[:,1]),.004),.004);m.add('cloth',cl,(.12,.48,-.12),(.26,.98,.12),.0105,260,m.one(HIP),CAPE,CLOTH)
     TH=[(.02,.150,.140,.122),(.14,.160,.144,.130),(.27,.144,.130,.116),(.38,.118,.110,.100)];tf=lambda p,o_:tube(side(p),J+A(0,0,.012),a1,X,TH,2.6)-o_
-    for nm,t0,t1,cc,o_,n in(('thigh',.03,.215,BLK,.004,480),('thigh',.225,.345,RED,.0,320),('rim',.205,.235,GOLD,.012,260)):
+    for nm,t0,t1,cc,o_,n in(('thigh',.03,.215,BLK,.004,480),('thigh',.225,.345,RED,.0,320),('rim',.205,.235,GOLD,.006,280)):
         f=lambda p,t0=t0,t1=t1,o_=o_:(lambda q:both(both(tf(p,o_),slab((q-J)@a1+.30*(q[:,2]-J[2]),t0,t1),.008),-(q[:,2]-J[2]+.075),.01))(side(p));m.add(nm,f,(-.18,.52,-.34),(.20,.98,.34),.0110,n,bone(TR),cc,HARD)
     kn=lambda p:facet(box(side(p),K+A(.066,.005,.0),(.050,.084,.086),rot(2),.026),side(p)-K,(1,0,.8),.146,.01);m.add('knee',kn,(-.02,.38,-.28),(.16,.64,.28),.0105,300,bone(SR),BLK,HARD)
     SH=[(.13,-.004,.080,.080,.078),(.20,-.004,.112,.104,.102),(.32,-.004,.124,.118,.110),(.44,.0,.112,.106,.100)];sf=lambda p,o_:facet(loft(side(p)-A(0,0,N[2]+.004),SH,2.7)-o_,side(p)-A(0,0,N[2]),(1,0,.7),.122+o_,.014)
-    for nm,y0,y1,cc,o_,n in(('shin',.150,.415,RED,.0,600),('rim',.400,.430,GOLD,.011,200),('rim',.135,.165,GOLD,.011,180)):
+    for nm,y0,y1,cc,o_,n in(('shin',.150,.415,RED,.0,600),('rim',.400,.430,GOLD,.005,240),('rim',.135,.165,GOLD,.005,220)):
         f=lambda p,y0=y0,y1=y1,o_=o_:both(sf(p,o_),slab(p[:,1]-.45*np.maximum(p[:,0]-.02,0),y0,y1),.007);m.add(nm,f,(-.17,.11,-.31),(.18,.52,.31),.0110,n,bone(SR),cc,HARD)
     big_boots(m,(30,28,32),(13,13,16),1.42,.20,560)
     # helmet: black dome, gold face with a T of darkness, two horns
@@ -278,15 +313,19 @@ def bigheavy():
     m.add('cape',cape,(-.62,.12,-.44),(.10,1.56,.44),.0140,1000,lambda v:(CH,HIP,ss(.75,1.25,v[:,1])),CAPE,CLOTH)
     # blade
     h=m.W+a*.085;m.plate('weapon',[(.115,-.050),(.62,-.062),(.88,.030),(.74,.066),(.115,.058)],h,a,X,.013,m.one(HR),(232,176,64),METAL,edge=.20);m.plate('weapon',[(.13,-.014),(.52,-.018),(.56,.006),(.52,.022),(.13,.022)],h,a,X,.0145,m.one(HR),(92,66,30),METAL,edge=.05)
-    m.plate('grip',[(.085,-.100),(.118,-.085),(.118,.085),(.085,.100),(.070,.05),(.070,-.05)],h,a,X,.024,m.one(HR),GOLD,HARD,edge=.12);m.add('grip',lambda p:np.minimum(cone(p,h-a*.17,h+a*.08,.020,.020),ball(p,h-a*.18,.032)),h+A(-.05,-.10,-.20),h+A(.05,.20,.12),.0105,120,m.one(HR),(56,46,34),LEATHER,shade=False);return m.done()
+    m.plate('grip',[(.085,-.100),(.118,-.085),(.118,.085),(.085,.100),(.070,.05),(.070,-.05)],h,a,X,.024,m.one(HR),GOLD,HARD,edge=.12);m.add('grip',lambda p:np.minimum(cone(p,h-a*.17,h+a*.08,.020,.020),ball(p,h-a*.18,.032)),h+A(-.05,-.10,-.20),h+A(.05,.20,.12),.0105,120,m.one(HR),(56,46,34),LEATHER,shade=False)
+    sl_=lambda p:tube(side(p),m.S,a,X,[(-.02,.095,.095,.09),(.14,.092,.094,.088),(.30,.078,.080,.074),(.44,.080,.080,.074)],2.1)
+    for i,t in enumerate((.150,.190,.230,.270,.310)):f_=lambda p,t=t:(lambda q:both(both(sl_(p)-.004-.30*np.maximum(q-t+.030,0),-sl_(p)+.0-.004,.001),np.abs(q-t)-.028-.006*np.cos(9*np.arctan2(side(p)[:,0],(side(p)-m.S)@m.Z)),.002))((side(p)-m.S)@a);m.add('scale',f_,(-.14,1.02,-.60),(.14,1.46,.60),.0092,330,bone(UR),(46,44,46),METAL)
+    for s_ in(1,-1):real.hub(m,A(.212,1.440,.205*s_),A(1,.1,.35*s_),.040,.022,m.one(CH),GOLD,(50,40,30),12);real.hub(m,(m.E+m.Z*.088)*A(1,1,s_),m.Z*A(1,1,s_),.046,.022,m.one(FR if s_>0 else FL),GOLD,(50,40,30),12);real.hub(m,(K+A(-.01,0,.092))*A(1,1,s_),Z3*s_,.044,.020,m.one(SR if s_>0 else SL),GOLD,(50,40,30),12)
+    real.dress(m,33,((44,40,38),(14,10,10),(150,132,96)),12,4,24);return m.done()
 # ---------------------------------------------------------------- the ninja: all line, a slit of light, the long blade
 def sninja():
     m=Man(.205,.100,.28,.26);CL=(44,48,48);PL=(58,64,70);PL2=(40,44,50);DK=(22,24,28);PUR=(226,60,255);a=m.a;U0=m.ua;at=lambda t,x,o:m.S+a*t+X*x+m.Z*o;J,K,N=m.J,m.K,m.N;a1=nrm(K-J)
-    M4.trousers(m,(48,50,48),None,1.0,.006,1300);M4.boots(m,DK,(12,12,15),.34,.98,620)
+    real.breeches(m,(48,50,48),3300,42,1.0,.006);real.laced(m,DK,(12,12,15),1000,.34,.98,(40,42,48))
     kp=lambda p:facet(box(side(p),K+A(.050,.006,0),(.028,.074,.050),rot(4),.014),side(p)-K,(1,0,.9),.090,.006);m.add('pad',kp,(-.02,.40,-.20),(.12,.62,.20),.0085,240,bone(SR),PL,HARD)
     sg=lambda p:(lambda q:facet(both(both(tube(q,K,nrm(N-K),X,[(.0,.066,.066,.062),(.10,.068,.074,.066),(.24,.056,.062,.054),(.34,.054,.056,.052)],2.4)-.010,slab(p[:,1]-.3*np.maximum(q[:,0],0),.185,.400),.010),-(q[:,0]+.030),.008),q-A(0,0,N[2]),(1,0,.75),.078,.006))(side(p));m.add('shin',sg,(-.06,.16,-.21),(.12,.46,.21),.0085,360,bone(SR),PL2,HARD)
     tr=[(.950,0,.104,.106,.146),(.970,0,.114,.114,.156),(1.02,.002,.112,.108,.150),(1.10,.004,.108,.102,.144),(1.20,.006,.120,.110,.162),(1.32,.004,.128,.120,.184),(1.40,-.004,.112,.116,.178),(1.45,-.012,.090,.102,.136),(1.49,-.014,.078,.088,.094),(1.515,-.014,.072,.080,.082)];sl=[(0,.070,.072,.066),(.07,.068,.070,.065),(.16,.060,.061,.058),(.25,.053,.055,.052),(.30,.052,.052,.050),(.38,.049,.050,.047),(.46,.041,.042,.040),(.50,.036,.036,.035),(.515,.03,.03,.03)]
-    F=M4.coat(m,CL,tr,sl,1700);hem=lambda v:(CH,HIP,.0);M4.band(m,lambda p:loft(p,[(.90,0,.118,.120,.160),(1.0,0,.118,.120,.160)],2.35),'belt',.945,.990,0,DK,LEATHER,hem);m.plate('buckle',[(-.026,-.020),(.026,-.020),(.026,.020),(-.026,.020)],(.121,.968,0),Z3,Y,.008,m.one(HIP),(110,116,124),METAL,edge=.15)
+    F=real.jacket(m,CL,tr,sl,4200,43,heavy=1.25);hem=lambda v:(CH,HIP,.0);M4.band(m,lambda p:loft(p,[(.90,0,.118,.120,.160),(1.0,0,.118,.120,.160)],2.35),'belt',.945,.990,0,DK,LEATHER,hem);m.plate('buckle',[(-.026,-.020),(.026,-.020),(.026,.020),(-.026,.020)],(.121,.968,0),Z3,Y,.008,m.one(HIP),(110,116,124),METAL,edge=.15)
     br=lambda p:(lambda q:both(both(facet(loft(p,tr,2.35)-.017,q,(1,.35,.35),.590,.010),slab(q[:,1]-.35*np.maximum(q[:,2]-.02,0)*-.3,1.235,1.425),.010),np.maximum(.03-q[:,0],q[:,2]-.158+.55*(1.41-q[:,1])),.010)+groove(p[:,2],.007,.012))(side(p));m.add('breast',br,(-.0,1.20,-.19),(.18,1.45,.19),.0085,460,m.one(CH),PL,HARD)
     for y0,y1 in((1.165,1.222),(1.095,1.152)):m.add('breast',lambda p,y0=y0,y1=y1:both(both(loft(p,tr,2.35)-.013,slab(p[:,1]-.25*np.abs(p[:,2]),y0,y1),.006),np.maximum(.03-p[:,0],np.abs(p[:,2])-.095),.008),(.0,1.08,-.12),(.17,1.27,.12),.0085,170,m.one(CH),PL2,HARD)
     sp=lambda p:(lambda t,x,o:facet(both(both(m.fA(p)-.017,slab(t+.25*np.abs(x),-.03,.105),.010),-(o-.005),.008),side(p)-m.S,(0,.6,1),.092,.008))(*arm(m,p));m.add('shoulder',sp,(-.11,1.27,-.38),(.11,1.53,.38),.0085,380,bone(UR),PL,HARD)
@@ -312,7 +351,7 @@ def sninja():
     h=m.W+a*.055;n=9;up=[];lo=[]
     for i in range(n):u=i/(n-1);x=.145+.90*u;b_=.075*u**2.1;up.append((x,b_+.016-.004*u));lo.append((x,b_-.018+.004*u))
     V=lo[:-1]+[(1.06,.088)]+up[::-1][1:];m.plate('weapon',V,h,a,X,.0062,m.one(HR),(196,206,216),METAL,edge=.0,taper=lambda x,y:.9)
-    m.plate('grip',[(.132,-.042),(.146,-.042),(.146,.042),(.132,.042)],h,a,X,.030,m.one(HR),(96,88,70),HARD,edge=.15);m.add('grip',lambda p:cone(p,h-a*.12,h+a*.135,.0165,.0165)+.002*np.sin(((p-h)@a)*190),h+A(-.04,-.16,-.12),h+A(.04,.14,.13),.0075,170,m.one(HR),(40,34,46),LEATHER,shade=False);return m.done()
+    m.plate('grip',[(.132,-.042),(.146,-.042),(.146,.042),(.132,.042)],h,a,X,.030,m.one(HR),(96,88,70),HARD,edge=.15);m.add('grip',lambda p:cone(p,h-a*.12,h+a*.135,.0165,.0165)+.002*np.sin(((p-h)@a)*190),h+A(-.04,-.16,-.12),h+A(.04,.14,.13),.0075,170,m.one(HR),(40,34,46),LEATHER,shade=False);real.dress(m,35,((36,38,44),(10,10,13),(120,126,136)),4,2,12);return m.done()
 FOE=dict(guard=guard,shound=shound,heavy=heavy,bigheavy=bigheavy,sninja=sninja)
 def dog_stance(m,k):
     if k=='rest':return{}
@@ -370,12 +409,12 @@ def pack(m):   # the same small numbers as people.py pack; STREETFIGS.flat reads
     for c in m.C[o]:
         if run and run[-1][0]==int(c):run[-1][1]+=1
         else:run.append([int(c),1])
-    return dict(v=2,n=len(m.T),p=b64(np.round(m.V[o]*16000).astype('<i2')),q=b64(np.round(m.NN[o]*127).astype(np.int8)),w=b64(np.stack([B[:,0],B[:,1],np.round(B[:,2]*255)],1).astype(np.uint8)),o=b64(np.clip(np.round(m.O[o]*160),0,255).astype(np.uint8)),c=sum(run,[]),l=[[*c,k] for c,k in m.pal],i=b64(np.array(ix,np.uint8)))
+    return dict(v=2,n=len(m.T),p=b64(np.round(m.V[o]*16000).astype('<i2')),q=b64(np.round(m.NN[o]*127).astype(np.int8)),w=b64(np.stack([B[:,0],B[:,1],np.round(B[:,2]*255)],1).astype(np.uint8)),o=b64(np.clip(np.round(m.paint[o]*160),0,255).astype(np.uint8)),e=b64(np.round(m.edge[o]*255).astype(np.uint8)),h=b64(np.round(m.gap[o]*255).astype(np.uint8)),c=sum(run,[]),l=[[*c,k] for c,k in m.pal],i=b64(np.array(ix,np.uint8)))
 def write(m,w):
-    assert len(m.T)<=13000,(w,len(m.T));assert np.abs(m.V).max()<2.04;d=pack(m);d['way']=WAY[w];s="// "+w+" as a smooth solid body in flat colours; made by body-make/big.py pack (never by hand). Put into the street by the end of street-body-big.js, only with ?shot=1.\n(window.STREETBIG=window.STREETBIG||{})."+w+"="+json.dumps(d,separators=(',',':'))+";\n"
+    assert len(m.T)<=18000,(w,len(m.T));assert np.abs(m.V).max()<2.04;d=pack(m);d['way']=WAY[w];s="// "+w+" as a smooth solid body with marks for wear and dirt; made by body-make/big.py pack (never by hand). Put into the street by the end of street-body-big.js, only with ?shot=1.\n(window.STREETBIG=window.STREETBIG||{})."+w+"="+json.dumps(d,separators=(',',':'))+";\n"
     open(os.path.dirname(os.path.abspath(__file__))+'/../street-big-'+w+'.js','w').write(s);return w,len(m.T),len(s)//1024
 def pack1(w):return write(make(w),w)
-def make(w):m=FOE[w]();m.F=[];m.__dict__={k:v for k,v in m.__dict__.items() if not callable(v)};return m   # fields cannot travel between processes
+def make(w):m=real.marks(FOE[w]());m.parts=[];m.F=[];m.__dict__={k:v for k,v in m.__dict__.items() if not callable(v)};return m   # fields cannot travel between processes
 if __name__=='__main__':
     if sys.argv[1]=='look':look(*sys.argv[2:])
     if sys.argv[1]=='pack':

@@ -161,11 +161,11 @@ class H(SimpleHTTPRequestHandler):
         tool = '' if '/__report' in h else '<script>' + js + '</script>'
         h = h[:i] + self.PRE + h[i:]; j = h.rfind('</body>'); self.html(h[:j] + tool + h[j:] if j > 0 else h + tool)
 
-    TEST_NOW = [('test/nightrun-new/?look=new&street=new&sky=avenue&film=0&shot=1', 'Nightrun, NEW VIEW (in work)', 'FLIGHT: in work. ON FOOT: do not test now, the surfaces are being rebuilt'),
+    TEST_NOW = [('test/nightrun-new/?look=new&street=new&sky=avenue&film=0&shot=1', 'Nightrun, NEW VIEW (in work)', 'FLIGHT and ON FOOT with new real surfaces, first step, not finished'),
                 ('test/nightrun-new/?look=new&street=new&sky=avenue&film=0&men=drawn', 'Nightrun, YOUR drawings', 'ON FOOT: your own characters and animations in the new 3D street'),
                 ('test/nightrun-new/?look=new&street=new&sky=avenue&film=0', 'Nightrun, 3D figures', 'FLIGHT: near camera, hits you can see. ON FOOT: Kai and the shield man in 3D after your drawings'),
                 ('test/redline-near/?look=night', 'Redline Rally by night', 'calm screen: one line, your cards'),
-                ('test/overdrive-new/', 'Overdrive', 'do not test now: driving, boost and rivals are being rebuilt'),
+                ('test/overdrive-new/', 'Overdrive', 'new race rules: slide to fill the boost, nothing steers for you; look still in work'),
                 ('test/nebula-new/?look=film', 'Nebula Aces', 'one ship (Ember) rebuilt from plates'),
                 ('test/dome-sweet-dome/', 'Dome Sweet Dome', 'calm table, the aim first'),
                 ('test/pancake-derby/', 'Pancake Derby', 'calm table: bet or shake'),

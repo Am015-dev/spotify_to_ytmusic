@@ -20,12 +20,15 @@ if (!/[?&]slopes=0/.test(location.search)) {
     /* reverse: nose down a hill the car crept forward a little in every picture, and the game's wait for the reverse gear began again each time */
     SL.rev = c.brk && !c.thr && !c.park && !pl.air && RO.v > -.5 && RO.v < 1 ? (SL.rev || 0) + dt : 0; if (SL.rev > .5) RO.v = -1;
     /* wheels throw grass */
-    SL.grass -= dt; if (SL.grass <= 0 && s && !pl.air && RO.terr === 'dirt' && c.thr && Math.abs(RO.v) > .5 && (RO.v < 11 || s.a > .25)) { SL.grass = lowGfx ? .16 : .09; const X = Math.sin(RO.h), Z = Math.cos(RO.h), q = SL.side = -(SL.side || 1), k = RO.v < 0 ? -1 : 1; debris(V3(RO.x - X * 1.5 * k + Z * q, RO.y + .35, RO.z - Z * 1.5 * k - X * q), V3(-X * 4 * k, 3.4, -Z * 4 * k), 1, GRASS, .3, RO.y); }
+    SL.grass -= dt; if (SL.grass <= 0 && s && !pl.air && RO.terr === 'dirt' && c.thr && Math.abs(RO.v) > .5 && (RO.v < 11 || s.a > .25)) { SL.grass = lowGfx ? .08 : .05; const X = Math.sin(RO.h), Z = Math.cos(RO.h), q = SL.side = -(SL.side || 1), k = RO.v < 0 ? -1 : 1; debris(V3(RO.x - X * 1.5 * k + Z * q, RO.y + .3, RO.z - Z * 1.5 * k - X * q), V3(0, 0, 0), 2, GRASS, .45, RO.y); for (const d of DEB ? DEB.list.slice(-2) : []) d.v.set(-X * 6 * k + rr(-1.5, 1.5), rr(3, 6), -Z * 6 * k + rr(-1.5, 1.5)); }
     watch(dt, 2.5); return r; })(roamStep);
   roamStep = (f => function (dt) { const n = Math.ceil(dt * 30 - .05); if (!(n > 1)) return f.call(this, dt); try { for (let i = 1; i <= n && roam(); i++) { sub = i < n; f.call(this, dt / n); } } finally { sub = false; } })(roamStep);   // outermost: all of the above in small steps too
+  /* no sinking in: the car lies on the slope under its middle; in a dip its corners were up to half a metre in the ground. Lifted by what the four corners need */
+  let lift = 0; roamPose = (f => function (s, dt) { const r = f.apply(this, arguments); if (s !== pl || !roam() || !car()) return r; let need = 0; const N = RO.trN; if (N && !s.air && !RO.trDeck && RO.terr !== 'water') { const X = Math.sin(RO.h), Z = Math.cos(RO.h); for (const a of [-2.1, 2.1]) for (const b of [-1.3, 1.3]) { const x = X * a + Z * b, z = Z * a - X * b; need = Math.max(need, groundY(RO.x + x, RO.z + z) - RO.y + (N.x * x + N.z * z) / N.y); } }
+    lift += (Math.min(need, .7) - lift) * Math.min(1, (dt || 0) * 14); if (lift > .01) s.mesh.position.y += lift; SL.lift = lift; return r; })(roamPose);
   const GRASS = ['#3f9a22', '#57b52e', '#6b4a2a'].map(c => new THREE.Color(c));
-  /* the game's own lifts take the car away without asking after 2.5 s: first the button, they come later */
-  SKH.t2 = 7; ESC.keep = 9; ESC.pin.t = 6.5; ESC.pin.t2 = 8; ESC.rock.t = 8;
+  /* the game's own lifts push the car back after 1.2 s and take it away without asking after 2.5 s: first the button, they come later */
+  SKH.t1 = 4; SKH.t2 = 7; ESC.keep = 9; ESC.pin.t = 6.5; ESC.pin.t2 = 8; ESC.rock.t = 8;
 
   /* ---------- 3 way out ---------- */
   const st = document.createElement('style'); st.textContent = `#slBack{position:fixed;z-index:57;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(150px + env(safe-area-inset-bottom,0px));min-width:176px;height:76px;padding:0 20px 0 12px;display:flex;align-items:center;gap:12px;border:3px solid #fff;border-radius:16px;background:#0b57c2;color:#fff;font:900 19px/1.05 system-ui,sans-serif;text-align:left;box-shadow:0 6px 22px rgba(0,0,0,.45);touch-action:none;-webkit-user-select:none;user-select:none;cursor:pointer}
@@ -34,13 +37,15 @@ if (!/[?&]slopes=0/.test(location.search)) {
   const show = on => { if (SL.shown === on) return; SL.shown = on; B.hidden = !on; };
   const over = () => { const m = pl.mesh.userData.m; return !!m && !pl.air && m.matrixWorld.elements[5] < 0; };
   /* stuck = GAS held and still on the same spot, less way than 6 km/h would make. Not the speed of the moment: the game itself jerks a stuck car to and fro */
-  const spot = [0, 0]; function watch(dt, wait) { const c = CTL || {}, r = roam(), x = r ? RO.x : pl.x, z = r ? RO.z : pl.dist, gas = !!(c.thr || c.boost) && !c.brk; if (Math.hypot(x - spot[0], z - spot[1]) > wait * 6 / 3.6) { spot[0] = x; spot[1] = z; SL.t = 0; }
+  const spot = [0, 0]; function watch(dt, wait) { const c = CTL || {}, r = roam(), x = r ? RO.x : pl.x, z = r ? RO.z : pl.dist, gas = !!(c.thr || c.boost) && !c.brk; if (Math.hypot(x - spot[0], z - spot[1]) > (SL.shown ? 12 : wait * 6 / 3.6)) { spot[0] = x; spot[1] = z; SL.t = 0; }
     SL.t = gas || over() ? Math.min(SL.t + dt, wait + 1) : Math.max(0, SL.t - dt * .3); if (SL.t >= wait) show(true); else if (!SL.t) show(false); }
   /* the game's own search knows streets only: from the hills it went 7 km. Motorways and mountain roads count too */
   function near() { const x = RO.x, z = RO.z; let b = null, bd = 1e9; for (const S of [...abSamples(), ...mtnSamples()]) { const P = S.pts, w = S.r.w || 12; for (let i = 1; i < P.length - 1; i++) { const p = P[i], d = Math.hypot(p.x - x, p.z - z); if (d < bd) { const n = P[i + 1], h = Math.atan2(n.x - p.x, n.z - p.z), o = Math.min(w / 4, 5), q = [p.x - Math.cos(h) * o, p.z + Math.sin(h) * o, h]; if (!roamHit(q[0], q[1], 2.8, groundAt(q[0], q[1], 99)) && !inRiver(q[0], q[1])) { bd = d; b = q; } } } } return b && [b, bd]; }
   const put = q => { TR8_fade(); RO.x = q[0]; RO.z = q[1]; RO.h = RO.vh = q[2]; RO.y = groundAt(q[0], q[1], 99); RO.v = RO.vy = RO.yr = RO.turbo = RO.trSl = 0; RO.inv = Math.max(RO.inv || 0, 1.5); ESC_end(); SKH_reset(); };
+  /* streets under 24 m: the game puts the car on the middle line; into the right-hand lane if that is free */
+  function lane() { const q = cityAt(RO.x, RO.z), f = fillAt(RO.x, RO.z), w = q && q.d < 1.5 ? q.road.w : f && f.d < 1.5 ? f.r.w : 0, o = Math.min(w / 4, 5), x = RO.x - Math.cos(RO.h) * o, z = RO.z + Math.sin(RO.h) * o; if (w >= 8 && ESC_clear(x, z, groundAt(x, z, RO.y + 1))) { RO.x = x; RO.z = z; RO.y = groundAt(x, z, RO.y + 1); } }
   function back() { if (!SL.shown) return; show(false); SL.t = 0; SL.n++;
-    if (roam()) { RO.card = null; $('#roamCard').hidden = true; const q = ESC_spot(), n = near(), d = q ? Math.hypot(q[0] - RO.x, q[1] - RO.z) : 1e9; if (n && n[1] < d * .7) put(n[0]); else if (q) put(q); else return; pl.air = null; RO.dDir = 0; camSnap = true; say('', 'BACK ON THE ROAD', 1); }
+    if (roam()) { RO.card = null; $('#roamCard').hidden = true; const q = ESC_spot(), n = near(), d = q ? Math.hypot(q[0] - RO.x, q[1] - RO.z) : 1e9; if (n && n[1] < d * .7) put(n[0]); else if (q) put(q); else return; lane(); pl.air = null; RO.dDir = 0; camSnap = true; say('', 'BACK ON THE ROAD', 1); }
     else if (pl && !(pl.dead > 0)) { TR8_fade(); pl.x = 0; pl.yaw = pl.beta = 0; pl.hbDir = 0; pl.air = null; pl.v = Math.max(pl.v, 6); camSnap = true; } }
   SL.back = back; B.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); back(); }); B.addEventListener('click', back); addEventListener('keydown', e => { if (e.code === 'KeyU' && !roam()) back(); });
   physPlayer = (f => function (s) { const r = f.apply(this, arguments); if (state === 'race' && s === pl && !s.finished && !(s.dead > 0)) watch(H, 2); return r; })(physPlayer);
