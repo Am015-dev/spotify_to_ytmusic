@@ -23,13 +23,13 @@ Two more gave the win away: the tank filled by itself (20 to 30 points of it in 
 {tab(S/'after.jsonl','AFTER, 10 races each at 60 and 10 at 17 pictures a second')}
 A race not finished 40 s after the first is over (rule of the game), so "s behind" of the first four robots is cut at that.
 
-## City race, 3 races each, 5 cars (after)
-nothing 5 5 5, two boosts 5 5 5, gas only 5 5 5, random 5 5 5 (they come 0, 1, 61 and 33 % of the way). Rivals waited up to 34 to 70 % and took the player's own average as their speed: removed. Middling robot 5 5 4, good 1 1 1: that robot hangs on house corners 8 to 13 times a race, so places 2 to 4 are NOT shown to be right.
+## City race, final code, 2 races each, 5 cars
+nothing 5 5, two boosts 5 5, gas only 5 5, random 5 5 (0, 1, 26 to 79 and 36 to 48 % of the way when it ends); the same in 3 races each one version earlier. Rivals waited up to 70 % and took the player's own average as their speed: removed. Middling robot 5 5, not finished: it hangs on house corners 17 times a race, so whether a middling person comes 2nd to 4th is NOT known; the good one won 3 of 3 one version earlier.
 
 {cut(feel0)}
 {cut(feel1)}
 """,encoding='utf8')
-L={"slug":"overdrive-race","measured":"robots.cjs, 12 tracks, 20 races a robot and track, phone buttons","random":{w:{"races":len(P(w)),"won_pct":pc(P(w),'1'),"last_pct":pc(P(w),'8')} for w in ['nothing','two','gas','random']},"drivers":{w:{"races":len(P(w)),"mean_place":round(sum(map(int,P(w)))/len(P(w)),2),"won_pct":pc(P(w),'1'),"in_goal_pct":pc(P(w),g),"goal":g[0]+' to '+g[-1]} for w,g in [('poor','5678'),('middling','2345'),('good','1')]},"city":{"nothing":"555","two":"555","gas":"555","random":"555","of":5},
+L={"slug":"overdrive-race","measured":"robots.cjs, 12 tracks, 20 races a robot and track, phone buttons","random":{w:{"races":len(P(w)),"won_pct":pc(P(w),'1'),"last_pct":pc(P(w),'8')} for w in ['nothing','two','gas','random']},"drivers":{w:{"races":len(P(w)),"mean_place":round(sum(map(int,P(w)))/len(P(w)),2),"won_pct":pc(P(w),'1'),"in_goal_pct":pc(P(w),g),"goal":g[0]+' to '+g[-1]} for w,g in [('poor','5678'),('middling','2345'),('good','1')]},"city":{"nothing":"55555","two":"55555","gas":"55555","random":"55555","of":5},
 "eye":{"camera_m":"7.3 to 9","jumps":"not counted; the camera is one spring behind the car, cuts only after a crash scene","measured":"strips only"},"next":{"first_race":"BRAKE lights up and a line says HOLD BRAKE + arrow before a hard bend until 8 slides are driven; LET GO = BOOST; TAP BOOST; an empty tank says why","right":"not asked of a newcomer"},"missing":{"finger_checks":"feel-touch.cjs 10 of 10","errors":0}}
 json.dump(L,open(H/'laws.json','w'),indent=1)
 print(json.dumps(L['random']),json.dumps(L['drivers']))
