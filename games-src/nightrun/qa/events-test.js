@@ -4,7 +4,7 @@
 const fs=require('fs'),path=require('path'),http=require('http');let PW;try{PW=require('playwright');}catch(e){PW=require(require('child_process').execSync('npm root -g').toString().trim()+'/playwright');}
 const R=process.argv[2];if(!R){console.log('which build?');process.exit(2);}
 const RUN=([stage,skill])=>{const m=__mnr;let sd=77+stage;Math.random=()=>(sd=sd*16807%2147483647)/2147483647;m.startStory(stage);m.simOn(true);const o={ev:[],behind:0,least:9,shots:0,hall:0,beam:0,run:[]},seen=new Set();let k=null,was=null;
- for(let i=0;i<60*75&&m.running;i++){const G=m.G,P=m.P;P.hp=P.max;let y=270+170*Math.sin(i/55);const g=EVS.gates.find(g=>!g.dead&&g.x>P.x-10);if(EVS.k==='hall'&&g)y=skill?g.gy:g.gy>270?60:480;else if(skill&&EVS.run)y=EVS.run.y;m.touchTo(170,y);const h=P.inv||0;m.step(1/60);const n=P.inv>h+1;
+ for(let i=0;i<60*90&&m.running;i++){const G=m.G,P=m.P;P.hp=P.max;let y=270+170*Math.sin(i/55);const g=EVS.gates.find(g=>!g.dead&&g.x>P.x-10);if(EVS.k==='hall'&&g)y=skill?g.gy:g.gy>270?60:480;else if(skill&&EVS.run)y=EVS.run.y;m.touchTo(170,y);const h=P.inv||0;m.step(1/60);const n=P.inv>h+1;
   if(EVS.k!==k){if(k==='run')o.run.push(was&&was.hp<=0?1:0);k=EVS.k;if(k)o.ev.push([k,+G.t.toFixed(1)]);}was=EVS.run||was;
   if(k==='hall'&&EVS.age()>4)o.hall=Math.max(o.hall,G.en.filter(e=>e.al&&/^(in|on|tell|charge|sweep)$/.test(e.al.ph)).length);if(k==='hall'&&n&&EVS.gates.some(g=>Math.abs(g.x-P.x)<30))o.beam++;
   for(const e of G.en)if(!e.dead&&e.hp>0&&!e.ev&&e.x<P.x-40&&e.x>-60)o.behind++;
