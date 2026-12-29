@@ -40,7 +40,7 @@ void scan(){int k=int(col.a-39.5);vec2 uv=col.xy;vec3 V=normalize(eye-P),n=norma
  if(hero<.5&&k!=3&&k!=0){float m=fb(q*1.3+seed*5.);s.b=mix(vec3(dot(s.b,vec3(.3,.59,.11))),s.b,.80)*mix(.72,1.05,smoothstep(.32,.62,m))*mix(.62,1.,smoothstep(.5,1.35,Q.y));}   // worn cloth: dirty in patches, darker to the ground
  if(on(5.))s.ao*=mix(.45,1.,smoothstep(0.,.45,P.y+.12*n.y));
  r=lit(s,P,n,V,1.);r+=(s.b*.18+.010)*CO*hero*s.ao;}
- r+=reach(s.b,s.n,s.ro,V,dist)*s.ao*(k==0||k==3?.22:1.);if(k==3)r=r*min(1.,.30/max(max(r.r,max(r.g,r.b)),1e-3))+vec3(.42,.40,.36)*smoothstep(.985,.996,dot(n,normalize(V+vec3(0.,.35,0.)+.35*cross(V,vec3(0.,1.,0.)))))*(1.-dim);   // a wet eye shows the lamps as one point
+ r+=reach(s.b,s.n,s.ro,V,dist)*s.ao*(k==0||k==3?.22:1.);if(k==3)r=mix(vec3(dot(r,vec3(.3,.59,.11))),r,.35)*min(1.,.34/max(max(r.r,max(r.g,r.b)),1e-3))+vec3(.42,.40,.36)*smoothstep(.985,.996,dot(n,normalize(V+vec3(0.,.35,0.)+.35*cross(V,vec3(0.,1.,0.)))))*(1.-dim);   // a wet eye shows the lamps as one point
 
  if(on(10.)){float w=pow(1.-max(dot(n,V),0.),2.6);r+=mix(vec3(.80,.68,.52),vec3(.22,.55,.62),hero)*w*(.35+.65*smoothstep(-.3,.7,n.y))*mix(smoothstep(.2,1.3,Q.y),smoothstep(-.1,.4,Q.y)*(1.3-.3*smoothstep(.8,1.1,Q.y)),hero)*(1.-dim)*(k==7?.35:k==0?.5:1.)*(s.b*1.1+.07)*mix(1.,1.9,hero);}   // the lamps of the street behind them draw the edge
  if(face&&k==0)r*=mix(.30,1.,smoothstep(-.55,.25,n.y+.35*(s.n.y-n.y)));   // the lamps hang above: under brow, nose and chin it is dark
