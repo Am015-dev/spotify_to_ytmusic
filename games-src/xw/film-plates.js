@@ -184,7 +184,7 @@
   X.plateMat = (m, u, k) => { u.uK = { value: k }; m.onBeforeCompile = sh => { Object.assign(sh.uniforms, u);
       sh.vertexShader = 'attribute vec4 aM,aE,aP;varying vec4 vM,vE,vP;varying vec3 vO;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvM=aM;vE=aE;vP=aP;vO=position;');
       const Ps = n => !X.pass || X.pass(n) ? '1.' : '0.'; sh.fragmentShader = `#define NZ(v) ${Ps(2) === '1.' ? '(v)' : '.5'}
-uniform vec3 uSide,uGlow,uDanger;uniform float uPow,uHot,uMet,uRim,uK,uCard,uNk;uniform vec4 uHit[3];varying vec4 vM,vE,vP;varying vec3 vO;vec3 fTilt;float fBurn,fBare,fEmb,fDirt,fShine,fSoot;
+uniform vec3 uSide,uGlow,uDanger,uTint;uniform float uPow,uHot,uMet,uRim,uK,uCard,uNk;uniform vec4 uHit[3];varying vec4 vM,vE,vP;varying vec3 vO;vec3 fTilt;float fBurn,fBare,fEmb,fDirt,fShine,fSoot;
         float h3(vec3 p){p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}
         float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}\n` + sh.fragmentShader
         .replace('#include <color_fragment>', `
@@ -197,7 +197,7 @@ uniform vec3 uSide,uGlow,uDanger;uniform float uPow,uHot,uMet,uRim,uK,uCard,uNk;
         // rivets along the rim
         float al=hs.x-abs(l.x)<hs.y-abs(l.y)?l.y:l.x,rv=length(vec2((fract(al/.042)-.5)*.042,d-.014)),rf=(1.-smoothstep(.0022,.005,fw))*flat1*step(.07,min(hs.x,hs.y)),riv=(1.-smoothstep(.0034,.0034+fw,rv))*rf,rvr=(1.-smoothstep(.005,.0085,rv))*rf;
         float small=clamp(min(hs.x,hs.y)/.09,.12,1.),paint=steel*(1.-smoothstep(.72,.8,vM.y)),rim=max(vM.z,(1.-smoothstep(0.,.035*small,d))*.55*flat1);
-        float afar=smoothstep(.022,.05,fw);vec3 sc=mix(mix(vec3(dot(uSide,vec3(.33))),uSide,.80)*.62+vec3(.004,.008,.012),uSide*.80,afar),vc=mix(vColor,vec3(dot(vColor,vec3(.25,.6,.15)))*vec3(1.10,1.02,.94),.8*uCard)/* the steel of the card is grey, not blue */,c=mix(vc,sc*vColor*(1.+.35*uCard),vM.w);c*=mix(1.,.82+.32*id,flat1*mix(1.,.7,vM.w)*(1.-.5*afar));float worn=smoothstep(.34,.66,n3(q*vec3(2.2,3.4,3.4)+40.));c*=.70+.60*mix(a1,a2,.4);c=mix(c,c*.6+vec3(.018,.022,.028),.55*smoothstep(.45,.75,a2*.6+a1*.4)*(1.-afar)*(1.-.75*vM.w));c*=1.+(a3-.5)*.34+(a5-.5)*.30*fine;c*=1.-.32*smoothstep(.52,.80,n3(vec3(q.x*2.2,q.yz*24.)+a2*1.6))*mid*steel;
+        float afar=smoothstep(.022,.05,fw);vec3 sc=mix(mix(vec3(dot(uSide,vec3(.33))),uSide,.80)*.62+vec3(.004,.008,.012),uSide*.80,afar),vc=mix(vColor,vec3(dot(vColor,vec3(.25,.6,.15)))*vec3(1.10,1.02,.94),.8*uCard)/* the steel of the card is grey, not blue */,c=mix(vc*uTint*1.25/* whose ship it is shows in its steel */,sc*vColor*(1.+.35*uCard),vM.w);c*=mix(1.,.82+.32*id,flat1*mix(1.,.7,vM.w)*(1.-.5*afar));float worn=smoothstep(.34,.66,n3(q*vec3(2.2,3.4,3.4)+40.));c*=.70+.60*mix(a1,a2,.4);c=mix(c,c*.6+vec3(.018,.022,.028),.55*smoothstep(.45,.75,a2*.6+a1*.4)*(1.-afar)*(1.-.75*vM.w));c*=1.+(a3-.5)*.34+(a5-.5)*.30*fine;c*=1.-.32*smoothstep(.52,.80,n3(vec3(q.x*2.2,q.yz*24.)+a2*1.6))*mid*steel;
         c=mix(c,vec3(dot(c,vec3(.3,.6,.1)))*vec3(1.,1.,1.),.25*a1*(1.-vM.w));
         // dirt: in the seams, and drawn out along the flight
         fDirt=clamp(smoothstep(.42,.70,drag*.68+a2*.34)*.85+.55*(1.-smoothstep(0.,.045,d))*flat1*(.4+a2)+.4*(1.-steel*.0)*smoothstep(.62,.9,a1),0.,1.)*steel*(1.-.22*vM.w);
@@ -218,7 +218,7 @@ uniform vec3 uSide,uGlow,uDanger;uniform float uPow,uHot,uMet,uRim,uK,uCard,uNk;
         .replace('#include <metalnessmap_fragment>', 'float metalnessFactor=uMet*mix(vM.y,1.,fBare)*(1.-.35*fDirt)*(1.-.8*max(fSoot,fBurn));' + (Ps(4) === '1.' ? '' : 'metalnessFactor=.3;'))
         .replace('#include <emissivemap_fragment>', `
         totalEmissiveRadiance+=uGlow*vE.x*uPow*steel*(.10+1.6*diffuseColor.g/(diffuseColor.g+.12))*.36;
-        if(vE.w>1.5){float gf=1.-abs(dot(normal,normalize(vViewPosition)));totalEmissiveRadiance+=vec3(.003,.009,.013)+vec3(.07,.15,.20)*pow(gf,3.)+vec3(.012,.03,.04)*smoothstep(.35,.62,n3(vec3(q.x*3.-q.z*4.,q.y*2.,3.)));}
+        if(vE.w>1.5){float gf=1.-abs(dot(normal,normalize(vViewPosition)));totalEmissiveRadiance+=vec3(.003,.009,.013)+vec3(.07,.15,.20)*pow(gf,3.)+vec3(.012,.03,.04)*smoothstep(.35,.62,n3(vec3(q.x*3.-q.z*4.,q.y*2.,3.)));{/* the sky in the glass: the bright line of the world's edge, blue below, dark above */vec3 wr=(vec4(reflect(-normalize(vViewPosition),normal),0.)*viewMatrix).xyz;totalEmissiveRadiance+=uNk*(.25+.75*gf)*(vec3(.30,.55,1.)*exp(-abs(wr.y-.10)*9.)*1.1+vec3(.02,.07,.20)*smoothstep(.1,-.5,wr.y)+vec3(1.,.8,.55)*pow(max(0.,dot(normalize(wr),normalize(vec3(-.5,.12,-.85)))),60.)*2.5);}}
         if(vE.w>.5&&vE.w<1.5)totalEmissiveRadiance+=mix(uGlow,vec3(1.),.6*smoothstep(.2,1.,vM.x))*(.62+2.78*vM.x)*uPow*(1.-.68*uNk);
         #if NUM_DIR_LIGHTS > 0
         {float sl=dot(normal,directionalLights[0].direction),e1=1.-abs(dot(normal,normalize(vViewPosition)));totalEmissiveRadiance+=diffuseColor.rgb*vec3(.075,.10,.145)*(1.-smoothstep(-.3,.4,sl))*steel*(1.-fBurn);totalEmissiveRadiance+=mix(uGlow,vec3(.6,.8,1.),.45)*uRim*(1.+1.6*smoothstep(.022,.05,fw))*(1.-smoothstep(-.1,.35,sl))*(smoothstep(.55,1.,e1)*1.3+.10*vM.z)*steel*(.3+.7*diffuseColor.g/(diffuseColor.g+.06))*(1.-fBurn);}

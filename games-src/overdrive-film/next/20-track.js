@@ -6,7 +6,7 @@ const PLC = new URLSearchParams(location.search).get('places') !== '0';   // 82-
 const TK = FILM.track = { g: null, set: null, st: {}, u: { uTk: { value: 0 }, uMe: { value: new THREE.Vector3() }, uAmp: { value: matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 1 } } };
 const C = { red: 0xd01712, wht: 0xf2efe6, yel: 0xffc20a, blu: 0x1668c4, sky: 0x4fa8e0, grn: 0x2f9a35, lime: 0x8cc21f, org: 0xf07018, blk: 0x1d1e24, dk: 0x3f434b, gry: 0x9aa0a6, tan: 0xd8b878, crm: 0xf0dcae, brn: 0x74421f, mar: 0xf1e8d2, pnk: 0xe8609f, pur: 0x7440b8, trq: 0x14a8a0 };
 /* one set per circuit: wall colours, facades, tarmac, lawn, crowd, weather, words */
-const FRA = { road: '#70747b', lawn: '#57a53a', fac: [0xe8c98c, 0xc9563c, 0x5fa3cf, 0xf0e8d6, 0xe39a3c, 0x7fb35a, 0xd9d2c2, 0x4c86b8] };
+const FRA = { road: '#70747b', lawn: '#66803c', fac: [0xe8c98c, 0xc9563c, 0x5fa3cf, 0xf0e8d6, 0xe39a3c, 0x7fb35a, 0xd9d2c2, 0x4c86b8] };
 const SETS = {
   grand: { ...FRA, wall: ['#d01712', '#f4f1e8'], air: 'confetti', trees: [C.grn, C.lime] },
   hafen: { ...FRA, wall: ['#1668c4', '#f4f1e8'], air: 'gulls', trees: [C.grn, C.lime], fac: [0xc9563c, 0xb8482f, 0xe8c98c, 0x4c86b8, 0xd9d2c2, 0xe39a3c] },
@@ -185,6 +185,7 @@ function clearView(p, r) { /* houses on the landmark's ground and in the sight l
 /* the game's half-lap gate has its crossbar at 6 m, where the camera flies: it stood across the road as a red beam. Raised by 5 m, the posts stay on the ground. */
 function liftGate() { const m = typeof A2 !== 'undefined' && A2.race; if (!m || m.userData.tkLift) return; m.userData.tkLift = 1; const f = frameAt(TF, TF.L / 2, mkF()), a = m.geometry.attributes.position, h = Math.hypot(f.t.x, f.t.z);
   for (let i = 0; i < a.count; i++) if (a.getY(i) - f.p.y > 5.5 && Math.abs((a.getX(i) - f.p.x) * f.t.x + (a.getZ(i) - f.p.z) * f.t.z) / h < 2) a.setY(i, a.getY(i) + 5); a.needsUpdate = true; m.geometry.computeBoundingSphere(); }
+TK.men = { man: G.man, man1: G.man1, man2: G.man2, man3: G.man3, man4: G.man4 }; TK.cloth = CLOTH;   // for the people at the walls, 45-race-town.js
 TK.tools = { corners, at, sideFree, groundY, wallTop, isOpen }; TK.sets = SETS; TK.lawnPic = lawnPic;   // sets: 42-built-races.js adds one per built track
    // for 82-places.js
 function dressWorld() { const S0 = SETS[TRK.id]; if (!S0 || !WORLD) return; if (TK.g && TK.g.parent === WORLD) return; const t0 = performance.now(), rnd = mul(TRK.id.charCodeAt(1) * 131 + TRK.id.length), root = TK.g = new THREE.Group(), mat = plastic(), K = Kit(), P = Boards(); root.name = 'film-track'; TK.set = S0; TK.mat = mat; TK.spin = []; HID.length = 0;
