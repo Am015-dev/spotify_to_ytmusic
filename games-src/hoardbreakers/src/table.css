@@ -192,7 +192,7 @@ img{display:block;pointer-events:none}[hidden]{display:none!important}
 #dun img{object-fit:contain}
 /* what the cards put on the table: tiles to choose, tacks and thorns, fire ball, eye, carpet, the hours */
 body:has(.spot) .mark{pointer-events:none}.spot{position:absolute;width:400px;height:400px;z-index:41;border-radius:14px;background:rgba(248,218,134,.2);box-shadow:inset 0 0 0 9px rgba(248,218,134,.9),0 0 30px rgba(248,218,134,.4);animation:spot 1.6s infinite alternate}@keyframes spot{to{background:rgba(248,218,134,.38)}}.spot:hover,.spot:focus-visible{background:rgba(248,218,134,.45)}
-.cell.may{z-index:44}.cell.may:before{background:rgba(248,218,134,.34);box-shadow:inset 0 0 0 5px #f8da86}
+.cell.pick:before{background:rgba(248,218,134,.6);box-shadow:inset 0 0 0 6px #f8da86}.cell.may{z-index:44}.cell.may:before{background:rgba(248,218,134,.34);box-shadow:inset 0 0 0 5px #f8da86}
 .tk{position:absolute;width:100px;height:100px;z-index:39;pointer-events:none}.tk img{width:92px;height:92px;margin:4px}
 .pawn{position:absolute;z-index:43;width:130px;height:130px}.pawn.fire{width:150px;height:150px}.pawn img{width:100%;height:100%;filter:drop-shadow(0 8px 5px rgba(8,5,24,.45))}.pawn b{position:absolute;right:4px;bottom:4px;min-width:46px;height:46px;border-radius:50%;background:#2e1f30;color:#fbf4e4;font-size:32px;line-height:46px;text-align:center}
 .mark.own.carpet{z-index:36}.mark.own.carpet .v{left:-120px;top:-130px;width:320px}
