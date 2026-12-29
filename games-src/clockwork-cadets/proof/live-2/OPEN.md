@@ -1,4 +1,4 @@
-# Open after 29 Dec 04:12 (start here)
+# Open after 29 Dec 04:17 (start here)
 ## From the list, word for word
 1. **"suits read as toys at 45 points: near camera for the watched moments (move, push, bite), fewer and larger plates for the wide view."**
    Tried: near camera, larger plates, scanned tin, dirt in joints, longer legs, smaller heads, hands, ribbed wings. Judges still name wind-up keys, round bodies, thin or stubby legs, clean even colours.
@@ -14,3 +14,4 @@
 7. Saw: trail like white puffs, the struck beetle hidden. Heart: a smooth sticker in a detailed cage.
 8. While I am covering the one who acts I go glassy; the camera tries both sides first, but in that push neither was free.
 9. Not measured: speed on a real phone.
+10. `qa/hunt.cjs`, 1 of 2 last runs: slot "52replaces" in mission 3, press does nothing seen. Not explained.

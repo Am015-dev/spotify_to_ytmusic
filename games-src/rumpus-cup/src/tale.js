@@ -40,7 +40,7 @@
         const sum = e.cards.length > 1 ? e.cards.map(c => c.sum).join(' + ') + ' = ' + e.got : String(e.got); const who = n(e.cards[e.cards.length - 1].c); return `${who}${e.cards.length > 1 ? ' joins' : ''}: ${sum} against ${e.need}. ${e.won ? 'Enough!' : 'Not enough.'}${P.length ? ' (' + P.join(', ') + ')' : own.length && !e.won && e.cards.length === 1 ? ' (On the raft: ' + own.join(', ') + ')' : ''}`; }
       case 'knock': return '';
       case 'raft': { let k = i; while (k && ev[k].e !== 'knock') k--; const q = ev[k]; return q.e === 'knock' ? `${me ? 'Your ' : ''}${x} knocks ${n(q.c)} off, ${q.got} against ${q.need}, and holds ${e.holds}.` : `${my} ${x} takes the raft and holds ${e.holds}.`; };
-      case 'bench': { const T = at(ev, i, n), B = T.bench[e.side], g = B.find(b => b.n === n(e.c)); return e.why === 'pushed' || g.c.length < 2 ? `${x} sits down: ${B.length} of 6 seats taken.` : `${x} shares a seat with its double: still ${B.length} of 6.`; }
+      case 'bench': { const T = at(ev, i, n), B = T.bench[e.side], g = B.find(b => b.n === n(e.c)); return e.why === 'pushed' || g.c.length < 2 ? `${x} sits down: ${B.length} of 6 seats taken${B.length > 4 ? '. A seventh name loses' : ''}.` : `${x} shares a seat with its double: still ${B.length} of 6.`; }
       case 'nobench': return `No seat left for ${x}: six other names sit there.`;
       case 'home': return `${my} ${x} goes home${e.by != null && e.by !== e.c ? ` (${n(e.by)})` : ''}.`;
       case 'lift': return `${my} ${x} goes from the bench back on the deck.`;

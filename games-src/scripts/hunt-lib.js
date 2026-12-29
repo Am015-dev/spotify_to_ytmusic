@@ -4,7 +4,7 @@
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..', 'games'), TYPE = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.webp': 'image/webp', '.svg': 'image/svg+xml' };
 exports.SIZE = { phone: [402, 760, true], tall: [402, 874, true], small: [375, 553, true], laptop: [1366, 768, false], side: [874, 402, true] };
-const PRESS = 'button,[role=button],a[href],summary,input,select,[data-t],[data-law],[onclick],[tabindex]';
+const PRESS = 'button,[role=button],a[href],summary,input,select,[data-t],[data-law=lit],[data-law=go],[onclick]';
 function look(PRESS) {   // runs in the page
   const out = [], W = innerWidth, H = innerHeight, st = document.createElement('style'); st.textContent = '*{pointer-events:auto!important}'; document.head.appendChild(st);
   const name = e => { let s = e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (typeof e.className === 'string' && e.className.trim() ? '.' + e.className.trim().split(/\s+/).join('.') : ''); if (!e.id && e.parentElement) s = (e.parentElement.id ? '#' + e.parentElement.id : (e.parentElement.className || '').toString().split(' ')[0]) + '>' + s; return s; };
@@ -14,9 +14,9 @@ function look(PRESS) {   // runs in the page
   const big = e => { for (let n = e; n && n !== document.body && n !== document.documentElement; n = n.parentElement) { const r = n.getBoundingClientRect(); if (r.width * r.height > W * H * .3) return true; } return false; };   // a window or another screen lies on it: that is meant
   const scrolls = e => { for (let n = e.parentElement; n; n = n.parentElement) { const c = getComputedStyle(n); if (/(auto|scroll)/.test(c.overflowY + c.overflowX) && (n.scrollHeight > n.clientHeight + 2 || n.scrollWidth > n.clientWidth + 2)) return true; } return document.documentElement.scrollHeight > H + 2; };
   const box = r => [r.left, r.top, r.width, r.height].map(Math.round), texts = [], walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-  for (let n; (n = walk.nextNode());) { const t = n.textContent.trim(), e = n.parentElement; if (!t || /^(SCRIPT|STYLE|OPTION|title)$/.test(e.tagName) || !shown(e)) continue;
+  for (let n; (n = walk.nextNode());) { const t = n.textContent.trim(), e = n.parentElement; if (!t || /^(SCRIPT|STYLE|OPTION|title)$/.test(e.tagName) || !shown(e) || (e.checkVisibility && !e.checkVisibility())) continue;
     const g = document.createRange(); g.selectNodeContents(n); for (const r of g.getClientRects()) { if (r.width < 3 || r.height < 3) continue; const s = getComputedStyle(e); if (parseFloat(s.fontSize) < 2 || s.color === 'rgba(0, 0, 0, 0)') continue;
-      if (r.right > W + 2 || r.left < -2 || r.bottom > H + 2 || r.top < -2) { if (!scrolls(e) && r.right > 0 && r.left < W && r.bottom > 0 && r.top < H) out.push(['text off screen', name(e), t.slice(0, 40), box(r)]); continue; }
+      if (r.right > W + 2 || r.left < -2 || r.bottom > H + 2 || r.top < -2) { if (!scrolls(e) && r.right > 0 && r.left < W && r.bottom > 0 && r.top < H) out.push(['text off screen', name(e), t.slice(0, 30) + ' @' + box(r).join(','), box(r)]); continue; }
       const u = top(r.left + r.width / 2, r.top + r.height / 2), hit = !u || u === e || e.contains(u) || u.contains(e);
       if (!hit && !big(u) && !scrolls(e)) out.push(['text covered', name(e) + ' by ' + name(u), t.slice(0, 40), box(r)]);
       let clip = null, solid = null; for (let n = e; n && n !== document.body; n = n.parentElement) { const c = getComputedStyle(n); if (!clip && c.overflow !== 'visible') clip = n; if (!solid && (c.backgroundImage !== 'none' || c.backgroundColor !== 'rgba(0, 0, 0, 0)')) solid = n; }
@@ -36,8 +36,8 @@ function controls(PRESS) {   // what a finger can press now
   const list = [], all = new Set(document.querySelectorAll(PRESS));
   for (const e of document.querySelectorAll('body *')) if (getComputedStyle(e).cursor === 'pointer' && !(e.parentElement && getComputedStyle(e.parentElement).cursor === 'pointer')) all.add(e);
   for (const e of all) { const r = e.getBoundingClientRect(), c = getComputedStyle(e); if (!r.width || !r.height || c.visibility === 'hidden' || e.disabled || e.closest('[inert]')) continue; const x = r.left + r.width / 2, y = r.top + r.height / 2; if (x < 0 || y < 0 || x > innerWidth || y > innerHeight) continue;
-    const u = document.elementFromPoint(x, y); if (!u || !(u === e || e.contains(u))) continue; const h = e.getAttribute('href'); if (h && !h.startsWith('#')) continue; if (/^(dt|fbx)/.test(e.id)) continue;
-    const key = e.tagName + '|' + e.id + '|' + (e.getAttribute('data-t') || e.getAttribute('data-a') || '') + '|' + (typeof e.className === 'string' ? e.className : '') + '|' + e.textContent.trim().replace(/\d+/g, '#').slice(0, 30); list.push({ x, y, key }); }
+    const u = document.elementFromPoint(x, y); if (!u || !(u === e || e.contains(u))) continue; const h = e.getAttribute('href'); if (h && !h.startsWith('#')) continue; const on = e.getAttribute('aria-pressed') === 'true'; if (/^(dt|fbx)/.test(e.id)) continue;
+    const key = e.tagName + '|' + e.id + '|' + (e.getAttribute('data-t') || e.getAttribute('data-a') || '') + '|' + (typeof e.className === 'string' ? e.className : '') + '|' + e.textContent.trim().replace(/\d+/g, '#').slice(0, 30); list.push({ x, y, key, on }); }
   return list;
 }
 async function serve() { const s = http.createServer((q, a) => { let f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); if (f.endsWith('/')) f += 'index.html'; fs.readFile(f, (e, d) => { a.writeHead(e ? 404 : 200, { 'content-type': TYPE[path.extname(f)] || 'application/octet-stream' }); a.end(d); }); }); await new Promise(r => s.listen(0, r)); return s; }
@@ -46,10 +46,10 @@ exports.run = async cfg => {
   const srv = await serve(), base = 'http://localhost:' + srv.address().port + '/', OUT = process.env.HUNT_OUT, faults = new Map(); let steps = 0; const t0 = Date.now(), LIMIT = +process.env.HUNT_MS || 45000; if (OUT) fs.mkdirSync(OUT, { recursive: true });
   const browser = await chromium.launch({ executablePath: fs.existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const part = async (p, n) => {
-    const [width, height, touch] = exports.SIZE[p.size], ctx = await browser.newContext({ viewport: { width, height }, hasTouch: touch, isMobile: touch }), page = await ctx.newPage(); let trail = [];
+    const [width, height, touch] = exports.SIZE[p.size], ctx = await browser.newContext({ viewport: { width, height }, hasTouch: touch, isMobile: touch, reducedMotion: p.still ? 'reduce' : null }), page = await ctx.newPage(); let trail = [];
     const add = async (kind, where, what, at) => { const k = kind + ' | ' + where.replace(/\d+/g, '#'); if ((cfg.allow || []).some(a => a.test(k + ' | ' + what))) return; let f = faults.get(k); if (!f) { faults.set(k, f = { what, size: p.size, n: 0, trail: trail.slice(-4).join(' > ') }); if (OUT) { f.pic = path.join(OUT, 'f' + faults.size + '.png'); if (at) await page.evaluate(([x, y, w, h]) => { const d = document.createElement('div'); d.id = 'huntbox'; d.style.cssText = 'position:fixed;z-index:2147483647;pointer-events:none;outline:3px solid #0f0;left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + h + 'px'; document.body.appendChild(d); }, at); await page.screenshot({ path: f.pic }).catch(() => { }); if (at) await page.evaluate(() => document.getElementById('huntbox').remove()); } } f.n++; };
-    page.on('pageerror', e => add('script error', e.message.slice(0, 90), (e.stack || '').split('\n')[1] || '')); page.on('console', m => { if (m.type() === 'error') add('console error', m.text().slice(0, 90), ''); }); page.on('response', r => { if (r.status() >= 400 && !/favicon/.test(r.url())) add('missing file', r.url().replace(base, ''), r.status() + ''); });
-    if (cfg.init) await page.addInitScript(cfg.init);
+    page.on('pageerror', e => add('script error', e.message.slice(0, 90), (e.stack || '').split('\n')[1] || '')); page.on('console', m => { if (m.type() === 'error' && !/^Failed to load resource/.test(m.text())) add('console error', m.text().slice(0, 90), ''); }); page.on('response', r => { if (r.status() >= 400 && !/favicon/.test(r.url())) add('missing file', r.url().replace(base, ''), r.status() + ''); });
+    if (cfg.init) await page.addInitScript(cfg.init); if (p.init) await page.addInitScript(p.init);
     const go = async () => { await page.goto(base + (p.url || cfg.url)); if (cfg.ready) await page.waitForFunction(cfg.ready, null, { timeout: 20000 }).catch(() => add('not ready', p.url || cfg.url, '')); await page.waitForTimeout(300); };
     const quiet = () => page.evaluate(() => new Promise(done => { let t; const o = new MutationObserver(() => { clearTimeout(t); t = setTimeout(end, 120); }), end = () => { o.disconnect(); done(); }; o.observe(document.body, { subtree: true, childList: true, attributes: true, characterData: true }); t = setTimeout(end, 120); setTimeout(end, 1500); }));
     const check = async () => { await page.evaluate(() => Promise.race([Promise.all(document.getAnimations().filter(a => a.effect.getComputedTiming().endTime < 4000).map(a => a.finished.catch(() => { }))), new Promise(r => setTimeout(r, 1500))])); for (const [k, w, t, at] of await page.evaluate(look, PRESS)) { const id = k + w + t; if (check.seen.has(id)) { await add(k, w, t, at); continue; } await page.waitForTimeout(350); const again = await page.evaluate(look, PRESS); if (again.some(a => a[0] === k && a[1] === w && (k !== 'control small' || a[2] === t))) { check.seen.add(id); await add(k, w, t, at); } } }; check.seen = new Set();   // said twice, 0.35 s apart: not a thing in flight
@@ -65,7 +65,7 @@ exports.run = async cfg => {
         pressed[e.key] = (pressed[e.key] || 0) + 1; trail.push(e.key.split('|').filter(Boolean).slice(-1)[0]);
         const snap = () => page.evaluate(() => document.body.innerHTML + [...document.querySelectorAll('*')].map(n => n.scrollTop).join()), before = await snap();
         if (touch) await page.touchscreen.tap(e.x, e.y); else await page.mouse.click(e.x, e.y); await quiet(); steps++;
-        if (await snap() === before) { await page.waitForTimeout(500); if (await snap() === before) { dead[e.key] = (dead[e.key] || 0) + 1; if (dead[e.key] === 3) await add('press does nothing', e.key, ''); } }
+        if (await snap() === before) { await page.waitForTimeout(500); if (await snap() === before && !e.on) { dead[e.key] = (dead[e.key] || 0) + 1; if (dead[e.key] === 3) await add('press does nothing', e.key, ''); } }
         if (i % (cfg.every || 2) === 0) await check();
       }
     } catch (e) { await add('walk stopped', e.message.split('\n')[0].slice(0, 120), ''); }

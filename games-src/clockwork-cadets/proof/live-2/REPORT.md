@@ -1,4 +1,4 @@
-# Clockwork Cadets, judges' faults (29 Dec, 02:53 to 04:12): look NOT PASSED, 6 of 8 lines ticked
+# Clockwork Cadets, judges' faults (29 Dec, 02:53 to 04:17): look NOT PASSED, 6 of 8 lines ticked
 1. **Still wrong, largest first:** beside real games the suits are picked out as home made at once (wind-up keys, round bodies, clean even colours, worst from far); the cart with the heart shows no weight; the last two judges give the movement 5 of 10. Both lines stand in `OPEN.md` with the next way.
 2. **Marks, wanted 7** (ten fresh judges of the pictures, each once, and two of the movement alone): what to do 4 to 5, tell apart 4 to 6, world 4 to 5, play on 4 to 5, look 3 to 5. The last full judge: 5, 5, 5, 5, look 3. The look before this job was 3.
 3. **Not on my list, but named by all who saw them:** a crowded turn puts Fenja, heart and me in one column (`many.jpg`, nine judges), and the six cards of the first pick have no names (ten judges). Both are in `OPEN.md`.
@@ -16,8 +16,8 @@
 | 7 biter at the edge | ticked | biter or prey nearer than 40 points to the edge: 1 of 8 -> 0 of 8 (game 7), 0 of 4 before and after (game 5); it jumps at its prey, sparks where it bites. A second beetle behind it can confuse |
 | 8 no weight | **open** | walk: knees and ankles, the standing foot slides 13 cm a space (before 116), hips sink 23 cm; judges: "some weight", no clear slide. Pusher "some", cart "no" |
 
-## Tests on the last code
-First game won by real taps at 402x724, 402x670 and 1366x768 (these runs do not draw). In one run with many browsers side by side the two phone sizes hit their 50 s limit unfinished; alone they won in 25 and 27 s. All 11 missions open and draw, night safety 11 of 11. `ui-test.js` and `spaces-test.js` passed one step earlier, before the cart's wheels and the last movement change. Rules not touched, 160 of 160. Missions 2 to 10 were not played. Four suits, drawn again, take about 0.8 s at the start here.
+## Tests on the last code (merged with the other worker's hunt)
+First game won by real taps at 402x724, 402x670 and 1366x768 (these runs do not draw). All 11 missions open and draw. `ui-test.js`, `spaces-test.js` and night safety passed on the merged code, before the last two corrections to the place of names. `qa/hunt.cjs`: my taller suits had pushed "You" onto the step bar and a floor word, both repaired; then one run all green, the next with one red press on a slot (mission 3), not explained. Rules not touched, 160 of 160. Missions 2 to 10 were pressed through by the robot, not played to an end. Earlier, with many browsers side by side, the two phone sizes once hit their 50 s limit; alone they won in 25 and 27 s. The look starts in about 0.8 s here.
 
 ## PICTURES
 bite-before-after.jpg | the same bite, before and now | heart and I are cut off at the lower left, a second beetle stands behind the sparks
