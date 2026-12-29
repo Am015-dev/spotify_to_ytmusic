@@ -1,0 +1,10 @@
+BINDING, read first: games-src/orch/WORKER-PLAYBOOK.md (15 rules; without its table in your report the work is not accepted).
+
+First: git fetch origin alex/brave-carson-rbpmlk && git merge. Your prompt names ONE job. Everything in games-src/orch/briefs/look-real.md holds (method, limits, what is never touched, pass conditions, hand-in in proof/real-2/), with these changes:
+- MARKS by the scale at the top of games-src/JUDGE.md (owner, 29 Dec 01:02: "way too nice, they are below 2, we live in 2027"). Beside ours always: a real game (look-refs.py load ... top: G6-evening-car, G6-night-neon-men for light) and the taxi or space example.
+- Read the report of the round before (proof/real/REPORT.md). The same difference was named twice there: go the OTHER WAY it names.
+- One picture first, phone 402x874. First sheet within 20 minutes. At most 3 rounds.
+JOBS
+- NEBULA 2 (games-src/xw): "still, nothing lights anything else". Every engine, shot and hit is a lamp that falls on hulls, rocks and dust; ships drift, breathe, turn in place in the planning turn; far battle flashes behind; one big thing in the picture (a broken cruiser after the space example) that gives size; rocks with real faults and bodies instead of torn foil; the enemy never over a rock in the first picture. Name plates off the ships.
+- REDLINE 2 (games-src/redline-rally): "the world beside the car": people, boats, bushes and hills are simple shapes. Low chase camera at 1 m behind my car also in the rival's window; grandstand of hundreds as lit silhouettes with phones and flags that move, real sails and hulls, barriers with adverts of our own, rubber on a DRY road, sparks and brake glow; the flat cartoon panels get dark glass and one text each. "What to do" must not get worse than 7.
+- CADETS 2 (games-src/clockwork-cadets/night): on the phone I, the heart and my partner melt into one clump, beetles cannot be counted. Lower side view on the phone so that figures stand against the light and not on the floor; one strong rim colour a player; beetles with one glowing eye each and gaps; card names not over the pictures. Wear in few large places, not even speckle.
