@@ -32,7 +32,7 @@ const check = (name, ok, got) => { if (!ok) fails++; console.log(ok ? 'ok' : 'FA
     await p.waitForTimeout(800);
     const btn = await p.evaluate(() => [...document.querySelectorAll('#react button, #acts button')].map(e => e.textContent));
     check(W + ' "1 further" shows its heat', btn.some(x => /1 further.*heat|1 further.*spin/.test(x)), btn);
-    check(W + ' Boost shows what the corner may take', btn.some(x => /Boost.*(corner up to|may spin)/.test(x)), btn); await shot('prices');
+    check(W + ' Boost shows what the corner may take', btn.some(x => /Boost.*(corner up to|may spin|would spin)/.test(x)), btn); await shot('prices');
     // 5: place numbers at the rivals
     const rk = await p.evaluate(() => [...document.querySelectorAll(innerWidth < 900 ? '.rf:not(.mine) em' : '.rm .rk')].filter(e => e.getBoundingClientRect().width > 0 && /\d/.test(e.textContent)).length);
     check(W + ' every rival shows a place number', rk === 3, rk);

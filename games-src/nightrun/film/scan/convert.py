@@ -6,10 +6,10 @@ from PIL import Image
 from fbx import bodies
 src, name = sys.argv[1:3]; SIZE = 1024; here = os.path.dirname(os.path.abspath(__file__)) + '/data/'; os.makedirs(here, exist_ok=True)
 A = lambda *v: np.array(v, float); nrm = lambda v: v / np.linalg.norm(v); G = np.array([[0, 0, 1], [0, 1, 0], [-1, 0, 0.]]) * .01   # centimetres, z ahead -> metres, x ahead
-ms, par = bodies(next(f for f in glob.glob(src + '/Export/*.fbx') if 'facial' not in f)); m = max(ms, key=lambda q: len(q['v'])); import wear as KAI; KAI.solid(m); L = {k: G @ q[0][:3, 3] for k, q in m['bones'].items()}
+ms, par = bodies(next(f for f in glob.glob(src + '/Export/*.fbx') if 'facial' not in f)); m = max(ms, key=lambda q: len(q['v'])); import wear as KAI; MAN = KAI.WHO[name]; KIT = MAN.get('kit'); KAI.solid(m, ('helmet', 'equipment') if KIT else ()); L = {k: G @ q[0][:3, 3] for k, q in m['bones'].items()}
 F = next(iter(m['bones'].values()))[1]; V = (np.c_[m['v'], np.ones(len(m['v']))] @ F.T)[:, :3] @ G.T; R3 = F[:3, :3]; N = m['n'] @ np.linalg.inv(R3) @ G.T; N /= np.linalg.norm(N, axis=1)[:, None] + 1e-9
-MAN = KAI.WHO[name]
-V = KAI.face(src, m, V, G, L['Bip01 Head'], MAN); LOOKS = KAI.looks(m, V, L); wide = A(MAN.get('wide', 1), 1, MAN.get('wide', 1)); V = V * wide; L = {k: q * wide for k, q in L.items()}; print({k[6:]: q.round(3).tolist() for k, q in L.items() if k[6:] in ('MJaw', 'Head')})
+V = V if KIT else KAI.face(src, m, V, G, L['Bip01 Head'], MAN); LOOKS = np.zeros((2, len(V), 3)) if KIT else KAI.looks(m, V, L); LEFT = KAI.kit_uv(m) if KIT else np.array(['head' in q for q in m['mats']])[m['mat']]   # LEFT: what has its place on the left half of the map
+wide = A(MAN.get('wide', 1), 1, MAN.get('wide', 1)); V = V * wide; L = {k: q * wide for k, q in L.items()}; print({k[6:]: q.round(3).tolist() for k, q in L.items() if k[6:] in ('MJaw', 'Head')})
 j = lambda s: L['Bip01 ' + s]; a = A(0, -.766, .643); a = nrm(a)
 def turn(ax, t): ax = nrm(ax); K = np.array([[0, -ax[2], ax[1]], [ax[2], 0, -ax[0]], [-ax[1], ax[0], 0]]); return np.eye(3) + np.sin(t) * K + (1 - np.cos(t)) * K @ K
 def bring(u, w): u, w = nrm(u), nrm(w); c = np.cross(u, w); s = np.linalg.norm(c); return np.eye(3) if s < 1e-6 else turn(c, np.arctan2(s, u @ w))
@@ -48,22 +48,21 @@ for b, (_, _, ix, w) in m['bones'].items():
     R, p, q = M[b]; P[ix] += w[:, None] * ((V[ix] - p) @ R.T + q); T3[ix] += w[:, None, None] * R; sw[ix] += w
     for i, k in to18(b).items(): W18[ix, i] += w * k
 assert sw.min() > .5, 'a point without a bone'; P /= sw[:, None]; W18 /= sw[:, None]
-P = KAI.tuck(P, W18, rig)
-c = m['tri'].ravel(); I = m['idx'][c]; head = np.repeat(np.array(['head' in q for q in m['mats']])[m['mat']], 3); NN = np.einsum('nij,nj->ni', np.linalg.inv(T3[I]).transpose(0, 2, 1), N[c]); NN /= np.linalg.norm(NN, axis=1)[:, None]
+P = P if KIT else KAI.tuck(P, W18, rig)
+c = m['tri'].ravel(); I = m['idx'][c]; head = np.repeat(LEFT, 3); NN = np.einsum('nij,nj->ni', np.linalg.inv(T3[I]).transpose(0, 2, 1), N[c]); NN /= np.linalg.norm(NN, axis=1)[:, None]
 own = W18.argmax(1)[I].reshape(-1, 3); stuff = np.where(np.isin(own, (5, 8)).sum(1) > 1, 0, np.where(np.isin(own, (11, 14)).sum(1) > 1, 2, 1)); stuff = np.repeat(stuff, 3); stuff[head] = 0   # 0 skin 1 cloth 2 shoe 3 eye
 eye = np.isin(I, np.unique(np.r_[m['bones']['Bip01 REye'][2], m['bones']['Bip01 LEye'][2]])).reshape(-1, 3).all(1); stuff[np.repeat(eye, 3) & head] = 3
 # what a triangle is made of is read from the painted map: 4 leather 5 glove
-kc, kn, kb, kbn, kl, kind = KAI.paint(src, m, V, j, SIZE, MAN); ct = m['uv'][m['tri']].mean(1); kt = kind[((1 - ct[:, 1]) * SIZE).astype(int).clip(0, SIZE - 1), (ct[:, 0] * SIZE).astype(int).clip(0, SIZE - 1)]; stuff = np.where(head, stuff, np.repeat(kt, 3))
+kc, kn, kb, kbn, kl, kind, kindL = KAI.kit(src, m, V, SIZE) if KIT else KAI.paint(src, m, V, j, SIZE, MAN) + (None,); ct = m['uv'][m['tri']].mean(1); kt = kind[((1 - ct[:, 1]) * SIZE).astype(int).clip(0, SIZE - 1), (ct[:, 0] * SIZE).astype(int).clip(0, SIZE - 1)]; at2 = lambda K: K[((1 - ct[:, 1]) * SIZE).astype(int).clip(0, SIZE - 1), (ct[:, 0] * SIZE).astype(int).clip(0, SIZE - 1)]; stuff = np.where(head, np.where(stuff == 3, 3, np.repeat(at2(kindL), 3)) if KIT else stuff, np.repeat(kt, 3))
 uv = m['uv'][c]; uv = np.c_[np.clip(uv[:, 0], .001, .999) * .5 + np.where(head, 0, .5), 1 - uv[:, 1]]
 top = np.argsort(-W18[I], 1)[:, :3]; w = np.take_along_axis(W18[I], top, 1); w /= w.sum(1)[:, None]; w8 = np.round(w * 255).astype(int); w8[:, 0] = 255 - w8[:, 1] - w8[:, 2]
 rec = np.zeros(len(I), np.dtype([('p', '<i2', 3), ('n', 'i1', 3), ('s', 'u1'), ('uv', '<u2', 2), ('b', 'u1', 3), ('w', 'u1', 3), ('e', 'i1', (2, 3))])); rec['p'] = np.round(P[I] * 16000); rec['n'] = np.round(NN * 127); rec['s'] = stuff; rec['uv'] = np.round(np.clip(uv, 0, 1) * 65535); rec['b'] = top; rec['w'] = w8; rec['e'] = LOOKS[:, I].transpose(1, 0, 2)
 # rucksack, straps, pads, hair: made on this body by wear-gear.py (Blender)
-lh = np.zeros((SIZE, SIZE)); spot = KAI.swatches(kc, lh, kn, MAN['gear']); tmp = os.environ['WEAR_TMP'] + f'/{name}-'; np.savez(tmp + 'body.npz', p=P[I], own=W18.argmax(1)[I], head=head, eye=np.repeat(eye, 3) & head)
-assert os.system(f"{os.environ['BPY']} {os.path.dirname(os.path.abspath(__file__))}/wear-gear.py {tmp} {name}") == 0; q = np.load(tmp + 'gear.npz'); x = np.zeros(len(q['p']), rec.dtype); x['p'] = np.round(q['p'] * 16000); x['n'] = np.round(q['n'] * 127); x['s'] = q['s']; x['uv'] = np.round(np.array([spot[k] for k in q['c']]) * 65535); x['b'] = q['b']; x['w'] = q['w']; 
-if MAN.get('shut'): k = np.repeat(~(head & (P[I][:, 1] > 1.565)).reshape(-1, 3).any(1), 3); rec = rec[k]   # nothing under a closed helmet
+lh = np.zeros((SIZE, SIZE)); spot = KAI.swatches(kc, lh, kn, MAN['gear']); tmp = os.environ['WEAR_TMP'] + f'/{name}-'; np.savez(tmp + 'body.npz', p=P[I], own=W18.argmax(1)[I], head=head, eye=np.repeat(eye, 3) & head, rig=A(rig['sw'], rig['ua'], rig['fa']))
+assert os.system(f"{os.environ['BPY']} {os.path.dirname(os.path.abspath(__file__))}/{'wear-guard' if KIT else 'wear-gear'}.py {tmp} {name}") == 0; q = np.load(tmp + 'gear.npz'); x = np.zeros(len(q['p']), rec.dtype); x['p'] = np.round(q['p'] * 16000); x['n'] = np.round(q['n'] * 127); x['s'] = q['s']; x['uv'] = np.round((q['uv'] if KIT else np.array([spot[k] for k in q['c']])) * 65535); x['b'] = q['b']; x['w'] = q['w']; 
 nb = len(rec); rec = np.r_[rec, x]; near = len(rec)
 # the light body for shadow, mirror and far away: wear-far.py (Blender)
-np.savez(tmp + 'near.npz', gear=np.arange(near) >= nb, **{k: rec[k] for k in rec.dtype.names}); assert os.system(f"{os.environ['BPY']} {os.path.dirname(os.path.abspath(__file__))}/wear-far.py {tmp} {2000 if name == 'kai' else 1600 if name == 'grunt' else 1400}") == 0
+np.savez(tmp + 'near.npz', gear=(np.arange(near) >= nb) & (not KIT), **{k: rec[k] for k in rec.dtype.names}); assert os.system(f"{os.environ['BPY']} {os.path.dirname(os.path.abspath(__file__))}/wear-far.py {tmp} {2000 if name == 'kai' else 1600 if name == 'grunt' else 1400}") == 0
 q = np.load(tmp + 'far.npz'); x = np.zeros(len(q['p']), rec.dtype)
 for k in ('p', 'n', 's', 'uv', 'b', 'w'): x[k] = q[k]
 rec = np.r_[rec, x]
