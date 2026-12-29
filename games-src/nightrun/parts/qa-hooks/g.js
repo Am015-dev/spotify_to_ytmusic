@@ -208,7 +208,7 @@ const FU_TX={split:'Shots pierce, then split once',bomblets:'Each shell frees 3 
 const FU_NAMES={'arc-beat':'Thunder Drum','arc-disc':'Storm Quoit','arc-laser':'Volt Spear','arc-mine':'Static Field','arc-orbit':'Halo Spark','arc-pulse':'Fork Flash','arc-swarm':'Chain Hornets','beat-disc':'Bass Ricochet','beat-laser':'Kick Lance','beat-mine':'Subwoofer Trap','beat-orbit':'Metronome Ring','beat-pulse':'Drop Fan','beat-swarm':'Bomblet Choir','disc-laser':'Mirror Lance','disc-mine':'Pinball Grave','disc-orbit':'Saw Carousel','disc-pulse':'Rain Bounce','disc-swarm':'Boomerang Bees','laser-mine':'Tripwire Beam','laser-orbit':'Lantern Spin','laser-pulse':'Needle Storm','laser-swarm':'Hunter Needles','mine-orbit':'Satellite Mines','mine-pulse':'Seed Spray','mine-swarm':'Hive Mines','orbit-pulse':'Comet Crown','orbit-swarm':'Wasp Halo','pulse-swarm':'Pollen Burst'};
 const FUSE_ON=true;                                        // switch for the whole fusion feature
 const FU_K=1.12;                                           // fusion damage bonus
-const pbCap=()=>touchUI||rotMode?44:64;                    // most player bullets alive at once; weapon and fusion shots that do not fit are skipped
+const pbCap=()=>touchUI||rotMode?(window.GUNS&&GUNS.on?64:44):64;                    // most player bullets alive at once; weapon and fusion shots that do not fit are skipped
 const pbRoom=n=>G.pb.length+(n||1)<=pbCap();
 const WP_IDS=Object.keys(WPD),WP_NEED=[2,3];                    // in-run pit-stop pickups: LV1 to LV2, LV2 to LV3 (each in-run level adds one effective level, at most +2; wpx.js)
 const WP_ALL=/[?&]all=1/.test(location.search);                       // test link: every weapon counts as owned
@@ -282,7 +282,7 @@ const WP={eq:['pulse',null],lv:{},xp:{},pl:{pulse:1},vc:0,open:false,bl:[],mn:[]
   leap(e,dm){let best=null,bd=170;for(const o of G.en){if(o===e||!this.tgt(o))continue;const d=Math.hypot(o.x-e.x,o.y-e.y);if(d<bd){bd=d;best=o;}}
     if(best){this.hurtE(best,dm,'arc');AX.arcs.push({x1:e.x,y1:e.y,x2:best.x,y2:best.y,l:.2});}},
   // MINE LAYER: a mine only drops when the ship has moved since the last one, so sitting still lays nothing new
-  dropMine(L){if(Math.abs(P.y-this.lmy)<14)return;this.lmy=P.y;if(this.mn.length>=(L>=6?5:4))return;this.mn.push({x:P.x-26,y:P.y,vx:window.GUNS&&GUNS.on?300:70,t:0,L});},
+  dropMine(L){if(Math.abs(P.y-this.lmy)<14)return;this.lmy=P.y;if(this.mn.length>=(L>=6?5:4))return;const g=window.GUNS&&GUNS.on;this.mn.push({x:P.x-26,y:P.y,vx:g?300:70,t:0,L});if(g&&L>=6&&this.mn.length<5){const m=this.mn[this.mn.length-1];m.y-=24;this.mn.push({...m,x:m.x-34,y:P.y+24});}},   // new flight view: they fly off so soon that never more than three were out; from level 6 on two leave side by side
   boom(m){const f=this.fu(),k=this.fk(),L=m.L,R=62+3*L,dm=(3.6+.1*(L-1))*tpDmg()*k*(window.SC?SC.lk('mine',L):1);let first=null;
     for(const e of G.en){if(!this.tgt(e))continue;if(Math.hypot(e.x-m.x,e.y-m.y)<R+e.r){this.hurtE(e,dm,'mine');if(!first)first=e;}}
     G.rings.push({x:m.x,y:m.y,l:.3,m:.3,c:WPD.mine.c});burst(m.x,m.y,WPD.mine.c,8,200,.35);AU.sfx('hit');
@@ -310,7 +310,7 @@ const WP={eq:['pulse',null],lv:{},xp:{},pl:{pulse:1},vc:0,open:false,bl:[],mn:[]
       for(let i=0;i<6;i++){const a=i*1.047+t;c.beginPath();c.moveTo(m.x+Math.cos(a)*6,m.y+Math.sin(a)*6);c.lineTo(m.x+Math.cos(a)*10,m.y+Math.sin(a)*10);c.stroke();}}c.restore();}},
   beat(){if(!G.live||G.dead||SH.active||P.over||!this.eq.includes('beat'))return;const L=this.lvOf('beat'),dm=(7+.2*(L-1))*tpDmg()*this.fk()*(window.SC?SC.lk('beat',L):1);
     const f=this.fu(),k=this.fk(),mo=o=>this.mod('beat',o);
-    if(pbRoom(3)){G.pb.push(mo({x:P.x+28,y:P.y,vx:760,vy:0,dm,pf:1,big:1,rad:8,px:new Set(),pn:Math.floor(L/3),col:'#ffe14d',len:40,th:9+.3*(L-1)}));
+    if(pbRoom(3)){G.pb.push(mo({x:P.x+28,y:P.y,vx:760,vy:0,dm,pf:1,big:1,rad:L>=10?11:8,px:new Set(),pn:Math.floor(L/3),col:'#ffe14d',len:40,th:9+.3*(L-1)}));
     if(L>=4)G.pb.push(mo({x:P.x+20,y:P.y-8,vx:740,vy:-130,dm:dm*.35,pf:1,big:1,px:new Set(),pn:0,col:'#ffe14d',len:24,th:6}),mo({x:P.x+20,y:P.y+8,vx:740,vy:130,dm:dm*.35,pf:1,big:1,px:new Set(),pn:0,col:'#ffe14d',len:24,th:6}));}
     if(f&&f.fx==='bomblets')G.delayed.push({t:BT.spb*.4,f:()=>{if(G.dead||!running||P.over)return;for(const vy of[-170,0,170])if(pbRoom())G.pb.push({x:P.x+110,y:P.y,vx:540,vy,dm:dm*.3,pf:0,hk:3,col:WPD.swarm.c,len:10,th:5,fz:1});}});
     if(f&&f.fx==='echo'){const par=f.par,st=(vx,vy,d,o)=>{if(pbRoom())G.pb.push(Object.assign({x:P.x+22,y:P.y,vx,vy,dm:d*SH.dmk()*tpDmg()*k,pf:0,fz:1},this.mod(par,o)));};this.fire1(par,st,this.lvOf(par));}

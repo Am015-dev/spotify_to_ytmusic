@@ -7,7 +7,7 @@ const TP_DEF=[
   {id:'rof',n:'Rapid Coil',   p:55, max:12, c:'#ffe14d',pri:80,ic:'M3 5l9 7-9 7zM12 5l9 7-9 7z',                                 t:l=>'+'+2.5*l+'% double shots'},
   {id:'shd',n:'Shield Plating',p:120,max:5, c:'#19e3ff',pri:95,ic:'M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z',                  t:l=>'Start with '+l+' shield'+(l>1?'s':'')},
   {id:'rgn',n:'Shield Regen', p:150,max:6, c:'#19e3ff',pri:70,ic:'M12 4a8 8 0 106.3 3L21 4v7h-7l2.6-2.6A5.5 5.5 0 1012 17.5V20a8 8 0 010-16z',t:l=>'A shield every '+RGN[l-1]+' s'},
-  {id:'hul',n:'Hull Plating', p:200,max:5, c:'#3dffb0',pri:100,ic:'M12 21s-8-5.5-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 5.5-8 11-8 11z',t:l=>'+'+l+' max hull (now '+(5+l)+')'},
+  {id:'hul',n:'Hull Plating', p:200,max:5, c:'#3dffb0',pri:100,ic:'M12 21s-8-5.5-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 5.5-8 11-8 11z',t:l=>'+'+l+' max hull'},
   {id:'dsh',n:'Dash Capacitor',p:130,max:5, c:'#19e3ff',pri:75,ic:'M2 10h11V5l9 7-9 7v-5H2z',                                  t:l=>dashTxt(l)},
   {id:'mag',n:'Magnet Coil',  p:35, max:10,c:'#3dffb0',pri:40,ic:'M5 3h5v9a2 2 0 004 0V3h5v9a7 7 0 01-14 0z',                    t:l=>'+'+20*l+'% pickup range'},
   {id:'ckp',n:'Combo Keeper', p:50, max:10,c:'#ffb020',pri:65,ic:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',            t:l=>'Tier lasts +'+2*l+' beats'},
@@ -62,7 +62,7 @@ const tpDrones=()=>Math.min(DRONE_CAP,TP.l('drn')+SH.n('dr'));
   const die0=die;die=function(){if(TP.revLeft>0&&!G.dead){TP.revLeft--;P.hp=Math.max(2,Math.ceil(P.max/2));P.inv=3;G.eb=[];G.flash=Math.max(G.flash,.5*FX());shake(14);
       burst(P.x,P.y,'#ff2d95',30,380,.6);G.rings.push({x:P.x,y:P.y,l:.7,m:.7,c:'#ff2d95'});floater(P.x,P.y-28,'REVIVED','#ff2d95');AU.sfx('up');return;}die0();};}
 NR.on('runStart',()=>{TP.revLeft=TP.l('rev');TP.rgnT=0;TP.dn=0;TP.drones=[];
-  const h=TP.l('hul');if(h){P.max=5+h;P.hp=Math.min(P.max,P.hp+h);}
+  const h=TP.l('hul');if(h){P.max+=h;P.hp=Math.min(P.max,P.hp+h);}   // on top of the hull the stage gives: a stage of 7 with one level had 6, less than without it
   SH.sh+=TP.l('shd');SH.spare=Math.max(SH.spare,SH.dmax);});
 NR.on('tick',dt=>{if(!G.live||G.dead)return;
   const r=TP.l('rgn');if(r){const cap=1+TP.l('shd');if(SH.sh<cap){TP.rgnT+=dt;if(TP.rgnT>=RGN[r-1]){TP.rgnT=0;SH.sh++;floater(P.x,P.y-28,'SHIELD READY','#19e3ff');AU.sfx('up');}}else TP.rgnT=0;}
