@@ -21,13 +21,14 @@ def blur(a, r):   # wide soft blur for the glow, at a quarter of the size
 def film(c):   # curve with a toe and a long shoulder, a little warmth in the lights, blue in the dark
     if OFF == 1: return np.clip(c * EXPO * .8, 0, 1) ** (1 / 2.2)
     x = np.maximum(c, 0) * EXPO; l = x @ np.float32((.2126, .7152, .0722)); x = x + (l / (1 + l) * .0)[..., None]; y = x * (2.51 * x + .03) / (x * (2.43 * x + .59) + .14); y = np.clip(y, 0, 1) ** (1 / 2.2); m = y.mean(-1, keepdims=True); y = m + (y - m) * 1.02; return np.clip(y + (1 - m) ** 3 * np.float32((-.006, .002, .022)), 0, 1)
-def table(f, k):
+def table(f, k, plain=False):   # plain: the light itself for real/live.js, which lays dust beams, dark corners and film over table and runners together
     a = load(f); c = quiet(a); z = a[..., 10]; h, w = z.shape; Y, X = np.mgrid[0:h, 0:w].astype(np.float32)
     far = np.clip((z - (30 if w > h else 24.5)) / 2.0, 0, 1)[..., None]; far = blur(np.repeat(far, 3, -1), 3)[..., :1]
     if OFF != 11: d = np.clip((z - np.percentile(z, 62)) / 14, 0, 1)[..., None] ** 1.1; c = (c * (1 - far) + blur(c, 7 * k) * far) * (1 - .5 * d) * (1 - .45 * far) + d * np.float32((.20, .125, .075)) * .30   # flour dust in the warm air: the far wall goes back
-    if OFF != 11 and 'shade' not in f:   # dust in the low sun: broad beams from the window, gone where the race is read
+    if OFF != 11 and 'shade' not in f and not plain:   # dust in the low sun: broad beams from the window, gone where the race is read
         u = X / w; v = Y / h; t = v * .9 - u * .42; b = sum(q * np.exp(-((t - m) / s) ** 2) for m, s, q in ((.02, .05, 1.), (.17, .035, .8), (.31, .05, .7))); c = c + (b * np.clip(1.05 - u * .8 - v * .95, 0, 1) ** 1.5)[..., None] * np.float32((.20, .125, .065))
     if OFF != 12: hot = np.maximum(c - 1.6, 0); c = c + blur(hot, 9 * k) * .16 + blur(hot, 38 * k) * .10
+    if plain: c = np.maximum(c, 0); return (c / (1 + c)) ** (1 / 2.2)
     c *= (1 - .30 * np.clip(((X / w - .5) ** 2 * 1.2 + (Y / h - .47) ** 2) / .5, 0, 1) ** 1.3)[..., None]; return film(c)
 def sprite(f):
     a = load(f); al = np.clip(a[..., 3], 0, 1); c = quiet(a); c = c / np.maximum(al, .02)[..., None]; r = film(c); return Image.fromarray((np.concatenate([r, al[..., None]], -1) * 255 + .5).astype(np.uint8), 'RGBA')
