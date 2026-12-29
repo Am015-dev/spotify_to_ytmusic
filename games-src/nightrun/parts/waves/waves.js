@@ -20,7 +20,7 @@ const WV=window.WV={
      The risk: a wave gun foe (turret, gunship, shielder) answers a ship inside FR px with a flak ring: a red ring tells it FT s ahead,
      two rings of FN bullets (FS and .7 FS px/s, offset half a step) from the foe, so a bullet needs >= FT s + travel to reach the ship (MINSHOT's one second to react holds); DASH and EMP answer it.
      Measured (W293): the close bonus alone never shortened a clear, and inside the 190 px no-fire floor pushing cost nothing. */
-  GT0:1.5,GT1:1,GN:5,GPK:2,CLOSE:.5,FR:170,FT:.6,FN:16,FS:190,FCD:1.0,
+  GT0:1.5,GT1:1,GF0:2,GF1:1.5,GN:5,GPK:2,CLOSE:.5,FR:170,FT:.6,FN:16,FS:190,FCD:1.0,
   REST:3.5,SCK:650,TMAX:22,CAP:8,KG:.72,ENTER:300,
   /* the wave table: stage -> waves; a wave = [name, what to do, foes, opts]; a foe = [type, slot x (share of W), slot y (share of H), move, side]
      move: 'hold' strafe on the slot | 'sine' weave up and down | 'dash' charger: hold, aim at the ship's line, dash, come back from the right | 'sit' turret
@@ -85,6 +85,7 @@ const WV=window.WV={
   rep(w){if(w[3]&&w[3].rep)return w[3].rep;if(w[3]&&w[3].lead!=null)return 1;const k=ST.def.goal.k;return this.per()>(k==='mini'||k==='boss'?30:21)?3:2;},
   squad(w,t0){const bq=this.bopen(w[2].length);w[2].forEach((f,k)=>this.st.q.push({at:t0+k*.28,f,k,bq,lead:w[3]&&w[3].lead===k&&this.st.sq===1}));},   // W293: each squad carries its bounty clock
   /* ---- W293 the bounty: open one per squad (WV.squad here, SL.beat on the slice stages); settled in bty() every frame ---- */
+  farG(){return!!(window.FRM&&FRM.on());},   // the far view: GOLD is for speed, the clock runs from the moment the first of the group stands in its place
   gold(){return!!RET.gold&&this.on();},
   seg(){const k=ST.def.goal.k,end=k==='mini'||k==='boss'?ST.lead:ST.len;return clamp(Math.floor(this.GN*G.dbar/Math.max(1,end)),0,this.GN-1);},
   bopen(k){if(!this.gold()||!this.bt)return null;const sg=this.seg(),q={id:this.bt.m++,k,sg,pay:!this.bt.claim[sg],sp:0,t0:null,s0:G.score,T:this.GT0+this.GT1*k,end:0,gold:0,dead:0,fled:0};this.bt.list.push(q);return q;},
@@ -96,19 +97,20 @@ const WV=window.WV={
       if(!q.pay){let on=0;for(const e of this.st.foes)if(e.bq===q&&e.hp>0&&!e.dead&&!(e.wv&&e.wv.st==='out')&&!(e.sl&&e.sl.out))on++;if(!on&&q.sp>=q.k||G.t-q.t0>40)q.end=1;else if(!B.now||q.t0<B.now.t0)B.now=q;continue;}   // a squad of a fifth already paid: no clock
       if(!B.now||q.t0<B.now.t0)B.now=q;
       let near=0;for(const e of this.st.foes)if(e.bq===q){if(e.hp<=0){last=e;if(e._rwC)near++;continue;}if(e.dead||e.wv&&e.wv.st==='out'||e.sl&&e.sl.out)fled++;else alive++;}
+      if(this.farG()&&!q.run){if(q.sp>=q.k&&!alive&&!fled)q.run=1;else if(this.st.foes.some(e=>e.bq===q&&e.al&&(e.al.ph!=='wait'&&e.al.ph!=='in'))){q.run=1;q.t0=G.t;q.T=this.GF0+this.GF1*q.k;}else{q.t0=G.t;if(!fled)continue;}}
       const age=G.t-q.t0,full=q.sp>=q.k;
       if(fled||age>q.T||this.bossy()){q.end=1;q.fled=fled;this.log.sqs.push({id:q.id,k:q.k,t:+age.toFixed(2),gold:0,why:fled?'fled':age>q.T?'time':'boss'});if(!this.bossy()&&G.banner&&G.banner.gd)this.chip(fled?'no GOLD: squad fled':'no GOLD: too slow',B.n+'/'+this.GN,.9,1);continue;}
-      if(full&&!alive&&near<q.k*this.CLOSE){q.end=1;this.log.sqs.push({id:q.id,k:q.k,t:+age.toFixed(2),gold:0,why:'far',near});if(G.banner&&G.banner.gd)this.chip('no GOLD: too far','kill them up close · '+B.n+'/'+this.GN,1,1);continue;}
+      if(full&&!alive&&!this.farG()&&near<q.k*this.CLOSE){q.end=1;this.log.sqs.push({id:q.id,k:q.k,t:+age.toFixed(2),gold:0,why:'far',near});if(G.banner&&G.banner.gd)this.chip('no GOLD: too far','kill them up close · '+B.n+'/'+this.GN,1,1);continue;}
       if(full&&!alive){q.end=1;q.gold=1;B.n++;B.claim[q.sg]=1;this.log.gold=B.n;this.log.sqs.push({id:q.id,k:q.k,t:+age.toFixed(2),gold:1,why:'gold'});const x=last?last.x:W*.6,y=last?last.y:H/2;
         G.pk.push({t:'up',x,y,vx:-40,vy:0,bob:0,gold:1});G.score+=Math.max(0,Math.round((G.score-q.s0)*this.GPK));let rp=0;if(P.hp<P.max&&(P.dashCd<=0||P.emp>0)){P.hp++;rp=1;floater(P.x,P.y-24,'HULL +1','#3dffb0');}   // W323 GOLD repairs 1 hull when DASH or EMP was ready at the kill
-        try{AU.sfx('up');}catch(e){}this.chip('GOLD! squad killed up close','x3 points, +1 weapon'+(rp?', +1 hull':'')+' · '+B.n+'/'+this.GN,1.2,1);NR.emit('gold',{n:B.n,id:q.id});continue;}
+        try{AU.sfx('up');}catch(e){}this.chip(this.farG()?'GOLD! group down in time':'GOLD! squad killed up close','x3 points, +1 weapon'+(rp?', +1 hull':'')+' · '+B.n+'/'+this.GN,1.2,1);NR.emit('gold',{n:B.n,id:q.id});continue;}
       if(!B.live||q.t0<B.live.t0)B.live=q;
 }
     const lh=P.hp<=1;   // W323 last-hull punisher: at 1 hull every foe of the live bounty squad flaks (range x1.3, cooldown x.6)
     for(const e of this.st.foes){if(!e.bq||e.hp<=0||e.dead||!(/turret|gunship|shielder/.test(e.type)||lh&&e.bq===B.live)||e.wv&&e.wv.st!=='on'||e.sl&&e.sl.out)continue;   // the flak ring: told FT s ahead, then FN bullets
       if(e._ft){if(G.t-e._ft>=this.FT){e._ft=0;e._fc=G.t+this.FCD*(lh?.6:1);const o=eb.src,n0=G.eb.length;eb.src=e;const a0=GR()*6.28;for(let i=0;i<this.FN;i++){eb(e.x,e.y,a0+i*6.2832/this.FN,this.FS);eb(e.x,e.y,a0+(i+.5)*6.2832/this.FN,this.FS*.7);}eb.src=o;for(let i=n0;i<G.eb.length;i++)G.eb[i].fl=1;this.log.flak=(this.log.flak|0)+1;}}
       else if(!(e._fc>G.t)&&Math.hypot(P.x-e.x,P.y-e.y)<this.FR*(lh?1.3:1)){e._ft=G.t;G.rings.push({x:e.x,y:e.y,l:this.FT,m:this.FT,c:'#ff3d6a'});}}
-    const q=B.live;if(q){const s=Math.max(0,q.T-(G.t-q.t0));this.chip('GOLD '+Math.ceil(s)+'s · x3 points, +1 weapon','fly in close, kill the squad · '+B.n+'/'+this.GN,.4);}},
+    const q=B.live;if(q){const s=Math.max(0,q.T-(G.t-q.t0));this.chip('GOLD '+Math.ceil(s)+'s · x3 points, +1 weapon',(this.farG()?'shoot down all '+q.k+' in time · ':'fly in close, kill the squad · ')+B.n+'/'+this.GN,.4);}},
   best(n){try{return(JSON.parse(localStorage.getItem('mnr_wvgold')||'{}')[n]|0);}catch(e){return 0;}},
   keep(n,v){try{const o=JSON.parse(localStorage.getItem('mnr_wvgold')||'{}');if(v>(o[n]|0)){o[n]=v;localStorage.setItem('mnr_wvgold',JSON.stringify(o));}}catch(e){}},
   end(){const S=this.st,lw=this.log.waves[this.log.waves.length-1];if(lw){lw.t1=+G.t.toFixed(2);if(this.bt)lw.gold=this.bt.n;}S.phase='rest';S.rest=clamp(this.REST+(this.per()-17)*.25,this.REST,5);S.q=[];},
@@ -120,7 +122,7 @@ const WV=window.WV={
     let on=0;for(const e of G.en)if(e.type!=='boss'&&e.hp>0&&!e.dead)on+=1;this.log.maxOn=Math.max(this.log.maxOn,on);
     for(const e of S.foes){if(e.dead||e.hp<=0||!e.wv)continue;const v=e.wv;v.t+=dt;if(e.fp)e.fp=null;
       const to=(x,y,sp)=>{const dx=x-e.x,dy=y-e.y,d=Math.hypot(dx,dy),s=Math.min(d,sp*dt);if(d>0){e.x+=dx/d*s;e.y+=dy/d*s;}return d<4;};
-      if(v.st==='out'){e.x+=320*dt;if(e.x>W+50){e.dead=1;const lw=this.log.waves[this.log.waves.length-1];if(lw)lw.fled++;}continue;}
+      if(v.st==='out'){e.x+=320*dt;if(e.x>W+(window.FRM?230:50)){e.dead=1;const lw=this.log.waves[this.log.waves.length-1];if(lw)lw.fled++;}continue;}
       if(v.st==='in'){if(to(v.sx,v.sy,this.ENTER)){v.st='on';v.t=0;}e.by=e.y;continue;}
       if(v.mv==='dash'){   // hold 1.4 s, aim .7 s (red line on the ship's height), dash left, come back from the right edge
         if(v.t<1.4){e.y=v.sy+Math.sin(G.t*2+v.ph)*14;e.x=v.sx;}
@@ -159,6 +161,6 @@ const WV=window.WV={
   NR.on('kill',o=>{const e=o&&o.e;if(e&&e.wv){const lw=WV.log.waves[WV.log.waves.length-1];if(lw)lw.killed++;}});
   NR.on('runStart',()=>WV.reset());
   { const rr=RET.resultRow;RET.resultRow=function(){const r=rr.apply(this,arguments);const B=WV.bt;if(!RET.gold||!B||!ST.on||WV.st.n!==ST.n||!ST.n)return r;WV.keep(ST.n,B.n);const b=WV.best(ST.n);   // W293: GOLD n/5 on the stage result, best kept
-      return r+`<div class="sr${B.n?' ok':''}" id="srGold"><span class="sg">◆</span> GOLD ${B.n}/${WV.GN}${B.n?' · earned x3 points + '+B.n+' weapon level'+(B.n>1?'s':''):' · push a squad up close to earn x3 points + a weapon level'}${b>B.n?' · best '+b+'/'+WV.GN:B.n&&b===B.n?' · best':''}</div>`;}; }
+      return r+`<div class="sr${B.n?' ok':''}" id="srGold"><span class="sg">◆</span> GOLD ${B.n}/${WV.GN}${B.n?' · earned x3 points + '+B.n+' weapon level'+(B.n>1?'s':''):this.farG()?' · shoot down a whole group before its clock ends: x3 points + a weapon level':' · push a squad up close to earn x3 points + a weapon level'}${b>B.n?' · best '+b+'/'+WV.GN:B.n&&b===B.n?' · best':''}</div>`;}; }
   NR.on('tick',dt=>WV.tick(dt));
 }
