@@ -35,6 +35,8 @@ FG.burst=(e,m)=>{const S=F.S;(S.gone=S.gone||{})[m.tag]=1;e._hid=0;m.b0=S.time;m
 const tall=()=>{const L=IN.L();return L&&L.mode==='port';},leftZ=e=>clamp(.06+.045*(5-abs(e.x-F.S.P.x)/M),.05,.17);   // the lane on the houses' side in which one sees a man left of Kai, not behind him: only on a phone held upright
 const inVan=(x,g=0)=>abs(x-FG.VAN.x)<FG.VAN.half+g;
 const ps=F.post;F.post=function(S,dt){ps.apply(this,arguments);if(!on())return;const P=S.P,V=FG.VAN,W=S.way;
+  /* the station: he waits at the foot of the stair until the man is down. He ran on to the door, and the man stood inside him or behind his back */
+  if(W.next<=13||S.E.some(e=>!e.dead&&e._st))P.x=Math.min(P.x,FG.STAIR.x);
   /* the van: nobody walks through it, no shot goes through it. Who runs against it slides round it */
   if(inVan(P.x,14)&&P.z<V.z){const side=S._vx==null?P.x:S._vx;if(!inVan(side,14)){P.x=V.x+sgn(side-V.x)*(V.half+14);if(abs(P.vx)>20&&(P.vx>0)===(P.x<V.x))P.z=Math.min(V.z,P.z+1.6*dt);}else P.z=V.z;}S._vx=P.x;
   for(const e of S.E)if(!e.dead&&!e._sd&&inVan(e.x,30)&&e.z<V.z+.1)e.z=Math.min(V.z+.1,e.z+3*dt);

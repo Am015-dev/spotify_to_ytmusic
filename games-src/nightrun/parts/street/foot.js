@@ -224,7 +224,7 @@ function boom(x,y,rad,dmg){AH.ftPush(S.fx,'fx-ft-rocket-hit',x,y,rad*2.4,.35);if
 function hitProp(p,d){p.hp-=d;p.fl=.08;if(p.hp<=0&&!p.gone){p.gone=1;ftBurst(p.x,p.y-p.h/2,p.c,14);S.score+=50;pop(p.x,p.y-p.h,'+50','#ccc');const D=p.dr||PROPD[p.k].dr;S.kz=p.z;if(D.length)drop(D[p.i%D.length],p.x,p.y-p.h/2);if(p.onBreak)p.onBreak(p);sfx('hit');}}   // street2: p.dr = own rewards ([] = none), p.onBreak = debris / blast
 
 const no=(k,t)=>{if(L&&window.btnNo)btnNo(L.btn[k],t);};
-// 80 kilos on the 3D street (F.BRAKE, room.js): from a run he needs .15 s to stand and .18 s to run the other way. Not in dash, jump, guard, blow. P.brk = he brakes: t since when, dir the old way, turn = he wants back
+// 80 kilos on the 3D street (F.BRAKE, room.js): from a run he needs .18 s to stand or to run the other way. Not in dash, jump, guard, blow. P.brk = he brakes: t since when, dir the old way, turn = he wants back
 function brakes(P,spd,dt){const w=P.wv||0,to=P.vx;if(!F.BRAKE||!F.ROOM||!P.onGround||P._gd||P.crouch||P.mel>0||P.dash>0||P.hurtT>0){P.brk=null;P.wv=P.dash>0||P.hurtT>0?0:to;return;}
   if(!P.brk&&Math.abs(w)>.6*spd&&to*w<.3*w*w)P.brk={t:S.time,dir:Math.sign(w)};
   if(P.brk){P.brk.turn=to*P.brk.dir<0;const s=(P.brk.turn?2*spd/F.BRAKE[1]:spd/F.BRAKE[0])*dt;if(Math.abs(to-w)<=s)P.brk=null;else P.vx=w+Math.sign(to-w)*s;}
