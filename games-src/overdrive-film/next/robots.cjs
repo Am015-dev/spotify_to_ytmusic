@@ -8,7 +8,7 @@ const ALL = ['nothing', 'two', 'gas', 'random', 'poor', 'middling', 'good'], [tr
 const BOT = `(()=>{composer.render=()=>{};emit=()=>{};burst=()=>{};debris=()=>{};if(FILM.rd)SET.rhelp='off';
  const press=(d,b,o)=>{TOUCH.on=TOUCH.used=true;if(d&&d!==TOUCH.dir)TOUCH.kick=d;TOUCH.dir=d;TOUCH.brake=!!b;TOUCH.boost=!!o};
  const KIND={poor:{r:.5,g:15,line:0,slide:0,boost:.3,err:3.2,hold:.22,late:.72},middling:{r:.25,g:21,line:.45,slide:.35,boost:.7,err:1.6,hold:.12,late:.88},good:{r:.15,g:25,line:.85,slide:1,ka:1/210,boost:1,err:.6,hold:.06,late:1}};
- window.__bot=(who,rate,seed)=>{const dice=mul(seed*31+7),every=Math.round(120/rate),P=KIND[who],Q=[];let n=0,dir=0,since=9,brk=0,bst=0,rt=0,off=0,offT=0,sl=0,slT=0;press(0,0,0);K.KeyW=who==='gas'?1:0;
+ window.__bot=(who,rate,seed)=>{const dice=mul(seed*31+7),every=Math.round(120/rate),P=KIND[who],Q=[];let n=0,dir=0,since=9,brk=0,bst=0,rt=0,off=0,offT=0,bendOn=0,bendDo=false,sl=0,slT=0;press(0,0,0);K.KeyW=who==='gas'?1:0;
   return()=>{const s=pl,t=raceT;if(n++%every)return;const dt=every/120;
    if(!P){if(who==='two')press(0,0,(t>3&&t<3.2)||(t>14&&t<14.2));else if(who==='random'){if(t>rt){rt=t+.12+dice()*.6;const a=dice();dir=a<.36?-1:a<.72?1:0;brk=dice()<.15;bst=dice()<.35}press(dir,brk,bst)}else press(0,0,0);return}
    Q.push([s.x,s.beta,s.yaw,s.v,s.dist,s.yawRate]);while(Q.length>1&&(Q.length-1)*dt>P.r)Q.shift();const[x0,b0,y0,v0,d0]=Q[0],lag=t>P.r?P.r:0;
@@ -22,7 +22,7 @@ const BOT = `(()=>{composer.render=()=>{};emit=()=>{};burst=()=>{};debris=()=>{}
    if(!FILM.rd&&SET.assist!=='off')u=(des-bp*.35)/Math.min(.3,SENS().lat/Math.max(40,v));else u=(kn*v+(des-bp)*(2.6-P.r*2))/(FILM.rd?FILM.rd.turn(s):(1.32-.52*vr)*st.han);
    since+=dt;const on=dir?.18:.42;let nd=Math.abs(u)>on?Math.sign(u):0;if(nd!==dir&&since>=P.hold+.04){dir=nd;since=0}
    brk=v>vb+(brk?-1:2)?1:0;
-   if(P.slide&&FILM.rd){const ka=kAt(TD,at+v*.4);if(!sl&&dir&&Math.sign(ka)===dir&&Math.abs(ka)>(P.ka||1/125)&&v>22&&!s.hbDir&&!TOUCH.brake&&dice()<P.slide*.5)sl=dir,slT=0;if(sl){slT+=dt;brk=1;{const q=(kAt(TD,at+v*.2)*v+(des-bp)*2.2)*sl*Math.max(1,v)/FILM.rd.grip(s);dir=s.hbDir!==sl||q>1.2?sl:q<.5?-sl:0}if((Math.abs(kAt(TD,at+v*.35))<1/260&&slT>.35)||Math.sign(kAt(TD,at+v*.4))===-sl||slT>.12&&s.hbDir!==sl||slT>4){sl=0;brk=0}}}
+   if(P.slide&&FILM.rd){const ka=kAt(TD,at+v*.4);if(Math.abs(ka)<1/300)bendOn=0;if(!sl&&dir&&Math.sign(ka)===dir&&Math.abs(ka)>(P.ka||1/125)&&v>22&&!s.hbDir&&!TOUCH.brake&&(bendOn!==1?(bendOn=1,bendDo=dice()<P.slide):bendDo))sl=dir,slT=0;if(sl){slT+=dt;brk=1;{const q=(kAt(TD,at+v*.2)*v+(des-bp)*2.2)*sl*Math.max(1,v)/FILM.rd.grip(s);dir=s.hbDir!==sl||q>1.2?sl:q<.5?-sl:0}if((Math.abs(kAt(TD,at+v*.35))<1/260&&slT>.35)||Math.sign(kAt(TD,at+v*.4))===-sl||slT>.12&&s.hbDir!==sl||slT>4){sl=0;brk=0}}}
    bst=!brk&&km<.0045&&s.bm>(FILM.rd?33:bst?2:P.boost<1?45:22)&&t>2&&(bst||dice()<P.boost*.2)?1:0;if(FILM.rd)bst=bst&&!s.nitro&&!TOUCH.boost?1:0;
    press(dir,brk,bst)}};
  window.__robot=(track,who,seed,rate)=>{__seed(seed);menuTab='quick';menuTrack=track;T=0;acc=0;startRace();state='race';cdT=0;CC=null;slowmo=0;SP_S.on=false;for(const k in K)K[k]=0;
