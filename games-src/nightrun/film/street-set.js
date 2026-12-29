@@ -96,7 +96,7 @@ function build(s,o){let sd=77;const r=()=>{sd=(Math.imul(sd,1664525)+1013904223)
  {const x=o.goal/s,z=-2.62;for(const q of[-1,1]){b(x+q*1.55,0,z,0,1.15,3.3,1.15,.55);b(x+q*1.02,0,z+.60,4,.07,2.55,.05,1,1,5);b(x+q*2.05,0,z+.35,0,.5,1.0,1.9,.45);lamp(x+q*1.05,1.7,z+1.2,10,8);}b(x,2.55,z,0,2.0,.75,1.15,.55);b(x,3.3,z,0,4.7,.22,1.7,.7);b(x,2.52,z+.60,4,2.1,.07,.05,1,1,5);sign(x,2.68,z+.72,'STATION',0,6);b(x,0,z-.52,0,1.95,2.55,.06,.8,1);b(x,0,z+.62,0,2.0,.05,.4,.7);}
  // the places of the fights (parts/street/fights.js): all stand on the kerb beside the lane, near enough for a phone. Boxes with 70 + number of the fight as fourth number go when that fight breaks them
  if(o.fg){const g=o.fg,ZF=-2.72,zc=ZF-.85;
-  for(const n in g.BOOTH){const q=g.BOOTH[n],x=q.x/s,w=q.len,T=70+ +n,hu=q.glass?0:9,E=x-w/2;
+  for(const n in g.BOOTH){const q=g.BOOTH[n],x=q.x/s,w=q.len,T=70+ +n,hu=q.glass?0:3,E=x-w/2;
    b(x,0,zc,0,w,.12,1.7,.30);b(x,.12,zc-.82,0,w,2.43,.08,.22);b(x,2.55,zc,0,w+.36,.18,2.05,.20);b(x,2.73,zc,0,w+.1,.10,1.8,.34);for(const e of[-1,1])for(const d of[-1,1])b(x+e*(w/2-.07),.1,zc+d*.78,0,.16,2.45,.16,.42);
    lit(hu,()=>{b(x,.55,zc-.76,2,w-.3,1.75,.05,1,1,q.glass?1:.5,[q.glass?1:2]);b(x,2.42,zc+.2,4,w*.6,.06,.12,1,1,7);b(x,2.60,ZF+.19,4,w+.2,.06,.05,1,1,4);b(E-.20,2.60,zc,4,.05,.06,1.8,1,1,4);
     if(q.glass){b(x,.55,ZF,2,w-.3,1.9,.05,1,1,1.2,[1,0,0,T]);b(E,.55,zc,2,.05,1.9,1.4,1,1,.8,[0,0,0,T]);}else{b(x,.02,ZF-.03,2,w-.3,.5,.05,1,1,1.3,[2,0,0,T]);b(E,.7,zc,2,.05,.7,.8,1,1,.7);}});
@@ -110,7 +110,7 @@ function build(s,o){let sd=77;const r=()=>{sd=(Math.imul(sd,1664525)+1013904223)
   {const q=g.STAIR,x=q.x/s,z=-2.62,W3=1.55,n=8,L0=x+q.run,L1=x+q.len;for(let i=0;i<n;i++){const h=q.h*(i+1)/n;b(x+(i+.5)*q.run/n,0,z,0,q.run/n+.02,h,W3,.40+.05*(i%2));b(x+(i+.03)*q.run/n,h-.03,z,0,.05,.05,W3+.03,.85);}   // pale edge on every step
    b((L0+L1)/2,0,z,0,L1-L0,q.h,W3,.36);b((L0+L1)/2,q.h-.08,z,0,L1-L0+.04,.08,W3+.1,.62);for(let i=0;i<=5;i++){const X=x+i*q.len/5,y=q.h*clamp((X-x)/q.run,0,1);b(X,y,z-.70,0,.06,1.0,.06,.12);}b((L0+L1)/2,q.h+.96,z-.70,0,L1-L0,.07,.07,.5);
    const an=Math.atan2(q.h,q.run);b(x+q.run/2,q.h/2+.96,z-.70,0,.07,.07,Math.hypot(q.h,q.run),.5,0,0,undefined,Math.PI/2,.7,-an);
-   for(const d of[-1,1])b(L1+.1,0,z+d*.85,0,.5,4.1,.32,.50);b(L1+.1,3.75,z,0,.5,.5,2.0,.55);lit(6,()=>{b(L1+.2,q.h,z,4,.04,2.3,1.35,1,.2,.55);b(L1-.17,3.72,z,4,.04,.07,1.7,1,1,6);});lamp(L1-1.2,2.8,z+.4,6,34);blade(L1-.2,4.3,z-.6,'GLEIS 4',6);}
+   for(const d of[-1,1])b(L1+.1,0,z+d*.85,0,.5,4.1,.32,.50);b(L1+.1,3.75,z,0,.5,.5,2.0,.55);lit(6,()=>b(L1+.2,q.h,z,4,.04,2.3,1.35,1,.2,.03));lit(6,()=>b(L1-.17,3.72,z,4,.04,.07,1.7,1,1,6));lamp(L1-1.9,2.9,z+1.0,2,22);/* a dark doorway, the lamp before him: a lit man against black */blade(L1-.2,4.3,z-.6,'GLEIS 4',6);}
   g.STALLS.forEach((v,i)=>{const x=v/s,z=-2.95,h=[0,3,1][i%3];for(const e of[-1,1])for(const d of[-.55,.6])b(x+e*1.25,0,z+d,0,.07,2.35,.07,.14);b(x,0,z+.05,0,2.4,.82,.9,.30,.8);b(x,.82,z+.05,0,2.55,.06,1.05,.5,.8);for(let k=0;k<5;k++)b(x+(k-2)*.48,.88,z+.05,0,.42,.16+.10*((k+i)%3),.8,[.55,.35,.7][(k+i)%3],1);for(let k=0;k<7;k++)b(x+(k-3)*.38,2.32,z+.10,0,.375,.05,1.7,k%2?.75:.22,k%2?.3:.9,0,undefined,0,.7,.20);lit(h,()=>b(x-.3,1.95,z+.2,4,.16,.18,.16,1,1,9));lamp(x-.3,1.8,z+.8,h,24);b(x-1.55,0,z+.5,0,.5,.42,.5,.35,.8);b(x-1.5,.42,z+.45,0,.42,.36,.44,.42,.8);});
   cars.push({x:g.SIREN/s,z:-4.0,yaw:.30,k:0,c:0,siren:1,park:1});}
  for(let i=0;i<out.length;i++)if(!isFinite(out[i]))throw Error('street set: a box without a place ('+Math.floor(i/20)+')');

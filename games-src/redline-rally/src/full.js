@@ -104,7 +104,7 @@ function due(k, c) {   /* the first game: boost and throwing cards away come one
 }
 function unfit(c) { var far = nextCorner(c.pos).d > 7, a = []; c.hand.forEach(function (x, j) { if ((far ? ['0', '1', '2'] : ['4', '5']).indexOf(x) >= 0) a.push(j); }); return a; }   /* cards that do not suit the road ahead: low ones before a straight, high ones before a corner */
 function boostCost(c, pay) {   /* the worst of a boost: 4 more, after its own heat */
-  var q = c.pl2, at = function (a) { return outcome(c, q.from, landing(G, c, c.pos + a), q.speed + a, q.lim, c.eng - q.heat - (pay ? 1 : 0), ''); }, o = at(4), sp = [1, 2, 3, 4].filter(function (a) { return at(a).spin; })[0]; o.txt = (pay ? '1 heat' : 'free') + ', +1 to +4' + (sp ? sp === 1 ? ': you spin' : ': from +' + sp + ' you spin' : o.paid > costAt(c, 0).paid ? ': corner up to ' + o.paid + ' heat' : ''); return o;
+  var q = c.pl2, at = function (a) { return outcome(c, q.from, landing(G, c, c.pos + a), q.speed + a, q.lim, c.eng - q.heat - (pay ? 1 : 0), ''); }, o = at(4), sp = [1, 2, 3, 4].filter(function (a) { return at(a).spin; })[0]; o.txt = (pay ? '1 heat' : 'free') + ', +1 to +4' + (sp ? sp === 1 ? ': you spin' : sp === 4 ? '. At +4 you spin' : '. At +' + sp + ' or more you spin' : o.paid > costAt(c, 0).paid ? ': corner up to ' + o.paid + ' heat' : ''); return o;
 }
 function situation(c) {   /* what this turn has done so far and what it costs now. Only the facts, never advice */
   var q = c.pl2, o = costAt(c, 0), ks = o.ks, left = c.eng - q.heat, tail = left + ' heat in the engine.';
