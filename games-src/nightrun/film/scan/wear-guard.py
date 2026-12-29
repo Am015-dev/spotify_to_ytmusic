@@ -45,17 +45,15 @@ for s, U_, F_, T_, S_ in ((1, 3, 4, 9, 10), (-1, 6, 7, 12, 13)):
     sheet(plate(KN, .425, .605, -66, 66, .024, X_, lambda u, v: .026 * (1 - v * v) * (1 - .6 * u * u)), 9, 7, .007, [(S_, .55), (T_, .45)], relief=lambda u, v: .004 * (np.hypot(u, v) < .5), corner=.20)
     for t in (.21, .36): f = plate(SH, t - .016, t + .016, 60, 300, .006, -X_); sheet(f, 11, 2, .003, [(S_, 1.)], RUBBER, 6, 0., 0.)
     for t, a in ((.40, 48), (.40, -48), (.17, 40), (.17, -40)): n = A(np.cos(np.radians(a)), 0, np.sin(np.radians(a))); screw(SH(t, np.radians(a), .026), n, [(S_, 1.)])
-    # arm: three slats over the shoulder, elbow cup, forearm guard
+    # arm: a cap over the shoulder, one plate under it, elbow cup, forearm guard
     ax = A(0, -.766, .643 * s); out = A(0, .643, .766 * s); S0 = A(0, 1.42, s * SW); UP = limb((U_,), S0, ax, out, .05, .24); FO = limb((F_,), S0 + ax * UA, ax, out, .04, .22)
-    for i, (t0, t1, g) in enumerate(((.105, .185, .010), (.045, .125, .020), (-.035, .070, .030))): sheet(plate(UP, t0, t1, -84, 84, g, out, lambda u, v, i=i: .010 * (i == 2) * max(0, -v)), 9, 3, .005, [(U_, 1.)] if i == 0 else [(U_, .8), (1, .2)] if i == 1 else [(U_, .55), (1, .45)], corner=.10); [screw(UP((t0 + t1) / 2 + .012, np.radians(q), g + .008), nrm(out * np.cos(np.radians(q)) + np.cross(out, ax) * np.sin(np.radians(q))), [(U_, .8), (1, .2)]) for q in (-66, 66)]
+    for i, (t0, t1, g) in enumerate(((.085, .195, .010), (-.035, .115, .024))): sheet(plate(UP, t0, t1, -84, 84, g, out, lambda u, v, i=i: .010 * (i == 1) * max(0, -v)), 9, 3, .005, [(U_, 1.)] if i == 0 else [(U_, .6), (1, .4)], corner=.10); [screw(UP((t0 + t1) / 2 + .012, np.radians(q), g + .008), nrm(out * np.cos(np.radians(q)) + np.cross(out, ax) * np.sin(np.radians(q))), [(U_, .8), (1, .2)]) for q in (-66, 66)]
     sheet(plate(FO, .035, .225, -78, 78, .012, out, lambda u, v: .008 * np.exp(-(u / .25) ** 2)), 7, 5, .005, [(F_, 1.)], relief=lambda u, v: -.003 * (abs(abs(v) - .4) < .12) * (abs(u) < .75), corner=.12)
     for t in (.07, .19): f = plate(FO, t - .012, t + .012, 70, 290, .004, -out); sheet(f, 9, 2, .003, [(F_, 1.)], RUBBER, 6, 0., 0.)
 # the visor: one bent dark pane from the brow of the helmet to under the chin, its rubber edge above, a hinge on each side
 c = A(EY[0] - .088, EY[1], 0); vz = lambda u, v: (lambda a, y: A(c[0] + np.cos(a) * (.150 + .012 * (1 - v) / 2), EY[1] + y, np.sin(a) * (.122 + .004 * (1 - v) / 2)))(np.radians(82 * u), -.118 + .170 * (v + 1) / 2); vz.out = X_
 sheet(vz, 15, 6, .004, [(2, 1.)], GLASS, 8, .0, .06); tr = lambda u, v: vz(u, .92 + .16 * v) + A(.006 * np.cos(np.radians(82 * u)), .004, .006 * np.sin(np.radians(82 * u))); tr.out = X_; sheet(tr, 15, 3, .010, [(2, 1.)], RUBBER, 6, 0., .0)
 for s in (1, -1): rod(vz(s * .97, .55) + A(0, 0, -.004 * s), (0, 0, s), [(0, .024), (.010, .024), (.014, .018), (.015, .0005)], 8, [(2, 1.)], SHELL, 12)
-# baton: dull black, a ring before the hand, worn at the end
-W = A(0, 1.42, SW) + A(0, -.766, .643) * (UA + FA + .075); rod(W, (0, -.766, .643), [(-.10, .0005), (-.10, .019), (.10, .019), (.105, .030), (.120, .030), (.125, .0165), (.60, .0175), (.64, .019), (.655, .013), (.656, .0005)], 8, [(5, 1.)], SHELL, 9)
 # the shield: a clear bent pane, scratched; rubber all round; a worn pale band with the grip behind it. Bone 16 keeps it upright. The same place and size as the old one, a hand higher than his knee
 w = A(0, 1.42, -SW) + A(0, -.766, -.643) * (UA + FA); m = A(w[0] + .150, .815, w[2] + .0); HW, HH = .262, .545
 def pane(u, v, k=1.): r = 1 - .10 * abs(v) ** 8; return m + A(-.050 * u * u * k - .012 * v * v, HH * v * (1 - .05 * abs(u) ** 8), HW * u * r)
