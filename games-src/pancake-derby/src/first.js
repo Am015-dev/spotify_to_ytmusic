@@ -1,7 +1,7 @@
 // first.js: the first game (PDF): one real, whole game against easy rivals. Each leg is a stage and explains one thing; every action is free from the first turn.
 // The dice are fixed by the seed, so that riders, waffles and five legs are sure to come. Bets change no dice.
 window.PDF = (function () { 'use strict';
-  var W = PDW, KEY = 'pancake-derby-first', SEED = 2150, st = 0;
+  var W = PDW, KEY = 'pancake-derby-first', SEED = 3061, st = 0;
   var nap = function (t) { return '<div class="nap">' + t + '</div>'; }, row = function (p, t) { return '<div class="pic">' + p + '</div><p>' + t + '</p>'; };
   var S = [null,
     { t: 'Bet on this leg', b: function () { return row(W.img(3), '<b>Most coins win</b> when a pancake crosses the finish after 16. Until then: legs of five runs.') + row('<span class="tk" style="background:' + W.RACER[3].c + ';font-size:26px;height:44px;min-width:40px">5</span>', '<b>Bet on the pancake</b> that leads when the leg ends. Right: +5 for the first bet, later ones less. Wrong: \u22121.') + row('<i class="c1" style="font-size:40px"></i>', '<b>Or shake the cup:</b> one runs. Your coin comes when the leg ends.') + row('<div class="stack">' + W.img(4) + W.img(1) + '</div>', '<b>In a stack the top pancake leads</b>, and rides along when one below runs. Waffles run back and never count.'); }, tip: 'Early bets pay more. Late ones are safer.', know: 'Bets on the leader pay. Second place pays 1, others cost 1.' },

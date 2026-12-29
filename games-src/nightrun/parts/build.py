@@ -35,13 +35,14 @@ _FF+=['street-cars-data.js','street-cars.js','street-build.js','street.js','stre
 _FF+=['still-world.js','still-glsl.js','still.js','plated-ships.js','avenue-arms.js','avenue-game.js']   # ?sky=avenue: runs only with the switch
 _FF+=['street-motion-data.js','street-blow-data.js','avenue-street-cast.js','street-rag.js','street-keys-men.js','avenue-street-world.js','avenue-street-glsl.js','street-body-men.js','street-people-a.js','street-people-b.js','street-big-guard.js','street-big-heavy.js','street-big-bigheavy.js','street-big-sninja.js','street-big-shound.js','street-body-big.js','street-keys-big.js','street-figs-glsl.js','street-impact.js','street-set.js','avenue-street.js','street-drawn.js']   # ?street=new&sky=avenue: the first street as one 3D world
 _FF.insert(_FF.index('avenue-game.js'),'avenue-shots.js')   # ?shots=2
+_FF.insert(_FF.index('avenue-game.js'),'avenue-parts.js')   # ?shot=1: a hit takes a wing off a foe
 _FF.insert(_FF.index('avenue-game.js'),'avenue-events.js')   # ?shot=1: rings, mirror, transport
 _FF.insert(_FF.index('street-set.js'),'street-cars-fire.js');_FF.insert(_FF.index('street-set.js'),'street-cars-solid.js')   # ?shot=1: burnt car, lamps, barrier
 _FF.insert(_FF.index('avenue-game.js'),'avenue-real.js')   # ?shot=1: walls, road, ship, fire with real surfaces
 _FF.insert(_FF.index('plated-ships.js')+1,'my-ship.js')   # ?sky=live: my ship from Blender (live/ship/)
 _FF.insert(_FF.index('avenue-street.js'),'street-real-glsl.js')   # ?shot=1: one material language, the fire as a lamp
 _FF.insert(_FF.index('avenue-street.js'),'fit/ground/ground.js');_FF.insert(_FF.index('avenue-street.js'),'scan-ground/scan-ground.js');_FF.insert(_FF.index('avenue-street.js'),'scan-ground/props.js')   # ?shot=1: photo surfaces, ?scan=0 = without
-_FF.insert(_FF.index('avenue-street.js'),'fit/skin/skin-glsl.js');_FF.insert(_FF.index('avenue-street.js'),'scan/scan.js')   # ?shot=1: scanned people; their data goes into scan/ beside the page
+_FF.insert(_FF.index('avenue-street.js'),'fit/skin/skin-glsl.js');_FF.insert(_FF.index('avenue-street.js'),'scan/ram.js');_FF.insert(_FF.index('avenue-street.js'),'scan/scan.js')   # ?shot=1: scanned people; their data goes into scan/ beside the page
 for _f in('measures','head','cloth','garments','people','hook'):_FF.insert(_FF.index('avenue-street.js'),'fit/people/'+_f+'.js')   # ?shot=1&fit=1: people built by code, no data beside the page
 FILMJS='<script>\n'+open(_ROOT+'games-src/nightrun/live/game.js',encoding='utf8').read()+'\n'+''.join(open(_FD+f,encoding='utf8').read()+'\n' for f in _FF)+'</script>\n'
 assert FILMJS.count('</script')==1
