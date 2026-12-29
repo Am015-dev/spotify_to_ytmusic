@@ -482,7 +482,7 @@ function drawGuides(){clearGuides();if(!G)return;const sel=UI.sel&&ship(UI.sel);
     const dl=typeof BF!=='undefined'&&BF.on;
     const aims=aimMoves(sel);dialOf(sel).forEach((m,i)=>{const on=show.includes(i);if(dl?BF.sel!==sel.id&&!on:show.length&&!on)return;if(exColor(sel,m).c==='r'&&sel.stress)return;const fp=finalPose(sel,b,m),bad=offMat(sel,m)||rockHits(sel,m);
       if(on||!dl)V3.guide.add(ribbon(tplPoints(sel,b,m,4),m.c==='r'?0xc3142a:m.c==='g'?0x0a7a3c:0x24324f,on?.85:.2));
-      V3.guide.add(outline(fp,b,bad?0xc3142a:aims[i]?0xe08a00:0x24324f,on?.95:show.length?.22:.6));
+      V3.guide.add(outline(fp,b,bad?0xc3142a:aims.best===i?0xe08a00:0x24324f,on?.95:show.length?.22:.6));
       if(on&&dl&&UI.showArcs&&BF.sel===sel.id&&!offMat(sel,m))V3.guide.add(arcFan({...sel,x:fp.x,y:fp.y,h:fp.h},sel.arc,3,sideCol3(sel.side).trim))})}
   {const who=G.phase==='target'?ship(G.cur):UI.showArcs?sel:null;/* the firing arc only while choosing a shot, or when the player switched arcs on */
     if(who&&who.alive&&(UI.showArcs||humanTurn())&&!(typeof BF!=='undefined'&&BF.wave))V3.guide.add(arcFan(who,who.arc,3,sideCol3(who.side).trim))}
