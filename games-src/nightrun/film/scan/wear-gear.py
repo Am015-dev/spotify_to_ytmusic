@@ -15,7 +15,7 @@ def emit(bm, kind, col, bones, mat=Matrix()):
     bm.free()
 def bag(c, h, bev, kind, col, bones, puff=0., cut=5, rough=.0, mat=Matrix(), seg=2):
     """a stitched bag: box, round edges, filled out in the middle, small creases"""
-    bm = bmesh.new(); bmesh.ops.create_cube(bm, size=2); cut = cut if KAI else max(0, cut - 2)
+    bm = bmesh.new(); bmesh.ops.create_cube(bm, size=2); cut = max(0, cut - (1 if KAI else 2))
     for v in bm.verts: v.co = V((v.co.x * h[0], v.co.y * h[1], v.co.z * h[2]))
     bmesh.ops.bevel(bm, geom=bm.edges[:], offset=bev, segments=seg, profile=.5, affect='EDGES')
     if cut: bmesh.ops.subdivide_edges(bm, edges=[e for e in bm.edges if e.calc_length() > min(h) * .9], cuts=cut, use_grid_fill=True)
@@ -91,7 +91,7 @@ for s, S_ in ((1, 10), (-1, 13)):
     for A, B in zip(R, R[1:]):
         for i in range(24): bm.faces.new((A[i], A[(i + 1) % 24], B[(i + 1) % 24], B[i]))
     emit(bm, 4, 'boot', [(S_, 1.)])
-    for i in range(6): bag((cx + rx + .003, .115 + .024 * i, cz), (.005, .0035, .022), .002, 6, 'metal' if who == 'gunner' else 'pack', [(S_, 1.)], 0, 0, 0, Matrix.Rotation(.35 * (-1) ** i, 4, 'X'), 1)
+    for i in range(6): bag((cx + rx + .003, .115 + .024 * i, cz), (.005, .0035, .022), .002, 6, 'pad' if who == 'gunner' else 'pack', [(S_, 1.)], 0, 0, 0, Matrix.Rotation(.35 * (-1) ** i, 4, 'X'), 1)
 h = LEG[1].ray_cast(V((0, .74, .5)), V((0, 0, -1)))[0] if KAI else None; z = (h.z if h else .19)
 if KAI: bag((.005, .745, z + .012), (.040, .085, .016), .012, 8, 'strap', [(9, 1.)], .004, 3, .001); bag((-.012, .835, z + .014), (.018, .042, .013), .007, 8, 'gun', [(9, 1.)], 0, 0, 0, Matrix.Rotation(.35, 4, 'Z')); bag((.0, .80, z + .030), (.040, .009, .004), .003, 6, 'glow', [(9, 1.)], 0, 0, 0, Matrix.Scale(.5, 4), 1)
 h = LEG[-1].ray_cast(V((0, .76, -.5)), V((0, 0, 1)))[0]; bag((-.005, .76, (h.z if h else -.19) - .016), (.050, .070, .022), .014, 6, 'pocket', [(12, 1.)], .007, 3, .003)
