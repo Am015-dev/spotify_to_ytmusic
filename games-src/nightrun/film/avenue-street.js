@@ -70,8 +70,8 @@ function camera(S,asp,port){const q=Math.PI/180,K=(AV.shot?SHOTS[AV.shot]:CAMS)[
  if(AV.shot){let t=0;if(V&&!g)for(const e of S.E){const d=X(e.x)-hx;if(e.dead||abs(d)<1.2||abs(d)>(port?9:7)||d*(CM.sd||1)<0)continue;const p=sub([X(e.x),1,Z(e.z)],V.eye),x=dot(V.rt,p)/Math.max(.6,dot(V.fw,p))/V.tx;if(abs(x)>.70&&abs(x)>abs(t))t=x;}CM.lm=mix(CM.lm??0,CM.of?.22:0,k(CM.of?20:2));const lim=(port?.30:.14)+CM.lm;CM.tn=g?0:clamp((CM.tn||0)+(t?dt*(CM.of?12:3.2)*sgn(t)*Math.min(1,abs(t)-.55):-dt*.5*(CM.tn||0)),-lim,lim);}else CM.tn=0;   // near camera: it turns towards a foe at the edge
  // a blow at arm's length: the camera swings round to the side, so that there is air between fist and body, stays while blows follow each other, comes back. Less movement: the two are drawn turned instead (street-impact.js)
  let bw=0;if(AV.shot){let f=null,kt_=9;for(const e of S.E){const d=X(e.x)-hx,a=abs(d),ko=e.dead&&e._a3&&e._a3.mel&&now-e._a3.t<.50;if(ko)kt_=Math.min(kt_,now-e._a3.t);if(!e.seen||e.dead&&!ko||KIND[e.id]==='gunner'&&!(S.P.mel>0)||abs(Z(e.z)-hz)>1.2)continue;const go=/lunge|bash|charge|pounce|dash|sb_go/.test(e.state);
-   if((ko||(S.P.mel>0||S.P.hurtT>0)&&a<2.3||go&&a<3.0||a<1.55)&&(!f||a<abs(f[0])))f=[sgn(d)*(Math.max(a,1.15)+(ko?1.1*ss(.04,.34,now-e._a3.t):0)),Z(e.z)-hz];}
-  let off=0;if(f||CM.bt>0)for(const e of S.E){const d=X(e.x)-hx-(f||CM.bd)[0]*.5;if(!e.dead&&e.seen&&(e.tele>0||e.state==='wind')&&abs(d)>K.H*.5*asp*.9)off=1;}CM.of=off;if(off)f=null;CM.ko=mix(CM.ko||0,port&&kt_>.06&&kt_<9?1:0,k(kt_<9?7:4));   // phone: while the struck man flies the camera looks down the street again: he flies into the depth and stays in the narrow picture
+   if((ko||(S.P.mel>0||S.P.hurtT>0)&&a<2.3||go&&a<3.0||a<1.55)&&(!f||a<abs(f[0])))f=ko?[e._a3.dir*Math.max(1.15,(d+e._a3.dir*2.2*ss(.04,.44,now-e._a3.t))*e._a3.dir),Z(e.z)-hz]:[sgn(d)*Math.max(a,1.15),Z(e.z)-hz];}
+  let off=0;if(f||CM.bt>0)for(const e of S.E){const d=X(e.x)-hx-(f||CM.bd)[0]*.5;if(!e.dead&&e.seen&&(e.tele>0||e.state==='wind')&&abs(d)>K.H*.5*asp*.9)off=1;}CM.of=off;if(off)f=null;CM.ko=mix(CM.ko||0,port&&kt_>.15&&kt_<9?1:0,k(kt_<9?7:4));   // phone: while the struck man flies the camera looks down the street again: he flies into the depth and stays in the narrow picture
      // one who takes aim outside that side view is more important than the blow: back at once
   if(g){CM.bt=0;CM.bh=-9;}if(f){CM.bh=now;CM.bd=CM.bt>.05?CM.bd.map((v,i)=>mix(v,f[i],k(12))):f;}CM.bt=clamp((CM.bt||0)+(!off&&now-CM.bh<.22?dt/.12:-dt/(off?.10:.4)),0,1);bw=CM.bt>0?ss(0,1,CM.bt):0;}
  CM.bo=mix(CM.bo||0,bo,k(3));CM.x=mix(CM.x||0,hx,k(13));CM.z=mix(CM.z||0,hz,k(7));CM.y=mix(CM.y||0,J(S.P.y),k(6));CM.v=mix(CM.v||0,still?0:clamp(S.P.vx/SC/4,-1,1),k(3));
@@ -115,7 +115,7 @@ function sync(S){if(S!==S0){S0=S;ME=new WeakMap();BOD=[];PT=[];BT=[];LI=[];FEET=
  const g=S.gd;if(g){const b=g.blocks+g.parries;if(last.bl!=null&&b>last.bl){const x=X(P.x)+P.facing*.55;light(x,1.3,Z(P.z)+.4,[1,.75,.4],22,.16);sparks(x,1.25,Z(P.z)+.1,P.facing,26,[9,6,2.4],7);}last.bl=b;}
  // the fallen
  for(const e of S.E){if(e._a3&&!e._a3.s){const h=e._a3;h.s=1;const m=ME.get(e),real=(h.hp-e.hp)/h.d>.5;if(m){const L_=AV.shot&&h.mel;m.hit=L_?Math.max(now,(last.mt||0)+CONTACT):now;m.hd=h.dir;m.real=real;const y=h.mel?1.25:1.2;if(!L_)sparks(m.x-h.dir*.2,y,m.z+.2,real?h.dir:-h.dir,h.mel?22:real?8:12,real?[8,4.4,1.4]:[7,7,7],h.mel?6:4.5);if(h.mel&&!L_)light(m.x-h.dir*.3,1.3,m.z+.5,[1,.82,.6],14,.10);}}
-  if(e.dead&&!e._a3d){e._a3d=1;const m=ME.get(e);if(m&&!e.gone&&e.seen){BOD.push({m,e,k:m.k,dz:AV.shot&&V&&V.tx<V.ty?Math.max(-LANE-.4,m.z-1.2)-m.z:0,t:m.hit>now?m.hit:now,x:m.x,z:m.z,f:e.facing,dir:sgn(e.x-P.x)*e.facing,sc:m.sc,far:last.boom>now-.25?1.7:e._a3&&e._a3.mel?1.25:.7});if(BOD.length>7)BOD.shift();}}}
+  if(e.dead&&!e._a3d){e._a3d=1;const m=ME.get(e);if(m&&!e.gone&&e.seen){BOD.push({m,e,k:m.k,dz:AV.shot?Math.max(-LANE-.4,m.z-1.2)-m.z:0,t:m.hit>now?m.hit:now,x:m.x,z:m.z,f:e.facing,dir:sgn(e.x-P.x)*e.facing,sc:m.sc,far:last.boom>now-.25?1.7:e._a3&&e._a3.mel?1.25:.7});if(BOD.length>7)BOD.shift();}}}
  BOD=BOD.filter(b=>b.x>X(S.camX)-4);
  for(const p of S.pr)if((p.k==='gold'||p.k==='barrel')&&p.hp<=0&&!pr0.has(p)){pr0.set(p,1);if(!last.gap){chunks(X(p.x),.5,Z(p.z),12);sparks(X(p.x),.5,Z(p.z),0,18,[8,4.5,1.4],5);}}
  // small things fly on their own: gravity, one bounce
@@ -137,7 +137,7 @@ function me(S,OUT){const P=S.P,m=mem(P,'kai'),W_=S.way,x=X(P.x),z=Z(P.z);move(P,
  if(P.hp<=0){last.dead=last.dead==null?now:last.dead;q.fallen=now-last.dead;q.dir=-1;q.st='limp';q.sp=9;q.vx=q.vz=0;q.far=.6;m.yy=0;}
  else{last.dead=null;m.air=mix(m.air||0,air?1:0,1-Math.exp(-dt*(air?26:18)));q.air=m.air<.02?0:m.air;
   if(m.wasAir&&!air){q.land=2.6;splash(x,z,2,9);}m.wasAir=air;
-  if(P.hurtT>0){q.st='hurt';q.sp=30;q.freeR=q.freeL=0;}
+  if(P.hurtT>0){q.st='hurt';q.sp=30;q.freeR=q.freeL=0;if(AV.shot&&m.yy<.45){m.yy=0;q.air=m.air=0;m.wasAir=false;}}   // struck on the ground he staggers on his feet, no hop
   else if(P.dash>0){q.st='dash';q.sp=40;q.freeR=q.freeL=0;q.air=1;q.legs=[[.56,.03,.1],[-.70,.20,-1.0]];if(!last.gap&&Math.random0()<dt*60){splash(x-f*.4,z,1.3,6);}}
   else if(P._gd){q.st='guard';q.sp=30;q.freeR=q.freeL=0;}
   else if(AV.shot&&ml<.33){q.bl={n:last.cb||1,t:ml};q.st=last.cb===2?'punchL':'punchR';q.sp=30;q.bl.at=aim(S,m,f);q.freeR=q.freeL=0;q.vx*=.4;}
@@ -175,7 +175,7 @@ function them(S,OUT,DG){const P=S.P,px=X(P.x);const A=S.E.filter(e=>!e.dead&&KIN
   if((dn||hot)&&!dog||dog&&(e.tele>0||hot)){const R=k==='bigheavy'?({swing:130,charge:360,pound:560}[e.atk]||400):REACH[k]||560;if(!m.l0||!hot)m.l0=[m.x,f];const r=X(dog?abs(P.x+f*130-e.x):R),g=k==='gunner'?.8:1,pw=(hot?1.5:.25+1.15*m.dg)*g;for(const s of e.atk==='pound'&&e.boss?[-1,1]:[m.l0[1]])if(DG.length<3)DG.push([m.l0[0]+s*.35,m.l0[0]+s*r,dog?Z(st==='pounce'?e.pz:P.z):m.z,pw]);
    if(m.head){const h=wpos(m,m.head,sc);m.D=pw;last.dl=[h[0]+f*.5,h[1]-.1,h[2]+.15,pw];}}
  }
- AV.bod=BOD;for(const b of BOD){const t=now-b.t,m=b.m,bz=b.z+(b.dz||0)*(.75*Math.pow(clamp(t/.42,0,1),.85)+.25*(1-Math.exp(-Math.max(0,t-.42)*6)));   // phone: thrown towards the houses, else he lies under the stick when Kai runs on
+ AV.bod=BOD;for(const b of BOD){const t=now-b.t,m=b.m,bz=b.z+(b.dz||0)*(.75*Math.pow(clamp(t/.42,0,1),.85)+.25*(1-Math.exp(-Math.max(0,t-.42)*6)));   // thrown towards the houses: else he lies under the next fight and, on the phone, under the stick
   if(!b.done||t<1.2){b.done=1;m.yy=0;const q={st:t<0?m.st0:'limp',face:b.f<0?-1:1,sp:10,vx:0,vz:0,fallen:t,dir:b.dir,far:b.far,t:now};CAST.pose(mesh(b.k).m,m,q,dt);if(!b.hitg&&t>.42){b.hitg=1;if(!last.gap)splash(b.x+b.dir*b.f*(b.far>1?1.5:.8),bz,2,9);}}
   OUT.push({M:mesh(window.STREETFIGS?STREETFIGS.who(b.k,b.m):b.k),O:m.O,m,sc:b.sc||1,x:b.x,y:0,z:bz,fa:b.f<0?-Math.PI:0,seed:m.seed||0,dang:0,hit:t>=0&&t<.05?.3:0,dim:ss(.1,.8,t),hero:0});}}
 function things(S,OUT){const put=(k,x,y,z,fa,sc=1,o)=>OUT.push(Object.assign({M:mesh(k),O:CAST.ONE,x,y,z,fa,sc,seed:hsh(x|0),dang:0,hit:0,dim:0,hero:0},o));if(W.now)W.now.length=0;
