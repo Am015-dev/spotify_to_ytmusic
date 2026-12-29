@@ -17,9 +17,14 @@ for a, b in (("g.position.set(x,0,z);RO.grp.add(g);ch.objs.push({x,z,", "g.posit
              ("add('crate',x+1.1,z,rnd()*6,2.2)", "add('crate',x+1.1,z,rnd()*6,groundY(x+1.1,z)+2.2)"), ("add('awning',x,z,Math.atan2(-nx,-nz),2.6)", "add('awning',x,z,Math.atan2(-nx,-nz),groundY(x,z)+2.6)"),
              # a passer-by put somewhere else kept the height of the old place for up to 48 pictures (33 m in the air); the height was asked every 8th picture only, over the river's edge he walked on air
              ("p.t=R();p.dir=1;p.side=R()<.5?-1:1;p.jy=0;p.jv=0;p.spin=0}\nconst _pB", "p.t=R();p.dir=1;p.side=R()<.5?-1:1;p.jy=0;p.jv=0;p.spin=0;p.jx=p.jz=0;p.yc=0;p.y=(RO.y||0)+40}\nconst _pB"),
-             ("if(!p.yc||(i+HUB.fr)%8===0){p.y=groundAt(x,z,(p.y||0)+3)", "{p.y=groundAt(x,z,(p.y||0)+3)"),
+             ("if(!p.yc||(i+HUB.fr)%8===0){p.y=groundAt(x,z,(p.y||0)+3)", "{p.y=groundAt(x,z,(p.y||0)+3)"), ("if(TUNE.lvLod&&d>90&&p.jy<=0", "if(TUNE.lvLod&&d>90&&p.yc&&p.jy<=0"), ("p.y=Math.max(0,p.y)}p.yc=1", "}p.yc=1"),   # and on the bank below height 0 he stood in the air
              # a boat under a bridge was lifted onto the bridge
              ("b.gy=groundAt(b.x,b.z,40)", "b.gy=groundAt(b.x,b.z,-99)"),
+             # birds over the river stood on air at height 0: such a place is none
+             ("return{x,z,y:Math.max(0,groundAt(x,z,(RO.y||0)+20))}}\nconst LV_PF", "const y=groundAt(x,z,(RO.y||0)+20);if(y<-1)return null;return{x,z,y:Math.max(0,y)}}\nconst LV_PF"),
+             ("b.y=F.gull?s.y+rr(26,40):Math.max(0,groundAt(b.x,b.z,s.y+3))", "if(!F.gull&&groundAt(b.x,b.z,s.y+3)<-1){b.x=s.x;b.z=s.z}b.y=F.gull?s.y+rr(26,40):Math.max(0,groundAt(b.x,b.z,s.y+3))"),
+             # pigeons on the ground asked once, when they came; the hill under them may be laid later
+             ("*dt*.8;y=b.y;fl=.05}", "*dt*.8;if((LV.fr+b.k)%20===0)b.y=groundAt(b.x,b.z,b.y+2);y=b.y;fl=.05}"),
              # what flies about when something of a mission breaks starts and lands on the ground there, not at height 0
              ("debris(V3(o.x,2,o.z),V3(0,8,0)", "debris(V3(o.x,groundY(o.x,o.z)+2,o.z),V3(0,8,0)"), ("debris(V3(S.x,4,S.z)", "debris(V3(S.x,groundY(S.x,S.z)+4,S.z)"), ("debris(V3(o.x,1.5,o.z)", "debris(V3(o.x,groundY(o.x,o.z)+1.5,o.z)"),
              ("debris(V3(S.x,2+k*3,S.z)", "debris(V3(S.x,groundY(S.x,S.z)+2+k*3,S.z)"),
