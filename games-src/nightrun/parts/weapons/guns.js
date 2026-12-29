@@ -10,11 +10,11 @@
    4. Bosses: a stronger ship breaks them up to BOSS faster.
    5. A stronger ship is stronger, not safe. Foes that fall fast took their shots with them and never got to fire, so a strong ship was hit .08 times a minute in stage 3, the plain one 2.7. Now, the stronger I am: more of a shot's way counts after its shooter fell (KEEP), and when nobody has fired for LULL seconds the nearest foe that stands right does. The .4 s of loading, the speed and the number of shots stay.
    6. A slow weapon keeps its pace until its next blow (HOLD): with .9 s for all, most of a mine or a disc was lost and its levels gave 0 to 5 %.
-   9. Stages 3 and 4 on Normal: every ship cleared stage 3 in 100 % (hull 7, about 4 hits, two of them repaired). There a foe fires after EARLY seconds of silence whatever I carry, the mercy hit is gone and repairs drop less (HEAL).
+   9. Stages 3 and 4 on Normal (and, since Hard was easier there, on Hard): every ship cleared stage 3 in 100 % (hull 7, about 4 hits, two of them repaired). There a foe fires after EARLY seconds of silence whatever I carry, the mercy hit is gone and repairs drop less (HEAL).
    7. Reach: near() is the first foe ahead; blades, well, storm, disc and mines go to it, ARC reaches the back row. FLAME alone stays short: strongest of all, but I have to fly close. ---------- */
 if(RET.guns===undefined)RET.guns=!/[?&]guns=0/.test(location.search);
 const GUNS=window.GUNS={get on(){return!!RET.guns&&!!(window.PFAR&&PFAR())&&!(G&&G.tut);},NOSE:.85,Q:.3,RUN:.22,LV:1.7,PERK:.52,BOSS:1.4,KEEP:.38,LULL:2.2,BASE:.5,EARLY:1.3,HEAL:.4,x:1,av:0,
-  early(){return ST.on&&ST.n>=3&&ST.n<=4&&SET.diff==='normal';},
+  early(){return ST.on&&ST.n>=3&&ST.n<=4&&SET.diff!=='easy';},
   HOLD:{swarm:1.6,mine:2.6,disc:1.8,rail:1.8,well:1.8,shell:1.4,storm:1.2},
   C:{pulse:[1,1],laser:[.95,1.25],swarm:[1.1,.9],beat:[.9,1.35],arc:[1.25,.85],orbit:[1.5,1.25],disc:[1.15,1],mine:[1.3,1.3],frost:[1,1.05],flame:[1.45,1.2],wave:[1.05,1],shell:[1.25,.9],drone:[1.05,1.05],well:[1.2,1],rail:[.9,1.5],storm:[1.3,1.1]},   // against small, against large (r 20 and more)
   K:{swarm:3,arc:4,orbit:5,disc:4,mine:3.6,frost:3,flame:4,wave:3,drone:5,well:5,rail:6,storm:5},
