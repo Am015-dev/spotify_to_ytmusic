@@ -9,7 +9,7 @@ def cloud(seed):
     r = np.random.default_rng(seed); y, z, x = np.ogrid[0:NY, 0:NZ, 0:NX]; d = np.full((NY, NZ, NX), 9., np.float32); base = 30
     for i in range(26):
         t = r.uniform(-1, 1); R = (62 - 34 * abs(t)) * r.uniform(.55, 1); cx = 256 + t * 175; cy = base + R * .45 + (1 - abs(t) ** 1.5) * r.uniform(0, 105); cz = 72 + r.uniform(-22, 22); d = np.minimum(d, np.sqrt((x - cx) ** 2 + (y - cy) ** 2 + (z - cz) ** 2) / R)
-    big, fine = noise(r, 2.1), noise(r, 1.75); d = d + .13 * np.abs(big) - .10 + .055 * fine + .5 * np.clip((base + 8 - y) / 16, 0, 2); rho = np.clip((1 - d) * 5, 0, 1) * .16
+    big, fine = noise(r, 2.1), noise(r, 1.75); d = d + .20 * np.abs(big) - .20 + .10 * fine + .42 * np.clip((base + 14 - y) / 30, 0, 2); rho = np.clip((1.04 - d) * 2.1, 0, 1) ** 1.35 * .13   # a wide soft rim with torn threads: a steep one looked cut out with scissors
     rho[:, :, :6] = rho[:, :, -6:] = 0; rho[-6:] = 0
     sun = np.zeros_like(rho); sky = np.zeros_like(rho); a = np.zeros((NZ, NX), np.float32); b = a.copy()
     for j in range(NY - 1, -1, -1): sun[j] = a; sky[j] = b; a = np.roll(np.roll(a + rho[j] * 1.5, 1, 1), 1, 0); b = (b + rho[j]) * .985; b = (b + np.roll(b, 2, 1) + np.roll(b, -2, 1) + np.roll(b, 2, 0) + np.roll(b, -2, 0)) / 5   # sun from the upper left and from the viewer's side (z = 0 is near)
