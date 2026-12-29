@@ -57,3 +57,9 @@
 #hand.later .cd.lit{box-shadow:0 0 0 1.5px #ffd35a80;filter:brightness(.78) saturate(.8)}
 /* the race window: its words stand in line with the words of the rows, not with their edge */
 .sheet:has(.rrow)>h2,.sheet:has(.rrow)>p{padding-left:10px}
+/* my turn begins: step 1 is the gear stick, larger and marked 1; step 2 the cards, marked 2. The order in the line carries the same marks */
+.st{display:inline-block;width:1.35em;height:1.35em;margin-right:.3em;border-radius:50%;background:#ffd35a;color:#2a2140;font:700 .82em/1.35em var(--face);text-align:center;font-style:normal;vertical-align:.06em}.st::before{content:attr(data-n)}
+#mat.fresh .gw{position:relative;z-index:2}#mat.fresh .gw::before,#hand.later::before{content:"1";position:absolute;z-index:3;left:-7px;top:-9px;width:26px;height:26px;border-radius:50%;background:#ffd35a;color:#2a2140;font:700 18px/26px var(--face);text-align:center;box-shadow:0 1px 4px #000a;pointer-events:none}#hand.later::before{content:"2";left:calc(var(--pl,0px) + 1px);top:-7px}
+#mat.fresh .gb.lit{box-shadow:inset 0 0 0 4px #ffb81f,0 0 14px 3px #ffd35a;animation:gbl 1s ease-in-out infinite alternate}@keyframes gbl{to{box-shadow:inset 0 0 0 4px #ffd35a,0 0 4px #ffd35a}}@media (prefers-reduced-motion:reduce){#mat.fresh .gb.lit{animation:none}}
+@media not all and (min-width:900px) and (min-aspect-ratio:5/4){#mat.fresh .gate{width:142px;height:104px}#mat.fresh .gw{padding-left:6px}}
+@media (min-width:900px) and (min-aspect-ratio:5/4){#mat.fresh .gate{transform:scale(1.42);transform-origin:100% 78%}#mat.fresh .gw::before{left:-46px;top:-36px}#hand.later::before{left:-6px;top:-14px}}

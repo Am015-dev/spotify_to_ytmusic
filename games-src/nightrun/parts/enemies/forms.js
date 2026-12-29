@@ -8,7 +8,7 @@
    - Places are pixels of the game's field: x = depth (.13 m), y = across (.048 m). Room is measured in the picture (over, plan, apart). ---------- */
 if(AL.FAR){
 // Nobody comes from behind (owner, 29 Dec 05:01: foes behind and beside his ship, "so close I can not shoot them"). PASS stays off; ?pass=1 to look at it.
-const FRM=window.FRM={TW:4.5,TF:2.2,REACH:795,PASS:/[?&]pass=1/.test(location.search)?8:1e9,is:!/[?&]forms=0/.test(location.search),CAP:innerWidth<innerHeight?5:4,WIDE:innerWidth>=innerHeight,k:0,n:0,t0:0,flip:1,tgt:null,tt:0,grp:null,list:[],log:[],
+const FRM=window.FRM={WAY:1.5,TW:4.5,TF:2.2,REACH:795,PASS:/[?&]pass=1/.test(location.search)?8:1e9,is:!/[?&]forms=0/.test(location.search),CAP:innerWidth<innerHeight?5:4,WIDE:innerWidth>=innerHeight,k:0,n:0,t0:0,flip:1,tgt:null,tt:0,grp:null,list:[],log:[],
   /* name, hi = way in (metres up per metre still to go: over the roofs +, out of the traffic -), at(i, t) = place i after t seconds, atk = who attacks how */
   /* at(i, t, f, w): w = a wide screen; its camera sees the field flatter, so the places stand further apart to the side and there are four, not five */
   F:[{n:'wedge',hi:.15,at:(i,t,f,w)=>{const p=(w?[[530,333],[560,48],[560,492],[736,161]]:[[505,270],[560,55],[560,485],[745,372],[745,168]])[i];return[p[0],p[1]+18*Math.sin(t*.9)];},atk:'lead'},
@@ -24,12 +24,12 @@ const FRM=window.FRM={TW:4.5,TF:2.2,REACH:795,PASS:/[?&]pass=1/.test(location.se
   guest(){return this.boss()||CARC();},
   on(){return this.is&&AL.FAR&&RET.alive&&!G.lab&&!G.tut;},
   /* stages 7 and up, challenges, endless, escorts: a flying foe of the director is taken over, everything on rails or on the ground is left alone */
-  free(e){return!e.al&&!e.wv&&!e.carC&&!e.carP&&!e.sub&&!e.dead&&e.hp>0&&!/^(boss|gate)$/.test(e.type);},
+  free(e){return!e.al&&!e.ev&&!e.wv&&!e.carC&&!e.carP&&!e.sub&&!e.dead&&e.hp>0&&!/^(boss|gate)$/.test(e.type);},
   big(e){return(e.r||14)>=26;},
   live(e){return!e.dead&&e.hp>0&&!!e.al;},
   gone(e){return e.al.ph==='out';},
-    place(i,t){if(i>5)return this.BIG[i-6];return this.guest()?this.BOSS[i]:this.F[this.k].at(i,t,this.flip,this.WIDE);},
-  get fin(){return WV.on()?AL.FIN:3.3;},   // stages 7 and up send more foes than the street holds: they fly in faster (first sight to place 3 s at least)
+    place(i,t){if(i>5)return this.BIG[i-6];if(EVS.k==='low'&&!this.guest())return EVS.snake(i,EVS.age());return this.guest()?this.BOSS[i]:this.F[this.k].at(i,t,this.flip,this.WIDE);},
+  get fin(){return EVS.k==='low'?3.5:WV.on()?AL.FIN:3.3;},   // stages 7 and up send more foes than the street holds: they fly in faster (first sight to place 3 s at least)
   slots(){return this.guest()?2:this.WIDE?4:this.F[this.k].max||5;},
   start(e){const v=e.wv||(e.wv={sx:700,sy:e.y,mv:'hold',ph:GR()*6.28,st:'in',t:0,wi:-1,dash:0,fr:1});e.fp=null;e.aimL=0;e.arm=false;
     e.al={ph:'wait',t:0,w0:G.t,cd:.5+GR()*.9,fs:0,ft:0,fn:0,cc:1+GR()*1.6,s:-1,ox:0,oy:0,dgc:0,dg:0,life:0,q:e.bq||null,hi:0};e.x=W+700;
@@ -52,7 +52,7 @@ const FRM=window.FRM={TW:4.5,TF:2.2,REACH:795,PASS:/[?&]pass=1/.test(location.se
         if(!best||c<best.c)best={c,a};}}
     return best;},
   /* who comes next */
-  gate(L,Q){if(!Q.length)return;const bs=this.guest();let cap=bs?1:this.CAP;for(const o of L)if(this.big(o))cap--;if(bs&&bs.x>W-60)return;
+  gate(L,Q){if(!Q.length||EVS.shut)return;const bs=this.guest();let cap=bs?1:this.CAP;for(const o of L)if(this.big(o))cap--;if(bs&&bs.x>W-60)return;
     if(L.length>=cap||G.t-(this.last||-9)<.3)return;const e=Q[0],a=e.al,g=a.q||0;this.last=G.t;
     if(!bs&&(this.grp===null||(g?g!==this.grp:G.t-this.gt>3.2))&&L.length<=2&&G.t-this.t0>(e.wv.fr?3.5:5)){this.grp=g||G.t;this.next();const J=L.slice().sort((x,y)=>x.x-y.x);J.forEach(o=>o.al.s=-1);J.forEach(o=>this.seat(o,L));}
     /* every PASS s one comes from BEHIND: it overtakes me low and close, on the side where I am not, turns round and takes its place */
@@ -62,14 +62,16 @@ const FRM=window.FRM={TW:4.5,TF:2.2,REACH:795,PASS:/[?&]pass=1/.test(location.se
   /* a new formation: whoever is left takes the nearest place of it */
   seat(e,L){let b=-1,v=1e9;if(this.big(e)){e.al.s=6+[0,1,2].find(i=>!L.some(o=>o!==e&&o.al.s===6+i));return;}const t=G.t-this.t0+1;for(let i=0;i<this.slots();i++){if(L.some(o=>o!==e&&o.al.s===i))continue;const p=this.place(i,t),c=Math.hypot(p[0]-e.x,(p[1]-e.y)*1.5);if(c<v){v=c;b=i;}}e.al.s=b;},
   /* the first target: whoever is on its way to me, otherwise the way of the formation */
-  mark(L){const A=L.filter(e=>e.al.ph!=='out'&&e.x<W-130&&e.x>P.x+(e.al.ph==="pass"?20:70)),hot=A.find(e=>/tell|charge|sweep|pass/.test(e.al.ph));let c=this.tgt;if(c&&!A.includes(c)&&!(c.carP||c.carC))c=null;if(c&&(c.carP||c.carC)&&(A.length||c.dead||c.hp<=0))c=null;
+  mark(L){if(EVS.run){if(this.tgt!==EVS.run){this.tgt=EVS.run;this.tt=G.t;}return;}   // the runaway is the first target
+    if(EVS.k==='dark'&&EVS.age()>.5){const h=L.find(e=>e.arm&&e.al.ph!=='out')||null;if(h!==this.tgt){this.tgt=h;this.tt=G.t;}return;}   // in the dark only the one that lights up
+    const A=L.filter(e=>e.al.ph!=='out'&&e.x<W-130&&e.x>P.x+(e.al.ph==="pass"?20:70)),hot=A.find(e=>/tell|charge|sweep|pass/.test(e.al.ph));let c=this.tgt;if(c&&!A.includes(c)&&!(c.carP||c.carC))c=null;if(c&&(c.carP||c.carC)&&(A.length||c.dead||c.hp<=0))c=null;
     if(hot){if(c!==hot){this.tgt=hot;this.tt=G.t;}return;}
     const F=this.F[this.k].atk,hold=F==='turn'?2.6:F==='cross'?2.4:F==='ripple'?1.6:99;if(c&&G.t-this.tt<Math.min(hold,1.2))return;if(c&&hold>9&&!A.some(e=>e!==c&&e.x<c.x-130))return;
     const C=CARC()&&S1F.CAR.c;if(C&&C.x<W-60&&!A.length){this.tgt=C.open?C:C.pl.includes(this.tgt)&&S1F.CAR.alive(this.tgt)?this.tgt:C.pl.find(e=>S1F.CAR.alive(e))||null;return;}   // the carrier alone: its guns one by one, then the core
     let b=null,v=1e9;for(const e of A){let q=e.x+(e.al.ph==='in'?150:0)-(e.ldr?220:0)+Math.abs(e.y-P.y)*.25-(e.arm||e.al.fs>0?170:0);if(e===c&&hold<9)q+=400;if(q<v){v=q;b=e;}}
     if(b!==this.tgt){this.tgt=b;this.tt=G.t;}else if(b)this.tt=G.t;},
   gun(e,k,dt){const a=e.al;if(!AL.K[e.type])return;   // the kinds of later stages keep their own guns
-    AL.gun(e,a,k,dt*(e===this.tgt?2.3:e.wv.fr?.75:.85));},
+    AL.gun(e,a,k,dt*(EVS.run?.35:EVS.k==='dark'?1.5:e===this.tgt?2.3:e.wv.fr?.75:.85));},
   tick(dt){if(!running||G.dead||ST.over||!dt)return;
     const p=AL.pv;if(p.t){p.vx+=((P.x-p.x)/dt-p.vx)*Math.min(1,dt*6);p.vy+=((P.y-p.y)/dt-p.vy)*Math.min(1,dt*6);}p.x=P.x;p.y=P.y;p.t=1;
     for(const e of G.en){if(e.al)continue;if(e.wv||this.free(e))this.start(e);}
@@ -78,7 +80,7 @@ const FRM=window.FRM={TW:4.5,TF:2.2,REACH:795,PASS:/[?&]pass=1/.test(location.se
     Q.sort((x,y)=>x.al.w0-y.al.w0);while(Q.length>7&&Q[Q.length-1].wv.fr){const e=Q.pop();e.dead=1;}
     for(const e of Q){e.x=W+700;e.y=e.by=270;e.bf=99;e.t=0;}
     if(this.guest())for(const e of L)if((e.al.s>1||e.al.s<0||e.al.ph==='in'&&e.x>620)&&/^(in|on)$/.test(e.al.ph)){this.seat(e,L);if(e.al.s<0||e.al.s>1||this.big(e)||e.x>720){e.wv.st='out';e.al.ph='out';e.al.t=0;e.arm=false;e.wv.hi=2.4;}}   // a carrier or a boss comes: two may stay in front at the sides, the others make room
-    this.gate(L,Q);this.mark(L);const t=G.t-this.t0,F=this.F[this.k],bs=this.boss();let busy=0;for(const e of L)if(/tell|charge|sweep/.test(e.al.ph))busy++;
+    EVS.tick(dt,L);this.gate(L,Q);this.mark(L);const t=G.t-this.t0,F=this.F[this.k],bs=this.boss();let busy=0;for(const e of L)if(/tell|charge|sweep/.test(e.al.ph))busy++;
     for(const e of A){const a=e.al,k=AL.k(e);if(a.ph==='wait')continue;if(a.X!==undefined){e.x=a.X;e.y=a.Y;}a.t+=dt;if(AL.K[e.type])e.bf=99;else if(a.ph==='in'||a.ph==='out')e.bf=Math.max(e.bf,3);e.t=Math.min(e.t,6);
       if(a.ph==='out'){e.arm=false;e.x+=(300+a.t*320)*dt;e.by=e.y;if(e.x>W+240)e.dead=1;continue;}
       if(a.s<0||a.s<6&&a.s>=this.slots())this.seat(e,L);const q=a.s>=0?this.place(a.s,t+(a.ph==='in'?Math.max(0,a.dur-a.t):0)):[a.px,a.py];
@@ -86,7 +88,7 @@ const FRM=window.FRM={TW:4.5,TF:2.2,REACH:795,PASS:/[?&]pass=1/.test(location.se
       else if(a.ph==='on'){e.wv.st='on';const m=(e.type==='turret'?200:e.type==='gunship'?150:270)*dt,dx=q[0]-a.px,dy=q[1]-a.py,l=Math.hypot(dx,dy),s=Math.min(1,m/(l||1));a.px+=dx*s;a.py+=dy*s;
         if(a.dgc>0)a.dgc-=dt;else if(!this.big(e)&&e.type!=='turret')for(const b of G.pb)if(b.x<e.x&&b.x>e.x-230&&Math.abs(b.y-e.y)<(e.r||14)+12){a.dg=(b.y<e.y?1:-1)*45;a.dgc=1.1;break;}
         a.dg*=Math.pow(.05,dt);a.oy+=a.dg*dt;this.gun(e,k,dt);a.cc-=dt;if(e.wv.fr){a.life+=dt;if(a.life>16){e.wv.st='out';continue;}}
-        const ram=/charger|drone|flank|swarm/.test(e.type),can=ram&&!busy&&!bs&&a.fs===0&&a.cc<=0&&e.x>P.x+80&&a.life>-1;
+        const ram=/charger|drone|flank|swarm/.test(e.type),can=ram&&!busy&&!EVS.k&&!bs&&a.fs===0&&a.cc<=0&&e.x>P.x+80&&a.life>-1;
         if(can&&e.type!=='charger'&&(F.atk!=='ram'||GR()<.4)&&G.t-(this.sw||-9)>(F.atk==='sweep'?.7:1.3)){this.sw=G.t;a.ph='sweep';a.t=0;busy++;a.sx=e.x;a.sy=e.y;a.side=e.y<P.y?-1:1;a.nx=P.x+235;a.ny=clamp(P.y+a.side*105,50,H-50);a.n=0;this.cr=!this.cr;if(this.cr){const o=e.y<270?1:-1;a.nx=P.x+215;a.ny=270+o*205;a.side=o;}/* every second run crosses the whole street in front of me */}
         else if(can&&(e.type==='charger'||F.atk==='ram'||e.x-P.x<AL.CHR&&F.atk==='lead')){a.ph='tell';a.t=0;busy++;e.arm=false;}
         else if(a.cc<-3)a.cc=.6;}
@@ -99,6 +101,8 @@ const FRM=window.FRM={TW:4.5,TF:2.2,REACH:795,PASS:/[?&]pass=1/.test(location.se
         if(a.t>.95+a.n*.16&&a.n<2){a.n++;AL.fire(e,a.n);}if(a.t>1.9){e.arm=false;this.home(e,2);}continue;}
       if(a.ph==='back'){const u=Math.min(1,a.t/a.dur),s=u*u*(3-2*u),r=this.place(Math.max(0,a.s),t+a.dur-a.t);e.x=a.x0+(r[0]-a.x0)*s;e.y=e.by=clamp(a.y0+(r[1]-a.y0)*s+Math.sin(Math.PI*u)*a.arc,30,H-30);if(u>=1){a.ph='on';a.t=0;a.px=e.x;a.py=e.y;a.ox=a.oy=0;}continue;}
       a.ox*=Math.pow(.25,dt);a.oy*=Math.pow(.25,dt);const x=a.px+a.ox,y=clamp(a.py+a.oy,40,H-40);e.x=x;e.y=e.by=y;}
+    /* every shot is at least WAY s on its way to where I am when it is fired; one from so near that this cannot be is not fired */
+    for(const b of G.eb){if(b.k1)continue;b.k1=1;if(!(b.vx<0)||b.dead)continue;const l=b.x-P.x-60,s=l/-b.vx;if(l<130&&!(b.src&&b.src.type==='boss'))b.dead=1;else if(s<this.WAY&&l>0){const k=s/this.WAY;b.vx*=k;b.vy*=k;}}
     for(const b of G.eb)if(b.x<P.x-75&&b.vx<0)b.dead=1;   // what has passed me is over: it must not look like a danger any more
     if(!bs)for(const b of G.pb)if(b.x>this.REACH)b.dead=1;   // my shots reach 80 m: a group is not shot down in the haze before one has seen its shape
     this.apart(L,dt);for(const e of A)if(e.al.ph!=='wait'){e.al.X=e.x;e.al.Y=e.y;}},   // the place is kept here: waves.js and b.js also move their foes
@@ -110,7 +114,8 @@ const FRM=window.FRM={TW:4.5,TF:2.2,REACH:795,PASS:/[?&]pass=1/.test(location.se
 const CARC=()=>window.S1F&&S1F.CAR.c&&!S1F.CAR.c.dead;
 {const t0=AL.tick;AL.tick=function(dt){if(!FRM.on())return t0.call(this,dt);return FRM.tick(dt);};}
 /* stages 7 and up: at most CAP foes are in the street at once, where the old view sent up to 19; the goals that count kills and points shrink by the same share as the kills a minute do (measured with story-sim: 1.4 a second before, .85 now), so a stage lasts as long as before */
-FRM.KG=.52;FRM.SG=.52;{const sl=ST.setLevel;ST.setLevel=function(n){const r=sl.apply(this,arguments);if(FRM.on()&&!WV.on()){if(this.kv)this.kv=Math.max(8,Math.round(this.kv*FRM.KG/5)*5);if(this.sv)this.sv=Math.round(this.sv*FRM.SG/5000)*5000;}else if(FRM.on()&&!SL.on()&&this.kv)this.kv=Math.max(8,Math.round(this.kv*.75));   /* stages 4 to 6: tougher foes, three quarters of the kills */ return r;};}
+FRM.KG=EVS.ON?.44:.52;FRM.SG=EVS.ON?.44:.52;{const sl=ST.setLevel;ST.setLevel=function(n){const r=sl.apply(this,arguments);if(FRM.on()&&!WV.on()){if(this.kv)this.kv=Math.max(8,Math.round(this.kv*FRM.KG/5)*5);if(this.sv)this.sv=Math.round(this.sv*FRM.SG/5000)*5000;}return r;};}
+{const g0=WV.goal;WV.goal=function(){const r=g0.apply(this,arguments);if(WV.on()&&!SL.on()&&FRM.is&&AL.FAR&&ST.def.goal.k==='kill')ST.kv=Math.max(8,Math.round(ST.kv*.78));return r;};}   // stages 4 to 6: tougher foes, fewer kills; here, because this function sets the number last
 /* and as fewer foes fall, each leaves more: a second try at the weapon level and at the repair of kill() (b.js), so a stage pays as many as before */
 NR.on('kill',o=>{const e=o&&o.e;if(!e||!e.wv||!e.wv.fr||G.boss)return;const put=t=>G.pk.push({t,x:e.x,y:e.y,vx:-20,vy:0,bob:0});if(WP.canGain()&&GX()<.035)put('up');else if(P.hp<P.max&&GX()<.012*healK())put('hp');});
 if(window.RX&&RX.fire){const f0=RX.fire;RX.fire=function(e){if(FRM.on()&&e.al&&e.wv.fr)return;return f0.apply(this,arguments);};}   // react.js gave the same foes a second gun of its own, fired from the haze
