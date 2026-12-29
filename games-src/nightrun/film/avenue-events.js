@@ -5,11 +5,12 @@ window.AVEV={gather({t,E,S,W3,put,body,lamp,add}){const P0=S.env.P;
  const G0=[.10,2.3,.55],mul=(c,k)=>c.map(v=>v*k),rt=S.v.rt,up=S.v.up,at=(p,x,y,z=0)=>add(add(add(p,rt,x),up,y),[0,0,1],z);
  // a ring: 14 steel pieces with a tube of light inside; the next one to me burns brightest, caught it bursts open, missed it goes out
  const nx=E.rings.filter(o=>!o.got&&!o.miss).sort((a,b)=>a.x-b.x)[0];
+ // one that reaches me loses its steel (it slid across my ship); missed, its light is red and goes out in half a second
  // a hoop one flies through: two steel rims .9 m apart, struts between them, a tube of light sunk between the rims; it sways, so one sees how deep it is
- for(const o of E.rings){const p=W3(o.x,o.y,.6),a=o.got?t-o.got:0,r=4.3*Math.min(1,(t-o.t)*3+.15)*(1+a*2.2),f=o.miss?.6:o.got?Math.max(0,1-a*2.2):o===nx?1:.45,N=24,w=.34*Math.sin((t-o.t)*1.7+o.n);if(f<=0)continue;const G0=o.miss?[2.6,.12,.08]:[.10,2.3,.55];
+ for(const o of E.rings){const p=W3(o.x,o.y,.6),a=o.got?t-o.got:0,r=4.3*Math.min(1,(t-o.t)*3+.15)*(1+a*2.2),by=o.miss||o.got||o.x<P0.x+48,f=o.miss?.6*Math.max(0,1-(t-(o.gone||(o.gone=t)))*1.8):o.got?Math.max(0,1-a*2.2):o===nx?1:.45,N=20,w=.34*Math.sin((t-o.t)*1.7+o.n);if(f<=0)continue;const G0=o.miss?[2.6,.12,.08]:[.10,2.3,.55];
   const X=[rt[0]*Math.cos(w),rt[1]*Math.cos(w),rt[2]*Math.cos(w)+Math.sin(w)],Z=[-rt[0]*Math.sin(w),0,Math.cos(w)],on=(g,k,z)=>add(add(add(p,X,Math.cos(g)*k),up,Math.sin(g)*k),Z,z);
-  for(let k=0;k<N;k++){const g=k/N*6.2832,h=g+6.2832/N,c=(g+h)/2;for(const[k1,z,th,col,ty]of[[r,0,.10,mul(G0,.75*f),6],[r+.16,-.45,.17,[.015,.017,.02],2],[r+.16,.45,.17,[.015,.017,.02],2]]){const d=add(on(h,k1,z),on(g,k1,z),-1),l=Math.hypot(...d);body('ball',on(c,k1,z),mul(d,1/l),th,th,l*.62,col,ty);}
-   if(k%6===0)body('gem',on(c,r+.30,0),Z,.42,.42,.62,[.03,.03,.03],2);}
+  for(let k=0;k<N;k++){const g=k/N*6.2832,h=g+6.2832/N,c=(g+h)/2;for(const[k1,z,th,col,ty]of[[r,0,.10,mul(G0,.75*f),6],[r+.16,-.45,.17,[.015,.017,.02],2],[r+.16,.45,.17,[.015,.017,.02],2]]){if(by&&ty===2)continue;const d=add(on(h,k1,z),on(g,k1,z),-1),l=Math.hypot(...d);body('ball',on(c,k1,z),mul(d,1/l),th,th,l*.62,col,ty);}
+   if(k%5===0&&!by)body('gem',on(c,r+.30,0),Z,.42,.42,.62,[.03,.03,.03],2);}
   if(!o.miss)lamp(p,[.2,1,.45],.55*f,9);if(o===nx)for(const s of[-1,1])for(const y of[0,1.5]){put(at(p,s*1.5,r+1.2+y),at(p,0,r+.2+y),.10,mul(G0,.6),2);}}
  if(E.run&&!E.run.dead&&E.k==='run'){const p=W3(E.run.x,E.run.y,0);for(let i=0;i<5;i++)body('ball',at(p,(i-2)*1.5,4.6),rt,.26,.26,.62,i<E.run.got?G0:[.30,.32,.34],i<E.run.got?6:2);}   // rings caught, of five
  // the mirror: a steel plate as wide as the foe; shut = red rim and a cross bar; while I am out of its line its halves part more and more; open = they stand aside with green lamps and the hot core lies bare

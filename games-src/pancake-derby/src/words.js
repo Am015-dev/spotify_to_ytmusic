@@ -21,7 +21,7 @@ window.PDW = (function () {
       case 'partner': return me || !e.with ? 'Share this leg with ' + P(e.seat || e.with) + '.' : w + ' team up with ' + P(e.with) + '.';
       case 'cup': return me ? 'Watch the cup.' : w + ' shake the cup.';
       case 'shake': return 'Watch ' + (e.die === 5 ? 'a waffle' : R(e.die)) + ' run ' + e.n + '.';
-      case 'waffle': return e.why !== 'colour' && e.who !== (e.face === 'light' ? 6 : 5) ? 'Watch ' + R(e.who) + ' run instead: ' + (e.why === 'carries' ? 'it has riders.' : 'it\u2019s on top.') : 'Watch ' + R(e.who) + ' run back: ' + (e.face === 'light' ? 'light' : 'dark') + ' side.';
+      case 'waffle': return e.why !== 'colour' && e.who !== (e.face === 'light' ? 6 : 5) ? 'Watch ' + R(e.who) + ' run instead: ' + (e.why === 'carries' ? 'it has riders.' : 'it\u2019s on top.') : 'Watch ' + R(e.who) + ' run back: ' + (e.why === 'carries' ? 'it has riders.' : e.why === 'on top' ? 'it\u2019s on top.' : e.face === 'light' ? 'light die.' : 'dark die.');
       case 'carry': return 'Watch ' + R(e.who) + ' carry ' + (e.carries.length > 1 ? e.carries.length + ' riders' : R(e.carries[0])) + '.';
       case 'napkin': return e.back ? e.side === 'syrup' ? 'Watch syrup push the waffle 1 on.' : 'Watch crumbs pull the waffle 1 back.' : e.side === 'syrup' ? 'Watch the syrup push it 1 on.' : e.alone ? 'Watch the crumbs pull it 1 back.' : 'Watch it go back, under the pile.';
       case 'cross': return 'Watch ' + R(e.who) + (e.way === 'finish' ? ' cross the finish!' : ' run back over it!');

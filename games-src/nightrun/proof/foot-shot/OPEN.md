@@ -1,3 +1,13 @@
+# Open after ../distance/REPORT-fights-3.md (PART NR-FIGHTS-3). Start with R
+**R. The ram (both judges 2 of 10).** No picture shows the shield on Kai's chest, he crouches in place and fires at +.21 s. The barrier of the site stands before both. Tried: hand lower, hips higher, stronger arms (RAMK, street-rag.js): no better mark. Other way: a recorded shove as goal of the muscles, as the fall now has; Kai seen going back a metre (the camera follows him, so nobody sees it); the barrier is a solid model that the cut (`NF`) does not touch.
+**Pistol while he reels:** holding it .5 s was tried and taken out: a weak player then needs 81 to 129 s for the pair at the crossing (33 s without).
+**K. Knock-out (judges 3, then 4):** the second still says "stiff arch, a limbo plank" at +.24 to +.44 s on the phone. Only ONE recorded fall (90_18, a man whose rug is pulled); men struck from behind and one of four from the side still fall the old way. Next: a second recording. A man struck at Kai's left leaves the phone's picture because Kai runs on.
+**C. Contact (4, then 3):** fist beside the face at +.14 s; the pistol in the hand makes the punch read as a shot; "SHOOT HIM" stands while he punches.
+**W. The weapon** stays in the hand of a man out cold.
+Done in this part: 2 (recorded fall, slide with less grip) as asked, but not passed by eye; 6 (who reels lowers his weapon); 5 (fist stays out .03 s longer); 1 better by number: head of a punched man behind Kai 64 -> 20 of about 600 pictures; 13.9 s, the shield man, is still hidden.
+Check of the crash repaired here: `node qa/rag-grey.js check early`.
+Measure and strips: as in the next lines; the older list follows.
+
 # Open after ../distance/REPORT-fights-2.md (PART NR-FIGHTS-2). Start here
 Worst for the last judge: 2 (weight 2 of 10): .3 s after the blow nobody is on the ground, the weapon still up. New: a man punched at Kai's back lays his arm over Kai's chest, the fist is lost behind it (../distance/fights2-back.jpg, 2 to 4).
 Done: 1 (the man was a struck body already, by the pistol that fires by itself; street-impact.js), 7 and 8 (0 on the final code; dice 77 and 900 of 7 not run again), 10 (ring: lowest 3 cm of the bin). 4 better: body and fist rest .05 s; the flash now reads like a shot.

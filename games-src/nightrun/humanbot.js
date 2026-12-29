@@ -34,13 +34,17 @@ const BOT = (o) => {
   const gates = o.gates !== false && !!(window.PFAR && PFAR());
   const pol = o.policy || 'hold', sqm = new Map(); let mode = -1, sw = 0;
   const hist = []; let delay = H.dMin + rnd() * (H.dMax - H.dMin), blindUntil = -1, wasThreat = false, lapseAt = H.lapseEvery * (.5 + rnd()), lapseUntil = -1, aimY = 270, aimT = -9, nx = 0, ny = 0, nT = -9, hold = null;
-  const snap = () => { const G = m.G; return { t: G.t, px: m.P.x, py: m.P.y, eb: G.eb.map(b => [b.x, b.y, b.vx, b.vy]), en: G.en.map(e => [e.type, e.x, e.y, e.r, e.gy, e.gap]) }; };
+  const snap = () => { const G = m.G; return { t: G.t, px: m.P.x, py: m.P.y, eb: G.eb.map(b => [b.x, b.y, b.vx, b.vy, b.vol && !b.out ? 1 : 0]), en: G.en.map(e => [e.type, e.x, e.y, e.r, e.gy, e.gap]) }; };
   let BM = null; const bmUpd = () => { BM = window.BMV && window.BMV.on && m.G.boss ? window.BMV : null; };   // endless meets bosses mid-run: look each decision
   let PULL = .6, XW = .15;   // as balance-test: a boss counter target is chased only between telegraphs
   const pickHp = () => { if (!o.endless || m.P.hp >= m.P.max) return null; let b = null; for (const q of m.G.pk) if (q.t === 'hp' && q.x > 40 && q.x < 700 && (!b || q.x < b.x)) b = q; return b; };   // endless: a hurt ship goes for a hull drop, as a player does
   const cost = (S, cx, cy, ty, tx, look) => {   // same grid cost as the oracle, but over what a human sees
     let c = BM ? BM.cost(cx, cy) : 0, dtp = .14 + (S.age || 0);
-    for (const b of S.eb) { if (look && (b.x - S.px > look || b.x - S.px < -120)) continue; const px = b[0] + b[2] * dtp, py = b[1] + b[3] * dtp, d = Math.hypot(px - cx, py - cy); if (d < 70) c += (70 - d) * (70 - d) * (d < 26 ? 30 : 1); }
+    // the volleys of ?shots=2 fly straight and hit the whole drawn hull (60 to each side, volley.js PLAN): a line that will cross it within 1.1 s is left, as whoever sees his own wings does
+    for (const b of S.eb) if (b[4]) { const px = b[0] + b[2] * dtp, py = b[1] + b[3] * dtp; if (b[2] > -20) continue; let m = 1e9, u0 = 9; for (const k of [35, 0, -35]) { const u = (px - cx - k) / -b[2]; if (u < -.12 + 75 / b[2] || u > 1.6) continue;   /* its body is 62 long and still hits */ u0 = Math.min(u0, u); m = Math.min(m, Math.abs(py + b[3] * u - cy)); } if (m < 78) c += (78 - m) * (u0 < .5 ? 100 : u0 < 1 ? 60 : 25); }
+    // the rule of a boss's arena, drawn since 29 Dec: out of the barrier and the columns, into the ring
+    { const o = gates && m.G.boss, q = o && o.bp, a = q && q.arS, t = m.G.t; if (a) { if (q.ar === 'slab' && a.on - t < .9 && t < a.off) { const d = a.top ? cy - a.h : 540 - a.h - cy; if (d < 25) c += (25 - d) * 60; } if (q.ar === 'grid' && a.c && a.on - t < .9 && t < a.off) for (const x of a.c) { const d = Math.abs(cx - x); if (d < 34) c += (34 - d) * 120; } if (q.ar === 'zone' && a.r) { const d = Math.hypot(cx - a.cx, cy - a.cy) - a.r + 25; if (d > 0) c += d * 60; } if (q.ar === 'ghost' && a.gx != null) { const d = Math.hypot(cx - a.gx, cy - a.gy); if (d < 60) c += (60 - d) * 80; } } }
+    for (const b of S.eb) { if (b[4]) continue; if (look && (b.x - S.px > look || b.x - S.px < -120)) continue; const px = b[0] + b[2] * dtp, py = b[1] + b[3] * dtp, d = Math.hypot(px - cx, py - cy); if (d < 70) c += (70 - d) * (70 - d) * (d < 26 ? 30 : 1); }
     for (const e of S.en) { if (e[0] === 'gate') { if (Math.abs(e[1] - cx) < 60 && (cy < e[4] - e[5] / 2 + 12 || cy > e[4] + e[5] / 2 - 12)) c += 3000; continue; } if (look && e[1] - S.px > look + 120) continue; const d = Math.hypot(e[1] - cx, e[2] - cy), r = e[3] + 55; if (d < r) c += (r - d) * (r - d) * 3; }
     return c + Math.abs(cy - ty) * PULL + Math.abs(cx - tx) * XW;
   };
@@ -79,6 +83,9 @@ const BOT = (o) => {
     if (gt && (bgT || !bg || !bg.up)) { aimY = gt.y; PULL = 2; }
     if (bgT && bg.m === 'emp') { if (P.emp > 0) gEmp = true; else if (P.dashCd <= 0) { aimY = G.boss.y; tx = PMAXX(); PULL = 2; XW = 1; gDash = P.x > PMAXX() - 55 && Math.abs(P.y - G.boss.y) < 60; } }
     if (bgT && bg.m === 'parry' && bg.orb && !bg.orb.back && Math.hypot(bg.orb.x - P.x, bg.orb.y - P.y) < 100) gDash = P.dashCd <= 0 && rnd() < .4;
+    // an act of the stage (enemies/events.js), played as its word says: through the rings, beside my ally's attacker, out of the shut mirror's line and into the open one's
+    const A = gates && !G.boss && window.EVS && EVS.k && !EVS.wait ? EVS : null;
+    if (A) { const o = A.rings.filter(q => !q.got && !q.miss).sort((p, q) => p.x - q.x)[0], M = A.mir, y = o ? o.y : A.ally ? A.ally.y : M ? M.open ? M.y : P.y > M.y && M.y < 380 || M.y < 160 ? M.y + 120 : M.y - 120 : null; if (y != null) { aimY = y; PULL = 2; } }
     const md = push ? 1 : 0; if (md !== mode) { if (mode >= 0) sw++; mode = md; }
     const cur = B && (B.live || B.now); if (cur) { const c = sqm.get(cur.id) || [0, 0]; c[md]++; sqm.set(cur.id, c); }
     const hk = pickHp(); if (hk) { tx = hk.x; aimY = hk.y; PULL = 1.2; XW = .6; } let bc = 1e18, bx = P.x, by = P.y, c0 = 0;
