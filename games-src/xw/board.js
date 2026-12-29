@@ -251,7 +251,7 @@ function sideMats(k){let e=$('bfside');const wide=WIDE();R.classList.toggle('bf-
 function topLine(k){sideMats(k);if(!G||G.round<1){top.innerHTML='';top._h='';msBar(ov,'');return}const k0=me();
   const n=side=>alive().filter(s=>s.side===side&&!s.fix).length,sum=(side,f)=>alive().filter(s=>s.side===side&&!s.fix).reduce((a,s)=>a+f(s),0);
   const mat=(side,c,l)=>`<span class="mat ${c}"><em>${l}</em>${ICO['🛩']}<b title="ships left">${n(side)}</b>${tok('hull')}<i data-v="hull">${sum(side,s=>Math.max(0,s.hull-hullDmg(s)))}</i>${tok('shield')}<i data-v="shield">${sum(side,s=>s.sh)}</i></span>`;
-  const h=mat(k0,'y',mineS({side:k0})?'You':'Side 1')+(G.fac.length>2?SIDES().filter(k=>k!==k0).map(k=>mat(k,sideIx(k)===2?'e e2':'e',sideName(k).split(' ').pop())).join(''):mat(1-k0,'e','Rival'));msBar(ov,k);if(top._h!==h){top._h=h;top.innerHTML=h}}
+  const h=mat(k0,'y',mineS({side:k0})?'You':'Side 1')+(G.fac.length>2?SIDES().filter(k=>k!==k0).map(k=>mat(k,sideIx(k)===2?'e e2':'e',sideName(k).split(' ').pop())).join(''):mat(1-k0,'e','Rival'));msBar(ov,k);if(top._h===h){BF.topLate=null;return}const put=()=>{top._h=h;top.innerHTML=h};if(top._h&&window.XWF&&XWF.act&&XWF.act.counting()){BF.topLate=put;return}BF.topLate=null;put()}
 // ---- the guided first game: a ghost finger shows the one thing to tap ----
 const GOLD='#ffb400';
 function finger(el){BF.fing=(guided()||(typeof TUT!=='undefined'&&TUT.coach&&typeof tutStaged==='function'&&tutStaged()))&&el?el:null}
