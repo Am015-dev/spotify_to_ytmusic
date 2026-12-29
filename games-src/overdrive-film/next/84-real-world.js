@@ -40,22 +40,22 @@ vec3 rwFive(float h,vec3 a,vec3 b,vec3 c,vec3 d,vec3 e){return h<.24?a:h<.48?b:h
 } else { metalnessFactor=0.; diffuseColor.rgb=vec3(.20,.18,.16)*(.7+.6*fmN(vFilm.xz*.5)); roughnessFactor=.9; } }
 #endif
 #ifdef RW_PIECE
-{ vec3 up=(vec4(normal,0.)*viewMatrix).xyz,dx=dFdx(vFilm),dy=dFdy(vFilm),a=abs(cross(dx,dy)); vec2 u=a.y>a.x&&a.y>a.z?vFilm.xz:a.x>a.z?vFilm.zy:vFilm.xy; float px=max(length(dFdx(u)),length(dFdy(u))),v=smoothstep(.16,.05,px); 
+{ vec3 up=(vec4(normal,0.)*viewMatrix).xyz,dx=dFdx(vFilm),dy=dFdy(vFilm),a=abs(cross(dx,dy)); vec2 u=a.y>a.x&&a.y>a.z?vFilm.xz:a.x>a.z?vFilm.zy:vFilm.xy; float px=max(length(dFdx(u)),length(dFdy(u))),v=smoothstep(.24,.07,px); 
   #ifdef RW_LEAF
   vec2 S=a.y>a.x&&a.y>a.z?vec2(.42):vec2(.42,.33); const float K=.75;
   #else
   vec2 S=vec2(.96,a.y>a.x&&a.y>a.z?.96:.48); const float K=.36;
   #endif
   vec2 rwq=S,g=u/S,i=floor(g),e=fract(g); float h=fmH(i+floor(vFilm.yz*.3)*5.);
-  diffuseColor.rgb*=mix(1.,1.-K*.5+K*h,uRW[2]*smoothstep(.8,.2,px)); normal=normalize(normal+(viewMatrix*vec4(fmH(i+5.)-.5,fmH(i+8.)-.5,fmH(i+2.)-.5,0.)).xyz*K*.5*uRW[3]*v); vec2 s=smoothstep(vec2(.055,.10),vec2(0.),e)+smoothstep(vec2(.945,.90),vec2(1.),e); diffuseColor.rgb*=1.-.45*v*uRW[5]*clamp(s.x+s.y,0.,1.);
+  diffuseColor.rgb*=mix(1.,1.-K*.5+K*h,uRW[2]*smoothstep(.8,.2,px)); normal=normalize(normal+(viewMatrix*vec4(fmH(i+5.)-.5,fmH(i+8.)-.5,fmH(i+2.)-.5,0.)).xyz*K*1.5*uRW[3]*v); vec2 s=smoothstep(vec2(.09,.15),vec2(0.),e)+smoothstep(vec2(.91,.85),vec2(1.),e); diffuseColor.rgb*=1.-.78*v*uRW[5]*clamp(s.x+s.y,0.,1.);
   float dust=smoothstep(.45,.85,fmN(u*1.3+4.))*(up.y>.5?.55:.28)+smoothstep(.75,.0,vFilm.y)*.0; diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.30,.235,.155),dust*uRW[2]*.55);
-  float f=smoothstep(.02,.005,px),scr=smoothstep(.74,.80,fmN(vec2(u.x*3.+u.y*41.,u.y*5.-u.x*17.)))*f; diffuseColor.rgb+=scr*.10*uRW[4]; roughnessFactor=mix(.40+.35*dust,.75,scr)*mix(.8,1.2,h);
+  float f=smoothstep(.02,.005,px),scr=smoothstep(.74,.80,fmN(vec2(u.x*3.+u.y*41.,u.y*5.-u.x*17.)))*f; diffuseColor.rgb+=scr*.10*uRW[4]; roughnessFactor=mix(.55,mix(h>.6?.14:.78,.95,max(dust,scr)),uRW[4]); diffuseColor.rgb*=mix(1.,h>.6?1.12:.94,uRW[4]);
   vec3 N=normalize(normal),E=normalize(vViewPosition);
   #if NUM_DIR_LIGHTS > 0
     #ifdef RW_LEAF
     totalEmissiveRadiance+=uRW[7]*diffuseColor.rgb*vec3(1.05,1.,.45)*directionalLights[0].color*(.075*smoothstep(-.2,.9,-dot(N,directionalLights[0].direction)));   // sun behind a crown shines through it
     #endif
-    totalEmissiveRadiance+=uRW[10]*directionalLights[0].color*vec3(1.,.72,.45)*(.028*pow(1.-max(dot(N,E),0.),3.)*smoothstep(-.35,.35,dot(N,directionalLights[0].direction))*(.3+diffuseColor.rgb));   // a warm line round the edge that faces the sun
+    totalEmissiveRadiance+=uRW[10]*directionalLights[0].color*vec3(1.,.72,.45)*(.13*pow(1.-max(dot(N,E),0.),2.)*smoothstep(-.35,.35,dot(N,directionalLights[0].direction))*(.3+diffuseColor.rgb));   // a warm line round the edge that faces the sun
   #endif
   if(vColor.r>.95&&vColor.g>.5&&vColor.b<.05)totalEmissiveRadiance+=vec3(3.4,1.75,.22)*uRW[12];   // lit bricks: arrows, lamps
 }
