@@ -281,7 +281,7 @@ function gather(t,o){const{gl,s}=S,G=s.ga,B={ball:[],gem:[],puck:[]},F=[],D=[],e
    case'shard':body('gem',p,d,b*.5,b*.5,a*.9,c.map(v=>v*1.4),3,t*14+r.k*6);break;
    case'disc':case'blade':body('puck',p,[0,1,0],a,a,a*.3,c,2,t*17);lamp(p,c,.25,3);break;case'mine':body('ball',p,[0,1,0],a*.7,a*.7,a*.6,c,2,0,.4+r.k);body('gem',p,[0,1,0],a,a,a*.5,c,2,t*.8);break;
    case'drone':case'echo':body('ball',p,d,b*.45,b*.45,a,c,2);body('ball',add(p,d,-a*.2),[d[2],0,-d[0]],b*.2,b*.2,b*1.1,c,2);put(add(p,d,-a),add(p,d,-a*2.1),b*.35,c,1);break;
-   case'neon':{const u=S2()?.62:1;body('gem',add(p,[0,.2,0]),[0,.94,-.34],a*1.5*u,a*1.5*u,b*1.45*u,[.08,1.15,.85],3,S2()?t*4+r.k:r.k);}{const q=add(p,S.v.fw,.8);put(q,q,b*3.6,[.03,.30,.23],0);const g=Math.max(0,Math.sin(t*3+r.k*2)-.86)*7;if(g>0)put(add(p,[a*.4,.9,0]),add(p,[a*.4,.9,0]),.55*g,[1.2,2.2,2],0);}D.push([p,[.08,.95,.7],.5,3.2]);break;case'stand':break;   // the ring stands on the puck itself
+   case'neon':{const u=S2()?.62:.72;body('gem',add(p,[0,.2,0]),[0,.94,-.34],a*1.5*u,a*1.5*u,b*1.45*u,[.08,1.15,.85],3,S2()?t*4+r.k:r.k);}{const q=add(p,S.v.fw,.8);put(q,q,b*2.2,[.02,.16,.12],0);const g=Math.max(0,Math.sin(t*3+r.k*2)-.86)*7;if(g>0)put(add(p,[a*.4,.9,0]),add(p,[a*.4,.9,0]),.55*g,[1.2,2.2,2],0);}D.push([p,[.08,.95,.7],.5,3.2]);break;case'stand':break;   // the ring stands on the puck itself
    default:FL.push(r);}}
  if(e){const{G:g,P}=e,X=y=>(y-GH/2)*M,W3=(x,y,h=0)=>[X(y),HF+h,-x*M];
   // enemy shots: balls and bolts with a white heart in a dark shell, never smaller than one can see
