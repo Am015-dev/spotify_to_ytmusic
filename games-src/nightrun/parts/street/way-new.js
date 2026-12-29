@@ -128,8 +128,10 @@ IN.ghost=function(){go.apply(this,arguments);const L=IN.L();if(on()&&F.S.moved>=
 /* ===== what is drawn: the way (always the same place), the opening line, one word at the thing itself ===== */
 const KEY={shoot:'J',jump:'SPACE',knife:'L',step:'↑ ↓',guard:'I',bomb:'G',dash:'SHIFT',walk:'→'},BTN={shoot:'fire',jump:'jump',knife:'melee',guard:'guard',bomb:'bomb',dash:'dash'};
 const LINE='YOUR LEDGER PROVES THE CITY\u2019S DEBTS ARE FAKE. IT IS LOCKED. THE KEY IS IN THE STATION.';
+/* no word about a foe who is not in the picture */
+const inPic=e=>!(window.AVST&&AVST.live&&AVST.on)||AVST.on(e);
 /* the one thing to say now: [action, words, the thing it is about]. The words always stand in one place, under the way at the top: never over a figure or a thing; the thing itself gets a small arrow */
-function lesson(S,W){const P=S.P,D=W.done,L=S.E.filter(e=>!e.dead&&e.seen),near=(id,d)=>L.filter(e=>e.id===id&&abs(e.x-P.x)<d).sort((a,b)=>abs(a.x-P.x)-abs(b.x-P.x))[0];let e;
+function lesson(S,W){const P=S.P,D=W.done,L=S.E.filter(e=>!e.dead&&e.seen&&inPic(e)),near=(id,d)=>L.filter(e=>e.id===id&&abs(e.x-P.x)<d).sort((a,b)=>abs(a.x-P.x)-abs(b.x-P.x))[0];let e;
   if(!D.hit&&(e=L.find(q=>q.id==='guard'&&q.open||q.id==='heavy'&&q.state==='stun')))return ['hit','HE IS OPEN: SHOOT',e];
   if(!D.guard&&(e=L.find(q=>q.id==='guard'&&q.state==='wind')))return ['guard','GUARD HIS BLOW',e];
   if(!D.dash&&(e=L.find(q=>q.id==='heavy'&&(q.state==='wind'||q.state==='charge'))))return ['dash','DASH THROUGH HIM',e];
@@ -150,6 +152,7 @@ function lamp(k){const L=IN.L();if(!L||!L.touch)return;for(const n in L.btn){con
 function wayDraw(c,o){const S=F.S,W=S&&S.way,L=IN.L();if(!W||!L)return;const u=o.u,vw=o.vw,P=S.P,cam=S.camX,touch=L.touch,t=S.time;
   const m=S.win>0?null:bossWord(S)||(S.bossOn?null:lesson(S,W));lamp(m&&!S.end?m[0]:null);if(S.end)return;
   c.save();c.textAlign='center';c.textBaseline='alphabetic';
+  if(touch&&L.btn.bomb){const v=P.bombs?'':'.35';if(L.btn.bomb.style.opacity!==v)L.btn.bomb.style.opacity=v;}   // no bomb: the button looks empty
   const three=window.AVST&&AVST.live?AVST.pt:null;   // the 3D street has its own places on the picture
   const headY=(x,y,z,h)=>{if(three)return three(x,h*1.9/64,z==null?1:z)[1];const k=o.K*(RET.footmove?.85+.15*z:.9+.1*z);return o.my(y)-(1-z)*o.band-h*k*1.04;};
   const down=(x,y,r,col)=>{c.fillStyle=col;c.strokeStyle='rgba(5,3,12,.92)';c.lineWidth=4*u;c.lineJoin='round';c.beginPath();c.moveTo(x-r,y-r);c.lineTo(x+r,y-r);c.lineTo(x,y+r*.6);c.closePath();c.stroke();c.fill();};
