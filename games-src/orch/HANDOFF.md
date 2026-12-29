@@ -1,4 +1,6 @@
-# Orchestrator handoff (24 Nov 2026, 09:40 UTC) - READ THIS FIRST
+OLD (24 Nov), do not follow. The valid page is games-src/HANDOFF.md.
+
+# Orchestrator handoff (24 Nov 2026, 09:40 UTC)
 ROLE: coordinator only. Brief workers (cloud sessions via create_session, branch from alex/brave-carson-rbpmlk, outcome_branch shelf/W###-name, model by task: Haiku mechanical, Sonnet specified, Opus design). Do NOT build or edit games yourself; delegate merge/build/check/push to a Haiku 'integrator' worker. Never ask the owner for approval. One short report per round.
 OWNER RULES (24 Nov): tutorials = FLOATING windows (drag/minimise/close), never dim or block taps, always start with a labelled HUD map; screens look like a game, info in closable panels; no emoji (use game images); use open-source/PC-game references first (Ochre has an open-source oracle, read-only, GPL: never copy, never name); deploys must be fast.
 IN FLIGHT (cloud, started 09:17-09:35): W640 emoji-out (Haiku, branch shelf/W640-emoji-out); W641 text-fix twin 12px + contrast (Sonnet, shelf/W641-text-fix); W643 Ochre floating tutorial + HUD guide + fun (Opus, shelf/W643-ochre-guide); W644 Gloamwar v3 map/icons/HUD/tutorial (Opus, shelf/W644-gloamwar-v3); W645 Onyx v3 rules diff + ordered tutorial (Opus, shelf/W645-onyx-v3).
