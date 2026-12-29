@@ -31,7 +31,7 @@ RET.overdrive=false;F.SH.CALL0=1e9;F.SH.HPK.rusher=10/3;F.SH.HPK.gunner=4;F.SH.L
 F.S3.T.boss=F.S3.T.peakT=1e6;   // no clock: the boss comes when Kai stands at the end of the road
 for(const id of ['rusher','gunner','heavy','guard','shound','sninja'])FE[id].dropP=0;
 /* The shield man (owner 28 Dec: he went down to random presses): he opens only to a GUARD raised in his warning, DIP seconds after it starts, shown by his dip. A press at another moment jams the guard JAM s. Closed, nothing hurts him; one opening takes half of him. */
-const DIP=[.25,.6],JAM=2.5,warn=e=>e._rm&&e._rm.ph==='hold'?F.S.time-e._rm.h0:e.state==='wind'&&!(e._rm&&F.S.time-e._rm.h0<1.9)?e.sT:-1;
+const DIP=[.25,.95],JAM=2.5,warn=e=>e._rm&&e._rm.ph==='hold'?F.S.time-e._rm.h0:e.state==='wind'&&!(e._rm&&F.S.time-e._rm.h0<1.9)?e.sT:-1;
 {const h0=FE.guard.onHit;FE.guard.onHit=function(e,d,env,hit){if(e.state==='dead')return;if(e.open){if(e._floor>0&&e.hp<=e._floor){e.hp=e._floor;e.openT=0;}return;}
   if(hit&&hit.melee)env.P.x-=env.P.facing*40;h0.call(this,e,d,env,{x:e.x+e.facing*99});};}
 {const p0=FE.guard.pose;FE.guard.pose=e=>e.open&&e.state!=='dead'?'hit':p0(e);}
@@ -140,9 +140,9 @@ const inPic=e=>!(window.AVST&&AVST.live&&AVST.on)||AVST.on(e);
 /* the one thing to say now: [action, words, the thing it is about]. The words always stand in one place, under the way at the top: never over a figure or a thing; the thing itself gets a small arrow */
 function lesson(S,W){const P=S.P,D=W.done,L=S.E.filter(e=>!e.dead&&e.seen&&inPic(e)),near=(id,d)=>L.filter(e=>e.id===id&&abs(e.x-P.x)<d).sort((a,b)=>abs(a.x-P.x)-abs(b.x-P.x))[0];let e;
   if(!D.hit&&(e=L.find(q=>q.id==='guard'&&q.open||q.id==='heavy'&&q.state==='stun')))return ['hit','HE IS OPEN: SHOOT',e];
-  if(F.FG&&F.ROOM&&(e=L.find(q=>q._rm&&HOLDW[q.id]&&(q._rm.ph==='hold'||q._rm.ph==='free'&&!q.open&&(q.tele>0||/^(wind|crouch|set|charge)$/.test(q.state))))))return [...HOLDW[e.id],e,left(e)];   // each announced blow says its answer and lights its button, not only the first
+  if(F.FG&&F.ROOM&&(e=L.find(q=>q._rm&&HOLDW[q.id]&&(q._rm.ph==='hold'||q._rm.ph==='free'&&!q.open&&(q.tele>0||/^(wind|crouch|set|charge)$/.test(q.state))))))return e.id==='guard'?guardWord(e):[...HOLDW[e.id],e,left(e)];   // each announced blow says its answer and lights its button, not only the first
   if(F.FG&&F.ROOM&&(e=L.find(q=>q.id==='gunner'&&q._fx!=null&&(q.tele>0||q.state==='pop'))))return ['step','STEP OUT OF HIS LINE',e,left(e)];   // from a roof or landing: every time
-  if(!D.guard&&(e=L.find(q=>q.id==='guard'&&q.state==='wind')))return ['guard','GUARD HIS BLOW',e];
+  if(!D.guard&&(e=L.find(q=>q.id==='guard'&&q.state==='wind')))return guardWord(e);
   if(!D.dash&&(e=L.find(q=>q.id==='heavy'&&(q.state==='wind'||q.state==='charge'))))return ['dash','DASH THROUGH HIM',e];
   if(!D.shound&&(e=L.find(q=>q.id==='shound')))return ['jump','JUMP OVER THE DOG',e];
   if(!D.sninja&&(e=L.find(q=>q.id==='sninja')))return ['step','HE BLOCKS SHOTS. STEP ASIDE, THEN HIT',e];
@@ -156,6 +156,8 @@ function lesson(S,W){const P=S.P,D=W.done,L=S.E.filter(e=>!e.dead&&e.seen&&inPic
   if(!D.shoot&&(e=L[0])&&!(F.autoOn&&F.autoOn()))return ['shoot','SHOOT HIM',e];
   if(!D.walk&&S.time>.4)return ['walk',window.AVST&&AVST.live?'RUN DOWN THE STREET':'GO RIGHT',null];
   return null;}
+/* his line and the lit button say exactly when the guard counts: before that WAIT, never a light that punishes who follows it */
+function guardWord(e){const h=warn(e);return h<DIP[0]?['','WAIT FOR IT',e]:h<DIP[1]&&!e._par?['guard','GUARD NOW',e,clamp((DIP[1]-h)/(DIP[1]-DIP[0]),0,1)]:e._par?['guard','HOLD YOUR GUARD',e]:['','TOO LATE: GET AWAY',e];}
 const HOLDW={rusher:['knife','PUNCH HIM'],guard:['guard','GUARD HIS BLOW'],heavy:['dash','DASH THROUGH HIM'],shound:['jump','JUMP OVER THE DOG'],sninja:['step','STEP ASIDE, THEN HIT']};
 /* how much of the warning is left, 1 to 0: the bar in the word runs out at the blow. .8 s threat (room.js HOLD), then his own wind-up, whose length is seen the first time */
 const WU={guard:.8,rusher:.5,heavy:.8,shound:.6,sninja:.5,gunner:.6},left=e=>{const m=e._rm||{},h=m.ph==='hold';if(e.tele>0)WU[e.id]=Math.max(WU[e.id]||0,e.tele);const g=e._fx!=null||!m.h0?0:.8,T=g+(WU[e.id]||.6);return m.lv=h?clamp((T-(F.S.time-m.h0))/T,0,1):e.tele>0?clamp(e.tele/T,0,1):m.lv==null?1:m.lv;};
