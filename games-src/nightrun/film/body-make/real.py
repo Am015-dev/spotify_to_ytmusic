@@ -57,10 +57,27 @@ def marks(m):
     parts=m.parts
     for v0,v1,f,st in parts:
         if f is None:continue
-        V,N=m.V0[v0:v1],m.N0[v0:v1];hs=(.0035,.008) if st in(HARD,METAL,RUBBER,LEATHER) else (.006,.013)
-        for h,g in zip(hs,(.6,.55)):
-            ed[v0:v1]+=g*np.clip((1+f(V-N*h)/h)*1.6-.12,0,1);gp[v0:v1]+=g*np.clip((1-f(V+N*h)/h)*1.6-.06,0,1)
+        V,N=m.V0[v0:v1],m.N0[v0:v1];hard=st in(HARD,METAL,RUBBER,LEATHER) and v1-v0<2500   # the bend is felt along the skin: a probe into the depth would come out behind a thin strap
+        t=np.cross(N,np.where(np.abs(N[:,1:2])<.8,A(0,1,0),A(1,0,0)));t/=np.linalg.norm(t,axis=1)[:,None]+1e-9;u=np.cross(N,t)
+        for h,g in(((.003,.9),(.007,.5)) if hard else ((.007,.7),(.014,.6))):
+            b=sum(np.clip(f(V+d*h)/h,-1,1) for d in(t,-t,u,-u))/4-f(V)/h;ed[v0:v1]+=g*np.clip(b*3.-.15,0,1);gp[v0:v1]+=g*np.clip(-b*3.-.10,0,1)
     m.edge=np.clip(ed,0,1);m.gap=np.clip(np.maximum(gp,(1-m.O0)*1.05),0,1);return m
+def tufts(seed,n,L0,L1,dirf,w=1.25,skip=None,jit=.8):
+    """hair as locks that lie the same way, each a little different. dirf(d) -> which way a lock at d on the skull goes"""
+    rs=np.random.RandomState(seed);sp=[];g=np.pi*(3-5**.5)
+    for i in range(n):
+        u=1-(i+.4)/n*1.45;rr=np.sqrt(max(0,1-u*u));t=i*g+rs.rand()*.5;d=A(np.cos(t)*rr,u,np.sin(t)*rr)
+        if skip and skip(d):continue
+        b=A(-1.0,3.9,0)+d*A(8.3,7.7,7.0);v=nrm(A(dirf(d))+(rs.rand(3)-.5)*jit);L=L0+(L1-L0)*rs.rand()*(.5+.5*max(u,0));e=b+v*L;sp.append((b-d*.6,(b+e)/2+d*.55,e,w*(.75+.5*rs.rand())))
+    return sp
+SCALP=lambda p:np.maximum(egg(p,(-1.3,3.5,0),(9.8,8.7,7.8)),np.maximum(6.4-p[:,1],-9.)*ss(-3.,-1.,p[:,0])+(1-ss(-3.,-1.,p[:,0]))*(-4.2-p[:,1]))   # down to the nape
+def slackhood(m,c,n,k=1.,seed=60,stuff=CLOTH):   # the hood lies on his back: a thick roll round the neck, a flat bag that sags to one side
+    def f(p):
+        q=p-A(-.03,1.475,0);t=np.arctan2(p[:,2],-(p[:,0]+.01));r=np.hypot(q[:,0]*.95,q[:,2]);y=q[:,1]-.02*np.cos(t);d=np.hypot(r-.092*k,(y-.012)*.72)-(.027+.013*ss(1.6,.0,np.abs(t)));d=U(d,egg(p,(-.120,1.405,.006),(.046,.088,.106*k),rot(-12)),.045);d=cut(d,egg(p,(-.035,1.545,0),(.062,.058,.066)),.014);s=lump(p,11,seed)*.0026
+        return d+s+tuck(p,[(-.150,1.480,-.10),(-.168,1.452,-.02),(-.155,1.462,.09)],(0,-.018,0),.010,.0085)+tuck(p,[(-.13,1.44,.115),(-.165,1.405,.05),(-.168,1.385,-.03)],(0,-.018,0),.010,.0070)+tuck(p,[(-.12,1.41,-.112),(-.160,1.365,-.06),(-.158,1.345,.01)],(0,-.016,0),.009,.0065)+tuck(p,[(.03,1.49,.09),(-.04,1.47,.12),(-.10,1.44,.10)],(0,-.014,0),.007,.007)+tuck(p,[(.02,1.50,-.09),(-.05,1.485,-.12),(-.11,1.46,-.095)],(0,-.014,0),.007,.007)
+    m.add('hoodback',f,(-.22,1.29,-.18),(.13,1.58,.18),.0078,n,one(CH),c,stuff);return f
+def lids(m,F,n=1):   # a fold over each eye and the shadow line under it
+    for s in(1,-1):m.line(F,[hc(8.0,1.55,1.6*s),hc(8.1,1.75,3.*s),hc(6.9,1.35,4.7*s)],.0011,one(HD),(120,78,66),SKIN,.008,.6)
 # ---------- a true little picture: a camera in metres, one hard warm lamp with shadow, cold sky, cloth with weave and wet. NOT the game's picture: only to judge the shape
 def nz3(p,f,seed):
     q=p*f+seed*17.3;i=np.floor(q).astype(np.int64);u=q-i;u=u*u*(3-2*u);o=0
@@ -125,7 +142,7 @@ def jacket(m,c,trunk,sleeve,n,seed=1,stuff=CLOTH,strap=None,k=.045,cutaway=None,
         round_tube(C,o,ar,X,R,[(.085,.050,5,-70,60,120,.030,.0100,.0080*H),(.17,.045,4,20,110,110,.035,.0100,.0062*H),(e-.005,.050,7,0,35,140,.022,.0088,.0105*H),(e-.01,.045,4,180,50,90,.028,.0095,.0060*H),(e+.085,.035,4,60,150,120,.030,.0090,.0070*H),(w-.075,.045,6,40,180,150,.016,.0088,.0088*H),(w-.052,.020,4,200,150,140,.010,.0080,.0080*H)],seed*10+s,s)
         S=m.S*M;Zs=Zl*M   # pulled from the armpit across breast and back
         for i,(x,y,z,x1,y1,z1) in enumerate(((.075,1.335,.165,.125,1.21,.085),(.080,1.300,.168,.130,1.13,.055),(.060,1.270,.172,.115,1.08,.120),(-.085,1.340,.160,-.120,1.24,.060),(-.080,1.300,.166,-.120,1.15,.075),(-.055,1.265,.170,-.105,1.08,.125))):C.add([A(x,y,z*s),A((x+x1)/2,(y+y1)/2+.012,(z+z1)/2*s),A(x1,y1,z1*s)],.0115,.0068*H,(0,1,.4*s),.6)
-    ring_folds(C,ell,[(hem+.075,.035,7,0,180,75,.05,.0105,.0088*H),(hem+.070,.035,5,180,60,80,.05,.0105,.0088*H),(1.09,.04,5,90,40,70,-.07,.011,.0075*H),(1.09,.04,5,-90,40,70,.07,.011,.0075*H),(1.20,.05,3,20,60,50,.10,.012,.0052*H)],seed+3)
+    ring_folds(C,ell,[(hem+.075,.035,7,0,180,75,.05,.0105,.0088*H),(hem+.070,.035,5,180,60,80,.05,.0105,.0088*H),(1.09,.04,5,90,40,70,-.07,.011,.0075*H),(1.09,.04,5,-90,40,70,.07,.011,.0075*H),(1.20,.05,3,20,60,50,.10,.012,.0052*H),(1.17,.09,5,165,35,50,.16,.013,.0085*H),(1.19,.09,5,200,35,50,-.17,.013,.0080*H),(1.33,.03,3,180,30,60,.03,.013,.0060*H)],seed+3)
     gather(C,ell,hem+.012,hem+.065,34,.0062,.0066*H,seed+5);snap(C,F0)
     def F(p):
         d=F0(p);I=np.where(np.abs(d)<.05)[0];q=p[I];e=C(q)+lump(q,9,seed)*.0022+lump(q,22,seed+1)*.0012
@@ -192,12 +209,16 @@ def knee(m,c,n=420,stuff=HARD,rim=None,h=.0058):
 # ---------- what all of them wear
 HEM=lambda v:(CH,HIP,.0)
 arm=lambda v:(np.where(v[:,2]>0,FR,FL),)*2+(1.,)
-def ribhem(m,c,r,y=.900,h=.021,n=820,stuff=CLOTH,ribs=78):   # r: front, back, side
-    H=lambda p:loft(p,[(.80,0,*r),(1.05,0,*r)],2.35);m.add('hem',lambda p:np.maximum(H(p)+.0016*np.cos(np.arctan2(p[:,2]*.72,p[:,0])*ribs),np.abs(p[:,1]-y)-h),(-.22,y-h-.01,-.24),(.22,y+h+.01,.24),.0072,n,HEM,c,stuff);return H
+def ribhem(m,c,r,y=.900,h=.021,n=820,stuff=CLOTH,ribs=44):   # r: front, back, side
+    H=lambda p:loft(p,[(.80,0,*r),(1.05,0,*r)],2.35);m.add('hem',lambda p:np.maximum(H(p)+.0021*np.cos(np.arctan2(p[:,2]*.72,p[:,0])*ribs),np.abs(p[:,1]-y)-h),(-.22,y-h-.01,-.24),(.22,y+h+.01,.24),.0072,n,HEM,c,stuff);return H
 def ribcuff(m,c,t=.512,r=.0425,h=.019,n=560,stuff=CLOTH,ribs=30):
     def f(p):q=side(p);v=q-m.S;s=v@m.a;v=v-s[:,None]*m.a;return np.maximum(np.linalg.norm(v,axis=1)-r+.0013*np.cos(np.arctan2(v@m.Z,v@X)*ribs),np.abs(s-t)-h)
     o=m.S+m.a*t;m.add('cuff',f,(-r-.02,o[1]-.07,-o[2]-.07),(r+.02,o[1]+.07,o[2]+.07),.0062,n,arm,c,stuff);return f
-def strap_on(m,F,pts,r,out,c,w,n,stuff=LEATHER,h=.0060,name='strap'):Q=[A(q) for q in pts];over(m,F,name,ribbon(Q,r),out,np.min(Q,0)-r-.015,np.max(Q,0)+r+.015,h,n,w,c,stuff)
+def laid(F,pts,step=.028):   # a path on the cloth, close enough that it never leaves it
+    P=[A(q) for q in pts];o=[]
+    for a,b in zip(P[:-1],P[1:]):k=max(1,int(np.linalg.norm(b-a)/step));o+=[a+(b-a)*i/k for i in range(k)]
+    return list(on_skin(F,o+[P[-1]],.003))
+def strap_on(m,F,pts,r,out,c,w,n,stuff=LEATHER,h=.0060,name='strap'):Q=laid(F,pts);over(m,F,name,ribbon(Q,r),out,np.min(Q,0)-r-.015,np.max(Q,0)+r+.015,h,n,w,c,stuff)
 def loop_pts(o,a,Xd,r,n=13,a0=0,a1=2*np.pi):a=nrm(a);Xd=nrm(A(Xd)-a*(A(Xd)@a));Z=np.cross(a,Xd);return [A(o)+(Xd*np.cos(t)+Z*np.sin(t))*r for t in np.linspace(a0,a1,n)]
 def cargo(m,c,c2,n=360,sides=(1,-1)):   # a bellows pocket on the thigh with a flap and two studs
     for s in sides:
@@ -206,4 +227,4 @@ def cargo(m,c,c2,n=360,sides=(1,-1)):   # a bellows pocket on the thigh with a f
         for x in(-.030,.030):g=o+A(x,.040,.0265*s);m.add('stud',lambda p,g=g:egg(p,g,(.0062,.0062,.0045)),g-.012,g+.012,.0045,26,one(b),(120,118,110),METAL)
 def one(b):return lambda v:(b,b,1.)
 def scar(m,F,P,c=(150,84,74),r=.0013,b=HD):m.line(F,P,r,one(b),c,SKIN,.008,1.1)
-def hc(x,y,z,hs=.96):return A(.012,1.655,0)+A(x,y,z)*.01*hs   # centimetres of the head -> metres
+def hc(x,y,z,hs=1.04):return A(.012,1.655,0)+A(x,y,z)*.01*hs   # centimetres of the head -> metres

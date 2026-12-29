@@ -59,12 +59,12 @@ def kai():
     lamp=lambda p:np.maximum(np.hypot(p[:,1]-1.408,p[:,2])-.019,np.abs(p[:,0]+.296)-.010);m.add('lampring',lambda p:cut(lamp(p),np.hypot(p[:,1]-1.408,p[:,2])-.0125),(-.32,1.38,-.03),(-.27,1.44,.03),.0048,130,ch,(90,96,104),METAL);m.add('lens',lambda p:egg(p,(-.297,1.408,0),(.006,.0122,.0122)),(-.31,1.39,-.02),(-.285,1.425,.02),.0045,50,ch,TEAL,LIGHT)
     m.line(fp0,[(-.31,1.095,-.060),(-.31,1.095,.060)],.0034,ch,TEAL,step=.05)
     for s in(1,-1):   # shoulder straps with stitched edges and a slider
-        Q=[A(q)*A(1,1,s) for q in S];over(m,F0,'strap',ribbon(Q,.021),.0095,np.min(Q,0)-.035,np.max(Q,0)+.035,.0060,640,ch,WEB,LEATHER,.004)
+        strap_on(m,lambda p:np.minimum(F0(p),F(p)),[A(q)*A(1,1,s) for q in S],.021,.0095,WEB,ch,640)
         g_=on_skin(F0,[A(.142,1.265,.118*s)],.012)[0];buckle(m,g_,(-.1,0,1),(0,1,0),.0230,.0140,(112,116,122),ch,.0045)
     # his piping: zip, hem, cuffs, two lines down each sleeve, collar, slanting pockets
     m.line(F,[(.15,.93,0),(.15,1.2,0),(.14,1.325,0)],.0032,wc,TEAL,step=.018)
     for s in(-1,1):seam(m,F,[(.15,.935,.012*s),(.15,1.2,.012*s),(.14,1.325,.012*s)],(24,30,42),wc,.0030)
-    an=np.linspace(0,2*np.pi,36)[:-1];m.line(HE,[(.133*np.cos(t),.914,.188*np.sin(t)) for t in an],.0030,hem,TEAL,closed=True)
+    an=np.linspace(0,2*np.pi,36)[:-1];m.line(lambda p:HE(p)-.0020,[(.133*np.cos(t),.914,.188*np.sin(t)) for t in an],.0034,hem,TEAL,closed=True)
     for s in(-1,1):
         q=lambda t,u,o,s=s:(m.S+m.a*t+X*u+m.Z*o)*A(1,1,s)
         m.line(F,[q(-.05,.004,.05),q(.0,.004,.075),q(.10,.004,.075),q(.20,.004,.07),q(.28,.004,.065),q(.38,.004,.06),q(.475,.004,.055)],.0034,wc,TEAL,step=.017)
