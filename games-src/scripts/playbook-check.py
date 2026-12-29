@@ -1,0 +1,20 @@
+#!/usr/bin/env python3
+"""playbook-check.py brief <job.md>            the job names the worker's playbook (run before every start of a worker)
+playbook-check.py <REPORT.md> [--look]      the hand-in has all 15 rules (and the twelve passes) with a proof; rules: games-src/orch/WORKER-PLAYBOOK.md"""
+import re, sys
+a = sys.argv[1:]
+if len(a) == 2 and a[0] == 'brief':
+    ok = 'WORKER-PLAYBOOK.md' in open(a[1]).read()[:1500]; print('ok' if ok else 'MISSING: the first lines must send the worker to games-src/orch/WORKER-PLAYBOOK.md'); sys.exit(not ok)
+if not a: sys.exit(__doc__)
+rows = [[c.strip() for c in l.strip().strip('|').split('|')] for l in open(a[0]) if l.count('|') >= 2]
+def table(n, words, title):
+    got = {}
+    for r in rows:
+        m = re.match(r'(?:rule|pass)?\s*(\d+)\b', r[0], re.I)
+        if m and len(r) >= 3 and re.match(words, r[1], re.I) and len(r[2]) > 3: got[int(m[1])] = r[1].lower()
+    miss = [i for i in range(1, n + 1) if i not in got]; no = [i for i, w in got.items() if w.startswith(('no', 'not'))]
+    print('%s: %d of %d lines with a proof; missing %s; answered no: %s' % (title, len(got), n, miss or '-', no or '-')); return miss
+bad = table(15, r'yes|no|does not apply', 'rules')
+if '--look' in a:
+    i = next((k for k, r in enumerate(rows) if re.search('seen', ' '.join(r), re.I)), 0); rows = rows[i:]; bad += table(12, r'seen|not seen|does not', 'passes')
+sys.exit(1 if bad else 0)

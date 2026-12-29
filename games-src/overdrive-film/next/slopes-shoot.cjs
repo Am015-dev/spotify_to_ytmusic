@@ -1,0 +1,14 @@
+/* The owner's place (note of 29 Dec 00:05) as his iPhone shows it: 402x874, 13 pictures a second, GAS held straight up the hill, 6 pictures; then held still on purpose: does the button come, does a thumb on it bring the car back?
+   python3 build.py && node slopes-shoot.cjs <folder> [query=hour=13] [x,z=-792.8,775.6]      it starts the page with phone-check.cjs */
+const fs = require('fs'), path = require('path'), [, , out = '/tmp/slopes', query = 'hour=13', at = '-792.8,775.6'] = process.argv, [X, Z] = at.split(','); fs.mkdirSync(out, { recursive: true });
+let s = fs.readFileSync(path.join(__dirname, 'phone-check.cjs'), 'utf8'); const cut = s.indexOf('  const info = () =>'); if (cut < 0) throw Error('phone-check.cjs has changed');
+s = s.slice(0, cut).replace('deviceScaleFactor: 3', 'deviceScaleFactor: 2') + `
+  await ev(\`window.__ok=1;const _f=requestAnimationFrame;window.requestAnimationFrame=()=>0;window.__go=(n,keys)=>{for(let i=0;i<n;i++){for(const k in K)K[k]=0;for(const k of keys)K[k]=1;frame(last+1000/13)}};roamWarp(${X},${Z},0,true);RO.x=${X};RO.z=${Z};RO.y=groundAt(RO.x,RO.z,99);{const[a,b]=TR_grad(RO.x,RO.z,2);RO.h=RO.vh=Math.atan2(a,b)}camSnap=true;roamDamage=()=>{};0\`); await p.waitForTimeout(300);
+  await ev('RO.t0=[RO.x,RO.z,RO.y];paused=false;__go(6,[]);0');
+  const shot = async (n, note) => { await p.evaluate(() => { __draw = 1; }); await ev('__go(1,window.__keys||[]);composer.render();0'); await p.evaluate(() => { __draw = 0; }); await p.screenshot({ path: path.join(OUT, n + '.png') }); say(n, note || '', await ev('JSON.stringify({kmh:+(RO.v*3.6).toFixed(0),way:+Math.hypot(RO.x-RO.t0[0],RO.z-RO.t0[1]).toFixed(1),up:+(RO.y-RO.t0[2]).toFixed(1),slope:+(((RO.trSlope||{}).th||0)*57.3).toFixed(0),button:!!(FILM.slopes&&FILM.slopes.shown)})')); };
+  await ev('window.__keys=["KeyW"];0'); await shot('1'); for (let i = 2; i < 6; i++) { await ev('__go(12,["KeyW"]);0'); await shot(String(i)); }
+  if (await ev('!!FILM.slopes')) { await ev('{const x=RO.x,z=RO.z;let n=0;while(!FILM.slopes.shown&&n<90){RO.x=x;RO.z=z;RO.v=0;__go(1,["KeyW"]);n++}RO.t0.push(n/13)}0'); await shot('6', 'held still, button after s ' + await ev('+RO.t0[3].toFixed(1)'));
+    const b = await p.locator('#slBack').boundingBox(); say('button', JSON.stringify(b)); await p.touchscreen.tap(b.x + b.width / 2, b.y + b.height / 2); await ev('__go(1,[]);0'); say('after the tap', await ev('JSON.stringify({road:TR8_onRoad(RO.x,RO.z)||FL_road(RO.x,RO.z,1),way:+Math.hypot(RO.x-RO.t0[0],RO.z-RO.t0[1]).toFixed(0),shown:FILM.slopes.shown,free:!roamHit(RO.x,RO.z,2.4,RO.y),n:FILM.slopes.n})')); await shot('7', 'back'); }
+  process.exit(); });`;
+process.argv = [process.argv[0], path.join(__dirname, 'phone-check.cjs'), query]; module.paths.push(...(process.env.NODE_PATH || '').split(path.delimiter));
+new Function('require', '__dirname', 'process', 'OUT', s.replace(/^\/\*[\s\S]*?\*\//, ''))(require, __dirname, process, out);

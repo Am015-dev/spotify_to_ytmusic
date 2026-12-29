@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // FLYSFX (parts/audio/flysfx.js, flag RET.flysfx): the flight sound set. PASS/FAIL lines only.
 //   NODE_PATH=$(npm root -g) node games-src/nightrun/qa/flysfx-test.js     env: GAME_DIR=<dir with index.html>
-// Gates: (a) 17 Lab rows (group fly, default on, PLAY works), ?flysfx=0 has none and plays nothing; the old AU.sfx names are replaced while the set owns them
+// Gates: (a) 18 Lab rows (group fly, default on, PLAY works), ?flysfx=0 has none and plays nothing; the old AU.sfx names are replaced while the set owns them
 //        (b) shots (pulse at level 1 and 10), enemy shot, small / big explosion have 3 variants whose band spectra differ >= 2 dB on average; same variant twice is identical; live pick never repeats back to back
 //        (c) 60 s of game time, 300+ sounds (min gaps + 10-voice cap), offline render: the sfx peak at the master is >= 6 dB under the song peak
 //        (d) live: 300 sounds over a playing song: zero calls to the song's gain / filter params, their values unchanged, never more than 10 voices
@@ -18,9 +18,9 @@ const dist = (a, b) => a.reduce((s, v, i) => s + Math.abs(v - b[i]), 0) / a.leng
     await p.evaluate(() => { SND.AU.init(); SND.AU.a.resume(); }); await sleep(500);
     const ids = await p.evaluate(() => Object.keys(FYS.T));
     const rows = await p.evaluate(() => SND.T.filter(r => /^y_/.test(r[0]) && FYS.has(r[0].slice(2))).map(r => [r[0], r[1], r[3]]));
-    ok('Lab: one FLIGHT row per sound (17), group fly, default on', rows.length === 17 && rows.every(r => r[1] === 'fly' && r[2] === 1) && ids.length === 17 && (await p.evaluate(() => !!SND.G.fly)), JSON.stringify(rows.length));
+    ok('Lab: one FLIGHT row per sound (18), group fly, default on', rows.length === 18 && rows.every(r => r[1] === 'fly' && r[2] === 1) && ids.length === 18 && (await p.evaluate(() => !!SND.G.fly)), JSON.stringify(rows.length));
     const play = await p.evaluate(() => Object.keys(FYS.T).every(id => { const pl = FYS.stat.played; FYS.play(id, { force: 1 }); return FYS.stat.played === pl + 1; }));
-    ok('PLAY works for every row (17)', play);
+    ok('PLAY works for every row (18)', play);
     const lab = await p.evaluate(() => { const r = SND.T.find(x => x[0] === 'y_xbig'); const n = FYS.stat.played; SND.play('y_xbig'); return FYS.stat.played === n + 1; });
     ok('Lab SND.play of a fly row plays it', lab);
     await p.evaluate(() => { SND.set('y_xbig', false); }); const off = await p.evaluate(() => { const n = FYS.stat.played; FYS.play('xbig'); const a = FYS.stat.played === n; SND.set('y_xbig', true); return a; });

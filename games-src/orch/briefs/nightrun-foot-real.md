@@ -1,3 +1,5 @@
+BINDING, read first: games-src/orch/WORKER-PLAYBOOK.md (15 rules; without its table in your report the work is not accepted).
+
 First: git fetch origin alex/brave-carson-rbpmlk && git merge. Your prompt names your PART (A materials and light, B people, C set and cars). Read CLAUDE.md, games-src/JUDGE.md, knowledge/3d-look/18-code-only.md (the example's own way: this is your method, step for step), 17-twelve-passes.md (your checklist, with its numbers), 7-code.md and 8 onwards for browser code, 19-references.md (rule against loops).
 
 THE OWNER, 29 Dec 00:15 UTC, about Nightrun on foot (?look=new&street=new&sky=avenue&film=0&shot=1): "you are not using the fucking playbook for cab and space example neither the make it realistic rules ... the results suck".
@@ -18,3 +20,9 @@ PART B, PEOPLE (owns film/street-people-*.js, film/street-big-*.js, film/body-ma
 PART C, SET AND CARS (owns film/street-set.js, film/street-cars*.js, film/street-build.js): the burning car built like the taxi (dark body first, plates with gaps and bevelled edges, handles, trims, lamps with depth, broken glass, burnt paint, sagging tyre); FIRE as volume (many soft sheets or marched noise, dark smoke that rolls and hides what is behind, embers, heat shimmer), never a flat outline; lamps with housing, arm, cable, dirty glass; barrier of wood and sheet with dents, screws, peeling stripes; crate of real planks and iron; walls with bricks where plaster fell off, pipes, cables, posters, broken shutters, rubbish bags, cans, wet cardboard, gravel at the kerb; haze thin and in layers, rain that is lit only in the beams.
 Not above: 90 draw calls, 450 000 triangles on the laptop, half on the phone. No graphics card here: count, never claim a speed.
 HOW: step 1 of each part within 25 minutes, sheet = taxi picture | before | after, same size, taxi pictures only in your scratch folder. One named difference a round. Push after each step. Judge after each round; at most 4 rounds; below 7 write NOT PASSED and what is worst, no praise. Never write to games/. Never put pictures or names of others into the repo. Write it yourself, ask nobody. End with 5 report lines in proof/foot-real/REPORT-<part>.md.
+
+COORDINATOR'S LOOK 00:34 at A-step-1, set-1, kai-1 beside the taxi (read before your next step):
+- A: rust and wet ground are seen, but EVERYTHING is one orange brown: asphalt, wall, barrier, haze. The cold light from above is missing; cloth still reads as one dark blue. The parked car of A is an orange camouflage pattern: withdrawn, C's burnt car counts.
+- C: burnt car, lamp and barrier read as things. The fire is a white hole: keep dark red and black smoke in it, white only at the root; it must light the car's inside and the ground. Fronts of the houses are still flat.
+- B: folds, straps, laces read. The jacket shines like plastic, the face is a mask (straight planes, dead eyes), the pistol a plank, trousers pressed in rings. Not in the game yet: that is the next step, before more detail.
+- A and C both drew the barrier and the lamp: C's shapes with A's material, one version.
