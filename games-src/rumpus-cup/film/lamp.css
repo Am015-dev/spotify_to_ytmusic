@@ -49,4 +49,8 @@
 @media(min-width:900px){.lamp body[data-scr=draft] #place{background-position:50% -20vh;background-repeat:no-repeat}}
 .lamp .offer .tx{background:none}.lamp .offer .nm{color:#fff1cf;text-shadow:0 2px 0 #2a1208,0 0 5px #000,0 0 9px #000c}.lamp .offer .sel .tx{background:var(--gold)}.lamp .offer .sel .nm{color:var(--ink);text-shadow:none}
 @media(max-width:899px){.lamp .fig .fi{width:54px;height:54px;position:absolute;top:0;left:50%;margin-left:-27px}.lamp .fig span{top:52px;min-height:29px;display:grid;place-items:center;padding-top:2px}}
-.lamp .offer{background:linear-gradient(#0000 calc(100% - 38px),#24130bf0 0);border-radius:12px}.lamp .btn.risk{background-color:#ef8069}
+.lamp .offer{background:linear-gradient(#0000 calc(100% - 38px),#24130bf0 0);border-radius:12px}.lamp [data-step=pick] #app:has(.pi.on) #deck h2{visibility:hidden}
+@media(max-width:899px) and (min-height:761px){.lamp [data-step=pick] .offer,.lamp [data-step=pay] .offer{bottom:calc(100% - var(--ty) - 1078*var(--u))}}
+/* after a match the window lies low: the winners cheer on the raft above it */
+@media(max-width:899px){.lamp body[data-scr=after] #win:has(.gd){place-items:end center;padding-bottom:26px;background:linear-gradient(#34122600 45%,#1a0a14e6 62%)}}
+.lamp .own{position:absolute;left:0;right:0;top:-30px;font-size:14px;line-height:1.05;text-align:center;color:#cfe8a0;text-shadow:0 1px 3px #000,0 0 6px #000}
