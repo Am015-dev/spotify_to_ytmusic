@@ -1,3 +1,5 @@
+BINDING, read first: games-src/orch/WORKER-PLAYBOOK.md (15 rules; without its table in your report the work is not accepted).
+
 First: git fetch origin alex/brave-carson-rbpmlk && git merge. Read CLAUDE.md, .claude/skills/fun-game-design/SKILL.md, knowledge/3d-look/19-references.md (load `look-refs.py load <folder outside the repo> race`, look at D5-owner-2 and D1-moving frame by frame), games-src/overdrive-film/next/proof/alive/REPORT-drive.md, headers of next/35-race-feel.js, 36-drive.js, 37-slide.js.
 THE OWNER, 29 Dec 00:09 UTC, in a race on his iPhone (next/proof/feel/note-0009.jpg): "The boost and driving on races is horrible". His box: 17 pictures a second, script 11 ms, drawn at 503x1093, phone step 5, camera 11.4 m away, fov 100, 248 km/h.
 WHAT THE PICTURE SHOWS: at 248 km/h with a boost ready nothing says speed: a level camera high above a wide, empty, sharp road; the car small and straight; no near things pass; no flame, no lines. Earlier (28 Dec 20:20): "no dynamics".

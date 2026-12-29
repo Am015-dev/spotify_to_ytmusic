@@ -1,3 +1,5 @@
+BINDING, read first: games-src/orch/WORKER-PLAYBOOK.md (15 rules; without its table in your report the work is not accepted).
+
 First: git fetch origin alex/brave-carson-rbpmlk && git merge. Your prompt names your PART (A materials and light, B people, C set and cars). Read CLAUDE.md, games-src/JUDGE.md, knowledge/3d-look/18-code-only.md (the example's own way: this is your method, step for step), 17-twelve-passes.md (your checklist, with its numbers), 7-code.md and 8 onwards for browser code, 19-references.md (rule against loops).
 
 THE OWNER, 29 Dec 00:15 UTC, about Nightrun on foot (?look=new&street=new&sky=avenue&film=0&shot=1): "you are not using the fucking playbook for cab and space example neither the make it realistic rules ... the results suck".
