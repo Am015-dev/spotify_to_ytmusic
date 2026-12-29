@@ -33,10 +33,11 @@ function line(q, S) { // the instruction: always a verb and the thing
 var LOST = ['# went out for fresh air.', '# have moved out. Upwards.', '# left without a note.', '# joined the view.', '# took the short way home.'], GOT = ['# moved in. They like soup.', '# more. Somebody find chairs.', '# arrived. Nobody told them.'];
 function cap(s) { return s[0].toUpperCase() + s.slice(1); }
 var WHY = { hiss1: '# have found the leak.', hiss2: '# have found the leak.', queue: '# lost their place.', oops1: '# stood in the wrong place.', oops2: '# stood in the wrong place.', oops3: '# stood in the wrong place.', button: '# pushed the button.', wobble: '# held on to nothing.', lightsout: '# followed the wrong torch.', dinner: '# went elsewhere for dinner.' };
+var CRATE = { cradles: '1 crate: 4 people', sunroof: '2 crates: people', drawer: '1 crate: 1 plan', spareparts: '1 crate: no Oops', fluff: '3 coins each, if lost', batteries: '1 crate: 4 coins', gaswell: 'more coins', stove: '1 crate: 4 meals', glassgardens: 'crates: no dinner' };   // short for the card's own words
 function after(id, d, turn) { // what the card did to me. d = my changes {people, coins, meals, plans, crates, built, lost}
   if (d.lost && d.people < 0) return 'Closed. ' + n(-d.people, 'people') + ' gone.'; if (d.built) return d.moved ? n(d.moved, 'people') + ' moved in.' : d.built + ' is open.';
   if (d.people < 0) return (WHY[id] || (K[id] && K[id].kind === 'helper' ? '# lost to ' + K[id].name + '.' : LOST[turn % LOST.length])).replace('#', n(-d.people, 'people')); if (d.people > 0) return GOT[turn % GOT.length].replace('#', n(d.people, 'people'));
   var L = ['coins', 'meals', 'plans', 'crates'].filter(function (k) { return d[k]; }).map(function (k) { return (d[k] > 0 ? '+' : '-') + n(Math.abs(d[k]), k); }); return L.length ? L.join(', ') + '.' : 'Nothing for you this time.';
 }
-return { KIND: KIND, ACT: ACT, n: n, step: step, steps: steps, line: line, may: may, gain: gain, cost: cost, after: after, cap: cap };
+return { KIND: KIND, ACT: ACT, n: n, step: step, steps: steps, line: line, may: may, gain: gain, cost: cost, after: after, cap: cap, crate: CRATE };
 })();
