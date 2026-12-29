@@ -123,8 +123,14 @@ if(vColor.b<.0004){ vec3 lc=vec3(vColor.rg,.28*min(vColor.r,vColor.g)),lw=camera
     float run=fmN(vec2(q.x*1.1,q.y*.045))*.6+fmN(vec2(q.x*3.1,q.y*.10+5.))*.4; wall*=1.-.16*smoothstep(.45,.72,run); wall*=.90+.20*fmN(q*.07+9.); wall=mix(wall,wall*1.45+.02,smoothstep(.70,.80,fmN(q*vec2(.9,1.3)+23.))*near*.5);
     vec2 pc=vec2(2.2,1.7);
   #if ! defined( USE_EMISSIVEMAP ) || defined( LC_WALL )
-    /* the plain bodies of the houses had no window at all: brown boxes. One opening every 3.6 m and storey, with a pale frame, a sill and its shade; none in every ninth field. LC_WALL = walls with a painted picture of the game (office, grund): this surface evens out the brightness of the paint, so their dark panes were gone */
-    { pc=vec2(3.6,3.7); vec2 f=fract(q/pc)*pc,lo=vec2(.95,1.0),hi=vec2(2.65,2.95),n=clamp((f-lo)/w+.5,0.,1.)*clamp((hi-f)/w+.5,0.,1.),n2=clamp((f-lo+.24)/w+.5,0.,1.)*clamp((hi+.24-f)/w+.5,0.,1.); float on=step(.11,fmH(floor(q/pc)+13.))*smoothstep(1.6,.8,max(w.x,w.y)),x=step(lo.x-.4,f.x)*step(f.x,hi.x+.4),si=x*step(lo.y-.45,f.y)*step(f.y,lo.y-.12),sd=x*smoothstep(lo.y-1.,lo.y-.45,f.y)*step(f.y,lo.y-.45); pane=n.x*n.y*on; vec3 pale=wall*.4+vec3(.26,.22,.17); wall*=1.-.4*sd*on; wall=mix(wall,pale,on*max(n2.x*n2.y,si)); wall=mix(wall,pale*.75,smoothstep(.30,.22,f.y)*.7); }
+    /* the plain bodies of the houses had no window at all: brown boxes. One opening every 3.6 m and storey, with a pale frame, a sill and its shade; none in every ninth field. LC_WALL = walls with a painted picture of the game (WALL below: width and storey): this surface evens out the brightness of the paint, so their dark panes were gone */
+    {
+  #ifdef LC_WALL
+    pc=vec2(LC_WALL);
+  #else
+    pc=vec2(3.6,3.7);
+  #endif
+    vec2 f=fract(q/pc)*pc,lo=vec2(.264,.27)*pc,hi=vec2(.736,.797)*pc,n=clamp((f-lo)/w+.5,0.,1.)*clamp((hi-f)/w+.5,0.,1.),n2=clamp((f-lo+.24)/w+.5,0.,1.)*clamp((hi+.24-f)/w+.5,0.,1.); float on=step(.11,fmH(floor(q/pc)+13.))*smoothstep(1.6,.8,max(w.x,w.y)),x=step(lo.x-.4,f.x)*step(f.x,hi.x+.4),si=x*step(lo.y-.45,f.y)*step(f.y,lo.y-.12),sd=x*smoothstep(lo.y-1.,lo.y-.45,f.y)*step(f.y,lo.y-.45); pane=n.x*n.y*on; vec3 pale=wall*.4+vec3(.26,.22,.17); wall*=1.-.4*sd*on; wall=mix(wall,pale,on*max(n2.x*n2.y,si)); wall=mix(wall,pale*.75,smoothstep(.30,.22,f.y)*.7); }
   #endif
     vec3 V=normalize((vec4(-vViewPosition,0.)*viewMatrix).xyz),R=reflect(V,up); vec3 glass=mix(vec3(.10,.058,.034),vec3(.012,.024,.055),smoothstep(-.05,.45,R.y))*(.5+.8*fmN(q*.4));
     /* a whole ground floor of one mirror looked as if the house stood on nothing: bars every 2.2 m, each field its own tone, some with a room behind */
@@ -136,7 +142,8 @@ if(vColor.b<.0004){ vec3 lc=vec3(vColor.rg,.28*min(vColor.r,vColor.g)),lw=camera
     roughnessFactor=mix(mix(.88,.70,h),.12,pane); metalnessFactor=0.; normal=normalize(normal+(viewMatrix*vec4(vec3(t.x,0.,t.y)*(fmH(i+5.)-.5)*.16+vec3(0.,(e.y>.5?1.:-1.)*j.y*.55,0.),0.)).xyz*near*(1.-pane)); }
   else { diffuseColor.rgb=mix(stone*.75,c,.30)*(.6+.6*fmN(W.xz*.5))*(.8+.4*fmN(W.xz*3.1)); roughnessFactor=.92; } }
 #endif`;
-    const done = new WeakSet(), look = () => { if (CID !== 'fra') return; scene.traverse(o => { const far = o.isMesh && 'wbLod' in o.userData; const m = o.material, solo = o.isMesh && !o.isInstancedMesh && 'tbk' in o.userData && m.defines && 'HR_WIN' in m.defines && !('RW_TOWER' in m.defines) && m.map && m.emissiveMap; /* single houses with a picture of their own were white in the evening */ if (!far && !solo && !(o.isInstancedMesh && 'ks' in o.userData)) return; if (m && !done.has(m) && m.isMeshStandardMaterial && (far || m.map && m.emissiveMap) && (solo || !(HUB.BM && Object.values(HUB.BM).includes(m)))) { done.add(m); m.defines = Object.assign(m.defines || {}, { LC_HOUSE: '' }, solo && HUB.BM && (m === HUB.BM.office || m === HUB.BM.grund) ? { LC_WALL: '' } : {}); m.needsUpdate = true; LC.st[far ? 'far' : 'house'] = (LC.st[far ? 'far' : 'house'] || 0) + 1; } }); }; LC.houses = look;
+    /* each kind of wall its own field: width of a window's place, height of a storey */ const WALL = Object.fromEntries(Object.entries({ office: '3.6,3.7', grund: '3.2,3.5', gable: '2.6,3.0', brick: '3.0,3.3', shop: '4.2,3.7' }).map(([k, v]) => [k, { LC_WALL: v }]));
+    const done = new WeakSet(), look = () => { if (CID !== 'fra') return; scene.traverse(o => { const far = o.isMesh && 'wbLod' in o.userData; const m = o.material, solo = o.isMesh && !o.isInstancedMesh && 'tbk' in o.userData && m.defines && 'HR_WIN' in m.defines && !('RW_TOWER' in m.defines) && m.map && m.emissiveMap; /* single houses with a picture of their own were white in the evening */ if (!far && !solo && !(o.isInstancedMesh && 'ks' in o.userData)) return; if (m && !done.has(m) && m.isMeshStandardMaterial && (far || m.map && m.emissiveMap) && (solo || !(HUB.BM && Object.values(HUB.BM).includes(m)))) { done.add(m); m.defines = Object.assign(m.defines || {}, { LC_HOUSE: '' }, solo && HUB.BM && WALL[Object.keys(HUB.BM).find(k => HUB.BM[k] === m)] || {}); m.needsUpdate = true; LC.st[far ? 'far' : 'house'] = (LC.st[far ? 'far' : 'house'] || 0) + 1; } }); }; LC.houses = look;
     ldPrewarm = (f => function () { try { look(); } catch (e) { bad(e); } return f.apply(this, arguments); })(ldPrewarm);
   }
 

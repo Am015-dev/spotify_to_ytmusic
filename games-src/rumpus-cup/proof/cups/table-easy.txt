@@ -1,0 +1,31 @@
+
+random against easy: 200 cups, errors 0 
+ won 0.0 % (+-0.0), final 0 %, matches 2 % of 1400, mean place 8.0, decisions a cup 43
+ rounds: 1: 8  2: 1  3: 2  4: 0  5: 1  6: 0  7: 2
+ rival decks by main family (rounds 3-7): shore 71 % of 35, orchestra 61 % of 1377, kitchen 60 % of 1059, garden 60 % of 663, attic 56 % of 504, weather 54 % of 613, toybox 53 % of 1030
+ rival teams, matches: mud 59 % of 1400, cloud 58 % of 1400, web 58 % of 1400, kettle 57 % of 1400, brass 56 % of 1400, wind 56 % of 1400, late 54 % of 1400
+ rival teams, cups: web 19 % of 200, mud 15 % of 200, late 14 % of 200, wind 14 % of 200, kettle 14 % of 200, brass 13 % of 200, cloud 12 % of 200
+ lost by: cards 2587, bench 3013; who starts wins 68 % of 3112
+ the winner had more: strongest card 72 % of 2687, doubles 71 % of 4175, trophies before 67 % of 3436, cards 66 % of 4514, mean strength 60 % of 5344, helpers on the bench 55 % of 3199, fewer names 38 % of 4261, fewer start cards 35 % of 4275
+ same two decks again, 40 times: the stronger deck wins 82 %; the weaker deck had won 17 % of 1064
+
+greedy against easy: 200 cups, errors 0 
+ won 20.5 % (+-5.6), final 29 %, matches 55 % of 1400, mean place 3.8, decisions a cup 41
+ rounds: 1: 55  2: 38  3: 42  4: 51  5: 58  6: 66  7: 76
+ rival decks by main family (rounds 3-7): orchestra 53 % of 1364, kitchen 53 % of 982, garden 49 % of 737, attic 47 % of 516, weather 45 % of 602, toybox 45 % of 971, shore 42 % of 62
+ rival teams, matches: brass 52 % of 1400, kettle 50 % of 1400, cloud 49 % of 1400, wind 49 % of 1400, web 49 % of 1400, mud 49 % of 1400, late 46 % of 1400
+ rival teams, cups: web 15 % of 200, wind 14 % of 200, brass 12 % of 200, kettle 12 % of 200, mud 12 % of 200, cloud 9 % of 200, late 8 % of 200
+ lost by: cards 2032, bench 3568; who starts wins 55 % of 3009
+ the winner had more: strongest card 61 % of 2225, mean strength 58 % of 5339, doubles 57 % of 4014, fewer names 56 % of 4031, trophies before 55 % of 3327, fewer start cards 52 % of 4117, cards 50 % of 4338, helpers on the bench 45 % of 3293
+ same two decks again, 40 times: the stronger deck wins 72 %; the weaker deck had won 31 % of 1064
+
+thinking against easy: 200 cups, errors 0 
+ won 54.0 % (+-6.9), final 76 %, matches 73 % of 1400, mean place 1.9, decisions a cup 39
+ rounds: 1: 60  2: 66  3: 66  4: 77  5: 81  6: 79  7: 85
+ rival decks by main family (rounds 3-7): shore 66 % of 35, kitchen 53 % of 964, orchestra 50 % of 1378, garden 44 % of 767, attic 43 % of 493, weather 42 % of 594, toybox 39 % of 1063
+ rival teams, matches: kettle 50 % of 1400, brass 48 % of 1400, mud 47 % of 1400, cloud 47 % of 1400, web 47 % of 1400, late 45 % of 1400, wind 43 % of 1400
+ rival teams, cups: kettle 9 % of 200, mud 9 % of 200, brass 8 % of 200, cloud 8 % of 200, web 6 % of 200, late 4 % of 200, wind 4 % of 200
+ lost by: cards 1670, bench 3930; who starts wins 57 % of 3095
+ the winner had more: doubles 63 % of 3994, fewer names 60 % of 3859, strongest card 60 % of 2131, mean strength 60 % of 5299, trophies before 58 % of 3370, cards 51 % of 4121, fewer start cards 48 % of 3863, helpers on the bench 44 % of 3301
+ same two decks again, 40 times: the stronger deck wins 74 %; the weaker deck had won 25 % of 1064
+106 s

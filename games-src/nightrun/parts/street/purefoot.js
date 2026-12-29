@@ -52,14 +52,14 @@ function efx(c,K,at,ko){const S=F.S,now=S.time,d=efT==null?0:Math.max(0,Math.min
   for(let i=EFX.length-1;i>=0;i--){const f=EFX[i];f.t+=d;if(f.t>=f.m||EFX.length>40){EFX.splice(i,1);continue;}if(!ko)continue;const k=f.t/f.m,w=f.k==='m'?10*(1-.4*k):6+9*k;SL.z=f.z;at(c,f.x,f.y,K);
     halo(c,f.x,f.y,w*.6,f.k==='m'?'#ffd9a0':'#ffffff',(1-k)*.45);c.restore();}   /* W234: a small white-hot flash in the shot's own spot (the owner's green orb tinted every foe shot green) */SL.z=null;}   // enemy muzzle frame at the shot's start, impact where it stopped (cover, Kai, the knife)
 /* edge HUD tells under the hearts panel (no play-field drawing): overdrive meter / READY, guard meter while it is used or refilling */
-function tells(c,L,S,u,fs){const b=L.hud&&L.hud.hud&&L.hud.hud[0];if(!b)return;const rows=[],OD=F.OD,g=S.gd;
+function tells(c,L,S,u,fs){SL.hudW=null;const b=L.hud&&L.hud.hud&&L.hud.hud[0];if(!b)return;const rows=[],OD=F.OD,g=S.gd;
   if(RET.overdrive&&OD&&OD.v>0){const full=OD.v>=OD.max;rows.push([full?'OVERDRIVE READY: BOMB':'OVERDRIVE',OD.v/OD.max,full?(Math.floor(S.time*4)%2?'#ffffff':'#19e3ff'):'#19a8c8']);}
   if(g&&(g.on||g.m<1))rows.push([g.cd>0?'GUARD BROKEN':'GUARD',g.m,g.m<.3?'#ff4060':'#5ad1ff']);if(!rows.length)return;
-  const t0=SL.t0,pd=8*u,rh=26*u,x=b.x,hn=L.hud.hint,w=b.w,y=t0+Math.max(b.y+b.h+6*u,hn?hn.y+hn.h+6*u:0,S.boss&&!S.boss.dead?SL.hudB||0:0),h=2*pd+rows.length*rh-6*u;   // W280: under the boss name bar too (slHud's stack bottom SL.hudB includes it; the meter used to draw on top of BIG HEAVY's name)
+  const t0=SL.t0,pd=8*u,rh=26*u,x=b.x,hn=L.hud.hint,w=b.w,y=t0+Math.max(b.y+b.h+6*u,hn?hn.y+hn.h+6*u:0,S.boss&&!S.boss.dead?SL.hudB||0:0)+(S.way&&!S.bossOn&&L.mode==='port'?38*u:0),h=2*pd+rows.length*rh-6*u;   // W280: under the boss name bar too (slHud's stack bottom SL.hudB includes it; the meter used to draw on top of BIG HEAVY's name)
   c.save();c.fillStyle='rgba(5,3,12,.62)';X.slRR(c,x,y,w,h,8*u);c.fill();c.strokeStyle='rgba(255,255,255,.12)';c.lineWidth=u;c.stroke();
   c.textAlign='left';c.textBaseline='top';c.font='bold '+fs(12)+'px monospace';rows.forEach(([t,v,col],i)=>{const ry=y+pd+i*rh;c.fillStyle=col;c.fillText(t,x+pd,ry,w-2*pd);
     c.fillStyle='#ffffff1c';c.fillRect(x+pd,ry+15*u,w-2*pd,5*u);c.fillStyle=col;c.fillRect(x+pd,ry+15*u,(w-2*pd)*Math.max(0,Math.min(1,v)),5*u);});c.restore();
-  L.hud.hud.push({x,y:y-t0,w,h});SL.hudB=Math.max(SL.hudB||0,y-t0+h+8*u);}
+  L.hud.hud.push({x,y:y-t0,w,h});if(!S.bossOn)SL.hudW=SL.hudB||0;SL.hudB=Math.max(SL.hudB||0,y-t0+h+8*u);}
 function pure(c){const L=IN.L(),S=F.S;if(!L||!S)return false;X.slFrame(L,1.7);if(window.PEOPLE)PEOPLE.frame(S);   // actors 1.7x (benchmark-size); slFrame(L) at the end puts the base scale back for gameplay readers (tidy.js flyer band)
   const K=SL.k,t0=SL.t0,dpr=L.dpr||1,sc=L.sc*dpr,vw=L.vw,exl=L.exl||0,exr=L.exr||0,P=S.P,u=1/L.sc,at=X.at;
   c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
@@ -67,7 +67,7 @@ function pure(c){const L=IN.L(),S=F.S;if(!L||!S)return false;X.slFrame(L,1.7);if
   c.setTransform(sc,0,0,sc,(L.box.x-L.ox)*dpr,(L.box.y-L.oy)*dpr-t0*sc);
   const sh=S.shake?IN.ftRnd(-S.shake,S.shake)*.5:0;SL.road=L.box.y+(FL+sh*.5-t0)*L.sc;SL.cam=S.camX;
   if(window.AVST&&AVST.frame(c,L)){const fs=n=>Math.max(14,n)*u;SL.hudB=0;X.slHud(c,L,S,vw,u,fs);tells(c,L,S,u,fs);   // ?street=new&sky=avenue: the whole street is one 3D picture (film/avenue-street.js); only the panel is drawn here
-    if(F.SB&&F.SB.draw){c.save();c.translate(-S.camX,0);F.SB.draw(c,{u,vw,K,t0,my:SL.my,band:SL.band||0,hudB:SL.hudB});c.restore();}const hb=SL.hudB,hf=SL.hudFull;X.slFrame(L);SL.hudB=hb;SL.hudFull=hf;return true;}
+    if(F.SB&&F.SB.draw){c.save();c.translate(-S.camX,0);F.SB.draw(c,{u,vw,K,t0,my:SL.my,band:SL.band||0,hudB:SL.hudB,hudW:SL.hudW});c.restore();}const hb=SL.hudB,hf=SL.hudFull;X.slFrame(L);SL.hudB=hb;SL.hudFull=hf;return true;}
   c.save();c.translate(sh,sh*.5);const fst=window.FILMST&&FILMST.back(c,L,ART,SET);if(!fst)(window.WORLD||X).slBackdrop(c,S,vw,exl,exr,t0,Math.min(3,sc));   /* film look: the 3D street (film/street-game.js) */ if(RET.footmove&&!window.WORLD){const FR=FL-(SL.band||0),g=c.createLinearGradient(0,t0,0,FR);const bx=-exl-20,bw=vw+exl+exr+40;c.save();c.globalCompositeOperation='saturation';c.fillStyle='rgba(128,128,128,.45)';c.fillRect(bx,t0-10,bw,FR-t0+10);c.restore();   // W228: backdrop saturation down
     g.addColorStop(0,'rgba(9,5,26,.55)');g.addColorStop(1,'rgba(9,5,26,.42)');c.fillStyle=g;c.fillRect(bx,t0-10,bw,FR-t0+10);   // W228: backdrop value down (actors are the loudest plane)
     const hz=(FR-t0)*.4,hg=c.createLinearGradient(0,FR-hz,0,FR);hg.addColorStop(0,'rgba(70,58,96,0)');hg.addColorStop(.7,'rgba(70,58,96,.12)');hg.addColorStop(1,'rgba(70,58,96,.06)');c.fillStyle=hg;c.fillRect(bx,FR-hz,bw,hz);
@@ -109,7 +109,7 @@ function pure(c){const L=IN.L(),S=F.S;if(!L||!S)return false;X.slFrame(L,1.7);if
   if(RET.footmove)efx(c,K,at,keyed('fx-bullet-enemy'));SL.z=null;for(const f of S.fx){if(!window.AH)break;if(f.pic){if(SL.band)SL.z=f.z==null?null:f.z;at(c,f.x,f.y,K);AH.ftFx(c,f);c.restore();}else if(f.arc)AH.ftArc(c,Object.assign({},f,{arc:f.arc.map(([x,y])=>[x,SL.my(y)])}));}SL.z=null;if(window.PEOPLE)PEOPLE.over(c,K,at);
   c.restore();if(fst)FILMST.front(c,L);if(window.PURL&&PURL.air){const dp=window.devicePixelRatio||1;c.save();c.setTransform(dp,0,0,dp,0,0);PURL.air(c.canvas.width/dp,c.canvas.height/dp,S.time,c);c.restore();}   // W329: rain + grain OVER Kai and the foes (the painted rain was only behind them), under the HUD
   const fs=n=>Math.max(14,n)*u;SL.hudB=0;X.slHud(c,L,S,vw,u,fs);tells(c,L,S,u,fs);
-  if(F.SB&&F.SB.draw){c.save();c.translate(-S.camX,0);F.SB.draw(c,{u,vw,K,t0,my:SL.my,band:SL.band||0,hudB:SL.hudB});c.restore();}   // W300: the boss duel's words, over the HUD stack's bottom (streetboss.js)const hb=SL.hudB,hf=SL.hudFull;X.slFrame(L);SL.hudB=hb;SL.hudFull=hf;return true;}
+  if(F.SB&&F.SB.draw){c.save();c.translate(-S.camX,0);F.SB.draw(c,{u,vw,K,t0,my:SL.my,band:SL.band||0,hudB:SL.hudB,hudW:SL.hudW});c.restore();}   // W300: the boss duel's words, over the HUD stack's bottom (streetboss.js)const hb=SL.hudB,hf=SL.hudFull;X.slFrame(L);SL.hudB=hb;SL.hudFull=hf;return true;}
   const hb=SL.hudB,hf=SL.hudFull;X.slFrame(L);SL.hudB=hb;SL.hudFull=hf;return true;}
 SL.draw=function(c){return RET.purefoot?pure(c):old.apply(this,arguments);};
 })();

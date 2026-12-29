@@ -113,9 +113,9 @@ function situation(c) {   /* what this turn has done so far and what it costs no
   var tot = o.paid + (o.spin ? need(o.spin) : 0);
   return 'Limit ' + andList(ks.map(function (k) { return String(k.limit + q.lim); })) + ' at speed ' + q.speed + ': ' + (tot ? tot + ' heat to pay, you have ' + left + '.' : 'nothing to pay. ' + tail);
 }
-var VERB = { heat: 'pay for your cards', scrap: 'scrap', ice: 'deep cool', calm: 'drop stress', dig: 'salvage', boost: 'boost', draft: 'draft', adr: 'go 1 further', adrcool: 'cool 1 heat', gas: 'full gas' };
+var VERB = { heat: 'pay for your cards', scrap: 'scrap', ice: 'deep cool', calm: 'drop stress', dig: 'salvage', boost: 'boost', draft: 'draft', adr: 'go 1 further', adrcool: 'take back 1 heat', gas: 'full gas' };
 function choices(list, slip) {   /* the line begins with what I can do */
-  var v = []; list.forEach(function (b) { var t = b.id === 'cool' ? b.t.toLowerCase() + ' heat' : b.id.slice(0, 3) === 'now' ? 'play a card' : VERB[b.id]; if (v.indexOf(t) < 0) v.push(t); });
+  var v = []; list.forEach(function (b) { var t = b.id === 'cool' ? b.t.toLowerCase() : b.id.slice(0, 3) === 'now' ? 'play a card' : VERB[b.id]; if (v.indexOf(t) < 0) v.push(t); });
   var t = v.join(', ') + (slip ? ',' : '') + (phone() ? ' or end your turn' : ' or finish') + (slip ? ' and slipstream. ' : '. '); return t.charAt(0).toUpperCase() + t.slice(1);
 }
 async function fullAsk() {
@@ -129,7 +129,7 @@ async function fullAsk() {
     var far = p.opts[p.opts.length - 1], fo = outcome(c, p.from, far.L, p.speed, p.lim, c.eng, ''), so = costAt(c, 0);
     ghost({ i: c.i, from: p.L0, to: far.L }); setTags(fo.ks.length ? fo.tags : []); peek(p.L0, far.L); var ld = G.cars.filter(function (o) { return o.i !== c.i && !gone(G, o) && (o.pos === p.L0 || o.pos === p.L0 + 1); })[0], more = fo.paid - so.paid, n1 = far.L - p.L0;
     say('Go ' + (p.opts.length > 1 ? 'up to ' : '') + plural(n1, 'space') + ' further, or stay. You are ' + (ld ? (ld.pos === p.L0 ? 'beside ' : 'behind ') + nameOf(ld.i) : 'in a slipstream') + ': ' + (fo.spin ? 'you would spin.' : more > 0 ? 'it costs ' + more + ' heat more.' : 'it costs nothing.'), fo.spin || more > 0 && !phone() ? 'warn' : '', (ld ? (ld.pos === p.L0 ? 'Beside ' : 'Behind ') + nameOf(ld.i) + ': drive ' : 'Drive ') + (p.opts.length > 1 ? 'up to ' : '') + n1 + ' further, or stay.');
-    id = await strip(p.opts.map(function (y) { var u = outcome(c, p.from, y.L, p.speed, p.lim, c.eng, ''); return { id: y.n, t: 'Slipstream ' + plural(y.L - p.L0, 'space'), s: u.spin ? 'you would spin' : u.paid > so.paid ? (u.paid - so.paid) + ' more heat' : UI.stage ? 'free, adds no speed' : 'free' }; }), [{ id: 'end', t: 'Stay', s: 'where you are' }]); return fullSlip(G, id === 'end' ? 0 : +id);
+    id = await strip(p.opts.map(function (y) { var u = outcome(c, p.from, y.L, p.speed, p.lim, c.eng, ''); return { id: y.n, t: 'Slipstream ' + plural(y.L - p.L0, 'space'), s: u.spin ? 'you would spin' : u.paid > so.paid ? (u.paid - so.paid) + ' more heat' : so.paid ? 'no extra heat' : UI.stage ? 'free, adds no speed' : 'free', cls: u.spin ? 'warnb last' : u.paid > so.paid ? 'warnb' : '' }; }), [{ id: 'end', t: 'Stay', s: 'where you are' }]); return fullSlip(G, id === 'end' ? 0 : +id);
   }
   if (p.t === 'back') { say(p.cards.length > 1 ? 'Which cards come back to your hand?' : 'Take back ' + UPG[upgId(p.cards[0])].name + ', or discard it.'); var L = p.cards.map(function (x, k) { return { id: k, t: (p.cards.length > 1 ? 'Only ' : 'Take back ') + UPG[upgId(x)].name + ' ' + valOf(x) }; }); if (L.length > 1) L.unshift({ id: 'all', t: 'All of them' }); id = await strip(L, [{ id: 'end', t: 'Discard' }]); return fullBack(G, id === 'end' ? [] : id === 'all' ? p.cards : [p.cards[+id]]); }
   /* reactions, in any order. The button on the dashboard does what is still open (cool, pay, scrap, throw stress away) and drives on */
@@ -137,16 +137,16 @@ async function fullAsk() {
   if (bd === 'now') { await showBoost(c); if (G !== g0) return []; }
   p.opts.forEach(function (y) {
     if (y.id === 'boost' && !bd) return;
-    if (y.id === 'heat') list.push({ id: 'heat', t: 'Pay ' + y.n + ' heat', s: y.ok ? 'for your cards' : 'cool first', off: !y.ok });
+    if (y.id === 'heat') list.push({ id: 'heat', t: 'Pay ' + y.n + ' heat', s: y.ok ? 'for your cards' : 'take heat back first', off: !y.ok });
     if (y.id === 'scrap') list.push({ id: 'scrap', t: 'Scrap ' + y.n, s: 'from your deck' });
-    if (y.id === 'cool') list.push({ id: 'cool', t: 'Cool ' + y.n, s: UI.stage ? has('boost') && bd ? 'free: Heat to engine, then boost' : 'free: hand to engine' : 'from hand to engine' });
+    if (y.id === 'cool') list.push({ id: 'cool', t: 'Take back ' + y.n + ' heat', s: UI.stage ? 'free, from your hand' : 'from your hand' });
     if (y.id === 'calm') list.push({ id: 'calm', t: 'Drop ' + y.n + ' stress' });
     if (y.id === 'dig') list.push({ id: 'dig', t: 'Salvage ' + y.n, s: 'from your discard' });
     if (y.id === 'ice') list.push({ id: 'ice', t: 'Deep cool ' + y.n, s: 'from your discard' });
     if (y.id === 'draft') { o2 = draftCost(c, y.n); list.push({ id: 'draft', t: 'Draft ' + y.n, s: o2.txt, cls: o2.spin ? 'warnb' : '' }); }
-    if (y.id === 'boost') { o2 = boostCost(c, y.n); list.push({ id: 'boost', t: 'Boost', s: o2.txt, cls: o2.spin || o2.paid ? 'warnb' : '' }); }
-    if (y.id === 'adr') { o2 = costAt(c, 1); list.push({ id: 'adr', t: '1 further', s: '+1 speed, ' + o2.txt, cls: o2.spin || o2.paid > costAt(c, 0).paid ? 'warnb' : '' }); }
-    if (y.id === 'adrcool') list.push({ id: 'adrcool', t: 'Cool 1', s: 'last car' });
+    if (y.id === 'boost') { o2 = boostCost(c, y.n); list.push({ id: 'boost', t: 'Boost', s: o2.txt, cls: o2.spin ? 'warnb last' : o2.paid ? 'warnb' : '' }); }
+    if (y.id === 'adr') { o2 = costAt(c, 1); list.push({ id: 'adr', t: '1 further', s: '+1 speed, ' + o2.txt, cls: o2.spin ? 'warnb last' : o2.paid > costAt(c, 0).paid ? 'warnb' : '' }); }
+    if (y.id === 'adrcool') list.push({ id: 'adrcool', t: 'Take back 1 heat', s: 'last car' });
     if (y.id === 'gas') { o2 = costAt(c, y.n); list.push({ id: 'gas', t: 'Full gas: +' + y.n, s: o2.txt, cls: o2.spin ? 'warnb' : '' }); }
     if (y.id === 'now') { o2 = costAt(c, y.n); list.push({ id: 'now' + y.j, t: 'Play ' + UPG[upgId(y.card)].name + ' ' + y.n, s: o2.txt, cls: o2.spin ? 'warnb' : '' }); }
   });

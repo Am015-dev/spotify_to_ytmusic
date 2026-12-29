@@ -331,3 +331,11 @@ html,body,#hb{background-color:var(--tab)}html{color-scheme:dark}#ledge{height:c
 
 /* a thing to use never lies on the paper of my turn */@media(max-width:899px){#hb:has(#news) #acts{bottom:auto;top:58px}}
 /* End glows only when nothing better is left to do; to be touched it is always there */#pEnc#pEnc.lit.soft,#pEnc#pEnc.lit.soft *{animation:none}#pEnc#pEnc.lit.soft,#pEnc#pEnc.lit.soft *{filter:none!important}
+
+/* the paper of my turn: who, how much, whom */
+#news{gap:3px;min-width:min(340px,96vw)}#news .ev{display:flex;align-items:center;gap:8px;min-height:46px;border-top:1px solid #b98a5866;padding-top:2px}#news .ws{display:grid;grid-auto-flow:column;grid-template-rows:34px auto;justify-content:center;column-gap:2px;min-width:78px;max-width:124px}#news .ws small{grid-row:2;grid-column:1/-1;font-size:13px;line-height:1;text-align:center;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.pw1{grid-row:1;position:relative;display:block;width:34px;height:34px;overflow:hidden;border-radius:50%;background:#35241f;box-shadow:0 0 0 2px #c9a24a;margin:0 auto}.pw1.mo{box-shadow:0 0 0 2px #c74636}.pw1 img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.pw1.ec img{object-fit:cover}.pw1.fg img{inset:auto;left:50%;top:-25px;height:80px;width:auto;max-width:none;transform:translateX(-50%)}
+#news .am{display:flex;align-items:center;justify-content:center;gap:3px;font-size:16px;line-height:1.05;min-width:52px}#news .bad .am{color:#a01528;font-size:25px}#news .good .am{color:#28602f}#news .ev em{font-style:normal;margin-left:auto;font-size:16px;white-space:nowrap}#news .low em{font-weight:700;color:#8f1524}#news .ht{width:20px;height:20px;background:var(--heart) center/contain no-repeat}#news .txt .am{flex:1;justify-content:flex-start;font-weight:400;font-size:15px}#news .x .ws:last-child .pw1{filter:grayscale(1) brightness(.75)}#news>b{display:flex;justify-content:space-between}#news .more{text-decoration:underline}#news .ar{border:solid transparent;border-width:7px 0 7px 10px;border-left-color:currentColor;margin-left:6px}#news.all .ev{min-height:42px}
+/* whom I can hit shows his heart, also when it is the only one */.hp.one.can1{display:block}
+#hb:has(#news.all) .rim3{display:none!important}
+#news.all{max-height:62vh;overflow:auto}#news.all .ev{flex:none}

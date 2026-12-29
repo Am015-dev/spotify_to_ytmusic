@@ -54,7 +54,10 @@ const NA_WORDS=[
   {id:'lock',when:()=>!!document.querySelector('[data-bfa="TL"]'),say:'Lock: when you shoot that rival, you may throw your misses again.',at:'[data-bfa="TL"]'},
   {id:'roll',when:()=>!!document.querySelector('[data-bfa="BR"],[data-bfa="BO"]'),say:'Boost and Roll: a small second hop, in place of better dice.',at:'[data-bfa="BR"],[data-bfa="BO"]'},
   {id:'cover',when:()=>[...document.querySelectorAll('.bftgt u')].some(e=>/rock/.test(e.textContent)),say:'A rock between you: the rival gets one more dodge die.',at:'.bftgt'},
-  {id:'again',when:()=>!!document.querySelector('#bfdice .die.pick'),say:'Your misses are picked already. Tap Reroll to throw them again.',at:'#bfdice'}],naRules=()=>G.small?NA_WORDS:NA_RULES;
+  {id:'again',when:()=>!!document.querySelector('#bfdice .die.pick'),say:'Picked already: the dice that miss. An eye misses without Focus. Tap Reroll.',at:'#bfdice'}],NA_FOE=[   // the marks on a rival's card, in both games
+  {id:'fstress',when:()=>G.phase==='plan'&&G.ships.some(s=>s.alive&&s.side===1&&s.stress),say:'Stress on a rival: no action for it until it flies a green move.',at:'#bfside section.e .scard'},
+  {id:'fevade',when:()=>G.phase==='target'&&G.ships.some(s=>s.alive&&s.side===1&&s.evade),say:'Evade on a rival: it takes away one of your hits.',at:'#bfside section.e .scard'}],
+  naRules=()=>(G.small?NA_WORDS:NA_RULES).concat(NA_FOE);
 function naRect(sel){const r=[...document.querySelectorAll(sel)].map(e=>e.getBoundingClientRect()).filter(r=>r.width>4&&r.height>4);if(!r.length)return null;
   const l=Math.max(2,Math.min(...r.map(x=>x.left))-4),t=Math.max(2,Math.min(...r.map(x=>x.top))-4);return {left:l,top:t,width:Math.min(innerWidth-2,Math.max(...r.map(x=>x.right))+4)-l,height:Math.min(innerHeight-2,Math.max(...r.map(x=>x.bottom))+4)-t}}
 function naRule(){let o=document.getElementById('narule');

@@ -147,3 +147,8 @@ html.lamp #acts .btn.two{display:grid;grid-template:auto 1fr auto/minmax(0,1fr);
 .lamp .m1 u{font:700 15px/1 var(--read);text-decoration:none;background:#a01f10;color:#fff4d8;border-radius:7px 8px 6px 8px;padding:3px 0 2px;width:100%;letter-spacing:-.02em}.lamp .m1 u.free{background:#cfe0a4;color:#2f470c}.lamp .m1{padding-bottom:2px}.lamp .knw .mo{line-height:.8;align-content:center}.lamp .knw .mo small{font:700 13px/1 var(--read)}
 @media(max-width:899px) and (max-height:600px){.lamp .m1 u{font-size:13px;padding:1px 0}}
 .lamp .pi .btn .nth{display:inline;font:700 16px/1 var(--read);margin-left:6px}
+.lamp .m1 .n1{font:700 15px/1 var(--read);color:var(--ink)}.lamp .m1 .fi{height:52px}.lamp .m1 em{min-height:16px}.lamp .btn.two .mb .m1{grid-template-rows:auto 1fr auto auto}.lamp .knw .mo .fl{color:#ffc93a}.lamp body[data-scr=draft]:has(.btn.two){--au:204px}
+@media(max-width:899px) and (max-height:760px){.lamp body[data-scr=draft]:has(.btn.two){--au:172px}.lamp .m1 .fi{height:32px}.lamp .m1 .n1{font-size:14px}}
+@media(max-width:899px) and (max-height:600px){.lamp body[data-scr=draft]:has(.btn.two){--au:138px}.lamp .m1 .fi{height:30px}.lamp .m1 .n1{font-size:13px}}
+@media(max-width:899px) and (max-height:600px){.lamp .m1 em{display:none}}
+.lamp .btn.two .mb{position:relative}.lamp .btn.two .mb::after{content:attr(data-j);position:absolute;left:50%;top:26px;translate:-50% -50%;background:#2a1c1e;color:#fff4d8;font:700 14px/1 var(--read);border-radius:9px;padding:3px 6px 4px}
