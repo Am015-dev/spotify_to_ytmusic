@@ -1,7 +1,7 @@
 // ---------- Film look, DEEP: what the battle hangs over. A broken dockyard kilometres long with its lamps still on, a second one far behind it, both in the same sun and haze: the measure for how small the ships are. ----------
 // One instanced mesh of boxes, one draw call; plates, windows, deck lamps and embers are worked out in the shader. Never casts, never catches a click, never touches G. ?yard=0 leaves it out.
 (function(X){
-if(!X.on||!X.opt('yard'))return;
+if(!X.on||!/[?&]yard=1/.test(location.search))return;/* since 29 Dec a dark world lies below instead (film-space.js): the yard read as black holes in the board */
 const v3d=(x,y,z)=>new THREE.Vector3(x,y,z);let mesh=null;
 const vs=`attribute vec4 k;varying vec3 vN,vW,vL,vS;varying vec4 vK;varying vec2 vF;
 void main(){mat4 im=instanceMatrix;vec3 s=vec3(length(im[0].xyz),length(im[1].xyz),length(im[2].xyz));vL=position*s;vS=s;vK=k;
@@ -29,7 +29,7 @@ void main(){vec3 N=normalize(vN);float top=step(.5,abs(N.y)),px=max(fwidth(vF.x)
   if(vK.w>0.){float e=pow(n2(a*.55+9.)*.6+n2(a*1.9)*.4,3.);col*=1.-.7*vK.w;col+=vec3(1.,.27,.05)*e*vK.w*2.6;}
   // haze: thicker with distance and in banks, warm on the side of the star, then the near cloud lies over it
   float D=length(vW-cameraPosition),bank=.55+.9*n2(vW.xz*.006+vK.z*0.+4.);float side=smoothstep(.55,.0,tight*acos(clamp(dot(r,core),-1.,1.)));
-  float f=1.-exp(-max(0.,D-250.)*.0021*bank);f=mix(f,1.,ib*.55);col=mix(col,mix(hz,hw,side),f);
+  float f=1.-exp(-max(0.,D-250.)*.0021*bank);f=mix(f,1.,ib*(tight>1.1?.80:.62));col=mix(col,mix(hz,hw,side),f);
   if(two>.5){vec4 m=texture2D(c,mp(tu(at(cameraPosition-mid,r,430.),drift*2.2)));m*=1.-.45*step(1.5,tight);m.a*=.8;col=col*(1.-m.a)+m.rgb*m.rgb*1.6;}
   gl_FragColor=vec4(col*(1.-.36*ib),1.);
   #include <tonemapping_fragment>
@@ -56,7 +56,7 @@ function make(){const R=rng(2024),L=[],E=new THREE.Euler(),Q=new THREE.Quaternio
   const g=new THREE.BoxGeometry(1,1,1),k=new Float32Array(L.length*4),U={};for(const [n,v] of Object.entries({sun:X.sun.dir,sunC:new THREE.Color(),cold:new THREE.Color(),hz:new THREE.Color(),hw:new THREE.Color(),core:v3d(0,-1,0),mid:v3d(45.7,0,45.7),c:null,two:1,drift:0,pw:1,tight:1}))U[n]={value:v};
   const m=mesh=new THREE.InstancedMesh(g,new THREE.ShaderMaterial({uniforms:U,vertexShader:vs,fragmentShader:fs(),extensions:{derivatives:true}}),L.length);L.forEach(([M,t,l,s,h],i)=>{m.setMatrixAt(i,M);k.set([t,l,s,h],i*4)});g.setAttribute('k',new THREE.InstancedBufferAttribute(k,4));m.frustumCulled=false;m.renderOrder=-7;m.raycast=()=>{};V3.scene.add(m)}
 // after every new sky: same star, same colours; laptop: across the picture, phone: along it
-X.yard=function(M,up,core,tex,two){if(!mesh)make();const u=mesh.material.uniforms;u.sunC.value.set(M.sun).multiplyScalar(1.5);u.cold.value.set(M.cold);u.hz.value.set(M.far).multiplyScalar(.055).add(new THREE.Color(M.sky).multiplyScalar(.9));u.hw.value.set(M.ramp[2]).multiplyScalar(up?.17:.24);u.core.value.copy(core);u.mid.value.x=MATX/20;u.c.value=tex;u.two.value=two;u.pw.value=V3.post?1.3:1.9;u.tight.value=up?2.4:1;
+X.yard=function(M,up,core,tex,two){if(!mesh)make();const u=mesh.material.uniforms;u.sunC.value.set(M.sun).multiplyScalar(1.5);u.cold.value.set(M.cold);u.hz.value.set(M.far).multiplyScalar(.055).add(new THREE.Color(M.sky).multiplyScalar(.9));u.hw.value.set(M.ramp[2]).multiplyScalar(up?.20:.24);u.core.value.copy(core);u.mid.value.x=MATX/20;u.c.value=tex;u.two.value=two;u.pw.value=V3.post?1.3:1.9;u.tight.value=up?1.25:1;
   const f=v3d(0,-.909,-.418);mesh.position.set(47,0,51).addScaledVector(f,up?640:560).add(up?v3d(26,0,-30):v3d(30,0,-18));mesh.rotation.set(.05,up?1.12:.42,-.06,'YXZ');mesh.updateMatrixWorld()};
 X.yardDrift=d=>{if(mesh)mesh.material.uniforms.drift.value=d};
 })(window.XWF);
