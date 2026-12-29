@@ -9,7 +9,7 @@ window.CCBoard = (function () { 'use strict';
   function use(three) { B.flat = !three; if (host && three && window.CCYard && look.name !== '3d') mount(CCYard); if (host && !three && look.name !== 'flat') mount(CCFlat); }
   function size(w, h) { if (!w || !h) return; if (view && w === W && h === H) return; var old = view && zoomed() ? view : null; W = w; H = h; svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); home = look.fit(W, H); setView(old && !(look.free && old.turn !== home.turn) ? Object.assign({}, old) : close() && !B.wide ? near(mine()) : Object.assign({}, home)); }   /* a dock that grows by a few px must not move what I am looking at */
   /* a phone cannot hold a big yard at a readable size: open close up (a space about 34 px or more) and say at the edges what lies outside */
-  function close() { return W < 700 && home.k < (look.close || 24); }
+  function close() { return W < 700 && !(look.night && G.m === 0) && /* the practice yard is small: all of it, always */ home.k < (look.close || 24); }
   function free() { return look.free ? look.free(W, H) : { t: 0, b: H }; }   /* the night yard lies under the panels too */
   function zoomed() { return view.k > home.k * 1.02; }
   function mine() { var s = G.suits[B.me]; return [s.r, s.c]; }
