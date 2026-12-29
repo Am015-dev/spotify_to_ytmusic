@@ -49,7 +49,7 @@
 48. [ ] New: in the first game rivals that drive together are only names; a single one that passes has his speed. No reason why they are fast.
 49. [ ] New: first picture of part 1: goal, limit, price, gears and cards at once.
 50. [x] (round 8: the check asked in the last moment instead of any moment of the start; now 6 of 6) `near-check.js` red: "whole grid seen at the start: 3 of 6". The build before round 7 fails the same way: since round 6 the lens leaves the grid after 1.6 s, the check still asks for all six.
-51. [ ] New, worst: the first slipstream offered in part 3 costs 6 heat, the second 2 (seed 7): the lesson teaches that slipstream is bad. Both judges. Next way: a first offer that is free, as with boost on a staged turn.
+51. [ ] The slipstream part taught the opposite: first offer 6 heat (both judges). Cause found after them: in 6 of 9 first games (`ALL=1 node qa/waits.cjs`, following the suggested cards) no slipstream is offered at all. Now it is shown once when part 3 begins, between two turns, 8.6 s, with Skip; and the first real offer costs at most 2 heat. Shown to nobody new. Still open: the real offer stays rare.
 52. [ ] New: up to four questions after one drive (boost, 1 further, slipstream, swap). Pace 4, then 5. Next way: one row with all of them, or leave out what changes nothing.
 53. [ ] New: "Swap cards" gives no reason in an ordinary race. The first game has one.
 54. [ ] New: "+2 to +4: you spin" shows no sum; three buttons with up to four small lines (race-choice-8.jpg).
@@ -59,3 +59,5 @@
 58. [ ] Changed after the last judge, seen by nobody new: Heat card flies to and from the car; "over the line. The furthest car this round wins."; "no extra heat"; no "at speed 0"; speed red only while I choose; the reason under the result.
 59. [ ] New: rivals drive together by default. Who wants to see each one sets Settings, Rivals' moves, One by one. The work of rounds 2 to 7 on a rival's own move is seen less.
 60. [ ] After a spin the question about swapping comes although I ended nothing.
+61. [ ] New: laptop, first game, seed 31: 11.1 s from Ready to the window (round 2, `ALL=1 node qa/waits.cjs laptop 31`). So line 41 (at most 10 s) does not hold for every seed.
+62. [ ] New: in the slipstream show the lens swings to the side; the car I passed is out of the picture (slip-8.jpg).

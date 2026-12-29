@@ -50,6 +50,7 @@ function gapLine() {   /* where I am and why it matters, in one short line */
 /* ================= choosing: gear, then cards ================= */
 function planFor(ci) {
   if (ci == null) return startRound();
+  if (slipFirst(ci)) return;   /* part 3 of the first game shows its thing first */
   commitRivals(G);   /* rivals fix their gear and cards now, face down, before they could see mine */
   G.cars.forEach(function (c) { var v = UI.vis[c.i]; v.ready = !c.human && !c.legend && !!c.plan; });
   UI.seat = ci; UI.sel = []; UI.places = UI.lost = null; UI.gear = G.cars[ci].gear; UI.busy = false; UI.act = -1; UI.hint = null; UI.touched = 0; UI.keepAll = false; visSync(ci); ringCar(ci); UI.vis.forEach(function (v) { v.mood = ''; }); ghost(null); setTags([]); drawRivals();
