@@ -27,8 +27,8 @@
   "games": 40,
   "normal": 0,
   "easy": 0,
-  "hint": null,
+  "hint": 17.5,
   "empty": 1.2,
-  "note": "node laws-test.js 40. No best move is ever shown, so there is no hint to measure"
+  "note": "node laws-test.js 40. hint = always the choice of the Normal rival, 40 games with four seats (29 Dec); the game itself shows no best move"
  }
 }

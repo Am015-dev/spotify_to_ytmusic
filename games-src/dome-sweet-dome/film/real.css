@@ -32,3 +32,4 @@
 @media(min-width:900px){.real body:not(.tall) #goods>*,.real body:not(.tall) #detail .go{min-height:47px}}
 /* lamp light on the board of the result: warm where the lantern stands, dusk on the far side */
 .real body.three #win.result .sheet:after{content:"";position:absolute;inset:.35rem;border-radius:14px;pointer-events:none;background:radial-gradient(120% 90% at 0 20%,#ffb04a4d,#0000 55%),linear-gradient(105deg,#0000 35%,#140a3073);mix-blend-mode:multiply}
+.real body.three #win.result .sheet:not(:has(details[open]))>.pair{background:none}   /* the pale strip is only for the opened list that scrolls under the buttons */
