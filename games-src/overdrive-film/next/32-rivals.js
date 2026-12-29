@@ -11,11 +11,11 @@ if (!/[?&]rivals=0/.test(location.search)) {
     blocks: { brave: .97, late: .95, err: .02, side: 1, defend: 1, dive: .3, lean: 1 },
     outside: { brave: 1, late: .9, err: .015, side: -1, defend: .4, dive: 0, lean: .3 },
     late: { brave: 1.02, late: 1.08, err: .05, side: 1, defend: .5, dive: 1, lean: .6 } };
-  /* own lane through a bend, own foot. in = where he drives in a bend, from -1 (outer edge) to 1 (inner kerb), none = wide, apex, wide; late = how hard and late he brakes; roll = speed he carries through instead */
-  const WAYS = { late0: { late: 1.12, roll: .97 }, late1: { in: [.6, .95], late: 1.08, roll: .98 }, late2: { in: [.05, .3], late: 1.16, roll: .97 },
-    hunts0: { in: [-.22, 0], late: 1, roll: 1 }, hunts1: { in: [.34, .55], late: .94, roll: 1.01 }, hunts2: { in: [-.6, -.35], late: .97, roll: 1 },
-    outside0: { in: [-1, -.7], late: .84, roll: 1.03 }, outside1: { in: [-.62, -.4], late: .9, roll: 1.02 }, outside2: { in: [-.3, .02], late: .78, roll: 1.03 },
-    blocks0: { in: [.8, 1], late: .7, roll: 1.05 }, blocks1: { in: [.2, .46], late: .76, roll: 1.04 }, blocks2: { in: [-.12, .12], late: .66, roll: 1.05 } };
+  /* own lane through a bend, own foot. in = where he drives in a bend, from -1 (outer edge) to 1 (inner kerb), none = wide, apex, wide; late = how hard and late he brakes; roll = speed he carries through instead; early = metres he brakes before the latest one; cut: 0 = never takes a short cut */
+  const WAYS = { late0: { late: 1.06, roll: .97 }, late1: { in: [.6, .95], cut: 0, early: 8, late: 1.02, roll: .98 }, late2: { in: [.05, .3], late: 1.08, roll: .97 },
+    hunts0: { in: [-.22, 0], early: 16, late: 1, roll: 1 }, hunts1: { in: [.34, .55], cut: 0, early: 34, late: .94, roll: 1.01 }, hunts2: { in: [-.6, -.35], late: .97, roll: 1 },
+    outside0: { in: [-1, -.7], cut: 0, early: 26, late: .84, roll: 1.03 }, outside1: { in: [-.62, -.4], early: 42, late: .9, roll: 1.02 }, outside2: { in: [-.3, .02], late: .78, roll: 1.03 },
+    blocks0: { in: [.8, 1], cut: 0, early: 20, late: .7, roll: 1.05 }, blocks1: { in: [.2, .46], early: 38, late: .76, roll: 1.04 }, blocks2: { in: [-.12, .12], late: .66, roll: 1.05 } };
   /* two of one sort never share a lane */ const sort = q => { const k = (q.fun && q.fun.kind) || brain(q).kind; return k === 'late' && q.style === 'gunner' ? 'hunts' : k; };
   function ownWay(s, D) { if (D.wk === D.kind) return; D.wk = D.kind; const k = sort(s); let n = 0; for (const q of ships) { if (q === s) break; if (!human(q) && sort(q) === k) n++; } D.ln = k + n % 3; D.W = WAYS[D.ln]; D.o = null; }
   const kinds = ['late', 'outside', 'blocks'], byStyle = { aggressor: 'blocks', showman: 'outside' };
@@ -89,7 +89,7 @@ if (!/[?&]rivals=0/.test(location.search)) {
     /* never into the car ahead */
     for (const [q, a] of N) if (a > 0 && a < 95 && Math.abs(q.x - s.x) < WID + .25) { const free = a - LEN - .3; cap = Math.min(cap, free < 0 ? q.v - 1 : Math.min(Math.sqrt(q.v * q.v + 2 * 12 * cls.mul * free), q.v + Math.max(0, (a - LEN - 1) * .35))); } /* he keeps his gap by lifting, not by braking at the bumper */
     for (const c of traffic) { const a = tdd(c.dist, d); if (!c.wreck && a > 0 && a < 14 && Math.abs(c.x - s.x) < c.wid / 2 + 2.2) cap = Math.min(cap, c.v); }
-    const was = x; x = R15_aiXt(s, x); D.cut = x !== was; if (D.cut) { D.why = 'short cut'; D.pass = D.def = null; x = lo > hi ? x : clamp(x, lo, hi); D.o = x - base; }
+    const was = x; if (D.W.cut !== 0 || Math.abs(s.x) > MARGIN) x = R15_aiXt(s, x); D.cut = x !== was; if (D.cut) { D.why = 'short cut'; D.pass = D.def = null; x = lo > hi ? x : clamp(x, lo, hi); D.o = x - base; }
     if (RV.way && D.cut) x = RV.way(s, x); { const free = D.cut || D.err > 0; D.lo = free ? B0[0] + .2 : Math.max(B0[0] + .2, -lim); D.hi = free ? B0[1] - .2 : Math.min(B0[1] - .2, lim); } D.cap = Math.max(cap, 6); /* never both waiting for each other */ D.urgent = urgent;
     /* nobody waits: at most 2 percent slower when more than 60 m ahead, never faster */
     if (pl && !pl.finished) { const want = 1 - .02 * clamp((d - pl.dist - 60) / 150, 0, 1); D.pace += clamp(want - D.pace, -.01 * dt, .01 * dt); }
@@ -110,7 +110,7 @@ if (!/[?&]rivals=0/.test(location.search)) {
     if (s.nitro) D.en = Math.max(0, D.en - 27 * H); else D.en = Math.min(100, D.en + 8.5 * H);
     const top = st.top * sk * (s.turbo > 0 ? 1.2 : 1) * (s.boost > 0 ? 1.12 : 1) * (s.nitro ? 1.24 : 1) * (1 + .07 * D.tow) * (s.r15k || 1);
     if (D.n % 4 === 1 || D.vb == null) { /* the braking point: from every bit of the bend ahead and what this driver dares */ const slip = D.err > 0 ? 1.32 : D.brave > 0 ? 1.1 : 1, lat = C26_muRace(s) * .84 * (.9 + .1 * sk) * D.pace * D.pace * RV.grip * at1(1) * slip * D.W.roll, br = AI_BRK * mul * .84 * D.W.late * (D.err > 0 ? 1.25 : D.brave > 0 ? 1.25 : 1); let m = 1e6; const off = clamp(Math.abs(s.x - on(o, L.x, s.dist)) / 12, 0, 1); /* away from the line the bend is as tight as the road */
-      const look = Math.max(80, s.v * 1.9); for (let q = 0; q < look; q += q < 40 ? 6 : 12) { const kr = kAt(TD, s.dist + q), kk = lerp(on(o, L.kap, s.dist + q), Math.abs(kr) / Math.max(.4, 1 - kr * s.x), q < 60 ? off : off * .5); m = Math.min(m, lat / Math.max(kk, 1e-5) + 2 * br * Math.max(0, q - 7 - s.v * .45)); /* done with braking .3 s before the bend asks for it */ } D.vb = Math.sqrt(m); }
+      const look = Math.max(80, s.v * 1.9); for (let q = 0; q < look; q += q < 40 ? 6 : 12) { const kr = kAt(TD, s.dist + q), kk = lerp(on(o, L.kap, s.dist + q), Math.abs(kr) / Math.max(.4, 1 - kr * s.x), q < 60 ? off : off * .5); m = Math.min(m, lat / Math.max(kk, 1e-5) + 2 * br * Math.max(0, q - 7 - (D.W.early || 0) - s.v * .45)); /* done with braking .3 s before the bend asks for it */ } D.vb = Math.sqrt(m); }
     D.tp = top; let vmax = Math.min(top, D.vb, D.cap); if (raceT < D.react && state === 'race') vmax = 0;
     if (D.spin) { /* round once, slower and slower, then off again */ const p = D.spin; p.t += H; const u = Math.min(1, p.t / p.d); s.v = Math.max(5, s.v - 17 * H); s.x = clamp(s.x + p.dx * (1 - u) * H, ...R15_b(s, px)); s.beta *= 1 - 3 * H; s.yaw = s.beta + p.dir * Math.PI * 2 * u * u * (3 - 2 * u); s.yawRate = 0; s.dist += s.v * H / Math.max(.35, 1 - k * s.x); s.latV = (s.x - px) / H; s.bkA = .8; s.thA = 0; D.xs = s.x; if (u >= 1) { D.spin = null; s.yaw = s.beta = 0; s.bkA = 0; } return; }
     const slow = vmax < top || !vmax /* only his top speed fell, after a boost or a tow: he rolls, nobody brakes for that */, c = { thr: s.v < vmax - .4 ? 1 : s.v < vmax ? .4 : 0, brk: slow && s.v > vmax + (D.cap <= vmax && !(s.bkA > .1) ? 3.5 : .6) ? clamp((s.v - vmax) / 1.5, .25, 1) : 0 }; /* behind another car he lifts first and brakes only when that is not enough: no pumping lamps */ C26_ramp(s, c, H);
