@@ -22,9 +22,11 @@ def limbs(m,c,th,sh,ar,n=900):
     m.add('suit',F,(-.24,.10,-.36),(.24,1.13,.36),.014,n,m.legw,c,CLOTH)
     def aw(v):t=arm(m,v)[0];r=v[:,2]>0;return np.where(r,FR,FL),np.where(r,UR,UL),ss(m.ua-.05,m.ua+.05,t)
     G=lambda p:tube(side(p),m.S,m.a,X,ar);o=m.W;m.add('sleeve',G,(-.14,o[1]-.05,-o[2]-.10),(.14,1.56,o[2]+.10),.012,int(n*.5),aw,c,CLOTH);return F,G
-def fists(m,c,g,n=520,stuff=LEATHER,sides=(0,1),open_=0.):
+def fists(m,c,g,n=520,stuff=LEATHER,sides=(0,1),open_=0.,empty=(1,)):
     for left in sides:
-        F=hand(m,left,open_ if left else 0.,g);W=m.W*A(1,1,-1 if left else 1);b=HL if left else HR;e=.17*g;m.add('hand',F,W-A(e*.6,e,e),W+A(e*.7,e*.5,e),.0055*g,n,m.one(b),c,stuff)
+        F=hand(m,left,open_ if left else 0.,g);
+        if left in empty:F=(lambda F0,s:lambda p:U(F0(p),cone(p*A(1,1,s),m.W+m.a*.060*g+X*.034*g-m.Z*.018*g,m.W+m.a*.066*g-X*.026*g-m.Z*.018*g,.021*g,.021*g),.008*g))(F,-1 if left else 1)   # nothing in it: a closed fist
+        W=m.W*A(1,1,-1 if left else 1);b=HL if left else HR;e=.17*g;m.add('hand',F,W-A(e*.6,e,e),W+A(e*.7,e*.5,e),.0055*g,n,m.one(b),c,stuff)
 def big_boots(m,c,sole,g=1.3,top=.24,n=620):
     N=m.N;loc=lambda p:(side(p)-A(N[0],0,N[2]))/A(g,1,g)
     F=lambda p:np.maximum(U(loft(loc(p),[(.05,-.014,.050,.058,.044),(.12,-.012,.047,.054,.044),(top,-.012,.056,.064,.054)],2.4),U(box(loc(p),(-.02,.062,0),(.075,.044,.046),None,.032),box(loc(p),(.092,.050,.003),(.062,.032,.049),rot(-9),.028),.03),.05),.022-p[:,1])*.9
@@ -228,7 +230,9 @@ def heavy():
     def case(p):q=q0(p);w=.128+.10*ss(.02,-.19,q[:,0])*0-.16*(q[:,0]);d=both(both(np.abs(q[:,1])-w-.012,np.abs(q[:,2])-.112+.08*q[:,0],.030),slab(q[:,0]-.30*np.abs(q[:,1])*0,-.165,.165),.014);return cut(d,both(both(np.abs(q[:,0]-.005)-.088,np.abs(q[:,1])-.064+.12*(q[:,0]-.0),.012),.078-q[:,2],.004),.004)+groove(q[:,0]-.125,.008,.012)
     m.add('machine',case,m.S+a*(U0+.215)-.28,m.S+a*(U0+.215)+.28,.0105,900,m.one(FR),STEEL,HARD)
     core=lambda p:(lambda q:both(np.abs(q[:,0]-.005)-.094,np.maximum(np.abs(q[:,1])-.070+.12*q[:,0],np.abs(q[:,2]-.070)-.018),.004)+.006*np.sin(q[:,0]*70+q[:,1]*50+3*np.sin(q[:,1]*60)))(q0(p));m.add('core',core,m.S+a*(U0+.215)-.17,m.S+a*(U0+.215)+.17,.0085,180,m.one(FR),(40,196,190),LIGHT,shade=False)
-    fists(m,(70,80,86),2.35,760,HARD,(0,));m.add('wrist',lambda p:cone(p,at(U0+.36,0,0),at(U0+.45,0,0),.062,.066),m.W-.14,m.W+.14,.012,100,m.one(HR),DARK,HARD)
+    c1=m.S+a*(U0+.215);fr=nrm(X+a*.16)   # the same light seen from the front
+    for k,col,mt,d in((1.22,(22,26,30),HARD,.139),(1.,(40,196,190),LIGHT,.144)):m.plate('core',[(-.070*k,-.052*k),(.058*k,-.052*k),(.074*k,-.030*k),(.074*k,.052*k),(-.055*k,.052*k),(-.070*k,.034*k)],c1+X*d-a*0,a-X*.16,m.Z,.006,m.one(FR),col,mt,edge=.06)
+    fists(m,(70,80,86),2.35,760,HARD,(0,),0.,(0,));m.add('wrist',lambda p:cone(p,at(U0+.36,0,0),at(U0+.45,0,0),.062,.066),m.W-.14,m.W+.14,.012,100,m.one(HR),DARK,HARD)
     return m.done()
 # ---------------------------------------------------------------- the big one at the end of the street: horns, gold, red plates, a cape and a broad blade
 def bigheavy():
@@ -378,3 +382,12 @@ if __name__=='__main__':
         from multiprocessing import Pool
         with Pool(4) as p:
             for w,n,k in p.imap(pack1,sys.argv[2:] or list(FOE)):print(w,n,'triangles',k,'KB')
+    if sys.argv[1]=='outline':   # python3 big.py outline <out.png> : everyone as a black shape 60 pixels high, shown three times as large
+        from PIL import Image;from multiprocessing import Pool;W=list(FOE)
+        with Pool(4) as p:M=p.map(make,W)
+        o=Image.new('RGB',(5*2*210,190),(205,205,205))
+        for i,(w,m) in enumerate(zip(W,M)):
+            m.pal=[((0,0,0),CLOTH if k!=GLASS else GLASS) for _,k in m.pal];m.O[:]=0;m.NN[:]=A(0,0,1)
+            for j,y in enumerate((40,0)):
+                q=see(m,y,'stand',S=390,w=1000,h=960);a=np.asarray(q.convert('L')).astype(int);bg=a[:,:3].mean(1,keepdims=True);k=np.abs(a-bg)>9;ys,xs=np.where(k);b=Image.fromarray(np.where(k,0,205).astype(np.uint8)).crop((xs.min(),ys.min(),xs.max()+1,ys.max()+1));h=60 if w!='shound' else 40;b=b.resize((max(1,int(b.width*h/b.height)),h),1);b=b.resize((b.width*3,h*3),0);o.paste(b.convert('RGB').crop((0,0,min(b.width,205),h*3)),((i*2+j)*210+5,185-h*3))
+        o.save(sys.argv[2])

@@ -1,3 +1,7 @@
+BINDING, read first: games-src/orch/WORKER-PLAYBOOK.md (15 rules; without its table in your report the work is not accepted).
+
+WITHDRAWN for surfaces, people and set (29 Dec 00:18): see nightrun-foot-real.md. Only PART 6 (BLOWS) goes on.
+
 First: git fetch origin alex/brave-carson-rbpmlk && git merge. Your prompt names your PART (1 shot, 2 set, 3 action, 4 people). Read CLAUDE.md, games-src/JUDGE.md, knowledge/3d-look/18-code-only.md, 1-method.md (four rounds), 16-directing.md, 17-twelve-passes.md, games-src/nightrun/proof/street-near/REPORT.md.
 
 THE OWNER, 28 Dec 23:05 UTC, after playing Nightrun on foot (?look=new&street=new&sky=avenue&film=0): "The foot run looks like shit not even close to the examples of cab and space you have not followed the playbook".

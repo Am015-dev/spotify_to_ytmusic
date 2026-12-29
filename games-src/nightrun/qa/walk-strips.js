@@ -2,7 +2,7 @@
    node qa/walk-strips.js check = foot sliding in cm, both feet in the air, time a figure. A figure is driven exactly as avenue-street.js does it (move, me, them). */
 const fs=require('fs'),zlib=require('zlib'),path=require('path'),F=path.join(__dirname,'../film/');
 const load=(files,shot=+process.env.SHOT||0)=>{const w={STREETSHOT:shot};for(const f of files)new Function('window',fs.readFileSync(f,'utf8')+(/cast/.test(f)?'\nSTREETCAST_SRC(window);':''))(w);return w.STREETCAST;};
-const NEW=shot=>load([F+'street-motion-data.js',F+'avenue-street-cast.js'].filter(f=>fs.existsSync(f)),shot);
+const NEW=shot=>load([F+'street-motion-data.js',F+'street-blow-data.js',F+'avenue-street-cast.js'].filter(f=>fs.existsSync(f)),shot);
 const GREY=!!process.env.GREY;   // grey preview: hero light, foes dark, 8 pictures of one second (python3 qa/foot-grey.py)
 const mix=(a,b,k)=>a+(b-a)*k,clamp=(v,a,b)=>v<a?a:v>b?b:v,RUN=230/67.5;
 // a scene: who, seconds before the first picture, seconds between pictures, d(t) = {v speed wanted, z, f facing, q what the game says}
@@ -58,6 +58,7 @@ function check(){const C=NEW(),out=[];let bad=0;for(const s in SCN){const S=SCN[
   if(pk)jump=Math.max(jump,Math.abs(kn[0]-pk[0]),Math.abs(kn[1]-pk[1]));pk=kn;});const av=a=>a.length?Math.round(a.slice(-6).reduce((x,y)=>x+y,0)/Math.min(6,a.length)):'-';if(nan||worst>1)bad++;
   console.log(s.padEnd(10),'slide worst',worst.toFixed(2),'cm  mean',(sum/Math.max(1,lost)).toFixed(2),'cm | steps',steps,'| both feet off',Math.round(air/(n||1)*100)+' %','| knee at landing',av(ko),'push-off',av(kf),'| most a knee turns in 1/60 s',Math.round(jump),'| hip jolt',(jk*100).toFixed(1),'cm',nan?'| NaN '+nan:'');}
  const M=C.build('kai'),m={x:0,z:0,fa:0,seed:.2},t0=process.hrtime.bigint();for(let i=0;i<30000;i++){m.x+=RUN/60;C.pose(M,m,{st:'run',sp:12,vx:RUN,vz:0,t:i/60,face:1,freeR:1,freeL:1},1/60);}console.log('time a figure',(Number(process.hrtime.bigint()-t0)/3e10).toFixed(4),'ms',bad?'FAIL '+bad:'PASS');process.exitCode=bad?1:0;}
+SCN.combo={k:'kai',t0:.97,dt:.05,d:t=>{const u=t-1,n=u<0?-1:Math.floor(u/.36);return{v:0,q:n<0||n>2?go(0):{st:n===1?'punchL':'punchR',bl:{n:n+1,t:u-n*.36},sp:30,freeR:0,freeL:0}};}};
 SCN.flykill={k:"rusher",k_:58,cx:-1.35,t0:.97,dt:.085,d:t=>({v:0,q:t>1?{st:"limp",sp:10,fallen:t-1,dir:-1,far:1.25}:{st:"k_idle",sp:13,freeR:0,freeL:1}})};
 SCN.runturn={k:'kai',t0:1.75,dt:.125,d:t=>({v:t<2.05?RUN:-RUN,f:t<2.05?1:-1,q:go(RUN)})};
 // joint angles of the drawn bones over the last step cycle, for qa/walk-curves.py: thigh and foot from upright, knee

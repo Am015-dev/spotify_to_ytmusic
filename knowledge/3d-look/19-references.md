@@ -13,17 +13,17 @@ Pictures stay in your scratch folder, never in the repo (public; other people's 
 
 ## Real games of the same kind (owner, 28 Dec 23:15: "find similar video games and take screenshots of the gameplay")
 Load them, never into a repository: `python3 games-src/scripts/look-refs.py load <folder outside the repo>`; measure any picture with `look-refs.py measure`. The file knows only store page numbers; names of games stay out of repo and site. Stills of a store can be posed; the clips `G1-moving`, `G2-moving` are the real thing.
-**The owner chose G1 for Nightrun on foot (28 Dec 23:20).**
+**The owner chose G1 for Nightrun on foot (28 Dec 23:20): for camera, size and fight ONLY. Surfaces, light and dirt after the taxi, the space battle and the twelve passes (29 Dec 00:15).**
 
 | Set | What it fixes |
 |---|---|
-| **G1 fight, still and moving = TARGET FOR THE PLAY VIEW** | camera at chest height close behind the hero, who stands large at one third (60 to 80 % of the height when it fights near, about 45 % in a jump or a crowd); foes stay readable as dark shapes on a lighter ground; the WHOLE scene in two colours (blue and pink; orange and black; green); long shadows on the ground; people are SIMPLE: clean planes, strong outline, no small drawing on the cloth |
+| **G1 fight, still and moving = TARGET FOR THE PLAY VIEW** | camera at chest height close behind the hero, who stands large at one third (60 to 80 % of the height when it fights near, about 45 % in a jump or a crowd); foes stay readable as dark shapes on a lighter ground; the WHOLE scene in two colours (blue and pink; orange and black; green); long shadows on the ground; strong outline (its clean planes are NOT for us) |
 | G2 side street, still and moving | our drawn people in a lit 3D street seen from the side (`men=drawn`): people almost black against light, one beam of light through haze, black foreground that the camera passes |
 | G3 street | wet ground and shops in ONE red, one green accent, light only where a lamp is |
 | G4 rain city | far city lost in pale rain, near things sharp |
 | G5 shot | a shot lights face, arm and room; case and smoke in the air; the hit man flies |
 Colour strength: G1 .74 to .76 (one picture .34), G2 .50 to .67, G3 .53 to .57, **ours .23**. That is the one number that really separates us, and few colours at once, not more lamps.
-**What this changes:** the target is not more detail. Less in the picture, larger people, two colours, one light, haze between the depths. This is within reach of code in a browser.
+**What this changes:** fewer THINGS in the picture, larger people, few colours of light, haze between the depths. It does NOT mean less detail on the surfaces (misread on 28 Dec, a cartoon came out).
 
 ## Real games for the flight (owner, 28 Dec 23:24)
 `python3 games-src/scripts/look-refs.py load <folder outside the repo> flight`
@@ -40,10 +40,12 @@ Our flight, 22:37 on the phone: colour strength .37 (F1 .58 to .77, F3 .55 to .8
 `python3 games-src/scripts/look-refs.py load <folder outside the repo> race`
 | Set | What it fixes |
 |---|---|
-| **D1 drive, still and moving = TARGET for the drive** | bright, simple shapes like ours, and still alive: the car stands ACROSS the road in a slide, smoke in lumps behind the wheels, black skid marks that stay, camera low, swinging out and rolling, rivals beside the car |
+| **D5 = THE OWNER'S OWN REFERENCE (29 Dec 00:12), D5-owner-2 (two players) is the race picture to reach** | car low and close, a third of the width; each rear wheel draws a long bright trail in a slide and a boost; large glowing arrows and round signs stand close to the outer edge of every bend; the bend itself is tight; rails, kerbs, trees near; warm low light, dark road |
+| D1 drive, still and moving | bright, simple shapes like ours, and still alive: the car stands ACROSS the road in a slide, smoke in lumps behind the wheels, black skid marks that stay, camera low, swinging out and rolling, rivals beside the car |
 | **D2 toy cars** | our cars: small toys photographed close; deep colour, clear coat, thick tyres, blurred near and far ground |
 | D3 light | low warm sun, long shadows, cool shade; crowd and trees as calm masses |
 | D4 slide | smoke, light trails, smeared walls |
+How D5 drives (reviews and guides, in our words): one button holds the slide, no steering against it needed; the slide fills a second meter that turns into boost the moment one lets go; small things beside the road burst when driven through, fill the boost and repair the car; a jump and a very quick turn are own buttons; boost held for more than three seconds pushes rivals away; the tank also fills slowly by itself. Known weakness there: rivals catch up by magic. We do not copy that.
 Overdrive 23:03: median .60 to .65, **.50 to .72 of the picture brighter than .6; the games .27 to .51 and .03 to .32**. Ours is washed out: that is a measured fault, first to be repaired. Seen: the car always stands straight behind a level camera; no smoke, no marks, no lean; roadsides full of small things of the same brightness.
 
 ## What the measuring said (480x270, mean of frames)
