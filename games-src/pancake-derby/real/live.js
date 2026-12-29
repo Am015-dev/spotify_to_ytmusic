@@ -34,7 +34,7 @@ void main(){
  if(OFF==5){occ=0.;bo=vec3(.09);ao=1.;}
  occl=vec3(clamp(1.-occ,.06,1.),ao,h); gl_Position=V*x; 
  vec3 q=P-SUN*(P.y/SUN.y); float nn=.16*noise(q*.5)+.05*noise(q*1.7),ee=length(vec2(q.x/pool.x,(q.z-.25)/pool.y))+nn,b1=abs(q.z-.30*q.x-pool.y*.66),c1=abs(q.z-.30*q.x+pool.y*.98); gob=mix(1.,.05,smoothstep(.90,1.22,ee))*mix(.30,1.,smoothstep(.10,.34,b1))*mix(.30,1.,smoothstep(.10,.34,c1));
- bounce=bo*ao; }`;
+ bounce=bo*ao*mix(.22,1.,gob); }`   /* bread in the dark gives no light back */;
   var SHADOW = `uniform mat4 L; uniform highp sampler2DShadow sm; uniform sampler2D sr; uniform vec3 SUN; uniform int OFF;
 float rnd(){return fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));}
 float sun(vec3 p,float lo,float k){ if(OFF==6)return 1.; vec3 s=(L*vec4(p,1.)).xyz*.5+.5; if(any(lessThan(s.xy,vec2(.002)))||any(greaterThan(s.xy,vec2(.998))))return 1.; float a=rnd()*6.2832,r=lo;
@@ -57,11 +57,11 @@ void main(){
  else { float b=noise(Q*46.); c*=1.+.10*b*(1.-coat); if(OFF!=3){ vec3 g=vec3(noise(Q*46.+3.),b,noise(Q*46.+7.)); n=normalize(n+(g-n*dot(g,n))*.10*(1.-coat*.8)); } else n=normalize(cross(dFdx(P),dFdy(P))); }
  if(OFF==2&&kind!=2)c=mix(vec3(.5,.3,.12),c,.25); if(OFF==4){rough=.55;coat=0.;} if(OFF==7)tr=0.; if(OFF==8){coat=0.;rough=.8;}
  float nv=max(.03,dot(n,v)),vis=dot(n,SUN)>-.2||tr>0.?sun(P+n*.022,.0011,.05):0.,a1=max(.05,rough*rough),a2=max(.012,cr*cr),fc=coat*(.04+.96*pow(1.-nv,5.)),fs=.04+(max(1.-rough,.04)-.04)*pow(1.-nv,5.); vec3 r=vec3(0);
- vec3 ld[4],lc[4]; ld[0]=SUN;lc[0]=vec3(4.4,2.816,1.496)*gob*vis; ld[1]=normalize(vec3(.62,.60,-.50));lc[1]=vec3(.112,.174,.28)*occl.x; ld[2]=normalize(vec3(-.30,.42,-.86));lc[2]=vec3(.75,.41,.18)*occl.x; ld[3]=normalize(vec3(.35,.62,.75));lc[3]=vec3(.42,.31,.22)*mix(.35,1.,occl.x);
+ vec3 ld[4],lc[4]; ld[0]=SUN;lc[0]=vec3(4.4,2.816,1.496)*gob*vis; ld[1]=normalize(vec3(.62,.60,-.50));lc[1]=vec3(.17,.26,.42)*occl.x; ld[2]=normalize(vec3(-.30,.42,-.86));lc[2]=vec3(1.1,.60,.26)*occl.x; ld[3]=normalize(vec3(.35,.62,.75));lc[3]=vec3(.27,.20,.14)*mix(.35,1.,occl.x);
  if(OFF==10){lc[1]=lc[2]=vec3(0);} if(OFF==12)lc[2]*=.15;
  for(int i=0;i<4;i++){ float nd=dot(n,ld[i]); float w=tr*.8+.05; r+=c*lc[i]*max(0.,(nd+w)/(1.+w))*(i==0?1.:mix(ao,1.,.4)); if(tr>0.&&nd<0.)r+=c*vec3(1.,.8,.5)*tr*min(1.,.2-nd)*lc[i]*.35; if(nd<=0.)continue; vec3 h=normalize(ld[i]+v); float nh=max(0.,dot(n,h)); r+=lc[i]*(fs*D(nh,a1)*g1(nd,a1)*g1(nv,a1)*(1.-fc)+fc*min(60.,D(nh,a2)*g1(nd,a2)*g1(nv,a2)))/(4.*nv)*3.14159*.8; }
  if(tr>0.)r+=c*vec3(4.4,3.1,2.)*gob*tr*(.10+.16*max(0.,dot(-v,SUN)+.6))*ao*occl.x*(OFF==6?1.:.4+.6*sun(P+n*.05+SUN*.5,.004,.05));   /* the low sun from behind glows in syrup, cream and fruit */
- vec3 am=sky(n)*(.62+.38*n.y)*occl.x*ao*1.4+bounce*1.15; r+=c*am*(1.-fc);
+ vec3 am=sky(n)*(.62+.38*n.y)*occl.x*ao*1.2+bounce; r+=c*am*(1.-fc);
  vec3 rd=reflect(-v,n); float so=clamp(ao*occl.x*1.2,0.,1.); if(OFF!=8){ vec3 en=mix(vec3(.10,.055,.025),sky(rd),ss(-.25,.15,rd.y)); r+=en*(fc+fs*.5)*so+panes(rd,cr)*fc*so; }
  if(OFF>99){o=vec4(float(self+1)/8.,0,0,1);return;} vec2 s=(gl_FragCoord.xy*frame.zw+frame.xy); s.y=1.-s.y; float dd=pow(clamp((length(eye-P)-far)/14.,0.,1.),1.1); if(OFF!=11)r=r*(1.-.5*dd)+dd*vec3(.06,.0375,.0225);
  vec2 vg=(s-vec2(.5,.47)); r*=1.-.30*pow(clamp((vg.x*vg.x*1.2+vg.y*vg.y)/.5,0.,1.),1.3); o=vec4(film(r),1.); }`;
@@ -74,7 +74,7 @@ void main(){ float near=9.; for(int j=0;j<7;j++)if(O[j].w!=0.){ vec3 d=P-O[j].xy
  float s=1.-sun(P+vec3(0,.012,0),.0012,.09),oc=0.; vec3 bo=vec3(0);
  for(int j=0;j<7;j++){ float r=abs(O[j].w); if(r==0.)continue; vec3 d=O[j].xyz-P; float l=length(d.xz),F; if(d.y<0.)continue; if(O[j].w>0.)F=.75*d.y*r*r/pow(max(dot(d,d),r*r),1.5); else { float dh=max(d.y-.29,.02); F=(1.-smoothstep(r-.05-dh*.4,r+.10+dh*1.3,l))/(1.+dh*dh*2.); } oc+=F; bo+=Oc[j]*F*(1.-smoothstep(.0,1.5,l)); 
   vec3 f=foot[j].xyz; if(foot[j].w>0.)for(int k=-1;k<2;k+=2){ vec2 q=P.xz-f.xz-vec2(float(k)*.25,.05); oc+=foot[j].w*.8*exp(-dot(q,q)/.022); } }
- if(OFF==5){oc=0.;bo=vec3(0);} oc=clamp(oc,0.,.85); float k=1.-oc*.80; vec3 t=texture(dark,vec2(gl_FragCoord.x,gl_FragCoord.y)*px).rgb; o=vec4(t*s*k+bo*vec3(.34,.20,.10)*.55,1.-(1.-s)*k); }`;
+ float ed=1.-smoothstep(.8,1.5,near); oc*=ed; bo*=ed; s*=1.-smoothstep(1.3,1.5,near); if(OFF==5){oc=0.;bo=vec3(0);} oc=clamp(oc*1.25,0.,.92); float k=1.-oc*.86; vec3 t=texture(dark,vec2(gl_FragCoord.x,gl_FragCoord.y)*px).rgb; o=vec4(t*s*k+bo*vec3(.34,.20,.10)*.55,1.-(1.-s)*k); }`;
   var DV = VS.replace(/float occ=0\.[\s\S]*?gl_Position=V\*x;[\s\S]*$/, 'alb=vec3(0);occl=vec3(0);gob=0.;bounce=vec3(0);gl_Position=V*x;}'), DF = `#version 300 es
 precision mediump float; void main(){}`;
   function make(v, f) { var p = gl.createProgram(); [[v, gl.VERTEX_SHADER], [f, gl.FRAGMENT_SHADER]].forEach(function (s) { var h = gl.createShader(s[1]); gl.shaderSource(h, s[0]); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) throw new Error('shader ' + gl.getShaderInfoLog(h)); gl.attachShader(p, h); }); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error('link ' + gl.getProgramInfoLog(p)); var o = { p: p, u: {} }, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); for (var i = 0; i < n; i++) { var a = gl.getActiveUniform(p, i).name; o.u[a.replace('[0]', '')] = gl.getUniformLocation(p, a); } return o; }
