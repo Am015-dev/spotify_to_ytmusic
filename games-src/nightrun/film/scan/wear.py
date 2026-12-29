@@ -50,6 +50,8 @@ def paint(src, m, V, j, SIZE, man):
     # head: broad colour of all three, pores and brows of the first
     P = [pic(w, 'head', 'color') for w, _ in MIX]; c = sum(k * soft(p, 5) for p, (_, k) in zip(P, MIX)) + P[0] - soft(P[0], 5); hair = ss(.36, .22, lum(soft(P[0], 2))); v, u = np.mgrid[0:SIZE, 0:SIZE] / SIZE; up = hair * (v < .27); c = c * (1 - up[..., None]) + P[0] * np.array(man['hair']) * up[..., None]
     if not man['hood']: k = ss(1.12, .92, np.hypot((u - .5) / .215, (v - .37) / .20))[..., None] + 0; k = np.maximum(k, ss(.40, .50, v)[..., None]); c = c * k + P[0] * np.where(hair[..., None] > .3, np.array(man['hair']), 1) * (1 - k)
+    # the head is small on the phone: the shade of its own shape is painted in, deeper sockets, under the nose, lip, chin and cheekbones
+    g2 = lambda x, y, a, b, k: 1 - k * np.exp(-(((abs(u - .5) - x) / a) ** 2 + ((v - y) / b) ** 2)); s2 = g2(.068, .262, .040, .017, .58) * g2(.066, .285, .036, .012, .30) * g2(0, .360, .030, .011, .42) * g2(0, .431, .034, .008, .35) * g2(.105, .385, .030, .050, .30) * g2(0, .565, .130, .035, .45) * g2(.030, .300, .012, .050, .22); c = c * s2[..., None] ** np.array([.9, 1.08, 1.15])
     eye = np.hypot(u - .2632, v - .9318) < .1; c[eye] = P[0][eye]; c = np.clip(c, 0, 1)
     nh = sum(k * pic(w, 'head', 'normal') for w, k in MIX); nh[..., 2] = sum(k * pic(w, 'head', 'specular').max(2) for w, k in MIX)
     # body
