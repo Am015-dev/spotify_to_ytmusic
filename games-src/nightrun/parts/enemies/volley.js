@@ -30,7 +30,7 @@ const VOL=window.VOL=(()=>{
   const alive=e=>!e.dead&&e.hp>0&&G.en.includes(e);
   V.nose=e=>{if(e.type==='boss')return e.r*.9;const k=window.FILMV&&FILMV.has(e);return k?ACTORS.bodyLen(k,PURL.foeLen(e).w*1.15)*(rotMode?1.22:1.62)*.47*FW:e.r*2;};
   // may it fire: on the picture, clearly in front of me, not from the side
-  V.sees=e=>{if(window.FRM&&FRM.on()&&e.al&&!/^(on|sweep)$/.test(e.al.ph))return false;/* new flight: only a foe on its run or its S fires, never one that still comes out of the haze */const x=e.x-V.nose(e),dx=x-P.x,s=window.AVENUE.field(x,e.y);return e.x<W-50&&e.y>16&&e.y<H-16&&dx>V.MIN&&Math.abs(e.y-P.y)<dx*V.pace()[7]&&s[0]>.06&&s[0]<.94&&s[1]>.1;};
+  V.sees=e=>{if(window.FRM&&FRM.on()&&e.al&&!(/^(on|sweep)$/.test(e.al.ph)||FRM.fires(e)))return false;/* new flight: only a foe on its run or its S fires, never one that still comes out of the haze */const x=e.x-V.nose(e),dx=x-P.x,s=window.AVENUE.field(x,e.y);return e.x<W-50&&e.y>16&&e.y<H-16&&dx>V.MIN&&Math.abs(e.y-P.y)<dx*V.pace()[7]&&s[0]>.06&&s[0]<.94&&s[1]>.1;};
   V.flying=()=>{const s=new Set();for(const b of G.eb)if(b.vol&&!b.dead&&!b.out)s.add(b.vol);return s;};
   V.kind=e=>e.type==='boss'||e.type==='carrier'||e.type==='gunship'||e.ldr?'fan':e.type==='turret'&&!V.pace()[6]?'pair':'line';
   V.ask=e=>{if(/^(gun|run|pick)$/.test(e.ev))return;/* the actor of an act has only the attack its act names: the gunship of the transport fired its ordinary fans at whoever stood in the way */V.stat.asked++;e.volW=G.t+V.WANT;};   // it wants to fire: it may as soon as it stands right, within WANT seconds

@@ -59,8 +59,9 @@ const FRM=window.FRM={WAY:1.5,TW:5.4,TF:2.8,REACH:860,is:!/[?&]forms=0/.test(loc
     const g=Math.PI/2*Math.min(1,(t-R)/A),r=2*A/Math.PI,v=-this.VB*.13;return[this.XB+this.VB*r*Math.sin(g),y,dv+v*r*(1-Math.cos(g))+(v+4)*Math.max(0,t-R-A)];},
   get LONG(){return this.IN+this.RUN+this.ARC+this.UP;},
   passY(a){const l=270+a.sd*a.amp;return clamp(Math.min(a.sd*(l-140*a.sd),a.sd*(P.y-a.sd*60))*a.sd,70,470);},   /* it crosses the street before my nose, at least 140 units to the other side */
-  /* may it start to fire: only early on its run, so that the glow at its nose always ends in a shot (volley.js asks) */
-  fires(e){const a=e.al;return!a||a.ph==='on'||a.ph==='sweep'&&a.t<.6&&!(EVS.shut&&!EVS.wait);},
+  /* may it start to fire: only while the run is long enough for it, so that the glow at its nose always ends in a shot (volley.js asks). One salvo a run; from stage 3 on two, as it lines up and before it breaks off: with one, random taps were hit half as often as by foes that stood */
+  get early(){return ST.n>=3?.35:0;},
+  fires(e){const a=e.al;return!a||a.ph==='on'||/^(in|sweep)$/.test(a.ph)&&a.lane===undefined&&a.T>=this.IN-this.early&&a.T<this.IN+(this.early?.95:.6)&&!(EVS.shut&&!EVS.wait);},
   soon(o,s){const a=o.al;if(a&&/^(in|on|sweep|tell)$/.test(a.ph)){const T=a.T+s;if(a.lane===undefined&&T>this.LONG)return null;const q=this.way(a,T);return[q[0]+a.ox*Math.pow(.25,s),q[1]+a.oy*Math.pow(.25,s),0,q[2]];}if(a&&a.ph!=='wait')return s>1.2?null:[o.x,o.y,0,(o.up||0)+20*s*s];const q=o.fly?o.fly(s):[o.x-(o.gnd?80*s:0),o.y];return[q[0],q[1],0,q[2]||0];},
   /* where e will be in s seconds, for its pose (film/avenue-game.js); changes nothing */
   fly(e,s){const a=e.al;if(!a||a.X===undefined||a.ph==='wait')return null;
@@ -112,12 +113,13 @@ const FRM=window.FRM={WAY:1.5,TW:5.4,TF:2.8,REACH:860,is:!/[?&]forms=0/.test(loc
       const t=a.T-this.IN;if(a.lane===undefined&&t<0)a.ny+=(this.passY(a)-a.ny)*(1-Math.exp(-dt*2));
       if(a.ph==='in'&&t>=0){this.stood=1;a.t=t;if(e.wv.st!=='out')e.wv.st='on';e.wv.t=0;a.ph=a.lane!==undefined?'on':(e.type==='charger'||this.F[this.k].ram&&/drone|flank|swarm/.test(e.type)&&GR()<.4)&&!busy&&!EVS.k&&!bs?'tell':'sweep';if(a.ph==='tell')busy++;}
       const q=this.way(a,a.T);a.ox*=Math.pow(.25,dt);a.oy*=Math.pow(.25,dt);e.x=q[0]+a.ox;e.y=e.by=clamp(q[1]+a.oy,40,H-40);e.up=q[2];
+      if(a.lane===undefined&&a.ph!=='tell'&&a.sh<(this.early?2:1)&&a.T>this.IN-this.early+a.sh*.9){a.sh++;if(k[0]&&this.fires(e))AL.fire(e,1);}
       if(a.ph==='on')this.gun(e,k,dt);
       else if(a.ph==='tell'){const g=AL.lead(.45);a.gx=g.x;a.gy=g.y;if(a.t>=.6){a.ph='charge';a.t=0;const dx=a.gx-e.x,dy=a.gy-e.y,l=Math.hypot(dx,dy)||1,v=(e.type==='charger'?820:720)*.75;a.tx=dx/l*v;a.ty=dy/l*v;[a.vx,a.vy]=a.v;}}   /* it aims on its run and dives out of it */
-      else if(a.ph==='sweep'){if(!a.sh&&a.t>.02){a.sh=1;if(k[0]&&this.fires(e))AL.fire(e,1);}e.arm=EVS.k==='dark'?a.t<1.3:!!(window.VOL&&VOL.q.some(q=>q.e===e));   /* it glows only while a shot is on its way out */
+      else if(a.ph==='sweep'){e.arm=EVS.k==='dark'?a.t<1.3:!!(window.VOL&&VOL.q.some(q=>q.e===e));   /* it glows only while a shot is on its way out */
         if(e.up-(a.lift||0)>8){if(a.hq===undefined)a.hq=e.hp;e.hp=Math.max(e.hp,a.hq);}else a.hq=undefined;   /* up there my shots pass under it */
         if(a.T>=this.LONG)this.back(e);}
-      else e.arm=false;}
+      else e.arm=EVS.k!=='dark'&&!!(window.VOL&&VOL.q.some(q=>q.e===e));}
     /* every shot is at least WAY s on its way to where I am when it is fired; one from so near that this cannot be is not fired */
     for(const b of G.eb){if(b.k1)continue;b.k1=1;if(b.src&&b.src.al&&(b.src.al.ph==='out'||b.src.hp<=0)){b.dead=1;continue;}/* who leaves or is gone does not fire; who falls may end the burst it had loaded: silent, it let random taps win */if(!(b.vx<0)||b.dead)continue;const l=b.x-P.x-60,s=l/-b.vx;if(l<130&&!(b.src&&b.src.type==='boss'))b.dead=1;else if(s<this.WAY&&l>0){const k=s/this.WAY;b.vx*=k;b.vy*=k;}}
     for(const b of G.eb)if(b.x<P.x-75&&b.vx<0)b.dead=1;   // what has passed me is over: it must not look like a danger any more
