@@ -46,7 +46,7 @@
     for (const g of [...NE.fans]) { const al = (g.x - RO.x) * g.tx + (g.z - RO.z) * g.tz, far = Math.hypot(g.x - RO.x, g.z - RO.z); if (!on || al < -14 || far > 150) { for (const [q, r] of crew) if (r.g === g) leave(q); NE.fans.splice(NE.fans.indexOf(g), 1); } }
     for (const [q, r] of crew) { const g = r.g, al = (g.x - RO.x) * g.tx + (g.z - RO.z) * g.tz + r.a, v = Math.max(6, Math.abs(RO.v)), me = (RO.x - g.x) * g.tz - (RO.z - g.z) * g.tx, gap = g.o * (r.lat - me), close = al < v * 1.5 + 5 && al > -7;
       const need = close ? clamp(gap < 5.2 ? 1.5 : 0, 0, 9) + Math.max(0, 1.4 - gap) : 0, wave = close || al < v * 3 + 12 ? 1 : 0; r.b += clamp(need - r.b, -dt * 1.6, dt * 7); r.h += (wave - r.h) * Math.min(1, dt * 7); r.back = need > .1; q.jy = 1e-9; q.jv = q.kx = q.kz = q.spin = 0; } }
-  if (NE.people) { SC_K.ped *= 1.5;
+  if (NE.people) { if (!FILM.sizes) SC_K.ped *= 1.5;
     LV_walk = (f => function () { return Math.round(f.apply(this, arguments) * .6); })(LV_walk);
     pedStep = (f => function (dt) { const t0 = performance.now(); try { if (HUB.peds) meet(dt); } catch (e) { NE.err(e); } NE.ms += performance.now() - t0; const o = f.apply(this, arguments); for (const q of crew.keys()) if (q.jy <= 1e-6) q.jy = 0; return o; })(pedStep);
     const part = (m, i, x, y, a, b, c) => { _pA[0] = x; _pA[1] = y; _pA[2] = 0; _pA[3] = a; _pA[4] = b; _pA[5] = c; L3_part(m, i); };
