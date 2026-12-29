@@ -140,6 +140,27 @@ def drape(at, nu, nv, shut=False, n=14):
 def swag(f, k, sag, hem=.004, turn=0.):
     """folds that sag between the two ends, uneven, and a sewn hem"""
     return lambda u, v: k * (.5 + .5 * math.sin(f * v + sag * (u * u if not turn else math.sin(math.pi * u * turn)) + 2.6 * noise.noise(V((u * 2.3, v * 1.1, f))))) ** 1.6 * (.55 + .45 * noise.noise(V((u * 4, v * 2, 3)))) + hem * (abs(v) > .80)
+def cloth(at, nu, nv, col, bones, lift, more, hold, shut=False, frames=36, edge=.0, under=.002):
+    """real cloth: a sheet laid round him, `more` longer than his body asks for, falls and folds on him (Blender's cloth), `under` = how thick the inner shell is; hold(u, v) = how tightly it is tied there, 0 to 1"""
+    import bpy
+    def thing(name, v, f): me = bpy.data.meshes.new(name); me.from_pydata([tuple(q) for q in v], [], f); o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o); return o
+    at = drape(at, nu, nv, shut); g_ = [at(2 * i / nu - 1, 2 * k / nv - 1) for i in range(nu + 1) for k in range(nv + 1)]; w = nv + 1; f0 = [(i * w + k, (i + 1) * w + k, (i + 1) * w + k + 1, i * w + k + 1) for i in range(nu) for k in range(nv)]   # it falls on a smooth inner shell: on the scan itself (lips, ears, ears of the collar) it tore
+    A, B, C = (np.array(g_[f0[nu * nv // 2][n]][0]) for n in (0, 1, 2)); f0 = f0 if np.cross(B - A, C - A) @ np.array(g_[f0[nu * nv // 2][0]][1]) > 0 else [q[::-1] for q in f0]; b = thing('man', [h + d * under for h, d in g_], f0); b.modifiers.new('c', 'COLLISION'); b.collision.thickness_outer = .003; b.collision.cloth_friction = 12
+    n = nu if shut else nu + 1; uv = [(2 * i / nu - 1, 2 * k / nv - 1) for i in range(n) for k in range(nv + 1)]; pts = []
+    for u, v in uv: h, d = at(u, v); pts.append(h + d * (under + lift + .007 * noise.noise(V((u * 2.5, v * 5 + u * 3, 2)))))
+    F = [(i * (nv + 1) + k, (i + 1) % n * (nv + 1) + k, (i + 1) % n * (nv + 1) + k + 1, i * (nv + 1) + k + 1) for i in range(nu) for k in range(nv)]; o = thing('scarf', pts, F); g = o.vertex_groups.new(name='tied')
+    for i, (u, v) in enumerate(uv): g.add([i], hold(u, v), 'REPLACE')
+    m = o.modifiers.new('cloth', 'CLOTH'); c = m.settings; c.quality = 10; c.mass = .25; c.tension_stiffness = c.compression_stiffness = 20; c.shear_stiffness = 8; c.bending_stiffness = 1.2; c.air_damping = 3; c.vertex_group_mass = 'tied'; c.pin_stiffness = 6; c.shrink_min = -more; k_ = m.collision_settings; k_.distance_min = .003; k_.collision_quality = 4
+    sc = bpy.context.scene; sc.gravity = (0, -9.81, 0); m.point_cache.frame_end = frames
+    for f in range(1, frames + 1): sc.frame_set(f)
+    e = o.evaluated_get(bpy.context.evaluated_depsgraph_get()); q = [w.co.copy() for w in e.data.vertices]; print('cloth moved mm %.1f most %.1f' % (np.mean([(a - b).length for a, b in zip(q, pts)]) * 1e3, max((a - b).length for a, b in zip(q, pts)) * 1e3))
+    # the edge is turned in towards the skin: no open knife edge
+    if edge:
+        for i, (u, v) in enumerate(uv):
+            if v > .99 or (v < -.99 and not shut): h, d = at(u, v); q[i] = h + d * edge
+    bm = bmesh.new(); W = [bm.verts.new(x) for x in q]
+    for f in F: bm.faces.new([W[i] for i in f])
+    emit(bm, 1, col, bones); [bpy.data.objects.remove(x) for x in (o, b)]
 def front(T, c, w, hgt, back=1):
     def at(u, v): h, n = T.ray_cast(V((.5 * back, c[0] + hgt * v, c[1] + w * u * (1 - .15 * v * v))), V((-back, 0, 0)))[:2]; return (h if h is not None else T.find_nearest(V((.1 * back, c[0] + hgt * v, c[1] + w * u)))[0]), V((back, 0, 0))
     return at
@@ -158,8 +179,8 @@ if who in ('grunt', 'gunner'):
 c = V((EY[0] - .085, EY[1] + .035, 0))
 # no caps: shells laid over the skull were a cone and a swollen beret to every judge; bat man and second gunman wear their own scanned hair
 if who == 'gunner':   # scarf over nose and mouth, band, goggles on the brow, his own scanned hair
-    if not G2: MASK = round_(HEAD, (EY[0] - .085, 0), EY[1] - .125, EY[1] - .026, -118, 118, .3); shell(drape(MASK, 44, 16), 44, 16, 1, 'coat', [(2, 1.)], .007, .001, False, .001, swag(10., .0085, 3.4))
-    shell(drape(round_(ALL, (ncx, 0), 1.490, 1.552, 0, 360, .25), 44, 10, True), 44, 10, 1, 'coat', [(1, .5), (2, .5)], .008, .008, True, .002, swag(8., .013, 1.8, .003, 1.))
+    if not G2: MASK = round_(HEAD, (EY[0] - .085, 0), EY[1] - .125, EY[1] - .026, -118, 118, .3); cloth(MASK, 60, 18, 'coat', [(2, 1.)], .010, .13, lambda u, v: 1. if abs(u) > .97 else .7 if v > .85 else .15 if v < -.9 else .05, edge=.0015)
+    cloth(round_(ALL, (ncx, 0), 1.478, 1.560, 0, 360, .25), 64, 14, 'coat', [(1, .5), (2, .5)], .010, .12, lambda u, v: .8 if v < -.8 else .45 if v > .8 else .12, True, under=.014)
     if G2:   # the scarf hangs down in front; the coat: two halves to the knee, open in front and behind, each goes with its leg
         for s in (1, -1):
             ribbon(path([(ncx + .07, 1.50, .035 * s), (.16, 1.40, .052 * s), (.16, 1.25, .060 * s), (.15, 1.13 + .05 * s, .055 * s)], 6), .028, .005, 1, 'coat', UP, BODY, .016)

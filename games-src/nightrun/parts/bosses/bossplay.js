@@ -61,7 +61,7 @@ if(typeof bossBeat==='function'){const bb=bossBeat;bossBeat=function(e,d){const 
     e.lists[e.ph-1]=all.filter(v=>!vs[v]).concat(all.filter(v=>vs[v]));}   // verbs this fight has not run yet open the new phase (a verb the last phase never reached included)
   const l=e.lists[e.ph-1];
   if(BPL.FIT.SL&&e.pc===BPL.FIT.SL-1&&l&&l.length>=4)e.pc=7;};}
-/* The deep field (?shot=1): my ship stays in the front third, a shot needs .6 s to a node and the two rows lie the whole street apart. In 4 s the robot opened 4 of 28 shields of nodes and medic (29 Dec). There the shield stands longer, working on it calms the rage for longer, a node keeps its damage when one has to dodge, and Easy no longer takes two hull for one hit (it had no row of its own) */
+/* The deep field (?shot=1): my ship stays in the front third, a shot needs .6 s to a node and the two rows lie the whole street apart. In 4 s the robot opened 4 of 28 shields of nodes and medic (29 Dec). There the shield stands longer, working on it calms the rage for longer, a node keeps its damage when one has to dodge, and a hit while he rages costs one hull, as on Hard (Easy and Normal paid two, so stage 13 was harder on Normal than on Hard) */
 BPL.far=()=>!!(window.PFAR&&PFAR());
 BPL.fb=()=>BPL.far()?SET.diff==='easy'?10:8:BPL.fit?BPL.FIT.FBD[SET.diff]||BPL.FIT.FB:BPL.FB;
 BPL.RFD={hard:[3,3]};   // enrage fill seconds [to tier 1, to tier 2] per difficulty (Hard has its own row)
@@ -143,12 +143,14 @@ BPL.resolve=(e,how)=>{const b=e.bp,g=b&&b.g;if(!g||!g.up)return;const s=BPL.stat
 /* test / assist hook: a player that does the thing (?bpauto=1 or BPL.auto = seconds of reaction) */
 BPL.solve=e=>BPL.resolve(e,'auto');
 /* where a player should be: the live node / medic (its row), or the far side of the turning shield (for bots and the aim assist) */
-BPL.target=()=>{const e=G.boss,g=e&&e.bp&&e.bp.g;if(!g||!g.up)return null;const x=g.tg.find(q=>!q.dead&&q.hp>0&&G.en.includes(q));if(x)return x;
+BPL.target=()=>{const e=BPL.e(),g=e&&e.bp&&e.bp.g;if(!g||!g.up)return null;const x=g.tg.find(q=>!q.dead&&q.hp>0&&G.en.includes(q));if(x)return x;
   if(g.m==='back'&&g.sy!=null){if(g.go==null||Math.abs(P.y-g.go)<30&&Math.abs(P.y-g.sy)<=110)g.go=g.sy<H/2?H-50:50;return{x:P.x,y:g.go};}return null;};   // one side until the shield has followed there, then across (it flipped at every crossing of the middle: nobody got past it)
 /* the word under a shielded boss in the deep view: what opens him, and which way */
+BPL.e=()=>G.boss||G.en.find(e=>e.type==='boss')||null;   // G.boss is hidden while the bars and words are drawn (pureboss.js)
+BPL.shut=y=>{const b=(BPL.e()||{}).bp||{},s=b.ar==='slab'&&b.arS;return!!(s&&s.on-G.t<.9&&G.t<s.off&&(s.top?y<s.h+20:y>H-s.h-20));};   // the barrier burns, or is about to, where I would have to go
 BPL.word=e=>{const g=e&&e.bp&&e.bp.g;if(!g||!g.up)return'';const go=y=>y<P.y?'\u25c4 GO LEFT':'GO RIGHT \u25ba';
-  if(g.m==='emp')return P.emp>0?'SHIELD: PRESS EMP':'SHIELD: DASH AT IT';if(g.m==='parry')return'DASH WHEN THE ORB IS AT YOU';if(g.m==='back'){const t=BPL.target();return!t||Math.abs(P.y-t.y)<30?'STAY BESIDE THE SHIELD':go(t.y)+' OF THE SHIELD';}
-  const x=g.tg.find(q=>!q.dead&&q.hp>0);return!x?'':x.bpOpen?'NOW SHOOT IT':go(x.y)+(g.m==='medic'?': SHOOT THE MEDIC':': SHOOT THE NODE');};
+  if(g.m==='emp')return P.emp>0?'SHIELD: PRESS EMP':'SHIELD: DASH AT IT';if(g.m==='parry')return'DASH WHEN THE ORB IS AT YOU';if(g.m==='back'){const t=BPL.target();return!t||Math.abs(P.y-t.y)<30?'STAY HERE: THE ARC OPENS':go(t.y)+' PAST THE BLUE ARC';}
+  const x=g.tg.find(q=>!q.dead&&q.hp>0);if(x&&BPL.shut(x.y))return x.y<H/2?'BARRIER: WAIT RIGHT \u25ba':'\u25c4 BARRIER: WAIT LEFT';return!x?'':x.bpOpen?'NOW SHOOT IT':go(x.y)+(g.m==='medic'?': SHOOT THE MEDIC':': SHOOT THE NODE');};
 BPL.front=()=>!!(window.PFAR&&PFAR()&&P.x>PMAXX()-60);   // deep field: the boss stands past where the ship can fly, a dash from the front edge at its height counts
 /* ---- every frame ---- */
 NR.on('tick',dt=>{if(!BPL.on)return;const e=G.boss;if(!e||!e.bp||e.dead){if(BPL.hz.length)BPL.hz=[];return;}const b=e.bp,g=b.g,t=G.t,s=BPL.stat(),sb=BT.spb||.5;
@@ -236,7 +238,7 @@ BPL.draw=()=>{const e=G.boss;if(!BPL.on||!e||!e.bp||e.x>W+40)return;const b=e.bp
 BPL.tri=(x,y,r,a)=>{ctx.beginPath();for(let i=0;i<3;i++){const q=a+i*2.094;ctx[i?'lineTo':'moveTo'](x+Math.cos(q)*r,y+Math.sin(q)*r);}ctx.closePath();ctx.fill();};
 /* an enraged shot hits for 2 hull (the hurt() wrappers pass no damage, so the second point is taken here; never the killing point) */
 NR.on('hurt',()=>{if(!BPL.on||!G.boss||!G.boss.bp)return;let x2=0;for(const b of G.eb)if(b.bpR&&b.dead&&!b.bpX&&Math.hypot(b.x-P.x,b.y-P.y)<b.r+14){b.bpX=1;x2=1;if(P.hp>1){P.hp--;BPL.stat().rageHull=(BPL.stat().rageHull|0)+1;}break;}
-  if(!x2&&BPL.fit&&BPL.FIT.RH&&!(BPL.far()&&SET.diff==='easy')&&G.boss.bp.rt>=(BPL.FIT.RHD[SET.diff]||BPL.FIT.RH)&&P.hp>1){P.hp--;BPL.stat().rageHull=(BPL.stat().rageHull|0)+1;}});   // W87: while it is ENRAGED (a gate ignored) every hit takes one more hull (never the last point)
+  if(!x2&&BPL.fit&&BPL.FIT.RH&&!BPL.far()&&G.boss.bp.rt>=(BPL.FIT.RHD[SET.diff]||BPL.FIT.RH)&&P.hp>1){P.hp--;BPL.stat().rageHull=(BPL.stat().rageHull|0)+1;}});   // W87: while it is ENRAGED (a gate ignored) every hit takes one more hull (never the last point)
 NR.on('bossPhase',({ph})=>{const e=G.boss;if(BPL.on&&e&&e.bp)BPL.phase(e,ph);});
 NR.on('kill',({e,boss})=>{if(!boss||!e||!e.bp)return;BPL.drop(e);BPL.hz=[];const c=BPL.codex()[e.bp.id];BPL.say(e.nm+' DOWN · CODEX '+((c&&c.m)||[]).length+' MECHANICS',4);});
 window.__bpl={BPT,BPL};
