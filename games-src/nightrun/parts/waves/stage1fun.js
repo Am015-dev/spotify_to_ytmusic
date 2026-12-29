@@ -90,7 +90,7 @@ const CAR=S1F.CAR={LIFE:24,X:.76,PHP:36,CHP:84,
   on(){return S1F.on()&&!!RET.s1carrier;},
   spawn(){WV.own++;try{this.mk();}finally{WV.own--;}},
   mk(){const c=en('carrier',{x:W+90,y:H*.5,r:30,hp:9999,score:2500});c.el=0;c.carC=1;c.hp=c.max=9999;c.open=0;c.t0=G.t;c.bf=99;
-    c.pl=this.PL.map((p,i)=>{const e=en('turret',{x:W+90+p[1],y:H*p[0],stop:1e9});e.el=0;e.r=20;e.hp=e.max=this.PHP;e.score=400;e.carP=1;e.pat=p[2];e.col=p[3];e.cy=p[0];e.cx=p[1];e.car=c;e.nb=(G.bc|0)+3+i;e.bf=99;return e;});
+    c.pl=this.PL.map((p,i)=>{const e=en('turret',{x:W+90+p[1],y:H*p[0],stop:1e9});e.el=0;e.r=20;e.hp=e.max=this.PHP;e.score=400;e.carP=1;e.pat=p[2];e.col=p[3];e.cy=p[0];e.cx=p[1];e.car=c;e.nb=(G.bc|0)+(window.AL&&AL.FAR?6:3)+i;e.bf=99;return e;});
     S1F.car={t0:+G.t.toFixed(1),open:-1,t1:-1,how:'',plates:[]};this.c=c;},
   alive(e){return e&&!e.dead&&e.hp>0;},
   /* every beat: each live plate fires on its own rhythm (a glow beat first: e.arm), the open core fires rings */
@@ -103,9 +103,9 @@ const CAR=S1F.CAR={LIFE:24,X:.76,PHP:36,CHP:84,
     if(c.open&&b>=c.nb){eb.src=c;ring(c,10,125+8*d,b*.3,'#ff3d6a');eb.src=null;c.nb=b+4;}},
   tick(dt){const c=this.c;if(!c)return;if(!this.on()){this.c=null;return;}
     if(!this.alive(c)){for(const e of c.pl)if(this.alive(e)){e.hp=0;kill(e);}this.c=null;return;}
-    const age=G.t-c.t0,tx=this.X*W;c.t=0;c.bf=99;
+    const age=G.t-c.t0,tx=(window.AL&&AL.FAR?.83:this.X)*W;c.t=0;c.bf=99;
     if(age>this.LIFE&&!c.lv){c.lv=1;S1F.car.t1=+G.t.toFixed(1);S1F.car.how='left';floater(W*.5,H*.5,'THE CARRIER GETS AWAY','#8fa3c7');}
-    c.x=c.lv?c.x+90*dt:Math.max(tx,c.x-(c.x-tx)*Math.min(1,dt*1.6)-20*dt);c.y=c.by=H*.5+Math.sin(age*.5)*H*.04;
+    c.x=c.lv?c.x+90*dt:Math.max(tx,c.x-(c.x-tx)*Math.min(1,dt*(window.AL&&AL.FAR?.8:1.6))-20*dt);c.y=c.by=H*.5+Math.sin(age*.5)*H*.04;
     if(c.lv&&c.x>W+90){c.dead=1;for(const e of c.pl)e.dead=1;this.c=null;return;}
     let up=0;for(const e of c.pl){if(!this.alive(e)){if(!e.gone){e.gone=1;S1F.car.plates.push(e.pat);for(let k=0;k<2;k++)G.pk.push({t:'shard',x:e.x,y:e.y,vx:rnd(-60,0),vy:rnd(-50,50),bob:0});}continue;}
       up++;e.t=0;e.bf=99;e.stop=1e9;e.x=c.x+e.cx;e.y=e.by=c.y+(e.cy-.5)*H;e.arm=(G.bc|0)+1>=e.nb&&c.x<W-20&&!c.lv;}
