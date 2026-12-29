@@ -20,6 +20,8 @@ if (FILM.city) {
     composer.render = (f => function () { try { LL.step(state === 'roam' && RO.on && !!HUB.pgrid && !!HUB.grp && HUB.grp.visible); } catch (e) { pool.visible = glow.visible = false; bad(e); } return f.apply(this, arguments); })(composer.render);
   }
 
+  /* the burst when a car changes its shape: 16 blocks as large as a wheel hid the whole car. Half the size, along the ground */
+  if (use('bricks')) xfBurst = (f => function () { const r = f.apply(this, arguments), b = XFB[XFB.length - 1]; if (b && state === 'roam') for (const d of b.L) { d.k *= .42; d.v.y *= .45; } return r; })(xfBurst);
   if (use('bricks')) { const E = new THREE.Euler(), Q = new THREE.Quaternion();
     debris = (f => function (at) { const L = DEB && DEB.list, had = L && state === 'roam' ? new Set(L) : null, r = f.apply(this, arguments); if (had) for (const d of L) if (!had.has(d)) { d.v.multiplyScalar(.62); d.life = 4 + Math.random() * 3; d.floor = Math.min(d.p.y, groundAt(d.p.x, d.p.z, d.p.y + .5) + d.s.y * .5); d.lie = 1; } return r; })(debris);
     updDebris = (f => function (dt) { const r = f.apply(this, arguments); if (DEB && state === 'roam') for (const d of DEB.list) if (d.lie) { if (d.p.y > d.floor + .3) { d.floor = Math.min(d.p.y, groundAt(d.p.x, d.p.z, d.p.y + .5) + d.s.y * .5); continue; } /* on the ground: it turns on to its flat side and stops */ E.setFromQuaternion(d.q, 'YXZ'); E.x = E.z = 0; d.q.slerp(Q.setFromEuler(E), Math.min(1, dt * 9)); d.w.multiplyScalar(Math.max(0, 1 - dt * 6)); d.v.x *= 1 - dt * 3; d.v.z *= 1 - dt * 3; } return r; })(updDebris); }
