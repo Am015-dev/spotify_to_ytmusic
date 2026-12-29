@@ -1,0 +1,94 @@
+   0.0 s  round 1  TAP     #firstB "First game learn it while you drive"
+   0.1 s  round 1  line    Choose a gear, lay that many cards.   [3.2 s]
+   0.1 s  round 1  road    Limit 7, 13 spaces ahead
+   3.2 s  round 1  TAP     #gears .gb.g3 "3"
+   3.3 s  round 1  line    Two gears at once costs 1 heat: lay 3 cards.   [0.8 s]
+   4.0 s  round 1  TAP     #hand .cd[data-i="0"] "4"
+   4.0 s  round 1  line    Lay 2 more cards.   [0.8 s]
+   4.8 s  round 1  TAP     #hand .cd[data-i="4"] "4"
+   4.8 s  round 1  line    Lay 1 more card.   [0.8 s]
+   5.6 s  round 1  TAP     #hand .cd[data-i="5"] "3"
+   5.7 s  round 1  line    Press Ready: you stop before the corner.   [2.6 s]
+   5.7 s  round 1  mat     Ready
+   5.7 s  round 1  road    2 spaces to the corner
+   8.2 s  round 1  TAP     #goB "Ready"
+   8.3 s  round 1  line    The car in front drives first.   [1.6 s]
+   9.8 s  round 1  line    Dax: speed 2.   [2.5 s]
+  12.3 s  round 1  line    You shift two gears: 1 heat.   [2.8 s]
+  15.1 s  round 1  line    You play 4 + 4 + 3: speed 11.   [4.8 s]
+  18.9 s  round 1  road    Past Dax!
+  19.9 s  round 1  line    Boost or end your turn.   [2.5 s]
+  19.9 s  round 1  choices Boost 1 heat, +1 to +4: from +2 you spin End turn keep cards Swap cards then end turn
+  19.9 s  round 1  road    Limit 7, 2 spaces ahead
+  20.9 s  round 1  PICTURE react
+  22.4 s  round 1  TAP     #react button "Boost 1 heat, +1 to +4: from +2 you spin"
+  22.4 s  round 1  line    You boost for 1 heat: +4.   [2.6 s]
+  25.1 s  round 1  line    You spin: speed 15 costs 8 heat, you have 4.   [3.5 s]
+  25.1 s  round 1  road    Limit 7, speed 15: too fast
+  28.6 s  round 1  line    You stop before the corner: gear 1, Stress in hand.   [2.8 s]
+  29.6 s  round 1  sheet   You spun Speed 15 in a 7 corner costs 8 heat. You had 4. You stand on the last space before the corner, in gear 1, with no heat left and 2 Stress cards more in your hand. Stress is a surprise: speed 1 to 4, turned over when you drive. Heat lies in your discard pile now. When it comes back to your hand, gear 1 or 2 puts it into the engine. Drive on
+  31.3 s  round 1  PICTURE spun
+  31.3 s  round 1  TAP     #nextP "Drive on"
+  31.4 s  round 1  line    Corner ahead: your low cards fit.   [2.5 s]
+  31.4 s  round 1  mat     Keep all
+  32.3 s  round 1  PICTURE swap
+  33.8 s  round 1  TAP     #discB "Keep all"
+  33.9 s  round 1  line    You draw 1 card.   [1.0 s]
+  34.9 s  round 1  line    Pia plays 4 + 3 + 5: speed 12.   [4.3 s]
+  39.1 s  round 1  line    Juno plays 4 + 3: speed 7.   [2.9 s]
+  42.0 s  round 1  line    Juno is last: 1 further.   [2.6 s]
+  44.5 s  round 2  line    Choose a gear, lay that many cards.   [0.8 s]
+  44.5 s  round 2  road    Limit 7, 1 space ahead
+  45.3 s  round 2  TAP     #gears .gb.g2 "2"
+  45.3 s  round 2  line    Gear 2: lay 2 cards.   [0.8 s]
+  46.0 s  round 2  TAP     #hand .cd[data-i="0"] "? Stress"
+  46.1 s  round 2  line    Stress is a surprise: 1 to 4, turned over when you drive.   [0.8 s]
+  46.9 s  round 2  TAP     #hand .cd[data-i="1"] "2"
+  46.9 s  round 2  line    Press Ready: safe through the corner.   [2.6 s]
+  46.9 s  round 2  mat     Ready
+  46.9 s  round 2  road    Limit 7, about 5: fine
+  49.5 s  round 2  TAP     #goB "Ready"
+  49.5 s  round 2  line    The car in front drives first.   [2.8 s]
+  52.3 s  round 2  line    You play 1 (Stress) + 2: speed 3.   [2.8 s]
+  55.0 s  round 2  line    Corner 7 at speed 3: no heat.   [1.8 s]
+  55.0 s  round 2  road    Limit 7, speed 3: fine
+  56.8 s  round 2  line    Road ahead: tap low cards to swap them.   [2.1 s]
+  56.8 s  round 2  mat     Keep all
+  58.4 s  round 2  TAP     #discB "Keep all"
+  58.9 s  round 2  line    You draw 2 cards.   [1.0 s]
+  59.9 s  round 2  line    Pia plays 1 + 2 + 4: speed 7.   [3.1 s]
+  59.9 s  round 2  road    Pia
+  63.0 s  round 2  line    Pia passes you with speed 7.   [1.6 s]
+  64.6 s  round 2  line    Juno plays 2 + 4: speed 6.   [3.4 s]
+  68.0 s  round 2  line    Dax plays 3 + 3 + 3: speed 9.   [3.1 s]
+  71.1 s  round 2  line    Dax is last: 1 further.   [3.2 s]
+  74.3 s  round 3  line    Choose a gear, lay that many cards.   [0.8 s]
+  74.3 s  round 3  road    Limit 3, 19 spaces ahead
+  75.1 s  round 3  TAP     #gears .gb.g3 "3"
+  75.2 s  round 3  line    Gear 3: lay 3 cards.   [0.8 s]
+  75.9 s  round 3  TAP     #hand .cd[data-i="1"] "? Stress"
+  76.0 s  round 3  line    Stress is a surprise: 1 to 4, turned over when you drive.   [1.6 s]
+  76.7 s  round 3  TAP     #hand .cd[data-i="2"] "? Stress"
+  77.5 s  round 3  TAP     #hand .cd[data-i="3"] "? Stress"
+  77.5 s  round 3  line    Press Ready: you stop before the corner.   [2.6 s]
+  77.5 s  round 3  mat     Ready
+  77.5 s  round 3  road    11 spaces to the corner
+  80.1 s  round 3  TAP     #goB "Ready"
+  80.2 s  round 3  line    The car in front drives first.   [1.6 s]
+  81.7 s  round 3  line    Pia plays 1 + 3 + 3: speed 7.   [5.3 s]
+  87.0 s  round 3  line    You play 2 (Stress) + 3 (Stress) + 2 (Stress): speed 7.   [4.2 s]
+  91.2 s  round 3  line    Road ahead: tap low cards to swap them.   [2.1 s]
+  91.2 s  round 3  mat     Keep all
+  92.7 s  round 3  TAP     #discB "Keep all"
+  93.3 s  round 3  line    You draw 3 cards.   [1.3 s]
+  94.5 s  round 3  line    Juno plays 5 + 4: speed 9.   [2.9 s]
+  94.5 s  round 3  road    Juno
+  97.4 s  round 3  line    Juno cools 1 heat.   [1.0 s]
+  98.4 s  round 3  line    Juno is beside you: slipstream, 2 further.   [1.9 s]
+ 100.3 s  round 3  line    Juno passes you with speed 9.   [1.6 s]
+ 101.8 s  round 3  line    Dax plays 1 + 1 + 4: speed 6.   [3.1 s]
+ 105.0 s  round 3  line    Dax cools 1 heat.   [1.0 s]
+ 106.0 s  round 3  line    Dax is last: 1 further.   [2.6 s]
+ 108.6 s  round 4  line    You are past the first corner!   [1.6 s]
+ 108.6 s  round 4  sheet   You are past the first corner You are 3rd of 4. You spun on the way: the corner cost more heat than you had. Your engine is empty: stay within the limits. Gear 1 or 2 puts the Heat card in your hand back. Drive on
+ 110.3 s  round 4  PICTURE part

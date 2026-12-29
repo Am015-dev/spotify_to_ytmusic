@@ -1,7 +1,7 @@
-# Open after NR-LIVE-3 (29 Dec): words of the judges | tried | next way
+# Open after NR-LIVE-4 (29 Dec): words of the judges | tried | next way
 1. TICKED no lit sign where foes fly: letters over the road gone, walkway dark, calm rain air from 58 m on; foes easier in the new street 12 of 12. Rest: point 18
 2. TICKED red kept for danger: red and pink of the street turn amber or violet, on signs, walls, wet road and my ship (KEEP in `avenue-game.js`)
-3. OPEN wreck: now twice as large, wings thrown out of the fire, less smoke, wings are seen; new word "checkered cardboard" | size, speed, smoke | burnt metal instead of the small plates in the paint, torn edges, bent skin
+3. HALF wreck: was seen for two pictures only (hidden to .30 s, gone at .34 s); now to .75 s, burnt steel without plates of paint; no judge asked yet | size, speed, smoke, plates | torn edges, bent skin
 4. OPEN "big gold ring with two yellow tubes. Pickup or foe?" | nothing | pick-up shape, NR-FOES
 5. TICKED by own look: dark ground under the laptop numbers (parts/render/diet.js, hudL); no judge asked
 6. OPEN "awnings stiff as sheet" | real ribs and sag before | more pieces a rib, slow wind
@@ -12,12 +12,16 @@
 11. TICKED brick flooded with red: light on walls capped; relief of that front .114 -> .146
 12. TICKED road dark and wet, lamps mirrored; no judge calls it flat or dry any more except once "flat and dull" (judge 9)
 13. TICKED a second piece of street (done by NR-STREET, five pieces)
-14. OPEN no phone measured | nothing | the owner's phone with `&fps=1`
+14. OPEN no phone measured | software only, network and processor slowed: starts as fast as the old street (REPORT-4.md) | the owner's phone with `&fps=1`: seconds until the street changes, pictures a second after it
 15. TICKED by taking it away: thin ring in a steel frame still lost 0 of 3, the gate is gone
 16. OPEN harbour: lattice legs, weathered steel, houses on the right side; boats and water not judged in the last round | - | look at it from the flight at about 8 s
 17. TICKED the flight starts in the street of signs, past its walkway
-18. NEW lit train and railway bridge at the height where foes fly (9 s, 23 s): foes harder to see there than in the old street | nothing | deck 8 m higher or windows dark while foes are near
-19. NEW near cars are blobs of light, yellow ones as bright as hit sparks | less blur not tried | smaller halos under 40 m, fewer yellow cars
-20. NEW bridges "plain slabs", hard horizontal edge on the far road at 27 s behind the gold ring | nothing | ribs, lamps, cables; find which quad ends there
-21. NEW walls at the building site and beside the harbour nearly black at 5 and 12 s | nothing | work lamps, lit nets
-22. NEW my ship "pasted on, tint jumps between frames" | two fifths white in the sign light | slower change of the tint, lamp light from the road below
+18. TICKED by own look: train windows and bridge lamps dark in the flight (draw.js, dim); walls from 28 m on calmer; foes easier in the new street 2, equal 1, old 1 of 4 (judge 3)
+19. HALF near cars: halos and pools smaller close by, one taxi in 13; still "smeared toy blocks" (three judges) | light only | glass and wheels in the car picture, blur less for what is near: another model, not other numbers
+20. OPEN bridges "flat dark bars" (three judges); lamps darkened on purpose for 18 | nothing on the shape | piers, ribs, cables; find which quad ends at 27 s
+21. TICKED by own look: walls beside the road lifted out of black up to 34 m; no judge named black walls any more, new words "flat boxes, signs are stickers"
+22. OPEN my ship "pasted on, noisy purple crust" (three judges, worst fault) | colour glides within a second, darker, one side light one side dark; strong edge light tried and taken out (pale, pink) | not light any more: calmer surface, larger clean panels, gloss (avenue-real.js R.SHIP, plated-ships.js)
+23. NEW pavements "grey mush", no kerb, people, shopfronts (three judges); darkened, stones fade out far away | surface only | kerb, lit shop doors, people
+24. NEW signs light neither wall nor wet road (three judges) | nothing | long broken reflections of the near signs; needs light baked anew for the walls
+25. NEW both streets lie on the card at once: about 40 MB of surfaces more on a phone, counted, not measured on one | nothing | let the light street go after a minute without trouble
+26. NEW 4.65 MB of the street on foot (scan-ground) come before the first shot of the flight, in both skies | nothing | load them when the flight is under way
