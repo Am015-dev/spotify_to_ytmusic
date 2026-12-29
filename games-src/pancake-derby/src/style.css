@@ -157,3 +157,5 @@ body:has(#win:not([hidden])) #dock{visibility:hidden}
 @media(min-aspect-ratio:5/4){#win{place-items:center end;padding-right:20px}.wb{width:min(100%,520px)}}
 #seats .tok s.n4 .f{width:22px;height:22px}
 #dock .slip em{font-style:normal;font-size:13px;line-height:1;margin-top:-4px}#dock .slip .v{font-size:23px}#dock .slip .f{height:44px}
+@media(min-aspect-ratio:5/4){[data-look] #seats:not(.many) .tok:first-child{flex:1.5}}
+.to{white-space:pre-line;line-height:1.05}
