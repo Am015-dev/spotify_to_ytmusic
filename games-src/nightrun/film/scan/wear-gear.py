@@ -131,6 +131,15 @@ def round_(T, c, y0, y1, a0, a1, far=.4, r0=.09):
         a = math.radians(a0 + (a1 - a0) * (u + 1) / 2); d = V((math.cos(a), 0, math.sin(a))); o = V((c[0], y0 + (y1 - y0) * (v + 1) / 2, c[1])); h = T.ray_cast(o + d * far, -d)[0]
         return (h if h is not None and (h - o).length < far * .9 else o + d * r0), d
     return at
+def drape(at, nu, nv, shut=False, n=14):
+    """cloth does not follow every hollow of the face: it hangs from what stands out and is even between"""
+    H = [[at(2 * i / nu - 1, 2 * k / nv - 1) for k in range(nv + 1)] for i in range(nu + 1)]; O = np.array([[np.array(h) for h, d in r] for r in H]); D = np.array([[np.array(d) for h, d in r] for r in H]); c = O.mean((0, 1)); R = ((O - c) * D).sum(2); R0 = R; B = O - D * R[..., None]
+    for _ in range(n):
+        E = np.concatenate([R[-2:-1], R, R[1:2]]) if shut else np.pad(R, ((1, 1), (0, 0)), 'edge'); W = np.pad(R, ((0, 0), (1, 1)), 'edge'); m = (E[:-2] + E[2:] + W[:, :-2] + W[:, 2:]) / 4; R = np.maximum(m, R0)
+    return lambda u, v: (lambda i, k: (V(B[i, k] + D[i, k] * R[i, k]), V(D[i, k])))(round((u + 1) * nu / 2), round((v + 1) * nv / 2))
+def swag(f, k, sag, hem=.004, turn=0.):
+    """folds that sag between the two ends, uneven, and a sewn hem"""
+    return lambda u, v: k * (.5 + .5 * math.sin(f * v + sag * (u * u if not turn else math.sin(math.pi * u * turn)) + 2.6 * noise.noise(V((u * 2.3, v * 1.1, f))))) ** 1.6 * (.55 + .45 * noise.noise(V((u * 4, v * 2, 3)))) + hem * (abs(v) > .80)
 def front(T, c, w, hgt, back=1):
     def at(u, v): h, n = T.ray_cast(V((.5 * back, c[0] + hgt * v, c[1] + w * u * (1 - .15 * v * v))), V((-back, 0, 0)))[:2]; return (h if h is not None else T.find_nearest(V((.1 * back, c[0] + hgt * v, c[1] + w * u)))[0]), V((back, 0, 0))
     return at
@@ -139,7 +148,7 @@ if who in ('grunt', 'gunner', 'guard'):
     arm = V((0, -.766, .643)); S0 = V((0, 1.42, float(np.percentile(P[(own == 3) & (P[:, 1] > 1.36), 2], 50))))
 if who in ('grunt', 'gunner'):
     # the collar stands up and is a little open in front; a hem of ribbed cloth
-    shell(round_(ALL, (ncx, 0), 1.505, 1.565 if who == 'gunner' else 1.550, 28, 332, .25), 34, 5, 4, 'coat', UP, .020, .003, False, .010, fold(5, .004))
+    shell(drape(round_(ALL, (ncx, 0), 1.500, 1.562 if who == 'gunner' else 1.550, 28, 332, .25), 40, 6), 40, 6, 4, 'coat', UP, .017, .002, False, .008, lambda u, v: .004 * (v > .6) + .004 * noise.noise(V((u * 3, v, 5))))
     y = float(np.percentile(P[(own == 0) & (P[:, 1] > .8), 1], 50)); shell(round_(BODY, (0, 0), 1.00, 1.045, 0, 360), 32, 3, 6, 'strap', [(0, 1.)], .010, .004, True, .002, lambda u, v: .003 * math.sin(u * 150))
     for s, U_ in ((1, 3), (-1, 6)):   # a patch on each shoulder
         ax = V((arm.x, arm.y, arm.z * s)); out = V((0, .643, .766 * s)); c = V((S0.x, S0.y, S0.z * s)) + ax * .085; ARM = tree(tri(own == U_)); h = ARM.ray_cast(c + out * .3, -out)[0] or c + out * .06; R = Matrix((ax.cross(out), ax, out)).transposed().to_4x4()
@@ -149,8 +158,8 @@ if who in ('grunt', 'gunner'):
 c = V((EY[0] - .085, EY[1] + .035, 0))
 # no caps: shells laid over the skull were a cone and a swollen beret to every judge; bat man and second gunman wear their own scanned hair
 if who == 'gunner':   # scarf over nose and mouth, band, goggles on the brow, his own scanned hair
-    if not G2: MASK = round_(HEAD, (EY[0] - .085, 0), EY[1] - .125, EY[1] - .026, -118, 118, .3); shell(MASK, 26, 8, 1, 'coat', [(2, 1.)], .008, .004, False, .001, fold(6, .008))
-    shell(round_(ALL, (ncx, 0), 1.500, 1.550, 0, 360, .25), 26, 5, 1, 'coat', [(1, .5), (2, .5)], .008, .014, True, .002, fold(7, .016))
+    if not G2: MASK = round_(HEAD, (EY[0] - .085, 0), EY[1] - .125, EY[1] - .026, -118, 118, .3); shell(drape(MASK, 44, 16), 44, 16, 1, 'coat', [(2, 1.)], .007, .001, False, .001, swag(10., .0085, 3.4))
+    shell(drape(round_(ALL, (ncx, 0), 1.490, 1.552, 0, 360, .25), 44, 10, True), 44, 10, 1, 'coat', [(1, .5), (2, .5)], .008, .008, True, .002, swag(8., .013, 1.8, .003, 1.))
     if G2:   # the scarf hangs down in front; the coat: two halves to the knee, open in front and behind, each goes with its leg
         for s in (1, -1):
             ribbon(path([(ncx + .07, 1.50, .035 * s), (.16, 1.40, .052 * s), (.16, 1.25, .060 * s), (.15, 1.13 + .05 * s, .055 * s)], 6), .028, .005, 1, 'coat', UP, BODY, .016)

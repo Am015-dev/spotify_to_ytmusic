@@ -75,5 +75,8 @@ body[data-mode=title] #desk:before{display:none}body[data-mode=title] #top{visib
 @media(min-height:721px){#order{top:-14px;height:44px;gap:2px}#order i{flex-basis:28px;height:40px;grid-template-rows:20px 20px}#order img{display:block;width:27px;height:27px;margin-top:-5px;object-fit:contain}#order u{height:19px}#order svg{width:17px;height:17px}#order .past{height:20px;flex-basis:12px;grid-template-rows:20px}#order .past img{display:none}#order .past u{height:20px}#order .past svg{width:11px}#order .on{scale:1.14}}
 #order .new{animation:new .5s 2 alternate}@keyframes new{to{translate:0 -5px;box-shadow:0 0 0 2px #ffd24a}}
 @media(min-width:900px) and (min-height:721px){#order{top:-10px;height:48px}#order i{flex-basis:34px;height:44px}}
-#order img{object-fit:cover;object-position:50% 12%}@media(max-width:899px) and (max-height:720px){.q{--h:calc(var(--k)*.92)}.q0{--h:var(--k)}.q>em{font-size:11px;line-height:14px;padding:0 5px;top:-8px}.q .card b{font-size:12px}}
+#order img{object-fit:cover;object-position:50% 12%}@media(max-width:899px) and (max-height:720px){.q{--h:calc(var(--k)*.92)}.q0{--h:var(--k)}.q>em{font-size:12px;line-height:14px;padding:0 4px;top:-9px;letter-spacing:-.3px}.q .card b{font-size:12px}}
 #marks.cutting .you{opacity:0}   /* the large head needs the sky */
+#hand:has(>.card:nth-child(6)) .card b{left:2px;right:2px;letter-spacing:-.3px}   /* a full hand: "Whistle" was cut */
+.then{position:absolute;font-size:13px;line-height:1;padding:4px 7px;border-radius:9px;color:#fff;background:#d62f26b0;border:1.5px dashed #fff3d6;white-space:nowrap}@media(min-width:900px){.then{font-size:17px}}#marks.asking .then{display:none}   /* where I shall stand after my plans */
+.news{animation:paper .55s cubic-bezier(.2,.8,.3,1) both}@keyframes paper{from{transform:rotate(-720deg) scale(.05)}to{transform:none}}   /* the front page spins in */
