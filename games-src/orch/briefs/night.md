@@ -194,3 +194,9 @@ Newest OPEN.md under `xw/proof` (or where round 3 put it), from the top; newcome
 `overdrive-film/next/proof/hunt/OPEN-drivers.md` a by the mirror strip at the upper edge in the last kilometre (phone: does not touch the numbers), b (one rival, one name until the line), c, d (turns back at most 1 per 10 s, worst rival 1.5), e, f. Owner: "drivers drive like drunk".
 ## PART REDLINE-7 (redline-rally, page redline-near only)
 `redline-rally/proof/live/OPEN.md` 41 (at most 10 s from Ready to my next choice in the first rounds: rivals move together, one line), 34, 35, 39, 40, 42, 43, 44, 45, 36. Rules unchanged.
+
+# Fifteenth set, 07:40 UTC. Same rules as before.
+## PART OD-FUN (overdrive-film/next, source files only)
+The look rests on the circuits (3 of 10 four times: more tuning does not lift it). Owner: "races are not fun at all compared to similar games", "I can win without clicking anything". One circuit (nord), first race of a new player: what does the thumb do in every second, and why? Measure with the robots: doing nothing, gas only, steering without boost and box, everything: places and time gaps; doing nothing must be last, gas only in the last two, each skill (line, slide, jump, box, slipstream) worth at least 1.5 s a lap and SEEN on the screen the moment it pays. Then a fresh judge plays by strips of 8: "what do I do now, what did it bring?". Repair what fails, roll out to all circuits, all robots again. Then the open points of `proof/game/OPEN.md` that a player notices (buttons, what a sign means), not surfaces. Report `proof/game/REPORT-fun.md`.
+## PART DOME-7 (dome-sweet-dome, test page only)
+`dome-sweet-dome/proof/faults/OPEN.md` from the top. Newcomers as in the eighth set.
