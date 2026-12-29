@@ -42,6 +42,7 @@ const BOT = (o) => {
     let c = BM ? BM.cost(cx, cy) : 0, dtp = .14 + (S.age || 0);
     // the volleys of ?shots=2 fly straight and hit the whole drawn hull (60 to each side, volley.js PLAN): a line that will cross it within 1.1 s is left, as whoever sees his own wings does
     for (const b of S.eb) if (b[4]) { const px = b[0] + b[2] * dtp, py = b[1] + b[3] * dtp; if (b[2] > -20) continue; let m = 1e9, u0 = 9; for (const k of [35, 0, -35]) { const u = (px - cx - k) / -b[2]; if (u < -.12 + 75 / b[2] || u > 1.6) continue;   /* its body is 62 long and still hits */ u0 = Math.min(u0, u); m = Math.min(m, Math.abs(py + b[3] * u - cy)); } if (m < 78) c += (78 - m) * (u0 < .5 ? 100 : u0 < 1 ? 60 : 25); }
+    if (gates && window.CTR) for (const w of CTR.walls) { if (!w.gap || w.x < cx - 20 || w.warn > .3 || (w.x - cx) / w.v > 1.1) continue; const e = Math.abs(cy - w.gap.y) - (w.gap.h / 2 - 16); if (e > 0) c += 400 + e * 60; }   // the gap of a laser wall, as story-sim SEE=1
     // the rule of a boss's arena, drawn since 29 Dec: out of the barrier and the columns, into the ring
     { const o = gates && m.G.boss, q = o && o.bp, a = q && q.arS, t = m.G.t; if (a) { if (q.ar === 'slab' && a.on - t < .9 && t < a.off) { const d = a.top ? cy - a.h : 540 - a.h - cy; if (d < 25) c += (25 - d) * 60; } if (q.ar === 'grid' && a.c && a.on - t < .9 && t < a.off) for (const x of a.c) { const d = Math.abs(cx - x); if (d < 34) c += (34 - d) * 120; } if (q.ar === 'zone' && a.r) { const d = Math.hypot(cx - a.cx, cy - a.cy) - a.r + 25; if (d > 0) c += d * 60; } if (q.ar === 'ghost' && a.gx != null) { const d = Math.hypot(cx - a.gx, cy - a.gy); if (d < 60) c += (60 - d) * 80; } } }
     for (const b of S.eb) { if (b[4]) continue; if (look && (b.x - S.px > look || b.x - S.px < -120)) continue; const px = b[0] + b[2] * dtp, py = b[1] + b[3] * dtp, d = Math.hypot(px - cx, py - cy); if (d < 70) c += (70 - d) * (70 - d) * (d < 26 ? 30 : 1); }
@@ -96,7 +97,8 @@ const BOT = (o) => {
     if (G.t < blindUntil) { bx = P.x; by = P.y; }
     const near = S.eb.some(b => Math.hypot(b[0] + b[2] * .08 - S.px, b[1] + b[3] * .08 - S.py) < 30 && b[0] - S.px < H.look);
     let cnt = 0; for (const b of G.eb) if (Math.hypot(b.x - P.x, b.y - P.y) < H.empR) cnt++;
-    return { bx: bx + nx, by: by + ny, dash: gDash || near && P.dashCd <= 0 && G.t > blindUntil && rnd() < H.dash * .5, emp: gEmp || P.emp > 0 && cnt >= H.emp };
+    const wl = gates && P.dashCd <= 0 && window.CTR && CTR.walls.some(w => !w.gap && w.warn <= 0 && w.x > P.x && (w.x - P.x) / w.v < .12);   // a wall without a gap: dash through
+    return { bx: bx + nx, by: by + ny, dash: gDash || wl || near && P.dashCd <= 0 && G.t > blindUntil && rnd() < H.dash * .5, emp: gEmp || P.emp > 0 && cnt >= H.emp };
   };
   const CF = { t: 0, push: 0, live: 0, livePush: 0, c: {}, cp: {} };
   const human = bot === 'human', rec = new Map(); let i = 0, lastBeat = -1, tapAt = -1, d = null, cleared = false; const dt = 1 / 60;
