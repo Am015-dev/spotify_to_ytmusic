@@ -1,21 +1,20 @@
-# Open after 29 Dec 05:05 (start here; second round: REPORT-2.md)
+# Open after 29 Dec 06:05 (start here; third round: REPORT-3.md)
 ## Look and movement, NOT PASSED
-1. **Look 3 of 10** (one fresh judge, before the redder beetles): "blocky toy figures, one rust texture over everything, soft smeared floor, weak shadows under the feet".
-   Tried: everything of the first round, then all four suits, cart and heart new from Blender (true bevels, lapped plates, packs, straps, small flat keys).
-   Next way: one own baked surface map per suit (dents, scratches, dirt where it gathers) instead of the shared tin of `tin()` in `src/night-glsl.js`; three clearly different materials; dark contact under each boot (`uOcc`); sharper floor. Pieces: `tools/suits-blender.py`.
-2. **Weight of the push: 4, 3, 3 of 10** (three fresh judges). "The cart shows no resistance", "body upright with feet together while the cart is a space ahead".
-   Tried: springs for cage and wings, hands on a rail, hold after the stop, deep lean before the start, late start of the cart, steps timed to the load, big swing (reads as rubber), small swing (reads as rigid; now in between, not judged).
-   Next way, not other numbers: a recorded human push (free licence) on the bones of `N.PIV`, arms with an elbow (the arm is one stiff piece now), two driving steps for one space. Strip: `tools/live-strip.js`.
+1. **Look 5 of 10** (one fresh judge; before 3): "same body and stance, pillow-like armour, even scratches, tube limbs, no driver". Tried: Blender shapes, own baked map for each suit with three materials (`tools/suits-blender.py`, `skin()` in `src/night-glsl.js`).
+   Next way: other bodies and stances for each suit (limbs are shared now), flat hard plates, wear only where hands and ground touch. Beetles and cart still use the shared tin. Floor and contact under the boots: not touched.
+2. **Push 5 of 10** (one judge; before 3). Tried: springs, lean, late start, then the CC0 clip with braced feet. Its end was changed after the judge, not judged. Next: elbow in the arm; a hard camera jump at the start of the push.
 ## Understanding
-3. First pick: names are there, what a card does stands there only after a touch. Judge: "picks blind". Next way: its reach drawn in the yard when touched, one suggested card in round 1.
-4. Nothing shows by itself where my line will take me; "Show my line" is overlooked.
-5. A beetle on the goal: the goal is seen now (four lamps), but not that the heart may run over the beetle and loses 1.
+3. The target drawn one space ahead lies behind my own suit, "You" covers the next one. Next way: name and picture move aside while a card is touched.
+4. The dotted way shows the cards already in the line, not the one in my hand; nothing says so. Next way: show the way with the card in the touched slot. Unclear too: what happens where the way ends on a beetle.
+5. Goal: heart number, beetle, posts and words pile up when the heart stands before it.
 6. Drains and oil are named only in rounds 1 and 2.
-7. While slotting: "level 2", "replaces" lie over the card pictures; partner rows, card, bin and slots at once.
-8. A partner is cut by the right edge in the wide view. The bitten suit hardly reacts.
-9. Top bar: the gear and its five bars have no name.
-## Found by the robot, about 1 run in 4, each once
-10. `qa/hunt.cjs`: the name "You" on the number 1 of a lit space (m2-small, SEED=2000); the heart's number on the word "Beetles" of the step bar during "Show my line" (m1, SEED=6000).
-11. The slot press without an answer ("52replaces", mission 3) did not come back in 9 other games. Found and repaired beside it: a second wrong press repeated the same words and nothing moved. Whether that was the same case is not proved.
+7. While slotting: "level 2", "replaces" lie over the card pictures; partner rows, card, bin and slots at once ("Where do I touch?").
+8. My suit hides the goal in the bite picture, the flash hides what I hit; no picture says how many fell.
+9. Top bar: the gear and its five bars have no name; "×2" on a card and "You −1" are not understood.
+10. Far beetles in round 1 are small and merge with their drain rings: 5 of 8 hard to see (`tools/live-bugs.js`).
+## Found by the robot
+11. Heart's number on the word "Beetles" of the step bar during "Show my line" (m1, SEED=6000), seen before the last changes.
+12. The slot press without an answer (mission 3, "52replaces") did not come back.
+13. SEED=6000: "×2" on the words of a card (m3); a "1" outside the picture after Lock in (m5 on the laptop), cause not looked into; one press without an answer (practice, slot 4).
 ## Not measured
-12. Speed and loading on a real phone. The look file grew from 0.9 to 2.1 MB, the figures from about 11 to 23 thousand triangles each.
+14. Speed and loading on a real phone. The look file is 3.7 MB (2.1 before).
