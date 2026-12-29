@@ -96,6 +96,7 @@ reviews while assistants, free actions and an aim were missing. Work in the orde
 | M65 | An odd test picture (own address `?sky=avenue`, page opened from a file: black ship) was taken for the game; judges marked it down for hours | Test the address the owner opens, over http. A strange picture: first ask which address made it |
 | M66 | The coordinator's own chat grew to 634,000 tokens (rule: 100,000); every small step read all of it again, and long lists of sessions were fetched each round | At 100k: HANDOFF.md, fresh session. Lists of sessions with a small limit; results of tools cut to what is needed |
 | M67 | 29 Dec 12:35: "Why I need to repeat the same shit again? Use workers and you coordinate. Use the playbook". The fault he had named twice ("spaghetti") was handed in NOT PASSED twice and still went online with the next publishing; the report to him named it nowhere. The coordinator checked wins and errors, not HIS list, and then began to repair by hand | Before every publishing: each fault he ever named for this game gets one line "gone / still there" by a check or a strip of pictures, FIRST in the report. A fault of his that is still there gets a worker with another way at once (6.16.2). The coordinator writes the job and looks at the result, it does not repair |
+| M68 | 29 Dec 13:42: "No you have to use judge and you do the work". After two rounds not passed the coordinator wanted to hand him a test page so that HE decides | He is not the tester. A fresh judge decides on strips, without our reports; what the judge names is the next job. He gets a game when the judge says yes, or one line why it is stuck. This replaces "two rounds, then he plays" (6.16.3) for a fault he named himself: three rounds with a judge, each another way; the cap on workers and dollars stays |
 
 ## BEFORE I ANSWER (22 Dec; for the coordinator and every worker report)
 One cause behind all false answers: an old note was repeated as if it had just been checked. So:
@@ -468,7 +469,7 @@ The coordinator cannot give a running worker a new order: the brief must be righ
 ### 6.16 Cost (owner, 29 Dec 09:00; replaces M54, M58, 6.8 and 6.14 point 2 where they say "fill up" or "start the next at once")
 1. **At most 3 workers at a time, one game at a time**, until the owner names another number for a named job. 3 is a cap, no target. No worker starts by itself when another ends.
 2. A round starts only for a fault the OWNER named or one that stops play (cannot win, freezes, cannot read). Marks of judges start nothing.
-3. **Two rounds a game, then he plays.** Not better after two: stop, tell him in one line, wait for his word on this game.
+3. (For faults HE named: M68, a judge decides, not he.) **Two rounds a game, then he plays.** Not better after two: stop, tell him in one line, wait for his word on this game.
 4. Model by work: HAIKU for tests, lists, copies, pictures; SONNET for a described repair; OPUS only for open design or after a failed SONNET. Never one model for all.
 5. One judge a round, with at most 8 pictures. No chains of newcomers.
 6. No rounds at night and no timers that start work, unless he orders it for that night with a limit (workers or dollars). At the limit: stop.
