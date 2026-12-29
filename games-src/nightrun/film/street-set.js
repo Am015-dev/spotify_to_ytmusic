@@ -1,43 +1,69 @@
 // The clean stage of the street on foot: ?shot=1 (with street=new&sky=avenue). Big calm shapes in TWO colours a stretch, one warm light, haze between the depths.
 //   It puts its own build(), car() and shaders in the place of avenue-street-world.js and avenue-street-glsl.js; loaded after both, before avenue-street.js. Without shot=1 nothing changes.
 // a box is the same 20 numbers as there, but its colour is [value 0..1, share of the warm colour 0..1, 0]: the two colours themselves come from STRETCH, for every point by its stretch.
-// kinds here: 0 thing, 1 house (p0 = 1: dark panes on a wide grid), 2 lit window, 3 sign, 4 lamp, 5 shutter, 11 far house (p0 share lit)
+// kinds here: 0 thing, 1 house (p0 = 1: dark panes on a wide grid), 2 lit window (p0 = 1: a shop with depth, 2: the gap under a shutter), 3 sign, 4 lamp, 5 shutter, 6 soft shade under a ledge, 7 kerb stones, 8 boards of a gate, 11 far house (p0 share lit)
 (function(){
 const Q=new URLSearchParams(location.search);if(Q.get('shot')!=='1'||Q.get('street')!=='new'||Q.get('sky')!=='avenue')return;
-const PL0=STREETPLACE,GS=STREETGLSL,{HW,FP,BK,FK,LANE,WORDS}=PL0;
+const PL0=STREETPLACE,GS=STREETGLSL,{BK,FK,LANE,WORDS}=PL0,HW=-11.4,FP=-8.6;   // the houses stand nearer than in the old street: one reads their doors
 // one line a stretch: cold, warm, haze (linear light), at most two words
 const STRETCH=[
  {co:[.10,.36,1.0],wa:[1,.42,.08],hz:[.010,.050,.130],w:['HOTEL','BAR']},
- {co:[.17,.20,.40],wa:[1,.13,.05],hz:[.085,.008,.012],w:['GARAGE']},
+ {co:[.07,.17,.62],wa:[1,.13,.05],hz:[.010,.016,.062],w:['GARAGE']},
  {co:[.16,.22,1.0],wa:[1,.16,.46],hz:[.030,.030,.140],w:['KINO','RADIO']},
- {co:[.50,.20,.07],wa:[1,.50,.10],hz:[.120,.045,.010],w:['NUDELN']},
+ {co:[.52,.15,.03],wa:[1,.50,.08],hz:[.105,.034,.006],w:['NUDELN']},
  {co:[.05,.62,.55],wa:[.86,1,.80],hz:[.008,.085,.075],w:['APOTHEKE']},
- {co:[.09,.44,.22],wa:[.90,1,.78],hz:[.010,.060,.030],w:['STATION','GLEIS 4']}];
+ {co:[.015,.36,.22],wa:[.74,1,.40],hz:[.004,.060,.034],w:['STATION','GLEIS 4']}];
 const mix=(a,b,k)=>a+(b-a)*k,mx=(a,b,k)=>a.map((v,i)=>mix(v,b[i],k)),clamp=(v,a,b)=>v<a?a:v>b?b:v;
-let PP=[0],FIRE=null;
-const at=x=>{let i=0;PP.forEach((p,k)=>{if(x>=p)i=k;});const a=STRETCH[i],b=STRETCH[Math.min(i+1,5)],n=PP[i+1],k=n===undefined?0:clamp((x-n+6)/6,0,1);return{co:mx(a.co,b.co,k),wa:mx(a.wa,b.wa,k),hz:mx(a.hz,b.hz,k)};};
+let PP=[0],FIRE=null,BARL=2;
+const at=x=>{let i=0;PP.forEach((p,k)=>{if(x>=p)i=k;});const a=STRETCH[i],b=STRETCH[Math.min(i+1,5)],n=PP[i+1],k=n===undefined?0:clamp((x-n+4)/4,0,1),q=1+2.4*k*(1-k),m=(u,v)=>{const c=mx(u,v,k),l=(c[0]+c[1]+c[2])/3;return c.map(w=>Math.max(0,l+(w-l)*q));};return{co:m(a.co,b.co),wa:m(a.wa,b.wa),hz:m(a.hz,b.hz)};};   // on the way from one pair to the next it never turns grey
 // called once a picture: all light, haze and signs take their two colours from here; the fire is drawn here too
 function light(U,cx,spr){const c=at(cx);U.CO=c.co;U.WA=c.wa;U.HZ=c.hz;U.TINT=c.co.map(v=>v*.8+.06);U.AM=c.co.map(v=>v*.085+.012);U.KC=c.co.map((v,i)=>mix(v*.75+.25,c.wa[i]*.8+.2,.26)*2.0);
  if(FIRE&&Math.abs(FIRE.x-cx)<40){const T=U.T,f=FIRE,fr=x=>x-Math.floor(x);
-  for(let i=0;i<12;i++){const u=fr(T*.16+i/12);spr([f.x+u*u*2.6+.2*Math.sin(i*3+T),f.y+1.5+u*6.5,f.z-.3],0,.55+u*2.0,[.020+.10*(1-u)*(1-u),.012+.03*(1-u)*(1-u),.014],2,.3+i*.11);}
-  for(let i=0;i<9;i++){const q=(i-4)/4,H=(2.5-1.5*Math.abs(q))*(.75+.25*Math.sin(T*(5+i%3)+i*2.1)),x0=f.x+q*1.0,z=f.z+(i%3-1)*.35;for(let k=0;k<7;k++){const u=k/6,w=(.40-.10*Math.abs(q))*Math.pow(1-u,.8)+.05;spr([x0*1+(f.x-x0)*.35*u+.16*u*Math.sin(T*8-u*5+i*1.7),f.y-.15+H*u,z],0,w*1.5,[2.3*(1-.5*u),1.0*(1-u)*(1-u)+.04,.34*Math.pow(1-u,4)],0);}}   // nine tongues, each seven soft lights that get smaller
-  for(let i=0;i<12;i++){const u=fr(T*.55+i*.377),x=f.x+(fr(i*.53)-.5)*1.4+u*u*1.8+.15*Math.sin(T*5+i),y=f.y+.5+u*3.2;spr([x,y,f.z],[x+.05,y+.09,f.z],.012,[5*(1-u),1.8*(1-u),.3*(1-u)],1);}
-  spr([f.x,f.y+.6,f.z+.3],0,3.4,[.30,.105,.02].map(v=>v*(.9+.1*Math.sin(T*13)+.08*Math.sin(T*29))),0);}}
+  // one marched volume of flame and smoke (sprite 6), a small one in the cabin; the lamp of the fire flickers with it
+  const fl=.80+.13*Math.sin(T*9.1)+.10*Math.sin(T*14.7+1)+.07*Math.sin(T*23+2);U.LP=U.LP.slice();for(let i=0;i<U.LP.length;i+=4)if(Math.abs(U.LP[i]-f.lx)<.01&&U.LP[i+2]>-9&&U.LP[i+3]>0){U.LP[i+3]*=fl;U.LP[i]+=.16*Math.sin(T*7.3);U.LP[i+1]+=.14*Math.sin(T*11);}
+  const vol=(x,y,z,k)=>spr([x,y-.35*k,z],[x+1.0*k,y+6.8*k,z],3.7*k,[x,y,z],6,k);vol(f.x,f.y-.18,f.z,1);vol(f.x-1.75,f.y-.32,f.z+.35,.34);
+  for(let i=0;i<46;i++){const h=fr(i*.618),u=fr(T*(.22+.25*h)+i*.377),w=T*(1.7+h)+i*2.4,at=u=>[f.x+(fr(i*.53)-.5)*1.3+u*u*(1.4+1.6*h)+(.10+.35*u)*Math.sin(w+u*7),f.y+.35+u*(2.6+3.0*h),f.z+.55*(fr(i*.77)-.4)+(.08+.5*u)*Math.cos(w*.8+u*6)],a=at(u),b=at(u+.012),k=Math.pow(1-u,1.4)*(.55+.45*Math.sin(T*17+i*5));spr(a,b,.005+.007*h,[9*k,2.6*k,.35*k],1);}
+  spr([f.x,f.y+.9,f.z+.3],0,3.4,[.11,.036,.006].map(v=>v*fl),0);}}
 function build(s,o){let sd=77;const r=()=>{sd=(Math.imul(sd,1664525)+1013904223)>>>0;let v=sd;v^=v>>>15;v=Math.imul(v,0x2c1b3c6d);v^=v>>>12;return(v>>>0)/4294967296;},R=(a,b)=>a+(b-a)*r();
  const out=[],lamps=[],cars=[],P=o.places.map(v=>v/s),L=o.len/s,G=[],E=i=>i<5?P[i+1]:L+26;PP=P;
- const b=(x,y,z,k,sx,sy,sz,v,w=0,g=0,p=[0,0,0,0],ty=0,ro=.7)=>out.push(x,y+sy/2,z,k,sx,sy,sz,r(),v,w,0,g,p[0],p[1]||0,p[2]||0,p[3]||0,ty,0,ro,0);
+ const b=(x,y,z,k,sx,sy,sz,v,w=0,g=0,p=[0,0,0,0],ty=0,ro=.7,tl=0)=>out.push(x,y+sy/2,z,k,sx,sy,sz,r(),v,w,0,g,p[0],p[1]||0,p[2]||0,p[3]||0,ty,tl,ro,0);
  const lamp=(x,y,z,c,p)=>lamps.push({x,y,z,c,p});
  const wa=x=>at(x).wa,co=x=>at(x).co;
- const sign=(x,y,z,w,up)=>{const n=w.length,h=.5,wd=up?h+.12:h*.66*n+.4,ht=up?n*h*.92+.2:h+.1;b(x,y,z,3,wd,ht,.14,.03,1,3.2,[WORDS.indexOf(w),up?1:0,n,0]);b(x,y+ht*.5,z-.35,0,up?.06:wd*.7,.06,.6,.05);lamp(x,y+ht/2,z+.6,wa(x),5);};
- const post=(x,z,d)=>{b(x,0,z,0,.22,.45,.22,.05);b(x,.45,z,0,.10,4.5,.10,.05);b(x,4.9,z+d*.7,0,.08,.08,1.5,.05);b(x,4.80,z+d*1.3,0,.34,.10,.66,.04);b(x,4.76,z+d*1.3,4,.24,.05,.54,1,1,9);lamp(x,4.7,z+d*1.4,wa(x),17);};
- // one house: a calm mass, a plinth, a roof edge, now and then one deep lit window, one warm door
- const pane=(x,y,z,w,h)=>{b(x,y,z+.03,2,w,h,.06,1,1,1.15);for(const q of[-1,1])b(x+q*(w/2+.10),y-.1,z+.14,0,.20,h+.2,.42,.34);b(x,y+h,z+.16,0,w+.4,.22,.46,.36);b(x,y-.22,z+.2,0,w+.5,.20,.56,.46);lamp(x,y+h/2,z+1,wa(x),6);};
- const house=(x0,x1,i,n)=>{const w=x1-x0,x=(x0+x1)/2,set=[0,1.1,.35,.8][n%4],h=[17,25,14,30][(n*3+i)%4]+R(-1,2),z=HW-set,v=[.40,.28,.46,.33][(n+i)%4];b(x,0,z-5,1,w-.05,h,10,v,0,0,[1]);b(x,0,z-4.85,0,w+.02,1.0,10,v*.62);b(x,3.9,z-4.8,0,w+.02,.30,10,v*1.25);b(x,h,z-4.7,0,w+.25,.55,10.2,v*1.2);
-  if(n%2===0)pane(x-w*.2,5.4,z,1.7,2.2);else pane(x+w*.22,8.8,z,1.7,2.2);
-  // the ground floor: a wide lit front one sees people against, or a closed shutter, set deep in a heavy frame
-  {const q=x-w*.16,lit=n%2===0,W2=Math.min(4.6,w*.42);b(q,.55,z+.03,lit?2:5,W2,2.35,.06,lit?1:.34,lit?1:0,lit?.95:0);for(const e of[-1,1])b(q+e*(W2/2+.16),0,z+.22,0,.32,3.0,.55,v*.9);b(q,2.9,z+.28,0,W2+.9,.34,.72,v*1.1);b(q,0,z+.22,0,W2+.3,.55,.5,v*.75);if(lit)for(const e of[-1,1])lamp(q+e*W2*.28,1.6,z+1.1,wa(q),17.5);}
-  if(n%3===0){const d=x+w*.30;b(d,0,z+.03,4,1.25,2.5,.05,1,1,1.5);for(const q of[-1,1])b(d+q*.78,0,z+.2,0,.28,2.75,.5,v*.8);b(d,2.7,z+.45,0,2.1,.16,1.1,v*.9);b(d,0,z+.4,0,1.7,.14,.8,v*1.1);lamp(d,1.6,z+1.2,wa(d),14);}};
- let N=0;const row=(a,e,i)=>{const w=e-a;if(w<2)return;const n=Math.max(1,Math.round(w/13));for(let k=0;k<n;k++)house(a+w*k/n,a+w*(k+1)/n,i,N++);};
+ const sign=(x,y,z,w,up)=>{const n=w.length,h=.5,wd=up?h+.12:h*.66*n+.4,ht=up?n*h*.92+.2:h+.1;z-=.2;b(x,y,z,3,wd,ht,.14,.03,1,3.2,[WORDS.indexOf(w),up?1:0,n,0]);b(x,y+ht*.5,z-.35,0,up?.06:wd*.7,.06,.6,.05);lamp(x,y+ht/2,z+.6,wa(x),5);};
+ const post=(x,z,d)=>{cars.push({x,z,yaw:d>0?0:Math.PI,k:5,c:0});lamp(x,4.7,z+d*1.4,wa(x),17);};
+ // one house: a calm mass with a BUILT ground floor, one of four, seen from the lane: each part stands before the next (wall, frame, sill), so every edge has its light side and its shade
+ const D=.045,ledge=(x,y,z,w,v,d=.5,h=.16)=>{b(x,y,z+d/2-.02,0,w,h,d,v*1.5);b(x,y-.55,z+.015,6,w,.55,.05,v);};
+ const pane=(x,y,z,w,h)=>{b(x,y,z+.03,2,w,h,.06,1,1,1.15);b(x,y,z+.09,0,.07,h,.06,.03);b(x,y+h*.66,z+.09,0,w,.06,.06,.03);for(const q of[-1,1])b(x+q*(w/2+.10),y-.1,z+.14,0,.20,h+.2,.42,.34);b(x,y+h,z+.16,0,w+.4,.22,.46,.36);b(x,y-.22,z+.2,0,w+.5,.20,.56,.46);lamp(x,y+h/2,z+1,wa(x),6);};
+ // a ladder up the front: two landings with rails, a stair between them, the last piece hangs over the pavement
+ const flight=(x,z,d)=>{const w=3.5;for(const y of[4.35,8.05]){b(x,y,z+.5,0,w,.09,1.0,D);for(const h of[.5,.98])b(x,y+h,z+.96,0,w,.05,.05,D);for(let i=0;i<=4;i++)b(x+(i/4-.5)*(w-.06),y+.08,z+.96,0,.05,.92,.05,D);for(const q of[-1,1]){b(x+q*(w/2-.03),y+.95,z+.5,0,.05,.05,.95,D);b(x+q*1.1,y-.42,z+.3,0,.07,.07,.85,D,0,0,undefined,0,.7,-.75);}}
+  const H=3.7,B=2.3,l=Math.hypot(H,B),an=Math.atan2(H,B)*d;for(const q of[.28,.74])b(x,4.42+H/2-.07,z+q,0,.05,.14,l,D,0,0,undefined,Math.PI/2,.7,an);for(let i=1;i<9;i++)b(x-d*(i/9-.5)*B,4.42+H*i/9,z+.51,0,.24,.04,.46,D);
+  const lx=x+d*(w/2-.35);for(const q of[-1,1])b(lx+q*.2,2.35,z+.8,0,.05,2.1,.05,D);for(let i=0;i<6;i++)b(lx,2.45+i*.34,z+.8,0,.4,.04,.04,D);};
+ const pipe=(x,z,h,v)=>{b(x,.35,z+.14,0,.17,h,.17,v);b(x,.1,z+.24,0,.19,.3,.36,v);for(let y=1.6;y<h;y+=2.6)b(x,y,z+.12,0,.3,.09,.26,v*.6);};
+ // a door in its frame: two steps, dark leaf with a small lit pane, light over it on a bracket
+ const door=(x,z,v,lit)=>{b(x,0,z+.45,0,1.9,.16,.9,v*1.35);b(x,.16,z+.3,0,1.6,.15,.6,v*1.5);b(x,.31,z+.04,0,1.1,2.25,.06,.10);b(x,.31,z+.08,0,.05,2.25,.06,.02);for(const q of[-1,1])b(x+q*.68,.16,z+.17,0,.26,2.75,.40,v*1.25);b(x,2.62,z+.03,lit?2:0,1.1,.34,.06,lit?1:.05,lit?1:0,lit?1.1:0);b(x,2.96,z+.3,0,1.9,.18,.66,v*1.45);b(x,1.0,z+.09,0,1.0,.05,.06,.3);
+  b(x,3.42,z+.22,0,.06,.06,.44,D);b(x,3.30,z+.42,0,.34,.12,.30,D);b(x,3.25,z+.42,4,.24,.05,.22,1,1,8);lamp(x,2.9,z+.9,wa(x),13);};
+ const house=(x0,x1,i,n)=>{const w=x1-x0,x=(x0+x1)/2,set=[.25,.9,.4,.7][n%4],h=[17,25,14,30][(n*3+i)%4]+R(-1,2),z=HW-set,v=[.40,.24,.33,.20][(n+i)%4],t=n%4,GF=3.75;
+  b(x,0,z-5,1,w-.05,h,10,v,0,0,[1]);b(x,h,z-4.7,0,w+.25,.55,10.2,v*1.2);
+  ledge(x,GF,z,w-.1,v,.34,.26);for(const q of[-1,1])b(x+q*(w/2-.32),0,z+.10,0,.58,GF,.34,v*1.2);
+  const k0=Math.floor(-w/2/3.3),wins=[];for(let k=k0;k<=-k0;k++){const c=(k+.5)*3.3;if(Math.abs(c)<w/2-1.0)wins.push(x+c);}   // the panes the wall's own drawing has on the first floor get a real sill and a real hood
+  for(const c of wins){b(c,5.25,z+.12,0,1.75,.15,.34,v*1.5);b(c,7.52,z+.12,0,1.7,.18,.34,v*1.3);}
+  if(n%2)pane(x+w*.2,8.7,z,1.7,2.2);
+  if(t===0){   // a shop: low wall, sill, wide glass, heavy board over it, the ribs of an awning without cloth, its door
+   const W2=Math.min(5,w*.46),q=x-w*.13;b(q,0,z+.26,0,W2+.3,.72,.52,v*.7);b(q,.72,z+.34,0,W2+.5,.13,.74,v*1.7);b(q,.85,z+.03,2,W2,2.15,.06,1,1,1.0,[1]);for(const e of[-1/3,0,1/3])if(e)b(q+e*W2,.85,z+.10,0,.09,2.15,.12,.03);b(q,2.42,z+.10,0,W2,.08,.12,.03);
+   for(const e of[-1,1])b(q+e*(W2/2+.22),0,z+.30,0,.44,3.1,.60,v*1.15);b(q,3.0,z+.34,0,W2+1.0,.62,.70,.09);b(q,3.62,z+.36,0,W2+1.1,.10,.80,v*1.5);
+   for(let e=0;e<5;e++)b(q+(e/4-.5)*(W2+.7),2.80,z+.62,0,.05,.05,1.35,.03,0,0,undefined,0,.7,.42);b(q,2.53,z+1.23,0,W2+.75,.06,.06,.03);
+   for(const e of[-1,1])lamp(q+e*W2*.28,1.5,z+1.2,wa(q),21);door(x+w*.30,z,v,0);}
+  else if(t===1){   // a workshop: the shutter hangs half open, the light runs out under it over the pavement
+   const W2=Math.min(4.6,w*.44),q=x+w*.12;b(q,.02,z+.03,2,W2,1.45,.06,1,1,1.25,[2]);b(q,1.42,z+.12,5,W2,1.75,.10,.42);b(q,1.34,z+.16,0,W2,.12,.16,.55);b(q,3.05,z+.30,0,W2+.9,.62,.66,v*1.3);b(q,2.6,z+.19,6,W2,.45,.04,.42);
+   for(const e of[-1,1]){b(q+e*(W2/2+.20),0,z+.24,0,.40,3.05,.50,v*1.35);b(q+e*(W2/2+.02),0,z+.20,0,.08,3.05,.18,.03);}b(q,0,z+.55,0,W2+.1,.06,1.0,v*1.2);
+   for(const e of[-1,0,1])lamp(q+e*W2*.3,.75,z+1.25,wa(q),20);door(x-w*.31,z,v,1);pipe(x-w*.13,z,8.4,v*.6);b(x-w*.40,1.2,z+.14,0,.7,.95,.30,.16);}
+  else if(t===2){   // a house door under the iron ladder, a small barred window with light
+   door(x-w*.20,z,v,1);const q=x+w*.13;b(q,1.15,z+.03,2,1.7,1.35,.06,1,1,1.1);for(let e=-3;e<4;e++)b(q+e*.25,1.05,z+.22,0,.04,1.55,.04,.03);b(q,1.0,z+.22,0,1.95,.13,.46,v*1.7);b(q,2.52,z+.18,0,2.05,.24,.40,v*1.4);for(const e of[-1,1])b(q+e*.95,1.13,z+.13,0,.18,1.4,.28,v*1.2);lamp(q,1.7,z+1.1,wa(q),9);
+   flight(x+w*.12,z,1);pipe(x+w*.38,z,9,v*.6);b(x+w*.30,.0,z+.22,0,.8,1.3,.42,.14);b(x+w*.30,1.3,z+.24,0,.9,.07,.5,.3);}
+  else{   // a gate of two leaves in a thick portal
+   const q=x-w*.10;for(const e of[-1,1]){b(q+e*1.03,.05,z+.06,8,2.0,2.95,.10,.17);b(q+e*2.35,0,z+.32,0,.62,3.35,.70,v*1.45);b(q+e*2.35,0,z+.42,0,.80,.5,.90,v*1.1);b(q+e*.22,1.1,z+.15,0,.05,.5,.08,.5);}b(q,3.0,z+.32,0,5.4,.5,.80,v*1.55);b(q,2.45,z+.13,6,4.1,.55,.03,.17);b(q,0,z+.6,0,4.2,.06,1.1,v*1.3);
+   b(q,3.62,z+.62,0,.5,.14,.40,D);b(q,3.57,z+.62,4,.38,.05,.30,1,1,8);lamp(q,3.1,z+1.0,wa(q),20);pipe(x+w*.27,z,8.6,v*.6);b(x+w*.38,1.2,z+.03,2,1.0,1.0,.06,1,1,.8);b(x+w*.38,1.06,z+.14,0,1.3,.14,.36,v*1.7);b(x+w*.38,2.2,z+.12,0,1.3,.16,.32,v*1.4);if(n%8===7)flight(x+w*.22,z,-1);}};
+ let N=0;const row=(a,e,i)=>{const w=e-a;if(w<2)return;const n=Math.max(1,Math.round(w/11.5));for(let k=0;k<n;k++)house(a+w*k/n,a+w*(k+1)/n,i,N++);};
  // a side street: three depths of plain outlines, paler with the distance, and one strong light at its end
  const gap=(x,w)=>{[[-19,14],[-36,19],[-58,27]].forEach(([z,h],k)=>{for(const q of[-1,1])b(x+q*(w/2+4+(k===1?-.5:.2)),0,z-7,11,8,h+R(0,6),14+k*4,.34-.05*k,0,0,[.05,k]);});b(x-5,0,-96,11,22,40,8,.22,0,0,[.10,5]);b(x+.5,1.0,-88,4,5.5,3.6,.2,1,1,5);lamp(x,3.2,-17,wa(x),46);lamp(x,5,-60,wa(x),60);cars.push({x:x-1.6,z:HW-9,k:0,c:0,side:1});};
  row(-34,P[0],0);
@@ -47,20 +73,18 @@ function build(s,o){let sd=77;const r=()=>{sd=(Math.imul(sd,1664525)+1013904223)
  row(L+26,L+66,5);
  // the near side of the street: dark outlines far behind the camera's back, so that the street has two sides in the depth
  for(let x=-30,i=0;x<L+60;i++){const w=R(11,17);b(x+w/2,0,16+(i%3)*1.2,11,w,R(11,22),12,.13,0,0,[.22,i]);x+=w+(i%3===1?6:.4);}
- for(let x=-22;x<L+34;x+=6)for(const[z,v]of[[BK-.15,.62],[FP-.15,.5],[FK+.15,.5]])b(x+3,-.14,z,0,5.97,.16,.30,v);
+ for(let x=-22;x<L+34;x+=6)for(const[z,v]of[[BK-.15,.62],[FP-.15,.5],[FK+.15,.5]])b(x+3,-.14,z,7,5.97,.16,.30,v);
  // black shapes that pass at the edge of the picture: a post, then a low railing
- for(let x=6,i=0;x<o.goal/s;x+=13,i++){b(x,0,3.75,0,.17,4.6,.17,.02);b(x,4.5,3.2,0,.08,.08,1.2,.02,0,0,undefined,0,2);b(x,4.42,2.7,0,.36,.10,.62,.02,0,0,undefined,0,2);b(x,4.38,2.7,4,.26,.05,.5,1,1,9,undefined,0,2);lamp(x,4.3,2.5,wa(x),17);   // these lamps own the light on the lane: a cone, a pool
+ for(let x=6,i=0;x<o.goal/s;x+=13,i++){cars.push({x,z:3.75,yaw:Math.PI,k:5,c:0});lamp(x,4.3,2.5,wa(x),17);   // these lamps own the light on the lane: a cone, a pool
   if(i%3!==2){for(let q=1;q<6;q++)b(x+q*2.1,0,3.75,0,.06,.92,.06,.015);b(x+6.4,.90,3.75,0,11.2,.07,.09,.03);b(x+6.4,.46,3.75,0,11.2,.045,.05,.015);}else cars.push({x:x+6,z:5.3,yaw:0,k:i%2?2:0,c:0,park:1});}
  // the first fight has its lamp: a burning car at the kerb
- {const x=P[0]+14;FIRE={x:x+1.35,y:.95,z:-4.35};cars.push({x,z:-4.45,yaw:.22,k:0,c:0,park:1});lamp(x+1.2,1.7,-3.5,[1,.40,.08],95);lamp(x+1.2,2.4,-8,[1,.40,.08],80);}
+ {const x=P[0]+14.4;FIRE={x:x+1.25,y:.98,z:-4.72,lx:x+1.2};cars.push({x,z:-4.40,yaw:.24,k:3,c:0,park:1});lamp(x+1.2,1.7,-3.5,[1,.40,.08],95);lamp(x+1.2,2.4,-8,[1,.40,.08],80);}
  // what one has to jump: same place and size as ever (avenue-street-world.js), striped warm and pale
- const BAR=o.lean/s;for(const q of o.bars){const x=q/s,X=z=>x-(((z+LANE)/(2*LANE))-.5)*BAR,an=Math.atan2(BAR,2*LANE),n=9;for(const z of[-LANE-.35,-.8,.8,LANE+.35]){for(const d of[-1,1])b(X(z)+d*.17,0,z,0,.06,.80,.06,.10,0,0,undefined,-an);b(X(z),.40,z,0,.42,.05,.05,.10,0,0,undefined,-an);}
-  for(const[y,h]of[[.56,.20],[.24,.14]])for(let k=0;k<n;k++){const z=((k+.5)/n-.5)*(2*LANE+1);b(X(z),y,z,0,.055,h,(2*LANE+1)/n/Math.cos(an)+.004,k%2?.62:1,k%2?1:.12,0,undefined,-an);}
-  for(const z of[-LANE-.35,LANE+.35]){b(X(z),.80,z,0,.12,.05,.12,.05);b(X(z),.85,z,4,.13,.13,.13,1,1,8);lamp(X(z),1.0,z,wa(x),2.6);}}
+ const BAR=BARL=o.lean/s;for(const q of o.bars){const x=q/s,X=z=>x-(((z+LANE)/(2*LANE))-.5)*BAR,an=Math.atan2(BAR,2*LANE);cars.push({x,z:0,yaw:-an,k:4,c:0});for(const z of[-LANE-.35,LANE+.35]){lamp(X(z),1.0,z,wa(x),2.6);}}
  // the goal: the gatehouse with a lit frame; its door is moved by avenue-street.js
  {const x=o.goal/s,z=-2.62;for(const q of[-1,1]){b(x+q*1.55,0,z,0,1.15,3.3,1.15,.55);b(x+q*1.02,0,z+.60,4,.07,2.55,.05,1,1,5);b(x+q*2.05,0,z+.35,0,.5,1.0,1.9,.45);lamp(x+q*1.05,1.7,z+1.2,wa(x),5);}b(x,2.55,z,0,2.0,.75,1.15,.55);b(x,3.3,z,0,4.7,.22,1.7,.7);b(x,2.52,z+.60,4,2.1,.07,.05,1,1,5);sign(x,2.68,z+.72,'STATION');b(x,0,z-.52,0,1.95,2.55,.06,.8,1);b(x,0,z+.62,0,2.0,.05,.4,.7);}
  for(let i=0;i<out.length;i++)if(!isFinite(out[i]))throw Error('street set: a box without a place ('+Math.floor(i/20)+')');
- return{box:new Float32Array(out),n:out.length/20,lamps,cars,gaps:G,P,L,words:WORDS,own:1,lanes:[[-7.95,-6.2,24,2]]};}   // lanes: z, speed, distance, seed; the near lane is free, there stands the burning car
+ return{box:new Float32Array(out),n:out.length/20,lamps,cars,gaps:G,P,L,words:WORDS,own:1,lanes:[[-7.3,-6.2,24,2]]};}   // lanes: z, speed, distance, seed; the near lane is free, there stands the burning car
 /* ---------- a car: two smooth skins (body, cabin), round wheels, lamps. Point: pos nrm | part as in avenue-street-world.js ---------- */
 function car(k){const o=[],van=k===2,UP=.14,V=(p,n,m)=>o.push(p[0],p[1]+UP,p[2],n[0],n[1],n[2],m),ss=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x);},sp=(a,e)=>{const c=Math.cos(a),s=Math.sin(a);return[Math.sign(c)*Math.pow(Math.abs(c),2/e),Math.sign(s)*Math.pow(Math.abs(s),2/e)];};
  // a skin f(u, v) as a grid; normals from its own slope, so it is smooth everywhere
@@ -89,9 +113,17 @@ const BOXF=head(GS.BOXF,'in vec3 P,L,Nn;')+TWO+`in vec3 P,L,Nn;flat in vec3 Ln,S
 `+cut(GS.BOXF,'float word(','\nvoid main')+`
 void main(){if(flip<0.&&P.y<-.02)discard;vec3 V=normalize(eye-P),N=normalize(Nn);int k=int(K.x+.5);vec3 an=abs(Ln);vec2 uv=an.z>.5?vec2(L.x*sign(Ln.z),L.y):an.x>.5?vec2(-L.z*sign(Ln.x),L.y):L.xz,sz=an.z>.5?S.xy:an.x>.5?S.zy:S.xz;vec2 e=sz*.5-abs(uv);float ed=min(e.x,e.y);vec3 c=two(col.xy),em=vec3(0);
  if(k==4){o=vec4(haze(mix(CO,WA,col.y)*col.a+col.a*.10,P),1);return;}
+ if(k==2&&X.x>.5){vec2 u=uv/sz;vec3 d=-V;float dn=max(dot(d,-N),.08);vec3 tx=vec3(sign(Ln.z),0,0);vec2 k2=vec2(dot(d,tx),d.y)/dn;float hh=sz.y*.5,g;vec3 r;
+  if(X.x<1.5){vec2 w=uv+k2*2.6;float fl=step(w.y,-hh-.55);g=.62-.20*smoothstep(-1.,1.6,w.y)-.18*smoothstep(sz.x*.25,sz.x*.6,abs(w.x));vec2 sh=vec2(fract(w.x/1.5)-.5,w.y+.1);g*=1.-.55*step(abs(sh.x),.42)*step(abs(sh.y),.62)*(.55+.45*step(.09,abs(fract((w.y+.72)/.42)-.08)));g=mix(g,.34,fl);w=uv+k2*1.5;g=mix(g,.10,step(w.y,-hh+.30)*step(abs(w.x+.4),sz.x*.36));g=mix(g,.36,step(abs(w.y+hh-.32),.035)*step(abs(w.x+.4),sz.x*.37));
+   w=uv+k2*.9;vec2 l=vec2((fract(w.x/1.7+.5)-.5)*1.7,w.y-hh+.52);g=mix(g,.05,step(abs(l.x),.010)*step(0.,l.y));g+=3.2*smoothstep(.17,.14,length(l*vec2(1.,1.5)))+.30*exp(-dot(l,l)*3.);g*=.80+.35*smoothstep(-hh,hh,uv.y);g*=mix(.55,1.,smoothstep(0.,.22,hh-uv.y));}
+  else{vec2 w=uv+k2*2.2;g=.9+.5*smoothstep(.4,-.6,w.y);g*=1.-.75*step(abs(fract(w.x/2.1)-.5),.17)*step(w.y,.15);}
+  o=vec4(haze(mix(WA,vec3(1,.9,.7),.12)*g*col.a*1.15,P),1);return;}
  if(k==2){vec2 u=uv/sz;float bar=max(smoothstep(.035,.02,abs(uv.x)),smoothstep(.035,.02,abs(uv.y-.35)));vec3 g=(WA+.10)*col.a*(.55+.55*smoothstep(-.5,.5,u.y))*(1.-.35*smoothstep(.1,.5,abs(u.x)));o=vec4(haze(mix(g,c*.02,bar),P),1);return;}
  if(k==3){float gl=0.,a=0.;if(Ln.z>.5){vec2 u=uv/sz+.5,m=X.y>.5?vec2(.06,.05/max(X.z,1.)):vec2(.18/max(X.z,2.),.13),w=(u-m)/(1.-2.*m);if(w.x>0.&&w.x<1.&&w.y>0.&&w.y<1.)a=word(w,X.x,X.z,X.y>.5,gl);}em=(mix(WA,vec3(1),.25)*a+WA*gl*.4)*col.a*.8;c=vec3(.02);}
  if(k==11){vec2 g=vec2(uv.x,P.y)/vec2(2.6,3.4),f=abs(fract(g)-.5);if(an.y<.5&&max(f.x*1.1,f.y)<.27&&P.y>3.){float h=hash32(g+floor(K.y*90.),3u).x;em=WA*1.3*step(h,X.x);c*=.78;}}
+ if(k==6)c*=mix(1.,.16,smoothstep(-.5,.5,uv.y/sz.y));
+ if(k==7){float j=abs(fract(P.x/1.5)-.5)*1.5;c*=mix(.35,1.,smoothstep(.012,.035,.75-j))*(.80+.34*hash32(vec2(P.x/1.5,3.),4u).x);if(an.y<.5)c*=.55;}
+ if(k==8){float j=abs(fract(uv.x/.33)-.5)*.33;c*=mix(.30,1.,smoothstep(.0,.022,.165-j))*(.8+.4*hash32(vec2(uv.x/.33+20.,2.),4u).x);c*=mix(1.,.6,step(abs(abs(uv.y)-.85),.13));}
  if(k==5){float y=fract(uv.y/.23);c*=.55+.55*smoothstep(0.,.5,y)*smoothstep(1.,.86,y);}
  if(k==1&&X.x>.5&&an.y<.5&&P.y>4.6){vec2 cs=vec2(3.3,3.7),f=(fract(vec2(uv.x,P.y-4.6)/cs)-.5)*cs,hf=vec2(.66,1.02);vec2 w=abs(f)-hf;float ou=max(w.x,w.y);
   if(ou<0.){vec3 tx=an.z>.5?vec3(sign(Ln.z),0,0):vec3(0,0,-sign(Ln.x)),d=-V;vec3 q=vec3(dot(d,tx),d.y,max(dot(d,-N),.04));vec2 t2=(hf*sign(q.xy)-f)/q.xy;float t=min(min(t2.x,t2.y),.34/q.z);vec2 h2=f+q.xy*t;
@@ -100,13 +132,57 @@ void main(){if(flip<0.&&P.y<-.02)discard;vec3 V=normalize(eye-P),N=normalize(Nn)
   else{float sill=step(abs(f.x),hf.x+.14)*step(-hf.y-.20,f.y)*step(f.y,-hf.y);c*=1.+.55*sill;c*=mix(1.,.55,step(abs(f.x),hf.x+.12)*step(-hf.y-.42,f.y)*step(f.y,-hf.y-.20)*(1.-(-hf.y-.20-f.y)/.22));}}
  vec3 D,Sp;lights(P,N,V,.6,.30,.6,D,Sp);
  // painted: one shade side, one light side, a slow change along the height
- float up=N.y*.5+.5,wall=smoothstep(-9.,-12.5,P.z)*smoothstep(-16.,-13.5,P.z);vec3 amb=CO*(.10+.16*up)+.018+CO*.10*smoothstep(-.2,.6,-N.x);
- D+=amb+pool(wallL(P.x,P.y,1.5),.25)*wall*(an.z>.5?.34:.22)+pool(groundL(P.x,P.z,2.),.2)*.20*exp(-max(P.y,0.)*.35)*(1.-wall)+pool(groundL(P.x,P.z,3.),.1)*.5*exp(-max(P.y,0.)*.10)*smoothstep(-14.,-18.,P.z);
+ float up=N.y*.5+.5,wall=smoothstep(-7.4,-10.9,P.z)*smoothstep(-14.4,-12.4,P.z);vec3 amb=CO*(.10+.16*up)+.018+CO*.10*smoothstep(-.2,.6,-N.x);
+ D+=amb+pool(wallL(P.x,P.y,3.),.25)*wall*(an.z>.5?.34:.22)+pool(groundL(P.x,P.z,2.),.2)*.20*exp(-max(P.y,0.)*.35)*(1.-wall)+pool(groundL(P.x,P.z,3.),.1)*.5*exp(-max(P.y,0.)*.10)*smoothstep(-12.6,-16.4,P.z);
  if(S.x>.07)c=lean(c,D);   // thin boards (what one has to jump) keep their stripes
- vec3 r=c*D*mix(1.12,.82,smoothstep(0.,16.,P.y))*mix(.6,1.,smoothstep(0.,.9,P.y+an.y));if(min(sz.x,sz.y)>.12)r*=1.+.55*smoothstep(.05,.0,ed)*smoothstep(30.,8.,length(eye-P));
+ vec3 r=c*D*mix(1.12,.82,smoothstep(0.,16.,P.y))*mix(.6,1.,smoothstep(0.,.9,P.y+an.y));if(k!=6&&min(sz.x,sz.y)>.12)r*=1.+.55*smoothstep(.05,.0,ed)*smoothstep(30.,8.,length(eye-P));
  o=vec4(haze(min(r+em,vec3(24)),P),1);}`;
+const SOLID=`// solid things (street-cars-solid.js), parts from 10 on: each from a few layers in metres, bottom up: metal, paint, blisters, soot, runs, dirt in the gaps, worn edges. w: 1 worn edge .. -.6 gap
+float grain(vec2 p,float px){return mix(.5,nz(p).z,smoothstep(1.6,.4,px));}
+void solid(int k,vec3 q,vec3 on_,float w,float dist,float sd,inout vec3 c,inout float ro,inout float me,inout float h,inout vec3 em,inout float ao){vec3 a=abs(on_);vec2 u=a.y>.62?q.xz:a.x>.62?q.zy:q.xy;float px=dist*.35;   // px: size of a picture point against the fine grain
+ float n1=fb(u*.55+sd),n2=fb(u*1.9+sd*3.),n3=grain(u*5.+sd,px*.5),run=nz(vec2(u.x*1.9+sd,u.y*.10)).y;run=a.y>.62?.5:run;ao=mix(1.,.22,smoothstep(-.05,-.5,w));float ed=smoothstep(.25,.75,w+(n2-.5)*.7);
+ vec3 STEEL=vec3(.30,.29,.28),RUST=mix(vec3(.17,.058,.018),vec3(.30,.125,.045),n3);
+ if(k==10){float ht=smoothstep(-.9,1.5,q.x)*.55+smoothstep(.55,1.35,q.y)*.42+(n1-.5)*1.25+(n2-.5)*.45;   // how hot it was here
+  vec3 pa=vec3(.040,.075,.088)*(.75+.5*n1);float s=smoothstep(.20,.36,ht),b=smoothstep(.46,.60,ht+(n3-.5)*.16),ash=smoothstep(.72,.92,ht+(n2-.5)*.3);
+  c=mix(pa,vec3(.012,.011,.010)*(.6+.9*n3),s);ro=mix(.30,.88,s);me=0.;
+  float bl=0.;if(dist<16.){vec2 g=u*46.;vec3 r=hash32(g,17u);vec2 f=fract(g)-.5-(r.yz-.5)*.4;bl=smoothstep(.42,.10,length(f))*step(r.x,.62)*smoothstep(.12,.30,ht)*(1.-b);}h+=bl*.0022+(n3-.5)*.0012*s;c*=1.+bl*.5;
+  vec3 bare=mix(RUST*(.7+.8*n1),vec3(.20,.18,.165)*(.6+.7*n3),ash*.7);c=mix(c,bare,b);ro=mix(ro,mix(.9,.74,ash),b);me=mix(me,.15,b);h-=b*.0016;h+=(n2-.5)*.004;
+  float ru=smoothstep(.56,.74,run)*smoothstep(.95,.35,q.y)*(1.-b);c=mix(c,RUST*.8,ru*.6);c=mix(c,vec3(.010),smoothstep(.55,.72,run+.15*b)*.55*smoothstep(.45,1.2,q.y));   // rust and soot follow the water
+  float mud=smoothstep(.62,.22,q.y+(n2-.5)*.3);c=mix(c,vec3(.050,.038,.028)*(.6+.8*n3),mud*.8);ro=mix(ro,.92,mud);float sc=smoothstep(.022,.0,abs(nz(vec2(u.x*.35,u.y*1.1)+sd).z-.5)-.004)*(1.-s)*.5;c=mix(c,STEEL*.7,max(ed*.85*(1.-.5*s),sc));ro=mix(ro,.36,ed*.7);me=mix(me,.85,ed*.7);}
+ else if(k==11){c=vec3(.016,.015,.015)*(.5+1.1*n2);c=mix(c,RUST*.35,smoothstep(.52,.68,n1));ro=.85;h=(n2-.5)*.006;c=mix(c,STEEL*.4,ed*.5);}
+ else if(k==12){c=vec3(.013,.013,.014)*(.6+.9*n2);float ring=length(q.xy-vec2(q.x>0.?1.42:-1.40,.325));if(ring<.5&&a.z<.5){float t=atan(q.y-.325,q.x-(q.x>0.?1.42:-1.40))*22.;h=.006*smoothstep(.1,.3,abs(fract(t+q.z*6.)-.5));c*=.5+h*120.;}c=mix(c,vec3(.10,.095,.09)*(.6+.6*n3),smoothstep(.60,.75,n1)*.5);ro=.82;h+=(n3-.5)*.002;}
+ else if(k==13){float r=smoothstep(.36,.56,n1*.6+n2*.5);c=mix(STEEL*.55,RUST,r);ro=mix(.38,.88,r);me=1.-r;c=mix(c,vec3(.012),smoothstep(.55,.75,n2)*.6);c=mix(c,STEEL*1.2,ed*.7*(1.-.5*r));ro=mix(ro,.3,ed*.6);h=r*(n3-.5)*.003;}
+ else if(k==14){c=vec3(.03,.045,.042)*(.6+.6*n3);ro=.06;me=0.;c+=vec3(.16,.22,.20)*smoothstep(.55,.95,w);c=mix(c,vec3(.012),smoothstep(.5,.65,n1)*.8);ro=mix(ro,.7,smoothstep(.5,.65,n1));}
+ else if(k==15){c=vec3(.42)*(.5+.5*n3);ro=.22;me=1.;c=mix(c,vec3(.02),smoothstep(.40,.62,n2));ro=mix(ro,.8,smoothstep(.40,.62,n2));}
+ else if(k==16){float g=smoothstep(.42,.78,n1+.12*sin(T*1.7+u.x*4.))*smoothstep(-1.6,.8,q.x);c=vec3(.012);em=vec3(1.,.16,.02)*g*g*3.2*(.5+n3);ro=.95;h=(n2-.5)*.01;}
+ else if(k==17||k==18){vec2 g=vec2(q.z*.20+sd,(a.y>.6?q.x:q.y)*2.4);float l=nz(g).x*.6+nz(g*vec2(2.7,3.1)).y*.4,kn=length((vec2(fract(q.z*.83+.2)-.5,q.y-.68+.02*sin(floor(q.z*.83)*5.))*vec2(1.2/.83*.55,1.))),kr=smoothstep(.030,.0,kn);l+=.35*sin(kn*170.)*smoothstep(.09,.02,kn);
+  vec3 wd=mix(vec3(.080,.055,.036),vec3(.21,.165,.12),l)*(.7+.5*n1);wd=mix(wd,vec3(.035,.018,.010),kr);h=(l-.5)*.0030;c=wd;ro=.80;float crk=smoothstep(.030,.0,abs(nz(vec2(q.z*.11+sd,q.y*1.5)).z-.5));c*=1.-.75*crk*smoothstep(.45,.6,n1);h-=crk*.003;
+  if(k==18&&a.z<.6){float t=q.z/.46+(q.y-.5)*.9*sign(on_.x+.001)*0.+q.y*1.2,f=fract(t),d=min(f,1.-f)*.46;f=step(.5,fract(t*.5));vec3 pt=mix(vec3(.46,.43,.38),vec3(.44,.040,.018),f);   // red and white, slanted; the paint is peeling from the ends of the grain and the edges
+   float pl=n2*.45+l*.35+n3*.22+.55*max(w,0.)+.10*smoothstep(.25,.0,abs(q.y-.60)-.02);pl=smoothstep(.70,.665,pl);float film=smoothstep(.0,.06,pl)*smoothstep(1.,.9,pl);c=mix(wd,pt*(.72+.45*n1)*(1.-.12*l),pl);ro=mix(ro,.42,pl);h=h*(1.-.7*pl)+pl*.0014;c*=1.-.45*film;c*=mix(1.,.62,smoothstep(.006,.0,d)*pl*.4);}
+  c=mix(c,vec3(.030,.025,.020),smoothstep(.52,.75,run)*.55);c=mix(c,vec3(.034,.028,.022)*(.6+.8*n3),smoothstep(.45,.10,q.y)*.55*n1*1.6);c=mix(c,vec3(.012),smoothstep(.52,.62,nz(q.zy*vec2(.8,1.7)+7.).x)*.35);
+  for(int i=0;i<4;i++){float z0=(i<2?-1.:1.)*(i==0||i==3?1.:.3265)*2.60;vec2 d=vec2(q.z-z0,q.y);c=mix(c,vec3(.10,.034,.010),smoothstep(.030,.0,abs(abs(d.x)-.035)-.004-.010*n3)*smoothstep(.26,.0,fract((.68-d.y)/.37)*.37)*.75);}}
+ else if(k==19){c=vec3(.26,.27,.28)*(.6+.7*hash32(u*38.+n2*3.,5u).x*step(dist,12.)+.3*step(12.,dist));ro=.46;me=.8;c=mix(c,vec3(.035,.03,.026),smoothstep(.45,.70,n1*.6+run*.5)*.85);h=(n3-.5)*.0008;}
+ else if(k==22){c=vec3(.42,.20,.018)*(.6+.6*n1);c=mix(c,vec3(.022,.018,.014),smoothstep(.46,.72,n2*.6+run*.45)*.9);ro=.55;h=(n3-.5)*.001;c=mix(c,c*1.7+.02,ed*.4);}
+ else if(k==23){float o_=smoothstep(.54,.63,n1*.5+n2*.5+.16*smoothstep(.7,.0,q.y)+.35*max(w,0.));c=vec3(.040,.050,.048)*(.7+.6*n1);ro=.45;h=(n3-.5)*.0010;c=mix(c,RUST,o_);ro=mix(ro,.9,o_);h-=o_*.0014;me=.0;c=mix(c,vec3(.018,.014,.011),smoothstep(.52,.74,run)*.6);c=mix(c,vec3(.045,.036,.028),smoothstep(.55,.0,q.y)*n2);
+  vec2 s=vec2(atan(q.z,q.x)*.078,q.y-1.45);if(abs(s.x+.02)<.075&&abs(s.y)<.13&&q.y<2.){float t=nz(s*2.6+3.).x;vec3 pp=mix(vec3(.30,.28,.22),vec3(.05),step(.5,fract(s.y*31.))*step(s.y,.05)*.8);c=mix(c,pp,smoothstep(.62,.58,t+.3*smoothstep(.09,.13,abs(s.y))));ro=.8;}}   // old bill, torn
+ else if(k==24){c=vec3(.022)*(.6+.9*n2);ro=.9;c=mix(c,vec3(.07,.06,.05),smoothstep(.5,.7,n1)*.6);h=(n3-.5)*.003;}
+ if(on(4.)){float wet=smoothstep(.2,.9,on_.y)*.85+.18*smoothstep(.45,.7,run);ro=mix(ro,ro*.38,wet*(k==16?0.:.8));c*=1.-.30*wet;if(dist<9.&&k!=14&&k!=21){vec2 g=u*34.;vec3 r=hash32(g,23u);float dr=smoothstep(.26,.10,length(fract(g)-.5-(r.yz-.5)*.45))*step(r.x,.34)*smoothstep(9.,5.,dist);h+=dr*.0014;ro=mix(ro,.24,dr);}}
+ if(!on(2.)){c=k==18?vec3(.4):k==17?vec3(.15,.11,.08):vec3(.10);if(k==16)em*=0.;}}
+void thing(){vec3 V=eye-P;float dist=length(V);V/=dist;float ln=length(N),w=ln-1.,ro=.6,me=0.,h=0.,ao=1.;vec3 n=N/ln,g=n,q=vec3(Q.x,Q.y-.14,Q.z),on_=normalize(vec3(dot(n,U3),n.y,dot(n,W3))),c=vec3(.1),em=vec3(0);int k=int(m+.01);if(k==16&&fract(m)>.25){k=15;}
+ if(k==21||k==20){float r=length(q.xz-vec2(0.,1.33)),wl=step(2.,q.y),nn=nz(q.xz*3.+q.y*2.).x;vec3 L0=mix(WA,vec3(1.,.93,.80),.35);   // a bowl of dirty glass, the core shines through it
+  if(wl>.5){vec2 d=(q.xz-vec2(0.,1.30))*vec2(1.,.55);float a=exp(-dot(d,d)*620.),b=exp(-dot(d,d)*60.);em=L0*(26.*a+2.4*b+.35)*mix(.45,1.1,smoothstep(.35,.6,nn));}
+  else{float rr=(1.-clamp(w,0.,1.))*.066;float rib=.55+.45*cos(rr*420.);em=vec3(1.,.42,.05)*(15.*exp(-rr*rr*2600.)+1.5*rib*exp(-rr*rr*500.)+.12)*mix(.4,1.1,smoothstep(.35,.62,nn));}
+  o=vec4(haze(em,P),1);return;}
+ solid(k,q,on_,w,dist,k==18||k==17?floor(q.y*3.+.2)*1.7+col.a:col.a*.37,c,ro,me,h,em,ao);if(on(3.)&&dist<24.)n=bump(n,P,h*(1.-smoothstep(12.,24.,dist)));
+ vec3 D,S;lights(P,n,V,ro,.04,.9,D,S);float up=n.y*.5+.5;D+=CO*(.030+.085*up)+.006+pool(groundL(P.x,P.z,2.),.2)*.15*(1.-up);{float l=max(D.r,max(D.g,D.b));D*=1./(1.+max(l-.8,0.)*.62);}
+ if(!on(5.))ao=1.;else ao*=mix(.35,1.,smoothstep(.0,.45,q.y+max(g.y,0.)));float nv=max(dot(n,V),0.);vec3 f0=mix(vec3(.04),c,me),F=f0+(1.-f0)*pow(1.-nv,5.);
+ vec3 r=c*(1.-me)*D*ao+min(S,vec3(7.))*F*mix(.4,1.,ao);if(on(4.))r+=around(P,reflect(-V,n),ro)*F*(1.15-ro)*2.6*ao;if(on(10.))r+=(CO*.16+.02)*pow(1.-nv,4.)*smoothstep(-.1,.7,g.y)*ao;
+ o=vec4(haze(min(r+em,vec3(24)),P),1);}
+`;
 const CARF=head(GS.CARF,'in vec3 P,N,Q;')+TWO+`in vec3 P,N,Q;flat in vec4 col;flat in float m;flat in vec3 U3,W3;out vec4 o;uniform float flip;
-void main(){if(flip<0.&&P.y<-.02)discard;vec3 V=normalize(eye-P),n=normalize(N),em=vec3(0);vec3 q=vec3(Q.x,Q.y-.14,Q.z);bool van=col.a>32.,taxi=col.r>.5;float s=max(abs(n.z),0.),v=taxi?.55:.05+.7*dot(col.rgb,vec3(.33));vec3 c=two(vec2(v,taxi?.9:0.));float gls=0.,hi=0.;
+`+SOLID+`void main(){if(flip<0.&&P.y<-.02)discard;
+ if(m>9.5){thing();return;}
+ vec3 V=normalize(eye-P),n=normalize(N),em=vec3(0);vec3 q=vec3(Q.x,Q.y-.14,Q.z);bool van=col.a>32.,taxi=col.r>.5;float s=max(abs(n.z),0.),v=taxi?.55:.05+.7*dot(col.rgb,vec3(.33));vec3 c=two(vec2(v,taxi?.9:0.));float gls=0.,hi=0.;
  if(m<.5){float r=min(length(q.xy-vec2(1.40,.33)),length(q.xy-vec2(-1.42,.33)));if(q.y<.72&&s>.3)c*=mix(.04,1.,smoothstep(.385,.41,r));c*=mix(.25,1.,smoothstep(.26,.46,q.y));float j=min(abs(q.x-.92),min(abs(q.x+.12),abs(q.x+1.12)));if(s>.6&&q.y>.36)c*=mix(.45,1.,smoothstep(.006,.016,j));
   float ex=abs(q.x);if(ex>(van?2.2:2.06)){c*=mix(.18,1.,smoothstep(.03,.045,abs(q.y-.46)-.05));if(q.x<0.)c=mix(c,vec3(.34),step(abs(q.z),.25)*step(abs(q.y-.63),.055));}if(!van&&n.y>.6)c*=mix(.4,1.,smoothstep(.006,.018,min(abs(q.x-1.16),abs(q.x+1.76))))*mix(.5,1.,smoothstep(.006,.018,abs(abs(q.z)-.70)+step(ex,1.15)));
   if(van){float w=max(max(q.x-.95+(q.y-1.3)*.25,.25-q.x),max(1.22-q.y,q.y-1.80));gls=s>.55?step(w,0.):step(1.12,q.x)*step(1.18,q.y)*step(abs(q.z),.80);}
@@ -119,11 +195,14 @@ void main(){if(flip<0.&&P.y<-.02)discard;vec3 V=normalize(eye-P),n=normalize(N),
  if(gls>.5){vec3 rf=reflect(-V,n);float b=smoothstep(.0,.05,fract((q.x+q.y*.8)*.62)-.42)*smoothstep(.66,.60,fract((q.x+q.y*.8)*.62));r=CO*.010+(CO*.10+.02)*b+(HZ*.8+CO*.03)*smoothstep(.95,1.42,q.y+.12*q.x)+WA*.10*smoothstep(.90,1.,q.y)*smoothstep(1.06,1.,q.y)+haze(vec3(0),P+rf*40.)*.22*pow(1.-max(dot(n,V),0.),2.);}
  o=vec4(haze(min(r+em,vec3(24)),P),1);}`;
 const BOXV=sub(GS.BOXV,'gl_Position=VP*vec4(P.x,P.y*flip,P.z,1);','gl_Position=VP*vec4(P.x,P.y*flip,P.z,1);if(E.z>1.5&&VP[0][3]==0.&&VP[2][3]==0.)gl_Position=vec4(2,2,2,1);');   // mark 2: not in the shadow picture (its view has no depth row)
-let GNDF=sub(GS.GNDF,'in vec3 P;out vec4 o;',TWO+'in vec3 P;out vec4 o;');
+let GNDF=sub(GS.GNDF,'in vec3 P;out vec4 o;',TWO+'in vec3 P;out vec4 o;');GNDF=sub(GNDF,'float nA=fb(q*.05)','float gut=0.,nA=fb(q*.05)');for(const[a,b]of[['z>-9.6','z>-8.6'],['z<-9.9&&','z<-8.9&&'],['abs(z+9.5)','abs(z+8.5)'],['smoothstep(-12.2,-13.,z)','smoothstep(-10.7,-11.4,z)']])GNDF=sub(GNDF,a,b);
 GNDF=sub(GNDF,cut(GNDF,' if(lane){vec2 t=',' float pud='),` {c=two(vec2(lane?.50:road||side?.26:.40,0.))*(.78+.44*nA)*(.86+.28*nB)*(.94+.12*nC);
   if(lane){vec2 pc=vec2(mod(q.x+3.,31.)-15.,z);float pa=max(abs(pc.x+.25*pc.y)-3.1,abs(pc.y-.7)-.95);c*=mix(.74,1.,smoothstep(-.03,.03,pa));c*=1.-.5*smoothstep(.05,.0,abs(pa));float jt=abs(mod(q.x,9.)-4.5);c*=1.-.45*smoothstep(.03+fw,.008,jt);c*=1.-.40*smoothstep(.0035,.0,abs(fb(q*.045+.3)-.5))*smoothstep(.45,.6,nA);
+   // three tones: pale slabs in the middle, asphalt, a dark gutter with a drain at each side
+   float az=abs(z),mid=smoothstep(.02+fw,-.02,az-1.75),id=hash32(vec2((q.x+4.5)/9.,z>0.?1.:0.),9u).x;c*=mix(.62,1.12+.22*step(.5,id),mid);c*=1.-.5*smoothstep(.05+fw,.012,abs(z)) *mid;gut=smoothstep(.02+fw,-.02,2.42-az);c=mix(c,two(vec2(.10,0.)),gut);
+   vec2 dr=vec2(mod(q.x+5.,13.)-6.5,az-2.52);float db=max(abs(dr.x)-.62,abs(dr.y)-.27);c=mix(c,two(vec2(.34,0.))*step(.40,abs(fract(dr.x/.155)-.5)*2.*step(abs(dr.x),.56)*step(abs(dr.y),.21)+step(.56,abs(dr.x))+step(.21,abs(dr.y))),smoothstep(.02,-.01,db));
    float pw=smoothstep(.40,.52,nB*.6+nC*.4+.05),dx=mod(q.x,26.)-13.,pt=smoothstep(.03,.0,abs(abs(z)-1.75)-.055)*step(abs(dx),7.),ar=max(abs(abs(z)-(2.6-(dx+3.)*.9)*.5)-.20,max(dx-2.9,-dx-2.6));pt=max(pt,smoothstep(.03,.0,ar));c=mix(c,two(vec2(.95,0.))+.04,pt*pw*.6);}
-  if(road){float l=smoothstep(.08,.06,abs(z+6.35))*step(fract(q.x/6.),.45);if(abs(q.x-ZB.x)<ZB.y)l=step(fract(q.x),.5)*step(abs(z+6.4),2.9);c=mix(c,two(vec2(.75,.2)),l*.8);}h=0.;}
+  if(road){float l=smoothstep(.08,.06,abs(z+5.9))*step(fract(q.x/6.),.45);if(abs(q.x-ZB.x)<ZB.y)l=step(fract(q.x),.5)*step(abs(z+5.9),2.5);c=mix(c,two(vec2(.75,.2)),l*.8);}h=0.;}
 `);
 GNDF=sub(GNDF,'vec3 N=vec3(0,1,0);','pud*=smoothstep(.50,.58,nz(q*.037+.61).y);vec3 N=vec3(0,1,0);');
 GNDF=sub(GNDF,'D+=groundL(q.x,z,0.)*(lane?.34:.5)+AM;','D=D*.62+pool(groundL(q.x,z,0.),.42)*(lane?.80:.75)+CO*.17+.018;');
@@ -131,9 +210,21 @@ GNDF=sub(GNDF,'smoothstep(.50,.56,big','smoothstep(.50,.63,big');GNDF=sub(GNDF,'
 GNDF=sub(GNDF,'m/=ws;','m/=ws;m*=m/(m+.10);');
 GNDF=sub(GNDF,'*m*F*mix(.62,1.,pud)'.slice(1),'m*F*mix(.10,2.4,pud)');
 GNDF=sub(GNDF,'mix(1.,.55,pud)*(on(4.)','mix(1.,.20,pud)*(on(4.)');
-GNDF=sub(GNDF,'float sh=mix(.26,1.,gS);D*=sh;','c=lean(c,D);float sh=mix(.24,1.,gS);D*=sh;');
+GNDF=sub(GNDF,'float sh=mix(.26,1.,gS);D*=sh;','c=lean(c,D);float sh=mix(.24,1.,gS);if(lane||road){float w=q.x*.777+z*.629,m=mod(w+4.,15.)-7.5,fa=.10+.035*max(z+9.,0.);float bd=max(smoothstep(1.25+fa,1.25-fa,abs(m-2.6)),max(smoothstep(.13+fa*.5,.13-fa*.5,abs(m+1.4)),.8*smoothstep(.45+fa,.45-fa,abs(m+4.6))));sh*=mix(1.,.34,bd);}D*=sh;')   // long shadows of what stands down the street, thrown towards us along the key light;
 GNDF=sub(GNDF,'fog(min(r','haze(min(r');
 let SKYF=head(GS.SKYF,'in vec2 v;')+TWO+cut(GS.SKYF,'in vec2 v;').replace(/\bfog\(/g,'haze(');SKYF=sub(SKYF,'mix(vec3(.010,.013,.024),vec3(.022,.026,.046),float(i)*.5)+TINT*.01','c*.60+HZ*.05');SKYF=sub(SKYF,'eye+d*300.','eye+d*95.');SKYF=sub(SKYF,'mix(vec3(1.,.62,.28),vec3(.45,.68,1.),step(.6,r.y))','WA*.4');
 let FIGF=GS.FIGF;if(FIGF.includes('fog(min(r')&&FIGF.includes('centroid in vec3 P,N,Q;'))FIGF=FIGF.replace('centroid in vec3 P,N,Q;',()=>TWO+'centroid in vec3 P,N,Q;').replace(/fog\(min\(r/g,'haze(min(r');   // people sink into the same air
-window.STREETPLACE={...PL0,build,car,light,STRETCH};window.STREETGLSL={...GS,BOXV,BOXF,CARF,GNDF,SKYF,FIGF};
+const BAKEF=sub(GS.BAKEF,'vec3(q,-13.)','vec3(q,-11.4)');
+// flame: light sprite 6, see light()
+const GLOWF=sub(sub(GS.GLOWF,'else if(t==3){',`else if(t==6){   // one fire as a volume: c = its foot, sd = its size. Sheets of noise from front to back; hot gas glows, soot hides what lies behind and is lit from below
+ vec3 rd=normalize(P-eye),O=(eye-c.rgb)/sd;float hl=dot(rd.xz,rd.xz),t0=-dot(O.xz,rd.xz)/hl,L=2.6/sqrt(hl);const int N=30;float dt=2.*L/float(N),s=t0-L+dt*fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00584))));vec3 C=vec3(0);float tr=1.;float tt=T/sqrt(sd);
+ for(int i=0;i<N;i++,s+=dt){if(s<.3||tr<.03)continue;vec3 p=O+rd*s;float y=p.y;if(y<-.35||y>6.6)continue;p.x-=.030*y*y;float d=length(p.xz*vec2(.86,1.25)),rs=min(.62+.40*y,1.9);if(d>rs+.6)continue;
+  float bl=.32+.2*sin(tt*2.3+y*2.);p.xz+=vec2(sin(y*2.1-tt*4.1),cos(y*1.7-tt*3.3))*.13*smoothstep(.2,2.,y);
+  vec4 n=n3(vec3(p.x,y*.55-tt*1.55,p.z)*.42+c.r),m=n3(vec3(p.x,y*.62-tt*2.3,p.z)*1.15+3.1+(n.xyz-.5)*.35);
+  float hf=y/3.1,w=.80*pow(clamp(1.-hf,0.,1.),.62)*smoothstep(-.45,.25,y),f=(w-d)*1.5+(n.x-.5)*(1.1+2.1*hf)+(m.y-.5)*(.55+.9*hf);f=clamp(f*1.5,0.,1.)*step(hf,1.);
+  if(f>.002){float q=f*(1.05-.62*hf);vec3 e=mix(vec3(.85,.085,.006),mix(vec3(3.4,.85,.085),vec3(8.5,4.3,1.25),smoothstep(.50,.95,q)),smoothstep(.10,.50,q));C+=tr*e*f*dt*2.6;tr*=exp(-f*dt*1.9);}
+  float a=smoothstep(.0,.9,(rs-d)*.9+(n.y-.5)*1.9+(m.x-.5)*.7-.12)*smoothstep(rs+.6,rs-.3,d)*smoothstep(.75,2.2,y)*(1.-smoothstep(4.2,6.5,y))*(1.-f);if(a>.002){float up=n3(vec3(p.x,(y-.35)*.55-tt*1.55,p.z)*.42+c.r).y,sh=clamp(.5+(up-n.y)*-2.6,0.,1.);vec3 g=vec3(.016,.015,.017)+vec3(1.,.27,.045)*(.95*exp(-(y-1.)*.85)*(.25+sh)+.03*sh);float k=1.-exp(-a*dt*2.6);C+=tr*g*k;tr*=1.-k;}}
+ float fe=smoothstep(1.,.80,abs(q.y))*smoothstep(1.,.86,q.x);o=vec4(C*fe,(1.-tr)*fe);}else if(t==3){`),'void main(){',`uniform vec3 eye;vec4 n3(vec3 p){float z=p.z*5.,i=floor(z),f=z-i;f=f*f*(3.-2.*f);return mix(textureLod(NZ,p.xy+vec2(i*.37,i*.71),0.),textureLod(NZ,p.xy+vec2(i*.37+.37,i*.71+.71),0.),f);}\nvoid main(){`);
+const SOL=k=>{const an=Math.atan2(BARL,2*PL0.LANE),c=Math.cos(an),L=PL0.LANE;return{3:['wreck'],4:['barrier',{len:(2*L+1)/c,posts:[-L-.35,-.8,.8,L+.35].map(z=>z/c)}],5:['lamp']}[k];},shape=k=>k>2?STREETSOLID.make(...SOL(k)):car(k);
+window.STREETPLACE={...PL0,HW,FP,build,car:shape,cars:6,light,STRETCH};window.STREETGLSL={...GS,BAKEF,GLOWF,BOXV,BOXF,CARF,GNDF,SKYF,FIGF};
 })();

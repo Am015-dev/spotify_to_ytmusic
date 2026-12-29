@@ -13,17 +13,17 @@ Pictures stay in your scratch folder, never in the repo (public; other people's 
 
 ## Real games of the same kind (owner, 28 Dec 23:15: "find similar video games and take screenshots of the gameplay")
 Load them, never into a repository: `python3 games-src/scripts/look-refs.py load <folder outside the repo>`; measure any picture with `look-refs.py measure`. The file knows only store page numbers; names of games stay out of repo and site. Stills of a store can be posed; the clips `G1-moving`, `G2-moving` are the real thing.
-**The owner chose G1 for Nightrun on foot (28 Dec 23:20).**
+**The owner chose G1 for Nightrun on foot (28 Dec 23:20): for camera, size and fight ONLY. Surfaces, light and dirt after the taxi, the space battle and the twelve passes (29 Dec 00:15).**
 
 | Set | What it fixes |
 |---|---|
-| **G1 fight, still and moving = TARGET FOR THE PLAY VIEW** | camera at chest height close behind the hero, who stands large at one third (60 to 80 % of the height when it fights near, about 45 % in a jump or a crowd); foes stay readable as dark shapes on a lighter ground; the WHOLE scene in two colours (blue and pink; orange and black; green); long shadows on the ground; people are SIMPLE: clean planes, strong outline, no small drawing on the cloth |
+| **G1 fight, still and moving = TARGET FOR THE PLAY VIEW** | camera at chest height close behind the hero, who stands large at one third (60 to 80 % of the height when it fights near, about 45 % in a jump or a crowd); foes stay readable as dark shapes on a lighter ground; the WHOLE scene in two colours (blue and pink; orange and black; green); long shadows on the ground; strong outline (its clean planes are NOT for us) |
 | G2 side street, still and moving | our drawn people in a lit 3D street seen from the side (`men=drawn`): people almost black against light, one beam of light through haze, black foreground that the camera passes |
 | G3 street | wet ground and shops in ONE red, one green accent, light only where a lamp is |
 | G4 rain city | far city lost in pale rain, near things sharp |
 | G5 shot | a shot lights face, arm and room; case and smoke in the air; the hit man flies |
 Colour strength: G1 .74 to .76 (one picture .34), G2 .50 to .67, G3 .53 to .57, **ours .23**. That is the one number that really separates us, and few colours at once, not more lamps.
-**What this changes:** the target is not more detail. Less in the picture, larger people, two colours, one light, haze between the depths. This is within reach of code in a browser.
+**What this changes:** fewer THINGS in the picture, larger people, few colours of light, haze between the depths. It does NOT mean less detail on the surfaces (misread on 28 Dec, a cartoon came out).
 
 ## Real games for the flight (owner, 28 Dec 23:24)
 `python3 games-src/scripts/look-refs.py load <folder outside the repo> flight`

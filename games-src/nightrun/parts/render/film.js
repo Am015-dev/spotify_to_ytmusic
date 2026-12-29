@@ -89,7 +89,7 @@ const FILMV=window.FILMV=(()=>{
     for(const h of F.hits)if(h.end&&h.a)L.push(...h.a);
     if(!G.dead&&F.ship())L.push(push({id:'me',kind:F.ship(),len:ACTORS.shipLen(shipDef().id,PURL.pl()*U),lead:lead()},P.x,P.y));
     // my ship is hit: a row at the place where the shot ended. own 1 = the hull took it, 2 = shield or grace took it (the shot still ends and is seen), 3 = a near miss. Shots that ended on me are found by comparing with the last picture
-    {const ends=!G.dead&&P.dashT<=0?F.eb.filter(b=>b.dead&&Math.hypot(b.x-P.x,b.y-P.y)<(b.r||5)+16):[],hull=(P.hp<F.hp||F.hq)&&!G.dead,me=(b,own)=>{const l=Math.hypot(b.vx,b.vy)||1;F.hits.push(push({kind:'hit',act:1,t,id:'me',power:own===1?1.6:.01,own},b.x,b.y,b.vx/l,b.vy/l));};
+    {const ends=!G.dead&&P.dashT<=0?F.eb.filter(b=>b.dead&&(b.hitP||Math.hypot(b.x-P.x,b.y-P.y)<(b.r||5)+16)):[],hull=(P.hp<F.hp||F.hq)&&!G.dead,me=(b,own)=>{const l=Math.hypot(b.vx,b.vy)||1;F.hits.push(push({kind:'hit',act:1,t,id:'me',power:own===1?1.6:.01,own},b.hitP?b.at[0]:b.x,b.hitP?b.at[1]:b.y,b.vx/l,b.vy/l));};
       if(hull&&!ends.length)ends.push({x:P.x+8,y:P.y+Math.sin(t*37)*6,vx:-1,vy:0});ends.forEach((b,i)=>me(b,hull&&!i?1:2));if(F.gz&&!G.dead)me(F.gz,3);
       if(hull){F.hurt=t;const l=Math.hypot(ends[0].vx,ends[0].vy)||1;F.side=[-ends[0].vy/l*(tall?1:0)-(tall?0:ends[0].vx/l),tall?ends[0].vx/l:-ends[0].vy/l];if(AVE&&!AVE.OLD)try{if(navigator.vibrate)navigator.vibrate(60);}catch(e){}}
       F.hq=0;F.gz=null;F.eb=G.eb.slice();F.hp=P.hp;if(AVE&&!AVE.OLD)red(t);}
@@ -98,7 +98,7 @@ const FILMV=window.FILMV=(()=>{
     F.hits=F.hits.filter(h=>t-h.t<2.6);for(const h of F.hits)if(F.act||!h.act)L.push(h);
     const s=G.scroll*U*(tall?6.5:4.5);const O=F.A.opt;O.act=F.act;O.skin=GA.theme;O.shake=SET.rm?0:[0,.45,1][SET.shake]??1;O.jx=sh?rnd(-sh,sh)*.4:0;O.jy=sh?rnd(-sh,sh)*.4:0;
     // the avenue is a world of its own: the actors only hand over their poses, hits and shots, then everything is drawn there at once
-    if(AVE){O.world=AVE.fx;O.hull=AVE.hull;O.arm=AVE.arm;O.view=AVE.view;AVE.env({G,P,hz:BMV.on?BMV.hz:[],prims:BMV.prims,hb:B2X.on?B2X.hz:[],walls:CTR.on?CTR.walls:[],col:MM.col,spb:BT.spb,paint,WP,WS,AX,SH,TP,PW,PWK,PURL,arms:{side:lvSide(),rear:lvRear(),tpDmg:tpDmg(),beat:PHF}});F.A.draw(L,t,AVE.light,wall);AVE.draw(t,s,O);feed();return;}
+    if(AVE){O.world=AVE.fx;O.hull=AVE.hull;O.arm=AVE.arm;O.view=AVE.view;AVE.env({G,P,hz:BMV.on?BMV.hz:[],prims:BMV.prims,hb:B2X.on?B2X.hz:[],walls:CTR.on?CTR.walls:[],col:MM.col,spb:BT.spb,paint,WP,WS,AX,SH,TP,PW,PWK,PURL,arms:{side:lvSide(),rear:lvRear(),tpDmg:tpDmg(),beat:PHF,mag:NR.mod.mag,homing:SH.n('hm')}});F.A.draw(L,t,AVE.light,wall);AVE.draw(t,s,O);feed();return;}
     CITY.draw(t,s,{still:1,grey:F.grey});if(!F.grey)CITY.front(t,s);
     gl.clear(gl.DEPTH_BUFFER_BIT);O.scroll=s*.004;F.A.opt.grey=F.grey?1:0;F.A.opt.warm=WARM;F.A.draw(L,t,CITY.light,wall);feed();};
   // ?grey=1: the film to talk about. Own shots thin white lines, enemy shots black lines, telegraphs dashed; a letter on every enemy; number, second and name of the moment on a black bar

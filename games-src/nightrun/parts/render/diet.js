@@ -73,7 +73,7 @@ if(DIET.on){
   DIET.hudP=function(t){const D=DISTRICTS[G.di],k=HK,w=PW_,h=PH_;ctx.save();LOG();
     const sH=34*k,pad=10*k;ctx.fillStyle='#05030cb0';ctx.fillRect(0,0,w,sH);ctx.fillStyle=D.a+'44';ctx.fillRect(0,sH,w,1);
     ctx.textAlign='left';ctx.font=`700 ${19*k}px "Chakra Petch",sans-serif`;ctx.fillStyle='#fff';ctx.fillText(String(G.score).padStart(8,'0'),pad,23*k);
-    {const hw=Math.min(12*k,90*k/P.max),gap=3*k,hwid=P.max*(hw+gap)-gap;pips(w-pad-hwid,13*k,hw,9*k,gap);}
+    {const hw=Math.min(12*k,90*k/P.max),gap=3*k,hwid=P.max*(hw+gap)-gap;pips(w-pad-hwid,(window.ARMLINE&&ARMLINE.on()?6:13)*k,hw,9*k,gap);}
     Object.assign(HUDLOG,{x:HUDX.vals()});
     const short=h*Math.max(.2,frame.clientWidth/w)<800;
     if(G.boss&&G.boss.x<W){const b=G.boss,bw=Math.min(330,w-120),by=sH+8*k,bh=6*k;ctx.fillStyle='#00000088';ctx.fillRect((w-bw)/2,by,bw,bh);ctx.fillStyle='#ff3040';ctx.fillRect((w-bw)/2,by,bw*clamp(b.hp/b.max,0,1),bh);}
