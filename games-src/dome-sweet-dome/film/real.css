@@ -83,4 +83,7 @@
 @media(max-height:620px) and (orientation:portrait){#detail p,.tall #detail p{font-size:.92rem;margin-top:.08rem}}
 .real.real #drawer{top:auto;left:auto}   /* on the laptop it lay under the screen */
 .real.real body.three #win.result .sheet:has(details[open])>.pair{background:linear-gradient(#0000,#d2ab72 25% 80%,#0000)}
-.real .tall .p-top:has(.soon>span:nth-of-type(3)) .go .pic{width:1.7rem}.real .tall .soon>span:nth-of-type(3){flex:1 0 100%;justify-content:center}.real .tall .p-top:has(.soon>span:nth-of-type(3)) .go{padding-block:.1rem}
+.real .tall .p-top:has(.soon>.wide) .go .pic{width:1.7rem}.real .tall .soon>.wide{flex:1 0 100%;justify-content:center}.real .tall .p-top:has(.soon>.wide) .go{padding-block:.1rem}
+@media(max-height:620px) and (orientation:portrait){.real .tall .p-top .go .pic{display:none}.soon .wide{display:none!important}}
+/* the laptop, many plans under a button: names whole, the people number off the price, effects only when touched */
+@media(min-width:900px){.real.real body:not(.tall) .many:not(.nob):not(.duo) .plate em{display:none}.real.real body:not(.tall) .many:not(.nob):not(.duo) .plate>b{white-space:normal!important;line-height:.95}.real.real body:not(.tall) .many:not(.duo) .plate u{top:1.45rem;right:.25rem}}
