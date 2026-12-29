@@ -61,4 +61,4 @@ Split 29 Dec: the old 45-race-town.js (121 KB) is now two files; they share name
 | 98-start.js | 11 | START (28 Dec, owner's laptop: 15.4 s until the menu, and he waits again at 80 %) |
 | 99-carcheck.js | 6 | CARCHECK (28 Dec: on the owner's iPhone his own car was not drawn, no error; no machine here did that) |
 
-Tools: town-shoot.cjs (pictures at a metre of the lap), town-strip.cjs (8 pictures while driving), town-check.cjs (laps by robot, houses in the way, cost), live-race-same.cjs (rules untouched).
+Tools: town-shoot.cjs (pictures at a metre of the lap), feel-strip.cjs (8 pictures while driving: straight, slide, start ...), town-check.cjs (laps by robot, houses in the way, cost), live-race-same.cjs (rules untouched).

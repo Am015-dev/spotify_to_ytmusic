@@ -27,7 +27,7 @@ const GUNS=window.GUNS={get on(){return!!RET.guns&&!!(window.PFAR&&PFAR())&&!(G&
   /* x: damage a second my ship fires beside its weapons, against the two plain guns alone (side guns, drones, double shots, TEMPO, stronger shots ...) */
   count(dt){let d=0;for(const b of G.pb){if(b.gn)continue;b.gn=1;if(!b.wid&&b.vx>-1)d+=b.dm*(b.pf?SH.sharp:1);}const sp=SH.gridStep()*BT.spb,n0=(SH.ship==='hv'?14:2*SH.dmk())/sp;this.av+=(d/Math.max(dt,1e-3)-this.av)*Math.min(1,dt/1.2);this.x=this.av/n0;}};
 {const life=VIS.life;VIS.life=function(e){const l=life.call(this,e);return GUNS.on&&l>0?l/GUNS.s(e):l;};
-  HOOK['DMG.hit'](h0=>function(d,b,e){const v=h0.apply(this,arguments);if(!GUNS.on||!b||!e||e.type==='boss'||!b.wid)return v;GUNS.mark(e,b.wid);return v*(GUNS.K[b.wid]||1);});
+  HOOK['DMG.hit'](h0=>function(d,b,e){const v=h0.apply(this,arguments);if(!GUNS.on||!b||!e||e.type==='boss'||!b.wid)return v;GUNS.mark(e,b.wid);if(b.px&&b.wid!=='pulse'||b.wid==='drone')e.dw=b.wid;return v*(GUNS.K[b.wid]||1);});
   const hu=WP.hurtE;WP.hurtE=function(e,dm,w){if(GUNS.on&&w&&e.type!=='boss'){GUNS.mark(e,w);dm*=GUNS.K[w]||1;e.dw=w;}   /* dw: for the picture (film.js), so that a blow without a shot is not taken for one of the nose guns */
    return hu.call(this,e,dm,w);};
   HOOK['DMG.pass'](p0=>function(dt){if(GUNS.on){GUNS.count(dt);for(const e of G.en){if(e.dead||e.gr||e.hq==null||GUNS.free(e))continue;const q=Math.min(e.hq,e.max),l=q-e.hp,T=VIS.life(e);if(!(T>0))continue;
