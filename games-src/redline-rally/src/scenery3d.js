@@ -82,7 +82,7 @@ function Yard3(o, tk, th, signs, sky0) {
 
   /* ---- people, flags ---- */
   var person = k.person = function (x, y, z, w) { if (window.FILM3) return FILM3.person(o, x, y, z, w, r); o.alive = [1, r() * 6.3]; o.cone(x, y, z, 5 * w, 12 * w, 4, CROWD[Math.floor(r() * CROWD.length)], 3.6 * w); o.ball(x, y + 16 * w, z, 3.7 * w, SKIN[Math.floor(r() * 4)], 1.1, 4); o.alive = null; };
-  var flag = k.flag = function (x, y, z, f, h) { o.box({ x: x, z: z, a: 0 }, -1.2, 1.2, y, y + h, -1.2, 1.2, '#4a2a3c'); o.alive = [-1, r() * 6]; var w = h * .9, b = h * .48; for (var i = 0; i < 4; i++) { var u = w * i / 4, v = w * (i + 1) / 4; o.quad([x - u, y + h - b, z, u], [x - v, y + h - b, z, v], [x - v, y + h, z, v], [x - u, y + h, z, u], i % 2 ? mix(f, th.ink, .1) : f); } o.alive = null; };
+  var flag = k.flag = function (x, y, z, f, h) { if (window.FILM3) return SIDE3.flag(o, x, y, z, f, h, r); o.box({ x: x, z: z, a: 0 }, -1.2, 1.2, y, y + h, -1.2, 1.2, '#4a2a3c'); o.alive = [-1, r() * 6]; var w = h * .9, b = h * .48; for (var i = 0; i < 4; i++) { var u = w * i / 4, v = w * (i + 1) / 4; o.quad([x - u, y + h - b, z, u], [x - v, y + h - b, z, v], [x - v, y + h, z, v], [x - u, y + h, z, u], i % 2 ? mix(f, th.ink, .1) : f); } o.alive = null; };
 
   /* ---- grandstands: striped foot, steps full of people, an awning in one colour. Beside the road where there is room, else a little further away ---- */
   var stand = k.stand = function (at, sd, w, roof, n, off) {
