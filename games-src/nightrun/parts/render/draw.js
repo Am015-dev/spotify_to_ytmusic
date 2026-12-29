@@ -127,7 +127,16 @@ hookable('drawPlayer',()=>drawPlayer,f=>drawPlayer=f);   // layers (build order)
 hookable('drawEnemy',()=>drawEnemy,f=>drawEnemy=f);   // layers (build order): dir, ai, flankers, novelty, fleet, legible, comfort, diet, calm, then leak and zoo at their first runStart (outermost)
 // drawPickups = the world-overlay layer: DRAW.pre hooks (polish governor), the pickups, then DRAW.extra hooks in registration order
 // (build order of the parts; zoo registers at its first runStart, so it runs last). Layers register with one DRAW.extra.push(function(t){..}).
-const DRAW={pre:[],extra:[]};
+const DRAW={pre:[],extra:[],marks:[],mark(f){this.extra.push(f);this.marks.push(f);}};
+/* Deep view (?sky=avenue): the flat layer is drawn onto nothing, so warnings and places to fly to were never seen. ground() draws DRAW.marks again with a pen that
+   lays every point of the game's field into the picture (FILMV.at): lines and circles lie on the street in perspective. A mark uses paths, fillRect and fillText only. */
+DRAW.ground=function(t){const c=ctx,A=(x,y)=>FILMV.at(x,y);let p=[0,0],o=[0,0];const st=[],go=(x,y,m)=>{const q=A(x+o[0],y+o[1]);c[m](q[0],q[1]);},line=(x,y)=>{const[a,b]=p;for(let i=1;i<=10;i++)go(a+(x-a)*i/10,b+(y-b)*i/10,'lineTo');p=[x,y];};
+  const P2={save(){st.push(o.slice());c.save();},restore(){o=st.pop()||[0,0];c.restore();},translate(x,y){o=[o[0]+x,o[1]+y];},rotate(){},drawImage(){},beginPath:()=>c.beginPath(),closePath:()=>c.closePath(),stroke:()=>c.stroke(),fill:()=>c.fill(),setLineDash:d=>c.setLineDash(d),
+    moveTo(x,y){p=[x,y];go(x,y,'moveTo');},lineTo:line,arc(x,y,r,a,b){for(let i=0;i<=28;i++){const w=a+(Math.min(b,a+6.2832)-a)*i/28;go(x+Math.cos(w)*r,y+Math.sin(w)*r,i?'lineTo':'moveTo');}},
+    rect(x,y,w,h){this.moveTo(x,y);line(x+w,y);line(x+w,y+h);line(x,y+h);line(x,y);},fillRect(x,y,w,h){c.beginPath();this.rect(x,y,w,h);c.fill();},strokeRect(x,y,w,h){c.beginPath();this.rect(x,y,w,h);c.stroke();},
+    fillText(s,x,y){const q=A(x+o[0],y+o[1]);c.fillText(s,q[0],q[1]);},strokeText(s,x,y){const q=A(x+o[0],y+o[1]);c.strokeText(s,q[0],q[1]);}};
+  for(const k of['globalAlpha','globalCompositeOperation','strokeStyle','fillStyle','lineWidth','lineDashOffset','font','textAlign','textBaseline'])Object.defineProperty(P2,k,{set:v=>{c[k]=v;},get:()=>c[k]});
+  const span=ART.span,pic=ART.pic;ART.span=ART.pic=()=>false;c.save();ctx=P2;try{for(const f of DRAW.marks){o=[0,0];try{f(t);}catch(e){}}}finally{ctx=c;c.restore();ART.span=span;ART.pic=pic;}};
 function drawPickups(t){for(const f of DRAW.pre)f(t);ctx.globalCompositeOperation='lighter';for(const p of G.pk){if(p.t==='pw')continue;const y=p.y+Math.sin(p.bob)*3;
     const col=RET.legible&&window.LGB?LGB.PK[p.t]:{shard:'#19e3ff',hp:'#3dffb0',up:RET.read?READ.UP:'#ff2d95',emp:'#ffb020'}[p.t];G_(p.x,y,p.t==='shard'?12:20,col,.8);}
   ctx.globalCompositeOperation='source-over';
