@@ -50,4 +50,5 @@ body{--k:112px;--h:var(--k);--w:calc(var(--h)*.76)}@media(max-width:899px) and (
 @media(max-width:899px) and (max-height:720px){#desk:before{height:calc(var(--h) + 62px + max(8px,env(safe-area-inset-bottom)))}}
 body[data-mode=title] #desk:before{display:none}body[data-mode=title] #top{visibility:hidden}
 .seat b small.more{font-size:12px;line-height:1;color:#ffe9c4}@media(min-width:900px){.seat b small.more{font-size:15px}}.you{line-height:1.15}
-.you small{display:block;font-size:13px}@media(min-width:900px){.you small{font-size:15px}}.you.under small{text-align:left}
+.you small{display:block;font-size:13px}@media(min-width:900px){.you small{font-size:15px;display:inline}.you small:before{content:', '}}.you.under small{text-align:left}
+body:has(#hand .info) .you small{display:none}

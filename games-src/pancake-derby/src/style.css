@@ -88,3 +88,10 @@ body[data-scr=title] :is(#top,#dock){visibility:hidden}body:not([data-scr=title]
 [data-look=real] .pays em{font-style:normal;white-space:nowrap}
 [data-look=real] #dock .ln{height:40px;margin-top:4px}
 .many .tok u+.who{display:none}
+[data-look=real] #dock .pays.tip{font-size:18px;line-height:1.25;text-align:center;padding:0 18px}
+/* every button is a board baked in the table's own wood and light (bake.cpp plank); the letters are cut in */
+[data-look=real] :is(#dock,.wb,#title) .bt,[data-look=real] #dock :is(.sheet,.pays){background:url(art/real/plank-0.webp) center/100% 100% no-repeat!important;box-shadow:none!important;border-radius:9px;filter:drop-shadow(3px 7px 6px #000a);color:#2c1003;text-shadow:0 1px 0 #ffd79a88}
+[data-look=real] :is(#title .bt[data-t=first],#title .bt[data-t=play]:only-child,#dock :is(.sheet,.pays),.wb footer .bt:only-child,.list .bt){background-image:url(art/real/plank-1.webp)!important}
+[data-look=real] :is(#dock,.wb,#title) .bt.go{background-image:url(art/real/red-0.webp)!important;color:#fff0d6;text-shadow:0 -1px 0 #4a0c04}
+[data-look=real] :is(#title .bt.go[data-t][data-t],.wb footer .bt.go:only-child){background-image:url(art/real/red-1.webp)!important}
+[data-look=real] :is(#dock,.wb,#title) :is(.bt:not(.go),.pays,.sheet) small{color:#421a05}[data-look=real] .slip+.slip::before{border-left-color:#6b371466}
