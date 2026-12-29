@@ -8,7 +8,7 @@ const ACT=['run','mir','guard','hall'],THUMB=['still','chase','wait','stand','th
 const PAGE=()=>{window.hand=(m,th)=>{const B=EVS,P=m.P;let y=270;
    if(B.k&&!B.wait){if(th==='chase'){const o=B.rings.filter(o=>!o.got&&!o.miss).sort((a,b)=>a.x-b.x)[0],f=o||B.run||B.mir||B.gun;if(f)y=f.y;}
     if(th==='wait'){const f=B.mir||B.run||B.gun;if(!f||B.mir&&B.mir.open)window.sd=0;else if(!window.sd)window.sd=f.y>270?-1:1;if(f)y=window.sd?Math.max(40,Math.min(480,f.y+window.sd*135)):f.y;}
-    if(th==='stand'&&B.ally)y=B.ally.y;if(th==='through'){const g=B.gates.filter(g=>!g.dead&&g.x>P.x-10).sort((a,b)=>a.x-b.x)[0];if(g)y=g.gy;}}
+    if(th==="stand"&&B.ally)y=B.ally.sy;if(th==='through'){const g=B.gates.filter(g=>!g.dead&&g.x>P.x-10).sort((a,b)=>a.x-b.x)[0];if(g)y=g.gy;}}
    else if(th!=='still'&&th!=='none')y=270+110*Math.sin(m.G.t*1.1);
    if(th==='none'&&EVS.k==='mir')y=EVS.mir?EVS.mir.y:270;else if(th==='none')y=P.y<270?P.y+3:P.y-3;m.touchTo(170,P.y+Math.max(-7,Math.min(7,y-P.y)));};
  window.dice=s=>{let sd=s;Math.random=()=>(sd=sd*16807%2147483647)/2147483647;};

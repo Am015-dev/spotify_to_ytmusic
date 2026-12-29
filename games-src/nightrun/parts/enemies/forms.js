@@ -16,6 +16,7 @@ const FRM=window.FRM={WAY:1.5,TW:4.5,TF:2.2,REACH:795,PASS:/[?&]pass=1/.test(loc
      {n:'wheel',hi:-1,tall:1,max:3,at:(i,t)=>{const a=t*.62+i*2.0944+Math.PI;return[640+140*Math.cos(a),270+215*Math.sin(a)];},atk:'turn'},
      {n:'pincer',hi:.8,at:(i,t,f,w)=>{const q=.5-.5*Math.cos(t*.8),p=(w?[[500,48],[500,492],[743,180],[745,359]]:[[500,56],[500,484],[775,140],[775,399]])[i];return[p[0]+(i<2?12*q:0),p[1]+(i>(w?1:3)?0:(i%2?-1:1)*22*q)];},atk:'cross'},
      {n:'wave',hi:-1.15,at:(i,t,f,w)=>i<3?[(w?[550,500,509]:[503,500,552])[i]+15*Math.sin(t*1.35+[0,2.1,4.2][i]),(w?[330,48,492]:[267,56,484])[i]]:w?[745,155]:[775,111],atk:'ram'},
+     {n:'snake',hi:-.6,tall:1,max:2,at:(i,t)=>[490+i*250,270+205*Math.sin(t*.95-i*.6)],atk:'ripple'},
      {n:'stair',hi:.55,max:3,at:(i,t,f,w)=>{const p=(w?[[500,488],[695,362],[765,203],[742,52]]:[[500,484],[715,290],[775,70]])[i],s=(w?14:6)*Math.sin(t*.8);return[p[0],270+f*(p[1]-270+s)];},atk:'ripple'}],
   /* with a boss in the street its escort flies before it, at the sides */
   BOSS:[[470,52],[470,488]],
@@ -39,7 +40,10 @@ const FRM=window.FRM={WAY:1.5,TW:4.5,TF:2.2,REACH:795,PASS:/[?&]pass=1/.test(loc
     e.al={ph:'wait',t:0,w0:G.t,cd:.5+GR()*.9,fs:0,ft:0,fn:0,cc:1+GR()*1.6,s:-1,ox:0,oy:0,dgc:0,dg:0,life:0,q:e.bq||null,hi:0};e.x=W+700;
     if(!this.big(e)&&!e.ldr&&!e.bty){e.hp=Math.ceil(e.hp*(v.fr?this.TF:SL.on()?this.TW:3));e.max=e.hp;if(e.hq!=null)e.hq=e.hp;}   // under fire on its long way in
     if(this.big(e))e.hy=60;else e.hy=this.WIDE?30:35;},   // the shots of mine that touch the drawn wings count (b.js): half length of the bar along the span
-  next(){const a=this.k;this.n++;const big=G.en.some(e=>e.al&&!e.dead&&this.big(e));let st=this.n%3===2?2:1;do{this.k=(this.k+st)%this.F.length;st=1;}while(this.k===a||this.WIDE&&this.F[this.k].tall||big&&/wheel|wall|stair/.test(this.F[this.k].n));   // a large one stands in the middle of the back: only the shapes that leave it room
+  /* the group before an act prepares the thumb for it: snake = follow from side to side (chase), wheel = wait until one comes into my line (mirror, lights out), pincer = left, right (transport), stair = one height after the other (tunnel), wall = choose one of the lanes (cargo) */
+  PREP:{run:'snake',mir:'wheel',dark:'wheel',guard:'pincer',hall:'stair',pick:'wall'},
+  prep(big){if(!EVS.ON||EVS.k||EVS.next>1e8||EVS.next-G.t>9||this.guest())return-1;const n=this.PREP[EVS.ONLY||EVS.act(EVS.n)],k=this.F.findIndex(f=>f.n===n);return k<0||this.WIDE&&this.F[k].tall||big&&!/pincer/.test(n)?-1:k;},
+  next(){const a=this.k;this.n++;const big=G.en.some(e=>e.al&&!e.dead&&this.big(e));let st=this.n%3===2?2:1;const pr=this.prep(big);if(pr>=0)this.k=pr;else do{this.k=(this.k+st)%this.F.length;st=1;}while(this.k===a||this.WIDE&&this.F[this.k].tall||big&&/wheel|wall|stair|snake/.test(this.F[this.k].n));   // a large one stands in the middle of the back: only the shapes that leave it room
     this.flip=-this.flip;this.t0=G.t;this.log.push([+G.t.toFixed(1),this.F[this.k].n]);},
   /* THE PICTURE: where a place of the field is seen (AVENUE.pic: sideways, up, 1/metres) and how large a hull is there; two hulls touch when over() < 1 */
   size(e){const r=e.r||14,b=r>=26,k=this.WIDE?.86:1;return e.type==='boss'?[14,13]:e.carC?[9.7,8.7]:b?[8,8.4]:e.type==='swarm'?[3.8,3.6]:this.WIDE?[4.5,e.type==='turret'?3.2:4]:[6.1,e.type==='turret'?4.2:5.2];},
@@ -89,7 +93,7 @@ const FRM=window.FRM={WAY:1.5,TW:4.5,TF:2.2,REACH:795,PASS:/[?&]pass=1/.test(loc
     for(const e of A){const a=e.al,k=AL.k(e);if(a.ph==='wait')continue;if(a.X!==undefined){e.x=a.X;e.y=a.Y;}a.t+=dt;if(AL.K[e.type])e.bf=99;else if(a.ph==='in'||a.ph==='out')e.bf=Math.max(e.bf,3);e.t=Math.min(e.t,6);
       if(a.ph==='out'){e.arm=false;e.x+=(300+a.t*320)*dt;e.by=e.y;if(e.x>W+240)e.dead=1;continue;}
       if(a.s<0||a.s<6&&a.s>=this.slots())this.seat(e,L);const q=a.s>=0?this.place(a.s,t+(a.ph==='in'?Math.max(0,a.dur-a.t):0)):[a.px,a.py];
-      if(a.ph==='in'){const u=Math.min(1,a.t/a.dur),s=u;a.px=a.x0+(q[0]-a.x0)*s;a.py=this.bow(a,u,q);if(u>=1){a.ph='on';a.t=0;e.wv.st='on';e.wv.t=0;if(G.t-(this.sw||-9)>2.5)a.cc=.15;}e.arm=false;}   /* it loads only when it stands in its place: 3 s from first sight to first danger */
+      if(a.ph==='in'){const u=Math.min(1,a.t/a.dur),s=u;a.px=a.x0+(q[0]-a.x0)*s;a.py=this.bow(a,u,q);if(u>=1){this.stood=1;a.ph='on';a.t=0;e.wv.st='on';e.wv.t=0;if(G.t-(this.sw||-9)>2.5)a.cc=.15;}e.arm=false;}   /* it loads only when it stands in its place: 3 s from first sight to first danger */
       else if(a.ph==='on'){e.wv.st='on';const m=(e.type==='turret'?200:e.type==='gunship'?150:270)*dt,dx=q[0]-a.px,dy=q[1]-a.py,l=Math.hypot(dx,dy),s=Math.min(1,m/(l||1));a.px+=dx*s;a.py+=dy*s;
         if(a.dgc>0)a.dgc-=dt;else if(!this.big(e)&&e.type!=='turret')for(const b of G.pb)if(b.x<e.x&&b.x>e.x-230&&Math.abs(b.y-e.y)<(e.r||14)+12){a.dg=(b.y<e.y?1:-1)*45;a.dgc=1.1;break;}
         a.dg*=Math.pow(.05,dt);a.oy+=a.dg*dt;this.gun(e,k,dt);a.cc-=dt;if(e.wv.fr){a.life+=dt;if(a.life>16){e.wv.st='out';continue;}}
@@ -125,5 +129,5 @@ FRM.KG=EVS.ON?.40:.52;FRM.SG=EVS.ON?.40:.52;{const sl=ST.setLevel;ST.setLevel=fu
 NR.on('kill',o=>{const e=o&&o.e;if(!e||!e.wv||!e.wv.fr||G.boss)return;const put=t=>G.pk.push({t,x:e.x,y:e.y,vx:-20,vy:0,bob:0});if(WP.canGain()&&GX()<.035)put('up');else if(P.hp<P.max&&GX()<.012*healK())put('hp');});
 if(window.RX&&RX.fire){const f0=RX.fire;RX.fire=function(e){if(FRM.on()&&e.al&&e.wv.fr)return;return f0.apply(this,arguments);};}   // react.js gave the same foes a second gun of its own, fired from the haze
 if(window.DENS){const b0=DENS.beat;DENS.beat=function(){if(FRM.on()&&!G.en.some(e=>e.al&&/^(on|tell|charge|sweep)$/.test(e.al.ph)))return;return b0.apply(this,arguments);};}   // no rain of shots before the first foe of a wave stands in its place
-NR.on('runStart',()=>{FRM.k=5;FRM.n=0;FRM.t0=-9;FRM.grp=null;FRM.gt=-9;FRM.tgt=null;FRM.last=-9;FRM.sw=-9;FRM.bh=-2;FRM.log=[];});
+NR.on('runStart',()=>{FRM.k=6;FRM.n=0;FRM.stood=0;FRM.t0=-9;FRM.grp=null;FRM.gt=-9;FRM.tgt=null;FRM.last=-9;FRM.sw=-9;FRM.bh=-2;FRM.log=[];});
 }
