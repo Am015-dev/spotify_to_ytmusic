@@ -10,7 +10,7 @@ function load(id, o) { var left = 4, end = function () { if (!--left && !o.bad) 
       o.near = o.far = g; o.empty = e; o.joint = { foot: [0, 0, 0], body: [0, 0, 0] }; N.slice(2).forEach(function (k) { o.joint[k] = [J[k][0] * 100, J[k][2] * 100, -J[k][1] * 100]; }); var H = { geo: e, far: e, t: o.A.t }; o.heads = { stand: H, strike: H, hurt: H, down: H }; o.poses = { stand: { armL: 0, armR: 0, weapon: 0 }, strike: { armL: .2 * m, armR: -.9 * m, weapon: -.35 * m }, hurt: { armL: -.35 * m, armR: .4 * m, weapon: .2 * m }, down: { armL: -.5 * m, armR: .6 * m, weapon: .5 * m } }; end(); }).catch(function (x) { o.bad = true; delete S.has[id]; console.log('HB3SCAN ' + id + ' ' + x.message); o.ok.forEach(function (f) { f(); }); });
   o.S = { w: 200, turned: m < 0, arms: { armL: 1, armR: 1 }, weapon: 1 }; }
 return { get: function (id, v, ok) { var o = done[id]; if (!o) { o = done[id] = { scan: 1, ok: [] }; load(id, o); } if (!o.ready && !o.bad && ok) o.ok.push(ok); return o.ready ? o : null; },
-  has: function (id) { return !!S.has[id]; },
+  has: function (id) { return !!S.has[id]; }, done: done,
   /* its material: HB_SCAN in real3d.js reads the three pictures. v = which of the three of a kind */
   mat: function (o, foe, v) { var m = K.soft(new T.MeshLambertMaterial({ map: o.A.t, color: S.tint[v || 0] || '#ffffff' }), { fill: .3, thin: .1, fig: foe ? 2 : 1, key: 'scan' + (foe ? 2 : 1), scan: 1, uniforms: { uSN: { value: o.n }, uSO: { value: o.o } } }); return m; },
   end: function () { for (var k in done) { var o = done[k]; [o.near, o.empty, o.A && o.A.t, o.n, o.o].forEach(function (x) { if (x) x.dispose(); }); delete done[k]; } } }; };

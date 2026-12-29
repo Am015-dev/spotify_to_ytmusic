@@ -319,3 +319,5 @@ html.xnear.bf.bf-play:not(.bf-wide) #bfbar{top:calc(100% - var(--nbar,290px))}
 .xwf #bfside section.e2 .scard img{background:radial-gradient(ellipse at 50% 45%,#2f7d50,#123322 75%)}
 .xwf #bfside .scard.dead img{filter:grayscale(1)}
 .bfd-out .eyes{display:block;font:600 14px/1.25 "Exo 2",sans-serif;color:#dfe3f2;margin-top:2px}
+/* near: the result is told when the shot has landed */
+.xwait #bfhint,.xwait #bfdice .bfd-out{visibility:hidden}
