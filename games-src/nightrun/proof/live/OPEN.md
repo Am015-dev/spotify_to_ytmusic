@@ -12,4 +12,4 @@
 11. "brick flooded with orange-red, relief lost" (near) | light along the wall made weaker once | cap that light beside strong signs
 12. "road blotchy, patches are hard dark rectangles" | patches softer, not judged again | fresh judge first
 13. Same towers, bridge and signs every 240 m (own look, and REPORT-blender.md) | nothing | a second piece of street with other houses: new world, new bake, about 8 minutes
-14. No phone measured: speed and memory | counted by code only | the owner's phone with `&fps=1`
+14. No phone measured: speed and memory; 2.5 times as heavy as the old avenue at the lightest step | counted by code and in software only | on the lightest step: no wet mirror, fewer light lookups along the walls, thin houses from nearer; then the owner's phone with `&fps=1`
