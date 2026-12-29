@@ -25,7 +25,7 @@ if __name__ == '__main__':
     F = dict(sheet=sheet({n[1:]: (i, x, y) for n, i, x, y in R if 'face' not in n}, 3600, f'{A}/racers.webp', 84)); pr = {n: (i, x, y) for n, i, x, y in P}; sj = json.load(open(f'{W}/shadow.json'))
     for f in glob.glob(f'{W}/shadows/*.raw'): a = post.load(f)[..., 3]; im = Image.new('RGBA', (150, 150)); im.putalpha(Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(2.2))); pr['~' + os.path.basename(f)[:-4]] = (im, 75, 105)
     Q = sheet(pr, 1800, f'{A}/props.webp', 88); F['shadow'] = dict(b=sj['b'], u=sj['u'], px=60, s={n[1:]: [*r[:4], -r[4], -r[5]] for n, r in Q.items() if n[0] == '~'}); F['sheet'].update({n: r for n, r in Q.items() if n[0] != '~'})
-    F.update(px=PX, steam=dict(n=24, c=8, w=110, h=220), dir='real/', view=[32, 43, 46], rs=1.02, half=.80, cs=1.25, ds=1.15)   # view: the two angles of the runners and where they change; rs, cs, ds: size of runners, cup, dice
+    F.update(px=PX, steam=dict(n=24, c=8, w=110, h=220), dir='real/', view=[32, 43, 46], rs=.97, half=.80, cs=1.25, ds=1.15)   # view: the two angles of the runners and where they change; rs, cs, ds: size of runners, cup, dice
     LAY = dict(tall=dict(cup=[0, -1.3], first=[-.95, -3.1], last=[.95, -3.1], out=[[-1.5 + .6 * i, 1.0] for i in range(6)], steam=[-.2, .1, -3.6]), wide=dict(cup=[0, -.95], first=[-2.7, -.3], last=[2.7, -.3], out=[[-1.0 + .66 * i, .35] for i in range(6)], steam=[-2.2, .1, -1.1]))
     for l, n in (('tall', 'phone'), ('wide', 'laptop')): F[n] = {**json.load(open(f'{W}/{l}.json')), **LAY[l]}
     shutil.copy(os.path.join(H, '..', 'film', 'art', 'steam.webp'), A); h = hashlib.md5(); [h.update(open(f, 'rb').read()) for f in sorted(glob.glob(f'{A}/*.webp'))]; F['v'] = h.hexdigest()[:8]
