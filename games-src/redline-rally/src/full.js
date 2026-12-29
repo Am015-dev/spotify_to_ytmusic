@@ -92,6 +92,7 @@ function roadSay(k) { if (k === 'press') return say('The press: cross by slipstr
 function strip(list, ends) {   /* one row of equal buttons beside the line. list: [{id, t, s (small), cls}]; ends: the ways to finish [{id, t, s}], the first one is #endB. Resolves with the id */
   UI.asking = true; var box = $('#react'); $('#game').classList.add('asks'); now('ask'); drawMat({ acts: '' }); drawHand();
   box.innerHTML = list.concat(ends || []).map(function (b) { return '<button class="btn ' + (b.cls || '') + '"' + (ends && b === ends[0] ? ' id="endB"' : '') + ' data-id="' + b.id + '"' + (b.off ? ' disabled' : '') + '>' + esc(b.t) + (b.s ? '<small>' + esc(b.s) + '</small>' : '') + '</button>'; }).join(''); box.hidden = false;
+  signsClear();   /* the buttons are up: no sign may look out from behind them */
   return new Promise(function (res) { box.querySelectorAll('button').forEach(function (b) { b.onclick = function () { sfx('card'); box.innerHTML = ''; box.hidden = true; $('#game').classList.remove('asks'); now('drive'); ghost(null); setTags([]); drawMat({ acts: '' }); res(b.dataset.id); }; }); });
 }
 function draftCost(c, n) { var q = c.pl2, o = outcome(c, q.from, c.pos + n, q.speed, q.lim, c.eng - q.heat, ''); o.txt = o.spin ? 'you would spin!' : o.paid ? o.paid + ' heat in the corner' : 'no speed, no heat'; return o; }

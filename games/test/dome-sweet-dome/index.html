@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en"><head><!-- Copyright (c) 2026 Am015-dev. All rights reserved. Not licensed for copying, modification or redistribution; see LICENSE in the source repository. --><meta name="copyright" content="&copy; 2026 Am015-dev. All rights reserved."><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#b9875a"><meta name="robots" content="noindex">
 <link rel="icon" href="data:,">
@@ -130,6 +130,17 @@ body:not(.tall) .many:not(.tiny) .plate u{top:.5rem;left:auto;right:.35rem;text-
 .p-jobs .go em{display:block;line-height:1.1!important}
 @media(max-height:760px) and (max-width:899px){#card.big small{display:none}#card.big>b{font-size:1.6rem}#card.big{padding-bottom:.8rem}}
 .tag{font-size:1.25rem}.drop{animation-duration:.62s}.duo .plate u{font-size:1.1rem!important}#title .tl{text-wrap:balance}
+/* found by qa/hunt.cjs: a built house needs no price (it lay on the people number); on a short phone the aim stood over my globe */
+.sheet .town .plate i{display:none}
+@media(max-width:899px) and (max-height:620px) and (orientation:portrait){#title .tl{margin-top:auto}#title .menu{margin-top:.4rem}}
+.tall .many .plate u,.tall #plates .plate u{top:1.2rem}   /* in a full hand the people number lay on the price */
+body:not(.three):not(.tall) .riv{justify-content:center;padding-bottom:.9rem}body:not(.three):not(.tall) .tag{margin-top:-1.5rem}   /* flat table: "+2" lay on my coins */
+@media(orientation:landscape) and (max-height:600px) and (max-width:1023px){#title{align-items:flex-end}#title h1,#title .tl,#title .menu{width:min(42%,22rem)}#title h1{font-size:2rem}}   /* sideways phone: the title stood on my globe */
+/* the end of a game on a short screen: "Again" and "Menu" were scrolled out of sight */
+#win.result .sheet>.pair{position:sticky;bottom:-.2rem;z-index:2;background:#ecdab0;padding:.35rem 0;flex:none}
+@media(max-height:600px){.real.real #win.result .sheet{max-height:calc(100vh - 2rem);gap:.4rem}.result .rank{gap:.2rem;padding:.3rem .6rem}.result .rank li{min-height:1.5rem}.result .rank span{height:1.3rem}}
+@media(max-height:620px){body.tall.two #say{font-size:.95rem!important;line-height:1.08;padding-block:.2em}}   /* two lines on a short phone ran under the button */
+.real.real #win.result .sheet:has(details[open]){max-height:calc(100vh - 2rem)}   /* the opened list lay half under the buttons */
 .real .pic:not(.none){background-image:url(real/toys.webp?v=5a2c806c)}
 /* the buttons are wooden tiles let into the table: traced under the same lamp (trace/houses.h, boardmesh). maple = a choice, red paint = the one that does it */
 .real .go,.real .plate,.real .rest .plate,.real #detail,.real #now,.real #back{background:none;box-shadow:none;border:0 solid transparent;border-radius:12px;isolation:isolate;color:#2a1408;text-shadow:0 1px 0 #ffeec4b0}
@@ -151,20 +162,20 @@ body:not(.tall) .many:not(.tiny) .plate u{top:.5rem;left:auto;right:.35rem;text-
 .real .go:before,.real .plate:before,.real #back:before{filter:drop-shadow(4px 6px 5px #000000b0)}
 .real #bubble{background:none;box-shadow:none;border:0;color:#2a1408;text-shadow:0 1px 0 #ffeec4b0;isolation:isolate}.real #bubble:before{content:"";position:absolute;inset:-4px;z-index:-1;border-style:solid;border-width:11px;border-image:url(real/board0.webp?v=5a2c806c) 38 fill/11px stretch;border-radius:14px}
 /* the result: a traced wooden board with brass screws that lies where my choices lay; the globe and its counter stay free */
-.real #win.result{background:none;display:block;padding:0}
-.real #win.result .sheet{position:fixed;left:var(--l);top:var(--t);width:var(--w);height:var(--h);max-height:none;border-radius:0;background:url(real/board2.webp?v=5a2c806c) center/100% 100% no-repeat;box-shadow:none;filter:drop-shadow(0 3px 0 #8a5a2c) drop-shadow(0 2px 1px #000) drop-shadow(6px 6px 6px #000c);padding:1.05rem 1.9rem 1rem;gap:.15rem;align-content:space-between;color:#2a1408;text-shadow:0 1px 0 #ffeec4b0}
-.real #win.result h2{font-size:1.8rem}.real #win.result .sheet>p{line-height:1.1}
-.real #win.result .x{background:none;box-shadow:none;color:#2a1408;font-size:2rem;margin:-.5rem -.5rem -.5rem 0}
-.real #win.result .rank{background:none;padding:0;gap:0}.real #win.result .rank li{min-height:1.55rem}.real #win.result .rank b{font-size:1.1rem}.real #win.result .rank em{color:#2a1408;font-size:1.3rem}
-.real #win.result .rank span{height:.95rem;border-radius:.5rem;background:linear-gradient(#5fb0a4,#1f6f6b 38%,#0d3f3e 88%);box-shadow:0 2px 3px #0008,inset 0 -2px 3px #0006,inset 0 1px 1px #fff7}
-.real #win.result .rank .you span{background:linear-gradient(#e8705c,#a3261a 38%,#5c0f09 88%)}
-.real #win.result details summary{min-height:44px;font-size:1rem;margin:-.5rem 0}.real #win.result .pair .go{min-height:44px;padding-block:.2rem}
-.real #win.result .sheet:has(details[open]){top:auto;bottom:calc(100% - var(--t) - var(--h));height:auto;max-height:90%}
+.real body.three #win.result{background:none;display:block;padding:0}
+.real body.three #win.result .sheet{position:fixed;left:var(--l);top:var(--t);width:var(--w);height:var(--h);max-height:none;border-radius:0;background:url(real/board2.webp?v=5a2c806c) center/100% 100% no-repeat;box-shadow:none;filter:drop-shadow(0 3px 0 #8a5a2c) drop-shadow(0 2px 1px #000) drop-shadow(6px 6px 6px #000c);padding:1.05rem 1.9rem 1rem;gap:.15rem;align-content:space-between;color:#2a1408;text-shadow:0 1px 0 #ffeec4b0}
+.real body.three #win.result h2{font-size:1.8rem}.real body.three #win.result .sheet>p{line-height:1.1}
+.real body.three #win.result .x{background:none;box-shadow:none;color:#2a1408;font-size:2rem;margin:-.5rem -.5rem -.5rem 0}
+.real body.three #win.result .rank{background:none;padding:0;gap:0}.real body.three #win.result .rank li{min-height:1.55rem}.real body.three #win.result .rank b{font-size:1.1rem}.real body.three #win.result .rank em{color:#2a1408;font-size:1.3rem}
+.real body.three #win.result .rank span{height:.95rem;border-radius:.5rem;background:linear-gradient(#5fb0a4,#1f6f6b 38%,#0d3f3e 88%);box-shadow:0 2px 3px #0008,inset 0 -2px 3px #0006,inset 0 1px 1px #fff7}
+.real body.three #win.result .rank .you span{background:linear-gradient(#e8705c,#a3261a 38%,#5c0f09 88%)}
+.real body.three #win.result details summary{min-height:44px;font-size:1rem;margin:-.5rem 0}.real body.three #win.result .pair .go{min-height:44px;padding-block:.2rem}
+.real body.three #win.result .sheet:has(details[open]){top:auto;bottom:calc(100% - var(--t) - var(--h));height:auto;max-height:90%}
 /* the laptop: coins, line and tiles lie on the sloped desk of the picture, seen by the same eye (22 units away) */
 @media(min-width:900px){.real body:not(.tall) #goods>*,.real body:not(.tall) #say,.real body:not(.tall) #btns,.real body:not(.tall) #plates{transform:perspective(2000px) rotateX(11deg)}.real body:not(.tall) .go:before,.real body:not(.tall) .plate:before,.real body:not(.tall) #back:before,.real body:not(.tall) #detail:before,.real body:not(.tall) #say:before,.real body:not(.tall) #pile:before{filter:drop-shadow(0 2px 0 #6b4423) drop-shadow(0 1px 1px #000) drop-shadow(4px 5px 4px #000c)}.real .p-jobs #btns:has(.go:nth-child(5)){grid-template-columns:repeat(3,1fr)}.real body:not(.tall) .go .pic.ic{width:1.9em}}
 @media(min-width:900px){.real body:not(.tall) #goods>*,.real body:not(.tall) #detail .go{min-height:47px}}
 /* lamp light on the board of the result: warm where the lantern stands, dusk on the far side */
-.real #win.result .sheet:after{content:"";position:absolute;inset:.35rem;border-radius:14px;pointer-events:none;background:radial-gradient(120% 90% at 0 20%,#ffb04a4d,#0000 55%),linear-gradient(105deg,#0000 35%,#140a3073);mix-blend-mode:multiply}
+.real body.three #win.result .sheet:after{content:"";position:absolute;inset:.35rem;border-radius:14px;pointer-events:none;background:radial-gradient(120% 90% at 0 20%,#ffb04a4d,#0000 55%),linear-gradient(105deg,#0000 35%,#140a3073);mix-blend-mode:multiply}
 
 </style></head>
 <body>
@@ -489,8 +500,8 @@ window.DSD_TOYS={"swapshop":[0,0],"viewinn":[1,0],"cradles":[2,0],"spareparts":[
       for (i = 0; i < n; i++) rivals.push({ x: 6 + room * (i + .5) / n, foot: cy - 3.35 * px, hi: hi * px });
       return { tall: true, U: 1, rivals: rivals, globe: { cx: W / 2, cy: cy, px: px }, card: R(8, cy - 2.3 * px, 104, 142), goods: R(8, py - 92, W - 16, 44), line: R(54, py - 47, W - 108, 42), panel: R(8, py, W - 16, ph), menu: R(W - 50, 6, 44, 44) };
     }
-    var U = Math.max(.6, Math.min(W / 1366, H / 768)), p = Math.min((H - 16 * U) / 8.02, .068 * W), cx = 4.98 * p + 28 * U, gy = H - 8 * U - 4.86 * p, x0 = cx + 3.5 * p, cw = W - 28 * U - x0, h2 = Math.min(1.93 * p, (cw - 44) / Math.max(1, n) * 1.55), top = gy - .98 * p;
-    if (root.document && root.document.documentElement.classList.contains('real')) {   // the shelf hangs lower, the globes on it are larger; coins, the line and what I choose lie on the sloped writing desk of the picture (lectern in film/trace/trace.cpp)
+    var U = Math.max(.6, Math.min(W / 1366, H / 768)), p = Math.min((H - 16 * U) / 8.02, .068 * W), cx = 4.98 * p + 28 * U, gy = H - 8 * U - 4.86 * p, x0 = cx + 3.5 * p, cw = W - 28 * U - x0, h2 = Math.min(1.93 * p, (cw - 44) / Math.max(1, n) * 1.55), top = gy - .98 * p + (H < 600 ? 16 : 0);
+    if (H >= 600 && root.document && root.document.documentElement.classList.contains('real')) {   // (not on a phone on its side: no room) the shelf hangs lower, the globes on it are larger; coins, the line and what I choose lie on the sloped writing desk of the picture (lectern in film/trace/trace.cpp)
       h2 = Math.min(2.75 * p, (cw - 44) / Math.max(1, n) * 1.46, gy - .46 * p); var foot = gy - .44 * p, desk = gy + .86 * p; x0 = cx + 3.62 * p; cw = 5.45 * p; for (i = 0; i < n; i++) rivals.push({ x: x0 + (cw - 40 * U) * (i + .5) / n, foot: foot, hi: h2 });
       return { tall: false, U: U, rivals: rivals, globe: { cx: cx, cy: gy, px: p }, card: R(28 * U, gy - 1.05 * p, 178 * U, 246 * U), goods: R(x0, desk, cw, 56 * U), line: R(x0, desk + 60 * U, cw, 50 * U), panel: R(x0, desk + 116 * U, cw, 3.86 * p - 116 * U), menu: R(W - 52, 8, 44, 44) };
     }
@@ -623,7 +634,7 @@ function count(e) { // what a card did to me and to my dome, for the sentence af
 /* ---- drawing the parts around the globe ---- */
 function box(el, r) { el.style.left = r.x + 'px'; el.style.top = r.y + 'px'; el.style.width = r.w + 'px'; el.style.height = r.h + 'px'; }
 function layout() {
-  L = DSDLayout(innerWidth, innerHeight, S ? S.G.seats - 1 : 3); document.documentElement.style.fontSize = 16 * L.U + 'px'; document.body.classList.toggle('tall', L.tall);
+  L = DSDLayout(innerWidth, innerHeight, S ? S.G.seats - 1 : 3); document.documentElement.style.fontSize = 16 * (L.tall || innerWidth >= 1024 ? L.U : Math.max(L.U, .9)) + 'px';   /* a phone on its side keeps readable words */ document.body.classList.toggle('tall', L.tall);
   box($('#goods'), L.goods); box($('#line'), L.line); box($('#panel'), L.panel); box($('#menu'), L.menu); var g = L.globe, r = 3 * g.px; box($('#flat'), { x: g.cx - r, y: g.cy - r, w: 2 * r, h: 2 * r }); cardAt(); if (S) { rivals(); goods(); flat(); } return L;
 }
 function rivals() {
@@ -649,7 +660,7 @@ var big = false, KINDS = { mishap: 'A mishap hits everybody. It comes again ever
 function cardAt() { var c = $('#card'), g = L.globe, r = L.card, room = L.tall ? Math.max(6 * g.px, Math.min(306, L.goods.y - 4 - g.cy + 3.15 * g.px)) : 999, w = Math.min(innerWidth * .74, 330 * L.U, Math.max(255, room / 1.36)), h = Math.min(room, w * 1.36); box(c, big ? { x: g.cx - w / 2 - (L.tall ? Math.max(0, g.cx + w / 2 - innerWidth + 8) : 0), y: L.tall ? Math.min(g.cy - 3.15 * g.px, L.goods.y - h - 4) : Math.max(8, g.cy - h * .5), w: w, h: h } : r); c.classList.toggle('big', big); box($('#dome'), { x: g.cx - 2 * g.px, y: g.cy + 1.75 * g.px, w: 4 * g.px, h: 4 }); }
 function card(id, how) { var c = $('#card'), k = id && K[id]; var was = big && !c.hidden; big = how === 'big'; if (was && !big) return away(c); c.hidden = !k || !big; if (k) { c.className = 'k-' + k.kind; c.innerHTML = '<em>' + (k.id === 'shift' ? 'Your turn' : k.kind === 'start' ? 'Everybody' : k.kind === 'favour' ? 'Only you' : W.KIND[k.kind]) + '</em><span class="art">' + face(k) + '</span><b>' + k.name + '</b><p>' + k.text + '</p>' + (KINDS[k.kind] ? '<small>' + KINDS[k.kind] + '</small>' : ''); } cardAt(); }
 function away(c) { if (fast || hurry || !c.animate) { c.hidden = true; return; } var g = L.goods, r = c.getBoundingClientRect(); c.animate([{ transform: 'none', opacity: 1 }, { transform: 'translate(' + (g.x + g.w / 2 - r.left - r.width / 2) + 'px,' + (g.y - r.top - r.height / 2) + 'px) scale(.12)', opacity: .5 }], { duration: 260 / S.speed, easing: 'cubic-bezier(.5,0,.8,.5)' }).finished.then(function () { if (!big) c.hidden = true; }); } // the card goes back to the pile
-function say(t, now) { var el = $('#say'); if (el.textContent !== t) el.textContent = t; $('#line').classList.toggle('now', !!now); document.body.classList.toggle('two', !!now && el.offsetHeight > 2.6 * parseFloat(getComputedStyle(el).fontSize)); }
+function say(t, now) { var el = $('#say'); if (el.textContent !== t) el.textContent = t; var ln = $('#line'); ln.classList.toggle('now', !!now); if (now && ln.animate) ln.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.1)' }, { transform: 'scale(1)' }], 260); document.body.classList.toggle('two', !!now && el.offsetHeight > 2.6 * parseFloat(getComputedStyle(el).fontSize)); }
 function pop(text, x, y, bad) { if (fast || hurry) return; var e = document.createElement('b'); e.className = 'pop' + (bad ? ' bad' : ''); e.innerHTML = text; e.style.left = x + 'px'; e.style.top = y + 'px'; document.body.appendChild(e); setTimeout(function () { e.remove(); }, 1300 / S.speed); }
 function fly(what, n, from) { // a number goes from its cause to its place
   if (fast || hurry) return; var t = (what === 'plans' ? $('#panel') : $('#goods [data-g="' + what + '"]') || $('#goods')).getBoundingClientRect(), a = from || { x: L.card.x + L.card.w / 2, y: L.card.y + L.card.h / 2 }, to = what === 'people' ? { x: L.globe.cx, y: L.globe.cy + 2.4 * L.globe.px } : { x: t.x + t.width / 2, y: t.y + t.height / 2 }; if (n < 0) { var q = a; a = to; to = q; }
@@ -751,7 +762,7 @@ function show() { var o = open !== null && spec.P.find(function (p) { return p.c
 function page(name, B, P, line) { open = null; spec.page = name; spec.B = B; spec.P = P; spec.line = line; show(); if (window.DSDGuide && S.first && name !== 'top') DSDGuide.page(S, name); }
 function up() { if (open !== null) { open = null; show(); } else if (spec.back) spec.back(); else if (spec.top) spec.top(); }
 function target(c, L) { var to = L.filter(function (x) { return x.a === 'move' && x.c === c; }), p = S.G.p[0]; open = null; spec.line = 'Move it to which building?'; spec.P = p.b.map(function (b) { var x = to.find(function (y) { return y.to === b.c; }); return { c: b.c, lit: !!x, x: x, mine: true, go: 'Put it here', why: b.c === c ? 'It comes from here.' : 'It must have more crates.', cr: b.cr }; }); spec.B = []; spec.back = function () { ask(spec.q, spec.L, cb); }; show(); }
-function stepper(lo, hi, text, make, w, B) { var set = function (d) { return function () { num = Math.max(lo, Math.min(hi, num + d)); redo(); }; }, redo = function () { B[1].html = '<b>' + text(num) + '</b>'; B[1].x = make(num); draw(); }; B.push({ html: '<b>&minus;</b>', cls: 'step', fn: set(-1) }, { html: '', x: make(num), cls: 'wide' }, { html: '<b>+</b>', cls: 'step', fn: set(1) }); B[1].html = '<b>' + text(num) + '</b>'; }
+function stepper(lo, hi, text, make, w, B) { var set = function (d) { return function () { num = Math.max(lo, Math.min(hi, num + d)); redo(); }; }, redo = function () { B[1].html = '<b>' + text(num) + '</b>'; B[1].x = make(num); ends(); draw(); }, ends = function () { B[0].cls = 'step' + (num > lo ? '' : ' off'); B[2].cls = 'step' + (num < hi ? '' : ' off'); }; B.push({ html: '<b>&minus;</b>', cls: 'step', fn: set(-1) }, { html: '', x: make(num), cls: 'wide' }, { html: '<b>+</b>', cls: 'step', fn: set(1) }); B[1].html = '<b>' + text(num) + '</b>'; ends(); }
 function draw() {
   var P = spec ? spec.P : [], B = spec ? spec.B : [], el = $('#panel'), row = $('#plates'), x = row ? row.scrollLeft : 0, o = P.find(function (p) { return p.c === open; });
   el.className = (o ? 'one ' : '') + (spec ? 'p-' + spec.page + ' ' : '') + (P.length > 4 ? 'many ' : '') + (B.length === 3 && B[0].cls === 'step' ? 'stepper ' : '') + (P.length ? '' : 'nop ') + (B.length ? '' : 'nob ') + 'n' + B.length; fit(el, P.length, B.length);
@@ -845,8 +856,11 @@ function result(S) {
   var head = G.seats === 1 ? (me ? 'You outlasted everything' : 'It is quiet now') : !o.win.length ? 'Nobody is left' : me ? (o.win.length > 1 ? 'You share the win' : 'You win') : S.names[o.win[0]] + ' wins', gone = o.people.map(function (n, s) { return n ? null : s; }).filter(function (s) { return s !== null; }), sent = o.why === 'readme' ? 'The last mishap was turned over: somebody has found the instructions.' : gone.indexOf(0) >= 0 ? 'Your last person has left. The lights are still on.' : S.names[gone[0]] + ' has nobody left, so the game is over.';
   var bars = Math.max.apply(null, o.people.concat(1)), L = top(T.lost), Q = top(T.got); if (window.DSDGuide && S.first) DSDGuide.done(S);
   win('<h2>' + head + '</h2><p>' + sent + '</p><ol class="rank">' + order.map(function (s) { return '<li class="' + (s ? '' : 'you') + '"><b>' + S.names[s] + '</b><span style="width:' + Math.round(62 * o.people[s] / bars) + '%"></span><em>' + o.people[s] + '</em></li>'; }).join('') + '</ol>' + (G.seats === 1 ? '<p class="score">Mishap ' + score + (G.long ? '' : ' of 13') + '. Best so far: ' + prefs.best + '.</p>' : '') + '<details><summary>Where people came from and went</summary><div class="why"><div><h3>What took them</h3>' + (L.length ? L.map(function (k) { return '<p><b>-' + T.lost[k] + '</b> ' + nm(k) + '</p>'; }).join('') : '<p>Nothing at all.</p>') + '</div><div><h3>What brought them</h3>' + (Q.length ? Q.map(function (k) { return '<p><b>+' + T.got[k] + '</b> ' + nm(k) + '</p>'; }).join('') : '<p>Nobody came.</p>') + '</div></div></details><div class="pair">' + b('more', 'Again', '', 'main') + b('home', 'Menu') + '</div>', 'result', open);
-  var q = $('#goods').getBoundingClientRect(), r = $('#panel').getBoundingClientRect(); $('#win').style.cssText = '--l:' + r.left + 'px;--t:' + q.top + 'px;--w:' + r.width + 'px;--h:' + (r.bottom - q.top) + 'px'; if (me && window.DSDStage && DSDStage.on) DSDStage.play({ k: 'mood', m: 'win' });
+  board(); if (me && window.DSDStage && DSDStage.on) DSDStage.play({ k: 'mood', m: 'win' });
 }
+// the end board lies where my choices lay; asked again when the screen turns or the bars come and go
+function board() { if ($('#win').className !== 'result') return;
+  var q = $('#goods').getBoundingClientRect(), r = $('#panel').getBoundingClientRect(); $('#win').style.cssText = '--l:' + r.left + 'px;--t:' + q.top + 'px;--w:' + r.width + 'px;--h:' + (r.bottom - q.top) + 'px'; }
 var lastGame = null;
 function go(o) { lastGame = o; leave(); DSDGame.start(o); }
 var DO = {
@@ -863,7 +877,7 @@ function changed() { // the 3D table came or went (also later, by itself): canva
   var S = DSDGame.S, on = !!H.three(); $('#stage').hidden = !on; document.body.classList.toggle('three', on); if (on) use(); if (S) { if (on) DSDStage.resize(H.L, S.names.slice(1, S.G.seats)); if (!H.busy) H.all(); } else if ($('#win').hidden) open(); }
 function table3d() { // the 3D table on or off. Without it the flat table shows the same
   var S = DSDGame.S; if (prefs.three && window.DSDStage && window.THREE && !DSDStage.on) { var L = H.layout(); $('#stage').hidden = false; DSDStage.changed = changed; try { DSDStage.start($('#stage'), L, DSDGame.NAMES.slice(1, S ? S.G.seats : 4)); } catch (e) { console.warn('no 3D: ' + e.message); } } else if (!prefs.three && window.DSDStage && DSDStage.on) { DSDStage.stop(); changed(); } }
-return { building: building, open: open, prefs: prefs, keep: keep, use: use, win: win, shut: shut, result: result, table3d: table3d, menu: menu, rival: rival, b: b, leave: leave };
+return { board: board, building: building, open: open, prefs: prefs, keep: keep, use: use, win: win, shut: shut, result: result, table3d: table3d, menu: menu, rival: rival, b: b, leave: leave };
 })();
 
 </script>
@@ -918,7 +932,7 @@ window.DSDStage = (function () { 'use strict';
   var K0 = proj(0, ground(0, .1), .1)[2];
   /* rows of slots (worked out by film/slots.js: hidden share under 10 to 17 of 100): [scale, [z, [x...]], ...] */
   var TIERS = (REAL ? [[1.30, [-.75, [0]]], [1.16, [-.75, [-1.0, .95]]], [1.08, [-1.4, [.62]], [.05, [.22, -1.45]]], [1.06, [-1.4, [-.73, .88]], [.05, [.30, -1.32]]], [1.0, [-1.4, [.48, -1.11]], [-.75, [1.80]], [.05, [-.20, -1.70]]], [.93, [-1.4, [-.05, -1.42, 1.43]], [.05, [-.59, .73, -1.96]]], [.85, [-2.0, [-.15]], [-1.4, [1.05, -1.45]], [-.75, [2.03]], [.05, [-.62, .57, -1.95]]], [.80, [-2.0, [-.05]], [-1.4, [1.18, -1.18]], [-.75, [.05, 2.05, -2.07]], [.05, [.90, -1.0]]],
-    [.76, [-2.0, [.10]], [-1.4, [-1.04, 1.22]], [-.75, [.08, 2.08, -2.1]], [.05, [.96, -.90, -1.98]]], [.72, [-2.0, [-.15]], [-1.4, [-1.23, 1.45]], [-.75, [.52, -.56, -2.1, 2.08]], [.05, [-.05, .98, -1.24]]], [.69, [-2.0, [.63, -.66]], [-1.4, [-.03, 1.54]], [-.75, [.59, -1.1, 2.1, -2.1]], [.05, [-.04, .95, -1.1, -2.1]]], [.63, [-2.0, [.82, -.85]], [-1.4, [0, -1.73, 1.74]], [-.75, [-.12, .81, -1.05, -2.1, 2.1]], [.05, [.02, .92, -.94, -2.1]]], [.50, [-2.0, [-.36, .36, -1.08, 1.08]], [-1.4, [0, -.74, .74, -1.48, 1.48]], [-.75, [-.37, .37, -1.12, 1.12, -1.88, 1.88]], [.05, [0, -.74, .74, -1.48, -2.2]]]] : [[1.2, [-.8, [0]]], [1.08, [-.9, [-1.0, .85]]], [.98, [-1.6, [0]], [-.6, [-1.35, 1.2]]], [.92, [-1.7, [-.78, REAL ? 1.12 : .95]], [-.35, [-1.5, REAL ? .06 : .15]]], [.84, [-1.75, [0, -1.5, 1.5]], [-.25, [-.8, .75]]], [.72, [-1.9, [-.62, .62, -1.72]], [-.95, [0, 1.35]], [-.05, [-1.45, -.55]]], [.66, [-2.0, [0, -1.12, 1.12]], [-1.1, [-.58, .58, -1.7, 1.7]], [-.2, [0, -1.12, 1.0]]],
+    [.76, [-2.0, [.10]], [-1.4, [-1.04, 1.22]], [-.75, [.08, 2.08, -2.1]], [.05, [.96, -.90, -1.98]]], [.72, [-2.0, [-.15]], [-1.4, [-1.23, 1.45]], [-.75, [.52, -.56, -2.1, 2.08]], [.05, [-.05, .98, -1.24]]], [.69, [-2.0, [.63, -.66]], [-1.4, [-.03, 1.54]], [-.75, [.59, -1.1, 2.1, -2.1]], [.05, [-.04, .95, -1.1, -2.1]]], [.63, [-2.0, [.82, -.85]], [-1.4, [0, -1.73, 1.74]], [-.75, [-.12, .81, -1.05, -2.1, 2.1]], [.05, [.02, .92, -.94, -2.1]]], [.50, [-2.0, [-.36, .36, -1.08, 1.08]], [-1.4, [0, -.74, .74, -1.48, 1.48, -2.05, 2.05]], [-.75, [-.37, .37, -1.12, 1.12, -1.88, 1.88]], [.05, [0, -.74, .74, -1.48, -2.2]]]] : [[1.2, [-.8, [0]]], [1.08, [-.9, [-1.0, .85]]], [.98, [-1.6, [0]], [-.6, [-1.35, 1.2]]], [.92, [-1.7, [-.78, REAL ? 1.12 : .95]], [-.35, [-1.5, REAL ? .06 : .15]]], [.84, [-1.75, [0, -1.5, 1.5]], [-.25, [-.8, .75]]], [.72, [-1.9, [-.62, .62, -1.72]], [-.95, [0, 1.35]], [-.05, [-1.45, -.55]]], [.66, [-2.0, [0, -1.12, 1.12]], [-1.1, [-.58, .58, -1.7, 1.7]], [-.2, [0, -1.12, 1.0]]],
     [.56, [-2.05, [0, -.95, .95]], [-1.35, [-.48, .48, -1.42, 1.42]], [-.62, [0, -.95, .95, -1.88, 1.88]], [.1, [-.48, .48, -1.42]]], [.48, [-2.1, [-.42, .42, -1.24, 1.24]], [-1.5, [0, -.84, .84, -1.68, 1.68]], [-.9, [-.42, .42, -1.26, 1.26, -2.05, 2.05]], [-.3, [0, -.84, .84, -1.68, 1.68]], [.3, [-.42, -1.26, .42, -2.0]]]]).map(function (t) { var s = []; t.slice(1).forEach(function (r) { r[1].forEach(function (x) { s.push({ x: x, z: r[0] }); }); }); return { s: t[0] * (1), slots: s, n: s.length }; });
   var api, cv, g, Lay, names = [], W, H, pr = 1, size = '', I = {}, base = null, calm = false, raf = 0, last = 0, awake = 0, dirty = 2, dead = true, anims = [], seq = 0, F = {}, stat = { frames: 0, rivals: 0, fps: 0, calls: 0, tris: 0, level: 0 }, times = [];
   var STEP_ = +((/[?&]step=(\d+)/.exec(location.search) || [0, 12])[1]), OFF_ = +((/[?&]pass=(\d+)/.exec(location.search) || [0, 0])[1]), on = function (n) { return STEP_ >= n && OFF_ !== n; };   // ?step=N: the twelve passes one by one, 11 = air between the rows, 12 = lamps light the ground
@@ -1088,6 +1102,7 @@ window.DSDStage = (function () { 'use strict';
     resize: function (L, list) { Lay = L; if (list) names = list.slice(0, 4); if (dead) return; finishAll(); fit(); apply(); }, stop: function () { if (dead) return; finishAll(); cancelAnimationFrame(raf); raf = 0; dead = true; api.on = false; document.removeEventListener('visibilitychange', hidden); base = null; if (api.changed) api.changed(); },
     calm: function (v) { calm = !!v; if (calm) finishAll(); dirty = 2; wake(); }, show: function (s) { finishAll(); st = { people: s.people | 0, total: s.total | 0, b: (s.b || []).map(function (b) { return { c: b.c, id: b.id, cr: b.cr | 0 }; }), rivals: (s.rivals || []).map(function (q) { return { total: q.total | 0, b: (q.b || []).slice() }; }) }; men = []; seq = 0; hold = {}; apply(); },
     play: function (s) { if (dead || !STEP[s.k]) return Promise.resolve(); var p = STEP[s.k](s); if (document.hidden || calm) finishAll(); return p; }, light: function (l) { lit = (l || []).slice(); if (window.DSDHand && !DSDHand.spec) { var q = document.querySelector('#line'); if (q) q.classList.remove('now'); } dirty = Math.max(1, dirty); wake(); },
+    where: function () { var k = Object.keys(hold), bad = [], i, j; for (i = 0; i < k.length; i++) { var a = hold[k[i]].to || hold[k[i]].slot; if (Math.hypot(a.x, a.z) > 2.7) bad.push(hold[k[i]].id + ' outside the glass'); for (j = i + 1; j < k.length; j++) { var c = hold[k[j]].to || hold[k[j]].slot, d = Math.hypot(a.x - c.x, a.z - c.z); if (d < .45 * tier.s) bad.push('house in house: ' + hold[k[i]].id + ' / ' + hold[k[j]].id + ' ' + d.toFixed(2)); } } var m = men.filter(function (p) { return blocked(p.x, p.z); }).length; if (m) bad.push(m + ' people stand in a house or in the robot'); if (k.length < st.b.length) bad.push((st.b.length - k.length) + ' built houses are not shown'); return bad; },
     at: function (c) { var h = hold[c]; if (!h || !P[h.id]) return null; var p = proj(h.slot.x, ground(h.slot.x, h.slot.z) + .5 * tier.s * Math.min(1.3, P[h.id].h), h.slot.z); return { x: X(p[0]), y: Y(p[1]) }; }, hit: function (x, y) { var best = null, d = 36; st.b.forEach(function (b) { var p = api.at(b.c), q = p && Math.hypot(p.x - x, p.y - y); if (p && q <= d) { d = q; best = b.c; } }); return best; } };
   return api;
 })();
@@ -1097,7 +1112,7 @@ window.DSDStage = (function () { 'use strict';
 // main.js: the page wakes up. The table is there before the 3D is; three.js comes after the first picture.
 (function () { 'use strict';
 function boot() { DSDTitle.use(); DSDShow.layout(); DSDTitle.open(); if (!DSDTitle.prefs.three || /[?&]flat=1/.test(location.search)) return; DSDTitle.table3d(); }
-var w; addEventListener('resize', function () { clearTimeout(w); w = setTimeout(function () { var L = DSDShow.layout(), S = DSDGame.S; if (window.DSDStage && DSDStage.on) S && DSDStage.resize(L); if (!S && document.querySelector('#win').hidden) DSDTitle.open(); if (S) { DSDShow.all(); DSDHand.draw(); } }, 160); });
+var w; addEventListener('resize', function () { clearTimeout(w); w = setTimeout(function () { var L = DSDShow.layout(), S = DSDGame.S; if (window.DSDStage && DSDStage.on) S && DSDStage.resize(L); if (!S && document.querySelector('#win').hidden) DSDTitle.open(); if (S) { DSDShow.all(); DSDHand.draw(); } DSDTitle.board(); }, 160); });
 addEventListener('pagehide', function () { DSDSound.rest(); if (window.DSDStage && DSDStage.on) DSDStage.stop(); }); addEventListener('pageshow', function (e) { if (e.persisted) DSDTitle.table3d(); });
 Promise.race([Promise.all([document.fonts.load('900 20px litho'), document.fonts.load('700 20px tape')]), new Promise(function (ok) { setTimeout(ok, 1500); })]).then(boot, boot);
 })();
