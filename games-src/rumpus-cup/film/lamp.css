@@ -80,3 +80,7 @@
 /* what the number means, once, at the first of the five */
 .lamp .offer .slab:first-child .disc::before{content:"strength";position:absolute;left:0;bottom:calc(100% + 3px);font:700 14px/1 var(--read);color:#fff1cf;text-shadow:0 1px 3px #000,0 0 6px #000}
 @media(min-width:900px) and (max-height:820px){.lamp .shelf button>span{font-size:13px!important;line-height:.95!important}}
+/* more names than seats: the six seats stay empty at the back, the names stand loose in front of them. Nobody sits before I have chosen */
+@media(max-width:899px){.lamp .shelf.packed::before{content:"";position:absolute;left:0;right:0;top:-3px;height:22px;background:radial-gradient(50% 50%,#f0b53a 62%,#b9761c 88%,#0000 92%) 0 0/calc(100%/6) 16px repeat-x,linear-gradient(#8a5a2c,#4a2a12) 0 9px/100% 9px no-repeat}.lamp .shelf.packed[data-over]::after{bottom:-7px}.lamp .shelf.packed .fig::before{display:none}.lamp .shelf.packed .fig .fi{bottom:16px}.lamp .shelf.packed .fig:nth-child(even) .fi{bottom:10px}.lamp .shelf.packed .fig .disc{top:14px}
+/* what the number means, once on my shelf too */
+.lamp .shelf:not(.packed) .fig:first-child .disc::before{content:"strength";position:absolute;left:0;bottom:calc(100% + 1px);font:700 13px/1 var(--read);color:#fff1cf;text-shadow:0 1px 3px #000,0 0 6px #000}}
