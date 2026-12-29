@@ -49,6 +49,8 @@ ${L.SCAN?L.SCAN.FS:` vec3 q=vec3(U,float(la)),al,rm;vec4 nh=vec4(.5,.5,1.,.5);
  vec3 n=ng;if(P[3]>.5&&mode<.5){vec2 g=(nh.xy*2.-1.)*(up?mix(.75,.03,wet):1.)*(1.-smoothstep(60.,170.,d)*.6);n=normalize(ng+t*g.x+b*g.y);}`}
  // light worked out before: how much falls here and from where
  vec3 I,D;I=bulb(textureLod(sum,U2,0.).rgb);D=textureLod(way,U2,0.).rgb*2.-1.;if(off.y>.5)D.xz=-D.xz;if(small){I=mix(I,airL(W+ng*.5,n),.62);D*=.4;}if(far>.5){I=nightSky(ng)*3.;D=vec3(0);}
+ // light that runs along the front: it comes up and down the street and grazes the wall, so joints, plates and bricks show from the ship
+ if(!up&&mode<.5&&far<.5&&!pane&&!lit&&abs(ng.y)<.6&&P[3]>.5){vec3 n2=normalize(ng+(n-ng)*2.4),q=W+ng*1.6;vec3 a=vec3(0);for(int i=0;i<2;i++){float z=i==0?1.:-1.;a+=airL(q,vec3(0.,0.,z))*max(dot(n2,normalize(vec3(ng.x*.42,.10,z+ng.z*.4))),0.);}a+=airL(q,vec3(0,-1,0))*max(dot(n2,normalize(ng*.5+vec3(0,-1,0))),0.)*.8;float r=(lum(airL(q,n2))+.01)/(lum(airL(q,ng))+.01);I=I*clamp(r,.4,2.2)*1.2+a*1.15;}
  if(P[1]<.5){I=vec3(.5);D=vec3(0);}
  float dl=min(length(D),.96),way2=(1.-dl+dl*4.*max(dot(n,D/max(dl,.01)),0.)*.5)/(1.-dl+dl*4.*max(dot(ng,D/max(dl,.01)),.12)*.5);way2=min(way2,2.6);float ao=P[5]>.5?rm.b:1.,sd=mode<.5?shade(W,ng):1.;
  float nv=max(dot(n,V),0.),ro=clamp(rm.r,.03,1.),me=rm.g;vec3 f0=mix(vec3(.04),al,me),dif=al*(1.-me);
@@ -183,5 +185,5 @@ void main(){vec4 c=textureLod(a,u,0.);if(c.a<.5&&blur>0.){vec4 q=old*vec4(eye+ra
     bind(11, S.b.t); bind(12, S.gl[0].t); to(S.ldr); S.film({ ...F, old: S.old || v.m, blur: cam.blur ?? .5, ex: S.ex * (L.EX || 1) }); quad(); S.old = cam.keep ? S.old : v.m;
     bind(11, S.ldr.t); to(null); S.sharp({ a: 11, px: [1 / W, 1 / H], k: .45 }); quad(); return st; };
   // mean colour of every surface: for the light program, and for ?pass=2
-  L.means = (g, t) => { gl = g; const f = gl.createFramebuffer(), o = new Float32Array(64), b = new Uint8Array(4); gl.bindFramebuffer(gl.FRAMEBUFFER, f); L.LAYERS.forEach((_, i) => { gl.framebufferTextureLayer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, t, Math.log2(S.surf.n), i); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, b); for (let k = 0; k < 3; k++) o[i * 4 + k] = (b[k] / 255) ** 2.2; }); gl.bindFramebuffer(gl.FRAMEBUFFER, null); return o; };
+  L.means = (g, t) => { gl = g; const f = gl.createFramebuffer(), o = new Float32Array(64), b = new Uint8Array(4); gl.bindFramebuffer(gl.FRAMEBUFFER, f); L.LAYERS.forEach((_, i) => { gl.framebufferTextureLayer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, t, Math.floor(Math.log2(S.surf.n)), i); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, b); for (let k = 0; k < 3; k++) o[i * 4 + k] = (b[k] / 255) ** 2.2; }); gl.bindFramebuffer(gl.FRAMEBUFFER, null); return o; };
 })();
