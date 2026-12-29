@@ -189,7 +189,7 @@ function engineFx(grp,f){const c=grp.userData.engCol||0xffa24f;const g=new THREE
 // ---- GLB models (full-detail files on desktop, -lite files on phones and Low): Lancer + Talon hulls and three asteroids, loaded once, cloned per use ----
 const GLBS={lance:['na-lancer',4.6,Math.PI/2],shard:['na-talon',4.4,-Math.PI/2]},GLBR3=['na-rock-a','na-rock-b','na-rock-c'];
 function glbVar(){let ph=false;try{ph=Math.min(innerWidth,innerHeight)<600||(matchMedia('(pointer:coarse)').matches&&Math.max(innerWidth,innerHeight)<1200)}catch(e){}return V3.q==='low'||ph?'-lite':''}
-function glbLoad(){if(typeof GXGLB==='undefined')return;const v=glbVar();if(V3.glbV===v&&V3.glbP)return;const first=!V3.glbP;V3.glbV=v;V3.glbOK=false;if(!first)try{GXGLB.dispose()}catch(e){}const R=V3.glbR={};const jobs=[];
+function glbLoad(){if(typeof GXGLB==='undefined')return;const v=glbVar();if(V3.glbV===v&&V3.glbP)return;const first=!V3.glbP;V3.glbV=v;V3.glbOK=false;if(!first)try{GXGLB.dispose()}catch(e){}const R=V3.glbR={};const jobs=[window.XWF&&XWF.hullsReady];
   for(const k in GLBS){const [f,len,yaw]=GLBS[k];jobs.push(GXGLB.load('models/'+f+v+'.glb').then(src=>{R[k]=GXGLB.prep(src,{len,yaw,env:.8})}))}
   GLBR3.forEach((f,i)=>jobs.push(GXGLB.load('models/'+f+v+'.glb').then(src=>{R['rock'+i]=GXGLB.prep(src,{len:2,env:.5})})));
   const me=V3.glbP=Promise.all(jobs).then(()=>{if(V3.glbP!==me)return;V3.glbOK=true;V3.gid=null}).catch(()=>{if(V3.glbP===me)V3.glbR=null})}
