@@ -88,7 +88,7 @@ if (!/[?&](city|real)=0/.test(location.search) && FILM.world && FILM.cars && FIL
     g = mergeG(L); arches.set(col, g); return g; };
   const brick = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .5 }); brick.defines = Object.assign(brick.defines || {}, { RW_PIECE: '' });
   let marked = null; const marks = () => { if (!RO.marks || marked === RO.marks && RO.marks.n89 === RO.marks.length) return; marked = RO.marks; RO.marks.n89 = RO.marks.length;
-    for (const m of RO.marks) { if (m.kind !== 'otg' || !m.ring || !m.ring.isMesh || m.arch89) continue; const a = m.arch89 = new THREE.Mesh(archOf(m.col), brick); a.rotation.y = m.h; a.castShadow = true; m.g.add(a); m.ring.removeFromParent(); m.pane.removeFromParent(); /* the game goes on turning m.ring, out of sight */ }
+    for (const m of RO.marks) { if (m.kind !== 'otg' || !m.ring || !m.ring.isMesh || m.arch89) continue; const a = m.arch89 = new THREE.Mesh(archOf(m.col), brick); a.rotation.y = m.h; { const c = Math.cos(m.h) * 7, t = Math.sin(m.h) * 7, at = (x, z) => groundAt(x, z, m.g.position.y + 4), l = at(m.x - c, m.z + t), r = at(m.x + c, m.z - t); a.rotation.order = 'YZX'; a.rotation.z = Math.atan2(r - l, 14); a.position.y = (l + r) / 2 - m.g.position.y; }   /* both feet on a slope */ a.castShadow = true; m.g.add(a); m.ring.removeFromParent(); m.pane.removeFromParent(); /* the game goes on turning m.ring, out of sight */ }
     RO.grp.traverse(o => { const m = o.isMesh && o.geometry.type === 'TorusGeometry' && o.material; if (!m || !m.isMeshBasicMaterial) return; const k = Math.max(m.color.r, m.color.g, m.color.b); if (k > .8) m.color.multiplyScalar(.8 / k); }); };
 
   /* ---------- PAINT ---------- */
