@@ -37,7 +37,7 @@ function naEnd(){const c=naCounts(),won=c.ships===0&&c.mine>0;G.na.ended=1;naPut
 // ---- one line the first time a thing matters, the thing lit ----
 const NA_RULES=[
   {id:'cards',when:()=>G.na.stage===1&&G.phase==='plan',say:'Hull and shield: your health. Gun and dodge: your dice.',at:'#bfside section.y .scard'},
-  {id:'dial',when:()=>G.phase==='plan'&&!!document.querySelector('#bfdial'),say:'Green moves are easy. Red ones cost your next action.',at:'#bfdial'},
+  {id:'dial',when:()=>G.phase==='plan'&&!!document.querySelector('#bfdial'),say:'White: normal. Green: easy. Red: hard, and no action after it.',at:'#bfdial'},
   {id:'stress',when:()=>G.ships.some(s=>s.side===0&&s.stress),say:'Stressed by a red move: no action until a green one.',at:'#bfside section.y .scard'},
   {id:'arc',when:()=>G.na.stage===2&&G.phase==='plan',say:'Guns only hit rivals ahead of you. Moves with the gold aim mark end with a shot.',at:'.bfring[data-bfship="s1"]'},
   {id:'dice',when:()=>!!document.querySelector('.bfd-r .die'),say:'Red dice attack, green dice dodge. A dodge cancels a hit.',at:'#bfdice'}];
@@ -49,7 +49,7 @@ function naRule(){let o=document.getElementById('narule');
     o.querySelector('button').addEventListener('click',e=>{e.stopPropagation();G.na.told[r.id]=1;o.remove()});document.body.appendChild(o)}
   const r=NA_RULES.find(x=>x.id===o.dataset.rule),b=naRect(r.at);if(!b){if(r.id==='dice')G.na.told.dice=1;o.remove();return}   // follows the thing while the camera moves
   const ring=o.firstChild,bub=o.lastChild;Object.assign(ring.style,{left:b.left+'px',top:b.top+'px',width:b.width+'px',height:b.height+'px'});
-  const h=bub.offsetHeight,under=b.top+b.height+8;bub.style.top=(under+h<innerHeight-4?under:Math.max(4,b.top-h-8))+'px'}
+  const h=bub.offsetHeight,under=b.top+b.height+8,bar=document.getElementById('bfbtns'),t=bar?bar.getBoundingClientRect():{top:1e4,bottom:1e4},hit=y=>y<t.bottom&&y+h>t.top;bub.style.top=(under+h<innerHeight-4&&!(hit(under)&&b.top-h-8>4&&!hit(b.top-h-8))?under:Math.max(4,b.top-h-8))+'px'}
 function naTick(){const chip=document.getElementById('phchip');
   if(typeof G==='undefined'||!G||!G.first||UI.info){if(chip&&chip.dataset.stage)delete chip.dataset.stage;if(document.getElementById('nacard')||document.getElementById('narule'))naClose();return}
   if(!G.na)G.na={stage:1,open:{},told:{}};
@@ -63,4 +63,5 @@ function naTick(){const chip=document.getElementById('phchip');
     if(open&&(n===1&&G.round>=2||n===2&&G.round>G.na.from&&(G.myShot>=G.na.from&&G.round>G.myShot||G.round>=G.na.from+4)))return naDone();
     if(!open)return naOpen()}
   naRule()}
+document.addEventListener('pointerdown',e=>{const o=document.getElementById('narule');if(o&&!o.contains(e.target)&&G&&G.na){G.na.told[o.dataset.rule]=1;o.remove()}},true);   // a tap on the game itself means: read
 setInterval(naTick,250);
