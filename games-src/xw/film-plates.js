@@ -68,7 +68,7 @@
       const G = 44, c = 2 * L / 40, id = (x, y, z) => (Math.floor(x / c + 22) * G + Math.floor(y / c + 22)) * G + Math.floor(z / c + 22), full = new Uint8Array(G * G * G); for (let i = 0; i < n * 3; i += 9) { let s = 0; for (let k = 0; k < 9; k++) s = Math.max(s, Math.abs(pos[i + (k + 3) % 9] - pos[i + k])); const m = Math.min(40, Math.ceil(s / c * 1.4)) || 1; for (let a = 0; a <= m; a++) for (let b = 0; b <= m - a; b++) { const u = a / m, w = b / m, t = 1 - u - w, q = j => pos[i + j] * t + pos[i + 3 + j] * u + pos[i + 6 + j] * w; full[id(q(0), q(1), q(2))] = 1; } }
       const rays = []; for (let x = -1; x < 2; x++) for (let y = -1; y < 2; y++) for (let z = -1; z < 2; z++) if (x || y || z) rays.push(unit([x, y, z])); const memo = new Map(), shut = (p, N) => { const key = id(p[0] * 1, p[1], p[2]) * 125 + Math.round(N[0] * 2 + 2) * 25 + Math.round(N[1] * 2 + 2) * 5 + Math.round(N[2] * 2 + 2); let k = memo.get(key); if (k != null) return k; let s = 0, all = 0; for (const r of rays) { const w = dot(r, N); if (w < .2) continue; all += w; for (let t = .8; t < 11; t++) { const x = p[0] + (N[0] * 1.5 + r[0] * t) * c, y = p[1] + (N[1] * 1.5 + r[1] * t) * c, z = p[2] + (N[2] * 1.5 + r[2] * t) * c; if (Math.max(Math.abs(x), Math.abs(y), Math.abs(z)) >= 21 * c) break; if (full[id(x, y, z)]) { s += w * (1 - t / 13); break; } } } k = Math.min(1, s / (all || 1) / .42); memo.set(key, k); return k; };
       for (let i = 0; i < n; i++) { const a = i * 9, p = v[a], N = v[a + 1], m = MAT[v[a + 2]], tone = v[a + 3], l = v[a + 4]; let g = 0, sc = 0; for (const e of this.eng) { const d = sub([e.p[0] - e.r, e.p[1], e.p[2]], p), q = len(d) || 1; g += (.04 + .96 * Math.max(0, dot(N, d) / q)) / (1 + Math.pow(q / (e.r * 1.5), 2.6)); sc = Math.max(sc, Math.exp(-Math.pow(q / (e.r * 2.7), 2))); } if (o.muzzle) for (const e of o.muzzle) sc = Math.max(sc, Math.exp(-Math.pow(len(sub(e, p)) / .22, 2)));
-        const dark = m[6] ? 1 : 1 - .82 * shut(p, N); col.set([m[0] * tone * dark, m[1] * tone * dark, m[2] * tone * dark], i * 3); M.set([m[3], m[4], v[a + 7], m[5]], i * 4); E.set([m[6] === 1 ? 1 : Math.min(1.4, g), sc, m[7], m[6]], i * 4); P.set([l[0], l[1], v[a + 5], v[a + 6]], i * 4); part[i] = v[a + 8]; }
+        const dark = m[6] || X.pass && !X.pass(5) ? 1 : 1 - .82 * shut(p, N); col.set([m[0] * tone * dark, m[1] * tone * dark, m[2] * tone * dark], i * 3); M.set([m[3], m[4], v[a + 7], m[5]], i * 4); E.set([m[6] === 1 ? 1 : Math.min(1.4, g), sc, m[7], m[6]], i * 4); P.set([l[0], l[1], v[a + 5], v[a + 6]], i * 4); part[i] = v[a + 8]; }
       return { pos, nor, col, M, E, P, part, n, eng: this.eng, fx: this.fx, glass: this.glass }; }
   }
 
@@ -106,6 +106,8 @@
       // cheek gun: armoured shoulder, long barrel in sleeves, a shorter one below it
       const g = B.loft([[.40, .10, -.12, .15, .04], [.60, .13, -.15, .19, .05], [.98, .125, -.14, .18, .05], [1.14, .08, -.09, .12, .03]], 0, .55 * s); B.body(g); B.skin(g, [out, 1, 2, 3], [.42, .74, 1.12], (k, x) => x < .74 ? 'side' : 'steel', { lift: .016, busy: 3 }); if (Q) B.works(g, out + .5, .95, .16, .12, .016, .04, 8);
       B.part = 41 + (right ? 0 : 1); B.lathe([0, .05, .57 * s], [[1.08, .105, 'gun'], [1.22, .105, 'bronze'], [1.24, .082, 'gun'], [1.50, .078, 'trim'], [1.51, .094, 'gun'], [1.62, .094, 'trim'], [1.63, .062, 'gun'], [2.02, .058, 'bronze'], [2.03, .088, 'bronze'], [2.18, .082, 'trim'], [2.19, .048, 'hole']], 10); B.lathe([0, -.07, .60 * s], [[1.05, .066, 'gun'], [1.35, .066, 'trim'], [1.36, .044, 'gun'], [1.74, .042, 'bronze'], [1.75, .054, 'gun'], [1.82, .050, 'hole']], 8); if (F) for (let i = 0; i < 5; i++) B.box([1.27 + i * .045, .05, .57 * s], .010, .092, .092, 'trim', .8, .003); B.part = 0; }
+    for (const s of [1, -1]) B.fx.push({ k: 'lamp', p: [-.3, .70, .98 * s], ph: s }); B.fx.push({ k: 'lamp', p: [-1.6, .5, 0], ph: 2 });
+    for (const s of [1, -1]) { const T = B.loft([[-1.56, .235, -.5, .5, .13], [-1.32, .30, -.615, .615, .16], [-.5, .325, -.64, .64, .16], [-.17, .29, -.59, .59, .14]], 0, .98 * s); B.slit(T, 2.5, -.52, -.24, .05, .034); B.slit(T, s > 0 ? 1.5 : 3.5, -1.20, -1.02, .035, .056); } B.slit(bow, 1.5, 1.42, 1.78, .06); B.slit(bow, 3.5, 1.42, 1.78, .06);
     return B.done({ muzzle: [[2.17, .05, .57], [2.17, .05, -.57]] }); };
 
 
@@ -118,7 +120,7 @@
     const paint = (k, x) => k === 2 ? x > -.4 ? 'side' : 'ash' : x > 1.05 ? 'side' : x > -.5 ? 'ash' : x > -.9 ? 'side' : 'gun';
     B.skin(hull, [2], [-1.38, -.98, -.42, .10, .62, 1.12, 1.62, 2.10], paint, { busy: 4, lift: .026 }); B.skin(hull, [1, 3], [-1.38, -.9, -.4, .16, .70, 1.24, 1.70, 2.10], paint, { busy: 5, lift: .024 }); B.skin(hull, [0, 4], [-1.36, -.7, -.1, .5, 1.1, 2.0], () => 'gun', { busy: 4 }); if (F) B.skin(hull, [5, 6, 7], [-1.36, -.6, .2, 1.1], () => 'gun', { dress: 0 });
     // back of the drive: a high steel hump, stepped, with a grille
-    const hump = B.loft([[-1.46, .30, .10, .42, .09, .17], [-1.12, .37, .16, .56, .11, .21], [-.62, .35, .20, .60, .11, .20], [-.40, .27, .24, .50, .08, .16]]); B.body(hump); B.skin(hump, [0, 1, 2, 3, 4], [-1.44, -1.10, -.62, -.42], (k, x) => k === 2 && x > -1.1 && x < -.6 ? 'side' : 'ash', { busy: 5, lift: .022 }); if (Q) for (const s of [0, 1]) B.slit(hump, s ? 3.5 : 1.5, -1.04, -.70, .09);
+    const hump = B.loft([[-1.46, .30, .10, .42, .09, .17], [-1.12, .37, .16, .56, .11, .21], [-.62, .35, .20, .60, .11, .20], [-.40, .27, .24, .50, .08, .16]]); B.body(hump); B.skin(hump, [0, 1, 2, 3, 4], [-1.44, -1.10, -.62, -.42], (k, x) => k === 2 && x > -1.1 && x < -.6 ? 'side' : 'ash', { busy: 5, lift: .022 }); if (Q) for (const s of [0, 1]) B.slit(hump, s ? 3.5 : 1.5, -1.04, -.70, .055);
     // cabin: a wedge of glass in a heavy frame
     B.part = 3; const gl = B.loft([[-.42, .19, .28, .52, .07, .12], [-.20, .23, .28, .585, .09, .13], [.16, .20, .24, .50, .08, .10], [.66, .09, .14, .285, .04, .05]]); B.body(gl, 'glass', 'gun'); B.plate(gl, 2.04, 2.96, -.40, -.18, 'side', { lift: .02 }); for (const k of [1, 3]) B.plate(gl, k + .04, k + .96, -.40, -.20, 'ash', { lift: .02 }); if (Q) { const pt = (k, x) => mad(gl.at(k, x), gl.n(k, x), .006); for (const k of [1, 2, 3, 4]) for (const [a, b] of [[-.2, .16], [.16, .65]]) B.bar(pt(k, a), pt(k, b), .016, 'bronze'); for (const x of [.16, .42]) for (const k of [1, 2, 3]) B.bar(pt(k, x), pt(k + 1, x), .015, 'bronze', 1.1); } B.glass.min.set(-.42, .24, -.23); B.glass.max.set(.66, .6, .23); B.part = 0;
     B.drive(-1.62, .04, 0, .37); if (Q) B.tube([0, -.50, 0], [0, -.2, 0], .10, 'bronze', 10);
@@ -132,10 +134,11 @@
       const cuts = [-1.58, -1.14, -.72, -.08, .34, .92, 1.52, 2.10], col = (k, x) => x > -.72 && x < -.08 ? 'ash' : k === si && x > .3 ? 'pale' : 'side';
       B.skin(bl, [sh, 2, si], cuts, col, { busy: 4, lift: .024 }); B.skin(bl, [out, inn], cuts, (k, x) => k === inn ? 'gun' : col(k, x), { busy: 3, lift: .02 }); if (F) B.skin(bl, [5, 6, 7], [-1.5, -.7, .3, 1.5], () => 'gun', { dress: 0 });
       // steel saddle over the widest place, stepped; hot slit along the inner edge
-      B.plate(bl, 2.08, 2.92, -.58, -.22, 'ash', { lift: .07, tone: 1.15, bev: .02 }); B.plate(bl, sh + .12, sh + .88, -.60, -.20, 'ash', { lift: .06, tone: .9, bev: .018 }); if (Q) { B.slit(bl, si + .5, -.54, -.24, .10, .024); B.slit(bl, sh + .52, .42, .86, .07); if (F) B.works(bl, si + .5, -.92, .22, .18, .02, .05, 8); }
+      B.plate(bl, 2.08, 2.92, -.58, -.22, 'ash', { lift: .07, tone: 1.15, bev: .02 }); B.plate(bl, sh + .12, sh + .88, -.60, -.20, 'ash', { lift: .06, tone: .9, bev: .018 }); if (Q) { B.slit(bl, si + .5, -.54, -.24, .06, .024); B.slit(bl, sh + .52, .42, .86, .045); if (F) B.works(bl, si + .5, -.92, .22, .18, .02, .05, 8); }
       B.lathe([0, .0, 1.50 * s], [[.24, .05, 'gun'], [.70, .045, 'trim'], [.71, .062, 'gun'], [.84, .058, 'hole']], 8); B.tilt(i0, -.10 * s, .9 * s); B.part = 0; }
     if (more) for (const s of [1, -1]) { const p = B.loft([[-1.30, .10, .14, .36, .05], [-.30, .14, .16, .42, .06], [.22, .06, .18, .30, .03]], 0, .62 * s); B.body(p); B.skin(p, [0, 1, 2, 3, 4], [-1.28, -.7, -.2, .2], (k, x) => x > -.7 && x < -.2 ? 'side' : 'ash', { busy: 4, lift: .016 }); B.lathe([0, .28, .62 * s], [[.15, .05, 'gun'], [.88, .042, 'trim'], [.90, .055, 'hole']], 8); }
     if (F) { B.tube([-1.2, .55, .1], [-1.34, .92, .1], .008, 'trim', 4); B.tube([-1.2, .55, -.1], [-1.30, .78, -.1], .006, 'trim', 4); }
+    for (const s of [1, -1]) B.fx.push({ k: 'lamp', p: [-1.60, .10, 1.27 * s], ph: s }, { k: 'lamp', p: [2.12, .06, .95 * s], ph: 2 });
     return B.done({ muzzle: [[1.52, -.20, .30], [1.52, -.20, -.30]] }); };
   PL.talon = Q => talon(Q); PL.talonx = Q => talon(Q, 1);
 
@@ -157,18 +160,20 @@
       B.part = 41 + (right ? 0 : 1); B.lathe([0, .02, 2.18 * s], [[-2.12, .045, 'gun'], [-2.04, .075, 'bronze'], [-1.50, .072, 'gun'], [-1.42, .05, 'trim'], [-.62, .036, 'gun'], [-.61, .052, 'trim'], [-.50, .045, 'hole']], 9); B.tilt(i0, -.16 * s, .5 * s); B.part = 0;
       B.lathe([0, -.20, .16 * s], [[.60, .045, 'gun'], [1.42, .036, 'trim'], [1.44, .048, 'hole']], 8); }
     if (F) B.tube([-1.0, .52, 0], [-1.16, .92, 0], .008, 'trim', 4);
+    for (const s of [1, -1]) B.fx.push({ k: 'lamp', p: [-2.12, .02 - .27, 2.15 * s], ph: s });
     return B.done({ muzzle: [[-.5, .0, 2.16], [-.5, .0, -2.16]] }); };
 
   // ---------- paint, worked out at every point in the ship's own space ----------
   // m = a plain steel material, u = its numbers (side colour, glow, hits ... of film-ships.js), k = size of the ship against the units above
   X.plateMat = (m, u, k) => { u.uK = { value: k }; m.onBeforeCompile = sh => { Object.assign(sh.uniforms, u);
       sh.vertexShader = 'attribute vec4 aM,aE,aP;varying vec4 vM,vE,vP;varying vec3 vO;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvM=aM;vE=aE;vP=aP;vO=position;');
-      sh.fragmentShader = `uniform vec3 uSide,uGlow,uDanger;uniform float uPow,uHot,uMet,uRim,uK;uniform vec4 uHit[3];varying vec4 vM,vE,vP;varying vec3 vO;vec3 fTilt;float fBurn,fBare,fEmb,fDirt,fShine,fSoot;
+      const Ps = n => !X.pass || X.pass(n) ? '1.' : '0.'; sh.fragmentShader = `#define NZ(v) ${Ps(2) === '1.' ? '(v)' : '.5'}
+uniform vec3 uSide,uGlow,uDanger;uniform float uPow,uHot,uMet,uRim,uK;uniform vec4 uHit[3];varying vec4 vM,vE,vP;varying vec3 vO;vec3 fTilt;float fBurn,fBare,fEmb,fDirt,fShine,fSoot;
         float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
         float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}\n` + sh.fragmentShader
         .replace('#include <color_fragment>', `
         vec3 q=vO/uK+7.;float fw=length(fwidth(q)),fine=1.-smoothstep(.005,.016,fw),mid=1.-smoothstep(.03,.09,fw),steel=step(vE.w,.5);
-        float a1=n3(q*1.7),a2=n3(q*6.5),a3=mix(.5,n3(q*27.),mid),a5=fine>0.?mix(.5,n3(q*85.),fine):.5,drag=n3(vec3(q.x*1.1,q.yz*12.)),brush=mix(.5,n3(vec3(q.x*6.,q.yz*70.)),1.-smoothstep(.002,.007,fw));
+        float a1=NZ(n3(q*1.7)),a2=NZ(n3(q*6.5)),a3=NZ(mix(.5,n3(q*27.),mid)),a5=fine>0.?mix(.5,n3(q*85.),fine):.5,drag=NZ(n3(vec3(q.x*1.1,q.yz*12.))),brush=mix(.5,n3(vec3(q.x*6.,q.yz*70.)),1.-smoothstep(.002,.007,fw));
         // the plate is cut again into rectangles, each with its own shade and shine
         vec2 l=vP.xy,hs=vP.zw,lo=-hs,hi=hs;float flat1=step(.001,hs.x*hs.y*40.),d=mix(1.,min(hs.x-abs(l.x),hs.y-abs(l.y)),flat1),sd=1.;vec3 key=vec3(floor(hs*997.),floor(vColor.g*400.));
         if(flat1>.5&&hs.x*hs.y>.018)for(int i=0;i<1;i++){float r=h3(key+float(i)*3.7),f=.3+.4*h3(key+9.1+float(i));vec2 s=hi-lo;if(i>0&&r<.28)break;if(min(s.x,s.y)<.05)break;if(s.x>s.y){float c=mix(lo.x,hi.x,f);if(l.x<c)hi.x=c;else{lo.x=c;key.x+=31.;}sd=min(sd,abs(l.x-c));}else{float c=mix(lo.y,hi.y,f);if(l.y<c)hi.y=c;else{lo.y=c;key.y+=47.;}sd=min(sd,abs(l.y-c));}key.z+=float(i)+5.;}
@@ -176,15 +181,15 @@
         // rivets along the rim
         float al=hs.x-abs(l.x)<hs.y-abs(l.y)?l.y:l.x,rv=length(vec2((fract(al/.042)-.5)*.042,d-.014)),rf=(1.-smoothstep(.0022,.005,fw))*flat1*step(.07,min(hs.x,hs.y)),riv=(1.-smoothstep(.0034,.0034+fw,rv))*rf,rvr=(1.-smoothstep(.005,.0085,rv))*rf;
         float small=clamp(min(hs.x,hs.y)/.09,.12,1.),paint=steel*(1.-smoothstep(.72,.8,vM.y)),rim=max(vM.z,(1.-smoothstep(0.,.035*small,d))*.55*flat1);
-        float afar=smoothstep(.022,.05,fw);vec3 sc=mix(uSide*.62+vec3(.004,.008,.014),uSide*1.6,afar),c=mix(vColor,sc*vColor,vM.w);c*=mix(1.,.82+.32*id,flat1*mix(1.,.7,vM.w)*(1.-.5*afar));float worn=smoothstep(.34,.66,n3(q*vec3(2.2,3.4,3.4)+40.));c*=.70+.60*mix(a1,a2,.4);c=mix(c,c*.6+vec3(.018,.022,.028),.55*smoothstep(.45,.75,a2*.6+a1*.4)*(1.-afar)*(1.-.75*vM.w));c*=1.+(a3-.5)*.34+(a5-.5)*.30*fine;c*=1.-.32*smoothstep(.52,.80,n3(vec3(q.x*2.2,q.yz*24.)+a2*1.6))*mid*steel;
+        float afar=smoothstep(.022,.05,fw);vec3 sc=mix(mix(vec3(dot(uSide,vec3(.33))),uSide,.80)*.62+vec3(.004,.008,.012),uSide*1.05,afar),c=mix(vColor,sc*vColor,vM.w);c*=mix(1.,.82+.32*id,flat1*mix(1.,.7,vM.w)*(1.-.5*afar));float worn=smoothstep(.34,.66,n3(q*vec3(2.2,3.4,3.4)+40.));c*=.70+.60*mix(a1,a2,.4);c=mix(c,c*.6+vec3(.018,.022,.028),.55*smoothstep(.45,.75,a2*.6+a1*.4)*(1.-afar)*(1.-.75*vM.w));c*=1.+(a3-.5)*.34+(a5-.5)*.30*fine;c*=1.-.32*smoothstep(.52,.80,n3(vec3(q.x*2.2,q.yz*24.)+a2*1.6))*mid*steel;
         c=mix(c,vec3(dot(c,vec3(.3,.6,.1)))*vec3(1.,1.,1.),.25*a1*(1.-vM.w));
         // dirt: in the seams, and drawn out along the flight
-        fDirt=clamp(smoothstep(.46,.74,drag*.68+a2*.34)*.8+.55*(1.-smoothstep(0.,.045,d))*flat1*(.4+a2)+.4*(1.-steel*.0)*smoothstep(.62,.9,a1),0.,1.)*steel*(1.-.45*vM.w);
+        fDirt=clamp(smoothstep(.42,.70,drag*.68+a2*.34)*.85+.55*(1.-smoothstep(0.,.045,d))*flat1*(.4+a2)+.4*(1.-steel*.0)*smoothstep(.62,.9,a1),0.,1.)*steel*(1.-.22*vM.w);
         float score=smoothstep(.60,.72,n3(vec3(q.x*.9,q.yz*3.6)+20.)*.7+a2*.3)*steel*(1.-.5*vM.w);
         // paint worn off: rims first, then scratches along the flight
         float w=rim*.46*(.18+.82*worn)+a2*.24+a3*.26*(.45+.55*small)+a5*.18*(.45+.55*small);fBare=clamp(smoothstep(.60,.67,w)+.5*smoothstep(.70,.80,brush*.72+a3*.3)*fine,0.,1.)*paint;float prim=smoothstep(.54,.60,w)*(1.-fBare)*paint;
         c*=1.-.45*prim;c=mix(c,vec3(.16,.20,.26)*(.7+.5*brush),fBare*.9*(1.-.7*afar));
-        c*=(1.+1.5*afar*(1.-vM.w))*(1.-.58*fDirt*(1.-.4*afar))*(1.-.5*score)*(1.-.42*seam)*(1.-.5*rvr*(1.-riv));
+        c*=(1.+.75*afar*(1.-vM.w))*(1.-.58*fDirt*(1.-.4*afar))*(1.-.5*score)*(1.-.42*seam)*(1.-.5*rvr*(1.-riv));
         // scorch at the engines and the muzzles, with the colours of hot steel at its rim
         fSoot=smoothstep(.22,.62,vE.y*(.10+1.5*mix(drag,n3(vec3(q.x*.8,q.yz*26.)),.5*mid)))*steel;c=mix(c,vec3(.14,.12,.13)*(.4+a1),.5*smoothstep(.04,.3,vE.y)*(1.-smoothstep(.3,.6,vE.y))*steel);c=mix(c,vec3(.016,.014,.014),fSoot*.85);
         // hits: the plate is gone, the frame under it is burnt, the torn rim is hot
@@ -192,15 +197,15 @@
         if(vE.z>.5&&hd<.62&&vE.w<.5)discard;fBurn=(1.-smoothstep(.7,1.75,hd))*step(vE.w,1.5);fEmb=pow(smoothstep(.76,.62,hd),2.)*(.35+a3)*steel;if(vE.z<.5)fEmb=steel*smoothstep(.62,.1,hd)*pow(a3*.6+a5*.5,3.)*1.6;
         diffuseColor.rgb=mix(c,vec3(.012,.011,.012),fBurn*.94);fShine=id2;
         fTilt=((vec3(id,id2,h3(key+7.7))-.5)*.07*flat1+(vec3(a2,n3(q*6.5+31.),n3(q*6.5+57.))-.5)*.30*mid+(vec3(a3,a5,a1)-.5)*.08)*steel;`)
-        .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nnormal=normalize(normal+fTilt);')
-        .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=steel<.5?vM.x:clamp(mix(vM.x+.06+.26*fShine*fShine+.10*(a1-.5),.27+.2*brush,fBare)+.22*fDirt+.3*fSoot+.10*vM.z,.2,.95);roughnessFactor=mix(roughnessFactor,.95,fBurn);')
-        .replace('#include <metalnessmap_fragment>', 'float metalnessFactor=uMet*mix(vM.y,1.,fBare)*(1.-.35*fDirt)*(1.-.8*max(fSoot,fBurn));')
+        .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nnormal=normalize(normal+fTilt*' + Ps(3) + ');')
+        .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=steel<.5?vM.x:clamp(mix(vM.x-.10+.46*fShine*fShine+.18*(a1-.5),.18+.22*brush,fBare)+.30*fDirt+.3*fSoot+.08*vM.z,.16,.95);roughnessFactor=mix(roughnessFactor,.95,fBurn);' + (Ps(4) === '1.' ? '' : 'roughnessFactor=.6;'))
+        .replace('#include <metalnessmap_fragment>', 'float metalnessFactor=uMet*mix(vM.y,1.,fBare)*(1.-.35*fDirt)*(1.-.8*max(fSoot,fBurn));' + (Ps(4) === '1.' ? '' : 'metalnessFactor=.3;'))
         .replace('#include <emissivemap_fragment>', `
         totalEmissiveRadiance+=uGlow*vE.x*uPow*steel*.20;
         if(vE.w>1.5){float gf=1.-abs(dot(normal,normalize(vViewPosition)));totalEmissiveRadiance+=vec3(.003,.009,.013)+vec3(.07,.15,.20)*pow(gf,3.)+vec3(.012,.03,.04)*smoothstep(.35,.62,n3(vec3(q.x*3.-q.z*4.,q.y*2.,3.)));}
-        if(vE.w>.5&&vE.w<1.5)totalEmissiveRadiance+=mix(uGlow,vec3(1.),.6*vM.x)*(1.1+2.3*vM.x)*uPow;
+        if(vE.w>.5&&vE.w<1.5)totalEmissiveRadiance+=mix(uGlow,vec3(1.),.6*smoothstep(.2,1.,vM.x))*(.62+2.78*vM.x)*uPow;
         #if NUM_DIR_LIGHTS > 0
-        {float sl=dot(normal,directionalLights[0].direction),e1=1.-abs(dot(normal,normalize(vViewPosition)));totalEmissiveRadiance+=diffuseColor.rgb*vec3(.16,.24,.38)*(1.-smoothstep(-.3,.4,sl))*steel*(1.-fBurn);totalEmissiveRadiance+=mix(uGlow,vec3(.6,.8,1.),.45)*uRim*(1.+1.6*smoothstep(.022,.05,fw))*(1.-smoothstep(-.1,.35,sl))*(smoothstep(.55,1.,e1)*1.3+.10*vM.z)*steel*(.3+.7*diffuseColor.g/(diffuseColor.g+.06))*(1.-fBurn);}
+        {float sl=dot(normal,directionalLights[0].direction),e1=1.-abs(dot(normal,normalize(vViewPosition)));totalEmissiveRadiance+=diffuseColor.rgb*vec3(.17,.215,.29)*(1.-smoothstep(-.3,.4,sl))*steel*(1.-fBurn);totalEmissiveRadiance+=mix(uGlow,vec3(.6,.8,1.),.45)*uRim*(1.+1.6*smoothstep(.022,.05,fw))*(1.-smoothstep(-.1,.35,sl))*(smoothstep(.55,1.,e1)*1.3+.10*vM.z)*steel*(.3+.7*diffuseColor.g/(diffuseColor.g+.06))*(1.-fBurn);}
         #endif
         totalEmissiveRadiance+=mix(uDanger,vec3(1.),smoothstep(.5,1.1,fEmb)*.6)*fEmb*uHot;`); };
     m.customProgramCacheKey = () => 'xwf-plate'; return m; };
