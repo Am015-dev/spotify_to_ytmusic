@@ -1,5 +1,5 @@
 /* Nightrun live, light. LIVE.light(gl, world): loads what bake.cpp worked out once (light.webp, light-way.webp, air.webp), gives { sum, way, air, cubes }.
-   mirrors.webp (bake-blender.py cubes): what a shiny thing sees every 40 m, three times six sides; ?cubes=live = drawn at the start by draw.js instead, without the wet road. */
+   mirrors.webp (bake-blender.py cubes): what a shiny thing sees every 40 m, fifteen times six sides (bake-mirrors.js); ?cubes=live = drawn at the start by draw.js instead, without the wet road. */
 (function () {
   const L = window.LIVE;
   const pic = async f => { const r = await fetch(f); if (!r.ok) throw Error(f + ' ' + r.status); return createImageBitmap(await r.blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }); };
@@ -14,9 +14,9 @@
     for (let r = 0; r < NY * nz; r++) for (let i = 0; i < NX; i++) for (let k = 0; k < 3; k++) { let m = 0; for (let j = 0; j < 6; j++) { const v = d[(r * c.width + j * NX + i) * 4 + k]; o[(r * W + j * NX + i) * 3 + k] = v; m += (v / 255) ** 3; } o[(r * W + 6 * NX + i) * 3 + k] = Math.cbrt(m / 6) * 255 + .5; }
     const air = gl.createTexture(); gl.bindTexture(gl.TEXTURE_3D, air); gl.texImage3D(gl.TEXTURE_3D, 0, gl.RGB8, W, NY, nz, 0, gl.RGB, gl.UNSIGNED_BYTE, o); set(gl, gl.TEXTURE_3D, gl.LINEAR); gl.texParameteri(gl.TEXTURE_3D, gl.TEXTURE_WRAP_R, gl.CLAMP_TO_EDGE);
     // the mean light at a place, for the page (which cube, how open the lens is)
-    const at = p => { const t = Math.floor(p[2] / world.len), l = [p[0], p[1], p[2] - t * world.len]; if (t & 1) { l[0] = -l[0]; l[2] = world.len - l[2] - .01; } const i = Math.max(0, Math.min(NX - 1, Math.round((l[0] + 17) / 2))), j = Math.max(0, Math.min(NY - 1, Math.round((p[1] - .6) / 2))), z = Math.floor(l[2] / 3), q = ((z * NY + j) * W + 6 * NX + i) * 3; return [0, 1, 2].map(k => (o[q + k] / 255) ** 3 * 24); };
+    const at = p => { const t = Math.floor(p[2] / world.len), l = [p[0], p[1], p[2] - t * world.len]; const i = Math.max(0, Math.min(NX - 1, Math.round((l[0] + 17) / 2))), j = Math.max(0, Math.min(NY - 1, Math.round((p[1] - .6) / 2))), z = Math.floor(l[2] / 3), q = ((z * NY + j) * W + 6 * NX + i) * 3; return [0, 1, 2].map(k => (o[q + k] / 255) ** 3 * 24); };
     // sides of the mirror pictures as numbers: range 24, third root
-    let sides = null; if (mirrors) { const n = mirrors.width / 6, q = document.createElement('canvas'); q.width = mirrors.width; q.height = mirrors.height; const g = q.getContext('2d', { willReadFrequently: true }); g.drawImage(mirrors, 0, 0); sides = { n, of: (i, k) => { const p = g.getImageData(k * n, i * n, n, n).data, o = new Float32Array(n * n * 4); for (let j = 0; j < o.length; j++) o[j] = j % 4 === 3 ? 1 : (p[j] / 255) ** 3 * 24; return o; } }; }
+    let sides = null; if (mirrors) { const n = mirrors.width / 6, q = document.createElement('canvas'); q.width = mirrors.width; q.height = mirrors.height; const g = q.getContext('2d', { willReadFrequently: true }); g.drawImage(mirrors, 0, 0); sides = { n, of: (i, k) => { const p = g.getImageData(k * n, i * n, n, n).data, o = new Float32Array(n * n * 3); for (let j = 0; j < o.length; j++) o[j] = (p[(j / 3 | 0) * 4 + j % 3] / 255) ** 3 * 24; return o; } }; }
     return { sum: flat(a), way: flat(b), air, at, sides, cubes: [] };
   };
 })();
