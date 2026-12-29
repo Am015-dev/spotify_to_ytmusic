@@ -13,25 +13,13 @@ const add=(a,b,k=1)=>[a[0]+b[0]*k,a[1]+b[1]*k,a[2]+b[2]*k],sub=(a,b)=>add(a,b,-1
 const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
 
 LIVE.world=()=>{
-const quads=[],charts=[],byKey=new Map(),lamps=[];let lod=0,group='front';
+const parked=[],quads=[],charts=[],byKey=new Map(),lamps=[];let lod=0,group='front';
 // ---- pieces. o: {l: layer, t: tint (1 = as is), t2: tint at the far end of V, e: emission, ch: chart to borrow, d: texels a metre, uv: [u0,v0,u1,v1]}
 const chart=(o,U,V,d)=>{const k=[...o,...U,...V].map(v=>Math.round(v*200)).join();let c=byKey.get(k);if(!c){c={o,U,V,n:nrm(cross(U,V)),w:Math.max(2,Math.ceil(len(U)*d)+1),h:Math.max(2,Math.ceil(len(V)*d)+1),x:0,y:0};byKey.set(k,c);charts.push(c);}return c;};
 const quad=(o,U,V,m)=>{quads.push({o,U,V,m,own:m.ch?m.flat?1:0:1,ch:m.ch||chart(o,U,V,m.d||4),lod,group});};
 // a rounded thing: rings (y, radius) round a middle, normals smooth
 const smooth=(rings,n,m,at)=>{for(let k=0;k+1<rings.length;k++)for(let i=0;i<n;i++){const p=[[i+1,k],[i,k],[i,k+1],[i+1,k+1]].map(([a,b])=>at(a%n,b)),g=(a,b)=>{const q=(x,y)=>at((x+n)%n,Math.max(0,Math.min(rings.length-1,y)));return nrm(cross(sub(q(a-1,b),q(a+1,b)),sub(q(a,b+1),q(a,b-1))));},ns=[[i+1,k],[i,k],[i,k+1],[i+1,k+1]].map(([a,b])=>g(a,b));quads.push({o:p[0],U:sub(p[1],p[0]),V:sub(p[3],p[0]),P4:p,ns,m,own:0,ch:m.ch,lod,group});}};
 const bag=(c,r,R)=>{const j=[...Array(40)].map(()=>R()*.24+.88),rg=lod?[[0,.8],[.9,.75],[1.5,.1]]:[[0,.75],[.25,1],[.7,1],[1.05,.7],[1.25,.25],[1.35,.10],[1.55,.17]],n=lod?4:9,ch=chart(add(c,[-r,.01,r]),[2*r,0,0],[0,0,-2*r],3);smooth(rg,n,{l:LAY.asphalt,t:.35,ch},(i,k)=>{const a=i/n*6.2832,q=rg[k][1]*r*j[(i*3+k*7)%40];return[c[0]+Math.cos(a)*q,c[1]+rg[k][0]*r,c[2]+Math.sin(a)*q];});};
-// a parked car: 13 cuts along its length, each a line of 9 points from sill to sill; wheels, lamps, bumpers
-const car=(x,z,dir,R,y=0)=>{const T=R(),L=4.35+.5*T,wd=.86+.07*T,hb=.86+.06*T,hr=1.38+.12*R()+(T>.7?.22:0),tc=[[.10,.11,.12],[.34,.34,.33],[.22,.03,.025],[.03,.07,.14],[.45,.30,.04],[.05,.05,.05]][R()*6|0].map(v=>v*5.5);
- // place along the car 0..1, half width, belt, top, half width of the top
- const van=T>.7,C=lod?[[0,.7,.62,.62,.6],[.12,1,.92,.92,.8],[.30,1,1,1,.76],[.45,1,1,1.01,.74],[van?.93:.72,1,1,1.01,.72],[1,.85,.86,.86,.6]]:[[0,.70,.60,.60,.58],[.015,.86,.74,.74,.72],[.06,.95,.86,.86,.82],[.22,1,.94,.94,.80],[.27,1,.96,.96,.80],[.41,1,1,'r',.70],[.50,1,1,'R',.69],[van?.84:.66,1,1,'R',.69],[van?.93:.73,1,1,'r',.68],[van?.95:.86,1,1,1,.78],[.95,.96,.98,.98,.80],[.99,.86,.90,.90,.72],[1,.74,.66,.66,.60]];
- const pt=(i,k)=>{const[u,w,b,t,tw]=C[k],B=hb*b,H=t==='R'?hr:t==='r'?hr-.05:hb*t,W=wd*w,up=typeof t==='string',q=[[W*.96,.24],[W,.50],[W*.985,B*.93],[W*.94,B],[up?wd*tw:W*tw,up?H-.05:B+.012],[0,up?H:B+.03]],s=i>5?-1:1,a=q[i>5?10-i:i];return[x+s*a[0]*dir,y+a[1],z+(u-.5)*L*dir];};
- const ch=chart([x-wd,y+.02,z+L/2],[2*wd,0,0],[0,0,-L],3),body={l:LAY.emit,uv:WHITE1,t:.075,tc,ch},glass={l:LAY.glass,t:1,ch};
- const nn=(i,k)=>{const q=(a,b)=>pt(Math.max(0,Math.min(10,a)),Math.max(0,Math.min(C.length-1,b)));return nrm(cross(sub(q(i+1,k),q(i-1,k)),sub(q(i,k+1),q(i,k-1))));};
- for(let k=0;k+1<C.length;k++)for(let i=0;i<10;i++){const up=typeof C[k][3]==='string'||typeof C[k+1][3]==='string',pane=up&&(i===3||i===6||((i===4||i===5)&&(typeof C[k][3]!==typeof C[k+1][3]))),id=[[i,k],[i+1,k],[i+1,k+1],[i,k+1]],p=id.map(a=>pt(...a));if(len(cross(sub(p[1],p[0]),sub(p[3],p[0])))<1e-5&&len(cross(sub(p[2],p[1]),sub(p[3],p[2])))<1e-5)continue;quads.push({o:p[0],U:sub(p[1],p[0]),V:sub(p[3],p[0]),P4:p,ns:pane?null:id.map(a=>nn(...a)),m:pane?glass:body,own:0,ch,lod,group});}
- // front and back closed, under side dark
- for(const k of[0,C.length-1]){const e=k?1:-1;for(let i=0;i<5;i++){const p=[pt(i,k),pt(i+1,k),pt(9-i,k),pt(10-i,k)];if(dot(cross(sub(p[1],p[0]),sub(p[2],p[0])),[0,0,e*dir])<0)p.reverse();quads.push({o:p[0],U:sub(p[1],p[0]),V:sub(p[3],p[0]),P4:p,m:{...body,t:.2},own:0,ch,lod,group});}}
- const F=frame([x+wd*dir,y,z-L/2*dir],[dir,0,0]);for(const u of[.19,.80])for(const s of[-1,1]){const c=[x+s*(wd-.09),y+.33,z+(u-.5)*L*dir];bar(add(c,[-.12,0,0]),add(c,[.12,0,0]),.33,lod?6:14,{l:LAY.asphalt,t:.4,ch});if(!lod){disk(add(c,[s*.122,0,0]),[s,0,0],.33,14,{l:LAY.asphalt,t:.3,ch});disk(add(c,[s*.128,0,0]),[s,0,0],.21,10,{l:LAY.shutter,t:.8,ch});}}
- if(!lod)for(const s of[-1,1])for(const[e,c]of[[-1,[.35,.012,.008]],[1,[.5,.5,.45]]]){const G=frame([x+s*wd*.62,y+.60,z+e*dir*(L/2-.03)],[0,0,e*dir]);G.box(-.17,.17,0,.13,-.1,.045,{l:LAY.glass,ch,t:2,tc:c.map(v=>v*8)},'flrt');}};
 // a frame on a wall: a along it, y up, d out of it
 const frame=(O,N)=>{const A=[N[2],0,-N[0]],Y=[0,1,0],P=(a,y,d)=>[O[0]+A[0]*a+N[0]*d,O[1]+y,O[2]+A[2]*a+N[2]*d];
  return{O,N,A,P,
@@ -161,7 +149,7 @@ function street(){const R=rng(4711),road=[],G=(x0,x1,z0,z1,y,m)=>quad([x0,y,z1],
  // traffic lights at the crossing
  for(const s of[-1,1]){const x=s*(ROAD+.8),z=s<0?47:39,m={...DARK,d:2};bar([x,0,z],[x,6.4,z],.10,lod?4:8,m);bar([x,6.1,z],[x-s*6.4,6.5,z],.07,lod?3:6,m);for(const k of[3,6.2]){const F=frame([x-s*k+.2*0,5.35,z],[0,0,-1]);F.box(-.19,.19,0,1.15,-.12,.16,{l:LAY.paint,t:.3,d:4},'flrtbk');if(!lod)for(let i=0;i<3;i++){const c=F.P(0,.2+i*.37,.17);disk(c,F.N,.13,8,{...(i===2?{l:LAY.sign,uv:WHITE1,t:.2,e:[7,.30,.12]}:{l:LAY.glass}),ch:chart(F.P(-.19,0,.16),mul(F.A,.38),[0,1.15,0],4)});F.box(-.16,.16,.33+i*.37,.36+i*.37,.16,.36,{...m,ch:chart(F.P(-.19,0,.16),mul(F.A,.38),[0,1.15,0],4)},'ftb');}}}
  // parked cars, with gaps
- for(const s of[-1,1])for(let z=4+R()*3;z<LEN-3;z+=5.4+R()*1.2)if(R()<.66&&Math.abs(z-43)>6.5)car(s*(ROAD-1.25),z,s*(R()<.1?-1:1),R,-.085);
+ if(!lod)for(const s of[-1,1])for(let z=4+R()*3;z<LEN-3;z+=5.6+R()*1.4){const go=R()<.70,k=R(),d=R()<.1?-s:s,c=R()*7|0,j=(R()-.5)*.24;if(go&&Math.abs(z-43)>6.5)parked.push({x:s*(ROAD-1.25)+j,y:.072-.16*(ROAD-1.25)/ROAD,z,dir:d,kind:k<.55?0:k<.80?1:3,paint:c});}
  // things on the pavement
  for(let i=0;i<30;i++){const s=R()<.5?-1:1,z=1+R()*(LEN-4),F=frame([s*(R()<.6?ROAD+1.1:X-.75),.06,z],[-s,0,0]),k=R();if(k<.3){const m={l:LAY.paint,t:.7,tc:R()<.5?[.5,.9,.55]:[.6,.75,1.2],d:3};F.box(0,1.7,.12,1.05,-.5,.45,m,'flrk');for(const j of[0,.86])quad(F.P(j,1.05,.5),mul(F.A,.84),sub(F.P(j,1.3,-.55),F.P(j,1.05,.5)),{...m,t:.35});quad(F.P(0,1.05,.45),mul(F.N,-.95),[0,.24,0],{...m,t:.4});F.box(-.06,1.76,.98,1.05,.45,.5,m,'ftb');}else if(k<.6){bar(F.P(0,0,0),F.P(0,.95,0),.28,lod?5:10,{l:LAY.paint,t:.5,d:3});if(!lod)bar(F.P(0,.95,0),F.P(0,1,0),.31,10,{...DARK2});}else if(k<.8)F.box(0,.55,0,1.25,-.2,.25,{l:LAY.paint,t:.8,d:3},'flrtk');else for(let j=0;j<4;j++)bag(F.P(j*.52+R()*.2,0,(R()-.5)*.5),.30+.12*R(),R);}}
 
@@ -192,7 +180,7 @@ const meshes=[];for(const[k,Q]of sets){const[name,l,c]=k.split(' '),nv=Q.reduce(
    g.pos.set(p,v*3);g.nor.set(q.ns?q.ns[ci]:n,v*3);g.tan.set([...t,1],v*4);g.uv.set(m.uv?[s[0]?m.uv[0]:m.uv[2],s[1]?m.uv[3]:m.uv[1]]:[dot(p,t)/T,dot(p,b)/T],v*2);g.uv2.set([q.own?x:-x,(C.y+.5+ct*(C.h-1))/ATLAS],v*2);g.layer[v]=m.l;if(m.e)g.emit.set(m.e,v*3);v++;}
   const I=q.W===null?[v0,v0+1,v0+2]:[v0,v0+1,v0+2,v0,v0+2,v0+3];g.idx.set(I,i);i+=I.length;}
  meshes.push(g);}
-return{len:LEN,atlas:ATLAS,cell:CELL,used,meshes,charts,lamps,
+return{len:LEN,atlas:ATLAS,cell:CELL,used,meshes,charts,lamps,parked,
  pick(z,seen){const out=[],k0=Math.floor(z/LEN);for(let k=k0-1;k<=k0+4;k++){const turned=k&1;for(const m of meshes){if(m.name==='far')continue;const a=k*LEN+(turned?LEN-m.z1:m.z0),d=Math.max(a-z,z-a-CELL,0);if(a+CELL<z-4||m.lod!==(d<m.cut?0:1))continue;const x={m,off:[k*LEN,turned]};if(!seen||seen(x))out.push(x);}}for(const m of meshes)if(m.name==='far')out.push({m,off:[k0*LEN,0]});return out;}};};
 if(typeof module!=='undefined')module.exports=LIVE;
 })();
