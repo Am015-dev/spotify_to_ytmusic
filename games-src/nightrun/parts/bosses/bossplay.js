@@ -61,7 +61,7 @@ if(typeof bossBeat==='function'){const bb=bossBeat;bossBeat=function(e,d){const 
     e.lists[e.ph-1]=all.filter(v=>!vs[v]).concat(all.filter(v=>vs[v]));}   // verbs this fight has not run yet open the new phase (a verb the last phase never reached included)
   const l=e.lists[e.ph-1];
   if(BPL.FIT.SL&&e.pc===BPL.FIT.SL-1&&l&&l.length>=4)e.pc=7;};}
-/* The deep field (?shot=1): my ship stays in the front third, a shot needs .6 s to a node and the two rows lie the whole street apart. In 4 s the robot opened 4 of 28 shields of nodes and medic (29 Dec). There the shield stands longer, working on it calms the rage for longer, a node keeps its damage when one has to dodge, and a hit while he rages costs one hull, as on Hard (Easy and Normal paid two, so stage 13 was harder on Normal than on Hard) */
+/* The deep field (?shot=1): my ship stays in the front third, a shot needs .6 s to a node and the two rows lie the whole street apart. In 4 s the robot opened 3 of 29 shields of nodes and medic in stage 8 (29 Dec). There the shield stands longer, working on it calms the rage for longer, a node keeps its damage when one has to dodge, and a hit while he rages costs one hull, as on Hard (Easy and Normal paid two, so stage 13 was harder on Normal than on Hard) */
 BPL.far=()=>!!(window.PFAR&&PFAR());
 BPL.fb=()=>BPL.far()?SET.diff==='easy'?10:8:BPL.fit?BPL.FIT.FBD[SET.diff]||BPL.FIT.FB:BPL.FB;
 BPL.RFD={hard:[3,3]};   // enrage fill seconds [to tier 1, to tier 2] per difficulty (Hard has its own row)
