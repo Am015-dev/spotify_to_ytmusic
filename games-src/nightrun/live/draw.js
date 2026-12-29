@@ -67,7 +67,7 @@ ${L.SCAN?L.SCAN.FS:` vec3 q=vec3(U,float(la)),al,rm;vec4 nh=vec4(.5,.5,1.,.5);
   c+=e*F*mix(ao,1.,.3)*(up?1.:mix(clamp(lum(I)*2.2,.25,1.),1.,.35))*(up?(pane?.7+3.*smoothstep(.15,1.2,lum(e)):mix(2.4,3.6,wet))*(pane?1.:.45+1.1*texture(dice,W.xz*vec2(.45,.21)).g)*mix(1.,.38,smoothstep(35.,150.,d)):1.);}
  else c+=I*.3*F;
  if(pane&&up)c+=vec3(.004,.020,.036);   // deep water keeps a cold colour of its own
- c=c*hs+four(W,n,V,dif,f0,ro)*ao;
+ c=(c+four(W,n,V,dif,f0,ro)*ao)*hs;
  if(lit)c=c*.35+dim*${L.SCAN?'(la==LAMP&&P[2]>.5?signC(q,E):E*(la==PLAS?textureLod(sC,q,6.).rgb:texture(sC,q).rgb))':'E*(P[2]>.5?texture(sC,q).rgb:mean[la].rgb)'};
  if(mode>.5)c=airy(c,W,d);
  o=outp(c,0.);}`;
@@ -195,7 +195,7 @@ void main(){vec4 c=textureLod(a,u,0.);if(c.a<.5&&blur>0.){vec4 q=old*vec4(eye+ra
 
   L.draw = (cam, movers = []) => { size(); S.cam = cam; S.bd = cam.bend || [0, 100]; S.hk = cam.haze ?? 1; S.fleet = !!cam.cars; if (cam.cars) L.fleet(cam.cars, cam.eye); const st = S.stat = { calls: 0, tris: 0, passes: 0 }, W = S.W, H = S.H, ty = Math.tan(cam.fov * Math.PI / 360), tx = ty * W / H, v = look(cam.eye, sub(cam.at, cam.eye), cam.up || [0, 1, 0], tx, ty);
     S.lp.fill(0); S.lc.fill(0); (cam.lamps || []).slice(0, 4).forEach((l, i) => { S.lp.set([...l.p, l.r], i * 4); S.lc.set(l.c, i * 4); }); S.sh.fill(0); movers.slice(0, 10).forEach((q, i) => S.sh.set([q.m[12], q.m[13], q.m[14], q.size * .42], i * 4));
-    S.ci = -1; const my = cam.only ? movers.find(q => q.me) : movers[0]; { const z = my ? my.m[14] : cam.eye[2] + 20; S.at = z - Math.floor(z / S.len) * S.len; } S.np.fill(0); S.nc.fill(0); S.hero = [0, 0, 0, 0]; if (my) { const m = my.m; L.neon([m[12], m[13], m[14]]).forEach((q, i) => { S.np.set(q.p, i * 4); S.nc.set(q.c, i * 4); }); S.hero = [m[12], m[13], m[14] + m[13] * (cam.only ? .35 : 1.05), .72 / (1 + Math.max(0, m[13] - 8) * .03)]; }
+    S.ci = -1; const my = cam.only ? movers.find(q => q.me) : movers[0]; { const z = my ? my.m[14] : cam.eye[2] + 20; S.at = z - Math.floor(z / S.len) * S.len; } S.np.fill(0); S.nc.fill(0); S.hero = [0, 0, 0, 0]; if (my) { const m = my.m; L.neon([m[12], m[13], m[14]]).forEach((q, i) => { S.np.set(q.p, i * 4); S.nc.set(q.c, i * 4); }); S.hero = [m[12], m[13], m[14] + m[13] * (cam.only ? .55 : 1.05), (cam.only ? .92 : .72) / (1 + Math.max(0, m[13] - 8) * .03)]; }
     // wet mirror: the street upside down through the road
     if (PASS[8]) { const m = v.m.slice(); for (const k of [4, 5, 6, 7]) m[k] *= -1; bind(9, null); to(S.mir); gl.clearColor(.024, .030, .070, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); scene({ ...v, m }, [cam.eye[0], -cam.eye[1], cam.eye[2]], cam, { mode: 1, reach: 130, flip: true, near: 0 }, movers); bind(9, S.mir.t); gl.generateMipmap(gl.TEXTURE_2D); }
     st.mirror = st.calls; to(S.ma); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); scene(v, cam.eye, cam, { mode: 0, reach: 330, near: 62 }, movers);
