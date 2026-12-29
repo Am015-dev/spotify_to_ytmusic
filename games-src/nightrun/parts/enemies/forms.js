@@ -31,7 +31,7 @@ const FRM=window.FRM={WAY:1.5,TW:5.4,TF:2.8,REACH:860,is:!/[?&]forms=0/.test(loc
   live(e){return!e.dead&&e.hp>0&&!!e.al;},
   gone(e){return/^(out|limp)$/.test(e.al.ph);},
   /* without a wing it can not stay: below this share of its hull the wing comes off (film/avenue-parts.js draws it), it stops firing, slips to that side, sinks and falls after FALL s. It counts as shot down and is worth the same */
-  FALL:1.6,lame(e){return!e.ev&&!e.gnd&&!/^(g|mine)/.test(e.type)&&e.hp<e.max*(this.big(e)?.34:e.type==="turret"?.36:.22);},
+  FALL:1.3,lame(e){return!e.ev&&!e.gnd&&!/^(g|mine)/.test(e.type)&&e.hp<e.max*(this.big(e)?.34:e.type==="turret"?.36:.22);},
   slip(a,t,dt){const f=1-Math.exp(-dt*2.5);a.ux+=(40-a.ux)*(1-Math.exp(-dt*4));a.uy+=(a.od*150-a.uy)*f;},sag:t=>-3.6*t*t,rise:t=>15*Math.max(0,t-.5)**2,
   /* called away (an act or a boss comes): half a second it only leans, then it pulls up over the roofs to the free side */
   peel(a,t,dt,y){if(y<120&&a.uy<0||y>420&&a.uy>0)a.uy*=Math.exp(-dt*6);const f=(1-Math.exp(-dt*3))*clamp((t-.5)/.4,0,1);a.ux+=((a.nr?-20:-170)-a.ux)*f;a.uy+=(a.od*150-a.uy)*f;},
@@ -54,8 +54,8 @@ const FRM=window.FRM={WAY:1.5,TW:5.4,TF:2.8,REACH:860,is:!/[?&]forms=0/.test(loc
   /* THE WAY: where a foe is T seconds after it left the haze: [x, y, metres up]. a.sd = the side it lines up on, a.ny = where it passes me */
   way(a,T){const I=this.IN,h0=a.hi*(1-clamp(T/I,0,1))**2+(a.lift||0);
     if(a.lane!==undefined){const[x,up]=this.LANE[a.lane],t=T-I,p=this.HW*t,B=26,y=270+a.sd*200*Math.cos(p+a.lane*1.57);return[T<I?this.arc(this.X0,-100,x,-B*2*this.HW,I,T):x-B*Math.sin(2*p),y,h0+up+2.6*Math.sin(2*p+1)*clamp(T/I,0,1)];}
-    const yl=270+a.sd*a.amp;if(T<I)return[this.arc(this.X0,-95,this.XL,this.VL,I,T),270+a.sd*a.amp*Math.cos(Math.PI*a.w*(1-T/I)),h0+3.5*Math.cos(2*Math.PI*a.w*(1-T/I))*clamp(T/1.5,0,1)];
-    const t=T-I,R=this.RUN,A=this.ARC,y=this.arc(yl,0,a.ny,-a.sd*120,R+A,t)-a.sd*120*Math.max(0,t-R-A);const dv=h0+this.arc(3.5,0,0,0,R,t);   /* it climbs at each end of its S and dives into the run */if(t<R)return[this.arc(this.XL,this.VL,this.XB,this.VB,R,t),y,dv];
+    const yl=270+a.sd*a.amp;if(T<I)return[this.arc(this.X0,-95,this.XL,this.VL,I,T),270+a.sd*a.amp*Math.cos(Math.PI*a.w*(1-T/I)),h0+4.5*Math.cos(2*Math.PI*a.w*(1-T/I))*clamp(T/1.5,0,1)];
+    const t=T-I,R=this.RUN,A=this.ARC,y=this.arc(yl,0,a.ny,-a.sd*80,R+A,t)-a.sd*80*Math.max(0,t-R-A);const dv=h0+this.arc(4.5,0,0,0,R,t);   /* it climbs at each end of its S and dives into the run */if(t<R)return[this.arc(this.XL,this.VL,this.XB,this.VB,R,t),y,dv];
     const g=Math.PI/2*Math.min(1,(t-R)/A),r=2*A/Math.PI,v=-this.VB*.13;return[this.XB+this.VB*r*Math.sin(g),y,dv+v*r*(1-Math.cos(g))+(v+4)*Math.max(0,t-R-A)];},
   get LONG(){return this.IN+this.RUN+this.ARC+this.UP;},
   passY(a){const l=270+a.sd*a.amp;return clamp(Math.min(a.sd*(l-140*a.sd),a.sd*(P.y-a.sd*60))*a.sd,70,470);},   /* it crosses the street before my nose, at least 140 units to the other side */
@@ -70,8 +70,9 @@ const FRM=window.FRM={WAY:1.5,TW:5.4,TF:2.8,REACH:860,is:!/[?&]forms=0/.test(loc
   /* the best way in for e: the one that is never over another in the picture, from the haze to the end of its run */
   plan(e,O){const h=this.heavy(e),F=this.F[this.k],g=!!this.guest(),se=this.size(e),T=[];for(let s=.6;s<this.LONG+.1;s+=.3)T.push(s);const U=T.map(s=>O.map(o=>{const q=this.soon(o,s);return q&&AVENUE.pic(...q);})),so=O.map(o=>this.size(o)),want=F.alt?-(this.sd||1):this.sd||1;let best=null;
     const lanes=h?[0,1].filter(i=>!O.some(o=>o.al&&o.al.lane===i&&o.al.ph!=='out')):[undefined];
-    for(const lane of lanes)for(const sd of[want,-want])for(const hi of g?[42,30]:[F.hi,-9,22])for(const w of[F.w,F.w-.35,F.w+.35]){const a={sd,hi,w,amp:F.amp,lane,lift:g?15:0};/* a boss fills the street: its escort dives over him, never through him */a.ny=this.passY(a);let c=(sd===want?0:.3)+(hi===F.hi||g?0:.2)+(w===F.w?0:.1)+(lane?.1:0);
-      for(let k=0;k<T.length&&(!best||c<best.c);k++){const q=this.way(a,T[k]),p=AVENUE.pic(q[0],q[1],0,q[2]);for(let m=0;m<O.length;m++){if(!U[k][m])continue;const l=this.over(p,se,U[k][m],so[m]);if(l<1)c+=(1-l)*2+.3;}}
+    for(const lane of lanes)for(const sd of[want,-want])for(const hi of g?[42,30]:[F.hi,-9,22])for(const w of[F.w,F.w-.35,F.w+.35]){const a={sd,hi,w,amp:F.amp,lane,lift:g?22:0};/* a boss fills the street: its escort dives over him, never through him */a.ny=this.passY(a);let c=(sd===want?0:.3)+(hi===F.hi||g?0:.2)+(w===F.w?0:.1)+(lane?.1:0);
+      for(let k=0;k<T.length&&(!best||c<best.c);k++){const q=this.way(a,T[k]),p=AVENUE.pic(q[0],q[1],0,q[2]);for(let m=0;m<O.length;m++){if(!U[k][m])continue;const l=this.over(p,se,U[k][m],so[m]);if(l<1.1)c+=(1.1-l)*2+.3;}}
+      /* two that come in together never lean the same way at the same time */for(const o of O)if(lane===undefined&&o.al&&o.al.ph==='in'&&o.al.lane===undefined){let s=0,u=0,v=0;for(let k=0;k<this.IN-o.al.T;k+=.15){const y=this.way(a,k)[1]-270,z=this.way(o.al,o.al.T+k)[1]-270;s+=y*z;u+=y*y;v+=z*z;}const r=s/(Math.sqrt(u*v)||1);if(r>.4)c+=r;}
       if(!best||c<best.c)best={c,a};}
     return best;},
   /* who comes next, and when: one after the other, so that the runs follow each other */
@@ -97,7 +98,7 @@ const FRM=window.FRM={WAY:1.5,TW:5.4,TF:2.8,REACH:860,is:!/[?&]forms=0/.test(loc
     const A=G.en.filter(e=>this.live(e)),L=[],Q=[],bs=this.boss();if(bs&&!bs.far){bs.far=1;bs.x=Math.max(bs.x,W+430);}/* a boss starts further down the street: it came through those that make room for it */
     const away=e=>{const a=e.al;a.ph='out';a.t=0;a.up0=e.up||0;e.arm=false;};
     for(const e of A){const a=e.al;if(a.ph==='wait'){if(e.wv.st==='out'||e.sl&&e.sl.out){e.dead=1;continue;}Q.push(e);continue;}
-      if(!this.gone(e)){if((e.wv.st==='out'||e.sl&&e.sl.out)&&(a.ph==='on'||a.ph==='in'&&a.T<1.2)||this.guest()&&!e.gst&&(a.lane!==undefined||a.ph==='in'&&a.T<2.6)){if(!this.guest()||e.sl&&e.sl.out)e.wv.st='out';away(e);continue;}   /* one that is on its run or near it flies it to its end */L.push(e);}}
+      if(!this.gone(e)){if((e.wv.st==='out'||e.sl&&e.sl.out)&&(a.ph==='on'||a.ph==='in'&&a.T<1.2)||this.guest()&&!e.gst&&(a.lane!==undefined||a.ph==='in'&&a.T<1.4)){if(!this.guest()||e.sl&&e.sl.out)e.wv.st='out';away(e);continue;}   /* one that is on its run or near it flies it to its end */L.push(e);}}
     Q.sort((x,y)=>x.al.w0-y.al.w0);while(Q.length>7&&Q[Q.length-1].wv.fr)Q.pop().dead=1;
     for(const e of Q){e.x=W+700;e.y=e.by=270;e.bf=99;e.t=0;}
     EVS.tick(dt,L);const g0=this.guest();this.gate(L,Q.filter(e=>e.al.w0<=G.t));for(const e of L)if(e.al.T===0)e.gst=!!g0;this.mark(L);let busy=0;for(const e of L)if(/tell|charge/.test(e.al.ph))busy++;
