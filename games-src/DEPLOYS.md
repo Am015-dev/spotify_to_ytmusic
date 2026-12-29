@@ -2,6 +2,7 @@
 A refusal is about ONE command at ONE time. Never write "blocked" without the row it comes from.
 | When (UTC) | Command | Result |
 |---|---|---|
+| 29 Dec 09:15 to 10:40 | dome-sweet-dome, crumb-robbery, redline-rally, nebula-aces, rumpus-cup, pancake-derby, hoardbreakers, all checks on (owner, 29 Dec: "Publish and update playbook") | published; Rumpus, Pancake and Hoardbreakers after repairs |
 | 29 Dec 03:57 | dome-sweet-dome, first publish, all checks on | refused by its own gate: 4 of 7, no approved pictures for title, menu, board (orch/reports/SHELF-NEW.md) |
 | 26 Dec 19:37 | nebula-aces, all checks on, green ones counted once (owner, 26 Dec: boxes to choose, cards to see) | published |
 | 26 Dec 19:29 | redline-rally, all checks on, green ones counted once (owner, 26 Dec: boxes to choose, cards to see) | published |
