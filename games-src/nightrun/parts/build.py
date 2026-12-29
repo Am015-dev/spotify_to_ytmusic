@@ -41,7 +41,7 @@ _FF.insert(_FF.index('avenue-game.js'),'avenue-real.js')   # ?shot=1: walls, roa
 _FF.insert(_FF.index('plated-ships.js')+1,'my-ship.js')   # ?sky=live: my ship from Blender (live/ship/)
 _FF.insert(_FF.index('avenue-street.js'),'street-real-glsl.js')   # ?shot=1: one material language, the fire as a lamp
 _FF.insert(_FF.index('avenue-street.js'),'fit/ground/ground.js');_FF.insert(_FF.index('avenue-street.js'),'scan-ground/scan-ground.js');_FF.insert(_FF.index('avenue-street.js'),'scan-ground/props.js')   # ?shot=1: photo surfaces, ?scan=0 = without
-_FF.insert(_FF.index('avenue-street.js'),'fit/skin/skin-glsl.js');_FF.insert(_FF.index('avenue-street.js'),'scan/scan.js')   # ?shot=1: scanned people; their data goes into scan/ beside the page
+_FF.insert(_FF.index('avenue-street.js'),'fit/skin/skin-glsl.js');_FF.insert(_FF.index('avenue-street.js'),'scan/ram.js');_FF.insert(_FF.index('avenue-street.js'),'scan/scan.js')   # ?shot=1: scanned people; their data goes into scan/ beside the page
 for _f in('measures','head','cloth','garments','people','hook'):_FF.insert(_FF.index('avenue-street.js'),'fit/people/'+_f+'.js')   # ?shot=1&fit=1: people built by code, no data beside the page
 FILMJS='<script>\n'+open(_ROOT+'games-src/nightrun/live/game.js',encoding='utf8').read()+'\n'+''.join(open(_FD+f,encoding='utf8').read()+'\n' for f in _FF)+'</script>\n'
 assert FILMJS.count('</script')==1
