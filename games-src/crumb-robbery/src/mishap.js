@@ -18,7 +18,7 @@ const OOPS = (() => {
       case 'event': R.cause = { how: 'event', id: e.id }; return;
       case 'dash': case 'climb': leave(b); return;
       case 'slide': leave(b); if (c && c.by !== undefined) R.moved[b] = { how: 'shoved', by: c.by }; return;
-      case 'flee': { leave(b); const by = c && c.by, how = c && c.how; if (by !== b) R.moved[b] = { how: 'cat', by };
+      case 'flee': { leave(b); const by = c && c.by, how = c && c.how; if (by !== undefined && by !== b) e.sent = { by, how }; if (by !== b) R.moved[b] = { how: 'cat', by };
         if ((R.nab[b] = (R.nab[b] || 0) + 1) > 1) return note(8 + R.nab[b], `The cat caught ${n(b)} ${R.nab[b] === 2 ? 'twice' : R.nab[b] + ' times'} in one round. ${me(b) ? 'You' : 'They'} are almost friends.`, b, by === b ? undefined : by);
         return by === undefined ? note(5, `The cat walked in on ${n(b)}. Nobody knocked.`, b) : how === 'whistle' ? by === b ? note(9, `${N(b)} whistled for the cat, and the cat came. Good hearing.`, b) : note(7, `${N(by)} whistled the cat right onto ${n(b)}. Good kitty.`, b, by) : by === b ? note(6, `${N(b)} ${how === 'climb' ? 'climbed' : 'ran'} straight into the arms of the cat. Bold plan.`, b) : note(9, `${N(by)} ${how === 'pop' ? 'blew' : 'shoved'} ${n(b)} straight to the cat. Special delivery!`, b, by); }
       case 'grab': { const L = R.lost[e.tok]; R.taken[key(e.car, e.roof)] = b; if (e.k === 'tin') { const m = V.b.findIndex((x, i) => i !== b && x.car === e.car), mine = V.b.findIndex((x, i) => i !== b && me(i) && x.car === e.car), w = mine >= 0 ? mine : m; return w < 0 ? undefined : note(7, `${N(b)} walked off with the Cake Tin. ${N(w)} stood beside it.`, w, b); }
@@ -32,6 +32,6 @@ const OOPS = (() => {
     }
   }
   function swept(L) { if (L.length > 1 && L[0].why === 'branch') return note(5, `The low lamp swept ${L.length} raccoons to the tail. Mind your head!`, (L.find(x => me(x.b)) || L[0]).b); if (L.length > 1 && L[0].why === 'brake') return note(5, `A cat on the line! ${L.length} raccoons slid forward.`, (L.find(x => me(x.b)) || L[0]).b); if (L.length > 1 && L[0].why === 'inside the train') return note(5, `Everybody woke up: ${L.length} tickets at once. Good morning!`, (L.find(x => me(x.b)) || L[0]).b); }
-  const html = (m, t) => m ? `<div class="news"><span class="duo">${m.by === undefined ? '' : `<img alt="" src="${ART.src(V.b[m.by].who, 'grab')}">`}<img alt="" src="${ART.src(V.b[m.to].who, 'stars')}"></span><p><small>${t}</small>${m.head}</p></div>` : '';
+  const html = (m, t) => m ? `<div class="news"><span class="duo">${m.by === undefined ? '' : `<img alt="" src="${ART.src(V.b[m.by].who, 'grab')}">`}<img alt="" src="${ART.src(V.b[m.to].who, 'stars')}"></span><p><small>The Night Crumb · ${t}</small>${m.head}</p></div>` : '';
   return { start(v, f) { V = v; me = f; night = null; round(); }, set(v) { V = v; }, round, see, swept, best: () => R && R.best, night: () => night, html };
 })();

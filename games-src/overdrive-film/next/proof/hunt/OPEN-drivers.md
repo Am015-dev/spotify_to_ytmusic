@@ -1,3 +1,13 @@
+# OPEN after OD-RIVALS-4 (REPORT-rivals-4.md; judge: finish 4 and 5, drivers from above 5)
+a. I lead and he is 9 to 30 m behind, outside the picture. Tried: wake, more grip in it, later braking, eye further back. Another way: show him (a mirror strip at the upper edge, or his nose at the lower edge), or start the wake a whole lap before the end.
+b. The rival who fights me changes his name up to three times in 5 s: one name until the line (46-hud.js and `foe` in 47-feel.js).
+c. Red and cyan streaks are guessed: tie them to the car, one word each at the first time.
+d. Turns back on straights 1.9 per 10 s, worst rival 3.5. What is left: passing, side by side, coming back from a bend. The line itself is no longer the cause.
+e. Mistakes come in groups; brake lamps on straights 41 % of all braking (distance to the car ahead).
+f. Wall hits sachs 9.5 a race: mistakes at 400 and 2200 m, mouth of the short cut at 1200 m, bend at 1840 m.
+g. pana, sky: good robot wins least; nord, sachs, synt: middling 7th or 8th.
+Done: hidden push, turbo and tank of the chosen rival (point 4 of report 3); A spread along and across the road, seen but not passed.
+
 # OPEN after OD-RIVALS-3 (REPORT-rivals-3.md). Lines 1 to 3 below: worked on, judged 4 (from above) and 6 (from behind), not passed
 A. Lanes are held only when nobody is near; short cuts, boxes and neighbours bundle the field again. Tried: own lines, own braking strength, own metres. Another way: spread the field along the road, not only across it.
 B. Before the big bends the braking still falls together. Brake lamps look the same on and off from behind (50-cars.js).
