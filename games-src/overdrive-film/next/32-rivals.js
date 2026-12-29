@@ -73,8 +73,8 @@ if (!/[?&]rivals=0/.test(location.search)) {
     for (const c of traffic) { if (c.wreck) continue; const a = tdd(c.dist, d); if (a > 0 && a < (v - c.v) * 1.6 + 25 && Math.abs(c.x - x) < c.wid / 2 + 3) { const l = c.x - c.wid / 2 - 3.4, r = c.x + c.wid / 2 + 3.4; x = (Math.abs(l - s.x) < Math.abs(r - s.x) && l > -MARGIN) || r > MARGIN ? l : r; urgent = true; if (a < 14 && Math.abs(c.x - s.x) < c.wid / 2 + 2.2) cap = Math.min(cap, c.v); } }
     const was = x; x = R15_aiXt(s, x); if (x !== was) { D.pass = D.def = null; x = lo > hi ? x : clamp(x, lo, hi); }
     D.xt = clamp(x, B0[0] + .2, B0[1] - .2); D.cap = Math.max(cap, 6); /* never both waiting for each other */ D.urgent = urgent;
-    /* small, slow, never more than a few percent: nobody is pulled along */
-    if (pl && !pl.finished) { const g = pl.dist - d, N = RV.near, want = 1 + (g > 0 ? .1 * Math.min(1, g / N[0]) : -.15 * clamp((-g - N[1]) / N[2], 0, 1)); D.pace += clamp(want - D.pace, -N[3] * dt, N[3] * dt); }
+    /* nobody waits: at most 2 percent slower when more than 60 m ahead, never faster */
+    if (pl && !pl.finished) { const want = 1 - .02 * clamp((d - pl.dist - 60) / 150, 0, 1); D.pace += clamp(want - D.pace, -.01 * dt, .01 * dt); }
     /* boost: a full tank is spent on a straight, for a pass, to answer one, or when it is brim full */
     if (s.nitro) { if (D.en <= 1 || bd < v * .75 || cap < v - 3) s.nitro = false; } else if (D.en > 30 && straight && cap > v + 4 && raceT > 2.5 && (D.pass || D.tow > .7 || (chase && cd > -16 && human(chase)) || D.en > 92 || D.rage > 0)) s.nitro = true;
     if (s.item) items(s, D, dt, N, straight, chase, cd); }
@@ -102,7 +102,6 @@ if (!/[?&]rivals=0/.test(location.search)) {
     target = C26_raceYaw(s, target, H); s.yawRate += (target - s.yawRate) * Math.min(1, H * 11); s.yaw += s.yawRate * H; C26_raceBeta(s, 12 * st.han * (s.boatMode ? (s.r15w ? .9 : .62) : s.dirtMode ? .75 : 1), H, false);
     const sl = Math.sin(s.yaw - s.beta); s.v -= s.v * sl * sl * 3 * H; const ds = s.v * Math.cos(s.beta) * H / Math.max(.35, 1 - k * s.x); s.x += s.v * Math.sin(s.beta) * H; s.dist += ds; s.yaw = clamp(s.yaw - k * ds, -1.2, 1.2); s.beta = clamp(s.beta - k * ds, -1.2, 1.2);
     const b = R15_b(s, px); if (s.x > b[1] || s.x < b[0]) { const sg = s.x > b[1] ? 1 : -1; s.x = sg > 0 ? b[1] : b[0]; if (Math.sin(s.beta) * sg > 0) { s.v *= 1 - Math.min(.5, Math.abs(Math.sin(s.beta)) * 1.5); s.beta *= .3; s.yaw *= .4; s.yawRate *= .3; } } s.latV = (s.x - px) / H; }
-  RV.near = [65, 13, 105, .03]; /* how the field keeps together: metres behind the player for the full +10 %, metres ahead before it eases off, and over how many, how quickly */
   RV.grip = 1.2; RV.top = 1.03; RV.track = { nord: [.928, .88] };   /* top and grip of one track alone: on nord a middling driver never won */ RV.brainOf = s => B.get(s); RV.lineX = s => { const o = lines(TD); return at(o, o[brain(s).kind].x, s.dist); };
   function spin(s, dir, dx) { const D = brain(s); if (D.spin || s.air || s.shield > 0 || raceT < (D.spun || 0)) return; D.spin = { t: 0, d: own(1.1, 1.5), dir, dx }; D.spun = raceT + 8; D.pass = D.def = null; hit('spin'); }
   /* a weapon turns a car round, not every time */
