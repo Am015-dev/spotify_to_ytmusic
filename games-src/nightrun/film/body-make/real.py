@@ -138,7 +138,7 @@ def breeches(m,c,n,seed=2,wide=1.,baggy=.006,heavy=1.,h=.0085,boot=.335,extra=No
     a1=nrm(m.K-m.J);a2=nrm(m.N-m.K);L=np.linalg.norm(m.K-m.J);g=baggy
     th=[(-.03,.082,.100,.060),(.05,.090,.104,.074),(.14,.088,.095,.081),(.26,.077,.081,.074),(.36,.069,.071,.066),(L,.067,.068,.064),(L+.03,.055,.056,.055)]
     sh=[(-.03,.055,.055,.055),(0,.066,.067,.064),(.05,.063,.070,.064),(.10,.064,.076+g,.066+g*.5),(.14,.070+g,.084+g,.071+g),(.175,.071+g,.085+g,.072+g),(.195,.064+g*.5,.076+g*.5,.065+g*.5),(.215,.052,.062,.052)]
-    sc=lambda T:[(t,f*wide,b*wide,z*wide) for t,f,b,z in T];hip=[(.80,0,.05,.05,.07),(.85,0,.099,.108,.139),(.91,-.002,.102,.116,.150),(.97,0,.094,.100,.141),(1.02,0,.088,.088,.130)]
+    sc=lambda T:[(t,f*wide,b*wide,z*wide) for t,f,b,z in T];hip=[(.80,0,.05,.05,.07),(.85,0,.099,.108,.139),(.90,-.002,.100,.114,.144),(.95,0,.088,.094,.130),(1.02,0,.088,.088,.130)]
     def F0(p):q=side(p);d=U(tube(q,m.J,a1,X,sc(th)),tube(q,m.K,a2,X,sc(sh)),.045);d=U(d,U(loft(p,hip,2.3),egg(q,(-.052,.885,.070),(.064,.080,.078)),.06),.05);return d
     C=Folds();H=heavy;R=lambda t:.07
     for s in(1,-1):
@@ -188,3 +188,22 @@ def knee(m,c,n=420,stuff=HARD,rim=None,h=.0058):
         e=q-K-A(.048,-.004,0);o=np.maximum(np.maximum(np.abs(e[:,1])/b,np.abs(e[:,2])/a),(np.abs(e[:,1])/b+np.abs(e[:,2])/a)/1.45)-1;r=np.hypot(e[:,0]+.062,e[:,2]);r=r-.082-t+.20*e[:,1]**2/.05;return np.maximum(np.maximum(r,-r-.016),o*min(a,b))
     f=lambda p:(lambda q:U(sh(q,.048,.070,.0),sh(q,.030,.046,.0065),.004))(side(p));m.add('pad',f,(-.02,.40,-.21),(.14,.60,.21),h,n,w,c,stuff)
     for dy in(.038,-.040):over(m,m.fP0,'kneestrap',lambda p,dy=dy:np.maximum(np.abs(p[:,1]-K[1]-dy)-.0105,p[:,0]-.050),.0065,(-.12,K[1]+dy-.02,-.23),(.09,K[1]+dy+.02,.23),.0068,230,w,(26,27,30),LEATHER)
+
+# ---------- what all of them wear
+HEM=lambda v:(CH,HIP,.0)
+arm=lambda v:(np.where(v[:,2]>0,FR,FL),)*2+(1.,)
+def ribhem(m,c,r,y=.900,h=.021,n=820,stuff=CLOTH,ribs=78):   # r: front, back, side
+    H=lambda p:loft(p,[(.80,0,*r),(1.05,0,*r)],2.35);m.add('hem',lambda p:np.maximum(H(p)+.0016*np.cos(np.arctan2(p[:,2]*.72,p[:,0])*ribs),np.abs(p[:,1]-y)-h),(-.22,y-h-.01,-.24),(.22,y+h+.01,.24),.0072,n,HEM,c,stuff);return H
+def ribcuff(m,c,t=.512,r=.0425,h=.019,n=560,stuff=CLOTH,ribs=30):
+    def f(p):q=side(p);v=q-m.S;s=v@m.a;v=v-s[:,None]*m.a;return np.maximum(np.linalg.norm(v,axis=1)-r+.0013*np.cos(np.arctan2(v@m.Z,v@X)*ribs),np.abs(s-t)-h)
+    o=m.S+m.a*t;m.add('cuff',f,(-r-.02,o[1]-.07,-o[2]-.07),(r+.02,o[1]+.07,o[2]+.07),.0062,n,arm,c,stuff);return f
+def strap_on(m,F,pts,r,out,c,w,n,stuff=LEATHER,h=.0060,name='strap'):Q=[A(q) for q in pts];over(m,F,name,ribbon(Q,r),out,np.min(Q,0)-r-.015,np.max(Q,0)+r+.015,h,n,w,c,stuff)
+def loop_pts(o,a,Xd,r,n=13,a0=0,a1=2*np.pi):a=nrm(a);Xd=nrm(A(Xd)-a*(A(Xd)@a));Z=np.cross(a,Xd);return [A(o)+(Xd*np.cos(t)+Z*np.sin(t))*r for t in np.linspace(a0,a1,n)]
+def cargo(m,c,c2,n=360,sides=(1,-1)):   # a bellows pocket on the thigh with a flap and two studs
+    for s in sides:
+        M=A(1,1,s);o=(m.J+A(.0,-.245,.088))*M;b=TR if s>0 else TL;f0=lambda p,o=o:box(p,o,(.052,.066,.020),None,.012);m.add('cargo',lambda p,f0=f0,s=s:f0(p)+lump(p,17,50+s)*.0028,o-.095,o+.095,.0072,n,one(b),c,CLOTH)
+        over(m,f0,'flap',lambda p,o=o:np.maximum(np.abs(p[:,1]-o[1]-.052)-.019,(p[:,2]-o[2])*-s-.012),.0055,o-.095,o+.095,.0060,int(n*.6),one(b),c2,CLOTH)
+        for x in(-.030,.030):g=o+A(x,.040,.0265*s);m.add('stud',lambda p,g=g:egg(p,g,(.0062,.0062,.0045)),g-.012,g+.012,.0045,26,one(b),(120,118,110),METAL)
+def one(b):return lambda v:(b,b,1.)
+def scar(m,F,P,c=(150,84,74),r=.0013,b=HD):m.line(F,P,r,one(b),c,SKIN,.008,1.1)
+def hc(x,y,z,hs=.96):return A(.012,1.655,0)+A(x,y,z)*.01*hs   # centimetres of the head -> metres
