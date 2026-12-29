@@ -171,7 +171,8 @@ function manPose(M,me,q,dt){if(!KN.length)knots();const m=me.B||(me.B={});m.x=me
  mixGait(m,Math.max(m.vs,.35),W_);const F=m.cf;m.v=v;
  // which way the hips look: along the way he goes, at most 65 degrees off the fight; going backwards the steps run backwards
  let lx=q.vx,lz=q.vz;if(lx<-.35*Math.hypot(lx,lz)&&v>.3)m.rev=(m.rev||0)+dt;else m.rev=0;const rev=m.rev>(q.st==='hurt'?.02:.14);if(rev){lx=-lx;lz=-lz;}const off=go?clamp(Math.atan2(-lz,Math.max(lx,.05)),-1.15,1.15)*clamp(v,0,1)*(lo?1:.6):0;
- {const d=base0+off-m.hd;if(jump){m.hd=base0+off;m.hv=0;}else{m.hv=mix(m.hv,clamp(d*13,-11,11),ease(30));m.hd+=m.hv*dt;}}
+ {const d=base0+off-m.hd;if(jump){m.hd=base0+off;m.hv=0;}else{m.hv=mix(m.hv,clamp(d*13,-11,11),ease(30));m.hd+=m.hv*dt;}
+  const g=go?abs(near1(Math.atan2(-m.gz,m.gx)-m.hd,0)):0,t=Math.max(ss(3,8,abs(m.hv)),ss(1.2,2.2,Math.min(g,PI-g)*2));m.trn=mix(m.trn||0,t,jump?1:ease(t>(m.trn||0)?30:9));}   // trn: he turns round, or goes sideways: short low steps, no leg thrown out
  const lh=near1(m.hd,fa),sd=own?side:cf,yawP=lh+c.yaw*sd*(1-a);   // sd: which side he shows, it goes round with him
 
  if(go){const g=v*sc||1,k=jump?1:ease(18),s=rev?-1:1;m.gx=mix(m.gx,s*vwx/g,k);m.gz=mix(m.gz,s*vwz/g,k);}
@@ -205,7 +206,7 @@ function manPose(M,me,q,dt){if(!KN.length)knots();const m=me.B||(me.B={});m.x=me
  for(let i=0;i<2;i++){const f=m.F[i],s=i?-1:1,B=i?BL:BR,p=i?frac(w+.5):w;
   let tx,tz,tu,tp;const ty=m.hd+(rest?c.yaw*sd*rest*.5:0)-s*(.10+W_.wide);
   // where the recorded leg has it now
-  const ga=()=>{const t=E('t',B),l=E('s',B),pt=E('f',B),y=THI*Math.cos(t)*Math.cos(E('ta',B))+SHA*Math.cos(l)*Math.cos(E('sa',B)),u=frac(p-m.on),D=m.off-m.on,x=THI*Math.sin(t)+SHA*Math.sin(l)+E('hx')*LEG+m.ld*(u<D?1:ss(D+(1-D)*.45,1,u)),fo=footOf(x,E('hh')*LEG-y,pt),zz=s*(G.J[2]+W_.wide+THI*Math.sin(E('ta',B))+SHA*Math.sin(E('sa',B))),z=s*Math.max(s*zz,.035);return[X+(fo[0]*m.gx)*sc+(z*Math.sin(m.hd))*sc,Z+(fo[0]*m.gz)*sc+(z*Math.cos(m.hd))*sc,Math.max(0,fo[1])*(W_.flat||1),pt*(u<D?1:W_.flat||1)];};
+  const ga=()=>{const t=E('t',B),l=E('s',B),pt=E('f',B),y=THI*Math.cos(t)*Math.cos(E('ta',B))+SHA*Math.cos(l)*Math.cos(E('sa',B)),u=frac(p-m.on),D=m.off-m.on,x=THI*Math.sin(t)+SHA*Math.sin(l)+E('hx')*LEG+m.ld*(u<D?1:ss(D+(1-D)*.45,1,u)),fo=footOf(x,E('hh')*LEG-y,pt),zz=s*(G.J[2]+W_.wide+THI*Math.sin(E('ta',B))+SHA*Math.sin(E('sa',B))),z=s*Math.max(s*zz,.035);const tn=1-.62*(m.trn||0);return[X+(fo[0]*tn*m.gx)*sc+(z*Math.sin(m.hd))*sc,Z+(fo[0]*tn*m.gz)*sc+(z*Math.cos(m.hd))*sc,Math.max(0,fo[1])*(W_.flat||1)*tn,pt*(u<D?1:(W_.flat||1)*tn)];};
   if(fly){const j=q.legs||(leap?[[-.62,.24,-1.1],[.66,.17,.20]]:q.st==='hurt'?[[mix(.10,.36,ss(0,.3,stT)),mix(.10,.26,ss(0,.22,stT)),mix(-.2,.35,ss(0,.25,stT))],[mix(-.05,-.40,ss(0,.3,stT)),mix(.16,.05,ss(.05,.3,stT)),mix(-.7,-.15,ss(.05,.3,stT))]]:[[.20,.30,-.2],[-.24,.14,-.7]]),dn=yy>0&&q.st==='fall'?ss(.75,.08,yy/sc):0,l=j[i].map((e,n)=>n===1?e*.82*(1-dn):n===2?mix(e,-.12,dn):e*(1-dn*.35)),[gx,gz]=toW(l[0],s*(G.A[2]*.9+W_.wide));f.pl=0;f.st=null;const k=ease(26);f.x=jump?gx:gx+(f.x-gx)*(1-k)+vwx*dt*(1-k);f.z=mix(f.z,gz,jump?1:k);f.up=mix(f.up,l[1],k);f.t=mix(f.t,l[2],k);f.yaw=ty;f.fly=1;}
   else if(go){[tx,tz,tu,tp]=ga();const D=m.off-m.on,u=frac(p-m.on);f.st=null;   // u < D: this foot carries
    if(jump){f.x=tx;f.z=tz;f.up=u<D?0:tu;f.t=tp;f.yaw=ty;f.pl=u<D?1:0;f.rx=f.rz=f.ru=f.rp=0;f.fly=0;f.u0=u;}
