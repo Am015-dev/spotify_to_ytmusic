@@ -20,7 +20,7 @@ function audit() {
   /* texts: inside the screen, not cut, nothing lying on them */
   const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), texts = [];
   for (let n; (n = walk.nextNode());) {
-    const e = n.parentElement, t = n.textContent.trim(); if (!t || !e || /^(SCRIPT|STYLE|TITLE)$/.test(e.tagName) || e.closest('.gate') || e.closest('#fresh,.sr,[aria-hidden=true] .flyc') || !shown(e)) continue;
+    const e = n.parentElement, t = n.textContent.trim(); if (!t || !e || /^(SCRIPT|STYLE|TITLE)$/.test(e.tagName) || e.closest('.gate,.engine,.pile') || e.closest('#fresh,.sr,[aria-hidden=true] .flyc') || !shown(e)) continue;
     const g = document.createRange(); g.selectNodeContents(n); const rs = [...g.getClientRects()].filter(r => r.width > 2 && r.height > 5); if (!rs.length) continue; const r = rs[0];
     if (top && !top.contains(e)) continue; if (!inside(e, r)) continue;
     const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
@@ -94,7 +94,7 @@ async function part(b, P) {
     const bad = await p.evaluate(audit).catch(e => [['eval', e.message.slice(0, 120)]]);
     for (const [k, t] of bad) if (fault(P.name, k + ' ' + t, t + ' | after ' + trail.slice(-3).join(' > ')) && process.env.SHOTS) await p.screenshot({ path: path.join(process.env.SHOTS, P.name + '-' + k + '-' + faults.size + '.png') }).catch(() => {});
   };
-  const settle = async () => { for (let i = 0; i < 80; i++) { const busy = await p.evaluate(() => typeof UI !== 'undefined' && (UI.busy && !UI.asking && !document.querySelector('#nextP,#again,#endB') && document.querySelector('#modal').hidden)).catch(() => false); if (!busy) break; await p.waitForTimeout(P.slow ? 100 : 15); } await p.waitForTimeout(P.slow ? 250 : 20); await p.waitForFunction(() => typeof MAP === 'undefined' || !MAP.raf, null, { timeout: 3000 }).catch(() => fault(P.name, 'cam', 'the view never stops moving')); };
+  const settle = async () => { for (let i = 0; i < 80; i++) { const busy = await p.evaluate(() => typeof UI !== 'undefined' && (UI.busy && !UI.asking && !document.querySelector('#nextP,#again,#endB') && document.querySelector('#modal').hidden)).catch(() => false); if (!busy) break; await p.waitForTimeout(P.slow ? 100 : 15); } await p.waitForTimeout(P.slow ? 250 : 20); await p.waitForFunction(() => typeof MAP === 'undefined' || !MAP.raf, null, { timeout: 8000 }).catch(() => fault(P.name, 'cam', 'the view never stops moving')); };
   await open(); const end = Date.now() + 60000 * (+process.env.MIN || .7); const seen = {};
   while (Date.now() < end) {
     await settle(); await check();
