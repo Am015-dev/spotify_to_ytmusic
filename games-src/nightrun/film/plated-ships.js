@@ -265,10 +265,11 @@ void main(){vec3 n=normalize(N),V=normalize(eye-W),gn=abs(normalize(cross(dFdx(P
  else if(m==11){base=vec3(.03);ro=.8;E=g1*(.22+.5*B.r*A.g);}
  else if(m==5){base=vec3(.02);E=g0*(.35+1.1*pow(max(dot(n,V),0.),2.))*(1.+.9*arm);}
  else if(m==6){base=vec3(0);E=mix(g1,vec3(3.2,2.6,2.),.35)*(.75+.5*vn(vec3(P.yz*9.,T*8.)).r);}
+ else if(m==13){base=vec3(.105,.11,.12)*(.55+.9*B.r)*(1.-.4*smoothstep(.5,.7,F.r));float sc=max(smoothstep(.60,.70,K.g*.6+C.r*.4)*.6*fine,smoothstep(.35,.7,edge*.6+B.b*.35));base=mix(base,vec3(.50,.50,.52),sc);me=1.;ro=.30+.28*A.g-.08*sc;bump=(C-.5)*.05*fine;}   // blued gun steel, rubbed bright at the edges
  else if(m==12){base=vec3(.02);E=GC*(.35+.65*pow(max(dot(n,V),0.),2.));}
  else{E=(hero>.5?vec3(3.2,.18,.10):g0)*(.4+.6*smoothstep(-.2,.4,sin(T*6.9+seed*6.28)));}
  // where my shots landed (own space of the hull, metres; w = when): a dent with a burst rim that glows and cools, scorched round it; the flash lights the plates near it
- vec3 wl=vec3(0);for(int i=0;i<4;i++){float a=T-WD[i].w;if(WD[i].w<=0.||a<0.||a>7.)continue;vec3 e=P-WD[i].xyz;float d=length(e)*scale,r=.46+.10*(C.r-.5)+.30*(B.g-.5),x=d/r;vec3 u=e/max(length(e),1e-3);float in_=smoothstep(1.05,.75,x),rim=smoothstep(.60,.95,x)*smoothstep(1.45,1.0,x),so=smoothstep(3.2,.8,x+1.2*(B.b-.5)),h=exp(-a*2.1);
+ vec3 wl=vec3(0);for(int i=0;i<4;i++){float a=T-WD[i].w;if(WD[i].w<=0.||a<0.||a>7.)continue;vec3 e=P-WD[i].xyz;float d=length(e)*scale,r=.74+.16*(C.r-.5)+.50*(B.g-.5),x=d/r;vec3 u=e/max(length(e),1e-3);float in_=smoothstep(1.05,.75,x),rim=smoothstep(.60,.95,x)*smoothstep(1.45,1.0,x),so=smoothstep(3.2,.8,x+1.2*(B.b-.5)),h=exp(-a*2.1);
   base*=1.-.86*max(in_,so*.75);me=mix(me,1.,in_);ro=mix(ro,.55,in_);co*=1.-so;bump+=u*(rim*.75-in_*.95);base=mix(base,vec3(.42,.40,.38),rim*.7);E+=(vec3(3.4,1.05,.13)*(in_*(.35+.9*G.r)+rim*.8)*h+vec3(2.6,2.4,2.2)*in_*exp(-a*13.)+vec3(.8,.14,.012)*rim*exp(-a*.9));wl+=vec3(.35,.75,1.9)*exp(-a*20.)*3.2/(.6+d*d);}
  n=normalize(n+M*bump);vec3 kv=dot(kd,kd)>.1?normalize(kd):normalize(vec3(-.58,.72,.38));float nv=max(dot(n,V),.04),aa=ao*(.15+.85*ao)*(1.-.75*jo),kv2=length(fwidth(N));ro=max(ro,min(kv2*.6,.7));vec3 f0=mix(vec3(.045),base,me),df=base*(1.-me*.85),c=vec3(0);
  // one hard light, then the boards of the street as coloured lights, then almost nothing
@@ -278,6 +279,7 @@ void main(){vec3 n=normalize(N),V=normalize(eye-W),gn=abs(normalize(cross(dFdx(P
  // edge of light on the side away from the camera, so that the ship stands off the street
  float rim=pow(1.-nv,3.)*smoothstep(-.35,.5,n.y)*(1.-smoothstep(.25,.9,kv2));c+=mix(mix(vec3(1.,.62,.34),vec3(2.6,1.5,.15),sq),vec3(.50,.68,1.),hero)*rim*(.42+.3*hero)*aa*mix(.5,1.,sh);
  if(brk>0.){float z=vn(P*3.+seed*9.).r*.5+vn(P*8.+seed*5.).g*.3+vn(P*21.).b*.2;c=mix(c,c*vec3(.10,.085,.08)+vec3(.012),min(brk*5.,.96));c+=vec3(1.7,.36,.04)*smoothstep(.60,.76,z+.10*exp(-brk*4.))*exp(-brk*.9);E*=1.-min(brk*3.,1.);}
+ if(m==13)c=mix(c,vec3(dot(c,vec3(.3,.6,.1)))*vec3(.92,1.,1.10),.72);
  c=c/(1.+max(max(c.r,max(c.g,c.b))-.9,0.)*.6);c+=min(E,vec3(3.2))*(m==5||m==7?.75:1.)+hit*(vec3(1.,.8,.55)*.9+base*2.);o=vec4(clamp(c,0.,2.6),1);}`;
   // KD: the one hard light, from the left and above, same as f in dress() of avenue-game.js. FIT: length against the present model (enemies a little larger). OF: model name in MODELS.TYPES -> kind here
   const KD = [-.58, .72, .38], FIT = { ship: 1, dart: 1.2, drone: 1.2, gunship: 1.15 }, OF = { ship: 'ship', dart: 'dart', drone: 'drone', gunship: 'gunship', 'rich-fk-diver': 'dart', 'rich-drone': 'drone', 'rich-gunship': 'gunship' };
