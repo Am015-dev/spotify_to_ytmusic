@@ -61,7 +61,7 @@ for o in parts:         # to plain meshes
     for v in me.vertices: v.co = o.matrix_world @ v.co
     o.matrix_world.identity()
 for o in parts: o.select_set(True)
-bpy.context.view_layer.objects.active = parts[0]; bpy.ops.object.join(); o = bpy.context.object; me = o.data
+bpy.context.view_layer.objects.active = parts[0]; bpy.ops.object.join(); o = bpy.context.object; m = o.modifiers.new('d', 'DECIMATE'); m.ratio = .55; bpy.ops.object.modifier_apply(modifier='d'); me = o.data
 bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.triangulate(bm, faces=bm.faces); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free()
 bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active = o; bpy.ops.object.shade_smooth_by_angle(angle=.7) if hasattr(bpy.ops.object, 'shade_smooth_by_angle') else None
 col = me.color_attributes.new('ao', 'BYTE_COLOR', 'CORNER'); me.color_attributes.active_color = col
