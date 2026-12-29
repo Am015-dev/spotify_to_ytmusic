@@ -380,6 +380,18 @@ function gather(t,o){const{gl,s}=S,G=s.ga,B={ball:[],gem:[],puck:[]},F=[],D=[],e
    if(q.aimL)warn(W3(q.x,q.y),W3(q.x-900,q.y),.7);}
   if(g.boss)for(const z of e.hz){const on=!z.mk&&t>=z.on;if(DEEP&&z.mk&&/^safe/.test(z.s)){const r=z.s==='safe'?[-20,z.y-z.h/2,z.x1,z.y+z.h/2]:[z.x-z.w/2,0,z.x+z.w/2,GH],[a,b,c,d]=r.map((v,i)=>i%2?clamp(v,0,GH):v),h=z.bad?0:1.1,k=z.s==='safecol'?5:0,q=[W3(a+k,b,h),W3(c-k,b,h),W3(c-k,d,h),W3(a+k,d,h)];for(let i=0;i<4;i++)put(q[i],q[(i+1)%4],z.bad?.30:.42,z.bad?[2.4,.12,.10]:[.10,2.0,.5],2);continue;}   /* prims() knows no marks: where a boss leaves room is green, like every door, where it will strike is red */for(const p of e.prims(z)){if(p.r)rect(...p.r,on);else if(p.c)ring(...p.c,on);else{const[x,y,a,l,w]=p.g,b=W3(x+Math.cos(a)*l,y+Math.sin(a)*l);on?hot(W3(x,y),b,Math.max(w*M*.42,.2)):warn(W3(x,y),b);}}}
   if(g.boss)for(const z of e.hb)rect(0,z.y-z.h/2,g.boss.x-g.boss.r,z.y+z.h/2,t>=z.on);
+  /* the shield of a boss and the rule of his arena (bossplay.js): until 29 Dec only the flat view drew them, so one lost hull to a barrier one never saw. Red burns, green is where to be, blue is his shield and what holds it */
+  if(g.boss&&e.bp&&g.boss.x<960){const o=g.boss,q=e.bp,s=q.arS||{},x1=o.x-o.r-10,h=q.g,GR=[.10,2.0,.5],BL=[.15,1.3,2.4],YE=[2.4,1.7,.2],round=(x,y,r,c,w,a=0,n=20)=>{for(let k=0;k<n;k++){const u=a+k*.314,v=u+.314;put(W3(x+Math.cos(u)*r,y+Math.sin(u)*r),W3(x+Math.cos(v)*r,y+Math.sin(v)*r),w,c,2);}};
+   if(q.ar==='slab'&&s.t0!=null&&t<s.off)rect(-20,s.top?0:GH-s.h,x1,s.top?s.h:GH,t>=s.on);
+   if(q.ar==='grid'&&s.c&&t<s.off)for(const x of s.c)rect(x-9,0,x+9,GH,t>=s.on);
+   if(q.ar==='zone'&&s.r)round(s.cx,s.cy,s.r,GR,.42);
+   if(q.ar==='ghost'&&s.gx!=null)round(s.gx,s.gy,24,PINK,.3);
+   if(q.ar==='conveyor'||q.ar==='gravity')for(let i=0;i<2;i++)for(let k=0;k<4;k++){const u=(t*.8+k/4)%1;if(q.ar==='conveyor'){const y=GH*(i?.75:.25),x=i?420*(1-u):420*u,d=i?-26:26;put(W3(x-d,y-22),W3(x,y),.2,YE,2);put(W3(x-d,y+22),W3(x,y),.2,YE,2);}
+     else for(let n=0;n<3;n++){const dir=(n+Math.floor(t/((e.spb||.5)*8)))%2?1:-1,y=GH/3*(n+(dir>0?u:1-u)),x=140+i*180;put(W3(x-20,y-dir*24),W3(x,y),.2,YE,2);put(W3(x+20,y-dir*24),W3(x,y),.2,YE,2);}}
+   for(const z of e.bh)if(z.aim)warn(W3(z.x,z.y),W3(P.x,P.y),.7);
+   if(h&&h.up){if(h.m==='back')round(o.x,o.y,o.r+22,BL,.7,h.sa-.94,6);else round(o.x,o.y,o.r+16,BL,.4);
+    for(const x of h.tg)if(!x.dead&&x.hp>0){put(W3(x.x,x.y),W3(o.x,o.y),.22,BL,2);round(x.x,x.y,30,x.bpOpen?YE:BL,.34);for(const s of[-1,1])put(W3(40,x.y+s*52),W3(330,x.y+s*52),.3,GR,2);}   /* between the two green lines my shots open it (60 to its side, bossplay.js) */
+    if(h.orb&&t>=h.orb.on-.8){const p=W3(h.orb.x,h.orb.y);body('ball',p,[0,1,0],.9,.9,.9,YE,6);lamp(p,[1,.8,.2],.9,5);if(!h.orb.back)round(P.x,P.y,56,YE,.16);}}}
   for(const w of e.walls){if(w.warn>0)warn(W3(w.x,0),W3(w.x,GH));else if(w.gap){hot(W3(w.x,0),W3(w.x,w.gap.y-(w.gap.h||96)/2),.28);hot(W3(w.x,w.gap.y+(w.gap.h||96)/2),W3(w.x,GH),.28);}else hot(W3(w.x,0),W3(w.x,GH),.28);}
   if(e.col)rect(e.col.x-(e.col.w||30),0,e.col.x+(e.col.w||30),GH,e.col.fire>0);
   // light of my guns at the nose
