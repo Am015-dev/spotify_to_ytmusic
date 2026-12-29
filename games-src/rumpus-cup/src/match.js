@@ -33,6 +33,7 @@ function on(i, T) { var S = RCGame.S; X.T = T; X.i = S.evi = i; var e = X.ev[i],
 // the open question of the strip, always the same words: what the raft holds, what I have
 function prompt() { hush(); var t = X.ev[X.cut - 1], m = t.e === 'turn' ? t : X.T && X.T.sum; line(!m || m.side !== 0 ? 'You begin. Turn a card!' : m !== t && X.T.line.length ? 'You have ' + m.got + ' of ' + m.need + '. Turn one more.' : (X.T.raft && X.T.raft.c != null ? 'Their ' + X.nm(X.T.raft.c) : 'The raft') + ' holds ' + m.need + '. Turn a card!'); }
 function tell(e, i) { var full = TL.words(X.ev, i, X.id, X.R, X.L); if (!X.mine || !/^(turn|sum|raft)$/.test(e.e)) return full; var me = e.side === 0, why = (/ \([^)]*\)$/.exec(full) || [''])[0];
+  if (window.RC_LAMP && e.e === 'sum') return e.got + ' against ' + e.need + ': ' + (e.won ? me ? 'you knock it off!' : 'they knock yours off.' : (me ? 'you need' : 'they need') + ' one more card.') + why;
   return e.e === 'raft' ? (me ? 'Your ' : 'Their ') + X.nm(e.c) + ' holds ' + e.holds + '.' : (me ? 'You need ' : 'They need ') + e.need + (e.e === 'turn' ? ' to knock it off.' : (me ? ', you have ' : ', they have ') + e.got + (e.won ? ': enough!' : ': one more card.') + why); }
 // the two best knocks of a match (the strongest rafts that fell) get their joke, the best one is slow
 function great(i, n) { return X.ev.map(function (e, j) { return e.e === 'knock' ? [e.need, j] : null; }).filter(Boolean).sort(function (a, b) { return b[0] - a[0] || b[1] - a[1]; }).slice(0, n || 2).some(function (x) { return x[1] === i; }); }
