@@ -1,0 +1,74 @@
+  0 s  foes 0  -  | overlap 0 % | height 0 % | shots 0 | things 0
+  1 s  foes 0  -  | overlap 0 % | height 0 % | shots 0 | things 0
+  2 s  foes 1  drone 21m 67% RED  | overlap 0 % | height 16 % RED | shots 0 | things 0
+  3 s  foes 3  drone 19m 38% RED, drone 22m 35% RED, drone 28m 35% RED  | overlap 61 % RED | height 27 % RED | shots 0 | things 0
+  4 s  foes 3  drone 24m 33% RED, drone 24m 42% RED, charger 26m 20%  | overlap 97 % RED | height 19 % RED | shots 0 | things 0
+  5 s  foes 3  drone 24m 33% RED, charger 27m 25%, drone 25m 33% RED  | overlap 94 % RED | height 15 % RED | shots 6 | things 0
+  6 s  foes 1  charger 25m 35%  | overlap 20 % RED | height 27 % RED | shots 7 | things 0
+  7 s  foes 1  drone 22m 73% RED  | overlap 0 % | height 15 % RED | shots 6 | things 0
+  8 s  foes 3  drone 21m 50% RED, drone 20m 46% RED, drone 24m 50% RED  | overlap 57 % RED | height 26 % RED | shots 1 | things 0
+  9 s  foes 3  drone 18m 39% RED, drone 19m 38% RED, drone 20m 37% RED  | overlap 56 % RED | height 19 % RED | shots 0 | things 0
+ 10 s  foes 2  drone 24m 37% RED, drone 20m 41% RED  | overlap 63 % RED | height 15 % RED | shots 0 | things 0
+ 11 s  foes 1  drone 21m 76% RED  | overlap 24 % RED | height 34 % | shots 6 | things 0
+ 12 s  foes 1  charger 25m 36%  | overlap 35 % RED | height 17 % RED | shots 4 | things 0
+ 13 s  foes 3  charger 26m 36%, charger 24m 29%, drone 20m 40% RED  | overlap 32 % RED | height 15 % RED | shots 0 | things 0
+ 14 s  foes 3  charger 29m 28%, charger 24m 32%, drone 18m 43% RED  | overlap 54 % RED | height 12 % RED | shots 2 | things 0
+ 15 s  foes 1  charger 17m 56%  | overlap 38 % RED | height 28 % RED | shots 8 | things 0
+ 16 s  foes 0  -  | overlap 0 % | height 0 % | shots 8 | things 0
+ 17 s  foes 2  turret 26m 52% RED, drone 33m 48%  | overlap 56 % RED | height 20 % RED | shots 0 | things 0
+ 18 s  foes 3  turret 27m 42% RED, drone 20m 50% RED, drone 20m 48% RED  | overlap 87 % RED | height 33 % | shots 0 | things 0
+ 19 s  foes 3  turret 29m 34% RED, drone 23m 38% RED, drone 20m 42% RED  | overlap 48 % RED | height 14 % RED | shots 6 | things 0
+ 20 s  foes 1  turret 27m 65% RED  | overlap 75 % RED | height 27 % RED | shots 15 | things 2 RED
+ 21 s  foes 0  -  | overlap 0 % | height 0 % | shots 14 | things 2 RED
+ 22 s  foes 2  drone 18m 64% RED, drone 27m 44% RED  | overlap 30 % RED | height 27 % RED | shots 8 | things 2 RED
+ 23 s  foes 3  drone 17m 46% RED, drone 18m 44% RED, drone 21m 43% RED  | overlap 88 % RED | height 16 % RED | shots 0 | things 2 RED
+ 24 s  foes 3  drone 20m 39% RED, drone 18m 41% RED, drone 19m 40% RED  | overlap 69 % RED | height 18 % RED | shots 6 | things 2 RED
+ 25 s  foes 2  drone 24m 34% RED, drone 20m 39% RED  | overlap 98 % RED | height 21 % RED | shots 6 | things 2 RED
+ 26 s  foes 2  drone 19m 64% RED, drone 15m 74% RED  | overlap 31 % RED | height 33 % | shots 12 | things 2 RED
+ 27 s  foes 2  turret 32m 69% RED, charger 31m 35%  | overlap 67 % RED | height 30 % RED | shots 15 | things 3 RED
+ 28 s  foes 3  turret 27m 38% RED, charger 24m 43%, drone 20m 39% RED  | overlap 60 % RED | height 22 % RED | shots 3 | things 3 RED
+ 29 s  foes 3  turret 31m 32% RED, charger 24m 22%, drone 20m 36% RED  | overlap 67 % RED | height 15 % RED | shots 10 | things 2 RED
+ 30 s  foes 1  turret 31m 61% RED  | overlap 75 % RED | height 18 % RED | shots 10 | things 1
+ 31 s  foes 0  -  | overlap 0 % | height 0 % | shots 10 | things 1
+ 32 s  foes 2  gunship 28m 62% RED, drone 22m 47% RED  | overlap 52 % RED | height 19 % RED | shots 6 | things 1
+ 33 s  foes 2  gunship 27m 67% RED, drone 20m 56% RED  | overlap 16 % RED | height 34 % | shots 0 | things 1
+ 34 s  foes 1  gunship 28m 98% RED  | overlap 36 % RED | height 21 % RED | shots 9 | things 1
+ 35 s  foes 1  gunship 30m 93% RED  | overlap 0 % | height 35 % | shots 18 | things 2 RED
+ 36 s  foes 1  gunship 27m 103% RED  | overlap 0 % | height 13 % RED | shots 13 | things 1
+ 37 s  foes 1  gunship 30m 107% RED  | overlap 0 % | height 16 % RED | shots 21 | things 1
+ 38 s  foes 0  -  | overlap 0 % | height 0 % | shots 13 | things 2 RED
+ 39 s  foes 0  -  | overlap 0 % | height 0 % | shots 10 | things 2 RED
+ 40 s  foes 0  -  | overlap 0 % | height 0 % | shots 0 | things 2 RED
+ 41 s  foes 1  drone 25m 62% RED  | overlap 0 % | height 21 % RED | shots 1 | things 2 RED
+ 42 s  foes 2  drone 22m 37% RED, drone 20m 35% RED  | overlap 75 % RED | height 16 % RED | shots 1 | things 2 RED
+ 43 s  foes 2  drone 17m 64% RED, drone 20m 54% RED  | overlap 11 % | height 27 % RED | shots 7 | things 2 RED
+ 44 s  foes 2  turret 30m 49% RED, drone 38m 40% RED  | overlap 95 % RED | height 20 % RED | shots 6 | things 3 RED
+ 45 s  foes 3  turret 26m 44% RED, drone 33m 40% RED, turret 27m 62% RED  | overlap 51 % RED | height 17 % RED | shots 0 | things 1
+ 46 s  foes 3  turret 27m 28% RED, drone 34m 25% RED, turret 27m 35% RED  | overlap 23 % RED | height 17 % RED | shots 11 | things 1
+ 47 s  foes 2  turret 28m 37% RED, turret 25m 47% RED  | overlap 17 % RED | height 21 % RED | shots 21 | things 3 RED
+ 48 s  foes 2  turret 31m 25% RED, turret 32m 28% RED  | overlap 72 % RED | height 31 % | shots 25 | things 3 RED
+ 49 s  foes 1  turret 28m 61% RED  | overlap 44 % RED | height 27 % RED | shots 19 | things 3 RED
+ 50 s  foes 1  turret 27m 62% RED  | overlap 0 % | height 12 % RED | shots 11 | things 2 RED
+ 51 s  foes 4  rich-carrier 34m 45% RED, turret 33m 33% RED, turret 32m 33% RED, turret 33m 33% RED  | overlap 100 % RED | height 15 % RED | shots 9 | things 2 RED
+ 52 s  foes 4  rich-carrier 28m 44% RED, turret 28m 32% RED, turret 26m 33% RED, turret 27m 32% RED  | overlap 44 % RED | height 21 % RED | shots 10 | things 1
+ 53 s  foes 4  rich-carrier 27m 46% RED, turret 26m 34% RED, turret 25m 34% RED, turret 26m 34% RED  | overlap 37 % RED | height 27 % RED | shots 11 | things 1
+ 54 s  foes 4  rich-carrier 27m 45% RED, turret 27m 32% RED, turret 26m 33% RED, turret 27m 33% RED  | overlap 33 % RED | height 21 % RED | shots 17 | things 1
+ 55 s  foes 4  rich-carrier 32m 36% RED, turret 33m 26% RED, turret 31m 27% RED, turret 33m 26% RED  | overlap 38 % RED | height 34 % | shots 25 | things 1
+ 56 s  foes 4  rich-carrier 28m 43% RED, turret 28m 31% RED, turret 28m 31% RED, turret 28m 31% RED  | overlap 45 % RED | height 23 % RED | shots 18 | things 1
+ 57 s  foes 3  rich-carrier 31m 44% RED, turret 31m 32% RED, turret 31m 36% RED  | overlap 36 % RED | height 21 % RED | shots 20 | things 1
+ 58 s  foes 3  rich-carrier 26m 53% RED, turret 26m 38% RED, turret 27m 38% RED  | overlap 32 % RED | height 23 % RED | shots 20 | things 1
+ 59 s  foes 3  rich-carrier 28m 50% RED, turret 28m 37% RED, turret 30m 37% RED  | overlap 46 % RED | height 15 % RED | shots 17 | things 0
+RED width of a small foe at its place / my ship     0.39   wanted 0.12 to 0.28, outside 95 % (at most 5)  least 0.23 most 0.98
+RED width of a big foe at its place / my ship       0.38   wanted 0.35 to 0.5, outside 67 % (at most 5)  least 0.23 most 1.25
+--  width of the boss / my ship                  not seen in this run
+RED metres before my ship, fighting foes           26.00   wanted 45 to 90, outside 100 % (at most 5)  least 15.00 most 53.00
+RED two hulls over each other (share of smaller)    0.26   wanted 0 to 0.15, outside 68 % (at most 5)  least 0.00 most 1.00
+RED picture height from my nose to the highest foe    0.20   wanted 0.3 to 1  rows with something in them 0.34
+RED seconds from first sight to its place, middle    0.00   wanted 3 to 5  29 foes, first seen at 33.92 m
+RED seconds from first foe seen to first danger     0.20   wanted 3 to 99  
+RED seconds each foe is seen before its danger      0.20   wanted 1.5 to 99, outside 73 % (at most 5)  least 0.10 most 3.70
+ok  seconds of an enemy shot on its way to me       1.98   wanted 1.2 to 99, outside 5 % (at most 5)  least 0.18 most 3.33
+ok  seconds of my shots to a foe, middle            0.32   wanted 0.25 to 0.5  342 hits
+RED pick-ups in the picture at once                 1.00   wanted 0 to 1, outside 40 % (at most 5)  least 0.00 most 3.00
+    hits on me 1 (0 by a body), foes 33, most at once 5
+RED flight 1366x768 seed 1: 9 numbers broken: width of a small foe at its place / my ship; width of a big foe at its place / my ship; metres before my ship, fighting foes; two hulls over each other (share of smaller); picture height from my nose to the highest foe; seconds from first sight to its place, middle; seconds from first foe seen to first danger; seconds each foe is seen before its danger; pick-ups in the picture at once   (62 s)
