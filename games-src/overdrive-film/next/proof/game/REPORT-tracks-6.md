@@ -1,4 +1,4 @@
-# OVERDRIVE, CIRCUITS, SIXTH PART (29 Dec 07:02 to 07:40 UTC). Source only, nothing built into games/
+# OVERDRIVE, CIRCUITS, SIXTH PART (29 Dec 07:02 to 07:36 UTC). Source only, nothing built into games/
 **LOOK NOT PASSED: two fresh judges gave the new state 2 to 4, the old one 2 to 4.** Better: jump (4 against 2, 3 against 2), rivals at the buttons (4 against 3). Straight 4 against 3, but the two drives differ. Worse twice: the new smoke, so it is out again and the old smoke is back. No real game stood beside the strips; the last state (old smoke, faster melting) was seen by me only.
 
 | job of the list | ticked / open | proof |
@@ -15,14 +15,14 @@
 ## Numbers
 - Rival's box over a button, robot, 35 s: before 17 of 177 looks (grand), 7 of 180 (pana). Now 0 without hole or melting (25 s, last code). The tool knows the box and the rule, not the drawn points; the picture was checked by eye in one strip.
 - My own fault on the way, repaired: the left steering field was counted as a button and cut whole rivals out of the picture. That state was on the branch from 07:12 to 07:19 UTC.
-- Triangles before | now (million, 700 m, 1200 m): grand 1.456, 1.452 | 1.372, 1.426; nord 1.333, 1.404 | 1.285, 1.292; pana 1.797, 1.633 | 1.797, 1.634. Counted before the old smoke came back. Part of the drop: full figures near me 9 instead of 11 of each body, and only within 37 m.
+- Triangles before | now (million, 700 m, 1200 m): grand 1.456, 1.452 | 1.357, 1.414; pana 1.797, 1.633 | 1.804 (**+0.4 %, grew**), 1.597, on the last code with the others' work merged; nord 1.333, 1.404 | 1.285, 1.292, one step earlier. A place sways by about .5 % from run to run. Part of the drop: full figures near me 9 instead of 11 of each body, and only within 37 m.
 - Rules: 0 values changed, 0 throws of the dice: new file on grand and pana, town on grand and nord (15 to 25 s each).
-- Robot, 12 circuits, 60 s of race or 17 s of computing: no house on the road, before a board or in the lens, camera never in a bridge. 3 circuits had a whole lap. Run before the last changes to smoke, ramp and shadow.
+- Robot, 12 circuits, 60 s of race or 17 s of computing: no house on the road, before a board or in the lens, camera never in a bridge. 3 circuits had a whole lap. Run before the last changes to smoke, ramp and shadow; nord and sky again on the last code.
 - HUD on the phone, race and elim: green, at most 3. Other jobs and the laptop not run.
 
 ## PICTURES
 tracks6-1-jump-before-after.jpg | over the ramp, before above, after below | deck still looks like plates; houses differ
-tracks6-2-rival-buttons-before-after.jpg | rival close on the right, before above, after below | not the same circuit; tried smoke below
+tracks6-2-rival-buttons-before-after.jpg | rival close on the right, before above, after below | not the same circuit nor the same kind of moment: rival further ahead below
 tracks6-3-smoke-tried.jpg | slide, before above, second try below | rope of balls, gone too early: taken out
 tracks6-4-bridge.jpg | footbridge coming, 5 pictures | rivals ahead are missing: the fault of 07:12, repaired since
 tracks6-5-stand.jpg | stand at the end of the straight | crowd left of the road is specks in all four
