@@ -15,7 +15,7 @@ def emit(bm, kind, col, bones, mat=Matrix()):
     bm.free()
 def bag(c, h, bev, kind, col, bones, puff=0., cut=5, rough=.0, mat=Matrix(), seg=2):
     """a stitched bag: box, round edges, filled out in the middle, small creases"""
-    bm = bmesh.new(); bmesh.ops.create_cube(bm, size=2)
+    bm = bmesh.new(); bmesh.ops.create_cube(bm, size=2); cut = cut if KAI else max(0, cut - 2)
     for v in bm.verts: v.co = V((v.co.x * h[0], v.co.y * h[1], v.co.z * h[2]))
     bmesh.ops.bevel(bm, geom=bm.edges[:], offset=bev, segments=seg, profile=.5, affect='EDGES')
     if cut: bmesh.ops.subdivide_edges(bm, edges=[e for e in bm.edges if e.calc_length() > min(h) * .9], cuts=cut, use_grid_fill=True)
@@ -99,9 +99,9 @@ HEAD = tree(tri(head & ~D['eye'])); EY = P[D['eye']].mean(0); H = P[head]; rng =
 def lock(r, d, L, w, bend, n=5):
     """one strand of hair: from r along d, thinner to the end, bent"""
     bm = bmesh.new(); d = d.normalized(); a = d.cross(V((0, 0, 1)) if abs(d.z) < .8 else V((1, 0, 0))).normalized(); e = d.cross(a); R = []
-    for t in np.linspace(0, 1, n): c = r + d * L * t + bend * t * t + a * .003 * rng.uniform(-1, 1) * t; q = w * (1 - t ** 2.2) + .0004; R.append([bm.verts.new(c + a * q * .5 * math.cos(o) + e * q * math.sin(o)) for o in (0, 1.57, 3.14, 4.71)])
+    for t in np.linspace(0, 1, n): c = r + d * L * t + bend * t * t + a * .003 * rng.uniform(-1, 1) * t; q = w * (1 - t ** 2.2) + .0004; R.append([bm.verts.new(c + a * q * .5 * math.cos(o) + e * q * math.sin(o)) for o in (0, 2.09, 4.19)])
     for A, B in zip(R, R[1:]):
-        for k in range(4): bm.faces.new((A[k], A[(k + 1) % 4], B[(k + 1) % 4], B[k]))
+        for k in range(3): bm.faces.new((A[k], A[(k + 1) % 3], B[(k + 1) % 3], B[k]))
     emit(bm, 7, 'hair', [(2, 1.)])
 if KAI:   # strands that come out under the hood and fall over the brow, each its own bend
     F = H[H[:, 0] > np.percentile(H[:, 0], 40)]
