@@ -21,7 +21,7 @@ vec3 airR(vec3 p,float k){return bulb(textureLod(air,vec3((k*18.+clamp((p.x+17.)
 // beside and above the measured air: the even glow of the city, so that no colour stands in the sky as a curtain
 vec3 airK(vec3 p){own(p);float q=exp(-max(abs(p.x)-15.,0.)*.055-max(p.y-34.,0.)*.05);return mix((airR(vec3(0.,14.,20.),6.)+airR(vec3(0.,14.,260.),6.)+airR(vec3(0.,14.,500.),6.))*.15*exp(-max(p.y-20.,0.)*.012),airR(p,6.),q);}vec3 airL(vec3 p,vec3 n){own(p);vec3 a=n*n;return a.x*airR(p,n.x>0.?0.:1.)+a.y*airR(p,n.y>0.?2.:3.)+a.z*airR(p,n.z>0.?4.:5.);}
 vec3 nightSky(vec3 d){float h=max(d.y,0.);return mix(vec3(.040,.046,.095),vec3(.008,.016,.046),pow(h,.45));}
-const float DEN=.0046;float den(float y){return DEN*(.55+.75*exp(-max(y,0.)*.06));}`;
+uniform float hk;const float DEN=.0046;float den(float y){return DEN*hk*(.55+.75*exp(-max(y,0.)*.06));}`;
   const LIT = AIR + `
 uniform sampler2D dice;uniform samplerCube C0,C1;uniform float ci;uniform sampler2D mir;uniform vec4 lp[4],lc[4],sh[10];uniform vec2 px;uniform float mode;   // mode 0 the picture, 1 in the wet mirror or a cube (cheaper)
 // mirror pictures every 40 m, pulled straight to the walls of the street: C0 stands at z = 20 + 40 ci, C1 behind it
@@ -53,6 +53,8 @@ ${L.SCAN?L.SCAN.FS:` vec3 q=vec3(U,float(la)),al,rm;vec4 nh=vec4(.5,.5,1.,.5);
  vec3 I,D;I=bulb(textureLod(sum,U2,0.).rgb);D=textureLod(way,U2,0.).rgb*2.-1.;if(off.y>.5)D.xz=-D.xz;if(small){I=mix(I,airL(W+ng*.5,n),.62);D*=.4;}if(far>.5){I=nightSky(ng)*3.+vec3(.62,.34,.24)*exp(-max(W.y,0.)*.022)*(.35+.65*max(-ng.z,abs(ng.x)*.7));D=vec3(0);}
  // light that runs along the front: it comes up and down the street and grazes the wall, so joints, plates and bricks show from the ship
  if(!up&&mode<.5&&far<.5&&!pane&&!lit&&abs(ng.y)<.6&&P[3]>.5){vec3 n2=normalize(ng+(n-ng)*2.4),q=W+ng*1.6;vec3 a=vec3(0);for(int i=0;i<2;i++){float z=i==0?1.:-1.;a+=airL(q,vec3(0.,0.,z))*max(dot(n2,normalize(vec3(ng.x*.42,.10,z+ng.z*.4))),0.);}a+=airL(q,vec3(0,-1,0))*max(dot(n2,normalize(ng*.5+vec3(0,-1,0))),0.)*.8;float r=(lum(airL(q,n2))+.01)/(lum(airL(q,ng))+.01);I=I*clamp(r,.4,2.2)*1.2+a*1.15;}
+ if(ng.y<-.5&&W.y>9.)I+=vec3(.34,.40,.56)*smoothstep(9.,16.,W.y);   // the street shines up under its bridges, else they are a black slab across the picture
+ if(!up&&!lit){float q=max(I.r,max(I.g,I.b));I=mix(vec3(lum(I)),I,1.-.35*smoothstep(1.,5.,q))/(1.+max(q-1.5,0.)*.30);}   // beside a strong sign a wall stays a wall: its light is capped and less coloured, so that brick and joints show
  if(P[1]<.5){I=vec3(.5);D=vec3(0);}
  float dl=min(length(D),.96),way2=(1.-dl+dl*4.*max(dot(n,D/max(dl,.01)),0.)*.5)/(1.-dl+dl*4.*max(dot(ng,D/max(dl,.01)),.12)*.5);way2=min(way2,2.6);float ao=P[5]>.5?rm.b:1.,sd=mode<.5?shade(W,ng):1.;
  float hs=1.;if(up&&hero.w>0.&&mode<.5){   // my ship keeps the light of the street from the road: hull and wings, softer the higher it flies
@@ -63,11 +65,11 @@ ${L.SCAN?L.SCAN.FS:` vec3 q=vec3(U,float(la)),al,rm;vec4 nh=vec4(.5,.5,1.,.5);
  if(mode<.5){c+=I*dl*spec(n,V,normalize(D+ng*.02),f0,max(ro,.28))*ao*sd*.8;
   vec3 e;if(up&&P[8]>.5){vec2 s=gl_FragCoord.xy*px+n.xz*vec2(.10,.35)*(.25+ro);e=vec3(0);
    /* a wet road draws every lamp out into one long upright band, so the eye finds the lamp above it: nine places, close enough to touch each other. Only deep water mirrors sharply */
-   float st=pane?.004:.013+.030*min(ro,.4),lo=pane?1.2:3.1+1.6*min(ro,.4),w=0.;for(int i=-4;i<=4;i++){float k=exp(-float(i*i)*.11);e+=textureLod(mir,s+vec2(0.,float(i)*st),lo).rgb*k;w+=k;}e/=w;}else e=env(W,r,ro);
-  c+=e*F*mix(ao,1.,.3)*(up?1.:mix(clamp(lum(I)*2.2,.25,1.),1.,.35))*(up?(pane?.7+3.*smoothstep(.15,1.2,lum(e)):mix(2.4,3.6,wet))*(pane?1.:.45+1.1*texture(dice,W.xz*vec2(.45,.21)).g)*mix(1.,.38,smoothstep(35.,150.,d)):1.);}
+   float st=pane?.004:.013+.030*min(ro,.4),lo=pane?1.2:3.1+1.6*min(ro,.4),w=0.;for(int i=-4;i<=4;i++){float k=exp(-float(i*i)*.11);e+=textureLod(mir,s+vec2(0.,float(i)*st),lo).rgb*k;w+=k;}e/=w;if(la==SLAB)e*=.35+.65*wet;/* dry slabs hold no lamps */}else e=env(W,r,ro);
+  c+=e*F*mix(ao,1.,.3)*(up?1.:mix(clamp(lum(I)*2.2,.25,1.),1.,.35))*(up?(pane?.7+3.*smoothstep(.15,1.2,lum(e)):mix(2.4,3.6,wet)*(la==SLAB?1.:1.6))*(pane?1.:.45+1.1*texture(dice,W.xz*vec2(.45,.21)).g)*mix(1.,.38,smoothstep(35.,150.,d)):1.);}
  else c+=I*.3*F;
  if(pane&&up)c+=vec3(.004,.020,.036);   // deep water keeps a cold colour of its own
- c=c*hs+four(W,n,V,dif,f0,ro)*ao;
+ c=(c+four(W,n,V,dif,f0,ro)*ao)*hs;
  if(lit)c=c*.35+dim*${L.SCAN?'(la==LAMP&&P[2]>.5?signC(q,E):E*(la==PLAS?textureLod(sC,q,6.).rgb:texture(sC,q).rgb))':'E*(P[2]>.5?texture(sC,q).rgb:mean[la].rgb)'};
  if(mode>.5)c=airy(c,W,d);
  o=outp(c,0.);}`;
@@ -150,7 +152,7 @@ void main(){vec4 c=textureLod(a,u,0.);if(c.a<.5&&blur>0.){vec4 q=old*vec4(eye+ra
     S.gl = []; for (let i = 0, w = h(W), q = h(H); i < 6; i++, w = h(w), q = h(q)) S.gl.push(fbo(w, q, tex(w, q))); }
 
   // the street and what moves in it, from one eye
-  function scene(v, eye, c, o, movers) { const U = { dice: 13, P: PASS, LEN: S.len, T: c.t, eye, VP: v.m, bd: S.bd, air: 5, C0: 6, C1: 7, mir: 9, sC: 0, sN: 1, sR: 2, sum: 3, way: 4, lp: S.lp, lc: S.lc, sh: S.sh, px: [1 / S.W, 1 / S.H], mode: o.mode, mean: S.mean, rim: 1.2 };
+  function scene(v, eye, c, o, movers) { const U = { dice: 13, P: PASS, LEN: S.len, T: c.t, eye, VP: v.m, bd: S.bd, hk: S.hk, air: 5, C0: 6, C1: 7, mir: 9, sC: 0, sN: 1, sR: 2, sum: 3, way: 4, lp: S.lp, lc: S.lc, sh: S.sh, px: [1 / S.W, 1 / S.H], mode: o.mode, mean: S.mean, rim: 1.2 };
     gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.enable(gl.CULL_FACE); gl.frontFace(o.flip ? gl.CCW : gl.CW); S.street({ ...U, wpx: o.mode ? 0 : v.ty / S.H * 1.1, hero: S.hero });
     const L0 = S.len, back = v.f[2] < 0 || o.mode ? o.reach : 34, k0 = Math.floor((eye[2] - back) / L0), k1 = Math.floor((eye[2] + (v.f[2] < 0 ? 34 : o.mode ? 330 : 880)) / L0), put = (m, off, slide = 0) => { let [lo, hi] = m.box; const t = off[1]; if (slide) { lo = [lo[0] + (t ? -slide : slide), lo[1], lo[2]]; hi = [hi[0] + (t ? -slide : slide), hi[1], hi[2]]; } const b = t ? [-hi[0], lo[1], L0 - hi[2] + off[0], -lo[0], hi[1], L0 - lo[2] + off[0]] : [lo[0], lo[1], lo[2] + off[0], hi[0], hi[1], hi[2] + off[0]]; { const q = [b[2], b[5]].map(z => S.bd[0] * Math.max(0, z - eye[2] - S.bd[1]) ** 2); b[0] += Math.min(...q); b[3] += Math.max(...q); } if (hid(v.m, b)) return; const ci = mirrors((m.z0 + m.z1) / 2); S.street({ off, far: /far|mark/.test(m.name) ? 1 : 0, slide, ci, dim: o.mode && /mark|above|alt/.test(m.name) ? .22 : c.only && /above|alt/.test(m.name) ? .4 : 1 }); gl.bindVertexArray(m.vao); gl.drawElements(gl.TRIANGLES, m.n, gl.UNSIGNED_INT, 0); S.stat.calls++; S.stat.tris += m.n / 3; };
     for (let k = k0; k <= k1; k++) for (const m of S.w.meshes) { if (m.name === 'wire' && c.only || m.name === 'alt' + (k + 1 & 1)) continue; const t = 0, a = k * L0 + m.z0, d = Math.max(a - eye[2], eye[2] - a - (m.z1 - m.z0), 0);
@@ -175,7 +177,7 @@ void main(){vec4 c=textureLod(a,u,0.);if(c.a<.5&&blur>0.){vec4 q=old*vec4(eye+ra
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, b, gl.STATIC_DRAW); [[3, gl.FLOAT, 0, 0], [3, gl.BYTE, 1, 12], [4, gl.BYTE, 1, 16], [2, gl.FLOAT, 0, 20], [2, gl.SHORT, 1, 28], [1, gl.UNSIGNED_BYTE, 1, 32], [3, gl.UNSIGNED_BYTE, 1, 33], [3, gl.HALF_FLOAT, 0, 36]].forEach(([c, t, z, o], i) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, c, t, !!z, 44, o); }); for (const k of ['pos', 'nor', 'tan', 'uv', 'uv2', 'layer', 'tint', 'emit']) m[k] = null; }
 
   L.start = (g, world, surf, light, opt = {}) => { gl = g; if (!gl.getExtension('EXT_color_buffer_float') && !gl.getExtension('EXT_color_buffer_half_float')) throw Error('no high range pictures'); gl.getExtension('OES_texture_float_linear'); gl.getExtension('EXT_float_blend');
-    S = L.S = { k: opt.scale || .7, ms: opt.samples ?? 4, len: world.len, kind: {}, light, surf, none: gl.createVertexArray(), stat: {}, lp: new Float32Array(16), lc: new Float32Array(16), sh: new Float32Array(40), np: new Float32Array(16), nc: new Float32Array(16), hero: [0, 0, 0, 0], at: 0, ci: -1, bd: [0, 100], ex: 1, old: null };
+    S = L.S = { k: opt.scale || .7, ms: opt.samples ?? 4, len: world.len, kind: {}, light, surf, none: gl.createVertexArray(), stat: {}, lp: new Float32Array(16), lc: new Float32Array(16), sh: new Float32Array(40), np: new Float32Array(16), nc: new Float32Array(16), hero: [0, 0, 0, 0], at: 0, ci: -1, bd: [0, 100], hk: 1, ex: 1, old: null };
     S.street = prog(VS, FS); S.body = prog(MV, MF); S.car = prog(CV, CF); S.dark = prog(SV, SF); S.haze = prog(FULL, HAZE); S.mix = prog(FULL, MIX); S.down = prog(FULL, DOWN); S.up = prog(FULL, UP); S.film = prog(FULL, FILM); S.sharp = prog(FULL, SHARP); S.line = prog(LV, LF);
     S.w = world; for (const m of world.meshes) { m.vao = gl.createVertexArray(); gl.bindVertexArray(m.vao); pack(m); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, m.idx, gl.STATIC_DRAW); m.n = m.idx.length; m.idx = null; }
     // four calm noises without a seam, for wet and dry, dirt, wear
@@ -193,14 +195,14 @@ void main(){vec4 c=textureLod(a,u,0.);if(c.a<.5&&blur>0.){vec4 q=old*vec4(eye+ra
       gl.activeTexture(gl.TEXTURE14); gl.bindTexture(gl.TEXTURE_CUBE_MAP, light.cubes[i]); gl.generateMipmap(gl.TEXTURE_CUBE_MAP); }
     S.cubesDone = true; S.ci = -1; S.old = null; };
 
-  L.draw = (cam, movers = []) => { size(); S.cam = cam; S.bd = cam.bend || [0, 100]; S.fleet = !!cam.cars; if (cam.cars) L.fleet(cam.cars, cam.eye); const st = S.stat = { calls: 0, tris: 0, passes: 0 }, W = S.W, H = S.H, ty = Math.tan(cam.fov * Math.PI / 360), tx = ty * W / H, v = look(cam.eye, sub(cam.at, cam.eye), cam.up || [0, 1, 0], tx, ty);
+  L.draw = (cam, movers = []) => { size(); S.cam = cam; S.bd = cam.bend || [0, 100]; S.hk = cam.haze ?? 1; S.fleet = !!cam.cars; if (cam.cars) L.fleet(cam.cars, cam.eye); const st = S.stat = { calls: 0, tris: 0, passes: 0 }, W = S.W, H = S.H, ty = Math.tan(cam.fov * Math.PI / 360), tx = ty * W / H, v = look(cam.eye, sub(cam.at, cam.eye), cam.up || [0, 1, 0], tx, ty);
     S.lp.fill(0); S.lc.fill(0); (cam.lamps || []).slice(0, 4).forEach((l, i) => { S.lp.set([...l.p, l.r], i * 4); S.lc.set(l.c, i * 4); }); S.sh.fill(0); movers.slice(0, 10).forEach((q, i) => S.sh.set([q.m[12], q.m[13], q.m[14], q.size * .42], i * 4));
-    S.ci = -1; const my = cam.only ? movers.find(q => q.me) : movers[0]; { const z = my ? my.m[14] : cam.eye[2] + 20; S.at = z - Math.floor(z / S.len) * S.len; } S.np.fill(0); S.nc.fill(0); S.hero = [0, 0, 0, 0]; if (my) { const m = my.m; L.neon([m[12], m[13], m[14]]).forEach((q, i) => { S.np.set(q.p, i * 4); S.nc.set(q.c, i * 4); }); S.hero = [m[12], m[13], m[14] + m[13] * (cam.only ? .35 : 1.05), .72 / (1 + Math.max(0, m[13] - 8) * .03)]; }
+    S.ci = -1; const my = cam.only ? movers.find(q => q.me) : movers[0]; { const z = my ? my.m[14] : cam.eye[2] + 20; S.at = z - Math.floor(z / S.len) * S.len; } S.np.fill(0); S.nc.fill(0); S.hero = [0, 0, 0, 0]; if (my) { const m = my.m; L.neon([m[12], m[13], m[14]]).forEach((q, i) => { S.np.set(q.p, i * 4); S.nc.set(q.c, i * 4); }); S.hero = [m[12], m[13], m[14] + m[13] * (cam.only ? .55 : 1.05), (cam.only ? .92 : .72) / (1 + Math.max(0, m[13] - 8) * .03)]; }
     // wet mirror: the street upside down through the road
     if (PASS[8]) { const m = v.m.slice(); for (const k of [4, 5, 6, 7]) m[k] *= -1; bind(9, null); to(S.mir); gl.clearColor(.024, .030, .070, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); scene({ ...v, m }, [cam.eye[0], -cam.eye[1], cam.eye[2]], cam, { mode: 1, reach: 130, flip: true, near: 0 }, movers); bind(9, S.mir.t); gl.generateMipmap(gl.TEXTURE_2D); }
     st.mirror = st.calls; to(S.ma); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); scene(v, cam.eye, cam, { mode: 0, reach: 330, near: 62 }, movers);
     gl.bindFramebuffer(gl.READ_FRAMEBUFFER, S.ma.f); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, S.a.f); gl.blitFramebuffer(0, 0, W, H, 0, 0, W, H, gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT, gl.NEAREST);
-    const F = { P: PASS, LEN: S.len, T: cam.t, eye: cam.eye, bd: S.bd, rx: v.r.map(q => q * tx), ry: v.u.map(q => q * ty), rz: v.f, nf: NF, dep: 10, air: 5, a: 11, h: 12, g: 12, lp: S.lp, lc: S.lc }; gl.disable(gl.DEPTH_TEST); bind(10, S.a.d); bind(11, S.a.t);
+    const F = { P: PASS, LEN: S.len, T: cam.t, eye: cam.eye, bd: S.bd, hk: S.hk, rx: v.r.map(q => q * tx), ry: v.u.map(q => q * ty), rz: v.f, nf: NF, dep: 10, air: 5, a: 11, h: 12, g: 12, lp: S.lp, lc: S.lc }; gl.disable(gl.DEPTH_TEST); bind(10, S.a.d); bind(11, S.a.t);
     to(S.hz); S.haze(F); quad(); bind(12, S.hz.t); to(S.b); S.mix({ ...F, dice: 13, hp: [1 / S.hz.w, 1 / S.hz.h] }); quad();
     const ln = cam.lines || []; if (ln.length) { const d = new Float32Array(ln.length * 12); ln.forEach((l, i) => d.set([...l.a, l.w, ...l.b, 1 / ty, ...l.c, l.jet || 0], i * 12)); gl.bindVertexArray(S.la); gl.bindBuffer(gl.ARRAY_BUFFER, S.lb); gl.bufferData(gl.ARRAY_BUFFER, d, gl.STREAM_DRAW); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); S.line({ ...F, VP: v.m, asp: [W / H, 1], px: [1 / W, 1 / H] }); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, ln.length); st.calls++; gl.disable(gl.BLEND); }
     // the lens opens slowly in the dark
