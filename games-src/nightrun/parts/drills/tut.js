@@ -14,7 +14,7 @@ const TUT_RING=[[.42,.28],[.68,.72],[.5,.5]];
 const TUT_S=[
  {id:'move',say:()=>tutKB()?'Fly through the 3 rings (WASD)':'Drag to fly through the 3 rings',
   init(){this.k=0;},
-  tgt(){const r=TUT_RING[this.k];return r&&{x:r[0]*W,y:r[1]*H,r:30,ring:1};},
+  tgt(){const r=TUT_RING[this.k];return r&&{x:r[0]*Math.min(W,window.PMAXX?PMAXX()+60:W),y:r[1]*H,r:30,ring:1};},
   tick(){const g=this.tgt();if(g&&Math.hypot(P.x-g.x,P.y-g.y)<46){this.k++;G.rings.push({x:g.x,y:g.y,l:.5,m:.5,c:'#19e3ff'});AU.sfx('pick');floater(g.x,g.y-30,'RING '+this.k+'/3','#19e3ff');}return this.k>=3;}},
  {id:'shoot',say:()=>'On-beat shots glow gold, hit harder',
   init(){this.es=[.3,.5,.7].map((f,i)=>tutEn('drone',{x:W+30+i*60,y:f*H,amp:0}));},
@@ -117,7 +117,7 @@ NR.on('tick',dt=>{if(!TUT.on||!G.tut||!running)return;const s=TUT.cur();if(!s)re
 setInterval(()=>{const show=TUT.on&&running&&!paused;if(tutB.hidden===show)tutB.hidden=!show;tutB.classList.toggle('hid',!!WP.open);},150);
 {const d0=die;die=function(){if(G&&G.tut){P.hp=P.max;floater(P.x,P.y-40,'No worries','#3dffb0');return;}return d0.apply(this,arguments);};}
 /* ----- the glowing target, the ghost finger and the tame static warning (world layer) ----- */
-DRAW.extra.push(function(t){const s=TUT.cur();if(!s||!G.tut||!s.tgt||TUT.next)return;const g=s.tgt();if(!g)return;
+DRAW.mark(function(t){const s=TUT.cur();if(!s||!G.tut||!s.tgt||TUT.next)return;const g=s.tgt();if(!g)return;
   ctx.save();ctx.globalCompositeOperation='lighter';const pu=.5+.5*Math.sin(t*6);
   if(g.ring){ctx.strokeStyle='#19e3ff';ctx.lineWidth=5;ctx.globalAlpha=.9;ctx.beginPath();ctx.arc(g.x,g.y,g.r+4*pu,0,7);ctx.stroke();ctx.globalAlpha=.25;ctx.lineWidth=14;ctx.stroke();
     if(s.id==='move'&&s.k===0){const f=(t*.7)%1,x=P.x+(g.x-P.x)*f,y=P.y+(g.y-P.y)*f;ctx.globalAlpha=.8*(1-f);ctx.fillStyle='#ffffff';ctx.beginPath();ctx.arc(x,y,11,0,7);ctx.fill();   // the ghost finger slides to the first ring
