@@ -55,7 +55,7 @@ vec3 panes(vec3 d,float r){ vec3 z=normalize(vec3(-.62,.70,.42)),x=normalize(cro
 float D(float nh,float a){float a2=a*a,d=nh*nh*(a2-1.)+1.;return a2/(3.14159*d*d);} float g1(float nx,float a){return 2.*nx/(nx+sqrt(a*a+(1.-a*a)*nx*nx));}
 void main(){
  vec3 n=normalize(N),v=normalize(eye-P),c=alb; float rough=m.x,coat=m.y,tr=m.z,cr=.10+.25*rough*rough,ao=occl.y; if(dot(n,v)<0.)n=normalize(n-v*dot(n,v)*1.02);
- if(kind==2){ vec3 q=normalize(Q); float k=dot(q,look),fw=fwidth(k)*.8; c=vec3(.93,.88,.78); c=mix(c,vec3(.16,.055,.018),ss(.835-fw,.835+fw,k)); c=mix(c,vec3(.008,.005,.004),ss(.90-fw,.90+fw,k)); cr=.035; float l=dot(q,e); if(dot(e,e)>.5&&l>0.){ c=tint*(1.+.3*noise(Q*9.)); coat=.15; rough=.6; cr=.3; } ao=mix(.30,1.,ss(-.15,.55,dot(q,zf)))*(dot(e,e)>.5?mix(1.,.55,ss(-.30,0.,l)*step(l,0.)):1.); }
+ if(kind==2){ vec3 q=normalize(Q); float k=dot(q,look),fw=fwidth(k)*.8; c=vec3(.76,.70,.59); c=mix(c,vec3(.16,.055,.018),ss(.835-fw,.835+fw,k)); c=mix(c,vec3(.008,.005,.004),ss(.90-fw,.90+fw,k)); cr=.035; float l=dot(q,e); if(dot(e,e)>.5&&l>0.){ c=tint*(1.+.3*noise(Q*9.)); coat=.15; rough=.6; cr=.3; } ao=mix(.30,1.,ss(-.15,.55,dot(q,zf)))*(dot(e,e)>.5?mix(1.,.55,ss(-.30,0.,l)*step(l,0.)):1.); }
  else { float b=noise(Q*46.); c*=1.+.10*b*(1.-coat); if(OFF!=3){ vec3 g=vec3(noise(Q*46.+3.),b,noise(Q*46.+7.)); n=normalize(n+(g-n*dot(g,n))*.10*(1.-coat*.8)); } else n=normalize(cross(dFdx(P),dFdy(P))); }
  if(OFF==2&&kind!=2)c=mix(vec3(.5,.3,.12),c,.25); if(OFF==4){rough=.55;coat=0.;} if(OFF==7)tr=0.; if(OFF==8){coat=0.;rough=.8;}
  float nv=max(.03,dot(n,v)),vis=dot(n,SUN)>-.2||tr>0.?sun(P+n*.022,.0011,.05):0.,a1=max(.05,rough*rough),a2=max(.012,cr*cr),fc=coat*(.04+.96*pow(1.-nv,5.)),fs=.04+(max(1.-rough,.04)-.04)*pow(1.-nv,5.); vec3 r=vec3(0);
@@ -88,7 +88,7 @@ precision highp float; precision highp int; in vec2 u; out vec4 o; uniform sampl
 ` + ENC + FILM + `void main(){ vec2 s=gl_FragCoord.xy*frame.zw+frame.xy; s.y=1.-s.y; vec4 c=textureLod(ts,u,0.),b=c;
  float z=lens.x/max(lens.y+s.y,.05),R=lens.z*(.62+2.6*abs(1.-z)); for(int i=0;i<8;i++){ float g=float(i)*2.4+.4; b+=textureLod(ts,u+vec2(cos(g),sin(g))*sqrt((float(i)+.7)/8.)*R*px,0.); } b/=9.; vec3 r=dec(mix(c.rgb,b.rgb,smoothstep(0.,.35,max(b.a,c.a))));
  if(OFF!=12)r=mix(r,dec(textureLod(ts,u,4.5).rgb),.045);
- if(OFF!=11){ float t=s.y*.9-s.x*.42; vec3 q=(t-vec3(.02,.17,.31))/vec3(.05,.035,.05); r+=dot(exp(-q*q),vec3(1.,.8,.7))*pow(clamp(1.05-s.x*.8-s.y*.95,0.,1.),1.5)*vec3(.20,.125,.065); }
+ if(OFF!=11){ float t=s.y*.9-s.x*.42; vec3 q=(t-vec3(.02,.17,.31))/vec3(.05,.035,.05); r+=(1.-.7*max(b.a,c.a))*dot(exp(-q*q),vec3(1.,.8,.7))*pow(clamp(1.05-s.x*.8-s.y*.95,0.,1.),1.5)*vec3(.20,.125,.065); }
  vec2 v=s-vec2(.5,.47); r*=1.-.30*pow(clamp((v.x*v.x*1.2+v.y*v.y)/.5,0.,1.),1.3); r=film(r); float n=fract(sin(dot(floor(gl_FragCoord.xy),vec2(12.9898,78.233)))*43758.5453)-.5; o=vec4(r+n*.022*(1.-r*.6),1.); }`;
   var DV = VS.replace(/float occ=0\.[\s\S]*?gl_Position=V\*x;[\s\S]*$/, 'alb=vec3(0);occl=vec3(0);gob=0.;bounce=vec3(0);gl_Position=V*x;}'), DF = `#version 300 es
 precision mediump float; void main(){}`;

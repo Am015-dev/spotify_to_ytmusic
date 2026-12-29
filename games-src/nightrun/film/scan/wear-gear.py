@@ -179,7 +179,7 @@ if who == 'gunner':   # scarf over nose and mouth, band, goggles on the brow, bl
         for y in (.80, .66): ring(s, y, .012, T_, .008, 6, 'strap')
         h = LEG[s].ray_cast(V((0, .74, .5 * s)), V((0, 0, -s)))[0]; z_ = h.z if h else .17 * s; bag((.0, .735, z_ + .014 * s), (.042, .080, .016), .010, 8, 'pocket', [(T_, 1.)], .003, 1, 0); bag((.0, .765, z_ + .032 * s), (.030, .005, .003), .002, 6, 'glow', [(T_, 1.)], 0, 0, 0, Matrix(), 1)
 if who == 'guard':
-    def armour(at, col, bones, dome=.020, nu=8, nv=8, lift=.010): shell(at, nu, nv, 8, col, bones, lift, dome)
+    def armour(at, col, bones, dome=.020, nu=8, nv=8, lift=.010): shell(at, nu, nv, 8, col, bones, lift, dome * .5, False, -.004, lambda u, v: .007 * (max(abs(u), abs(v)) < .72) - .006 * (abs(v) < .10))   # a flat plate with a raised field and a seam, no balloon
     armour(front(BODY, (1.33, 0), .165, .125), 'pad', UP, .040); armour(front(BODY, (1.13, 0), .135, .060), 'boot', UP, .026, 8, 5); armour(front(BODY, (1.30, 0), .170, .160, -1), 'pack', UP, .045)
     bx = back(1.30, 0); bag((bx - .085, 1.32, 0), (.050, .150, .120), .030, 8, 'boot', UP, .008, 1); [bag((bx - .138, 1.32, z), (.008, .110, .018), .005, 8, 'strap', UP, 0, 0, 0, Matrix(), 1) for z in (-.06, 0, .06)]
     fx = (BODY.ray_cast(V((.6, 1.36, 0)), V((-1, 0, 0)))[0] or V((.13, 0, 0))).x; bag((fx + .054, 1.36, 0), (.006, .034, .034), .005, 6, 'glow', UP, 0, 0, 0, Matrix.Rotation(.785, 4, 'X'), 1)
