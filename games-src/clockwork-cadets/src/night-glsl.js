@@ -185,6 +185,7 @@ void main(){vec3 V=normalize(uCam-vP);vec2 q=vP.xz;S s;s.emit=vec3(0);s.metal=0.
   if(uMirOn>.5){vec2 uv=gl_FragCoord.xy/uRes;uv.x=1.-uv.x;vec2 n=s.Nc.xz;vec2 sl=vec2(-dot(n,uRt),dot(n,uUp))*vec2(.10,.16);float bl=cr*.30;vec2 u=uv+sl;
     R=vec3(0);float ws=0.;for(int i=0;i<8;i++){float t=float(i)/7.,w=1.-.75*t;R+=textureLod(uMirror,u+vec2(0.,t*t*mix(.30,.10,pud)-bl*.5),mix(2.6,1.2,pud)+t*2.2).rgb*w;ws+=w;}R/=ws;}
   else R=env(reflect(-V,s.Nc),cr);
+  float gr2=smoothstep(.0,.35,(R.g-max(R.r,R.b))/max(R.g,.001));R=mix(R,vec3(dot(R,vec3(.33)))*vec3(1.,.95,.85),gr2*.92);   /* green on the floor means the goal and nothing else: the green sign over the roofs is mirrored grey */
   col+=R*fr*7.*pud*mix(.35,1.,occ);done(col);}`;
 
   N.quad = `in vec3 position;out vec2 v;void main(){v=position.xy*.5+.5;gl_Position=vec4(position.xy,0.,1.);}`;
