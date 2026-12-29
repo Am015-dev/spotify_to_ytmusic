@@ -1,9 +1,10 @@
 /* WHAT HAPPENS IN A RACE? Whole races by robot at machine speed, no pictures; the same log with and without 43-race-fun.js.
    python3 build.py && node fun-robots.cjs <tracks,...|all> <robots,...> <races> [query] [out.jsonl]     e.g. all middling,good 2 fun=0
+   BOT=./fun-skill.cjs = robots that also aim at ramps, boxes and the slipstream (those of robots.cjs only steer, slide and boost)
    things    seconds between two things worth a decision or a surprise (jump, shortcut mouth, row of boxes, strip, tow, a rival within 10 m, a piece of 43): mean, longest, share of the race in holes over 8 s
    changes   changes of the player's own place that last .4 s      swaps  the same for the whole field      alone  share of the time without a rival within 40 m
    fights    how often a rival comes within 10 m                    open   share of races whose nearest rival is within 1.5 s 20 s before the end, or whose place still changes after that */
-const { open, srv, chromium } = require('./drive-lab.cjs'), { BOT } = require('./robots.cjs'), fs = require('fs'), [tr = 'all', rb = 'middling', n = '2', q = '', out = ''] = process.argv.slice(2), WORK = +(process.env.W || 4);
+const { open, srv, chromium } = require('./drive-lab.cjs'), { BOT } = require(process.env.BOT || './robots.cjs'), fs = require('fs'), [tr = 'all', rb = 'middling', n = '2', q = '', out = ''] = process.argv.slice(2), WORK = +(process.env.W || 4);
 const LOG = `(()=>{let L=null;const f0=lapLogic;window.__fun0=()=>{L=window.__fl={t:0,ev:[],ch:0,sw:0,alone:0,fight:0,pos:[],on:{},last:{},rank:null,hold:null}};
  const put=(k,gap=0)=>{if(gap&&raceT-(L.last[k]??-99)<gap)return;L.last[k]=raceT;L.ev.push([+raceT.toFixed(2),k])};
  lapLogic=function(){const r=f0.apply(this,arguments);if(!L||state!=='race'||!pl)return r;const s=pl;L.t=raceT;

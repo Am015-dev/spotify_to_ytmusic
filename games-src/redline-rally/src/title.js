@@ -46,7 +46,7 @@ function podium(rank) {   /* the first three on their steps, with flowers and pa
 }
 function whyLine() {
   var me = G.cars.filter(function (c) { return c.human; })[0], k = me ? G.rank.indexOf(me.i) + 1 : 0; if (G.hot || !me) return ''; var s = me.stats;
-  return me.out ? 'A spin ended your race. Here a corner is never worth that risk.' : s.spins ? 'Each spin cost you about a turn. Keep 1 or 2 heat for corners.' : k === 1 ? 'You paid ' + s.heat + ' heat and never spun.' : s.heat < 4 * G.laps ? 'You paid only ' + s.heat + ' heat. Spend more: it is worth nothing after the line.' : 'Stop right behind a car more often: slipstream is free.';
+  return me.out ? 'A spin ended your race. Here a corner is never worth that risk.' : s.spins ? 'Each spin cost you about a turn. Keep 1 or 2 heat for corners.' : k === 1 ? 'You paid ' + s.heat + ' heat and never spun.' : s.heat < 4 * G.laps ? 'You paid only ' + s.heat + ' heat. Spend more: it is worth nothing after the line.' : 'Stop right behind a car more often: slipstream takes you 2 further and adds no speed.';
 }
 function showResult() {
   if (typeof GXC !== 'undefined' && GXC.active && GXC.active() && UI.cmpDef) { sfx(G.cars[G.rank[0]].human ? 'win' : 'lose'); UI.paid = benchPay(campPlace(G)); return GXC.finish(G); }
@@ -55,7 +55,7 @@ function showResult() {
 }
 function boot() {
   try { var s = JSON.parse(lsGet('rr_set4') || 'null'), old = !s && JSON.parse(lsGet('rr_set3') || 'null'); if (old) s = { speed: old.speed, f: old.f }; if (s) for (var k in s) if (k !== 'f' && !(k === 'exp' && !s.xv)) UI.set[k] = s[k]; if (s && s.f) Object.assign(UI.set.f, s.f); if (UI.set.xv < 2) { if ((UI.set.exp || []).length) UI.set.exp = UI.set.exp.concat(4); UI.set.xv = 2; } } catch (e) { } boxFix();   /* xv 2: box 4 came, on once for everybody who plays with boxes */ UI.set.opp = Math.max(1, Math.min(maxCars() - 1, +UI.set.opp || 3)); if (!TRACKDEFS[UI.set.track] || !TRACKDEFS[UI.set.track].full) { UI.set.track = 'canyon'; UI.set.laps = 0; }   /* a saved circuit that is no longer on offer */
-  if (!TRACKDEFS[UI.set.f.track] || !TRACKDEFS[UI.set.f.track].full) UI.set.f.track = 'canyon'; if (!SPEEDS[UI.set.speed]) UI.set.speed = 'calm';
+  if (!TRACKDEFS[UI.set.f.track] || !TRACKDEFS[UI.set.f.track].full) UI.set.f.track = 'canyon'; if (!SPEEDS[UI.set.speed]) UI.set.speed = 'pack';
   GX.init({ key: 'rr' }); soundBoot(); var q = new URLSearchParams(location.search); if (q.get('seed')) UI.seedArg = +q.get('seed');
   $('#menuB').onclick = menu; $('#race').onclick = raceView; $('#msg').onclick = moreSay; $('#wxB').onclick = raceInfo; $('#skipB').onclick = function () { if (!UI.busy) toStage(5); };
   $('#mapB').onclick = function () { UI.whole = !UI.whole; $('#game').classList.toggle('whole', UI.whole); $('#mapB').textContent = UI.whole ? 'My car' : 'Whole track'; if (on3()) { ROAD3D.moving = true; ROAD3D.soon(); } else if (UI.whole) setCam(wholeCam(), 600); else lookAtMe(); };

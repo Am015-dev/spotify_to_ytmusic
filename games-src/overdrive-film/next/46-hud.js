@@ -72,6 +72,10 @@ if (!/[?&]hud=0/.test(location.search) && window.__ra) {
     B.toggle('hdHot', !!(c && c.p >= 5)); }
   RA.tick = (f => function () { const r = f.apply(this, arguments); try { tick(); } catch (e) { if (!HD.err) console.error('film hud', e); HD.err = e; } return r; })(RA.tick);
 
+  /* the game stacks its cards (garage button, hint) below its own arrow, which is gone: they lay under the line of news. Phone: below the line, and below TAP HERE while that is there */
+  HUDSTACK_layout = (f => function () { const sh = f.apply(this, arguments); if (!document.body.matches('.touch.hd46')) return sh; let y = 0; for (const id of ['#hd46', '#rqAsk', '#ogAsk']) { const e = $q(id); if (e && e.checkVisibility()) y = Math.max(y, e.getBoundingClientRect().bottom); } if (!y) return sh;
+    for (const e of sh) { const r = e.getBoundingClientRect(); y = Math.max(y + 8, 104); e.style.setProperty('top', y + 'px', 'important'); e.style.setProperty('left', Math.max(12, (innerWidth - r.width) / 2) + 'px', 'important'); y += r.height; } return sh; })(HUDSTACK_layout);
+
   const st = document.createElement('style'); st.textContent = `
 body.hd46 #crSmTip{opacity:0!important}
 body.hd46 :is(#msg,#sub,#feed,#radio,#hitPop,#juPop,#b2kT,.b2kPop,#roamCombo,#npcSay,#qTrk,#roamDist,#roamArrow,#roamPop,#wrongWay,#cine span,#skhNote,#fdHint,#funC,#rvTip,#rvPop,#crNeed,#bx41w,#bx41f,#hBL,#odNew),body.hd46 #r3h#r3h :is(.nt,.gp,.cn,.hl),body.hd46 #r3h#r3h .pl:not([hidden])~.lp{visibility:hidden!important}body.hd46 :is(#msg,#radio,#feed,#npcSay,#qTrk,#hBL) *{visibility:hidden!important}

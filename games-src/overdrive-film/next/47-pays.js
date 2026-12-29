@@ -5,9 +5,9 @@ if (FILM.rd && FILM.touch && !/[?&]pays=0/.test(location.search)) {
   /* on the brake, in a slide or at top speed a push shows nothing ("+51 km/h" stood there while the speed fell): then it is a boost for the tank, and says that */
   const go = (k, why = k) => { const s = pl; if (s.hbDir || s.bkA > .1 || s.air || s.stats.top * (1.07 + PY[k][0]) - s.v < 5) { RD.fill(s, RD.cost); RD.pop(`${RD.words[why]} +1 BOOST`, '#5dffb0'); RD.n[why] = (RD.n[why] || 0) + 1; } else RD.go(s, PY[k][0], PY[k][1], why); if (why !== 'block') RD.did(k === 'turbo' ? 'hit' : k); };
   PY.tow01 = () => tow / PY.hold;
-  /* a bend counts from 1/220 on; the inside is the strip of kerb plates there. A wall in the same bend takes the prize away */
-  function line(s) { const k = kAt(TD, s.dist), sg = Math.abs(k) > 1 / 220 ? Math.sign(k) : 0; if (s.air || s.dead > 0) { B.sg = 0; return; }
-    if (sg && sg !== B.sg) { end(s); B.sg = sg; B.in = false; B.at = raceT; } if (B.sg) { const E = R15_b(s, s.x); if ((B.sg > 0 ? E[1] - s.x : s.x + -E[0]) < 5.2 && s.sf !== 2) B.in = true; if (!sg && Math.abs(k) < 1 / 400) end(s); } }
+  /* a bend counts from 1/330 on, as the kerb plates of 47-feel.js do (it was 1/220: plates lay in bends that never paid); the inside is the strip where my outer wheels stand on them. Where a short cut opens inside, the edge lay 20 to 50 m away and the bend could never pay: the edge of the ROAD counts. A wall in the same bend takes the prize away */
+  function line(s) { const k = kAt(TD, s.dist), sg = Math.abs(k) > 1 / 330 ? Math.sign(k) : 0; if (s.air || s.dead > 0) { B.sg = 0; return; }
+    if (sg && sg !== B.sg) { end(s); B.sg = sg; B.in = false; B.at = raceT; } if (B.sg) { const E = R15_b(s, s.x); if ((B.sg > 0 ? Math.min(E[1], MARGIN) - s.x : s.x - Math.max(E[0], -MARGIN)) < 5.2 && s.sf !== 2) B.in = true; if (!sg && Math.abs(k) < 1 / 500) end(s); } }
   function end(s) { if (B.sg && B.in && !((s.wlT ?? -9) > B.at) && s.v > s.stats.top0 * .5 && !s.hbDir) go('line'); B.sg = 0; }
   /* .6 s right behind a car, then the air throws me forward: I have to go round it */
   function slip(s) { if (raceT < wait) return; tow = clamp(tow + (s.tow ? H : -H * 2), 0, 1); if (tow > PY.hold) { tow = 0; wait = raceT + 3; go('tow'); } }

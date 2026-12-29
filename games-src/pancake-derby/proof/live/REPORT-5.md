@@ -36,7 +36,7 @@ Stills only, different people; one point means little. Judge 2 named a wrong lea
 | Check | Result |
 |---|---|
 | Rules test | 68 of 68 (engine not touched) |
-| Everything pressed (`qa/hunt.cjs`) | green, 89 presses, before the last small repairs |
+| Everything pressed (`qa/hunt.cjs`) | green, 100 presses, on the final page |
 | Whole games by robot, live look | phone and laptop on the final page, 8 seats on 375x553 one step earlier: to the end, 0 errors |
 | Bet taken back | coins, tickets and turn as before |
 | Lines, replay | all fit on three sizes; replay changes nothing |
