@@ -1,16 +1,16 @@
-# OPEN after OD-TRACKS-5, 29 Dec 06:48 UTC (worst first; what was tried, the next way)
-1. **Crowd reads as specks until the last moment** (bridge 4, 4; stand 3, 3). Done: footbridges over the straights, stands in the bends. Do not add more people. Next: movement one sees from afar (whole bridge raises arms and flags when I come), larger heads and colours in blocks at the stand.
-2. **Smoke: two cotton columns that end cut off** (4, 4, 5). Tried: sheets, ribbon, noise, baked clouds, now single clouds that are eaten from thin places. Next: a low cloud that STAYS on the road behind and is seen when the car turns; begins small, not at full size.
-3. **Speed** 6 of 10 (was 4). Tar, flags and edges run. Next: things close to the wall that are not flat (posts, kerb), a clean pair of strips (same second, same rivals) for the next judge.
-4. **Flying car has no readable shadow on the road** (two judges, pana jump) and **the striped ramp is a flat carpet** that fills the lower half: thickness, edges, wear. 43-race-fun.js.
-5. **Rival near the lens is larger than my car and lies under WALL and BRAKE** (two judges): fade it or keep it out of the button corner.
-6. **Own driver has no helmet in the first picture** of most strips, brown head, then red: see whether that is the tool or the game.
-7. Blank cream wall and bare houses beside the river straight of the first small circuit (nord).
-8. **House rows**: smooth printed walls, few studs. Next: brick courses and studs as real shapes on the eight houses within 66 m.
-9. **Open circuits**: rivals cut off at both edges, spectators 50 m from the tar.
-10. **Cost**: triangles a little below the state before, calls 2 to 24 more. The tar at speed costs more looks into pictures; no real phone tried. Switches: `?rtoff=` z (tar at speed), b (bridges, stands, flags), the others in 45-race-town.js. Count: town-tris.cjs.
-11. sky has no footbridge, ath_akti no stand (no free place by the rules in crowd()). Whole laps by robot on 9 circuits not driven to the end.
-12. hud-check.cjs with all jobs and sizes stops with an error of its own; in parts it is green.
-13. Not tried: night and rain by eye, driving backwards, built tracks, a person. Squares in the wheel ruts of the meadow circuit and the thin blue line on the beach: not looked for.
+# OPEN after OD-TRACKS-6, 29 Dec 07:40 UTC (worst first; what was tried, the next way)
+1. **Smoke: two cotton columns that end cut off.** Unchanged. Tried now and taken out again: a low cloud that stays on the road, flat (3 against 4 for the old), then rounder and joined to the plume (2 against 3, two judges). Code in the history: 45-race-world.js, `BANK`, commit "ramp is one closed wedge". Tried before: sheets, ribbon, noise, baked clouds. Next: a recorded smoke clip (CC0) as moving pictures; no more sprites of clouds.
+2. **Stand at the end of a straight still reads as specks** until near, my own look. Done: larger people, further apart, in blocks of four colours, a wave that starts 230 m away. Next: one large cloth picture over the whole stand that is turned over when I come; not more people.
+3. **Things over the road fill the top of the picture** (arches with bunting, both judges): fade what hangs over the lens in the last 10 m. New.
+4. **Speed**: teeth of the kerb every 6 m added, not judged: the drives were not the same second (4 against 3, but 290 km/h beside 170). Next: a tool that puts old and new at the same metre with the same rivals.
+5. **Ramp from above still a carpet of plates** for one judge ("no visible side"): the car hides the cheeks. Next: higher crest needs the rule of the jump, ask first; or a dark front lip and arrows.
+6. **House rows**: smooth printed walls, few studs.
+7. **Open circuits**: rivals cut off at both edges, spectators 50 m from the tar.
+8. Bare houses beside the river straight of nord: the blank cream is laid bricks now, the houses are as they were.
+9. **Cost**: triangles below or level with before at 5 of 6 places, +0.1 % at pana 1200; calls up by up to 4. `discard` in the car surfaces of phones costs graphics time that no real phone has measured (`?neoff=b` = without).
+10. sky has no footbridge, ath_akti no stand. Laps by robot: 9 of 12 circuits not driven to the end.
+11. hud-check.cjs with all jobs and sizes at once stops with an error of its own (seen in part 5, not repeated).
+12. Not tried: night and rain by eye, driving backwards, built tracks, a person. Steering by the left field (no arrows) only seen in one test picture.
 
-Ticked: lone house and airship on the roofs (first circuit). Named by judges, belongs to others: name plates over the cars, red arrow on the road not explained.
+Ticked: rival under the buttons; shadow of the flying car; ramp with thickness (closed wedge, see 5); brown helmet (it was the tool: small surface pictures arrive after the first draw, feel-strip.cjs now draws once for nothing); blank cream ground and river walls.
+Named by judges, belongs to others: BRAKE lit while boosting, a big WALL button over the road.
