@@ -4,7 +4,7 @@
    node drive-lab.cjs shoot <outdir> <WxH> [query]                          frames of drift, landing, hit
    query e.g. "drive=0" = without 36-drive.js. PAGE_DIR = another build. */
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path'), os = require('os'), { execFileSync } = require('child_process');
-const [mode = 'roam', out = '', a3 = '', a4 = ''] = process.argv.slice(2), shoot = mode === 'shoot', q = shoot ? a4 : a3, [W, H] = (shoot ? a3 : '400x224').split('x').map(Number), R = process.env.PAGE_DIR || path.join(__dirname, '../../.staging/overdrive-next'), CDN = path.join(os.tmpdir(), 'od-cdn'); fs.mkdirSync(CDN, { recursive: true });
+const [mode = 'roam', out = '', a3 = '', a4 = ''] = process.argv.slice(2), shoot = mode === 'shoot', q = shoot ? a4 : a3, [W, H] = (shoot ? a3 : process.env.VIEW || '400x224').split('x').map(Number), R = process.env.PAGE_DIR || path.join(__dirname, '../../.staging/overdrive-next'), CDN = path.join(os.tmpdir(), 'od-cdn'); fs.mkdirSync(CDN, { recursive: true });
 const srv = http.createServer((rq, a) => { const p = path.normalize(decodeURIComponent(rq.url.split('?')[0])); fs.readFile(path.join(R, p === '/' ? 'index.html' : p), (e, d) => { if (e) { a.writeHead(404); return a.end(); }
   if (p === '/') { let t = d.toString(); const s = t.lastIndexOf('<script type="module">'), n = t.indexOf('</script>', s), dice = 'const R=mul(20990)'; if (!t.includes(dice)) throw Error('the dice of the game have moved');
     t = t.slice(0, n) + '\nwindow.__ev=s=>eval(s);\n' + t.slice(n); d = Buffer.from(t.replace(dice, 'const R=(()=>{let f=mul(20990);window.__seed=n=>{f=mul(n);const g=mul(n+1);Math.random=()=>g()};return()=>f()})()')); }
