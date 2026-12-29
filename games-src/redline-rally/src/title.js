@@ -46,7 +46,7 @@ function podium(rank) {   /* the first three on their steps, with flowers and pa
 }
 function whyLine() {
   var me = G.cars.filter(function (c) { return c.human; })[0], k = me ? G.rank.indexOf(me.i) + 1 : 0; if (G.hot || !me) return ''; var s = me.stats;
-  return me.out ? 'A spin ended your race. Here a corner is never worth that risk.' : s.spins ? 'Each spin cost you about a turn. Keep 1 or 2 heat for corners.' : k === 1 ? 'You paid ' + s.heat + ' heat and never spun.' : s.heat < 4 * G.laps ? 'You paid only ' + s.heat + ' heat. Spend more: it is worth nothing after the line.' : 'Stop right behind a car more often: slipstream takes you 2 further and adds no speed.';
+  return me.out ? 'A spin ended your race. Here a corner is never worth that risk.' : s.spins ? 'Each spin cost you about a turn. Keep 1 or 2 heat for corners.' : k === 1 ? 'You paid ' + s.heat + ' heat and never spun.' : me.eng > 1 ? 'You still had ' + me.eng + ' heat at the line. A boost turns 1 heat into 1 to 4 spaces.' : 'Stop right behind a car more often: slipstream takes you 2 further and adds no speed.';
 }
 function showResult() {
   if (typeof GXC !== 'undefined' && GXC.active && GXC.active() && UI.cmpDef) { sfx(G.cars[G.rank[0]].human ? 'win' : 'lose'); UI.paid = benchPay(campPlace(G)); return GXC.finish(G); }
