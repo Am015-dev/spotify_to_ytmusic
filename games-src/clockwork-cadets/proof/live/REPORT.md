@@ -42,7 +42,7 @@ Moved = how far the picture changes (0 to 255) when that pass alone is off.
 | 2 noise | seen | 19.3 |
 | 3 bumps | seen | 6.0; last judge: weak |
 | 4 rough and shiny | seen | 4.4; last judge: weak |
-| 5 dark corners | seen | 5.3 |
+| 5 dark corners | seen | moved 5.3; joints, under figures |
 | 6 soft shadow | seen | 23.6; last judge: weak under the feet |
 | 7 light through thin things | not seen | 2.2; wings only |
 | 8 mirror | seen | 8.1; wet floor by the goal, last judge: weak |
