@@ -2,7 +2,7 @@
 Source files only; nothing built into games/. The old street stays the default. Wrecks changed in BOTH streets.
 
 1. **Faults that stay.** Three fresh judges, five moments of the same flight each: the new street won 0, then 2, then 2 of 5. Marks for the side they preferred: 3, 4, 4 (7 is needed). It loses at the start (black bridge), at the ring gate and in the harbour, each time with all three judges.
-2. **Foes: not "at least as easy to see".** By number they stand off more (table), but judge 3 found them easier in the old street in 4 of 4 pairs, because bright signs and girders stand around them. The number does not measure that.
+2. **Foes: not "at least as easy to see".** By number they stand off more (table), but judges 2 and 3 found them easier in the old street in 4 of 4 pairs, because bright signs and girders stand around them. The number does not measure that.
 3. **Wrecks: open.** They are solid pieces now, but no judge recognised a wing or a hull: fire and size hide them.
 4. **`qa/live-test.js` is not reliable.** "Same flight in both streets" failed in 3 of 4 runs on the state BEFORE this work; it passed in the last run on the final code. Cause not found.
 5. No real phone and no graphics card measured. The judges had no reference picture beside the pairs.
@@ -10,7 +10,7 @@ Source files only; nothing built into games/. The old street stays the default. 
 | judge | what was shown | new street better | foes easier in the new street |
 |---|---|---|---|
 | 1 | red only for the enemy, dark far air, brick | 0 of 5 | 0 of 4, one equal |
-| 2 | + dense traffic, lamps on the road, blur | 2 of 5 | 1 of 4 |
+| 2 | + dense traffic, lamps on the road, blur | 2 of 5 | 0 of 4 |
 | 3 (sides swapped) | + lit cars, light under bridges, calmer far signs | 2 of 5 | 0 of 4 |
 
 ## Numbers
