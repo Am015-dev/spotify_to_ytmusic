@@ -63,7 +63,7 @@ function aimBar() { var g = gd('bar'), menu = '<button type="button" class="ib" 
 function mid(r) { var t = E.T.rounds[r - 1].trophies; return (Math.min.apply(0, t) + Math.max.apply(0, t)) / 2; }
 function facts_() { var r = Math.min(7, S.scr === 'draft' ? S.G.round : secret() || !S.ready ? played_() + 1 : played_()); return { r: r, fin: !!final_(), fans: fans(worth(0)[0]), prize: prizes(r) }; }
 function draw(x) { if (!S) return; $('#title').hidden = true; $('#app').hidden = false; document.body.dataset.scr = S.scr; var m = /^(match|after|champ|rival)$/.test(S.scr); document.body.classList.toggle('lake', m); RCMatch.shown(S.scr === 'match' || S.scr === 'after');
-  ({ draft: dDraft, rival: dRival, match: RCMatch.draw, after: dAfter, cup: dCup, champ: dChamp })[S.scr](x); put('#aim', aimBar()); gd('draw'); }
+  ({ draft: dDraft, rival: dRival, match: RCMatch.draw, after: dAfter, cup: dCup, champ: dChamp })[S.scr](x); put('#aim', aimBar()); still(S.scr === 'after' || S.scr === 'match' && !!RCMatch.ask); gd('draw'); }
 function btn(a, t, cls, dis, small) { return '<button type="button" class="btn ' + (cls || '') + '" data-do="' + a + '"' + (dis ? ' disabled' : /\bgo\b/.test(cls || '') ? ' data-law="go"' : '') + '>' + (small ? '<b>' + t + '</b><small>' + small + '</small>' : t) + '</button>'; }
 
 function dDraft(x) { var G = S.G, d = me().d, D = group(me().deck), st = d.step, left = d.left, line, main = '', acts = '', then = null, glow = [], names = D.length;
@@ -154,6 +154,8 @@ function dChamp() { var G = S.G, c = G.champ, t = TM.get(S.ids[c]), ids = group(
 function fit() { var l = $('#line'); l.style.fontSize = ''; if (innerWidth >= 900) return; for (var s = parseFloat(getComputedStyle(l).fontSize); s > 15 && (l.scrollHeight > l.clientHeight + 1 || l.scrollWidth > l.clientWidth + 1); ) l.style.fontSize = --s + 'px'; }
 new MutationObserver(fit).observe($('#line'), { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class', 'hidden'] });
 
+// while a card asks and on the result the top bar is only a sign: what answers stands at the question (the standings stay in the menu)
+function still(b) { var e = $('#aim .ab'); if (e) e.disabled = b; }
 // ---------- touches ----------
 function read(i, note) { var w = $('#read'); w.innerHTML = '<div class="wb"><div class="slab big">' + A.slab(i, note || '', S && S.G.round) + '</div><p class="then">Read the card, then close it.</p><button type="button" class="btn go" data-shut="read">Close</button></div>'; w.hidden = false; w.querySelector('.btn').focus({ preventScroll: true }); }
 function click(e) { var b = e.target.closest('[data-do]'); if (!b || b.disabled || !S) return; var a = b.dataset.do, n = b.dataset.n, d = me().d, deck = function (n, f) { return me().deck.find(function (c) { return K[id(c)].name === n && (!f || f(c)); }); };
@@ -167,5 +169,5 @@ function click(e) { var b = e.target.closest('[data-do]'); if (!b || b.disabled 
   if (a === 'match') return kick(); if (a === 'skipfinal') { S.evi = 1e9; return onward(); } if (a === 'again') { var to = RCMatch.told().at - 1; S.auto = 1; S.scr = 'match'; draw(); return RCMatch.play(to); } if (a === 'onward') return onward(); if (a === 'next') return next();
   if (a === 'cup' || a === 'board') return RCTitle.win('The cup', '<p class="aimt">' + RCAim.say() + '</p>' + board(), 'wide'); if (a === 'menu') return RCTitle.menu(); if (a === 'title') return RCTitle.open(); if (a === 'new') return RCTitle.begin(); gd('tap', a); }
 function resume(o) { S = typeof o === 'string' ? load(o) : o || load(); if (!S) return false; if (S.scr === 'match') { draw(); RCMatch.play(S.evi); } else { draw(); if (S.scr === 'rival') { if (!S.ready) rivals(); else if (S.go) kick(); } } gd('resume'); return true; }
-return { facts: facts_, moved: moved, see: see, foe: foe, pump: pump, round: round, rivals: rivals, hold: hold, trophies: function (s) { return P_(s).won.length; }, start: start, resume: resume, saved: load, forget: forget, click: click, draw: draw, save: save, answer: answer, match: match, over: over, read: read, name: name, record: record, worth: worth, btn: btn, put: put, group: group, stop: function () { RCMatch.stop(); $('#app').hidden = true; }, get S() { return S; }, set S(v) { S = v; } };
+return { still: still, facts: facts_, moved: moved, see: see, foe: foe, pump: pump, round: round, rivals: rivals, hold: hold, trophies: function (s) { return P_(s).won.length; }, start: start, resume: resume, saved: load, forget: forget, click: click, draw: draw, save: save, answer: answer, match: match, over: over, read: read, name: name, record: record, worth: worth, btn: btn, put: put, group: group, stop: function () { RCMatch.stop(); $('#app').hidden = true; }, get S() { return S; }, set S(v) { S = v; } };
 })();
