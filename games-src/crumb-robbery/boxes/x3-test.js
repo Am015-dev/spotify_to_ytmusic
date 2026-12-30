@@ -14,4 +14,5 @@ t('corks on it lie in front; three stop its next plan', () => { const x = T3({ a
 t('it wins when richest and is no Top Popper', () => { const G = E.newGame({ seats: 3, seed: 3, boxes: ['x3'] }), i = G.x.npc.i; for (let k = 0; k < 5; k++) G.b[i].loot.push(G.tok.push({ k: 'tin', v: 1000, seen: [] }) - 1); G.b[i].corks = []; const S = E.score(G); is([S.winners, S.npcWins, S.npc.crumbs, S.seats.every(s => s.prize === 1000)], [[], true, 5500, true]); });
 t('one such raccoon at a time', () => { let x = 0; try { E.newGame({ seats: 3, boxes: ['x3', 'x3'] }); } catch (e) { x = 1; } is(x, 1); });
 t('200 games with random moves: no fault, it uses its cards', () => { const r = games('x3', 200); is([r.used > 1000, r.wins > 0], [true, true], JSON.stringify(r)); });
+t('computer players at every level finish their games with it', () => { const r = games('x3', 6, [3, 4], ['easy', 'normal', 'normal']); is(r.used > 20, true); });
 done();
