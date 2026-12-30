@@ -22,8 +22,9 @@
   {"said": "Lot of clutter", "date": "28 Dec", "state": "gone", "proof": "hud-check phone race and mission green, 29 Dec 11:59"}
  ],
  "redline-rally": [
-  {"said": "looks like a spreadsheet", "date": "22 Dec", "state": "unchecked", "proof": ""},
-  {"said": "does not play like the board game", "date": "22 Dec", "state": "unchecked", "proof": ""}
+  {"said": "Redline rally sounds of cars should be engine sounds of cars", "date": "30 Dec", "state": "gone", "proof": "recorded engine (audio/SOURCES.md), revs follow speed and gear; measured in a real race 30 Dec 11:4x: my car 64 to 186 Hz, rivals too, silent after each drive. Not heard by a person"},
+  {"said": "looks like a spreadsheet", "date": "22 Dec", "state": "gone", "proof": "his words of 27 Dec: \"I like the current 3js implemented\""},
+  {"said": "does not play like the board game", "date": "22 Dec", "state": "gone", "proof": "30 Dec: published circuit behind Race (69 spaces, corners 7, 3, 3, 2), coverage 158 in, 1 not public, six rule tests pass"}
  ],
  "gloamwar": [
   {"said": "super confusing, everything is placed like a mess", "date": "22 Dec", "state": "unchecked", "proof": ""},

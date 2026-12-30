@@ -27,20 +27,49 @@ function noise(dur, o) {
   g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(o.v || 0.2, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
   s.connect(fl); fl.connect(g); g.connect(SND.master); s.start(t, Math.random() * 0.5); s.stop(t + dur + 0.05);
 }
+/* ---- real engine (audio/SOURCES.md): two recorded loops, slow and fast running, brought to the same firing rate f (Hz), blended, driven a little hard so that a phone's small speaker has overtones to play ---- */
+var ENG = { raw: ['/*ENG_LOW*/', '/*ENG_HIGH*/'], hz: [42.9, 69.9], bufs: null, v: {} };
+function engBufs(c) {
+  if (ENG.bufs) return ENG.bufs; return ENG.bufs = ENG.raw.map(function (s) { var b = atob(s), n = b.length >> 1, u = c.createBuffer(1, n, 22050), d = u.getChannelData(0); for (var i = 0; i < n; i++) { var x = b.charCodeAt(2 * i) | b.charCodeAt(2 * i + 1) << 8; d[i] = (x > 32767 ? x - 65536 : x) / 32768; } return u; });
+}
+function engVoice(c) {
+  var v = { s: [], b: [], end: 0 }, sh = c.createWaveShaper(), cv = new Float32Array(1025), hp = c.createBiquadFilter(), pr = c.createBiquadFilter(); for (var i = 0; i < 1025; i++) { var x = i / 512 - 1; cv[i] = Math.tanh(4.5 * x + .5) - Math.tanh(.5); }
+  sh.curve = cv; v.drv = c.createGain(); v.lp = c.createBiquadFilter(); v.lp.type = 'lowpass'; hp.type = 'highpass'; hp.frequency.value = 110; pr.type = 'highshelf'; pr.frequency.value = 420; pr.gain.value = 13;   /* a phone plays nothing under 300 Hz */ v.g = c.createGain(); v.g.gain.value = 0;
+  engBufs(c).forEach(function (u, k) { var s = c.createBufferSource(), g = c.createGain(); s.buffer = u; s.loop = true; s.connect(g); g.connect(v.drv); s.start(c.currentTime, Math.random() * .5); v.s.push(s); v.b.push(g); });
+  v.drv.connect(sh); sh.connect(v.lp); v.lp.connect(hp); hp.connect(pr); pr.connect(v.g); v.g.connect(SND.master); return v;
+}
+function engSet(v, t, f, load, vol, k) {   /* f = firing rate, load 0 (foot off) to 1 (full gas), k = how fast it follows, s */
+  var hi = Math.max(0, Math.min(1, (f - 60) / 80)); v.s.forEach(function (s, i) { s.playbackRate.setTargetAtTime(f / ENG.hz[i], t, k); });
+  v.b[0].gain.setTargetAtTime(Math.sqrt(1 - hi), t, k); v.b[1].gain.setTargetAtTime(Math.sqrt(hi), t, k); v.drv.gain.setTargetAtTime(.35 + .65 * load, t, k); v.lp.frequency.setTargetAtTime(500 + f * 7 + 3200 * load, t, k); v.g.gain.setTargetAtTime(vol, t, k);
+}
+/* car i drives: call it in every picture. No picture for .3 s (left, tab hidden) = it falls silent by itself */
+function engRun(i, f, load, vol) {
+  try {
+    var c = SND.on && audioCtx(); if (!c || c.state !== 'running') return; var t = c.currentTime, v = ENG.v[i]; if (!v || v.end < t + .05) v = ENG.v[i] = engVoice(c);
+    v.g.gain.cancelScheduledValues(t); engSet(v, t, f, load, vol, .025); v.g.gain.setTargetAtTime(0, t + .3, .07); v.end = t + 1; v.s.forEach(function (s) { s.stop(v.end); });
+  } catch (e) { }
+}
+/* one push on the gas without driving: rows [second, firing rate, load, level] */
+function engRev(rows) { rows.forEach(function (r) { r[3] *= .72; }); var c = SND.ctx, v = engVoice(c), t = c.currentTime, l = rows[rows.length - 1][0]; rows.forEach(function (r) { engSet(v, t + r[0], r[1], r[2], r[3], .05); }); v.g.gain.setTargetAtTime(0, t + l, .08); v.s.forEach(function (s) { s.stop(t + l + .6); }); }
+/* the revs of a drive: x 0 to 1 = how much of it is over (it speeds up, then slows down), gear = the gear on the stick; up through the gears, back down with the revs jumping up */
+function engDrive(i, x, gear, fast, mine) {
+  var up = x < .5, sp = up ? 2 * x : 2 - 2 * x, n = Math.max(1, Math.min(4, gear || 1)), s = Math.min(sp * n, n - .001), r = s - Math.floor(s), lo = Math.floor(s) ? .45 : .12;
+  engRun(i, (48 + (lo + (1 - lo) * r) * (115 + 40 * fast + 12 * n)) * [1, .93, 1.07, .97, 1.12, .9, 1.04, 1.1][i % 8], up ? 1 : .22, (up ? .36 : .24) * (mine ? 1 : .55));
+}
 var SFX = {
   tap: function () { tone(660, 0.05, { type: 'square', v: 0.08 }); },
   gear: function () { noise(0.035, { f: 2600, q: 3, v: 0.3 }); tone(210, 0.05, { type: 'square', v: 0.12, to: 120 }); noise(0.045, { f: 1300, q: 3, v: 0.32, at: 0.09 }); tone(130, 0.08, { type: 'triangle', v: 0.25, to: 70, at: 0.09 }); },   /* out of one gate, into the next */
   cheer: function () { noise(1.5, { f: 900, fto: 1500, q: 0.7, v: 0.16 }); noise(1.2, { f: 2100, q: 1.2, v: 0.08, at: 0.12 }); [620, 760, 540].forEach(function (f, i) { tone(f, 0.5, { v: 0.018, to: f * 1.3, at: 0.1 + i * 0.13, a: 0.1 }); }); },
   gasp: function () { noise(0.55, { f: 700, fto: 1700, q: 1.6, v: 0.2 }); },
   card: function () { noise(0.06, { f: 3000, q: 2, v: 0.2 }); tone(880, 0.05, { type: 'triangle', v: 0.1 }); },
-  go: function () { tone(70, 0.55, { type: 'sawtooth', v: 0.18, to: 210 }); noise(0.5, { ft: 'lowpass', f: 300, fto: 1800, v: 0.1 }); },
-  burn: function () { noise(0.35, { f: 2500, fto: 500, q: 0.8, v: 0.25 }); tone(110, 0.3, { type: 'sawtooth', v: 0.15, to: 60 }); },
+  go: function () { engRev([[0, 50, .4, .3], [.06, 150, 1, .42], [.28, 85, .1, .25], [.5, 52, .1, .15]]); },
+  burn: function () { noise(0.35, { f: 2500, fto: 500, q: 0.8, v: 0.25 }); engRev([[0, 190, 1, .3], [.12, 120, .1, .2], [.25, 70, .1, .1]]); },
   clean: function () { tone(740, 0.08, { type: 'triangle', v: 0.1 }); tone(990, 0.1, { type: 'triangle', v: 0.1, at: 0.07 }); },
-  spin: function () { tone(1100, 0.7, { type: 'sawtooth', v: 0.14, to: 160 }); noise(0.7, { f: 3500, fto: 600, q: 3, v: 0.18 }); },
-  boost: function () { tone(300, 0.35, { type: 'sawtooth', v: 0.16, to: 1100 }); noise(0.3, { f: 800, fto: 4000, v: 0.14 }); },
+  spin: function () { engRev([[0, 210, 1, .35], [.25, 110, .1, .25], [.6, 50, .1, .12]]); noise(0.7, { f: 3500, fto: 600, q: 3, v: 0.18 }); },
+  boost: function () { engRev([[0, 110, 1, .4], [.08, 235, 1, .5], [.4, 180, .2, .3]]); noise(0.3, { f: 800, fto: 4000, v: 0.14 }); },
   beep: function () { tone(440, 0.18, { type: 'square', v: 0.12 }); },
-  lightsgo: function () { tone(880, 0.4, { type: 'square', v: 0.14 }); tone(70, 0.8, { type: 'sawtooth', v: 0.16, to: 260, at: 0.05 }); },
-  engine: function () { tone(85, 0.7, { type: 'sawtooth', v: 0.13, to: 240 }); tone(170, 0.6, { type: 'square', v: 0.04, to: 420 }); },
+  lightsgo: function () { tone(880, 0.4, { type: 'square', v: 0.14 }); engRev([[0, 60, 1, .4], [.05, 200, 1, .5], [.45, 110, 1, .5], [.5, 215, 1, .5], [.95, 120, .2, .3]]); },
+  engine: function () { engRev([[0, 60, 1, .35], [.06, 185, 1, .45], [.5, 80, .1, .25]]); },
   tick: function () { tone(1400, 0.02, { type: 'square', v: 0.03 }); },
   skid: function () { noise(0.9, { f: 4200, fto: 1400, q: 6, v: 0.22 }); tone(900, 0.6, { type: 'triangle', v: 0.06, to: 500 }); },
   slip: function () { noise(0.4, { f: 600, fto: 3500, q: 1.5, v: 0.2 }); },

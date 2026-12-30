@@ -7,6 +7,7 @@ Read this page and nothing else before work on these games. The four laws and CO
 |---|---|---|
 | "does not play like the board game, the rules do not apply well" (5 times no) | Play = the published circuit, length, order of the turn; inventions are named extras | rules-notes against the book, board and cards first |
 | "looks like a spreadsheet" | the world fills the screen; my mat, stick and cards lie in it | squint test |
+| "sounds of cars should be engine sounds of cars" (30 Dec) | a moving car sounds like its engine: recorded loop, revs follow speed and gear, never beeps; enough above 300 Hz for a phone | record the game's sound, look at the spectrum |
 | "design and gameplay is very confusing" | one line, one lit group, one event after the other | `scripts/measure-laws.js` |
 ## What makes this style fun
 I see the bend and the bill for it BEFORE I choose; risk is mine; everybody moves at once or fast; the last lap decides. For bets: who bets early earns more, and I see why the odds changed.

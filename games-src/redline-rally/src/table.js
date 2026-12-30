@@ -268,9 +268,10 @@ function follow(i) {   /* phone: the camera may not run ahead of my moving car *
 }
 /* the car drives along the road, one even move */
 function drive(i, to, ms) {
-  var v = UI.vis[i], from = v.p, l0 = v.lane || 0, l1 = laneFor(i, to), D = Math.abs(to - from); if (noAnim() || !D) { v.p = to; v.lane = l1; placeCar(i); ranks(); return Promise.resolve(); }
+  var v = UI.vis[i], from = v.p, l0 = v.lane || 0, l1 = laneFor(i, to), D = Math.abs(to - from); if (noAnim() || !D) { if (D) sfx('engine'); v.p = to; v.lane = l1; placeCar(i); ranks(); return Promise.resolve(); }
   v.dest = to; v.destLane = l1; return new Promise(function (res) { var x = 0, t = performance.now(), tick = 0; (function f() {
     var n = performance.now(), p0 = v.p, dt = n - t; x = Math.min(1, x + dt / (ms * paceK())); t = n; var e = x < .5 ? 2 * x * x : 1 - 2 * (1 - x) * (1 - x); v.p = from + (to - from) * e; v.lane = l0 + (l1 - l0) * Math.min(1, e * 1.5); if (dt > 0) v.spd = (v.p - p0) / dt;   /* spaces per ms: leaning, dust and exhaust follow it */
+    if (x < 1) engDrive(i, x, v.gear, Math.min(1, D / 14), i === UI.seat);
     if (Math.floor(e * D) > tick) { tick = Math.floor(e * D); if (i === UI.seat) sfx('tick'); }
     if (x >= 1) { v.p = to; v.lane = l1; v.spd = 0; delete v.dest; } placeCar(i, x < 1); ranks(); if (i === UI.seat) follow(i); if (x < 1) requestAnimationFrame(f); else res(); })(); });
 }

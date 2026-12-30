@@ -22,6 +22,8 @@ for f, p in SRC.items():
     if f == 'campaign-data.js': src = 'window.CAMPAIGN = ' + json.dumps(json.load(open(os.path.join(D, 'campaign.json'), encoding='utf-8')), separators=(',', ':'), ensure_ascii=False) + ';'
     if f == 'story-data.js': src = 'window.JSTORY = ' + json.dumps(json.load(open(os.path.join(D, 'journey-story.json'), encoding='utf-8')), separators=(',', ':'), ensure_ascii=False) + ';'
     body = body.replace(tag, '<script>\n' + src + '\n</script>')
+import base64 as _b
+for k, f in (('/*ENG_LOW*/', 'engine-low.wav'), ('/*ENG_HIGH*/', 'engine-high.wav')): assert k in body, k; body = body.replace(k, _b.b64encode(open(os.path.join(D, 'audio', f), 'rb').read()[44:]).decode())   # recorded engine, audio/SOURCES.md
 body = body.replace('</body>', '<script>\n' + rd(os.path.join(S, 'dev.js')) + '\n</script>\n<script>\n' + rd(os.path.join(SP, 'shell', 'gx-devreport.js')) + '\n</script>\n</body>', 1)   # dev bug notes: inert unless ?dev=1
 out = h + body
 import base64   # shelf menu faces (same block build-all injects; id gx-menu keeps it idempotent)
