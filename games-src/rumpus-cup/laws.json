@@ -1,32 +1,30 @@
 {
  "slug": "rumpus-cup",
- "commit": "dc1c2ffb",
+ "commit": "7f372e25",
  "eye": {
   "laptop": {
    "touches": 35,
-   "median": 340,
-   "far": 0,
-   "worst": 680,
+   "median": 343,
+   "far": 4,
+   "worst": 1117,
    "jumps": 60,
    "scrolled": 0
   },
   "phone": {
    "touches": 35,
-   "median": 171,
-   "far": 0,
-   "worst": 360,
-   "jumps": 59,
+   "median": 173,
+   "far": 3,
+   "worst": 393,
+   "jumps": 62,
    "scrolled": 0
   }
  },
  "next": {
   "pictures": 10,
-  "waits": 70,
-  "silent": 0,
-  "right": 10,
-  "who": "fresh helper, ten pictures only, 28 Dec, fourth round: 10 of 10, picture 02 (film moment) answered \"wait\" with a \"not sure\". Earlier rounds: 9 (joke frame had no sign to wait), 10 (older pictures), 9 (attack line did not say turn)"
+  "waits": 71,
+  "silent": 7
  },
- "emptyTouch": 25.7,
+ "emptyTouch": 19.7,
  "random": {
   "games": 40,
   "unfinished": 0,
@@ -37,11 +35,11 @@
   "decisions": 1690
  },
  "own": {
-  "commit": "2d72b2df",
+  "commit": "dc1c2ffb",
   "eye": {
    "laptop": {
     "touches": 35,
-    "median": 329,
+    "median": 340,
     "far": 0,
     "worst": 680,
     "jumps": 60,
@@ -49,10 +47,10 @@
    },
    "phone": {
     "touches": 35,
-    "median": 142,
+    "median": 171,
     "far": 0,
-    "worst": 337,
-    "jumps": 61,
+    "worst": 360,
+    "jumps": 59,
     "scrolled": 0
    }
   },
@@ -61,9 +59,9 @@
    "waits": 70,
    "silent": 0,
    "right": 10,
-   "who": "fresh helper, ten pictures only, 28 Dec, second round; first round 9 of 10, the film moment with a joke had no sign to wait"
+   "who": "fresh helper, ten pictures only, 28 Dec, fourth round: 10 of 10, picture 02 (film moment) answered \"wait\" with a \"not sure\". Earlier rounds: 9 (joke frame had no sign to wait), 10 (older pictures), 9 (attack line did not say turn)"
   },
-  "emptyTouch": 27.1,
+  "emptyTouch": 25.7,
   "random": {
    "games": 40,
    "unfinished": 0,
