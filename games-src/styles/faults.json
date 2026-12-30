@@ -41,10 +41,10 @@
   {"said": "not much variety, poor narrative", "date": "22 Dec", "state": "unchecked", "proof": ""}
  ],
  "shipwreck-isle": [
-  {"said": "planning and scenario confusing", "date": "22 Dec", "state": "unchecked", "proof": ""}
+  {"said": "planning and scenario confusing", "date": "22 Dec", "state": "gone", "proof": "live page 30 Dec 12:39: 11 of 11 closed places say why; start card says goal, days, how all lose (day 1 only)"}
  ],
  "vinegrave": [
-  {"said": "just tap anywhere, there is no aim", "date": "22 Dec", "state": "unchecked", "proof": ""}
+  {"said": "just tap anywhere, there is no aim", "date": "22 Dec", "state": "gone", "proof": "live page 30 Dec 12:38: three goals with points and price on turn 1; random taps win 0 of 40 on Normal, always the hint 49 %"}
  ],
  "vale-of-banners": [
   {"said": "very confusing and very boring", "date": "22 Dec", "state": "unchecked", "proof": ""}
@@ -53,22 +53,22 @@
   {"said": "one step actions make the user annoyed", "date": "22 Dec", "state": "unchecked", "proof": ""}
  ],
  "onyx-atelier": [
-  {"said": "rival takes a favour and it is not shown", "date": "22 Dec", "state": "unchecked", "proof": ""}
+  {"said": "rival takes a favour and it is not shown", "date": "22 Dec", "state": "gone", "proof": "live page 30 Dec 12:41: line, flying scroll and count; scene oa-rival-gets-favour"}
  ],
  "perch-and-plume": [
   {"said": "very difficult to follow, very badly placed", "date": "22 Dec", "state": "unchecked", "proof": ""}
  ],
  "sands-of-qamar": [
-  {"said": "djinns, market and bids not accessible", "date": "22 Dec", "state": "unchecked", "proof": ""}
+  {"said": "djinns, market and bids not accessible", "date": "22 Dec", "state": "gone", "proof": "live page 30 Dec 12:38: all three on the table on the laptop, one touch away on the phone; sq-board, sq-zoom"}
  ],
  "doorkick-dungeon": [
-  {"said": "I do not see many new cards in play", "date": "22 Dec", "state": "unchecked", "proof": ""}
+  {"said": "I do not see many new cards in play", "date": "22 Dec", "state": "gone", "proof": "live page 30 Dec 12:42: at least 3 new cards in my first 8 in 30 deals; all 9 boxes on; not in the first game (base box, by design)"}
  ],
  "crown-city-smash": [
   {"said": "log, how to play and menu are unreadable", "date": "22 Dec", "state": "unchecked", "proof": ""}
  ],
  "eternal-decks": [
-  {"said": "sleepers cannot be tapped, rules not the real game", "date": "22 Dec", "state": "unchecked", "proof": ""}
+  {"said": "sleepers cannot be tapped, rules not the real game", "date": "22 Dec", "state": "gone", "proof": "live page 30 Dec 12:43: each opens by touch, ed-first-2, ed-wake, ed-info; 238 rule checks, 11 of 11 rules"}
  ],
  "wildhaven": [
   {"said": "use the drawn animal style everywhere", "date": "22 Dec", "state": "unchecked", "proof": ""}
@@ -77,9 +77,9 @@
   {"said": "no story telling, the map is ugly", "date": "22 Dec", "state": "unchecked", "proof": ""}
  ],
  "rumpus-cup": [
-  {"said": "Rumpus game is unplayable gamer does nothing", "date": "30 Dec", "state": "open", "proof": ""},
-  {"said": "what is the aim of this game ???", "date": "30 Dec", "state": "open", "proof": ""},
-  {"said": "Make it more fun it does not look like the real game", "date": "30 Dec", "state": "open", "proof": ""},
+  {"said": "Rumpus game is unplayable gamer does nothing", "date": "30 Dec", "state": "open", "proof": "sources 30 Dec 12:29, not online: 33 to 35 touches a minute in a match (online 1 to 3); two judges still: in the fight only Turn"},
+  {"said": "what is the aim of this game ???", "date": "30 Dec", "state": "open", "proof": "sources 30 Dec 12:29, not online: two fresh judges of two named the aim rightly"},
+  {"said": "Make it more fun it does not look like the real game", "date": "30 Dec", "state": "open", "proof": "sources 30 Dec 12:32, not online: two fresh judges call every match picture a card game on a table; choosing half; fun: one or two more rounds, seven not sure"},
   {"said": "ai sloppy, like a recording", "date": "28 Dec", "state": "unchecked", "proof": ""}
  ],
  "crumb-robbery": [
@@ -94,6 +94,6 @@
   {"said": "I see no journey with difficulty increase gradually", "date": "30 Dec", "state": "open", "proof": ""}
  ],
  "dome-sweet-dome": [
-  {"said": "Very bad not readable at all (end screen on his phone)", "date": "30 Dec", "state": "open", "proof": ""}
+  {"said": "Very bad not readable at all (end screen on his phone)", "date": "30 Dec", "state": "gone", "proof": "sources 30 Dec 12:44, NOT online yet: qa/readable.cjs 238 faults online, 0 now, worst contrast on the end board 3.5 before, 8.9 now; doubled letters: both suspected causes removed, his phone must confirm"}
  ]
 }

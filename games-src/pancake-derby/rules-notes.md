@@ -2,6 +2,9 @@
 Five pancakes on thin legs race once round a breakfast table and land on each other's backs. Two waffles run the wrong way. Nobody owns a pancake: you bet on them. Most coins at the end wins.
 Sources: the rule book (6 pages, all read), pictures of the board, tickets, cards, dice; a second copy's pictures agree. OURS = the book is silent and we chose.
 
+## Which edition, and the boxes (checked again 30 Dec)
+We play the newer edition (2018): its rule book, 6 pages, read in full, pictures too. The older edition has no waffles and three tickets a pancake; its one big extra box (8 pages, read in full) has four parts. Offered: the camera and the bets on a place, on in Play, switched off under Boxes. The longer track, two more seats and the small promo figure are not built (coverage.json). Table of every paragraph: proof/rules-check/REPORT.md.
+
 ## What Play starts
 4 seats: you and 3 rivals, the whole game, no part left out. The box is for 3 to 8 seats (shop and database entries; the rule book names no range, only 8 sets of cards); empty chairs are filled by rivals.
 
