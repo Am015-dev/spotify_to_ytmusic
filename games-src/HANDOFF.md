@@ -5,7 +5,7 @@
 Then one short message to the owner: you have taken over, what is online, what waits for his word. Start NO worker before he names a fault or a game.
 
 ## The owner's orders that hold now
-- Cost first (29 Dec): rule 6.16. At most 3 workers, one game at a time, two rounds, then he plays. No night rounds, no timers that start work. More than 3 workers or about $50: number and price in one line, wait for yes.
+- Cost first (29 Dec): rule 6.16. At most 3 workers, one game at a time, two rounds, then he plays. No night rounds, no timers that start work. More than 3 workers or about $50: number and price in one line, wait for yes. **30 Dec 12:28: "Ignore the costs I have limit of 54% usage so go on": the dollar stop is lifted for the jobs in the list below, both journeys included, no price questions; he named no new number of workers, so 3 stays. The usage meter cannot be seen from here.**
 - "Publish, not that extensive testing"; no praise, faults first, short plain English, links. A finished better version: ask for his yes in the chat the same hour.
 - Real games, not films. Scans (CC0, MIT) and Blender by script are allowed. Contents of cards and rules never made up; own drawings and words are fine if the action stays the same.
 - GTA-like looks are the goal he names; look judges gave 3 to 5 of 10 after many rounds. Do not start look rounds by yourself.
