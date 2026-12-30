@@ -48,7 +48,7 @@ img{display:block;pointer-events:none}[hidden]{display:none!important}
 #pSurge{position:absolute;display:flex}
 /* the pack: things, not lines */
 #pack,.pack{position:absolute}.pack{position:relative}.pk,.lip{width:100%}.lip{position:absolute;inset:0;z-index:3}.lip.top{z-index:5}
-.it{position:absolute;width:31%;aspect-ratio:1;translate:-50% 0;rotate:var(--r);z-index:2;transition:transform .25s var(--ease);touch-action:none}.it.low{width:25%;z-index:4}.it img{width:100%;filter:drop-shadow(0 4px 4px rgba(10,5,20,.5))}.it:hover,.it.sel{transform:translateY(-22%) scale(1.14);z-index:6}.it.can img{filter:drop-shadow(0 0 5px #ffe08a) drop-shadow(0 0 12px rgba(255,179,71,.9))}.it.used img{filter:grayscale(.9) brightness(.6)}
+.it{position:absolute;width:31%;aspect-ratio:1;translate:-50% 0;rotate:var(--r);z-index:2;transition:transform .25s var(--ease);touch-action:none}.it.low{width:25%;z-index:6}.it img{width:100%;filter:drop-shadow(0 4px 4px rgba(10,5,20,.5))}.it:hover,.it.sel{transform:translateY(-22%) scale(1.14);z-index:6}.it.can img{filter:drop-shadow(0 0 5px #ffe08a) drop-shadow(0 0 12px rgba(255,179,71,.9))}.it.used img{filter:grayscale(.9) brightness(.6)}
 .flying{position:fixed;left:0;top:0;z-index:90;pointer-events:none}.flying img{width:100%;filter:drop-shadow(0 12px 12px rgba(5,3,20,.6))}.dragging .mate,.dragging .port{filter:drop-shadow(0 0 14px rgba(255,200,100,.9))}
 /* my cards: a fan */
 .card{position:absolute;width:min(var(--st),(100% - var(--w))/var(--n));height:var(--ch);left:calc(50% - var(--w)/2 + var(--i)*min(var(--st),(100% - var(--w))/var(--n)));bottom:0;perspective:900px;--low:var(--lie)}

@@ -71,6 +71,11 @@
       { kind: 'eq', name: 'winner total', a: function () { return GXS.num('#result .hbig b'); }, b: function () { return Math.max.apply(null, G.final.map(function (x) { return x.total; })); } }]
   });
   GXS.add({
+    id: 'pp-rival', name: 'After the rival\'s turn', ask: 'Do you know what Fern just did?', seed: 5, ls: NOTIPS, when: booted,
+    setup: function () { begin(5); UI.fast = false; G.cur = 1; UI.turnKey = -1; pump(); return GXS.wait(function () { return G.cur === 0 && !UI.busy && !UI.rvOn; }, 20000); },
+    checks: [{ kind: 'fn', name: 'the rival\'s move stays in sight', fn: function () { return /Fern (uses|plays)/.test(document.querySelector(isPhone() ? '#line .lt' : '#rvline').textContent) || document.querySelector('#line .lt').textContent; } }]
+  });
+  GXS.add({
     id: 'pp-story', name: 'Story map opens', ask: 'Does the story map show 3 acts?', seed: 2, when: booted,
     setup: function () { showTitle(); openStory(); return GXS.wait(function () { return document.querySelector('.gxc'); }); },
     checks: [{ kind: 'visible', sel: '.gxc', name: 'story map' }, { kind: 'fn', name: 'fifteen stops', fn: function () { return window.CAMPAIGN.chapters.length === 15 || 'n=' + window.CAMPAIGN.chapters.length; } }]

@@ -68,6 +68,10 @@ Things and rules: how many are in with the published number and function. A box 
 | cauldron-fair | The Hedge Aunts | 17 of 17 | 29 of 29 | 0 | 0 | 0 | 0 | complete |
 | cauldron-fair | The Night Distillers | 9 of 10 | 18 of 18 | 0 | 1 | 0 | 0 | incomplete |
 | clockwork-cadets | The box | 14 of 16 | 48 of 48 | 0 | 0 | 0 | 2 | incomplete |
+| crumb-robbery | The base game | 14 of 15 | 11 of 11 | 0 | 0 | 0 | 0 | complete |
+| crumb-robbery | First extra box | 0 of 9 | 0 of 0 | 0 | 0 | 0 | 0 | not started |
+| crumb-robbery | Second extra box | 0 of 16 | 0 of 0 | 0 | 0 | 0 | 0 | not started |
+| dome-sweet-dome | The base game | 10 of 10 | 13 of 13 | 0 | 0 | 0 | 0 | complete |
 | emberclimb | The base game | 56 of 59 | 127 of 131 | 0 | 6 | 0 | 1 | incomplete |
 | emberclimb | Crowdfunding extras | 1 of 9 | 1 of 2 | 0 | 7 | 0 | 2 | incomplete |
 | emberclimb | The bosses' climb | 0 of 9 | 3 of 10 | 0 | 7 | 0 | 9 | incomplete |
@@ -176,6 +180,12 @@ Things and rules: how many are in with the published number and function. A box 
 | onyx-atelier | The base game | 29 of 29 | 52 of 53 | 0 | 1 | 0 | 0 | incomplete |
 | onyx-atelier | Alternate patron pictures (early-order extra) | 1 of 1 | 1 of 1 | 0 | 0 | 0 | 0 | complete |
 | onyx-atelier | The Glassworks | 24 of 24 | 36 of 38 | 0 | 0 | 0 | 2 | incomplete |
+| pancake-derby | The base game | 13 of 13 | 21 of 21 | 0 | 0 | 0 | 0 | complete |
+| pancake-derby | The camera | 2 of 2 | 7 of 7 | 0 | 0 | 0 | 0 | complete |
+| pancake-derby | Bets on a place | 2 of 2 | 5 of 5 | 0 | 0 | 0 | 0 | complete |
+| pancake-derby | The longer track | 0 of 4 | 0 of 2 | 0 | 0 | 6 | 0 | not started |
+| pancake-derby | Two more seats and copy partners | 0 of 3 | 1 of 2 | 1 | 0 | 3 | 0 | incomplete |
+| pancake-derby | The stray (small promo, black figure) | 0 of 1 | 0 of 1 | 0 | 0 | 1 | 1 | not started |
 | perch-and-plume | The base game | 59 of 65 | 41 of 42 | 0 | 7 | 0 | 0 | incomplete |
 | perch-and-plume | Old World birds | 13 of 18 | 31 of 31 | 0 | 5 | 0 | 0 | incomplete |
 | perch-and-plume | Southern Isles | 14 of 18 | 35 of 36 | 1 | 4 | 0 | 0 | incomplete |
@@ -195,6 +205,7 @@ Things and rules: how many are in with the published number and function. A box 
 | redline-rally | The gravel box | 13 of 13 | 14 of 14 | 0 | 0 | 0 | 0 | complete |
 | redline-rally | The rivals box | 4 of 4 | 7 of 7 | 0 | 0 | 0 | 0 | complete |
 | redline-rally | Promo circuits and cards | 0 of 1 | 0 of 0 | 0 | 0 | 0 | 1 | not started |
+| rumpus-cup | The base game | 15 of 15 | 20 of 21 | 0 | 1 | 0 | 0 | incomplete |
 | short-fuse | The base game | 97 of 101 | 34 of 41 | 0 | 11 | 0 | 0 | incomplete |
 | short-fuse | Extra job A: marked reds (job 67) | 2 of 2 | 5 of 5 | 0 | 0 | 0 | 0 | complete |
 | short-fuse | Three pencil jobs (68-70) | 5 of 5 | 13 of 13 | 0 | 0 | 0 | 0 | complete |
