@@ -98,16 +98,25 @@
 | The new raccoon | adds: climbs slantwise, not out of the cell; may join the base game as a seventh | in | boxes/x2-test.js: Skitter climbs; Skitter alone |
 | With the first box | combination: he gets a riding card, starts in the engine, takes no guest, the goose does not touch him | in | boxes/x2-test.js: with the coach box ... (2 tests) |
 
-### Run by the game: the charmer (2018, none): not started
+### Velvet, the charmer (2018, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Plan cards | 8 | 0 | missing: not built | BOOK |
-| Jewels | 7 | 0 | missing: not built | BOOK |
+| Plan cards | 8 | 8 | in | BOOK |
+| Jewels | 7 | 7 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| One raccoon is played by the game from its own card pile | adds: adds; base game only, never with another box: draws the others toward itself; takes jewels first; hits everybody there; may stay with the Inspector; is not arrested | missing |  |
+| Set-up | adds: sits to the first player's right; a jewel for its bag, one in every car; base box only | in | boxes/x3-test.js: set-up |
+| Planning | adds: its turn: the top card of its own pile, nobody chooses | in | boxes/x3-test.js: first player's right |
+| Move | adds: towards most jewels on the floor, front on a tie | in: the sheet gives no distance: one car inside, up to three on a roof, as for any raccoon | boxes/x3-test.js: walks / roof |
+| Punch | adds: hits everybody there, loot order jewel, tin, bag, pushed to the tail | in | boxes/x3-test.js: punch |
+| Robbery | adds: jewel first, then tin, then bag | in | boxes/x3-test.js: takes jewels first |
+| Charm | adds: everybody one step towards it | in | boxes/x3-test.js: charm |
+| Theft | adds: one jewel from every raccoon there | in | boxes/x3-test.js: theft |
+| Inspector | adds: stays with him, no ticket, no flight | in | boxes/x3-test.js: stays with |
+| Corks on it | adds: lie in front; three or more cancel its next card | in | boxes/x3-test.js: corks on it |
+| End | adds: no Top Popper; wins if richest | in | boxes/x3-test.js: wins when richest |
 
 ### Run by the game: the archer (2018, none): not started
 
