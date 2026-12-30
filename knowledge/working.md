@@ -33,7 +33,7 @@ Owner: "excessively testing the same things is not allowed, it's a waste of time
 | A check was red before your work | write it down as known; do not rebuild the old version to prove it |
 
 - A test must fail when the game did not load; see it fail once (playbook 1.5: 28 of 28 passed on blank pages).
-- Play by code at machine speed: `games-src/scripts/quick-shots.js` sends taps to the real buttons (finds covered or dead ones) and takes pictures; no sleeps (owner 28 Dec). The engine alone is not enough (M12b: 77 % won in simulation, the phone stood still after one fight).
+- **Never play a game through on the page, also not by robot** (owner, 30 Dec): scenes `?scn=`, rules without a page. All of it: [Testing](testing.md).
 - Done = the independent audit `games-src/scripts/ui-audit.spec.js` passes, not the helper's word (`CLAUDE.md`).
 - A red gate: no worse than before, push and list it; worse, `games-src/scripts/save-work.sh <slug> "<what fails>"`.
 

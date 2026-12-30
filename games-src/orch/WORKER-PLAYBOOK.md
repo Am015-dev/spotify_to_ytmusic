@@ -1,8 +1,8 @@
 # The playbook for EVERY worker (one page; binding; owner 29 Dec 00:21: "tell all the workers to follow the playbook")
 
 **PUBLISH, DO NOT TEST LONG (owner, 29 Dec 02:17: "you must publish, not that extensive testing, and no need to play like human but in extreme fast mode"). Overrules older briefs and M50:**
-- Play only by robot at machine speed: the rules stepped without drawing, or drawing every 50th step; a whole game in seconds, one check run under a minute. Never real time, never waiting for animations.
-- One check before publishing: page opens on the phone size, first screen to first action to end by robot, no error, nothing missing or covered. Then publish. No judge has to give 7 before a page goes online; judges only say what comes next.
+- **NEVER PLAY A GAME THROUGH ON THE PAGE, not by hand, not by robot (owner, 30 Dec: "wtf playing the game ?"; playbook 6.17, how: `knowledge/testing.md`). Overrules every brief that says "play", "robot to the end", "by taps to the end".** Rules: without a page, state built by hand, one move, compare. Screen: prepared scenes `?scn=<id>` in `src/scn.js`, one touch each. Fewer than 8 scenes: write them first.
+- One check before publishing: the game's scenes at phone size, no error, nothing missing or covered. Then publish. No judge has to give 7 before a page goes online; judges only say what comes next.
 - A step that is better than what is online goes online the same half hour; the rest goes on behind it.
 
 **JUDGES ARE A TO-DO LIST (owner, 29 Dec 02:51). Overrules "three rounds, then stop" everywhere:** each fault a judge names is a numbered line; repair, show the moment to a fresh judge, tick. Same way failed twice = another way. What stays open at the end goes into `OPEN.md` beside the report.

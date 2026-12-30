@@ -1,6 +1,6 @@
 # [NIGHTRUN] ON FOOT 4: the punch, the man who is hit, the turn
 BINDING, read first: games-src/orch/WORKER-PLAYBOOK.md and games-src/styles/street-fight.md. THE FOUR LAWS and THE MISTAKES in PLAYBOOK-MISTAKES.md. Skills karpathy-guidelines, ponytail, game-look, i-have-adhd. Model: OPUS (failed before).
-SPEED: machine speed only, `scripts/turbo.js` and the game's own robots; no `waitForTimeout` over 300 ms; a run under a minute.
+SPEED: machine speed only, `scripts/turbo.js` and the game's own robots; no `waitForTimeout` over 300 ms; a run under a minute. No stage is played through while working (playbook 6.17, `knowledge/testing.md`): stage, second and seed set directly, the simulation stepped without drawing; the stage robots run ONCE, at the end.
 Owner, 29 Dec: "The on foot is horrible they move like macaroni (before: spaghetti, walks like an idiot)".
 Jobs before you: `orch/briefs/foot-hits-3.md`, `foot-body-2.md`; read the newest report and OPEN of each under `nightrun/proof/`. Independent judge: run 7 yes; turn 6, punch 5, man hit 5, shield man hit 5: feet in the air in the punch, the gunman sways in one pose, the struck man spreads his arms.
 Movement comes from recorded movement only (M42; CC0 or MIT, SOURCES.md), never from invented curves. ANOTHER WAY than before: feet are pinned to the ground by the leg bones while the recording says contact; blow and fall are ONE pair of recordings that start at the moment of touch; no blending of two whole bodies over more than 0.12 s.

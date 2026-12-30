@@ -1,6 +1,6 @@
 # [NIGHTRUN] FOES FLY 4: no wobble, no flip, every one comes from somewhere and goes somewhere
 BINDING, read first: games-src/orch/WORKER-PLAYBOOK.md and games-src/styles/flight.md. THE FOUR LAWS and THE MISTAKES in PLAYBOOK-MISTAKES.md. Skills karpathy-guidelines, ponytail, game-look, i-have-adhd. Model: OPUS (failed before).
-SPEED: machine speed only, `scripts/turbo.js` and the game's own robots; no `waitForTimeout` over 300 ms; a run under a minute.
+SPEED: machine speed only, `scripts/turbo.js` and the game's own robots; no `waitForTimeout` over 300 ms; a run under a minute. No stage is played through while working (playbook 6.17, `knowledge/testing.md`): stage, second and seed set directly, the simulation stepped without drawing; the stage robots run ONCE, at the end.
 Owner, 29 Dec: "Enemies ship fly like idiots". Three jobs before you; read only `nightrun/proof/flight-foes-3/OPEN.md` and REPORT-3.md. The version online has their work.
 What the independent judge still saw: the rear ship wobbles on the spot; the pull-up is a flip. Points 1 to 6 of OPEN.md, worst first. The old way was numbers in single forms; ANOTHER WAY: every foe follows ONE path drawn before it starts (enter, pass or attack, leave), speed never zero, nose along the path, bank from its curve, limits on turn and pitch a second that no form can break; a check at machine speed measures these limits for every foe of all 15 stages.
 Files: events.js, forms.js, avenue-game.js (flying only). Not the drawing of shots and ships: another worker has them.

@@ -10,7 +10,8 @@ One folder, plain text, one page a topic. Open it in Obsidian as a vault, or rea
 | make it readable and easy on a phone | [Phone and screens](screens.md) |
 | get rules, cards and balance right | [Rules and balance](rules.md) |
 | move, hit, sound: how play feels | [Feel](feel.md) |
-| publish, test, run many helpers | [Working](working.md) |
+| **test anything (never play it through)** | [Testing](testing.md) |
+| publish, run many helpers | [Working](working.md) |
 | Work alone for hours, judge look and feel | [autonomous.md](autonomous.md), [JUDGE.md](../games-src/JUDGE.md) |
 | know where a game stands and what the owner said about it | [Games](games/README.md) |
 | see where an idea came from | [Sources](sources/README.md) |

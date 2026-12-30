@@ -99,6 +99,7 @@ reviews while assistants, free actions and an aim were missing. Work in the orde
 | M68 | 29 Dec 13:42: "No you have to use judge and you do the work". After two rounds not passed the coordinator wanted to hand him a test page so that HE decides | He is not the tester. A fresh judge decides on strips, without our reports; what the judge names is the next job. He gets a game when the judge says yes, or one line why it is stuck. This replaces "two rounds, then he plays" (6.16.3) for a fault he named himself: three rounds with a judge, each another way; the cap on workers and dollars stays |
 | M69 | 30 Dec 11:58: "You are not following the playbook you are wasting tokens and time doing what playing like a human ???" True: the coordinator's own throwaway scripts waited 7 to 18 s a run in real time, four new jobs did not name turbo.js, he tested by hand what workers should do, and his chat stood at 765,000 tokens (34 dollars by itself, never told to the owner) | playbook-check.py refuses a job without the speed line. The coordinator runs no games. His own cost stands in every cost line. At 150,000 tokens he writes HANDOFF.md and a fresh session goes on, without being asked |
 | M70 | 30 Dec 12:26: "You took over and my request on crump you ignored"; then: "You must always read the playbook". The new coordinator had read only M50 to M69, as the handoff told it, and never read the handoff again after 12:02, so it missed his order of 12:20 and asked him about Nightrun after his yes | The whole short version (FOUR LAWS, all MISTAKES, BEFORE I ANSWER, THE GATES, 6.) is read at every start, and the chapter of the job (tutorial: 2) before a brief is written. After taking over: `git fetch` and HANDOFF.md again before EVERY answer until the old chat is silent; his orders of the last hour are listed in the first message |
+| M71 | 30 Dec 12:29: "wtf playing the game ? Look up in the web how other projects do it". The rule said "play by robot, fast"; so every job still ordered whole games by taps, a robot instead of a human. `?scn=` (jump to the moment) was there, two games at work had 2 scenes each | 6.17: nobody plays a game through on the page, no human, no robot. knowledge/testing.md |
 
 ## BEFORE I ANSWER (22 Dec; for the coordinator and every worker report)
 One cause behind all false answers: an old note was repeated as if it had just been checked. So:
@@ -460,6 +461,16 @@ stops after 2 h or a restart, check it before asking the owner to test; deploys:
 - **Known red:** a check that was red before the work is written down once as known; nobody builds the old version again to prove it.
 - **A test failed once for time or load:** run that ONE test again alone, one time. Not the set.
 - Before any run that takes over a minute: what will I do differently if it is red, and is the answer already written somewhere? If nothing, or yes: no run.
+
+### 6.17 Tests never play the game (owner, 30 Dec; beats every older line here and in every brief that says "play", "robot to the end", "by taps to the end", "three rounds played", also in 2, 6.2, 6.3, 6.13 and the gates B, E, F)
+All of it, with sources: `knowledge/testing.md`.
+1. **Rules:** without a page. Build the state, call one move, compare the whole new state. Whole games only here: random legal moves and computer players, seeds written down, fixed truths checked after each move.
+2. **Screen:** scenes, `?scn=<id>` in `src/scn.js`, built directly, ONE touch, number on the screen = engine. Never click a way to a moment.
+3. **"Does it run to the end?"** = one scene just before every step of the turn, end of round, last move, won, lost: each opens the next step. Plus the same ten moves by seed in page and engine, compared.
+4. **No sleep**: wait for a condition or push the clock (`turbo.js`).
+5. **Fault:** first a scene or rules test that is red, then the repair.
+6. A game at work with fewer than 8 scenes: scenes first, about 5 minutes each. Judges and the coordinator look at pictures of scenes.
+7. Nightrun and Overdrive: scene = stage, second, seed. Their stage robots step the simulation without drawing, once before publishing (M64), never while working.
 
 ### 6.14 The coordinator's round (28 Dec; replaces every other rule about checks)
 At most 10 minutes apart while a job runs, at most 5 minutes long, always in this order:
