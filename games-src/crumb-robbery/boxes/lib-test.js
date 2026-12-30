@@ -4,7 +4,7 @@ const t = (n, f) => { try { f(); ok++; } catch (e) { bad++; console.log('FAILED'
 function table(box, o) {
   const names = Object.keys(o.at), G = E.newGame({ seats: names.length, who: names, seed: 5, cars: ['parlour', 'fruit', 'dining', 'coats', 'tea', 'mail'].slice(0, E.T.carsFor[names.length]), boxes: [box], rounds: ['s-tunnels', 's-tunnels', 's-tunnels', 's-tunnels', 'e-tip'] });
   const x = G.x.npc, i = x.i; G.train.forEach(c => { c.in = []; c.on = []; }); G.insp = o.insp ?? 0;
-  const make = q => { const [k, v] = q.split(':'); return G.tok.push({ k, v: +v || { bag: 250, cherry: 500, tin: 1000 }[k] || 0, seen: [] }) - 1; };
+  const make = q => { const [k, v] = q.split(':'); return G.tok.push({ k, v: +v || { bag: 250, cherry: 500, tin: 1000, out: 500 }[k] || 0, seen: [] }) - 1; };
   names.forEach((w, j) => { const b = G.b[j]; [b.car, b.roof] = [o.at[w][0], !!o.at[w][1]]; b.loot = ((o.loot || {})[w] || []).map(make); });
   [G.b[i].car, G.b[i].roof] = [o.me[0], !!o.me[1]]; if (o.mine) G.b[i].loot = o.mine.map(make);
   for (const k in o.floor || {}) G.train[parseInt(k)][k.endsWith('R') ? 'on' : 'in'] = o.floor[k].map(make);
