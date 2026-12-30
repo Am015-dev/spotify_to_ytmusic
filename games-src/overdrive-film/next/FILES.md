@@ -33,6 +33,7 @@ Split 29 Dec: the old 45-race-town.js (121 KB) is now two files; they share name
 | 46-hud.js | 19 | AT MOST THREE THINGS on the screen beside the buttons: place, speed with boost, ONE line of news at the upper edge |
 | 47-feel.js | 42 | FEEL: every thing the car does or touches is felt differently, in picture, sound and speed; the first ten seconds of a race have one great moment; rivals can be pushed off and make mistakes  |
 | 47-pays.js | 7 | PAYS: inside line, slipstream, box and hits pay a push or a boost and say so; the one-line hints of the first race. `?pays=0` = without it |
+| 47-tricks.js | 8 | TRICKS: BOOST at the top of a jump = push on landing; three plates in each side road. `?trick=0` = without it |
 | 48-race-tidy.js | 4 | RACE TIDY: no text over another text, a button or a card |
 | 50-cars.js | 29 | CARS: every car, traffic car and boat of the game in real plastic |
 | 52-real-cars.js | 22 | REAL CARS: my car, rivals, traffic as real toy bricks photographed as if they were large |
@@ -71,3 +72,5 @@ Tools: fun-skill.cjs (what each skill is worth in seconds a lap), fun-where.cjs 
 Checks of the way in the city: `way-check.cjs` (all pointers agree, way back, name plate), `sign-check.cjs` (place signs over the goal), `way-shoot.cjs` (pictures; one page per process, three at a time at most).
 
 Checks of 30 Dec: `gold-check.cjs` (studs taken and held in a race), `grid-check.cjs` (speed lost to blows in the first four seconds).
+
+Check of fun 3: `fun3-check.cjs start,boost,trick,cut <tracks> <seeds>` (red before, green after; `PAGE_DIR` = older build).

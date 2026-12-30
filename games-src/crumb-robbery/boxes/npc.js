@@ -41,17 +41,17 @@
     }
   }
 
-  // def: {id, name, fig (its own figure, else one nobody plays), about, cards: [[own, how many, base kind for its picture]], bags (start bags of 250), play(G,i,own), bonus(G,i)->crumbs, win(G,res), ...hooks}
+  // def: {id, fig (a figure of its own; without it one of the six nobody plays), name, about, cards: [[own, how many, base kind for its picture]], bags (start bags of 250), play(G,i,own), bonus(G,i)->crumbs, win(G,res), ...hooks}
   function npc(def) {
     const X = G => G.x.npc;
     return E.box({ ...def, npc: true,
       setup(G, o) {
         if (G.boxes.length > 1) throw new Error(def.name + ' rides with the base box only');
-        const n = G.seats, i = G.b.length, free = E.WHO.filter(w => !G.b.some(b => b.who === w)); if (!free.length) throw new Error('no raccoon figure left for ' + def.name);
+        const n = G.seats, i = G.b.length, free = E.WHO.filter(w => !G.b.some(b => b.who === w)); if (!def.fig && !free.length) throw new Error('no raccoon figure left for ' + def.name);
         const b = { who: def.fig || shuffle(G, free)[0], npc: def.id, seat: n, car: G.train.length - 1 - n % 2, roof: false, loot: [], corks: [], hit: 0 }; G.b.push(b); b.corks = range(def.corks || E.T.corks).map(() => card(G, { k: 'cork', b: i }));
         const deck = def.cards.flatMap(([own, k, base]) => range(k).map(() => card(G, { k: base, own, b: i, s: n })));
         G.p.push({ deck: shuffle(G, deck), hand: [], disc: [], first: false }); G.x.npc = { id: def.id, i, s: n, chair: G.first, front: [], gone: [] };
-        for (let j = 0; j < (def.bags === undefined ? 1 : def.bags); j++) { const t = tok(G, 'bag', E.T.startBag, [n]); G.tok[t].x = 1; b.loot.push(t); }
+        for (let j = 0; j < (def.bags === undefined ? 1 : def.bags); j++) { b.loot.push(tok(G, 'bag', E.T.startBag, [n])); }
         if (def.ready) def.ready(G, i, o);
       },
       roundStart(G) { // the raccoon sits to the first player's right of the first round, and keeps that chair
@@ -76,6 +76,7 @@
         if (def.win) return def.win(G, res, me);
         return richest(res, me);
       },
+      value(G, me, v) { v -= .35 * sum(G, G.b[X(G).i].loot); return def.value ? def.value(G, me, v) : v; },   // the computer players watch its loot like a rival's
       check(G) { const x = X(G); return { cards: [...x.front, ...x.gone, ...(def.held ? def.held(G) : [])], loot: def.stock ? def.stock(G) : [] }; }
     });
   }

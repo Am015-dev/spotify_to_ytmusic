@@ -117,7 +117,7 @@
    "rules": [
     {
      "rule": "Set-up for 3, 4, 5, 6 seats",
-     "state": "part",
+     "state": "in",
      "source": "rule book",
      "test": "rules-test.js: set-up 3 to 6",
      "note": "scenes cars-2 to cars-6, cars-run-2 to cars-run-6"
@@ -186,14 +186,14 @@
     },
     {
      "rule": "Two seats ride a train of 3 cars",
-     "state": "part",
+     "state": "in",
      "note": "scenes cars-2, cars-run-2",
      "test": "rules-test.js: two seats: 3 cars",
      "source": "BOOK"
     },
     {
      "rule": "Expert play: any hand card may be kept between rounds, a cork or ticket too",
-     "state": "part",
+     "state": "in",
      "note": "scene keep-dead",
      "test": "rules-test.js: expert: any hand card may be kept",
      "source": "BOOK"
