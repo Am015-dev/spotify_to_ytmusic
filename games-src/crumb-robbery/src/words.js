@@ -32,7 +32,7 @@ const SAY = (() => {
       case 'flask': return my ? (e.old ? 'Strong cocoa: lay two plans.' : 'Cocoa: three cards, then lay one.') : `${w} drink cocoa.`;
       case 'reveal': return 'Turn them over: all at once!';
       case 'climb': return (my ? 'Climb' : w + ' climb') + (e.roof ? ' onto the roof.' : ' inside.');
-      case 'flee': if (e.sent && B.length < 2) { const by = me(e.sent.by) ? 'you' : N(e.sent.by), s = /whistle/.test(e.sent.how); return my ? `Caught! ${by} ${s ? 'whistled the cat here' : 'sent you to him'}.` : `Caught! ${by === 'you' ? 'You' : by} ${s ? 'whistled the cat onto' : 'sent'} ${N(i)}${s ? '' : ' to the cat'}.`; } return my ? 'Caught! You flee from the Inspector.' : `${w} flee from the Inspector.`;
+      case 'flee': if (e.sent && B.length < 2) { const by = me(e.sent.by) ? 'you' : N(e.sent.by), how = e.sent.how, s = /whistle|shoo/.test(how), did = how === 'shoo' ? 'shooed' : 'whistled'; if (how === 'swap') return `${my ? 'Caught!' : N(i) + ' is caught:'} ${by} swapped with the cat.`; return my ? `Caught! ${by} ${s ? did + ' the cat here' : 'sent you to him'}.` : `Caught! ${by === 'you' ? 'You' : by} ${s ? did + ' the cat onto' : 'sent'} ${N(i)}${s ? '' : ' to the cat'}.`; } return my ? 'Caught! You flee from the Inspector.' : `${w} flee from the Inspector.`;
       case 'ticket': return my ? 'You get a ticket: one useless card.' : `${w} get ${B.length > 1 ? 'tickets' : 'a ticket'}.`;
       case 'noticket': return 'Skip the tickets: too few are left.';
       case 'grab': return `${my ? 'Grab' : w + ' grab'} ${LOOT[e.k]}.`;

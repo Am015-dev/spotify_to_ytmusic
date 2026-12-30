@@ -1,7 +1,7 @@
 /* "Boxes and cards": one page to choose the base box and the expansions and to look at every card of each box. Shared; a game gives its data:
    GXBOX({boxes:[{b,n,d,k,off,book,print,tiles,tilesN,groups,p}],get,put,save,card,render,title,play,tilesL})
    b id, n name, d one line, k the switches it turns (none = base box), off switches that go off with it, book the number of different cards in the published box,
-   groups() -> [{k,l,ids,extra}] (extra: shown, not counted), card(id) -> {n,ty,x,y:[[head,text]],face (the game's own card) or pic or big,html (ready html under the kind),foot}. what: 'cards' in other words; inL, inT: the words of a box without a switch. say: words instead of the count. Any [data-a="boxes"] (or C.open, a selector) opens it. Colours: --bx-* in the game's css. */
+   groups() -> [{k,l,ids,extra}] (extra: shown, not counted), card(id) -> {n,ty,x,y:[[head,text]],face (the game's own card) or pic or big,html (ready html under the kind),foot}. what: 'cards' in other words; inL, inT: the words of a box without a switch. say: words instead of the count. C.one: a sentence, only one expansion at a time (no "All expansions"). Any [data-a="boxes"] (or C.open, a selector) opens it. Colours: --bx-* in the game's css. */
 function GXBOX(C){
   let el=null,box=C.boxes[0].b,kind='all',big=null,list=true,from=null;
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -19,7 +19,7 @@ function GXBOX(C){
     const chip=(k,l,c)=>`<button data-bpkind="${k}" aria-pressed="${kind===k}">${esc(l)} <i>${c}</i></button>`,all=kind==='all';
     el.className=list?'list':'cards';
     el.innerHTML=`<header><button class="bpb" data-bpback>‹ Back</button><h2>${list?'Boxes and cards':esc(b.n)}</h2><span class="bpsum" role="status">${sum()}</span>${title&&C.play?'<button class="bpb go" data-bpplay>Play</button>':''}</header>
-     <div class="bplist">${EX.length?'<div class="bpq"><button class="bpb" data-bpall="base">Base box only</button><button class="bpb" data-bpall="on">All expansions</button></div>':''}${title?'':'<p>Your choice counts from the next game.</p>'}${C.boxes.map(row).join('')}</div>
+     <div class="bplist">${EX.length?'<div class="bpq"><button class="bpb" data-bpall="base">Base box only</button>'+(C.one?'':'<button class="bpb" data-bpall="on">All expansions</button>')+'</div>':''}${C.one?`<p>${esc(C.one)}</p>`:''}${title?'':'<p>Your choice counts from the next game.</p>'}${C.boxes.map(row).join('')}</div>
      <div class="bpcards"><div class="bph"><div><h2>${esc(b.n)}</h2><p>${of(b)}${b.k?o?part(b)?', partly in the game':', in the game':', not in the game':', '+esc(b.inT||'always on the table')}</p>${b.print?`<p>${esc(b.print)}</p>`:''}</div>${b.k?`<button class="bpb${o?'':' go'}" data-bpsw="${box}">${o?'Leave it out':'Play with it'}</button>`:''}</div>
       <div class="bpk" role="group" aria-label="Kind of card">${chip('all','All cards',total(box))}${b.tilesN?chip('tiles',TL,b.tilesN):''}${gs.length>1?gs.map(g=>chip(g.k,g.l,g.ids.length)).join(''):''}</div>
       ${b.tilesN&&(all||kind==='tiles')?`<h3>${esc(TL)}</h3><div class="bpm">${b.tiles()}</div>`:''}

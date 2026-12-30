@@ -20,7 +20,7 @@
     A.LEVEL.stop = dial(j.skill); return plain(v, 'stop', seed);
   }
   A.choose = (V, level, seed) => { const j = read(level); return j ? rival(V, j, seed) : plain(V, level, seed); };
-  const setup = c => { const s = c.setup, two = s.n < 4; const box = s.boxes || []; return { seats: s.n + (box.includes('x2') ? 1 : 0), ...(box.length ? { boxes: box.slice() } : {}), two, long: s.n === 2, who: s.who.slice(), expert: !!s.expert, rounds: s.rounds.slice(), ...(s.cars ? { cars: s.cars.slice() } : {}), ...(two ? { back: Array(s.n).fill(0) } : {}) }; };
+  const setup = c => { const s = c.setup, two = s.n < 4; const box = s.boxes || []; return { seats: s.n + (box.includes('x2') ? 1 : 0), ...(box.length ? { boxes: box.slice() } : {}), two, who: s.who.slice(), expert: !!s.expert, rounds: s.rounds.slice(), ...(s.cars ? { cars: s.cars.slice() } : {}), ...(two ? { back: Array(s.n).fill(0) } : {}) }; };
   function metrics(G) {   // of seat 0, after the last round
     const R = G.result, me = R.seats[0], mine = G.b.filter(b => b.seat === 0), loot = mine.flatMap(b => b.loot.map(t => G.tok[t])), rest = Math.max(...R.seats.slice(1).map(x => x.crumbs)), won = R.winners.includes(0);
     return { won, place: won ? 1 : 1 + R.seats.filter((x, s) => s && (x.crumbs > me.crumbs || R.winners.includes(s))).length + (R.npcWins ? 1 : 0), crumbs: me.crumbs, margin: me.crumbs - rest, shot: mine.reduce((a, b) => a + E.T.corks - b.corks.length, 0), taken: me.hits, tins: loot.filter(t => t.k === 'tin').length, cherries: loot.filter(t => t.k === 'cherry').length, prize: me.prize };

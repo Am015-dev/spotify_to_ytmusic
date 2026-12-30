@@ -203,7 +203,7 @@
   {
    "id": "x1",
    "name": "The Midnight Coach",
-   "switch": "in New game and on the boxes page",
+   "switch": "off, one tap on the boxes page (one extra at a time)",
    "items": [
     {
      "what": "Coach",
@@ -601,7 +601,7 @@
   {
    "id": "x2",
    "name": "The Inspector Plays",
-   "switch": "New game: on by default; Skitter alone has a switch of its own",
+   "switch": "off, one tap on the boxes page (one extra at a time); Skitter alone has a switch of its own",
    "items": [
     {
      "what": "Lock-up car",
@@ -917,13 +917,14 @@
      "source": "rule book of that box",
      "test": "boxes/x2-test.js: with the coach box ... (2 tests)"
     }
-   ]
+   ],
+   "offered": true
   },
   {
    "id": "x3",
    "name": "Velvet, the charmer",
    "year": 2018,
-   "switch": "on by default",
+   "switch": "off, one tap on the boxes page (one extra at a time)",
    "items": [
     {
      "what": "Plan cards",
@@ -1023,13 +1024,14 @@
      "source": "BOOK"
     }
    ],
-   "title": "Velvet, the charmer"
+   "title": "Velvet, the charmer",
+   "offered": true
   },
   {
    "id": "x4",
    "name": "Whiff, the archer",
    "year": 2018,
-   "switch": "on the boxes page",
+   "switch": "off, one tap on the boxes page (one extra at a time)",
    "items": [
     {
      "what": "Plan cards",
@@ -1153,13 +1155,14 @@
      "source": "BOOK"
     }
    ],
-   "title": "Whiff, the archer"
+   "title": "Whiff, the archer",
+   "offered": true
   },
   {
    "id": "x5",
    "name": "Fuse, the firecracker",
    "year": 2018,
-   "switch": "on the boxes page",
+   "switch": "off, one tap on the boxes page (one extra at a time)",
    "items": [
     {
      "what": "Plan cards",
@@ -1275,7 +1278,8 @@
      "source": "BOOK"
     }
    ],
-   "title": "Fuse, the firecracker"
+   "title": "Fuse, the firecracker",
+   "offered": true
   },
   {
    "id": "x6",
@@ -1340,7 +1344,7 @@
    "id": "x7",
    "name": "Moth, the cake hunter",
    "year": 2018,
-   "switch": "off, one tap on the boxes page or in New game (one such raccoon at a time)",
+   "switch": "off, one tap on the boxes page (one extra at a time)",
    "items": [
     {
      "what": "Plan cards",
@@ -1472,7 +1476,7 @@
    "id": "x8",
    "name": "Bramble, the outlaw",
    "year": 2018,
-   "switch": "off, one tap on the boxes page or in New game (one such raccoon at a time)",
+   "switch": "off, one tap on the boxes page (one extra at a time)",
    "items": [
     {
      "what": "Plan cards",

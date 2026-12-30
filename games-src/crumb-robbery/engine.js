@@ -225,7 +225,7 @@
     for (const b of G.b.filter(b => !b.npc)) { const x = seats[b.seat]; x.hits += b.hit; x.crumbs += (b.tip || 0) + b.loot.reduce((a, t) => a + G.tok[t].v, 0); if (!G.duel && b.corks.length === few) x.prize += T.prize.worth; }
     seats.forEach((x, s) => { if (G.duel && given[s] === most) x.prize = T.prize.worth; x.crumbs += x.prize; });
     const top = Math.max(...seats.map(x => x.crumbs)), rich = range(G.seats).filter(s => seats[s].crumbs === top), least = Math.min(...rich.map(s => seats[s].hits));
-    return pipe(G, 'end', pipe(G, 'score', { seats, winners: rich.filter(s => seats[s].hits === least) }));
+    return pipe(G, 'end', pipe(G, 'score', { most: G.duel ? most : T.corks - few, seats, winners: rich.filter(s => seats[s].hits === least) }));
   }
 
   // ---- what seat s can see: open cards, own cards, counts. Hidden things are -1 or null ----

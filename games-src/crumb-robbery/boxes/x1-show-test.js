@@ -1,5 +1,5 @@
 // node boxes/x1-show-test.js: the table's own picture of the game (src/model.js) follows the coach box event by event and equals the engine at every round; every sentence has at most 8 words
-const fs = require('fs'), vm = require('vm'), E = require('../engine.js'), box = { CREngine: E, console }; vm.createContext(box); vm.runInContext('const X2 = { line() {}, from() {}, apply() {} };' /* src/x2.js does nothing without its box */ + ['model', 'words'].map(f => fs.readFileSync(__dirname + '/../src/' + f + '.js', 'utf8').replace(/^const (SHOW|SAY)/m, 'this.$1')).join('\n'), box);
+const fs = require('fs'), vm = require('vm'), E = require('../engine.js'), box = { CREngine: E, console }; vm.createContext(box); vm.runInContext('const X2 = { line() {}, from() {}, apply() {} }, PACK = X2;' /* src/x2.js and src/packs.js do nothing without their box */ + ['model', 'words'].map(f => fs.readFileSync(__dirname + '/../src/' + f + '.js', 'utf8').replace(/^const (SHOW|SAY)/m, 'this.$1')).join('\n'), box);
 let bad = 0, n = 0; const say = new Set(), SHOW = box.SHOW, SAY = box.SAY;
 for (let g = 0; g < 150; g++) {
   const G = E.newGame({ seats: 2 + g % 5, seed: 50 + g, boxes: ['x1'] }), start = E.newGame({ seats: 2 + g % 5, seed: 50 + g, boxes: ['x1'] }); start.ev = []; let V = SHOW.from(start); G.ev = []; SAY.set(V, i => G.b[i].seat === 0);
