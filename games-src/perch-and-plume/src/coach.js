@@ -6,8 +6,8 @@ function tip(el, text, id) {
   $$('.tip').forEach(dropEl); if (!seen(el)) return false;
   var d = document.createElement('div'); d.className = 'tip'; d.dataset.tip = id || ''; d.setAttribute('role', 'status'); d.innerHTML = '<span>' + esc(text) + '</span><i></i>'; document.body.appendChild(d);
   var r = el.getBoundingClientRect(), w = d.offsetWidth, h = d.offsetHeight, cx = r.left + r.width / 2, cy = r.top + r.height / 2, G0 = 14, best = null;
-  var keep = $$('#tb [data-legal],#line .btn,#line .lt').filter(seen).map(function (e) { return e.getBoundingClientRect(); });
-  [['up', cx - w / 2, r.top - h - G0], ['down', cx - w / 2, r.bottom + G0], ['left', r.left - w - G0, cy - h / 2], ['right', r.right + G0, cy - h / 2]].forEach(function (p, i) {
+  var keep = $$('#tb [data-legal],#line .btn,#line .lt,#mat .mhd').filter(seen).map(function (e) { return e.getBoundingClientRect(); });
+  [['up', cx - w / 2, r.top - h - G0], ['down', cx - w / 2, r.bottom + G0], ['left', r.left - w - G0, cy - h / 2], ['right', r.right + G0, cy - h / 2]].concat(isPhone() ? [['up', Math.max(cx - w / 2, $('#mat .mhd').getBoundingClientRect().right + 4), r.top - h - G0]] : []).forEach(function (p, i) {
     var x = Math.max(6, Math.min(innerWidth - w - 6, p[1])), y = Math.max(50, Math.min(innerHeight - h - 6, p[2])), over = function (q) { return Math.max(0, Math.min(x + w, q.right) - Math.max(x, q.left)) * Math.max(0, Math.min(y + h, q.bottom) - Math.max(y, q.top)); };
     var cost = i + over(r) * 5 + keep.reduce(function (a, q) { return a + over(q) * 3; }, 0); if (!best || cost < best.cost) best = { cost: cost, x: x, y: y, side: p[0] };
   });

@@ -16,7 +16,7 @@ const BOT = `(()=>{composer.render=()=>{};emit=()=>{};burst=()=>{};debris=()=>{}
    const x=x0+Math.sin(b0)*v0*lag*.8,v=s.v,at=s.dist;
    let km=0,ks=0,vb=999,kin=0;for(let d=0;d<=v*3.2+30;d+=8){const k=kAt(TD,at+d),a=Math.abs(k);if(a>km&&d<v*1.6)km=a,kin=k;if(d<120)ks+=k/15;const ve=Math.sqrt((FILM.rd?P.g/25*FILM.rd.grip(s)*(1+.25*P.slide):P.g)/Math.max(a,1e-4));vb=Math.min(vb,Math.sqrt(ve*ve+2*(FILM.rd?17:9)*P.late*Math.max(0,d-v*P.r*.6-4)))}
    if(t>offT){offT=t+1+dice()*2;off=(dice()*2-1)*P.err}
-   const B=R15_b(s,s.x),lim=Math.min(B[1]-3,-B[0]-3,MARGIN-3);let want=clamp(ks*2600*P.line,-lim*P.line,lim*P.line)+off;want=clamp(want,B[0]+3,B[1]-3);
+   const B=R15_b(s,s.x),lim=Math.min(B[1]-3,-B[0]-3,MARGIN-3,TRK.open?5.5:99/* 14 m of tar on the wide courses, he used to cut bends 40 m through the grass */);let want=clamp(ks*2600*P.line,-lim*P.line,lim*P.line)+off;want=clamp(want,B[0]+3,B[1]-3);
    if(P.r<.4)for(const o of ships){if(o===s||o.dead>0||o.eliminated)continue;const dd=o.dist-s.dist;if(dd>0&&dd<9+Math.max(0,v-o.v)*1.5&&Math.abs(o.x-want)<3.6)want=o.x+(o.x>want||o.x>lim-4?-4:4)}
    if(FILM.fun&&FILM.fun.P.length)want=FILM.fun.way(s,want,s.nitro,v*(2.3-P.r*1.6));
    const kn=kAt(TD,at+v*(.12+P.hold)),kq=kAt(TD,at),st=s.stats,vr=Math.min(1,v/st.top0),des=clamp(Math.atan2(want-x,Math.max(22,v*1.05)),-.22,.22),bp=b0;let u;

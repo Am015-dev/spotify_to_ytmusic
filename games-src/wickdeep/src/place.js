@@ -75,7 +75,7 @@
   // the opening line and rule stay until the first card is chosen; they never hold up the player
   function open() {
     var s = D.SCEN[G.sc], L = s.lines || {}; UI.told = { sc: G.sc, n: 0, first: 0, find: 0, low: {}, doors: 0 }; clearTimeout(open.t); box.hidden = true;
-    var p = L.start && S.pick(L.start, party()); if (p) { bubble(p); logLine(face(p.s).n + ': ' + p.t); open.t = setTimeout(function () { if (!UI.busy) box.hidden = true; }, innerWidth < 700 ? 5000 : 9000); }
+    var p = L.start && S.room(L.start, party()); if (p) { bubble(p); logLine(face(p.s).n + ': ' + p.t); open.t = setTimeout(function () { if (!UI.busy) box.hidden = true; }, innerWidth < 700 ? 5000 : 9000); }
   }
   box.addEventListener('click', function () { box.hidden = true; UI.quick = true; });
   function told() { if (!UI.told || UI.told.sc !== G.sc) UI.told = { sc: G.sc, n: 0, first: G.nk ? 1 : 0, find: G.treasure ? 1 : 0, low: {}, doors: G.nd || 0 }; return UI.told; }
@@ -121,7 +121,7 @@
     if (e.e !== 'sel') { clearTimeout(open.t); if (!box.hidden && e.e === 'half') box.hidden = true; }
     await own(e);
     switch (e.e) {
-      case 'door': { var d = (L.door || [])[T.doors++]; if (d) await speak(S.pick(d, party())); break; }
+      case 'door': { var d = (L.door || [])[T.doors++]; if (d) await speak(S.room(d, party())); break; }
       case 'spawn': if (e.f && e.f.kind === 'boss' && L.boss) { await speak(S.pick([L.boss], party())); } break;
       case 'die': if (!T.first && e.kind === 'mon') { T.first = 1; await speak(voice('first', G.cur || UI.actId)); } break;
       case 'treasure': if (!T.find) { T.find = 1; await speak(voice('find', e.id)); } break;

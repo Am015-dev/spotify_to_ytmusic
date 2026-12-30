@@ -55,8 +55,9 @@ function lineNow() {   // {t: text, b: buttons}
     var b = B[x.id], inf = playOf(x), rs = rowsFor(x.id);
     var ov = overFor(x.id);
     if (!rs.length && !ov.length) return { t: whyCant(x.id), b: aBtn('read', 'Read card') + aBtn('cancel', 'Back') };
+    var tight = isPhone() && rs.length + ov.length > 1, no = aBtn('cancel', tight ? '✕' : 'Cancel', '', 'aria-label="Cancel"'), rd = aBtn('read', tight ? '?' : 'Read card', '', 'aria-label="Read card"');
     if (!inf) return { t: 'Where shall ' + b.n + ' live?', b: rs.map(function (h) { var c = PP.slotCost(p.board[h].length); return aBtn('put', cap1(HABN[h]) + (c ? ' ' + c + eggIcon() : ''), 'pri', 'data-h="' + h + '"'); }).join('') +
-      ov.map(function (o) { return aBtn('put', 'On ' + esc(B[p.board[o.h][o.c].id].n.split(' ').pop()), '', 'data-h="' + o.h + '" data-c="' + o.c + '" data-over="1"'); }).join('') + aBtn('cancel', 'Cancel') + aBtn('read', 'Read card') };
+      ov.map(function (o) { return aBtn('put', 'On ' + esc(B[p.board[o.h][o.c].id].n.split(' ').pop()), '', 'data-h="' + o.h + '" data-c="' + o.c + '" data-over="1"'); }).join('') + no + rd };
     var pay = inf.pays[x.n % inf.pays.length], alone = b.pw === 'wPlay' && !G.q && !G.pl[UI.view].hand.some(function (id) { return id !== x.id && rowsFor(id).indexOf(b.x[0] === '*' ? x.h : 'FGW'.indexOf(b.x[0])) >= 0; }), sum = function (y) { return PP.PURSE.reduce(function (a, f) { return a + (y[f] || 0); }, y.cards || 0); }, few = sum(inf.pays[0]);
     var np = inf.pays.length, now = x.n % np, ways = inf.pays.map(function (y, j) { return j; }).filter(function (j) { return j !== now && (x.all || sum(inf.pays[j]) === few || inf.pays[j].cards); }).sort(function (a, c) { return (a - now + np) % np - (c - now + np) % np; });
     if (ways.length > 4) ways = ways.slice(0, 4).sort(function (a, c) { return a - c; }); else ways.sort(function (a, c) { return a - c; });   // more than 4: the next 4, so touching one shows others
@@ -66,7 +67,8 @@ function lineNow() {   // {t: text, b: buttons}
       b: aBtn('go', 'Play it: ' + (foodIcons(pay) || 'free') + (inf.eggs ? ' + ' + inf.eggs + eggIcon() : ''), 'pri') + aBtn('cancel', 'Cancel') + other + aBtn('read', 'Read card', 'laptop') };
   }
   var sp = PP.validMoves(G, UI.view).filter(function (m) { return m.t === 'spare'; }).map(function (m) { return mvBtn(m, '<i class="tk">' + tokenSVG(UI.view) + '</i>' + (m.w ? 'New birds' : 'New dice'), 'sm'); }).join('');
-  if (!Q) return { t: 'Your turn: touch a row to use it, or a bird to play it.' + (isPhone() && p.hand.length > 2 ? ' ' + p.hand.length + ' birds: swipe.' : ''), b: aBtn('plan', 'A plan?') + sp };
+  var did = isPhone() && humans().length === 1 && UI.last && UI.last.sum;
+  if (!Q) return { t: (did ? did + ' Your turn: touch a row or a bird.' : 'Your turn: touch a row to use it, or a bird to play it.') + (isPhone() && p.hand.length > 2 ? ' ' + p.hand.length + ' birds: swipe.' : ''), b: aBtn('plan', 'A plan?') + sp };
   var q = qLine(Q, p); q.b += sp + undo; return q;
 }
 function qLine(Q, p) {
