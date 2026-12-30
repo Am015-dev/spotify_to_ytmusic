@@ -17,7 +17,7 @@
   // drop/apply(G,i,k,o)->true if carried out  inSight(G,i,L)->L  meet(G,by,L)->L (who flees)  score(G,result)->result  check(G)->{cards:[],loot:[]}
   // event(G,id)->true if it is this box's  view(G,V,s)  pending(G)->true if it asks: called before every step and after the event and the round end; its ask has free:true (no plan card is used up)
   // A box may ask before the first round: setup sets G.phase='box' and G.ask, choose() goes on and calls inner.startRound at last. Round cards of a box: cards: [{id, set, name, signs, event, keep}] in its definition (keep: cards that may stay in the hand).
-  // Marks on a raccoon a box may set: out (not on the train), dull (no power), less (cards fewer at the start of a round), open (never lays face down).
+  // For the computer players: worth(G,ask,opt,v)->v (an answer, while thinking ahead)  value(G,i)->crumbs (what raccoon i has in this box). Marks on a raccoon a box may set: out (not on the train), dull (no power), less (cards fewer at the start of a round), open (never lays face down).
   const BOX = {}, box = b => { BOX[b.id] = b; for (const c of b.cards && b.cards[0] && b.cards[0].signs ? b.cards : []) RC[c.id] = c; return b; };
   const each = (G, h) => (G.boxes || []).map(id => BOX[id]).filter(b => b[h]);
   const first = (G, h, ...a) => each(G, h).some(b => b[h](G, ...a));
@@ -240,6 +240,6 @@
     if (new Set(cards).size !== cards.length) bad.push('card twice'); if (cards.length !== G.c.length) bad.push('card missing'); if (new Set(tk).size !== tk.length) bad.push('loot twice');
     if (G.phase !== 'over' && pipe(G, 'meet', range(G.b.length).filter(i => !G.b[i].out && !G.b[i].roof && G.b[i].car === G.insp), -2).length) bad.push('inside with the Inspector'); if (G.b.some(b => b.car < 0 || b.car >= G.train.length)) bad.push('off the train'); return bad;
   }
-  const API = { box, BOX, power, newGame, legal, act, toMove, view, check, score, options, T, R, RC, WHO, WHY, TEAM, inner: { onward, pipe, first, power, event, run, endRound, startRound, rnd, shuffle, isPlan, meet, apply, ev, ticket, gain, hitBy, here, inSight, done, range } };
+  const API = { box, BOX, power, newGame, legal, act, toMove, view, check, score, options, T, R, RC, WHO, WHY, TEAM, inner: { onward, take, pipe, first, power, event, run, endRound, startRound, rnd, shuffle, isPlan, meet, apply, ev, ticket, gain, hitBy, here, inSight, done, range } };
   if (node) { module.exports = API; const fs = require('fs'), dir = __dirname + '/boxes'; if (fs.existsSync(dir)) for (const f of fs.readdirSync(dir).sort()) if (f.endsWith('.js') && !/-test\.js$|^lib/.test(f)) require(dir + '/' + f); } else root.CREngine = API;
 })(this);

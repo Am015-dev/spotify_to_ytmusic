@@ -1,12 +1,12 @@
 // Balance and soundness, on all cores. node sim.js [games] [kind ...]; a kind is seats,seat 0,the rest[,expert], a player is random, easy, normal or hard.
-// Without kinds: the soundness run, random play at every number of seats, every piece counted after every touch.
+// BOXES=x1 in front plays with these boxes. Without kinds: the soundness run, random play at every number of seats, every piece counted after every touch.
 const cp = require('child_process'), os = require('os'), a = process.argv.slice(2);
 if (a[0] === 'piece') {
   const E = require('./engine.js'), A = require('./ai.js'), [, kind, N, base] = a, [n, me, rest, x] = kind.split(','), S = { n: 0, win: 0, bad: 0, moves: 0, first: 0, none: 0, steps: 0, crumbs: 0, gap: 0 };
   for (let g = 0; g < +N; g++) {
     const seed = +base + g; let G, k = 0; const R = { rng: seed * 31 + 7 };
     try {
-      const np = parseInt(n); G = E.newGame({ seats: np, seed, two: n.endsWith('two'), expert: x === 'expert' }); const hero = g % np;
+      const np = parseInt(n); G = E.newGame({ seats: np, seed, two: n.endsWith('two'), expert: x === 'expert', boxes: (process.env.BOXES || '').split(',').filter(Boolean) }); const hero = g % np;
       while (G.phase !== 'over') { if (++k > 1500) throw new Error('endless'); const s = E.toMove(G), who = s === hero ? me : rest, L = E.legal(G, s); if (!L.length) throw new Error('nothing to do'); E.act(G, s, who === 'random' ? L[Math.floor(E.inner.rnd(R) * L.length)] : A.choose(E.view(G, s), who, seed * 1000 + k)); const c = E.check(G); if (c.length) throw new Error(c.join()); }
       const W = G.result; S.win += W.winners.includes(hero) ? 1 / W.winners.length : 0; S.crumbs += W.seats[hero].crumbs; S.gap += W.seats[hero].crumbs - W.seats.reduce((a, q) => a + q.crumbs, 0) / np; S.moves += k; S.none += G.ev.filter(e => e.e === 'nothing' && e.k).length; S.steps += G.ev.filter(e => e.e === 'step').length;
     } catch (e) { S.bad++; if (S.bad < 3) console.error(kind, 'seed', seed, e.stack.split('\n').slice(0, 3).join(' | ')); } S.n++;
