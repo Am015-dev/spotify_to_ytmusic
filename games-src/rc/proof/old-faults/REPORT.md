@@ -4,7 +4,7 @@
 |---|---|---|
 | "planning and scenario confusing": what they can do and what they can't (planning) | gone | day 1: 11 of 11 closed places (6 fog lands, shelter, roof, palisade, fire, hunt) answer a tap with "Not now: <reason>", phone and laptop, Play and first game. Pawn in hand: possible places get a green edge and their odds |
 | the same, scenario | gone | start card says goal, days and how all lose; goal and day stay at the top (2-day1-island.jpg, 7-first-game.jpg) |
-| 30 Dec rule: covered, tinted, doubled, cut or under 4.5:1 text | none found | code check over visible text, day 1 phone and laptop (island, camp, pawn held): 0 faults; checker saw 37 or more texts |
+| Also, his words of 30 Dec: covered, tinted, doubled, cut or under 4.5:1 text | none found | code check over visible text, day 1 phone and laptop (island, camp, pawn held): 0 faults; checker saw 37 or more texts |
 
 Nothing repaired; no source changed. Left as is (not his complaint): on the phone a shelter we cannot pay for shows its price ("costs 2 wood or 1 fur"); the sentence "We have 1 wood free" comes only at a tap.
 
