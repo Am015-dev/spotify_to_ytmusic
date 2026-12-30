@@ -188,7 +188,12 @@ Things and rules: how many are in with the published number and function. A box 
 | onyx-atelier | The base game | 29 of 29 | 52 of 53 | 0 | 1 | 0 | 0 | incomplete |
 | onyx-atelier | Alternate patron pictures (early-order extra) | 1 of 1 | 1 of 1 | 0 | 0 | 0 | 0 | complete |
 | onyx-atelier | The Glassworks | 24 of 24 | 36 of 38 | 0 | 0 | 0 | 2 | incomplete |
-| pancake-derby | The base game | 13 of 13 | 12 of 12 | 0 | 0 | 0 | 0 | complete |
+| pancake-derby | The base game | 13 of 13 | 21 of 21 | 0 | 0 | 0 | 0 | complete |
+| pancake-derby | The camera | 2 of 2 | 7 of 7 | 0 | 0 | 0 | 0 | complete |
+| pancake-derby | Bets on a place | 2 of 2 | 5 of 5 | 0 | 0 | 0 | 0 | complete |
+| pancake-derby | The longer track | 0 of 4 | 0 of 2 | 0 | 0 | 6 | 0 | not started |
+| pancake-derby | Two more seats and copy partners | 0 of 3 | 1 of 2 | 1 | 0 | 3 | 0 | incomplete |
+| pancake-derby | The stray (small promo, black figure) | 0 of 1 | 0 of 1 | 0 | 0 | 1 | 1 | not started |
 | perch-and-plume | The base game | 59 of 65 | 41 of 42 | 0 | 7 | 0 | 0 | incomplete |
 | perch-and-plume | Old World birds | 13 of 18 | 31 of 31 | 0 | 5 | 0 | 0 | incomplete |
 | perch-and-plume | Southern Isles | 14 of 18 | 35 of 36 | 1 | 4 | 0 | 0 | incomplete |

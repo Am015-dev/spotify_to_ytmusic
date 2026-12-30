@@ -6,7 +6,7 @@ const { chromium } = require('playwright');
   const pg = await ctx.newPage(); const errs = []; pg.on('pageerror', e => errs.push(e.message));
   await pg.goto('file://' + require('path').resolve(process.argv[2] || 'twin-thrones.html') + '?seed=11'); await pg.waitForTimeout(600);
   const tap = async s => { const r = await pg.locator(s).first().boundingBox(); await pg.touchscreen.tap(r.x + r.width / 2, r.y + r.height / 2); await pg.waitForTimeout(350); };
-  await tap('[data-start="1"]'); await tap('[data-goalgo]');
+  await tap('[data-start="1"]');
   await pg.evaluate(() => { window.AIDELAY = 0; TT_TEST.toPlay(0); }); await pg.waitForTimeout(600);
   for (let k = 0; k < 40 && !(await pg.evaluate(() => !TT_TEST.U.narr && !TT_TEST.U.busy)); k++) await pg.waitForTimeout(150);
   // too costly: zero coins, pick a card that costs coins

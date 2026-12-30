@@ -22,10 +22,14 @@ background:radial-gradient(60% 118% at 34% 4%,#ffe2b8 0,#f0b987 26%,#a5786c 58%,
 @media(max-width:899px){.hbw #cavelight{height:calc(var(--row) + 74px);background:radial-gradient(95% 130% at 40% 0,#ffe9c9 0,#f3c79a 34%,#a98274 78%,#7d728c 100%)}}
 .hbw .port .bust{filter:brightness(1.15) drop-shadow(5px 8px 7px rgba(3,2,4,.8))}
 /* the layer already darkens: cards that cannot be used now are not darkened a second time; what I may do and the order stay above it */
-.hbw .card:not(.can):not(.sel) .fr{filter:brightness(1.05) saturate(.6)}.hbw .card .fr,.hbw #mates .pl{color:#140803}
-@media(max-width:899px){.hbw #say,.hbw #piles{z-index:13}.hbw .card.can{z-index:14!important}.hbw .card:not(.can):not(.sel) .fr{filter:brightness(.85) saturate(.3)}}
+/* words stay over 4.5:1: a card carries a light lamp, is never darkened as well (colour alone says "not now"); the name on the shield has its own dark strip */
+.hbw .card:not(.can):not(.sel) .fr{filter:saturate(.3)}.hbw .card .fr{--lamp:linear-gradient(127deg,rgba(255,190,104,.14),rgba(60,26,8,.08) 60%,rgba(10,6,12,.12))}.hbw .card .fr,.hbw #mates .pl{color:#140803}
+.hbw .card .fr .ft{color:#000;opacity:1}
+/* the same on the setup screen: plates and the main button */.hbw :is(.aimsign,.btn:not(.quiet)){--lamp:linear-gradient(127deg,rgba(255,190,104,.14),rgba(60,26,8,.08) 60%,rgba(10,6,12,.2))}.hbw .who.ai b{background-color:#1f5f5a}.hbw .who.home b{color:#000}
+.hbw .shield .nm{background:#1b120e;color:#fff;border-radius:3px;padding:1px 8px}
+@media(max-width:899px){.hbw #say,.hbw #piles,.hbw #hand{z-index:13}.hbw .card.can{z-index:14!important}}
 .hbw :is(#say.rule,.aimsign b,.stop b){color:#5c0d09}
-@media(min-width:900px){.hbw :is(#hand,#piles,#mates){z-index:13}.hbw #mates{filter:brightness(.86)}.hbw .card:not(.can):not(.sel) .fr{filter:brightness(calc(.86 - .035*var(--i))) saturate(.75)}}
+@media(min-width:900px){.hbw :is(#hand,#piles,#mates){z-index:13}.hbw #mates{filter:brightness(.86)}}
 /* laptop: room for the words of a card (the next one lies on .28 of it), Show again in the row of the order, never over the floor */
 @media(min-width:900px){.hbw #pack{width:calc(206*var(--u))}.hbw #hand{left:calc(700*var(--u));width:calc(796*var(--u));--w:calc(204*var(--u));--st:calc(148*var(--u))}.hbw #piles{right:calc(134*var(--u))}.hbw #bowl{left:auto;right:calc(8*var(--u));width:calc(136*var(--u))}.hbw .card:not(.sel):not(:last-child) :is(.nm,.tx,.ft){padding-right:calc(58*var(--u))}
 .hbw #acts :is([data-a=undo],[data-a=again]){position:fixed;right:calc(224*var(--u));bottom:calc(328*var(--u))}}

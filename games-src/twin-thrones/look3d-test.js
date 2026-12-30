@@ -12,9 +12,9 @@ const PART = process.argv[2]; let bad = 0; const ok = (c, t) => { console.log((c
     const p = await open(size, look), tap = async s => { const l = p.locator(s).first(); await (size === 'phone' ? l.tap({ timeout: 4000 }) : l.click({ timeout: 4000 })); }; if (look) await p.waitForFunction(() => window.TT3D);
     await tap('[data-start="1"]'); let taps = 1, seen = 0, most = { calls: 0, tris: 0 }; const end = Date.now() + 100000;
     while (Date.now() < end) {
-      const s = await p.evaluate(() => { const U = TT_TEST.U, G = U.G, i = window.TT3D && TT3D.info(); return { over: G.over && !document.getElementById('res').hidden, wait: U.busy || TT_TEST.E.sideToAct(G) !== 0, ph: G.phase, pend: G.pend[0] ? G.pend[0].type : '', n: G.log.length, on: !!(window.TT3D && TT3D.on()), i, peek: !!document.querySelector('#peek:not([hidden]) [data-goalgo]') }; });
+      const s = await p.evaluate(() => { const U = TT_TEST.U, G = U.G, i = window.TT3D && TT3D.info(); return { over: G.over && !document.getElementById('res').hidden, wait: U.busy || TT_TEST.E.sideToAct(G) !== 0, ph: G.phase, pend: G.pend[0] ? G.pend[0].type : '', n: G.log.length, on: !!(window.TT3D && TT3D.on()), i }; });
       if (s.on) { seen++; most.calls = Math.max(most.calls, s.i.calls); most.tris = Math.max(most.tris, s.i.tris); }
-      if (s.over) break; if (s.peek) { await tap('[data-goalgo]'); taps++; continue; } if (s.wait) { await p.waitForTimeout(40); continue; }
+      if (s.over) break; if (s.wait) { await p.waitForTimeout(40); continue; }
       try {
         if (s.ph === 'draft') await tap('.wcard:not([disabled])'); else if (s.pend) { await tap({ first: '[data-first]', token: '#acts [data-token]', destroy: '#acts [data-destroy]', revive: '#acts [data-revive]' }[s.pend] || '#acts button'); }
         else { await tap('#pyr .card.av'); taps++; const has = q => p.locator(q).count(); await tap(s.n % 5 === 4 && await has('#zoom [data-a="wonder"]:not(.off)') ? '#zoom [data-a="wonder"]:not(.off)' : await has('#zoom [data-a="build"]:not(.off)') ? '#zoom [data-a="build"]:not(.off)' : '#zoom [data-a="discard"]'); } taps++;

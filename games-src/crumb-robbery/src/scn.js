@@ -19,4 +19,39 @@
   };
   GXS.add({ id: 'cr-two-cover', name: 'Two raccoons: cover after a pop', ask: 'Do you know you may lay one more, or skip?', group: 'Board', seed: 7, when: up, setup: coverState,
     checks: [{ kind: 'play', name: 'pop, then skip the second card', snap: mine, steps: [{ sel: '#hand [data-g^=pop]' }, { sel: '[data-lay]' }, { sel: '[data-pass]' }], idle: my, verify: function (a, b) { return b.pile >= 1 && b.cover == null || JSON.stringify([a, b]); } }] });
+
+  // Learn to play: one scene per stage start, per new rule and per change of stage, built directly (no playing)
+  var WHO = ['quickpaw', 'ledger', 'dimple', 'upshot'];
+  function learn(st, o) {
+    o = o || {}; var G = GAME.E.newGame({ seats: 4, seed: 29, who: WHO, cars: ['mail', 'fruit', 'tea', 'parlour'], rounds: ['s-bridge', 's-tunnels', 's-inspector', 's-tin', 'e-tip'] }), me = G.b[0], p = G.p[0], at = G.seq.findIndex(function (q) { return q.s === 0; });
+    G.ev = []; G.at = at; G.round = st; G.seq[at].sign = o.sign || 'O'; me.car = 3; me.roof = false; G.insp = o.insp === undefined ? 0 : o.insp;
+    G.b.slice(1).forEach(function (b, i) { b.car = o.beside && !i ? 3 : o.near && !i ? 2 : 1; b.roof = false; }); if (o.bare) G.train[3].in = [];
+    var all = p.hand.concat(p.deck), want = ['grab', 'dash', 'climb', 'pop', 'shove', 'whistle'].map(function (k) { return all.find(function (c) { return G.c[c].k === k; }); }); p.hand = want; p.deck = all.filter(function (c) { return want.indexOf(c) < 0; });
+    var seen = {}; (o.seen || []).forEach(function (k) { seen[k] = 1; });
+    GAME.open(G, { first: { st: st, tip: '', turns: o.turns || 0, hits: 0, tix: 0, seen: seen }, level: 'easy' }); return GXS.wait(function () { return GAME.S.turn && GAME.S.view; }, 25000);
+  }
+  var say = function (re) { return { kind: 'text', sel: '#say', re: re, name: 'the line' }; }, lit = function (k) { return { kind: 'fn', name: 'lit card ' + k, fn: function () { var t = document.querySelector('.card.tip'); return (t && t.dataset.g.indexOf(k) === 0) || 'lit: ' + (t && t.dataset.g); } }; };
+  var drawFree = { kind: 'visible', sel: '#foot [data-draw]', name: 'Draw stays free' };
+  function add(id, name, setup, checks) { GXS.add({ id: id, name: name, ask: 'Do you know what to do now?', group: 'Board', seed: 5, when: up, setup: setup, checks: checks }); }
+  var big = function (sel) { return { kind: 'text', sel: sel, re: /Learn to play/, name: 'Learn to play' }; };
+  add('learn-new', 'Title, empty browser', function () { }, [big('[data-go=first].main')]);
+  GXS.add({ id: 'learn-used', name: 'Title, after a game', ask: 'Where is the lesson?', seed: 5, ls: { 'crumb-robbery-prefs': '{"first":1}' }, when: up, setup: function () { }, checks: [big('[data-go=first]')] });
+  add('learn-save', 'Title, a game saved', function () { return learn(0).then(function () { GAME.save(); GAME.title(); }); }, [big('[data-go=first]'), { kind: 'visible', sel: '[data-go=resume]', name: 'Continue' }]);
+  add('learn-aim', 'Lesson starts with the aim', function () { }, [{ kind: 'tap', sel: '[data-go=first]', name: 'Learn to play', state: function () { return (document.querySelector('#win h2') || {}).textContent || ''; }, expect: function (a, b) { return /most crumbs/.test(b) || b; } }]);
+  add('learn-grab', 'First turn', function () { return learn(0); }, [say(/Tap Grab/), lit('grab'), drawFree]);
+  add('learn-dash', 'No loot here', function () { return learn(0, { bare: true, turns: 1 }); }, [say(/Tap Dash/), lit('dash')]);
+  add('learn-climb', 'Loot above', function () { return learn(0, { bare: true, turns: 2, seen: ['dash'] }); }, [say(/Tap Climb/), lit('climb')]);
+  add('learn-tunnel', 'First tunnel turn', function () { return learn(1, { sign: 'T', seen: ['grab'] }); }, [say(/tunnel/)]);
+  add('learn-double', 'First double turn', function () { return learn(1, { sign: 'D', seen: ['grab'] }); }, [say(/twice/)]);
+  add('learn-reverse', 'First reverse turn', function () { return learn(1, { sign: 'R', seen: ['grab'] }); }, [say(/backwards/)]);
+  add('learn-pop', 'Stage 2 starts: Pop', function () { return learn(1, { near: true, seen: ['grab'] }); }, [say(/Tap Pop/), lit('pop')]);
+  add('learn-shove', 'A rival beside me', function () { return learn(1, { beside: true, seen: ['grab'] }); }, [say(/Tap Shove/), lit('shove')]);
+  add('learn-cat', 'Stage 3 starts: the cat near', function () { return learn(2, { insp: 2, seen: ['grab'] }); }, [say(/Tap Whistle/), lit('whistle')]);
+  add('learn-alone', 'Last stage is the full game', function () { return learn(3, { insp: 2 }); }, [say(/pick a plan|Tap a card/), { kind: 'fn', name: 'no lit card', fn: function () { return !document.querySelector('.card.tip'); } }]);
+  [1, 2, 3].forEach(function (n) {
+    add('learn-change' + n, 'Stage ' + n + ' ends', function () { return learn(n - 1).then(function () { FIRST.round(GAME.S, { e: 'round', n: n + 1 }); return GXS.wait(function () { return document.querySelector('#win[open] [data-v=go]'); }); }); }, [{ kind: 'tap', sel: '#win [data-v=go]', name: 'Go on', state: function () { return GAME.S.first.st; }, expect: function (a, b) { return b === n || 'stage ' + b; } }]);
+  });
+  add('learn-help', 'Eight seconds without a move', function () { return learn(3).then(function () { return GXS.wait(function () { return /card below/.test(document.querySelector('#say').textContent); }, 20000); }); }, [say(/Tap a card below/)]);
+  add('learn-lay', 'Lay a plan', function () { return learn(0).then(function () { document.querySelector('#hand [data-g^=grab]').click(); }); }, [{ kind: 'tap', sel: '[data-lay]', name: 'Lay it', state: function () { return !!GAME.S.undo; }, expect: function (a, b) { return !a && b || 'no undo kept'; } }]);
+  add('learn-undo', 'Undo my plan', function () { return learn(0).then(function () { var G = GAME.S.G; GAME.S.undo = { round: G.round, s: JSON.stringify({ G: G, first: GAME.S.first }) }; GAME.all(); }); }, [{ kind: 'tap', sel: '[data-undo]', name: 'Undo', state: function () { return !!GAME.S.undo; }, expect: function (a, b) { return a && !b || 'still there'; } }]);
 })();

@@ -96,6 +96,8 @@ function bubble(el, html, cls) {
 }
 function show(Z, die) { UI.V = Z; syncDice(Z.feeder, die); render(); }
 function bump(sel) { $$(sel).forEach(function (x) { x.classList.remove('bump'); void x.offsetWidth; x.classList.add('bump'); }); }
+// on a phone the rival's mat is put away after its turn: my line keeps what it did until I act
+function told(seat, t) { if (UI.last && UI.last.seat === seat) UI.last.sum = t; }
 // ---------------- one step
 function step(e, A) {
   var Z = e.s, me = e.seat === UI.view, n = e.seat == null ? '' : me ? 'You' : G.pl[e.seat].name, rest = function (ms) { return wait(aMs(ms)); };
@@ -104,7 +106,7 @@ function step(e, A) {
   switch (e.k) {
     case 'action': {
       sfx('act'); var c = Z.pl[e.seat].board[e.h].length, w = e.h === 0 ? 'take ' + e.n + ' food' : e.h === 1 ? 'lay ' + pl(e.n, 'egg') : 'take ' + pl(e.n, 'card');
-      say(e.seat, me ? 'This space gives ' + e.n + ' ' + gainWord(e.h, e.n) + '.' : n + ' uses the ' + HABN[e.h] + ' row: ' + w + '.'); UI.cube = null;
+      var msg = me ? 'This space gives ' + e.n + ' ' + gainWord(e.h, e.n) + '.' : n + ' uses the ' + HABN[e.h] + ' row: ' + w + '.'; say(e.seat, msg); if (!me) told(e.seat, msg); UI.cube = null;
       return cubeFly(e.seat, { k: 'cell', seat: e.seat, h: e.h, c: me ? c : Math.min(c, 4) }, 560).then(function () { UI.cube = { seat: e.seat, h: e.h, c: me ? c : Math.min(c, 4) }; show(Z); return rest(me ? 260 : 900); });
     }
     case 'xstep': return fly(520).then(function () { return rest(me ? 120 : 500); });
@@ -119,7 +121,7 @@ function step(e, A) {
     }
     case 'play': {
       sfx('play'); var pts = pl(B[e.id].p, 'point'); UI.cube = null;
-      var paid = e.paid ? ', ' + pl(e.paid, 'egg') + ' paid' : ''; say(e.seat, n + (me ? ' play ' : ' plays ') + B[e.id].n + ': ' + pts + paid + '.');
+      var paid = e.paid ? ', ' + pl(e.paid, 'egg') + ' paid' : ''; var put = n + (me ? ' play ' : ' plays ') + B[e.id].n + ': ' + pts + paid + '.'; say(e.seat, put); if (!me) told(e.seat, put);
       var held = !me && !isPhone() ? holdUp(e.id) : null;
       return Promise.resolve(held).then(function () { return flyAll(movesOf(A, Z, e).concat(A.pl[e.seat].spent[3] !== Z.pl[e.seat].spent[3] ? [{ from: { k: 'heap', seat: e.seat }, to: { k: 'phead', seat: e.seat }, html: cube(e.seat), w: isPhone() ? 26 : 44 }] : []), 700); })
         .then(function () { show(Z); var f = slotEl(e.seat, e.h, e.c); if (f) { f.classList.add('landed'); stepFace(e, f); } bubble(f, '+' + pts, 'pts'); bump(me ? '#mine .me0 em' : '#rvl .rp.on em'); return rest(me ? 800 : 1100); });
