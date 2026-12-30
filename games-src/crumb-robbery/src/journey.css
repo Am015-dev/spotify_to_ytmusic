@@ -1,6 +1,8 @@
 /* the journey in the colours of the night train: cream paper, wine red, brass */
 .gxc.gxj-on{--gxj-card:#fff3d6;--gxj-ink:#2a2030;--gxj-dim:#5d4a4c;--gxj-line:#e3cfa0;--gxj-go:#b8271f;--gxj-road:none;--gxj-road-edge:none;--gxj-ahead:none;--gxj-walk:#ffd24a;--gxj-walk-edge:#ff9a2e;--gxj-next:#d62f26;--gxj-done:#c98a1a;--gxj-head:#1d2340;font-family:Bree,Georgia,serif;font-weight:400;-webkit-user-select:none;user-select:none}
 .gxj-on b,.gxj-on h2,.gxj-on h3,.gxj-on dt,.gxj-on button.gxj-go,.gxj-on button.gxj-sec,.gxj-on .gxj-lv button,.gxj-on .gxj-lock{font-weight:400!important}.gxj-on button{font-family:inherit}
+/* focus in the game's own yellow */
+.gxj-on button:focus-visible,.gxs-root button:focus-visible{outline:4px solid #ffd24a!important;outline-offset:2px}
 /* the rails are in the picture; where I have been they glow */
 .gxj-on .gxj-road .walk-e{stroke-opacity:.38}.gxj-on .gxj-road .walk{stroke-width:4!important;stroke-opacity:.95}.j-lit,.gxj-on .gxj-road{pointer-events:none}.j-loot{filter:drop-shadow(0 2px 1px #0007)}
 .gxj-on .gxj-puck.done .rim{fill:#6f4208}.gxj-on .gxj-puck.done .in{fill:#ffcf5e}.gxj-on .gxj-puck.next .rim{fill:#84180f}.gxj-on .gxj-puck.next .in{fill:#ff7a5c}.gxj-on .gxj-puck.locked .top{fill:#efe2c2}.gxj-on .gxj-puck.locked .in{fill:#d9c79e}

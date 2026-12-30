@@ -45,7 +45,7 @@ Goal reached, %. Medium 400 games a cell (plus or minus 5), Easy, Hard and the l
 | 7 Dictionary Drop | 85 | 73 | 56 |
 | 8 Atlas Bridge | 91 | 75 | 53 |
 | 9 Comic Canyon | 77 | 65 | 52 |
-| 10 The Ledger | 74 | 61 | 62 |
+| 10 The Ledger | 74 | 61 | 43 |
 | 11 Under the Sofa | 76 | 59 | 48 |
 | 12 Dust Tunnel | 79 | 61 | 47 |
 | 13 Spring Junction | 73 | 61 | 51 |

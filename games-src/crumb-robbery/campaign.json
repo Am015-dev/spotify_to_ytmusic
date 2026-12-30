@@ -527,7 +527,7 @@
    "boss": false,
    "stop": {
     "line": "Upshot lends you the yellow hat, and the trumpet with it.",
-    "new": "Upshot: pop through the floor or the ceiling.",
+    "new": "Upshot: shoot rivals through the floor or the ceiling.",
     "after": "Hush holds both ears and nods. High praise."
    },
    "opponent": {
@@ -664,7 +664,7 @@
     "personality": "Counts everything, also your steps.",
     "aiLevel": "easy",
     "aiStyle": "miser",
-    "skill": [2.86, 4.79, 5.58],
+    "skill": [2.86, 4.79, 6.48],
     "habit": "miser",
     "taunt": "As calculated.",
     "praise": "I shall have to add a column."
