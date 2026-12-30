@@ -41,7 +41,7 @@
   const kept = (G, s) => { const c = {}; return { a: 'keep', cards: G.p[s].hand.filter(x => isPlan(G, x) && WISH[G.c[x].k] >= 1.5 && (c[G.c[x].k] = (c[G.c[x].k] || 0) + 1) < 3).slice(0, G.expert ? 4 : 1) }; };
   const picked = (G, s) => E.legal(G, s).reduce((a, m) => WISH[G.c[m.c].k] > WISH[G.c[a.c].k] ? m : a);
   const covered = (G, s) => { const L = E.legal(G, s); return L[Math.floor(rnd(G) * L.length)]; };
-  function finish(G) { let n = 0; while (G.phase !== 'stop' && n++ < 400) { const s = E.toMove(G); E.act(G, s, G.phase === 'run' || G.phase === 'box' ? quick(G) : G.phase === 'keep' ? kept(G, s) : G.phase === 'pick' ? picked(G, s) : G.cover != null ? covered(G, s) : plan(G, s)); } return G; }
+  function finish(G) { let n = 0; while (G.phase !== 'stop' && G.phase !== 'over' && n++ < 400) { const s = E.toMove(G); E.act(G, s, G.phase === 'run' || G.phase === 'box' ? quick(G) : G.phase === 'keep' ? kept(G, s) : G.phase === 'pick' ? picked(G, s) : G.cover != null ? covered(G, s) : plan(G, s)); } return G; }
   const value = (G, me) => each(G, 'value').reduce((v, b) => b.value(G, me, v), plain(G, me));
   function plain(G, me) { // my crumbs against the others, with what corks, tickets and the place are worth
     const togo = 4 - G.round, W = Array(G.seats).fill(0);
