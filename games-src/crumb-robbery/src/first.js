@@ -44,7 +44,7 @@ const FIRST = (() => {
   function note(S) {   // { text, x, y } beside the thing, or null. A card for Dash or Whistle in my hand makes the car numbers matter too
     const F = S.first; if (!F || !S.turn || !S.view || !S.view.drawn) return null; if (/^(dash|whistle)/.test(S.sel || '') && !F.seen.n_car) { F.seen.n_car = 1; F.note = 'n_car'; }
     if (F.note === 'n_price') { const t = here(S)[0]; if (t === undefined) return null; const k = S.V.kind[t], p = S.view.loot(+t); return p[0] < 0 ? null : { text: { bag: 'This bag is worth 250 to 500 crumbs.', cherry: 'This cherry is worth 500 crumbs.', tin: 'This Cake Tin is worth 1000 crumbs.' }[k], x: p[0], y: p[1] + 26 }; }
-    if (F.note === 'n_more') { const e = document.querySelector('.seat:not(.me) small.more'); if (!e) return null; const r = e.getBoundingClientRect(); return { text: '"Or more": a rival\'s bag may hold 500.', x: r.x + r.width / 2, y: r.bottom + 10 }; }
+    if (F.note === 'n_more') { const e = document.querySelector('.seat:not(.me) small.more'); if (!e || !e.offsetWidth) return null; const r = e.getBoundingClientRect(); return { text: '"Or more": a rival\'s bag may hold 500.', x: r.x + r.width / 2, y: r.bottom + 10 }; }
     if (F.note === 'n_car') { const c = S.G.b[0].car, p = S.view.drawn().plates[c]; return p && c ? { text: `Cars count from the engine: this is car ${c}.`, x: p.x, y: p.y + p.r + 8 } : null; }
     return null;
   }
