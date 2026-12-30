@@ -1,14 +1,14 @@
 {
  "mainhattan-nightrun": [
-  {"said": "The on foot is horrible they move like macaroni (before: spaghetti, walks like an idiot)", "date": "29 Dec", "state": "open", "proof": "combined build 29 Dec 18:55, independent judge: run 7 yes; turn 6, punch 5, man hit 5, shield man hit 5 no (feet in the air in the punch, gunman sways in one pose). Online still the old bodies"},
-  {"said": "Enemies ship fly like idiots", "date": "29 Dec", "state": "open", "proof": "combined build 29 Dec 18:55: the worker's two judges narrowly yes, the independent judge no, 5: the rear ship wobbles on the spot, the pull-up is a flip. Online still the old flight"},
+  {"said": "The on foot is horrible they move like macaroni (before: spaghetti, walks like an idiot)", "date": "29 Dec", "state": "open", "proof": "combined build 29 Dec 18:55, independent judge: run 7 yes; turn 6, punch 5, man hit 5, shield man hit 5 no (feet in the air in the punch, gunman sways in one pose). Online still the old bodies", "owner_yes": "\"Publish the better Nightrun now\" (30 Dec, after he was told each open fault)"},
+  {"said": "Enemies ship fly like idiots", "date": "29 Dec", "state": "open", "proof": "combined build 29 Dec 18:55: the worker's two judges narrowly yes, the independent judge no, 5: the rear ship wobbles on the spot, the pull-up is a flip. Online still the old flight", "owner_yes": "\"Publish the better Nightrun now\" (30 Dec, after he was told each open fault)"},
   {"said": "I can win without clicking anything", "date": "28 Dec", "state": "gone", "proof": "sources, shield-read 29 Dec 18:17, 20 fights each: random 0, idle 0, who follows the light 20; flight parked 0 of 60 (worker)"},
   {"said": "Enemies way too close", "date": "29 Dec", "state": "gone", "proof": "play-judge flight green on the combined build, stage 1 dice 1 and stage 3 dice 2, 29 Dec 18:49"},
-  {"said": "photoshop layers, there is no reality of a game", "date": "28 Dec", "state": "open", "proof": "independent judge 29 Dec 18:55: on foot one world 7 yes; flight 5 no: pale foes with sharp red and white outlines, my ship a black cut-out, mines and rings flat"},
+  {"said": "photoshop layers, there is no reality of a game", "date": "28 Dec", "state": "open", "proof": "independent judge 29 Dec 18:55: on foot one world 7 yes; flight 5 no: pale foes with sharp red and white outlines, my ship a black cut-out, mines and rings flat", "owner_yes": "\"Publish the better Nightrun now\" (30 Dec, after he was told each open fault)"},
   {"said": "the enemy bullets do nothing", "date": "28 Dec", "state": "gone", "proof": "guns-answer on the live page, 29 Dec 13:06: each of 5 hits takes hull or shield, is seen and heard"},
-  {"said": "Bullets make no sense they are everywhere", "date": "28 Dec", "state": "open", "proof": "independent judge 29 Dec 18:55: not everywhere any more, but some have no owner one sees (red beam beside an exploding ship, two white lines across the screen, red line on foot), no gap shown"},
+  {"said": "Bullets make no sense they are everywhere", "date": "28 Dec", "state": "open", "proof": "independent judge 29 Dec 18:55: not everywhere any more, but some have no owner one sees (red beam beside an exploding ship, two white lines across the screen, red line on foot), no gap shown", "owner_yes": "\"Publish the better Nightrun now\" (30 Dec, after he was told each open fault)"},
   {"said": "Weapons and upgrade not doing anything", "date": "28 Dec", "state": "gone", "proof": "garage-truth on the live page, 29 Dec 13:10: the last 57 lines (weapon levels, all cards) do what their text says; several cards are hardly seen in the picture (under 1 %)"},
-  {"said": "on exit freezes machines even powerful ones", "date": "28 Dec", "state": "unchecked", "proof": "asked him, no answer yet"}
+  {"said": "on exit freezes machines even powerful ones", "date": "28 Dec", "state": "unchecked", "proof": "asked him, no answer yet", "owner_yes": "\"Publish the better Nightrun now\" (30 Dec, after he was told each open fault)"}
  ],
  "mainhattan-overdrive": [
   {"said": "races are not fun at all compared to similar games", "date": "28 Dec", "state": "open", "proof": "fra_ufer hardly tells good from middling driving"},
@@ -83,6 +83,9 @@
   {"said": "ai sloppy, like a recording", "date": "28 Dec", "state": "unchecked", "proof": ""}
  ],
  "crumb-robbery": [
+  {"said": "Crumb robbery has no journey", "date": "30 Dec", "state": "open", "proof": ""},
+  {"said": "Crumb robbery has no tutorial", "date": "30 Dec", "state": "open", "proof": ""},
+  {"said": "also include any expansion", "date": "30 Dec", "state": "open", "proof": ""},
   {"said": "not the cab style", "date": "28 Dec", "state": "unchecked", "proof": ""}
  ],
  "pancake-derby": [

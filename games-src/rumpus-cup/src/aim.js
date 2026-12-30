@@ -1,10 +1,17 @@
-// aim.js: what the cup is about (RCAim): four pictures in a row, the window with them, and the short line "round, my fans, trophy" for the match.
+// aim.js: what the cup is about (RCAim): one sentence with one picture, and the words of the bar that stands on every screen of a cup.
 window.RCAim = (function () { 'use strict';
 var A = RCArt, two = function () { var S = RCGame.S; return !!S && S.G.p.length === 2; };
-function strip() { var L = [['<span class="fs">' + ['goose', 'beginner', 'captain'].map(function (i) { return A.fig(i); }).join('') + '</span>', 'You pick the team'], ['<span class="vsf">' + A.fig('captain') + A.fig('beginner') + '</span>', RCMatch.HAND ? 'You turn its cards' : 'It fights by itself'], [A.fan(), 'A win brings fans'], ['<span class="fcs">' + A.face('you') + A.cup() + '</span>', two() ? 'Most fans win the cup' : 'The two with most fans play the final']];
-  return '<ol class="aim">' + L.map(function (x, i) { return '<li><i>' + (i + 1) + '</i><span class="ap">' + x[0] + '</span><b>' + x[1] + '</b></li>'; }).join('') + '</ol>'; }
-function now() { var f = RCGame.facts(); return f.fin ? window.RC_LAMP ? 'This is the final: who wins it takes the cup, fans no longer count. More cards last longer, but six seats are all there are, and a seventh name loses.' : 'The final: the winner takes the cup.' : 'Round ' + f.r + ' of 7. The winner takes a hidden trophy: ' + f.prize + ' fans.'; }
-function short() { var f = RCGame.facts(); return f.fin ? 'The final' : 'Round ' + f.r + ' of 7'; }
-function open() { RCTitle.win('The aim', strip() + '<p class="aimt">' + (two() ? 'Win matches and get their trophies: they bring fans. Eleven fans ahead wins at once.' : 'Win matches and get their trophies: they bring fans. After 7 rounds the two teams with the most fans play the final for the cup.') + '</p><p class="aimn">' + now() + '</p>'); }
-return { strip: strip, now: now, short: short, open: open };
+function say(duel) { return duel || duel == null && two() ? 'Win fans. Eleven fans ahead, or most after 7 rounds, wins the cup.' : 'Win fans. After 7 rounds the two teams with most fans fight for the cup.'; }
+// the sentence as a picture: I turn a card, it knocks somebody off, that brings fans, fans bring the cup
+function strip() { var L = [['<span class="cb"></span>', 'Turn your cards'], ['<span class="vsf">' + A.fig('captain') + A.fig('beginner') + '</span>', 'Knock them off'], [A.fan(), 'Win fans'], [A.cup(), 'Win the cup']];
+  return '<ol class="aim">' + L.map(function (x) { return '<li><span class="ap">' + x[0] + '</span><b>' + x[1] + '</b></li>'; }).join('') + '</ol>'; }
+// f: see aimBar in game.js -> [what this match is worth, what that does to my place]
+function bar(f) {
+  if (f.scr === 'champ') return [f.champ ? 'The cup is yours!' : 'The cup is over', 'You: ' + f.now + ' of ' + f.n + ' in fans'];
+  if (f.fin) return f.inFinal ? ['Win: the cup is yours!', 'The final. Fans no longer count'] : ['You missed the final', f.now + ' of ' + f.n + '. The top 2 play it'];
+  if (f.two) return f.scr === 'after' ? [f.won ? '+' + f.won + ' fans for you' : 'No trophy this time', 'You ' + f.my + ', they ' + f.they + '. 11 ahead wins'] : ['Win: ' + f.prize + ' fans', 'You ' + f.my + ', they ' + f.they + '. 11 ahead wins'];
+  if (f.scr === 'after') return [f.won ? '+' + f.won + ' fans for you' : 'No trophy this time', 'You are ' + f.now + ' of ' + f.n + '. The top 2 get the final'];
+  return ['Win: ' + f.prize + ' fans', f.start ? 'Top 2 after 7 rounds play for the cup' : f.now === f.then ? (f.now === '1st' ? 'You stay 1st of ' + f.n + '. The top 2 get the final' : 'You stay ' + f.now + ' of ' + f.n + '. The top 2 get the final') : 'You go from ' + f.now + ' to ' + f.then + ' of ' + f.n + '. Top 2: final']; }
+function open() { RCTitle.win('The aim', strip() + '<p class="aimt">' + say() + '</p>'); }
+return { say: say, strip: strip, bar: bar, open: open };
 })();

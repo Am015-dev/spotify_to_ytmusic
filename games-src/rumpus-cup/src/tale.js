@@ -73,7 +73,7 @@
   // one thing in my team that this match showed: the names that took a place for nothing, or the strength of both teams' cards that were played
   function advice(ev, id, idle) { const e = ev[ev.length - 1], lost = e.side === 0, avg = s => { const C = [...new Set(ev.filter(x => x.e === 'play' && x.side === s).map(x => x.c))]; return C.length ? C.reduce((t, c) => t + (K[id(c)].p || 0), 0) / C.length : 0; }, a = avg(0), b = avg(1), n = s => new Set(ev.filter(x => x.e === 'play' && x.side === s).map(x => x.c)).size;
     if (lost && e.why === 'bench') return idle.length ? `${idle.length} of your 6 seats went to names that beat nobody: ${idle.join(' and ')}. Throw such names out.` : 'Take names you already have: they share a seat.';
-    if (lost) return a < b - .05 ? `Your cards averaged ${a.toFixed(1)}, theirs ${b.toFixed(1)}. Take stronger ones.` : n(0) < n(1) ? `You played ${n(0)} cards, they played ${n(1)}. Take names you already have: more cards, no new seat.` : (idle.length ? `Your weakest, ${idle[0]}, knocked nobody off: swap it for a stronger card.` : 'Two of one name give you more cards without a new seat.');
+    if (lost) return a < b - .05 ? `Your cards averaged ${a.toFixed(1)}, theirs ${b.toFixed(1)}. Take stronger ones.` : n(0) < n(1) ? `You played ${n(0)} cards, they played ${n(1)}. Take names you already have: more cards, no new seat.` : (idle.length ? `${idle[0]} knocked nobody off: swap it for a stronger card.` : 'Two of one name give you more cards without a new seat.');
     return idle.length ? `Still weak: ${idle[0]} took a seat and knocked nobody off.` : ''; }
   const API = { flip, prepare, start, at, step, fresh, words, reason, marks, cause }; if (node) module.exports = API; else root.RCTale = API;
 })(this);
