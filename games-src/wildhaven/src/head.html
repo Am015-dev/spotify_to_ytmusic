@@ -169,6 +169,9 @@ svg{display:block}
 .wh-tbox{display:flex;flex-direction:column;align-items:center;gap:14px;max-width:560px;width:100%;background: #fdf0dc;border-radius:20px;padding:24px 16px}
 #wh-title .ttl{font-family:var(--head);font-size:var(--t5);margin:0;text-align:center;color:var(--ink);}
 #wh-title .tag{font-size:var(--t3);margin:0;text-align:center}
+/* the shared menu styles (put in last by build-all) set engraved capitals on every heading: give them our toy-book face. Text stays on their shelf face. */
+html:root{--gx-title:"Lilita One",sans-serif}
+html:root body :is(h1,h2,h3,h4,.ttl,.gxc-title,.gxc-htitle){font-weight:400}
 .wh-big{min-width:240px;min-height:60px;font-size:var(--t3)}
 .wh-quick{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:8px;padding-top:12px;border-top:1px solid rgba(255,255,255,.2);width:100%}
 .wh-ql{font-weight:700}
