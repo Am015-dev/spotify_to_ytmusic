@@ -1,11 +1,11 @@
 # HANDOFF 30 Dec 2026 (one page; at 150k tokens the coordinator renews it and a fresh chat goes on). Older: ../knowledge/archive/HANDOFF-29DEC.md
 
 ## Start (new coordinator, in this order, nothing more)
-1. This page. 2. CLAUDE.md. 3. `PLAYBOOK-MISTAKES.md`: only THE FOUR LAWS, M50 to M69, 6.14, 6.16 (cost). 4. `python3 scripts/style-gate.py <game>` for the games at work. Do not read old briefs, reports or this page's archive.
+1. This page. 2. CLAUDE.md. 3. `PLAYBOOK-MISTAKES.md`: THE FOUR LAWS, ALL of THE MISTAKES, BEFORE I ANSWER, THE GATES, chapter 6 (owner, 30 Dec: "You must always read the playbook"); before a brief the chapter of its subject. 4. `python3 scripts/style-gate.py <game>` for the games at work. Do not read old briefs, reports or this page's archive.
 Then one short message to the owner: you have taken over, what is online, what waits for his word. Start NO worker before he names a fault or a game.
 
 ## The owner's orders that hold now
-- Cost first (29 Dec): rule 6.16. At most 3 workers, one game at a time, two rounds, then he plays. No night rounds, no timers that start work. More than 3 workers or about $50: number and price in one line, wait for yes.
+- Cost first (29 Dec): rule 6.16. At most 3 workers, one game at a time, two rounds, then he plays. No night rounds, no timers that start work. More than 3 workers or about $50: number and price in one line, wait for yes. **30 Dec 12:28: "Ignore the costs I have limit of 54% usage so go on": the dollar stop is lifted for the jobs in the list below, both journeys included, no price questions; he named no new number of workers, so 3 stays. The usage meter cannot be seen from here.**
 - "Publish, not that extensive testing"; no praise, faults first, short plain English, links. A finished better version: ask for his yes in the chat the same hour.
 - Real games, not films. Scans (CC0, MIT) and Blender by script are allowed. Contents of cards and rules never made up; own drawings and words are fine if the action stays the same.
 - GTA-like looks are the goal he names; look judges gave 3 to 5 of 10 after many rounds. Do not start look rounds by yourself.
@@ -28,7 +28,7 @@ Then one short message to the owner: you have taken over, what is online, what w
 ## State, 30 Dec 12:00 UTC
 - **Running (3 of 3), children of the last coordinator, see list_sessions:** `[RUMPUS] Play` and `[RUMPUS] Table` since 11:45 (Opus), `[PANCAKE] Rules checked anew, all expansions` since 11:56 (Sonnet). Jobs: `orch/briefs/rumpus-play.md`, `rumpus-table.md`, `pancake-rules.md`. A running worker cannot be written to. Expected about 25 + 7 dollars.
 - **Next, as soon as pancake-rules is handed in:** `orch/briefs/pancake-journey.md` (Opus, about 15 dollars; the owner was told).
-- **Then (owner, 30 Dec 12:20): "Crumb robbery has no journey and tutorial also include any expansion".** Not started, no free place. Order: (1) rules and all boxes like `orch/briefs/pancake-rules.md`; (2) the tutorial: the title has "First game, five rounds, one new rule each", so find out by a stranger why he does not see it as one, then repair; (3) journey like `orch/briefs/pancake-journey.md`. About 7 + 5 + 15 dollars; tell him with the running sum.
+- **Order of the free places (30 Dec 12:27):** 1. `orch/briefs/crumb-rules.md` (Sonnet, about 7), 2. `dome-readable.md` (Sonnet; owner 12:24 "Very bad not readable at all", end screen), 3. `crumb-tutorial.md` (Sonnet, about 5), 4. `pancake-journey.md`, 5. `crumb-journey.md` (Opus, about 15 each). Owner 12:20: "Crumb robbery has no journey and tutorial also include any expansion"; 12:26: "my request on crump you ignored".
 - Rumpus: when BOTH are in: one build, their tests, one fresh judge (Agent, pictures only) with his three sentences, proofs into `styles/faults.json`, `scripts/publish-cloud.sh rumpus-cup`. Pancake the same way after rules and boxes; the journey may follow alone.
 - **Nightrun:** the better version is ONLINE since 30 Dec on his word "Publish the better Nightrun now" (published by the older coordinator at his order). Known faults stay open in `styles/faults.json`; next job if he wants it: rear ship wobbles, pull-up is a flip, men being hit, about 15 dollars. Way back: `git checkout fed0ee49 -- games/mainhattan-nightrun`.
 - Overdrive online since 29 Dec 12:03. Redline Rally with a recorded engine sound online since 30 Dec 11:45; no person has heard it, he was asked to say if it is too loud.
