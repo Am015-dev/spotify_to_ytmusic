@@ -1,21 +1,21 @@
 {
  "slug": "rumpus-cup",
- "commit": "e9aa8aecc",
+ "commit": "1c1ef265b",
  "eye": {
   "laptop": {
    "touches": 35,
-   "median": 343,
+   "median": 340,
    "far": 0,
-   "worst": 670,
-   "jumps": 62,
+   "worst": 684,
+   "jumps": 64,
    "scrolled": 0
   },
   "phone": {
    "touches": 35,
    "median": 173,
    "far": 0,
-   "worst": 335,
-   "jumps": 61,
+   "worst": 341,
+   "jumps": 62,
    "scrolled": 0
   }
  },
@@ -24,7 +24,7 @@
   "waits": 70,
   "silent": 0
  },
- "emptyTouch": 22.9,
+ "emptyTouch": 25.7,
  "random": {
   "games": 40,
   "unfinished": 0,
