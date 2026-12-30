@@ -163,7 +163,7 @@ html body .gx-app #dockbody{position:absolute;display:grid;gap:var(--g);padding:
 .plus{position:absolute;top:-10px;right:-6px;background:var(--lit);color:#fff;border-radius:9px;font-weight:900;font-size:14px;line-height:20px;padding:0 6px}
 #acts{grid-area:acts;display:flex;gap:4px;align-items:center;justify-content:flex-end;min-width:0}
 #acts .btn{flex:1 1 0;min-width:0;min-height:48px;margin:0;padding:2px 6px;font-size:16px!important;line-height:1.1}
-.btn.wait{background:#e2cfa2!important;border:2px dashed rgba(42,32,20,.45)!important;color:#4a3a22!important;font-weight:700}.sideon .btn.wait{background:none!important;border-color:rgba(255,255,255,.6)!important;color:#fff!important}
+.btn.wait{background:#e2cfa2!important;border:2px dashed rgba(42,32,20,.45)!important;color:#4a3a22!important;font-weight:700}.sideon .btn.wait{background:rgba(0,0,0,.35)!important;border-color:rgba(255,255,255,.6)!important;color:#fff!important}
 #undoB svg{width:24px;height:24px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}body:not(.sideon) #undoB{min-width:48px;flex:0 0 48px;padding:0}body:not(.sideon) #undoB span{display:none}.sideon #undoB{display:flex;align-items:center;justify-content:center;gap:8px}.sideon #undoB svg{margin:0}.linked .dw:has(.used){display:none}
 #endB{background:#c0392b;flex:1 1 auto!important}
 #goon{background:#e2cfa2!important;color:var(--ink)!important;box-shadow:none;visibility:hidden}.gated #goon{visibility:visible}

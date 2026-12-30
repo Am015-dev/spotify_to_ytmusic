@@ -6,7 +6,7 @@
 #nacard>div{width:min(350px,100%);max-height:100%;overflow:auto;box-sizing:border-box;padding:4px 8px 8px;border:24px solid transparent;border-image:url(media/ui-panel-c.webp) 100 fill/24px stretch;background:#0b0920;background-clip:padding-box;color:#fff;display:flex;flex-direction:column;gap:10px}
 #nacard h2{margin:0;font:800 21px/1.2 "Exo 2",sans-serif;color:#ffc86b;text-align:center}#nacard p{margin:0;font:600 17px/1.35 "Exo 2",sans-serif}
 #nacard button,#narule button{min-height:48px;border-radius:12px;border:2px solid #59627e;background:#171c30;color:#c9cfdf;font:800 17px/1.1 "Exo 2",sans-serif;cursor:pointer}
-#nacard button:first-of-type,#narule button{background:#e0701e;border-color:#ffc86b;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.65)}
+#nacard button:first-of-type,#narule button{background:#e0701e;border-color:#ffc86b;color:#2a0a00;text-shadow:none}
 #narule{position:fixed;inset:0;z-index:2147482000;pointer-events:none}
 #narule>i{position:fixed;border:3px solid #ffd23f;border-radius:14px;box-shadow:0 0 0 3000px rgba(6,4,24,.35)}
 #narule>div{position:fixed;left:50%;transform:translateX(-50%);width:min(340px,calc(100% - 16px));padding:10px 12px;border:2px solid #59627e;border-radius:12px;background:#0c0f20;color:#fff;box-sizing:border-box;display:flex;align-items:center;gap:10px;pointer-events:auto}
