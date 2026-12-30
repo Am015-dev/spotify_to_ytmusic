@@ -70,7 +70,7 @@ Things and rules: how many are in with the published number and function. A box 
 | clockwork-cadets | The box | 14 of 16 | 48 of 48 | 0 | 0 | 0 | 2 | incomplete |
 | crumb-robbery | The base game | 15 of 15 | 10 of 13 | 3 | 0 | 0 | 0 | incomplete |
 | crumb-robbery | First extra box | 0 of 9 | 0 of 0 | 0 | 0 | 9 | 0 | not started |
-| crumb-robbery | Second extra box | 0 of 16 | 0 of 0 | 0 | 0 | 16 | 0 | not started |
+| crumb-robbery | The Inspector Plays | 14 of 15 | 24 of 25 | 0 | 1 | 0 | 1 | incomplete |
 | crumb-robbery | Velvet, the charmer | 2 of 2 | 10 of 10 | 0 | 0 | 0 | 0 | complete |
 | crumb-robbery | Run by the game: the archer | 0 of 3 | 0 of 1 | 0 | 0 | 4 | 0 | not started |
 | crumb-robbery | Run by the game: the dynamiter | 0 of 3 | 0 of 1 | 0 | 0 | 4 | 0 | not started |

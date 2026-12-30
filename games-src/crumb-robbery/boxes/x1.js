@@ -43,7 +43,7 @@
   function arrive(G) {
     const x = X(G);
     for (; ;) {
-      if (!x.wait.length) { delete x.sel; const far = Math.max(...G.b.map(b => b.car)), L = G.b.filter(b => b.car === far); G.first = L[Math.floor(rnd(G) * L.length)].seat; G.ask = null; return startRound(G); }
+      if (!x.wait.length) { delete x.sel; const far = Math.max(...G.b.map(b => b.car)), L = G.b.filter(b => b.car === far && !b.npc); G.first = L[Math.floor(rnd(G) * L.length)].seat; G.ask = null; return startRound(G); }
       if (x.at === 1) { enter(G, x.wait.slice(), 1); continue; }
       if (x.wait.length === 1) { const b = x.wait[0]; G.ask = { s: G.b[b].seat, b, hook: 'x1', k: 'arrive', opts: range(x.at).map(i => ({ car: x.at - i })) }; return; }
       const b = x.wait[x.sel.length]; if (b !== undefined) { G.ask = { s: G.b[b].seat, b, hook: 'x1', k: 'arrive', at: x.at, opts: [{ in: true }, { in: false }] }; return; }
@@ -83,7 +83,7 @@
     const hidden = q => x.guard >= 0 && q.roof && (x.guard - b.car) * (q.car - b.car) > 0 && Math.abs(q.car - b.car) > Math.abs(x.guard - b.car);
     return [...L.filter(j => !hidden(G.b[j])), ...on(q => inC(q) && q.roof)];
   }
-  const passed = (G, i) => { ev(G, 'hiss', { b: i, car: X(G).guard }); ticket(G, [i], 'ran past the Goose'); };
+  const passed = (G, i) => { if (G.b[i].npc) return; ev(G, 'hiss', { b: i, car: X(G).guard }); ticket(G, [i], 'ran past the Goose'); };
   function apply(G, i, k, o) {
     const b = G.b[i], x = X(G), from = b.car;
     if (k === 'ride') {
@@ -112,11 +112,11 @@
     const x = X(G); if (G.step === 0) reveal(G);
     for (let i = 0; i < G.b.length; i++) {
       const b = G.b[i];
-      if (!b.out && b.roof && b.car === x.guard) {
+      if (!b.npc && !b.out && b.roof && b.car === x.guard) {
         ev(G, 'hiss', { b: i, car: b.car }); ticket(G, [i], 'met the Goose'); const L = near(G, b.car).map(car => ({ car }));
         if (L.length > 1) { G.ask = { s: b.seat, b: i, hook: 'x1', k: 'scare', free: true, opts: L }; return true; } choose(G, { b: i, k: 'scare' }, L[0]);
       }
-      if (inC(b) && !b.roof && !b.guest && x.guests.length) { if (x.guests.length > 1) { G.ask = { s: b.seat, b: i, hook: 'x1', k: 'guest', free: true, opts: x.guests.map(guest => ({ guest })) }; return true; } takeGuest(G, i, x.guests[0]); }
+      if (!b.npc && inC(b) && !b.roof && !b.guest && x.guests.length) { if (x.guests.length > 1) { G.ask = { s: b.seat, b: i, hook: 'x1', k: 'guest', free: true, opts: x.guests.map(guest => ({ guest })) }; return true; } takeGuest(G, i, x.guests[0]); }
     }
     return false;
   }
@@ -189,11 +189,11 @@
 
   E.box({ id: 'x1', name: 'The Midnight Coach', about: 'A coach rolls beside the train: horses to ride, guests who pay, cocoa, and a Goose on a Cake Tin.', guests: GUESTS, cards: CARDS, events: EVENTS, take: takeGuest, ransom, rate, worth,
     setup(G, o) {
-      const nb = G.b.length, tail = G.train.length - 1, x = G.x.x1 = { coach: 0, guard: -1, horses: [], in: [], on: [], half: {}, gone: [], hit0: [], guests: shuffle(G, GUESTS.map(g => g.id)).slice(0, G.seats - 1), wait: range(nb), at: tail, sel: [] };
+      const nb = G.b.length, tail = G.train.length - 1, x = G.x.x1 = { coach: 0, guard: -1, horses: [], in: [], on: [], half: {}, gone: [], hit0: [], guests: shuffle(G, GUESTS.map(g => g.id)).slice(0, G.seats - 1 - G.b.filter(b => b.npc).length), wait: range(nb).filter(i => !G.b[i].npc) /* the Inspector as a player (x2) starts in the engine */, at: tail, sel: [] };
       x.tin = G.tok.push({ k: 'tin', v: 1000, seen: [] }) - 1; x.on.push(x.tin); const F = shuffle(G, [true, false, false, false, false, false]); G.train.forEach((c, i) => { if (i) c.in.push(G.tok.push({ k: 'flask', old: F[i - 1], v: 0, seen: [] }) - 1); });
       for (let i = 0; i < 3; i++) G.tickets.push(G.c.push({ k: 'ticket' }) - 1); G.b.forEach((b, i) => { G.p[b.seat].deck.push(G.c.push({ k: 'ride', b: i, s: b.seat }) - 1); }); G.p.forEach(p => shuffle(G, p.deck));
       if (o.places) { o.places.forEach((c, i) => { G.b[i].car = c; G.b[i].roof = false; x.horses.push(c); }); delete x.sel; x.wait = []; return; }
-      G.b.forEach(b => { b.out = 'horse'; b.car = tail; }); G.phase = 'box'; arrive(G);
+      G.b.forEach(b => { if (b.npc) return; b.out = 'horse'; b.car = tail; }); G.phase = 'box'; arrive(G);
     },
     options, inSight, apply, pending, choose, legal, act, event, score, turn: reveal,
     step(G, q) { const b = G.c[q.c].b; if (G.b[b].out !== 'gone') return false; ev(G, 'nothing', { b, k: G.c[q.c].k, why: E.WHY.gone }); return true; },

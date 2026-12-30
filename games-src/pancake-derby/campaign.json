@@ -1,6 +1,6 @@
 {
  "game": "pancake-derby",
- "title": "The Golden Pancake",
+ "title": "Who Took the Golden Pancake?",
  "journey": true,
  "version": 1,
  "cast": {
@@ -389,7 +389,7 @@
    "boss": true,
    "stop": {
     "line": "Dot looks at the front, and only at the front.",
-    "new": "Boss: Dot always takes the ticket of the leader. Take it first, or bet on who will catch up.",
+    "new": "Boss. Bet on the leader before Dot does, or on the one who will catch up.",
     "after": "Dot counts again. It is still one drop, but further away."
    },
    "opponent": {
@@ -799,7 +799,7 @@
    "boss": true,
    "stop": {
     "line": "Baz cooks alone, eats alone and sweeps never.",
-    "new": "Boss: Baz keeps crumbs in front of the leader. Bet on the one behind.",
+    "new": "Boss. The leader will slip back: bet on the one behind.",
     "after": "Baz looks at the glass bell for a long time. Then Baz stops shouting."
    },
    "opponent": {
@@ -1203,7 +1203,7 @@
    "boss": true,
    "stop": {
     "line": "Nell decided this morning who wins. The race is only for the others.",
-    "new": "Boss: Nell lays race bets at once. Lay yours early too, and they pay more.",
+    "new": "Boss. The first right race bet pays 8, later ones less: lay yours early too.",
     "after": "Nell changes a mind for the first time. It is Nell's own."
    },
    "opponent": {
@@ -1612,7 +1612,7 @@
    "boss": true,
    "stop": {
     "line": "Ivy has never had an own idea. So far it has always been enough to win.",
-    "new": "Boss: Ivy bets on whatever you bet on last. Bet on a bad one, and Ivy follows.",
+    "new": "Boss. Make a bad bet your last one, and Ivy follows.",
     "after": "The syrup washes off, and everything you thought was yellow is gold."
    },
    "opponent": {

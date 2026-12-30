@@ -50,26 +50,53 @@
 | Cake Tin | 1 | 0 | missing: counted only, not built | rule book of that box |
 | Flasks | 6 | 0 | missing: counted only, not built | rule book of that box |
 
-### Second extra box (2016, none): not started
+### The Inspector Plays (2016, New game: on by default; Skitter alone has a switch of its own): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Jail car | 1 | 0 | missing: counted only, not built | rule book of that box |
-| Cards of the new raccoon | 18 | 0 | missing: counted only, not built | rule book of that box |
-| Inspector cards | 23 | 0 | missing: counted only, not built | rule book of that box |
-| Goal cards | 14 | 0 | missing: counted only, not built | rule book of that box |
-| Round cards | 13 | 0 | missing: counted only, not built | rule book of that box |
-| Bag of 250 | 1 | 0 | missing: counted only, not built | rule book of that box |
-| Prisoners | 7 | 0 | missing: counted only, not built | rule book of that box |
-| Idea cards | 7 | 0 | missing: counted only, not built | rule book of that box |
-| Brawler cards | 3 | 0 | missing: counted only, not built | rule book of that box |
-| Posters | 7 | 0 | missing: counted only, not built | rule book of that box |
-| Warrants | 7 | 0 | missing: counted only, not built | rule book of that box |
-| Mail sacks | 2 | 0 | missing: counted only, not built | rule book of that box |
-| Target pieces | 7 | 0 | missing: counted only, not built | rule book of that box |
-| Seat sheets | 2 | 0 | missing: counted only, not built | rule book of that box |
-| Inspector figure | 1 | 0 | missing: counted only, not built | rule book of that box |
-| Horse | 1 | 0 | missing: counted only, not built | rule book of that box |
+| Lock-up car | 1 | 1 | in | rule book of that box |
+| Cards of the new raccoon | 18 | 18 | in: 10 plans, 6 corks, the riding card (with the first box), the card that shows who it is | rule book of that box |
+| Inspector cards | 23 | 23 | in: 10 plans, the riding card (with the first box), two piles of 6 corks | rule book of that box |
+| Goal cards | 14 | 14 | in: 7 aims, 7 warrants; the warrants stand here and not twice | rule book of that box |
+| Round cards whose turn signs are printed in the rule book: 1 for 2 to 4 raccoons, 3 for 5 to 7, 3 stations | 7 | 7 | in | rule book of that box |
+| Round cards nobody shows in public: 4 for 2 to 4 raccoons, 2 for 5 to 7 | 6 | 0 | not public: rule book in two languages, three reviews with photos and two searches, 30 Dec: their turn signs are nowhere to be read. Nothing is made up; the cards of the base box fill the pile | rule book of that box |
+| Bag of 250 | 1 | 1 | in | rule book of that box |
+| Prisoners | 7 | 7 | in | rule book of that box |
+| Bright Idea cards | 7 | 7 | in | rule book of that box |
+| Shove prizes: 800, 500, 300 | 3 | 3 | in | rule book of that box |
+| Posters, 500 each | 7 | 7 | in | rule book of that box |
+| Mail sacks, 200 and 1200 | 2 | 2 | in | rule book of that box |
+| Sheets: the Inspector and the new raccoon | 2 | 2 | in | rule book of that box |
+| Inspector figure | 1 | 1 | in | rule book of that box |
+| Horse for the seventh raccoon, with the first box | 1 | 1 | in | rule book of that box |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Seats | replaces: 3 to 8: two to seven raccoons and the Inspector; a person or the computer may be he | in | boxes/x2-test.js: two to seven raccoons; I may be the Inspector |
+| Set-up of the train | replaces: 4 cars (from five raccoons on 5) and the lock-up last; two mail sacks in the engine, no first tin; raccoons in the two cars before the lock-up | in | boxes/x2-test.js: set-up: cars ... |
+| First seat by lot | replaces: the Inspector is first, then left of him | in | boxes/x2-test.js: set-up: he starts in the engine and first |
+| Whistle | replaces: goes out; each raccoon gets one Bright Idea | in | boxes/x2-test.js: cards: no Whistle |
+| Draw three | adds: or look for the Bright Idea, then shuffle | in | boxes/x2-test.js: instead of three cards |
+| Bright Idea | adds: copies the last plan of a raccoon; leads out of the cell; frees a prisoner or a raccoon, who pays one piece | in | boxes/x2-test.js: Bright Idea ... (4 tests) |
+| Lock-up car | adds: corridor and roof like any car; in the cell nothing works, nobody can be popped or shoved | in | boxes/x2-test.js: in the cell ...; who sits in the cell ...; the lock-up is a car |
+| Prisoners | adds: one each; lends the power of his raccoon, the own friend lets you grab two; 200 at the end | in | boxes/x2-test.js: a prisoner lends ...; the own friend; Dimple herself |
+| Meeting the Inspector | replaces: no flight and no ticket; he can be popped and shoved | in | boxes/x2-test.js: meeting him; he can be popped |
+| Shoving him | adds: 800, 500, 300, then nothing | in | boxes/x2-test.js: shoving him earns |
+| Powers work on him too | adds: Kickback, Dimple hides behind him | in | boxes/x2-test.js: Kickback pushes him too |
+| His Pop | adds: one raccoon, or two with one cork from each pile; Dimple safe with three in sight or one cork | in | boxes/x2-test.js: he pops two at once; only one; Dimple is safe |
+| His corks | adds: six tricks in printed order: no Pop, no Climb, no Shove for the round; prisoner; mail sack; none | in | boxes/x2-test.js: penalty ... (2 tests) |
+| Catch | adds: one raccoon beside him to the cell, the poster is his for good | in | boxes/x2-test.js: Catch |
+| Plus cards | adds: one more card at once on an open turn, twice too, no draw; plain on special turns | in | boxes/x2-test.js: a plus card ... (2 tests) |
+| His goals | replaces: 3 aims and 2 warrants, one more known each round; four of five win the game | in | boxes/x2-test.js: five goals; each is counted as printed; four of five |
+| End | replaces: sacks and prisoners left behind count for him; else most crumbs win: loot, prize, poster 500, prisoner 200, shoves | in | boxes/x2-test.js: crumbs: ...; four of five goals |
+| Jolt turn | adds: nobody lays Pop or Shove; a Bright Idea may copy one | in | boxes/x2-test.js: jolting turn |
+| Keep sign | adds: one card stays in the hand for the next round, not in expert play | in | boxes/x2-test.js: keep sign |
+| New events | adds: loot to the roof; a goal is shown; one more card after the run | in | boxes/x2-test.js: event: ... (3 tests) |
+| New stations | adds: poorest wins with him; a shove off the roof; nobody in the cell wins | in | boxes/x2-test.js: station ... (3 tests) |
+| Changed events of the base box | replaces: Cross Inspector: free Pop, then free walk; Fine: inside and on the roof of his car; the rest does not touch him | in | boxes/x2-test.js: event Cross Inspector; The Fine; events for raccoons |
+| Choosing the round cards (printed as optional) | adds: the players pick 7 and 3, then draw | ours: four and one are drawn by lot from all known cards of both boxes; nobody picks, one step less before the start |  |
+| The new raccoon | adds: climbs slantwise, not out of the cell; may join the base game as a seventh | in | boxes/x2-test.js: Skitter climbs; Skitter alone |
+| With the first box | combination: he gets a riding card, starts in the engine, takes no guest, the goose does not touch him | in | boxes/x2-test.js: with the coach box ... (2 tests) |
 
 ### Velvet, the charmer (2018, on by default): complete
 
