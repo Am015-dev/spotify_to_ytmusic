@@ -50,7 +50,7 @@
     let top = -1e9, sum = 0; W.forEach((w, s) => { if (s !== me) { sum += w; if (w > top) top = w; } }); return W[me] - .4 * top - .3 * sum / (G.seats - 1);
   }
   function choose(V, level, seed) {
-    const o = LEVEL[level], me = V.me, r = { rng: (seed * 7919 + 13) | 0 }; let L = V.legal; if (L.length < 2) return L[0];
+    const me = V.me, o = each(V, 'level').reduce((o, b) => b.level(V, me, level, o), LEVEL[level]), r = { rng: (seed * 7919 + 13) | 0 }; let L = V.legal; if (L.length < 2) return L[0];
     if (V.phase === 'keep') return kept(V, me);
     if (V.phase === 'plan') { const got = new Set(); L = L.filter(m => { const c = V.c[m.c], k = m.a + (c ? c.k + c.b + (c.plus ? '+' : '') : '') + !!m.down + (m.a === 'flask' ? m.t : ''); return !got.has(k) && got.add(k); }); if (L.length < 2) return L[0]; }
     if (o.slip && rnd(r) < o.slip) return L[Math.floor(rnd(r) * L.length)];
