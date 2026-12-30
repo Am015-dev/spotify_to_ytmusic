@@ -109,7 +109,7 @@
 
   // ---- choices nobody planned: who meets the Goose runs, who enters the coach takes a guest ----
   function pending(G) {
-    const x = X(G);
+    const x = X(G); if (G.step === 0) reveal(G);
     for (let i = 0; i < G.b.length; i++) {
       const b = G.b[i];
       if (!b.out && b.roof && b.car === x.guard) {
@@ -130,7 +130,7 @@
   const flasks = (G, s) => G.b.filter(b => b.seat === s).flatMap(b => b.loot.filter(t => G.tok[t].k === 'flask'));
   function legal(G, s, L) {
     if (G.phase !== 'plan') return L; const q = G.seq[G.at]; if (q.sign === 'Z' || q.again) L = L.filter(m => !m.down); L = L.filter(m => !m.down || !G.b[G.c[m.c].b].open);
-    if (G.must) return L.filter(m => m.a === 'play'); if (q.sign !== 'O' || G.cover != null) return L;
+    if (q.sign !== 'O' || G.cover != null || G.must) return L;
     const P = G.p[s], plans = P.hand.filter(c => isPlan(G, c)).length, got = new Set(); return [...L, ...flasks(G, s).filter(t => { const k = !!G.tok[t].old + '' + X(G).half[t]; return (G.tok[t].old ? plans > 1 : plans + P.deck.length) && !got.has(k) && got.add(k); }).map(t => ({ a: 'flask', t }))];
   }
   function act(G, s, m) {
@@ -143,10 +143,10 @@
     }
     if (G.must) { if (m.a !== 'play') no(); if (P.hand.includes(m.c) && !--G.must) delete G.must; return false; }
     if (q.sign !== 'Z') return false;
-    if (m.a === 'play') { const i = P.hand.indexOf(m.c); if (i < 0 || !isPlan(G, m.c) || m.down) no(); P.hand.splice(i, 1); G.stack.push({ c: m.c, s, t: q.t, down: true }); ev(G, 'play', { s, t: q.t, down: true, why: 'all at once' }); }
-    else if (m.a === 'draw') ev(G, 'draw', { s, t: q.t, got: draw(G, s, E.T.draw) }); else no();
-    const nx = G.seq[++G.at]; if (!nx || nx.t !== q.t) { const L = G.stack.filter(y => y.t === q.t); L.forEach(y => { y.down = false; }); ev(G, 'reveal', { t: q.t, n: L.length }); } onward(G); return true;
+    if (m.a === 'play') { const i = P.hand.indexOf(m.c); if (i < 0 || !isPlan(G, m.c) || m.down) no(); P.hand.splice(i, 1); G.stack.push({ c: m.c, s, t: q.t, down: true, z: 1 }); ev(G, 'play', { s, t: q.t, down: true, why: 'all at once' }); G.at++; onward(G); return true; }
+    return false;
   }
+  function reveal(G) { const q = G.seq[G.at], L = G.stack.filter(y => y.z && !(q && q.t === y.t)); if (L.length) { L.forEach(y => { y.down = false; delete y.z; }); ev(G, 'reveal', { n: L.length }); } return false; }   // all at once: the turn is over, the cards are turned
 
   // ---- after the plans ----
   function event(G, e) {
@@ -195,7 +195,7 @@
       if (o.places) { o.places.forEach((c, i) => { G.b[i].car = c; G.b[i].roof = false; x.horses.push(c); }); delete x.sel; x.wait = []; return; }
       G.b.forEach(b => { b.out = 'horse'; b.car = tail; }); G.phase = 'box'; arrive(G);
     },
-    options, inSight, apply, pending, choose, legal, act, event, score,
+    options, inSight, apply, pending, choose, legal, act, event, score, turn: reveal,
     step(G, q) { const b = G.c[q.c].b; if (G.b[b].out !== 'gone') return false; ev(G, 'nothing', { b, k: G.c[q.c].k, why: E.WHY.gone }); return true; },
     roundStart(G) { const x = X(G); x.hit0 = G.b.map(b => b.hit); G.b.forEach((b, i) => { if (b.guest === 'pup') { ticket(G, [i], 'the pup bites'); shuffle(G, G.p[b.seat].deck); } }); },
     roundEnd(G) {

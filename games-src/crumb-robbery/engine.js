@@ -94,7 +94,7 @@
   // ---- what a seat may do now ----
   // {a:'play', c, down} {a:'draw'} | {a:'choose', i} (i = place in G.ask.opts) | {a:'keep', cards} (expert: any plan cards of the hand)
   const toMove = G => G.phase === 'plan' ? G.seq[G.at].s : G.phase === 'pick' ? G.pick[0] : G.phase === 'keep' ? G.keep[0] : G.phase === 'run' || G.phase === 'box' ? G.ask.s : -1;
-  function legal(G, s) { return toMove(G) !== s ? [] : pipe(G, 'legal', base(G, s), s); }
+  function legal(G, s) { if (toMove(G) !== s) return []; const L = pipe(G, 'legal', base(G, s), s); return G.must ? L.filter(m => m.a === 'play') : L; }   // must: plan cards still owed in this turn (x1, after a flask)
   function base(G, s) {
     if (G.phase === 'run' || G.phase === 'box') return G.ask.opts.map((_, i) => ({ a: 'choose', i }));
     if (G.phase === 'pick') { const got = new Set(); return G.p[s].deck.slice().sort((x, y) => x - y).filter(c => isPlan(G, c) && !got.has(G.c[c].k + G.c[c].b) && got.add(G.c[c].k + G.c[c].b)).map(c => ({ a: 'pick', c })); }
