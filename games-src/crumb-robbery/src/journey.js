@@ -21,7 +21,7 @@ const JOURNEY = (() => {
   function goal(S) { const j = on(S); return j ? [`Stop ${D.chapters.indexOf(j.c) + 1}, goal`, j.c.goal.text + (j.c.boss ? ' ' + j.c.stop.new : '')] : null; }
   const where = s => { const j = on(s); return j ? `Stop ${D.chapters.indexOf(j.c) + 1}, round ${s.G.round + 1} of 5` : ''; };
   function end(G, level) {   // the game is over and counted: the stage, then the map. After a reload the stop is taken up again first
-    const j = CRJ.read(level); const now = GXC.active(); if (!now || now.id !== j.c.id) { const d = GXJ.prepare(j.c, j.easier, String(level).split('.')[1]); quiet = true; api.start(d); quiet = false; } const M = CRJ.metrics(G); near = `You came ${['first', 'second', 'third', 'fourth', 'fifth', 'last'][M.place - 1]} with ${M.crumbs} crumbs. `; return GXC.finish(G);
+    const j = CRJ.read(level); const now = GXC.active(); if (!now || now.id !== j.c.id) { const d = GXJ.prepare(j.c, j.easier, String(level).split('.')[1]); quiet = true; api.start(d); quiet = false; } const M = CRJ.metrics(G), W = G.result.winners, best = W.length === 1 && !(G.result.guard && G.result.guard.s === W[0]) && G.b.filter(b => b.seat === W[0]).map(b => SAY.NAME[b.who]).join(' and '); near = `You came ${['first', 'second', 'third', 'fourth', 'fifth', 'last'][M.place - 1]} with ${M.crumbs} crumbs${M.place > 1 && best ? `, ${best} won with ${M.crumbs - M.margin}` : ''}. `; return GXC.finish(G);
   }
   function init() {
     const at = GXJ.attach; GXJ.attach = a => { api = a; at(a); };

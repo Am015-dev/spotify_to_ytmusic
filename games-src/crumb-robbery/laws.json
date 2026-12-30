@@ -1,34 +1,70 @@
 {
  "slug": "crumb-robbery",
- "commit": "test page, 28 Dec, calm table round 3",
+ "commit": "c77962a6",
  "eye": {
   "laptop": {
-   "touches": 46,
-   "median": 83,
+   "touches": 35,
+   "median": 334,
    "far": 0,
-   "most": 486
+   "worst": 549,
+   "jumps": 53,
+   "scrolled": 0
   },
   "phone": {
-   "touches": 53,
-   "median": 60,
-   "far": 0,
-   "most": 295
-  },
-  "note": "own tool (tools/play.js), whole first game on the live table, 402x670 and 1366x768; the shared tool knows only shelf games. Where a car is far from the line, cards below the line offer the same cars; the tool takes those"
+   "touches": 35,
+   "median": 172,
+   "far": 1,
+   "worst": 510,
+   "jumps": 53,
+   "scrolled": 0
+  }
  },
  "next": {
-  "pictures": 12,
-  "right": 12,
-  "waits": 0,
-  "silent": 0,
-  "who": "fresh helper, twelve phone pictures only, 28 Dec, round 3 of the calm table. Waits and silent waits were not counted by a tool"
+  "pictures": 10,
+  "waits": 70,
+  "silent": 1
  },
  "random": {
   "games": 40,
+  "unfinished": 0,
   "normal": 0,
   "easy": 0,
-  "hint": 17.5,
-  "empty": 1.2,
-  "note": "node laws-test.js 40. hint = always the choice of the Normal rival, 40 games with four seats (29 Dec); the game itself shows no best move"
- }
+  "hint": 30,
+  "empty": 0.8,
+  "decisions": 1084
+ },
+ "own": {
+  "commit": "test page, 28 Dec, calm table round 3",
+  "eye": {
+   "laptop": {
+    "touches": 46,
+    "median": 83,
+    "far": 0,
+    "most": 486
+   },
+   "phone": {
+    "touches": 53,
+    "median": 60,
+    "far": 0,
+    "most": 295
+   },
+   "note": "own tool (tools/play.js), whole first game on the live table, 402x670 and 1366x768; the shared tool knows only shelf games. Where a car is far from the line, cards below the line offer the same cars; the tool takes those"
+  },
+  "next": {
+   "pictures": 12,
+   "right": 12,
+   "waits": 0,
+   "silent": 0,
+   "who": "fresh helper, twelve phone pictures only, 28 Dec, round 3 of the calm table. Waits and silent waits were not counted by a tool"
+  },
+  "random": {
+   "games": 40,
+   "normal": 0,
+   "easy": 0,
+   "hint": 17.5,
+   "empty": 1.2,
+   "note": "node laws-test.js 40. hint = always the choice of the Normal rival, 40 games with four seats (29 Dec); the game itself shows no best move"
+  }
+ },
+ "emptyTouch": 47.1
 }

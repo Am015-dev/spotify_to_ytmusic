@@ -32,33 +32,33 @@ Expansions, one stop each: Velvet the charmer (x3) at stop 14, The Inspector Pla
 Rivals differ only by `skill`, 0 to 10 (`src/journey-rules.js`, `dial`): how often they lay a random card and how many futures they think through. No extra cards, no look into hidden ones. The level of the journey picks one of three numbers a stop.
 Measured with a **sensible newcomer**, a computer player of skill 7 (thinks through 4 futures, one card in six at random). It does not know the goal, so stops that ask for corks or few useless cards are a little easier for a person. No human has been measured.
 
-Goal reached, %. Medium 400 games a cell (plus or minus 5), Easy, Hard and the longer trains 200 (plus or minus 7), stops 14 and 20 300.
+Goal reached, %. Medium 400 games a cell (plus or minus 5), Easy, Hard and the longer trains 200 (plus or minus 7), stops 14 and 20 300. Measured again on 30 Dec, 200 games a cell: 1 to 4 (new goals) and 11, 12, 14, 15, 18 (two seats now ride the printed three cars).
 
 | Stop | Easy | Medium | Hard |
 |---|---|---|---|
-| 1 Carpet Halt | 97 | 85 | 67 |
-| 2 The Fringe | 97 | 84 | 64 |
-| 3 Slipper Crossing | 93 | 83 | 66 |
-| 4 Lamp Post Lane | 90 | 81 | 70 |
+| 1 Carpet Halt | 94 | 83 | 75 |
+| 2 The Fringe | 87 | 75 | 70 |
+| 3 Slipper Crossing | 91 | 83 | 65 |
+| 4 Lamp Post Lane | 87 | 74 | 60 |
 | 5 Kickback's Corner | 90 | 71 | 53 |
 | 6 Paperback Pass | 86 | 74 | 60 |
 | 7 Dictionary Drop | 85 | 73 | 56 |
 | 8 Atlas Bridge | 91 | 75 | 53 |
 | 9 Comic Canyon | 77 | 65 | 52 |
 | 10 The Ledger | 74 | 61 | 43 |
-| 11 Under the Sofa | 76 | 59 | 48 |
-| 12 Dust Tunnel | 79 | 61 | 47 |
+| 11 Under the Sofa | 79 | 67 | 48 |
+| 12 Dust Tunnel | 76 | 54 | 41 |
 | 13 Spring Junction | 73 | 61 | 51 |
-| 14 Lost Sock Siding | 76 | 59 | 34 |
-| 15 Two of a Kind | 66 | 55 | 35 |
+| 14 Lost Sock Siding | 65 | 60 | 41 |
+| 15 Two of a Kind | 69 | 54 | 42 |
 | 16 Kitchen Sill | 66 | 54 | 39 |
 | 17 Sugar Heights | 65 | 46 | 38 |
-| 18 Teapot Tunnel | 68 | 44 | 22 |
+| 18 Teapot Tunnel | 64 | 52 | 35 |
 | 19 Cooling Rack | 63 | 45 | 29 |
 | 20 The Last Train | 63 | 42 | 24 |
 | 18, longer train (5 seats) | 63 | 53 | 27 |
 | 19, longer train (6 seats) | 68 | 45 | 30 |
 
-Random taps on Medium (200 games, stops 1 to 4; 40 games the rest): 13, 13, 14, 17 % in stops 1 to 4, then 13 % at most, 0 to 3 % from stop 11 on, 9 % at stop 14.
+Random taps on Medium: stops 1 to 4 6, 7, 7, 6 % (600 games each; 13 to 17 % before the goals asked for crumbs), stops 11 to 18 with two seats 1 to 7 % (300 games), the rest 13 % at most (40 games).
 
 Tools: `node journey-sim.js` (table), `tune`, `trim`, `random`. Tuned on other deals than measured. Words `journey-story.json`, map `journey-map/` (place.js, render.py, pack.py), tests `node journey-test.js`.

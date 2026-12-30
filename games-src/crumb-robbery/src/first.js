@@ -1,13 +1,13 @@
 /* The first game (global FIRST): ONE real game of five rounds against easy rivals, told in four stages. Everything is on the table from the start; a stage only says what matters now. */
 const FIRST = (() => {
   const E = CREngine, ST = [
-    { name: 'Plan and grab', goal: 'Hold 2 pieces of loot', test: F => F.loot >= 2, show: F => `You hold ${F.sum} crumbs.` },
+    { name: 'Plan and grab', goal: 'Hold 2 pieces of loot', test: F => F.loot >= 2, show: F => F.sum > 250 ? `You hold ${F.sum} crumbs, ${F.sum - 250} more than at the start.` : `You hold ${F.sum} crumbs. Loot you grab adds to them.` },
     { name: 'Corks and tunnels', goal: 'Hit a rival with Pop or Shove', tag: 'Hit a rival', test: F => F.hits > 0, show: F => F.hits ? `Your Pops and Shoves this round: ${F.hits} hit${F.hits === 1 ? '' : 's'}.` : 'You hit nobody: they had moved away.' },
     { name: 'The Inspector', goal: 'Take no ticket this round', tag: 'Take no ticket', test: F => !F.tix, show: F => F.tix ? `You took ${F.tix} ticket${F.tix === 1 ? '' : 's'}.` : 'You took no ticket.' },
     { name: 'Two rounds on your own', goal: 'Most crumbs after round 5' }];
   const INTRO = [   // one short sentence each, the aim first
     '<h2>Steal the most crumbs in five rounds</h2><p class="aim">' + ['bag', 'cherry', 'tin'].map(k => `<span>${ART.loot(k)}${{ bag: '250 to 500', cherry: 500, tin: 1000 }[k]}</span>`).join('') + '</p><p>Lay one card a turn: your raccoon\'s plan.</p><p>Then all plans run, in the order laid.</p>',
-    '<h3>Next: hit a rival</h3><p><b>Pop</b>: the rival you hit gets a useless card.</p><p>Most corks shot wins 1000 at the end.</p>',
+    '<h3>Next: hit a rival</h3><p><b>Pop</b>: the rival you hit gets a useless card. It clogs their hand.</p><p>Most hits wins 1000 at the end.</p>',
     '<h3>Next: dodge the cat</h3><p>He is the <b>Inspector</b>.</p><p>Caught by him? You take a useless card.</p>',
     '<h3>Next: play on your own</h3><p>Two rounds are left. Most crumbs wins.</p>'];
   const fresh = st => ({ st, tip: '', turns: 0, hits: 0, tix: 0, seen: {} });
