@@ -19,11 +19,13 @@ const BOT = `(()=>{composer.render=()=>{};emit=()=>{};burst=()=>{};debris=()=>{}
    const B=R15_b(s,s.x),lim=Math.min(B[1]-3,-B[0]-3,MARGIN-3,TRK.open?5.5:99/* 14 m of tar on the wide courses, he used to cut bends 40 m through the grass */);let want=clamp(ks*2600*P.line,-lim*P.line,lim*P.line)+off;want=clamp(want,B[0]+3,B[1]-3);
    if(P.r<.4)for(const o of ships){if(o===s||o.dead>0||o.eliminated)continue;const dd=o.dist-s.dist;if(dd>0&&dd<9+Math.max(0,v-o.v)*1.5&&Math.abs(o.x-want)<3.6)want=o.x+(o.x>want||o.x>lim-4?-4:4)}
    if(FILM.fun&&FILM.fun.P.length)want=FILM.fun.way(s,want,s.nitro,v*(2.3-P.r*1.6));
-   const kn=kAt(TD,at+v*(.12+P.hold)),kq=kAt(TD,at),st=s.stats,vr=Math.min(1,v/st.top0),des=clamp(Math.atan2(want-x,Math.max(22,v*1.05)),-.22,.22),bp=b0;let u;
+   if(t<3.4&&P.r<.4&&FILM.touch&&FILM.touch.lane)want=FILM.touch.lane(); /* the first seconds: through the gap he stands in */
+   if(window.__cut)want=__cut(s,want); /* fun3-check.cjs: side roads */
+   const kn=kAt(TD,at+v*(.12+P.hold)),kq=kAt(TD,at),st=s.stats,vr=Math.min(1,v/st.top0),des=clamp(Math.atan2(want-x,Math.max(22,v*(window.__cut&&window.__cutV&&__cutV(s)?.7:1.05))),-.22,.22),bp=b0;let u;
    if(!FILM.rd&&SET.assist!=='off')u=(des-bp*.35)/Math.min(.3,SENS().lat/Math.max(40,v));else u=(kn*v+(des-bp)*(2.6-P.r*2))/(FILM.rd?FILM.rd.turn(s):(1.32-.52*vr)*st.han);
    since+=dt;const on=dir?.18:.42;let nd=Math.abs(u)>on?Math.sign(u):0;if(nd!==dir&&since>=P.hold+.04){dir=nd;since=0}
-   brk=v>vb+(brk?-1:2)?1:0;
-   if(P.slide&&FILM.rd){const ka=kAt(TD,at+v*.4);if(Math.abs(ka)<1/300)bendOn=0;if(!sl&&dir&&Math.sign(ka)===dir&&Math.abs(ka)>(P.ka||1/125)&&v>22&&!s.hbDir&&!TOUCH.brake&&(bendOn!==1?(bendOn=1,bendDo=dice()<P.slide):bendDo))sl=dir,slT=0;if(sl){slT+=dt;brk=1;{const q=(kAt(TD,at+v*.2)*v+(des-bp)*2.2)*sl*Math.max(1,v)/FILM.rd.grip(s);dir=s.hbDir!==sl||q>1.2?sl:q<.5?-sl:0}if((Math.abs(kAt(TD,at+v*.35))<1/260&&slT>.35)||Math.sign(kAt(TD,at+v*.4))===-sl||slT>.12&&s.hbDir!==sl||slT>4){sl=0;brk=0}}}
+   const cv=window.__cut&&window.__cutV?__cutV(s):0;if(cv){vb=Math.min(vb,cv);if(!s.hbDir)sl=0}brk=v>vb+(brk?-1:2)?1:0;if(cv&&brk&&!s.hbDir)dir=0;/* straight on the brake, or it is a slide */
+   if(P.slide&&FILM.rd&&!cv){const ka=kAt(TD,at+v*.4);if(Math.abs(ka)<1/300)bendOn=0;if(!sl&&dir&&Math.sign(ka)===dir&&Math.abs(ka)>(P.ka||1/125)&&v>22&&!s.hbDir&&!TOUCH.brake&&(bendOn!==1?(bendOn=1,bendDo=dice()<P.slide):bendDo))sl=dir,slT=0;if(sl){slT+=dt;brk=1;{const q=(kAt(TD,at+v*.2)*v+(des-bp)*2.2)*sl*Math.max(1,v)/FILM.rd.grip(s);dir=s.hbDir!==sl||q>1.2?sl:q<.5?-sl:0}if((Math.abs(kAt(TD,at+v*.35))<1/260&&slT>.35)||Math.sign(kAt(TD,at+v*.4))===-sl||slT>.12&&s.hbDir!==sl||slT>4){sl=0;brk=0}}}
    bst=!brk&&km<.0045&&s.bm>(FILM.rd?33:bst?2:P.boost<1?45:22)&&t>2&&(bst||dice()<P.boost*.2)?1:0;if(FILM.rd)bst=bst&&!s.nitro&&!TOUCH.boost?1:0;
    press(dir,brk,bst)}};
  window.__robot=(track,who,seed,rate)=>{__seed(seed);menuTab='quick';menuTrack=track;T=0;acc=0;startRace();state='race';cdT=0;CC=null;slowmo=0;SP_S.on=false;for(const k in K)K[k]=0;
