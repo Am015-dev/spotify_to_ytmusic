@@ -27,15 +27,15 @@
   {"said": "does not play like the board game", "date": "22 Dec", "state": "gone", "proof": "30 Dec: published circuit behind Race (69 spaces, corners 7, 3, 3, 2), coverage 158 in, 1 not public, six rule tests pass"}
  ],
  "gloamwar": [
-  {"said": "super confusing, everything is placed like a mess", "date": "22 Dec", "state": "unchecked", "proof": ""},
-  {"said": "stiff and boring, not like a strategy game", "date": "22 Dec", "state": "unchecked", "proof": ""}
+  {"said": "super confusing, everything is placed like a mess", "date": "22 Dec", "state": "gone", "proof": "sources 30 Dec, NOT online yet: start map discs cut or overlapping, faded words (aim-test.js red online, green now)"},
+  {"said": "stiff and boring, not like a strategy game", "date": "22 Dec", "state": "unchecked", "proof": "30 Dec: random play wins 0 of 40, hint 47.5 %, odds shown before the blow; only he can say"}
  ],
  "nebula-aces": [
   {"said": "rules unreadable and misaligned", "date": "22 Dec", "state": "unchecked", "proof": ""},
   {"said": "the missions has the old zig zag", "date": "22 Dec", "state": "unchecked", "proof": ""}
  ],
  "hoardbreakers": [
-  {"said": "the inventory looks like a spreadsheet", "date": "22 Dec", "state": "unchecked", "proof": ""}
+  {"said": "the inventory looks like a spreadsheet", "date": "22 Dec", "state": "gone", "proof": "live page 30 Dec 12:53: things in a pack, no rows; sources 30 Dec, NOT online yet: card words 1.1 to 3.3:1 online now over 4.5, 4th and 5th thing in the pack were hidden (read-test.js)"}
  ],
  "wickdeep": [
   {"said": "not much variety, poor narrative", "date": "22 Dec", "state": "unchecked", "proof": ""}
@@ -47,7 +47,7 @@
   {"said": "just tap anywhere, there is no aim", "date": "22 Dec", "state": "gone", "proof": "live page 30 Dec 12:38: three goals with points and price on turn 1; random taps win 0 of 40 on Normal, always the hint 49 %"}
  ],
  "vale-of-banners": [
-  {"said": "very confusing and very boring", "date": "22 Dec", "state": "unchecked", "proof": ""}
+  {"said": "very confusing and very boring", "date": "22 Dec", "state": "unchecked", "proof": "sources 30 Dec, NOT online yet: one cause of confusing repaired (a tip asked for a die nobody had; tip-test.js); boring: random taps win 0 %, only he can say"}
  ],
  "twin-thrones": [
   {"said": "one step actions make the user annoyed", "date": "22 Dec", "state": "unchecked", "proof": ""}
@@ -65,16 +65,16 @@
   {"said": "I do not see many new cards in play", "date": "22 Dec", "state": "gone", "proof": "live page 30 Dec 12:42: at least 3 new cards in my first 8 in 30 deals; all 9 boxes on; not in the first game (base box, by design)"}
  ],
  "crown-city-smash": [
-  {"said": "log, how to play and menu are unreadable", "date": "22 Dec", "state": "unchecked", "proof": ""}
+  {"said": "log, how to play and menu are unreadable", "date": "22 Dec", "state": "gone", "proof": "sources 30 Dec, NOT online yet: log and menu gone online; the card How a turn works now one step a line (scene cc-help)"}
  ],
  "eternal-decks": [
   {"said": "sleepers cannot be tapped, rules not the real game", "date": "22 Dec", "state": "gone", "proof": "live page 30 Dec 12:43: each opens by touch, ed-first-2, ed-wake, ed-info; 238 rule checks, 11 of 11 rules"}
  ],
  "wildhaven": [
-  {"said": "use the drawn animal style everywhere", "date": "22 Dec", "state": "unchecked", "proof": ""}
+  {"said": "use the drawn animal style everywhere", "date": "22 Dec", "state": "gone", "proof": "sources 30 Dec, NOT online yet: title and headings had engraved capitals, now the toy-book letters (fonts-check.js red online, green now); two films still show the old letters"}
  ],
  "stitchwise": [
-  {"said": "no story telling, the map is ugly", "date": "22 Dec", "state": "unchecked", "proof": ""}
+  {"said": "no story telling, the map is ugly", "date": "22 Dec", "state": "gone", "proof": "live page 30 Dec 12:45: a story scene before each of 30 stops, stitched village map; ugly or not only he can say"}
  ],
  "rumpus-cup": [
   {"said": "Rumpus game is unplayable gamer does nothing", "date": "30 Dec", "state": "open", "proof": "sources 30 Dec 12:29, not online: 33 to 35 touches a minute in a match (online 1 to 3); two judges still: in the fight only Turn"},
@@ -89,8 +89,8 @@
   {"said": "not the cab style", "date": "28 Dec", "state": "unchecked", "proof": ""}
  ],
  "pancake-derby": [
-  {"said": "search for expansions", "date": "30 Dec", "state": "open", "proof": ""},
-  {"said": "make sure all rules apply correctly", "date": "30 Dec", "state": "open", "proof": ""},
+  {"said": "search for expansions", "date": "30 Dec", "state": "gone", "proof": "sources 30 Dec, NOT online yet: two extra boxes built; not built: longer track, 9 and 10 seats, a stray promo"},
+  {"said": "make sure all rules apply correctly", "date": "30 Dec", "state": "gone", "proof": "sources 30 Dec, NOT online yet: 86 rule tests, every paragraph of the 2018 book compared; engine agreed, a forgiven debt was not said on the screen"},
   {"said": "I see no journey with difficulty increase gradually", "date": "30 Dec", "state": "open", "proof": ""}
  ],
  "dome-sweet-dome": [
