@@ -2,6 +2,8 @@
    A stop's level is one word, "c7.medium" or "c7.medium.easier": it travels as the game's level, so a saved game knows its stop. */
 (function (root) {
   const node = typeof module !== 'undefined', E = node ? require('../engine.js') : CREngine, A = node ? require('../ai.js') : CRAi, D = node ? require('../campaign.json') : root.CAMPAIGN, LV = ['easy', 'medium', 'hard'], plain = A.choose;
+  // two stops ride the longer train as soon as the page has its pictures (build.py: CR_SEATS); until then their short table stands. In node: LONG=1
+  const seats = node ? (process.env.LONG ? [5, 6] : []) : CR_SEATS; for (const c of D.chapters) if (c.long && seats.includes(c.long.setup.n)) { const { skill, news, ...x } = c.long; Object.assign(c, x); c.stop.new = news; c.opponent.skill = skill; }
   // how well a rival plays, 0 to 10: slip = a random card instead of a thought, n = how many futures it looks at. Nothing else: no extra card, no look into hidden cards
   const dial = s => ({ slip: Math.max(0, 1 - .12 * s), n: Math.max(1, Math.round(2 ** (s - 5))) });
   // the bosses' own ways: a habit in laying plans that everybody can see and use. A habit only takes choices away from the boss
