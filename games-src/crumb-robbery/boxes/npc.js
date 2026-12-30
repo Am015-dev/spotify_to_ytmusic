@@ -57,7 +57,7 @@
       turn(G) {
         const x = X(G), q = G.seq[G.at], P = G.p[x.s]; if (q.s !== x.s) return false;
         if (!P.deck.length) { P.deck = shuffle(G, P.disc); P.disc = []; } if (!P.deck.length) return true;
-        const c = P.deck.pop(), down = q.sign === 'T' || !!def.hidden && !x.turns; x.turns++; G.stack.push({ c, s: x.s, t: q.t, down }); ev(G, 'play', { s: x.s, t: q.t, down, why: down ? 'tunnel' : 'open', ...(down ? {} : { k: G.c[c].k, b: x.i }) }); return true;
+        const c = P.deck.pop(), down = q.sign === 'T' || !!def.hidden && !x.turns; x.turns++; G.stack.push({ c, s: x.s, t: q.t, down }); ev(G, 'play', { s: x.s, t: q.t, down, why: down ? 'tunnel' : 'open', auto: c, ...(down ? {} : { k: G.c[c].k, b: x.i }) }); return true;
       },
       step(G, st) {
         const x = X(G); if (st.s !== x.s) return def.other ? def.other(G, st) : false;
