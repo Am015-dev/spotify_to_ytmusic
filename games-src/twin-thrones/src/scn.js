@@ -37,6 +37,25 @@
       { kind: 'visible', sel: '#pyr .card.av', name: 'a takeable card' }
     ]
   });
+  // one step without a choice is cut (owner, 22 Dec): Play opens on the wonders, a stage change is one tap
+  GXS.add({
+    id: 'tt-play-start', name: 'Play: the first touch is a choice', ask: 'Can you pick a wonder at once?', seed: 5, when: booted,
+    setup: function () { window.AIDELAY = undefined; var s = 1; while (TT_TEST.E.newGame({ seed: s }).firstSeat !== 0) s++; TT_TEST.newGame('cpu', s, null, {}); return wait(2500); },
+    checks: [
+      { kind: 'fn', name: 'no window to tap away', fn: function () { return !document.querySelector('[data-goalgo]') || 'Got it stands before the first choice'; } },
+      { kind: 'tap', sel: '#draft [data-pick]', name: 'a wonder', state: function () { return TT_TEST.U.G.draft.n; }, expect: function (a, b) { return b > a || 'no wonder taken: ' + a + ' ' + b; } }
+    ]
+  });
+  GXS.add({
+    id: 'tt-stage-end', name: 'First game: stage done', ask: 'One tap to the next stage?', seed: 5, when: booted,
+    setup: function () { TT_TEST.first(2, 5); TT_TEST.U.first.stage = 1; TT_TEST.U.first.opened = true; TT_FG.stageEnd(); return wait(300); },
+    checks: [
+      { kind: 'visible', sel: '#fgend [data-first-next]', name: 'Start stage 2' },
+      { kind: 'visible', sel: '#fgend h3', name: 'card headline' },
+      { kind: 'tap', sel: '#fgend [data-first-next]', name: 'Start stage 2', state: function () { return !!document.getElementById('fgend'); }, expect: function (a, b) { return b === false || 'a second card stands after one tap'; } },
+      { kind: 'visible', sel: '#pyr .card.av', name: 'a takeable card' }
+    ]
+  });
   GXS.add({
     id: 'tt-journey', name: 'Journey: the map half way', ask: 'Is it a place you want to travel through?', seed: 5, when: booted,
     setup: function () { var ch = {}; CAMPAIGN.chapters.slice(0, 9).forEach(function (c, i) { ch[c.id] = { beaten: true, stars: 1 + i % 3, tries: 1, losses: 0 }; }); try { localStorage.setItem('gns-campaign-twin-thrones', JSON.stringify({ v: 1, road: 1, ch: ch, unlocked: [] })); } catch (e) { } TT_JOURNEY.open(); return wait(400); },

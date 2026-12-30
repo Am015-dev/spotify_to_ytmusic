@@ -142,3 +142,5 @@ html.ph-p .gx-dock[data-card="pop"].gx-dock #pcx{top:calc(var(--sat,0px) + var(-
 html body #dr-menu.gx-drawer.gx-drawer .gx-drawer-head{padding-left:calc(var(--pad) + 22px)}   /* the page name stands over the words on the buttons */
 /* a drawn card picture in a pick button keeps the shape of the painted ones, so the card text stays in view */
 .btn svg.cpic.evopic{height:auto;aspect-ratio:360/220;max-height:120px}
+/* the help cards write one step a line ("1 Roll...\n2 Tap..."): keep the lines (owner 22 Dec: "the how to play is quite unreadable, needs better alignment") */
+.gxh-rules .gxh-rx{white-space:pre-line}

@@ -7,7 +7,7 @@ html .gxst-inslot .gxst-btn{min-height:44px}
 
 /* ===== Nebula Aces skin (facelift): painted kit over the shell (gx-skin.css does bar, drawers, icon buttons; html.sk-dark = light ink on dark glass) ===== */
 html.sk .btn:not(.sm):not(.ghost){border-style:solid;border-color:transparent;border-image:url(media/ui-button-cream-c.webp) 30 42 fill/14px 22px stretch;border-width:14px 22px;padding:0;border-radius:0;background:#efe3c8;background-clip:padding-box;box-shadow:none;color:#161a2a;text-shadow:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5));}
-html.sk .btn.primary:not(.sm){background-color:#e0883a;border-image-source:url(media/ui-button-go-c.webp);color:#fff8ec;text-shadow:0 1px 2px rgba(0,0,0,.65)}
+html.sk .btn.primary:not(.sm){background-color:#e0883a;border-image-source:url(media/ui-button-go-c.webp);color:#2a0a00;text-shadow:none}
 html.sk .btn.armed:not(.sm){background-color:#22377a;border-image-source:url(media/ui-button-power-c.webp);color:#eaf0ff;text-shadow:0 1px 2px rgba(0,0,0,.6)}
 html.sk .btn:not(.sm):active{transform:translateY(2px)}
 html.sk .btn:disabled{opacity:.5}
@@ -24,7 +24,7 @@ html.sk-ico .stats .h::before{background-image:url(media/icon-hull.webp)}html.sk
 html.sk-ico .tk[data-t=focus]::before{background-image:url(media/icon-focus.webp)}html.sk-ico .tk[data-t=evade]::before{background-image:url(media/icon-evade.webp)}html.sk-ico .tk[data-t=lock]::before{background-image:url(media/icon-lock.webp)}
 .pc-art img{width:100%;height:100%;object-fit:contain}
 html.sk .btn:disabled{opacity:.8;filter:saturate(.45) brightness(.8) drop-shadow(0 2px 2px rgba(0,0,0,.5))}
-html.sk .btn.primary small,html.sk .btn.primary em,html.sk .btn.primary i{color:#fff8ec}
+html.sk .btn.primary small,html.sk .btn.primary em,html.sk .btn.primary i{color:#2a0a00}
 @media (max-width:420px){html.sk .gx-bar{gap:2px;padding-left:4px;padding-right:4px}html.sk .gx-bar .gx-ibtn{border-image-width:8px}}
 html.sk .gx-ibtn>span{padding:0}
 /* radio chatter strip: smoked-glass row plate behind the text (background only, box unchanged) */

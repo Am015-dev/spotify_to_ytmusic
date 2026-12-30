@@ -115,12 +115,12 @@ var TT_FG = (function () {
   function stageEnd() {
     var G = U.G, s = st(), end = S.over(G, s); if (G.over || !end && (U.first.opened || U.first.quiet)) return false;
     U.disp = null; U.flips = null; U.sel = null; U.busy = true; U.hold = 'stage'; U.first.undo = []; U.first.now = null; U.first.sel = null; U.lastRival = []; U.marks = [];
-    UI.cities(); UI.dock(); UI.instr(0, end ? 'Tap Go on for the next stage.' : 'Read the card, then tap Start.');
+    UI.cities(); UI.dock(); UI.instr(0, end ? 'Read the card, then tap Start stage ' + (s + 1) + '.' : 'Read the card, then tap Start.');
     if (end) $('pyr').innerHTML = S.doneHtml(G, s, verdict(G)); else $('pyr').insertAdjacentHTML('beforeend', S.openHtml(G, s));
     save(G); return true;
   }
   function next(quiet) {   // quiet = the stage that comes is not explained
-    var f = U.first; if (S.over(U.G, f.stage)) { f.stage++; f.n = 0; f.quiet = !!quiet; f.opened = false; } else { f.opened = true; f.quiet = !!quiet; }
+    var f = U.first; if (S.over(U.G, f.stage)) { f.stage++; f.n = 0; f.quiet = !!quiet; f.opened = true; } else { f.opened = true; f.quiet = !!quiet; }   // the done card already told what is new: no second card
     U.hold = null; U.busy = !f.opened && !f.quiet; UI.render(); UI.after();   // busy: no sheet asks who starts behind the opening window
   }
   function know() { if (U.hold === 'stage') next(true); else { U.first.quiet = true; save(U.G); UI.render(); } }   // no more explaining in this stage; the game itself goes on

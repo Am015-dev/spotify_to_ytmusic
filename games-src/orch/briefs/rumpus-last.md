@@ -1,0 +1,15 @@
+# [RUMPUS] LAST REPAIRS: laws 1 and 2 green, the result beside the table, one more decision in the fight
+BINDING, read first: games-src/orch/WORKER-PLAYBOOK.md and games-src/styles/battle.md; THE FOUR LAWS and 6.17 in PLAYBOOK-MISTAKES.md, `knowledge/testing.md`. Skills karpathy-guidelines, ponytail, fun-game-design, i-have-adhd. Model: SONNET. One round, about 30 minutes.
+TEST: never play a cup through on the page; scenes `?scn=` in `src/scn.js`, built directly. SPEED: `scripts/turbo.js`, no wait over 300 ms. The law tool is the only long run, ONCE at the end.
+Owner, 30 Dec: "Rumpus game is unplayable gamer does nothing"; "what is the aim of this game ???"; "Make it more fun it does not look like the real game". Play and table are in and much better than online (`rumpus-cup/proof/play/REPORT.md`, `proof/table/REPORT.md`). What stops the publishing, worst first:
+1. **Law 1**, `REVIEWS/laws/rumpus-cup.md`: laptop 4 of 35 touches over 700 px (worst 1117), phone 3 of 35 over 362 px (worst 393). A question of a card must stand beside the pile or the card it asks about, its answers too; when choosing two of five, the line stands at the cards.
+2. **Law 2**: laptop 7 of 36 waits "silent", because the line has another place in the match than while choosing: one place for the line in the whole game. One wait has no line at all.
+3. **After a match** the result covers the raft and my whole side (`proof/table/7-after.jpg`). The table stays in sight: result as a strip at my side, at most a third of the screen: who won, WHY in one sentence, what I got, my place. The rest behind one touch. Not three paragraphs that say the place twice.
+4. **"In the fight only Turn"** (both judges). No rule may be invented. What the first game deals is ours to choose: in rounds 1 to 3 more printed cards that ask me something; at least one real question in each of my first three matches, measured with 40 seeds in the engine.
+5. The button beside my pile reads "Wait" while I may turn or not: one name, one meaning, in every scene.
+6. Words my plan card shows in the match must be readable or not there; names on the five cards at least 15 px at 375x553.
+7. Laptop: pile and buttons on the mat beside my bench; at 768 high the title's buttons do not cover the hand.
+Files: `rumpus-cup/src/`, `film/lamp.css`, `scn.js`, tests. Rules and engine stay. NEVER write into `games/`.
+Done when: `node scripts/measure-laws.js rumpus-cup` gives 0 far and 0 silent at both sizes and random still under 10 %; scenarios green on phone and phone-s with a scene for each point above; rules-test green.
+Report `rumpus-cup/proof/last/REPORT.md`: his three sentences first, table of the 15 rules, `## PICTURES` (at most 8, the same moments as in proof/table).
+Branch alex/brave-carson-rbpmlk only; fetch and merge FETCH_HEAD before each push, never force, explicit paths, no pull request; push after every step. No attribution, model names, session links or original names. A refused action is never done another way. Never ask. Last act: 5 lines, faults first, pushed commit.
