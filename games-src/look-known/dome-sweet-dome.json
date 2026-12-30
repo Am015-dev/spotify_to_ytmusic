@@ -1,10 +1,29 @@
 {
 "phone": {
 "look": [],
-"axe": [],
+"axe": [
+[
+"dsd-lost-phone.json",
+"target-size",
+"summary",
+"What cost people, what b"
+],
+[
+"dsd-won-phone.json",
+"target-size",
+"summary",
+"What cost people, what b"
+]
+],
 "axe_pages": [
+"dsd-card-phone.json",
+"dsd-details-phone.json",
+"dsd-lost-phone.json",
+"dsd-menu-phone.json",
+"dsd-plan-phone.json",
 "dsd-title-phone.json",
 "dsd-turn-phone.json",
+"dsd-won-phone.json",
 "menu-phone.json"
 ]
 }
