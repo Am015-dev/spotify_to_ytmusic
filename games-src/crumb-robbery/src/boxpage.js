@@ -1,6 +1,6 @@
 /* "Boxes and cards" (shell/gx-boxes.js): the base box and every box with a raccoon the game runs, with its eight cards. One such raccoon at a time. Cards come from CREngine.BOX. */
 const BOXES = (() => {
-  const E = CREngine, ids = Object.keys(E.BOX).filter(id => E.BOX[id].npc || id === 'x1').sort((a, b) => a.slice(1) - b.slice(1)), P = () => GAME.prefs;
+  const E = CREngine, ids = Object.keys(E.BOX).filter(id => E.BOX[id].npc && !E.BOX[id].soon || id === 'x1').sort((a, b) => a.slice(1) - b.slice(1)), P = () => GAME.prefs;
   const base = () => E.T.actions.map(a => 'base:' + a.id);
   const page = GXBOX({
     boxes: [{ b: 'base', n: 'The base box', d: 'The train, the loot and six raccoons.', book: E.T.actions.length, what: 'kinds of plan card', groups: () => [{ k: 'p', l: 'Plan cards', ids: base() }] },

@@ -41,7 +41,7 @@
   const kept = (G, s) => { const c = {}; return { a: 'keep', cards: G.p[s].hand.filter(x => isPlan(G, x) && WISH[G.c[x].k] >= 1.5 && (c[G.c[x].k] = (c[G.c[x].k] || 0) + 1) < 3).slice(0, G.expert ? 4 : 1) }; };
   const picked = (G, s) => E.legal(G, s).reduce((a, m) => WISH[G.c[m.c].k] > WISH[G.c[a.c].k] ? m : a);
   const covered = (G, s) => { const L = E.legal(G, s); return L[Math.floor(rnd(G) * L.length)]; };
-  function finish(G) { let n = 0; while (G.phase !== 'stop' && n++ < 400) { const s = E.toMove(G); E.act(G, s, G.phase === 'run' || G.phase === 'box' ? quick(G) : G.phase === 'keep' ? kept(G, s) : G.phase === 'pick' ? picked(G, s) : G.cover != null ? covered(G, s) : plan(G, s)); } return G; }
+  function finish(G) { let n = 0; while (G.phase !== 'stop' && G.phase !== 'over' && n++ < 400) { const s = E.toMove(G); E.act(G, s, G.phase === 'run' || G.phase === 'box' ? quick(G) : G.phase === 'keep' ? kept(G, s) : G.phase === 'pick' ? picked(G, s) : G.cover != null ? covered(G, s) : plan(G, s)); } return G; }
   const value = (G, me) => each(G, 'value').reduce((v, b) => b.value(G, me, v), plain(G, me));
   function plain(G, me) { // my crumbs against the others, with what corks, tickets and the place are worth
     const togo = 4 - G.round, W = Array(G.seats).fill(0);
@@ -51,7 +51,7 @@
     let top = -1e9, sum = 0; W.forEach((w, s) => { if (s !== me) { sum += w; if (w > top) top = w; } }); return W[me] - .4 * top - .3 * sum / (G.seats - 1);
   }
   function choose(V, level, seed) {
-    const o = LEVEL[level], me = V.me, r = { rng: (seed * 7919 + 13) | 0 }; let L = V.legal; if (L.length < 2) return L[0];
+    const me = V.me, o = each(V, 'level').reduce((o, b) => b.level(V, me, level, o), LEVEL[level]), r = { rng: (seed * 7919 + 13) | 0 }; let L = V.legal; if (L.length < 2) return L[0];
     if (V.phase === 'keep') return kept(V, me);
     if (V.phase === 'plan') { const got = new Set(); L = L.filter(m => { const c = V.c[m.c], k = m.a + (c ? c.k + c.b + (c.plus ? '+' : '') : '') + !!m.down + (m.a === 'flask' ? m.t : ''); return !got.has(k) && got.add(k); }); if (L.length < 2) return L[0]; }
     if (o.slip && rnd(r) < o.slip) return L[Math.floor(rnd(r) * L.length)];

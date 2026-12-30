@@ -117,7 +117,7 @@
    "rules": [
     {
      "rule": "Set-up for 3, 4, 5, 6 seats",
-     "state": "part",
+     "state": "in",
      "source": "rule book",
      "test": "rules-test.js: set-up 3 to 6",
      "note": "scenes cars-2 to cars-6, cars-run-2 to cars-run-6"
@@ -186,14 +186,14 @@
     },
     {
      "rule": "Two seats ride a train of 3 cars",
-     "state": "part",
+     "state": "in",
      "note": "scenes cars-2, cars-run-2",
      "test": "rules-test.js: two seats: 3 cars",
      "source": "BOOK"
     },
     {
      "rule": "Expert play: any hand card may be kept between rounds, a cork or ticket too",
-     "state": "part",
+     "state": "in",
      "note": "scene keep-dead",
      "test": "rules-test.js: expert: any hand card may be kept",
      "source": "BOOK"
@@ -600,139 +600,324 @@
   },
   {
    "id": "x2",
-   "name": "Second extra box",
-   "switch": "none",
+   "name": "The Inspector Plays",
+   "switch": "New game: on by default; Skitter alone has a switch of its own",
    "items": [
     {
-     "what": "Jail car",
+     "what": "Lock-up car",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "rule book of that box",
-     "note": "counted only, not built"
+     "ours": 1,
+     "state": "in",
+     "source": "rule book of that box"
     },
     {
      "what": "Cards of the new raccoon",
      "published": 18,
-     "ours": 0,
-     "state": "missing",
+     "ours": 18,
+     "state": "in",
      "source": "rule book of that box",
-     "note": "counted only, not built"
+     "note": "10 plans, 6 corks, the riding card (with the first box), the card that shows who it is"
     },
     {
      "what": "Inspector cards",
      "published": 23,
-     "ours": 0,
-     "state": "missing",
+     "ours": 23,
+     "state": "in",
      "source": "rule book of that box",
-     "note": "counted only, not built"
+     "note": "10 plans, the riding card (with the first box), two piles of 6 corks"
     },
     {
      "what": "Goal cards",
      "published": 14,
-     "ours": 0,
-     "state": "missing",
+     "ours": 14,
+     "state": "in",
      "source": "rule book of that box",
-     "note": "counted only, not built"
+     "note": "7 aims, 7 warrants; the warrants stand here and not twice"
     },
     {
-     "what": "Round cards",
-     "published": 13,
+     "what": "Round cards whose turn signs are printed in the rule book: 1 for 2 to 4 raccoons, 3 for 5 to 7, 3 stations",
+     "published": 7,
+     "ours": 7,
+     "state": "in",
+     "source": "rule book of that box"
+    },
+    {
+     "what": "Round cards nobody shows in public: 4 for 2 to 4 raccoons, 2 for 5 to 7",
+     "published": 6,
      "ours": 0,
-     "state": "missing",
+     "state": "not public",
      "source": "rule book of that box",
-     "note": "counted only, not built"
+     "note": "rule book in two languages, three reviews with photos and two searches, 30 Dec: their turn signs are nowhere to be read. Nothing is made up; the cards of the base box fill the pile"
     },
     {
      "what": "Bag of 250",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "rule book of that box",
-     "note": "counted only, not built"
+     "ours": 1,
+     "state": "in",
+     "source": "rule book of that box"
     },
     {
      "what": "Prisoners",
      "published": 7,
-     "ours": 0,
-     "state": "missing",
-     "source": "rule book of that box",
-     "note": "counted only, not built"
+     "ours": 7,
+     "state": "in",
+     "source": "rule book of that box"
     },
     {
-     "what": "Idea cards",
+     "what": "Bright Idea cards",
      "published": 7,
-     "ours": 0,
-     "state": "missing",
-     "source": "rule book of that box",
-     "note": "counted only, not built"
+     "ours": 7,
+     "state": "in",
+     "source": "rule book of that box"
     },
     {
-     "what": "Brawler cards",
+     "what": "Shove prizes: 800, 500, 300",
      "published": 3,
-     "ours": 0,
-     "state": "missing",
-     "source": "rule book of that box",
-     "note": "counted only, not built"
+     "ours": 3,
+     "state": "in",
+     "source": "rule book of that box"
     },
     {
-     "what": "Posters",
+     "what": "Posters, 500 each",
      "published": 7,
-     "ours": 0,
-     "state": "missing",
-     "source": "rule book of that box",
-     "note": "counted only, not built"
+     "ours": 7,
+     "state": "in",
+     "source": "rule book of that box"
     },
     {
-     "what": "Warrants",
-     "published": 7,
-     "ours": 0,
-     "state": "missing",
-     "source": "rule book of that box",
-     "note": "counted only, not built"
-    },
-    {
-     "what": "Mail sacks",
+     "what": "Mail sacks, 200 and 1200",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
-     "source": "rule book of that box",
-     "note": "counted only, not built"
+     "ours": 2,
+     "state": "in",
+     "source": "rule book of that box"
     },
     {
-     "what": "Target pieces",
-     "published": 7,
-     "ours": 0,
-     "state": "missing",
-     "source": "rule book of that box",
-     "note": "counted only, not built"
-    },
-    {
-     "what": "Seat sheets",
+     "what": "Sheets: the Inspector and the new raccoon",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
-     "source": "rule book of that box",
-     "note": "counted only, not built"
+     "ours": 2,
+     "state": "in",
+     "source": "rule book of that box"
     },
     {
      "what": "Inspector figure",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "rule book of that box",
-     "note": "counted only, not built"
+     "ours": 1,
+     "state": "in",
+     "source": "rule book of that box"
     },
     {
-     "what": "Horse",
+     "what": "Horse for the seventh raccoon, with the first box",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "rule book of that box",
-     "note": "counted only, not built"
+     "ours": 1,
+     "state": "in",
+     "source": "rule book of that box"
     }
    ],
-   "year": 2016
+   "year": 2016,
+   "title": "The Inspector Plays",
+   "rules": [
+    {
+     "rule": "Seats",
+     "change": "3 to 8: two to seven raccoons and the Inspector; a person or the computer may be he",
+     "kind": "replaces",
+     "state": "in",
+     "source": "rule book of that box",
+     "test": "boxes/x2-test.js: two to seven raccoons; I may be the Inspector"
+    },
+    {
+     "rule": "Set-up of the train",
+     "change": "4 cars (from five raccoons on 5) and the lock-up last; two mail sacks in the engine, no first tin; raccoons in the two cars before the lock-up",
+     "kind": "replaces",
+     "state": "in",
+     "source": "rule book of that box",
+     "test": "boxes/x2-test.js: set-up: cars ..."
+    },
+    {
+     "rule": "First seat by lot",
+     "change": "the Inspector is first, then left of him",
+     "kind": "replaces",
+     "state": "in",
+     "source": "rule book of that box",
+     "test": "boxes/x2-test.js: set-up: he starts in the engine and first"
+    },
+    {
+     "rule": "Whistle",
+     "change": "goes out; each raccoon gets one Bright Idea",
+     "kind": "replaces",
+     "state": "in",
+     "source": "rule book of that box",
+     "test": "boxes/x2-test.js: cards: no Whistle"
+    },
+    {
+     "rule": "Draw three",
+     "change": "or look for the Bright Idea, then shuffle",
+     "kind": "adds",
+     "state": "in",
+     "source": "rule book of that box",
+     "test": "boxes/x2-test.js: instead of three cards"
+    },
+    {
+     "rule": "Bright Idea",
+     "change": "copies the last plan of a raccoon; leads out of the cell; frees a prisoner or a raccoon, who pays one piece",
+     "kind": "adds",
+     "state": "in",
+     "source": "rule book of that box",
+     "test": "boxes/x2-test.js: Bright Idea ... (4 tests)"
+    },
+    {
+     "rule": "Lock-up car",
+     "change": "corridor and roof like any car; in the cell nothing works, nobody can be popped or shoved",
+     "kind": "adds",
+     "state": "in",
+     "source": "rule book of that box",
+     "test": "boxes/x2-test.js: in the cell ...; who sits in the cell ...; the lock-up is a car"
+    },
+    {
+     "rule": "Prisoners",
+     "change": "one each; lends the power of his raccoon, the own friend lets you grab two; 200 at the end",
+     "kind": "adds",
+     "state": "in",
+     "source": "rule book of that box",
+     "test": "boxes/x2-test.js: a prisoner lends ...; the own friend; Dimple herself"
+    },
+    {
+     "rule": "Meeting the Inspector",
+     "change": "no flight and no ticket; he can be popped and shoved",
+     "kind": "replaces",
+     "state": "in",
+     "source": "rule book of that box",
+     "test": "boxes/x2-test.js: meeting him; he can be popped"
+    },
+    {
+     "rule": "Shoving him",
+     "change": "800, 500, 300, then nothing",
+     "kind": "adds",
+     "state": "in",
+     "source": "rule book of that box",
+     "test": "boxes/x2-test.js: shoving him earns"
+    },
+    {
+     "rule": "Powers work on him too",
+     "change": "Kickback, Dimple hides behind him",
+     "kind": "adds",
+     "state": "in",
+     "source": "rule book of that box",
+     "test": "boxes/x2-test.js: Kickback pushes him too"
+    },
+    {
+     "rule": "His Pop",
+     "change": "one raccoon, or two with one cork from each pile; Dimple safe with three in sight or one cork",
+     "kind": "adds",
+     "state": "in",
+     "source": "rule book of that box",
+     "test": "boxes/x2-test.js: he pops two at once; only one; Dimple is safe"
+    },
+    {
+     "rule": "His corks",
+     "change": "six tricks in printed order: no Pop, no Climb, no Shove for the round; prisoner; mail sack; none",
+     "kind": "adds",
+     "state": "in",
+     "source": "rule book of that box",
+     "test": "boxes/x2-test.js: penalty ... (2 tests)"
+    },
+    {
+     "rule": "Catch",
+     "change": "one raccoon beside him to the cell, the poster is his for good",
+     "kind": "adds",
+     "state": "in",
+     "source": "rule book of that box",
+     "test": "boxes/x2-test.js: Catch"
+    },
+    {
+     "rule": "Plus cards",
+     "change": "one more card at once on an open turn, twice too, no draw; plain on special turns",
+     "kind": "adds",
+     "state": "in",
+     "source": "rule book of that box",
+     "test": "boxes/x2-test.js: a plus card ... (2 tests)"
+    },
+    {
+     "rule": "His goals",
+     "change": "3 aims and 2 warrants, one more known each round; four of five win the game",
+     "kind": "replaces",
+     "state": "in",
+     "source": "rule book of that box",
+     "test": "boxes/x2-test.js: five goals; each is counted as printed; four of five"
+    },
+    {
+     "rule": "End",
+     "change": "sacks and prisoners left behind count for him; else most crumbs win: loot, prize, poster 500, prisoner 200, shoves",
+     "kind": "replaces",
+     "state": "in",
+     "source": "rule book of that box",
+     "test": "boxes/x2-test.js: crumbs: ...; four of five goals"
+    },
+    {
+     "rule": "Jolt turn",
+     "change": "nobody lays Pop or Shove; a Bright Idea may copy one",
+     "kind": "adds",
+     "state": "in",
+     "source": "rule book of that box",
+     "test": "boxes/x2-test.js: jolting turn"
+    },
+    {
+     "rule": "Keep sign",
+     "change": "one card stays in the hand for the next round, not in expert play",
+     "kind": "adds",
+     "state": "in",
+     "source": "rule book of that box",
+     "test": "boxes/x2-test.js: keep sign"
+    },
+    {
+     "rule": "New events",
+     "change": "loot to the roof; a goal is shown; one more card after the run",
+     "kind": "adds",
+     "state": "in",
+     "source": "rule book of that box",
+     "test": "boxes/x2-test.js: event: ... (3 tests)"
+    },
+    {
+     "rule": "New stations",
+     "change": "poorest wins with him; a shove off the roof; nobody in the cell wins",
+     "kind": "adds",
+     "state": "in",
+     "source": "rule book of that box",
+     "test": "boxes/x2-test.js: station ... (3 tests)"
+    },
+    {
+     "rule": "Changed events of the base box",
+     "change": "Cross Inspector: free Pop, then free walk; Fine: inside and on the roof of his car; the rest does not touch him",
+     "kind": "replaces",
+     "state": "in",
+     "source": "rule book of that box",
+     "test": "boxes/x2-test.js: event Cross Inspector; The Fine; events for raccoons"
+    },
+    {
+     "rule": "Choosing the round cards (printed as optional)",
+     "change": "the players pick 7 and 3, then draw",
+     "kind": "adds",
+     "state": "ours",
+     "source": "rule book of that box",
+     "test": "",
+     "note": "four and one are drawn by lot from all known cards of both boxes; nobody picks, one step less before the start"
+    },
+    {
+     "rule": "The new raccoon",
+     "change": "climbs slantwise, not out of the cell; may join the base game as a seventh",
+     "kind": "adds",
+     "state": "in",
+     "source": "rule book of that box",
+     "test": "boxes/x2-test.js: Skitter climbs; Skitter alone"
+    },
+    {
+     "rule": "With the first box",
+     "change": "he gets a riding card, starts in the engine, takes no guest, the goose does not touch him",
+     "kind": "combination",
+     "state": "in",
+     "source": "rule book of that box",
+     "test": "boxes/x2-test.js: with the coach box ... (2 tests)"
+    }
+   ]
   },
   {
    "id": "x3",
