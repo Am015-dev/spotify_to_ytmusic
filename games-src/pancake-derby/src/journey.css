@@ -12,6 +12,7 @@
 .gxs-bg img{object-position:50% 100%}.gxs-actor{filter:drop-shadow(0 7px 5px #1a0c0466)}
 .pdj-drop{filter:saturate(2) brightness(1.15) drop-shadow(0 0 1px #5a2600)}.pdj-shade{filter:brightness(0) invert(.94) sepia(.3);opacity:.72}.gxj-stop.done image{filter:saturate(.45) brightness(.8)}   /* beaten rivals step back behind my own egg */
 .pdj-who{filter:brightness(0) sepia(1) saturate(9) brightness(3.2) drop-shadow(0 0 9px #ffcf4a);opacity:.95}.pdj-q{font-family:Lilita,sans-serif;text-anchor:middle;fill:#fff6df;stroke:#6b3a00;stroke-width:5;paint-order:stroke}
+@media (max-width:899px) and (max-height:600px){.gxj-call{max-width:146px;padding:7px 9px 9px}.gxj-call small{font-size:14px}.gxj-call b{font-size:16px;margin:1px 0 6px}.gxc.gxj-on .gxj-call .gxj-go{min-width:104px;min-height:44px;font-size:18px}}   /* the shortest phone: the card finds room between the plates */
 /* the goal at the table */
 #goal{order:3;flex:0 1 auto;margin:0 auto;padding:5px 12px 6px;border-radius:14px;background:#1c1512d9;color:#ffe9c4;font-size:16px;line-height:1.2;text-align:center}#goal b{font-weight:400;color:#ffcf5c}#goal.ok b{color:#a8e06a}
 @media(max-aspect-ratio:5/4){#top:has(#goal:not([hidden])){flex-wrap:wrap}#goal{margin-top:8px}}   /* below the little arrows of the seats */
