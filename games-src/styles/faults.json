@@ -84,5 +84,10 @@
  ],
  "crumb-robbery": [
   {"said": "not the cab style", "date": "28 Dec", "state": "unchecked", "proof": ""}
+ ],
+ "pancake-derby": [
+  {"said": "search for expansions", "date": "30 Dec", "state": "open", "proof": ""},
+  {"said": "make sure all rules apply correctly", "date": "30 Dec", "state": "open", "proof": ""},
+  {"said": "I see no journey with difficulty increase gradually", "date": "30 Dec", "state": "open", "proof": ""}
  ]
 }
