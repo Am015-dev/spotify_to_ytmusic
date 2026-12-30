@@ -31,11 +31,11 @@ Not passed / open:
 | 15 | does not apply | no button behaviour changed |
 
 ## PICTURES
-title, phone | title as he sees it | nothing seen wrong
-first game, phone | stage 1 card after the big button | white "Start" on orange, 3.2:1 (repaired)
-story map, laptop | 20 stops | dotted road; no old act list
-story map, phone | first stops | dotted road
-missions, laptop | list | white "Fly it" on orange, 3.4:1 (repaired); grey "You fly for" lines small but plain
-missions, phone | list | white "Fly it" (repaired)
-rules, laptop | contents and page 1 | nothing seen wrong
-rules, phone | page 1 | nothing seen wrong
+title-ph.jpg | title as he sees it | nothing seen wrong
+first-ph.jpg | stage 1 card after the big button | white "Start" on orange, 3.2:1 (repaired)
+story-pc.jpg | 20 stops | dotted road; no old act list
+story-ph.jpg | first stops | dotted road
+missions-pc.jpg | list | white "Fly it" on orange, 3.4:1 (repaired); grey "You fly for" lines small but plain
+missions-ph.jpg | list | white "Fly it" (repaired)
+rules-pc.jpg | contents and page 1 | nothing seen wrong
+rules-ph.jpg | page 1 | nothing seen wrong
