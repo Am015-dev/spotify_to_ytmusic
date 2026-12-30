@@ -47,8 +47,8 @@
   // ---------- briefing: who speaks, 2-3 lines, then the goal ----------
   var _brief = showBrief; showBrief = function (id) {
     _brief(id);
-    var e = entry(id), p = q('#camp .panel'); if (!e || !p) return;
-    while (p.firstChild && p.firstChild.tagName === 'P') p.removeChild(p.firstChild);   // scenario intro lines live in the Table window
+    var e = entry(id), p = q('#camp .panel'), m = q('#camp .panel:not(.newhere)'); if (!e || !p || !m) return;
+    while (m.firstChild && m.firstChild.tagName === 'P') m.removeChild(m.firstChild);   // scenario intro lines live in the Table window
     p.insertAdjacentHTML('afterbegin', [].concat(e.brief || S.defaults.brief).map(function (b) { return dlg(b, 'brief'); }).join(''));
   };
   function q(s) { return document.querySelector(s); }

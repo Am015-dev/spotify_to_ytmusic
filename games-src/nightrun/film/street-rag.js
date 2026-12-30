@@ -29,8 +29,8 @@ const toW=(m,p,sc)=>{const c=Math.cos(m.fa),s=Math.sin(m.fa);return[m.x+(p[0]*c+
 // bones -> parts in the street
 function read(M,m,O){const S=shape(M),sc=m.sc||1,Y=yawq(m.fa),x=[],q=[];for(let i=0;i<13;i++){const b=BN[i]*12,c=S.com[i],p=[0,4,8].map(k=>O[b+k]*c[0]+O[b+k+1]*c[1]+O[b+k+2]*c[2]+O[b+k+3]);x.push(toW(m,p,sc));q.push(qm(Y,m2q(O,b)));}return{x,q};}
 // a recorded movement (street-blow-data.js: ko, ko2, ko3 knock-outs, ram driven back) as goals: [turn of the pelvis against the way he looks, the twelve joints], a row every 1/30 s. s = -1: the same fall over the other side
+const fr=(d,a)=>{const z=nrm(cross(d,a)),x=cross(z,d);return[d,x,z];},al=(d,a,D,A)=>{const p=fr(nrm(d),nrm(a)),q=fr(nrm(D),nrm(A)),O=[];for(let i=0;i<3;i++)for(let j=0;j<3;j++)O[i*4+j]=q[0][i]*p[0][j]+q[1][i]*p[1][j]+q[2][i]*p[2][j];return m2q(O,0);};
 function fallOf(M,s,nm){const K=window.STREETBLOW&&window.STREETBLOW[nm];if(!K)return null;const S=shape(M),id=nm+s;S.ko=S.ko||{};if(S.ko[id])return S.ko[id];
- const fr=(d,a)=>{const z=nrm(cross(d,a)),x=cross(z,d);return[d,x,z];},al=(d,a,D,A)=>{const p=fr(nrm(d),nrm(a)),q=fr(nrm(D),nrm(A)),O=[];for(let i=0;i<3;i++)for(let j=0;j<3;j++)O[i*4+j]=q[0][i]*p[0][j]+q[1][i]*p[1][j]+q[2][i]*p[2][j];return m2q(O,0);};
  return S.ko[id]=K.d.map(v=>{const g=i=>[v[i*3],v[i*3+1],v[i*3+2]*s],side=i=>s>0?g(i):g(i).map(k=>-k),Q=[al([0,1,0],[0,0,1],g(0),side(1)),al([0,1,0],[0,0,1],g(2),side(3)),al([0,1,0],[0,0,1],g(4),side(5))];
   const limb=(o,ju,jl)=>{const a=g(o),b=g(o+1),ax=nrm(add(cross(b,a),side(1),.06));Q.push(al(S.dir[ju],S.ax[jl],a,ax),al(S.dir[jl],S.ax[jl],b,ax));};
   const R=s>0?6:11,L=s>0?11:6;limb(R,2,3);limb(L,4,5);for(const[o,ju,jl]of[[R+2,6,7],[L+2,9,10]]){limb(o,ju,jl);Q.push(al([1,0,0],[0,0,1],g(o+2),side(1)));}
@@ -166,5 +166,59 @@ function near(M,O,m,a,d,r=.05,bones=[0,1,2]){near.bone=0;const hit=ray(M,O,m,a,d
   const x=m.x+(p[0]*c+p[2]*s)*sc-a[0],y=(m.yy||0)+p[1]*sc-a[1],z=m.z+(-p[0]*s+p[2]*c)*sc-a[2],l=x*d[0]+y*d[1]+z*d[2];if(l>=best)continue;const h=hyp(x-d[0]*l,y-d[1]*l,z-d[2]*l);if(h<r){best=l;near.bone=b;}}return best;}
 // he strikes back while he still reels: from where he is, at once
 function leave(M,m,O){const L=m.rag,P=read(M,m,O),x=L.x[0][0]-m.x,z=L.x[0][2]-m.z;m.sx=(m.sx||0)+x*.9;m.sz=(m.sz||0)+z*.9;m.x+=x*.9;m.z+=z*.9;if(m.B){m.B.px=m.x;m.B.pz=m.z;L.f.forEach((a,i)=>{const X=qr(L.q[i?12:9],[1,0,0]);Object.assign(m.B.F[i],{x:a.p[0],z:a.p[2],yaw:Math.atan2(-X[2],X[0]),pl:1,up:0,t:0,st:null,fly:0});});}m.rag=null;}
-window.STREETRAG={hit,step,leave,near,over:(M,L)=>JN.map((_,i)=>over(shape(M),L,i)),mass,JN,LIM,shape,read};
+// ---------- one recording owns the whole man (street-clip-data.js): his blow, or how he is thrown back and catches himself. No muscles, no layers: joints as recorded, hips at the recorded height,
+// and a foot that carries in the recording is locked to the street: the leg bones reach for it. In and out within .12 s, never longer
+//   STREETRAG.clip(M, m, name, t, back, rate, own)   begins; back = seconds before the touch; own = 1: his way over the street is the recorded one (thrown back), 0: the game's
+//   STREETRAG.play(M, m, O, now, out) -> O           once a picture after the pose; out = the game wants him elsewhere. keep(m, O) at the very end of the picture
+// who strikes stays within a foot's length of the place the rules give him: blow after blow the small ways added up to two metres
+const near0=(s,v)=>{const l=Math.max(.30,abs(s));return clamp(s+v,-l,l)-s;};
+const IN=.10,OUT=.12,HB=[9,12],BALL=[.13,0,0];
+function keep(m,O){(m.pc||(m.pc=new Float32Array(O.length))).set(O);m.pcf=m.fa;const g=gapOf(m,.83,.89);m.pcx=m.x+g.x;m.pcz=m.z+g.z;}
+const ankle=(s,f)=>{const v=qv(qm(f,qc(s))),l=len(v),mx=.80;return l>mx?qm(qa(v.map(k=>k*mx/l)),s):f;};
+// what the street adds to his place after the pose (gap, the last hand's width to his target): f = how much of that is left in this picture
+const gapOf=(m,f=1,p=1)=>{const g=window.AVST&&AVST.gap&&AVST.gap(m)||{x:0,z:0};return{x:g.x+(m.lx||0)*f+(m.px||0)*p,z:g.z+(m.lz||0)*f};};
+function clip(M,m,nm,t,back,rate,own){const K=window.STREETBLOW&&window.STREETBLOW[nm],F=K&&K.go&&fallOf(M,1,nm);if(!F||!m.pc)return 0;const S=shape(M),G=M.rig,P=m.pc,Y=yawq(m.pcf),sc=m.sc||1,W=(b,p)=>{const w=toW({x:m.pcx,z:m.pcz,yy:0,fa:m.pcf},[0,4,8].map(r=>P[b*12+r]*p[0]+P[b*12+r+1]*p[1]+P[b*12+r+2]*p[2]+P[b*12+r+3]),sc);return w;};
+ const was=m.clip,hj=[0,4,8].map(r=>P[r]*G.J[0]+P[r+1]*G.J[1]+P[r+3]);
+ m.clip={nm,K,F,fa:m.face<0?-PI:0,face:m.face,tp:t,T1:Math.max(.05,Math.min(.10,back||.10)),t0:t,w:0,i0:Math.max(0,K.hit-back*K.hz*rate),hz:K.hz*rate,own,q0:m2q(P,0),j0:rel(BN.map(b=>m2q(P,b*12))),h0:hj,go:null,end:K.stop||K.d.length-1,f:[0,1].map(i=>{const a=G.A,p=[BALL[0],0,i?-a[2]:a[2]],w=W(i?14:11,p),o=was&&was.f[i];return{w,y:Math.max(0,w[1]),lock:o&&o.lock?o.lock.slice():w[1]<.05*sc?[w[0],w[2]]:null,off:[0,0],sw:null,fresh:1};})};return 1;}
+function play(M,m,O,now,out){const C=m.clip;if(!C)return O;const S=shape(M),G=M.rig,sc=m.sc||1,K=C.K,ls=M_leg(S)/.843,u=Math.max(0,now-C.t0),r0=C.i0+u*C.hz,r=Math.min(r0,C.end),i=Math.min(K.d.length-2,Math.floor(r)),k=r-i,mx=(a,b)=>a+(b-a)*k;
+ if((out||r0>=C.end||m.face!==C.face)&&!C.out)C.out=now;const dt=Math.max(0,now-C.tp);C.tp=now;const w=ss(0,IN,u),e=C.out?ss(0,OUT,now-C.out):0;
+ // his way over the street
+ const g=[mx(K.go[i][0],K.go[i+1][0])*ls*sc,mx(K.go[i][1],K.go[i+1][1])*ls*sc],c=Math.cos(m.fa),s=Math.sin(m.fa),c1=Math.cos(C.fa),s1=Math.sin(C.fa),turn=v=>[v[0]*c1+v[1]*s1,-v[0]*s1+v[1]*c1],D=dt>0?gapOf(m,Math.exp(-dt*11),Math.exp(-dt*7)):gapOf(m);
+ if(!C.go){C.go=g;C.at=[m.x,m.z];C.w=0;}{const v=turn([g[0]-C.go[0],g[1]-C.go[1]]);C.go=g;if(C.sh){v[0]+=C.sh[0]*(w-C.w);v[1]+=C.sh[1]*(w-C.w);C.w=w;}/* his hips come over the foot that carries */C.at[0]+=v[0];C.at[1]+=v[1];if(C.own){const x0=m.x-(m.sx||0)-C.at[0],far=abs(x0)-.12;if(far>0)C.at[0]+=Math.sign(x0)*Math.min(far,dt*2.2);/* the rules throw him further than the recorded man went: he goes along, in larger steps */m.sx=(m.sx||0)+C.at[0]-m.x;m.sz=(m.sz||0)+C.at[1]-m.z;m.x=C.at[0];m.z=C.at[1];}else{const a=near0(m.sx||0,v[0]),b=near0(m.sz||0,v[1]);m.sx=(m.sx||0)+a;m.sz=(m.sz||0)+b;m.x+=a;m.z+=b;}}
+ // turns: recorded, out of what he was drawn in, into what the game wants next
+ const L=C.L&&dt===0?C.L:BN.map(b=>m2q(O,b*12)),Lj=rel(L),Q=[];C.L=L;{let q=slerp(C.F[i][0],C.F[i+1][0],k);if(w<1)q=slerp(C.q0,q,w);/* he turns round as fast as the game turns him */Q[0]=e>0?slerp(q,L[0],e):q;}JN.forEach(([a,b],j)=>{let q=slerp(C.F[i][1][j],C.F[i+1][1][j],k);if(w<1)q=slerp(C.j0[j],q,w);if(e>0)q=slerp(q,Lj[j],e);Q[b]=qm(Q[a],q);});/* joint by joint: a man who turns round while he strikes is not wrung out */
+ const hl=[0,4,8].map(r=>O[r]*G.J[0]+O[r+1]*G.J[1]+O[r+3]),hr=[0,mx(K.h[i],K.h[i+1])*G.J[1],0],H=hr.map((v,j)=>{v=C.h0[j]+(v-C.h0[j])*w;return v+(hl[j]-v)*e;});
+ // the feet: where the recording says it carries it stays where it stands
+ const hx=m.x+D.x,hz=m.z+D.z,N=m.B&&m.B.F,J=[],T=[];for(const n of[0,1]){const f=C.f[n],o=n*4,on=!!K.f[Math.round(r)][o+3],q=n?mir:v=>v,rec=turn([mx(K.f[i][o],K.f[i+1][o])*ls*sc,mx(K.f[i][o+1],K.f[i+1][o+1])*ls*sc]),p=[hx+rec[0],hz+rec[1]],lift=mx(K.f[i][o+2],K.f[i+1][o+2])*ls*sc;T.push({f,on,p,lift,n});}
+ // the first picture: the hips come over the foot that carries, as they do in the recording; the other foot takes one short low step to its place
+ if(C.f[0].fresh){const A=T.filter(t=>t.on&&t.f.lock),d=t=>[t.f.lock[0]-t.p[0],t.f.lock[1]-t.p[1]],far=t=>hyp(...d(t)),far2=t=>hyp(t.f.w[0]-t.p[0],t.f.w[2]-t.p[1]);A.sort((a,b)=>far(a)-far(b));for(const t of T){t.f.fresh=0;const near=A[0]===t&&far(t)<.42*sc||t.f.lock&&far(t)<.05*sc;if(!near){t.f.lock=null;t.f.sw={t:C.t0,T:clamp(far2(t)/5.5,C.T1,.15),a:[t.f.w[0],t.f.w[2]],y:t.f.y};}}if(A[0]&&A[0].f.lock){const v=d(A[0]);C.sh=C.own?v:[near0(m.sx||0,v[0]),near0(m.sz||0,v[1])];}}
+ // handing over: the game's own foot comes to rest exactly where the recorded one stands
+ if(N&&C.out&&dt>0&&now>C.out)for(const n of[0,1]){const f=C.f[n],F=N[n],b=n?14:11;if(!f.lock||!F.pl||F.st)continue;const A=n?-G.A[2]:G.A[2],p=[0,4,8].map(r=>O[b*12+r]*BALL[0]+O[b*12+r+2]*A+O[b*12+r+3]),x=f.lock[0]-(hx+(p[0]*c+p[2]*s)*sc),z=f.lock[1]-(hz+(-p[0]*s+p[2]*c)*sc);if(hyp(x,z)<.30){F.x+=x;F.z+=z;}}
+ const goal=[];for(const t of T){const f=t.f,p=[t.p[0]+(C.sh?C.sh[0]*(1-C.w):0),t.p[1]+(C.sh?C.sh[1]*(1-C.w):0)];let x,y=0;if(f.lock&&!C.out&&hyp(f.lock[0]-hx,f.lock[1]-hz)>.74*sc*ls&&!T.some(q=>q.f.sw)){f.sw={t:now,T:.12,a:f.lock,y:0};f.lock=null;}   // the game has carried him on, further than a leg goes: one more step
+  
+  if(f.sw){const v=clamp((now-f.sw.t)/f.sw.T,0,1),z=ss(0,1,v);x=[f.sw.a[0]+(p[0]-f.sw.a[0])*z,f.sw.a[1]+(p[1]-f.sw.a[1])*z];y=f.sw.y*(1-z)+Math.sin(PI*v)*.035*sc+t.lift*z;if(v>=1){f.sw=null;if(t.on){f.lock=x;y=0;}}}
+  else if(f.lock&&t.on){x=f.lock;}
+  else if(f.lock){f.off=[f.lock[0]-p[0],f.lock[1]-p[1]];f.t=now;f.lock=null;x=[p[0]+f.off[0],p[1]+f.off[1]];y=t.lift;}
+  else{const z=f.t===undefined?0:1-ss(0,.14,now-f.t);x=[p[0]+f.off[0]*z,p[1]+f.off[1]*z];y=t.lift;if(t.on){f.lock=x;y=0;}}
+  goal.push([x[0],y,x[1]]);if(N&&(!C.out||C.out===now))Object.assign(N[t.n],{bx1:x[0],bz1:x[1],pl:f.lock&&m.face===C.face?1:0,up:0,t:0,st:null,fly:0,x0:1});}
+ // into the game's own legs: his feet stand where the recording has put them
+ if(m.B){m.B.px=m.x;m.B.pz=m.z;}
+ const inv=v=>{const a=(v[0]-hx)/sc,b=(v[2]-hz)/sc;return[a*c-b*s,v[1]/sc,a*s+b*c];},hc=[G.J[0],G.J[1],0];
+ const X=[],set=()=>{X[0]=add(H,qr(Q[0],sub(S.com[0],hc)));JN.forEach(([a,b],j)=>{X[b]=sub(add(X[a],qr(Q[a],sub(S.at[j],S.com[a]))),qr(Q[b],sub(S.at[j],S.com[b])));});};
+ // a leg is only so long: the hips come down until every carrying foot is reached
+ const legs=()=>[0,1].map(n=>{const q=n?mir:v=>v,F=Q[n?12:9]=ankle(Q[n?11:8],Q[n?12:9]),A=q(G.A),B=[BALL[0],0,A[2]],y=p=>qr(F,sub(p,B))[1],t=inv(goal[n]);t[1]+=Math.max(0,-y([.2,0,A[2]]),-y([-.06,0,A[2]]))*(C.f[n].lock||goal[n][1]<.03?1:.6);let a=add(t,qr(F,sub(A,B)));if(e>0){const la=[0,4,8].map(r=>O[HB[n]*12+24+r]*A[0]+O[HB[n]*12+24+r+1]*A[1]+O[HB[n]*12+24+r+2]*A[2]+O[HB[n]*12+24+r+3]);a=a.map((v,j)=>v+(la[j]-v)*e);}return{a,h:add(H,qr(Q[0],sub(q(G.J),hc))),U:len(sub(G.K,G.J)),W:len(sub(G.A,G.K)),n};});
+ let E=legs();{let dn=0;for(const l of E)if(C.f[l.n].lock||C.f[l.n].sw){const v=sub(l.a,l.h),mxl=(l.U+l.W)*.992,h2=hyp(v[0],v[2]);if(len(v)>mxl&&h2<mxl)dn=Math.max(dn,-v[1]-Math.sqrt(mxl*mxl-h2*h2));}dn=Math.min(dn,.16);C.dn=Math.max(dn,(C.dn||0)-.02);H[1]-=C.dn*(1-e);E=legs();}
+ for(let it=0;it<2;it++){if(it)E=legs();for(const l of E){const f=C.f[l.n];if(f.lock&&!C.out&&len(sub(l.a,l.h))>(l.U+l.W)*1.02){f.sw={t:now,T:.13,a:f.lock,y:0};f.lock=null;}   // out of reach: he steps
+  const a=l.n?10:7,b=a+1,j=l.n?9:6,q=l.n?mir:v=>v,v=sub(l.a,l.h),d=clamp(len(v),.2,(l.U+l.W)*.996),n=nrm(v),z=(l.U*l.U-l.W*l.W+d*d)/2/d,h=Math.sqrt(Math.max(0,l.U*l.U-z*z)),th=qr(Q[a],sub(q(G.K),q(G.J))),o_=nrm(add(th,qr(Q[b],sub(q(G.A),q(G.K))))),x_=cross(o_,n),ax=len(x_)<1e-6?qr(Q[a],[1,0,0]):qr(qa(nrm(x_).map(v=>v*Math.atan2(len(x_),dot(o_,n)))),qr(Q[a],[1,0,0]))/* the knee points where it points in the recording, the whole leg swung over to its foot */,pl=nrm(add(ax,n,-dot(ax,n))),kn=add(n.map(v=>v*z),pl,h),sh=sub(n.map(v=>v*d),kn),hg=cross(n,pl);
+  Q[a]=al(sub(q(G.K),q(G.J)),[0,0,1],kn,hg);Q[b]=al(sub(q(G.A),q(G.K)),[0,0,1],sh,hg);/* a knee is a hinge */}}
+ // a joint has a top speed, also in a blow: a leg in the air never turns more than 23 degrees in a picture of 1/60 s
+ {const Yw=yawq(m.fa);if(dt>0){C.pw=C.nw;C.pd=dt;}C.pw=C.pw||BN.map(b=>qm(yawq(m.pcf),m2q(m.pc,b*12)));const mxa=1400*DEG*(C.pd||dt);for(const n of[0,1])if(!C.f[n].lock)for(const j of n?[10,11,12]:[7,8,9]){const q=qm(Yw,Q[j]),a=len(qv(qm(q,qc(C.pw[j]))));if(a>mxa&&mxa>0)Q[j]=qm(qc(Yw),slerp(C.pw[j],q,mxa/a));}C.nw=Q.map(q=>qm(Yw,q));}
+ set();if(N&&(!C.out||C.out===now))for(const n of[0,1]){const v=qr(qm(yawq(m.fa),Q[n?12:9]),[1,0,0]),l=hyp(v[0],v[2])||1,F=N[n];F.yaw=Math.atan2(-v[2],v[0]);F.x=F.bx1-v[0]/l*.05*sc;F.z=F.bz1-v[2]/l*.05*sc;}   // into the game's own legs: place and direction of each foot
+ // on the bones
+ const put=(b,q,from,at)=>{const X=qr(q,[1,0,0]),Yy=qr(q,[0,1,0]),Z=qr(q,[0,0,1]);for(let r=0;r<3;r++){O[b*12+r*4]=X[r];O[b*12+r*4+1]=Yy[r];O[b*12+r*4+2]=Z[r];O[b*12+r*4+3]=at[r]-X[r]*from[0]-Yy[r]*from[1]-Z[r]*from[2];}},R0={};for(const[b,p]of HANG)R0[b]=qm(qc(p===8?m2q(O,96):L[p]),m2q(O,b*12));
+ for(let j=0;j<13;j++)put(BN[j],Q[j],S.com[j],X[j]);const org=G.org,ql={};BN.forEach((b,j)=>ql[b]=Q[j]);const kp=C.hand||(C.hand={});for(const[b,p]of HANG){const pb=p===8?8:BN[p],want=(b===5||b===8)&&!G.arm?[0,0,0,1]:R0[b],rl=kp[b]=kp[b]?slerp(kp[b],e>0?R0[b]:want,.35):R0[b],q=qm(ql[pb],rl);ql[b]=q;put(b,q,org[b],[0,4,8].map(r=>O[pb*12+r]*org[b][0]+O[pb*12+r+1]*org[b][1]+O[pb*12+r+2]*org[b][2]+O[pb*12+r+3]));}
+ const pt=(b,p)=>[0,4,8].map(r=>O[b*12+r]*p[0]+O[b*12+r+1]*p[1]+O[b*12+r+2]*p[2]+O[b*12+r+3]);m.head=pt(2,[.02,1.66,0]);m.hip=pt(0,[0,.95,0]);m.hand=[pt(4,G.W),pt(7,mir(G.W))];const A=pt(11,[.05,.03,G.A[2]]),B=pt(14,[.05,.03,-G.A[2]]);m.fR=[A[0],0,A[2]];m.fL=[B[0],0,B[2]];m.up=[A[1],B[1]].map((v,n)=>C.f[n].lock?0:Math.max(0,v-.03));
+ if(G.arm)for(let q=0;q<12;q++)O[WPN*12+q]=O[60+q];
+ if(e>=1)m.clip=null;return O;}
+window.STREETRAG={clip,play,keep,hit,step,leave,near,over:(M,L)=>JN.map((_,i)=>over(shape(M),L,i)),mass,JN,LIM,shape,read};
 };STREETRAG_SRC(window);
