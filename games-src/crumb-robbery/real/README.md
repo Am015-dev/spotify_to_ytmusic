@@ -3,7 +3,7 @@
 | File | What |
 |---|---|
 | core.h | vectors, noise, building tools (bevelled box, lathe, tube, ring, rivet), triangle tree |
-| scene.h | materials, train, hillside, track, lamps. Phone: three tracks on a hill; laptop: one train |
+| scene.h | materials, train, hillside, track, lamps. Phone: two cars to a track on a hill; laptop: one train |
 | ../src/live.js | the robbers as live 3D (WebGL2): shapes from cast.h, joints moved like springs, light from `*-light.json`, shadows on roof, floor and back wall |
 | cast.h | the pictures used without WebGL2 (`?robbers=old` shows them): six robbers, cat, loot: outlines and poses as in film/bake, fur out of strands, knitted jumpers |
 | pics/*-part, *-deep, *-car.webp | for every dot of the train: share of the lamp of its place, of the moon, of the rest; how deep in the car; which car. live.js needs all three |
@@ -15,5 +15,6 @@
 | back.h | far mountains, firs and village: two strips that repeat |
 | trace.cpp | surfaces, light, camera, film curve; `off=N` leaves one of the twelve passes out |
 | pack.py, figs.py, strips.py, offs.py | raw pictures into pics/ |
+Other lengths: `CARS=3 sh real/make.sh <raw> all` (also 5 and 6, about 15 minutes each) writes into pics/c3, c5, c6; the four-car train lies in pics/ itself. One hill for all: places() in scene.h says where every car stands and *-set.json carries it to the page. Phone: 3 cars end on the second track, 5 fill the third, 6 need a fourth and a wider picture (2000 x 2622). Laptop: the camera stands further away. far, near, smoke, pass, contact and fig serve every length.
 The page (src/scene.js) only lays them together: `?look=old` is the look before, `?pass=N` the phone without pass N. `*-off*.webp` are for that check only and are never loaded in play.
 Traps: do not edit make.sh while it runs. `light` must be made again whenever a lamp or a car moves. Figures of cast.h are baked once for car 2; a new camera angle needs `figs` again.

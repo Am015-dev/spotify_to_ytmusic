@@ -1,0 +1,13 @@
+# [OVERDRIVE] FUN 3: a start that lets you go, a boost nobody eats, short cuts and jumps that pay
+BINDING, read first: games-src/orch/WORKER-PLAYBOOK.md and the page in games-src/styles/ that `python3 games-src/scripts/style-gate.py mainhattan-overdrive` names. THE FOUR LAWS, THE MISTAKES, 6.17 in PLAYBOOK-MISTAKES.md; `knowledge/testing.md`, `knowledge/feel.md`. Skills karpathy-guidelines, ponytail, fun-game-design, i-have-adhd. Model: OPUS.
+SPEED: machine speed, `scripts/turbo.js`, the simulation stepped without drawing; car, place and second set directly; no `waitForTimeout` over 300 ms. No race is driven through on the page.
+Owner: "races are not fun at all compared to similar games"; "drivers drive like drunk"; "The boost and driving on races is horrible". Before you: `overdrive-film/next/proof/his-faults/REPORT.md` (judge 4 and 5; gold is in). ANOTHER WAY than tuning rivals:
+1. **Start:** a perfect start ends in the car ahead (75 to 32 km/h). The first three seconds always have a free way for who starts well.
+2. **Boost:** a touch during the boost costs 50 km/h. During a boost I push the rival aside and keep my speed (every similar game does so); wall still costs. Seen and heard.
+3. **Short cuts that pay who drives them well**, on every circuit at least one: at least 1 s for a clean line, a loss for a bad one; today they cost time.
+4. **A trick in the air** (one tap in a jump) gives a push on landing; missed timing gives none; shown once when it first matters.
+5. **Rivals:** at most 1 turn back per 10 s on straights, worst 1.5 (now 1.45 and 2.70); what makes them turn is named by switching it off, not smoothed.
+6. Rival or arch close to the lens: fades as a whole or the camera goes past, never a cloud of dots, never through the lens.
+Only sources in `overdrive-film/next/`; NEVER write into `games/mainhattan-*`; only the coordinator publishes.
+Done when: each point has a check red before, green after; good robot wins at least 60 of 96 and lies at least 1.5 places before the middling one on every circuit; nothing, gas only and random come last; one fresh judge on strips of 8 pictures: "another race?" 7 or more, "do rivals drive like people?" yes. At most two rounds, stop at 400k tokens.
+Report `overdrive-film/next/proof/fun-3/REPORT.md`: his sentences first, table of the 15 rules, `## PICTURES` (at most 8). Branch alex/brave-carson-rbpmlk only; fetch and merge FETCH_HEAD before each push, never force, explicit paths, no pull request; push after every step. No attribution, model names, session links or original names. A refused action is never done another way. Never ask. Last act: 5 lines, faults first, pushed commit.

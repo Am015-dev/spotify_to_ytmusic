@@ -1,27 +1,26 @@
-// PURPOSE: new flight view (?shot=1): every foe flies PASSES. Out of the haze in a wide bow from side to side, lined up, one run at me while it fires, fastest at its nearest point, up over the roofs, and in again from the front. One starts after the other, so that one or two are always on a run. Heavy ones (gunship, turret) fly a slow S from wall to wall. Six formations differ in height, width and rhythm of the passes; one foe is marked as the first target; every stage and the escorts of bosses
+// PURPOSE: new flight view (?shot=1): every foe flies ONE path that is worked out before it starts: out of the haze or from behind the towers in one wide turn, lined up, one run at me while it fires, then a pull-up over my head, and in again from the front. One starts after the other, so that one or two are always on a run. Seven formations differ in where they come from, height and rhythm; one foe is marked as the first target; every stage and the escorts of bosses
 // FLAG: forms (?forms=0 = the two rows of alive.js; without ?shot=1 or with ?dist=0 nothing here runs)
 // TEST: qa/forms-test.js, qa/foes-path.cjs, ../orch/play-judge.cjs
 /* ---------- forms.js. Rides on alive.js (guns, rams, lead) and replaces its mover. waves.js / slice.js / dir.js still decide WHO comes and WHEN.
-   - Nobody HOLDS a place (owner, 29 Dec: "enemies fly like idiots"; six judges: "they hang in the air"). The whole way of a foe is one function of time, way(a, T); its pose (film/avenue-game.js) reads the same function ahead.
-   - al.ph: wait (out of sight, in the queue) | in | sweep (the run and the climb out) | on (heavy ones, their S) | tell, charge (a ram) | out (called away) | limp (a wing is gone).
+   - Nobody HOLDS a place (owner, 29 Dec: "enemies fly like idiots"). The way of a foe is a TRACK: heading, climb and speed are given over time, the places follow from them, the bank from the turn. So the nose always lies along the way, and LIM holds for turn, pitch and roll in every form. Whoever is called away, hit or rams gets a new track that begins with the place, heading, bank and turn of the old one. The pose (film/avenue-game.js) is read from the track.
+   - al.ph: wait (out of sight, in the queue) | in | sweep (the run and the climb out) | tell, charge (a ram) | out (called away) | limp (a wing is gone).
    - Units are pixels of the game's field: x = depth (.13 m), y = across (.048 m); the third number is metres up. ---------- */
 if(AL.FAR){
-const FRM=window.FRM={WAY:1.5,TW:5.4,TF:2.8,REACH:860,is:!/[?&]forms=0/.test(location.search),CAP:4,WIDE:innerWidth>=innerHeight,k:0,n:0,t0:0,tgt:null,tt:0,grp:null,log:[],
-  /* one pass: IN s from the haze (X0) to the line-up (XL), RUN s down to XB, ARC s of pull-up (nearest XB - 153 units = 31 m), UP s straight up out of the picture. V = units a second, less than nothing = at me */
-  X0:1230,XL:850,XB:560,IN:3.7,RUN:1.18,ARC:.75,UP:.55,VL:-170,VB:-320,
-  /* hi = metres up as it comes out of the haze (over the roofs +, out of the traffic -), amp = how wide it swings, w = half swings on its way in, alt = every second one from the other side, gap = seconds from one to the next */
-  F:[{n:'wedge',hi:14,amp:180,w:1.8,alt:1,gap:1.35},
-     {n:'wall',hi:24,amp:205,w:1.7,alt:1,gap:1.5},
-     {n:'wheel',hi:-9,amp:205,w:2.1,alt:0,gap:1.4},
-     {n:'pincer',hi:16,amp:205,w:1.9,alt:1,gap:1.2},
-     {n:'wave',hi:-10,amp:190,w:2.0,alt:1,gap:1.4,ram:1},
-     {n:'snake',hi:-7,amp:205,w:2.0,alt:0,gap:1.25},
-     {n:'stair',hi:14,amp:190,w:1.8,alt:1,gap:1.5}],
-  /* a heavy one: a flat eight from wall to wall, near or far lane [x, metres up] */
-  LANE:[[655,2],[790,9]],HW:1.2,
+const FRM=window.FRM={WAY:1.5,TW:4.5,TF:2.4,REACH:885,is:!/[?&]forms=0/.test(location.search),CAP:4,WIDE:innerWidth>=innerHeight,k:0,n:0,t0:0,tgt:null,tt:0,grp:null,log:[],
+  /* one pass, in metres and degrees; time 0 = lined up, IN s after it left the haze. X, D = side and distance there; pe = heading as it comes in (across the street, to its side), tn = seconds of its turn onto me, pr = heading as it leaves: the whole pass is ONE turn to one side, begun tn s before the line-up and ended with the pull-up (judge, 30 Dec: steep banks, but the way hardly bent, then a slide with level wings), up = metres over the field at the line-up; ge, gr, gx = climb as it comes, on the run (the slope of the field), as it leaves; R = seconds of the run, tp = of the pull-up; v0, v = metres a second far off and on the run, vx = more as it leaves. It is out of the picture 35 m before my ship */
+  XL:850,IN:3.7,H:1/30,LIM:{turn:60,pitch:65,roll:115},CL:innerWidth>=innerHeight?.30:.36,TOP:innerWidth>=innerHeight?.37:.66,
+  SMALL:{X:8,D:107,up:9.7,tn:1.9,top:8,pe:31,pr:29,ge:-24,gr:-29.5,gx:62,R:.8,tp:2.15,v:30.5,v0:62,vx:0,rl:40},HEAVY:{X:3,D:104,up:6.5,tn:1.8,top:22,pe:24,pr:14,ge:-25,gr:-28.5,gx:65,R:.6,tp:2.18,v:32,v0:68,vx:1,rl:30},
+  /* pe, ge = where it comes from: ge -28 over the roofs (steeper, it starts behind the points at the top), -13 low out of the traffic; alt = every second one from the other side, gap = seconds from one to the next */
+  F:[{n:'wedge',pe:31,ge:-25,alt:1,gap:1.45},
+     {n:'wall',pe:30,ge:-28,alt:1,gap:1.6},
+     {n:'wheel',pe:33,ge:-14,alt:1,gap:1.5},
+     {n:'pincer',pe:34,ge:-22,alt:1,gap:1.4},
+     {n:'wave',pe:31,ge:-13,alt:1,gap:1.5,ram:1},
+     {n:'snake',pe:32,ge:-15,alt:0,gap:1.45},
+     {n:'stair',pe:31,ge:-27,alt:1,gap:1.6}],
   /* a boss fights from three places, one for each third of its hull: over the roofs' edge, in the middle, low over the cars, each a little to another side; which comes first differs from boss to boss. [aside, metres up, sway] */
-  BERTH:[[-10,6.5,12],[14,.3,28],[42,-4.5,12]],   /* its wings are 27 m wide in a street of 34: it swayed into the walls */
-  berth(e,dt){const o=[[1,0,2],[0,2,1],[2,1,0]][(ST.n+(e.mini?1:0))%3],b=this.BERTH[o[Math.min(2,Math.floor(3*(1-Math.max(0,e.hp)/e.max)))]],q=e.berth||(e.berth=[0,0,0]),k=1-Math.exp(-dt*.9);for(let i=0;i<3;i++)q[i]+=(b[i]-q[i])*k;e.fly=s=>[e.x,H/2-20+q[0]+(b[0]-q[0])*(1-Math.exp(-s*.9))+Math.sin((e.t+s)*.7)*q[2]];e.y=e.fly(0)[1];},
+  BERTH:[[-10,6.5,24],[8,.3,30],[30,-4.5,24]],   /* its wings are 27 m wide in a street of 34: it swayed into the walls */
+  berth(e,dt){const o=[[1,0,2],[0,2,1],[2,1,0]][(ST.n+(e.mini?1:0))%3],b=this.BERTH[o[Math.min(2,Math.floor(3*(1-Math.max(0,e.hp)/e.max)))]],q=e.berth||(e.berth=[0,0,0]),k=1-Math.exp(-dt*.9);for(let i=0;i<3;i++)q[i]+=(b[i]-q[i])*k;e.fly=s=>[e.x,H/2-20+q[0]+(b[0]-q[0])*(1-Math.exp(-s*.9))+Math.sin((G.t+s)*1.1)*q[2]];e.y=e.fly(0)[1];},
   boss(){return G.boss&&!G.boss.dead?G.boss:null;},
   guest(){return this.boss()||CARC();},
   on(){return this.is&&AL.FAR&&RET.alive&&!G.lab&&!G.tut;},
@@ -32,11 +31,6 @@ const FRM=window.FRM={WAY:1.5,TW:5.4,TF:2.8,REACH:860,is:!/[?&]forms=0/.test(loc
   gone(e){return/^(out|limp)$/.test(e.al.ph);},
   /* without a wing it can not stay: below this share of its hull the wing comes off (film/avenue-parts.js draws it), it stops firing, slips to that side, sinks and falls after FALL s. It counts as shot down and is worth the same */
   FALL:1.3,lame(e){return!e.ev&&!e.gnd&&!/^(g|mine)/.test(e.type)&&e.hp<e.max*(this.big(e)?.34:e.type==="turret"?.36:.22);},
-  slip(a,t,dt){const f=1-Math.exp(-dt*2.5);a.ux+=(40-a.ux)*(1-Math.exp(-dt*4));a.uy+=(a.od*150-a.uy)*f;},sag:t=>-3.6*t*t,rise:t=>15*Math.max(0,t-.5)**2,
-  /* called away (an act or a boss comes): half a second it only leans, then it pulls up over the roofs to the free side */
-  peel(a,t,dt,y){if(y<120&&a.uy<0||y>420&&a.uy>0)a.uy*=Math.exp(-dt*6);const f=(1-Math.exp(-dt*3))*clamp((t-.5)/.4,0,1);a.ux+=((a.nr?-20:-170)-a.ux)*f;a.uy+=(a.od*150-a.uy)*f;},
-  /* both ways, s seconds ahead */
-  ahead(e,s,f){const a=e.al,o={ux:a.ux||0,uy:a.uy||0,nr:a.nr,od:a.od||(e.y<270?1:-1)},n=Math.ceil(s/.04),h=s/(n||1);let x=e.x,y=e.y;for(let i=0;i<n;i++){f(o,a.t+i*h,h,y);x+=o.ux*h;y=clamp(y+o.uy*h,45,495);}return[x,y];},
   start(e){const v=e.wv||(e.wv={sx:700,sy:e.y,mv:'hold',ph:GR()*6.28,st:'in',t:0,wi:-1,dash:0,fr:1});e.fp=null;e.aimL=0;e.arm=false;
     e.al={ph:'wait',t:0,w0:G.t,cd:.5+GR()*.9,fs:0,ft:0,fn:0,ox:0,oy:0,dg:0,life:0,q:e.bq||null,hi:0};e.x=W+700;v.hi=0;
     if(!this.big(e)&&!e.ldr&&!e.bty){e.hp=Math.ceil(e.hp*(v.fr?this.TF:SL.on()?this.TW:3));e.max=e.hp;if(e.hq!=null)e.hq=e.hp;}   // under fire on its long way in
@@ -49,88 +43,90 @@ const FRM=window.FRM={WAY:1.5,TW:5.4,TF:2.8,REACH:860,is:!/[?&]forms=0/.test(loc
   size(e){const r=e.r||14,b=r>=26,k=this.WIDE?.86:1;return e.type==='boss'?[14,13]:e.carC?[9.7,8.7]:b?[8,8.4]:e.type==='swarm'?[3.8,3.6]:this.WIDE?[4.5,e.type==='turret'?3.2:4]:[6.1,e.type==='turret'?4.2:5.2];},
   over(a,sa,b,sb){return Math.hypot((a[0]-b[0])/((sa[0]*a[2]+sb[0]*b[2])*.9),(a[1]-b[1])/((sa[1]*a[2]+sb[1]*b[2])*.96));},
   ease(u){return 1-Math.pow(1-u,1.8);},   // for the acts (events.js)
-  /* from p with speed v to q with speed w in d seconds */
-  arc(p,v,q,w,d,t){const u=clamp(t/d,0,1),u2=u*u,u3=u2*u;return(2*u3-3*u2+1)*p+(u3-2*u2+u)*d*v+(3*u2-2*u3)*q+(u3-u2)*d*w;},
-  /* THE WAY: where a foe is T seconds after it left the haze: [x, y, metres up]. a.sd = the side it lines up on, a.ny = where it passes me */
-  way(a,T){const I=this.IN,h0=a.hi*(1-clamp(T/I,0,1))**2+(a.lift||0);
-    if(a.lane!==undefined){const[x,up]=this.LANE[a.lane],t=T-I,p=this.HW*t,B=26,y=270+a.sd*200*Math.cos(p+a.lane*1.57);return[T<I?this.arc(this.X0,-100,x,-B*2*this.HW,I,T):x-B*Math.sin(2*p),y,h0+up+2.6*Math.sin(2*p+1)*clamp(T/I,0,1)];}
-    const yl=270+a.sd*a.amp;if(T<I)return[this.arc(this.X0,-95,this.XL,this.VL,I,T),270+a.sd*a.amp*Math.cos(Math.PI*a.w*(1-T/I)),h0+6*Math.cos(2*Math.PI*a.w*(1-T/I))*clamp(T/1.2,0,1)];
-    const t=T-I,R=this.RUN,A=this.ARC,y=this.arc(yl,0,a.ny,-a.sd*80,R+A,t)-a.sd*80*Math.max(0,t-R-A);const dv=h0+this.arc(6,0,0,0,R,t);   /* it climbs at each end of its S and dives into the run */if(t<R)return[this.arc(this.XL,this.VL,this.XB,this.VB,R,t),y,dv];
-    const g=Math.PI/2*Math.min(1,(t-R)/A),r=2*A/Math.PI,v=-this.VB*.13;return[this.XB+this.VB*r*Math.sin(g),y,dv+v*r*(1-Math.cos(g))+(v+4)*Math.max(0,t-R-A)];},
-  get LONG(){return this.IN+this.RUN+this.ARC+this.UP;},
-  passY(a){const l=270+a.sd*a.amp;return clamp(Math.min(a.sd*(l-140*a.sd),a.sd*(P.y-a.sd*60))*a.sd,70,470);},   /* it crosses the street before my nose, at least 140 units to the other side */
+  /* an angle grows by d from t0 on in s seconds; its rate comes and goes softly */
+  turn(t,t0,s,d){const u=clamp((t-t0)/s,0,1),e=.3,k=1/(1-e);return d*(u<e?k*u*u/2/e:u<1-e?k*(u-e/2):1-k*(1-u)**2/2/e);},
+  /* one step of h seconds along heading p (0 = at me), climb g with v metres a second: [side, height, metres before my place] */
+  step(q,p,g,v,h){return[q[0]+v*Math.cos(g)*Math.sin(p)*h,q[1]+v*Math.sin(g)*h,q[2]-v*Math.cos(g)*Math.cos(p)*h];},
+  /* the track of a pass: from the line-up back to the haze and on to the end */
+  pass(o){const Q=Math.PI/180,H=this.H,I=this.IN,sd=o.sd,P0=t=>Q*sd*(o.pe-this.turn(t,-o.tn,o.tn+o.R+o.tp,o.pe+o.pr)),G0=t=>Q*(o.ge+this.turn(t,-1.8,1.6,o.gr-o.ge)+this.turn(t,o.R,o.tp,o.gx-o.gr)),V=t=>o.v+(o.v0-o.v)*clamp(-t/I,0,1)**1.3+o.vx*clamp((t-o.R)/1.2,0,1),S=[],at=(t,q)=>({q,p:P0(t),g:G0(t),v:V(t)}),q0=[sd*o.X,11+this.CL*o.D+o.up+(o.lift||0),o.D];
+    let q=q0;for(let i=0;i<=Math.round(I/H);i++){const t=-i*H;S.unshift(at(t,q));q=this.step(q,P0(t-H/2),G0(t-H/2),V(t-H/2),-H);}q=q0;for(let i=0;i<4.5/H;i++){const t=i*H;q=this.step(q,P0(t+H/2),G0(t+H/2),V(t+H/2),H);S.push(at(t+H,q));if(t>o.R&&this.off(q,o.top))break;}
+    return this.bank(S,o.rl*Q);},
+  /* over the upper edge of the picture, or past me */
+  off(q,m=8){return q[1]-25>this.TOP*(q[2]+24)+m||q[2]<-13;},
+  /* the bank an aircraft needs for the turn it flies, begun before the turn */
+  bank(S,max,r,w){const H=this.H,n=S.length,lim=this.LIM.roll*Math.PI/180;for(let i=0;i<n;i++){const j=Math.min(n-2,i+11),a=S[j],b=S[j+1],to=clamp(Math.atan2(a.v*Math.cos(a.g)*(b.p-a.p)/H,Math.max(5,9.8*Math.cos(a.g)+.3*a.v*(b.g-a.g)/H/* the full pull would lay the wings level: one would not see the turn */)),-max,max);if(r===undefined){r=to;w=0;}S[i].r=r;S[i].w=w;for(let k=0;k<4;k++){w=clamp(w+(49*(to-r)-14*w)*H/4,-lim,lim);r+=w*H/4;}}return S;},
+  /* a new track from where e is now: heading p, climb g, speed v, or at a point; sag = lift lost, metres a second more in each second */
+  bend(e,o){const a=e.al||e.trk,Q=Math.PI/180,H=this.H,S0=a.tk,i=Math.min(S0.length-2,Math.floor(a.tt/H)),c=this.at(S0,a.tt),L=this.LIM,S=[];let q=c.q,p=c.p,g=c.g,v=c.v,wp=(S0[i+1].p-S0[i].p)/H,wg=(S0[i+1].g-S0[i].g)/H,P1=o.p,G1=o.g;const w0=wp;
+    for(let n=0;n<o.s/H;n++){S.push({q,p,g,v});if(o.aim){const d=o.aim.map((x,k)=>x-q[k]),l=Math.hypot(...d);if(-d[2]>14||P1===undefined){P1=Math.atan2(d[0],-d[2]);G1=Math.asin(d[1]/l);}}
+      const k=clamp((n*H-.12)/.3,0,1);/* first it leans, then it turns */wp+=(w0*(1-k)+clamp((P1-p)*4,-L.turn*Q,L.turn*Q)*k-wp)*(1-Math.exp(-H*9));wg+=(clamp((G1-g)*4,-L.pitch*Q,L.pitch*Q)-wg)*(1-Math.exp(-H*9));p+=wp*H;g+=wg*H;v+=(o.v-v)*(1-Math.exp(-H*2.5));q=this.step(q,p,g,v,H);q[1]-=(o.sag||0)*n*H*H;if(n>9&&this.off(q))break;}
+    a.tk=this.bank(S,(this.big(e)?30:42)*Q,c.r,c.w);a.tt=0;},
+  at(S,t){const u=clamp(t/this.H,0,S.length-1.001),i=Math.floor(u),f=u-i,a=S[i],b=S[i+1],m=k=>a[k]+(b[k]-a[k])*f;return{q:a.q.map((v,k)=>v+(b.q[k]-v)*f),p:m('p'),g:m('g'),v:m('v'),r:m('r'),w:m('w')};},
+  /* the same place as the game counts it: [x, y, metres over the field] (far off a unit is longer: AVENUE.pic) */
+  field(q){const u=q[2]/.13+170;let x=Math.min(u,960);if(u>960){let a=960,b=u;for(let i=0;i<18;i++){x=(a+b)/2;const s=x-960;if(x+2*s*s/(s+140)<u)a=x;else b=x;}}return[x,clamp(270+q[0]*540/26,-90,590),q[1]-11-this.CL*q[2]];},
+  way(S,t){return this.field(this.at(S,t).q);},
+  end(a){return a.tt>=(a.tk.length-1.5)*this.H;},
+  /* for the drawing: place in metres, heading, climb, bank; null = no track */
+  pose(e){const a=e.al||e.trk;return a&&a.tk&&a.ph!=='wait'?this.at(a.tk,a.tt):null;},
   /* may it start to fire: only while the run is long enough for it, so that the glow at its nose always ends in a shot (volley.js asks). One salvo a run; from stage 3 on two, as it lines up and before it breaks off: with one, random taps were hit half as often as by foes that stood */
   get early(){return ST.n>=3?.25:0;},
-  fires(e){const a=e.al;return!a||a.ph==='on'||/^(in|sweep)$/.test(a.ph)&&a.lane===undefined&&a.T>=this.IN-this.early&&a.T<this.IN+(this.early?.75:.6)&&!(EVS.shut&&!EVS.wait);},
-  soon(o,s){const a=o.al;if(a&&/^(in|on|sweep|tell)$/.test(a.ph)){const T=a.T+s;if(a.lane===undefined&&T>this.LONG)return null;const q=this.way(a,T);return[q[0]+a.ox*Math.pow(.25,s),q[1]+a.oy*Math.pow(.25,s),0,q[2]];}if(a&&a.ph!=='wait')return s>1.2?null:[o.x,o.y,0,(o.up||0)+20*s*s];const q=o.fly?o.fly(s):[o.x-(o.gnd?80*s:0),o.y];return[q[0],q[1],0,q[2]||0];},
-  /* where e will be in s seconds, for its pose (film/avenue-game.js); changes nothing */
-  fly(e,s){const a=e.al;if(!a||a.X===undefined||a.ph==='wait')return null;
-    if(a.ph==='charge'){const k=(1-Math.exp(-5*s))/5;return[e.x+a.tx*s+(a.vx-a.tx)*k,e.y+a.ty*s+(a.vy-a.ty)*k,e.up||0];}
-    if(a.ph==='out')return[...this.ahead(e,s,this.peel),(a.up0||0)+this.rise(a.t+s)];if(a.ph==='limp')return[...this.ahead(e,s,this.slip),(a.up0||0)+this.sag(a.t+s)];
-    const q=this.way(a,a.T+s),f=Math.pow(.25,s);return[q[0]+a.ox*f,q[1]+a.oy*f+EVS.drift(a.wy,a.wa,2.5,s),q[2]];},
+  fires(e){const a=e.al;return!a||/^(in|sweep)$/.test(a.ph)&&a.T>=this.IN-this.early&&a.T<this.IN+a.R+.3&&!(EVS.shut&&!EVS.wait);},
+  soon(o,s){const a=o.al||o.trk;if(a&&a.ph!=='wait'){if(a.tt+s>(a.tk.length-1)*this.H)return null;const q=this.way(a.tk,a.tt+s);return[q[0],q[1],0,q[2]];}const q=o.fly?o.fly(s):[o.x-(o.gnd?80*s:0),o.y];return[q[0],q[1],0,q[2]||0];},
   /* the best way in for e: the one that is never over another in the picture, from the haze to the end of its run */
-  plan(e,O){const h=this.heavy(e),F=this.F[this.k],g=!!this.guest(),se=this.size(e),T=[];for(let s=.6;s<this.LONG+.1;s+=.3)T.push(s);const U=T.map(s=>O.map(o=>{const q=this.soon(o,s);return q&&AVENUE.pic(...q);})),so=O.map(o=>this.size(o)),want=F.alt?-(this.sd||1):this.sd||1;let best=null;
-    const lanes=h?[0,1].filter(i=>!O.some(o=>o.al&&o.al.lane===i&&o.al.ph!=='out')):[undefined];
-    for(const lane of lanes)for(const sd of[want,-want])for(const hi of g?[42,30]:[F.hi,-9,22])for(const w of[F.w,F.w-.35,F.w+.35]){const a={sd,hi,w,amp:F.amp,lane,lift:g?22:0};/* a boss fills the street: its escort dives over him, never through him */a.ny=this.passY(a);let c=(sd===want?0:.3)+(hi===F.hi||g?0:.2)+(w===F.w?0:.1)+(lane?.1:0);
-      for(let k=0;k<T.length&&(!best||c<best.c);k++){const q=this.way(a,T[k]),p=AVENUE.pic(q[0],q[1],0,q[2]);for(let m=0;m<O.length;m++){if(!U[k][m])continue;const l=this.over(p,se,U[k][m],so[m]);if(l<1.1)c+=(1.1-l)*2+.3;}}
-      /* two that come in together never lean the same way at the same time */for(const o of O)if(lane===undefined&&o.al&&o.al.ph==='in'&&o.al.lane===undefined){let s=0,u=0,v=0;for(let k=0;k<this.IN-o.al.T;k+=.15){const y=this.way(a,k)[1]-270,z=this.way(o.al,o.al.T+k)[1]-270;s+=y*z;u+=y*y;v+=z*z;}const r=s/(Math.sqrt(u*v)||1);if(r>.4)c+=r;}
-      if(!best||c<best.c)best={c,a};}
+  plan(e,O){const h=this.big(e),F=this.F[this.k],g=!!this.guest(),se=this.size(e),T=[];for(let s=.6;s<7.6;s+=.3)T.push(s);const U=T.map(s=>O.map(o=>{const q=this.soon(o,s);return q&&AVENUE.pic(...q);})),so=O.map(o=>this.size(o)),want=F.alt?-(this.sd||1):this.sd||1;let best=null;
+    for(const sd of G.t-(this.last||-9)<F.gap+.9?[want]:[want,-want])for(const ge of g?[-20,-14]:h?[-26,-22]:[F.ge,-13,-28])for(const k of[1,.92,1.1]){const o={...(h?this.HEAVY:this.SMALL),sd,ge,lift:g?22:0};/* a boss fills the street: its escort dives over him, never through him */o.pe=h?o.pe*k:F.pe*k;if(e.type==='turret'){}
+      const S=this.pass(o);let c=(sd===want?0:.3)+(ge===F.ge||g||h?0:.2)+(k===1?0:.1);
+      for(let k=0;k<T.length&&T[k]<(S.length-1)*this.H&&(!best||c<best.c);k++){const q=this.way(S,T[k]),p=AVENUE.pic(q[0],q[1],0,q[2]);for(let m=0;m<O.length;m++){if(!U[k][m])continue;const l=this.over(p,se,U[k][m],so[m]);if(l<1.1)c+=(1.1-l)*.7;}}
+      /* two that come in together never lean the same way at the same time */for(const m of O)if(m.al&&m.al.ph==='in'){let s=0,u=0,v=0;for(let k=0;k<this.IN-m.al.T;k+=.15){const y=this.at(S,k).r,z=this.at(m.al.tk,m.al.tt+k).r;s+=y*z;u+=y*y;v+=z*z;}const r=s/(Math.sqrt(u*v)||1);if(r>.4)c+=r;}
+      if(!best||c<best.c)best={c,S,o};}
     return best;},
   /* who comes next, and when: one after the other, so that the runs follow each other */
   gate(L,Q){if(!Q.length||EVS.shut)return;const bs=this.guest(),F=this.F[this.k],hv=L.filter(o=>this.heavy(o)).length;if(bs&&bs.x>W-60||L.length>=(bs?2:this.CAP+(hv?1:0))||G.t-(this.last||-9)<(bs?2.4:F.gap))return;
     const e=Q.find(o=>this.heavy(o)?!bs&&hv<(L.length>hv?1:2):1);if(!e)return;const a=e.al,g=a.q||0;
     if(!bs&&(this.fl>=5||g&&g!==this.grp&&this.fl>2)){this.next();}this.grp=g;
-    const O=G.en.filter(o=>o!==e&&!o.dead&&o.hp>0&&o.type!=='gate'&&(!o.al||o.al.ph!=='wait')),b=this.plan(e,O);if(!b||b.c>1.1&&G.t-this.last<F.gap+1.6)return;   // better a moment later than one over the other
-    this.last=G.t;this.fl=(this.fl||0)+1;this.sd=b.a.sd;Object.assign(a,b.a,{ph:'in',t:0,T:0,X:undefined,ox:0,oy:0,wx:0,wy:0,wa:0,gx:0,gy:0,gf:0,sh:0,od:0,up0:0,fs:0});e.wv.st='in';e.up=a.hi+a.lift;L.push(e);},
+    const O=G.en.filter(o=>o!==e&&!o.dead&&!o.hid&&o.hp>0&&o.type!=='gate'&&(!o.al||o.al.ph!=='wait')),b=this.plan(e,O);if(!b||b.c>.95&&G.t-this.last<F.gap+1.6)return;   // better a moment later than one over the other
+    this.last=G.t;this.fl=(this.fl||0)+1;this.sd=b.o.sd;Object.assign(a,{ph:'in',t:0,T:0,tt:0,tk:b.S,R:b.o.R,lift:b.o.lift,X:undefined,sh:0,fs:0,hq:undefined});e.wv.st='in';L.push(e);},
   /* the first target: whoever is on its way to me */
   mark(L){if(EVS.shut&&!EVS.wait){const c=EVS.k==='mir'?EVS.mir&&EVS.mir.open?EVS.mir:null:EVS.k==='pick'?EVS.took?null:EVS.box.find(e=>!e.dead&&e.x<640&&EVS.line(e))||null:null;if(this.tgt!==c){this.tgt=c;this.tt=G.t;}return;}   // cargo: the frame shows which one my line opens; chase: the rings lead
     if(EVS.k==='dark'&&EVS.age()>.5){const h=L.find(e=>e.arm&&e.al.ph!=='out')||null;if(h!==this.tgt){this.tgt=h;this.tt=G.t;}return;}   // in the dark only the one that lights up
     const A=L.filter(e=>e.al.ph!=='out'&&e.x<this.XL&&e.x>P.x+70&&!(e.up-(e.al.lift||0)>8&&e.al.ph==='sweep')),hot=A.find(e=>/tell|charge|sweep/.test(e.al.ph));let c=this.tgt;if(c&&!A.includes(c))c=null;
     if(!c||hot&&!/tell|charge|sweep/.test(c.al.ph)){c=hot||A[0]||null;const C=CARC()&&S1F.CAR.c;if(!c&&C&&C.x<W-60)c=C.open?C:C.pl.includes(this.tgt)&&S1F.CAR.alive(this.tgt)?this.tgt:C.pl.find(e=>S1F.CAR.alive(e))||null;}   // the carrier alone: its guns one by one, then the core
     if(c!==this.tgt){this.tgt=c;this.tt=G.t;}},
-  /* from stage 6 on the waves load 1.3 times as fast: the events take a third of the time. More does not make the robot of story-sim be hit more (tried 1.45 and 2.3): it is hit by the laser walls of counter.js */
-  gun(e,k,dt){const a=e.al;if(!AL.K[e.type])return;   // the kinds of later stages keep their own guns
-    AL.gun(e,a,k,dt*(ST.n>=6&&EVS.ON?1.3:1)*(EVS.k==='dark'?1.5:e===this.tgt?2.8:e.wv.fr?1:1.1));},
   /* out of sight: back into the queue, and in again from the front */
-  back(e){const a=e.al;if(e.wv.st==='out'){e.dead=1;return;}a.ph='wait';a.w0=G.t+1.2;a.X=undefined;a.lane=undefined;a.fs=0;a.od=0;e.up=0;e.arm=false;},
+  back(e){const a=e.al;if(e.wv.st==='out'){e.dead=1;return;}a.ph='wait';a.w0=G.t+1.2;a.X=undefined;a.fs=0;e.up=0;e.arm=false;},
   tick(dt){if(!running||G.dead||ST.over||!dt)return;
     const p=AL.pv;if(p.t){p.vx+=((P.x-p.x)/dt-p.vx)*Math.min(1,dt*6);p.vy+=((P.y-p.y)/dt-p.vy)*Math.min(1,dt*6);}p.x=P.x;p.y=P.y;p.t=1;
     for(const e of G.en){if(e.al)continue;if(e.wv||this.free(e))this.start(e);}
-    const A=G.en.filter(e=>this.live(e)),L=[],Q=[],bs=this.boss();if(bs&&!bs.far){bs.far=1;bs.x=Math.max(bs.x,W+430);}/* a boss starts further down the street: it came through those that make room for it */
-    const away=e=>{const a=e.al;a.ph='out';a.t=0;a.up0=e.up||0;e.arm=false;};
+    const A=G.en.filter(e=>this.live(e)),L=[],Q=[],bs=this.boss();if(bs&&!bs.far){bs.far=1;bs.x=Math.max(bs.x,W+800);}/* a boss starts further down the street: it came through those that make room for it */
+    
     for(const e of A){const a=e.al;if(a.ph==='wait'){if(e.wv.st==='out'||e.sl&&e.sl.out){e.dead=1;continue;}Q.push(e);continue;}
-      if(!this.gone(e)){if((e.wv.st==='out'||e.sl&&e.sl.out)&&(a.ph==='on'||a.ph==='in'&&a.T<1.2)||this.guest()&&!e.gst&&(a.lane!==undefined||a.ph==='in'&&a.T<1.4)){if(!this.guest()||e.sl&&e.sl.out)e.wv.st='out';away(e);continue;}   /* one that is on its run or near it flies it to its end */L.push(e);}}
+      if(!this.gone(e)){if((e.wv.st==='out'||e.sl&&e.sl.out)&&a.ph==='in'&&a.T<1.2||this.guest()&&!e.gst&&/^(in|sweep)$/.test(a.ph)){if(!this.guest()||e.sl&&e.sl.out)e.wv.st='out';this.away(e);continue;}   /* one that is on its run or near it flies it to its end; before a boss everybody clears the street */L.push(e);}}
     Q.sort((x,y)=>x.al.w0-y.al.w0);while(Q.length>7&&Q[Q.length-1].wv.fr)Q.pop().dead=1;
     for(const e of Q){e.x=W+700;e.y=e.by=270;e.bf=99;e.t=0;}
     EVS.tick(dt,L);const g0=this.guest();this.gate(L,Q.filter(e=>e.al.w0<=G.t));for(const e of L)if(e.al.T===0)e.gst=!!g0;this.mark(L);let busy=0;for(const e of L)if(/tell|charge/.test(e.al.ph))busy++;
-    for(const e of A){const a=e.al,k=AL.k(e);if(a.ph==='wait')continue;if(a.X!==undefined){e.x=a.X;e.y=a.Y;}a.t+=dt;if(AL.K[e.type])e.bf=99;else if(a.ph!=='on')e.bf=Math.max(e.bf,3);e.t=Math.min(e.t,6);
-      if(a.ph==='out'){e.arm=false;if(!a.od){[a.ux,a.uy]=a.v||[0,0];a.nr=e.x<430;a.od=Math.abs(a.uy)>40&&Math.abs(e.y-270)<130?Math.sign(a.uy):e.y<270?1:-1;}this.peel(a,a.t,dt,e.y);e.up=a.up0+this.rise(a.t);e.x+=a.ux*dt;e.y=e.by=clamp(e.y+a.uy*dt,45,495);if(e.x>W+240||a.t>2.3)this.back(e);continue;}
-      if(a.ph!=='limp'&&this.lame(e)){a.ph='limp';a.t=0;a.fs=0;a.up0=e.up||0;{const n=L.filter(o=>o!==e&&!this.gone(o)).sort((p,q)=>Math.abs(p.y-e.y)-Math.abs(q.y-e.y))[0];a.od=n&&Math.abs(e.y-270)<120?(e.y<n.y?-1:1):e.y<270?1:-1;}/* away from the next one, never into a wall */[a.ux,a.uy]=a.v||[0,0];}
-      if(a.ph==='limp'){e.arm=false;this.slip(a,a.t,dt);e.x+=a.ux*dt;e.y=e.by=clamp(e.y+a.uy*dt,45,495);e.up=a.up0+this.sag(a.t);if(this.guest()&&a.t>.1||a.t>=this.FALL*(this.big(e)?1.4:1)){e.hp=0;e.dead=1;kill(e);}continue;}
+    for(const e of A){const a=e.al,k=AL.k(e);if(a.ph==='wait')continue;if(a.X!==undefined){e.x=a.X;e.y=a.Y;}a.t+=dt;if(AL.K[e.type])e.bf=99;else if(!(this.heavy(e)&&this.fires(e)))e.bf=Math.max(e.bf,3);e.t=Math.min(e.t,6);
+      const put=()=>{const q=this.way(a.tk,a.tt);e.x=q[0];e.y=e.by=q[1];e.up=q[2];};
+      if(a.ph==='out'){e.arm=false;a.tt+=dt;put();if(this.end(a))this.back(e);continue;}
+      if(a.ph!=='limp'&&this.lame(e)){a.ph='limp';a.t=0;a.fs=0;a.fall=e.x<540?.3:this.FALL*(this.big(e)?1.4:1);/* hit when it is over me already: it does not fall into my face */const n=L.filter(o=>o!==e&&!this.gone(o)).sort((p,q)=>Math.abs(p.y-e.y)-Math.abs(q.y-e.y))[0],od=n&&Math.abs(e.y-270)<120?(e.y<n.y?-1:1):e.y<270?1:-1;this.bend(e,{p:od*.7,g:-1,v:9,s:3,sag:9});}   /* away from the next one, never into a wall */
+      if(a.ph==='limp'){e.arm=false;a.tt+=dt;put();if(this.guest()&&a.t>.1||a.t>=a.fall){e.hp=0;e.dead=1;kill(e);}continue;}
       if(a.ph==='charge'){if(Math.hypot(P.x-e.x,P.y-e.y)<(e.r||14)+16&&!(P.inv>0)){const h0=P.hp;hurt(2);if(P.hp<h0)AL.rams++;}
-        const f=1-Math.exp(-5*dt);a.vx+=(a.tx-a.vx)*f;a.vy+=(a.ty-a.vy)*f;e.x+=a.vx*dt;e.y=e.by=clamp(e.y+a.vy*dt,24,H-24);e.up=(e.up||0)*(1-f);if(e.x<Math.max(8,P.x-90)||a.t>2.4)this.back(e);continue;}   // it missed: it is gone and comes again from the front, never back from behind me
-      a.T+=dt;if(e.wv.fr){a.life+=dt;if(a.life>16&&e.wv.st!=='out'){if(a.ph==='on'){e.wv.st='out';away(e);continue;}e.wv.st='out';}}
-      const t=a.T-this.IN;if(a.lane===undefined&&t<0)a.ny+=(this.passY(a)-a.ny)*(1-Math.exp(-dt*2));
-      if(a.ph==='in'&&t>=0){this.stood=1;a.t=t;if(e.wv.st!=='out')e.wv.st='on';e.wv.t=0;a.ph=a.lane!==undefined?'on':(e.type==='charger'||this.F[this.k].ram&&/drone|flank|swarm/.test(e.type)&&GR()<.4)&&!busy&&!EVS.k&&!bs?'tell':'sweep';if(a.ph==='tell')busy++;}
-      const q=this.way(a,a.T);a.ox*=Math.pow(.25,dt);a.oy*=Math.pow(.25,dt);e.x=q[0]+a.ox;e.y=e.by=clamp(q[1]+a.oy,40,H-40);e.up=q[2];
-      if(a.lane===undefined&&a.ph!=='tell'&&a.sh<(this.early?2:1)&&a.T>this.IN-this.early+a.sh*.9){a.sh++;if(k[0]&&this.fires(e))AL.fire(e,1);}
-      if(a.ph==='on')this.gun(e,k,dt);
-      else if(a.ph==='tell'){const g=AL.lead(.45);a.gx=g.x;a.gy=g.y;if(a.t>=.6){a.ph='charge';a.t=0;const dx=a.gx-e.x,dy=a.gy-e.y,l=Math.hypot(dx,dy)||1,v=(e.type==='charger'?820:720)*.75;a.tx=dx/l*v;a.ty=dy/l*v;[a.vx,a.vy]=a.v;}}   /* it aims on its run and dives out of it */
+        a.tt+=dt;put();if(e.x<Math.max(8,P.x-90)||this.end(a))this.back(e);continue;}   // it missed: it is gone and comes again from the front, never back from behind me
+      a.T+=dt;a.tt+=dt;if(e.wv.fr){a.life+=dt;if(a.life>16)e.wv.st='out';}
+      const t=a.T-this.IN;
+      if(a.ph==='in'&&t>=0){this.stood=1;a.t=t;if(e.wv.st!=='out')e.wv.st='on';e.wv.t=0;a.ph=(e.type==='charger'||this.F[this.k].ram&&/drone|flank|swarm/.test(e.type)&&GR()<.4)&&!busy&&!EVS.k&&!bs?'tell':'sweep';if(a.ph==='tell')busy++;}
+      put();
+      if(a.ph!=='tell'&&a.sh<(this.heavy(e)?3:this.early?2:1)&&a.T>this.IN+a.sh*(this.heavy(e)?.55:.8)){a.sh++;if(k[0]&&this.fires(e))AL.fire(e,1);}
+      if(a.ph==='tell'){const g=AL.lead(.45);a.gx=g.x;a.gy=g.y;if(a.t>=.6){a.ph='charge';a.t=0;const D=(a.gx-170)*.13;this.bend(e,{aim:[(a.gy-270)*26/540,11+this.CL*D,D],v:e.type==='charger'?80:70,s:3});}}   /* it aims on its run and dives out of it */
       else if(a.ph==='sweep'){e.arm=EVS.k==='dark'?a.t<1.3:!!(window.VOL&&VOL.q.some(q=>q.e===e));   /* it glows only while a shot is on its way out */
-        if(e.up-(a.lift||0)>8){if(a.hq===undefined)a.hq=e.hp;e.hp=Math.max(e.hp,a.hq);}else a.hq=undefined;   /* up there my shots pass under it */
-        if(a.T>=this.LONG)this.back(e);}
+        if(e.up-(a.lift||0)>(this.big(e)?11:8)){if(a.hq===undefined)a.hq=e.hp;e.hp=Math.max(e.hp,a.hq);}else a.hq=undefined;   /* up there my shots pass under it */
+        if(this.end(a))this.back(e);}
       else e.arm=EVS.k!=='dark'&&!!(window.VOL&&VOL.q.some(q=>q.e===e));}
     /* every shot is at least WAY s on its way to where I am when it is fired; one from so near that this cannot be is not fired */
     for(const b of G.eb){if(b.k1)continue;b.k1=1;if(b.src&&b.src.al&&(b.src.al.ph==='out'||b.src.hp<=0)){b.dead=1;continue;}/* who leaves or is gone does not fire; who falls may end the burst it had loaded: silent, it let random taps win */if(!(b.vx<0)||b.dead)continue;const l=b.x-P.x-60,s=l/-b.vx;if(l<130&&!(b.src&&b.src.type==='boss'))b.dead=1;else if(s<this.WAY&&l>0){let v=l/this.WAY;const a=b.src&&b.src.al;if(a&&a.ph==='sweep'&&a.v)v=Math.max(v,Math.min(50-a.v[0],l/1.25));/* never slower than the one who fires it: an attacker overtook its own shot */const k=v/-b.vx;b.vx*=k;b.vy*=k;}}
     for(const b of G.eb)if(b.x<P.x-75&&b.vx<0)b.dead=1;   // what has passed me is over: it must not look like a danger any more
     if(!bs)for(const b of G.pb)if(b.x>this.REACH)b.dead=1;   // a group is not shot down in the haze before one has seen its shape
-    this.apart(L,dt);for(const e of A)if(e.al.ph!=='wait'){const a=e.al;a.v=a.X===undefined?[0,0]:[clamp((e.x-a.X)/dt,-400,400),clamp((e.y-a.Y)/dt,-300,300)];a.X=e.x;a.Y=e.y;}},   // the place is kept here: waves.js and b.js also move their foes
-  /* whoever still comes to lie over another in the picture gives way, softly; those on an attack keep their line */
-  apart(L,dt){const N=G.en.filter(o=>!o.dead&&o.hp>0&&o.type!=='gate'&&(!o.al||!/^(wait|out)$/.test(o.al.ph))),V=N.map(o=>AVENUE.pic(o.x,o.y,0,o.up||0)),Z=N.map(o=>this.size(o)),free=o=>o.al&&/^(in|on)$/.test(o.al.ph);
-    for(let i=0;i<N.length;i++)for(let j=0;j<i;j++){const a=N[i],b=N[j];if(!free(a)&&!free(b))continue;const l=this.over(V[i],Z[i],V[j],Z[j]);if(l>=1.12)continue;const f=(1.12-l)*520*dt,sy=(V[i][0]-V[j][0]||(i%2?.01:-.01))>0?1:-1;
-      for(const[o,k]of[[a,1],[b,-1]])if(free(o))o.al.gy=(o.al.gy||0)+k*sy*f*(free(a)&&free(b)?1:1.8)/dt;}
-    /* the push becomes a speed that grows and fades (.4 s), 140 pixels a second at most: added at once, it knocked them about sideways */
-    for(const o of N){const a=o.al;if(!a||!free(o))continue;a.gf=(a.gf||0)+((a.gy||0)-(a.gf||0))*(1-Math.exp(-dt*3));a.wa=(clamp(a.gf,-140,140)-(a.wy||0))*2.5;a.wy=(a.wy||0)+a.wa*dt;a.gy=0;a.oy=clamp(a.oy+a.wy*dt,-120,120);}}};
+    for(const e of A)if(e.al.ph!=='wait'){const a=e.al;a.v=a.X===undefined?[0,0]:[clamp((e.x-a.X)/dt,-400,400),clamp((e.y-a.Y)/dt,-300,300)];a.X=e.x;a.Y=e.y;}},   // the place is kept here: waves.js and b.js also move their foes
+  /* called away (an act or a boss comes): it pulls up and out where it is */
+  away(e){const a=e.al||e.trk;a.ph='out';a.t=0;e.arm=false;this.bend(e,{p:0,g:1.15,v:30,s:5});}};
 const CARC=()=>window.S1F&&S1F.CAR.c&&!S1F.CAR.c.dead;
 {const t0=AL.tick;AL.tick=function(dt){if(!FRM.on())return t0.call(this,dt);return FRM.tick(dt);};}
 /* stages 7 and up: at most CAP foes are in the street at once, where the old view sent up to 19; the goals that count kills and points shrink by the same share as the kills a minute do (measured with story-sim: 1.4 a second before, .85 now), so a stage lasts as long as before */

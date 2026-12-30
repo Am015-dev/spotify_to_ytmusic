@@ -5,7 +5,8 @@ Owner, 30 Dec 12:20: "Crumb robbery has no journey and tutorial also include any
 - "No journey", "include any expansion", "not the cab style": not this job, still open.
 - Not published, not tried on a real phone. `laws.json` is not measured again.
 - Judge (one, fresh, 8 pictures): "lesson visible" 8 of 8, "what do I do now" 8 of 8. Faults named are under PICTURES, not repaired (one round).
-- Changed outside the listed files: `src/scene.js` (only it draws the car number and price tags), `proof/tutorial/scenes.js` (`ONLY=` filter).
+- Changed outside the listed files: `src/scene.js` (a read-out of where tags and car numbers are drawn, for the scene), `proof/tutorial/scenes.js` (`ONLY=` filter).
+- Another worker repaired the covered car number while this job ran; their repair is kept, mine removed. The judge saw the pictures before that merge.
 
 ## The five points
 | point | now | scene (red before, green after, 402x874, 375x553, 2048x1146) |
@@ -14,9 +15,9 @@ Owner, 30 Dec 12:20: "Crumb robbery has no journey and tutorial also include any
 | 2 mark and help | "Learning 2 of 4" beside the line; help after 8 s gives the reason and lights one card | learn-mark, learn-help |
 | 3 first price, "or more", car number | one sentence beside the thing, once, at most one a turn | learn-price, learn-more, learn-car |
 | 4 names and reason | "Ledger gets a useless card", "the Inspector is one car away"; gold ring on the lit card never fades out | learn-pop, learn-shove, learn-cat, learn-grab |
-| 5 short phone | car number goes under a price tag that would cover it; rivals' line is one row | learn-plate (red on both phones), learn-rivals |
+| 5 short phone | car number stands clear of the price tag (the other worker's repair); rivals' line is one row | learn-plate (red on both phones), learn-rivals |
 
-Run: `node proof/tutorial/scenes.js`: 28 scenes x 3 sizes, 0 red. `node rules-test.js`: 75 of 75.
+Run: `node proof/tutorial/scenes.js`: 28 scenes x 3 sizes, 0 red. `node rules-test.js`: 85 of 85 (after the merge).
 
 ## The 15 rules
 | rule | answer | proof |
@@ -24,8 +25,8 @@ Run: `node proof/tutorial/scenes.js`: 28 scenes x 3 sizes, 0 red. `node rules-te
 | 1 | yes | karpathy-guidelines, ponytail, fun-game-design loaded; i-have-adhd file read |
 | 2 | yes | the five points of OPEN.md, before pictures looked at first |
 | 3 | no | not measured again: laws.json is from 28 Dec |
-| 4 | yes | car number: red with the old place, green with the new; faint card: ring pulsed to nothing |
-| 5 | yes | the plate and the rule of the lit card changed, nothing hidden from the player except the doubled rivals' sentence on screens up to 640 high |
+| 4 | yes | car number: red with the old place; faint card: ring pulsed to nothing |
+| 5 | yes | the rule of the lit card changed, nothing hidden from the player except the doubled rivals' sentence on screens up to 640 high |
 | 6 | yes | scenes by code, phone with iPhone name and touch |
 | 7 | yes | one judge round |
 | 8 | yes | faults first |

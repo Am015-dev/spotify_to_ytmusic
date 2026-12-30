@@ -11,6 +11,7 @@ Split 29 Dec: the old 45-race-town.js (121 KB) is now two files; they share name
 | 12-ramp.js | 4 | RAMP: the one brick ramp of the circuits, used by 43-race-fun.js and 47-feel.js |
 | 20-track-marks.js | 18 | TRACK: one unmistakable landmark per circuit, all from the same few pieces |
 | 20-track.js | 47 | TRACK: the race places as brick film sets |
+| 21-wide-bends.js | 2 | WIDE BENDS: two S into the two wide courses. `?wide=0` = without it |
 | 30-race.js | 53 | How a race feels, from the grid to the podium: camera with weight, passes one can feel, wrecks out of the car's own bricks, last lap, finish, podium, result card, small race HUD. Two kinds o |
 | 32-rivals.js | 47 | HOW THE RIVALS DRIVE. Track races and city courses |
 | 35-race-feel.js | 15 | RACE FEEL: weight one can see and rivals who want something, in track races |
@@ -68,3 +69,5 @@ Split 29 Dec: the old 45-race-town.js (121 KB) is now two files; they share name
 Tools: fun-skill.cjs (what each skill is worth in seconds a lap), fun-where.cjs (where one robot loses time against another), line-why.cjs (why the inside line did not pay), fun-lines.cjs (what a new player reads, second by second), town-shoot.cjs (pictures at a metre of the lap), feel-strip.cjs (8 pictures while driving: straight, slide, start ...), town-check.cjs (laps by robot, houses in the way, cost), town-tris.cjs (triangles by name), near-buttons.cjs (rivals under a button), live-race-same.cjs (rules untouched).
 
 Checks of the way in the city: `way-check.cjs` (all pointers agree, way back, name plate), `sign-check.cjs` (place signs over the goal), `way-shoot.cjs` (pictures; one page per process, three at a time at most).
+
+Checks of 30 Dec: `gold-check.cjs` (studs taken and held in a race), `grid-check.cjs` (speed lost to blows in the first four seconds).
