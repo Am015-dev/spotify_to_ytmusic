@@ -1,37 +1,37 @@
 {
  "slug": "rumpus-cup",
- "commit": "7f372e25",
+ "commit": "1c1ef265b",
  "eye": {
   "laptop": {
    "touches": 35,
-   "median": 343,
-   "far": 4,
-   "worst": 1117,
-   "jumps": 60,
+   "median": 340,
+   "far": 0,
+   "worst": 684,
+   "jumps": 64,
    "scrolled": 0
   },
   "phone": {
    "touches": 35,
    "median": 173,
-   "far": 3,
-   "worst": 393,
+   "far": 0,
+   "worst": 341,
    "jumps": 62,
    "scrolled": 0
   }
  },
  "next": {
   "pictures": 10,
-  "waits": 71,
-  "silent": 7
+  "waits": 70,
+  "silent": 0
  },
- "emptyTouch": 19.7,
+ "emptyTouch": 25.7,
  "random": {
   "games": 40,
   "unfinished": 0,
   "normal": 0,
   "easy": 0,
   "hint": 15,
-  "empty": 14.2,
+  "empty": 14.3,
   "decisions": 1690
  },
  "own": {

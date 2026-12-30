@@ -29,6 +29,19 @@
   var seeAny = function (name, sels) { return { kind: 'fn', name: name, fn: function () { for (var i = 0; i < sels.length; i++) { var e = document.querySelector(sels[i]); if (e && GXS.vis(e)) { var r = e.getBoundingClientRect(), t = document.elementFromPoint(Math.min(innerWidth - 1, Math.max(1, r.left + r.width / 2)), Math.min(innerHeight - 1, Math.max(1, r.top + r.height / 2))); if (r.left < -2 || r.right > innerWidth + 2 || r.bottom > innerHeight + 2) return sels[i] + ' partly off screen'; if (t && t !== e && !e.contains(t) && !t.contains(e) && t.id !== 'gxscn-tag') return sels[i] + ' covered by ' + (t.id || t.className); return true; } } return 'none visible: ' + sels.join(' / '); } }; };
 
   GXS.add({
+    id: 'nb-go-read', name: 'Orange button labels', ask: 'Can you read "Fly it"?', seed: 6, when: booted,
+    setup: function () { try { GXH.setEnabled(false); } catch (e) { } UI.info = true; render(); var m = $('#modal [data-ms=open]'); if (m) m.click(); return GXS.wait(function () { return !!$('#modal [data-ms=envoy], #modal .msn .btn.primary'); }, 8000).then(function () { return idle(600); }); },
+    checks: [
+      { kind: 'fn', name: 'label 4.5:1 on the orange button', fn: function () {
+        var b = $('#modal .msn .btn.primary'); if (!b) return 'no Fly it button';
+        var lum = function (c) { var v = c.match(/[\d.]+/g).slice(0, 3).map(function (x) { x /= 255; return x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); }); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
+        var s = getComputedStyle(b), a = lum(s.color), g = lum(s.backgroundColor), r = (Math.max(a, g) + .05) / (Math.min(a, g) + .05);
+        return r >= 4.5 || r.toFixed(1) + ':1';
+      } }
+    ]
+  });
+
+  GXS.add({
     id: 'nb-board', name: 'Start of game board', ask: 'Is the board clear and filled?', seed: 7, when: booted,
     setup: function () { return table(7); },
     checks: [

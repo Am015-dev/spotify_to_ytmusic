@@ -109,7 +109,7 @@
      "what": "Scenery pieces",
      "published": 10,
      "ours": 10,
-     "state": "look",
+     "state": "in",
      "source": "rule book",
      "note": "no rule uses them; trees, houses and lamps stand along the track"
     }
@@ -117,9 +117,10 @@
    "rules": [
     {
      "rule": "Set-up for 3, 4, 5, 6 seats",
-     "state": "in",
+     "state": "part",
      "source": "rule book",
-     "test": "rules-test.js: set-up 3 to 6"
+     "test": "rules-test.js: set-up 3 to 6",
+     "note": "scenes cars-2 to cars-6, cars-run-2 to cars-run-6"
     },
     {
      "rule": "Turn signs: open, tunnel, double, reverse",
@@ -149,7 +150,7 @@
      "rule": "Tickets run out",
      "state": "in",
      "source": "rule book",
-     "test": "rules-test.js: too few tickets"
+     "test": "rules-test.js: too few tickets; tickets run short"
     },
     {
      "rule": "Six powers",
@@ -177,16 +178,30 @@
      "switch": "expert, off by default"
     },
     {
-     "rule": "Two seats",
+     "rule": "Two raccoons each: teams, 11 cards, choose one card then draw six, start car chosen, cover, prize",
      "state": "in",
      "source": "rule book",
-     "test": "rules-test.js: two seats: ...",
+     "test": "rules-test.js: two each: ...",
      "switch": "2 seats"
+    },
+    {
+     "rule": "Two seats ride a train of 3 cars",
+     "state": "part",
+     "note": "scenes cars-2, cars-run-2",
+     "test": "rules-test.js: two seats: 3 cars",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Expert play: any hand card may be kept between rounds, a cork or ticket too",
+     "state": "part",
+     "note": "scene keep-dead",
+     "test": "rules-test.js: expert: any hand card may be kept",
+     "source": "BOOK"
     }
    ]
   },
   {
-   "id": "extra1",
+   "id": "x1",
    "name": "First extra box",
    "switch": "none",
    "items": [
@@ -194,7 +209,7 @@
      "what": "Coach",
      "published": 1,
      "ours": 0,
-     "state": "out",
+     "state": "missing",
      "source": "rule book of that box",
      "note": "counted only, not built"
     },
@@ -202,7 +217,7 @@
      "what": "Riding cards",
      "published": 6,
      "ours": 0,
-     "state": "out",
+     "state": "missing",
      "source": "rule book of that box",
      "note": "counted only, not built"
     },
@@ -210,7 +225,7 @@
      "what": "Hostages",
      "published": 8,
      "ours": 0,
-     "state": "out",
+     "state": "missing",
      "source": "rule book of that box",
      "note": "counted only, not built"
     },
@@ -218,7 +233,7 @@
      "what": "Tickets",
      "published": 3,
      "ours": 0,
-     "state": "out",
+     "state": "missing",
      "source": "rule book of that box",
      "note": "counted only, not built"
     },
@@ -226,7 +241,7 @@
      "what": "Round cards",
      "published": 13,
      "ours": 0,
-     "state": "out",
+     "state": "missing",
      "source": "rule book of that box",
      "note": "counted only, not built"
     },
@@ -234,7 +249,7 @@
      "what": "Guard",
      "published": 1,
      "ours": 0,
-     "state": "out",
+     "state": "missing",
      "source": "rule book of that box",
      "note": "counted only, not built"
     },
@@ -242,7 +257,7 @@
      "what": "Horses",
      "published": 6,
      "ours": 0,
-     "state": "out",
+     "state": "missing",
      "source": "rule book of that box",
      "note": "counted only, not built"
     },
@@ -250,7 +265,7 @@
      "what": "Cake Tin",
      "published": 1,
      "ours": 0,
-     "state": "out",
+     "state": "missing",
      "source": "rule book of that box",
      "note": "counted only, not built"
     },
@@ -258,14 +273,15 @@
      "what": "Flasks",
      "published": 6,
      "ours": 0,
-     "state": "out",
+     "state": "missing",
      "source": "rule book of that box",
      "note": "counted only, not built"
     }
-   ]
+   ],
+   "year": 2015
   },
   {
-   "id": "extra2",
+   "id": "x2",
    "name": "Second extra box",
    "switch": "none",
    "items": [
@@ -273,7 +289,7 @@
      "what": "Jail car",
      "published": 1,
      "ours": 0,
-     "state": "out",
+     "state": "missing",
      "source": "rule book of that box",
      "note": "counted only, not built"
     },
@@ -281,7 +297,7 @@
      "what": "Cards of the new raccoon",
      "published": 18,
      "ours": 0,
-     "state": "out",
+     "state": "missing",
      "source": "rule book of that box",
      "note": "counted only, not built"
     },
@@ -289,7 +305,7 @@
      "what": "Inspector cards",
      "published": 23,
      "ours": 0,
-     "state": "out",
+     "state": "missing",
      "source": "rule book of that box",
      "note": "counted only, not built"
     },
@@ -297,7 +313,7 @@
      "what": "Goal cards",
      "published": 14,
      "ours": 0,
-     "state": "out",
+     "state": "missing",
      "source": "rule book of that box",
      "note": "counted only, not built"
     },
@@ -305,7 +321,7 @@
      "what": "Round cards",
      "published": 13,
      "ours": 0,
-     "state": "out",
+     "state": "missing",
      "source": "rule book of that box",
      "note": "counted only, not built"
     },
@@ -313,7 +329,7 @@
      "what": "Bag of 250",
      "published": 1,
      "ours": 0,
-     "state": "out",
+     "state": "missing",
      "source": "rule book of that box",
      "note": "counted only, not built"
     },
@@ -321,7 +337,7 @@
      "what": "Prisoners",
      "published": 7,
      "ours": 0,
-     "state": "out",
+     "state": "missing",
      "source": "rule book of that box",
      "note": "counted only, not built"
     },
@@ -329,7 +345,7 @@
      "what": "Idea cards",
      "published": 7,
      "ours": 0,
-     "state": "out",
+     "state": "missing",
      "source": "rule book of that box",
      "note": "counted only, not built"
     },
@@ -337,7 +353,7 @@
      "what": "Brawler cards",
      "published": 3,
      "ours": 0,
-     "state": "out",
+     "state": "missing",
      "source": "rule book of that box",
      "note": "counted only, not built"
     },
@@ -345,7 +361,7 @@
      "what": "Posters",
      "published": 7,
      "ours": 0,
-     "state": "out",
+     "state": "missing",
      "source": "rule book of that box",
      "note": "counted only, not built"
     },
@@ -353,7 +369,7 @@
      "what": "Warrants",
      "published": 7,
      "ours": 0,
-     "state": "out",
+     "state": "missing",
      "source": "rule book of that box",
      "note": "counted only, not built"
     },
@@ -361,7 +377,7 @@
      "what": "Mail sacks",
      "published": 2,
      "ours": 0,
-     "state": "out",
+     "state": "missing",
      "source": "rule book of that box",
      "note": "counted only, not built"
     },
@@ -369,7 +385,7 @@
      "what": "Target pieces",
      "published": 7,
      "ours": 0,
-     "state": "out",
+     "state": "missing",
      "source": "rule book of that box",
      "note": "counted only, not built"
     },
@@ -377,7 +393,7 @@
      "what": "Seat sheets",
      "published": 2,
      "ours": 0,
-     "state": "out",
+     "state": "missing",
      "source": "rule book of that box",
      "note": "counted only, not built"
     },
@@ -385,7 +401,7 @@
      "what": "Inspector figure",
      "published": 1,
      "ours": 0,
-     "state": "out",
+     "state": "missing",
      "source": "rule book of that box",
      "note": "counted only, not built"
     },
@@ -393,11 +409,371 @@
      "what": "Horse",
      "published": 1,
      "ours": 0,
-     "state": "out",
+     "state": "missing",
      "source": "rule book of that box",
      "note": "counted only, not built"
     }
+   ],
+   "year": 2016
+  },
+  {
+   "id": "x3",
+   "name": "Run by the game: the charmer",
+   "year": 2018,
+   "switch": "none",
+   "items": [
+    {
+     "what": "Plan cards",
+     "published": 8,
+     "ours": 0,
+     "state": "missing",
+     "note": "not built",
+     "source": "BOOK"
+    },
+    {
+     "what": "Jewels",
+     "published": 7,
+     "ours": 0,
+     "state": "missing",
+     "note": "not built",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "One raccoon is played by the game from its own card pile",
+     "change": "adds; base game only, never with another box: draws the others toward itself; takes jewels first; hits everybody there; may stay with the Inspector; is not arrested",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    }
    ]
+  },
+  {
+   "id": "x4",
+   "name": "Run by the game: the archer",
+   "year": 2018,
+   "switch": "none",
+   "items": [
+    {
+     "what": "Plan cards",
+     "published": 8,
+     "ours": 0,
+     "state": "missing",
+     "note": "not built",
+     "source": "BOOK"
+    },
+    {
+     "what": "Poisoned arrows",
+     "published": 6,
+     "ours": 0,
+     "state": "missing",
+     "note": "not built",
+     "source": "BOOK"
+    },
+    {
+     "what": "Antidotes",
+     "published": 6,
+     "ours": 0,
+     "state": "missing",
+     "note": "not built",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "One raccoon is played by the game from its own card pile",
+     "change": "adds; base game only, never with another box: moves to the crowd; arrows replace corks; a poisoned seat cannot win; antidotes remove arrows",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x5",
+   "name": "Run by the game: the dynamiter",
+   "year": 2018,
+   "switch": "none",
+   "items": [
+    {
+     "what": "Plan cards",
+     "published": 8,
+     "ours": 0,
+     "state": "missing",
+     "note": "not built",
+     "source": "BOOK"
+    },
+    {
+     "what": "Dynamite",
+     "published": 5,
+     "ours": 0,
+     "state": "missing",
+     "note": "not built",
+     "source": "BOOK"
+    },
+    {
+     "what": "Thrown-off pieces",
+     "published": 12,
+     "ours": 0,
+     "state": "missing",
+     "note": "not built",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "One raccoon is played by the game from its own card pile",
+     "change": "adds; base game only, never with another box: places dynamite; a blast throws raccoons off the train, who lose a turn climbing back",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x6",
+   "name": "Run by the game: the gambler",
+   "year": 2018,
+   "switch": "none",
+   "items": [
+    {
+     "what": "Plan cards",
+     "published": 8,
+     "ours": 0,
+     "state": "missing",
+     "note": "not built",
+     "source": "BOOK"
+    },
+    {
+     "what": "Respect card",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "note": "not built",
+     "source": "BOOK"
+    },
+    {
+     "what": "Special corks",
+     "published": 6,
+     "ours": 0,
+     "state": "missing",
+     "note": "not built",
+     "source": "BOOK"
+    },
+    {
+     "what": "Stakes",
+     "published": 6,
+     "ours": 0,
+     "state": "missing",
+     "note": "not built",
+     "source": "BOOK"
+    },
+    {
+     "what": "Extra bag of 250",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "note": "not built",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "One raccoon is played by the game from its own card pile",
+     "change": "adds; base game only, never with another box: the seat with the respect card decides for it; special corks bring effects; a card game pauses the run",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x7",
+   "name": "Run by the game: the hunter of the case",
+   "year": 2018,
+   "switch": "none",
+   "items": [
+    {
+     "what": "Plan cards",
+     "published": 8,
+     "ours": 0,
+     "state": "missing",
+     "note": "not built",
+     "source": "BOOK"
+    },
+    {
+     "what": "Special case worth 1500",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "note": "not built",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "One raccoon is played by the game from its own card pile",
+     "change": "adds; base game only, never with another box: goes after the case, which replaces the first tin; wins if it holds the case at the end",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x8",
+   "name": "Run by the game: the outlaw",
+   "year": 2018,
+   "switch": "none",
+   "items": [
+    {
+     "what": "Plan cards",
+     "published": 8,
+     "ours": 0,
+     "state": "missing",
+     "note": "not built",
+     "source": "BOOK"
+    },
+    {
+     "what": "Extra corks",
+     "published": 6,
+     "ours": 0,
+     "state": "missing",
+     "note": "not built",
+     "source": "BOOK"
+    },
+    {
+     "what": "Wanted pieces worth 500",
+     "published": 6,
+     "ours": 0,
+     "state": "missing",
+     "note": "not built",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "One raccoon is played by the game from its own card pile",
+     "change": "adds; base game only, never with another box: shoots much; meeting the Inspector sends it to the engine; earns by hits",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x9",
+   "name": "The second train",
+   "year": 2022,
+   "switch": "none",
+   "items": [
+    {
+     "what": "Armoured cars with engine, tender, armoury and infirmary",
+     "published": 6,
+     "ours": 0,
+     "state": "missing",
+     "note": "not built",
+     "source": "BOOK"
+    },
+    {
+     "what": "Guns",
+     "published": 2,
+     "ours": 0,
+     "state": "missing",
+     "note": "not built",
+     "source": "BOOK"
+    },
+    {
+     "what": "Round cards",
+     "published": 14,
+     "ours": 0,
+     "state": "missing",
+     "note": "not built",
+     "source": "BOOK"
+    },
+    {
+     "what": "Charge cards",
+     "published": 7,
+     "ours": 0,
+     "state": "missing",
+     "note": "not built",
+     "source": "BOOK"
+    },
+    {
+     "what": "Nudge cards",
+     "published": 9,
+     "ours": 0,
+     "state": "missing",
+     "note": "not built",
+     "source": "BOOK"
+    },
+    {
+     "what": "Extra neutral corks",
+     "published": 10,
+     "ours": 0,
+     "state": "missing",
+     "note": "not built",
+     "source": "BOOK"
+    },
+    {
+     "what": "New raccoons",
+     "published": 2,
+     "ours": 0,
+     "state": "missing",
+     "note": "not built",
+     "source": "BOOK"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Everybody plays for themselves",
+     "change": "teams; only loot on the first train or on roofs counts",
+     "kind": "replaces",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Turn signs",
+     "change": "diversion turn and keeping one card between rounds",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "One train",
+     "change": "a second armoured train passes the first round by round",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x10",
+   "name": "Small promos and the anniversary box",
+   "year": 2024,
+   "switch": "none",
+   "items": [
+    {
+     "what": "Time car, extra raccoon promo, promo cards, anniversary box (up to seven seats)",
+     "published": null,
+     "ours": null,
+     "state": "not public",
+     "note": "searched 30 Dec; no rule book or card list read this round, so nothing is made up",
+     "source": "FORUM"
+    }
+   ],
+   "rules": []
   }
  ]
 }

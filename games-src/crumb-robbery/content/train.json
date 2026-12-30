@@ -9,7 +9,8 @@
   { "id": "coats", "name": "Coat Car", "bag": 3, "cherry": 0, "source": "script text, photo" },
   { "id": "dining", "name": "Dining Car", "bag": 4, "cherry": 1, "source": "script text, photo" }
  ],
- "carsFor": { "2": 4, "3": 3, "4": 4, "5": 5, "6": 6 },
+ "duelCars": 4,
+ "carsFor": { "2": 3, "3": 3, "4": 4, "5": 5, "6": 6 },
  "loot": {
   "bag": { "name": "Crumb Bag", "hidden": true, "worth": { "250": 8, "300": 2, "350": 2, "400": 2, "450": 2, "500": 2 }, "source": "rule book (18 in all, 250 to 500), photo, script text" },
   "cherry": { "name": "Candied Cherry", "hidden": false, "worth": { "500": 6 }, "source": "rule book" },

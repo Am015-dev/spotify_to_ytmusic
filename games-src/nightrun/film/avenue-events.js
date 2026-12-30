@@ -6,12 +6,13 @@ window.AVEV={gather({t,E,S,W3,put,body,lamp,add}){const P0=S.env.P;
  // a ring: 14 steel pieces with a tube of light inside; the next one to me burns brightest, caught it bursts open, missed it goes out
  const nx=E.rings.filter(o=>!o.got&&!o.miss).sort((a,b)=>a.x-b.x)[0];
  // one that reaches me loses its steel (it slid across my ship); missed, its light is red and goes out in half a second
+ // (all bodies of a picture share 600 places: only the ring that is near gets 40 pieces)
  // a hoop one flies through: two steel rims .9 m apart, struts between them, a tube of light sunk between the rims; it sways, so one sees how deep it is
- for(const o of E.rings){const p=W3(o.x,o.y,.6),a=o.got?t-o.got:0,r=4.3*Math.min(1,(t-o.t)*3+.15)*(1+a*2.2),by=o.miss||o.got||o.x<P0.x+48,f=o.miss?.6*Math.max(0,1-(t-(o.gone||(o.gone=t)))*1.8):o.got?Math.max(0,1-a*2.2):o===nx?1:.45,N=20,w=.34*Math.sin((t-o.t)*1.7+o.n);if(f<=0)continue;const G0=o.miss?[2.6,.12,.08]:[.10,2.3,.55];
+ for(const o of E.rings){const p=W3(o.x,o.y,.6),a=o.got?t-o.got:0,r=4.3*Math.min(1,(t-o.t)*3+.15)*(1+a*2.2),by=o.miss||o.got||o.x<P0.x+48,f=o.miss?.6*Math.max(0,1-(t-(o.gone||(o.gone=t)))*1.8):o.got?Math.max(0,1-a*2.2):o===nx?1:.45,N=o.x<P0.x+260?40:20,w=.34*Math.sin((t-o.t)*1.7+o.n);if(f<=0)continue;const G0=o.miss?[2.6,.12,.08]:[.10,2.3,.55];
   const X=[rt[0]*Math.cos(w),rt[1]*Math.cos(w),rt[2]*Math.cos(w)+Math.sin(w)],Z=[-rt[0]*Math.sin(w),0,Math.cos(w)],on=(g,k,z)=>add(add(add(p,X,Math.cos(g)*k),up,Math.sin(g)*k),Z,z);
-  for(let k=0;k<N;k++){const g=k/N*6.2832,h=g+6.2832/N,c=(g+h)/2;for(const[k1,z,th,col,ty]of[[r,0,.10,mul(G0,.75*f),6],[r+.16,-.45,.17,[.015,.017,.02],2],[r+.16,.45,.17,[.015,.017,.02],2]]){if(by&&ty===2)continue;const d=add(on(h,k1,z),on(g,k1,z),-1),l=Math.hypot(...d);body('ball',on(c,k1,z),mul(d,1/l),th,th,l*.62,col,ty);}
-   if(k%5===0&&!by)body('gem',on(c,r+.30,0),Z,.42,.42,.62,[.03,.03,.03],2);}
-  if(!o.miss)lamp(p,[.2,1,.45],.55*f,9);if(o===nx)for(const s of[-1,1])for(const y of[0,1.5]){put(at(p,s*1.5,r+1.2+y),at(p,0,r+.2+y),.10,mul(G0,.6),2);}}
+  for(let k=0;k<N;k++){const g=k/N*6.2832,h=g+6.2832/N,c=(g+h)/2;for(const[k1,z,th,col,ty]of[[r,0,.10,mul(G0,(by&&!o.got?.40:.75)*f),6],[r+.16,-.45,.17,G0,8],[r+.16,.45,.17,G0,8]]){const d=add(on(h,k1,z),on(g,k1,z),-1),l=Math.hypot(...d);body('ball',on(c,k1,z),mul(d,1/l),th,th,l*.62,col,ty,0,ty===8?0:1);}
+   if(k%(N/4)===0)body('gem',on(c,r+.30,0),Z,.42,.42,.62,G0,8,0,0);}
+  if(!o.miss)lamp(p,[.2,1,.45],(by?1.5:.55)*f,9);if(o===nx)for(const s of[-1,1])for(const y of[0,1.5]){put(at(p,s*1.5,r+1.2+y),at(p,0,r+.2+y),.10,mul(G0,.6),2);}}
  if(E.run&&!E.run.dead&&E.k==='run'){const p=W3(E.run.x,E.run.y,0);for(let i=0;i<5;i++)body('ball',at(p,(i-2)*1.5,4.6),rt,.26,.26,.62,i<E.run.got?G0:[.30,.32,.34],i<E.run.got?6:2);}   // rings caught, of five
  // the mirror: a steel plate as wide as the foe; shut = red rim and a cross bar; while I am out of its line its halves part more and more; open = they stand aside with green lamps and the hot core lies bare
  const e=E.mir;if(e&&!e.dead){const o=e.op=(e.op||0)+((e.open?1:0)-(e.op||0))*.35,p=W3(e.x-48,e.y,0),c=e.open?G0:[2.7,.10,.10],w=3;
@@ -26,8 +27,8 @@ window.AVEV={gather({t,E,S,W3,put,body,lamp,add}){const P0=S.env.P;
  const nw=CTR.walls.filter(w=>w.gap&&w.x>P0.x&&!w.done).sort((a,b)=>a.x-b.x)[0];for(const w of CTR.walls){if(w!==nw||w.x>930)continue;const h=(w.gap.h||96)/2,y=w.gap.y,f=w.warn>0?.5:1,A0=W3(w.x,y-h,0),B0=W3(w.x,y+h,0);for(const q of[A0,B0])body('ball',q,up,.24,.24,2.6,mul(G0,f),6);for(const j of[-2.6,2.6])put(add(A0,up,j),add(B0,up,j),.14,mul(G0,.7*f),2);lamp(W3(w.x,y,0),[.2,1,.45],1.2*f,8);}
  // THE PLACE: where to stand now (EVS.spot): four green corners on the street round the room of my ship and two arrows down into it; while I stand right they are calm
  const sp=E.k==='guard'?null:E.spot();if(sp!=null){const i=Math.abs(P0.y-sp)<56,c=mul(G0,i?.5:.8+.3*Math.sin(t*9)),q=(x,y,h=-2)=>W3(P0.x+x,sp+y,h);for(const x of[-1,1])for(const y of[-1,1]){put(q(8+x*74,y*60),q(8+x*42,y*60),.15,c,2);put(q(8+x*74,y*60),q(8+x*74,y*30),.15,c,2);}if(!i){const b=.5*Math.sin(t*9);for(const s of[-1,1])for(const y of[0,1.4])put(add(q(8,s*28,0),up,2.9+y+b),add(q(8,0,0),up,1.7+y+b),.16,c,2);}lamp(q(8,0),[.2,1,.45],.6,7);}
- // mines of the chase: a dark ball with spikes, a red heart that beats
- for(const o of E.mines){const p=W3(o.x,o.y,.4),b=.7+.3*Math.sin((t-o.t)*14),k=Math.min(1,(t-o.t)*4);body('ball',p,up,1.15*k,1.15*k,1.15*k,[.05,.02,.02],2);for(let j=0;j<8;j++){const a=j*.7854+t*.8,d=add(mul(rt,Math.cos(a)),up,Math.sin(a));body('ball',add(p,d,1.45*k),d,.17,.17,.62*k,[2.6*b,.14,.08],6);}put(p,p,1.5*k,[2.4*b,.2,.1],0);lamp(p,[1,.15,.1],1.1*b,8);}
+ // mines of the chase: a dark steel ball with steel horns; a band of red light round its middle beats, the tips of the horns glow
+ for(const o of E.mines){const p=W3(o.x,o.y,.4),b=.7+.3*Math.sin((t-o.t)*14),k=Math.min(1,(t-o.t)*4);body('ball',p,[.35,.9,.25],1.15*k,1.15*k,1.15*k,[2.8*b,.12,.06],8);for(let j=0;j<8;j++){const a=j*.7854+t*.8,d=add(mul(rt,Math.cos(a)),up,Math.sin(a));body('ball',add(p,d,1.35*k),d,.20,.20,.62*k,[0,0,0],8,0,0);body('ball',add(p,d,1.95*k),d,.13,.13,.14,[2.4*b,.14,.08],6);}put(p,p,1.9*k,[.5*b,.03,.015],0);lamp(p,[1,.15,.1],1.1*b,8);}
  // the rule of the stage (stagescripts.js: mut). The flat canvas alone drew these: in this view a lane, a wall and closing sides took hull unseen
  if(window.VARY&&VARY.mutOn()){const G=S.env.G,H=540,X=VARY.X,id=VARY.st.mut,R=[2.6,.12,.08],bar=(a,b,on)=>{put(a,b,on?.55:.12,on?R:mul(R,.55+.45*Math.sin(t*18)),2);if(on){put(a,b,1.4,[.6,.03,.04],2);lamp(add(mul(a,.5),b,.5),[1,.1,.08],1,12);}};
   if(id==='laser')for(const l of X.lz||[]){const on=G.bc>=l.on;for(const q of on?[0]:[-10,10])bar(W3(-20,l.y+q,-.4),W3(930,l.y+q,-.4),on);if(!on)for(let k=0;k<6;k++){const x=900-((t*1.4+k/6)%1)*760;for(const q of[-1,1])put(W3(x,l.y+q*24,-.4),W3(x-14,l.y,-.4),.13,R,2);}}
@@ -40,11 +41,10 @@ window.AVEV={gather({t,E,S,W3,put,body,lamp,add}){const P0=S.env.P;
   const g=A.sh=(A.sh||0)+(A.on-(A.sh||0))*.3,hit=Math.max(0,1-(t-A.ct)/.6),n=W3(P0.x+58,P0.y,.4);
   if(A.aim&&B&&!B.dead){const N=9,y=A.y+A.s*E.SIDE,g=u=>{const z=E.path(B.x-46,B.y,y,A,u);return W3(z[0],z[1],lo*.5);},m=A.on?.76:.97;   /* arrows along the way of the rockets, as far as they come: to my shield, or into the transport */
    for(let k=0;k<N;k++){const u=(k+(t*2.2)%1)/N;if(u>m||u>.62&&u<.84)continue;   /* free round my place */const a=g(u),b=g(Math.max(0,u-.035)),d=[a[0]-b[0],a[1]-b[1],a[2]-b[2]],l=Math.hypot(...d)||1,f=mul(d,1/l),w=.35+.55*u,x=[-f[2],0,f[0]];for(const q of[-1,1])put(a,add(add(a,f,-1.6*w),x,q*1.5*w),.13,[2.3,.12,.08],2);}}
-  /* the shield: a blue glass dome before my ship, open to the back; not a ring one flies through */
-  const gh=!A.on&&E.spot()!=null;if(g>.05||gh){const q=gh?.16+.10*Math.sin(t*8):g,C=[.16,1.0,2.5],m=add(gh?W3(P0.x,A.sy,0):W3(P0.x,P0.y,0),[0,.4,0]),dome=(a,b)=>{const x=Math.cos(b);return add(m,[Math.sin(a)*x*4.6*big,Math.sin(b)*3.6*big,-Math.cos(a)*x*7.5]);};
-   for(let i=-3;i<=3;i++)for(let k=0;k<5;k++)put(dome(i*.45,-.35+k*.34),dome(i*.45,-.35+(k+1)*.34),.07*big+.22*hit,mul(C,(.5+hit)*q),2);
-   if(gh)for(const s of[-1,1])for(const y of[0,1.4])put(add(add(m,rt,s*1.5),up,3.4+y),add(m,up,2.2+y),.18,C,2);   /* not there yet: the shield waits, dim, at the place where it is needed */
-   for(let k=0;k<4;k++)for(let i=-3;i<3;i++)put(dome(i*.45,-.35+k*.44),dome((i+1)*.45,-.35+k*.44),.07*big+.22*hit,mul(C,(.5+hit)*q),2);
+  /* the shield: the same glass as my own bubble (type 7 of the light shader); a cage of white wire was a model without a skin */
+  const gh=!A.on&&E.spot()!=null;if(g>.05||gh){const q=gh?.16+.10*Math.sin(t*8):g,C=[.16,1.0,2.5],m=add(gh?W3(P0.x,A.sy,0):W3(P0.x,P0.y,0),[0,.4,0]);
+   put(m,m,4.6*big,mul(C,(.8+hit)*q),7,-1);
+   if(gh)for(const s of[-1,1])for(const y of[0,1.4])put(add(add(m,rt,s*1.5),up,3.4+y),add(m,up,2.2+y),.10,mul(C,.6),2);   /* not there yet: the shield waits, dim, at the place where it is needed */
    if(hit>0){put(n,n,5*hit,[.5*hit,1.6*hit,3*hit],0);}lamp(gh?m:n,[.3,.6,1],(.5+2.6*hit)*q,10);}
   for(const s of E.gf){if(s.dead)continue;const q=W3(s.x,s.y,lo*.5),r=add(q,[0,.3,-6]);body('ball',q,[0,0,1],.75,.75,1.1,[.02,.01,.01],2);put(q,q,1.5,[3,.35,.12],0);put(q,r,.42,[2.6,.25,.08],1);lamp(q,[1,.2,.1],1,7);}}
 }};

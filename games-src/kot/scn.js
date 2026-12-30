@@ -206,6 +206,12 @@
       { kind: 'visible', sel: '.gxh-rules .gxh-card', name: 'help card' },
       { kind: 'text', sel: '.gxh-rules .gxh-rt', re: /\S/, name: 'card title' },
       { kind: 'text', sel: '.gxh-rules .gxh-rx', re: /\S/, name: 'card text' },
+      { kind: 'fn', name: 'every numbered step of the card starts its own line', fn: function () {
+        var e = document.querySelector('.gxh-rules .gxh-rx'), t = e.firstChild, at = 0, tops = [], n = t.data.split('\n').length;
+        t.data.split('\n').forEach(function (l) { var r = document.createRange(); r.setStart(t, at); r.setEnd(t, at + 1); tops.push(r.getBoundingClientRect()); at += l.length + 1; });
+        for (var i = 0; i < n; i++) if (Math.abs(tops[i].left - e.getBoundingClientRect().left) > 2 || (i && tops[i].top <= tops[i - 1].top)) return 'step ' + (i + 1) + ' of ' + n + ' runs on in the line before';
+        return n > 1 || 'the turn card has no steps';
+      } },
       { kind: 'visible', sel: '.gxh-rules .gxh-x', name: 'Close button' },
       { kind: 'tap', sel: '.gxh-rules .gxh-x', name: 'tap Close', state: function () { return !!document.querySelector('.gxh-rules'); }, expect: function (a, b) { return (a && !b) || 'help did not close'; } }
     ]

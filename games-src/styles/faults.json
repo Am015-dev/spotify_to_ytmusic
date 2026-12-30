@@ -1,23 +1,23 @@
 {
  "mainhattan-nightrun": [
-  {"said": "The on foot is horrible they move like macaroni (before: spaghetti, walks like an idiot)", "date": "29 Dec", "state": "open", "proof": "combined build 29 Dec 18:55, independent judge: run 7 yes; turn 6, punch 5, man hit 5, shield man hit 5 no (feet in the air in the punch, gunman sways in one pose). Online still the old bodies", "owner_yes": "\"Publish the better Nightrun now\" (30 Dec, after he was told each open fault)"},
+  {"said": "The on foot is horrible they move like macaroni (before: spaghetti, walks like an idiot)", "date": "29 Dec", "state": "open", "proof": "30 Dec 13:19: fourth job not passed (punch 5, man hit 5, shield man 4, turn 5); the new way is off (?clip=1); no free recording of a turn or of a blow with a struck man was found; stopped, waits for his word", "owner_yes": "\"Publish the better Nightrun now\" (30 Dec, after he was told each open fault)"},
   {"said": "Enemies ship fly like idiots", "date": "29 Dec", "state": "open", "proof": "combined build 29 Dec 18:55: the worker's two judges narrowly yes, the independent judge no, 5: the rear ship wobbles on the spot, the pull-up is a flip. Online still the old flight", "owner_yes": "\"Publish the better Nightrun now\" (30 Dec, after he was told each open fault)"},
   {"said": "I can win without clicking anything", "date": "28 Dec", "state": "gone", "proof": "sources, shield-read 29 Dec 18:17, 20 fights each: random 0, idle 0, who follows the light 20; flight parked 0 of 60 (worker)"},
   {"said": "Enemies way too close", "date": "29 Dec", "state": "gone", "proof": "play-judge flight green on the combined build, stage 1 dice 1 and stage 3 dice 2, 29 Dec 18:49"},
-  {"said": "photoshop layers, there is no reality of a game", "date": "28 Dec", "state": "open", "proof": "independent judge 29 Dec 18:55: on foot one world 7 yes; flight 5 no: pale foes with sharp red and white outlines, my ship a black cut-out, mines and rings flat", "owner_yes": "\"Publish the better Nightrun now\" (30 Dec, after he was told each open fault)"},
+  {"said": "photoshop layers, there is no reality of a game", "date": "28 Dec", "state": "open", "proof": "sources 30 Dec 13:16, NOT online: outlines and black shells gone, one air for all; two judges still 5 of 10", "owner_yes": "\"Publish the better Nightrun now\" (30 Dec, after he was told each open fault)"},
   {"said": "the enemy bullets do nothing", "date": "28 Dec", "state": "gone", "proof": "guns-answer on the live page, 29 Dec 13:06: each of 5 hits takes hull or shield, is seen and heard"},
-  {"said": "Bullets make no sense they are everywhere", "date": "28 Dec", "state": "open", "proof": "independent judge 29 Dec 18:55: not everywhere any more, but some have no owner one sees (red beam beside an exploding ship, two white lines across the screen, red line on foot), no gap shown", "owner_yes": "\"Publish the better Nightrun now\" (30 Dec, after he was told each open fault)"},
+  {"said": "Bullets make no sense they are everywhere", "date": "28 Dec", "state": "open", "proof": "sources 30 Dec 13:16, NOT online: 0 of 102 shots outlive their ship (before 21 of 36), each starts at a barrel; arrows of the laser lane in stage 6 still have no source", "owner_yes": "\"Publish the better Nightrun now\" (30 Dec, after he was told each open fault)"},
   {"said": "Weapons and upgrade not doing anything", "date": "28 Dec", "state": "gone", "proof": "garage-truth on the live page, 29 Dec 13:10: the last 57 lines (weapon levels, all cards) do what their text says; several cards are hardly seen in the picture (under 1 %)"},
   {"said": "on exit freezes machines even powerful ones", "date": "28 Dec", "state": "unchecked", "proof": "asked him, no answer yet", "owner_yes": "\"Publish the better Nightrun now\" (30 Dec, after he was told each open fault)"}
  ],
  "mainhattan-overdrive": [
-  {"said": "races are not fun at all compared to similar games", "date": "28 Dec", "state": "open", "proof": "fra_ufer hardly tells good from middling driving"},
-  {"said": "drivers drive like drunk", "date": "29 Dec", "state": "unchecked", "proof": ""},
-  {"said": "The boost and driving on races is horrible", "date": "29 Dec", "state": "unchecked", "proof": ""},
-  {"said": "boxes do not show what they include", "date": "29 Dec", "state": "unchecked", "proof": ""},
-  {"said": "build races is something different", "date": "29 Dec", "state": "unchecked", "proof": ""},
-  {"said": "Slopes impossible to drive out", "date": "29 Dec", "state": "unchecked", "proof": ""},
-  {"said": "Very bad rendering (iPhone)", "date": "28 Dec", "state": "unchecked", "proof": ""},
+  {"said": "races are not fun at all compared to similar games", "date": "28 Dec", "state": "open", "proof": "sources 30 Dec 13:13, NOT online: gold studs that make faster and can be lost, bends on two courses; judge 4 for another race; next overdrive-fun-3.md"},
+  {"said": "drivers drive like drunk", "date": "29 Dec", "state": "open", "proof": "sources 30 Dec 13:13, NOT online: 1.45 turns back per 10 s on straights (online 1.72, wanted 1); judge 4"},
+  {"said": "The boost and driving on races is horrible", "date": "29 Dec", "state": "open", "proof": "sources 30 Dec 13:13, NOT online: two false signs during the boost gone; a touch still eats 50 km/h; judge 4"},
+  {"said": "boxes do not show what they include", "date": "29 Dec", "state": "gone", "proof": "live page 30 Dec: 5 rows, never two alike, all seven things work, name shown when taken; judge 5: picture on the box small from far"},
+  {"said": "build races is something different", "date": "29 Dec", "state": "open", "proof": "live page 30 Dec: same car, rivals, boxes and rules as a race; look still bare road and empty sky, judge 4"},
+  {"said": "Slopes impossible to drive out", "date": "29 Dec", "state": "gone", "proof": "live page 30 Dec: 50 of 50 places driven out, uphill 26 of 26"},
+  {"said": "Very bad rendering (iPhone)", "date": "28 Dec", "state": "unchecked", "proof": "30 Dec: imitated iPhone shows no error; not proven on a real phone; judge 4: too much on the screen"},
   {"said": "person in the air", "date": "29 Dec", "state": "gone", "proof": "hunt-city ONLY=marks: 0 floating of 1763, 29 Dec 11:58"},
   {"said": "Lot of clutter", "date": "28 Dec", "state": "gone", "proof": "hud-check phone race and mission green, 29 Dec 11:59"}
  ],
@@ -27,73 +27,73 @@
   {"said": "does not play like the board game", "date": "22 Dec", "state": "gone", "proof": "30 Dec: published circuit behind Race (69 spaces, corners 7, 3, 3, 2), coverage 158 in, 1 not public, six rule tests pass"}
  ],
  "gloamwar": [
-  {"said": "super confusing, everything is placed like a mess", "date": "22 Dec", "state": "unchecked", "proof": ""},
-  {"said": "stiff and boring, not like a strategy game", "date": "22 Dec", "state": "unchecked", "proof": ""}
+  {"said": "super confusing, everything is placed like a mess", "date": "22 Dec", "state": "gone", "proof": "sources 30 Dec, NOT online yet: start map discs cut or overlapping, faded words (aim-test.js red online, green now)"},
+  {"said": "stiff and boring, not like a strategy game", "date": "22 Dec", "state": "unchecked", "proof": "30 Dec: random play wins 0 of 40, hint 47.5 %, odds shown before the blow; only he can say"}
  ],
  "nebula-aces": [
-  {"said": "rules unreadable and misaligned", "date": "22 Dec", "state": "unchecked", "proof": ""},
-  {"said": "the missions has the old zig zag", "date": "22 Dec", "state": "unchecked", "proof": ""}
+  {"said": "rules unreadable and misaligned", "date": "22 Dec", "state": "gone", "proof": "live page 30 Dec 12:59: all 53 rule pages opened at both sizes, 16 px or more, nothing cut"},
+  {"said": "the missions has the old zig zag", "date": "22 Dec", "state": "gone", "proof": "live page 30 Dec 12:59: drawn star map with 20 stops; its road still has a dotted centre line"}
  ],
  "hoardbreakers": [
-  {"said": "the inventory looks like a spreadsheet", "date": "22 Dec", "state": "unchecked", "proof": ""}
+  {"said": "the inventory looks like a spreadsheet", "date": "22 Dec", "state": "gone", "proof": "live page 30 Dec 12:53: things in a pack, no rows; sources 30 Dec, NOT online yet: card words 1.1 to 3.3:1 online now over 4.5, 4th and 5th thing in the pack were hidden (read-test.js)"}
  ],
  "wickdeep": [
-  {"said": "not much variety, poor narrative", "date": "22 Dec", "state": "unchecked", "proof": ""}
+  {"said": "not much variety, poor narrative", "date": "22 Dec", "state": "unchecked", "proof": "sources 30 Dec, NOT online yet: story printed twice and 27 silent room lines repaired; adventures 1 to 3 all say Beat them all (published content)"}
  ],
  "shipwreck-isle": [
-  {"said": "planning and scenario confusing", "date": "22 Dec", "state": "unchecked", "proof": ""}
+  {"said": "planning and scenario confusing", "date": "22 Dec", "state": "gone", "proof": "live page 30 Dec 12:39: 11 of 11 closed places say why; start card says goal, days, how all lose (day 1 only)"}
  ],
  "vinegrave": [
-  {"said": "just tap anywhere, there is no aim", "date": "22 Dec", "state": "unchecked", "proof": ""}
+  {"said": "just tap anywhere, there is no aim", "date": "22 Dec", "state": "gone", "proof": "live page 30 Dec 12:38: three goals with points and price on turn 1; random taps win 0 of 40 on Normal, always the hint 49 %"}
  ],
  "vale-of-banners": [
-  {"said": "very confusing and very boring", "date": "22 Dec", "state": "unchecked", "proof": ""}
+  {"said": "very confusing and very boring", "date": "22 Dec", "state": "unchecked", "proof": "sources 30 Dec, NOT online yet: one cause of confusing repaired (a tip asked for a die nobody had; tip-test.js); boring: random taps win 0 %, only he can say"}
  ],
  "twin-thrones": [
-  {"said": "one step actions make the user annoyed", "date": "22 Dec", "state": "unchecked", "proof": ""}
+  {"said": "one step actions make the user annoyed", "date": "22 Dec", "state": "gone", "proof": "sources 30 Dec, NOT online yet: two needless touches removed (Got it in every game, Go on plus Start between stages); touches with one choice 2.5 %"}
  ],
  "onyx-atelier": [
-  {"said": "rival takes a favour and it is not shown", "date": "22 Dec", "state": "unchecked", "proof": ""}
+  {"said": "rival takes a favour and it is not shown", "date": "22 Dec", "state": "gone", "proof": "live page 30 Dec 12:41: line, flying scroll and count; scene oa-rival-gets-favour"}
  ],
  "perch-and-plume": [
-  {"said": "very difficult to follow, very badly placed", "date": "22 Dec", "state": "unchecked", "proof": ""}
+  {"said": "very difficult to follow, very badly placed", "date": "22 Dec", "state": "unchecked", "proof": "sources 30 Dec, NOT online yet: four faults repaired: the rival's move stays in my line on the phone, buttons whole, faint print, first note (owner-follow.js red online, green now); easy to follow now? only he can say"}
  ],
  "sands-of-qamar": [
-  {"said": "djinns, market and bids not accessible", "date": "22 Dec", "state": "unchecked", "proof": ""}
+  {"said": "djinns, market and bids not accessible", "date": "22 Dec", "state": "gone", "proof": "live page 30 Dec 12:38: all three on the table on the laptop, one touch away on the phone; sq-board, sq-zoom"}
  ],
  "doorkick-dungeon": [
-  {"said": "I do not see many new cards in play", "date": "22 Dec", "state": "unchecked", "proof": ""}
+  {"said": "I do not see many new cards in play", "date": "22 Dec", "state": "gone", "proof": "live page 30 Dec 12:42: at least 3 new cards in my first 8 in 30 deals; all 9 boxes on; not in the first game (base box, by design)"}
  ],
  "crown-city-smash": [
-  {"said": "log, how to play and menu are unreadable", "date": "22 Dec", "state": "unchecked", "proof": ""}
+  {"said": "log, how to play and menu are unreadable", "date": "22 Dec", "state": "gone", "proof": "sources 30 Dec, NOT online yet: log and menu gone online; the card How a turn works now one step a line (scene cc-help)"}
  ],
  "eternal-decks": [
-  {"said": "sleepers cannot be tapped, rules not the real game", "date": "22 Dec", "state": "unchecked", "proof": ""}
+  {"said": "sleepers cannot be tapped, rules not the real game", "date": "22 Dec", "state": "gone", "proof": "live page 30 Dec 12:43: each opens by touch, ed-first-2, ed-wake, ed-info; 238 rule checks, 11 of 11 rules"}
  ],
  "wildhaven": [
-  {"said": "use the drawn animal style everywhere", "date": "22 Dec", "state": "unchecked", "proof": ""}
+  {"said": "use the drawn animal style everywhere", "date": "22 Dec", "state": "gone", "proof": "sources 30 Dec, NOT online yet: title and headings had engraved capitals, now the toy-book letters (fonts-check.js red online, green now); two films still show the old letters"}
  ],
  "stitchwise": [
-  {"said": "no story telling, the map is ugly", "date": "22 Dec", "state": "unchecked", "proof": ""}
+  {"said": "no story telling, the map is ugly", "date": "22 Dec", "state": "gone", "proof": "live page 30 Dec 12:45: a story scene before each of 30 stops, stitched village map; ugly or not only he can say"}
  ],
  "rumpus-cup": [
-  {"said": "Rumpus game is unplayable gamer does nothing", "date": "30 Dec", "state": "open", "proof": ""},
-  {"said": "what is the aim of this game ???", "date": "30 Dec", "state": "open", "proof": ""},
-  {"said": "Make it more fun it does not look like the real game", "date": "30 Dec", "state": "open", "proof": ""},
+  {"said": "Rumpus game is unplayable gamer does nothing", "date": "30 Dec", "state": "open", "proof": "sources 30 Dec 13:25, NOT online: 33 touches a minute, a bet on a card before every match; two judges: next step 10 of 10, decisions 6 twice (wanted 7), the match itself is mostly Turn (printed rule)"},
+  {"said": "what is the aim of this game ???", "date": "30 Dec", "state": "open", "proof": "sources 30 Dec 13:25, NOT online: two judges of two said how a match is won and what the cup is for"},
+  {"said": "Make it more fun it does not look like the real game", "date": "30 Dec", "state": "open", "proof": "sources 30 Dec 13:25, NOT online: look 8 and 8; fun only he can say"},
   {"said": "ai sloppy, like a recording", "date": "28 Dec", "state": "unchecked", "proof": ""}
  ],
  "crumb-robbery": [
   {"said": "Crumb robbery has no journey", "date": "30 Dec", "state": "open", "proof": ""},
-  {"said": "Crumb robbery has no tutorial", "date": "30 Dec", "state": "open", "proof": ""},
-  {"said": "also include any expansion", "date": "30 Dec", "state": "open", "proof": ""},
+  {"said": "Crumb robbery has no tutorial", "date": "30 Dec", "state": "open", "proof": "sources 30 Dec, NOT online yet: Learn to play is its own wide button in every state, 20 scenes; judge 7 of 8; five points in orch/briefs/crumb-tutorial-2.md"},
+  {"said": "also include any expansion", "date": "30 Dec", "state": "open", "proof": "30 Dec 13:12: rules repaired, NO expansion built yet; jobs crumb-boxes-small.md, crumb-box-big.md (x1, x2), crumb-cars.md"},
   {"said": "not the cab style", "date": "28 Dec", "state": "unchecked", "proof": ""}
  ],
  "pancake-derby": [
-  {"said": "search for expansions", "date": "30 Dec", "state": "open", "proof": ""},
-  {"said": "make sure all rules apply correctly", "date": "30 Dec", "state": "open", "proof": ""},
+  {"said": "search for expansions", "date": "30 Dec", "state": "gone", "proof": "sources 30 Dec, NOT online yet: two extra boxes built; not built: longer track, 9 and 10 seats, a stray promo"},
+  {"said": "make sure all rules apply correctly", "date": "30 Dec", "state": "gone", "proof": "sources 30 Dec, NOT online yet: 86 rule tests, every paragraph of the 2018 book compared; engine agreed, a forgiven debt was not said on the screen"},
   {"said": "I see no journey with difficulty increase gradually", "date": "30 Dec", "state": "open", "proof": ""}
  ],
  "dome-sweet-dome": [
-  {"said": "Very bad not readable at all (end screen on his phone)", "date": "30 Dec", "state": "open", "proof": ""}
+  {"said": "Very bad not readable at all (end screen on his phone)", "date": "30 Dec", "state": "gone", "proof": "sources 30 Dec 12:44, NOT online yet: qa/readable.cjs 238 faults online, 0 now, worst contrast on the end board 3.5 before, 8.9 now; doubled letters: both suspected causes removed, his phone must confirm"}
  ]
 }
