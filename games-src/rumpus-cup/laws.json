@@ -22,7 +22,9 @@
  "next": {
   "pictures": 10,
   "waits": 70,
-  "silent": 0
+  "silent": 0,
+  "right": 10,
+  "who": "two fresh judges, ten pictures only, 30 Dec: next step 10 of 10 twice (proof/choices/REPORT.md)"
  },
  "emptyTouch": 25.7,
  "random": {

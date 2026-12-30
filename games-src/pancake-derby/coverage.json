@@ -490,7 +490,8 @@
      "test": "rules-test.js: place bet: a partner may copy it",
      "source": "BOOK"
     }
-   ]
+   ],
+   "offered": false
   },
   {
    "id": "x5",
