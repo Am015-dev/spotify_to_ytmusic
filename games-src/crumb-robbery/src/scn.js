@@ -58,7 +58,7 @@
   var CARS = { 2: 3, 3: 3, 4: 4, 5: 5, 6: 6 }, FULL = ['quickpaw', 'ledger', 'dimple', 'upshot', 'hush', 'kickback'];
   function table(n, ask) { return function () {
     var E = GAME.E, G = E.newGame({ seats: n, seed: 11, who: n === 2 ? ['upshot', 'hush', 'ledger', 'kickback'] : FULL.slice(0, n) }); while (G.phase === 'pick') E.act(G, E.toMove(G), E.legal(G, E.toMove(G))[0]);
-    var last = G.train.length - 1; G.b.forEach(function (b, i) { b.car = i ? 1 + i % last : last; b.roof = i % 2 === 0; }); G.seq = [{ s: 0, t: 0, sign: 'O' }].concat(ask ? [] : [{ s: 1, t: 0, sign: 'O' }]); G.at = 0;
+    G.rounds[0] = n < 5 ? 's-bridge' : 'b-bridge';   /* no event after the run */ var last = G.train.length - 1; G.b.forEach(function (b, i) { b.car = i ? 1 + i % last : last; b.roof = i % 2 === 0; }); G.seq = [{ s: 0, t: 0, sign: 'O' }].concat(ask ? [] : [{ s: 1, t: 0, sign: 'O' }]); G.at = 0;
     var p = G.p[0], all = p.hand.concat(p.deck), c = all.find(function (c) { return G.c[c].k === 'dash' && G.c[c].b === 0; }); if (p.hand.indexOf(c) < 0) { p.deck.splice(p.deck.indexOf(c), 1); p.hand.push(c); } if (ask) E.act(G, 0, { a: 'play', c: c }); G.ev = [];
     GAME.open(G, { level: 'easy' }); return GXS.wait(function () { return GAME.S.view.ready !== false && (ask ? GAME.S.asking && document.querySelector('.tgt') : GAME.S.turn); }, 25000);
   }; }
@@ -68,7 +68,7 @@
   } }, length = function (n) { return { kind: 'eq', name: 'cars behind the engine', a: function () { return GAME.S.V.cars.length - 1; }, b: function () { return CARS[n]; } }; };
   [2, 3, 4, 5, 6].forEach(function (n) {
     add('cars-' + n, n + ' seats: my plan', table(n), [length(n), places, { kind: 'visible', sel: '#hand [data-g]', name: 'a card' }]);
-    add('cars-run-' + n, n + ' seats: pick the roof', table(n, true), [places, { kind: 'play', name: 'touch the roof next to mine', snap: function () { return { car: GAME.S.G.b[0].car, cars: CARS[n] }; }, steps: [{ sel: function () { return '.tgt[aria-label="roof ' + (CARS[n] - 1) + '"]'; } }], idle: function () { return !GAME.S.asking; }, verify: function (a, b) { return a.car === a.cars && b.car === a.cars - 1 || JSON.stringify([a, b]); } }]);
+    add('cars-run-' + n, n + ' seats: pick the roof', table(n, true), [places, { kind: 'play', name: 'touch the roof next to mine', snap: function () { return { car: GAME.S.G.b[0].car, cars: CARS[n] }; }, steps: [{ sel: '.tgt[aria-label="roof ' + (CARS[n] - 1) + '"]' }], idle: function () { return !GAME.S.asking; }, verify: function (a, b) { return a.car === a.cars && b.car === a.cars - 1 || JSON.stringify([a, b]); } }]);
   });
   add('keep-dead', 'Expert play: keep a cork', function () {
     var E = GAME.E, G = E.newGame({ seats: 4, seed: 11, who: FULL.slice(0, 4), expert: true }), p = G.p[0], cork = G.b[1].corks.pop(); p.hand.push(cork); G.phase = 'keep'; G.keep = [0, 1, 2, 3]; G.ev = []; GAME.open(G, { level: 'easy' }); return GXS.wait(function () { return GAME.S.turn && document.querySelector('[data-done]'); }, 25000);

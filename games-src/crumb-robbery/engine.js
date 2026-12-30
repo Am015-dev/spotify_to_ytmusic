@@ -18,7 +18,7 @@
   // event(G,id)->true if it is this box's  view(G,V,s)  pending(G)->true if it asks: called before every step and after the event and the round end; its ask has free:true (no plan card is used up)
   // A box may ask before the first round: setup sets G.phase='box' and G.ask, choose() goes on and calls inner.startRound at last. Round cards of a box: cards: [{id, set, name, signs, event, keep}] in its definition (keep: cards that may stay in the hand).
   // Marks on a raccoon a box may set: out (not on the train), dull (no power), less (cards fewer at the start of a round), open (never lays face down).
-  // before(o)->o (set-up wishes: single = no pairs, nc = number of cars, pool = raccoons to draw from, bags = extra bags of 250)  who(G,L)->L (whom an event means). For ai.js: guess(G,V) worth(G,i) value(G,me,v)->v quick(G)->choice
+  // before(o)->o (set-up wishes: single = no pairs, nc = number of cars, pool = raccoons to draw from, bags = extra bags of 250)  who(G,L)->L (whom an event means). For ai.js: guess(G,V) worth(G,i) value(G,me,v)->v quick(G)->choice  rate(G,ask,opt,v)->v (one answer, while thinking ahead)
   const BOX = {}, box = b => { BOX[b.id] = b; for (const c of b.cards && b.cards[0] && b.cards[0].signs ? b.cards : []) RC[c.id] = c; return b; };
   const each = (G, h) => (G.boxes || []).map(id => BOX[id]).filter(b => b[h]);
   const first = (G, h, ...a) => each(G, h).some(b => b[h](G, ...a));
@@ -94,7 +94,7 @@
   // ---- what a seat may do now ----
   // {a:'play', c, down} {a:'draw'} | {a:'choose', i} (i = place in G.ask.opts) | {a:'keep', cards} (expert: any plan cards of the hand)
   const toMove = G => G.phase === 'plan' ? G.seq[G.at].s : G.phase === 'pick' ? G.pick[0] : G.phase === 'keep' ? G.keep[0] : G.phase === 'run' || G.phase === 'box' ? G.ask.s : -1;
-  function legal(G, s) { return toMove(G) !== s ? [] : pipe(G, 'legal', base(G, s), s); }
+  function legal(G, s) { if (toMove(G) !== s) return []; const L = pipe(G, 'legal', base(G, s), s); return G.must ? L.filter(m => m.a === 'play') : L; }   // must: plan cards still owed in this turn (x1, after a flask)
   function base(G, s) {
     if (G.phase === 'run' || G.phase === 'box') return G.ask.opts.map((_, i) => ({ a: 'choose', i }));
     if (G.phase === 'pick') { const got = new Set(); return G.p[s].deck.slice().sort((x, y) => x - y).filter(c => isPlan(G, c) && !got.has(G.c[c].k + G.c[c].b) && got.add(G.c[c].k + G.c[c].b)).map(c => ({ a: 'pick', c })); }
@@ -243,6 +243,6 @@
     if (new Set(cards).size !== cards.length) bad.push('card twice'); if (cards.length !== G.c.length) bad.push('card missing'); if (new Set(tk).size !== tk.length) bad.push('loot twice');
     if (G.phase !== 'over' && pipe(G, 'meet', range(G.b.length).filter(i => !G.b[i].out && !G.b[i].roof && G.b[i].car === G.insp), -2).length) bad.push('inside with the Inspector'); if (G.b.some(b => b.car < 0 || b.car >= G.train.length)) bad.push('off the train'); return bad;
   }
-  const API = { box, BOX, power, has, newGame, legal, act, toMove, view, check, score, options, T, R, RC, WHO, WHY, TEAM, inner: { onward, spared, pipe, first, power, event, run, endRound, startRound, rnd, shuffle, isPlan, meet, apply, ev, ticket, gain, hitBy, here, inSight, done, range } };
+  const API = { box, BOX, power, has, newGame, legal, act, toMove, view, check, score, options, T, R, RC, WHO, WHY, TEAM, inner: { onward, take, spared, pipe, first, power, event, run, endRound, startRound, rnd, shuffle, isPlan, meet, apply, ev, ticket, gain, hitBy, here, inSight, done, range } };
   if (node) { module.exports = API; const fs = require('fs'), dir = __dirname + '/boxes'; if (fs.existsSync(dir)) for (const f of fs.readdirSync(dir).sort()) if (f.endsWith('.js') && !/-test\.js$|^lib/.test(f)) require(dir + '/' + f); } else root.CREngine = API;
 })(this);
