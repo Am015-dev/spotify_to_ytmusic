@@ -49,6 +49,7 @@ PL = "(p.type==='boost'?5:4)"; assert page.count(PL) == 1; page = page.replace(P
 PM = 'new THREE.PlaneGeometry(9,16)'; assert page.count(PM) == 1; page = page.replace(PM, 'new THREE.PlaneGeometry(p.nar?p.nar*2:9,16)')
 IS = 'R15_ISL=6,R15_CW=22,'; assert page.count(IS) == 1; page = page.replace(IS, 'R15_ISL=4,R15_CW=16,')   # side roads began 24 m and ended 28 m beside the main road: at 270 km/h nobody got in or out without the wall
 NJ = 'for(let d=-40;d<=R15_LEN+40&&!bad;d+=10){const s=s0+d;'; assert page.count(NJ) == 1; page = page.replace(NJ, 'for(let d=60;d<=280&&!bad;d+=10)if(jumpAt(td,s0-d))bad=true;' + NJ)   # who lands from a jump right before a side road cannot steer into it
+ND = 'else if(y>R15_dvq(q)){a=HALF+R15_ISL+1.5*g;'; assert page.count(ND) == 1; page = page.replace(ND, 'else if(y>Math.min(R15_dvq(q),HALF+.8+9*g)){a=lerp(HALF+.8,HALF+R15_ISL+1.5,g);')   # who has left the road when the island begins is in the side road: its pointed end leads him in
 # one height of the ground for everything: 08-ground.js answers instead of the smooth formula
 GY = "const groundY=(x,z)=>{groundYs(x,z);return _G[0]};"; assert page.count(GY) == 1; page = page.replace(GY, "const GROUND={f:null,top:(x,z)=>groundY(x,z)};const groundY=(x,z)=>{if(GROUND.f)return GROUND.f(x,z);groundYs(x,z);return _G[0]};")
 # what a mission puts on a road that runs over a bridge stands on the bridge (a delivery lay in the river, 15.9 m under it): 08-ground.js, GROUND.top
