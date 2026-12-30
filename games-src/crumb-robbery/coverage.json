@@ -120,7 +120,7 @@
      "state": "part",
      "source": "rule book",
      "test": "rules-test.js: set-up 3 to 6",
-     "note": "engine right; the page has train pictures for 4 cars only, so 5 and 6 seats and three seats with one raccoon each are not offered"
+     "note": "scenes cars-2 to cars-6, cars-run-2 to cars-run-6"
     },
     {
      "rule": "Turn signs: open, tunnel, double, reverse",
@@ -187,14 +187,14 @@
     {
      "rule": "Two seats ride a train of 3 cars",
      "state": "part",
-     "note": "engine right (tested); the page has no 3-car picture and plays two seats on 4 cars",
+     "note": "scenes cars-2, cars-run-2",
      "test": "rules-test.js: two seats: 3 cars",
      "source": "BOOK"
     },
     {
      "rule": "Expert play: any hand card may be kept between rounds, a cork or ticket too",
      "state": "part",
-     "note": "engine right; the page offers only plan cards to keep",
+     "note": "scene keep-dead",
      "test": "rules-test.js: expert: any hand card may be kept",
      "source": "BOOK"
     }
