@@ -1,0 +1,17 @@
+/* the journey in the colours of the table; layout is the kit's (shell/gx-journey.css, gx-story.css) */
+.gxc.gxj-on{--gxj-card:#fff6df;--gxj-ink:#3a1a08;--gxj-dim:#6b4322;--gxj-line:#e3cfa3;--gxj-go:#b5321c;--gxj-walk:#ffb71c;--gxj-walk-edge:#9a4a00;--gxj-next:#c4200f;--gxj-done:#e0973a;--gxj-head:#2c1409;--gxj-title:Lilita,sans-serif;font-family:'Alegreya Sans',sans-serif;letter-spacing:0;-webkit-user-select:none;user-select:none}
+.gxc.gxj-on button,.gxj-num,.gxj-sign,.gxj-call,.gxs-root button,.gxs-root .gxs-label .gxs-name{font-family:Lilita,sans-serif!important;font-weight:400!important}
+.gxc.gxj-on .gxj-t h2,.gxc.gxj-on .gxj-card h3,.gxj-who b,.gxj-call b,.gxj-sign b{font-weight:400;font-family:Lilita,sans-serif}
+.gxj-lv{background:#120804}.gxj-road .edge,.gxj-road .base,.gxj-road .ahead{stroke:none!important}   /* the road is the runner of cloth in the picture; what I walked is golden syrup */
+.gxj-puck .rim{fill:#b9a88a}.gxj-puck .top{fill:#fffaf0}.gxj-puck .in{fill:#e9dcc0}.gxj-puck.done .rim{fill:#8a4a16}.gxj-puck.done .in{fill:#f3bf62}.gxj-puck.next .rim{fill:#6d150a}.gxj-puck.next .in{fill:#e8543a}
+.gxj-stop.next .gxj-num{fill:#fff}
+.gxj-card{box-shadow:inset 0 0 0 4px var(--gxj-card),inset 0 0 0 6px #c4200f,0 14px 36px #1a0c0499}.gxc.gxj-on .gxj-ib,.gxc.gxj-on .gxj-x,.gxc.gxj-on .gxj-row .gxj-sec{background:#ecd9b0}
+.gxj-who span{line-height:1.25}.pdj-new{height:120px;margin-left:auto;filter:drop-shadow(0 6px 8px #4a1f0866)}
+@media (max-width:899px),(orientation:portrait){.pdj-new{height:84px}.gxj-who.res .gxj-marks svg{width:44px;height:37px}}
+.gxs-root{--gxs-room:#1b0e08;--gxs-paper:#fff6df;--gxs-ink:#3a1a08;--gxs-go:#b5321c;--gxs-mark:#b5321c;--gxs-mark-off:#e3cfa3;--gxs-sky:#2c1409;--gxs-font:'Alegreya Sans',sans-serif;--gxs-round:16px}
+.gxs-bg img{object-position:50% 100%}.gxs-actor{filter:drop-shadow(0 7px 5px #1a0c0466)}
+/* the goal at the table */
+#goal{order:3;flex:0 1 auto;margin:0 auto;padding:5px 12px 6px;border-radius:14px;background:#1c1512d9;color:#ffe9c4;font-size:16px;line-height:1.2;text-align:center}#goal b{font-weight:400;color:#ffcf5c}#goal.ok b{color:#a8e06a}
+@media(max-aspect-ratio:5/4){#top:has(#goal:not([hidden])){flex-wrap:wrap}#goal{margin-top:8px}}   /* below the little arrows of the seats */
+@media(min-aspect-ratio:5/4){#goal{order:0;margin:4px 0 0 0;padding:8px 14px}#menub{margin-left:auto}}
+.pair.low .bt{min-height:46px;font-size:18px}
