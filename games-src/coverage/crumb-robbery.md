@@ -208,16 +208,28 @@
 |---|---|---|---|
 | One raccoon is played by the game from its own card pile | adds: adds; base game only, never with another box: the seat with the respect card decides for it; special corks bring effects; a card game pauses the run | missing |  |
 
-### Run by the game: the hunter of the case (2018, none): not started
+### Moth, the cake hunter (2018, off, one tap on the boxes page or in New game (one such raccoon at a time)): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Plan cards | 8 | 0 | missing: not built | BOOK |
-| Special case worth 1500 | 1 | 0 | missing: not built | BOOK |
+| Plan cards | 8 | 8 | in | BOOK |
+| Royal Cake worth 1500 | 1 | 1 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| One raccoon is played by the game from its own card pile | adds: adds; base game only, never with another box: goes after the case, which replaces the first tin; wins if it holds the case at the end | missing |  |
+| Set-up | replaces: sits to the first player's right, no bag; the Royal Cake stands on the engine instead of the first tin; base box only | in | boxes/x7-test.js: set-up |
+| Planning | adds: its turn: the top card of its own pile; its first card of each round lies face down | in | boxes/x7-test.js: first card of each round |
+| Dash | replaces: always nearer to the cake or to who has it; on the roof two cars, one if the cake is one away | in: in the same car on the other floor it stays, our reading: it cannot come nearer | boxes/x7-test.js: Run |
+| Grab | replaces: only the Royal Cake, from the place where it stands | in | boxes/x7-test.js: Grab: takes |
+| Either-or cards | adds: beside the cake, or with it: the upper plan (grab, shove); else the lower one (run, climb) | in | boxes/x7-test.js: Grab or Climb / Shove or Run |
+| Pop | replaces: hits everybody in sight, nobody is spared; tickets when its corks are gone | in | boxes/x7-test.js: Pop hits / no corks left |
+| Pop at who has the cake | adds: the cake falls where that raccoon stands | in | boxes/x7-test.js: Pop hits |
+| Shove | replaces: hits everybody there: cake, tin, cherry, bag; one car to the tail if possible | in | boxes/x7-test.js: Shove: tin before cherry |
+| Climb and Pop | adds: one card, in that order | in | boxes/x7-test.js: Climb and Pop |
+| Whistle | replaces: the Inspector walks away from the cake if possible | in: in the same car the sheet gives no side: he goes to the front, from the engine to car 1, our reading | boxes/x7-test.js: Shoo |
+| Inspector and events | exception: it flees and takes tickets like everybody | in | boxes/x7-test.js: flees from the Inspector |
+| Corks on it | adds: lie in front; three or more cancel its next card | in | boxes/x7-test.js: three corks |
+| End | replaces: with the cake it wins and all others lose; without it the richest player wins; the prize goes to a player | in | boxes/x7-test.js: end: with the cake |
 
 ### Run by the game: the outlaw (2018, none): not started
 

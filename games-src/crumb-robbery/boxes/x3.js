@@ -13,7 +13,7 @@
     meet(G, i);
   }
   function theft(G, i) {
-    let n = 0; for (const j of N.here(G, i)) { const x = G.b[j], t = x.loot.find(t => G.tok[t].k === 'cherry'); if (t === undefined) continue; x.loot.splice(x.loot.indexOf(t), 1); gain(G, i, t); n++; ev(G, 'snatch', { b: i, from: j, tok: t, why: 'Velvet' }); }
+    let n = 0; for (const j of N.here(G, i)) { const x = G.b[j], t = x.loot.find(t => G.tok[t].k === 'cherry'); if (t === undefined) continue; x.loot.splice(x.loot.indexOf(t), 1); gain(G, i, t); n++; ev(G, 'snatch', { b: i, from: j, tok: t, k: 'cherry', why: 'Velvet' }); }
     if (!n) N.nothing(G, i, 'grab', 'nobody here has a cherry');
   }
   N.npc({ id: 'x3', name: 'Velvet', about: 'Velvet runs itself and wants the cherries. It charms you closer and takes them.', says: '8 plan cards and 7 cherries', news: 'Velvet joins: guard your cherries.',

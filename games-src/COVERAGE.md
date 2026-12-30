@@ -76,7 +76,7 @@ Things and rules: how many are in with the published number and function. A box 
 | crumb-robbery | Run by the game: the archer | 0 of 3 | 0 of 1 | 0 | 0 | 4 | 0 | not started |
 | crumb-robbery | Run by the game: the dynamiter | 0 of 3 | 0 of 1 | 0 | 0 | 4 | 0 | not started |
 | crumb-robbery | Run by the game: the gambler | 0 of 5 | 0 of 1 | 0 | 0 | 6 | 0 | not started |
-| crumb-robbery | Run by the game: the hunter of the case | 0 of 2 | 0 of 1 | 0 | 0 | 3 | 0 | not started |
+| crumb-robbery | Moth, the cake hunter | 2 of 2 | 13 of 13 | 0 | 0 | 0 | 0 | complete |
 | crumb-robbery | Run by the game: the outlaw | 0 of 3 | 0 of 1 | 0 | 0 | 4 | 0 | not started |
 | crumb-robbery | The second train | 0 of 7 | 0 of 3 | 0 | 0 | 10 | 0 | not started |
 | crumb-robbery | Small promos and the anniversary box | 0 of 1 | 0 of 0 | 0 | 0 | 0 | 1 | not started |

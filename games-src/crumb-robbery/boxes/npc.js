@@ -27,6 +27,11 @@
     const L = here(G, i); if (!L.length) return nothing(G, i, 'shove', E.WHY.shove);
     for (const j of L) { ev(G, 'shove', { b: i, at: j, to: car(G, G.b[j].car + 1) }); lose(G, j, order); if (G.b[j].car < G.train.length - 1) move(G, j, G.b[j].car + 1, 'shoved', i); }
   }
+  // the Inspector walks one car away from car c (over it: to the front, at the engine to the back); at the end of the train he stays
+  function shoo(G, i, c) {
+    const f = G.insp, to = f < c || f === c && f ? f - 1 : f + 1; if (to < 0 || to >= G.train.length) return nothing(G, i, 'whistle', E.WHY.edge);
+    G.insp = to; ev(G, 'inspector', { b: i, from: f, to, why: 'whistle' }); meet(G, i);
+  }
   // every raccoon in sight gets a card. o.neutral: tickets when the corks are gone; o.push: the target slides on
   function popAll(G, i, o = {}) {
     const b = G.b[i], L = I.inSight(G, i); if (!L.length) return nothing(G, i, 'pop', E.WHY.pop); if (!b.corks.length && !(o.neutral && G.tickets.length)) return nothing(G, i, 'pop', E.WHY.corks);
@@ -79,5 +84,5 @@
     const W = res.winners, top = W.length ? res.seats[W[0]].crumbs : -1, hits = W.length ? res.seats[W[0]].hits : Infinity;
     if (me.crumbs > top || me.crumbs === top && me.hits < hits) { res.winners = []; res.npcWins = true; } else if (me.crumbs === top && me.hits === hits) res.npcWins = true; return res;
   }
-  const API = { npc, richest, sum, tok, card, car, others, here, nothing, way, crowd, go, floor, pickBy, loot, rob, lose, move, punchAll, popAll }; if (node) module.exports = API; else root.CRNpc = API;
+  const API = { npc, richest, sum, tok, card, car, others, here, nothing, way, crowd, go, floor, pickBy, loot, rob, lose, move, punchAll, popAll, shoo }; if (node) module.exports = API; else root.CRNpc = API;
 })(this);

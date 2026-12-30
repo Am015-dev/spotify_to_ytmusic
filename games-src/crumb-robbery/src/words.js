@@ -3,7 +3,7 @@ const SAY = (() => {
   const T = CREngine.T, NAME = {}, ACT = {}; T.raccoons.concat(T.extra || []).forEach(r => NAME[r.id] = r.name); NAME.insp = 'the Inspector'; T.actions.forEach(a => ACT[a.id] = a); ACT.idea = { id: 'idea', name: 'Bright Idea' }; ACT.catch = { id: 'catch', name: 'Catch' };
   let V = null, mine = () => false; const set = (v, f) => { V = v; mine = f; };
   const me = i => i !== undefined && mine(i);
-  const car = (c, roof, coach) => coach || c === 9 ? roof ? 'the coach roof' : 'the coach' : c ? (roof ? 'roof ' : 'car ') + c : 'the engine', X1 = CREngine.BOX.x1, GUEST = {}, LOOT = { flask: 'a flask of cocoa', bag: 'a bag of crumbs', cherry: 'a cherry', tin: 'the Cake Tin', sack: 'a mail sack' };
+  const car = (c, roof, coach) => coach || c === 9 ? roof ? 'the coach roof' : 'the coach' : c ? (roof ? 'roof ' : 'car ') + c : 'the engine', X1 = CREngine.BOX.x1, GUEST = {}, LOOT = { flask: 'a flask of cocoa', bag: 'a bag of crumbs', cherry: 'a cherry', tin: 'the Cake Tin', sack: 'a mail sack', cake: 'the Royal Cake', wanted: 'a poster' };
   if (X1) { X1.guests.forEach(g => GUEST[g.id] = g); ACT.ride = { id: 'ride', name: 'Ride', text: 'Jump on a horse beside your car: up to three cars either way, or into the coach. You end inside.' }; }
   const PLAN = { ride: 'Take a horse beside your car: up to three cars, or into the coach.', dash: 'Run one car along. On a roof, up to three.', climb: 'Go up to the roof, or back inside.', pop: 'Shoot a rival in the next car; on a roof, any distance. The cork clogs their hand.', grab: 'Take one piece of loot from your car or roof.', shove: 'Push a raccoon beside you to the next car. They drop loot.', whistle: 'Move the cat, the Inspector, one car. Whoever he catches gets a useless card.' };
   const AFTER = { inspector: 'Avoid the Inspector\'s roof at the end.', branch: 'Expect roofs swept to the last car.', brake: 'Expect roofs to slide towards the engine.', tin: 'Expect another Cake Tin after this round.', uproar: 'End on a roof: tickets inside.', alone: 'End alone by a bag: free.', fine: 'Avoid the Inspector\'s roof at the end.', tip: 'End at the engine: 250 crumbs.', rumour: 'Expect to learn one of his goals.', lift: 'Expect loot to move up to his roof.', reflex: 'Keep a good card for the end.', guilt: 'Remember: the poorest may win with him.', fall: 'Mind the edge: roofs are deadly now.', crime: 'Stay out of the cell at the end.' };
@@ -17,7 +17,7 @@ const SAY = (() => {
     const e = L[0], B = L.map(x => x.b), my = B.some(me), i = my ? B.find(me) : e.b, w = 'Watch ' + (B.length > 1 ? B.length + ' raccoons' : i === undefined ? '' : NAME[V.b[i].who]), N = j => NAME[V.b[j].who];
     const own = X2.line(e, V, me, N); if (own !== undefined) return own;
     switch (e.e) {
-      case 'step': return my ? `Run your plan: ${ACT[e.k].name}.` : `${w}: ${ACT[e.k].name}.`;
+      case 'step': if (V.own && V.stack[e.i] && V.own[V.stack[e.i].c]) return `${w}: ${V.own[V.stack[e.i].c]}.`; return my ? `Run your plan: ${ACT[e.k].name}.` : `${w}: ${ACT[e.k].name}.`;
       case 'dash': return (my ? 'Run' : w + ' run') + ` to ${car(e.to, e.roof, e.coach)}.`;
       case 'ride': return (my ? 'Ride' : w + ' ride') + ` to ${car(e.to, false, e.coach)}.`;
       case 'away': return my ? 'Ride off into the night: safe!' : `${w} ride off for good.`;
@@ -40,9 +40,9 @@ const SAY = (() => {
       case 'shove': return my ? `Shove ${N(e.at)} over to ${car(e.to, V.b[e.at].roof, e.coach)}.` : me(e.at) ? `${N(i)} shoves you over!` : `${w} shove ${N(e.at)}.`;
       case 'drop': return `${my ? 'You lose' : w + ' lose'} ${LOOT[e.k]}.`;
       case 'nodrop': return my ? 'Drop nothing: you have no loot.' : `${w} drop nothing.`;
-      case 'snatch': return my ? 'Keep the bag: quick paws!' : me(e.from) ? `Lose your bag: ${N(i)} keeps it.` : `${w} keep the bag.`;
+      case 'snatch': if (e.k === 'wanted') return my ? 'Take a poster: 500 crumbs for you!' : `${w} earn a poster: 500.`; if (e.k === 'cherry') return me(e.from) ? `Lose a cherry: ${N(i)} takes it.` : `${w} steal a cherry.`; return my ? 'Keep the bag: quick paws!' : me(e.from) ? `Lose your bag: ${N(i)} keeps it.` : `${w} keep the bag.`;
       case 'stay': return /is there/.test(e.why) ? '' : my ? 'Stay here: the train ends.' : `${w} stay put.`;
-      case 'slide': return e.why === 'shoved' ? (my ? `Tumble to ${car(e.to, V.b[i].roof, e.coach)}.` : '') : e.why === 'goose' ? (my ? `Flee to ${car(e.to, true)}.` : `${w} flee from the Goose.`) : e.why === 'branch' ? (my ? 'Hold on: swept to the last roof.' : `${w} swept to the tail.`) : my ? `Slide to ${car(e.to, V.b[i].roof)}.` : `${w} slide one car.`;
+      case 'slide': return e.why === 'bolt' ? '' : e.why === 'shoved' ? (my ? `Tumble to ${car(e.to, V.b[i].roof, e.coach)}.` : '') : e.why === 'goose' ? (my ? `Flee to ${car(e.to, true)}.` : `${w} flee from the Goose.`) : e.why === 'branch' ? (my ? 'Hold on: swept to the last roof.' : `${w} swept to the tail.`) : my ? `Slide to ${car(e.to, V.b[i].roof)}.` : `${w} slide one car.`;
       case 'inspector': return my && e.b !== undefined ? `Send the Inspector to ${car(e.to)}.` : `Watch the Inspector walk to ${car(e.to)}.`;
       case 'spared': return L[0].mine ? 'Dimple hides: somebody else comes first.' : '';
       case 'nothing': if (e.k === 'pop' && /cork/.test(e.why)) return my ? 'Fire nothing: no corks left.' : `${w} fire nothing: no corks.`;
