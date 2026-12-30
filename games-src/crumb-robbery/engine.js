@@ -13,13 +13,16 @@
   const range = n => Array.from({ length: n }, (_, i) => i);
 
   // ---- the game ----
-  // seats 2 to 6 (2 = duel: two raccoons each, always expert). who: raccoon ids, seat by seat (duel: seat 0, 0, 1, 1). cars: car ids from the engine back. expert: true = own discard pile.
+  // seats 2 to 6. Two raccoons each (G.duel): 2 seats, or 3 with two: true. who: raccoon ids, seat by seat (duel: seat 0, 0, 1, 1). back: duel, per seat which of the two starts in the last car. expert: true = own discard pile.
+  const TEAM = ['hush', 'ledger', 'dimple'];   // duel: each pair is one of these and one of the others
   function newGame(o) {
-    const n = o.seats, duel = n === 2, nb = duel ? 4 : n; if (!(n >= 2 && n <= 6)) throw new Error('2 to 6 seats');
-    const G = { v: 1, rng: (o.seed || 1) | 0, seats: n, duel, expert: duel || !!o.expert, round: 0, phase: 'plan', ev: [], c: [], tok: [], b: [], p: [], stack: [], step: 0, ask: null };
-    const who = o.who ? o.who.slice() : shuffle(G, WHO.slice()).slice(0, nb), cars = o.cars ? o.cars.slice() : shuffle(G, T.cars.map(c => c.id)).slice(0, T.carsFor[n]);
+    const n = o.seats, duel = n === 2 || n === 3 && !!o.two, nb = duel ? 2 * n : n, nc = duel && (n === 3 || o.long) ? T.duelCars : T.carsFor[n];   // long: two seats on the four-car train, only for a page that has no three-car picture if (!(n >= 2 && n <= 6)) throw new Error('2 to 6 seats');
+    const G = { v: 1, rng: (o.seed || 1) | 0, seats: n, duel, expert: !!o.expert, round: 0, phase: 'plan', ev: [], c: [], tok: [], b: [], p: [], stack: [], step: 0, ask: null };
+    let who = o.who && o.who.slice(); if (!who) { if (duel) { const a = shuffle(G, TEAM.slice()), x = shuffle(G, WHO.filter(w => !TEAM.includes(w))); who = range(n).flatMap(s => shuffle(G, [a[s], x[s]])); } else who = shuffle(G, WHO.slice()).slice(0, nb); }
+    if (duel && who.length === nb && range(n).some(s => TEAM.includes(who[2 * s]) === TEAM.includes(who[2 * s + 1]))) throw new Error('each pair: one of ' + TEAM.join(', ') + ' and one other');
+    const cars = o.cars ? o.cars.slice() : shuffle(G, T.cars.map(c => c.id)).slice(0, nc);
     if (who.length !== nb || new Set(who).size !== nb || who.some(w => !WHO.includes(w))) throw new Error('one different raccoon each');
-    if (cars.length !== T.carsFor[n] || new Set(cars).size !== cars.length) throw new Error(T.carsFor[n] + ' different cars'); 
+    if (cars.length !== nc || new Set(cars).size !== cars.length) throw new Error(nc + ' different cars');
     // loot: every seat's raccoon gets a bag of 250, the other bags are mixed face down
     const bags = Object.entries(T.loot.bag.worth).flatMap(([v, k]) => Array(k).fill(+v)); bags.splice(0, bags.length, ...bags.filter(v => v !== T.startBag), ...bags.filter(v => v === T.startBag));
     const start = range(nb).map(() => bags.pop()); shuffle(G, bags);
@@ -34,8 +37,8 @@
       G.p.push({ deck: shuffle(G, deck), hand: [], disc: [], first: false });
     }
     G.first = Math.floor(rnd(G) * n);
-    const last = cars.length; // first seat in the tail, the next one car on, and so on; duel: each side has one in both
-    G.b.forEach((b, i) => { b.car = duel ? last - i % 2 : last - ((b.seat - G.first + n) % n) % 2; });
+    const last = cars.length, back = duel && (o.back || range(n).map(() => rnd(G) < .5 ? 0 : 1)); // first seat in the tail, the next one car on, and so on; duel: each pair has one in both, and chooses which
+    G.b.forEach((b, i) => { b.car = duel ? last - +(i % 2 !== back[b.seat]) : last - ((b.seat - G.first + n) % n) % 2; });
     const set = R.cards.filter(c => c.set === (n > 4 ? '5-6' : '2-4')).map(c => c.id), ends = R.cards.filter(c => c.set === 'station').map(c => c.id);
     G.rounds = o.rounds ? o.rounds.slice() : [...shuffle(G, set).slice(0, 4), shuffle(G, ends)[0]];
     startRound(G); return G;
@@ -51,35 +54,50 @@
     const card = RC[G.rounds[G.round]]; G.phase = 'plan'; G.stack = []; G.step = 0; G.at = 0; G.seq = [];
     card.signs.split('').forEach((sign, t) => { for (let i = 0; i < G.seats; i++) { const s = (G.first + (sign === 'R' ? G.seats - i : i)) % G.seats; for (let j = 0; j < (sign === 'D' ? 2 : 1); j++) G.seq.push({ s, t, sign }); } });
     ev(G, 'round', { n: G.round + 1, card: card.id, first: G.first });
+    G.cover = null; G.pick = duel(G) ? range(G.seats).map(i => (G.first + i) % G.seats).filter(s => G.p[s].deck.some(c => isPlan(G, c))) : [];
+    if (G.pick.length) G.phase = 'pick'; else deal(G);
+  }
+  const duel = G => G.duel, pair = (G, s) => G.b.filter(b => b.seat === s);
+  function deal(G) {
+    G.phase = 'plan';
     for (let s = 0; s < G.seats; s++) {
-      const p = G.p[s], size = T.hand + (G.b.some(b => b.seat === s && b.who === 'ledger') ? 1 : 0), got = take(G, s, size - p.hand.length); ev(G, 'hand', { s, got, ledger: size > T.hand });
-      if (G.expert) { const dead = p.hand.filter(c => !isPlan(G, c)); if (dead.length) { p.hand = p.hand.filter(c => isPlan(G, c)); p.disc.push(...dead); ev(G, 'shed', { s, n: dead.length }); } }
+      const p = G.p[s], ledger = pair(G, s).some(b => b.who === 'ledger'), size = T.hand + (ledger ? 1 : 0) + (G.duel ? 1 : 0), got = take(G, s, size - p.hand.length); ev(G, 'hand', { s, got, ledger });
     }
   }
 
   // ---- what a seat may do now ----
   // {a:'play', c, down} {a:'draw'} | {a:'choose', i} (i = place in G.ask.opts) | {a:'keep', cards} (expert: any plan cards of the hand)
-  const toMove = G => G.phase === 'plan' ? G.seq[G.at].s : G.phase === 'keep' ? G.keep[0] : G.phase === 'run' ? G.ask.s : -1;
+  const toMove = G => G.phase === 'plan' ? G.seq[G.at].s : G.phase === 'pick' ? G.pick[0] : G.phase === 'keep' ? G.keep[0] : G.phase === 'run' ? G.ask.s : -1;
   function legal(G, s) {
     if (toMove(G) !== s) return [];
     if (G.phase === 'run') return G.ask.opts.map((_, i) => ({ a: 'choose', i }));
+    if (G.phase === 'pick') { const got = new Set(); return G.p[s].deck.slice().sort((x, y) => x - y).filter(c => isPlan(G, c) && !got.has(G.c[c].k + G.c[c].b) && got.add(G.c[c].k + G.c[c].b)).map(c => ({ a: 'pick', c })); }
     const H = G.p[s].hand.filter(c => isPlan(G, c)); if (G.phase === 'keep') return [{ a: 'keep', cards: [] }, ...(H.length ? [{ a: 'keep', cards: H }] : [])];
     const q = G.seq[G.at], L = [];
-    for (const c of H) { L.push({ a: 'play', c }); if (q.t === 0 && q.sign !== 'T' && G.b[G.c[c].b].who === 'hush') L.push({ a: 'play', c, down: true }); }
+    if (G.cover != null) return [...covers(G, s).map(c => ({ a: 'play', c })), { a: 'pass' }];
+    for (const c of H) { L.push({ a: 'play', c }); if (q.t === 0 && q.sign !== 'T' && hasHush(G, s)) L.push({ a: 'play', c, down: true }); }
     L.push({ a: 'draw' }); return L;
   }
+  const hasHush = (G, s) => pair(G, s).some(b => b.who === 'hush');
+  // cover (two each): after a pop on an open turn the other raccoon may lay one card too, never the whistle
+  const covers = (G, s) => G.p[s].hand.filter(c => isPlan(G, c) && G.c[c].b !== G.cover && G.c[c].k !== 'whistle');
   function act(G, s, m) {
     const no = w => { throw new Error('not allowed: ' + w); }; if (toMove(G) !== s) no('not your go'); const p = G.p[s];
-    if (G.phase === 'plan') {
-      const q = G.seq[G.at];
-      if (m.a === 'draw') ev(G, 'draw', { s, t: q.t, got: take(G, s, T.draw) });
+    if (G.phase === 'pick') {
+      if (m.a !== 'pick' || !p.deck.includes(m.c) || !isPlan(G, m.c)) no('pick a plan card of your own'); p.deck.splice(p.deck.indexOf(m.c), 1); p.hand.push(m.c); shuffle(G, p.deck); ev(G, 'pick', { s }); G.pick.shift(); if (!G.pick.length) deal(G);
+    } else if (G.phase === 'plan') {
+      const q = G.seq[G.at], covering = G.cover != null; let again = false;
+      if (m.a === 'draw' && !covering) ev(G, 'draw', { s, t: q.t, got: take(G, s, T.draw) });
+      else if (m.a === 'pass' && covering) ev(G, 'pass', { s, t: q.t });
       else if (m.a === 'play') {
-        const i = p.hand.indexOf(m.c); if (i < 0 || !isPlan(G, m.c)) no('no such plan card'); const C = G.c[m.c], hush = !!m.down && q.sign !== 'T'; if (hush && (q.t !== 0 || G.b[C.b].who !== 'hush')) no('only Hush, only on the first turn');
-        p.hand.splice(i, 1); const down = hush || q.sign === 'T'; G.stack.push({ c: m.c, s, t: q.t, down }); ev(G, 'play', { s, t: q.t, down, why: hush ? 'Hush' : down ? 'tunnel' : 'open', ...(down ? {} : { k: C.k, b: C.b }) });
+        const i = p.hand.indexOf(m.c); if (i < 0 || !isPlan(G, m.c) || covering && !covers(G, s).includes(m.c)) no('no such plan card'); const C = G.c[m.c], hush = !!m.down && q.sign !== 'T'; if (hush && (covering || q.t !== 0 || !hasHush(G, s))) no('only Hush, only on the first turn');
+        p.hand.splice(i, 1); const down = hush || q.sign === 'T'; G.stack.push({ c: m.c, s, t: q.t, down }); ev(G, 'play', { s, t: q.t, down, why: hush ? 'Hush' : down ? 'tunnel' : 'open', ...(covering ? { cover: true } : {}), ...(down ? {} : { k: C.k, b: C.b }) });
+        if (G.duel && !covering && !down && q.sign === 'O' && C.k === 'pop') { G.cover = C.b; again = covers(G, s).length > 0; }
       } else no(m.a);
+      if (again) return G; G.cover = null;
       if (++G.at === G.seq.length) { if (G.expert && G.round < 4) { G.phase = 'keep'; G.keep = range(G.seats).map(i => (G.first + i) % G.seats); } else run(G); }
     } else if (G.phase === 'keep') {
-      if (m.a !== 'keep' || new Set(m.cards).size !== m.cards.length || m.cards.some(c => !p.hand.includes(c) || !isPlan(G, c))) no('keep plan cards of your hand');
+      if (m.a !== 'keep' || new Set(m.cards).size !== m.cards.length || m.cards.some(c => !p.hand.includes(c))) no('keep cards of your hand');
       p.disc.push(...p.hand.filter(c => !m.cards.includes(c))); p.hand = m.cards.slice(); ev(G, 'keep', { s, n: p.hand.length }); G.keep.shift(); if (!G.keep.length) run(G);
     } else { const o = m.a === 'choose' && G.ask.opts[m.i]; if (!o) no('no such choice'); const { b, k } = G.ask; G.ask = null; apply(G, b, k, o); done(G); run(G); }
     return G;
@@ -105,7 +123,7 @@
     return { opts, spared: L.length < all.length };
   }
   function ticket(G, L, why) { // all of them or none; a pile that is too small leaves the game
-    if (!L.length) return; if (G.tickets.length < L.length) { ev(G, 'noticket', { b: L, why: WHY.tickets }); G.tickets = []; return; }
+    if (!L.length) return; if (G.tickets.length < L.length) { if (G.tickets.length) ev(G, 'noticket', { b: L, why: WHY.tickets }); return; }
     for (const i of L) { hitBy(G, i, G.tickets.pop()); ev(G, 'ticket', { b: i, why }); }
   }
   const hitBy = (G, i, c) => { G.b[i].hit++; G.p[G.b[i].seat].deck.push(c); };
@@ -154,7 +172,7 @@
       const b = G.b[i]; if (B.some(j => j !== i && G.b[j].car === b.car && G.b[j].roof === b.roof)) continue; const L = here(G, b), t = L.find(t => G.tok[t].k === 'bag');
       if (t === undefined) ev(G, 'nothing', { event: e, b: i, why: WHY.empty }); else { L.splice(L.indexOf(t), 1); gain(G, i, t); ev(G, 'grab', { b: i, tok: t, k: 'bag', car: b.car, roof: b.roof, why: e }); }
     }
-    else if (e === 'fine') { if (!roofInsp.length) none(WHY.nobody); for (const i of roofInsp) { const b = G.b[i], L = b.loot.filter(t => G.tok[t].k === 'bag').sort((x, y) => G.tok[x].v - G.tok[y].v); if (!L.length) ev(G, 'nothing', { event: e, b: i, why: WHY.nobag }); else { b.loot.splice(b.loot.indexOf(L[0]), 1); G.lost = [...(G.lost || []), L[0]]; ev(G, 'fine', { b: i, tok: L[0] }); } } }
+    else if (e === 'fine') { if (!roofInsp.length) none(WHY.nobody); for (const i of roofInsp) { const b = G.b[i], L = b.loot.filter(t => G.tok[t].k === 'bag').sort((x, y) => G.tok[x].v - G.tok[y].v); if (!L.length) ev(G, 'nothing', { event: e, b: i, why: WHY.nobag }); else { b.loot.splice(b.loot.indexOf(L[0]), 1); G.train[b.car].on.push(L[0]); ev(G, 'fine', { b: i, tok: L[0], car: b.car }); } } }
     else if (e === 'tip') { const L = B.filter(i => G.b[i].car === 0); if (!L.length) none(WHY.nobody); for (const i of L) { G.b[i].tip = 250; ev(G, 'tip', { b: i, worth: 250 }); } }
   }
   function endRound(G) {
@@ -164,9 +182,11 @@
     if (++G.round === 5) { G.phase = 'over'; G.result = score(G); ev(G, 'over', { winners: G.result.winners }); return; }
     G.first = (G.first + 1) % G.seats; startRound(G);
   }
-  function score(G) { // the prize goes to everybody with the fewest corks left; not in a duel
+  function score(G) { // the prize goes to everybody with the fewest corks left; two each: to the pair that gave the most corks to the others (not to its own partner)
     const few = Math.min(...G.b.map(b => b.corks.length)), seats = range(G.seats).map(s => ({ crumbs: 0, prize: 0, hits: 0 }));
-    for (const b of G.b) { const x = seats[b.seat], z = !G.duel && b.corks.length === few ? T.prize.worth : 0; x.prize += z; x.hits += b.hit; x.crumbs += z + (b.tip || 0) + b.loot.reduce((a, t) => a + G.tok[t].v, 0); }
+    const given = range(G.seats).map(s => pair(G, s).reduce((a, b) => a + T.corks - b.corks.length, 0) - [...G.p[s].deck, ...G.p[s].hand, ...G.p[s].disc].filter(c => G.c[c].k === 'cork' && G.b[G.c[c].b].seat === s).length), most = Math.max(...given);
+    for (const b of G.b) { const x = seats[b.seat]; x.hits += b.hit; x.crumbs += (b.tip || 0) + b.loot.reduce((a, t) => a + G.tok[t].v, 0); if (!G.duel && b.corks.length === few) x.prize += T.prize.worth; }
+    seats.forEach((x, s) => { if (G.duel && given[s] === most) x.prize = T.prize.worth; x.crumbs += x.prize; });
     const top = Math.max(...seats.map(x => x.crumbs)), rich = range(G.seats).filter(s => seats[s].crumbs === top), least = Math.min(...rich.map(s => seats[s].hits));
     return { seats, winners: rich.filter(s => seats[s].hits === least) };
   }
@@ -177,14 +197,14 @@
     V.p.forEach((p, i) => { const own = i === s, hide = L => L.map(() => -1); p.pool = own ? p.deck.slice().sort((x, y) => x - y) : null; p.deck = hide(p.deck); if (!own) { p.hand = hide(p.hand); p.disc = hide(p.disc); } });
     V.stack.forEach((x, i) => { if (x.down && x.s !== s && i >= G.step && !(G.ask && i === G.step)) x.c = -1; });
     V.tok.forEach(t => { if (t.k === 'bag' && !t.seen.includes(s)) t.v = null; delete t.seen; });
-    V.b.forEach(b => { if (b.seat !== s) b.loot = b.loot.map(t => G.tok[t].k === 'bag' ? -1 : t); }); if (V.lost) V.lost = V.lost.map(() => -1);
+    V.b.forEach(b => { if (b.seat !== s) b.loot = b.loot.map(t => G.tok[t].k === 'bag' ? -1 : t); });
     // whose cork or ticket went into whose cards was seen by all
     V.dead = G.p.map((p, i) => [...p.deck, ...p.hand, ...p.disc].filter(c => !isPlan(G, c)).sort((x, y) => x - y)); return V;
   }
   function check(G) { // every piece in exactly one place
-    const cards = [...G.tickets, ...G.b.flatMap(b => b.corks), ...G.p.flatMap(p => [...p.deck, ...p.hand, ...p.disc]), ...G.stack.slice(G.step).map(x => x.c)], tk = [...G.train.flatMap(c => [...c.in, ...c.on]), ...G.b.flatMap(b => b.loot), ...(G.lost || []), ...(G.spare === null ? [] : [G.spare])], bad = [];
-    if (new Set(cards).size !== cards.length) bad.push('card twice'); if (G.tickets.length && cards.length !== G.c.length) bad.push('card missing'); if (new Set(tk).size !== tk.length) bad.push('loot twice');
+    const cards = [...G.tickets, ...G.b.flatMap(b => b.corks), ...G.p.flatMap(p => [...p.deck, ...p.hand, ...p.disc]), ...G.stack.slice(G.step).map(x => x.c)], tk = [...G.train.flatMap(c => [...c.in, ...c.on]), ...G.b.flatMap(b => b.loot), ...(G.spare === null ? [] : [G.spare])], bad = [];
+    if (new Set(cards).size !== cards.length) bad.push('card twice'); if (cards.length !== G.c.length) bad.push('card missing'); if (new Set(tk).size !== tk.length) bad.push('loot twice');
     if (G.phase !== 'over' && G.b.some(b => !b.roof && b.car === G.insp)) bad.push('inside with the Inspector'); if (G.b.some(b => b.car < 0 || b.car >= G.train.length)) bad.push('off the train'); return bad;
   }
-  const API = { newGame, legal, act, toMove, view, check, score, options, T, R, RC, WHO, WHY, inner: { event, run, endRound, startRound, rnd, shuffle, isPlan, meet, apply } }; if (node) module.exports = API; else root.CREngine = API;
+  const API = { newGame, legal, act, toMove, view, check, score, options, T, R, RC, WHO, WHY, TEAM, inner: { event, run, endRound, startRound, rnd, shuffle, isPlan, meet, apply } }; if (node) module.exports = API; else root.CREngine = API;
 })(this);
