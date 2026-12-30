@@ -1,0 +1,9 @@
+/* GOLD: how many studs lie on a circuit, how many a robot takes, how long it holds them. Whole races at machine speed, nothing drawn.
+   python3 build.py && node gold-check.cjs <tracks,...> [robots=good,middling] [races=3] [query] */
+const { open, srv, chromium } = require('./drive-lab.cjs'), { BOT } = require('./robots.cjs'), [tr = 'fra_ufer', rb = 'good,middling', n = '3', q = ''] = process.argv.slice(2);
+const LOG = `(()=>{const f=lapLogic;window.__g={t:0,sum:0,at:[],lost:0,x:0,off:0};lapLogic=function(){const r=f.apply(this,arguments);if(state==='race'){const G=__g,v=pl.gold||0;if(v<G.was)G.lost+=G.was-v;G.was=v;G.t+=H;G.sum+=v*H;if(Math.abs(pl.x)>7.2)G.off+=H;if(G.t>5*(G.at.length+1))G.at.push(v)}return r};return 0})()`;
+srv.listen(0, async () => { const t0 = Date.now(), b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), jobs = tr.split(',').flatMap(t => rb.split(',').map(r => [t, r]));
+  await Promise.all(Array.from({ length: Math.min(+(process.env.W || 4), jobs.length) }, async () => { const g = await open(b, q, true); await g.p.evaluate(() => __hold()); await g.ev(BOT); await g.ev(LOG);
+    for (let j; (j = jobs.shift());) for (let i = 1; i <= +n; i++) { await g.ev('Object.assign(__g,{t:0,sum:0,at:[],lost:0,was:0,off:0});FILM.fun.got=0;0'); const r = JSON.parse(await g.ev(`__robot('${j[0]}','${j[1]}',${i},60)`)); console.log(j.join(' '), 'place', r.place, 't', r.t, await g.ev(`JSON.stringify({got:FILM.fun.got,lie:FILM.fun.P.filter(p=>p.kind==='studs'||p.kind==='few').map(p=>p.kind+'@'+Math.round(p.s)+':'+p.x.toFixed(0)),mean:+(__g.sum/__g.t).toFixed(1),lost:__g.lost,off:+__g.off.toFixed(1),at:__g.at.join(' ')})`)); }
+    if (g.errs.length) console.log('ERRORS', [...new Set(g.errs)].slice(0, 4).join('\n')); }));
+  console.log(Math.round((Date.now() - t0) / 1000) + ' s'); await b.close(); srv.close(); process.exit(0); });
