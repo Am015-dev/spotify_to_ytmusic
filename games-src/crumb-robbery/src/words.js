@@ -3,7 +3,7 @@ const SAY = (() => {
   const T = CREngine.T, NAME = {}, ACT = {}; T.raccoons.concat(T.extra || []).forEach(r => NAME[r.id] = r.name); NAME.insp = 'the Inspector'; T.actions.forEach(a => ACT[a.id] = a); ACT.idea = { id: 'idea', name: 'Bright Idea' }; ACT.catch = { id: 'catch', name: 'Catch' };
   let V = null, mine = () => false; const set = (v, f) => { V = v; mine = f; };
   const me = i => i !== undefined && mine(i);
-  const car = (c, roof) => c ? (roof ? 'roof ' : 'car ') + c : 'the engine', LOOT = { bag: 'a bag of crumbs', cherry: 'a cherry', tin: 'the Cake Tin', sack: 'a mail sack' };
+  const car = (c, roof) => c ? (roof ? 'roof ' : 'car ') + c : 'the engine', LOOT = { bag: 'a bag of crumbs', cherry: 'a cherry', tin: 'the Cake Tin', sack: 'a mail sack', perfume: 'a perfume' };
   const PLAN = { dash: 'Run one car along. On a roof, up to three.', climb: 'Go up to the roof, or back inside.', pop: 'Shoot a rival in the next car; on a roof, any distance. The cork clogs their hand.', grab: 'Take one piece of loot from your car or roof.', shove: 'Push a raccoon beside you to the next car. They drop loot.', whistle: 'Move the cat, the Inspector, one car. Whoever he catches gets a useless card.' };
   const AFTER = { inspector: 'Avoid the Inspector\'s roof at the end.', branch: 'Expect roofs swept to the last car.', brake: 'Expect roofs to slide towards the engine.', tin: 'Expect another Cake Tin after this round.', uproar: 'End on a roof: tickets inside.', alone: 'End alone by a bag: free.', fine: 'Avoid the Inspector\'s roof at the end.', tip: 'End at the engine: 250 crumbs.', rumour: 'Expect to learn one of his goals.', lift: 'Expect loot to move up to his roof.', reflex: 'Keep a good card for the end.', guilt: 'Remember: the poorest may win with him.', fall: 'Mind the edge: roofs are deadly now.', crime: 'Stay out of the cell at the end.' };
   const HAPPENS = { inspector: 'The Inspector tickets everybody on his roof.', branch: 'Duck! A low lamp sweeps the roofs.', brake: 'Hold on! A cat on the line.', tin: 'Watch the Inspector find another tin.', uproar: 'Listen: everybody inside wakes up!', alone: 'Look around: who stands alone?', fine: 'Watch the Inspector fine his roof.', tip: 'Look: who rides on the engine?', rumour: 'Listen: somebody talks about his goals.', lift: 'Watch his loot go up.', reflex: 'Play one more card, everybody!', guilt: 'Look: who is the poorest?', fall: 'Look down: who fell off?', crime: 'Look: who sits in the cell?' };   // what the event does, in words
@@ -13,7 +13,7 @@ const SAY = (() => {
   function line(L) {
     if (L[0].e === 'npc') return L[0].say;
     const e = L[0], B = L.map(x => x.b), my = B.some(me), i = my ? B.find(me) : e.b, w = 'Watch ' + (B.length > 1 ? B.length + ' raccoons' : i === undefined ? '' : NAME[V.b[i].who]), N = j => NAME[V.b[j].who];
-    const own = X2.line(e, V, me, N); if (own !== undefined) return own;
+    const own = X2.line(e, V, me, N) ?? PACK.line(e, V, me, N); if (own !== undefined) return own;
     switch (e.e) {
       case 'step': return my ? `Run your plan: ${ACT[e.k].name}.` : `${w}: ${ACT[e.k].name}.`;
       case 'dash': return (my ? 'Run' : w + ' run') + ` to ${car(e.to, e.roof)}.`;

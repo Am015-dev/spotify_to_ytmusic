@@ -93,3 +93,5 @@ body[data-mode=title] #desk:before{display:none}body[data-mode=title] #top,body[
 /* five and six seats: no room for "or more", so a plus says that bags are hidden */
 .many .seat b:has(.more)::after{content:'+'}
 @media(min-width:900px){.card:has(.hits>i) em{top:34px}}
+
+.seat .stink{position:absolute;right:-5px;bottom:-4px;width:20px;height:20px;display:grid;place-items:center;border-radius:50%;background:#2a2030;box-shadow:0 0 0 1.5px #b0ec54}.seat .stink svg{width:16px;height:16px}.seat .pic:has(.stink){overflow:visible}.seat .pic:has(.stink)>img:first-child{border-radius:50%}   /* a stink arrow in his cards */

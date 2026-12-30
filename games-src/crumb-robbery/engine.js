@@ -151,7 +151,7 @@
     return { opts, spared: L.length < all.length };
   }
   function ticket(G, L, why) { // all of them or none; a pile that is too small leaves the game
-    if (!L.length) return; if (G.tickets.length < L.length) { if (G.tickets.length) ev(G, 'noticket', { b: L, why: WHY.tickets }); return; }
+    if (!L.length) return; if (G.tickets.length < L.length) { if (G.tickets.length) ev(G, 'noticket', { all: L, why: WHY.tickets }); return; }
     for (const i of L) { hitBy(G, i, G.tickets.pop(), -1); ev(G, 'ticket', { b: i, why }); }
   }
   const hitBy = (G, i, c, by) => { G.b[i].hit++; if (!first(G, 'hit', i, c, by)) G.p[G.b[i].seat].deck.push(c); };

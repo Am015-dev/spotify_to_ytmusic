@@ -21,7 +21,7 @@
     for (const t of toks) { const b = G.b.find(b => b.loot.includes(t)); b.loot.splice(b.loot.indexOf(t), 1); G.train[G.tok[t].home].in.push(t); ev(G, 'cure', { b: G.b.indexOf(b), s: A.s, tok: t, car: G.tok[t].home }); }
   }
   const danger = (G, s) => Math.max(0, arrows(G, s) - mine(G, s).length);
-  N.npc({ id: 'x4', soon: true, fig: 'whiff', name: 'Whiff', about: 'Whiff runs itself. Whoever still has a stink arrow at the end cannot win.', says: '8 plan cards, 6 stink arrows and 6 perfumes', news: 'Whiff joins: wash off its stink arrows.',
+  N.npc({ id: 'x4', fig: 'whiff', name: 'Whiff', about: 'Whiff runs itself. Whoever still has a stink arrow at the end cannot win.', says: '8 plan cards, 6 stink arrows and 6 perfumes', news: 'Whiff joins: mind its stink arrows.',
     rules: 'Whiff is one more raccoon run by the game, and it can win. A stink arrow is a dead card, and whoever has one at the end cannot win. Every car hides a perfume: grab it. At the end of a round each perfume takes off one arrow and goes back to its car. Whiff never takes the Top Popper prize. Three corks on it stop its next plan.',
     text: { swoop: ['Swoop', 'Two cars towards most raccoons, on a roof four. Then one bag from everybody there.'], dive: ['Dive', 'One car towards most raccoons, on a roof two and then down. Then one bag from everybody there.'], climb: ['Climb', 'Up to the roof, or back inside.'], rob: ['Grab', 'One piece from its place: tin first, then cherry, bag, perfume.'], bow: ['Bow', 'One stink arrow for everybody in sight. Too few arrows for all: no shot.'] },
     cards: [['swoop', 2, 'dash'], ['dive', 2, 'dash'], ['climb', 1, 'climb'], ['rob', 2, 'grab'], ['bow', 1, 'pop']],

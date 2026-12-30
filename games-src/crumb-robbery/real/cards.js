@@ -1,7 +1,7 @@
 // The cards, portraits and loot pictures, taken from the live robbers (src/live.js) in one studio light: node real/cards.js [who,...]  -> film/art/cards/*.webp . Then build.py.
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), D = path.join(__dirname, '..'), OUT = path.join(D, 'film/art/cards');
 const shoot = async who => {
-  const N = 640, toy = ['sack', 'bag', 'cherry', 'tin', 'cork'].includes(who), cv = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }, black = cv(4, 4), o = [0, .84, 7], l = Math.hypot(.32, 7), z = [0, .32 / l, 7 / l], out = {};
+  const N = 640, toy = ['sack', 'bag', 'cherry', 'tin', 'cork', 'perfume', 'cracker', 'arrow', 'out'].includes(who), cv = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }, black = cv(4, 4), o = [0, .84, 7], l = Math.hypot(.32, 7), z = [0, .32 / l, 7 / l], out = {};
   black.getContext('2d').fillRect(0, 0, 4, 4);
   const e = []; for (let x = 0; x < 5; x++) for (let h = 0; h < 3; h++) e.push(.20, .22, .30, .34, .25, .17, .34, .33, .36, .13, .09, .06, .52, .45, .38, .05, .05, .07);
   const place = { e, see: Array(15).fill(0).map((v, i) => i % 3 === 2 ? .35 : 1) }, light = { lamps: [[-1.25, 2.25, .86, 5.2, 3.9, 2.6], [1.1, 1.7, 2.6, 4.2, 3.9, 3.6]] }; for (const k of ['r', 'i']) for (let c = 0; c < 2; c++) light[k + c] = place;
@@ -16,6 +16,6 @@ const shoot = async who => {
     if (toy) save('loot_' + who, 20, 20, 610, 220); else { save(who + '_' + p, 0, 0, N, 320); if (p === 'stand') save(who + '_face', who === 'toots' ? 128 : 160, who === 'hattie' ? 6 : 52, 318, 160); } }
   V.close(); return out;
 };
-(async () => { const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), ALL = process.argv[2] ? process.argv[2].split(',') : ['hattie', 'dumpling', 'sackville', 'toots', 'lank', 'pip', 'cat', 'bag', 'cherry', 'tin', 'cork'];
+(async () => { const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), ALL = process.argv[2] ? process.argv[2].split(',') : ['hattie', 'dumpling', 'sackville', 'toots', 'lank', 'pip', 'cat', 'whiff', 'fuse', 'bag', 'cherry', 'tin', 'cork', 'perfume', 'cracker', 'arrow', 'out'];
   const work = async L => { const p = await b.newPage(); p.on('pageerror', e => { console.log('ERROR', e.message); process.exit(1); }); await p.setContent('<body></body>'); await p.addScriptTag({ content: fs.readFileSync(path.join(D, 'src/live.js'), 'utf8') + ';window.LIVE=LIVE' }); for (const w of L) { const r = await p.evaluate(shoot, w); for (const n in r) fs.writeFileSync(path.join(OUT, n + '.webp'), Buffer.from(r[n].split(',')[1], 'base64')); } };
   await Promise.all([work(ALL.filter((w, i) => i % 2)), work(ALL.filter((w, i) => !(i % 2)))]); await b.close(); console.log(ALL.length, 'done'); })().catch(e => { console.log('STOPPED', e.message.slice(0, 900)); process.exit(1); });

@@ -4,10 +4,10 @@ const SHOW = (() => {
   function from(G) {
     const V = { cars: G.train.map(c => c.id), kind: {}, spot: {}, him: undefined, insp: G.insp, round: Math.min(4, G.round), step: G.step, tickets: G.tickets.length }; G.tok.forEach((t, i) => V.kind[i] = t.k);
     G.train.forEach((c, i) => { c.in.forEach(t => V.spot[t] = [i, false]); c.on.forEach(t => V.spot[t] = [i, true]); }); if (G.spare !== null) V.spot[G.spare] = 'side';
-    V.b = G.b.map(b => { const n = { bag: 0, cherry: 0, tin: 0, sack: 0 }; b.loot.forEach(t => n[G.tok[t].k]++); return { who: b.who, seat: b.seat, car: b.car, roof: b.roof, n, corks: b.corks.length, hit: b.hit, tip: b.tip || 0, sum: b.loot.reduce((a, t) => a + G.tok[t].v, 0) + (b.tip || 0) }; });
-    V.stack = G.stack.map((x, i) => ({ ...x, k: G.c[x.c].k, b: G.c[x.c].b, seen: !x.down || i < G.step || (G.ask && i === G.step) })); X2.from(G, V); return V;
+    V.b = G.b.map(b => { const n = { bag: 0, cherry: 0, tin: 0, sack: 0, perfume: 0, out: 0, arrow: 0 }; b.loot.forEach(t => n[G.tok[t].k]++); return { who: b.who, seat: b.seat, car: b.car, roof: b.roof, n, corks: b.corks.length, hit: b.hit, tip: b.tip || 0, sum: b.loot.reduce((a, t) => a + G.tok[t].v, 0) + (b.tip || 0) }; });
+    V.stack = G.stack.map((x, i) => ({ ...x, k: G.c[x.c].k, b: G.c[x.c].b, seen: !x.down || i < G.step || (G.ask && i === G.step) })); X2.from(G, V); PACK.from(G, V); return V;
   }
-  function apply(V, e, G) { plain(V, e, G); X2.apply(V, e, G); }
+  function apply(V, e, G) { plain(V, e, G); X2.apply(V, e, G); PACK.apply(V, e, G); }
   function plain(V, e, G) {
     const b = V.b[e.b], x = V.b[e.at];
     switch (e.e) {

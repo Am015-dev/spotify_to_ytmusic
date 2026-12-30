@@ -72,8 +72,8 @@ Things and rules: how many are in with the published number and function. A box 
 | crumb-robbery | First extra box | 0 of 9 | 0 of 0 | 0 | 0 | 9 | 0 | not started |
 | crumb-robbery | The Inspector Plays | 14 of 15 | 24 of 25 | 0 | 1 | 0 | 1 | incomplete |
 | crumb-robbery | Velvet, the charmer | 2 of 2 | 10 of 10 | 0 | 0 | 0 | 0 | complete |
-| crumb-robbery | Run by the game: the archer | 0 of 3 | 0 of 1 | 0 | 0 | 4 | 0 | not started |
-| crumb-robbery | Run by the game: the dynamiter | 0 of 3 | 0 of 1 | 0 | 0 | 4 | 0 | not started |
+| crumb-robbery | Whiff, the archer | 3 of 3 | 12 of 12 | 0 | 0 | 0 | 0 | complete |
+| crumb-robbery | Fuse, the firecracker | 3 of 3 | 11 of 11 | 0 | 0 | 0 | 0 | complete |
 | crumb-robbery | Run by the game: the gambler | 0 of 5 | 0 of 1 | 0 | 0 | 6 | 0 | not started |
 | crumb-robbery | Run by the game: the hunter of the case | 0 of 2 | 0 of 1 | 0 | 0 | 3 | 0 | not started |
 | crumb-robbery | Run by the game: the outlaw | 0 of 3 | 0 of 1 | 0 | 0 | 4 | 0 | not started |
