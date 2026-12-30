@@ -12,7 +12,7 @@
      "published": 1,
      "ours": 1,
      "state": "in",
-     "source": "BOOK"
+     "source": "BOOK, PHOTO"
     },
     {
      "what": "Track spaces",
@@ -171,6 +171,351 @@
      "state": "in",
      "source": "BOOK",
      "test": "rules-test.js: a tie is shared"
+    },
+    {
+     "rule": "Stacks start in any order; which waffle is placed first is a free choice",
+     "state": "in",
+     "test": "rules-test.js: start stacks come in any order",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The youngest starts (on the screen: by lot, the page knows no ages)",
+     "state": "in",
+     "test": "rules-test.js: set-up for 3 to 8",
+     "source": "BOOK"
+    },
+    {
+     "rule": "One action a turn, then the next seat",
+     "state": "in",
+     "test": "rules-test.js: one action, then the next seat",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Any number of tickets, one colour too",
+     "state": "in",
+     "test": "rules-test.js: one seat may hold several tickets, one colour too",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Coins lie open; nobody falls under 0",
+     "state": "in",
+     "test": "rules-test.js: nobody falls under 0",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A finish card stays where it was laid; its colour is secret",
+     "state": "in",
+     "test": "rules-test.js: a finish card is played once, for good, and its colour stays secret",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A crumbs napkin puts the group underneath, waffles the other way round",
+     "state": "in",
+     "test": "rules-test.js: a waffle booed by crumbs goes underneath, one slice back the other way",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The leg is added up, then paid; debt forgiven on the sum",
+     "state": "in",
+     "test": "rules-test.js: a debt at the leg count is forgiven on the sum, a later napkin coin is kept",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Finish cards are paid card by card, first pile then last",
+     "state": "in",
+     "test": "rules-test.js: cards are paid one by one: a debt is forgiven before a win",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x1",
+   "name": "The camera",
+   "year": 2015,
+   "switch": "on by default",
+   "items": [
+    {
+     "what": "Camera",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "pic": {
+      "kind": "card"
+     }
+    },
+    {
+     "what": "Photographer tile (our mark: the owner's face under the camera)",
+     "published": 1,
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Turn actions",
+     "change": "a new action: take the camera and set it on an empty slice",
+     "kind": "adds",
+     "state": "in",
+     "test": "rules-test.js: camera: only on an empty slice, no napkin there afterwards",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Who may set it",
+     "change": "nobody else while it is held; the holder may move it with a later action",
+     "kind": "adds",
+     "state": "in",
+     "test": "rules-test.js: camera: nobody else may take it, the holder may move it",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A group ends its run on the slice",
+     "change": "1 coin for each pancake of the group that ran, at once; the camera goes back",
+     "kind": "adds",
+     "state": "in",
+     "test": "rules-test.js: camera: 1 coin for each pancake of the group that stops there, then it goes back",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Running over the slice",
+     "change": "nothing",
+     "kind": "adds",
+     "state": "in",
+     "test": "rules-test.js: camera: running past it gives nothing",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Napkin places",
+     "change": "no napkin on the camera's slice",
+     "kind": "exception",
+     "state": "in",
+     "test": "rules-test.js: camera: only on an empty slice, no napkin there afterwards",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Waffles (the box was made for the older edition without them)",
+     "change": "ours: waffles are not counted; a waffle alone leaves the camera where it is",
+     "kind": "combination",
+     "state": "in",
+     "test": "rules-test.js: camera: the slice a napkin pushes to counts, waffles are not counted",
+     "source": "BOOK"
+    },
+    {
+     "rule": "End of a leg",
+     "change": "the camera goes back",
+     "kind": "adds",
+     "state": "in",
+     "test": "rules-test.js: camera: back to the box when the leg ends",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x2",
+   "name": "Bets on a place",
+   "year": 2015,
+   "switch": "on by default",
+   "items": [
+    {
+     "what": "Place tiles 2nd to 5th",
+     "published": 4,
+     "ours": 4,
+     "state": "in",
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
+    },
+    {
+     "what": "Extra lowest ticket, one a pancake (the newer edition has it in the base box already)",
+     "published": 5,
+     "ours": 5,
+     "state": "in",
+     "source": "BOOK",
+     "pic": {
+      "kind": "none"
+     }
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Turn actions",
+     "change": "a new action: take a place tile and cover a ticket you own, or the lowest ticket of a pile",
+     "kind": "adds",
+     "state": "in",
+     "test": "rules-test.js: place bet: a tile covers a ticket I hold, or takes the lowest of a pile",
+     "source": "BOOK"
+    },
+    {
+     "rule": "One of each tile a leg, one tile on a ticket, it stays on",
+     "change": "adds",
+     "kind": "adds",
+     "state": "in",
+     "test": "rules-test.js: place bet: each tile once a leg, one tile on a ticket",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Ticket piles",
+     "change": "a ticket taken from below leaves the pile one shorter",
+     "kind": "replaces",
+     "state": "in",
+     "test": "rules-test.js: place bet: the pile is shorter from below",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Leg count",
+     "change": "a covered ticket pays 3 on the exact place, else costs 1; all tiles go back",
+     "kind": "replaces",
+     "state": "in",
+     "test": "rules-test.js: place bet: 3 on the exact place, else minus 1; all goes back",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Partners",
+     "change": "a partner's covered ticket may be copied",
+     "kind": "combination",
+     "state": "in",
+     "test": "rules-test.js: place bet: a partner may copy it",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x3",
+   "name": "The longer track",
+   "year": 2015,
+   "switch": "not offered",
+   "items": [
+    {
+     "what": "Board piece of 4 more slices",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK",
+     "note": "the painted table holds 16 slices; needs new table pictures"
+    },
+    {
+     "what": "Second dice for the pancakes (1 and 2, three times)",
+     "published": 5,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK",
+     "note": "with the longer track"
+    },
+    {
+     "what": "Stand for the second dice",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK",
+     "note": "with the longer track"
+    },
+    {
+     "what": "Sixth shake coin",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK",
+     "note": "with the longer track"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Legs",
+     "change": "the pancake in last place gets a second die each leg",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Extra move (optional)",
+     "change": "after the turn, give back a shake coin to add a second die",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x4",
+   "name": "Two more seats and copy partners",
+   "year": 2015,
+   "switch": "not offered",
+   "items": [
+    {
+     "what": "Two more seats: finish cards",
+     "published": 10,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK",
+     "note": "9 and 10 seats need all four parts, the longer track too"
+    },
+    {
+     "what": "Two more seats: napkins",
+     "published": 2,
+     "ours": 0,
+     "state": "missing",
+     "source": "BOOK",
+     "note": "with 9 and 10 seats"
+    },
+    {
+     "what": "Partner cards",
+     "published": 10,
+     "ours": 8,
+     "state": "part",
+     "source": "BOOK",
+     "note": "8 as in the base box; the 2 more come with 9 and 10 seats"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "9 and 10 seats",
+     "change": "play all four parts together",
+     "kind": "adds",
+     "state": "missing",
+     "test": "",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Partners",
+     "change": "the same as the newer base box from 6 seats, plus copying a place bet",
+     "kind": "combination",
+     "state": "in",
+     "test": "rules-test.js: place bet: a partner may copy it",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x5",
+   "name": "The stray (small promo, black figure)",
+   "year": 2015,
+   "switch": "not offered",
+   "items": [
+    {
+     "what": "Black stray figure",
+     "published": 1,
+     "ours": 0,
+     "state": "missing",
+     "source": "FORUM",
+     "note": "promo sheet not read in full; known from shop text only: set each leg on a free slice, a group ending there stands side by side"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Three variants on the promo sheet",
+     "change": "unknown",
+     "kind": "adds",
+     "state": "not public",
+     "test": "",
+     "source": "FORUM",
+     "note": "searched in English and German (shop, database and forum pages): full text not found"
     }
    ]
   }

@@ -18,6 +18,13 @@
     setup: function () { base({ hand: [N(2, 'red'), N(5, 'red'), N(4, 'red')] }); },
     checks: [{ kind: 'visible', sel: '.plaque.up', name: 'Up row' }, { kind: 'visible', sel: '.plaque.river', name: 'River' }, { kind: 'visible', sel: '.starboard', name: 'Star board' },
       { kind: 'visible', sel: '.eternal.sleep', name: 'a Sleeper asleep' }, { kind: 'text', sel: '.line', re: /tap a card/i, name: 'one line' },
+      { kind: 'fn', name: 'small labels at 4.5:1 or more', fn: function () {
+        var rgb = function (s) { return (s.match(/[\d.]+/g) || []).map(Number); }, L = function (c) { return [.2126, .7152, .0722].reduce(function (t, k, i) { var v = c[i] / 255; return t + k * (v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4)); }, 0); };
+        var bad = [].filter.call(document.querySelectorAll('#bd .ptag, #bd .plbl'), function (e) {
+          var op = 1, bg, a, c; for (a = e; a; a = a.parentElement) { var cs = getComputedStyle(a); op *= +cs.opacity; c = rgb(cs.backgroundColor); if (!bg && (c.length === 3 || c[3] > .8)) bg = c; }
+          if (!bg || !e.textContent.trim()) return false; var fg = rgb(getComputedStyle(e).color), m = [0, 1, 2].map(function (i) { return fg[i] * op + bg[i] * (1 - op); }), x = L(m), y = L(bg);
+          return (Math.max(x, y) + .05) / (Math.min(x, y) + .05) < 4.5; }).map(function (e) { return e.textContent; });
+        return !bad.length || 'faint: ' + bad.join(', '); } },
       { kind: 'tap', sel: '[data-hand]', name: 'lift a card', state: function () { return document.querySelectorAll('.tgt').length; }, expect: function (a, b) { return b > a || 'no glow'; } }] });
 
   GXS.add({ id: 'ed-hint', name: 'Hint', ask: 'Does the bulb point at one card and say why?', when: ready,

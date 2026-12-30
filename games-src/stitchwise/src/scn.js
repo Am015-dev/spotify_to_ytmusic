@@ -13,6 +13,10 @@
       { kind: 'fn', name: 'quilt cells are at least 24 px', fn: function () { var c = document.querySelector('.qc'); var w = c.getBoundingClientRect().width; return w >= 24 || 'cell ' + w; } },
       { kind: 'eq', name: 'buttons', a: function () { return +document.querySelector('.nb[data-seat="0"]').textContent; }, b: function () { return G.btn[0]; } }],
     mut: [{ name: 'buttons off by one', js: 'G.btn[0]+=1' }] });
+  GXS.add({ id: 'sw-poor', name: 'Patches I cannot pay for', ask: 'Can you see all 3 patches, and how much you lack?', seed: 11, sizes: 'phone', when: booted,
+    setup: function () { game(); G.btn[0] = 0; render(); },
+    checks: [{ kind: 'fn', name: 'no label lies on a patch picture', fn: function () { var bad = [].filter.call(document.querySelectorAll('#offers .offer.cant'), function (o) { var a = getComputedStyle(o, '::after'); if (a.display === 'none' || a.content === 'none') return false; var r = o.getBoundingClientRect(), s = o.querySelector('.shape').getBoundingClientRect(), y = r.top + o.clientTop + parseFloat(a.top); return y < s.bottom - 1 && y + parseFloat(a.height) > s.top + 1; }).length; return !bad || bad + ' pictures covered'; } },
+      { kind: 'fn', name: 'each card says what is missing, inside the card', fn: function () { var n = [].filter.call(document.querySelectorAll('#offers .offer.cant'), function (o) { var t = o.querySelector('.oc small'), r = o.getBoundingClientRect(); return /need \d+/.test(t.textContent) && t.getBoundingClientRect().right <= r.right + 0.5; }).length; return n === 3 || n + ' of 3'; } }] });
   GXS.add({ id: 'sw-mid', name: 'Middle of a game, 8 patches on my quilt', ask: 'Can you read every patch on both quilts?', seed: 5, when: booted,
     setup: function () { game({ seed: 5, setup: function (g) { g.btn[0] += 6; var n = 0; while (!g.over && g.owned[0].length < 8 && n++ < 80) swApply(g, aiMove(g, 'hard', swRng(5 + n))); while (!g.over && (g.pend || swWho(g) !== 0) && n++ < 120) swApply(g, aiMove(g, 'hard', swRng(5 + n))); } }); },
     checks: [{ kind: 'fn', name: 'eight patches lie on my quilt', fn: function () { return G.owned[0].length >= 8 || 'patches ' + G.owned[0].length; } }, { kind: 'visible', sel: '#quilt .qc.f', name: 'a patch' }] });
@@ -42,7 +46,8 @@
     mut: [{ name: 'winner flips', js: 'swWinner=function(){return 1}' }] });
   GXS.add({ id: 'sw-ribbon', name: 'Small ribbon: four patches to choose from', ask: 'Can you choose from 4 patches?', seed: 11, when: booted,
     setup: function () { game({ setup: function (g) { g.five = 0; g.btn[0] = 20; } }); },
-    checks: [{ kind: 'fn', name: 'four patches for sale', fn: function () { var n = document.querySelectorAll('#offers .offer.can').length; return n === 4 || 'lit ' + n; } }, { kind: 'visible', sel: '.pstrip[data-seat="0"] .xrib', name: 'the ribbon at my name' }] });
+    checks: [{ kind: 'fn', name: 'four patches for sale', fn: function () { var n = document.querySelectorAll('#offers .offer.can').length; return n === 4 || 'lit ' + n; } }, { kind: 'visible', sel: '.pstrip[data-seat="0"] .xrib', name: 'the ribbon at my name' },
+      { kind: 'fn', name: 'no patch picture lies under its numbers', fn: function () { if (!document.documentElement.classList.contains('ph')) return true; var bad = [].filter.call(document.querySelectorAll('#offers .offer'), function (o) { return o.querySelector('.shape canvas').getBoundingClientRect().bottom > o.querySelector('.of').getBoundingClientRect().top + 2; }).length; return !bad || bad + ' under'; } }] });
   GXS.add({ id: 'sw-paper', name: 'Paper rival plays a card', ask: 'Tap Advance. What did Paper Pat do, and why?', seed: 11, when: booted,
     setup: function () { XT.on.solo = true; XT.on.lvl = 3; try { game({ setup: function (g) { g.btn[0] = 9; } }); } finally { XT.on.solo = false; XT.on.lvl = 1; } },
     checks: [{ kind: 'play', name: 'its card is played', snap: function () { return { p: G.pos[1], c: G.solo.disc.length }; }, steps: [{ sel: '[data-a=adv]' }], idle: function () { return G.pos[1] > 0 && !!document.querySelector('.xcard .xrule'); }, verify: function (a, b) { return b.p > a.p && b.c > a.c || 'no card played'; } }] });
