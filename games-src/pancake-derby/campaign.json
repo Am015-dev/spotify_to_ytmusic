@@ -1,0 +1,1692 @@
+{
+ "game": "pancake-derby",
+ "title": "The Golden Pancake",
+ "journey": true,
+ "version": 1,
+ "cast": {
+  "you": {
+   "name": "You",
+   "emoji": ""
+  },
+  "gus": {
+   "name": "Gus",
+   "emoji": ""
+  },
+  "theo": {
+   "name": "Theo",
+   "emoji": ""
+  },
+  "mim": {
+   "name": "Mim",
+   "emoji": ""
+  },
+  "dot": {
+   "name": "Dot",
+   "emoji": ""
+  },
+  "baz": {
+   "name": "Baz",
+   "emoji": ""
+  },
+  "nell": {
+   "name": "Nell",
+   "emoji": ""
+  },
+  "ivy": {
+   "name": "Ivy",
+   "emoji": ""
+  }
+ },
+ "acts": [
+  {
+   "act": 1,
+   "title": "The Breakfast Table",
+   "blurb": "The base game, one thing at a time."
+  },
+  {
+   "act": 2,
+   "title": "The Kitchen",
+   "blurb": "Napkins, more players, goals that ask for care."
+  },
+  {
+   "act": 3,
+   "title": "The Market",
+   "blurb": "Partners, the camera, place bets."
+  },
+  {
+   "act": 4,
+   "title": "The Night Fair",
+   "blurb": "Full tables, starts from the back, and Ivy."
+  }
+ ],
+ "twists": [],
+ "chapters": [
+  {
+   "id": "c1",
+   "act": 1,
+   "title": "An Empty Plate",
+   "boss": false,
+   "stop": {
+    "line": "The prize of the derby is gone. Under its glass bell lies one golden drop.",
+    "new": "Tickets: bet who leads when the leg ends. Early ones pay more.",
+    "after": "Theo finds a second golden drop, right beside the track."
+   },
+   "opponent": {
+    "name": "Theo",
+    "emoji": "",
+    "cast": "theo",
+    "personality": "Bets on whoever has the nicest colour.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "seats": 3,
+    "n": 3,
+    "photo": false,
+    "places": false,
+    "noise": {
+     "easy": 6.6,
+     "medium": 4.2,
+     "hard": 3.3
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "text": "Have the most coins.",
+    "top": 1
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Have the most coins.",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "30 coins",
+     "test": {
+      "k": "coins",
+      "op": ">=",
+      "v": 30
+     }
+    },
+    {
+     "text": "At most 4 wrong tickets",
+     "test": {
+      "k": "wrong",
+      "op": "<=",
+      "v": 4
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {
+     "noise": {
+      "easy": 11.6,
+      "medium": 6.6,
+      "hard": 4.2
+     }
+    },
+    "maxStars": 2,
+    "text": "Every rival judges the race worse."
+   },
+   "unlock": [
+    {
+     "type": "table",
+     "id": "dish-0",
+     "text": "A stack of pancakes"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "act": 1,
+   "title": "Two Legs Are Enough",
+   "boss": false,
+   "stop": {
+    "line": "Mim has to catch a bus. So this race is a short one.",
+    "new": "Shaking the cup pays 1 coin, and shows news to everybody.",
+    "after": "The bus was for eggs only. Mim is on it now."
+   },
+   "opponent": {
+    "name": "Mim",
+    "emoji": "",
+    "cast": "mim",
+    "personality": "Counts everything twice.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "seats": 3,
+    "n": 3,
+    "photo": false,
+    "places": false,
+    "noise": {
+     "easy": 14,
+     "medium": 6.6,
+     "hard": 4.3
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "text": "Have the most coins after two legs.",
+    "top": 1,
+    "legs": 2
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Have the most coins after two legs.",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "13 coins",
+     "test": {
+      "k": "coins",
+      "op": ">=",
+      "v": 13
+     }
+    },
+    {
+     "text": "At most 1 wrong ticket",
+     "test": {
+      "k": "wrong",
+      "op": "<=",
+      "v": 1
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {
+     "noise": {
+      "easy": 14,
+      "medium": 14,
+      "hard": 6.6
+     }
+    },
+    "maxStars": 2,
+    "text": "Every rival judges the race worse."
+   },
+   "unlock": [
+    {
+     "type": "table",
+     "id": "dish-1",
+     "text": "A cup of cocoa"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "act": 1,
+   "title": "Free Ride",
+   "boss": false,
+   "stop": {
+    "line": "Gus guarded the prize all night. Gus also slept very well.",
+    "new": "Riders: who lies on top is carried, and counts as ahead.",
+    "after": "Gus writes \"drops\" on a list and eats the list."
+   },
+   "opponent": {
+    "name": "Gus",
+    "emoji": "",
+    "cast": "gus",
+    "personality": "Bets with a full mouth.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "seats": 4,
+    "n": 4,
+    "photo": false,
+    "places": false,
+    "noise": {
+     "easy": 5.4,
+     "medium": 3.2,
+     "hard": 2.3
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "text": "Be 1st or 2nd in coins.",
+    "top": 2
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Be 1st or 2nd in coins.",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Most coins of all",
+     "test": {
+      "k": "place",
+      "op": "<=",
+      "v": 1
+     }
+    },
+    {
+     "text": "34 coins",
+     "test": {
+      "k": "coins",
+      "op": ">=",
+      "v": 34
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {
+     "noise": {
+      "easy": 9.6,
+      "medium": 5.4,
+      "hard": 3.2
+     }
+    },
+    "maxStars": 2,
+    "text": "Every rival judges the race worse."
+   },
+   "unlock": [
+    {
+     "type": "table",
+     "id": "dish-2",
+     "text": "A jar of strawberry jam"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "act": 1,
+   "title": "Two Stubborn Waffles",
+   "boss": false,
+   "stop": {
+    "line": "The waffles always run home. Nobody ever told them where that is.",
+    "new": "Waffles run back, and take their riders along.",
+    "after": "A golden drop leads over the edge of the table."
+   },
+   "opponent": {
+    "name": "Theo",
+    "emoji": "",
+    "cast": "theo",
+    "personality": "Bets on whoever has the nicest colour.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "seats": 4,
+    "n": 4,
+    "photo": false,
+    "places": false,
+    "noise": {
+     "easy": 8.2,
+     "medium": 5.2,
+     "hard": 3.8
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "text": "Have the most coins.",
+    "top": 1
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Have the most coins.",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "34 coins",
+     "test": {
+      "k": "coins",
+      "op": ">=",
+      "v": 34
+     }
+    },
+    {
+     "text": "At most 4 wrong tickets",
+     "test": {
+      "k": "wrong",
+      "op": "<=",
+      "v": 4
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {
+     "noise": {
+      "easy": 14,
+      "medium": 8.2,
+      "hard": 5.2
+     }
+    },
+    "maxStars": 2,
+    "text": "Every rival judges the race worse."
+   },
+   "unlock": [
+    {
+     "type": "table",
+     "id": "dish-3",
+     "text": "A rack of toast"
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "act": 1,
+   "title": "Dot Counts to One",
+   "boss": true,
+   "stop": {
+    "line": "Dot looks at the front, and only at the front.",
+    "new": "Boss: Dot always takes the ticket of the leader. Take it first, or bet on who will catch up.",
+    "after": "Dot counts again. It is still one drop, but further away."
+   },
+   "opponent": {
+    "name": "Dot",
+    "emoji": "",
+    "cast": "dot",
+    "personality": "Always bets on who is in front.",
+    "aiLevel": "normal",
+    "taunt": "The front is the front. You should have looked.",
+    "praise": "You bet on number three? There is a number three?"
+   },
+   "setup": {
+    "seats": 4,
+    "n": 4,
+    "photo": false,
+    "places": false,
+    "noise": {
+     "easy": 12.5,
+     "medium": 5.1,
+     "hard": 2.6
+    },
+    "habit": "leader"
+   },
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "text": "Be 1st or 2nd, and ahead of Dot.",
+    "top": 2,
+    "foe": true
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Be 1st or 2nd, and ahead of Dot.",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Most coins of all",
+     "test": {
+      "k": "place",
+      "op": "<=",
+      "v": 1
+     }
+    },
+    {
+     "text": "34 coins",
+     "test": {
+      "k": "coins",
+      "op": ">=",
+      "v": 34
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {
+     "noise": {
+      "easy": 14,
+      "medium": 12.5,
+      "hard": 5.1
+     }
+    },
+    "maxStars": 2,
+    "text": "Every rival judges the race worse."
+   },
+   "unlock": [
+    {
+     "type": "table",
+     "id": "dish-4",
+     "text": "A pot of honey"
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "act": 2,
+   "title": "Syrup or Crumbs",
+   "boss": false,
+   "stop": {
+    "line": "The kitchen floor is sticky. That may be a clue, or it may be Tuesday.",
+    "new": "Your napkin: 1 coin for every stop on it. Syrup pushes on, crumbs pull back.",
+    "after": "Mim has counted the sticky steps: small ones, two by two."
+   },
+   "opponent": {
+    "name": "Mim",
+    "emoji": "",
+    "cast": "mim",
+    "personality": "Counts everything twice.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "seats": 4,
+    "n": 4,
+    "photo": false,
+    "places": false,
+    "noise": {
+     "easy": 11.6,
+     "medium": 7,
+     "hard": 4.7
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "text": "Earn 2 coins with your napkin, and be 1st or 2nd.",
+    "top": 2,
+    "nap": 2
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Earn 2 coins with your napkin, and be 1st or 2nd.",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "4 coins from the napkin",
+     "test": {
+      "k": "nap",
+      "op": ">=",
+      "v": 4
+     }
+    },
+    {
+     "text": "Most coins of all",
+     "test": {
+      "k": "place",
+      "op": "<=",
+      "v": 1
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {
+     "noise": {
+      "easy": 14,
+      "medium": 11.6,
+      "hard": 7
+     }
+    },
+    "maxStars": 2,
+    "text": "Every rival judges the race worse."
+   },
+   "unlock": [
+    {
+     "type": "table",
+     "id": "dish-5",
+     "text": "A boiled egg"
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "act": 2,
+   "title": "Five at the Stove",
+   "boss": false,
+   "stop": {
+    "line": "Somebody has moved the big pot. Behind it, more gold.",
+    "new": "Five players: the good tickets go fast.",
+    "after": "Theo burned nothing today. That is a record."
+   },
+   "opponent": {
+    "name": "Theo",
+    "emoji": "",
+    "cast": "theo",
+    "personality": "Bets on whoever has the nicest colour.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "seats": 5,
+    "n": 5,
+    "photo": false,
+    "places": false,
+    "noise": {
+     "easy": 4.3,
+     "medium": 3.3,
+     "hard": 2.6
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "text": "Be 1st or 2nd in coins.",
+    "top": 2
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Be 1st or 2nd in coins.",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Most coins of all",
+     "test": {
+      "k": "place",
+      "op": "<=",
+      "v": 1
+     }
+    },
+    {
+     "text": "32 coins",
+     "test": {
+      "k": "coins",
+      "op": ">=",
+      "v": 32
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {
+     "noise": {
+      "easy": 7.9,
+      "medium": 4.3,
+      "hard": 3.3
+     }
+    },
+    "maxStars": 2,
+    "text": "Every rival judges the race worse."
+   },
+   "unlock": [
+    {
+     "type": "table",
+     "id": "dish-6",
+     "text": "The good butter"
+    }
+   ]
+  },
+  {
+   "id": "c8",
+   "act": 2,
+   "title": "Clean Hands",
+   "boss": false,
+   "stop": {
+    "line": "Mind the white cloth. Dot has just ironed it.",
+    "new": "A wrong ticket is one that costs you a coin. Bet late when you are not sure.",
+    "after": "The cloth stays white, except for one small golden footprint."
+   },
+   "opponent": {
+    "name": "Dot",
+    "emoji": "",
+    "cast": "dot",
+    "personality": "Always bets on who is in front.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "seats": 4,
+    "n": 4,
+    "photo": false,
+    "places": false,
+    "noise": {
+     "easy": 5.8,
+     "medium": 3.9,
+     "hard": 2.7
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "text": "At most 3 wrong tickets, and be 1st or 2nd.",
+    "top": 2,
+    "wrong": 3
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "At most 3 wrong tickets, and be 1st or 2nd.",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "At most 1 wrong ticket",
+     "test": {
+      "k": "wrong",
+      "op": "<=",
+      "v": 1
+     }
+    },
+    {
+     "text": "Most coins of all",
+     "test": {
+      "k": "place",
+      "op": "<=",
+      "v": 1
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {
+     "noise": {
+      "easy": 10.3,
+      "medium": 5.8,
+      "hard": 3.9
+     }
+    },
+    "maxStars": 2,
+    "text": "Every rival judges the race worse."
+   },
+   "unlock": [
+    {
+     "type": "table",
+     "id": "dish-7",
+     "text": "A bowl of batter"
+    }
+   ]
+  },
+  {
+   "id": "c9",
+   "act": 2,
+   "title": "Late for Breakfast",
+   "boss": false,
+   "stop": {
+    "line": "The others began to earn while you were looking under the stove.",
+    "new": "Start from behind: your rivals have 8 coins, you have 3.",
+    "after": "Gus says a footprint could be anybody. Gus says it very fast."
+   },
+   "opponent": {
+    "name": "Gus",
+    "emoji": "",
+    "cast": "gus",
+    "personality": "Bets with a full mouth.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "seats": 4,
+    "n": 4,
+    "photo": false,
+    "places": false,
+    "noise": {
+     "easy": 4.9,
+     "medium": 3.5,
+     "hard": 2.6
+    },
+    "coins": [
+     3,
+     8
+    ]
+   },
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "text": "Be 1st or 2nd in coins.",
+    "top": 2
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Be 1st or 2nd in coins.",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Most coins of all",
+     "test": {
+      "k": "place",
+      "op": "<=",
+      "v": 1
+     }
+    },
+    {
+     "text": "34 coins",
+     "test": {
+      "k": "coins",
+      "op": ">=",
+      "v": 34
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {
+     "noise": {
+      "easy": 8.8,
+      "medium": 4.9,
+      "hard": 3.5
+     }
+    },
+    "maxStars": 2,
+    "text": "Every rival judges the race worse."
+   },
+   "unlock": [
+    {
+     "type": "table",
+     "id": "dish-8",
+     "text": "A red kettle"
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "act": 2,
+   "title": "Crumbs Everywhere",
+   "boss": true,
+   "stop": {
+    "line": "Baz cooks alone, eats alone and sweeps never.",
+    "new": "Boss: Baz keeps crumbs in front of the leader. Bet on the one behind.",
+    "after": "Baz looks at the glass bell for a long time. Then Baz stops shouting."
+   },
+   "opponent": {
+    "name": "Baz",
+    "emoji": "",
+    "cast": "baz",
+    "personality": "Puts crumbs in front of the leader.",
+    "aiLevel": "normal",
+    "taunt": "Crumbs. Always crumbs.",
+    "praise": "You swept past me. Nobody sweeps in my kitchen."
+   },
+   "setup": {
+    "seats": 5,
+    "n": 5,
+    "photo": false,
+    "places": false,
+    "noise": {
+     "easy": 7.2,
+     "medium": 4.4,
+     "hard": 2.8
+    },
+    "habit": "crumbs"
+   },
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "text": "Have the most coins.",
+    "top": 1
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Have the most coins.",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "34 coins",
+     "test": {
+      "k": "coins",
+      "op": ">=",
+      "v": 34
+     }
+    },
+    {
+     "text": "3 coins from the napkin",
+     "test": {
+      "k": "nap",
+      "op": ">=",
+      "v": 3
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {
+     "noise": {
+      "easy": 12.5,
+      "medium": 7.2,
+      "hard": 4.4
+     }
+    },
+    "maxStars": 2,
+    "text": "Every rival judges the race worse."
+   },
+   "unlock": [
+    {
+     "type": "table",
+     "id": "dish-9",
+     "text": "Baz's own pan"
+    }
+   ]
+  },
+  {
+   "id": "c11",
+   "act": 3,
+   "title": "Half of Yours",
+   "boss": false,
+   "stop": {
+    "line": "At the market you never carry a basket alone.",
+    "new": "Partners: from six players on, two may share a leg. Each gets the other's best bet.",
+    "after": "Mim shares a bun with you. Mim has never done that before."
+   },
+   "opponent": {
+    "name": "Mim",
+    "emoji": "",
+    "cast": "mim",
+    "personality": "Counts everything twice.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "seats": 6,
+    "n": 6,
+    "photo": false,
+    "places": false,
+    "noise": {
+     "easy": 5.4,
+     "medium": 3.3,
+     "hard": 2.2
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "text": "Be 1st or 2nd in coins.",
+    "top": 2
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Be 1st or 2nd in coins.",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Most coins of all",
+     "test": {
+      "k": "place",
+      "op": "<=",
+      "v": 1
+     }
+    },
+    {
+     "text": "36 coins",
+     "test": {
+      "k": "coins",
+      "op": ">=",
+      "v": 36
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {
+     "noise": {
+      "easy": 9.6,
+      "medium": 5.4,
+      "hard": 3.3
+     }
+    },
+    "maxStars": 2,
+    "text": "Every rival judges the race worse."
+   },
+   "unlock": [
+    {
+     "type": "table",
+     "id": "dish-10",
+     "text": "A bowl of fruit"
+    }
+   ]
+  },
+  {
+   "id": "c12",
+   "act": 3,
+   "title": "Say Cheese",
+   "boss": false,
+   "stop": {
+    "line": "Theo has bought a camera, and would like to find out what it is.",
+    "new": "The camera: set it on an empty slice. Who ends a run there pays you 1 coin a pancake.",
+    "after": "In every photo: a yellow spot, just leaving."
+   },
+   "opponent": {
+    "name": "Theo",
+    "emoji": "",
+    "cast": "theo",
+    "personality": "Bets on whoever has the nicest colour.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "seats": 5,
+    "n": 5,
+    "photo": true,
+    "places": false,
+    "noise": {
+     "easy": 14,
+     "medium": 9.4,
+     "hard": 3.7
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "text": "Earn 2 coins with the camera, and be 1st or 2nd.",
+    "top": 2,
+    "cam": 2
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Earn 2 coins with the camera, and be 1st or 2nd.",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "4 coins from the camera",
+     "test": {
+      "k": "cam",
+      "op": ">=",
+      "v": 4
+     }
+    },
+    {
+     "text": "Most coins of all",
+     "test": {
+      "k": "place",
+      "op": "<=",
+      "v": 1
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {
+     "noise": {
+      "easy": 14,
+      "medium": 14,
+      "hard": 9.4
+     }
+    },
+    "maxStars": 2,
+    "text": "Every rival judges the race worse."
+   },
+   "unlock": [
+    {
+     "type": "table",
+     "id": "dish-11",
+     "text": "A whole cheese"
+    }
+   ]
+  },
+  {
+   "id": "c13",
+   "act": 3,
+   "title": "Not First, Not Last",
+   "boss": false,
+   "stop": {
+    "line": "Dot has made a discovery: behind the first there are four more.",
+    "new": "Place bets: bet who ends 2nd to 5th. Right pays 3.",
+    "after": "Dot now looks at all five. It takes a while."
+   },
+   "opponent": {
+    "name": "Dot",
+    "emoji": "",
+    "cast": "dot",
+    "personality": "Always bets on who is in front.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "seats": 4,
+    "n": 4,
+    "photo": false,
+    "places": true,
+    "noise": {
+     "easy": 5.2,
+     "medium": 3.2,
+     "hard": 2
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "text": "Have the most coins.",
+    "top": 1
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Have the most coins.",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "42 coins",
+     "test": {
+      "k": "coins",
+      "op": ">=",
+      "v": 42
+     }
+    },
+    {
+     "text": "At most 4 wrong tickets",
+     "test": {
+      "k": "wrong",
+      "op": "<=",
+      "v": 4
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {
+     "noise": {
+      "easy": 9.3,
+      "medium": 5.2,
+      "hard": 3.2
+     }
+    },
+    "maxStars": 2,
+    "text": "Every rival judges the race worse."
+   },
+   "unlock": [
+    {
+     "type": "table",
+     "id": "dish-12",
+     "text": "A basket of buns"
+    }
+   ]
+  },
+  {
+   "id": "c14",
+   "act": 3,
+   "title": "The Long Queue",
+   "boss": false,
+   "stop": {
+    "line": "Seven want the last cheese. Baz is third and does not talk about it.",
+    "new": "Seven players: only a few turns in every leg.",
+    "after": "The cheese was a lamp. Nobody returns it."
+   },
+   "opponent": {
+    "name": "Baz",
+    "emoji": "",
+    "cast": "baz",
+    "personality": "Puts crumbs in front of the leader.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "seats": 7,
+    "n": 7,
+    "photo": false,
+    "places": false,
+    "noise": {
+     "easy": 3,
+     "medium": 1.7,
+     "hard": 0.7
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "text": "Be among the first 3 in coins.",
+    "top": 3
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Be among the first 3 in coins.",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Most coins of all",
+     "test": {
+      "k": "place",
+      "op": "<=",
+      "v": 1
+     }
+    },
+    {
+     "text": "36 coins",
+     "test": {
+      "k": "coins",
+      "op": ">=",
+      "v": 36
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {
+     "noise": {
+      "easy": 5.8,
+      "medium": 3,
+      "hard": 1.7
+     }
+    },
+    "maxStars": 2,
+    "text": "Every rival judges the race worse."
+   },
+   "unlock": [
+    {
+     "type": "table",
+     "id": "dish-13",
+     "text": "A pot of tea"
+    }
+   ]
+  },
+  {
+   "id": "c15",
+   "act": 3,
+   "title": "Nell Knows Already",
+   "boss": true,
+   "stop": {
+    "line": "Nell decided this morning who wins. The race is only for the others.",
+    "new": "Boss: Nell lays race bets at once. Lay yours early too, and they pay more.",
+    "after": "Nell changes a mind for the first time. It is Nell's own."
+   },
+   "opponent": {
+    "name": "Nell",
+    "emoji": "",
+    "cast": "nell",
+    "personality": "Lays the race bets before anybody has moved.",
+    "aiLevel": "normal",
+    "taunt": "I knew it at six this morning.",
+    "praise": "I did not know that. How interesting."
+   },
+   "setup": {
+    "seats": 4,
+    "n": 4,
+    "photo": false,
+    "places": false,
+    "noise": {
+     "easy": 4.3,
+     "medium": 3.1,
+     "hard": 2.1
+    },
+    "habit": "early"
+   },
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "text": "Have the most coins.",
+    "top": 1
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Have the most coins.",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "38 coins",
+     "test": {
+      "k": "coins",
+      "op": ">=",
+      "v": 38
+     }
+    },
+    {
+     "text": "At most 4 wrong tickets",
+     "test": {
+      "k": "wrong",
+      "op": "<=",
+      "v": 4
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {
+     "noise": {
+      "easy": 7.9,
+      "medium": 4.3,
+      "hard": 3.1
+     }
+    },
+    "maxStars": 2,
+    "text": "Every rival judges the race worse."
+   },
+   "unlock": [
+    {
+     "type": "table",
+     "id": "dish-14",
+     "text": "A crate of plums"
+    }
+   ]
+  },
+  {
+   "id": "c16",
+   "act": 4,
+   "title": "By Lamplight",
+   "boss": false,
+   "stop": {
+    "line": "It is evening. Gus wants to say something, and orders popcorn instead.",
+    "new": "In the dark you look twice: win, with hardly a wrong ticket.",
+    "after": "Now you know who lifted the bell."
+   },
+   "opponent": {
+    "name": "Gus",
+    "emoji": "",
+    "cast": "gus",
+    "personality": "Bets with a full mouth.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "seats": 4,
+    "n": 4,
+    "photo": false,
+    "places": false,
+    "noise": {
+     "easy": 7,
+     "medium": 5.5,
+     "hard": 4.3
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "text": "At most 4 wrong tickets, and have the most coins.",
+    "top": 1,
+    "wrong": 4
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "At most 4 wrong tickets, and have the most coins.",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "At most 2 wrong tickets",
+     "test": {
+      "k": "wrong",
+      "op": "<=",
+      "v": 2
+     }
+    },
+    {
+     "text": "38 coins",
+     "test": {
+      "k": "coins",
+      "op": ">=",
+      "v": 38
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {
+     "noise": {
+      "easy": 12.2,
+      "medium": 7,
+      "hard": 5.5
+     }
+    },
+    "maxStars": 2,
+    "text": "Every rival judges the race worse."
+   },
+   "unlock": [
+    {
+     "type": "table",
+     "id": "dish-15",
+     "text": "A jug of pink milk"
+    }
+   ]
+  },
+  {
+   "id": "c17",
+   "act": 4,
+   "title": "Eight Around the Fire",
+   "boss": false,
+   "stop": {
+    "line": "Everybody has come. Somebody brought a chair for the golden pancake.",
+    "new": "The full table: eight players and four pairs of partners.",
+    "after": "The chair is still empty. But it is warm."
+   },
+   "opponent": {
+    "name": "Mim",
+    "emoji": "",
+    "cast": "mim",
+    "personality": "Counts everything twice.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "seats": 8,
+    "n": 8,
+    "photo": false,
+    "places": false,
+    "noise": {
+     "easy": 3.1,
+     "medium": 1.8,
+     "hard": 0.6
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "text": "Be among the first 3 in coins.",
+    "top": 3
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Be among the first 3 in coins.",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Most coins of all",
+     "test": {
+      "k": "place",
+      "op": "<=",
+      "v": 1
+     }
+    },
+    {
+     "text": "36 coins",
+     "test": {
+      "k": "coins",
+      "op": ">=",
+      "v": 36
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {
+     "noise": {
+      "easy": 6,
+      "medium": 3.1,
+      "hard": 1.8
+     }
+    },
+    "maxStars": 2,
+    "text": "Every rival judges the race worse."
+   },
+   "unlock": [
+    {
+     "type": "table",
+     "id": "dish-16",
+     "text": "The sugar cubes"
+    }
+   ]
+  },
+  {
+   "id": "c18",
+   "act": 4,
+   "title": "From the Very Back",
+   "boss": false,
+   "stop": {
+    "line": "Ivy sells the tickets here. Yours costs everything you had saved.",
+    "new": "Far behind: your rivals have 14 coins, you have 3.",
+    "after": "Baz lends you an apron. It is an honour, and it is wet."
+   },
+   "opponent": {
+    "name": "Baz",
+    "emoji": "",
+    "cast": "baz",
+    "personality": "Puts crumbs in front of the leader.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "seats": 4,
+    "n": 4,
+    "photo": false,
+    "places": false,
+    "noise": {
+     "easy": 5.5,
+     "medium": 4.1,
+     "hard": 3
+    },
+    "coins": [
+     3,
+     14
+    ]
+   },
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "text": "Be 1st or 2nd in coins.",
+    "top": 2
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Be 1st or 2nd in coins.",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Most coins of all",
+     "test": {
+      "k": "place",
+      "op": "<=",
+      "v": 1
+     }
+    },
+    {
+     "text": "38 coins",
+     "test": {
+      "k": "coins",
+      "op": ">=",
+      "v": 38
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {
+     "noise": {
+      "easy": 9.8,
+      "medium": 5.5,
+      "hard": 4.1
+     }
+    },
+    "maxStars": 2,
+    "text": "Every rival judges the race worse."
+   },
+   "unlock": [
+    {
+     "type": "table",
+     "id": "dish-17",
+     "text": "The blueberry tower"
+    }
+   ]
+  },
+  {
+   "id": "c19",
+   "act": 4,
+   "title": "One Short Night",
+   "boss": false,
+   "stop": {
+    "line": "The lamps burn for two more legs. Then Ivy opens the great arch.",
+    "new": "Camera and place bets together, and only two legs.",
+    "after": "Behind the arch somebody is warming up."
+   },
+   "opponent": {
+    "name": "Nell",
+    "emoji": "",
+    "cast": "nell",
+    "personality": "Lays the race bets before anybody has moved.",
+    "aiLevel": "normal"
+   },
+   "setup": {
+    "seats": 5,
+    "n": 5,
+    "photo": true,
+    "places": true,
+    "noise": {
+     "easy": 7.6,
+     "medium": 5,
+     "hard": 0
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "text": "Have the most coins after two legs.",
+    "top": 1,
+    "legs": 2
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Have the most coins after two legs.",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "17 coins",
+     "test": {
+      "k": "coins",
+      "op": ">=",
+      "v": 17
+     }
+    },
+    {
+     "text": "At most 2 wrong tickets",
+     "test": {
+      "k": "wrong",
+      "op": "<=",
+      "v": 2
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {
+     "noise": {
+      "easy": 13.2,
+      "medium": 7.6,
+      "hard": 5
+     }
+    },
+    "maxStars": 2,
+    "text": "Every rival judges the race worse."
+   },
+   "unlock": [
+    {
+     "type": "table",
+     "id": "dish-18",
+     "text": "A bowl of cherries"
+    }
+   ]
+  },
+  {
+   "id": "c20",
+   "act": 4,
+   "title": "Whatever You Say",
+   "boss": true,
+   "stop": {
+    "line": "Ivy has never had an own idea. So far it has always been enough to win.",
+    "new": "Boss: Ivy bets on whatever you bet on last. Bet on a bad one, and Ivy follows.",
+    "after": "The syrup washes off, and everything you thought was yellow is gold."
+   },
+   "opponent": {
+    "name": "Ivy",
+    "emoji": "",
+    "cast": "ivy",
+    "personality": "Bets on whatever you bet on.",
+    "aiLevel": "normal",
+    "taunt": "I won! I mean, you nearly did.",
+    "praise": "I did everything as you did. And you won. I do not understand."
+   },
+   "setup": {
+    "seats": 4,
+    "n": 4,
+    "photo": true,
+    "places": true,
+    "noise": {
+     "easy": 2.6,
+     "medium": 1.8,
+     "hard": 1
+    },
+    "habit": "copy"
+   },
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "text": "Have the most coins.",
+    "top": 1
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Have the most coins.",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "42 coins",
+     "test": {
+      "k": "coins",
+      "op": ">=",
+      "v": 42
+     }
+    },
+    {
+     "text": "At most 4 wrong tickets",
+     "test": {
+      "k": "wrong",
+      "op": "<=",
+      "v": 4
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {
+     "noise": {
+      "easy": 5.2,
+      "medium": 2.6,
+      "hard": 1.8
+     }
+    },
+    "maxStars": 2,
+    "text": "Every rival judges the race worse."
+   },
+   "unlock": [
+    {
+     "type": "table",
+     "id": "dish-19",
+     "text": "The tower of the derby"
+    }
+   ]
+  }
+ ]
+}

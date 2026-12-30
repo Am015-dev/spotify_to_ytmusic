@@ -108,7 +108,7 @@ const LIVE = (() => {
     vec3 around(vec3 n,float y){float t=clamp((y-fl.y-.12)/.46,0.,2.);return t<1.?mix(cube(n,0),cube(n,1),t):mix(cube(n,1),cube(n,2),t-1.);}
     vec3 film(vec3 c){c*=2.376;c=clamp(c*(2.51*c+.03)/(c*(2.43*c+.59)+.14),0.,1.);c=pow(c,vec3(1./2.2));return mix(c,c*c*(3.-2.*c),.45);}`;
   const v3 = c => 'vec3(' + [c >> 16 & 255, c >> 8 & 255, c & 255].map(v => Math.pow(v / 255, 2.2).toFixed(4)).join() + ')', TINT = `const vec3 DARK0=${v3(0x1d1c24)},FUR0=${v3(0x8a8c96)},LITE0=${v3(0xe6ddca)},RUST0=${v3(0x9c420f)},FURC=${v3(0xd98422)};`;
-  const DEEP = `uniform sampler2D deep,cars;uniform float car;bool mine(vec2 uv){return abs(texture(cars,uv).r*6.375-car-1.)<.4;}`;   // does this dot of the picture belong to the car I stand on?
+  const DEEP = `uniform sampler2D deep,cars;uniform float car;bool mine(vec2 uv){return abs(texture(cars,uv).r*7.0833-car-1.)<.4;}`;   // does this dot of the picture belong to the car I stand on?
   const FV = `#version 300 es
     layout(location=0)in vec3 p;layout(location=1)in vec4 n;layout(location=2)in vec4 c;layout(location=3)in uvec4 t;${BONE}${CAM}out vec3 W,N,L;out vec3 C;out vec2 Q;flat out int K;void main(){int b=int(t.x);Q=vec2(t.zw)/255.;W=bone(vec4(p,1.),b);N=bone(vec4(n.xyz,0.),b);L=p;C=c.rgb*c.rgb;K=int(t.y);gl_Position=shoot(W);}`;
   const FF = `#version 300 es
