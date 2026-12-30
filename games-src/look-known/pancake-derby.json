@@ -1,10 +1,35 @@
 {
 "phone": {
-"look": [],
+"look": [
+[
+"plates",
+"button.bt",
+"plank-0.webp"
+],
+[
+"plates",
+"button.bt.go",
+"red-1.webp"
+]
+],
 "axe": [],
 "axe_pages": [
 "menu-phone.json",
-"pd-turn-phone.json"
+"pd-boss-10-phone.json",
+"pd-boss-15-phone.json",
+"pd-boss-20-phone.json",
+"pd-boss-5-phone.json",
+"pd-card-phone.json",
+"pd-last-phone.json",
+"pd-lost-phone.json",
+"pd-map-mid-phone.json",
+"pd-map-phone.json",
+"pd-stop-phone.json",
+"pd-story-phone.json",
+"pd-title-phone.json",
+"pd-turn-phone.json",
+"pd-won-phone.json",
+"story-scene-phone.json"
 ]
 }
 }

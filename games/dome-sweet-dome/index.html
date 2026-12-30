@@ -147,14 +147,14 @@ body:not(.three):not(.tall) .riv{justify-content:center;padding-bottom:.9rem}bod
 html:not(.real) .tray{display:contents}html:not(.real) .p-plans .plate em{display:none}
 .real .pic:not(.none){background-image:url(real/toys.webp?v=a09961cb)}
 /* the buttons are wooden tiles let into the table: traced under the same lamp (trace/houses.h, boardmesh). maple = a choice, red paint = the one that does it */
-.real .go,.real .plate,.real .rest .plate,.real #detail,.real #now,.real #back{background:none;box-shadow:none;border:0 solid transparent;border-radius:12px;isolation:isolate;color:#2a1408;text-shadow:0 1px 0 #ffeec4b0}
+.real .go,.real .plate,.real .rest .plate,.real #detail,.real #now,.real #back{background:none;box-shadow:none;border:0 solid transparent;border-radius:12px;isolation:isolate;color:#2a1408;text-shadow:none}
 .real .go:before,.real .plate:before,.real #detail:before,.real #now:before,.real #back:before,.real #goods .tray:before{content:"";position:absolute;inset:-2px;z-index:-1;border-style:solid;border-width:17px;border-image:url(real/board0.webp?v=a09961cb) 38 fill/17px stretch;border-radius:14px}
 .real #now,.real #goods .tray{position:relative;isolation:isolate}
 .real .go.main{color:#fff0cc;text-shadow:0 1px 2px #2a0503}
 .real .go.main:before{border-image-source:url(real/board1.webp?v=a09961cb)}
 .real #say,.real .now #say,.real #pile{background:none;box-shadow:none;-webkit-mask:none;mask:none;filter:none}
-.real .go.off,.real .plate.dim{filter:brightness(.62) saturate(.7)}
-.real .rest .plate.dim{filter:none}
+.real .go.off,.real .plate.dim{filter:none}.real .go.off:before,.real .plate.dim:before{filter:brightness(.8) saturate(.5)}.real .go.off .pic,.real .plate.dim .pic{filter:brightness(.62) saturate(.7)}
+.real .rest .plate.dim:before,.real .rest .plate.dim .pic{filter:none}
 .real .plate.lit:before,.real .plate.open:before{box-shadow:0 0 0 2px #ffd36a,0 0 16px 3px #ffae4a99}
 .real .go:active:before,.real .plate:active:before{filter:brightness(.84);inset:-1px -2px -3px;top:1px}
 .real .plate:before{border-width:11px;border-image-width:11px}
@@ -162,30 +162,28 @@ html:not(.real) .tray{display:contents}html:not(.real) .p-plans .plate em{displa
 .real.real .tall #plates .plate{gap:.2rem}.real .tall #panel:not(.duo):not(.tiny) #plates .plate .pic:not(.ic){width:5.1rem;max-width:100%}
 .real #now:before{border-width:12px;border-image-width:12px}
 .real .sheet .go:before,.real .sheet .plate:before{clip-path:inset(4px round 10px)}
-.real .p-jobs .go em,.real .go em,.real #detail .nums,.real .see span:last-child:not(.pic){color:#5a2502}.real .go .have,.real #detail .have{color:#463006}.real #detail .note{color:#33260f}
+.real .p-jobs .go em,.real .go em,.real #detail .nums,.real .see span:last-child:not(.pic){color:#3c1500}.real .go .have,.real #detail .have{color:#463006}.real #detail .note{color:#33260f}
 .real .go:before,.real .plate:before,.real #back:before{filter:drop-shadow(4px 6px 5px #000000b0)}
-.real #bubble{background:none;box-shadow:none;border:0;color:#2a1408;text-shadow:0 1px 0 #ffeec4b0;isolation:isolate}.real #bubble:before{content:"";position:absolute;inset:-4px;z-index:-1;border-style:solid;border-width:11px;border-image:url(real/board0.webp?v=a09961cb) 38 fill/11px stretch;border-radius:14px}
+.real #bubble{background:none;box-shadow:none;border:0;color:#2a1408;text-shadow:none;isolation:isolate}.real #bubble:before{content:"";position:absolute;inset:-4px;z-index:-1;border-style:solid;border-width:11px;border-image:url(real/board0.webp?v=a09961cb) 38 fill/11px stretch;border-radius:14px}
 /* the result: a traced wooden board with brass screws that lies where my choices lay; the globe and its counter stay free */
 .real body.three #win.result{background:none;display:block;padding:0}
-.real body.three #win.result .sheet{position:fixed;left:var(--l);top:var(--t);width:var(--w);height:var(--h);max-height:none;border-radius:0;background:url(real/board2.webp?v=a09961cb) center/100% 100% no-repeat;box-shadow:none;filter:drop-shadow(0 3px 0 #8a5a2c) drop-shadow(0 2px 1px #000) drop-shadow(6px 6px 6px #000c);padding:1.05rem 1.9rem 1rem;gap:.15rem;align-content:space-between;color:#2a1408;text-shadow:0 1px 0 #ffeec4b0}
+.real body.three #win.result .sheet{position:fixed;left:var(--l);top:var(--t);width:var(--w);height:var(--h);max-height:none;background:linear-gradient(#fff3d640,#fff3d640) center/calc(100% - 18px) calc(100% - 20px) no-repeat,url(real/board2.webp?v=a09961cb) center/100% 100% no-repeat;border-radius:14px;box-shadow:0 3px 0 #8a5a2c,6px 8px 14px #000c;padding:1.05rem 1.9rem 1rem;gap:.15rem;align-content:space-between;color:#2a1408;text-shadow:none}
 .real body.three #win.result h2{font-size:1.8rem}.real body.three #win.result .sheet>p{line-height:1.1}
 .real body.three #win.result .x{background:none;box-shadow:none;color:#2a1408;font-size:2rem;margin:-.5rem -.5rem -.5rem 0}
-.real body.three #win.result .rank{background:none;padding:0;gap:0}.real body.three #win.result .rank li{min-height:1.55rem}.real body.three #win.result .rank b{font-size:1.1rem}.real body.three #win.result .rank em{color:#2a1408;font-size:1.3rem}
+.real body.three #win.result .rank{background:none;padding:0;gap:0}.real body.three #win.result .rank li{min-height:1.55rem}.real body.three #win.result .rank b{font-size:1.2rem}.real body.three #win.result .rank em{color:#2a1408;font-size:1.65rem}
 .real body.three #win.result .rank span{height:.95rem;border-radius:.5rem;background:linear-gradient(#5fb0a4,#1f6f6b 38%,#0d3f3e 88%);box-shadow:0 2px 3px #0008,inset 0 -2px 3px #0006,inset 0 1px 1px #fff7}
 .real body.three #win.result .rank .you span{background:linear-gradient(#e8705c,#a3261a 38%,#5c0f09 88%)}
-.real body.three #win.result details summary{min-height:44px;font-size:1rem;margin:-.5rem 0}.real body.three #win.result .pair .go{min-height:44px;padding-block:.2rem}
+.real body.three #win.result details summary{min-height:44px;font-size:1.1rem;margin:-.5rem 0;text-decoration:none;gap:.4rem}.real body.three #win.result details summary:before{content:"\25B8"}.real body.three #win.result details[open] summary:before{content:"\25BE"}.real.real body.three #win.result .sheet p{font-size:1.1rem}.real body.three #win.result .pair .go{min-height:44px;padding-block:.2rem}
 .real body.three #win.result .sheet:has(details[open]){top:auto;bottom:calc(100% - var(--t) - var(--h));height:auto;max-height:90%}
 /* the laptop: coins, line and tiles lie on the sloped desk of the picture, seen by the same eye (22 units away) */
 @media(min-width:900px){.real body:not(.tall) #goods>*,.real body:not(.tall) #say,.real body:not(.tall) #btns,.real body:not(.tall) #plates{transform:perspective(2000px) rotateX(11deg)}.real body:not(.tall) .go:before,.real body:not(.tall) .plate:before,.real body:not(.tall) #back:before,.real body:not(.tall) #detail:before{filter:drop-shadow(0 2px 0 #6b4423) drop-shadow(0 1px 1px #000) drop-shadow(4px 5px 4px #000c)}.real .p-jobs #btns:has(.go:nth-child(5)){grid-template-columns:repeat(3,1fr)}.real body:not(.tall) .go .pic.ic{width:1.9em}}
 @media(min-width:900px){.real body:not(.tall) #goods>*,.real body:not(.tall) #detail .go{min-height:47px}}
-/* lamp light on the board of the result: warm where the lantern stands, dusk on the far side */
-.real body.three #win.result .sheet:after{content:"";position:absolute;inset:.35rem;border-radius:14px;pointer-events:none;background:radial-gradient(120% 90% at 0 20%,#ffb04a4d,#0000 55%),linear-gradient(105deg,#0000 35%,#140a3073);mix-blend-mode:multiply}
 /* what only informs lies on slate (coins, meals, cards left) or is lettering on the table (the line); wood is for what I press */
 .real #goods .tray{display:flex;align-items:center;gap:1.1rem;padding:.1rem 1.1rem;min-height:3.1rem}.real #goods .tray:empty,.real #goods .tray:has(>#aim:only-child):before{display:none}.real #goods .tray:before{border-width:12px;border-image:url(real/board3.webp?v=a09961cb) 38 fill/12px stretch;inset:-3px -2px;filter:drop-shadow(0 3px 3px #000a)}
 .real #goods .chip{text-shadow:0 1px 2px #000}.real #pile{padding:0;color:#e9e2cc;text-shadow:0 1px 2px #000;filter:none;transform:none;animation:none}.real #pile:not(:first-child){border-left:2px solid #8d979c55;padding-left:1rem;border-radius:0}.real #drawer{position:relative}
 .real #say,.real .now #say{color:#fff0cc;font-size:1.3rem;padding:.2em .4em;text-shadow:0 2px 2px #000,0 0 6px #000,0 0 14px #000}
 /* what the house does afterwards */
-.real .plate em{display:block;position:static;background:none;box-shadow:none;transform:none;white-space:normal!important;width:auto;max-width:100%;font:900 .84rem/1.02 litho,sans-serif;color:#5a2502;text-align:center;padding:0 .1rem;min-height:1.75em}.real .plate em .pic.ic{width:1.35em;margin:-.3em -.05em -.3em 0;display:inline-block;vertical-align:-.1em}
+.real .plate em{display:block;position:static;background:none;box-shadow:none;transform:none;white-space:normal!important;width:auto;max-width:100%;font:900 .84rem/1.02 litho,sans-serif;color:#3c1500;text-align:center;padding:0 .1rem;min-height:1.75em}.real .plate em .pic.ic{width:1.35em;margin:-.3em -.05em -.3em 0;display:inline-block;vertical-align:-.1em}
 .real .tall #plates .plate{justify-content:flex-end!important;gap:.15rem!important}.real .tall #panel:not(.duo):not(.tiny) .plate .pic:not(.ic){width:3.6rem}.tall .duo .plate em{min-height:0;font-size:.8rem;line-height:1;text-wrap:balance}.tall .duo .plate em br{display:none}.real .tall #panel.duo{bottom:14px;height:auto!important}.tall .duo .plate .pic:not(.ic){width:2rem!important;margin-right:1.5rem}
 /* the result: my bar blue like my signs, the others in the colours of their feet */
 .real.real body.three #win.result .rank .you span{background:linear-gradient(#5d93da,#1f4f92 38%,#0f2a56 88%)}.real.real #win.result .rank .r1 span{background:linear-gradient(#e8705c,#a3261a 38%,#5c0f09 88%)}.real.real #win.result .rank .r2 span{background:linear-gradient(#6cb487,#236344 38%,#0e3523 88%)}.real.real #win.result .rank .r3 span{background:linear-gradient(#f0c65a,#b9811c 38%,#6d470a 88%)}.real.real #win.result .rank .r4 span{background:linear-gradient(#b48ad0,#6a3f8e 38%,#371c50 88%)}
@@ -248,7 +246,7 @@ html:not(.real) .tray{display:contents}html:not(.real) .p-plans .plate em{displa
 @media(max-height:600px) and (orientation:landscape){.stretchw .sheet{width:min(100%,50rem);gap:.3rem;padding:.5rem .8rem}.stretchw ul{grid-template-columns:1fr 1fr;gap:.2rem 1rem;align-items:start}.stretchw .turn{grid-column:1/-1;min-height:1.6rem}.stretchw h2{font-size:1.25rem}.stretchw .go{min-height:2.75rem}}
 .stretchw .mine{color:#23130c}
 @media(max-height:620px) and (orientation:portrait){.stretchw .others small{display:none}.stretchw .sheet{gap:.3rem;padding:.6rem .8rem}.stretchw li .art{height:2.1rem}.stretchw .go{min-height:2.75rem}}
-.result .paid{display:none}@media(min-height:840px) and (max-width:899px),(min-width:900px) and (min-height:600px){.result .paid{display:block;font-size:1rem!important;line-height:1.1!important}.result .paidin,.result .sheet:has(details[open]) .paid{display:none}.result .sheet:has(details[open]) .paidin{display:block}}
+.result .paid{display:none}@media(min-height:840px) and (max-width:899px),(min-width:900px) and (min-height:600px){.result .paid{display:block;font-size:1.1rem!important;line-height:1.1!important}.result .paidin,.result .sheet:has(details[open]) .paid{display:none}.result .sheet:has(details[open]) .paidin{display:block}}
 @media(min-height:840px) and (max-width:899px){.real.real body.three #win.result .sheet{top:auto;bottom:calc(100% - var(--t) - var(--h));height:auto;max-height:90%;padding-bottom:1.3rem}}   /* the line about houses and crates needs its room: the board grows upwards */
 /* what my choice does to the coming loss; each mishap its own picture; the cards to come as names */
 .soon .you{color:#ffe7a8}.soon .you b{font-size:1.25em}.soon>.wide{flex:1 0 100%;justify-content:center;text-align:center}
@@ -272,6 +270,13 @@ html:not(.real) .tray{display:contents}html:not(.real) .p-plans .plate em{displa
 .soon .ans{color:#c9f0a8}.soon .ans b{font-size:1.25em}.soon>.you:nth-child(2) i{font-size:1.18em}.soon u{color:#ffe7a8;text-underline-offset:.15em}
 @media(min-width:900px) and (min-height:600px){.real body:not(.tall) #pile.soon>span{font-size:1.4rem!important;line-height:1.15!important}.real body:not(.tall) .soon>b{font-size:1.25rem!important}.real body:not(.tall) .p-top .go small{font-size:1.3rem}.real body:not(.tall) #say{font-size:1.36rem;line-height:1.05;padding-block:0}.real body:not(.tall) .go .have{font-size:1.12rem}}
 @media(max-height:620px){.soon>.wide.ans:not(.you){display:flex!important}}
+/* readable: no filter on a box that holds letters, words that lie on the picture get a plain ground */
+.real #line{filter:none}
+.real .tag{background:#1d1210;text-shadow:none;padding:.16rem .38rem .1rem;border-radius:5px}
+.real .sheet .nums{color:#3d2d0a}.real #win.result .sheet,.real #win.result .sheet em{color:#1c0c04!important}
+@media(max-height:620px) and (orientation:portrait){.real #say,.real .now #say{background:#1d1210;border-radius:6px}}
+.real .stretchw small,.real .bill small,.real .names i{color:#3d2d0a}
+.real #detail .then,.real #detail .nums{color:#3c1500}
 
 </style></head>
 <body>
@@ -728,6 +733,15 @@ html:not(.real) .tray{display:contents}html:not(.real) .p-plans .plate em{displa
   GXS.boardOpen = function () { DSDGame.fast(true); DSDTitle.leave(); DSDGame.start({ seats: 4, seed: 5, level: 'easy', rules: 'simple' }); return until(function () { return DSDHand.spec && !DSDShow.busy; }); };
   GXS.add({ id: 'dsd-title', name: 'Title', ask: 'Do you know how to start?', seed: 5, when: up, setup: function () { }, checks: [{ kind: 'visible', sel: '#title [data-t]', name: 'a start button' }] });
   GXS.add({ id: 'dsd-turn', name: 'My first choice', ask: 'Do you know what to do now?', group: 'Board', seed: 5, when: up, setup: GXS.boardOpen, checks: [{ kind: 'visible', sel: '#line', name: 'the line' }, { kind: 'fn', name: 'something can be touched', fn: function () { return document.querySelectorAll('#btns .go:not(.off),#plates .lit').length > 0 || 'nothing lit'; } }, { kind: 'fn', name: 'table equals engine', fn: function () { return DSDGame.same() || 'differs'; } }] });
+  // the end of a game, built directly: the numbers of the owner's picture, nothing played
+  var end = function (win, people) { return function () { return GXS.boardOpen().then(function () { var S = DSDGame.S; S.G.over = { win: [win], people: people, why: 'out', mishap: 7 }; S.tale = { lost: { dinner: 9, newhelper: 4, forms: 2 }, got: { viewinn: 5, cradles: 3, swapshop: 2 }, cr: { laid: 4, used: 2, coins: 3 } }; DSDTitle.result(S); }); }; };
+  var shown = function (sel) { return [{ kind: 'visible', sel: sel, name: sel }]; };
+  GXS.add({ id: 'dsd-lost', name: 'Game lost', ask: 'Do you know who won?', group: 'End', seed: 5, when: up, setup: end(3, [9, 3, 21, 0]), checks: shown('#win.result h2') });
+  GXS.add({ id: 'dsd-won', name: 'Game won', ask: 'Do you know you won?', group: 'End', seed: 5, when: up, setup: end(0, [21, 9, 3, 0]), checks: shown('#win.result h2') });
+  GXS.add({ id: 'dsd-details', name: 'End, details open', ask: 'Do you know what cost people?', group: 'End', seed: 5, when: up, setup: function () { return end(3, [9, 3, 21, 0])().then(function () { document.querySelector('#win details').open = true; }); }, checks: shown('#win .why') });
+  GXS.add({ id: 'dsd-plan', name: 'A plan open, a rival nearly empty', ask: 'Can you read the plan?', group: 'Board', seed: 5, when: up, setup: function () { return GXS.boardOpen().then(function () { var p = DSDShow.shown.p[2]; p.people = 3; p.b = []; DSDShow.all(); document.querySelector('.topplans').click(); document.querySelector('#plates .lit').click(); }); }, checks: shown('#detail') });
+  GXS.add({ id: 'dsd-card', name: 'A card', ask: 'Can you read the card?', group: 'Sheets', seed: 5, when: up, setup: function () { return GXS.boardOpen().then(function () { DSDTitle.building('viewinn'); }); }, checks: shown('#win .cards h3') });
+  GXS.add({ id: 'dsd-menu', name: 'Menu', ask: 'Can you go on?', group: 'Sheets', seed: 5, when: up, setup: function () { return GXS.boardOpen().then(function () { DSDTitle.menu(); }); }, checks: shown('#win [data-t="rules"]') });
 })();
 
 </script>

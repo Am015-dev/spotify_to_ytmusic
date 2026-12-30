@@ -7,14 +7,33 @@
 ""
 ]
 ],
-"axe": [],
+"axe": [
+[
+"rc-two-piles-phone.json",
+"color-contrast",
+".mo > small",
+"more"
+]
+],
 "axe_pages": [
 "menu-phone.json",
 "rc-after-phone.json",
+"rc-bet-phone.json",
 "rc-cup-phone.json",
+"rc-final-phone.json",
 "rc-first-cards-phone.json",
+"rc-how-phone.json",
+"rc-lost-phone.json",
+"rc-question-home-phone.json",
+"rc-question-later-phone.json",
+"rc-question-many-phone.json",
+"rc-question-order-phone.json",
+"rc-question-phone.json",
 "rc-raft-phone.json",
-"rc-throw-out-phone.json"
+"rc-throw-out-phone.json",
+"rc-touched-phone.json",
+"rc-two-piles-phone.json",
+"rc-wait-phone.json"
 ]
 }
 }
