@@ -1,7 +1,7 @@
 # Crumb Robbery: the journey, 30 Dec
 
 **Faults first**
-Style page (quick.md): "no journey": gone (20 stops, scenes `j-*`). "also include any expansion": partly gone, the two that can be played on the page have a stop each (Velvet stop 14, The Inspector Plays stop 20); the others are not playable yet. "not the cab style": the map, my engine and the stages are rendered in the look of the train; the judge says the dark real train and the bright toy map do not quite match.
+Style page (quick.md): "no journey": gone (20 stops, scenes `j-*`). "also include any expansion": partly gone, the two that can be played on the page have a stop each (Velvet stop 14, The Inspector Plays stop 20); x1 and x7 became playable while this job ended and have no stop yet; the rest is not playable. "not the cab style": the map, my engine and the stages are rendered in the look of the train; the judge says the dark real train and the bright toy map do not quite match.
 - Judge's marks 6, 6, 7, 6: under 7 in three of four. Repairs after the judge were not judged again.
 - Random taps reach the goal of stops 1 to 4 in 13 to 17 %.
 - No person has played it. All numbers come from computer players.
@@ -19,7 +19,7 @@ Style page (quick.md): "no journey": gone (20 stops, scenes `j-*`). "also includ
 | Neighbours at most 10 apart | most 10 |
 | Easy about 15 up | 15 on average, 9 at least |
 | Hard about 15 down | 16 on average |
-TESTS
+`node journey-test.js`: data and words 235 of 235; 21 scenes with one touch each at 402x874, 375x553, 1366x768 and 2048x1146, all green (one time-out of stop 19 at 2048x1146 while the machine was full, green when run again; after the last small change only the scenes it touches ran again). 30 older scenes of the table on phone and laptop: 28 green, the two red ones lacked the three-car pictures, which have arrived since. `rules-test.js` 85 of 85, all box tests green. After the last merge stops 14, 18, 19, 20 measured again on Medium, 200 games: 55, 48, 47, 45 %. `build-all.py` was not run.
 
 Judge (fresh, 8 pictures): "A toy railway across a living-room floor, with knitted raccoon thieves robbing a cake train." What grows: "lit golden track, lamps, cakes". Go on: "charming world, new places, borrowed hats with new powers, a cat waiting at the end"; against: "lamps and cakes seem to buy nothing".
 Repaired after it: rounder line on the laptop, "Today you are Upshot", "shoot" for "pop", place and crumbs after a loss, yellow focus ring.
@@ -49,6 +49,6 @@ Repaired after it: rounder line on the laptop, "Today you are Upshot", "shoot" f
 3-map-laptop.jpg | laptop, seven stops done | dark bands above and below
 4-story.jpg | first scene | lowest third of the stage is blurred carpet
 5-card.jpg | stop 8 before it starts | much text for a phone
-6-longest-train.jpg | stop 19, six seats | raccoons small and crowded
+6-last-boss.jpg | stop 20, the Inspector at the table | the cage and he are small, "Goals?" is not explained
 7-lost.jpg | boss 2 lost twice | "Go on" is unclear
 8-last-won.jpg | last boss won, table full | the card covers most of the way travelled

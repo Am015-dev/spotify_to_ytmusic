@@ -16,12 +16,12 @@ const JOURNEY = (() => {
     const s = c.setup, w = s.who.map(x => SAY.NAME[x]).concat((s.boxes || []).includes('x2') ? 'the Inspector' : []); if (s.n > 3) return (s.who[0] === 'quickpaw' ? '' : `Today you are ${w[0]}. `) + `Against ${names(w.slice(1))}.`;
     return `You and ${w[1]} against ${names([w.slice(2, 4).join(' and '), w.slice(4).join(' and ')].filter(Boolean)).replace(' and ' + w.slice(4).join(' and '), w[4] ? ', and against ' + w.slice(4).join(' and ') : '')}.`;
   }
-  function start(def) { if (quiet) return; const f = () => GAME.start({ seats: def.setup.n, raccoons: def.setup.n, x2: (def.setup.boxes || []).includes('x2'), who: def.setup.who, level: [def.id, def.level].concat(def.easy ? 'easier' : []).join('.'), fix: CRJ.setup(def) }); if (GAME.S.view) return f(); const t = setInterval(() => { if (GAME.S.view) { clearInterval(t); f(); } }, 50); }
+  function start(def) { if (quiet) return; const f = async () => { if (!await WIN.keeps()) return; GAME.start({ seats: def.setup.n, raccoons: def.setup.n, x2: (def.setup.boxes || []).includes('x2'), who: def.setup.who, level: [def.id, def.level].concat(def.easy ? 'easier' : []).join('.'), fix: CRJ.setup(def) }); }; if (GAME.S.view) return f(); const t = setInterval(() => { if (GAME.S.view) { clearInterval(t); f(); } }, 50); }
   const on = S => CRJ.read(S && S.level);
   function goal(S) { const j = on(S); return j ? [`Stop ${D.chapters.indexOf(j.c) + 1}, goal`, j.c.goal.text + (j.c.boss ? ' ' + j.c.stop.new : '')] : null; }
   const where = s => { const j = on(s); return j ? `Stop ${D.chapters.indexOf(j.c) + 1}, round ${s.G.round + 1} of 5` : ''; };
   function end(G, level) {   // the game is over and counted: the stage, then the map. After a reload the stop is taken up again first
-    const j = CRJ.read(level); if (!GXC.active()) { const d = GXJ.prepare(j.c, j.easier, String(level).split('.')[1]); quiet = true; api.start(d); quiet = false; } const M = CRJ.metrics(G); near = `You came ${['first', 'second', 'third', 'fourth', 'fifth', 'last'][M.place - 1]} with ${M.crumbs} crumbs. `; return GXC.finish(G);
+    const j = CRJ.read(level); const now = GXC.active(); if (!now || now.id !== j.c.id) { const d = GXJ.prepare(j.c, j.easier, String(level).split('.')[1]); quiet = true; api.start(d); quiet = false; } const M = CRJ.metrics(G); near = `You came ${['first', 'second', 'third', 'fourth', 'fifth', 'last'][M.place - 1]} with ${M.crumbs} crumbs. `; return GXC.finish(G);
   }
   function init() {
     const at = GXJ.attach; GXJ.attach = a => { api = a; at(a); };

@@ -37,5 +37,5 @@ const WIN = (() => {
     const level = S.level; GAME.title(); if (v === 'on') JOURNEY.end(G, level); if (v === 'new') fresh();
   }
   $('#menu').addEventListener('click', menu); $('#seats').addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (b) seat(+b.dataset.b); });
-  return { news, open, pile, title, result, shut };
+  return { news, open, pile, title, result, shut, keeps };
 })();
