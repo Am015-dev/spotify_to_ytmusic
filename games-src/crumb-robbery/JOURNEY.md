@@ -32,6 +32,33 @@ Stops 18 and 19 have a second table (`long` in `campaign.json`): five and six se
 Rivals differ only by `skill`, 0 to 10 (`src/journey-rules.js`, `dial`): how often they lay a random card and how many futures they think through. No extra cards, no look into hidden ones. The level of the journey picks one of three numbers a stop.
 Measured with a **sensible newcomer**, a computer player of skill 7 (thinks through 4 futures, one card in six at random). It does not know the goal, so stops that ask for corks or few useless cards are a little easier for a person. No human has been measured.
 
-TABLE
+Goal reached, %. Medium 400 games a cell (plus or minus 5), Easy, Hard and the longer trains 200 (plus or minus 7).
+
+| Stop | Easy | Medium | Hard |
+|---|---|---|---|
+| 1 Carpet Halt | 97 | 85 | 67 |
+| 2 The Fringe | 97 | 84 | 64 |
+| 3 Slipper Crossing | 93 | 83 | 66 |
+| 4 Lamp Post Lane | 90 | 81 | 70 |
+| 5 Kickback's Corner | 90 | 71 | 53 |
+| 6 Paperback Pass | 86 | 74 | 60 |
+| 7 Dictionary Drop | 85 | 73 | 56 |
+| 8 Atlas Bridge | 91 | 75 | 53 |
+| 9 Comic Canyon | 77 | 65 | 52 |
+| 10 The Ledger | 74 | 61 | 62 |
+| 11 Under the Sofa | 76 | 59 | 48 |
+| 12 Dust Tunnel | 79 | 61 | 47 |
+| 13 Spring Junction | 73 | 61 | 51 |
+| 14 Lost Sock Siding | 76 | 58 | 42 |
+| 15 Two of a Kind | 66 | 55 | 35 |
+| 16 Kitchen Sill | 66 | 54 | 39 |
+| 17 Sugar Heights | 65 | 46 | 38 |
+| 18 Teapot Tunnel | 68 | 44 | 22 |
+| 19 Cooling Rack | 63 | 45 | 29 |
+| 20 The Last Train | 55 | 42 | 27 |
+| 18, longer train (5 seats) | 63 | 53 | 27 |
+| 19, longer train (6 seats) | 68 | 45 | 30 |
+
+Random taps on Medium (200 games, stops 1 to 4; 40 games the rest): 13, 13, 14, 17 % in stops 1 to 4, then 13 % at most, 0 to 3 % from stop 11 on.
 
 Tools: `node journey-sim.js` (table), `tune`, `trim`, `random`. Tuned on other deals than measured. Words `journey-story.json`, map `journey-map/` (place.js, render.py, pack.py), tests `node journey-test.js`.

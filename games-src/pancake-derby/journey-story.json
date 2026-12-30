@@ -6,7 +6,7 @@
  "gus: Ladies, gentlemen and eggs! The prize of the derby: the Golden Pancake! | gus!bow gus>bell",
  "you: The bell is empty. | +you@26",
  "gus(oh): What? | gus< gus!jump",
- "you: There is only a drop. A golden one.",
+ "you: There is only a drop. A golden one. | you>drop",
  "gus: I guarded it all night! With both eyes! One after the other.",
  "you: Who takes a pancake and leaves the plate?",
  "gus(sly): Somebody without manners. You find it, I come along. Is there food on the way?"]},
@@ -18,7 +18,7 @@
  "gus(oh): Like nothing at all! Who is hungry? | gus!jump"]},
 "walked": {"bg": "kitchen", "cast": "baz@74 you@28", "lines": [
  "baz: Give me that bell. I know glass. | you>bell",
- "baz: Look. Finger marks. Small ones. On the INSIDE. | you> baz>bell",
+ "baz: Look at the glass. Small marks. On the INSIDE. | you> baz>bell",
  "you(oh): So nobody took it?",
  "baz: Nobody carries a pancake that has legs. It walked.",
  "you: Away from its own feast? Why?",

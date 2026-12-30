@@ -12,7 +12,7 @@ def tall():
 def wide():
     st = []; cols = [(120, 800), (250, 640), (120, 470), (225, 300), (385, 215)], [(560, 330), (640, 520), (560, 700), (700, 820), (850, 730)], [(935, 560), (1075, 440), (965, 290), (1110, 185), (1285, 235)], [(1400, 390), (1500, 560), (1420, 740), (1590, 835), (1800, 700)]
     for c in cols: st += [list(p) for p in c]
-    return dict(w=2048, h=1000, start=[60, 930], stops=st, edge=[470, 895, 1345], signs=[[250, 985], [680, 985], [1120, 985], [1700, 985]], boss={'4': [395, 400, 130], '9': [860, 905, 130], '14': [1270, 420, 130], '19': [1850, 520, 150]})
+    return dict(w=2048, h=1000, start=[60, 930], stops=st, edge=[470, 895, 1345], signs=[[345, 985], [680, 985], [1120, 985], [1700, 985]], boss={'4': [395, 400, 130], '9': [860, 905, 130], '14': [1270, 420, 130], '19': [1850, 520, 150]})
 def curve(p):   # the road as shell/gx-journey.js draws it
     out = []
     for i in range(len(p) - 1):
@@ -30,5 +30,7 @@ def dishes(m, r, wide):   # beside every stop the place for its dish: off the ro
                 c = dx * dx + dy * dy * 1.6
                 if best is None or c < best[0]: best = [c, a, b, q]
         assert best, (x, y); out.append(best[1:3]); keep.append(best[3])
-    m['dish'] = out; m['pad'] = [270, 170] if wide else [40, 40]; return m
+    m['dish'] = out
+    x, y = m['stops'][-1]; m['bell'], m['gold'] = ([130, 984], [x - 104, y - 14]) if wide else ([314, 2594], [x - 78, y - 10])   # set by eye on the finished picture: the empty bell at the start, the golden one at the end
+    m['pad'] = [270, 170] if wide else [40, 40]; return m
 if __name__ == '__main__': json.dump(dict(tall=dishes(tall(), 34, 0), wide=dishes(wide(), 44, 1)), open(os.path.join(D, 'map.json'), 'w'), separators=(',', ':')); print('map.json')
