@@ -177,4 +177,16 @@ for (const lv of ['easy', 'normal', 'hard']) t('rival ' + lv + ' plays legal mov
 
 t('every card with an effect has its test', () => is(C.filter(c => c.fx && !done.has(c.id)).map(c => c.id), []));
 t('no code without a card, no card without code', () => { for (const c of C) { const k = E.K[c.id]; is(!c.fx === (c.text === 'No effect.'), true, c.id); is(['', 'now', 'atk', 'bench', 'got', 'raft', 'loss', 'pick', 'base'].includes(k.on), true, c.id); } });
+// the first three rounds deal me cards that ask: 40 seeds, two of the five taken by lot, a question in each of my matches (src/deal.js)
+{ const D = require('./src/deal.js'), T = require('./src/teams.js'), A = require('./ai.js'), E = require('./engine.js'); let without = 0;
+  const pump = G => { let i = 0; for (let s; (s = E.toAct(G).find(s => s !== 0 && G.m.some(m => m.ask && m.seat[m.ask.side] === s))) != null;) E.act(G, s, A.choose(E.view(G, s), 'easy', ++i).cards ? A.choose(E.view(G, s), 'easy', i) : E.legal(G, s)[0]); };
+  for (let seed = 1; seed <= 40; seed++) { const G = E.newGame({ seats: 8, seed, level: 'easy', sets: ['kitchen', 'orchestra', 'toybox', 'attic', 'garden'] }), ids = T.seats(G, seed); let lot = seed;
+    for (let r = 1; r <= 3; r++) { D.offer(G, 'A'); if (G.p[0].d.step === 'pile') E.act(G, 0, { a: 'pile', l: 'A' });
+      for (let k = 0; k < 2; k++) { const L = E.legal(G, 0).filter(x => x.a === 'pick'); if (L.length) { lot = (lot * 48271) % 2147483647; E.act(G, 0, L[lot % L.length]); } }
+      while (E.legal(G, 0).every(x => x.a !== 'done')) E.act(G, 0, E.legal(G, 0)[0]);
+      E.act(G, 0, { a: 'done' }); const L = []; const H = JSON.parse(JSON.stringify(G)); for (let x; H.round === r && H.phase === 'draft' && (x = T.next(H, ids, 'easy', 0));) { E.act(H, x[0], x[1]); L.push(x); }
+      D.question(G, L, pump); for (const x of L) E.act(G, x[0], x[1]);
+      let asked = 0; for (let n = 0; n < 400; n++) { pump(G); if (!G.m.some(m => m.ask && m.seat[m.ask.side] === 0)) break; asked++; E.act(G, 0, E.legal(G, 0)[0]); }
+      if (!asked) without++; } }
+  console.log('questions: matches of rounds 1 to 3 without one: ' + without + ' of 120'); if (without) bad++; else ok++; }
 console.log(ok + ' ok, ' + bad + ' failed'); process.exit(bad ? 1 : 0);
