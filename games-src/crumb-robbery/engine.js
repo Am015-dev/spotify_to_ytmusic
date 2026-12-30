@@ -14,7 +14,7 @@
   // ---- boxes: boxes/<id>.js calls CREngine.box({id, ...hooks}). G.boxes = ids in play, G.x = their state (plain JSON).
   // hooks, all optional: setup(G,o)  legal(G,s,L)->L  act(G,s,m)->true if taken  roundStart(G)  roundEnd(G)  turn(G)->true if this planning turn is played
   // step(G,{c,s,down})->true if this plan is handled (set G.ask with hook:<box id> to ask)  choose(G,ask,opt)  options(G,i,k,O)->O  hit(G,i,card,by)->true if taken
-  // drop/apply(G,i,k,o)->true if carried out  inSight(G,i,L)->L  meet(G,by,L)->L (who flees)  score(G,result)->result  check(G)->{cards:[],loot:[]}
+  // drop/apply(G,i,k,o)->true if carried out  inSight(G,i,L)->L  meet(G,by,L)->L (who flees)  score(G,result)->result  end(G,result)->result (after all scores)  check(G)->{cards:[],loot:[]}
   // event(G,id)->true if it is this box's  view(G,V,s)  pending(G)->true if it asks: called before every step and after the event and the round end; its ask has free:true (no plan card is used up)
   // A box may ask before the first round: setup sets G.phase='box' and G.ask, choose() goes on and calls inner.startRound at last. Round cards of a box: cards: [{id, set, name, signs, event, keep}] in its definition (keep: cards that may stay in the hand).
   // Marks on a raccoon a box may set: out (not on the train), dull (no power), less (cards fewer at the start of a round), open (never lays face down).
@@ -225,7 +225,7 @@
     for (const b of G.b.filter(b => !b.npc)) { const x = seats[b.seat]; x.hits += b.hit; x.crumbs += (b.tip || 0) + b.loot.reduce((a, t) => a + G.tok[t].v, 0); if (!G.duel && b.corks.length === few) x.prize += T.prize.worth; }
     seats.forEach((x, s) => { if (G.duel && given[s] === most) x.prize = T.prize.worth; x.crumbs += x.prize; });
     const top = Math.max(...seats.map(x => x.crumbs)), rich = range(G.seats).filter(s => seats[s].crumbs === top), least = Math.min(...rich.map(s => seats[s].hits));
-    return pipe(G, 'score', { seats, winners: rich.filter(s => seats[s].hits === least) });
+    return pipe(G, 'end', pipe(G, 'score', { seats, winners: rich.filter(s => seats[s].hits === least) }));
   }
 
   // ---- what seat s can see: open cards, own cards, counts. Hidden things are -1 or null ----
