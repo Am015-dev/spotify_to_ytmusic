@@ -220,6 +220,13 @@
   S.pick = function (list, party) {
     return [].concat(list || []).map(parse).filter(function (p) { return !HEROES[p.s] || party.indexOf(p.s) >= 0; })[0] || null;
   };
+  // a room's line: S.pick, or when every line is spoken by a hero who is not in the party, the first line spoken by party[0]; null for an empty list
+  S.room = function (list, party) {
+    var p = S.pick(list, party);
+    if (p) return p;
+    var first = [].concat(list || []).map(parse)[0];
+    return first ? { s: party[0], t: first.t } : null;
+  };
   // a hero's own line for something that just happened (kind: first, danger, find, down); n varies it
   S.voice = function (kind, cls, n) { var L = (S.VOICE[kind] || {})[cls]; return L ? { s: cls, t: L[Math.abs(n || 0) % L.length] } : null; };
   // the camp scene waiting after a won scenario, or null

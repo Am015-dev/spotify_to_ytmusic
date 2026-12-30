@@ -31,14 +31,14 @@
   {"said": "stiff and boring, not like a strategy game", "date": "22 Dec", "state": "unchecked", "proof": "30 Dec: random play wins 0 of 40, hint 47.5 %, odds shown before the blow; only he can say"}
  ],
  "nebula-aces": [
-  {"said": "rules unreadable and misaligned", "date": "22 Dec", "state": "unchecked", "proof": ""},
-  {"said": "the missions has the old zig zag", "date": "22 Dec", "state": "unchecked", "proof": ""}
+  {"said": "rules unreadable and misaligned", "date": "22 Dec", "state": "gone", "proof": "live page 30 Dec 12:59: all 53 rule pages opened at both sizes, 16 px or more, nothing cut"},
+  {"said": "the missions has the old zig zag", "date": "22 Dec", "state": "gone", "proof": "live page 30 Dec 12:59: drawn star map with 20 stops; its road still has a dotted centre line"}
  ],
  "hoardbreakers": [
   {"said": "the inventory looks like a spreadsheet", "date": "22 Dec", "state": "gone", "proof": "live page 30 Dec 12:53: things in a pack, no rows; sources 30 Dec, NOT online yet: card words 1.1 to 3.3:1 online now over 4.5, 4th and 5th thing in the pack were hidden (read-test.js)"}
  ],
  "wickdeep": [
-  {"said": "not much variety, poor narrative", "date": "22 Dec", "state": "unchecked", "proof": ""}
+  {"said": "not much variety, poor narrative", "date": "22 Dec", "state": "unchecked", "proof": "sources 30 Dec, NOT online yet: story printed twice and 27 silent room lines repaired; adventures 1 to 3 all say Beat them all (published content)"}
  ],
  "shipwreck-isle": [
   {"said": "planning and scenario confusing", "date": "22 Dec", "state": "gone", "proof": "live page 30 Dec 12:39: 11 of 11 closed places say why; start card says goal, days, how all lose (day 1 only)"}
@@ -50,13 +50,13 @@
   {"said": "very confusing and very boring", "date": "22 Dec", "state": "unchecked", "proof": "sources 30 Dec, NOT online yet: one cause of confusing repaired (a tip asked for a die nobody had; tip-test.js); boring: random taps win 0 %, only he can say"}
  ],
  "twin-thrones": [
-  {"said": "one step actions make the user annoyed", "date": "22 Dec", "state": "unchecked", "proof": ""}
+  {"said": "one step actions make the user annoyed", "date": "22 Dec", "state": "gone", "proof": "sources 30 Dec, NOT online yet: two needless touches removed (Got it in every game, Go on plus Start between stages); touches with one choice 2.5 %"}
  ],
  "onyx-atelier": [
   {"said": "rival takes a favour and it is not shown", "date": "22 Dec", "state": "gone", "proof": "live page 30 Dec 12:41: line, flying scroll and count; scene oa-rival-gets-favour"}
  ],
  "perch-and-plume": [
-  {"said": "very difficult to follow, very badly placed", "date": "22 Dec", "state": "unchecked", "proof": ""}
+  {"said": "very difficult to follow, very badly placed", "date": "22 Dec", "state": "unchecked", "proof": "sources 30 Dec, NOT online yet: four faults repaired: the rival's move stays in my line on the phone, buttons whole, faint print, first note (owner-follow.js red online, green now); easy to follow now? only he can say"}
  ],
  "sands-of-qamar": [
   {"said": "djinns, market and bids not accessible", "date": "22 Dec", "state": "gone", "proof": "live page 30 Dec 12:38: all three on the table on the laptop, one touch away on the phone; sq-board, sq-zoom"}
@@ -84,7 +84,7 @@
  ],
  "crumb-robbery": [
   {"said": "Crumb robbery has no journey", "date": "30 Dec", "state": "open", "proof": ""},
-  {"said": "Crumb robbery has no tutorial", "date": "30 Dec", "state": "open", "proof": ""},
+  {"said": "Crumb robbery has no tutorial", "date": "30 Dec", "state": "open", "proof": "sources 30 Dec, NOT online yet: Learn to play is its own wide button in every state, 20 scenes; judge 7 of 8; five points in orch/briefs/crumb-tutorial-2.md"},
   {"said": "also include any expansion", "date": "30 Dec", "state": "open", "proof": ""},
   {"said": "not the cab style", "date": "28 Dec", "state": "unchecked", "proof": ""}
  ],
