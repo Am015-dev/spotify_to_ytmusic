@@ -19,7 +19,7 @@ async function run(b, [W, H], seed) {
   while (guard++ < 130) {
     const s = await idle(); if (!s.res) ok(s.label.includes('Stage ' + s.stage + ' of 4: '), 'the stage is not named: ' + s.label); const Z = sum[s.stage] = sum[s.stage] || { games: 0, moves: 0, taps: 0, texts: new Set() };
     if (s.win) {
-      const done = /Stage \d done/.test(s.win); if (done) { ok(/\d/.test(s.win) && s.win.includes('Next: Stage ' + (s.stage + 1) + ' of 4'), 'closing card without numbers or Next: ' + s.win); Z.games++; } else { ok(s.win.startsWith('Stage ' + s.stage + ' of 4: ') && /Your goal: /.test(s.win), 'opening card: ' + s.win); opened.push(s.stage); }
+      const done = /Stage \d done/.test(s.win); if (done) { ok(/\d/.test(s.win) && s.win.includes('Next: Stage ' + (s.stage + 1) + ' of 4') && /Your goal: /.test(s.win), 'closing card without numbers, Next or goal: ' + s.win); Z.games++; } else { ok(s.win.startsWith('Stage ' + s.stage + ' of 4: ') && /Your goal: /.test(s.win), 'opening card: ' + s.win); opened.push(s.stage); }
       ok(!/★|☆/.test(s.win), 'stars'); Z.taps++; ok(await p.evaluate(() => { const r = document.querySelector('#fgend').getBoundingClientRect(), i = document.querySelector('#instr').getBoundingClientRect(); return r.top >= 0 && r.bottom <= i.top + 4; }), 'stage card covers the line: ' + s.stage);
       if (seed === 2 && s.stage === 1 && done) { const g = s.G; await T('#fgend [data-know]'); await pause(150); const w = await idle(); ok(w.stage === 2 && w.quiet && !w.win && w.G === g, 'I know this must only stop the explaining'); ok(!(await p.locator('.fgk').count()), 'I know this still on the table'); turnKey = ''; continue; }
       await T('[data-first-next]'); await pause(120); ok(!(await p.locator('#again').count()), 'Show again offers a turn of the last stage'); turnKey = ''; continue;
@@ -40,7 +40,7 @@ async function run(b, [W, H], seed) {
     if (!undone && !a.win && a.stage === 2) { await T('#fgundo'); await pause(60); const u = await idle(); ok(u.G === s.G, 'Undo is not the table before my move'); undone = true; Z.moves--; }
     if (undone && !resumed) { resumed = true; const g = (await idle()).G; await p.reload(); await pause(300); await p.evaluate(() => { window.AIDELAY = 10; }); ok(/Continue: stage 2 of 4/.test(await p.locator('[data-first-go]').innerText()), 'no Continue on the title'); await T('[data-first-go]'); await pause(120); const c = await idle(); ok(c.stage === 2 && c.G === g, 'did not come back to the same table'); }
   }
-  { const o = opened.join(); ok(seed === 2 ? !opened.includes(2) : '1,2,3,4'.includes(o) && o && (seed > 1 || opened[0] === 1), 'opening cards shown: ' + o); } ok(ended, 'the game did not reach its result (guard ' + guard + ')'); if (seed !== 2) ok(undone && resumed, 'undo or resume not reached'); war += rivalWar ? 1 : 0;
+  { const o = opened.join(); ok(o === '1' || (seed > 1 && !o), 'only stage 1 has its own opening card: ' + o); } ok(ended, 'the game did not reach its result (guard ' + guard + ')'); if (seed !== 2) ok(undone && resumed, 'undo or resume not reached'); war += rivalWar ? 1 : 0;
   if (seed === 1) { await p.evaluate(() => TT_UI.showStart()); await T('#start [data-practise]'); await pause(300); ok(await p.evaluate(() => !!(GXST.state() && GXST.state().open)) || await p.locator('.gxst-card,.gxst-picker,[class*=gxst-p]').count(), 'Practise one rule does not open the list'); }
   await p.context().close();
 }

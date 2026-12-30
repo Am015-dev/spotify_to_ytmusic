@@ -130,6 +130,26 @@
       ]
     });
   }
+  // owner 22 Dec "should it not indicate when rival takes a favour?": three alike hand him one; it must be said and counted on his mat
+  GXS.add({
+    id: 'oa-rival-gets-favour', name: 'You take 3 alike: the rival is shown getting a Favour', ask: 'Do you see that the rival got a Favour, and why?', seed: 5, when: booted,
+    setup: function () {
+      begin(5); var g = G(), E = OA_TEST.E, same = function (m) { return m.cells.every(function (s) { return g.board[s] === g.board[m.cells[0]]; }); };
+      var lines = E.validMoves(g).filter(function (m) { return m.t === 'take' && m.cells.length === 3 && /[wugrk]/.test(g.board[m.cells[0]]); }), m = lines.find(same);
+      if (!m) { m = lines[0]; var c = g.board[m.cells[0]], spare = g.board.map(function (v, i) { return i; }).filter(function (i) { return g.board[i] === c && m.cells.indexOf(i) < 0; });
+        m.cells.slice(1).forEach(function (s) { if (g.board[s] === c) return; var j = spare.pop(); g.board[j] = g.board[s]; g.board[s] = c; }); }
+      E.checkInvariants(g); delete window.AIDELAY; T().U.sel = m.cells.slice(); T().render();
+      window.__said = ''; var st = document.getElementById('status');
+      new MutationObserver(function () { if (/Rival gets a Favour/.test(st.textContent)) window.__said = st.textContent; }).observe(st, { childList: true, subtree: true, characterData: true });
+      return wait(300);
+    },
+    checks: [
+      { kind: 'play', name: 'tap Take: the line says it and the rival\'s scroll count grows', snap: function () { return { f: G().pl[1].fav }; },
+        steps: [{ sel: '#takebtn' }], idle: function () { return !!window.__said && idleMe(); },
+        verify: function (b) { var e = document.querySelector('#rival :is(.favs,.favb)'), n = e && +e.textContent; return n === b.f + 1 || 'rival scroll count ' + n + ', was ' + b.f; } }
+    ],
+    mut: [{ name: 'the rival is given nothing', js: 'var pm=OA_TEST.E.performMove;OA_TEST.E.performMove=function(g,m){var f=[g.fav,g.pl[1].fav],r=pm(g,m);if(m.t==="take"&&g.turn===1){g.fav=f[0];g.pl[1].fav=f[1];r.fav=null;}return r};' }]
+  });
   GXS.add({ id: 'oa-boxes', name: 'Boxes and cards', ask: 'Can you choose the boxes and see their cards?', seed: 4, when: function () { return booted() && typeof BXP !== 'undefined'; },
     setup: function () { try { localStorage.removeItem('oa_extras'); localStorage.removeItem('oa_pats'); } catch (e) { } T().showTitle(); BXP.open(); return wait(300); },
     checks: [{ kind: 'fn', name: 'every box holds the printed cards', fn: function () { return BXP.missing().join(', ') || true; } },
