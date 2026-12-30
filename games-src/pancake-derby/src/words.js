@@ -18,6 +18,9 @@ window.PDW = (function () {
       case 'ticket': return me ? 'Cheer for ' + R(e.c) + '!' : w + ' bet on ' + R(e.c) + '.';
       case 'lay': return me ? 'Hope somebody stops on ' + e.at + '.' : w + ' lay a napkin on ' + e.at + '.';
       case 'bet': return me ? 'Keep your race bet secret.' : w + ' bet on who ' + (e.on === 'first' ? 'wins all.' : 'comes last.');
+      case 'camera': return me ? 'Hope a pile stops on ' + e.at + '.' : w + ' set the camera on ' + e.at + '.';
+      case 'place': return me ? 'Cheer: ' + R(e.c) + ' to end ' + PL[e.pos] + '.' : w + ' bet ' + R(e.c) + ' ends ' + PL[e.pos] + '.';
+      case 'photo': return 'Watch the photo: ' + coin(e.n) + '!';
       case 'partner': return me || !e.with ? 'Share this leg with ' + P(e.seat || e.with) + '.' : w + ' team up with ' + P(e.with) + '.';
       case 'cup': return me ? 'Watch the cup.' : w + ' shake the cup.';
       case 'shake': return 'Watch ' + (e.die === 5 ? 'a waffle' : R(e.die)) + ' run ' + e.n + '.';
