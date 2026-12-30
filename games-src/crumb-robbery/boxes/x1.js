@@ -4,14 +4,14 @@
 (function (root) {
   const node = typeof module !== 'undefined', E = node ? require('../engine.js') : root.CREngine, { ev, range, shuffle, rnd, meet, ticket, hitBy, gain, isPlan, take: draw, onward, startRound } = E.inner, X = G => G.x.x1;
   const GUESTS = [
-    { id: 'pup', name: 'Yapping Pup', ransom: 1000, text: 'Bites you every round: a ticket goes into your cards.' },
-    { id: 'pig', name: 'Piggy Bank', ransom: 1000, need: 'tin', text: 'Pays only if you own a Cake Tin.' },
-    { id: 'owl', name: 'Sleepy Owl', ransom: 900, text: 'You start each round with one card less.' },
-    { id: 'goat', name: 'Strict Goat', ransom: 800, text: 'You cannot shove any more.' },
-    { id: 'hen', name: 'Nervous Hen', ransom: 700, text: 'You cannot ride any more.' },
-    { id: 'granny', name: 'Granny Tortoise', ransom: 500, per: 'cherry', text: 'On roofs you run one car, not three. Pays for each cherry you own.' },
-    { id: 'magpie', name: 'Card Magpie', ransom: 250, per: 'bag', text: 'You lose your own power. Pays for each crumb bag you own.' },
-    { id: 'frog', name: 'Flash Frog', ransom: 200, per: 'cork', text: 'You never plan face down. Pays for each cork the others gave you.' }
+    { id: 'pup', short: 'A ticket for you every round.', name: 'Yapping Pup', ransom: 1000, text: 'Bites you every round: a ticket goes into your cards.' },
+    { id: 'pig', short: 'Pays only with a Cake Tin.', name: 'Piggy Bank', ransom: 1000, need: 'tin', text: 'Pays only if you own a Cake Tin.' },
+    { id: 'owl', short: 'One card less each round.', name: 'Sleepy Owl', ransom: 900, text: 'You start each round with one card less.' },
+    { id: 'goat', short: 'No more shoving.', name: 'Strict Goat', ransom: 800, text: 'You cannot shove any more.' },
+    { id: 'hen', short: 'No more riding.', name: 'Nervous Hen', ransom: 700, text: 'You cannot ride any more.' },
+    { id: 'granny', short: 'Roofs: one car at a time.', name: 'Granny Tortoise', ransom: 500, per: 'cherry', text: 'On roofs you run one car, not three. Pays for each cherry you own.' },
+    { id: 'magpie', short: 'Your own power is gone.', name: 'Card Magpie', ransom: 250, per: 'bag', text: 'You lose your own power. Pays for each crumb bag you own.' },
+    { id: 'frog', short: 'No hidden plans.', name: 'Flash Frog', ransom: 200, per: 'cork', text: 'You never plan face down. Pays for each cork the others gave you.' }
   ], GU = {}; for (const g of GUESTS) GU[g.id] = g;
   // the turn signs of the other five cards of this box are not public: they are left out, not guessed
   const CARDS = [
@@ -156,7 +156,7 @@
       const L = G.train[G.insp].in, t = L.find(t => G.tok[t].k === 'flask'); if (t === undefined) ev(G, 'nothing', { event: e, why: 'no flask lies in his car' });
       else { L.splice(L.indexOf(t), 1); x.gone.push(t); delete x.half[t]; ev(G, 'drink', { tok: t, car: G.insp, old: G.tok[t].old }); for (let n = G.tok[t].old ? tail : 1; n && G.insp < tail; n--) { G.insp++; ev(G, 'inspector', { from: G.insp - 1, to: G.insp, why: e }); meet(G); } }
     }
-    else if (e === 'faster') { for (const i of on(b => !b.out && b.roof && b.car < tail)) { G.b[i].car++; ev(G, 'slide', { b: i, to: G.b[i].car, why: e }); } x.horses = x.horses.map(c => Math.min(tail, c + 1)); roll(G); }
+    else if (e === 'faster') { for (const i of on(b => !b.out && b.roof && b.car < tail)) { G.b[i].car++; ev(G, 'slide', { b: i, to: G.b[i].car, why: e }); } x.horses = x.horses.map(c => Math.min(tail, c + 1)); ev(G, 'horses', { horses: x.horses.slice() }); roll(G); }
     else if (e === 'rage') ticket(G, on(b => inC(b) || !b.out && b.car === x.coach), 'the Goose is angry');
     else return ['share', 'escape', 'mortal'].includes(e); return true;
   }
@@ -193,7 +193,7 @@
       x.tin = G.tok.push({ k: 'tin', v: 1000, seen: [] }) - 1; x.on.push(x.tin); const F = shuffle(G, [true, false, false, false, false, false]); G.train.forEach((c, i) => { if (i) c.in.push(G.tok.push({ k: 'flask', old: F[i - 1], v: 0, seen: [] }) - 1); });
       for (let i = 0; i < 3; i++) G.tickets.push(G.c.push({ k: 'ticket' }) - 1); G.b.forEach((b, i) => { G.p[b.seat].deck.push(G.c.push({ k: 'ride', b: i, s: b.seat }) - 1); }); G.p.forEach(p => shuffle(G, p.deck));
       if (o.places) { o.places.forEach((c, i) => { G.b[i].car = c; G.b[i].roof = false; x.horses.push(c); }); delete x.sel; x.wait = []; return; }
-      G.b.forEach(b => { if (b.npc) return; b.out = 'horse'; b.car = tail; }); G.phase = 'box'; arrive(G);
+      G.b.forEach(b => { if (b.npc) return; b.out = 'horse'; b.car = tail; }); G.phase = 'box'; G.seq = []; G.at = 0; arrive(G);
     },
     options, inSight, apply, pending, choose, legal, act, event, score, turn: reveal,
     step(G, q) { const b = G.c[q.c].b; if (G.b[b].out !== 'gone') return false; ev(G, 'nothing', { b, k: G.c[q.c].k, why: E.WHY.gone }); return true; },
