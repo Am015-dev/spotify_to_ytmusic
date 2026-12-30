@@ -27,7 +27,7 @@ First card laid runs first. A plan must be carried out if it can be, even when i
 - **Inspector**: whoever is inside the same car, however that came about, goes to its roof and gets a ticket.
 - Cork and ticket cards go into the target's own cards for the rest of the game.
 - Nobody leaves the train; a push past either end does nothing.
-- More tickets needed at once than are left: nobody gets one, and the tickets are out of the game.
+- More tickets needed at once than are left: nobody gets one; the pile stays.
 
 ## After the run
 The event of the round card, if it has one (`content/rounds.json`). Then all cards are shuffled back and the next seat is first.
@@ -40,16 +40,20 @@ Bags, cherries, tins and the driver's tip count. Fewest own corks left = Top Pop
 
 ## Expert play (printed variant, `expert: true`)
 - Own discard pile, open to its owner at any time. Cards that have run go there. Hits land on top of the draw pile.
-- Start of a round: fill the hand up to 6 (Ledger 7), then throw drawn hits onto the discard pile, without replacing them.
-- After planning: keep any plan cards you like, discard the rest and every hit.
+- Start of a round: fill the hand up to 6 (Ledger 7). Drawn hits stay in the hand while planning.
+- After planning: keep any cards you like, discard the rest.
 - Draw pile empty: shuffle the discard pile into a new one.
 
-## Two seats (printed)
-Always expert play. Engine and 4 cars, round cards 2-4. Each side has two raccoons and one deck of 11: Dash, Climb, Pop, Grab, Shove once per raccoon, one Whistle. Each raccoon has its own corks, loot and bag of 250. One raccoon of each side in each of the two last cars. No Top Popper. A raccoon may have to pop or shove its partner. Richest pair wins.
+## Two raccoons each (printed; 2 or 3 seats)
+Cars: 3 for two seats, 4 for three, plus the engine; round cards 2-4. Each pair: one of Hush, Ledger, Dimple with one of the others. Each seat one deck of 11 (Dash, Climb, Pop, Grab, Shove once per raccoon, one Whistle). Each raccoon has its own corks, loot and bag of 250, one of the pair in each of the two last cars; the seat chooses which.
+Every round: before shuffling, choose one card into the hand, then draw 6 (7 in all; 8 with Ledger).
+Cover: after a Pop on an open turn, one card of the other raccoon may follow at once (never Whistle).
+Hush's team may lay its first card face down, whosever it is (then no cover).
+Top Popper: the seat whose two raccoons together gave the most corks to others; corks on the partner do not count. Expert play is a free choice here too.
 
 ## Our reading where the sources are silent or differ
 1. The one who shoves picks what falls (rule book, one summary); another summary lets the shoved one pick.
-2. A bag lost to the Fine leaves the game. It is the last thing that happens, so no result changes.
-3. Two seats: Hush may hide only his own cards; a pair with Ledger draws 7; the first raccoon named starts in the last car and owns the Whistle.
+2. A bag lost to the Fine lies on the roof of that car (printed). It is the last thing that happens.
+3. Two raccoons each: the first raccoon of a pair owns the Whistle (one copy, either would do).
 4. One shove or pop with Dimple and her partner in reach: the partner counts as "somebody else".
 5. The driver's tip is counted as crumbs, not as a bag; nothing can touch it after the last round.

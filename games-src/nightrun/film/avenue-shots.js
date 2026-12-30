@@ -18,7 +18,7 @@ window.AVSHOTS={on:()=>!!(window.VOL&&VOL.yes),
    body('ball',add(p,n,-Math.min(l*.2,.6)),n,r*1.15,r*1.15,Math.max(Math.min(l*.2,.6),r*1.2),PK,5,0,h);body('ball',add(q,d,.5),n,r*.5,r*.5,Math.max(l/2,r*.55),PK,5,0,h);   // head and tail: one sees which way it flies
    put(add(p,n,-r),add(p,n,-r),1.05,mul(PK,.26*h),0);
    // on its way to me: red light on the place of my hull where it ends. Move aside and it is gone, the shot itself turns pale. (A red line all the way to me was taken for a beam nobody fired)
-   if(e){const w=add(W3(...e),[0,.35,0]);put(w,w,.42*u2,[2.6,.10,.16],0);lamp(w,[1,.05,.1],.8,2.2);}
+   if(e){const w=add(W3(...e),[0,.35,0]);lamp(w,[1,.05,.1],1.5,2.8);}
    lamp(p,[1,.07,.20],1.0*o,4.2);if(AVENUE.log)AVENUE.log.push({b,p,q});}
   // the gap: where the shots in the air cross my place, the nearest room for my whole hull; two green arrows lie in it as long as one of them will hit me
   const C=G.eb.filter(b=>b.vol&&!b.dead&&!b.out&&b.vx<0&&b.x>X.x).map(b=>b.y+b.vy*(b.x-X.x)/-b.vx).filter(y=>y>40&&y<500),E=window.EVS;
