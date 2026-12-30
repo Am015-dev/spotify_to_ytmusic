@@ -1,14 +1,13 @@
 // x2, the night the Inspector plays: he is a seat of his own with cards, two piles of six corks and five secret goals. A lock-up car with a cell, prisoners to free, a Bright Idea in every hand, a seventh raccoon.
-// State G.x.x2 = {i: his raccoon number, s: his seat, piles, goals, open (shown), pals (behind the lock-up), caged, mail, caught, brawl, won, front (his corks lying before a raccoon), kept, queue, box}.
+// State G.x.x2 = {i: his raccoon number, s: his seat, piles, goals, open (shown), pals (behind the lock-up), caged, mail, caught, brawl, won, front (his corks lying before a raccoon), queue, box}.
 // A raccoon: out 'cell' (caught) or 'off' (fell off the train), pal: whose friend it freed. newGame: seats 3 to 8 with him; guard: 'me' puts him on seat 0.
 (function (root) {
   const node = typeof module !== 'undefined', E = node ? require('../engine.js') : root.CREngine, I = E.inner, { rnd, shuffle, ev, range, gain, hitBy, isPlan } = I, SEVEN = [...E.WHO, 'skitter'], X = G => G.x.x2;
   E.T.extra = [{ id: 'skitter', name: 'Skitter', text: 'Climbs slantwise: to the other floor of this car or of the next one.', source: 'rule book' }];
   // the seven round cards whose signs can be read in the rule book. J: jolt, nobody lays Pop or Shove. keep: one card may stay in the hand for the next round
   const ROUNDS = [
-    { id: 'g-rumour', set: '2-4', name: 'Whispers', signs: 'OOOJ', event: 'rumour', keep: true }, { id: 'h-lift', set: '5-6', name: 'Up It Goes', signs: 'OOTO', event: 'lift', keep: true }, { id: 'h-rumour', set: '5-6', name: 'Whispers', signs: 'OOJ', event: 'rumour', keep: true }, { id: 'h-reflex', set: '5-6', name: 'One More Go', signs: 'OTO', event: 'reflex' },
+    { id: 'g-rumour', set: '2-4', name: 'Whispers', signs: 'OOOJ', event: 'rumour', keep: 1 }, { id: 'h-lift', set: '5-6', name: 'Up It Goes', signs: 'OOTO', event: 'lift', keep: 1 }, { id: 'h-rumour', set: '5-6', name: 'Whispers', signs: 'OOJ', event: 'rumour', keep: 1 }, { id: 'h-reflex', set: '5-6', name: 'One More Go', signs: 'OTO', event: 'reflex', late: true },
     { id: 'f-guilt', set: 'station', name: 'Station: A Soft Heart', signs: 'OOTO', event: 'guilt' }, { id: 'f-fall', set: 'station', name: 'Station: Mind the Edge', signs: 'OOTO', event: 'fall' }, { id: 'f-crime', set: 'station', name: 'Station: Locked In', signs: 'OOTO', event: 'crime' }];
-  ROUNDS.forEach(r => { E.RC[r.id] = r; });
   const EVENTS = { rumour: 'One of the Inspector\'s goals is shown to all.', lift: 'All loot inside the Inspector\'s car goes to its roof.', reflex: 'After the run everybody may play one more card from the hand.', guilt: 'If the Inspector wins, the poorest raccoon wins with him.', fall: 'In this round a shove on a roof may throw somebody off the train. Who falls cannot win.', crime: 'Who sits in the cell at the end cannot win.', inspector: 'The Inspector may pop, then walk, without a card.', fine: 'Everybody inside or on the roof of the Inspector\'s car loses the smallest Crumb Bag.' };
   const GOALS = { face: ['Not a Scratch', 'Not shoved three times.'], proof: ['Cork Proof', 'At most two corks from any one raccoon.'], gold: ['Empty Popgun', 'One of the two cork piles is used up.'], mail: ['Safe Post', 'At least one mail sack is his, or lies on the train.'], cage: ['Full House', 'At least two prisoners are still locked up.'], each: ['One for Everybody', 'Every raccoon has one of his corks.'], rival: ['The Favourite', 'One raccoon has four of his corks.'] };
   const LAST = ['pop', 'climb', 'shove'], OWN = ['gold', 'sack', 'pal', 'shove', 'climb', 'pop'], BRAWL = [800, 500, 300], POSTER = 500, PAL = 200;
@@ -17,7 +16,7 @@
   const slant = (G, b) => [b.car - 1, b.car, b.car + 1].filter(c => c >= 0 && c < G.train.length).map(car => ({ roof: !b.roof, car })), slantTo = (G, i, o) => { const b = G.b[i], from = b.car; b.roof = !b.roof; b.car = o.car; ev(G, 'climb', { b: i, car: o.car, roof: b.roof, ...(from === o.car ? {} : { from }) }); };
 
   function setup(G, o) {
-    const n = G.b.length, L = G.train.length, x = G.x.x2 = { i: n, s: n, piles: [], goals: [], open: [], pals: shuffle(G, SEVEN.slice()).slice(0, 3), caged: [], mail: [], caught: [], brawl: BRAWL.slice(), won: range(n + 1).map(() => []), front: range(n + 1).map(() => []), kept: range(n + 1).map(() => null), queue: null, box: [], tin: G.train[0].in[0] };
+    const n = G.b.length, L = G.train.length, x = G.x.x2 = { i: n, s: n, piles: [], goals: [], open: [], pals: shuffle(G, SEVEN.slice()).slice(0, 3), caged: [], mail: [], caught: [], brawl: BRAWL.slice(), won: range(n + 1).map(() => []), front: range(n + 1).map(() => []), queue: null, box: [], tin: G.train[0].in[0] };
     G.train.push({ id: 'lockup', in: [], on: [] }); G.train[0].in = shuffle(G, [200, 1200]).map(v => G.tok.push({ k: 'sack', v, seen: [] }) - 1); G.b.forEach((b, i) => { b.car = L - 1 - i % 2; });
     const add = c => G.c.push(c) - 1; G.p.forEach((p, s) => { for (const c of p.deck.filter(c => G.c[c].k === 'whistle')) { p.deck.splice(p.deck.indexOf(c), 1); x.box.push(c); G.c[c].s = -1; } p.deck.push(add({ k: 'idea', b: s, s })); shuffle(G, p.deck); });
     G.b.push({ who: 'insp', npc: 'x2', seat: n, car: 0, roof: false, loot: [], corks: [], hit: 0 }); const his = (k, plus) => add({ k, b: n, s: n, ...(plus ? { plus: true } : {}) });
@@ -31,12 +30,11 @@
   const more = G => G.phase === 'plan' && G.seq[G.at] && G.seq[G.at].more, plans = (G, s) => G.p[s].hand.filter(c => isPlan(G, c)), kindOf = (G, c) => G.c[c].k + G.c[c].b + (G.c[c].plus ? '+' : ''), distinct = (G, L) => { const got = new Set(); return L.filter(c => !got.has(kindOf(G, c)) && got.add(kindOf(G, c))); };
   const idea = (G, s) => [G.p[s].deck, G.p[s].disc].find(L => L.some(c => G.c[c].k === 'idea')), jolt = (G, c) => G.seq[G.at].sign === 'J' && (G.c[c].k === 'pop' || G.c[c].k === 'shove');
   function legal(G, s, L) {
-    if (G.phase === 'keep' && !G.expert) return [{ a: 'keep', cards: [] }, ...distinct(G, G.p[s].hand).map(c => ({ a: 'keep', cards: [c] }))]; if (G.phase !== 'plan') return L;
+    if (G.phase !== 'plan') return L;
     L = L.filter(m => m.a !== 'play' || !jolt(G, m.c)); if (more(G)) return [...L.filter(m => m.a === 'play'), { a: 'pass' }]; return idea(G, s) ? [...L, { a: 'seek' }] : L;
   }
   function act(G, s, m) {
     const p = G.p[s], no = w => { throw new Error('not allowed: ' + w); };
-    if (G.phase === 'keep' && !G.expert) { if (m.a !== 'keep' || m.cards.length > 1 || m.cards.some(c => !p.hand.includes(c))) no('keep one card of your hand'); X(G).kept[s] = m.cards.length ? m.cards[0] : null; ev(G, 'keep', { s, n: m.cards.length }); G.keep.shift(); if (!G.keep.length) I.run(G); return true; }
     if (G.phase !== 'plan') return false; const q = G.seq[G.at], on = () => { G.at++; I.onward(G); return true; };
     if (q.more && (m.a === 'pass' || m.a === 'draw')) { ev(G, 'pass', { s, t: q.t }); return on(); }
     if (m.a === 'seek') { const L = idea(G, s), c = L && L.find(c => G.c[c].k === 'idea'); if (!L || q.more) no('no Bright Idea to look for'); L.splice(L.indexOf(c), 1); p.hand.push(c); shuffle(G, p.deck); ev(G, 'draw', { s, t: q.t, got: 1, seek: true }); return on(); }
@@ -52,7 +50,7 @@
   function options(G, i, k, O) {
     const b = G.b[i]; if (him(G, i)) { if (k === 'pop') return shots(G, i); if (k !== 'catch') return O; const L = range(G.b.length).filter(j => j !== i && !G.b[j].out && G.b[j].car === b.car && G.b[j].roof === b.roof); return L.length ? { opts: L.map(b => ({ b })) } : { none: 'catch' }; }
     if (k === 'climb' && E.has(b, 'skitter')) return { opts: slant(G, b) };
-    if (O.opts && falls(G)) { if (k === 'shove' && b.roof) { const got = new Set(); for (const o of O.opts.slice()) { const q = [o.b, o.drop, !!o.keep].join(); if (!got.has(q) && got.add(q)) O.opts.push({ b: o.b, drop: o.drop, off: true, ...(o.keep ? { keep: true } : {}) }); } } if (k === 'pop' && E.has(b, 'kickback')) for (const o of O.opts.slice()) if (G.b[o.b].roof && [0, tail(G)].includes(G.b[o.b].car)) O.opts.push({ b: o.b, off: true }); }
+    if (O.opts && falls(G)) { if (k === 'shove' && b.roof) { const got = new Set(); for (const o of O.opts.slice()) { const q = [o.b, o.drop, !!o.keep].join(); if (!got.has(q) && got.add(q)) O.opts.push({ b: o.b, drop: o.drop, off: true, ...(o.keep ? { keep: 1 } : {}) }); } } if (k === 'pop' && E.has(b, 'kickback')) for (const o of O.opts.slice()) if (G.b[o.b].roof && [0, tail(G)].includes(G.b[o.b].car)) O.opts.push({ b: o.b, off: true }); }
     return O;
   }
 
@@ -95,16 +93,16 @@
     else if (A.what === 'reflex') { if (o.skip) return; const p = G.p[A.s]; p.hand.splice(p.hand.indexOf(o.card), 1); G.stack.push({ c: o.card, s: A.s, t: 9, down: false }); }
     else if (!o.skip) E.inner.apply(G, i, A.k, o);   // his free pop and walk
   }
-  // after the pile: the events that ask somebody
+  // after the pile: the events that ask somebody, one after the other
   function after(G) {
-    const x = X(G), e = card(G).event; if (e !== 'reflex' && e !== 'inspector') return false; if (!x.queue) { x.queue = e === 'inspector' ? ['pop', 'dash'] : range(G.seats).map(k => (G.first + k) % G.seats); ev(G, 'event', { id: e }); }
+    const x = X(G), e = card(G).event; if (!x.queue || G.step < G.stack.length) return false;
     while (x.queue.length) {
-      const q = x.queue.shift(); if (e === 'inspector') { if (G.b[x.i].out) continue; const O = E.options(G, x.i, q); if (O.none) continue; G.ask = { s: x.s, b: x.i, k: q, hook: 'x2', what: 'spare', tail: true, opts: [...O.opts, { skip: true }] }; return true; }
-      const b = G.b[q], L = distinct(G, plans(G, q)).filter(c => !b.out || b.out === 'cell' && G.c[c].k === 'idea'); if (!L.length) continue; G.ask = { s: q, b: q, k: 'reflex', hook: 'x2', what: 'reflex', tail: true, opts: [...L.map(card => ({ card })), { skip: true }] }; return true;
+      const q = x.queue.shift(); if (e === 'inspector') { if (G.b[x.i].out) continue; const O = E.options(G, x.i, q); if (O.none) continue; G.ask = { s: x.s, b: x.i, k: q, hook: 'x2', what: 'spare', free: true, opts: [...O.opts, { skip: true }] }; return true; }
+      const b = G.b[q], L = distinct(G, plans(G, q)).filter(c => !b.out || b.out === 'cell' && G.c[c].k === 'idea'); if (!L.length) continue; G.ask = { s: q, b: q, k: 'reflex', hook: 'x2', what: 'reflex', free: true, opts: [...L.map(card => ({ card })), { skip: true }] }; return true;
     } return false;
   }
   function event(G, e) {
-    const x = X(G), B = range(G.b.length).filter(i => !him(G, i) && G.b[i].out !== 'off'), g = G.b[x.i]; if (e === 'inspector') return true; if (e === 'reflex') { G.p.forEach(p => { if (G.expert) p.deck.push(...p.hand.splice(0)); }); return true; } if (!EVENTS[e] && e !== 'uproar') return false; ev(G, 'event', { id: e });
+    const x = X(G), B = range(G.b.length).filter(i => !him(G, i) && G.b[i].out !== 'off'), g = G.b[x.i]; if (e === 'inspector') { x.queue = ['pop', 'dash']; return true; } if (e === 'reflex') { x.queue = range(G.seats).map(k => (G.first + k) % G.seats); return true; } if (!EVENTS[e] && e !== 'uproar') return false;
     if (e === 'lift') { const c = G.train[g.car], L = c.in.splice(0); c.on.push(...L); ev(G, 'lift', { car: g.car, L }); }
     else if (e === 'rumour') { const L = x.goals.slice(0, G.round + 1).filter(q => !x.open.includes(q)); if (L.length) { const goal = L[Math.floor(rnd(G) * L.length)]; x.open.push(goal); ev(G, 'rumour', { goal }); } }
     else if (e === 'uproar') I.ticket(G, B.filter(i => !G.b[i].roof), 'inside the train');
@@ -126,7 +124,7 @@
   // ---- for the computer players ----
   function guess(G, V) {
     const x = X(G), used = x.goals.filter(Boolean), at = s => used.filter(g => (g[0] === '@') === s).length, n = foes(G).length, aims = shuffle(G, Object.keys(GOALS).filter(g => !used.includes(g) && (n > 3 || g !== 'each' && g !== 'rival'))), names = shuffle(G, foes(G).map(j => '@' + G.b[j].who).filter(g => !used.includes(g))), rest = shuffle(G, [...aims.slice(0, 3 - at(false)), ...names.slice(0, 2 - at(true))]); x.goals = x.goals.map(g => g || rest.pop());
-    const S = G.tok.filter(t => t.k === 'sack'), left = shuffle(G, [200, 1200].filter(v => !S.some(t => t.v === v))); S.forEach(t => { if (t.v === null) t.v = left.pop(); }); x.kept = x.kept.map((c, s) => c === -1 ? G.p[s].hand[0] === undefined ? null : G.p[s].hand[0] : c);
+    const S = G.tok.filter(t => t.k === 'sack'), left = shuffle(G, [200, 1200].filter(v => !S.some(t => t.v === v))); S.forEach(t => { if (t.v === null) t.v = left.pop(); });
   }
   function hope(G, g) { // how near a goal is, 0 to 1
     const x = X(G), left = (4 - G.round) / 5; if (g[0] === '@') return reached(G, g) ? 1 : .45 * left + (G.b.some(b => b.who === g.slice(1) && b.car === G.b[x.i].car) ? .1 : 0);
@@ -147,11 +145,10 @@
 
   const shared = { options: (G, i, k, O) => k === 'climb' && E.has(G.b[i], 'skitter') ? { opts: slant(G, G.b[i]) } : O, apply(G, i, k, o) { if (k !== 'climb' || o.car === undefined) return false; slantTo(G, i, o); I.meet(G, i); return true; } }, seven = (o, n) => { const who = o.who || shuffle({ rng: (o.seed || 1) ^ 0x5bd1e995 }, SEVEN.slice()).slice(0, n); return { ...o, who, pool: SEVEN, bags: who.includes('skitter') ? 1 : 0 }; };
   E.box({ id: 'x2', name: 'The Inspector Plays', about: 'He is a player now, with cards, corks and five secret goals.', minSeats: 3, maxSeats: 8,
-    before(o) { const n = o.seats - 1; if (!(n >= 2 && n <= 7)) throw new Error('3 to 8 seats with the Inspector'); return { ...seven(o, n), seats: n, single: true, nc: n > 4 ? 5 : 4 }; }, setup, legal, act, step, options, apply, choose, tail: after, event, score, guess, worth, value, quick,
-    who: (G, L) => L.filter(i => !him(G, i)), meet: G => { sync(G); return []; }, keeps: G => card(G).event !== 'reflex' && G.round < 4 && (G.expert || !!card(G).keep),
-    roundStart(G) { const x = X(G); x.kept.forEach((c, s) => { if (c !== null) { const p = G.p[s]; p.deck.splice(p.deck.indexOf(c), 1); p.hand.push(c); x.kept[s] = null; } }); },
-    roundEnd(G) { const x = X(G); x.queue = null; x.front.forEach((L, i) => { if (L.length) { const d = G.p[G.b[i].seat].deck; d.push(...L.splice(0)); shuffle(G, d); } }); },
-    view(G, V, s) { const x = V.x.x2; x.goals = x.goals.map((g, i) => s === x.s && i <= G.round || x.open.includes(g) || G.phase === 'over' ? g : null); x.kept = x.kept.map((c, i) => c === null || i === s ? c : -1); },
+    before(o) { const n = o.seats - 1; if (!(n >= 2 && n <= 7)) throw new Error('3 to 8 seats with the Inspector'); return { ...seven(o, n), seats: n, single: true, nc: n > 4 ? 5 : 4 }; }, setup, legal, act, step, options, apply, choose, pending: after, event, score, guess, worth, value, quick,
+    who: (G, L) => L.filter(i => !him(G, i)), meet: G => { sync(G); return []; }, cards: ROUNDS,
+    roundEnd(G) { const x = X(G); if (x.queue && G.expert && card(G).late) G.p.forEach(p => p.deck.push(...p.hand.splice(0))); x.queue = null; x.front.forEach((L, i) => { if (L.length) { const d = G.p[G.b[i].seat].deck; d.push(...L.splice(0)); shuffle(G, d); } }); },
+    view(G, V, s) { const x = V.x.x2; x.goals = x.goals.map((g, i) => s === x.s && i <= G.round || x.open.includes(g) || G.phase === 'over' ? g : null); },
     check: G => { const x = X(G); return { cards: [...x.box, ...x.piles.flat(), ...x.front.flat()], loot: [x.tin, ...x.mail] }; } });
   E.box({ id: 'x2s', name: 'Skitter', about: 'A seventh raccoon that climbs slantwise.', minSeats: 2, maxSeats: 7, before: o => ({ ...seven(o, o.seats === 2 || o.seats === 3 && o.two ? 2 * o.seats : o.seats), ...(o.seats > 6 ? { nc: 6 } : {}) }), ...shared });
   const API = { ROUNDS, EVENTS, GOALS, SEVEN, BRAWL, POSTER, PAL, slant }; if (node) module.exports = API; else root.CRX2 = API;
