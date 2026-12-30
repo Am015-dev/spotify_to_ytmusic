@@ -1,7 +1,7 @@
-# HANDOFF 29 Dec 2026 (one page; the coordinator renews it and starts a fresh chat at 100k tokens). Older: ../knowledge/archive/HANDOFF-28DEC.md
+# HANDOFF 30 Dec 2026 (one page; at 150k tokens the coordinator renews it and a fresh chat goes on). Older: ../knowledge/archive/HANDOFF-29DEC.md
 
 ## Start (new coordinator, in this order, nothing more)
-1. This page. 2. CLAUDE.md. 3. `PLAYBOOK-MISTAKES.md`: only THE FOUR LAWS, M50 to M66, 6.14, 6.16 (cost). 4. `orch/MORNING.md` (state of every game). Do not read old briefs, reports or this page's archive.
+1. This page. 2. CLAUDE.md. 3. `PLAYBOOK-MISTAKES.md`: only THE FOUR LAWS, M50 to M69, 6.14, 6.16 (cost). 4. `python3 scripts/style-gate.py <game>` for the games at work. Do not read old briefs, reports or this page's archive.
 Then one short message to the owner: you have taken over, what is online, what waits for his word. Start NO worker before he names a fault or a game.
 
 ## The owner's orders that hold now
@@ -25,25 +25,19 @@ Then one short message to the owner: you have taken over, what is online, what w
 - Table games: `scripts/publish-cloud.sh <slug>` (after his yes), about 6 minutes each, one after the other.
 - Pictures taken from a file show the ship black; players do not see that. Use http.
 
-## State
-- 29 Dec 18:55 Nightrun: sources (passes of the foes, new bodies, shield man rule) are better than online in every measure (15 of 15 stages, street green, distance green) but the independent judge says NO; NOT online. Waits for the owner: online with the faults known, or more work. Six workers about 69 dollars. My ship looks black only in pictures taken from a file.
-- NEW 29 Dec 12:5x, his order "make a playbook per game style": `styles/` (8 pages, one a style), `styles/faults.json` (his words per game: open, unchecked, gone + proof), `scripts/style-gate.py <game>` shows both and stops every publishing road (build-all --deploy, publish-cloud, publish-nr, Overdrive publish). Two workers on Nightrun: foot body, foes fly (`orch/briefs/`).
-- ALL SEVEN ONLINE (facts.py 10:42, 0 newer commits not live): Dome Sweet Dome, Crumb Robbery, Redline Rally, Nebula Aces, Rumpus Cup, Pancake Derby, Hoardbreakers. Shelf boxes, credits, offline lists done. DO NOT publish them again without a new order. Start screens opened online, no full game played there. On a machine without a graphics chip Redline shows the old day look on purpose (`noCard()` in `src/table.js`).
-
-- Faults to name (judges and robots, not him): Hoardbreakers look 4 of 10, first guided game lost in 41 % through the companion; Dome newcomers 4 to 6; Crumb 5 to 6; Pancake about 6; Rumpus 6 to 7, thinking wins only 27 % on Normal; Redline 5 to 7; Nebula: newcomers did not finish a game.
-- Mainhattan Nightrun (11:45) and Overdrive (about 12:05): newest sources ONLINE, row 113 in `orch/QUEUE.md`. Still open there: random pressing beats the shield man; a big foe of the flight is too small in 18 % of the pictures; 7 people of the city stand in a wall; Overdrive: fra_ufer hardly tells good from middling driving. `orch/check/dr.cjs` needs `dr.js`, which was never pushed. Heavy hunts one after the other, not together (they time out on 4 cores).
-- Known faults there: random pressing beats the shield man; Overdrive's goal line half over the garage sign; inside line, slipstream, jump and box bring too little; looks 3 to 5 of 10.
-- Clockwork Cadets: new night look online. Way back `git revert a599cf72a`, then deploy.
-- All other games on the shelf: unchanged in this round.
-- Way back for the seven: local tag only in the old machine; the commit is `e77286e76`: `git checkout e77286e76 -- games/<slug>` (Dome, Crumb and Pancake did not exist before).
-- Workers: none open. Overdrive rewards (OD-FUN-2) not passed: good driving beats middling on 10 of 12 circuits; sources pushed, not online. Night watch off, no timers. The local web app (bug button) ran on the old machine and is off; start it only if he asks.
+## State, 30 Dec 12:00 UTC
+- **Running (3 of 3), children of the last coordinator, see list_sessions:** `[RUMPUS] Play` and `[RUMPUS] Table` since 11:45 (Opus), `[PANCAKE] Rules checked anew, all expansions` since 11:56 (Sonnet). Jobs: `orch/briefs/rumpus-play.md`, `rumpus-table.md`, `pancake-rules.md`. A running worker cannot be written to. Expected about 25 + 7 dollars.
+- **Next, as soon as pancake-rules is handed in:** `orch/briefs/pancake-journey.md` (Opus, about 15 dollars; the owner was told).
+- Rumpus: when BOTH are in: one build, their tests, one fresh judge (Agent, pictures only) with his three sentences, proofs into `styles/faults.json`, `scripts/publish-cloud.sh rumpus-cup`. Pancake the same way after rules and boxes; the journey may follow alone.
+- **Nightrun:** sources better than online (foes fly passes, new bodies, shield man rule; 15 of 15 stages, street green), the independent judge says no: foes 5, hit men 5, turn 6, punch 5, flight as one world 5. NOT online. Open question to him: publish now with the faults known (recommended) or keep fixing for about 15 dollars. His yes goes as `owner_yes` into each open fault in `styles/faults.json`; then `orch/pages/publish-nr.py`, stamp-copyright, offline-manifest, `git checkout -- games-src/nightrun/MODULES-COMPACT.md`, guard, push. Way back: `git log -- games/mainhattan-nightrun`, the commit before.
+- Overdrive online since 29 Dec 12:03. Redline Rally with a recorded engine sound online since 30 Dec 11:45; no person has heard it, he was asked to say if it is too loud.
+- All seven table games of 29 Dec are online. Every publishing road is locked by `scripts/style-gate.py --publish <game>`.
+- Money so far: workers of 29 Dec 69 dollars, last coordinator 34 (he was not told the 34 until 30 Dec 12:00).
 
 ## Waiting for the owner's word
-1. Rumpus Cup: shall his own hand turn each card as the normal way? Ready as a switch, off (`test/rumpus-lamp/?hand=1`).
-2. Nebula Aces: a bump between ships is never taken back, also after they have parted (`xw/proof/live/OPEN.md` line 40). A rules fault, also online; the repair changes the balance of every battle.
-3. Clockwork Cadets: keep the new night look as the standard? On a machine without a graphics card it shows the old one.
-4. Which one game next, and what bothers him most in it?
-5. Older: player reports private or public; does leaving Nightrun still freeze his laptop.
+1. Nightrun: publish the better version now with its known faults, or keep fixing first?
+2. Nebula Aces: a bump between ships is never taken back; the repair changes the balance of every battle.
+3. Does leaving Nightrun still freeze his laptop?
 
 ## Not proven
 Speed and pictures a second on any real phone; Nightrun's change to the new street on his iPhone; person in the air in Overdrive on his place.
