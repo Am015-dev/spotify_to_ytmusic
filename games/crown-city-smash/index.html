@@ -2015,6 +2015,15 @@ html.ph .bfintro .you img.mface{width:64px;height:64px;flex:none;object-fit:cont
 .gxst-dock-top.gxst-arrow::after{top:100%;border-top-color:var(--gxst-head)}
 .gxst-dock-bottom.gxst-arrow::after{bottom:100%;border-bottom-color:var(--gxst-head)}
 
+/* overBar (opt-in, with dock:'top'): the card stands where the top bar stands, one row while playing; the game rests under picker, win and fail */
+html.gxst-over-bar .gx-bar{visibility:hidden}
+html.gxst-rest .gx-board{opacity:.4}
+.gxst-docked>.gxst-row{grid-column:1/-1;display:flex;align-items:center;gap:6px;padding:4px 4px 4px 12px}
+.gxst-row .gxst-goal{flex:1;min-width:0;margin:0;font-size:15px;line-height:1.3}
+.gxst-row .gxst-btn,.gxst-row .gxst-ib{flex:none;min-width:44px;min-height:44px}
+.gxst-row .gxst-ib{color:var(--gxst-ink)}.gxst-row .gxst-re{font-size:20px;padding:0}
+.gxst-picker .gxst-hd b{white-space:normal}   /* a narrow slot: the title takes two lines instead of dots */
+
 /* Playable pass (W386): dice words, turn banner, steadier chips, readable lines. Every rule is additive. */
 .die[data-lab]::after{content:attr(data-lab);position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);padding:1px 6px 2px;border-radius:7px;background:#1a1320;color:#fff;font:900 13px/14px Nunito,sans-serif;letter-spacing:.04em;white-space:nowrap;pointer-events:none;z-index:2}
 .die.kept[data-lab]::after{background:#ffd23f;color:#1a1320}
@@ -2728,6 +2737,8 @@ html.ph-p .gx-dock[data-card="pop"].gx-dock #pcx{top:calc(var(--sat,0px) + var(-
 html body #dr-menu.gx-drawer.gx-drawer .gx-drawer-head{padding-left:calc(var(--pad) + 22px)}   /* the page name stands over the words on the buttons */
 /* a drawn card picture in a pick button keeps the shape of the painted ones, so the card text stays in view */
 .btn svg.cpic.evopic{height:auto;aspect-ratio:360/220;max-height:120px}
+/* the help cards write one step a line ("1 Roll...\n2 Tap..."): keep the lines (owner 22 Dec: "the how to play is quite unreadable, needs better alignment") */
+.gxh-rules .gxh-rx{white-space:pre-line}
 
 
 /* ---- Boxes and cards (boxpage.js): the boxes left, their cards right; on the phone one after the other ---- */
@@ -3670,6 +3681,12 @@ const MONS=[
       { kind: 'visible', sel: '.gxh-rules .gxh-card', name: 'help card' },
       { kind: 'text', sel: '.gxh-rules .gxh-rt', re: /\S/, name: 'card title' },
       { kind: 'text', sel: '.gxh-rules .gxh-rx', re: /\S/, name: 'card text' },
+      { kind: 'fn', name: 'every numbered step of the card starts its own line', fn: function () {
+        var e = document.querySelector('.gxh-rules .gxh-rx'), t = e.firstChild, at = 0, tops = [], n = t.data.split('\n').length;
+        t.data.split('\n').forEach(function (l) { var r = document.createRange(); r.setStart(t, at); r.setEnd(t, at + 1); tops.push(r.getBoundingClientRect()); at += l.length + 1; });
+        for (var i = 0; i < n; i++) if (Math.abs(tops[i].left - e.getBoundingClientRect().left) > 2 || (i && tops[i].top <= tops[i - 1].top)) return 'step ' + (i + 1) + ' of ' + n + ' runs on in the line before';
+        return n > 1 || 'the turn card has no steps';
+      } },
       { kind: 'visible', sel: '.gxh-rules .gxh-x', name: 'Close button' },
       { kind: 'tap', sel: '.gxh-rules .gxh-x', name: 'tap Close', state: function () { return !!document.querySelector('.gxh-rules'); }, expect: function (a, b) { return (a && !b) || 'help did not close'; } }
     ]
@@ -4546,7 +4563,8 @@ const GX={key:'gx',open:null,
 // objective card never dims and never blocks taps. Needs gx-scenario-tutor.css. ES5, no dependencies. Docs: shell/GXST.md.
 // (Global is GXST because GXS is already the ?scn= test registry in gx-scenario.js.)
 //   GXST.init({game, scenarios:[...], storageKey?, settled?:()=>bool, keepClear?:[selectors], qParent?, phoneSlot?:{after,before,avoid:[selectors]}|fn()->rect|selector, keepPlace?:bool, goalAlways?:bool,
-//              dock?:'top'|'bottom' (opt-in: card docks to that edge and the game area moves aside, see LAYOUT-API.md), dockMax?:px})   GXST.picker() GXST.start(id) GXST.retry()
+//              dock?:'top'|'bottom' (opt-in: card docks to that edge and the game area moves aside, see LAYOUT-API.md), dockMax?:px,
+//              overBar?:bool (with dock 'top': the card takes the top bar's place, one row while playing; the game rests, dimmed and inert, on picker, win and fail)})   GXST.picker() GXST.start(id) GXST.retry()
 //   GXST.next() GXST.hint() GXST.close() GXST.state()      events: window 'gxst' CustomEvent, detail.type =
 //   picker | start | hint | win | fail | retry | close
 //   scenario: {id, title, rule, goal, setup(), success()->bool, fail()->false|'message', par?, moves?()->n, hints:[nudge, {say, target}],
@@ -4609,16 +4627,28 @@ const GX={key:'gx',open:null,
     Q.setAttribute('data-pos', JSON.stringify(best.c)); Q.style.left = Math.round(best.c[0]) + 'px'; Q.style.top = Math.round(best.c[1]) + 'px'; Q.style.bottom = 'auto';
   }
   // ------------------------------------------------------------ the card: picker | play | win | fail
+  function over() { return C.dock === 'top' && !!C.overBar; }
+  // overBar: the card stands in the top bar's place, and the game rests whenever the card asks something (picker, win, fail): one voice at a time
+  function rest() {
+    if (!C.overBar) return; var on = S.open && over(), r = S.open && S.phase !== 'play', de = D.documentElement, app = $('.gx-app');
+    de.classList.toggle('gxst-over-bar', on); de.classList.toggle('gxst-rest', r); if (app) app.inert = r;
+  }
   function render() {
+    rest();
     if (!S.open) { if (W) { W.remove(); W = null; } if (C.dock) reserve(null); ring(); return; }
     if (!W) { W = mk('div', 'gxst-card'); W.setAttribute('role', 'dialog'); W.setAttribute('aria-label', 'Lesson'); D.body.appendChild(W); wireDrag(); }
     W.innerHTML = ''; W.className = 'gxst-card gxst-' + S.phase + (S.min ? ' gxst-min' : '');
     var s = cur();
     if (S.min) { W.appendChild(btn('gxst-chip', s && S.phase === 'play' ? s.title + ': ' + txt(s.goal) : 'Lessons', 'Open lesson card', function () { S.min = false; render(); })); place(); return; }
+    if (over() && S.phase === 'play') {   // one row: goal, hint, restart, close
+      var row = mk('div', 'gxst-row'); row.appendChild(mk('p', 'gxst-goal', txt(s.goal))); if (S.hint < s.hints.length) row.appendChild(hintBtn(s));
+      row.appendChild(btn('gxst-btn gxst-re', '↻', 'Restart', function () { GXST.retry(); })); row.appendChild(btn('gxst-ib', '×', 'Close', function () { GXST.close(); }));
+      W.appendChild(row); if (S.hint) W.appendChild(hintP(s)); return place();
+    }
     var hd = mk('div', 'gxst-hd');
     hd.appendChild(mk('b', null, S.phase === 'picker' ? 'Learn by playing' : (S.i + 1) + '/' + C.scenarios.length + ' ' + s.title));
     hd.appendChild(mk('span', 'gxst-sp'));
-    hd.appendChild(btn('gxst-ib', '–', 'Minimise', function () { S.min = true; render(); }));
+    if (!C.overBar || S.phase === 'play') hd.appendChild(btn('gxst-ib', '–', 'Minimise', function () { S.min = true; render(); }));
     hd.appendChild(btn('gxst-ib', '×', 'Close', function () { GXST.close(); }));
     W.appendChild(hd);
     var ft = mk('div', 'gxst-ft');
@@ -4633,10 +4663,8 @@ const GX={key:'gx',open:null,
       W.appendChild(ol);
     } else if (S.phase === 'play') {
       W.appendChild(mk('p', 'gxst-goal', txt(s.goal)));
-      if (S.hint) { var h = s.hints[S.hint - 1]; W.appendChild(mk('p', 'gxst-hint', typeof h === 'string' ? h : h.say)); }
-      var hb = btn('gxst-btn gxst-bulb', S.hint ? (S.hint < s.hints.length ? 'Show me' : 'Hint shown') : 'Hint', 'Hint', function () { GXST.hint(); });
-      if (S.hint >= s.hints.length) hb.disabled = true;
-      ft.appendChild(hb); ft.appendChild(mk('span', 'gxst-sp'));
+      if (S.hint) W.appendChild(hintP(s));
+      ft.appendChild(hintBtn(s)); ft.appendChild(mk('span', 'gxst-sp'));
       ft.appendChild(btn('gxst-btn', 'Restart', null, function () { GXST.retry(); }));
     } else if (S.phase === 'win') {
       if (C.goalAlways) W.appendChild(mk('p', 'gxst-goal', txt(s.goal)));
@@ -4655,6 +4683,8 @@ const GX={key:'gx',open:null,
     if (ft.children.length) W.appendChild(ft);
     place();
   }
+  function hintP(s) { var h = s.hints[S.hint - 1]; return mk('p', 'gxst-hint', typeof h === 'string' ? h : h.say); }
+  function hintBtn(s) { var hb = btn('gxst-btn gxst-bulb', S.hint ? (S.hint < s.hints.length ? 'Show me' : 'Hint shown') : 'Hint', 'Hint', function () { GXST.hint(); }); if (S.hint >= s.hints.length) hb.disabled = true; return hb; }
   function hintTarget() { var s = cur(); if (!s || S.phase !== 'play' || S.hint < 2) return null; var h = s.hints[S.hint - 1]; return h && typeof h === 'object' ? vis(find(h.target)) : null; }
   // keep the card off the hinted target and the keepClear areas; a dragged position is kept unless it covers the hinted target
   // opt-in dock (GXST.init({dock:'top'|'bottom'})): the card is a full-width band under the top bar (or above the bottom edge), never
@@ -4670,12 +4700,13 @@ const GX={key:'gx',open:null,
   }
   function dock() {
     var vw = innerWidth, vh = innerHeight, side = C.dock === 'bottom' ? 'bottom' : 'top', top = 0, bar = $('.gx-bar');
-    if (bar) { var br = bar.getBoundingClientRect(); if (br.top < 4 && br.height < 120) top = br.bottom; }
+    if (over()) top = parseFloat(getComputedStyle(D.documentElement).getPropertyValue('--sat')) || 0;
+    else if (bar) { var br = bar.getBoundingClientRect(); if (br.top < 4 && br.height < 120) top = br.bottom; }
     var sab = parseFloat(getComputedStyle(D.documentElement).getPropertyValue('--sab')) || 0, w = Math.min(vw - 12, C.dockMax || 600);
     W.classList.add('gxst-docked', 'gxst-dock-' + side); W.classList.remove('gxst-inslot'); W.style.maxHeight = '';
     W.style.width = S.min ? '' : Math.round(w) + 'px';
     var bw = W.offsetWidth, bh = W.offsetHeight, x = S.min ? 6 : Math.round((vw - bw) / 2), y = side === 'top' ? top + 4 : vh - bh - 4 - sab;
-    put([x, y]); reserve(side, bh + 8);
+    put([x, y]); reserve(side, over() && S.phase === 'picker' ? 60 : bh + 8);   // the picker is a window over a resting game: the board keeps its size
     var t = hintTarget(); W.classList.toggle('gxst-arrow', !!t && !S.min);
     if (t) W.style.setProperty('--gxst-ax', Math.round(Math.max(18, Math.min(bw - 18, t.left + t.width / 2 - x))) + 'px');
   }
@@ -5090,7 +5121,7 @@ const GX={key:'gx',open:null,
       '<p class="gxj-line">' + esc(c.stop.line) + '</p><dl><dt>Goal</dt><dd>' + esc(d.goal.text) + '</dd><dt>New</dt><dd>' + esc(c.stop.new) + '</dd>' + (start ? '<dt>Start</dt><dd>' + esc(start) + '</dd>' : '') + (rw.length ? '<dt>Prize</dt><dd>' + esc(rw.join('. ')) + '</dd>' : '') + '</dl>' +
       '<div class="gxj-more">' + marks(s.stars || 0) + '<span>' + (s.beaten && s.lv ? 'Won on ' + cap(s.lv) + '. ' : '') + (s.stars === 3 ? 'All three ' + J().markName + 's.' : '1 for the goal. More: ' + esc(more.join(', ')) + '.') + '</span></div>';
     var b = [];
-    if (open) { b.push(btn('gxj-go', s.beaten ? 'Play again' : 'Play', function () { GXJ.play(c.id); })); if (s.losses >= 2 && !s.beaten) { b.push(btn('gxj-sec', 'Easier game', function () { GXJ.play(c.id, { easy: true }); })); if (list[i + 1]) b.push(btn('gxj-sec', 'Go on', function () { pass(c); shut(); GXJ.map(); GXJ.card(list[i + 1]); })); } }
+    if (open) { b.push(btn('gxj-go', s.beaten ? 'Play again' : 'Play', function () { GXJ.play(c.id); })); if (s.losses >= 2 && !s.beaten) { b.push(btn('gxj-sec', 'Easier game', function () { GXJ.play(c.id, { easy: true }); })); if (list[i + 1]) b.push(btn('gxj-sec', J().passL || 'Go on', function () { pass(c); shut(); GXJ.map(); GXJ.card(list[i + 1]); })); } }
     else h += '<p class="gxj-lock">Win stop ' + i + ' first.</p>';
     if (J().cardButtons) b = b.concat(J().cardButtons(c));   // the game's own buttons, e.g. free extra games at a stop that is done
     sheet(c.title, h, b, shut);
@@ -5119,7 +5150,7 @@ const GX={key:'gx',open:null,
       var h = '<p class="gxj-k">' + esc(c.title) + '</p><h3>' + (r.won ? 'Stop ' + (i + 1) + ' done' : 'Not this time') + '</h3><div class="gxj-who res">' + face(c) + (r.won ? marks(r.stars) : '') + (r.won && J().built ? J().built(r.def, r) : '') + '</div>' +
         '<p class="gxj-line">' + esc(r.won ? c.stop.after : (J().lostLine ? J().lostLine(c) : (c.boss || c.setup.n < 3 ? c.opponent.name + ' keeps' : 'The rivals keep') + ' the road closed for now.')) + '</p><dl>' + (r.won ? '' : '<dt>Goal</dt><dd>' + esc(c.goal.text) + '</dd>') + (rw.length ? '<dt>Prize</dt><dd>' + esc(rw.join('. ')) + '</dd>' : '') + (J().earned && J().earned(r) ? '<dt>Earned</dt><dd>' + esc(J().earned(r)) + '</dd>' : '') + (r.won && more.length ? '<dt>Next time</dt><dd>' + esc(cap(more.join(', '))) + '.</dd>' : '') + '</dl>';
       var b = r.won ? [btn('gxj-go', last ? 'See the map' : 'On to stop ' + n, pick(last ? 'map' : 'next'))] : [btn('gxj-go', 'Try again', pick('retry'))];
-      if (!r.won && r.losses >= 2) { b.push(btn('gxj-sec', 'Easier game', pick('easier'))); if (!last && !st(c).beaten) b.push(btn('gxj-sec', 'Go on', function () { if (once) return; once = true; pass(c); shut(); walk(i, i + 1).then(function () { done('next'); }); })); }
+      if (!r.won && r.losses >= 2) { b.push(btn('gxj-sec', 'Easier game', pick('easier'))); if (!last && !st(c).beaten) b.push(btn('gxj-sec', J().passL || 'Go on', function () { if (once) return; once = true; pass(c); shut(); walk(i, i + 1).then(function () { done('next'); }); })); }
       if (!last || !r.won) b.push(btn('gxj-sec', 'Map', pick('map')));
       sheet(r.won ? 'Stop done' : 'Stop lost', h, b);
     });
@@ -5650,6 +5681,7 @@ const GX={key:'gx',open:null,
       var cast = Object.keys((D && D.cast) || {}), who = cast[0] || 'narrator', long = '', ch = (D && D.chapters) || [];
       ch.forEach(function (c) { [].concat(c.intro || [], c.outro || [], c.story || []).forEach(function (l) { var t = lineText(l); if (t && t.length > long.length) long = t; }); });
       GXC.scene([{ who: who, text: long || 'The harbour is quiet tonight. Something stirs in the fog and the lamps start to flicker.' }, { who: cast[1] || who, text: 'Ready when you are.' }], { title: 'Chapter 1' });
+      return root.GXS.wait(function () { return root.GXS.vis(document.querySelector('.gxc-scene .gxc-sc-text')); });   // it fades in
     },
     checks: [
       { kind: 'visible', sel: '.gxc-scene .gxc-sc-text', name: 'story text' },
@@ -5698,6 +5730,7 @@ window.CC_MEDIA = {"clips": ["crown-ch4-boss", "crown-ch7-boss", "crown-ch10-bos
   // controller
   const C={slowSince:0,fastSince:0,lastUp:-1e9,grace:0,prCap:null,log:[]};
   // idle saver
+  const MOUSE=(()=>{try{return matchMedia('(pointer:fine)').matches}catch(e){return false}})();// a computer with a mouse saves battery only after a minute without input (owner 28 Dec: low fps on a fast laptop, it was this brake)
   let idleOn=false,lastInput=now(),lastIdleDraw=0,pollT=0;const pending=new Set();
   // test
   let testing=false,testT0=0,testLen=0,collect=null;
@@ -5727,7 +5760,7 @@ window.CC_MEDIA = {"clips": ["crown-ch4-boss", "crown-ch7-boss", "crown-ch10-bos
     if(testing&&H.orbit){try{H.orbit(Math.min(1,(now()-testT0)/testLen))}catch(e){}}
     if(t-lastEval>250){lastEval=t;control(t)}
     if(hudOn&&t-lastHud>500){lastHud=t;drawHud()}
-    if(!testing&&!idleOn&&H.isAnimating&&now()-lastInput>RULE.idleAfter&&!animating())idle(true);
+    if(!testing&&!idleOn&&H.isAnimating&&now()-lastInput>(MOUSE?60000:RULE.idleAfter)&&!animating())idle(true);
   }
 
   // ---------- auto step-down / step-up ----------
@@ -13100,7 +13133,7 @@ TITLE_READY=true;tutMenus();render();
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
   var BUILD = '__GX_BUILD_MD5__', queue = [], cache = {}, D = document, box = null, list = null, btn = null, cnt = null;
-  var SKIP = '[data-gxdev]';
+  var SKIP = '[data-gxdev]', starting = false, nextFrame = window.requestAnimationFrame.bind(window);
 
   window.__devState = function () {
     var s = { url: location.href, scn: q.get('scn') || null, build: BUILD, t: new Date().toISOString(),
@@ -13109,23 +13142,102 @@ TITLE_READY=true;tutMenus();render();
     return s;
   };
 
-  /* ---------- capture: freeze synchronously, render later ---------- */
-  function freeze() {
-    var live = D.documentElement, c = live.cloneNode(true);
-    var lc = live.querySelectorAll('canvas'), cc = c.querySelectorAll('canvas');
-    for (var i = 0; i < lc.length; i++) { try { var im = D.createElement('img'); im.src = lc[i].toDataURL(); im.style.cssText = lc[i].style.cssText; im.className = lc[i].className;
-      im.width = lc[i].clientWidth || lc[i].width; im.height = lc[i].clientHeight || lc[i].height; cc[i].parentNode.replaceChild(im, cc[i]); } catch (e) { } }
-    var li = live.querySelectorAll('input,textarea,select'), ci = c.querySelectorAll('input,textarea,select');
-    for (i = 0; i < li.length; i++) { if (li[i].tagName === 'TEXTAREA') ci[i].textContent = li[i].value; else if (li[i].tagName === 'SELECT') { if (ci[i].options[li[i].selectedIndex]) ci[i].options[li[i].selectedIndex].setAttribute('selected', ''); }
-      else { ci[i].setAttribute('value', li[i].value); if (li[i].checked) ci[i].setAttribute('checked', ''); } }
-    [].forEach.call(c.querySelectorAll('script,noscript,' + SKIP), function (e) { e.parentNode.removeChild(e); });
-    var scrolled = [];   // keep scrolled panels where they were
-    [].forEach.call(live.querySelectorAll('*'), function (e) { if (e.scrollTop || e.scrollLeft) scrolled.push(e); });
-    scrolled.forEach(function (e) { var p = pathOf(e), t = byPath(c, p); if (t) { t.setAttribute('data-gxdev-st', e.scrollTop); t.setAttribute('data-gxdev-sl', e.scrollLeft); } });
-    return { el: c, w: innerWidth, h: innerHeight, sx: scrollX, sy: scrollY, state: window.__devState() };
+  /* ---------- capture: freeze synchronously, render later ----------
+     Safari draws canvases, blur and shadows wrongly (or not at all) inside an SVG page copy. So three layers: (1) the page copy
+     with canvas/img/video hidden, (2) those pictures drawn straight onto the output, (3) a second page copy with only what
+     is painted ABOVE them. */
+  var BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+  var WEBKIT = /AppleWebKit/.test(navigator.userAgent) && !/Chrome\/|Chromium|Edg\//.test(navigator.userAgent);
+  var all = function (root) { return [].slice.call(root.querySelectorAll('*')); };
+
+  function seen(e) {   // rect and opacity of a picture element that is really on screen, else null
+    var r = e.getBoundingClientRect(), cs = getComputedStyle(e);
+    if (cs.visibility !== 'visible' || r.width < 1 || r.height < 1 || r.right <= 0 || r.bottom <= 0 || r.left >= innerWidth || r.top >= innerHeight) return null;
+    var op = 1, clip = [0, 0, innerWidth, innerHeight], turned = false;
+    for (var a = e; a && a.nodeType === 1; a = a.parentElement) {
+      var s = getComputedStyle(a), m = /^matrix\(([^)]+)\)/.exec(s.transform); op *= +s.opacity;
+      if (/matrix3d/.test(s.transform) || (m && Math.abs(+m[1].split(',')[1]) > 0.01) || (s.rotate && s.rotate !== 'none')) turned = true;
+      if (a !== e && a !== D.body && a !== D.documentElement && s.overflow !== 'visible') { var q = a.getBoundingClientRect();
+        clip = [Math.max(clip[0], q.left), Math.max(clip[1], q.top), Math.min(clip[2], q.right), Math.min(clip[3], q.bottom)]; }
+    }
+    return op > 0.01 && clip[2] > clip[0] && clip[3] > clip[1] ? { r: r, cs: cs, op: op, clip: clip, turned: turned } : null;
   }
-  function pathOf(e) { var p = []; while (e && e !== D.documentElement) { var i = 0, s = e; while ((s = s.previousElementSibling)) i++; p.unshift(i); e = e.parentElement; } return p; }
-  function byPath(root, p) { var e = root; for (var i = 0; i < p.length && e; i++) e = e.children[p[i]]; return e; }
+  function pos(v, free) { return /%$/.test(v) ? free * parseFloat(v) / 100 : parseFloat(v) || 0; }
+  function snap(e, v) {   // copy the pixels NOW (same frame) and remember where they sit
+    var iw = e.videoWidth || e.naturalWidth || e.width, ih = e.videoHeight || e.naturalHeight || e.height;
+    if (!iw || !ih) return null;
+    var cs = v.cs, px = function (k) { return parseFloat(cs[k]) || 0; };
+    var bx = v.r.left + px('borderLeftWidth') + px('paddingLeft'), by = v.r.top + px('borderTopWidth') + px('paddingTop');
+    var bw = v.r.width - px('borderLeftWidth') - px('paddingLeft') - px('borderRightWidth') - px('paddingRight');
+    var bh = v.r.height - px('borderTopWidth') - px('paddingTop') - px('borderBottomWidth') - px('paddingBottom');
+    var fit = cs.objectFit, sc = Math.min(bw / iw, bh / ih), dw = bw, dh = bh;
+    if (fit === 'cover') sc = Math.max(bw / iw, bh / ih); else if (fit === 'none') sc = 1; else if (fit === 'scale-down') sc = Math.min(1, sc);
+    if (fit !== 'fill' && fit) { dw = iw * sc; dh = ih * sc; }
+    var at = (cs.objectPosition || '50% 50%').split(' ');
+    try {
+      var c = D.createElement('canvas'), k = Math.min(1, 1600 / Math.max(iw, ih)); c.width = Math.max(1, Math.round(iw * k)); c.height = Math.max(1, Math.round(ih * k));
+      var x = c.getContext('2d'); x.drawImage(e, 0, 0, c.width, c.height); x.getImageData(0, 0, 1, 1);   // throws on a cross-origin picture
+      return { pic: c, x: bx + pos(at[0], bw - dw), y: by + pos(at[1] || '50%', bh - dh), w: dw, h: dh, op: v.op, bg: cs.backgroundColor, box: [bx, by, bw, bh], clip: v.clip };
+    } catch (err) { return null; }
+  }
+  function stacking(media) {   // hit test a grid: which pictures lie under which, and which other elements are painted above them
+    var st = D.createElement('style'); st.setAttribute('data-gxdev', ''); st.textContent = '*{pointer-events:auto!important}'; D.head.appendChild(st);
+    var els = media.map(function (m) { return m.el; }), above = new Set();
+    media.forEach(function (m) {
+      var r = m.el.getBoundingClientRect(), under = new Set();
+      for (var i = 0; i < 9; i++) for (var j = 0; j < 9; j++) {
+        var x = r.left + r.width * (i + 0.5) / 9, y = r.top + r.height * (j + 0.5) / 9, stack = D.elementsFromPoint(x, y), at = stack.indexOf(m.el);
+        if (at < 0) at = stack.length;   // an inert page behind a menu is not hit at all: what is hit lies above
+        for (var k = 0; k < at; k++) { var e = stack[k], n = els.indexOf(e); if (n >= 0) under.add(n); else if (!e.closest(SKIP)) above.add(e); }
+      }
+      m.over = under;   // pictures painted over this one
+    });
+    st.remove();
+    var parents = new Set(); els.forEach(function (e) { for (var a = e.parentElement; a; a = a.parentElement) parents.add(a); });
+    var over = new Set();
+    above.forEach(function (e) { if (parents.has(e)) return; [e].concat(all(e)).forEach(function (d) { if (!parents.has(d) && els.indexOf(d) < 0 && getComputedStyle(d).visibility === 'visible') over.add(d); }); });
+    return over;
+  }
+  function visibleList() {   // what was on screen, so the moment can be rebuilt
+    var out = [], els = all(D.body);
+    for (var i = 0; i < els.length && out.length < 60; i++) {
+      var e = els[i], t = '';
+      for (var n = e.firstChild; n; n = n.nextSibling) if (n.nodeType === 3) t += n.nodeValue;
+      t = t.replace(/\s+/g, ' ').trim();
+      if (!t || /^(SCRIPT|STYLE|NOSCRIPT)$/i.test(e.tagName) || e.closest(SKIP) || !seen(e)) continue;
+      var r = e.getBoundingClientRect();
+      out.push({ text: t.slice(0, 60), el: e.tagName.toLowerCase() + (e.id ? '#' + e.id : ''), x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) });
+    }
+    return out;
+  }
+  function freeze() {
+    var live = D.documentElement, c = live.cloneNode(true), la = all(live), ca = all(c), media = [];   // same order: index = twin
+    la.forEach(function (e, i) {
+      var tag = e.tagName.toLowerCase(); if (!/^(canvas|img|video)$/.test(tag) || e.closest(SKIP)) return;
+      var v = seen(e), m = v && !(tag === 'img' && v.turned) ? snap(e, v) : null;
+      if (m) { m.el = e; m.i = i; media.push(m); ca[i].setAttribute('data-gxdev-media', ''); }
+      if (tag === 'img') return;
+      var t = D.createElement('img'), s = getComputedStyle(e);   // keeps id, class and place: CSS by id must still match
+      [].forEach.call(ca[i].attributes, function (a) { t.setAttribute(a.name, a.value); });
+      t.setAttribute('src', BLANK);
+      ['position', 'left', 'top', 'right', 'bottom', 'display', 'margin'].forEach(function (k) { t.style[k] = s[k]; });
+      if (e.offsetWidth) { t.style.width = e.offsetWidth + 'px'; t.style.height = e.offsetHeight + 'px'; }
+      ca[i].parentNode.replaceChild(t, ca[i]); ca[i] = t;
+    });
+    var over = stacking(media);
+    media.sort(function (a, b) { return b.over.size - a.over.size; });   // lowest first
+    la.forEach(function (e, i) {
+      if (over.has(e)) ca[i].setAttribute('data-gxdev-over', '');
+      var now = getComputedStyle(e);   // the copy restarts CSS animations (a fade-in starts invisible): pin what is shown now
+      if (now.animationName !== 'none' && ca[i].style) { ca[i].style.setProperty('animation', 'none', 'important'); ca[i].style.opacity = now.opacity; ca[i].style.transform = now.transform; }
+      if (e.tagName === 'TEXTAREA') ca[i].textContent = e.value; else if (e.tagName === 'SELECT') { if (ca[i].options[e.selectedIndex]) ca[i].options[e.selectedIndex].setAttribute('selected', ''); }
+      else if (e.tagName === 'INPUT') { ca[i].setAttribute('value', e.value); if (e.checked) ca[i].setAttribute('checked', ''); }
+      if (e.scrollTop || e.scrollLeft) [].forEach.call(ca[i].children, function (kid) { kid.style.translate = (-e.scrollLeft) + 'px ' + (-e.scrollTop) + 'px'; });   // no scroll in an SVG image
+    });
+    [].forEach.call(c.querySelectorAll('script,noscript,' + SKIP), function (e) { e.parentNode.removeChild(e); });
+    var state = window.__devState(); state.visible = visibleList();
+    return { el: c, w: innerWidth, h: innerHeight, sx: scrollX, sy: scrollY, state: state, media: media, over: over.size };
+  }
 
   function toData(u) {
     if (cache[u]) return cache[u];
@@ -13136,7 +13248,7 @@ TITLE_READY=true;tutMenus();render();
   function inlineCss(txt) {
     var us = [], m; URLRE.lastIndex = 0;
     while ((m = URLRE.exec(txt))) if (!/^(data:|#)/.test(m[2])) us.push(m[2]);
-    return Promise.all(us.map(function (u) { return toData(new URL(u, location.href).href); })).then(function (ds) {
+    return Promise.all(us.map(function (u) { return toData(new URL(u, D.baseURI).href); })).then(function (ds) {
       var k = 0; return txt.replace(URLRE, function (all, qq, u) { if (/^(data:|#)/.test(u)) return all; var d = ds[k++]; return d ? 'url("' + d + '")' : 'none'; }); });
   }
   function render(f) {
@@ -13144,32 +13256,51 @@ TITLE_READY=true;tutMenus();render();
     [].forEach.call(c.querySelectorAll('style'), function (s) { jobs.push(inlineCss(s.textContent).then(function (t) { s.textContent = t; })); });
     [].forEach.call(c.querySelectorAll('[style*="url("]'), function (e) { jobs.push(inlineCss(e.getAttribute('style')).then(function (t) { e.setAttribute('style', t); })); });
     [].forEach.call(c.querySelectorAll('img[src]'), function (e) { var s = e.getAttribute('src'); e.removeAttribute('srcset'); e.removeAttribute('loading');
-      if (!/^data:/.test(s)) jobs.push(toData(e.src || new URL(s, location.href).href).then(function (d) { e.setAttribute('src', d || 'data:,'); })); });
-    [].forEach.call(c.querySelectorAll('image'), function (e) { var s = e.getAttribute('href') || e.getAttribute('xlink:href'); if (s && !/^data:|^#/.test(s)) jobs.push(toData(new URL(s, location.href).href).then(function (d) { e.setAttribute('href', d); e.removeAttribute('xlink:href'); })); });
+      if (!/^data:/.test(s)) jobs.push(toData(e.src || new URL(s, D.baseURI).href).then(function (d) { e.setAttribute('src', d || 'data:,'); })); });
+    [].forEach.call(c.querySelectorAll('image'), function (e) { var s = e.getAttribute('href') || e.getAttribute('xlink:href'); if (s && !/^data:|^#/.test(s)) jobs.push(toData(new URL(s, D.baseURI).href).then(function (d) { e.setAttribute('href', d); e.removeAttribute('xlink:href'); })); });
     [].forEach.call(c.querySelectorAll('link'), function (e) { e.parentNode.removeChild(e); });
     return Promise.all(jobs).then(function () {
-      var head = c.querySelector('head'), st = D.createElement('style');   // scrolled panels: shift their content (no scroll in an SVG image)
-      st.textContent = 'html{width:' + f.w + 'px;height:' + f.h + 'px;overflow:hidden}';
-      head && head.appendChild(st);
-      [].forEach.call(c.querySelectorAll('[data-gxdev-st]'), function (e) { var y = +e.getAttribute('data-gxdev-st'), x = +e.getAttribute('data-gxdev-sl'), first = e.firstElementChild;
-        if (first) first.style.transform = 'translate(' + (-x) + 'px,' + (-y) + 'px)'; });
-      if (f.sy || f.sx) { var b = c.querySelector('body'); if (b) b.style.transform = 'translate(' + (-f.sx) + 'px,' + (-f.sy) + 'px)'; }
-      var xml = new XMLSerializer().serializeToString(c);
-      var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + f.w + '" height="' + f.h + '" viewBox="0 0 ' + f.w + ' ' + f.h + '"><foreignObject x="0" y="0" width="100%" height="100%">' + xml + '</foreignObject></svg>';
-      var url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-      return new Promise(function (res) {
-        var im = new Image();
-        im.onload = function () {
-          var k = Math.min(2, devicePixelRatio || 1), cv = D.createElement('canvas'); cv.width = Math.round(f.w * k); cv.height = Math.round(f.h * k);
-          var x = cv.getContext('2d'); x.fillStyle = getComputedStyle(D.body).backgroundColor || '#fff'; x.fillRect(0, 0, cv.width, cv.height); x.scale(k, k);
-          var n = 0, bg = x.fillStyle;
+      var head = c.querySelector('head') || c, st = D.createElement('style');
+      head.appendChild(st);
+      if (f.sy || f.sx) { var body = c.querySelector('body'); if (body) body.style.translate = (-f.sx) + 'px ' + (-f.sy) + 'px'; }
+      var base = 'html{width:' + f.w + 'px;height:' + f.h + 'px;overflow:hidden}' + (WEBKIT ? '*,*::before,*::after{box-shadow:none!important;text-shadow:none!important;filter:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}' : '');
+      function page(extra) {
+        st.textContent = base + extra;
+        var xml = new XMLSerializer().serializeToString(c);
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="' + f.w + '" height="' + f.h + '" viewBox="0 0 ' + f.w + ' ' + f.h + '"><foreignObject x="0" y="0" width="100%" height="100%">' + xml + '</foreignObject></svg>');
+      }
+      var under = page('[data-gxdev-media]{visibility:hidden!important}');
+      var top = f.media.length && f.over ? page('html,body{background:transparent!important}html,html *{visibility:hidden!important}html [data-gxdev-over]{visibility:visible!important}') : null;
+      var load = function (u) { return new Promise(function (res) { if (!u) return res(null); var im = new Image(); im.onload = function () { res(im); }; im.onerror = function () { res(null); }; im.src = u; }); };
+      return Promise.all([load(under), load(top)]).then(function (ims) {
+        var k = f.w <= 600 ? 1000 / f.w : Math.min(2, devicePixelRatio || 1), bg = getComputedStyle(D.body).backgroundColor;
+        if (!bg || /^rgba\(.*, 0\)$|^transparent$/.test(bg)) bg = '#fff';
+        function compose(below, above) {
+          var cv = D.createElement('canvas'); cv.width = Math.round(f.w * k); cv.height = Math.round(f.h * k);
+          var x = cv.getContext('2d'); x.scale(k, k); x.fillStyle = bg; x.fillRect(0, 0, f.w, f.h);
+          if (below) x.drawImage(below, 0, 0, f.w, f.h);
+          if (above !== false) f.media.forEach(function (m) {
+            x.save(); x.beginPath(); x.rect(m.clip[0], m.clip[1], m.clip[2] - m.clip[0], m.clip[3] - m.clip[1]); x.clip();
+            x.beginPath(); x.rect(m.box[0], m.box[1], m.box[2], m.box[3]); x.clip();
+            x.globalAlpha = m.op; x.fillStyle = m.bg; x.fillRect(m.box[0], m.box[1], m.box[2], m.box[3]); x.drawImage(m.pic, m.x, m.y, m.w, m.h); x.restore();
+          });
+          if (above) x.drawImage(above, 0, 0, f.w, f.h);
+          return cv.toDataURL('image/png');
+        }
+        return new Promise(function (res) {
+          var n = 0;
           (function draw() {   // WebKit decodes the images inside a foreignObject late: redraw a few times, keep the last
-            try { x.fillStyle = bg; x.fillRect(0, 0, f.w, f.h); x.drawImage(im, 0, 0, f.w, f.h); if (++n < 4) return setTimeout(draw, 200); res({ png: cv.toDataURL('image/png') }); }
-            catch (e) { res({ svg: url }); }   // tainted canvas: keep the SVG itself
+            var out = null;
+            try { if (ims[0]) out = { png: compose(ims[0], ims[1]) }; } catch (e) { }   // tainted or refused
+            if (out && ++n < 4) return setTimeout(draw, 200);
+            try {
+              var alone = compose(null);
+              if (!out) out = { png: alone, err: 'page copy failed', extra: [], svg: under };
+              if (WEBKIT && !out.err) out.extra = [{ name: 'canvases', png: alone }, { name: 'page', png: compose(ims[0], false) }];
+            } catch (e) { out = out || { svg: under, err: String(e && e.message) }; }
+            res(out);
           })();
-        };
-        im.onerror = function () { res({ svg: url, err: 'svg image failed to load' }); };
-        im.src = url;
+        });
       });
     });
   }
@@ -13198,8 +13329,11 @@ TITLE_READY=true;tutMenus();render();
   function safe(p) { return new Promise(function (res) { var t = setTimeout(function () { res(NOSHOT); }, 12000); p.then(function (v) { clearTimeout(t); res(v); }, function () { clearTimeout(t); res(NOSHOT); }); }); }
   var pending = null;   // the frame frozen at F1 / Bug tap, rendering in the background
   function startNote() {
-    if (box) return;
-    closeAll();
+    if (box || starting) return;
+    closeAll(); starting = true;
+    nextFrame(function () { starting = false; openNote(); });   // right after the game drew its frame
+  }
+  function openNote() {
     var f = freeze(); f.shot = safe(render(f));   // frozen before the box exists
     box = el('div', 'gxdev-box'); box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Bug note');
     var h = el('h3', '', 'Bug note #' + (queue.length + 1)), ta = el('textarea'), row = el('div', 'gxdev-row'), add = el('button', '', 'Add'), sendNow = el('button', 'gxdev-pri', 'Add + Send'), cancel = el('button', '', 'Cancel');
@@ -13232,13 +13366,25 @@ TITLE_READY=true;tutMenus();render();
   }
   function batch() {
     return Promise.all(queue.map(function (it) { return it.shot ? it.shot : new Promise(function (res) { var t = setInterval(function () { if (it.shot) { clearInterval(t); res(it.shot); } }, 50); }); })).then(function () {
-      return { build: BUILD, sent: new Date().toISOString(), page: location.pathname, items: queue.map(function (it, i) { return { n: i + 1, note: it.note, png: it.shot.png || null, svg: it.shot.png ? null : it.shot.svg, state: it.state }; }) };
+      return { build: BUILD, sent: new Date().toISOString(), page: location.pathname, items: queue.map(function (it, i) { return { n: i + 1, note: it.note, png: it.shot.png || null, svg: it.shot.png ? null : it.shot.svg, extra: it.shot.extra || [], err: it.shot.err, state: it.state }; }) };
     });
   }
-  function shrink(u) {   // png data URL -> small jpeg, so a GET-chunk upload stays short
+  function shrink(u, w, max) {   // png data URL -> jpeg of at most `max` characters, so a GET-chunk upload stays short
     return new Promise(function (res) { if (!u || !/^data:image\/png/.test(u)) return res(u);
-      var im = new Image(); im.onload = function () { var k = Math.min(1, 720 / im.width), cv = D.createElement('canvas'); cv.width = Math.round(im.width * k); cv.height = Math.round(im.height * k);
-        cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); res(cv.toDataURL('image/jpeg', 0.5)); }; im.onerror = function () { res(null); }; im.src = u; });
+      var im = new Image(); im.onload = function () {
+        var out, q = 0.6, k = Math.min(1, w / im.width);
+        for (var n = 0; n < 8; n++) {
+          var cv = D.createElement('canvas'); cv.width = Math.round(im.width * k); cv.height = Math.round(im.height * k);
+          cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); out = cv.toDataURL('image/jpeg', q);
+          if (out.length <= max) break;
+          if (q > 0.35) q -= 0.12; else k *= 0.82;
+        }
+        res(out); }; im.onerror = function () { res(null); }; im.src = u; });
+  }
+  function small(it) {   // 1000 points wide for phones; a whole note stays near 320 KB of pictures
+    var w = it.state.viewport.w <= 600 ? 1000 : 720;
+    return Promise.all([shrink(it.png, w, 220000)].concat((it.extra || []).map(function (e) { return shrink(e.png, 500, 50000).then(function (j) { return { name: e.name, png: j }; }); })))
+      .then(function (r) { return Object.assign({}, it, { png: r[0], svg: null, extra: r.slice(1) }); });
   }
   /* Endpoint candidates, tried in order (first that answers wins): works top-level, in the shelf iframe and behind a path-prefix proxy.
      All are resolved against the page URL, so a prefix like /p/8780/ is kept. */
@@ -13253,7 +13399,7 @@ TITLE_READY=true;tutMenus();render();
       return get(u + '?ping=1').then(function () { return (epBase = u); }, function (e) { errs.push(why(e, u)); throw 0; }); }); }, Promise.reject()).catch(function () { throw new Error(errs.join(' ; ')); });
   }
   function postChunks(b) {   // small GETs: some preview proxies drop POST bodies
-    return Promise.all(b.items.map(function (it) { return shrink(it.png).then(function (j) { return Object.assign({}, it, { png: j, svg: null }); }); })).then(function (items) {
+    return Promise.all(b.items.map(small)).then(function (items) {
       var txt = JSON.stringify(Object.assign({}, b, { items: items })), enc = btoa(unescape(encodeURIComponent(txt))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''),
         id = Date.now().toString(36), N = 1800, n = Math.ceil(enc.length / N), i = 0, last = null;
       return findBase().then(function (base) {
