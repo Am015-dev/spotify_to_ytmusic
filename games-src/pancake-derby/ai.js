@@ -25,7 +25,9 @@
   }
   const worth = (o, c, v) => v * o.first[c] + E.C.leg.second * o.second[c] + E.C.leg.rest * (1 - o.first[c] - o.second[c]);
   const odds = V => { const k = tableOf(V); if (!legs.has(k)) { if (legs.size > 200) legs.clear(); legs.set(k, E.odds(V)); } return legs.get(k); };
-  const mine = (V, o) => V.p[V.me].tickets.reduce((a, t) => a + worth(o, t.c, t.v), 0);
+  const atPlace = (o, c, pos) => [o.first, o.second, o.third, o.fourth, o.last][pos - 1][c], placed = (o, c, pos) => 4 * atPlace(o, c, pos) - 1;   // +3 or -1
+  const held = (o, t) => t.pos ? placed(o, t.c, t.pos) : worth(o, t.c, t.v);
+  const mine = (V, o) => V.p[V.me].tickets.reduce((a, t) => a + held(o, t), 0);
 
   function values(V, level, rand) {
     const P = LV[level], L = E.legal(V), o = odds(V), me = V.p[V.me], R = me.hand.length ? race(V, P.runs) : null;
@@ -36,8 +38,10 @@
       if (x.a === 'shake') v = E.C.leg.shakeCoin - P.tempo * Math.max(0, next - 1); // a shake hands the next seat the good ticket and fresh news
       if (x.a === 'ticket') v = worth(o, x.c, E.VAL[V.tickets[x.c]]);
       if (x.a === 'napkin') v = o.land[x.at] * E.C.napkin.coin - (me.nap ? o.land[me.nap.at] : 0);
+      if (x.a === 'photo') v = 1.6 * Math.min(1, o.land[x.at]) - (V.cam ? 1.6 * Math.min(1, o.land[V.cam.at]) : 0);
+      if (x.a === 'place') v = placed(o, x.c, x.pos) - (x.t < 0 ? 0 : held(o, me.tickets[x.t]));
       if (x.a === 'bet') v = pay(x.on, x.c) - P.wait;
-      if (x.a === 'partner') v = Math.max(0, ...V.p[x.s].tickets.map(t => worth(o, t.c, t.v)), V.p[x.s].shakes ? 1 : 0);
+      if (x.a === 'partner') v = Math.max(0, ...V.p[x.s].tickets.map(t => held(o, t)), V.p[x.s].shakes ? 1 : 0);
       return { x, v: v + P.noise * (rand() - .5) }; }).sort((a, b) => b.v - a.v);
     if (P.side && me.tickets.length) { // how a napkin bends the odds of my own tickets: exact, for the few best places
       const base = mine(V, o); for (const e of list.filter(e => e.x.a === 'napkin').slice(0, 8)) { const W = { ...V, p: V.p.map((p, i) => i === V.me ? { ...p, nap: { at: e.x.at, side: e.x.side } } : p) }; e.v += mine(V, odds(W)) - base; }

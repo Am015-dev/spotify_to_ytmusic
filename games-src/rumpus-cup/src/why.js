@@ -23,6 +23,8 @@ function judge(G0, offer, level) { var G = J(G0), d = G.p[0].d; if (!d || G.fina
   for (i = 0; i < out.length; i++) if (back(out[i])) return say('out', nm(out[i]));
   return kept() || say('none'); }
 function words(w) { if (!w || w.won) return ''; var b = function (t) { return '<b>' + RCArt.esc(t) + '</b>'; };
-  return { swap: 'You could have picked ' + b(w.b) + '. With it instead of ' + b(w.a) + ' you would have won this match.', out: 'Throwing out ' + b(w.a) + ' lost it: in replays with it, you mostly win.', many: 'Keeping ' + b(w.a + ' names') + ' lost it. With your best six you would have won.', kept: 'Keeping ' + b(w.a) + ' lost it. Without it you would have won.', none: 'No single pick lost it.' }[w.how]; }
-return { judge: judge, words: words }; // words: of a loss; a win is told by RCMatch.ending, from what was seen
+  return { swap: 'You took ' + b(w.a) + ' and left ' + b(w.b) + '. With ' + b(w.b) + ' you would have won.', out: 'Throwing out ' + b(w.a) + ' lost it: in replays with it, you mostly win.', many: 'Keeping ' + b(w.a + ' names') + ' lost it. With your best six you would have won.', kept: 'Keeping ' + b(w.a) + ' lost it. Without it you would have won.', none: 'No single pick lost it.' }[w.how]; }
+// a win: which decision of mine did it, '' when none did alone
+function won(w) { var b = function (t) { return '<b>' + RCArt.esc(t) + '</b>'; }; return w && w.won ? { got: 'Your pick ' + b(w.a) + ' won it: without it you would have lost.', both: 'Your picks ' + b(w.a) + ' and ' + b(w.b) + ' won it together.', out: 'Throwing out ' + b(w.a) + ' won it: in replays with it, you mostly lose.' }[w.how] || '' : ''; }
+return { judge: judge, words: words, won: won };
 })();
