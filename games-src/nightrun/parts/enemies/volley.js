@@ -51,6 +51,7 @@ const VOL=window.VOL=(()=>{
       if(K.dt){q.side=0;shot(q,0);q.i++;q.at=t+K.dt;return q.i<K.n;}
       for(let i=0;i<K.n;i++){const s=i-(K.n-1)/2;q.side=K.gap?s*step:s*V.pace()[4]*V.k();shot(q,K.gap?0:s*V.pace()[4]*V.k());}return false;});
     for(const b of G.eb){if(!b.vol){b.dead=1;V.stat.none++;continue;}
+      if(!b.out&&!alive(b.src)&&b.x>P.x&&!(G.boss&&!G.boss.dead))for(const e of G.en)if(e.type!=='gate'&&e.type!=='mine'&&!V.q.some(q=>q.e===e)){V.ask(e);e.volT=Math.min(e.volT||0,t);}   // it took its shots along: the next one who stands right takes over, with the same .4 s of loading (else random taps won 22 of 32 flights in stages 6, 11, 12, 14 instead of 16)
       if(!b.out&&(b.x<P.x-90*V.k()*FW||!alive(b.src)))b.out=t;   // past me, or its shooter is gone: a shot ends with its ship (30 Dec: one that lived on came from nobody)
       if(b.out&&t-b.out>V.GONE)b.dead=1;
       if((b.y<-14||b.y>H+14)&&!b.dead){b.dead=1;V.walls.push({x:b.x,y:b.y,t,vx:b.vx,vy:b.vy});}}

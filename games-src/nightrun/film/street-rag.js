@@ -177,7 +177,9 @@ function keep(m,O){(m.pc||(m.pc=new Float32Array(O.length))).set(O);m.pcf=m.fa;c
 const ankle=(s,f)=>{const v=qv(qm(f,qc(s))),l=len(v),mx=.80;return l>mx?qm(qa(v.map(k=>k*mx/l)),s):f;};
 // what the street adds to his place after the pose (gap, the last hand's width to his target): f = how much of that is left in this picture
 const gapOf=(m,f=1,p=1)=>{const g=window.AVST&&AVST.gap&&AVST.gap(m)||{x:0,z:0};return{x:g.x+(m.lx||0)*f+(m.px||0)*p,z:g.z+(m.lz||0)*f};};
-function clip(M,m,nm,t,back,rate,own){const K=window.STREETBLOW&&window.STREETBLOW[nm],F=K&&K.go&&fallOf(M,1,nm);if(!F||!m.pc)return 0;const S=shape(M),G=M.rig,P=m.pc,Y=yawq(m.pcf),sc=m.sc||1,W=(b,p)=>{const w=toW({x:m.pcx,z:m.pcz,yy:0,fa:m.pcf},[0,4,8].map(r=>P[b*12+r]*p[0]+P[b*12+r+1]*p[1]+P[b*12+r+2]*p[2]+P[b*12+r+3]),sc);return w;};
+// ?clip=1: in work, off (proof/foot-4/REPORT.md); without it every bone is as before
+const CLIP=/[?&]clip=1/.test((window.location||{}).search||'');
+function clip(M,m,nm,t,back,rate,own){if(!CLIP)return 0;const K=window.STREETBLOW&&window.STREETBLOW[nm],F=K&&K.go&&fallOf(M,1,nm);if(!F||!m.pc)return 0;const S=shape(M),G=M.rig,P=m.pc,Y=yawq(m.pcf),sc=m.sc||1,W=(b,p)=>{const w=toW({x:m.pcx,z:m.pcz,yy:0,fa:m.pcf},[0,4,8].map(r=>P[b*12+r]*p[0]+P[b*12+r+1]*p[1]+P[b*12+r+2]*p[2]+P[b*12+r+3]),sc);return w;};
  const was=m.clip,hj=[0,4,8].map(r=>P[r]*G.J[0]+P[r+1]*G.J[1]+P[r+3]);
  m.clip={nm,K,F,fa:m.face<0?-PI:0,face:m.face,tp:t,T1:Math.max(.05,Math.min(.10,back||.10)),t0:t,w:0,i0:Math.max(0,K.hit-back*K.hz*rate),hz:K.hz*rate,own,q0:m2q(P,0),j0:rel(BN.map(b=>m2q(P,b*12))),h0:hj,go:null,end:K.stop||K.d.length-1,f:[0,1].map(i=>{const a=G.A,p=[BALL[0],0,i?-a[2]:a[2]],w=W(i?14:11,p),o=was&&was.f[i];return{w,y:Math.max(0,w[1]),lock:o&&o.lock?o.lock.slice():w[1]<.05*sc?[w[0],w[2]]:null,off:[0,0],sw:null,fresh:1};})};return 1;}
 function play(M,m,O,now,out){const C=m.clip;if(!C)return O;const S=shape(M),G=M.rig,sc=m.sc||1,K=C.K,ls=M_leg(S)/.843,u=Math.max(0,now-C.t0),r0=C.i0+u*C.hz,r=Math.min(r0,C.end),i=Math.min(K.d.length-2,Math.floor(r)),k=r-i,mx=(a,b)=>a+(b-a)*k;
@@ -192,6 +194,8 @@ function play(M,m,O,now,out){const C=m.clip;if(!C)return O;const S=shape(M),G=M.
  const hx=m.x+D.x,hz=m.z+D.z,N=m.B&&m.B.F,J=[],T=[];for(const n of[0,1]){const f=C.f[n],o=n*4,on=!!K.f[Math.round(r)][o+3],q=n?mir:v=>v,rec=turn([mx(K.f[i][o],K.f[i+1][o])*ls*sc,mx(K.f[i][o+1],K.f[i+1][o+1])*ls*sc]),p=[hx+rec[0],hz+rec[1]],lift=mx(K.f[i][o+2],K.f[i+1][o+2])*ls*sc;T.push({f,on,p,lift,n});}
  // the first picture: the hips come over the foot that carries, as they do in the recording; the other foot takes one short low step to its place
  if(C.f[0].fresh){const A=T.filter(t=>t.on&&t.f.lock),d=t=>[t.f.lock[0]-t.p[0],t.f.lock[1]-t.p[1]],far=t=>hyp(...d(t)),far2=t=>hyp(t.f.w[0]-t.p[0],t.f.w[2]-t.p[1]);A.sort((a,b)=>far(a)-far(b));for(const t of T){t.f.fresh=0;const near=A[0]===t&&far(t)<.42*sc||t.f.lock&&far(t)<.05*sc;if(!near){t.f.lock=null;t.f.sw={t:C.t0,T:clamp(far2(t)/5.5,C.T1,.15),a:[t.f.w[0],t.f.w[2]],y:t.f.y};}}if(A[0]&&A[0].f.lock){const v=d(A[0]);C.sh=C.own?v:[near0(m.sx||0,v[0]),near0(m.sz||0,v[1])];}}
+ // handing over: the game's own foot comes to rest exactly where the recorded one stands
+ if(N&&C.out&&dt>0&&now>C.out)for(const n of[0,1]){const f=C.f[n],F=N[n],b=n?14:11;if(!f.lock||!F.pl||F.st)continue;const A=n?-G.A[2]:G.A[2],p=[0,4,8].map(r=>O[b*12+r]*BALL[0]+O[b*12+r+2]*A+O[b*12+r+3]),x=f.lock[0]-(hx+(p[0]*c+p[2]*s)*sc),z=f.lock[1]-(hz+(-p[0]*s+p[2]*c)*sc);if(hyp(x,z)<.30){F.x+=x;F.z+=z;}}
  const goal=[];for(const t of T){const f=t.f,p=[t.p[0]+(C.sh?C.sh[0]*(1-C.w):0),t.p[1]+(C.sh?C.sh[1]*(1-C.w):0)];let x,y=0;if(f.lock&&!C.out&&hyp(f.lock[0]-hx,f.lock[1]-hz)>.74*sc*ls&&!T.some(q=>q.f.sw)){f.sw={t:now,T:.12,a:f.lock,y:0};f.lock=null;}   // the game has carried him on, further than a leg goes: one more step
   
   if(f.sw){const v=clamp((now-f.sw.t)/f.sw.T,0,1),z=ss(0,1,v);x=[f.sw.a[0]+(p[0]-f.sw.a[0])*z,f.sw.a[1]+(p[1]-f.sw.a[1])*z];y=f.sw.y*(1-z)+Math.sin(PI*v)*.035*sc+t.lift*z;if(v>=1){f.sw=null;if(t.on){f.lock=x;y=0;}}}
@@ -209,6 +213,8 @@ function play(M,m,O,now,out){const C=m.clip;if(!C)return O;const S=shape(M),G=M.
  for(let it=0;it<2;it++){if(it)E=legs();for(const l of E){const f=C.f[l.n];if(f.lock&&!C.out&&len(sub(l.a,l.h))>(l.U+l.W)*1.02){f.sw={t:now,T:.13,a:f.lock,y:0};f.lock=null;}   // out of reach: he steps
   const a=l.n?10:7,b=a+1,j=l.n?9:6,q=l.n?mir:v=>v,v=sub(l.a,l.h),d=clamp(len(v),.2,(l.U+l.W)*.996),n=nrm(v),z=(l.U*l.U-l.W*l.W+d*d)/2/d,h=Math.sqrt(Math.max(0,l.U*l.U-z*z)),th=qr(Q[a],sub(q(G.K),q(G.J))),o_=nrm(add(th,qr(Q[b],sub(q(G.A),q(G.K))))),x_=cross(o_,n),ax=len(x_)<1e-6?qr(Q[a],[1,0,0]):qr(qa(nrm(x_).map(v=>v*Math.atan2(len(x_),dot(o_,n)))),qr(Q[a],[1,0,0]))/* the knee points where it points in the recording, the whole leg swung over to its foot */,pl=nrm(add(ax,n,-dot(ax,n))),kn=add(n.map(v=>v*z),pl,h),sh=sub(n.map(v=>v*d),kn),hg=cross(n,pl);
   Q[a]=al(sub(q(G.K),q(G.J)),[0,0,1],kn,hg);Q[b]=al(sub(q(G.A),q(G.K)),[0,0,1],sh,hg);/* a knee is a hinge */}}
+ // a joint has a top speed, also in a blow: a leg in the air never turns more than 23 degrees in a picture of 1/60 s
+ {const Yw=yawq(m.fa);if(dt>0){C.pw=C.nw;C.pd=dt;}C.pw=C.pw||BN.map(b=>qm(yawq(m.pcf),m2q(m.pc,b*12)));const mxa=1400*DEG*(C.pd||dt);for(const n of[0,1])if(!C.f[n].lock)for(const j of n?[10,11,12]:[7,8,9]){const q=qm(Yw,Q[j]),a=len(qv(qm(q,qc(C.pw[j]))));if(a>mxa&&mxa>0)Q[j]=qm(qc(Yw),slerp(C.pw[j],q,mxa/a));}C.nw=Q.map(q=>qm(Yw,q));}
  set();if(N&&(!C.out||C.out===now))for(const n of[0,1]){const v=qr(qm(yawq(m.fa),Q[n?12:9]),[1,0,0]),l=hyp(v[0],v[2])||1,F=N[n];F.yaw=Math.atan2(-v[2],v[0]);F.x=F.bx1-v[0]/l*.05*sc;F.z=F.bz1-v[2]/l*.05*sc;}   // into the game's own legs: place and direction of each foot
  // on the bones
  const put=(b,q,from,at)=>{const X=qr(q,[1,0,0]),Yy=qr(q,[0,1,0]),Z=qr(q,[0,0,1]);for(let r=0;r<3;r++){O[b*12+r*4]=X[r];O[b*12+r*4+1]=Yy[r];O[b*12+r*4+2]=Z[r];O[b*12+r*4+3]=at[r]-X[r]*from[0]-Yy[r]*from[1]-Z[r]*from[2];}},R0={};for(const[b,p]of HANG)R0[b]=qm(qc(p===8?m2q(O,96):L[p]),m2q(O,b*12));
@@ -216,5 +222,5 @@ function play(M,m,O,now,out){const C=m.clip;if(!C)return O;const S=shape(M),G=M.
  const pt=(b,p)=>[0,4,8].map(r=>O[b*12+r]*p[0]+O[b*12+r+1]*p[1]+O[b*12+r+2]*p[2]+O[b*12+r+3]);m.head=pt(2,[.02,1.66,0]);m.hip=pt(0,[0,.95,0]);m.hand=[pt(4,G.W),pt(7,mir(G.W))];const A=pt(11,[.05,.03,G.A[2]]),B=pt(14,[.05,.03,-G.A[2]]);m.fR=[A[0],0,A[2]];m.fL=[B[0],0,B[2]];m.up=[A[1],B[1]].map((v,n)=>C.f[n].lock?0:Math.max(0,v-.03));
  if(G.arm)for(let q=0;q<12;q++)O[WPN*12+q]=O[60+q];
  if(e>=1)m.clip=null;return O;}
-window.STREETRAG={clip,play,keep,hit,step,leave,near,over:(M,L)=>JN.map((_,i)=>over(shape(M),L,i)),mass,JN,LIM,shape,read};
+window.STREETRAG={CLIP,clip,play,keep,hit,step,leave,near,over:(M,L)=>JN.map((_,i)=>over(shape(M),L,i)),mass,JN,LIM,shape,read};
 };STREETRAG_SRC(window);
