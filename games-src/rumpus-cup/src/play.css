@@ -6,7 +6,7 @@
 .at{flex:1;min-width:0;display:grid;gap:1px}html body .at>b{font:700 19px/1 var(--show);white-space:nowrap;padding-top:2px}.at>small{font-size:15px;line-height:1.05;color:var(--ink);white-space:nowrap}
 .pips{display:flex;align-items:center;gap:4px;height:13px}.pips i{width:20px;height:7px;border-radius:4px;background:#dcc08d}.pips .w{background:#5d9c34}.pips .l{background:#b5583a}.pips .n{background:var(--gold);box-shadow:0 0 0 2px var(--ink)}.pips .cup{width:19px;height:19px;margin:-3px 0}
 /* on the raft: what is needed, what is there */
-#tally{position:absolute;left:0;right:0;margin:0 auto;width:max-content;max-width:100%;z-index:2;pointer-events:none!important}#tally[hidden]{display:none}
+#tally{position:absolute;grid-area:2/1/3/-1;bottom:1px;left:0;right:0;margin:0 auto;width:max-content;max-width:100%;z-index:2;pointer-events:none!important}#tally[hidden]{display:none}
 .tly{display:flex;align-items:center;gap:10px;background:#3a2114;border:3px solid #a8703a;border-radius:14px 17px 13px 18px;padding:4px 12px 2px;color:#fff1cf;font:700 18px/1 var(--read);box-shadow:0 4px 9px #0009}html body .tly b{font:700 34px/1 var(--show);color:#ffc93a;vertical-align:-4px}.tb_{width:64px;height:14px;border-radius:7px;background:#1b0f09;overflow:hidden;flex:none}.tb_ i{display:block;height:100%;background:#ffc93a;border-radius:7px;transition:width .2s}
 .tly.foe{border-color:#8f62b0;background:#2c1a38}html body .tly.foe b{color:#dcb8f5}.tly.foe .tb_ i{background:#b98be0}.tly.won{background:#ffc93a;border-color:#fff1cf;color:#2a1510}html body .tly.won b{color:#2a1510}.tly.won .tb_ i{background:#5d9c34}.tly.foe.won{background:#8f62b0;color:#fff1cf}html body .tly.foe.won b{color:#fff1cf}
 /* what is left in my pile */

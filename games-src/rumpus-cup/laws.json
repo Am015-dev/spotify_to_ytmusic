@@ -4,27 +4,27 @@
  "eye": {
   "laptop": {
    "touches": 35,
-   "median": 311,
-   "far": 3,
-   "worst": 963,
-   "jumps": 61,
+   "median": 343,
+   "far": 4,
+   "worst": 1117,
+   "jumps": 60,
    "scrolled": 0
   },
   "phone": {
    "touches": 35,
    "median": 173,
-   "far": 7,
-   "worst": 614,
-   "jumps": 61,
-   "scrolled": 3
+   "far": 3,
+   "worst": 393,
+   "jumps": 62,
+   "scrolled": 0
   }
  },
  "next": {
   "pictures": 10,
-  "waits": 73,
-  "silent": 13
+  "waits": 71,
+  "silent": 7
  },
- "emptyTouch": 21.9,
+ "emptyTouch": 19.7,
  "random": {
   "games": 40,
   "unfinished": 0,

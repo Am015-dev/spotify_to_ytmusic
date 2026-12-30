@@ -24,15 +24,15 @@ Counting: the time after is without 2.5 s of thinking at each question of a card
 Changed between them: the first five cards are five different plans, one of them asks me in the fight; one window less. After the second judge, seen by no judge: the words of that question, "touch a Pig", the gap to the first.
 ## Still open, in this order
 1. In the fight only Turn, except when a card asks. More cards that ask in rounds 1 to 3 would help; that is choosing what the first game deals, no rule change.
-2. Law 1 and 2 are red since the card table: phone 402x724 four touches over 362 px (worst 596), laptop the strip stands lower in the match (y 1012) than while choosing (793). Rows are set in `style.css` / `film/lamp.css`, not my files.
+2. Laws 1 and 2 are red since the card table: 3 of 35 touches on the phone over 362 px (worst 393), 4 of 35 on the laptop over 700 (worst 1117), 7 of 71 waits "silent": one cause seen in an earlier run is the laptop strip, which stands lower in the match than while choosing. Rows are set in `style.css` / `film/lamp.css`, not my files.
 3. What six full seats do is told in lesson 3 only; the small plan list and "out" on the mat are not explained.
 4. What decides "2 or 3 fans" is not said (a face-down trophy).
-5. Phones lower than about 780: no room for the board "You need / you have" between the benches; the strip and the signs under the cards say it.
+5. The judges saw the board "You need / you have" lying on the table; it now stands right above the strip, seen by no judge.
 6. Laptop 768 high: the title's buttons cover the hand of cards.
 ## For the worker of the table
 New class names: `#aim .ab .mf .at .pips` (bar), `#tally .tly` (need and have; `.foe`, `.won`), `.rem .rw` (what is left in my pile; `.ok` = enough), `.lack` (what I am short of), `.pln .p-twin .p-big .p-fam` (plans), `.cb` (card back). The old bar `.rd .mine` and `#stg` are no longer drawn. The match clock is `DUR` in `match.js`, not `LEN` in `lamp.js`.
 ## Checks
-rules-test 138 of 138, tale-test, play-test (two seeds), first-test (402x874 and 402x724), journey-test, practise-test: no faults. scenarios.spec.js 12 of 12 on phone and phone-s. Laws: random 0 of 40 (Normal and Easy), stand-in for the hint 15 %.
+rules-test 138 of 138, tale-test, play-test, first-test, journey-test, practise-test (402x874): no faults, all run again after the merge with the table (its commit 3a59d9de needs the empty `#flip` in body.html: leave it). scenarios.spec.js 12 of 12 on phone and phone-s. Laws: random 0 of 40 (Normal and Easy), stand-in for the hint 15 %.
 Old one-off tools `hand-shots`, `touch-check`, `proof-check` still press "Draw 5" in round 1, which now happens by itself; not adapted.
 
 rule | yes / no / does not apply | proof
@@ -42,7 +42,7 @@ rule | yes / no / does not apply | proof
 3 | no | random taps lose; eye and strip place are red, see open point 2
 4 | yes | the same robot before and after, table above
 5 | yes | engine.js and content untouched; no choice is faked
-6 | yes | 402x874 by touch; every run under a minute except the law tool (47 to 106 s)
+6 | yes | 402x874 by touch; every run under a minute except the law tool (up to 106 s)
 7 | yes | round two was another way: other cards, a question in the fight
 8 | yes | "NOT PASSED" in the title
 9 | does not apply | no 3D work
@@ -57,7 +57,7 @@ rule | yes / no / does not apply | proof
 1-title.jpg | title | small text rich lower half, seven buttons under Play
 2-five-plans.jpg | first choice | much at once: five cards, warning, hint, two buttons, my team
 3-throw-out.jpg | throwing out | upper half empty
-4-my-turn.jpg | my turn, two of five are enough | the board touches the rival's pile
+4-my-turn.jpg | my turn, two of five are enough | the need is said twice, on the board and in the strip
 5-question.jpg | a card asks me | "enough" and a question at once still needs a second look
 6-won.jpg | after the match | three paragraphs, one too many
 7-laptop.jpg | laptop, my turn | table small, pile far below the cards
