@@ -14,11 +14,11 @@ function table(box, o) {
   const B = w => G.b[id(w)]; return { G, i, B, at: w => [B(w).car, +B(w).roof], loot: w => B(w).loot.map(t => G.tok[t].k), floor: (c, r) => G.train[c][r ? 'on' : 'in'].map(t => G.tok[t].k), ev: e => G.ev.filter(q => q.e === e), why: () => G.ev.filter(q => q.e === 'nothing').map(q => q.why) };
 }
 // whole games with computer players, the box in: every game ends, every piece stays in one place
-function games(box, n, seats = [3, 4, 5]) {
+function games(box, n, seats = [3, 4, 5], level) {
   const A = require('../ai.js'); let used = 0, wins = 0;
   for (let k = 0; k < n; k++) {
     const G = E.newGame({ seats: seats[k % seats.length], seed: 100 + k, boxes: [box], expert: k % 7 === 0 }); let guard = 0;
-    while (G.phase !== 'over') { const s = E.toMove(G), L = E.legal(G, s); E.act(G, s, L[Math.floor(I.rnd(G) * L.length)]); const c = E.check(G); if (c.length) throw new Error('seed ' + (100 + k) + ': ' + c); if (++guard > 2000) throw new Error('stuck, seed ' + (100 + k)); used += G.ev.filter(e => e.e === 'step' && e.s === G.seats).length; G.ev.length = 0; }
+    while (G.phase !== 'over') { const s = E.toMove(G), L = E.legal(G, s), m = level ? A.choose(E.view(G, s), level[s % level.length], G.rng ^ guard) : L[Math.floor(I.rnd(G) * L.length)]; if (!m) throw new Error('no move, seed ' + (100 + k)); E.act(G, s, m); const c = E.check(G); if (c.length) throw new Error('seed ' + (100 + k) + ': ' + c); if (++guard > 2000) throw new Error('stuck, seed ' + (100 + k)); used += G.ev.filter(e => e.e === 'step' && e.s === G.seats).length; G.ev.length = 0; }
     if (G.result.npcWins) wins++;
   }
   return { used, wins };

@@ -40,6 +40,7 @@ _FF.insert(_FF.index('avenue-game.js'),'avenue-parts.js')   # ?shot=1: a hit tak
 _FF.insert(_FF.index('avenue-game.js'),'avenue-events.js')   # ?shot=1: rings, mirror, transport
 _FF.insert(_FF.index('street-set.js'),'street-cars-fire.js');_FF.insert(_FF.index('street-set.js'),'street-cars-solid.js')   # ?shot=1: burnt car, lamps, barrier
 _FF.insert(_FF.index('avenue-game.js'),'avenue-real.js')   # ?shot=1: walls, road, ship, fire with real surfaces
+_FF.insert(_FF.index('avenue-game.js'),'avenue-hull-glsl.js')   # shader texts of avenue-game.js: hulls, shots, smoke
 _FF.insert(_FF.index('plated-ships.js')+1,'my-ship.js')   # ?sky=live: my ship from Blender (live/ship/)
 _FF.insert(_FF.index('avenue-street.js'),'street-real-glsl.js')   # ?shot=1: one material language, the fire as a lamp
 _FF.insert(_FF.index('avenue-street.js'),'fit/ground/ground.js');_FF.insert(_FF.index('avenue-street.js'),'scan-ground/scan-ground.js');_FF.insert(_FF.index('avenue-street.js'),'scan-ground/props.js')   # ?shot=1: photo surfaces, ?scan=0 = without
