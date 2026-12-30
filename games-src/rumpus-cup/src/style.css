@@ -223,3 +223,5 @@ button.rd{position:relative;border:0;background:none;text-align:left;padding:0 2
 @media(min-width:900px) and (max-height:850px){.bin.many{grid-auto-rows:minmax(128px,auto)}.bin.many .fi{height:70px}.bin.many .nm{font-size:17px}.foe .fa{width:84px;height:84px}.table{padding:10px 24px;gap:4px}.table .seen button{height:54px}.table .seen .fi{height:50px}.road b{font-size:22px}.road .fa{width:40px;height:40px}}
 /* hunt: the drawn list on a phone: the note after the set wraps instead of leaving the screen */
 @media(max-width:899px){.offer .mt{white-space:normal}}
+/* the pictures of the card table (film/bake/cardtable.py, tools/bake-cards.js); the rules that use them are in film/lamp.css */
+:root{--wood:url(media/tb-wood.webp?v=@M@);--mat:url(media/tb-mat.webp?v=@M@);--raftp:url(media/tb-raft.webp?v=@M@);--back0:url(media/tb-back-me.webp?v=@M@);--back1:url(media/tb-back-his.webp?v=@M@)}
