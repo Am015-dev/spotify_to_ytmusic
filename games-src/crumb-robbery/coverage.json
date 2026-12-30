@@ -1111,7 +1111,7 @@
   },
   {
    "id": "x6",
-   "name": "Run by the game: the gambler",
+   "name": "Riffle, the gambler",
    "year": 2018,
    "switch": "none",
    "items": [
@@ -1120,7 +1120,7 @@
      "published": 8,
      "ours": 0,
      "state": "missing",
-     "note": "not built",
+     "note": "not built: the box stays off until the two open values are known; named on the boxes page",
      "source": "BOOK"
     },
     {
@@ -1128,23 +1128,23 @@
      "published": 1,
      "ours": 0,
      "state": "missing",
-     "note": "not built",
+     "note": "not built: the box stays off until the two open values are known; named on the boxes page",
      "source": "BOOK"
     },
     {
      "what": "Special corks",
      "published": 6,
      "ours": 0,
-     "state": "missing",
-     "note": "not built",
+     "state": "not public",
+     "note": "five of six effects are in the sheet (no pop, no climb, no shove, no dash, drop the best loot); the sixth is not public",
      "source": "BOOK"
     },
     {
      "what": "Stakes",
      "published": 6,
      "ours": 0,
-     "state": "missing",
-     "note": "not built",
+     "state": "not public",
+     "note": "not public: the worth of the six pieces is not printed in the English, French or German sheet, nor in reviews, shop pages or forums that open (searched twice, 30 Dec)",
      "source": "BOOK"
     },
     {
@@ -1152,7 +1152,7 @@
      "published": 1,
      "ours": 0,
      "state": "missing",
-     "note": "not built",
+     "note": "not built: the box stays off until the two open values are known; named on the boxes page",
      "source": "BOOK"
     }
    ],
@@ -1163,7 +1163,8 @@
      "kind": "adds",
      "state": "missing",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "rules known from the sheet; off because of the two open values"
     }
    ]
   },
@@ -1301,45 +1302,146 @@
   },
   {
    "id": "x8",
-   "name": "Run by the game: the outlaw",
+   "name": "Bramble, the outlaw",
    "year": 2018,
-   "switch": "none",
+   "switch": "off, one tap on the boxes page or in New game (one such raccoon at a time)",
    "items": [
     {
      "what": "Plan cards",
      "published": 8,
-     "ours": 0,
-     "state": "missing",
-     "note": "not built",
+     "ours": 8,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Extra corks",
      "published": 6,
-     "ours": 0,
-     "state": "missing",
-     "note": "not built",
-     "source": "BOOK"
+     "ours": 6,
+     "state": "in",
+     "source": "BOOK",
+     "note": "with the six of the base box: twelve"
     },
     {
      "what": "Wanted pieces worth 500",
      "published": 6,
-     "ours": 0,
-     "state": "missing",
-     "note": "not built",
+     "ours": 6,
+     "state": "in",
      "source": "BOOK"
     }
    ],
    "rules": [
     {
-     "rule": "One raccoon is played by the game from its own card pile",
-     "change": "adds; base game only, never with another box: shoots much; meeting the Inspector sends it to the engine; earns by hits",
+     "rule": "Set-up",
+     "change": "sits to the first player's right, no bag, twelve corks, one poster for each other raccoon; base box only",
+     "kind": "replaces",
+     "state": "in",
+     "test": "boxes/x8-test.js: set-up",
+     "source": "BOOK",
+     "note": "the French sheet counts raccoons, the English one players: the same with one raccoon each"
+    },
+    {
+     "rule": "Planning",
+     "change": "its turn: the top card of its own pile",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes/x8-test.js: set-up",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Dash",
+     "change": "towards the part of the train with most raccoons, front on a tie",
+     "kind": "replaces",
+     "state": "in",
+     "test": "boxes/x8-test.js: Run",
+     "source": "BOOK",
+     "note": "the sheet gives no distance: one car inside, up to three on a roof, as for any raccoon"
+    },
+    {
+     "rule": "Pop",
+     "change": "hits everybody in sight and through the roof, nobody is spared; tickets after twelve corks",
+     "kind": "replaces",
+     "state": "in",
+     "test": "boxes/x8-test.js: Pop",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Shove",
+     "change": "hits everybody there: tin, cherry, bag; one car to the tail",
+     "kind": "replaces",
+     "state": "in",
+     "test": "boxes/x8-test.js: Shove",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Whistle",
+     "change": "the Inspector walks away from it if possible",
+     "kind": "replaces",
+     "state": "in",
+     "test": "boxes/x8-test.js: Shoo",
+     "source": "BOOK",
+     "note": "in the same car the sheet gives no side: to the front, from the engine to car 1, our reading"
+    },
+    {
+     "rule": "Swap",
+     "change": "it and the Inspector change places",
+     "kind": "adds",
+     "state": "in",
+     "test": "boxes/x8-test.js: Swap",
+     "source": "BOOK",
+     "note": "in the same car nothing happens: the Inspector never climbs"
+    },
+    {
+     "rule": "Meeting the Inspector by somebody's plan",
+     "change": "no ticket; a poster for whoever caused it, one for each raccoon",
+     "kind": "replaces",
+     "state": "in",
+     "test": "boxes/x8-test.js: a whistle / a shove",
+     "source": "BOOK",
+     "note": "a poster won cannot be shoved out again: the sheet lists it in no order of loot"
+    },
+    {
+     "rule": "Meeting him by its own plan",
+     "change": "no poster is lost",
+     "kind": "adds",
+     "state": "in",
+     "test": "boxes/x8-test.js: its own run",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Every meeting",
+     "change": "it moves to the engine; met on the engine, to the last car",
+     "kind": "replaces",
+     "state": "in",
+     "test": "boxes/x8-test.js: its own run",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Events",
+     "change": "hit it like everybody",
+     "kind": "adds",
+     "state": "in",
+     "test": "boxes/x8-test.js: 200 games",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Corks on it",
+     "change": "lie in front; three or more cancel its next card",
+     "kind": "adds",
+     "state": "in",
+     "test": "boxes/x8-test.js: three corks",
+     "source": "BOOK"
+    },
+    {
+     "rule": "End",
+     "change": "250 for each cork popped, at most 3000, and 500 for each poster left; never the prize; posters won count for the players; the richest wins",
+     "kind": "replaces",
+     "state": "in",
+     "test": "boxes/x8-test.js: end: 250",
      "source": "BOOK"
     }
-   ]
+   ],
+   "title": "Bramble, the outlaw",
+   "offered": true
   },
   {
    "id": "x9",

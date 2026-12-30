@@ -14,7 +14,7 @@ const LIVE = (() => {
   const frame = d => { const u = norm(cross(Math.abs(d[1]) < .9 ? [0, 1, 0] : [1, 0, 0], d)); return [u, cross(d, u)]; };
 
   /* ---- who, joints, poses ---- */
-  const WHO = { hattie: [0xb8281e, 0xa3221a, 1, 1, .95], dumpling: [0xc8607c, 0x96465c, 1.55, .94, .92], sackville: [0x2c6098, 0x274f78, .98, .95, .98], toots: [0xdc9c1c, 0xb07c1c, 1.05, 1, 1], lank: [0x3a9440, 0x2f7434, .82, 1.22, .88], pip: [0xddd2b8, 0xa3522a, .95, .72, .76], nim: [0x1c9c98, 0x14706e, .86, .96, .9], moth: [0x7d6bb8, 0x53487c, .84, 1.02, .92], bramble: [0x3a3541, 0x2a2630, 1.2, 1.04, 1], cat: [0x24407f, 0x24407f, 1.35, 1.05, .95] };
+  const WHO = { hattie: [0xb8281e, 0xa3221a, 1, 1, .95], dumpling: [0xc8607c, 0x96465c, 1.55, .94, .92], sackville: [0x2c6098, 0x274f78, .98, .95, .98], toots: [0xdc9c1c, 0xb07c1c, 1.05, 1, 1], lank: [0x3a9440, 0x2f7434, .82, 1.22, .88], pip: [0xddd2b8, 0xa3522a, .95, .72, .76], nim: [0x1c9c98, 0x14706e, .86, .96, .9], moth: [0x7d6bb8, 0x53487c, .84, 1.02, .92], bramble: [0x625b72, 0x474154, 1.2, 1.04, 1], cat: [0x24407f, 0x24407f, 1.35, 1.05, .95] };
   const UNDER = ['hattie', 'dumpling', 'sackville', 'toots', 'lank', 'pip', 'cat'];   // the order in contact.webp
   const TOY = { sack: .20, bag: .19, cherry: .17, tin: .30, cake: .31, wanted: .18, cork: .12 };   // the loot, half as wide as it stands
   const BONES = ['root', 'body', 'legL', 'legR', 'armL', 'foreL', 'handL', 'armR', 'foreR', 'handR', 'tail', 'head', 'hat', 'eyeL', 'eyeR', 'lidL', 'lidR', 'gun', 'pillow', 'stars', 'horn', 'cork', 'cork2', 'ticket'], BI = {}; BONES.forEach((b, i) => { BI[b] = i; });

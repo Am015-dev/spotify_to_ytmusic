@@ -194,19 +194,19 @@
 |---|---|---|---|
 | One raccoon is played by the game from its own card pile | adds: adds; base game only, never with another box: places dynamite; a blast throws raccoons off the train, who lose a turn climbing back | missing |  |
 
-### Run by the game: the gambler (2018, none): not started
+### Riffle, the gambler (2018, none): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Plan cards | 8 | 0 | missing: not built | BOOK |
-| Respect card | 1 | 0 | missing: not built | BOOK |
-| Special corks | 6 | 0 | missing: not built | BOOK |
-| Stakes | 6 | 0 | missing: not built | BOOK |
-| Extra bag of 250 | 1 | 0 | missing: not built | BOOK |
+| Plan cards | 8 | 0 | missing: not built: the box stays off until the two open values are known; named on the boxes page | BOOK |
+| Respect card | 1 | 0 | missing: not built: the box stays off until the two open values are known; named on the boxes page | BOOK |
+| Special corks | 6 | 0 | not public: five of six effects are in the sheet (no pop, no climb, no shove, no dash, drop the best loot); the sixth is not public | BOOK |
+| Stakes | 6 | 0 | not public: not public: the worth of the six pieces is not printed in the English, French or German sheet, nor in reviews, shop pages or forums that open (searched twice, 30 Dec) | BOOK |
+| Extra bag of 250 | 1 | 0 | missing: not built: the box stays off until the two open values are known; named on the boxes page | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| One raccoon is played by the game from its own card pile | adds: adds; base game only, never with another box: the seat with the respect card decides for it; special corks bring effects; a card game pauses the run | missing |  |
+| One raccoon is played by the game from its own card pile | adds: adds; base game only, never with another box: the seat with the respect card decides for it; special corks bring effects; a card game pauses the run | missing: rules known from the sheet; off because of the two open values |  |
 
 ### Moth, the cake hunter (2018, off, one tap on the boxes page or in New game (one such raccoon at a time)): complete
 
@@ -231,17 +231,29 @@
 | Corks on it | adds: lie in front; three or more cancel its next card | in | boxes/x7-test.js: three corks |
 | End | replaces: with the cake it wins and all others lose; without it the richest player wins; the prize goes to a player | in | boxes/x7-test.js: end: with the cake |
 
-### Run by the game: the outlaw (2018, none): not started
+### Bramble, the outlaw (2018, off, one tap on the boxes page or in New game (one such raccoon at a time)): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Plan cards | 8 | 0 | missing: not built | BOOK |
-| Extra corks | 6 | 0 | missing: not built | BOOK |
-| Wanted pieces worth 500 | 6 | 0 | missing: not built | BOOK |
+| Plan cards | 8 | 8 | in | BOOK |
+| Extra corks | 6 | 6 | in: with the six of the base box: twelve | BOOK |
+| Wanted pieces worth 500 | 6 | 6 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| One raccoon is played by the game from its own card pile | adds: adds; base game only, never with another box: shoots much; meeting the Inspector sends it to the engine; earns by hits | missing |  |
+| Set-up | replaces: sits to the first player's right, no bag, twelve corks, one poster for each other raccoon; base box only | in: the French sheet counts raccoons, the English one players: the same with one raccoon each | boxes/x8-test.js: set-up |
+| Planning | adds: its turn: the top card of its own pile | in | boxes/x8-test.js: set-up |
+| Dash | replaces: towards the part of the train with most raccoons, front on a tie | in: the sheet gives no distance: one car inside, up to three on a roof, as for any raccoon | boxes/x8-test.js: Run |
+| Pop | replaces: hits everybody in sight and through the roof, nobody is spared; tickets after twelve corks | in | boxes/x8-test.js: Pop |
+| Shove | replaces: hits everybody there: tin, cherry, bag; one car to the tail | in | boxes/x8-test.js: Shove |
+| Whistle | replaces: the Inspector walks away from it if possible | in: in the same car the sheet gives no side: to the front, from the engine to car 1, our reading | boxes/x8-test.js: Shoo |
+| Swap | adds: it and the Inspector change places | in: in the same car nothing happens: the Inspector never climbs | boxes/x8-test.js: Swap |
+| Meeting the Inspector by somebody's plan | replaces: no ticket; a poster for whoever caused it, one for each raccoon | in: a poster won cannot be shoved out again: the sheet lists it in no order of loot | boxes/x8-test.js: a whistle / a shove |
+| Meeting him by its own plan | adds: no poster is lost | in | boxes/x8-test.js: its own run |
+| Every meeting | replaces: it moves to the engine; met on the engine, to the last car | in | boxes/x8-test.js: its own run |
+| Events | adds: hit it like everybody | in | boxes/x8-test.js: 200 games |
+| Corks on it | adds: lie in front; three or more cancel its next card | in | boxes/x8-test.js: three corks |
+| End | replaces: 250 for each cork popped, at most 3000, and 500 for each poster left; never the prize; posters won count for the players; the richest wins | in | boxes/x8-test.js: end: 250 |
 
 ### The second train (2022, none): not started
 

@@ -1,6 +1,6 @@
 /* Pictures and small signs (global ART). Figures are the live robbers in studio light, film/art/cards (real/cards.js); signs are drawn here. */
 const ART = (() => {
-  const LOOK = { hush: 'pip', ledger: 'sackville', dimple: 'dumpling', quickpaw: 'hattie', upshot: 'toots', kickback: 'lank', insp: 'cat', moth: 'moth', bramble: 'bramble' }, COL = { hush: '#c9703a', ledger: '#2a7fd4', dimple: '#f06fa8', quickpaw: '#d62f26', upshot: '#e9ab12', kickback: '#38963c', moth: '#7d6bb8', bramble: '#4a4450' }, DARK = { dimple: 1, upshot: 1 };
+  const LOOK = { hush: 'pip', ledger: 'sackville', dimple: 'dumpling', quickpaw: 'hattie', upshot: 'toots', kickback: 'lank', insp: 'cat', moth: 'moth', bramble: 'bramble' }, COL = { hush: '#c9703a', ledger: '#2a7fd4', dimple: '#f06fa8', quickpaw: '#d62f26', upshot: '#e9ab12', kickback: '#38963c', moth: '#7d6bb8', bramble: '#6f6680' }, DARK = { dimple: 1, upshot: 1 };
   const POSE = { dash: 'run', climb: 'climb', pop: 'cork', grab: 'grab', shove: 'bonk', whistle: 'cat', ride: 'stand', idea: 'stand', catch: 'grab' };
   const src = (who, pose) => `media/${LOOK[who]}_${pose}.webp`, svg = (b, v = 24) => `<svg viewBox="0 0 ${v} ${v}" aria-hidden="true">${b}</svg>`;
   const S = {
