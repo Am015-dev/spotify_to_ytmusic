@@ -60,7 +60,7 @@ window.PDJ = (function () { 'use strict';
   // a race of the journey is over: what came of it, on the stage and on the map
   function finished(G) { var d = GXC.active(), m = PDJR.metrics(G), best = Math.max.apply(null, G.p.slice(1).map(function (p) { return p.coins; })); if (!d) return PDT.open(); d.end = W.coin(m.coins) + ', ' + (m.place > 3 ? m.place + 'th' : ['', '1st', '2nd', '3rd'][m.place]) + ' of ' + G.seats + '.' + (d.goal.wrong !== undefined ? ' Wrong tickets: ' + m.wrong + '.' : '') + (d.goal.nap ? ' Napkin: ' + m.nap + '.' : '') + (d.goal.cam ? ' Camera: ' + m.cam + '.' : ''); d.close = m.place === 1 && G.p[0].coins - best < 2; PDS.play(PDJR.won(G, d.goal) ? 'win' : 'lose'); return GXC.finish(G); }
   function resume() { var s = PDG.saved(); back = s.cfg.stop; GXC.play(back.id, { easy: back.easy }); }
-  var ON = false;   // the button on the title; false hides the journey, ?journey still shows it
+  var ON = true;   // the button on the title; false hides the journey, ?journey still shows it
   var api = { on: ON || /[?&](journey|scn|story)\b/.test(location.search), open: function () { GXC.open(); }, resume: resume, finished: finished, seat: seat, goal: goal, now: now, where: where, line: line };
   return api;
 })();

@@ -16,5 +16,5 @@
 /* the goal at the table */
 #goal{order:3;flex:0 1 auto;margin:0 auto;padding:5px 12px 6px;border-radius:14px;background:#1c1512d9;color:#ffe9c4;font-size:16px;line-height:1.2;text-align:center}#goal b{font-weight:400;color:#ffcf5c}#goal.ok b{color:#a8e06a}
 @media(max-aspect-ratio:5/4){#top:has(#goal:not([hidden])){flex-wrap:wrap}#goal{margin-top:8px}}   /* below the little arrows of the seats */
-@media(min-aspect-ratio:5/4){#goal{order:0;margin:4px 0 0 0;padding:8px 14px}#menub{margin-left:auto}}
+@media(min-aspect-ratio:5/4){#goal{position:absolute;top:100%;left:50%;transform:translateX(-50%);width:max-content;max-width:100%;margin:26px 0 0;padding:7px 16px 8px;font-size:18px}}   /* a row of its own under the coins */
 .pair.low .bt{min-height:46px;font-size:18px}

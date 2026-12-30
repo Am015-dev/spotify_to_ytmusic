@@ -39,4 +39,29 @@ One number a stop and level: how many coins a rival may misjudge a move (`setup.
 Two stops are the goal "win from behind" (9 and 18): the rivals start with more coins; the card says how many. All others start equal.
 The tried seat is a sensible beginner: misjudges by about 1.2 coins, knows the goal. `node journey-sim.js 100`.
 
-TABLE
+| stop | rival | seats | goal | Easy | Medium | Hard |
+|---|---|---|---|---|---|---|
+| 1 | Theo | 3 | Have the most coins. | 90 | 76 | 68 |
+| 2 | Mim | 3 | Have the most coins after two legs. | 92 | 80 | 70 |
+| 3 | Gus | 4 | Be 1st or 2nd in coins. | 91 | 82 | 68 |
+| 4 | Theo | 4 | Have the most coins. | 91 | 76 | 61 |
+| 5 boss | Dot | 4 | Be 1st or 2nd, and ahead of Dot. | 92 | 74 | 60 |
+| 6 | Mim | 4 | Earn 2 coins with your napkin, and be 1st or 2nd. | 84 | 67 | 52 |
+| 7 | Theo | 5 | Be 1st or 2nd in coins. | 84 | 74 | 64 |
+| 8 | Dot | 4 | At most 3 wrong tickets, and be 1st or 2nd. | 83 | 71 | 52 |
+| 9 | Gus | 4 | Be 1st or 2nd in coins. | 84 | 66 | 50 |
+| 10 boss | Baz | 5 | Have the most coins. | 78 | 63 | 44 |
+| 11 | Mim | 6 | Be 1st or 2nd in coins. | 82 | 66 | 48 |
+| 12 | Theo | 5 | Take one photo that pays, and be 1st or 2nd. | 68 | 59 | 42 |
+| 13 | Dot | 4 | Have the most coins. | 77 | 60 | 43 |
+| 14 | Baz | 7 | Be among the first 3 in coins. | 68 | 52 | 38 |
+| 15 boss | Nell | 4 | Have the most coins. | 60 | 49 | 36 |
+| 16 | Gus | 4 | At most 4 wrong tickets, and have the most coins. | 64 | 55 | 40 |
+| 17 | Mim | 8 | Be among the first 3 in coins. | 67 | 48 | 34 |
+| 18 | Baz | 4 | Be 1st or 2nd in coins. | 56 | 47 | 34 |
+| 19 | Nell | 5 | Have the most coins after two legs. | 66 | 48 | 35 |
+| 20 boss | Ivy | 4 | Have the most coins. | 54 | 40 | 31 |
+
+Won by that seat, in %. 400 games a stop on Medium, 200 on Easy and Hard, on seeds not used for tuning; chance error about 2.5 and 3.5 points.
+Five stops (2, 7, 12, 13, 20), then stop 19 and single cells, missed the first time; they were retuned and measured again on new seeds. The other cells are from the first full check.
+Random moves in my seat, 60 games each: 0 to 2 % on Medium (stops 1, 2, 3, 5, 14, 17), 0 and 10 % on Easy (stops 1, 2).
