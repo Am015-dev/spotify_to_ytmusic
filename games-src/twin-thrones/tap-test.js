@@ -46,9 +46,8 @@ async function open(b, speed) {
     }
     return false;
   };
-  // quick game, goal card, Got it
+  // quick game: no window before the first choice
   await tapSel('[data-start="1"]'); await sleep(400);
-  await pg.waitForSelector('[data-goalgo]', { timeout: 5000 }); await tapSel('[data-goalgo]'); await sleep(300);
   await pg.evaluate(() => { window.AIDELAY = 320; }); // saves time; 300 or more keeps the rest
   return { ctx, pg, errs, tapSel, tapEmpty, settle, myMove, waitRest, playToRest };
 }
