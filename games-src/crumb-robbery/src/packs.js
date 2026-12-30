@@ -32,9 +32,8 @@ const PACK = (() => {
   function line(e, V, me, N) {
     if (!V.pack) return; const i = e.b, my = me(i), w = 'Watch ' + (V.b[i] ? N(i) : '');
     switch (e.e) {
-      case 'step': { const c = GAME.S.G.stack[e.i] && GAME.S.G.c[GAME.S.G.stack[e.i].c]; return V.b[i].npc && c && c.own ? `${w}: ${E.BOX[V.pack].text[c.own][0]}.` : undefined; }
       case 'pop': return e.own !== 'arrow' ? undefined : me(e.at) ? 'Ouch! A stink arrow hit you.' : `${w} hit ${N(e.at)} with an arrow.`;
-      case 'snatch': return e.why === 'Quickpaw' ? undefined : me(e.from) ? `Lose ${A[e.k || 'bag']}: ${N(i)} takes it.` : `${w} take ${A[e.k || 'bag']} from ${N(e.from)}.`;
+      case 'snatch': return e.why === 'Quickpaw' || !A[e.k || 'bag'] ? undefined : me(e.from) ? `Lose ${A[e.k || 'bag']}: ${N(i)} takes it.` : `${w} take ${A[e.k || 'bag']} from ${N(e.from)}.`;
       case 'cure': return my ? 'Spray one stink arrow away!' : `${w} spray one arrow away.`;
       case 'tnt': return e.car ? `Mind the firecracker in car ${e.car}!` : 'Mind the firecracker in the engine!';
       case 'bang': return 'Duck! All firecrackers go off.';
@@ -53,9 +52,8 @@ const PACK = (() => {
 
   /* ---- windows ---- */
   const row = (p, t) => `<div class="row">${p}<span>${t}</span></div>`;
-  const about = i => { const G = GAME.S.G, x = npc(G), b = G.b[i]; return x && b && b.npc && E.BOX[x.id].fig ? row(`<img alt="" src="${ART.src(b.who, 'stand')}">`, `<b>${E.BOX[x.id].name}</b> ${E.BOX[x.id].about}`) : ''; };
   const more = i => { const V = GAME.S.V, b = V.b[i], m = b.seat === 0; return V.pack === 'x4' ? row(ART.S.perfume, `${b.n.perfume} perfume${b.n.perfume === 1 ? '' : 's'}: each takes off one arrow after a round`) + (b.npc ? '' : row(ART.S.arrow, b.n.arrow ? `<b>${b.n.arrow} stink arrow${b.n.arrow > 1 ? 's' : ''}</b> ${m ? 'You' : 'It'} cannot win like this.` : 'No stink arrow')) : V.pack === 'x5' ? row(ART.S.out, `${b.n.out} train pass${b.n.out === 1 ? '' : 'es'}, 500 each`) : ''; };
   const rules = () => { const x = npc(GAME.S.G), B = x && document.body.dataset.mode !== 'title' && E.BOX[x.id]; return B ? `<h3>${B.name}</h3><p>${B.rules}</p>${B.cards.map(([own, n, k]) => row(ART.glyph(k), `<b>${B.text[own][0]}</b> ${B.text[own][1]}${n > 1 ? ` (${n} cards)` : ''}`)).join('')}` : ''; };
   const ends = (G, R) => { const L = R.seats.map((x, s) => x.arrows ? s : -1).filter(s => s >= 0), nm = s => s === 0 ? 'You' : G.b.filter(b => b.seat === s).map(b => SAY.NAME[b.who]).join(' and '); return !L.length ? '' : row(ART.S.arrow, `<b>${L.map(nm).join(', ')}</b> could not win: a stink arrow was left.`); };
-  return { from, apply, line, choose, about, more, rules, ends, asks: { x4: 1 } };
+  return { from, apply, line, choose, more, rules, ends, asks: { x4: 1 } };
 })();

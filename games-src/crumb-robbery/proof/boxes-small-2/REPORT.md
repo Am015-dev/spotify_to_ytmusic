@@ -7,7 +7,7 @@
 ## Faults and what is open
 - `build.py` was started once without a folder, so it wrote into `games/test/crumb-robbery` against the rule. Undone at once (4 files put back, 46 new entries removed), nothing of it was committed. Its default folder is still that one: always give a folder.
 - x4 and x5 were pushed together, not one after the other: the rules of both first (switched off), then the pieces, words and scenes of both.
-- `cr-box-turn` (an x3 scene) is red on both phones: the word "Draw" on the flying card crosses the number 250. The version before this round is red in the same way. Not repaired.
+- `cr-box-turn` (an x3 scene) is red on the phones in most runs: the word "Draw" on the flying card crosses the number 250. The version before this round is red in the same way. Not repaired.
 - `cr-tickets` runs on the two phones only: at 2048x1146 this machine needs 15 s for it, and the test gives up after 9 s. Looked at by hand there: right.
 - The smoke of the bang is a little coarse on the phone.
 - Whoever is beside the train still sees on the Pop card whom it would hit, though the next plan is lost. The line says so, the card does not.
@@ -25,6 +25,7 @@ Our own reading where the sheet says nothing:
 - The rivals did not count the loot of the raccoon the game runs. They do now: x4 won 21 of 45 games before, 4 of 50 after. x3 won 4 of 40 (43 of 104 in the last report).
 - The rivals never washed off an arrow (0 of 13 questions). Now they do.
 - x3: a stolen cherry was shown as a stolen bag. "Ahead by 0 crumbs" on a shared win.
+- New game: seven names for the extra box ran into each other after the merge; they take two rows now (`x1-boxes`).
 
 ## Checks
 | Check | x4 | x5 |
@@ -36,8 +37,8 @@ Our own reading where the sheet says nothing:
 | Picture = engine after every touch, 60 games | 0 differences | 0 differences |
 | `coverage.py`: rows missing or part | 0 | 0 |
 
-- 85/85 base rules, x1 81/81, x2 53/53, x3 14/14.
-- New scenes green at 402x874, 375x553, 2048x1146 (`cr-tickets`: phones). The 75 older scenes: green at 402x874, not run at the other two sizes.
+- After the merge with x7, x8 and the newest x1: 85/85 base rules, the tests of x1, x2, x3, x4, x5, x7 and x8 without a failure; picture = engine for x3, x4, x5, x7, x8 (40 games each).
+- New scenes green at 402x874, 375x553, 2048x1146 (`cr-tickets`: phones). The 112 scenes of the others: green at 402x874 after the merge, not run at the other two sizes.
 - With another box: does not apply, both may only be used with the base box (printed).
 
 ## The 15 rules

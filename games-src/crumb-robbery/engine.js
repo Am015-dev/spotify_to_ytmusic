@@ -147,7 +147,7 @@
     if (k === 'grab') { const L = here(G, b); return L.length ? { opts: L.map(tok => ({ tok })) } : { none: 'grab' }; }
     if (k === 'pop') { if (!b.corks.length) return { none: 'corks' }; const all = inSight(G, i), L = spared(G, all); return L.length ? { opts: L.map(b => ({ b })), spared: L.length < all.length } : { none: 'pop' }; }
     const all = range(G.b.length).filter(j => j !== i && !G.b[j].out && G.b[j].car === b.car && G.b[j].roof === b.roof), L = spared(G, all), opts = []; if (!L.length) return { none: 'shove' };
-    for (const j of L) { const kinds = [...new Set(G.b[j].loot.map(t => G.tok[t].k).filter(k => k !== 'stake' && k !== 'out'))]; for (const drop of kinds.length ? kinds : [null]) for (const car of near(b.car)) { opts.push({ b: j, drop, car }); if (drop === 'bag' && has(b, 'quickpaw')) opts.push({ b: j, drop, car, keep: true }); } }
+    for (const j of L) { const kinds = [...new Set(G.b[j].loot.map(t => G.tok[t].k).filter(k => k !== 'stake' && k !== 'out' && k !== 'wanted'))]; for (const drop of kinds.length ? kinds : [null]) for (const car of near(b.car)) { opts.push({ b: j, drop, car }); if (drop === 'bag' && has(b, 'quickpaw')) opts.push({ b: j, drop, car, keep: true }); } }
     return { opts, spared: L.length < all.length };
   }
   function ticket(G, L, why) { // all of them or none; a pile that is too small leaves the game

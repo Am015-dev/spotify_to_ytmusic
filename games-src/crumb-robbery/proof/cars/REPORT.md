@@ -28,8 +28,10 @@ Style page (quick.md): "not the cab style": the new lengths come out of the same
 - Weight: 5.76 MB more in all; a table loads only its own length (3 cars 1.7, 5 cars 1.8, 6 cars 2.2 MB, phone and laptop together).
 
 ## Checks
-- Scenes: the full run at three sizes is not finished yet.
-- Rules without a page: `rules-test.js` 85 passed. `sim.js 40`: 0 errors in every line, 2 to 6 seats. `laws-test.js`: random taps win 1.2 % or less.
+- Scenes 390x763, 375x553, 1366x768, full run: 241 of 252 passed. 9 fail because this game has no stored title, menu and board pictures to compare. 2 fail in `cr-box-turn` (an extra box, another worker's): the flying "Draw" card crosses a score.
+- After merging the other workers' changes: my 11 scenes at three sizes 33 of 33; boxes, two raccoons, title, menu 26 of 27 (`cr-box-turn` again, 375x553). Lesson and journey scenes were not run again on the merged code.
+- 402x874 was looked at and measured with the scenes cars-3 to cars-6, not run as a full set.
+- Rules without a page: `rules-test.js` 85 passed. `sim.js 40`: 0 errors in every line, 2 to 6 seats. Random taps, 40 games each for 2, 3, 4, 5, 6 seats (`laws-test.js`, its seat number changed): 0 % against normal, 0 to 5 % against easy rivals.
 - Moving track over still picture, 8 pictures: stretch 1.000, difference 5.2 to 6.3 (four cars, untouched: 5.3 and 5.4).
 - Coverage: the three "part" rows of the base box are "in".
 

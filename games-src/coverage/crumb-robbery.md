@@ -36,19 +36,71 @@
 | Two seats ride a train of 3 cars |  | in: scenes cars-2, cars-run-2 | rules-test.js: two seats: 3 cars |
 | Expert play: any hand card may be kept between rounds, a cork or ticket too |  | in: scene keep-dead | rules-test.js: expert: any hand card may be kept |
 
-### First extra box (2015, none): not started
+### The Midnight Coach (2015, in New game and on the boxes page): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Coach | 1 | 0 | missing: counted only, not built | rule book of that box |
-| Riding cards | 6 | 0 | missing: counted only, not built | rule book of that box |
-| Hostages | 8 | 0 | missing: counted only, not built | rule book of that box |
-| Tickets | 3 | 0 | missing: counted only, not built | rule book of that box |
-| Round cards | 13 | 0 | missing: counted only, not built | rule book of that box |
-| Guard | 1 | 0 | missing: counted only, not built | rule book of that box |
-| Horses | 6 | 0 | missing: counted only, not built | rule book of that box |
-| Cake Tin | 1 | 0 | missing: counted only, not built | rule book of that box |
-| Flasks | 6 | 0 | missing: counted only, not built | rule book of that box |
+| Coach | 1 | 1 | in | rule book of that box |
+| Ride cards, one per raccoon | 6 | 6 | in | rule book of that box |
+| Guests | 8 | 8 | in | rule book of that box, publisher's card pictures |
+| Tickets | 3 | 3 | in | rule book of that box |
+| Round cards whose signs are public: 1 for 2 to 4 seats, 4 for 5 and 6, 3 stations | 8 | 8 | in | rule book of that box, pictures of the cards |
+| Round cards for 2 to 4 seats without public signs: tired horses, cocoa for the Inspector, angry Goose, one without an event | 4 | 0 | not public: The turn signs of these cards are in none of the publisher's files, rule books or open photos looked at on 30 Dec. They are left out, not guessed. The owner can photograph them from his box. | rule book of that box |
+| Round card for 5 and 6 seats without an event | 1 | 0 | not public: The turn signs of these cards are in none of the publisher's files, rule books or open photos looked at on 30 Dec. They are left out, not guessed. The owner can photograph them from his box. | rule book of that box |
+| The Goose | 1 | 1 | in | rule book of that box |
+| Horses | 6 | 6 | in | rule book of that box |
+| Cake Tin | 1 | 1 | in | rule book of that box |
+| Cocoa flasks | 5 | 5 | in | rule book of that box |
+| Old cocoa flask | 1 | 1 | in | rule book of that box |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up: coach beside the engine, tin and Goose on it, a hidden flask in each car, one guest fewer than seats, 3 more tickets | adds: Set-up | in | boxes/x1-test.js: set-up 2 to 6 |
+| Start: seats 1, 3, 5 in the last car, the others one car on | replaces: Everybody chooses in secret on horseback, car by car from the tail; the last one picks a car; not the engine; horses stay there; the first seat is one of those furthest back | in | boxes/x1-test.js: arrival |
+| Round cards | adds: The box's cards are mixed with those of the base box | in | boxes/x1-test.js: its round cards are drawn only with the box |
+| Ride card: a horse beside the car, 0 to 3 cars, end inside, or in the coach; no horse: nothing |  | in | boxes/x1-test.js: ride (6 tests) |
+| Horse as a step between coach and the car beside it, it stays |  | in | boxes/x1-test.js: ride: step over |
+| Coach inside: by climbing down from its roof or by riding; the Inspector never goes there |  | in | boxes/x1-test.js: climb down; the Inspector never enters |
+| First time inside: must take one guest, own choice, one each for good |  | in | boxes/x1-test.js: inside: he must take a guest; the last guest |
+| Coach roof: one step of a dash from the roof beside it |  | in | boxes/x1-test.js: dash roof to coach roof; dash from the coach roof back |
+| Pop and Shove: inside of the coach is next to the car beside it |  | in | boxes/x1-test.js: pop inside; shove from the coach; shoved into the coach |
+| Pop between the coach roof and every roof of the train |  | in | boxes/x1-test.js: pop from the coach roof; pop at the coach roof |
+| Kickback does not push to or from the coach |  | in | boxes/x1-test.js: Kickback pushes nobody |
+| The Goose guards the tin; a Shove sends her to the roof beside the coach for the rest of the game |  | in | boxes/x1-test.js: the tin cannot be taken; shove the Goose |
+| Dimple or the Goose in reach: the Goose |  | in | boxes/x1-test.js: Dimple or the Goose |
+| Ending on the Goose: ticket and flight to a roof next to it, not into the coach |  | in | boxes/x1-test.js: ending on the Goose; at the end of the train; shoved onto the Goose |
+| Running past the Goose: ticket, the run goes on |  | in | boxes/x1-test.js: running past the Goose |
+| The Goose cannot be popped and blocks the view along the train |  | in | boxes/x1-test.js: the Goose blocks the view |
+| End of a round, after the event: coach and Goose one car on, never past the tail |  | in | boxes/x1-test.js: end of round (3 tests) |
+| Guest: a ticket into the cards every round |  | in | boxes/x1-test.js: pup |
+| Guest: pays only with a tin |  | in | boxes/x1-test.js: ransoms |
+| Guest: one card less each round |  | in | boxes/x1-test.js: owl |
+| Guest: no more Shove |  | in | boxes/x1-test.js: goat |
+| Guest: no more Ride |  | in | boxes/x1-test.js: hen |
+| Guest: one car on roofs, pays per cherry |  | in | boxes/x1-test.js: granny; ransoms |
+| Guest: no own power, pays per bag |  | in | boxes/x1-test.js: magpie; ransoms |
+| Guest: never face down, Hush neither, pays per cork of others |  | in | boxes/x1-test.js: frog; ransoms |
+| Ransoms are added at the end | adds: Guests pay at the end | in | boxes/x1-test.js: the ransom counts as crumbs |
+| Flask: loot; two drinks; half full stays half full |  | in | boxes/x1-test.js: a flask holds two drinks; a flask is loot |
+| Flask instead of a plan or drawing, plain turns only: draw 3, then lay one |  | in | boxes/x1-test.js: flask (2 tests) |
+| Old flask: two plans in a row |  | in | boxes/x1-test.js: old flask |
+| All at once: everybody chooses, then all cards are turned, order as usual; drawing is still allowed |  | in | boxes/x1-test.js: all at once |
+| Keep sign: one card stays in the hand, it counts for the next hand; not in expert play |  | in | boxes/x1-test.js: the keep sign; expert play has no such sign |
+| Event tired horses: 1 leaves with 2 to 4 seats, 2 with 5 and 6 | adds: The publisher corrected the printed numbers (2 and 3) | in | boxes/x1-test.js: tired horses |
+| Event cocoa for the Inspector |  | in | boxes/x1-test.js: a drink for the Inspector |
+| Event full steam |  | in | boxes/x1-test.js: faster |
+| Event angry Goose |  | in | boxes/x1-test.js: the Goose is angry |
+| Station: tins are shared in one place |  | in | boxes/x1-test.js: sharing (2 tests) |
+| Station: whoever is on the train is caught; ride away or stand on the coach |  | in | boxes/x1-test.js: escape (3 tests) |
+| Station: 150 crumbs off for every cork and ticket of the last round |  | in | boxes/x1-test.js: sore round |
+| Two raccoons each: each has its own horse and may take a guest |  | in | boxes/x1-test.js: arrival, two each; games of 2 |
+| With the second box | combination: Both boxes run together without a fault; the special rules for the pair are not all built, so the page does not offer the pair yet | in | boxes/x1-test.js: with the second box |
+
+### Teams of two (4 or 6 seats), a way to play printed in the rule book of the Midnight Coach (2015, none): not started
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Partners sit side by side, draw a card from each other's cards, score together; the prize goes to the pair |  | missing |  |
 
 ### The Inspector Plays (2016, New game: on by default; Skitter alone has a switch of its own): incomplete
 
@@ -163,42 +215,66 @@
 | Corks on it | adds: lie in front; three or more cancel its next plan | in | boxes/x5-test.js: corks on it |
 | End | adds: all passes: it wins at once; else if it is the richest; no Top Popper for it | in | boxes/x5-test.js: all passes / passes count |
 
-### Run by the game: the gambler (2018, none): not started
+### Riffle, the gambler (2018, none): not started
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Plan cards | 8 | 0 | missing: not built | BOOK |
-| Respect card | 1 | 0 | missing: not built | BOOK |
-| Special corks | 6 | 0 | missing: not built | BOOK |
-| Stakes | 6 | 0 | missing: not built | BOOK |
-| Extra bag of 250 | 1 | 0 | missing: not built | BOOK |
+| Plan cards | 8 | 0 | missing: not built: the box stays off until the two open values are known; named on the boxes page | BOOK |
+| Respect card | 1 | 0 | missing: not built: the box stays off until the two open values are known; named on the boxes page | BOOK |
+| Special corks | 6 | 0 | not public: five of six effects are in the sheet (no pop, no climb, no shove, no dash, drop the best loot); the sixth is not public | BOOK |
+| Stakes | 6 | 0 | not public: not public: the worth of the six pieces is not printed in the English, French or German sheet, nor in reviews, shop pages or forums that open (searched twice, 30 Dec) | BOOK |
+| Extra bag of 250 | 1 | 0 | missing: not built: the box stays off until the two open values are known; named on the boxes page | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| One raccoon is played by the game from its own card pile | adds: adds; base game only, never with another box: the seat with the respect card decides for it; special corks bring effects; a card game pauses the run | missing |  |
+| One raccoon is played by the game from its own card pile | adds: adds; base game only, never with another box: the seat with the respect card decides for it; special corks bring effects; a card game pauses the run | missing: rules known from the sheet; off because of the two open values |  |
 
-### Run by the game: the hunter of the case (2018, none): not started
+### Moth, the cake hunter (2018, off, one tap on the boxes page or in New game (one such raccoon at a time)): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Plan cards | 8 | 0 | missing: not built | BOOK |
-| Special case worth 1500 | 1 | 0 | missing: not built | BOOK |
+| Plan cards | 8 | 8 | in | BOOK |
+| Royal Cake worth 1500 | 1 | 1 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| One raccoon is played by the game from its own card pile | adds: adds; base game only, never with another box: goes after the case, which replaces the first tin; wins if it holds the case at the end | missing |  |
+| Set-up | replaces: sits to the first player's right, no bag; the Royal Cake stands on the engine instead of the first tin; base box only | in | boxes/x7-test.js: set-up |
+| Planning | adds: its turn: the top card of its own pile; its first card of each round lies face down | in | boxes/x7-test.js: first card of each round |
+| Dash | replaces: always nearer to the cake or to who has it; on the roof two cars, one if the cake is one away | in: in the same car on the other floor it stays, our reading: it cannot come nearer | boxes/x7-test.js: Run |
+| Grab | replaces: only the Royal Cake, from the place where it stands | in | boxes/x7-test.js: Grab: takes |
+| Either-or cards | adds: beside the cake, or with it: the upper plan (grab, shove); else the lower one (run, climb) | in | boxes/x7-test.js: Grab or Climb / Shove or Run |
+| Pop | replaces: hits everybody in sight, nobody is spared; tickets when its corks are gone | in | boxes/x7-test.js: Pop hits / no corks left |
+| Pop at who has the cake | adds: the cake falls where that raccoon stands | in | boxes/x7-test.js: Pop hits |
+| Shove | replaces: hits everybody there: cake, tin, cherry, bag; one car to the tail if possible | in | boxes/x7-test.js: Shove: tin before cherry |
+| Climb and Pop | adds: one card, in that order | in | boxes/x7-test.js: Climb and Pop |
+| Whistle | replaces: the Inspector walks away from the cake if possible | in: in the same car the sheet gives no side: he goes to the front, from the engine to car 1, our reading | boxes/x7-test.js: Shoo |
+| Inspector and events | exception: it flees and takes tickets like everybody | in | boxes/x7-test.js: flees from the Inspector |
+| Corks on it | adds: lie in front; three or more cancel its next card | in | boxes/x7-test.js: three corks |
+| End | replaces: with the cake it wins and all others lose; without it the richest player wins; the prize goes to a player | in | boxes/x7-test.js: end: with the cake |
 
-### Run by the game: the outlaw (2018, none): not started
+### Bramble, the outlaw (2018, off, one tap on the boxes page or in New game (one such raccoon at a time)): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Plan cards | 8 | 0 | missing: not built | BOOK |
-| Extra corks | 6 | 0 | missing: not built | BOOK |
-| Wanted pieces worth 500 | 6 | 0 | missing: not built | BOOK |
+| Plan cards | 8 | 8 | in | BOOK |
+| Extra corks | 6 | 6 | in: with the six of the base box: twelve | BOOK |
+| Wanted pieces worth 500 | 6 | 6 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| One raccoon is played by the game from its own card pile | adds: adds; base game only, never with another box: shoots much; meeting the Inspector sends it to the engine; earns by hits | missing |  |
+| Set-up | replaces: sits to the first player's right, no bag, twelve corks, one poster for each other raccoon; base box only | in: the French sheet counts raccoons, the English one players: the same with one raccoon each | boxes/x8-test.js: set-up |
+| Planning | adds: its turn: the top card of its own pile | in | boxes/x8-test.js: set-up |
+| Dash | replaces: towards the part of the train with most raccoons, front on a tie | in: the sheet gives no distance: one car inside, up to three on a roof, as for any raccoon | boxes/x8-test.js: Run |
+| Pop | replaces: hits everybody in sight and through the roof, nobody is spared; tickets after twelve corks | in | boxes/x8-test.js: Pop |
+| Shove | replaces: hits everybody there: tin, cherry, bag; one car to the tail | in | boxes/x8-test.js: Shove |
+| Whistle | replaces: the Inspector walks away from it if possible | in: in the same car the sheet gives no side: to the front, from the engine to car 1, our reading | boxes/x8-test.js: Shoo |
+| Swap | adds: it and the Inspector change places | in: in the same car nothing happens: the Inspector never climbs | boxes/x8-test.js: Swap |
+| Meeting the Inspector by somebody's plan | replaces: no ticket; a poster for whoever caused it, one for each raccoon | in: a poster won cannot be shoved out again: the sheet lists it in no order of loot | boxes/x8-test.js: a whistle / a shove |
+| Meeting him by its own plan | adds: no poster is lost | in | boxes/x8-test.js: its own run |
+| Every meeting | replaces: it moves to the engine; met on the engine, to the last car | in | boxes/x8-test.js: its own run |
+| Events | adds: hit it like everybody | in | boxes/x8-test.js: 200 games |
+| Corks on it | adds: lie in front; three or more cancel its next card | in | boxes/x8-test.js: three corks |
+| End | replaces: 250 for each cork popped, at most 3000, and 500 for each poster left; never the prize; posters won count for the players; the richest wins | in | boxes/x8-test.js: end: 250 |
 
 ### The second train (2022, none): not started
 

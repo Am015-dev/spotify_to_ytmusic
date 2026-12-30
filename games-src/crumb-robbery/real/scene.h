@@ -141,7 +141,8 @@ static vector<Row> places(Scene &S) { S.C.clear(); if (!S.tall) { for (int i = 0
     vector<Row> R = {{4.72f, -5.f}, {2.34f, -2.5f}, {0, 0}}; if (CARS > 5) R.push_back({-2.36f, 2.5f}); static const float sh[4] = {2.05f, 1.02f, 0, -1.02f};
     vector<V> A; for (int i = 0; i < (int)R.size() * 2; i++) { int k = i / 2; A.push_back(V((i % 4 == 0 || i % 4 == 3 ? -1.72f : 1.72f) + sh[k], R[k].y, R[k].z)); } S.C.assign(A.begin(), A.begin() + CARS + 1); S.low = R.back().y;
     static const int P[7] = {0, mRed, mBlue, mOrange, mMoss, mPlum, mTeal}; S.bends.clear(); for (int k = 0; k + 1 < (int)R.size(); k++) { float s = k % 2 ? -1 : 1; int i = 2 * k + 1; S.bends.push_back({A[i] + V(s * 1.72f, 0, 0), A[i + 1] + V(s * 1.72f, 0, 0), s, i < CARS, P[i], P[min(6, i + 1)]}); } return R; }
-inline void build(Scene &S) { materials(); Build &b = S.b; vector<Row> R = places(S); if (SIDE == 2) return passing(S); land(S, R, S.tall ? -9.5f : -14.f - 3 * max(0, CARS - 4), S.tall ? 12.5f : 17.f + 4 * max(0, CARS - 4));
+#include "coach.h"
+inline void build(Scene &S) { materials(); Build &b = S.b; vector<Row> R = places(S); if (SIDE == 2) return passing(S); if (SIDE == 3) return coachBox(S); land(S, R, S.tall ? -9.5f : -14.f - 3 * max(0, CARS - 4), S.tall ? 12.5f : 17.f + 4 * max(0, CARS - 4));
     for (int i = 0; i <= CARS; i++) { b.m = at(S.C[i].x, S.C[i].y, S.C[i].z); WAY = S.tall && i % 4 > 1 ? -1 : 1; if (i) carriage(S, i); else engine(S); lantern(S, {i ? -1.58f : -.05f, 2.15f, .60f}, 10 + i, 3.4f); b.m = M34(); }
     for (int i = 0; i < CARS; i++) { V a = S.C[i], c = S.C[i + 1]; if (a.y != c.y) continue; if (a.x > c.x) std::swap(a, c); piece(b, 0, 1, 8, mFold, [&](float u) { return V(mix(a.x + 1.57f, c.x - 1.57f, u), a.y, a.z); }, [](float) { return V(0, 0, 1); }); }
     Rng q(5); if (S.tall) { auto P = S.C; (void)P; for (auto &B : S.bends) bend(S, B); if (SIDE == 1) return;
