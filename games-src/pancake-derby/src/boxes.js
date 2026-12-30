@@ -19,7 +19,7 @@ window.PDX = (function () { 'use strict';
   // what is new, said once at the table
   async function news(G) {
     try { if (localStorage.getItem(NEW)) return; localStorage.setItem(NEW, '1'); } catch (e) { return; }
-    await PDC.win({ t: 'New on the table', b: '<div class="lsn">' + (G.photo !== undefined ? '<div class="pic">' + pic() + '</div><p><b>Camera:</b> set it on an empty slice. Who stops there pays you 1 coin a pancake.</p>' : '') + (G.spare ? '<div class="pic">' + tile(3) + '</div><p><b>Place bet:</b> bet who ends 2nd to 5th. Right +3, wrong \u22121.</p>' : '') + '<p>Switch them off under Boxes.</p></div>', f: [['go', 'Play']] });
+    await PDC.win({ t: 'New on the table', b: '<div class="lsn">' + (G.photo !== undefined ? '<div class="pic">' + pic() + '</div><p><b>Camera:</b> set it on an empty slice. Who stops there pays you 1 coin a pancake.</p>' : '') + (G.spare ? '<div class="pic">' + tile(3) + '</div><p><b>Place bet:</b> bet who ends 2nd to 5th. Right +3, wrong \u22121.</p>' : '') + (PDG.cfg().stop ? '' : '<p>Switch them off under Boxes.</p>') + '</div>', f: [['go', 'Play']] });
   }
   return { open: open, news: news, cam: pic, tile: tile };
 })();
