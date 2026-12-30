@@ -33,7 +33,7 @@
   const inC = b => b.out === 'coach', near = (G, c) => [c - 1, c + 1].filter(x => x >= 0 && x < G.train.length), lastRound = (G, e) => G.round >= 4 && E.RC[G.rounds[4]].event === e;
   const floor = (G, b) => inC(b) ? X(G)[b.roof ? 'on' : 'in'] : G.train[b.car][b.roof ? 'on' : 'in'], spot = b => inC(b) ? { coach: true } : {};
   const reach = b => b.guest === 'granny' ? 1 : 3, mates = (G, i) => range(G.b.length).filter(j => { const a = G.b[i], b = G.b[j]; return j !== i && b.car === a.car && b.roof === a.roof && (b.out || '') === (a.out || ''); });
-  const spare = (G, L) => { const o = L.filter(i => i === 'goose' || E.power(G.b[i]) !== 'dimple'); return o.length ? o : L; };
+  const spare = (G, L) => { const o = L.filter(i => i === 'goose' || !E.has(G.b[i], 'dimple')); return o.length ? o : L; };
 
   function takeGuest(G, i, id) { const b = G.b[i], L = X(G).guests; if (L.includes(id)) L.splice(L.indexOf(id), 1); b.guest = id; if (id === 'magpie') b.dull = 1; if (id === 'owl') b.less = 1; if (id === 'frog') b.open = 1; ev(G, 'guest', { b: i, guest: id }); }
   function board(G, i, roof) { const b = G.b[i]; b.out = 'coach'; b.car = X(G).coach; b.roof = roof; }
@@ -70,14 +70,14 @@
       for (const j of L) {
         if (j === 'goose') { opts.push({ b: 'goose', car: c }); continue; }
         const kinds = [...new Set(G.b[j].loot.map(t => G.tok[t].k).filter(k => k !== 'stake' && k !== 'out'))], to = inC(b) ? [{ car: c }] : [...near(G, c).map(car => ({ car })), { car: c, coach: true }];
-        for (const drop of kinds.length ? kinds : [null]) for (const o of to) { opts.push({ b: j, drop, ...o }); if (drop === 'bag' && E.power(b) === 'quickpaw') opts.push({ b: j, drop, ...o, keep: true }); }
+        for (const drop of kinds.length ? kinds : [null]) for (const o of to) { opts.push({ b: j, drop, ...o }); if (drop === 'bag' && E.has(b, 'quickpaw')) opts.push({ b: j, drop, ...o, keep: true }); }
       }
       return { opts, spared: L.length < all.length };
     }
     return O;
   }
   function inSight(G, i, L) {
-    const b = G.b[i], x = X(G), on = (f) => range(G.b.length).filter(j => j !== i && f(G.b[j])), up = E.power(b) === 'upshot';
+    const b = G.b[i], x = X(G), on = (f) => range(G.b.length).filter(j => j !== i && f(G.b[j])), up = E.has(b, 'upshot');
     if (inC(b)) return [...on(q => b.roof ? !q.out && q.roof : !q.out && !q.roof && q.car === x.coach), ...(up ? on(q => inC(q) && q.roof !== b.roof) : [])];
     if (!b.roof) return b.car === x.coach ? [...L, ...on(q => inC(q) && !q.roof)] : L;
     const hidden = q => x.guard >= 0 && q.roof && (x.guard - b.car) * (q.car - b.car) > 0 && Math.abs(q.car - b.car) > Math.abs(x.guard - b.car);
@@ -178,16 +178,16 @@
 
   // ---- for the computer players: what an answer is worth while thinking ahead, and what a place is worth ----
   const likely = (G, i, id) => { const b = G.b[i], g = GU[id], n = k => b.loot.filter(t => G.tok[t].k === k).length; return (g.need ? (n('tin') ? 1000 : 250) : g.per === 'cork' ? 450 : g.per ? g.ransom * (n(g.per) + .5) : g.ransom) - { pup: 45, owl: 90, goat: 40, hen: 40, granny: 60, magpie: 60, frog: 10, pig: 0 }[id] * (4 - G.round); };
-  function worth(G, A, o, v) {
+  function rate(G, A, o, v) {
     const b = G.b[A.b], x = X(G), pull = c => G.train[c].in.reduce((a, t) => a + (G.tok[t].k === 'bag' ? 330 : G.tok[t].v || 90), 0);
     if (A.k === 'guest') return v + likely(G, A.b, o.guest); if (A.k === 'arrive') return v * 5; if (A.k === 'scare') return v + .3 * pull(o.car);
     if (A.k === 'shove' && o.b === 'goose') return v + 700;
     if (A.k !== 'ride' && !(A.k === 'dash' && o.coach)) return v;
     if (o.away) return v + 1500; if (o.coach) return v + (!b.guest && x.guests.length ? A.k === 'ride' ? 800 : 500 : 60) + (lastRound(G, 'escape') ? 1500 : 0) + (A.k === 'dash' && x.on.length ? 400 : 0) - (A.k === 'dash' && x.guard >= 0 ? 60 : 0); return v + .5 * pull(o.car) - (o.car === G.insp ? 250 : 0);
   }
-  const value = (G, i) => { const b = G.b[i], x = X(G); return (b.guest ? likely(G, i, b.guest) : 0) + 60 * b.loot.filter(t => G.tok[t].k === 'flask').length + (inC(b) && !b.guest && b.roof && x.guests.length ? 150 : 0) + (x.horses.includes(b.car) ? 25 : 0); };
+  const worth = (G, i) => { const b = G.b[i], x = X(G); return (b.guest ? likely(G, i, b.guest) : 0) + 60 * b.loot.filter(t => G.tok[t].k === 'flask').length + (inC(b) && !b.guest && b.roof && x.guests.length ? 150 : 0) + (x.horses.includes(b.car) ? 25 : 0); };
 
-  E.box({ id: 'x1', name: 'The Midnight Coach', about: 'A coach rolls beside the train: horses to ride, guests who pay, cocoa, and a Goose on a Cake Tin.', guests: GUESTS, cards: CARDS, events: EVENTS, take: takeGuest, ransom, worth, value,
+  E.box({ id: 'x1', name: 'The Midnight Coach', about: 'A coach rolls beside the train: horses to ride, guests who pay, cocoa, and a Goose on a Cake Tin.', guests: GUESTS, cards: CARDS, events: EVENTS, take: takeGuest, ransom, rate, worth,
     setup(G, o) {
       const nb = G.b.length, tail = G.train.length - 1, x = G.x.x1 = { coach: 0, guard: -1, horses: [], in: [], on: [], half: {}, gone: [], hit0: [], guests: shuffle(G, GUESTS.map(g => g.id)).slice(0, G.seats - 1), wait: range(nb), at: tail, sel: [] };
       x.tin = G.tok.push({ k: 'tin', v: 1000, seen: [] }) - 1; x.on.push(x.tin); const F = shuffle(G, [true, false, false, false, false, false]); G.train.forEach((c, i) => { if (i) c.in.push(G.tok.push({ k: 'flask', old: F[i - 1], v: 0, seen: [] }) - 1); });
