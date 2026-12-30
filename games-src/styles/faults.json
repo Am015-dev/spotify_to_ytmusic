@@ -4,20 +4,20 @@
   {"said": "Enemies ship fly like idiots", "date": "29 Dec", "state": "open", "proof": "combined build 29 Dec 18:55: the worker's two judges narrowly yes, the independent judge no, 5: the rear ship wobbles on the spot, the pull-up is a flip. Online still the old flight", "owner_yes": "\"Publish the better Nightrun now\" (30 Dec, after he was told each open fault)"},
   {"said": "I can win without clicking anything", "date": "28 Dec", "state": "gone", "proof": "sources, shield-read 29 Dec 18:17, 20 fights each: random 0, idle 0, who follows the light 20; flight parked 0 of 60 (worker)"},
   {"said": "Enemies way too close", "date": "29 Dec", "state": "gone", "proof": "play-judge flight green on the combined build, stage 1 dice 1 and stage 3 dice 2, 29 Dec 18:49"},
-  {"said": "photoshop layers, there is no reality of a game", "date": "28 Dec", "state": "open", "proof": "independent judge 29 Dec 18:55: on foot one world 7 yes; flight 5 no: pale foes with sharp red and white outlines, my ship a black cut-out, mines and rings flat", "owner_yes": "\"Publish the better Nightrun now\" (30 Dec, after he was told each open fault)"},
+  {"said": "photoshop layers, there is no reality of a game", "date": "28 Dec", "state": "open", "proof": "sources 30 Dec 13:16, NOT online: outlines and black shells gone, one air for all; two judges still 5 of 10", "owner_yes": "\"Publish the better Nightrun now\" (30 Dec, after he was told each open fault)"},
   {"said": "the enemy bullets do nothing", "date": "28 Dec", "state": "gone", "proof": "guns-answer on the live page, 29 Dec 13:06: each of 5 hits takes hull or shield, is seen and heard"},
-  {"said": "Bullets make no sense they are everywhere", "date": "28 Dec", "state": "open", "proof": "independent judge 29 Dec 18:55: not everywhere any more, but some have no owner one sees (red beam beside an exploding ship, two white lines across the screen, red line on foot), no gap shown", "owner_yes": "\"Publish the better Nightrun now\" (30 Dec, after he was told each open fault)"},
+  {"said": "Bullets make no sense they are everywhere", "date": "28 Dec", "state": "open", "proof": "sources 30 Dec 13:16, NOT online: 0 of 102 shots outlive their ship (before 21 of 36), each starts at a barrel; arrows of the laser lane in stage 6 still have no source", "owner_yes": "\"Publish the better Nightrun now\" (30 Dec, after he was told each open fault)"},
   {"said": "Weapons and upgrade not doing anything", "date": "28 Dec", "state": "gone", "proof": "garage-truth on the live page, 29 Dec 13:10: the last 57 lines (weapon levels, all cards) do what their text says; several cards are hardly seen in the picture (under 1 %)"},
   {"said": "on exit freezes machines even powerful ones", "date": "28 Dec", "state": "unchecked", "proof": "asked him, no answer yet", "owner_yes": "\"Publish the better Nightrun now\" (30 Dec, after he was told each open fault)"}
  ],
  "mainhattan-overdrive": [
-  {"said": "races are not fun at all compared to similar games", "date": "28 Dec", "state": "open", "proof": "fra_ufer hardly tells good from middling driving"},
-  {"said": "drivers drive like drunk", "date": "29 Dec", "state": "unchecked", "proof": ""},
-  {"said": "The boost and driving on races is horrible", "date": "29 Dec", "state": "unchecked", "proof": ""},
-  {"said": "boxes do not show what they include", "date": "29 Dec", "state": "unchecked", "proof": ""},
-  {"said": "build races is something different", "date": "29 Dec", "state": "unchecked", "proof": ""},
-  {"said": "Slopes impossible to drive out", "date": "29 Dec", "state": "unchecked", "proof": ""},
-  {"said": "Very bad rendering (iPhone)", "date": "28 Dec", "state": "unchecked", "proof": ""},
+  {"said": "races are not fun at all compared to similar games", "date": "28 Dec", "state": "open", "proof": "sources 30 Dec 13:13, NOT online: gold studs that make faster and can be lost, bends on two courses; judge 4 for another race; next overdrive-fun-3.md"},
+  {"said": "drivers drive like drunk", "date": "29 Dec", "state": "open", "proof": "sources 30 Dec 13:13, NOT online: 1.45 turns back per 10 s on straights (online 1.72, wanted 1); judge 4"},
+  {"said": "The boost and driving on races is horrible", "date": "29 Dec", "state": "open", "proof": "sources 30 Dec 13:13, NOT online: two false signs during the boost gone; a touch still eats 50 km/h; judge 4"},
+  {"said": "boxes do not show what they include", "date": "29 Dec", "state": "gone", "proof": "live page 30 Dec: 5 rows, never two alike, all seven things work, name shown when taken; judge 5: picture on the box small from far"},
+  {"said": "build races is something different", "date": "29 Dec", "state": "open", "proof": "live page 30 Dec: same car, rivals, boxes and rules as a race; look still bare road and empty sky, judge 4"},
+  {"said": "Slopes impossible to drive out", "date": "29 Dec", "state": "gone", "proof": "live page 30 Dec: 50 of 50 places driven out, uphill 26 of 26"},
+  {"said": "Very bad rendering (iPhone)", "date": "28 Dec", "state": "unchecked", "proof": "30 Dec: imitated iPhone shows no error; not proven on a real phone; judge 4: too much on the screen"},
   {"said": "person in the air", "date": "29 Dec", "state": "gone", "proof": "hunt-city ONLY=marks: 0 floating of 1763, 29 Dec 11:58"},
   {"said": "Lot of clutter", "date": "28 Dec", "state": "gone", "proof": "hud-check phone race and mission green, 29 Dec 11:59"}
  ],
@@ -85,7 +85,7 @@
  "crumb-robbery": [
   {"said": "Crumb robbery has no journey", "date": "30 Dec", "state": "open", "proof": ""},
   {"said": "Crumb robbery has no tutorial", "date": "30 Dec", "state": "open", "proof": "sources 30 Dec, NOT online yet: Learn to play is its own wide button in every state, 20 scenes; judge 7 of 8; five points in orch/briefs/crumb-tutorial-2.md"},
-  {"said": "also include any expansion", "date": "30 Dec", "state": "open", "proof": ""},
+  {"said": "also include any expansion", "date": "30 Dec", "state": "open", "proof": "30 Dec 13:12: rules repaired, NO expansion built yet; jobs crumb-boxes-small.md, crumb-box-big.md (x1, x2), crumb-cars.md"},
   {"said": "not the cab style", "date": "28 Dec", "state": "unchecked", "proof": ""}
  ],
  "pancake-derby": [

@@ -28,7 +28,9 @@ async function open(br, base, W, H, query, seed, touch, init) {
 }
 // for open(.., init): the title's own loop stands still, so that a flight with fixed dice is the same one however long the page took to load; only the start of the film look keeps its picture call
 const QUIET = () => { window.__live = []; const r = requestAnimationFrame.bind(window); window.requestAnimationFrame = f => /setTimeout\(boot/.test(String(f)) ? r(f) : 0; };
+// for open(.., init): while window.__skip is set the picture is laid out but nothing is painted
+const SKIP = () => { for (const n of ['drawArrays', 'drawArraysInstanced', 'drawElements', 'drawElementsInstanced', 'blitFramebuffer', 'generateMipmap', 'clear']) { const o = WebGL2RenderingContext.prototype[n]; WebGL2RenderingContext.prototype[n] = function () { if (!window.__skip) return o.apply(this, arguments); }; } };
 let nbad = 0; const res = n => n;
 const ok = (n, pass, info) => { if (!pass) nbad++; console.log((pass ? 'PASS ' : 'FAIL ') + n + (pass || !info ? '' : ' :: ' + String(info).slice(0, 300))); };
 const done = (name) => { console.log(`${nbad ? 'FAIL' : 'PASS'} ${name}: ${nbad} failed`); process.exit(nbad ? 1 : 0); };
-module.exports = { QUIET, PW, GAME_DIR, sleep, boot, open, ok, done, UA, bad: () => nbad };
+module.exports = { QUIET, SKIP, PW, GAME_DIR, sleep, boot, open, ok, done, UA, bad: () => nbad };

@@ -23,3 +23,7 @@ F. Done by FOOT-BODY: old points 4, 6 (largest part), 8 (largest part), 11 (hips
 ## After FOOT-HITS 3 (REPORT-6.md)
 - Struck by a fist still NO (5): hinge at the belt, no catching step. Other way: a recorded blow to the head as goal.
 - A carrying foot in the air at the hit (punch, fist, shots). Hip line red (6), foot in the air line red (4), one forearm flip at 7.33 s.
+
+## After ON FOOT 4 (proof/foot-4/REPORT.md)
+- Whole recorded blows and recoils are in, OFF (`?clip=1`): judge punch 5, fist 5, shield man 4. Next: head and trunk of the struck man, Kai's legs when the rules carry him into the blow, his foot slides after a blow (64 pictures), over-fast turns (205).
+- Turn 5, not worked on; no recorded turn out of a run found (104_01 jumps, 61_* is a dance). Knock-out fall: he sits down backwards.
