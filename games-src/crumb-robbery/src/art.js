@@ -1,7 +1,7 @@
 /* Pictures and small signs (global ART). Figures are the live robbers in studio light, film/art/cards (real/cards.js); signs are drawn here. */
 const ART = (() => {
   const LOOK = { hush: 'pip', ledger: 'sackville', dimple: 'dumpling', quickpaw: 'hattie', upshot: 'toots', kickback: 'lank', insp: 'cat', moth: 'moth', bramble: 'bramble' }, COL = { hush: '#c9703a', ledger: '#2a7fd4', dimple: '#f06fa8', quickpaw: '#d62f26', upshot: '#e9ab12', kickback: '#38963c', moth: '#7d6bb8', bramble: '#6f6680' }, DARK = { dimple: 1, upshot: 1 };
-  const POSE = { dash: 'run', climb: 'climb', pop: 'cork', grab: 'grab', shove: 'bonk', whistle: 'cat', ride: 'stand', idea: 'stand', catch: 'grab' };
+  const POSE = { dash: 'run', climb: 'climb', pop: 'cork', grab: 'grab', shove: 'bonk', whistle: 'cat', ride: 'stand', idea: 'stand', catch: 'grab', bang: 'grab' };
   const src = (who, pose) => `media/${LOOK[who]}_${pose}.webp`, svg = (b, v = 24) => `<svg viewBox="0 0 ${v} ${v}" aria-hidden="true">${b}</svg>`;
   const S = {
     bag: svg('<path d="M5 8l2-3 2 2 3-3 3 3 2-2 2 3v13H5z" fill="#d79a52" stroke="#5b3413" stroke-width="1.4" stroke-linejoin="round"/><circle cx="12" cy="14.500" r="3.600" fill="#8a4a1c"/><circle cx="11" cy="13.600" r=".8" fill="#ffe0b0"/><circle cx="13.300" cy="15.400" r=".8" fill="#ffe0b0"/>'),
@@ -22,8 +22,10 @@ const ART = (() => {
     climb: '<path d="M20 60V22M8 36L20 20L32 36M8 90L20 106L32 90M20 70V104"/>', dash: '<path d="M44 122H12M22 112L10 122L22 132M96 122H128M118 112L130 122L118 132"/>', shove: '<path d="M10 122h30M30 112l12 10-12 10"/>',
     pop: '<path d="M88 62h8M88 76h10M90 48l7-4"/><image href="media/loot_cork.webp" x="90" y="38" width="54" height="54"/>', grab: '<path d="M14 18v16M6 26h16M124 108v16M116 116h16"/>', whistle: '<path d="M34 122H10M20 112L8 122L20 132M106 122H130M120 112L132 122L120 132"/>',
     idea: '<path d="M112 44a15 15 0 1 1 13-8c-3 5-4 7-4 12h-10c0-2 0-3 1-4zM112 56h9M116 4V-2M92 12l-6-5M140 12l5-5"/>', catch: '<path d="M18 116a11 11 0 1 0 .1 0zM54 116a11 11 0 1 0 .1 0zM30 122q6-8 13 0"/>' };
+  INK.bang = '<path d="M24 24l8 12M8 44h14M20 66l12-8M116 24l-8 12M132 44h-14M120 66l-12-8"/>';
   const GLYPH = { ride: '<path d="M7.500 20v-8.500a4.500 4.500 0 0 1 9 0V20M5 20h5M14 20h5"/>', climb: '<path d="M8 3v18M16 3v18M8 7h8M8 12h8M8 17h8"/>', dash: '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M3 12h18"/>', pop: '<path d="M12 9l8-2.500v11L12 15z" fill="#d9a566"/><path d="M4 8h4M2 12h6M4 16h4"/>', grab: '<path d="M7 12V6M10.500 11V4M14 11V5M17 12V7M7 12c-3-2-4 0-2 3l3 5h8l2-5v-3"/>', shove: '<path d="M3 12h11M10 7l5 5-5 5M20 4v16"/>', whistle: '<circle cx="9" cy="14" r="6"/><path d="M9 8h12v4h-6M9 14h.1M4 3l1 2M9 2v2M14 3l-1 2"/>' };
   GLYPH.idea = '<path d="M9 17h6M10 20h4M9 14a6 6 0 1 1 6 0v1H9z"/>'; GLYPH.catch = '<circle cx="7" cy="14" r="4.500"/><circle cx="17" cy="14" r="4.500"/><path d="M10 10q2-3 4 0"/>';
+  GLYPH.bang = '<path d="M12 2v5M12 17v5M2 12h5M17 12h5M5 5l3.500 3.500M15.500 15.500L19 19M19 5l-3.500 3.500M8.500 15.500L5 19"/>';
   const glyph = k => `<svg class="gl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${GLYPH[k]}</svg>`;
   function photo(who, k) { const p = POSE[k]; if (k === 'whistle') return `<img alt="" src="${src('insp', 'stand')}">`; if (k === 'ride') return '<img alt="" src="media/x1_ride.webp">'; if (k === 'pop') return `<img alt="" src="${src(who, 'cork')}">`; return `<img alt="" src="${src(who, p)}">`; }
   const face = (who, k) => photo(who, k) + (k === 'pop' && LOOK[who] === 'toots' ? '' : `<svg class="ink" viewBox="0 0 140 140" aria-hidden="true">${INK[k]}</svg>`);

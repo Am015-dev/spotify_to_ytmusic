@@ -66,7 +66,7 @@
       },
       step(G, st) {
         const x = X(G); if (st.s !== x.s) return def.other ? def.other(G, st) : false;
-        if (x.front.length >= 3) { x.gone.push(...x.front.splice(0, 3)); ev(G, 'npc', { b: x.i, say: `Three corks stop ${def.name}: this plan is lost.` }); }
+        if (x.front.length >= 3) { x.gone.push(...x.front.splice(0, 3)); ev(G, 'npc', { b: x.i, say: `Three corks stop ${def.name}: plan lost.` }); }
         else def.play(G, x.i, G.c[st.c].own); return true;
       },
       hit(G, i, c, by) { if (!G.b[i].npc) return false; X(G).front.push(c); return true; },

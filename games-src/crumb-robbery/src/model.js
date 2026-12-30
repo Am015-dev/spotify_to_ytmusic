@@ -4,11 +4,11 @@ const SHOW = (() => {
   function from(G) {
     const V = { cars: G.train.map(c => c.id), kind: {}, spot: {}, him: undefined, insp: G.insp, round: Math.min(4, G.round), step: G.step, tickets: G.tickets.length }; G.tok.forEach((t, i) => V.kind[i] = t.k);
     G.train.forEach((c, i) => { c.in.forEach(t => V.spot[t] = [i, false]); c.on.forEach(t => V.spot[t] = [i, true]); }); if (G.spare !== null) V.spot[G.spare] = 'side'; const x = G.x && G.x.x1; if (x) { x.in.forEach(t => V.spot[t] = [COACH, false]); x.on.forEach(t => V.spot[t] = [COACH, true]); V.x1 = { coach: x.coach, guard: x.guard, horses: x.horses.slice().sort(), guests: x.guests.slice() }; }
-    V.b = G.b.map(b => { const n = { bag: 0, cherry: 0, tin: 0, ...(x ? { flask: 0 } : {}), sack: 0, cake: 0, wanted: 0 }; b.loot.forEach(t => n[G.tok[t].k] = (n[G.tok[t].k] || 0) + 1); return { ...(x ? { guest: b.guest || '', off: b.out === 'gone' || b.out === 'horse' } : {}), who: b.who, seat: b.seat, car: b.out === 'coach' ? COACH : b.car, roof: b.roof, n, corks: b.corks.length, hit: b.hit, tip: b.tip || 0, sum: b.loot.reduce((a, t) => a + G.tok[t].v, 0) + (b.tip || 0) }; });
-    V.stack = G.stack.map((x, i) => ({ ...x, k: G.c[x.c].k, b: G.c[x.c].b, seen: !x.down || i < G.step || (G.ask && i === G.step) })); X2.from(G, V);
+    V.b = G.b.map(b => { const n = { bag: 0, cherry: 0, tin: 0, ...(x ? { flask: 0 } : {}), sack: 0, perfume: 0, out: 0, arrow: 0, cake: 0, wanted: 0 }; b.loot.forEach(t => n[G.tok[t].k] = (n[G.tok[t].k] || 0) + 1); return { ...(x ? { guest: b.guest || '', off: b.out === 'gone' || b.out === 'horse' } : {}), who: b.who, seat: b.seat, car: b.out === 'coach' ? COACH : b.car, roof: b.roof, n, corks: b.corks.length, hit: b.hit, tip: b.tip || 0, sum: b.loot.reduce((a, t) => a + G.tok[t].v, 0) + (b.tip || 0) }; });
+    V.stack = G.stack.map((x, i) => ({ ...x, k: G.c[x.c].k, b: G.c[x.c].b, seen: !x.down || i < G.step || (G.ask && i === G.step) })); X2.from(G, V); PACK.from(G, V);
     V.b.forEach((b, i) => { b.npc = G.b[i].npc; }); V.own = {}; G.c.forEach((c, i) => { const T = c.own && G.b[c.b] && (E.BOX[G.b[c.b].npc] || {}).text; if (T && T[c.own]) V.own[i] = T[c.own][0]; }); return V;   // own: the names on the plan cards of a raccoon the game runs
   }
-  function apply(V, e, G) { plain(V, e, G); X2.apply(V, e, G); }
+  function apply(V, e, G) { plain(V, e, G); X2.apply(V, e, G); PACK.apply(V, e, G); }
   function plain(V, e, G) {
     const b = V.b[e.b], x = V.b[e.at], X = V.x1, to = e.coach ? COACH : e.to, horse = (c, d) => { X.horses.splice(X.horses.indexOf(c), 1, ...(d === undefined ? [] : [d])); X.horses.sort(); };
     switch (e.e) {

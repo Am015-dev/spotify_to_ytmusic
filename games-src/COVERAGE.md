@@ -73,8 +73,8 @@ Things and rules: how many are in with the published number and function. A box 
 | crumb-robbery | Teams of two (4 or 6 seats), a way to play printed in the rule book of the Midnight Coach | 0 of 0 | 0 of 1 | 0 | 0 | 1 | 0 | not started |
 | crumb-robbery | The Inspector Plays | 14 of 15 | 24 of 25 | 0 | 1 | 0 | 1 | incomplete |
 | crumb-robbery | Velvet, the charmer | 2 of 2 | 10 of 10 | 0 | 0 | 0 | 0 | complete |
-| crumb-robbery | Run by the game: the archer | 0 of 3 | 0 of 1 | 0 | 0 | 4 | 0 | not started |
-| crumb-robbery | Run by the game: the dynamiter | 0 of 3 | 0 of 1 | 0 | 0 | 4 | 0 | not started |
+| crumb-robbery | Whiff, the archer | 3 of 3 | 12 of 12 | 0 | 0 | 0 | 0 | complete |
+| crumb-robbery | Fuse, the firecracker | 3 of 3 | 11 of 11 | 0 | 0 | 0 | 0 | complete |
 | crumb-robbery | Riffle, the gambler | 0 of 5 | 0 of 1 | 0 | 0 | 4 | 2 | not started |
 | crumb-robbery | Moth, the cake hunter | 2 of 2 | 13 of 13 | 0 | 0 | 0 | 0 | complete |
 | crumb-robbery | Bramble, the outlaw | 3 of 3 | 13 of 13 | 0 | 0 | 0 | 0 | complete |

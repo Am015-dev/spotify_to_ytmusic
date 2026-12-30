@@ -1027,87 +1027,255 @@
   },
   {
    "id": "x4",
-   "name": "Run by the game: the archer",
+   "name": "Whiff, the archer",
    "year": 2018,
-   "switch": "none",
+   "switch": "on the boxes page",
    "items": [
     {
      "what": "Plan cards",
      "published": 8,
-     "ours": 0,
-     "state": "missing",
-     "note": "not built",
+     "ours": 8,
+     "state": "in",
+     "source": "BOOK",
+     "note": "four special moves of two kinds; the sheet does not say how many of each, we take two and two"
+    },
+    {
+     "what": "Stink arrows",
+     "published": 6,
+     "ours": 6,
+     "state": "in",
      "source": "BOOK"
     },
     {
-     "what": "Poisoned arrows",
+     "what": "Perfumes",
      "published": 6,
-     "ours": 0,
-     "state": "missing",
-     "note": "not built",
-     "source": "BOOK"
-    },
-    {
-     "what": "Antidotes",
-     "published": 6,
-     "ours": 0,
-     "state": "missing",
-     "note": "not built",
-     "source": "BOOK"
+     "ours": 6,
+     "state": "in",
+     "source": "BOOK",
+     "note": "numbered by car, one in every car of the train: as many as the train has cars"
     }
    ],
    "rules": [
     {
-     "rule": "One raccoon is played by the game from its own card pile",
-     "change": "adds; base game only, never with another box: moves to the crowd; arrows replace corks; a poisoned seat cannot win; antidotes remove arrows",
+     "rule": "Set-up",
+     "change": "sits to the first seat's right; a bag of 250, arrows for corks, one perfume in every car; base box only",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes/x4-test.js: set-up",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Planning",
+     "change": "its turn: the top card of its own pile",
+     "kind": "adds",
+     "state": "in",
+     "test": "boxes/x4-test.js: it sits to",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Special move, long",
+     "change": "two cars inside, four on a roof, to the crowd, front on a tie; past the Inspector without harm; then one bag from everybody there",
+     "kind": "adds",
+     "state": "in",
+     "test": "boxes/x4-test.js: swoop",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Special move, short",
+     "change": "one car inside, two on a roof, then down, then one bag from everybody there",
+     "kind": "adds",
+     "state": "in",
+     "test": "boxes/x4-test.js: dive",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Floor change",
+     "change": "up or down",
+     "kind": "adds",
+     "state": "in",
+     "test": "boxes/x4-test.js: floor change",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Robbery",
+     "change": "tin, cherry, bag, perfume",
+     "kind": "adds",
+     "state": "in",
+     "test": "boxes/x4-test.js: robbery",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Bow",
+     "change": "everybody in sight gets an arrow into his cards; too few arrows for all: no shot",
+     "kind": "adds",
+     "state": "in",
+     "test": "boxes/x4-test.js: bow",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Arrow card",
+     "change": "works like a cork: a dead card",
+     "kind": "adds",
+     "state": "in",
+     "test": "boxes/x4-test.js: an arrow in the hand",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Corks on it",
+     "change": "lie in front; three or more cancel its next plan",
+     "kind": "adds",
+     "state": "in",
+     "test": "boxes/x4-test.js: corks on it",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Perfume",
+     "change": "taken with a grab, knocked loose by a shove",
+     "kind": "adds",
+     "state": "in",
+     "test": "boxes/x4-test.js: perfume",
+     "source": "BOOK"
+    },
+    {
+     "rule": "End of a round",
+     "change": "any number of perfumes for as many arrows; arrows go back to it, perfumes to their cars",
+     "kind": "adds",
+     "state": "in",
+     "test": "boxes/x4-test.js: end of a round",
+     "source": "BOOK"
+    },
+    {
+     "rule": "End",
+     "change": "a seat with an arrow cannot win; no Top Popper for it; it wins if it is the richest without counting the hit seats",
+     "kind": "adds",
+     "state": "in",
+     "test": "boxes/x4-test.js: an arrow left / it wins / all hit",
      "source": "BOOK"
     }
-   ]
+   ],
+   "title": "Whiff, the archer"
   },
   {
    "id": "x5",
-   "name": "Run by the game: the dynamiter",
+   "name": "Fuse, the firecracker",
    "year": 2018,
-   "switch": "none",
+   "switch": "on the boxes page",
    "items": [
     {
      "what": "Plan cards",
      "published": 8,
-     "ours": 0,
-     "state": "missing",
-     "note": "not built",
+     "ours": 8,
+     "state": "in",
      "source": "BOOK"
     },
     {
-     "what": "Dynamite",
+     "what": "Firecrackers",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
-     "note": "not built",
+     "ours": 5,
+     "state": "in",
      "source": "BOOK"
     },
     {
-     "what": "Thrown-off pieces",
+     "what": "Train passes",
      "published": 12,
-     "ours": 0,
-     "state": "missing",
-     "note": "not built",
-     "source": "BOOK"
+     "ours": 12,
+     "state": "in",
+     "source": "BOOK",
+     "note": "two for each seat, the rest stay in the box"
     }
    ],
    "rules": [
     {
-     "rule": "One raccoon is played by the game from its own card pile",
-     "change": "adds; base game only, never with another box: places dynamite; a blast throws raccoons off the train, who lose a turn climbing back",
+     "rule": "Set-up",
+     "change": "third car from the tail, no bag; two passes of 500 for each seat; base box only",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes/x5-test.js: set-up",
+     "source": "BOOK",
+     "note": "two raccoons each: one pass for each raccoon, our reading"
+    },
+    {
+     "rule": "Start of a round",
+     "change": "a cracker in its car if none lies there",
+     "kind": "adds",
+     "state": "in",
+     "test": "boxes/x5-test.js: start of a round",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Planning",
+     "change": "its turn: the top card of its own pile",
+     "kind": "adds",
+     "state": "in",
+     "test": "boxes/x5-test.js: set-up",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Move",
+     "change": "one car inside, two on a roof, to the crowd, front on a tie",
+     "kind": "adds",
+     "state": "in",
+     "test": "boxes/x5-test.js: move",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Fire",
+     "change": "a cork for everybody in sight, they slide on, or off the train; tickets when its corks are gone",
+     "kind": "adds",
+     "state": "in",
+     "test": "boxes/x5-test.js: fire",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Punch",
+     "change": "everybody there drops tin, cherry, bag and goes one car back, or off the train",
+     "kind": "adds",
+     "state": "in",
+     "test": "boxes/x5-test.js: punch",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Explosion",
+     "change": "every car with a cracker: all inside and on the roof fly off, loot changes floor; it and the Inspector stay",
+     "kind": "adds",
+     "state": "in",
+     "test": "boxes/x5-test.js: bang",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Thrown off",
+     "change": "a pass goes to it; the next plan only brings the raccoon back inside that car",
+     "kind": "adds",
+     "state": "in",
+     "test": "boxes/x5-test.js: who was thrown off",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Passes",
+     "change": "cannot be lost in any other way; count as loot",
+     "kind": "adds",
+     "state": "in",
+     "test": "boxes/x5-test.js: a shove never / passes count",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Corks on it",
+     "change": "lie in front; three or more cancel its next plan",
+     "kind": "adds",
+     "state": "in",
+     "test": "boxes/x5-test.js: corks on it",
+     "source": "BOOK"
+    },
+    {
+     "rule": "End",
+     "change": "all passes: it wins at once; else if it is the richest; no Top Popper for it",
+     "kind": "adds",
+     "state": "in",
+     "test": "boxes/x5-test.js: all passes / passes count",
      "source": "BOOK"
     }
-   ]
+   ],
+   "title": "Fuse, the firecracker"
   },
   {
    "id": "x6",

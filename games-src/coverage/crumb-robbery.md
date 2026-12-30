@@ -170,29 +170,50 @@
 | Corks on it | adds: lie in front; three or more cancel its next card | in | boxes/x3-test.js: corks on it |
 | End | adds: no Top Popper; wins if richest | in | boxes/x3-test.js: wins when richest |
 
-### Run by the game: the archer (2018, none): not started
+### Whiff, the archer (2018, on the boxes page): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Plan cards | 8 | 0 | missing: not built | BOOK |
-| Poisoned arrows | 6 | 0 | missing: not built | BOOK |
-| Antidotes | 6 | 0 | missing: not built | BOOK |
+| Plan cards | 8 | 8 | in: four special moves of two kinds; the sheet does not say how many of each, we take two and two | BOOK |
+| Stink arrows | 6 | 6 | in | BOOK |
+| Perfumes | 6 | 6 | in: numbered by car, one in every car of the train: as many as the train has cars | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| One raccoon is played by the game from its own card pile | adds: adds; base game only, never with another box: moves to the crowd; arrows replace corks; a poisoned seat cannot win; antidotes remove arrows | missing |  |
+| Set-up | adds: sits to the first seat's right; a bag of 250, arrows for corks, one perfume in every car; base box only | in | boxes/x4-test.js: set-up |
+| Planning | adds: its turn: the top card of its own pile | in | boxes/x4-test.js: it sits to |
+| Special move, long | adds: two cars inside, four on a roof, to the crowd, front on a tie; past the Inspector without harm; then one bag from everybody there | in | boxes/x4-test.js: swoop |
+| Special move, short | adds: one car inside, two on a roof, then down, then one bag from everybody there | in | boxes/x4-test.js: dive |
+| Floor change | adds: up or down | in | boxes/x4-test.js: floor change |
+| Robbery | adds: tin, cherry, bag, perfume | in | boxes/x4-test.js: robbery |
+| Bow | adds: everybody in sight gets an arrow into his cards; too few arrows for all: no shot | in | boxes/x4-test.js: bow |
+| Arrow card | adds: works like a cork: a dead card | in | boxes/x4-test.js: an arrow in the hand |
+| Corks on it | adds: lie in front; three or more cancel its next plan | in | boxes/x4-test.js: corks on it |
+| Perfume | adds: taken with a grab, knocked loose by a shove | in | boxes/x4-test.js: perfume |
+| End of a round | adds: any number of perfumes for as many arrows; arrows go back to it, perfumes to their cars | in | boxes/x4-test.js: end of a round |
+| End | adds: a seat with an arrow cannot win; no Top Popper for it; it wins if it is the richest without counting the hit seats | in | boxes/x4-test.js: an arrow left / it wins / all hit |
 
-### Run by the game: the dynamiter (2018, none): not started
+### Fuse, the firecracker (2018, on the boxes page): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Plan cards | 8 | 0 | missing: not built | BOOK |
-| Dynamite | 5 | 0 | missing: not built | BOOK |
-| Thrown-off pieces | 12 | 0 | missing: not built | BOOK |
+| Plan cards | 8 | 8 | in | BOOK |
+| Firecrackers | 5 | 5 | in | BOOK |
+| Train passes | 12 | 12 | in: two for each seat, the rest stay in the box | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| One raccoon is played by the game from its own card pile | adds: adds; base game only, never with another box: places dynamite; a blast throws raccoons off the train, who lose a turn climbing back | missing |  |
+| Set-up | adds: third car from the tail, no bag; two passes of 500 for each seat; base box only | in: two raccoons each: one pass for each raccoon, our reading | boxes/x5-test.js: set-up |
+| Start of a round | adds: a cracker in its car if none lies there | in | boxes/x5-test.js: start of a round |
+| Planning | adds: its turn: the top card of its own pile | in | boxes/x5-test.js: set-up |
+| Move | adds: one car inside, two on a roof, to the crowd, front on a tie | in | boxes/x5-test.js: move |
+| Fire | adds: a cork for everybody in sight, they slide on, or off the train; tickets when its corks are gone | in | boxes/x5-test.js: fire |
+| Punch | adds: everybody there drops tin, cherry, bag and goes one car back, or off the train | in | boxes/x5-test.js: punch |
+| Explosion | adds: every car with a cracker: all inside and on the roof fly off, loot changes floor; it and the Inspector stay | in | boxes/x5-test.js: bang |
+| Thrown off | adds: a pass goes to it; the next plan only brings the raccoon back inside that car | in | boxes/x5-test.js: who was thrown off |
+| Passes | adds: cannot be lost in any other way; count as loot | in | boxes/x5-test.js: a shove never / passes count |
+| Corks on it | adds: lie in front; three or more cancel its next plan | in | boxes/x5-test.js: corks on it |
+| End | adds: all passes: it wins at once; else if it is the richest; no Top Popper for it | in | boxes/x5-test.js: all passes / passes count |
 
 ### Riffle, the gambler (2018, none): not started
 
