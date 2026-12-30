@@ -36,7 +36,7 @@
 | Two seats ride a train of 3 cars |  | part: scenes cars-2, cars-run-2 | rules-test.js: two seats: 3 cars |
 | Expert play: any hand card may be kept between rounds, a cork or ticket too |  | part: scene keep-dead | rules-test.js: expert: any hand card may be kept |
 
-### The Midnight Coach (2015, on by default): incomplete
+### The Midnight Coach (2015, in New game and on the boxes page): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -96,11 +96,7 @@
 | Two raccoons each: each has its own horse and may take a guest |  | in | boxes/x1-test.js: arrival, two each; games of 2 |
 | With the second box | combination: Both boxes run together without a fault; the special rules for the pair are not all built, so the page does not offer the pair yet | in | boxes/x1-test.js: with the second box |
 
-### Teams of two (4 or 6 seats), a way to play printed in the rule book of the Midnight Coach (2015, none): incomplete
-
-| Thing | Published | Ours | State | Source |
-|---|---|---|---|---|
-| Extra pieces | 0 | 0 | in | rule book of that box |
+### Teams of two (4 or 6 seats), a way to play printed in the rule book of the Midnight Coach (2015, none): not started
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -127,16 +123,25 @@
 | Inspector figure | 1 | 0 | missing: counted only, not built | rule book of that box |
 | Horse | 1 | 0 | missing: counted only, not built | rule book of that box |
 
-### Run by the game: the charmer (2018, none): not started
+### Velvet, the charmer (2018, on by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Plan cards | 8 | 0 | missing: not built | BOOK |
-| Jewels | 7 | 0 | missing: not built | BOOK |
+| Plan cards | 8 | 8 | in | BOOK |
+| Jewels | 7 | 7 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| One raccoon is played by the game from its own card pile | adds: adds; base game only, never with another box: draws the others toward itself; takes jewels first; hits everybody there; may stay with the Inspector; is not arrested | missing |  |
+| Set-up | adds: sits to the first player's right; a jewel for its bag, one in every car; base box only | in | boxes/x3-test.js: set-up |
+| Planning | adds: its turn: the top card of its own pile, nobody chooses | in | boxes/x3-test.js: first player's right |
+| Move | adds: towards most jewels on the floor, front on a tie | in: the sheet gives no distance: one car inside, up to three on a roof, as for any raccoon | boxes/x3-test.js: walks / roof |
+| Punch | adds: hits everybody there, loot order jewel, tin, bag, pushed to the tail | in | boxes/x3-test.js: punch |
+| Robbery | adds: jewel first, then tin, then bag | in | boxes/x3-test.js: takes jewels first |
+| Charm | adds: everybody one step towards it | in | boxes/x3-test.js: charm |
+| Theft | adds: one jewel from every raccoon there | in | boxes/x3-test.js: theft |
+| Inspector | adds: stays with him, no ticket, no flight | in | boxes/x3-test.js: stays with |
+| Corks on it | adds: lie in front; three or more cancel its next card | in | boxes/x3-test.js: corks on it |
+| End | adds: no Top Popper; wins if richest | in | boxes/x3-test.js: wins when richest |
 
 ### Run by the game: the archer (2018, none): not started
 

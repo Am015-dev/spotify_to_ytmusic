@@ -7,14 +7,15 @@ His sentence: "Crumb robbery has no journey and tutorial also include any expans
 2. **Teams of two** (printed in the same rule book, listed by the publisher as a mode of its own) is not built. It stands as its own row "team" in `coverage.json`.
 3. **x1 with x2 together** runs without a fault, but the page does not offer the pair: the special rules for both together are not all built.
 4. A guest-first plan won 15 %, a stay-on-the-train plan 12 % (120 games each, one of four seats). The computer's own free mix won 28 % (80 games). Never entering the coach at all and never riding won 7 %.
-5. The hint (`?`) was not measured with this box; law 1 and 2 numbers in `laws.json` are still those of the base box.
-6. Trains of 3 and 5 cars: the coach's place is worked out, but not looked at (pictures of these trains were not complete).
-7. No judge and no person has seen it. No real phone. Moves (ride, Goose thrown off, coach rolling) were not looked at as strips.
-8. On the laptop the coach covers the lower edge of the car it stands beside.
+5. **The switch stands on x3, not on x1**, because one shared choice holds one extra box and its first value was x3. One word in `src/game.js` (`box: 'x3'`) changes it: for the coordinator.
+6. The hint (`?`) was not measured with this box; law 1 and 2 numbers in `laws.json` are still those of the base box.
+7. Trains of 3 and 5 cars: the coach's place is worked out, but not looked at (pictures of these trains were not complete).
+8. No judge and no person has seen it. No real phone. Moves (ride, Goose thrown off, coach rolling) were not looked at as strips.
+9. On the laptop the coach covers the lower edge of the car it stands beside.
 
 ## In
 - Arrival on horseback in secret, Ride card, coach in and on, 8 guests with ransom and nuisance, the Goose and her tin, 5 + 1 flasks, "all at once" turns, keep sign, 7 events and stations, two raccoons each.
-- On by default in New game, off in Learn to play; switch in New game and under Boxes; what is new is said once, before the first game with it; Rules has its part.
+- Chosen in New game or under Boxes, one extra box at a time; off in Learn to play and the journey; what is new is said once, before the first game with it; Rules has its part.
 - Pieces traced by the same light as the train (`real/coach.h`, `sh real/make.sh <raw> coach`, 100 s).
 
 ## Our reading where the book is silent
@@ -28,12 +29,12 @@ His sentence: "Crumb robbery has no journey and tutorial also include any expans
 | What | Result |
 |---|---|
 | `boxes/x1-test.js` (each rule red first) | 81 passed |
-| Base `rules-test.js`, `boxes/x2-test.js`, `boxes/x3-test.js` | 85, 49, 13 passed |
+| Base `rules-test.js`, `boxes/x2-test.js`, `boxes/x3-test.js` | 85, 49, 14 passed |
 | `boxes/x1-show-test.js`: table's picture = engine after every step, 150 games | 18,267 steps, 0 different |
 | Random games, every piece counted after every touch | 200 each for 2, 3, 4, 5, 6 seats, 0 errors; with x2 and x2s 200 each, 0 errors |
 | Random against Normal / Easy, 4 seats, 40 games each | 0 % / 0 % |
-| Scenes x1-* at 402x874, 375x553, 2048x1146 | SCENES |
-| Base scenes after the change of the table | BASE |
+| Scenes x1-* at 402x874, 375x553, 2048x1146 | all 13 green (39 of 39 before the merge with x2, x3 and the journey; after it each scene green again on every size, `x1-boxes` new) |
+| Base scenes after the change of the table | green, except `cr-two-cover`: it asks for pictures of a three-car train (`real/pics/c3`) that are not in the repo yet; not from this box. `x2-late` was red once on the busy machine, then green twice |
 | `coverage.py` | file accepted; x1: 40 of 40 rules, 10 of 12 things in, 0 missing, 0 part, 2 not public |
 
 ## The 15 rules

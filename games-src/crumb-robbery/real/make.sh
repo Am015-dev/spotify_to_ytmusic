@@ -6,7 +6,7 @@ if [ "$3" = draft ]; then P="987 1748"; L="1366 768"; N=20; M=12; else P="1480 2
 for k in ${KIND:-phone laptop}; do [ $k = phone ] && S=$P || S=$L
   is light && "$T" $k $S 1 "$R/$k" probe=1 side=1 cars=$N4 && cp "$R/$k-light.json" "$O/"; is base && "$T" $k $S $N "$R/$k" side=1 cars=$N4; is lit && "$T" $k $S $M "$R/$k-lit" lit=1 side=1 cars=$N4; if is base || is lit; then python3 "$D/pack.py" "$R" $k $S "$O"; fi
   if is off && [ $N4 = 4 ] && [ $k = phone ]; then for n in ${PASSES:-1 2 3 4 5 6 7 8 10 11 12}; do "$T" phone 987 1748 16 "$R/phone-off$n" off=$n; done; python3 "$D/offs.py" "$R" "$O"; fi; done
-for k in ${KIND:-phone laptop}; do [ $k = phone ] && { S="1110 1967"; G="370 656"; [ $N4 -gt 5 ] && { S="1500 1967"; G="500 656"; }; } || { S="1536 864"; G="512 288"; }   # the rolling track, six pictures
+for k in ${KIND:-phone laptop}; do [ $k = phone ] && { S="1110 1967"; G="370 656"; if [ $N4 -gt 5 ]; then S="1500 1967"; G="500 656"; fi; } || { S="1536 864"; G="512 288"; }   # the rolling track, six pictures
   if is roll; then "$T" $k $G 48 "$R/$k-g" side=1 cars=$N4; python3 "$D/glow.py" "$R" $k $G "$O"; for n in 0 1 2 3 4 5; do GLOW="$R/$k-g.glow:$(echo $G | tr ' ' :)" "$T" $k $S 32 "$R/$k-roll$n" roll=$(python3 -c "print($n/6)") move=.05 side=1 cars=$N4; done; python3 "$D/rolls.py" "$R" $k $S "$O"; fi; done
 [ $N4 = 4 ] || exit 0
 if is pass; then for k in ${KIND:-phone laptop}; do [ $k = phone ] && S="1480 2622" || S="2048 1152"; "$T" $k $S 64 "$R/$k-pass" side=2; python3 "$D/passes.py" "$R" $k $S "$O"; done; fi   # firs, lamp, rocks that pass, each alone

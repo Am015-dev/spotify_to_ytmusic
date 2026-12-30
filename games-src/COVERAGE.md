@@ -70,9 +70,9 @@ Things and rules: how many are in with the published number and function. A box 
 | clockwork-cadets | The box | 14 of 16 | 48 of 48 | 0 | 0 | 0 | 2 | incomplete |
 | crumb-robbery | The base game | 15 of 15 | 10 of 13 | 3 | 0 | 0 | 0 | incomplete |
 | crumb-robbery | The Midnight Coach | 10 of 12 | 40 of 40 | 0 | 0 | 0 | 2 | incomplete |
-| crumb-robbery | Teams of two (4 or 6 seats), a way to play printed in the rule book of the Midnight Coach | 1 of 1 | 0 of 1 | 0 | 0 | 1 | 0 | incomplete |
+| crumb-robbery | Teams of two (4 or 6 seats), a way to play printed in the rule book of the Midnight Coach | 0 of 0 | 0 of 1 | 0 | 0 | 1 | 0 | not started |
 | crumb-robbery | Second extra box | 0 of 16 | 0 of 0 | 0 | 0 | 16 | 0 | not started |
-| crumb-robbery | Run by the game: the charmer | 0 of 2 | 0 of 1 | 0 | 0 | 3 | 0 | not started |
+| crumb-robbery | Velvet, the charmer | 2 of 2 | 10 of 10 | 0 | 0 | 0 | 0 | complete |
 | crumb-robbery | Run by the game: the archer | 0 of 3 | 0 of 1 | 0 | 0 | 4 | 0 | not started |
 | crumb-robbery | Run by the game: the dynamiter | 0 of 3 | 0 of 1 | 0 | 0 | 4 | 0 | not started |
 | crumb-robbery | Run by the game: the gambler | 0 of 5 | 0 of 1 | 0 | 0 | 6 | 0 | not started |

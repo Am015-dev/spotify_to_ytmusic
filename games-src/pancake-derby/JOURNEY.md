@@ -1,4 +1,4 @@
-# Pancake Derby: the journey "The Golden Pancake"
+# Pancake Derby: the journey "Who Took the Golden Pancake?"
 
 **The question, first minute:** the prize of the derby has gone from under its glass bell. One golden drop is left. Who took it?
 **The truth:** nobody. It knocked, Gus lifted the bell, and it walked. It is Honey, who has run in every race you have bet on: the drops you followed were made while you were watching.
@@ -20,7 +20,7 @@
 - The drops always lie beside the track, always after a race (opening, 1, 4, before 6). "It must be somebody who was at the race" (Gus, before 6).
 - Shoes: eggs have no feet (6), a footprint with a heel (8), new laces (after 15). Gus walks off whenever somebody comes near the truth (3, 8, after 10).
 - "In every picture something yellow, just leaving" (12). The warm chair (17). Hop, hop, hop behind the arch (19).
-- Twist 1 after stop 10 (half way): finger marks on the inside, it walked. Twist 2 after stop 16 (four fifths): Gus lifted the bell.
+- Twist 1 after stop 10 (half way): marks on the inside of the bell, it walked. Twist 2 after stop 16 (four fifths): Gus lifted the bell.
 
 ## The place, and what grows
 One table that does not end: breakfast table, kitchen floor, market, night fair, from morning to night, one runner of cloth as the road. Golden syrup shows how far I am.

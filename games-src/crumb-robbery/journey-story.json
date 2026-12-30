@@ -1,0 +1,63 @@
+{
+"cast": {"you": "You", "dimple": "Dimple", "ledger": "Ledger", "upshot": "Upshot", "hush": "Hush", "kickback": "Kickback", "insp": "The Inspector"},
+"scenes": {
+"open": {"bg": "rug", "cast": "ledger@20 you@50 upshot@80", "lines": [
+ "ledger: Every night a train full of cake. Every morning it comes back empty.",
+ "you: Because we rob it.",
+ "ledger: We rob a third. I count. Who eats the rest? | ledger!shake",
+ "upshot(oh): GHOSTS! | upshot!jump",
+ "ledger: Ghosts do not leave crumbs.",
+ "you: Then we ride to the end of the line and look. | you!point"]},
+"r2": {"bg": "books", "cast": "kickback@20 you@50 hush@80", "lines": [
+ "kickback: Up there are the Book Hills. The cat knows every one of us by his hat.",
+ "you: Only by the hat?",
+ "kickback: Under the hat we all look the same. My own mother waves at Upshot.",
+ "hush: Swap. | hush!nod",
+ "you: One word, and it is a plan. Give me the hat. | you!cheer"]},
+"r3": {"bg": "sofa", "cast": "ledger@20 you@50 dimple@80", "lines": [
+ "ledger: Six sacks a night. Six cherries. One spoon each. For exactly six robbers.",
+ "you(oh): Somebody packs it for US?",
+ "ledger: Somebody wants the train to be robbed. That is bad for business.",
+ "dimple: Look, a sofa! How dark! Let us talk about the sofa. | dimple!hide",
+ "you: Dimple. You smell of vanilla.",
+ "dimple(oh): Everybody smells of something! | -dimple>"]},
+"r4": {"bg": "kitchen", "cast": "dimple@22 you@52 kickback@82", "lines": [
+ "dimple(sad): I only wanted to say thank you for the cake. So I followed him home.",
+ "you: Followed whom?",
+ "dimple: He has flour on his paws. He hums. He takes it out at midnight.",
+ "kickback: WHO? | kickback!jump",
+ "dimple: The cat bakes it. All of it. Every night. | dimple>loot_tin",
+ "you(oh): The cat who chases us off the train?"]},
+"end": {"bg": "kitchen", "cast": "insp@22 you@52 hush@84", "lines": [
+ "insp: Four hundred nights I gave you a ticket. Nobody ever read the back.",
+ "you: Table for seven, after the last stop.",
+ "insp: On the night train nobody ever comes. Only robbers. I like robbers. | insp!shrug",
+ "hush: We thought you were cross. | hush!shake",
+ "you(oh): Hush! That was a whole sentence!",
+ "hush: Seven plates. Sit down, cat. | hush!bow",
+ "insp: And tomorrow night?",
+ "you: Tomorrow we rob you again. Bake something with cherries. | you!laugh insp!cheer"]}
+},
+"stops": {
+"c1": {"foe": "dimple", "pre": "open", "bg": "rug", "before": ["dimple: Oh, do you rob this one too? I came for the view.", "you: You brought a sack.", "dimple: A very big view. | dimple>loot_bag"], "won": ["dimple: Take it, take it. There is always more. I mean: I suppose."], "lost": ["dimple: Oh dear, is that all you got? Have a crumb. | dimple>loot_bag"]},
+"c2": {"foe": "ledger", "bg": "rug", "before": ["ledger: Four hundred nights, and never one sack too few. That is no accident.", "you: What is it?", "ledger: Bookkeeping. | ledger!nod"], "won": ["ledger: You took more than your column holds. I shall draw a wider column."], "lost": ["ledger: I have you down as zero. In pencil. There is hope."]},
+"c3": {"foe": "upshot", "bg": "rug", "before": ["upshot: I SHALL BE VERY QUIET TODAY! | upshot!cheer", "you: The cat has turned round.", "upshot(oh): HOW DID HE KNOW?"], "won": ["upshot: You hit me with a cork! TWICE! What a day! | upshot!jump"], "lost": ["upshot: Do not be sad! I can play something SAD! | upshot!cheer"]},
+"c4": {"foe": "hush", "bg": "rug", "before": ["you: The tin with the cake stands right beside the cat. Why?", "hush: Name.", "you: What name? Whose name is on it?", "hush: Yours. | hush!point"], "won": ["you: To Quickpaw, with cherries. Who writes that on a cake he guards? | you>loot_tin"], "lost": ["hush: Tomorrow. | hush!nod"]},
+"c5": {"foe": "kickback", "post": "r2", "bg": "rug", "before": ["kickback: Nobody passes my corner! I shoot first! | kickback!hips", "you: And then?", "kickback: Then I look where you were.", "you(sly): Were. Good word."], "won": ["kickback: Nobody ever MOVED before. That is cheating. Do it again. | kickback!laugh"], "lost": ["kickback: Bonk! You stood so nicely still. | kickback!cheer"]},
+"c6": {"foe": "upshot", "bg": "books", "before": ["you: I am wearing the straw hat. Now I am Hush.", "upshot: HELLO HUSH! WHERE IS QUICKPAW?", "you(flat): Away.", "upshot: SO TRUE! | upshot!nod"], "won": ["upshot: Hush, you were wonderful! You said almost a sentence!"], "lost": ["upshot: Cheer up, Hush! Quickpaw would have lost WORSE!"]},
+"c7": {"foe": "kickback", "bg": "books", "before": ["kickback: I never shoot at Dimple. It feels like shooting a cushion.", "you: So with this hat I am safe?", "kickback: As long as somebody else stands there. | kickback!point"], "won": ["you: Not a scratch. There is flour in this hat. Why is there flour? | you!shake"], "lost": ["kickback: Sorry, cushion. | kickback!bow"]},
+"c8": {"foe": "hush", "bg": "books", "before": ["hush: Quiet. | hush!hide", "you: With this trumpet I can shoot through the floor!", "hush(sad): Quiet..."], "won": ["hush: Loud. | hush!nod", "you: From Hush that is a medal."], "lost": ["hush: Louder. | hush!shrug"]},
+"c9": {"foe": "dimple", "bg": "books", "before": ["dimple: Nice scarf! Whoever Kickback hits slides away. Please do not hit me near the cat.", "you: Are you afraid of him?", "dimple: Of HIM? He is a sweet... he is terrible. Terrible! | dimple!hide"], "won": ["dimple: Straight into the cat! He caught me very gently. I mean: brutally."], "lost": ["dimple: You look tired. Eat something. Somebody baked it with love. Probably."]},
+"c10": {"foe": "ledger", "post": "r3", "bg": "books", "before": ["ledger: I stay inside and I grab first. Roofs are untidy.", "you: You never climb?", "ledger: There is no column for climbing."], "won": ["ledger: You beat me from the roof. I have to show you something in the book. | ledger>loot_ticket"], "lost": ["ledger: Inside, dry, and rich. You should try it."]},
+"c11": {"foe": "kickback", "cast": "you@20 dimple@46 kickback@80", "bg": "sofa", "before": ["dimple: It is dark. I come with you. Four paws see more than two.", "kickback: I have Hush with me! Hush, say something frightening!", "you: ... | you!shrug", "kickback: You see? Frightening."], "won": ["dimple: We are good together. If you ever hear something about me: I was going to say it."], "lost": ["kickback: Hush, we won! Hush? He is smiling. I think. It is dark."]},
+"c12": {"foe": "upshot", "cast": "you@20 ledger@46 upshot@80", "bg": "sofa", "before": ["upshot(flat): I am whispering.", "you(oh): He IS whispering!", "ledger: The dust. If he shouts, the whole sofa comes down.", "upshot(sad): This is the worst day of my life."], "won": ["ledger: Achoo. Achoo. Achoo. In triplicate. | ledger!nod", "upshot: BLESS YOU! | *dust6 upshot!jump"], "lost": ["upshot(flat): We won. Hooray. Hooray, quietly."]},
+"c13": {"foe": "upshot", "cast": "you@16 hush@38 kickback@62 upshot@86", "bg": "sofa", "before": ["kickback: All six of us on ONE train? Who sits where?", "hush: Everywhere.", "upshot: SQUEEZE IN! | upshot!cheer"], "won": ["you: It was so full that the cat said sorry when he stepped on me.", "hush: Polite."], "lost": ["kickback: I popped three, shoved two, and hugged one. It was very tight. | kickback!hug"]},
+"c14": {"foe": "ledger", "cast": "you@20 hush@46 ledger@80", "bg": "sofa", "before": ["hush: Sock. | hush!point", "you: There is an old ticket in it. One of the cat's.", "ledger: Useless. I have ninety. They clog the paw.", "you: Has anybody ever read one? | you>loot_ticket"], "won": ["you: There is something on the back! Table for seven, after the last stop. | you>loot_ticket", "ledger(oh): Ninety. I have NINETY of those. | ledger!fall"], "lost": ["ledger: Too dark to read. Too dark to win, too, I see."]},
+"c15": {"foe": "dimple", "post": "r4", "cast": "you@20 dimple@56 upshot@82", "bg": "sofa", "before": ["dimple(sad): You cannot go on. Please. It is a surprise.", "you: WHAT is a surprise?", "upshot: I DO NOT KNOW EITHER! I AM JUST HELPING! | upshot!cheer", "dimple: First we wait. Then we stop you. In that order."], "won": ["dimple(sad): You were too quick. All right. All right! I shall tell you. | dimple!sulk"], "lost": ["dimple: Good. Then it stays a surprise for one more day. Sorry! | dimple!hug"]},
+"c16": {"foe": "ledger", "bg": "kitchen", "before": ["ledger: Cakes on every shelf. Now we do it properly: keep your good plans, throw out the bad.", "you: And the tickets?", "ledger: I keep mine now. I am having them framed. | ledger!hips"], "won": ["you: An apron hangs by the oven. Very wide. With a hole for a tail."], "lost": ["ledger: You kept the wrong plans. I kept all of mine since spring."]},
+"c17": {"foe": "hush", "bg": "kitchen", "before": ["hush: Blue. | hush!point", "you: Ledger lent me his cap. Seven cards. I feel like doing sums.", "hush: Seven."], "won": ["hush: Seven cards. Seven plates. | hush!nod", "you(oh): There are only six of us."], "lost": ["hush: Count again. | hush!shrug"]},
+"c18": {"foe": "kickback", "cast": "you@20 hush@46 kickback@80", "bg": "kitchen", "before": ["kickback: If the cat bakes for us, why does he chase us off?", "you: We always run. Has anybody ever stayed?", "kickback: Stayed? With a CAT? | kickback!jump"], "won": ["kickback: I stood still once. He gave me the ticket and waited. He just waited. I ran. | kickback!sulk"], "lost": ["kickback: You think too much about that cat! | kickback!laugh"]},
+"c19": {"foe": "upshot", "cast": "you@16 dimple@38 upshot@62 ledger@86", "bg": "kitchen", "before": ["ledger: One, two, three, four, five, six. And a seventh plate, the smallest one.", "dimple(sad): He never puts anything on his own.", "upshot(flat): Oh.", "you: One more train. Then we go and sit down."], "won": ["upshot: I SHALL PLAY SOMETHING FOR HIM! Something SHORT! | upshot!cheer"], "lost": ["upshot: AGAIN! He is waiting! | upshot!jump"]},
+"c20": {"foe": "insp", "post": "end", "cast": "you@20 kickback@48 insp@80", "bg": "kitchen", "before": ["insp: Tickets, please.", "you: You want to be found. Why do you not simply say so?", "insp: I am an Inspector. I have to catch you first. That is the rule. | insp!hips", "kickback: We whistle for him today. He promised us pie."], "won": ["insp: You have a ticket. You have read it. Nobody has ever... one moment. | insp!sulk"], "lost": ["insp: Another ticket. Do read it this time. | insp>loot_ticket"]}
+}
+}

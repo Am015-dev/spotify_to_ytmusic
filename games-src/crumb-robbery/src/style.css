@@ -93,3 +93,5 @@ body[data-mode=title] #desk:before{display:none}body[data-mode=title] #top,body[
 .drink,.drink~.quiet{font-size:15px;white-space:nowrap}
 @media(max-height:720px){#hand.picks.x1 .pick{height:calc(var(--h) + 20px);margin-bottom:-26px;align-self:flex-start}}
 .row img[src*=x1_],.row img[src*=guest_],.row img[src*=loot_]{height:52px;width:auto;object-fit:contain;justify-self:center}
+/* the second extra box */
+.seat .pic{position:relative}.seat .pic .pal{position:absolute;right:-7px;bottom:-5px;width:52%;height:52%;border-radius:50%;background:#d9c294;box-shadow:0 0 0 1.5px #2a1a12}.pick small{display:block;font-size:13px;line-height:1.1;margin-top:2px}.pick{min-width:56px}#hand.picks:has(.pick:nth-child(5)){gap:5px}#hand.picks:has(.pick:nth-child(5)) .pick{flex:1 1 0;padding:4px 2px;font-size:15px}.pick>img+img{margin-top:-26px}.row b.yes{color:#2f7a2c}.row b.nay{color:#a8324a}

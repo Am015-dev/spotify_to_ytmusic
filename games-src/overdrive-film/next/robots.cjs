@@ -21,7 +21,7 @@ const BOT = `(()=>{composer.render=()=>{};emit=()=>{};burst=()=>{};debris=()=>{}
    if(FILM.fun&&FILM.fun.P.length)want=FILM.fun.way(s,want,s.nitro,v*(2.3-P.r*1.6));
    if(t<3.4&&P.r<.4&&FILM.touch&&FILM.touch.lane)want=FILM.touch.lane(); /* the first seconds: through the gap he stands in */
    if(window.__cut)want=__cut(s,want); /* fun3-check.cjs: side roads */
-   const kn=kAt(TD,at+v*(.12+P.hold)),kq=kAt(TD,at),st=s.stats,vr=Math.min(1,v/st.top0),des=clamp(Math.atan2(want-x,Math.max(22,v*(window.__cut&&window.__cutV&&__cutV(s)?.7:1.05))),-.22,.22),bp=b0;let u;
+   const kn=kAt(TD,at+v*(.12+P.hold)),kq=kAt(TD,at),st=s.stats,vr=Math.min(1,v/st.top0),des=clamp(Math.atan2(want-x,Math.max(22,v*(window.__cut&&window.__cutV&&__cutV(s)?(window.__look||.72):1.05))),-.22,.22),bp=b0;let u;
    if(!FILM.rd&&SET.assist!=='off')u=(des-bp*.35)/Math.min(.3,SENS().lat/Math.max(40,v));else u=(kn*v+(des-bp)*(2.6-P.r*2))/(FILM.rd?FILM.rd.turn(s):(1.32-.52*vr)*st.han);
    since+=dt;const on=dir?.18:.42;let nd=Math.abs(u)>on?Math.sign(u):0;if(nd!==dir&&since>=P.hold+.04){dir=nd;since=0}
    const cv=window.__cut&&window.__cutV?__cutV(s):0;if(cv){vb=Math.min(vb,cv);if(!s.hbDir)sl=0}brk=v>vb+(brk?-1:2)?1:0;if(cv&&brk&&!s.hbDir)dir=0;/* straight on the brake, or it is a slide */
