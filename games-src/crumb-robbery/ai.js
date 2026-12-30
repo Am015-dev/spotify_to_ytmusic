@@ -13,13 +13,14 @@
       shuffle(G, L); if (s !== V.me) { p.hand = L.splice(0, p.hand.length); p.disc = L.splice(0, p.disc.length); } p.deck = L;
     });
     // crumb bags: unknown ones get the worths that are left, bags on other laps get the pieces that are left
-    const left = all.slice(), hid = []; G.tok = V.tok.map(t => ({ ...t, seen: [] })); G.tok.forEach((t, i) => { if (t.k !== 'bag') return; if (t.v === null) hid.push(i); else left.splice(left.indexOf(t.v), 1); }); shuffle(G, left).forEach((v, i) => G.tok[hid[i]].v = v);
+    const left = all.slice(), hid = []; G.tok = V.tok.map(t => ({ ...t, seen: [] })); G.tok.forEach((t, i) => { if (t.k !== 'bag') return; if (t.v === null) hid.push(i); else { const j = left.indexOf(t.v); if (!t.x && j >= 0) left.splice(j, 1); } }); shuffle(G, left).forEach((v, i) => G.tok[hid[i]].v = v);
     const used = new Set([...G.train.flatMap(c => [...c.in, ...c.on]), ...G.b.flatMap(b => b.loot)]), free = shuffle(G, G.tok.map((_, i) => i).filter(i => G.tok[i].k === 'bag' && !used.has(i))); G.b.forEach(b => b.loot = b.loot.map(t => t < 0 ? free.pop() : t));
     return G;
   }
   const worth = (G, t) => G.tok[t].k === 'bag' ? BAG : G.tok[t].v, rich = b => b.loot.length;
   function quick(G) { // a fair, fast choice while thinking ahead
     const { b, k, opts } = G.ask, me = G.b[b]; let best = 0, bv = -1e9;
+    if (G.ask.hook) return { a: 'choose', i: Math.floor(rnd(G) * opts.length) };   // a box's own question
     for (let i = 0; i < opts.length; i++) {
       const o = opts[i]; let v = rnd(G) * 120;
       if (k === 'grab') v += worth(G, o.tok); else if (k === 'pop') v += G.b[o.b].seat === me.seat ? -500 : 60 * rich(G.b[o.b]);
@@ -41,8 +42,8 @@
   function value(G, me) { // my crumbs against the others, with what corks, tickets and the place are worth
     const togo = 4 - G.round, W = Array(G.seats).fill(0);
     if (!togo) { const S = E.score(G), t = S.seats.map(x => x.crumbs), o = Math.max(...t.filter((_, s) => s !== me)); return (S.winners.includes(me) ? 1500 : 0) + Math.max(-3000, Math.min(1500, t[me] - o)); }
-    const few = Math.min(...G.b.map(b => b.corks.length));
-    for (const b of G.b) { let v = 0; for (const t of b.loot) v += G.tok[t].v; v += 70 * (6 - b.corks.length) + (!G.duel && b.corks.length === few ? 200 : 0); v -= 25 * togo * b.hit; let near = 0; for (const t of G.train[b.car][b.roof ? 'on' : 'in']) near += worth(G, t); if (b.roof) for (const t of G.train[b.car].in) near += .4 * worth(G, t); W[b.seat] += v + .12 * Math.min(near, 1500); }
+    const mine = G.b.filter(b => !b.npc), few = Math.min(...mine.map(b => b.corks.length));
+    for (const b of mine) { let v = 0; for (const t of b.loot) v += G.tok[t].v; v += 70 * (6 - b.corks.length) + (!G.duel && b.corks.length === few ? 200 : 0); v -= 25 * togo * b.hit; let near = 0; for (const t of G.train[b.car][b.roof ? 'on' : 'in']) near += worth(G, t); if (b.roof) for (const t of G.train[b.car].in) near += .4 * worth(G, t); W[b.seat] += v + .12 * Math.min(near, 1500); }
     let top = -1e9, sum = 0; W.forEach((w, s) => { if (s !== me) { sum += w; if (w > top) top = w; } }); return W[me] - .4 * top - .3 * sum / (G.seats - 1);
   }
   function choose(V, level, seed) {

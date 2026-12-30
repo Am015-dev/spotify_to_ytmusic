@@ -11,6 +11,7 @@ const SAY = (() => {
   const tell = t => t.replace(/^Watch (the Inspector|the second Cake Tin|\d+ raccoons|\w+)(: | (\w+))/, (_, who, x, v) => who[0].toUpperCase() + who.slice(1) + (v ? ' ' + (/raccoons|swept/.test(who + v) ? v : v === 'do' ? 'does' : v + 's') : x));   // a rival's deed is told, not ordered: "Dimple grabs a cherry"
   const event = L => tell(line(L) || '');
   function line(L) {
+    if (L[0].e === 'npc') return L[0].say;
     const e = L[0], B = L.map(x => x.b), my = B.some(me), i = my ? B.find(me) : e.b, w = 'Watch ' + (B.length > 1 ? B.length + ' raccoons' : i === undefined ? '' : NAME[V.b[i].who]), N = j => NAME[V.b[j].who];
     switch (e.e) {
       case 'step': return my ? `Run your plan: ${ACT[e.k].name}.` : `${w}: ${ACT[e.k].name}.`;
