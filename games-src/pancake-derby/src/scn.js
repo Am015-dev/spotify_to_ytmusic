@@ -1,4 +1,4 @@
 // Pancake Derby for the test tools (shell/gx-scenario.js): how to open the table without playing.
-(function () { if (!window.GXS) return; if (GXS.MENU_FONTS) GXS.MENU_FONTS.push('Lilita'); GXS.boardOpen = function () { PDT.begin({ seats: 4, level: 'easy', seed: 6 }); };   // seed 6: I begin, so the picture stands still
+(function () { if (!window.GXS) return; if (GXS.MENU_FONTS) GXS.MENU_FONTS.push('Lilita'); GXS.boardOpen = function () { PDT.begin({ seats: 4, level: 'easy', seed: 6, photo: false, places: false }); };   // seed 6: I begin, so the picture stands still
   GXS.add({ id: 'pd-turn', name: 'My first bet', ask: 'Do you know what to do now?', group: 'Board', seed: 5, when: function () { return !!document.body.dataset.ready; }, setup: function () { GXS.boardOpen(); return GXS.wait(function () { return PDG.mine(); }, 25000); }, checks: [{ kind: 'visible', sel: '#sign', name: 'the line' }, { kind: 'fn', name: 'something is lit', fn: function () { return document.querySelectorAll('#dock [data-law=lit],#dock [data-law=go],#spots [data-law]').length > 0 || 'nothing lit'; } }] });
 })();
