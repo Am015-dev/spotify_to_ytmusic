@@ -1,6 +1,6 @@
 {
  "mainhattan-nightrun": [
-  {"said": "The on foot is horrible they move like macaroni (before: spaghetti, walks like an idiot)", "date": "29 Dec", "state": "open", "proof": "combined build 29 Dec 18:55, independent judge: run 7 yes; turn 6, punch 5, man hit 5, shield man hit 5 no (feet in the air in the punch, gunman sways in one pose). Online still the old bodies", "owner_yes": "\"Publish the better Nightrun now\" (30 Dec, after he was told each open fault)"},
+  {"said": "The on foot is horrible they move like macaroni (before: spaghetti, walks like an idiot)", "date": "29 Dec", "state": "open", "proof": "30 Dec 13:19: fourth job not passed (punch 5, man hit 5, shield man 4, turn 5); the new way is off (?clip=1); no free recording of a turn or of a blow with a struck man was found; stopped, waits for his word", "owner_yes": "\"Publish the better Nightrun now\" (30 Dec, after he was told each open fault)"},
   {"said": "Enemies ship fly like idiots", "date": "29 Dec", "state": "open", "proof": "combined build 29 Dec 18:55: the worker's two judges narrowly yes, the independent judge no, 5: the rear ship wobbles on the spot, the pull-up is a flip. Online still the old flight", "owner_yes": "\"Publish the better Nightrun now\" (30 Dec, after he was told each open fault)"},
   {"said": "I can win without clicking anything", "date": "28 Dec", "state": "gone", "proof": "sources, shield-read 29 Dec 18:17, 20 fights each: random 0, idle 0, who follows the light 20; flight parked 0 of 60 (worker)"},
   {"said": "Enemies way too close", "date": "29 Dec", "state": "gone", "proof": "play-judge flight green on the combined build, stage 1 dice 1 and stage 3 dice 2, 29 Dec 18:49"},
@@ -77,9 +77,9 @@
   {"said": "no story telling, the map is ugly", "date": "22 Dec", "state": "gone", "proof": "live page 30 Dec 12:45: a story scene before each of 30 stops, stitched village map; ugly or not only he can say"}
  ],
  "rumpus-cup": [
-  {"said": "Rumpus game is unplayable gamer does nothing", "date": "30 Dec", "state": "open", "proof": "sources 30 Dec 12:55, not online: 33 touches a minute (online 1 to 3), a card asks in every match of rounds 1 to 3; stranger 12:57: still mostly watch, decisions 4, clarity 5, look 6; next orch/briefs/rumpus-choices.md"},
-  {"said": "what is the aim of this game ???", "date": "30 Dec", "state": "open", "proof": "sources 30 Dec 12:29, not online: two fresh judges of two named the aim rightly"},
-  {"said": "Make it more fun it does not look like the real game", "date": "30 Dec", "state": "open", "proof": "sources 30 Dec 12:32, not online: two fresh judges call every match picture a card game on a table; choosing half; fun: one or two more rounds, seven not sure"},
+  {"said": "Rumpus game is unplayable gamer does nothing", "date": "30 Dec", "state": "open", "proof": "sources 30 Dec 13:25, NOT online: 33 touches a minute, a bet on a card before every match; two judges: next step 10 of 10, decisions 6 twice (wanted 7), the match itself is mostly Turn (printed rule)"},
+  {"said": "what is the aim of this game ???", "date": "30 Dec", "state": "open", "proof": "sources 30 Dec 13:25, NOT online: two judges of two said how a match is won and what the cup is for"},
+  {"said": "Make it more fun it does not look like the real game", "date": "30 Dec", "state": "open", "proof": "sources 30 Dec 13:25, NOT online: look 8 and 8; fun only he can say"},
   {"said": "ai sloppy, like a recording", "date": "28 Dec", "state": "unchecked", "proof": ""}
  ],
  "crumb-robbery": [

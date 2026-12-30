@@ -8,9 +8,9 @@ shutil.copytree(os.path.join(D, 'real', 'pics'), os.path.join(OUT, 'scene', 'rea
 for f in os.listdir(os.path.join(D, 'film', 'art', 'cards')): shutil.copyfile(os.path.join(D, 'film', 'art', 'cards', f), os.path.join(OUT, 'media', f))
 font = "@font-face{font-family:Bree;font-display:swap;src:url(data:font/woff2;base64,%s) format('woff2')}\n" % base64.b64encode(open(os.path.join(D, 'look', 'bree-serif.woff2'), 'rb').read()).decode()
 cover = json.loads(rd('coverage.json')); boxes = [b for b in cover['boxes'] if b.get('switch') != 'none']
-has = lambda p: all(os.path.exists(os.path.join(D, 'film', 'play', '%s-%s%d.webp' % (d, k, p))) for d in ('phone', 'laptop') for k in ('set', 'front', 'lit'))
-# p = cars + engine. p4 (three cars) is the printed two-seat and three-seat train; without it two seats ride the long train and three seats play two raccoons each
-seats = [n for n, p in ((2, 5), (3, 5), (4, 5), (5, 6), (6, 7)) if has(p)]; short = has(4)
+has = lambda cars: all(os.path.exists(os.path.join(D, 'real', 'pics', *(['c%d' % cars] if cars != 4 else []), '%s-%s' % (d, f))) for d in ('phone', 'laptop') for f in ('set.webp', 'front.webp', 'lit.webp', 'part.webp', 'light.json', 'roll.webp'))
+# three cars are the printed two-seat and three-seat train; without its pictures two seats ride the long train and three seats play two raccoons each
+seats = [n for n in (2, 3, 4, 5, 6) if has(max(4, n))]; short = has(3)
 shell = lambda f: open(os.path.join(ROOT, 'games-src', 'shell', f), encoding='utf-8').read()
 for f in os.listdir(os.path.join(D, 'film', 'journey')): shutil.copyfile(os.path.join(D, 'film', 'journey', f), os.path.join(OUT, 'media', f))
 journey = 'window.CAMPAIGN=%s;window.JSTORY=%s;const JPLACE=%s;' % (mini('campaign.json'), mini('journey-story.json'), mini('src', 'journey-place.json'))   # the journey: shell/CAMPAIGN.md 5 and 6

@@ -4,7 +4,7 @@
   const node = typeof module !== 'undefined', E = node ? require('./engine.js') : CREngine, { rnd, shuffle, isPlan } = E.inner;
   const LEVEL = { easy: { n: 2, slip: .3 }, normal: { n: 14, slip: 0 }, hard: { n: 160, slip: 0 } }, WISH = { grab: 4, dash: 2, climb: 1.5, pop: 1.5, shove: 1.5, whistle: .8 }, BAG = 330;
   const all = Object.entries(E.T.loot.bag.worth).flatMap(([v, n]) => Array(n).fill(+v));
-  const copy = G => ({ ...G, tok: G.tok, b: G.b.map(b => ({ ...b, loot: b.loot.slice(), corks: b.corks.slice() })), p: G.p.map(p => ({ deck: p.deck.slice(), hand: p.hand.slice(), disc: p.disc.slice() })), train: G.train.map(c => ({ id: c.id, in: c.in.slice(), on: c.on.slice() })), tickets: G.tickets.slice(), stack: G.stack.slice(), pick: G.pick && G.pick.slice(), keep: G.keep && G.keep.slice() });
+  const copy = G => ({ ...G, tok: G.tok, b: G.b.map(b => ({ ...b, loot: b.loot.slice(), corks: b.corks.slice() })), p: G.p.map(p => ({ deck: p.deck.slice(), hand: p.hand.slice(), disc: p.disc.slice() })), train: G.train.map(c => ({ id: c.id, in: c.in.slice(), on: c.on.slice() })), tickets: G.tickets.slice(), stack: G.stack.slice(), pick: G.pick && G.pick.slice(), keep: G.keep && G.keep.slice(), x: G.x && JSON.parse(JSON.stringify(G.x)) });
   function guess(V, seed) { // a whole table that fits what this seat sees
     const G = copy(V); G.rng = seed; G.sim = true; G.ev = null; G.stack = V.stack.map(x => ({ ...x }));
     G.p.forEach((p, s) => {
