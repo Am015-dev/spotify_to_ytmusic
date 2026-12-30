@@ -13,7 +13,7 @@ const JOURNEY = (() => {
   }
   const names = L => L.length < 2 ? L.join('') : L.slice(0, -1).join(', ') + ' and ' + L[L.length - 1];
   function table(c) {   // who sits at this stop, in one sentence
-    const s = c.setup, w = s.who.map(x => SAY.NAME[x]); if (s.n === 4) return (s.who[0] === 'quickpaw' ? '' : `You wear ${w[0]}'s hat. `) + `Against ${names(w.slice(1))}.`;
+    const s = c.setup, w = s.who.map(x => SAY.NAME[x]); if (s.n > 3) return (s.who[0] === 'quickpaw' ? '' : `You wear ${w[0]}'s hat. `) + `Against ${names(w.slice(1))}.`;
     return `You and ${w[1]} against ${names([w.slice(2, 4).join(' and '), w.slice(4).join(' and ')].filter(Boolean)).replace(' and ' + w.slice(4).join(' and '), w[4] ? ', and against ' + w.slice(4).join(' and ') : '')}.`;
   }
   function start(def) { if (quiet) return; const f = () => GAME.start({ seats: def.setup.n, who: def.setup.who, level: [def.id, def.level].concat(def.easy ? 'easier' : []).join('.'), fix: CRJ.setup(def) }); if (GAME.S.view) return f(); const t = setInterval(() => { if (GAME.S.view) { clearInterval(t); f(); } }, 50); }
