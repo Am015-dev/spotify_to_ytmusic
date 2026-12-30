@@ -1,7 +1,7 @@
 # HANDOFF 30 Dec 2026 (one page; at 150k tokens the coordinator renews it and a fresh chat goes on). Older: ../knowledge/archive/HANDOFF-29DEC.md
 
 ## Start (new coordinator, in this order, nothing more)
-1. This page. 2. CLAUDE.md. 3. `PLAYBOOK-MISTAKES.md`: only THE FOUR LAWS, M50 to M69, 6.14, 6.16 (cost). 4. `python3 scripts/style-gate.py <game>` for the games at work. Do not read old briefs, reports or this page's archive.
+1. This page. 2. CLAUDE.md. 3. `PLAYBOOK-MISTAKES.md`: THE FOUR LAWS, ALL of THE MISTAKES, BEFORE I ANSWER, THE GATES, chapter 6 (owner, 30 Dec: "You must always read the playbook"); before a brief the chapter of its subject. 4. `python3 scripts/style-gate.py <game>` for the games at work. Do not read old briefs, reports or this page's archive.
 Then one short message to the owner: you have taken over, what is online, what waits for his word. Start NO worker before he names a fault or a game.
 
 ## The owner's orders that hold now

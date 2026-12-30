@@ -2,6 +2,7 @@
 BINDING, read first: games-src/orch/WORKER-PLAYBOOK.md and games-src/styles/quick.md. Skills boardgame-builder, fun-game-design, karpathy-guidelines, ponytail (full), i-have-adhd. Model: OPUS. Then `BRIEF-JOURNEY.md` (all of it).
 STARTS when `crumb-rules.md` is handed in: its boxes are the material.
 SPEED: every test, film and measure at machine speed: `scripts/turbo.js` (turbo, tick, budget 60 s) or `scripts/quick-shots.js`, or the rules alone without a page. `waitForTimeout` over 300 ms is forbidden, in throwaway scripts too. "By taps" = taps sent by code, at once.
+Look: our own best scene `games/test/crumb-train` stays the mark (his words, styles/quick.md); no flat boxes.
 Owner, 30 Dec 12:20: "Crumb robbery has no journey and tutorial also include any expansion".
 Your files: new `crumb-robbery/src/journey*.js`, `journey-story.json`, `campaign.json`, `JOURNEY.md`, `journey-test.js`, the button on the title, `build.py`. Shared kit `shell/gx-journey.js`, `gx-story.js` (never fork it).
 The map is a railway line, drawn in the look of this game; 18 to 20 stops, 4 regions, a boss at the end of each with an own way of robbing one can read and beat. First region only the base game, then one new thing a stop (longer train, more seats, each raccoon's power, each expansion once); goals differ. The title offers: Learn to play, Play, Journey.

@@ -14,6 +14,7 @@ Read this page and nothing else before work on these games. The four laws and CO
 | "djinns are not shown, market, bids not accessible" (sands) | every part of the real table in reach | count against the box |
 | "wombat was a beaver", "shitty images" | the picture is the thing it is named after; one family of pictures | own eyes, all cards on one sheet |
 | "use the drawn animal style everywhere, I think I told you" (wildhaven) | his chosen look goes through the whole game | own eyes |
+| "Very bad not readable at all" (dome-sweet-dome, end screen on his phone, 30 Dec) | nothing dark or tinted lies over text, no light double edge under dark letters, board evenly light | `dome-sweet-dome/qa/readable.cjs` |
 ## What makes this style fun
 Each piece I take is one the rival wanted; what I lay today pays later; the end of the round shows why.
 ## Failed, do not repeat
