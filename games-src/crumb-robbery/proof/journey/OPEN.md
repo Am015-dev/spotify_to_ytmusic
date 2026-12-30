@@ -1,5 +1,5 @@
 # Journey: open
-1. No expansion has a stop. x1, x2, x3 have rules and computer players since today, but no page and no pictures; `coverage.json` says "missing". When a box is offered: one stop each in regions 3 and 4, `setup.boxes`, then `node journey-sim.js tune 200 <stop>` and `trim`.
+1. Only the two expansions the page offers have a stop (x3 stop 14, x2 stop 20). x1 has rules but no pictures; x4 to x9 are missing. When a box is offered: `setup.boxes`, then `node journey-sim.js tune 200 <stop>` and `trim`.
 2. Nobody has played a stop: difficulty is measured with a computer newcomer, not a person.
 3. Random taps still reach the goal of stops 1 to 4 in 13 to 17 % ("first or second" is a wide goal).
 4. Easy is only 4 to 10 points above Medium where Medium is already over 80 (stop 3: 10, stop 4: 9).
