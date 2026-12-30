@@ -418,37 +418,109 @@
   },
   {
    "id": "x3",
-   "name": "Run by the game: the charmer",
+   "name": "Velvet, the charmer",
    "year": 2018,
-   "switch": "none",
+   "switch": "on by default",
    "items": [
     {
      "what": "Plan cards",
      "published": 8,
-     "ours": 0,
-     "state": "missing",
-     "note": "not built",
+     "ours": 8,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Jewels",
      "published": 7,
-     "ours": 0,
-     "state": "missing",
-     "note": "not built",
+     "ours": 7,
+     "state": "in",
      "source": "BOOK"
     }
    ],
    "rules": [
     {
-     "rule": "One raccoon is played by the game from its own card pile",
-     "change": "adds; base game only, never with another box: draws the others toward itself; takes jewels first; hits everybody there; may stay with the Inspector; is not arrested",
+     "rule": "Set-up",
+     "change": "sits to the first player's right; a jewel for its bag, one in every car; base box only",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes/x3-test.js: set-up",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Planning",
+     "change": "its turn: the top card of its own pile, nobody chooses",
+     "kind": "adds",
+     "state": "in",
+     "test": "boxes/x3-test.js: first player's right",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Move",
+     "change": "towards most jewels on the floor, front on a tie",
+     "kind": "adds",
+     "state": "in",
+     "test": "boxes/x3-test.js: walks / roof",
+     "source": "BOOK",
+     "note": "the sheet gives no distance: one car inside, up to three on a roof, as for any raccoon"
+    },
+    {
+     "rule": "Punch",
+     "change": "hits everybody there, loot order jewel, tin, bag, pushed to the tail",
+     "kind": "adds",
+     "state": "in",
+     "test": "boxes/x3-test.js: punch",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Robbery",
+     "change": "jewel first, then tin, then bag",
+     "kind": "adds",
+     "state": "in",
+     "test": "boxes/x3-test.js: takes jewels first",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Charm",
+     "change": "everybody one step towards it",
+     "kind": "adds",
+     "state": "in",
+     "test": "boxes/x3-test.js: charm",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Theft",
+     "change": "one jewel from every raccoon there",
+     "kind": "adds",
+     "state": "in",
+     "test": "boxes/x3-test.js: theft",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Inspector",
+     "change": "stays with him, no ticket, no flight",
+     "kind": "adds",
+     "state": "in",
+     "test": "boxes/x3-test.js: stays with",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Corks on it",
+     "change": "lie in front; three or more cancel its next card",
+     "kind": "adds",
+     "state": "in",
+     "test": "boxes/x3-test.js: corks on it",
+     "source": "BOOK"
+    },
+    {
+     "rule": "End",
+     "change": "no Top Popper; wins if richest",
+     "kind": "adds",
+     "state": "in",
+     "test": "boxes/x3-test.js: wins when richest",
      "source": "BOOK"
     }
-   ]
+   ],
+   "title": "Velvet, the charmer"
   },
   {
    "id": "x4",
