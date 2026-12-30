@@ -68,7 +68,7 @@ Things and rules: how many are in with the published number and function. A box 
 | cauldron-fair | The Hedge Aunts | 17 of 17 | 29 of 29 | 0 | 0 | 0 | 0 | complete |
 | cauldron-fair | The Night Distillers | 9 of 10 | 18 of 18 | 0 | 1 | 0 | 0 | incomplete |
 | clockwork-cadets | The box | 14 of 16 | 48 of 48 | 0 | 0 | 0 | 2 | incomplete |
-| crumb-robbery | The base game | 15 of 15 | 10 of 13 | 3 | 0 | 0 | 0 | incomplete |
+| crumb-robbery | The base game | 15 of 15 | 13 of 13 | 0 | 0 | 0 | 0 | complete |
 | crumb-robbery | First extra box | 0 of 9 | 0 of 0 | 0 | 0 | 9 | 0 | not started |
 | crumb-robbery | The Inspector Plays | 14 of 15 | 24 of 25 | 0 | 1 | 0 | 1 | incomplete |
 | crumb-robbery | Velvet, the charmer | 2 of 2 | 10 of 10 | 0 | 0 | 0 | 0 | complete |
