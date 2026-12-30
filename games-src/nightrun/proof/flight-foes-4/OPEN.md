@@ -8,3 +8,4 @@
 7. All passes are one manoeuvre and its mirror image. The seven formations differ too little.
 8. Mirror ship: its plate is drawn level at field height (film/avenue-events.js) while the ship leans behind it. Not my file.
 9. foes-path, small: wing up to 1 m in a house (stages 3, 11 to 15), stage 14 a leaving foe covers the boss .6 s, stage 8 two shots the mirror sends back count as fired by nobody one sees (a first repair in events.js did not settle it).
+10. Cargo when the boss cuts the act short (events.js, part): all draw away on one line, one covers the other for 1.5 s. Let them leave one after the other.

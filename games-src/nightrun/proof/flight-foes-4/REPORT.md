@@ -6,6 +6,7 @@ Faults first. Two rounds are used up, so the work stops here. Sources only, noth
 4. **Nearer than online in two cases:** passes now leave the picture 29 to 37 m before my ship (online 48 and 56 m measured on stages 1 and 3, 31 m by its numbers); a ram comes to 3 m, as it must. play-judge on the last build: stage 3 green, **stage 1 red** (seed 2: two hulls over each other 7 % of the time, limit 5). Stage 2 was red on an earlier build (my shots .23 s, least .25) and was not run again.
 5. **Not run:** laptop in the page (forms-test covers its numbers only), Easy and Hard. Only robots have played it.
 6. After the last foes-path run over all stages nothing in the flight was changed; the build of the judge, the robots and the checks is the same.
+7. **After merging the shots worker's files** (volley.js, guns.js), measured again: human 30 of 30, random 2 of 30; foes-path on stages 1, 3, 5, 8, 12 has 2 red lines, one of them new: two cargo lifters cover each other for 1.5 s on stage 12 when the boss cuts the act short.
 
 ## The faults he named
 - "Enemies ship fly like idiots": still there for both judges.
