@@ -11,7 +11,7 @@ D.chapters.filter(c => c.long).forEach(c => { let G; try { G = E.newGame({ ...J.
 ok(new Set(D.chapters.map(c => c.stop.new)).size === 20, 'one new thing a stop'); ok(new Set(D.chapters.map(c => c.setup.who[0])).size === 6, 'every raccoon is played once');
 Object.values(W.scenes).map(s => s.lines).concat(Object.values(W.stops).flatMap(s => [s.before, s.won, s.lost])).flat().forEach(l => { const t = l.split('|')[0]; ok(W.cast[t.split(/[(:]/)[0]] && t.length < 112, 'line: ' + l); }); ok(JSON.stringify(W).length < 60000, 'story under 60 KB');
 { // goals count what they say: built by hand, one comparison
-  const M = { place: 2, won: false, shot: 2, taken: 6 }, t = i => J.test(D.chapters[i - 1].stars[0].test, M); ok(t(1) && t(3) && t(4) && !t(5) && !t(7), 'goals: second place'); ok(J.test(D.chapters[6].stars[0].test, { ...M, won: true, place: 1 }), 'goal of stop 7'); }
+  const M = { place: 2, won: false, shot: 2, taken: 6, crumbs: 1750 }, t = i => J.test(D.chapters[i - 1].stars[0].test, M); ok(t(1) && t(3) && t(4) && !t(5) && !t(7), 'goals: second place'); ok(!J.test(D.chapters[0].stars[0].test, { ...M, crumbs: 1500 }), 'goal of stop 1 asks for crumbs'); ok(J.test(D.chapters[6].stars[0].test, { ...M, won: true, place: 1 }), 'goal of stop 7'); }
 { // the strength of a rival is only slip and thinking: the hidden cards stay hidden
   const G = E.newGame({ ...J.setup(D.chapters[0]), seed: 3 }), V = E.view(G, 1); ok(V.p[0].hand.every(c => c === -1) && J.dial(10).slip === 0 && J.dial(0).slip === 1, 'no look into hidden cards'); }
 console.log('data and words: ' + (n - bad) + ' of ' + n);

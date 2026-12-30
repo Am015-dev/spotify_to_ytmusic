@@ -983,7 +983,7 @@
   "go": "[data-lay],[data-draw],[data-done],[data-pass]",
   "pri": "[data-lay]",
   "pop": "#win[open]",
-  "skip": "^(menu|back|undo|✕|close|leave|faster|quickpaw|ledger|dimple|hush|upshot|kickback)",
+  "skip": "^(menu|back|undo|✕|close|leave|faster|(quickpaw|ledger|dimple|hush|upshot|kickback):)",
   "mine": "!!(GAME.S.turn||GAME.S.asking||document.querySelector('#win[open]'))",
   "move": "[GAME.S.G.round,GAME.S.G.at,GAME.S.G.step]",
   "state": "GAME.S.G",

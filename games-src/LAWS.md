@@ -7,7 +7,7 @@ yes = measured and kept. Everything else says what breaks it.
 | cauldron-fair | laptop: 1 jumps over 700 px, median 296 px | **yes** | **yes** | **yes** |
 | clockwork-cadets | **yes** | **yes** | **yes** | **yes** |
 | crown-city-smash | **yes** | **yes** | **yes** | **yes** |
-| crumb-robbery | phone: 1 jumps over 362 px, median 172 px | not measured (10 pictures shown to a stranger) | **yes** | **yes** |
+| crumb-robbery | **yes** | not measured (10 pictures shown to a stranger) | **yes** | **yes** |
 | dome-sweet-dome | **yes** | **yes** | **yes** | **yes** |
 | doorkick-dungeon | laptop: 4 jumps over 700 px, median 319 px; phone: 5 jumps over 362 px, median 167 px | stranger right 7 of 10 | **yes** | box "Orcs at the Door" half built: write offered true or false |
 | emberclimb | phone: 0 jumps over 362 px, median 200 px | stranger right 9 of 10 | **yes** | **yes** |

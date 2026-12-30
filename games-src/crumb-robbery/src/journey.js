@@ -37,7 +37,7 @@ const JOURNEY = (() => {
       journey: { wide: place('wide'), tall: place('tall'), figure: size, face: n => ({ src: ART.src(n, 'face'), ar: 1 }), me: () => size('me'), mark: lamp, markName: 'lamp', passL: 'Skip this stop', done: 'Table for seven. Every lamp you light stays on.',
         buttons: () => { const b = document.createElement('button'), n = done().filter(Boolean).length; b.type = 'button'; b.className = 'j-feast'; b.setAttribute('aria-label', `The table at the end of the line: ${n} of ${N} things. Show it`); b.innerHTML = `<img alt="" src="media/loot_tin.webp"><span>${n} of ${N}</span>`; b.addEventListener('click', () => { const m = document.querySelector('.gxj-map'), t = document.querySelector('.j-table'); m.scrollTo({ top: 0, behavior: 'smooth' }); t.classList.remove('see'); void t.getBoundingClientRect(); t.classList.add('see'); }); return [b]; },
         whoLine: d => table(d), levelSetup: () => {}, showReward: () => false,
-        lostLine: () => near + 'The train comes round again.',
+        lostLine: c => near + (c.boss ? c.stop.new : 'The train comes round again.'),
         built: d => { const i = D.chapters.findIndex(c => c.id === d.id), n = done().filter(Boolean).length; return `<div class="j-built"><img alt="" src="media/loot_${loot(i)}.webp"><span>For the table: ${n} of ${N}</span></div>`; },
         beforeStop: story.beforeStop, afterStop: story.afterStop } });
   }

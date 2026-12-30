@@ -1,6 +1,6 @@
 {
  "slug": "crumb-robbery",
- "commit": "c77962a6",
+ "commit": "e3e87818",
  "eye": {
   "laptop": {
    "touches": 35,
@@ -13,16 +13,16 @@
   "phone": {
    "touches": 35,
    "median": 172,
-   "far": 1,
-   "worst": 510,
-   "jumps": 53,
+   "far": 0,
+   "worst": 305,
+   "jumps": 52,
    "scrolled": 0
   }
  },
  "next": {
   "pictures": 10,
   "waits": 70,
-  "silent": 1
+  "silent": 0
  },
  "random": {
   "games": 40,

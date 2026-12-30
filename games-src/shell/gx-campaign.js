@@ -513,6 +513,7 @@
       var cast = Object.keys((D && D.cast) || {}), who = cast[0] || 'narrator', long = '', ch = (D && D.chapters) || [];
       ch.forEach(function (c) { [].concat(c.intro || [], c.outro || [], c.story || []).forEach(function (l) { var t = lineText(l); if (t && t.length > long.length) long = t; }); });
       GXC.scene([{ who: who, text: long || 'The harbour is quiet tonight. Something stirs in the fog and the lamps start to flicker.' }, { who: cast[1] || who, text: 'Ready when you are.' }], { title: 'Chapter 1' });
+      return root.GXS.wait(function () { return root.GXS.vis(document.querySelector('.gxc-scene .gxc-sc-text')); });   // it fades in
     },
     checks: [
       { kind: 'visible', sel: '.gxc-scene .gxc-sc-text', name: 'story text' },

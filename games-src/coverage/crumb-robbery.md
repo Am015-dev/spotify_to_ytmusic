@@ -36,7 +36,7 @@
 | Two seats ride a train of 3 cars |  | in: scenes cars-2, cars-run-2 | rules-test.js: two seats: 3 cars |
 | Expert play: any hand card may be kept between rounds, a cork or ticket too |  | in: scene keep-dead | rules-test.js: expert: any hand card may be kept |
 
-### The Midnight Coach (2015, in New game and on the boxes page): incomplete
+### The Midnight Coach (2015, off, one tap on the boxes page (one extra at a time)): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -102,7 +102,7 @@
 |---|---|---|---|
 | Partners sit side by side, draw a card from each other's cards, score together; the prize goes to the pair |  | missing |  |
 
-### The Inspector Plays (2016, New game: on by default; Skitter alone has a switch of its own): incomplete
+### The Inspector Plays (2016, off, one tap on the boxes page (one extra at a time); Skitter alone has a switch of its own): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -150,7 +150,7 @@
 | The new raccoon | adds: climbs slantwise, not out of the cell; may join the base game as a seventh | in | boxes/x2-test.js: Skitter climbs; Skitter alone |
 | With the first box | combination: he gets a riding card, starts in the engine, takes no guest, the goose does not touch him | in | boxes/x2-test.js: with the coach box ... (2 tests) |
 
-### Velvet, the charmer (2018, on by default): complete
+### Velvet, the charmer (2018, off, one tap on the boxes page (one extra at a time)): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -170,7 +170,7 @@
 | Corks on it | adds: lie in front; three or more cancel its next card | in | boxes/x3-test.js: corks on it |
 | End | adds: no Top Popper; wins if richest | in | boxes/x3-test.js: wins when richest |
 
-### Whiff, the archer (2018, on the boxes page): complete
+### Whiff, the archer (2018, off, one tap on the boxes page (one extra at a time)): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -193,7 +193,7 @@
 | End of a round | adds: any number of perfumes for as many arrows; arrows go back to it, perfumes to their cars | in | boxes/x4-test.js: end of a round |
 | End | adds: a seat with an arrow cannot win; no Top Popper for it; it wins if it is the richest without counting the hit seats | in | boxes/x4-test.js: an arrow left / it wins / all hit |
 
-### Fuse, the firecracker (2018, on the boxes page): complete
+### Fuse, the firecracker (2018, off, one tap on the boxes page (one extra at a time)): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -229,7 +229,7 @@
 |---|---|---|---|
 | One raccoon is played by the game from its own card pile | adds: adds; base game only, never with another box: the seat with the respect card decides for it; special corks bring effects; a card game pauses the run | missing: rules known from the sheet; off because of the two open values |  |
 
-### Moth, the cake hunter (2018, off, one tap on the boxes page or in New game (one such raccoon at a time)): complete
+### Moth, the cake hunter (2018, off, one tap on the boxes page (one extra at a time)): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
@@ -252,7 +252,7 @@
 | Corks on it | adds: lie in front; three or more cancel its next card | in | boxes/x7-test.js: three corks |
 | End | replaces: with the cake it wins and all others lose; without it the richest player wins; the prize goes to a player | in | boxes/x7-test.js: end: with the cake |
 
-### Bramble, the outlaw (2018, off, one tap on the boxes page or in New game (one such raccoon at a time)): complete
+### Bramble, the outlaw (2018, off, one tap on the boxes page (one extra at a time)): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
