@@ -114,7 +114,7 @@ html.lamp #acts .btn.two{display:grid;grid-template:auto 1fr auto/minmax(0,1fr);
 /* a pile has as many edges of paper as it has cards */
 .deck .bk,.stack .bk{translate:0 calc(var(--n)*-1.6px);box-shadow:0 1px 0 #c9b48a,0 calc(var(--n)*.4px) 0 #f4e6c6,0 calc(var(--n)*.8px) 0 #bfa878,0 calc(var(--n)*1.2px) 0 #f4e6c6,0 calc(var(--n)*1.6px) 0 #a88f60,3px calc(var(--n)*1.6px + 5px) 7px #0a0508b0}
 .deck.none .bk{visibility:hidden}.deck.none{border:2.5px dashed #f7dc9c80;border-radius:7px}.deck>b{position:absolute;left:50%;top:50%;translate:-50% calc(-50% - var(--n)*1.6px);min-width:34px;padding:5px 5px 1px;text-align:center;font:700 25px/1 var(--show);color:var(--ink);background:#fff4d8;border-radius:10px;box-shadow:0 2px 3px #0008}
-.cup img{position:absolute;left:50%;top:44%;width:118%;translate:-50% -56%;filter:drop-shadow(5px 6px 4px #0a0508a0)}.mat .cup{z-index:28;transition:translate .7s .25s cubic-bezier(.4,0,.2,1)}.cup.fix.won{z-index:70}.mat .cup>b{position:absolute;left:50%;bottom:-3px;translate:-50% 0;white-space:nowrap;font:700 15px/1 var(--read);color:#fff4d8;background:#2a1712e0;border-radius:7px;padding:3px 5px 2px;top:auto;right:auto}@media(max-width:899px){.mat .cup>b{left:auto;right:-4px;translate:none}}.mat .cup{width:auto;height:auto;display:block}.mat.low .plan,.mat.low .cup>b{display:none}
+.cup img{position:absolute;left:50%;top:44%;width:118%;translate:-50% -56%;filter:drop-shadow(5px 6px 4px #0a0508a0)}.mat .cup{z-index:45;transition:translate .7s .25s cubic-bezier(.4,0,.2,1)}.cup.fix.won{z-index:70}.mat .cup>b{position:absolute;left:50%;bottom:-3px;translate:-50% 0;white-space:nowrap;font:700 15px/1 var(--read);color:#fff4d8;background:#2a1712e0;border-radius:7px;padding:3px 5px 2px;top:auto;right:auto}@media(max-width:899px){.mat .cup>b{left:auto;right:-4px;translate:none}}.mat .cup{width:auto;height:auto;display:block}.mat.low .plan,.mat.low .cup>b{display:none}
 .pcard{position:absolute;inset:0;display:grid;grid-template-rows:repeat(7,1fr);background:#fbeed0;border-radius:5px;padding:4px 3px;box-shadow:0 1px 0 #c9b48a,2px 4px 5px #0a0508a0;rotate:-1.5deg;gap:1px;list-style:none;margin:0}.pcard li{display:flex;align-items:center;gap:3px;padding:0 4px;border-radius:3px;background:#efd9a8;min-height:0;overflow:hidden}.pcard li.now{background:var(--gold);box-shadow:inset 0 0 0 1.5px #7a3d10}.pcard i{display:none}.pcard u{flex:none;width:7px;height:7px;border-radius:2px;background:#5d9c34}.pcard u.R{background:#d8321f}.pcard u.P{background:#8a4c9b}.pcard u.Y{background:#e0a012}.mat .pcard li::after{content:"";flex:1;height:2.5px;border-radius:2px;background:#8a6a4470}
 /* ---------- a card */
 .kc{perspective:700px;filter:drop-shadow(1px 4px 3px #0a0508a6);will-change:transform}.kx{position:absolute;inset:0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transform:rotateY(180deg)}.kc.up>.kx{transform:none}
@@ -126,7 +126,7 @@ html.lamp #acts .btn.two{display:grid;grid-template:auto 1fr auto/minmax(0,1fr);
 .kt{font:700 17px/1 var(--show);text-align:center;padding:5px 0 1px;margin:3px 0 0;border-radius:4px;background:color-mix(in srgb,var(--set) 26%,#fff6dc)}.kt.long{font-size:15px;letter-spacing:-.02em}
 .ke{font:700 14px/1.08 var(--read);text-align:center;padding:3px 1px 1px;text-wrap:balance}.ke:empty{display:none}.ke.lots{font-size:13px;line-height:1}
 .kc:not(.l) .ke{display:none}.kc.s .kt,.kc.s .ks{display:none}.kc.s .kf{padding:3px}.kc.s .kn{min-width:28px;height:30px;font-size:25px!important}
-@media(min-width:900px){.kc.l .kn{min-width:58px;height:60px;font-size:50px!important}.kc.l .kt{font-size:25px}.kc.l .ke{font-size:18px}.kc.l .ks{width:30px;height:30px;font-size:20px}.kf{padding:6px}}
+@media(min-width:900px){.kc.xl .kn{min-width:58px;height:60px;font-size:50px!important}.kc.xl .kt{font-size:25px}.kc.xl .ke{font-size:18px}.kc.xl .ks{width:30px;height:30px;font-size:20px}.kf{padding:6px}}
 .kc.st .kp .fi{visibility:hidden}.kc.st .kp::after{content:"";position:absolute;left:16%;right:10%;bottom:4%;height:16%;border-radius:50%;background:radial-gradient(#1a0a10b0,#1a0a1000 70%)}
 .fg{position:absolute;left:50%;top:58%;transform-origin:0 0;pointer-events:none}.fg>div{position:absolute;overflow:hidden}.fg img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0}.kc.l .fg{top:54%}
 .kc.st .kn{z-index:2}
@@ -188,3 +188,34 @@ html.lamp .btn.two .ph>i{background:var(--back0) 50%/118% 118%;border:2px solid 
 .lamp .m1 .disc{border-radius:7px 0 10px 0;left:0;top:0;height:26px}
 /* laptop: the question lies beside the mat, the piles stand in a column, cards stay clear of the plan */
 @media(min-width:900px){.lamp [data-scr=match] #main .ask{position:fixed;right:24px;top:96px;width:min(400px,calc(50vw - 350px));max-height:calc(100vh - 330px)!important}.lamp #place .tray{flex-direction:column;gap:20px;--pw:min(120px,12vh);top:112px}.myplan{width:min(200px,13vw)}.lamp .bin{max-width:min(1000px,60vw);grid-template-columns:repeat(auto-fit,minmax(min(150px,16vh),min(170px,18vh)))}.lamp .tile{max-width:min(170px,18vh)}.lamp .table{max-width:min(860px,58vw);margin-left:auto;margin-right:auto}}
+/* I turn my cards: the pile I touch is my deck, with its real back; the card turns on the table itself */
+.lamp .pileb .bk{background:var(--back0) 50%/100% 100%;border:0;border-radius:9px}.lamp .pileb em{background:#fff4d8;color:var(--ink);border-radius:12px;padding:7px 10px 1px;box-shadow:0 2px 3px #0008}.lamp .pileb .bk small{color:#fff4d8;text-shadow:0 1px 2px #000,0 0 5px #000}.lamp :is(.rw .un,.aim .cb){background:var(--back0) 50%/100% 100%!important;border:0!important;text-shadow:0 1px 2px #000}
+.cup.fix>b:empty{display:none}.lamp .tile:has(.bt)>i:not(.bt){display:none}.lamp [data-scr=match] #top,.lamp [data-scr=after] #top{padding-right:12px}
+.lamp .offer{row-gap:13px!important}.lamp .offer .pln{position:absolute;left:50%;bottom:-10px;translate:-50% 0;margin:0;white-space:nowrap;z-index:4;box-shadow:0 1px 3px #0008}
+@media(max-width:899px) and (max-height:600px){.lamp .offer .pln{font-size:13px;line-height:.95;padding:3px 2px 2px;width:100%;white-space:normal;bottom:-22px}.lamp .offer .nm.long{letter-spacing:-.08em;font-size:13px}.lamp #line.long{font-size:15px;line-height:1}.lamp body.turns #deck .fa{display:none}.lamp body.turns #deck .rem p{white-space:nowrap;font-size:14px}.lamp body.turns #deck .rem p b{font-size:15px}.lamp .rw i{height:38px}.lamp .rw .fi{height:27px}}
+.lamp .offer .slab:has(.pln) .fx{padding-bottom:8px}
+@media(max-width:899px) and (max-height:600px){.lamp #line{text-wrap:wrap}.lamp #line.long{font-size:14.5px}.lamp [data-scr=match] #top{min-height:38px;padding:1px 12px 1px 5px}.lamp [data-scr=match] #top .fa{width:32px;height:32px}}
+.lamp .pi .lack{line-height:1.32}html body.lake:not(.turns) #deck .rem{display:none}
+@media(max-width:899px) and (max-height:600px){.lamp #line.long{font-size:14px;letter-spacing:-.02em}}
+/* after the first judge: whole words in the bar, the plan has its name, the cards left are cards, bigger people at the table */
+@media(max-width:899px){.lamp #aim{padding-right:4px}.lamp .at{grid-template-columns:auto minmax(0,1fr);align-items:center;overflow:hidden;gap:2px 6px}.lamp .at .pips{grid-area:1/2;justify-self:end;gap:3px}.lamp .at .pips i{width:8px}.lamp .at .pips{gap:2px}.lamp .at>small{grid-area:2/1/3/3;white-space:normal;font-size:14.5px;line-height:.98;text-wrap:balance}
+.lamp [data-scr=match] #app{--pl:0}}
+@media(max-width:899px) and (min-height:601px){.lamp [data-scr=match] #top .fa{width:56px;height:56px;margin:-12px 0 -4px}html body.turns #app #deck .fa{width:52px;height:52px;margin:-12px 0 -2px}}
+.mat .plan>b{position:absolute;left:50%;bottom:1px;translate:-50% 0;white-space:nowrap;font:700 14px/1 var(--read);color:#fff4d8;background:#2a1712;border-radius:7px;padding:3px 5px 2px;z-index:1}@media(max-width:899px){.mat .plan>b{left:-5px;translate:none}}
+.lamp .rw i,.lamp .rem.on .ok{background:linear-gradient(160deg,#fff8e4,#f3e0b6);border-radius:5px;box-shadow:inset 0 0 0 1px #b2935c,1px 2px 3px #0a050880;opacity:1;overflow:hidden}.lamp .rem.on .rw i:not(.ok){filter:brightness(.66) saturate(.6)}.lamp .rem.on .ok{box-shadow:0 0 0 2.5px #3c7a1c}.lamp .rw .fi{position:absolute;left:0;bottom:1px;height:66%}html body.lamp .rw i>b,.lamp .rw i>b{left:0;right:auto;top:0;bottom:auto;font-size:17px!important;background:#fff8e2;border-radius:5px 0 7px 0;padding:3px 4px 0;z-index:1}
+.lamp .pileb .bk small{display:none}.lamp .offer{padding-bottom:14px!important}
+.lamp [data-scr=after] .mat :is(.deck,.home,.plan){display:none}
+@media(max-width:899px) and (min-height:700px){.lamp .pi.on .fx:not(:has(b:not(.star))){display:none}.lamp #main>.pi{min-height:88px}}
+@media(max-width:899px){.ttl .cup{display:none}.ttl .fan{top:-34px}.ttl .kc{width:88px;height:123px;left:-44px}.lamp .ttl .kc .kt{display:none}.ttl .kc .kn{height:30px;min-width:28px;font-size:24px!important}.ttl .deck{left:7vw;top:-14px}}
+@media(min-width:900px){.lamp .rw i{flex:0 1 46px;height:58px}.lamp [data-scr=match] #main .ask{top:250px}.lamp body[data-scr=match].turns #acts{align-items:end}}
+@media(max-width:899px) and (max-height:600px){html body.lamp .at>b,html.lamp body .at>b{font-size:16px;letter-spacing:-.02em}.lamp .at .pips i{width:6px}.lamp .at>small{font-size:14px}.lamp .offer .nm.long{letter-spacing:-.09em;font-size:12.5px}}
+.lamp #tally{top:var(--ty)!important}
+@media(max-width:899px){html.lamp body .at>b{font-size:17px;letter-spacing:-.02em}.ttl .fan{top:-44px}}
+@media(min-width:900px){.lamp [data-scr=match].turns #line,.lamp [data-scr=match].turns #line.open{font-size:25px}.ttl .fan{top:-120px}}
+@media(min-width:900px) and (max-width:1500px){.lamp [data-scr=match] #main .ask{top:170px;max-height:calc(100vh - 350px)!important}}
+.lamp .nostrip #tally{display:none}.lamp .lack b{white-space:nowrap}
+@media(min-width:900px) and (max-height:850px){.deck>b{font-size:26px;min-width:36px}.plt{font-size:19px;padding:5px 10px 3px}.home i,.mat .cup>b{font-size:16px}}
+/* numbers and names keep their own letters, also under the shared menu styles */
+html body :is(.deck>b,.kn,.kt,.stack>b,.pileb em,.mf b,.at>b,.tly b,.rem p b,.rw b,.own,.lack b,.end .now b,.cp,.pcard b){font-family:var(--show)!important}
+.lamp [data-scr=after] .mat .cup>b{display:none}
+@media(max-width:899px){.lamp [data-scr=after] .mat .cup{display:none}html body.turns #app #deck .fa{margin:-14px 0 3px}}
