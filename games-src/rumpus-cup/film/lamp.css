@@ -218,3 +218,4 @@ html.lamp .btn.two .ph>i{background:var(--back0) 50%/118% 118%;border:2px solid 
 /* numbers and names keep their own letters, also under the shared menu styles */
 html body :is(.deck>b,.kn,.kt,.stack>b,.pileb em,.mf b,.at>b,.tly b,.rem p b,.rw b,.own,.lack b,.end .now b,.cp,.pcard b){font-family:var(--show)!important}
 .lamp [data-scr=after] .mat .cup>b{display:none}
+@media(max-width:899px){.lamp [data-scr=after] .mat .cup{display:none}html body.turns #app #deck .fa{margin:-14px 0 3px}}
