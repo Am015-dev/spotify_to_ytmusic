@@ -10,6 +10,8 @@
 @media (max-width:899px),(orientation:portrait){.pdj-new{height:84px}.gxj-who.res .gxj-marks svg{width:44px;height:37px}}
 .gxs-root{--gxs-room:#1b0e08;--gxs-paper:#fff6df;--gxs-ink:#3a1a08;--gxs-go:#b5321c;--gxs-mark:#b5321c;--gxs-mark-off:#e3cfa3;--gxs-sky:#2c1409;--gxs-font:'Alegreya Sans',sans-serif;--gxs-round:16px}
 .gxs-bg img{object-position:50% 100%}.gxs-actor{filter:drop-shadow(0 7px 5px #1a0c0466)}
+.pdj-drop{filter:saturate(2) brightness(1.15) drop-shadow(0 0 1px #5a2600)}.pdj-shade{filter:brightness(0) invert(.94) sepia(.3);opacity:.72}.gxj-stop.done image{filter:saturate(.45) brightness(.8)}   /* beaten rivals step back behind my own egg */
+.pdj-who{filter:brightness(0) sepia(1) saturate(9) brightness(3.2) drop-shadow(0 0 9px #ffcf4a);opacity:.95}.pdj-q{font-family:Lilita,sans-serif;text-anchor:middle;fill:#fff6df;stroke:#6b3a00;stroke-width:5;paint-order:stroke}
 /* the goal at the table */
 #goal{order:3;flex:0 1 auto;margin:0 auto;padding:5px 12px 6px;border-radius:14px;background:#1c1512d9;color:#ffe9c4;font-size:16px;line-height:1.2;text-align:center}#goal b{font-weight:400;color:#ffcf5c}#goal.ok b{color:#a8e06a}
 @media(max-aspect-ratio:5/4){#top:has(#goal:not([hidden])){flex-wrap:wrap}#goal{margin-top:8px}}   /* below the little arrows of the seats */

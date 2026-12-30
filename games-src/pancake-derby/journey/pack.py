@@ -8,7 +8,7 @@ for k in ('tall', 'wide'):   # the day goes along the road: morning, late light 
     if not os.path.exists(f): continue
     a = np.asarray(Image.open(f).convert('RGB'), np.float32) / 255; g = f'{W}/{k}-night.png'; b = np.asarray(Image.open(g).convert('RGB').resize((a.shape[1], a.shape[0])), np.float32) / 255 if os.path.exists(g) else a * .4
     M = J[k]; n = a.shape[0] if k == 'tall' else a.shape[1]; L = M['h'] if k == 'tall' else M['w']; P = M['pad'][1 if k == 'tall' else 0]; t = np.linspace(-P, L + P, n); e2, e3 = M['edge'][1:]; s = lambda q: (lambda v: v * v * (3 - 2 * v))(np.clip(q, 0, 1))
-    way = lambda p, q: s((t - p) / (q - p)); night = way(e3 + (70 if k == 'tall' else -110), e3 - 110 if k == 'tall' else e3 + 130); late = way(e2 + 60 if k == 'tall' else e2 - 60, e3 + (90 if k == 'tall' else -90)) * (1 - night)
+    way = lambda p, q: s((t - p) / (q - p)); night = way(e3 + (150 if k == 'tall' else -260), e3 - 130 if k == 'tall' else e3 + 200); late = way(e2 + 60 if k == 'tall' else e2 - 60, e3 + (90 if k == 'tall' else -90)) * (1 - night)
     ax = (slice(None), None, None) if k == 'tall' else (None, slice(None), None); o = a * (1 - late[ax] * (1 - np.float32((1.02, .84, .66)))); o = o * (1 - night[ax]) + b * night[ax]; sv(Image.fromarray((np.clip(o, 0, 1) * 255).astype(np.uint8)), 'map-' + k, 80)
 for f in glob.glob(W + '/stage-*.png'): sv(Image.open(f).convert('RGB'), os.path.basename(f)[:-4], 80)
 for f in glob.glob(W + '/dish-*.png') + glob.glob(W + '/thing-*.png'):

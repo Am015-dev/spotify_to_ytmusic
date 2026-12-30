@@ -2,13 +2,13 @@
 const GAME = (() => {
   const $ = s => document.querySelector(s), E = CREngine, KEY = 'crumb-robbery', Q = new URLSearchParams(location.search), FAST = +Q.get('rate') || 1;
   const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, write = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
-  const prefs = Object.assign({ seats: 4, level: 'normal', who: 'quickpaw', expert: false, sound: true, pace: 1, first: 0, two: false, back: 0, x2: false, box: 'x3' }, read(KEY + '-prefs')), keep = () => { write(KEY + '-prefs', prefs); LOOP.rate = prefs.pace * FAST; document.body.style.setProperty('--rate', LOOP.rate); SND.set(prefs.sound); };
+  const prefs = Object.assign({ seats: 4, level: 'normal', who: 'quickpaw', expert: false, sound: true, pace: 1, first: 0, two: false, back: 0, x2: true, x2s: false, box: 'x3' }, read(KEY + '-prefs')), keep = () => { write(KEY + '-prefs', prefs); LOOP.rate = prefs.pace * FAST; document.body.style.setProperty('--rate', LOOP.rate); SND.set(prefs.sound); };
   const S = { G: null, V: null, view: null, mode: 'title', gen: 0, doer: null, sel: null, turn: null, asking: null, first: null, undo: null, level: 'normal', faults: [], log: [], kept: new Set() }, ORDER = ['grab', 'dash', 'climb', 'pop', 'shove', 'whistle'];
   const SEATS = CR_SEATS;   // build.py: the numbers of seats whose train has its pictures
-  if (!SEATS.includes(prefs.seats)) prefs.seats = 4;
+  if (!SEATS.includes(prefs.seats) && prefs.seats !== 7) prefs.seats = 4;
   const human = s => s === 0 && !S.auto, G = () => S.G, mineB = i => S.G.b[i].seat === 0, wait = ms => LOOP.wait(ms), GONE = { gone: 1 };
-  const save = () => write(KEY + '-save', S.G && S.G.phase !== 'over' ? { G: { ...S.G, ev: [] }, first: S.first, level: S.level } : null), saved = () => { const s = read(KEY + '-save'); return s && s.G && s.G.v === 1 && s.G.b && (X2.st(s.G) ? x2ok(s.G.seats - 1) : SEATS.includes(s.G.seats)) ? s : null; };
-  const x2ok = n => CR_LONG.includes(n > 4 ? 6 : 5), X2SEATS = [2, 3, 4, 5, 6, 7].filter(x2ok);   // the second extra box: its train is one car longer (the lock-up)
+  const save = () => write(KEY + '-save', S.G && S.G.phase !== 'over' ? { G: { ...S.G, ev: [] }, first: S.first, level: S.level } : null), saved = () => { const s = read(KEY + '-save'); return s && s.G && s.G.v === 1 && s.G.b && (X2.st(s.G) ? x2ok(s.G.seats - 1) : SEATS.concat(SEVEN).includes(s.G.seats)) ? s : null; };
+  const x2ok = n => CR_LONG.includes(n > 4 ? 6 : 5), X2SEATS = [2, 3, 4, 5, 6, 7].filter(x2ok), SEVEN = CR_LONG.includes(6) ? [7] : [];   // the second extra box: its train is one car longer (the lock-up)
 
   /* ---- the line, the labels ---- */
   function say(t, ask, who) { if (!t) return; const l = $('#line'); $('#say').innerHTML = (who === undefined ? '' : `<img alt="" src="${ART.src(S.V.b[who].who, 'stand')}">`) + `<span>${t}</span>` + (S.mode === 'run' && !ask && t.trim() ? '<button type="button" id="fast" aria-label="Faster until my next card">▸▸</button>' : ''); l.className = ask ? 'ask' : ''; l.style.setProperty('--c', who === undefined ? '' : ART.COL[S.V.b[who].who]); if (S.log[S.log.length - 1] !== t) S.log.push(t); }
@@ -184,9 +184,9 @@ const GAME = (() => {
   }
   function open(G, o) { LOOP.clear(); S.gen++; Object.assign(S, { G, ended: false, undo: null, doer: null, first: o.first || null, level: o.level, turn: null, asking: null, sel: null, faults: [], log: [], mode: G.phase === 'run' ? 'run' : 'plan' }); S.top = S.mark = 0; S.caught = {}; S.cuts = []; S.had = SHOW.from(G).b[0].sum; G.ev = G.ev || []; S.V = SHOW.from(G); if (G.phase === 'plan' && G.ev.some(e => e.e === 'round')) S.V.stack = []; for (const r of E.T.raccoons) SAY.NAME[r.id] = r.name; for (const b of G.b) if (b.npc) SAY.NAME[b.who] = E.BOX[b.npc].name; SAY.set(S.V, i => mineB(i) && !G.duel); OOPS.start(S.V, i => mineB(i) && !G.duel); $('#marks').innerHTML = $('#marks').className = ''; S.view.after = null; S.view.hush(); S.built = S.shown = ''; S.view.now(-1); say(' '); all(); layout(); all(); play(); }
   function start(o = {}) {
-    if (o.x2 === undefined ? prefs.x2 && !o.seats : o.x2) return startX2(o); if (!E.WHO.includes(prefs.who)) prefs.who = 'quickpaw';
-    const n = o.seats || prefs.seats, seed = o.seed || (Math.random() * 1e9) | 0, others = E.inner.shuffle({ rng: seed }, E.WHO.filter(w => w !== prefs.who)), two = n === 2 || n === 3 && (prefs.two || !CR_SHORT), who = o.who || (two ? pairs(n, others) : [prefs.who, ...others].slice(0, n)), back = two ? [prefs.back, ...others.slice(0, n - 1).map((_, i) => (seed >> i) & 1)] : undefined;
-    const bx = o.first ? '' : o.box ?? (o.level ? '' : prefs.box), boxes = E.BOX[bx] && n < 5 && (two ? 2 * n : n) < 6 ? [bx] : undefined;
+    if (o.x2 === undefined ? prefs.x2 && X2SEATS.length && !o.seats : o.x2) return startX2(o); const extra = !o.seats && prefs.x2s, ALL = extra ? [...E.WHO, 'skitter'] : E.WHO; if (!ALL.includes(prefs.who)) prefs.who = 'quickpaw'; if (extra) o = { ...o, fix: { ...o.fix, boxes: ['x2s'] } }; else if (prefs.seats > 6) prefs.seats = 6;
+    const n = o.seats || prefs.seats, seed = o.seed || (Math.random() * 1e9) | 0, others = E.inner.shuffle({ rng: seed }, ALL.filter(w => w !== prefs.who)), two = n === 2 || n === 3 && (prefs.two || !CR_SHORT), who = o.who || (two ? pairs(n, others) : [prefs.who, ...others].slice(0, n)), back = two ? [prefs.back, ...others.slice(0, n - 1).map((_, i) => (seed >> i) & 1)] : undefined;
+    const bx = o.first || extra ? '' : o.box ?? (o.level ? '' : prefs.box), boxes = E.BOX[bx] && n < 5 && (two ? 2 * n : n) < 6 ? [bx] : undefined;
     open(E.newGame({ boxes, seats: n, seed, two, long: n === 2 && !CR_SHORT, who, back, expert: prefs.expert, ...o.fix }), { first: o.first, level: o.level || prefs.level }); save();
   }
   function startX2(o) {   // seats: raccoons at the table; the Inspector is one more, played by me or by the game
@@ -202,5 +202,5 @@ const GAME = (() => {
   $('#line').addEventListener('click', e => { if (e.target.id === 'fast') { S.fast = true; LOOP.hurry = 5; e.target.classList.add('on'); } });
   $('#hand').addEventListener('pointerdown', () => { if (!S.turn && !S.asking) LOOP.hurry = 5; });
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (!S.view) return; layout(); if (S.mode !== 'title') { all(); if (S.asking) S.asking.draw(); } }, 180); });
-  return { S, SEATS, X2SEATS, save, prefs, keep, open, start, resume, saved, title, setView, redraw, layout, all, say, E, $ };
+  return { S, SEATS, X2SEATS, SEVEN, save, prefs, keep, open, start, resume, saved, title, setView, redraw, layout, all, say, E, $ };
 })();
