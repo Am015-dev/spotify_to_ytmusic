@@ -164,9 +164,9 @@
     "photo": false,
     "places": false,
     "noise": {
-     "easy": 14,
-     "medium": 6.6,
-     "hard": 4.3
+     "easy": 13.7,
+     "medium": 6,
+     "hard": 3.7
     }
    },
    "twist": null,
@@ -207,8 +207,8 @@
     "setup": {
      "noise": {
       "easy": 14,
-      "medium": 14,
-      "hard": 6.6
+      "medium": 13.7,
+      "hard": 6
      }
     },
     "maxStars": 2,
@@ -570,7 +570,7 @@
     "photo": false,
     "places": false,
     "noise": {
-     "easy": 4.3,
+     "easy": 4.7,
      "medium": 3.3,
      "hard": 2.6
     }
@@ -611,8 +611,8 @@
     "twist": null,
     "setup": {
      "noise": {
-      "easy": 7.9,
-      "medium": 4.3,
+      "easy": 8.5,
+      "medium": 4.7,
       "hard": 3.3
      }
     },
@@ -978,32 +978,32 @@
     "photo": true,
     "places": false,
     "noise": {
-     "easy": 14,
-     "medium": 9.4,
-     "hard": 3.7
+     "easy": 5.3,
+     "medium": 3.5,
+     "hard": 2.3
     }
    },
    "twist": null,
    "goal": {
     "type": "custom",
-    "text": "Earn 2 coins with the camera, and be 1st or 2nd.",
+    "text": "Take one photo that pays, and be 1st or 2nd.",
     "top": 2,
-    "cam": 2
+    "cam": 1
    },
    "hints": false,
    "stars": [
     {
-     "text": "Earn 2 coins with the camera, and be 1st or 2nd.",
+     "text": "Take one photo that pays, and be 1st or 2nd.",
      "test": {
       "k": "won"
      }
     },
     {
-     "text": "4 coins from the camera",
+     "text": "3 coins from the camera",
      "test": {
       "k": "cam",
       "op": ">=",
-      "v": 4
+      "v": 3
      }
     },
     {
@@ -1020,9 +1020,9 @@
     "twist": null,
     "setup": {
      "noise": {
-      "easy": 14,
-      "medium": 14,
-      "hard": 9.4
+      "easy": 9.5,
+      "medium": 5.3,
+      "hard": 3.5
      }
     },
     "maxStars": 2,
@@ -1059,7 +1059,7 @@
     "photo": false,
     "places": true,
     "noise": {
-     "easy": 5.2,
+     "easy": 4.9,
      "medium": 3.2,
      "hard": 2
     }
@@ -1100,8 +1100,8 @@
     "twist": null,
     "setup": {
      "noise": {
-      "easy": 9.3,
-      "medium": 5.2,
+      "easy": 8.8,
+      "medium": 4.9,
       "hard": 3.2
      }
     },
@@ -1630,9 +1630,9 @@
     "photo": true,
     "places": true,
     "noise": {
-     "easy": 2.6,
-     "medium": 1.8,
-     "hard": 1
+     "easy": 2.5,
+     "medium": 1.6,
+     "hard": 0.8
     },
     "habit": "copy"
    },
@@ -1672,9 +1672,9 @@
     "twist": null,
     "setup": {
      "noise": {
-      "easy": 5.2,
-      "medium": 2.6,
-      "hard": 1.8
+      "easy": 5,
+      "medium": 2.5,
+      "hard": 1.6
      }
     },
     "maxStars": 2,
