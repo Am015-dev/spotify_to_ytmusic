@@ -91,7 +91,7 @@
  "pancake-derby": [
   {"said": "search for expansions", "date": "30 Dec", "state": "gone", "proof": "sources 30 Dec, NOT online yet: two extra boxes built; not built: longer track, 9 and 10 seats, a stray promo"},
   {"said": "make sure all rules apply correctly", "date": "30 Dec", "state": "gone", "proof": "sources 30 Dec, NOT online yet: 86 rule tests, every paragraph of the 2018 book compared; engine agreed, a forgiven debt was not said on the screen"},
-  {"said": "I see no journey with difficulty increase gradually", "date": "30 Dec", "state": "open", "proof": ""}
+  {"said": "I see no journey with difficulty increase gradually", "date": "30 Dec", "state": "gone", "proof": "sources 30 Dec 15:22, NOT online: 20 races, 4 bosses, difficulty table by simulation (JOURNEY.md), 83 of 83 scene tests on four sizes; look 7, 5, 6, 6 of 10 by the second judge"}
  ],
  "dome-sweet-dome": [
   {"said": "Very bad not readable at all (end screen on his phone)", "date": "30 Dec", "state": "gone", "proof": "sources 30 Dec 12:44, NOT online yet: qa/readable.cjs 238 faults online, 0 now, worst contrast on the end board 3.5 before, 8.9 now; doubled letters: both suspected causes removed, his phone must confirm"}
