@@ -172,3 +172,10 @@ body:has(#win:not([hidden])) #dock{visibility:hidden}
 [data-fin] #seats .tok s,[data-fin="1"] #dock{visibility:hidden}#dock .rule{line-height:1.15;font-size:15px}
 .champ{position:absolute;left:50%;top:66%;transform:translateX(-50%);width:max-content;max-width:92vw;display:grid;justify-items:center;padding:8px 22px 12px;border-radius:18px;background:#171412e6;color:#fff3da;font-size:30px;text-align:center;box-shadow:0 0 0 3px #ffcf4a,0 10px 26px #000a;animation:champ .5s both cubic-bezier(.2,1.5,.5,1)}.champ .f{width:120px;height:120px;margin-top:-54px}.champ b{font-weight:400}.champ small{font-size:18px;color:#ffcf8a}@keyframes champ{from{opacity:0;transform:translateX(-50%) scale(.4)}}
 @media(max-height:560px){.champ{top:45%}.champ .f{width:80px;height:80px;margin-top:-40px}}
+
+/* the two extra boxes */
+#gxBoxes{--bx-bg:#fff6df;--bx-ink:#4a1f08;--bx-soft:#7a4a26;--bx-line:#e3cfa3;--bx-acc:#c4200f;--bx-accink:#fff;--bx-head:#c4200f;--bx-headink:#fff;--bx-font:'Alegreya Sans',sans-serif;--bx-sheet:#fffaf0;--bx-off:#b9a684;--bx-hover:#f3e2bd;--bx-link:#0f716d;--bx-pic:#f3e2bd;--bx-rule:#e3cfa3}
+#gxBoxes .f{width:56px;height:56px}
+#camx{position:absolute;transform:translate(-50%,-50%);pointer-events:none;display:grid;justify-items:center;z-index:3}#camx .f{width:38px;height:34px;filter:drop-shadow(0 2px 3px #000)}#camx .who,#camx>i{width:18px;height:18px;margin-top:-6px;font-size:0}#camx .who img{width:100%;height:100%}
+body[data-scr=title] #camx{display:none}
+#dock #row2.tight{gap:4px}#dock #row2.tight .ln{font-size:14px;padding:0 2px}#dock #row2.tight .ln small{display:none}
