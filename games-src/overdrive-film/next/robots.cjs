@@ -27,6 +27,7 @@ const BOT = `(()=>{composer.render=()=>{};emit=()=>{};burst=()=>{};debris=()=>{}
    const cv=window.__cut&&window.__cutV?__cutV(s):0;if(cv){vb=Math.min(vb,cv);if(!s.hbDir)sl=0}brk=v>vb+(brk?-1:2)?1:0;if(cv&&brk&&!s.hbDir)dir=0;/* straight on the brake, or it is a slide */
    if(P.slide&&FILM.rd&&!cv){const ka=kAt(TD,at+v*.4);if(Math.abs(ka)<1/300)bendOn=0;if(!sl&&dir&&Math.sign(ka)===dir&&Math.abs(ka)>(P.ka||1/125)&&v>22&&!s.hbDir&&!TOUCH.brake&&(bendOn!==1?(bendOn=1,bendDo=dice()<P.slide):bendDo))sl=dir,slT=0;if(sl){slT+=dt;brk=1;{const q=(kAt(TD,at+v*.2)*v+(des-bp)*2.2)*sl*Math.max(1,v)/FILM.rd.grip(s);dir=s.hbDir!==sl||q>1.2?sl:q<.5?-sl:0}if((Math.abs(kAt(TD,at+v*.35))<1/260&&slT>.35)||Math.sign(kAt(TD,at+v*.4))===-sl||slT>.12&&s.hbDir!==sl||slT>4){sl=0;brk=0}}}
    bst=!brk&&km<.0045&&s.bm>(FILM.rd?33:bst?2:P.boost<1?45:22)&&t>2&&(bst||dice()<P.boost*.2)?1:0;if(FILM.rd)bst=bst&&!s.nitro&&!TOUCH.boost?1:0;
+   /* in the air: BOOST at the top. The slower he is, the further beside it */ if(s.air&&FILM.trick&&!s.air.trick){if(s.air.bt==null)s.air.bt=(dice()*2-1)*P.r*.9;bst=s.air.vy/s.air.j.g<s.air.bt&&!TOUCH.boost?1:0}
    press(dir,brk,bst)}};
  window.__robot=(track,who,seed,rate)=>{__seed(seed);menuTab='quick';menuTrack=track;T=0;acc=0;startRace();state='race';cdT=0;CC=null;slowmo=0;SP_S.on=false;for(const k in K)K[k]=0;
   const ai=ships.filter(s=>s!==pl),bot=__bot(who,rate,seed),M={walls:0,wallT:0,brakes:0,lift:0,boosts:0,slides:0,help:0,dead:0},st0=pl.stats;let nw=0,nb=0,ns=0,n=0,fin=0;

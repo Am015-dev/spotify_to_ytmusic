@@ -5,7 +5,7 @@ const T = fs.mkdtempSync(path.join(os.tmpdir(), 'cr-')), out = process.argv[2], 
 cp.execFileSync('python3', ['build.py', path.join(T, 'crumb-robbery')], { cwd: G, stdio: 'ignore' });
 const page_ = path.join(T, 'crumb-robbery/index.html'), h = fs.readFileSync(page_, 'utf8'), i = h.indexOf('<script', h.indexOf('<body')), esc = f => fs.readFileSync(f, 'utf8').replace(/<\/script/g, '<\\/script');
 fs.writeFileSync(page_, h.slice(0, i) + '<script>\n' + esc(S + '/shell/gx-scenario.js') + '\n' + esc(G + '/src/scn.js') + '\n</script>\n' + h.slice(i));
-const ids = [...fs.readFileSync(G + '/src/scn.js', 'utf8').matchAll(/'(learn-[a-z]+)'/g)].map(m => m[1]).concat('learn-change1', 'learn-change2', 'learn-change3').filter((x, j, a) => x !== 'learn-change' && a.indexOf(x) === j);
+const ids = [...fs.readFileSync(G + '/src/scn.js', 'utf8').matchAll(/'(learn-[a-z]+)'/g)].map(m => m[1]).concat('learn-change1', 'learn-change2', 'learn-change3').filter((x, j, a) => x !== 'learn-change' && a.indexOf(x) === j && (!process.env.ONLY || process.env.ONLY.split(',').includes(x)));
 const srv = http.createServer((q, r) => { let f = path.join(T, decodeURIComponent(q.url.split('?')[0])); if (f.endsWith('/')) f += 'index.html'; fs.readFile(f, (e, d) => { r.writeHead(e ? 404 : 200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }); r.end(d); }); });
 budget(600000, 'tutorial scenes');
 srv.listen(0, async () => {

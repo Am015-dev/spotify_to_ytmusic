@@ -1,4 +1,4 @@
-# HANDOFF 30 Dec 2026, 13:33 UTC (one page; at 150k tokens the coordinator renews it and a fresh chat goes on). Older: ../knowledge/archive/HANDOFF-29DEC.md
+# HANDOFF 30 Dec 2026, 14:21 UTC (one page; at 150k tokens the coordinator renews it and a fresh chat goes on). Older: ../knowledge/archive/HANDOFF-29DEC.md
 
 ## Start (new coordinator, in this order, nothing more)
 1. This page. 2. CLAUDE.md. 3. `PLAYBOOK-MISTAKES.md`: THE FOUR LAWS, ALL of THE MISTAKES, BEFORE I ANSWER, THE GATES, chapter 6 (owner, 30 Dec: "You must always read the playbook"); before a brief the chapter of its subject. 4. `python3 scripts/style-gate.py <game>` for the games at work. Do not read old briefs, reports or this page's archive.
@@ -25,12 +25,13 @@ Then one short message to the owner: you have taken over, what is online, what w
 - Table games: `scripts/publish-cloud.sh <slug>` (after his yes), about 6 minutes each, one after the other.
 - Pictures taken from a file show the ship black; players do not see that. Use http.
 
-## State, 30 Dec 13:33 UTC
+## State, 30 Dec 14:21 UTC
 - **Numbers from the owner today:** 12:28 "Ignore the costs I have limit of 54% usage so go on" (no price questions for the jobs below; the meter cannot be seen from here), 12:28 "Use max 50 workers" (above every "3" on this page and in 6.16), 12:27 "You must always read the playbook", 12:29 "wtf playing the game ?" (playbook 6.17, `knowledge/testing.md`: no game is played through on the page).
-- **Running** (list_sessions mine=true; tags crumb, pancake, overdrive, nightrun; briefs in `orch/briefs/`): crumb-boxes-small (since 13:19), crumb-cars (13:19), crumb-journey (13:17), crumb-tutorial-2 (13:07), pancake-journey (12:55, rules and map pushed, renders pictures in the background: "idle" is not finished), overdrive-fun-3 (13:19), nightrun-foes-4 (12:33).
-- **Next steps, fixed already:** both big boxes of Crumb Robbery (`crumb-box-big.md`, x1 and x2, Opus) were started at 13:34. Foes-4 in: split `nightrun/film/avenue-game.js` (at its size limit), one combined build with `orch/check/round.sh`, a judge, then his yes. No new look round for Nightrun by ourselves. Every finished worker: files on the branch, `playbook-check.py` on the report, `styles/faults.json` (only the coordinator writes it), archive.
+- **Taken over 13:33 by a fresh coordinator; state 14:21.** Collected and archived: nightrun-foes-4 (NOT passed, two judges no), crumb-boxes-small (x3 in, x4 to x8 not), crumb x2 (in, 6 round cards not public and off, not judged).
+- **Running** (tags crumb, pancake, overdrive): crumb-tutorial-2, crumb-journey, crumb-cars (report in, last scenes run), crumb x1, crumb-boxes-small-2 (x4, x5, since 14:09), crumb-boxes-small-3 (x7, x8, x6, since 14:09), pancake-journey (468k tokens, final pictures in, button off).
+- **Next steps, fixed already:** Nightrun: avenue-game.js is split (14:02), trial build made (stage 13 5 of 8, foot red: a foe covers another 9 %, limit 5); blind judge 14:23: new flight clearly better (5 to 6 against 3 to 4), neither good enough; robot 115 of 120 against 118 online, so it stays off. Repair list: one-step flip from nose to belly, hanging boss, stages 1, 8, 13, overlap on stage 1. A fifth job only on his word. Crumb Robbery: when all boxes are in, ONE run over all scenes together, one judge, then his yes. `orch/check/dr.cjs` misses its file dr.js (never committed): part of the Overdrive check does not run. Every finished worker: files on the branch, `playbook-check.py` on the report, `styles/faults.json` (only the coordinator writes it), archive.
 - **Better than online, wait for his yes** (asked 12:45, 12:58, 13:08; then `scripts/publish-cloud.sh`, one after the other, about 6 minutes each): dome-sweet-dome, eternal-decks, stitchwise, wildhaven (its two films again afterwards), crown-city-smash, vale-of-banners, hoardbreakers, gloamwar, perch-and-plume, twin-thrones, wickdeep, nebula-aces; since 13:25 rumpus-cup (needs `rumpus-cup/media/tb-*.webp`; laws green, a stranger 10 of 10: write `right` into laws.json). Pancake: rules and 2 boxes in, publish with its journey; law 4 wants `offered` true or false on the box with two more seats.
-- **Not passed, stopped:** Nightrun on foot, four jobs, last marks punch 5, struck man 5, shield man 4, turn 5 (new way off, `?clip=1`). Nightrun one world: shots repaired, look 5. Overdrive: judge 4 to 5, fun-3 runs.
+- **Not passed, stopped:** Nightrun on foot, four jobs, last marks punch 5, struck man 5, shield man 4, turn 5 (new way off, `?clip=1`). Nightrun one world: shots repaired, look 5. Overdrive fun-3 (14:23): 2 of 6 points done, no judge asked, better by numbers; archived, a fourth job only on his word (open list: `overdrive-film/next/proof/fun-3/REPORT.md`).
 - Tools to repair when there is time: `xw/sweep.js` and others in build-all that play whole battles on the page (against 6.17); `build-all.py --out` still copies pictures into `games/` (seen 13:25 on rumpus-cup).
 - Money today by `cost_usd`: finished workers about 95 dollars; the coordinator's own is not shown to him.
 - Live before today's work: Nightrun of 30 Dec 12:16 (way back `git checkout fed0ee49 -- games/mainhattan-nightrun`), Redline with engine sound 11:43, Overdrive 29 Dec 12:03.
@@ -38,7 +39,9 @@ Then one short message to the owner: you have taken over, what is online, what w
 ## Waiting for the owner's word
 1. Publish the thirteen better games?
 2. Rumpus: may the bet before a match win one fan? It would be a rule of ours, with a switch to turn it off. Without it both judges call the bet empty (recommended: yes).
-3. Nightrun on foot: leave it, or allow bought or self recorded movements? Free recordings have no turn and no blow with a struck man.
+3. Nightrun flight: a fifth job for the four faults of the repair list? (recommended: yes)
+Overdrive: a next job on the open list of fun-3, with a judge? (recommended: yes)
+      Nightrun on foot: leave it, or allow bought or self recorded movements? Free recordings have no turn and no blow with a struck man.
 4. Dome: are the doubled letters gone on his iPhone after publishing? Does leaving Nightrun still freeze his laptop?
 5. Nebula Aces: a bump between ships is never taken back; the repair changes the balance of every battle.
 
