@@ -85,5 +85,23 @@ body[data-mode=title] #desk:before{display:none}body[data-mode=title] #top,body[
 @media(min-width:900px) and (min-height:721px){#order i{flex-basis:25px;height:27px}#order .mine{flex-basis:32px;height:44px}}
 .hits{position:absolute;left:5px;top:5px;display:flex;flex-direction:column;gap:2px;z-index:1}.card .hits img{position:static;transform:none;width:23px;height:23px;margin:0;border-radius:50%;background:var(--c);box-shadow:0 0 0 1.5px #fff3d6;mix-blend-mode:normal;filter:none;object-fit:cover}.hits i{font-style:normal;font-size:12px;line-height:1;padding:3px 5px;border-radius:7px;background:#2a2030;color:#fff3d6}@media(min-width:900px){.card .hits img{width:32px;height:32px}.hits i{font-size:15px}}   /* whom Pop and Shove would hit now */
 @media(min-width:900px){body{--k:clamp(104px,13.5vh,170px)}#desk{gap:4px;padding-top:30px}}   /* laptop: the train gets the room, not the planks */
+
+/* box x1 */
+.seat .pic{position:relative}.seat .guest{position:absolute;right:-9px;bottom:-5px;width:auto;height:62%;border:0;background:none;border-radius:0;filter:drop-shadow(0 1px 2px #000)}
+#hand.picks.x1 .pick{display:flex;flex-direction:column;align-items:center;justify-content:flex-start}#hand.picks .pick img[src*=x1_]{height:60px;width:auto}#hand.picks.x1 .pick span b{display:block;color:#8a1626}#hand.picks.x1 .pick{padding:3px 5px;font-size:15.5px;line-height:1.05}@media(max-height:720px){#hand.picks.x1 .pick img{height:34px!important}#hand.picks.x1 .pick{font-size:13.5px}#hand.picks.x1 small{font-size:12px!important}}#hand.picks.x1 .pick img{height:52px;width:auto;object-fit:contain}#hand.picks.x1 small{display:block;font-size:12.5px;line-height:1.15;margin-top:2px}
+#foot .drink{display:inline-flex;align-items:center;gap:5px}#foot .drink svg{width:22px;height:22px}
+.drink,.drink~.quiet{font-size:15px;white-space:nowrap}
+@media(max-height:720px){#hand.picks.x1 .pick{height:calc(var(--h) + 20px);margin-bottom:-26px;align-self:flex-start}}
+.row img[src*=x1_],.row img[src*=guest_],.row img[src*=loot_]{height:52px;width:auto;object-fit:contain;justify-self:center}
 /* the second extra box */
 .seat .pic{position:relative}.seat .pic .pal{position:absolute;right:-7px;bottom:-5px;width:52%;height:52%;border-radius:50%;background:#d9c294;box-shadow:0 0 0 1.5px #2a1a12}.pick small{display:block;font-size:13px;line-height:1.1;margin-top:2px}.pick{min-width:56px}#hand.picks:has(.pick:nth-child(5)){gap:5px}#hand.picks:has(.pick:nth-child(5)) .pick{flex:1 1 0;padding:4px 2px;font-size:15px}.pick>img+img{margin-top:-26px}.row b.yes{color:#2f7a2c}.row b.nay{color:#a8324a}
+@container(max-width:52px){.hits{left:2px}.hits i{padding:3px 2px;font-size:11px;letter-spacing:-.2px}}
+#hand.picks.own .pick{font-size:15px;padding:4px 2px;overflow:hidden}#hand.picks.own .pick img{width:min(58px,46%);margin:0 0 2px}#hand.picks.own .pick img.loot{width:44px}@media(min-width:900px){#hand.picks.own .pick{font-size:19px}}
+@media(max-width:899px) and (max-height:720px){#hand.picks.own .pick{font-size:14px;line-height:1}#hand.picks.own .pick img{width:32px;margin:0}#hand.picks.own .pick small{font-size:12px;line-height:1;margin-top:1px}}
+/* five and six seats: no room for "or more", so a plus says that bags are hidden */
+.many .seat b:has(.more)::after{content:'+'}
+@media(min-width:900px){.card:has(.hits>i) em{top:34px}}
+#hand .card.tip{box-shadow:inset 0 0 0 4px #ffd24a,inset 0 0 0 5px var(--c),0 0 0 3px #ffd24a,0 8px 12px #0c102699;animation:tip .7s infinite alternate}@keyframes tip{to{box-shadow:inset 0 0 0 4px #ffd24a,inset 0 0 0 5px var(--c),0 0 0 6px #ffd24a,0 8px 12px #0c102699}}   /* the lit card is lit at every moment */
+#line[data-learn]:before{content:attr(data-learn);white-space:pre;position:absolute;left:0;top:50%;transform:translateY(-50%);width:54px;text-align:center;font-size:12px;line-height:1.15;color:#2a2030;background:#fff3d6;border-radius:6px;padding:3px 0;text-shadow:none}#line[data-learn] #say{padding:0 4px 0 60px}   /* the lesson's mark, beside the line in every turn of it */
+.note{position:absolute;max-width:200px;font-size:14px;line-height:1.15;text-align:center;padding:5px 8px 6px;border-radius:7px;background:#fff3d6;color:#2a2030;border:2px solid #a8324a;box-shadow:0 3px 8px #0c1026aa}@media(min-width:900px){.note{font-size:19px;max-width:300px}#line[data-learn]:before{font-size:15px;width:70px}#line[data-learn] #say{padding-left:78px}}#marks.asking .note{display:none}
+@media(max-width:899px) and (max-height:640px){#say{font-size:16px;line-height:1.05}}

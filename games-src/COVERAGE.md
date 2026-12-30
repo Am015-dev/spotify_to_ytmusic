@@ -68,15 +68,16 @@ Things and rules: how many are in with the published number and function. A box 
 | cauldron-fair | The Hedge Aunts | 17 of 17 | 29 of 29 | 0 | 0 | 0 | 0 | complete |
 | cauldron-fair | The Night Distillers | 9 of 10 | 18 of 18 | 0 | 1 | 0 | 0 | incomplete |
 | clockwork-cadets | The box | 14 of 16 | 48 of 48 | 0 | 0 | 0 | 2 | incomplete |
-| crumb-robbery | The base game | 15 of 15 | 10 of 13 | 3 | 0 | 0 | 0 | incomplete |
-| crumb-robbery | First extra box | 0 of 9 | 0 of 0 | 0 | 0 | 9 | 0 | not started |
-| crumb-robbery | Second extra box | 0 of 16 | 0 of 0 | 0 | 0 | 16 | 0 | not started |
+| crumb-robbery | The base game | 15 of 15 | 13 of 13 | 0 | 0 | 0 | 0 | complete |
+| crumb-robbery | The Midnight Coach | 10 of 12 | 40 of 40 | 0 | 0 | 0 | 2 | incomplete |
+| crumb-robbery | Teams of two (4 or 6 seats), a way to play printed in the rule book of the Midnight Coach | 0 of 0 | 0 of 1 | 0 | 0 | 1 | 0 | not started |
+| crumb-robbery | The Inspector Plays | 14 of 15 | 24 of 25 | 0 | 1 | 0 | 1 | incomplete |
 | crumb-robbery | Velvet, the charmer | 2 of 2 | 10 of 10 | 0 | 0 | 0 | 0 | complete |
 | crumb-robbery | Run by the game: the archer | 0 of 3 | 0 of 1 | 0 | 0 | 4 | 0 | not started |
 | crumb-robbery | Run by the game: the dynamiter | 0 of 3 | 0 of 1 | 0 | 0 | 4 | 0 | not started |
-| crumb-robbery | Run by the game: the gambler | 0 of 5 | 0 of 1 | 0 | 0 | 6 | 0 | not started |
-| crumb-robbery | Run by the game: the hunter of the case | 0 of 2 | 0 of 1 | 0 | 0 | 3 | 0 | not started |
-| crumb-robbery | Run by the game: the outlaw | 0 of 3 | 0 of 1 | 0 | 0 | 4 | 0 | not started |
+| crumb-robbery | Riffle, the gambler | 0 of 5 | 0 of 1 | 0 | 0 | 4 | 2 | not started |
+| crumb-robbery | Moth, the cake hunter | 2 of 2 | 13 of 13 | 0 | 0 | 0 | 0 | complete |
+| crumb-robbery | Bramble, the outlaw | 3 of 3 | 13 of 13 | 0 | 0 | 0 | 0 | complete |
 | crumb-robbery | The second train | 0 of 7 | 0 of 3 | 0 | 0 | 10 | 0 | not started |
 | crumb-robbery | Small promos and the anniversary box | 0 of 1 | 0 of 0 | 0 | 0 | 0 | 1 | not started |
 | dome-sweet-dome | The base game | 10 of 10 | 13 of 13 | 0 | 0 | 0 | 0 | complete |

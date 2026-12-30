@@ -8,6 +8,7 @@ const X2 = (() => {
   Object.assign(SAY.PLAN, { idea: 'Do what the last raccoon did. In the lock-up: get out, or free somebody.', catch: 'A raccoon beside you goes to the cell.' });
   const HIS = { pop: 'Pop one raccoon, or two at once. Every cork has a trick.', dash: 'Run one car along. On a roof, up to three.', climb: 'Go up to the roof, or back inside.' };
   const TRICK = { pop: 'no Pop this round', climb: 'no Climb this round', shove: 'no Shove this round', pal: 'takes a prisoner', sack: 'takes a mail sack', gold: 'the last cork, no trick' };
+  const LENT = { hush: 'Lay hidden', ledger: 'Seven cards', dimple: 'Hard to hit', quickpaw: 'Keep his bag', upshot: 'Pop the roof', kickback: 'Pops push', skitter: 'Climb aslant' };
   const goal = (g, G) => g[0] === '@' ? ['Catch ' + SAY.NAME[g.slice(1)], 'Once is enough.'] : B.GOALS[g];
 
   /* ---- what the table shows ---- */
@@ -35,11 +36,11 @@ const X2 = (() => {
 
   /* ---- my questions: one row of yellow cards ---- */
   const pic = (who, p = 'stand') => `<img alt="" src="${ART.src(who, p)}">`;
-  function ask(html, L) { return new Promise(res => { const h = GAME.$('#hand'); h.className = 'picks'; h.innerHTML = ''; GAME.S.asking = { near: () => false, draw() { } }; L.forEach(([img, t, v]) => { const e = document.createElement('button'); e.type = 'button'; e.className = 'pick'; e.innerHTML = img + `<span>${t}</span>`; e.onclick = () => { GAME.S.asking = null; SND.play('pick'); h.innerHTML = ''; res(v); }; h.append(e); }); GAME.say(html, true, GAME.S.G.ask.b); }); }
+  function ask(html, L) { return new Promise(res => { const h = GAME.$('#hand'), draw = () => { h.className = 'picks own'; h.innerHTML = ''; L.forEach(([img, t, v]) => { const e = document.createElement('button'); e.type = 'button'; e.className = 'pick'; e.innerHTML = img + `<span>${t}</span>`; e.onclick = () => { GAME.S.asking = null; SND.play('pick'); h.innerHTML = ''; res(v); }; h.append(e); }); }; GAME.S.asking = { near: () => false, draw }; draw(); GAME.say(html, true, GAME.S.G.ask.b); }); }   // draw again: a resize or a late picture clears the hand
   async function choose(A) {   // answers with the number of the choice, or with a shorter list for the usual question
     const G = GAME.S.G, V = GAME.S.V, nm = i => SAY.NAME[V.b[i].who], img = i => pic(V.b[i].who), all = A.opts.map((o, i) => ({ o, i })), skip = all.find(q => q.o.skip); let L = all.filter(q => !q.o.skip), v = E.view(G, 0), loot = q => { const T = v.tok[q.o.tok], k = T.k; return [ART.loot(k), `${{ bag: 'Bag', cherry: 'Cherry', tin: 'Cake Tin', sack: 'Mail sack' }[k]} ${T.v || (k === 'sack' ? '?' : '')}`, q.i]; };
     if (A.what === 'cell') return ask('Pick your way out of the cell.', L.map(q => [pic(V.b[A.b].who, q.o.roof ? 'climb' : 'run'), q.o.roof ? 'To the roof' : 'To the corridor', q.i]));
-    if (A.what === 'free') return ask('Pick who you set free.', L.map(q => q.o.pal ? [pic(q.o.pal, 'face'), `${SAY.NAME[q.o.pal]}'s friend<small>${q.o.pal === V.b[A.b].who ? 'Grab two pieces at once' : E.T.raccoons.concat(E.T.extra).find(r => r.id === q.o.pal).text}</small>`, q.i] : [pic(V.b[q.o.free].who, 'stars'), `${nm(q.o.free)}<small>Pays you one piece</small>`, q.i]));
+    if (A.what === 'free') return ask('Pick who you set free.', L.map(q => q.o.pal ? [pic(q.o.pal, 'face'), `${SAY.NAME[q.o.pal]}'s friend<small>${q.o.pal === V.b[A.b].who ? 'Grab two' : LENT[q.o.pal]}</small>`, q.i] : [pic(V.b[q.o.free].who, 'stars'), `${nm(q.o.free)}<small>Pays you</small>`, q.i]));
     if (A.what === 'pay') return ask(`Pick what ${nm(A.to)} gets.`, L.map(loot)); if (A.what === 'second') return ask('Pick a second piece, or stop.', [...L.map(loot), [pic(V.b[A.b].who, 'grab'), 'Enough', skip.i]]);
     if (A.what === 'reflex') return ask('Pick one more plan, or skip.', [...L.map(q => { const C = G.c[q.o.card]; return [ART.face(V.b[C.b].who, C.k), SAY.ACT[C.k].name, q.i]; }), ['', 'Skip', skip.i]]);
     if (skip) { const go = await ask(A.k === 'pop' ? 'Pop now without a card?' : 'Walk now without a card?', [[pic('insp', A.k === 'pop' ? 'cork' : 'run'), SAY.ACT[A.k].name, 1], ['', 'Skip', 0]]); if (!go) return skip.i; }

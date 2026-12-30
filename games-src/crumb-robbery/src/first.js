@@ -17,25 +17,45 @@ const FIRST = (() => {
     const v = await WIN.open(card(F.st + 1, top), { must: 1 }), st = v === 'skip' ? 3 : F.st + 1; Object.assign(F, fresh(st), { seen: F.seen }); GAME.save();
   }
   function see(S, e) { const F = S.first, m = i => i !== undefined && S.G.b[i].seat === 0; if ((e.e === 'pop' || e.e === 'shove') && m(e.b)) F.hits++; if (e.e === 'ticket' && m(e.b)) F.tix++; }
-  function turn(S) {   // what the line says on my turn: at most one new rule, told the first time it matters, with its reason
-    const F = S.first, G = S.G, H = G.p[0].hand.map(c => G.c[c].k), q = G.seq[G.at], b = G.b[0]; F.tip = F.last = ''; F.turns++; help(S);
-    if (F.st > 2) return '';
-    const loot = Object.entries(S.V.spot).some(([t, p]) => p !== 'side' && p[0] === b.car && !!p[1] === !!b.roof), beside = G.b.some((x, i) => i && x.car === b.car && x.roof === b.roof);
-    const L = [   // rule, from stage, matters now, card to light, line
-      ['grab', 0, loot, 'grab', 'Tap Grab: most loot wins.'],
+  const who = (S, k) => { const L = [...new Set((E.options(S.G, 0, k).opts || []).map(o => SAY.NAME[S.G.b[o.b].who]))]; return L.length > 2 ? 'A rival you pick' : L.join(' or '); };
+  function rules(S) {   // rule, from stage, matters now, card to light, line with its reason
+    const G = S.G, q = G.seq[G.at], b = G.b[0], loot = here(S).length > 0, beside = G.b.some((x, i) => i && x.car === b.car && x.roof === b.roof), pop = who(S, 'pop');
+    return [['grab', 0, loot, 'grab', 'Tap Grab: most loot wins.'],
       ['T', 0, q.sign === 'T', '', 'Pick any plan: tunnel cards stay hidden.'],
       ['D', 0, q.sign === 'D', '', 'Pick two plans: everybody goes twice.'],
       ['R', 0, q.sign === 'R', '', 'Pick a plan: turns go backwards now.'],
-      ['whistle', 2, Math.abs(b.car - G.insp) < 2, 'whistle', 'Tap Whistle: move the Inspector away.'],
-      ['shove', 1, beside, 'shove', 'Tap Shove: they drop loot to grab.'],
-      ['pop', 1, !!(E.options(G, 0, 'pop').opts || []).length, 'pop', 'Tap Pop: they get a useless card.'],
+      ['whistle', 2, Math.abs(b.car - G.insp) < 2, 'whistle', `Tap Whistle: the Inspector is ${b.car === G.insp ? 'in your car' : 'one car away'}.`],
+      ['shove', 1, beside, 'shove', `Tap Shove: ${who(S, 'shove')} drops loot to grab.`],
+      ['pop', 1, !!pop, 'pop', `Tap Pop: ${pop} gets a useless card.`],
       ['dash', 0, !loot, 'dash', 'Tap Dash: no loot lies here.'],
       ['climb', 0, !loot, 'climb', 'Tap Climb: look for loot up there.']];
-    const r = L.find(([k, st, now, card]) => F.st >= st && now && !F.seen[k] && (!card || H.includes(card)));
-    if (!r) return ''; F.seen[r[0]] = 1; F.last = r[0]; F.tip = r[3]; return r[4];
   }
-  function help(S) {   // about 8 seconds without a move: say what the finger can do. It goes when the player moves
-    const t = S.turn; setTimeout(() => { if (t && S.turn === t && S.mode === 'plan' && !(S.first.last && !S.sel)) GAME.say(S.sel === 'deck' ? 'Tap Draw, or Back to choose.' : S.sel ? 'Tap Lay it, or Back.' : S.G.p[0].hand.some(c => S.G.c[c].s !== undefined) ? 'Tap a card below to plan.' : 'Tap Draw below: take new cards.', true); }, 8000);
+  const here = S => { const b = S.G.b[0]; return Object.entries(S.V.spot).filter(([t, p]) => p !== 'side' && p[0] === b.car && !!p[1] === !!b.roof).map(([t]) => t); };   // the loot where I stand
+  const inHand = S => S.G.p[0].hand.map(c => S.G.c[c].k);
+  function turn(S) {   // what the line says on my turn: at most one new rule, told the first time it matters, with its reason
+    const F = S.first, H = inHand(S); F.tip = F.last = F.note = ''; F.turns++; help(S);
+    const r = F.st < 3 && rules(S).find(([k, st, now, card]) => F.st >= st && now && !F.seen[k] && (!card || H.includes(card)));
+    if (r) { F.seen[r[0]] = 1; F.last = r[0]; F.tip = r[3]; }
+    // one thing on the table explained, the first time it matters: a price, "or more", a car number
+    const n = here(S).length && !F.seen.n_price ? 'n_price' : F.turns > 1 && S.V.b.some(b => b.seat && b.n.bag) && !F.seen.n_more ? 'n_more' : /whistle|dash/.test(F.tip) && !F.seen.n_car ? 'n_car' : '';
+    if (n) { F.seen[n] = 1; F.note = n; }
+    return r ? r[4] : '';
   }
-  return { start() { GAME.start({ seats: 4, seed: 29, who: ['quickpaw', 'ledger', 'dimple', 'upshot'], level: 'easy', first: fresh(0), fix: { expert: false, cars: ['mail', 'fruit', 'tea', 'parlour'], rounds: ['s-bridge', 's-tunnels', 's-inspector', 's-tin', 'e-tip'] } }); }, round, see, turn, tag: (F, n) => F.st > 2 ? null : [F.st === 0 && n.bag + n.cherry + n.tin > 1 || F.st === 1 && F.hits > 0 ? 'Goal reached' : 'Your goal now', ST[F.st].tag || ST[F.st].goal] };
+  function note(S) {   // { text, x, y } beside the thing, or null. A card for Dash or Whistle in my hand makes the car numbers matter too
+    const F = S.first; if (!F || !S.turn || !S.view || !S.view.drawn) return null; if (/^(dash|whistle)/.test(S.sel || '') && !F.seen.n_car) { F.seen.n_car = 1; F.note = 'n_car'; }
+    if (F.note === 'n_price') { const t = here(S)[0]; if (t === undefined) return null; const k = S.V.kind[t], p = S.view.loot(+t); return p[0] < 0 ? null : { text: { bag: 'This bag is worth 250 to 500 crumbs.', cherry: 'This cherry is worth 500 crumbs.', tin: 'This Cake Tin is worth 1000 crumbs.' }[k], x: p[0], y: p[1] + 26 }; }
+    if (F.note === 'n_more') { const e = document.querySelector('.seat:not(.me) small.more'); if (!e || !e.offsetWidth) return null; const r = e.getBoundingClientRect(); return { text: '"Or more": a rival\'s bag may hold 500.', x: r.x + r.width / 2, y: r.bottom + 10 }; }
+    if (F.note === 'n_car') { const c = S.G.b[0].car, p = S.view.drawn().plates[c]; return p && c ? { text: `Cars count from the engine: this is car ${c}.`, x: p.x, y: p.y + p.r + 8 } : null; }
+    return null;
+  }
+  function help(S) {   // about 8 seconds without a move: what fits now and why, one card lit. It goes when the player moves
+    const t = S.turn; setTimeout(() => {
+      const F = S.first; if (!t || S.turn !== t || S.mode !== 'plan' || S.G.phase !== 'plan' || (F.tip && !S.sel)) return;
+      if (S.sel) return GAME.say(S.sel === 'deck' ? 'Tap Draw, or Back to choose.' : 'Tap Lay it, or Back.', true);
+      const H = inHand(S), r = rules(S).find(([k, st, now, card]) => card && F.st >= st && now && H.includes(card));
+      if (r) { F.tip = r[3]; GAME.all(); return GAME.say(r[4], true); }
+      GAME.say(S.G.p[0].hand.some(c => S.G.c[c].s !== undefined) ? 'Tap any card: each plan moves you closer.' : 'Tap Draw below: you need new plans.', true);
+    }, 8000);
+  }
+  return { start() { GAME.start({ seats: 4, seed: 29, who: ['quickpaw', 'ledger', 'dimple', 'upshot'], level: 'easy', first: fresh(0), fix: { expert: false, cars: ['mail', 'fruit', 'tea', 'parlour'], rounds: ['s-bridge', 's-tunnels', 's-inspector', 's-tin', 'e-tip'] } }); }, round, see, turn, note, tag: (F, n) => F.st > 2 ? null : [F.st === 0 && n.bag + n.cherry + n.tin > 1 || F.st === 1 && F.hits > 0 ? 'Goal reached' : 'Your goal now', ST[F.st].tag || ST[F.st].goal] };
 })();

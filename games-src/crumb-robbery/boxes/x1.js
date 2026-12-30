@@ -4,14 +4,14 @@
 (function (root) {
   const node = typeof module !== 'undefined', E = node ? require('../engine.js') : root.CREngine, { ev, range, shuffle, rnd, meet, ticket, hitBy, gain, isPlan, take: draw, onward, startRound } = E.inner, X = G => G.x.x1;
   const GUESTS = [
-    { id: 'pup', name: 'Yapping Pup', ransom: 1000, text: 'Bites you every round: a ticket goes into your cards.' },
-    { id: 'pig', name: 'Piggy Bank', ransom: 1000, need: 'tin', text: 'Pays only if you own a Cake Tin.' },
-    { id: 'owl', name: 'Sleepy Owl', ransom: 900, text: 'You start each round with one card less.' },
-    { id: 'goat', name: 'Strict Goat', ransom: 800, text: 'You cannot shove any more.' },
-    { id: 'hen', name: 'Nervous Hen', ransom: 700, text: 'You cannot ride any more.' },
-    { id: 'granny', name: 'Granny Tortoise', ransom: 500, per: 'cherry', text: 'On roofs you run one car, not three. Pays for each cherry you own.' },
-    { id: 'magpie', name: 'Card Magpie', ransom: 250, per: 'bag', text: 'You lose your own power. Pays for each crumb bag you own.' },
-    { id: 'frog', name: 'Flash Frog', ransom: 200, per: 'cork', text: 'You never plan face down. Pays for each cork the others gave you.' }
+    { id: 'pup', short: 'A ticket for you every round.', name: 'Yapping Pup', ransom: 1000, text: 'Bites you every round: a ticket goes into your cards.' },
+    { id: 'pig', short: 'Pays only with a Cake Tin.', name: 'Piggy Bank', ransom: 1000, need: 'tin', text: 'Pays only if you own a Cake Tin.' },
+    { id: 'owl', short: 'One card less each round.', name: 'Sleepy Owl', ransom: 900, text: 'You start each round with one card less.' },
+    { id: 'goat', short: 'No more shoving.', name: 'Strict Goat', ransom: 800, text: 'You cannot shove any more.' },
+    { id: 'hen', short: 'No more riding.', name: 'Nervous Hen', ransom: 700, text: 'You cannot ride any more.' },
+    { id: 'granny', short: 'Roofs: one car at a time.', name: 'Granny Tortoise', ransom: 500, per: 'cherry', text: 'On roofs you run one car, not three. Pays for each cherry you own.' },
+    { id: 'magpie', short: 'Your own power is gone.', name: 'Card Magpie', ransom: 250, per: 'bag', text: 'You lose your own power. Pays for each crumb bag you own.' },
+    { id: 'frog', short: 'No hidden plans.', name: 'Flash Frog', ransom: 200, per: 'cork', text: 'You never plan face down. Pays for each cork the others gave you.' }
   ], GU = {}; for (const g of GUESTS) GU[g.id] = g;
   // the turn signs of the other five cards of this box are not public: they are left out, not guessed
   const CARDS = [
@@ -43,7 +43,7 @@
   function arrive(G) {
     const x = X(G);
     for (; ;) {
-      if (!x.wait.length) { delete x.sel; const far = Math.max(...G.b.map(b => b.car)), L = G.b.filter(b => b.car === far); G.first = L[Math.floor(rnd(G) * L.length)].seat; G.ask = null; return startRound(G); }
+      if (!x.wait.length) { delete x.sel; const far = Math.max(...G.b.map(b => b.car)), L = G.b.filter(b => b.car === far && !b.npc); G.first = L[Math.floor(rnd(G) * L.length)].seat; G.ask = null; return startRound(G); }
       if (x.at === 1) { enter(G, x.wait.slice(), 1); continue; }
       if (x.wait.length === 1) { const b = x.wait[0]; G.ask = { s: G.b[b].seat, b, hook: 'x1', k: 'arrive', opts: range(x.at).map(i => ({ car: x.at - i })) }; return; }
       const b = x.wait[x.sel.length]; if (b !== undefined) { G.ask = { s: G.b[b].seat, b, hook: 'x1', k: 'arrive', at: x.at, opts: [{ in: true }, { in: false }] }; return; }
@@ -83,7 +83,7 @@
     const hidden = q => x.guard >= 0 && q.roof && (x.guard - b.car) * (q.car - b.car) > 0 && Math.abs(q.car - b.car) > Math.abs(x.guard - b.car);
     return [...L.filter(j => !hidden(G.b[j])), ...on(q => inC(q) && q.roof)];
   }
-  const passed = (G, i) => { ev(G, 'hiss', { b: i, car: X(G).guard }); ticket(G, [i], 'ran past the Goose'); };
+  const passed = (G, i) => { if (G.b[i].npc) return; ev(G, 'hiss', { b: i, car: X(G).guard }); ticket(G, [i], 'ran past the Goose'); };
   function apply(G, i, k, o) {
     const b = G.b[i], x = X(G), from = b.car;
     if (k === 'ride') {
@@ -112,11 +112,11 @@
     const x = X(G); if (G.step === 0) reveal(G);
     for (let i = 0; i < G.b.length; i++) {
       const b = G.b[i];
-      if (!b.out && b.roof && b.car === x.guard) {
+      if (!b.npc && !b.out && b.roof && b.car === x.guard) {
         ev(G, 'hiss', { b: i, car: b.car }); ticket(G, [i], 'met the Goose'); const L = near(G, b.car).map(car => ({ car }));
         if (L.length > 1) { G.ask = { s: b.seat, b: i, hook: 'x1', k: 'scare', free: true, opts: L }; return true; } choose(G, { b: i, k: 'scare' }, L[0]);
       }
-      if (inC(b) && !b.roof && !b.guest && x.guests.length) { if (x.guests.length > 1) { G.ask = { s: b.seat, b: i, hook: 'x1', k: 'guest', free: true, opts: x.guests.map(guest => ({ guest })) }; return true; } takeGuest(G, i, x.guests[0]); }
+      if (!b.npc && inC(b) && !b.roof && !b.guest && x.guests.length) { if (x.guests.length > 1) { G.ask = { s: b.seat, b: i, hook: 'x1', k: 'guest', free: true, opts: x.guests.map(guest => ({ guest })) }; return true; } takeGuest(G, i, x.guests[0]); }
     }
     return false;
   }
@@ -156,7 +156,7 @@
       const L = G.train[G.insp].in, t = L.find(t => G.tok[t].k === 'flask'); if (t === undefined) ev(G, 'nothing', { event: e, why: 'no flask lies in his car' });
       else { L.splice(L.indexOf(t), 1); x.gone.push(t); delete x.half[t]; ev(G, 'drink', { tok: t, car: G.insp, old: G.tok[t].old }); for (let n = G.tok[t].old ? tail : 1; n && G.insp < tail; n--) { G.insp++; ev(G, 'inspector', { from: G.insp - 1, to: G.insp, why: e }); meet(G); } }
     }
-    else if (e === 'faster') { for (const i of on(b => !b.out && b.roof && b.car < tail)) { G.b[i].car++; ev(G, 'slide', { b: i, to: G.b[i].car, why: e }); } x.horses = x.horses.map(c => Math.min(tail, c + 1)); roll(G); }
+    else if (e === 'faster') { for (const i of on(b => !b.out && b.roof && b.car < tail)) { G.b[i].car++; ev(G, 'slide', { b: i, to: G.b[i].car, why: e }); } x.horses = x.horses.map(c => Math.min(tail, c + 1)); ev(G, 'horses', { horses: x.horses.slice() }); roll(G); }
     else if (e === 'rage') ticket(G, on(b => inC(b) || !b.out && b.car === x.coach), 'the Goose is angry');
     else return ['share', 'escape', 'mortal'].includes(e); return true;
   }
@@ -189,11 +189,11 @@
 
   E.box({ id: 'x1', name: 'The Midnight Coach', about: 'A coach rolls beside the train: horses to ride, guests who pay, cocoa, and a Goose on a Cake Tin.', guests: GUESTS, cards: CARDS, events: EVENTS, take: takeGuest, ransom, rate, worth,
     setup(G, o) {
-      const nb = G.b.length, tail = G.train.length - 1, x = G.x.x1 = { coach: 0, guard: -1, horses: [], in: [], on: [], half: {}, gone: [], hit0: [], guests: shuffle(G, GUESTS.map(g => g.id)).slice(0, G.seats - 1), wait: range(nb), at: tail, sel: [] };
+      const nb = G.b.length, tail = G.train.length - 1, x = G.x.x1 = { coach: 0, guard: -1, horses: [], in: [], on: [], half: {}, gone: [], hit0: [], guests: shuffle(G, GUESTS.map(g => g.id)).slice(0, G.seats - 1 - G.b.filter(b => b.npc).length), wait: range(nb).filter(i => !G.b[i].npc) /* the Inspector as a player (x2) starts in the engine */, at: tail, sel: [] };
       x.tin = G.tok.push({ k: 'tin', v: 1000, seen: [] }) - 1; x.on.push(x.tin); const F = shuffle(G, [true, false, false, false, false, false]); G.train.forEach((c, i) => { if (i) c.in.push(G.tok.push({ k: 'flask', old: F[i - 1], v: 0, seen: [] }) - 1); });
       for (let i = 0; i < 3; i++) G.tickets.push(G.c.push({ k: 'ticket' }) - 1); G.b.forEach((b, i) => { G.p[b.seat].deck.push(G.c.push({ k: 'ride', b: i, s: b.seat }) - 1); }); G.p.forEach(p => shuffle(G, p.deck));
       if (o.places) { o.places.forEach((c, i) => { G.b[i].car = c; G.b[i].roof = false; x.horses.push(c); }); delete x.sel; x.wait = []; return; }
-      G.b.forEach(b => { b.out = 'horse'; b.car = tail; }); G.phase = 'box'; arrive(G);
+      G.b.forEach(b => { if (b.npc) return; b.out = 'horse'; b.car = tail; }); G.phase = 'box'; G.seq = []; G.at = 0; arrive(G);
     },
     options, inSight, apply, pending, choose, legal, act, event, score, turn: reveal,
     step(G, q) { const b = G.c[q.c].b; if (G.b[b].out !== 'gone') return false; ev(G, 'nothing', { b, k: G.c[q.c].k, why: E.WHY.gone }); return true; },
