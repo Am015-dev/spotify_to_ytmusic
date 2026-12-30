@@ -22,7 +22,7 @@
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Set-up for 3, 4, 5, 6 seats |  | part: engine right; the page has train pictures for 4 cars only, so 5 and 6 seats and three seats with one raccoon each are not offered | rules-test.js: set-up 3 to 6 |
+| Set-up for 3, 4, 5, 6 seats |  | part: scenes cars-2 to cars-6, cars-run-2 to cars-run-6 | rules-test.js: set-up 3 to 6 |
 | Turn signs: open, tunnel, double, reverse |  | in | rules-test.js: turn order |
 | Lay a card or draw three |  | in | rules-test.js: lay a card or draw three |
 | Dash, Climb, Grab, Pop, Shove, Whistle |  | in | rules-test.js: one or more tests each |
@@ -33,8 +33,8 @@
 | Top Popper, ties |  | in | rules-test.js: Top Popper / richest wins |
 | Expert play |  | in | rules-test.js: expert: ... |
 | Two raccoons each: teams, 11 cards, choose one card then draw six, start car chosen, cover, prize |  | in | rules-test.js: two each: ... |
-| Two seats ride a train of 3 cars |  | part: engine right (tested); the page has no 3-car picture and plays two seats on 4 cars | rules-test.js: two seats: 3 cars |
-| Expert play: any hand card may be kept between rounds, a cork or ticket too |  | part: engine right; the page offers only plan cards to keep | rules-test.js: expert: any hand card may be kept |
+| Two seats ride a train of 3 cars |  | part: scenes cars-2, cars-run-2 | rules-test.js: two seats: 3 cars |
+| Expert play: any hand card may be kept between rounds, a cork or ticket too |  | part: scene keep-dead | rules-test.js: expert: any hand card may be kept |
 
 ### First extra box (2015, none): not started
 
