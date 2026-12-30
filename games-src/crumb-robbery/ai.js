@@ -12,9 +12,10 @@
       const seen = new Set(V.stack.slice(V.step).filter(x => x.s === s && x.c >= 0).map(x => x.c)); let L;
       if (s === V.me) L = V.p[s].pool.slice(); else { L = shuffle(G, V.c.map((_, c) => c).filter(c => V.c[c].s === s && !seen.has(c))); G.stack.forEach((x, i) => { if (i >= V.step && x.s === s && x.c < 0) x.c = L.pop(); }); L.push(...V.dead[s]); }
       shuffle(G, L); if (s !== V.me) { p.hand = L.splice(0, p.hand.length); p.disc = L.splice(0, p.disc.length); } p.deck = L;
+      if (s !== V.me && V.phase === 'pick' && V.pick.includes(s) && !L.some(c => isPlan(G, c))) for (const pile of [p.disc, p.hand]) { const i = pile.findIndex(c => isPlan(G, c)); if (i >= 0) { [pile[i], L[0]] = [L[0], pile[i]]; break; } }   // whoever still has to pick has a plan card in the pile
     });
     // crumb bags: unknown ones get the worths that are left, bags on other laps get the pieces that are left
-    const left = all.concat(Array(Math.max(0, V.tok.filter(t => t.k === 'bag').length - all.length)).fill(E.T.startBag)), hid = []; G.tok = V.tok.map(t => ({ ...t, seen: [] })); G.tok.forEach((t, i) => { if (t.k !== 'bag') return; if (t.v === null) hid.push(i); else left.splice(left.indexOf(t.v), 1); }); shuffle(G, left).forEach((v, i) => G.tok[hid[i]].v = v);
+    const left = all.concat(Array(Math.max(0, V.tok.filter(t => t.k === 'bag').length - all.length)).fill(E.T.startBag)), hid = []; G.tok = V.tok.map(t => ({ ...t, seen: [] })); G.tok.forEach((t, i) => { if (t.k !== 'bag') return; if (t.v === null) hid.push(i); else { const j = left.indexOf(t.v); if (!t.x && j >= 0) left.splice(j, 1); } }); shuffle(G, left).forEach((v, i) => G.tok[hid[i]].v = v);
     const used = new Set([...G.train.flatMap(c => [...c.in, ...c.on]), ...G.b.flatMap(b => b.loot)]), free = shuffle(G, G.tok.map((_, i) => i).filter(i => G.tok[i].k === 'bag' && !used.has(i))); G.b.forEach(b => b.loot = b.loot.map(t => t < 0 ? free.pop() : t));
     each(G, 'guess').forEach(b => b.guess(G, V)); return G;
   }
@@ -22,6 +23,7 @@
   function quick(G) { // a fair, fast choice while thinking ahead
     for (const q of each(G, 'quick')) { const i = q.quick(G); if (i !== undefined) return { a: 'choose', i }; }
     const { b, k, opts } = G.ask, me = G.b[b]; let best = 0, bv = -1e9;
+    if (G.ask.hook) return { a: 'choose', i: Math.floor(rnd(G) * opts.length) };   // a box's own question
     for (let i = 0; i < opts.length; i++) {
       const o = opts[i]; let v = rnd(G) * 120;
       if (G.ask.hook || o.b === 'goose') { } else if (k === 'grab') v += worth(G, o.tok); else if (k === 'pop') v += G.b[o.b].seat === me.seat ? -500 : 60 * rich(G.b[o.b]);

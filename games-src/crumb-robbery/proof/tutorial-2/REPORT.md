@@ -2,6 +2,7 @@
 Owner, 30 Dec 12:20: "Crumb robbery has no journey and tutorial also include any expansion".
 
 ## Faults first
+- Journey stops and the boxes page's Play (added by others while this job ran) still replace a saved game without asking. Their files are not mine; `keeps()` in `src/windows.js` is the question to call.
 - "No journey", "include any expansion", "not the cab style": not this job, still open.
 - Not published, not tried on a real phone. `laws.json` is not measured again.
 - Judge (one, fresh, 8 pictures): "lesson visible" 8 of 8, "what do I do now" 8 of 8. Faults named are under PICTURES, not repaired (one round).
