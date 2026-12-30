@@ -29,7 +29,7 @@ Style page (quick.md): "not the cab style": the new lengths come out of the same
 
 ## Checks
 - Scenes: the full run at three sizes is not finished yet.
-- Rules without a page: `rules-test.js` 85 passed. `sim.js 40`: 0 errors in every line, 2 to 6 seats. `laws-test.js`: random taps win 1.2 % or less.
+- Rules without a page: `rules-test.js` 85 passed. `sim.js 40`: 0 errors in every line, 2 to 6 seats. Random taps, 40 games each for 2, 3, 4, 5, 6 seats (`laws-test.js`, its seat number changed): 0 % against normal, 0 to 5 % against easy rivals.
 - Moving track over still picture, 8 pictures: stretch 1.000, difference 5.2 to 6.3 (four cars, untouched: 5.3 and 5.4).
 - Coverage: the three "part" rows of the base box are "in".
 
