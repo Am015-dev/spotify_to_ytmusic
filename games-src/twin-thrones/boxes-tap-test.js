@@ -6,7 +6,7 @@ async function run(b, set, W, H, seed) {
   const p = await c.newPage(); p.on('pageerror', e => say('page error ' + e.message)); await p.goto(URL + '?seed=' + seed); await tick(p, 500);
   const row = async s => { if (!await p.locator(s).first().isVisible() && await p.locator('#xtab').isVisible()) await p.locator('#xtab').tap(); }, tap = async s => { if (/data-(gp|hall)=/.test(s)) await row(s); await p.locator(s).first().tap({ timeout: 3000 }); await tick(p, 40); };
   try {
-    if (x.x5) { await tap('[data-solo]'); await tap('[data-start="solo"]'); } else await tap('[data-start="1"]'); if (await p.locator('[data-goalgo]').count()) await tap('[data-goalgo]'); await p.evaluate(() => { window.AIDELAY = 0; }); await tick(p, 300);
+    if (x.x5) { await tap('[data-solo]'); await tap('[data-start="solo"]'); } else await tap('[data-start="1"]'); await p.evaluate(() => { window.AIDELAY = 0; }); await tick(p, 300);
     if (await p.evaluate(() => Object.keys(TT_TEST.U.G.x || {}).sort().join()) !== Object.keys(x).sort().join()) say('the switches did not reach the game');
     for (let n = 0; n < 260; n++) {
       let st; for (let w = 0; w < 200; w++) { st = await p.evaluate(() => { const U = TT_TEST.U, G = U.G; return { over: G.over, me: TT_UI.canAct() && !U.narr }; }); if (st.over || st.me) break; await tick(p, 150); }

@@ -8,12 +8,12 @@
    2. Only the plain nose shots hit it, not the weapon: NOSE of the pace. So a weapon has to land.
    3. Weapons that did 2 to 8 damage a second beside 32 of the nose guns do K times as much, so that they can break a hull by themselves; blades and storm cells reach the front row (g.js, wpx.js).
    4. Bosses: a stronger ship breaks them up to BOSS faster.
-   5. A stronger ship is stronger, not safe. Foes that fall fast took their shots with them and never got to fire, so a strong ship was hit .08 times a minute in stage 3, the plain one 2.7. Now, the stronger I am: more of a shot's way counts after its shooter fell (KEEP), and when nobody has fired for LULL seconds the nearest foe that stands right does. The .4 s of loading, the speed and the number of shots stay.
+   5. A stronger ship is stronger, not safe. Foes that fall fast took their shots with them and never got to fire, so a strong ship was hit .08 times a minute in stage 3, the plain one 2.7. Now, the stronger I am: when nobody has fired for LULL seconds the nearest foe that stands right does. The .4 s of loading, the speed and the number of shots stay.
    6. A slow weapon keeps its pace until its next blow (HOLD): with .9 s for all, most of a mine or a disc was lost and its levels gave 0 to 5 %.
    9. Stages 3 and 4 on Normal (and, since Hard was easier there, on Hard): every ship cleared stage 3 in 100 % (hull 7, about 4 hits, two of them repaired). There a foe fires after EARLY seconds of silence whatever I carry, the mercy hit is gone and repairs drop less (HEAL).
    7. Reach: near() is the first foe ahead; blades, well, storm, disc and mines go to it, ARC reaches the back row. FLAME alone stays short: strongest of all, but I have to fly close. ---------- */
 if(RET.guns===undefined)RET.guns=!/[?&]guns=0/.test(location.search);
-const GUNS=window.GUNS={get on(){return!!RET.guns&&!!(window.PFAR&&PFAR())&&!(G&&G.tut);},NOSE:.85,Q:.3,RUN:.22,LV:1.7,PERK:.52,BOSS:1.4,KEEP:.38,LULL:2.2,BASE:.5,EARLY:1.3,HEAL:.4,x:1,av:0,
+const GUNS=window.GUNS={get on(){return!!RET.guns&&!!(window.PFAR&&PFAR())&&!(G&&G.tut);},NOSE:.85,Q:.3,RUN:.22,LV:1.7,PERK:.52,BOSS:1.4,LULL:2.2,BASE:.5,EARLY:1.3,HEAL:.4,x:1,av:0,
   early(){return ST.on&&ST.n>=3&&ST.n<=4&&SET.diff!=='easy';},
   HOLD:{swarm:1.6,mine:2.6,disc:1.8,rail:1.8,well:1.8,shell:1.4,storm:1.2},
   C:{pulse:[1,1],laser:[.95,1.25],swarm:[1.1,.9],beat:[.9,1.35],arc:[1.25,.85],orbit:[1.5,1.25],disc:[1.15,1],mine:[1.3,1.3],frost:[1,1.05],flame:[1.45,1.2],wave:[1.05,1],shell:[1.25,.9],drone:[1.05,1.05],well:[1.2,1],rail:[.9,1.5],storm:[1.3,1.1]},   // against small, against large (r 20 and more)
@@ -42,7 +42,6 @@ const GUNS=window.GUNS={get on(){return!!RET.guns&&!!(window.PFAR&&PFAR())&&!(G&
     if(!e||b.ag<.3&&(e.x-b.x)/Math.hypot(b.vx,b.vy)>.36)return;   /* it parts as long as the way allows, then it turns in */
     if(!b.au){b.au=1;b.dm*=S2.ak()*S2.park();}const v=Math.hypot(b.vx,b.vy),c=Math.atan2(b.vy,b.vx);let w=Math.atan2(e.y-b.y,e.x-b.x)-c;w=Math.atan2(Math.sin(w),Math.cos(w));const t=dt*5*k,n=c+clamp(w,-t,t);b.tu=(b.tu||0)+Math.abs(n-c);b.vx=Math.cos(n)*v;b.vy=Math.sin(n)*v;};
   const bl=PW.blast;PW.blast=function(){if(GUNS.on)for(const e of G.en)if(e.type!=='boss')e.dk=G.t;return bl.apply(this,arguments);};
-  const kp=VOL.keep;VOL.keep=()=>kp()+(GUNS.on?GUNS.KEEP*GUNS.press():0);
   NR.on('tick',()=>{if(!st){st=SH.steer;SH.steer=seek;}   /* here: fair.js and hard.js come later and would not ask */
     if(!VOL.on()||!GUNS.on||G.dead||VOL.q.length)return;const k=GUNS.press();if(k<.1||G.t-VOL.last<(GUNS.early()?GUNS.EARLY:GUNS.LULL/k))return;let b=null;for(const e of G.en)if(e.type!=='gate'&&e.type!=='mine'&&!(G.t<e.volT)&&VOL.sees(e)&&(!b||e.x<b.x))b=e;if(b)VOL.ask(b);});
   if(RET.guns&&VOL.yes){if(window.BITE)BITE.mcEarly=0;const sl=ST.setLevel;ST.setLevel=function(){const q=sl.apply(this,arguments);if(GUNS.early())this.heal*=GUNS.HEAL;return q;};}
