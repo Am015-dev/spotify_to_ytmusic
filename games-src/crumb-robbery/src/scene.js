@@ -42,7 +42,7 @@ const SceneTable = host => {
   /* ---- places ---- */
   /* the coach of box x1 is place 9: on the meadow beside its car; on the phone at the shore under the train, a little to the left or right, its plate says beside which car */
   const COACH = 9, coachAt = c => {   // on the phone beside the free end of the last car if there is one (4 and 6 cars), else under the train; never lower than the line under the picture
-    const o = A.C[c], n = A.C.length - 1, l = A.C[n], p = kind !== 'phone' ? [o[0] + (c ? 0 : .9), -1.95, 2.9] : n === 4 ? [l[0] + 3.4, l[1] - 1.25, l[2] + .9] : n === 6 ? [l[0] - 3.4, l[1] - 1.25, l[2] + .9] : [-1.9 + 2.6 * (c / n), l[1] - 2.1, l[2] + 2.6], e = page(p), low = H - box[1] - (kind === 'phone' ? 2 : 0); if (e[1] > low) p[1] += (e[1] - low) / e[2]; return p; };
+    const o = A.C[c], n = A.C.length - 1, l = A.C[n], p = kind !== 'phone' ? [o[0] + (c ? 0 : .9), -1.95, 2.9] : n === 4 ? [l[0] + 3.4, l[1] - 1.25, l[2] + .9] : n === 6 ? [l[0] - 3.4, l[1] - 1.25, l[2] + .9] : [-1.9 + 2.6 * (c / n), l[1] - 2.1, l[2] + 2.6], e = page(p), low = H - box[1] - (kind === 'phone' ? 10 : 0); if (e[1] > low) p[1] += (e[1] - low) / e[2]; return p; };
   let ride = null; const C_ = c => c === COACH ? ride || coachAt(V.x1.coach) : A.C[c];
   const key = (c, up) => c * 2 + (up ? 1 : 0), base = c => [C_(c)[0] + (c ? 0 : .72), C_(c)[1], C_(c)[2]];
   function seatOf(id, k) { const m = slot[id]; if (m && m.k === k) return m.s; const used = Object.keys(slot).filter(j => j !== String(id) && slot[j].k === k).map(j => slot[j].s); let s = 0; while (used.includes(s) && s < 5) s++; slot[id] = { k, s }; return s; }
