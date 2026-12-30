@@ -35,7 +35,5 @@ ph-title.jpg | title, phone | title states the four sources of points; nothing w
 ph-first.jpg | First game, stage card | every source with its number; dense small text in the two columns
 ph-turn1.jpg | Play, first turn | goal notes with price; rival's per-source points not shown
 ph-rival.jpg | after the rival's turn | rival's line begins a row with "; "
-ph-rival-points.jpg | star button | mine and the rival's per source; icons without words
-ph-mid.jpg | guardian beside me | third goal becomes Guard 5; nothing covered but the test label
 ph-result.jpg | end | every score row readable
 pc-rival.jpg | laptop after the rival's turn | score book for both; map labels small
