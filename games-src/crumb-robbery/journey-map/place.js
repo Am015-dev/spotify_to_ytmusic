@@ -6,6 +6,6 @@ for (let i = 0; i < N; i++) { tall.stops.push([X[(i + 1) % 4] + [0, 8, -6, 4, -8
 const near = (L, i, dx, dy, h) => [L.stops[i][0] + dx, L.stops[i][1] + dy, h];
 // where a boss waits: beside his stop, on the free side of the line
 tall.boss = {}; wide.boss = {}; for (const i of [4, 9, 14, 19]) { tall.boss[i] = near(tall, i, tall.stops[i][0] > 201 ? -92 : 92, 12, 104); wide.boss[i] = near(wide, i, i === 9 || i === 19 ? 92 : -100, i === 9 ? 78 : 40, 124); }
-tall.signs = [[86, 2462], [310, 1890], [90, 1290], [306, 690]].map(p => p); wide.signs = [[330, 960], [560, 130], [1260, 960], [1570, 130]];
+tall.signs = [[86, 2462], [310, 1890], [312, 1306], [316, 742]]; wide.signs = [[330, 960], [560, 130], [1260, 960], [1570, 130]];
 tall.table = [201, 150, 150]; wide.table = [1935, 850, 150];
 fs.writeFileSync(__dirname + '/../src/journey-place.json', JSON.stringify({ tall, wide }) + '\n');
