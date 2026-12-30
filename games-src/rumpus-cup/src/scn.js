@@ -4,7 +4,7 @@
   if (GXS.MENU_FONTS) GXS.MENU_FONTS.push('Grandstander');   // this game's own face, inlined by the build; the check still proves that it loads
   var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); }, up = function () { return !!(window.RCTitle && document.querySelector('[data-t=play]')); };
   var SETS = ['kitchen', 'orchestra', 'toybox', 'attic', 'garden'], G = function () { return RCGame.S.G; }, deck = function () { return G().p[0].deck.length; };
-  function play(n) { RCTitle.begin({ seats: n || 8, level: 'easy', seed: 88, sets: SETS }); return wait(300).then(function () { document.querySelector('[data-do=pile]').click(); return wait(300); }); }
+  function play(n) { RCTitle.begin({ seats: n || 8, level: 'easy', seed: 88, sets: SETS }); return wait(300).then(function () { return wait(300); }); }
   function until(f) { return new Promise(function (r) { var t = 0, i = setInterval(function () { if (f() || ++t > 100) { clearInterval(i); r(); } }, 60); }); }
   function raft() { return play(2).then(function () { document.querySelector('[data-do=done]').click(); document.querySelector('[data-do=raft]').click(); return until(function () { return RCGame.S.scr === 'match'; }); }).then(function () { return wait(1500); }); }
   GXS.boardOpen = play;
