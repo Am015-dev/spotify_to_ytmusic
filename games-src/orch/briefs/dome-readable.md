@@ -1,5 +1,6 @@
 # [DOME] READABLE: every word on every board can be read on the owner's phone
 BINDING, read first: games-src/orch/WORKER-PLAYBOOK.md and games-src/styles/builder.md. Skills karpathy-guidelines, ponytail, impeccable (audit), i-have-adhd. Model: SONNET. One round, about 20 minutes, one deliverable.
+TEST (playbook 6.17, `knowledge/testing.md`): never play the game through; every board you check is a scene `?scn=` in `src/scn.js`, built directly (today there are 2; add end lost, end won, details open, card sheet, menu, normal turn).
 SPEED: machine speed only, `scripts/turbo.js` or `scripts/quick-shots.js`; no `waitForTimeout` over 300 ms.
 Owner, 30 Dec 12:24 UTC, iPhone, the end screen ("Ines wins"): "Very bad not readable at all".
 What his picture shows (iPhone, 920x1999 picture, three device pixels to one): brown letters on brown wood; the right half of the board is dark purple, so "21, 9, 3, 0" and the X nearly vanish; every letter has a second light brown edge under it, so words look printed twice; the line "What cost people, what brought them" is worst, underlined on top of that.
