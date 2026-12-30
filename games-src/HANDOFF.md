@@ -29,13 +29,13 @@ Then one short message to the owner: you have taken over, what is online, what w
 - **Running (3 of 3), children of the last coordinator, see list_sessions:** `[RUMPUS] Play` and `[RUMPUS] Table` since 11:45 (Opus), `[PANCAKE] Rules checked anew, all expansions` since 11:56 (Sonnet). Jobs: `orch/briefs/rumpus-play.md`, `rumpus-table.md`, `pancake-rules.md`. A running worker cannot be written to. Expected about 25 + 7 dollars.
 - **Next, as soon as pancake-rules is handed in:** `orch/briefs/pancake-journey.md` (Opus, about 15 dollars; the owner was told).
 - Rumpus: when BOTH are in: one build, their tests, one fresh judge (Agent, pictures only) with his three sentences, proofs into `styles/faults.json`, `scripts/publish-cloud.sh rumpus-cup`. Pancake the same way after rules and boxes; the journey may follow alone.
-- **Nightrun:** sources better than online (foes fly passes, new bodies, shield man rule; 15 of 15 stages, street green), the independent judge says no: foes 5, hit men 5, turn 6, punch 5, flight as one world 5. NOT online. Open question to him: publish now with the faults known (recommended) or keep fixing for about 15 dollars. His yes goes as `owner_yes` into each open fault in `styles/faults.json`; then `orch/pages/publish-nr.py`, stamp-copyright, offline-manifest, `git checkout -- games-src/nightrun/MODULES-COMPACT.md`, guard, push. Way back: `git log -- games/mainhattan-nightrun`, the commit before.
+- **Nightrun:** the better version is ONLINE since 30 Dec on his word "Publish the better Nightrun now" (published by the older coordinator at his order). Known faults stay open in `styles/faults.json`; next job if he wants it: rear ship wobbles, pull-up is a flip, men being hit, about 15 dollars. Way back: `git checkout fed0ee49 -- games/mainhattan-nightrun`.
 - Overdrive online since 29 Dec 12:03. Redline Rally with a recorded engine sound online since 30 Dec 11:45; no person has heard it, he was asked to say if it is too loud.
 - All seven table games of 29 Dec are online. Every publishing road is locked by `scripts/style-gate.py --publish <game>`.
 - Money so far: workers of 29 Dec 69 dollars, last coordinator 34 (he was not told the 34 until 30 Dec 12:00).
 
 ## Waiting for the owner's word
-1. Nightrun: publish the better version now with its known faults, or keep fixing first?
+1. Nightrun: go on repairing the known faults for about 15 dollars?
 2. Nebula Aces: a bump between ships is never taken back; the repair changes the balance of every battle.
 3. Does leaving Nightrun still freeze his laptop?
 
