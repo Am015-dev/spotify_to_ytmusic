@@ -36,7 +36,7 @@ D.CARDS.filter(x => x.guild).forEach(g => { const G = F.newGame(5); G.pyr[0].id 
   ok(/Rival loses 3 coins to Merchant Road/.test(said), 'coins taken in silence: ' + said);
   // 10: the age window does not say "please wait"
   await fresh(); const wait = await p.evaluate(async () => { TT_TEST.first(1, 5); const G = TT_TEST.U.G, E = TT_TEST.E; while (G.age < 2) E.apply(G, E.validMoves(G)[0]); TT_UI.after(); await new Promise(r => setTimeout(r, 200)); return [!!document.getElementById('fgend'), document.getElementById('instr').innerText, document.querySelectorAll('[data-know]:not([hidden])').length && [...document.querySelectorAll('[data-know]')].filter(e => e.getBoundingClientRect().width && getComputedStyle(e).visibility !== 'hidden').length]; });
-  ok(wait[0] && !/Please wait/.test(wait[1]) && /Go on/.test(wait[1]), 'wait line under the age window: ' + wait); ok(wait[2] === 1, '"I know this" stands ' + wait[2] + ' times');
+  ok(wait[0] && !/Please wait/.test(wait[1]) && /Start stage 2/.test(wait[1]), 'wait line under the age window: ' + wait); ok(wait[2] === 1, '"I know this" stands ' + wait[2] + ' times');
   // 12: no chain words on a free card, a full table of wonders is said, and whose city a card left
   await fresh(); const w = await p.evaluate(() => { TT_TEST.newGame('cpu', 5); TT_TEST.toPlay(0); const G = TT_TEST.U.G, E = TT_TEST.E, c = E.available(G)[0], chained = TT.CARDS.find(x => x.from), giver = TT.CARDS.find(x => x.gives === chained.from);
     c.id = chained.id; c.up = 1; G.players[0].cards.push(giver.id); G.built = E.cap(G); TT_TEST.select(c.i); const z = document.getElementById('zoom').innerText; return [z, TT_BOXUI.say({ k: 'take', id: chained.id, p: 1 }, () => 'Rival', (p, a, b) => b)]; });

@@ -75,7 +75,7 @@ button { font: inherit; }
 .card.camp svg { width: 60%; fill: #fff3d8; }
 .card.camp .cap { color: #fff3d8; }
 .plaque .plbl { text-align: center; font-size: calc(16px * var(--tz, 1)); line-height: 1; font-weight: 700; }
-.plaque.river { background: #3d7a86; }
+.plaque.river { background: #3b7582; }
 .plaque.closed { background: #7c6c66; }
 .ptag { text-align: center; font-size: calc(15px * var(--tz, 1)); line-height: 17px; font-weight: 700; color: var(--deep); cursor: pointer; }
 .ptag.on-felt { color: var(--deep); }
@@ -140,6 +140,7 @@ button { font: inherit; }
 .rec.idle { background: rgba(255,250,240,.55); box-shadow: none; color: #5a4038; }
 .rec.can { background: #fff; box-shadow: 0 0 0 2.5px #2f9fd0, 0 2px 4px var(--shade); }
 .quiet { filter: saturate(.55); opacity: .8; }
+.ptag.quiet { opacity: .86; }   /* .8 left the small label at 4.4:1 */
 
 /* cards left = life */
 .seat .left { left: 6px; top: 19px; color: var(--dk); font: 400 calc(16px * var(--tz, 1))/18px 'Alegreya Sans', sans-serif; font-feature-settings: 'lnum'; white-space: nowrap; }

@@ -23,7 +23,6 @@ function cats(txt) { const o = []; const re = /([a-z ]+?) \(\+(\d+)\)/g; let m; 
   await pg.goto('file://' + path.resolve(process.argv[2] || path.join(__dirname, '..', '..', 'games', 'twin-thrones', 'index.html')) + '?seed=3'); await pg.waitForTimeout(600);
   await pg.evaluate(() => { window.AIDELAY = 0; });
   await pg.locator('[data-start="1"]').first().click(); await pg.waitForTimeout(300);
-  await pg.evaluate(() => { var g = document.querySelector('[data-goalgo]'); if (g) g.click(); }); await pg.waitForTimeout(300);
   let bad = 0, n = 0;
   for (const c of cases) {
     if (c.real === false) continue;

@@ -576,7 +576,7 @@ var TT_TEST = {};
   function dock0Lock() { $('acts').innerHTML = ''; var z = $('zoom'); if (z && !z.hidden) { z.hidden = true; z.innerHTML = ''; } }
   function after() {
     if (U.replay) { replayNext(); return; }
-    var G = U.G; if (U.first && TT_FG.stageEnd()) return; if (G.over) return; var pk = $('peek'); if (pk && pk.querySelector('[data-goalgo]')) pk.hidden = true;   // the game goes on: the goal window is done
+    var G = U.G; if (U.first && TT_FG.stageEnd()) return; if (G.over) return;
     var p = E.sideToAct(G); clearTimeout(U.aiTimer);
     if (G.phase === 'play' && !G.pend.length && U.lastSide !== p) { U.lastSide = p; /* FIXED4: no turn pill; the instruction line names whose turn it is */ }
     if (G.phase === 'play' && G.pend.length && U.lastSide !== p) U.lastSide = p;
@@ -624,7 +624,7 @@ var TT_TEST = {};
     $('start').hidden = true; $('res').hidden = true; buildBoard(); render();
     var fl = camp ? (camp.goal.type === 'win' ? '' : 'Goal: ' + camp.goal.text + ' ') + camp.stop.new : FLAVOUR[Math.floor(Math.random() * FLAVOUR.length)];
     if (U.tut || U.first) { after(); return; }
-    if (!camp && delay() >= 300) { U.busy = true; setInstr('New game', 'info', 'Read the goal, then tap Got it.'); peek(goalHtml() + '<button class="btn" data-goalgo="1">Got it</button>', true, true); return; }
+    if (!camp) { after(); return; }   // no window before the first choice (a step without a choice is cut); the aim stands on the draft line
     U.busy = true; narrate([{ tag: 'The duel', kind: 'info', text: fl, extra: camp ? 1500 : 500 }], function () { U.busy = false; after(); });
   }
   // the climax: totals count up row by row (tap anywhere on the table to jump to the end)
@@ -754,8 +754,7 @@ var TT_TEST = {};
     }
     if (!U.G) return;
     if (U.narr && U.skipNarr && !q('button') && (q('#instr') || q('#banner') || q('#pyr') || q('#bd'))) { U.skipNarr(); return; }
-    if (q('[data-goalgo]')) { $('peek').hidden = true; U.busy = false; after(); return; }
-    if ((q('[data-peekx]') || t.id === 'peek') && !$('peek').querySelector('[data-goalgo]')) { $('peek').hidden = true; return; }
+    if ((q('[data-peekx]') || t.id === 'peek')) { $('peek').hidden = true; return; }
     if (q('[data-goal]')) { peek(goalHtml()); return; }
     if ((b = q('[data-score]'))) { if (U.G) peekScore(); return; }
     if ((b = q('#sbar'))) { var a0 = sbreak(U.G, 0), b0 = sbreak(U.G, 1); toast('Civic = cards, Sci = green cards + tokens, War = pawn zone, Won = wonders, Coin = 1 per 3 coins. You ' + a0.tot + ', ' + name(1) + ' ' + b0.tot + '.', 4200, true); return; }
@@ -822,7 +821,7 @@ var TT_TEST = {};
   document.addEventListener('pointerdown', function () { if (U.idleT && !U.hintShow) armIdle(); }, true); // any touch restarts the 8 s idle clock
   document.addEventListener('pointerup', endDrag); document.addEventListener('pointercancel', endDrag);
   document.addEventListener('click', function (ev) { if (U.dragJust && Date.now() - U.dragJust < 400) { ev.stopPropagation(); ev.preventDefault(); } }, true);
-  document.addEventListener('keydown', function (e) { var pk = $('peek'); if (e.key === 'Escape' && pk && !pk.hidden) { if (pk.querySelector('[data-goalgo]')) { pk.hidden = true; U.busy = false; after(); } else pk.hidden = true; } });
+  document.addEventListener('keydown', function (e) { var pk = $('peek'); if (e.key === 'Escape' && pk && !pk.hidden) pk.hidden = true; });
   document.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('card') && e.target.classList.contains('av')) { e.preventDefault(); e.target.click(); } });
   window.addEventListener('resize', function () { if (U.G && U.G.phase !== 'draft' && !U.G.over) renderPyr(); });
   if (window.GX) GX.onResize(function () { if (U.G && U.G.phase !== 'draft' && $('pyr').children.length) renderPyr(); });

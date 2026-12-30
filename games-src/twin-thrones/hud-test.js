@@ -11,7 +11,7 @@ const URL0 = process.argv[2] || 'http://localhost:8779/twin-thrones/';
     const p = await c.newPage(), errs = [], bad = []; p.on('pageerror', e => errs.push(e.message));
     const tap = async s => { const r = await p.locator(s).first().boundingBox(); if (!r) throw new Error('no ' + s); if (mob) await p.touchscreen.tap(r.x + r.width / 2, r.y + r.height / 2); else await p.mouse.click(r.x + r.width / 2, r.y + r.height / 2); await tick(p, 300); };
     await p.goto(URL0 + '?seed=11'); await tick(p, 500);
-    await tap('[data-start="1"]'); if (await p.locator('[data-goalgo]').count()) await tap('[data-goalgo]');
+    await tap('[data-start="1"]');
     await p.evaluate(() => { window.AIDELAY = 0; }); await tick(p, 400);
     const bar = await p.evaluate(() => [...document.querySelectorAll('header.gx-bar button')].filter(e => e.getBoundingClientRect().width > 0).map(e => { const r = e.getBoundingClientRect(); return [e.getAttribute('aria-label'), Math.round(r.width), Math.round(r.height), r.right <= innerWidth]; }));
     bar.forEach(x => { if (x[1] < 44 || x[2] < 44 || !x[3]) bad.push('bar button ' + x.join(' ')); }); if (bar.length > 5) bad.push('bar has ' + bar.length + ' buttons');
