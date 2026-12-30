@@ -9,7 +9,6 @@ const VOL=window.VOL=(()=>{
     // kind: shots, speed, seconds between two shots, sideways step at my ship
     K:{line:{n:3,v:330,dt:.13,gap:0},pair:{n:2,v:300,dt:0,gap:0},fan:{n:3,v:270,dt:0,gap:1}}};
   V.pace=()=>V.PACE[rotMode?'phone':'laptop'];   // seconds between two volleys, the rest of a foe after its own, speed, seconds of my movement the aim takes in, how far the two shots of a pair stand apart, room to spare in a fan, 1 = turrets fire a fan too, how far from the side a foe may fire (tangent): set with qa/volley-fair.js so that I am hit as often as on 28 Dec 22:00 (29 Dec: shorter pauses, because the shape that counts is now as short as the drawn hull)
-  V.keep=()=>.55;   // when its shooter dies, a shot that has more than this share of its way before it goes out (weapons/guns.js: more for a strong ship)
   V.on=()=>YES&&!!G&&G.live!==false&&!G.lab;
   // plan of my hull from above without the outer third of the wings, [forward, half width], phone; the laptop draws it .775 as large. Measured on the model (film/plated-ships.js)
   const PLAN=[[79,3],[36,14],[24,42],[-12,47],[-23,60],[-76,59],[-84,40]];
@@ -52,7 +51,7 @@ const VOL=window.VOL=(()=>{
       if(K.dt){q.side=0;shot(q,0);q.i++;q.at=t+K.dt;return q.i<K.n;}
       for(let i=0;i<K.n;i++){const s=i-(K.n-1)/2;q.side=K.gap?s*step:s*V.pace()[4]*V.k();shot(q,K.gap?0:s*V.pace()[4]*V.k());}return false;});
     for(const b of G.eb){if(!b.vol){b.dead=1;V.stat.none++;continue;}
-      if(!b.out&&(b.x<P.x-90*V.k()*FW||!alive(b.src)&&b.x-P.x>V.keep()*(b.x0-P.x)))b.out=t;   // past me, or its shooter dies while it is still nearer to him than to me
+      if(!b.out&&(b.x<P.x-90*V.k()*FW||!alive(b.src)))b.out=t;   // past me, or its shooter is gone: a shot ends with its ship (30 Dec: one that lived on came from nobody)
       if(b.out&&t-b.out>V.GONE)b.dead=1;
       if((b.y<-14||b.y>H+14)&&!b.dead){b.dead=1;V.walls.push({x:b.x,y:b.y,t,vx:b.vx,vy:b.vy});}}
     if(G.eb.some(b=>b.dead))G.eb=G.eb.filter(b=>!b.dead);V.flash=V.flash.filter(f=>t-f.t<.3);V.walls=V.walls.filter(f=>t-f.t<1.2);
