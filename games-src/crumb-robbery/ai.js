@@ -11,6 +11,7 @@
       const seen = new Set(V.stack.slice(V.step).filter(x => x.s === s && x.c >= 0).map(x => x.c)); let L;
       if (s === V.me) L = V.p[s].pool.slice(); else { L = shuffle(G, V.c.map((_, c) => c).filter(c => V.c[c].s === s && !seen.has(c))); G.stack.forEach((x, i) => { if (i >= V.step && x.s === s && x.c < 0) x.c = L.pop(); }); L.push(...V.dead[s]); }
       shuffle(G, L); if (s !== V.me) { p.hand = L.splice(0, p.hand.length); p.disc = L.splice(0, p.disc.length); } p.deck = L;
+      if (s !== V.me && V.phase === 'pick' && V.pick.includes(s) && !L.some(c => isPlan(G, c))) for (const pile of [p.disc, p.hand]) { const i = pile.findIndex(c => isPlan(G, c)); if (i >= 0) { [pile[i], L[0]] = [L[0], pile[i]]; break; } }   // whoever still has to pick has a plan card in the pile
     });
     // crumb bags: unknown ones get the worths that are left, bags on other laps get the pieces that are left
     const left = all.slice(), hid = []; G.tok = V.tok.map(t => ({ ...t, seen: [] })); G.tok.forEach((t, i) => { if (t.k !== 'bag') return; if (t.v === null) hid.push(i); else left.splice(left.indexOf(t.v), 1); }); shuffle(G, left).forEach((v, i) => G.tok[hid[i]].v = v);
