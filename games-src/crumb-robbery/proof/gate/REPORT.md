@@ -15,7 +15,7 @@
 | x1-six | the coach's touch area (44 px at least) ended 5 px below the top of the card desk | on phones the coach stands 8 px higher above the line (`coachAt`, scene.js) |
 
 ## Result
-- Gate spec, phone 390x763, all of the game: 151 passed, 3 failed (the picture checks, no stored pictures here); those 3 then passed alone with the stored pictures. 148 of 148 scenes green.
+- Gate spec, phone 390x763, all of the game: 151 passed, 3 failed (the picture checks, no stored pictures here); those 3 then passed alone with the stored pictures. 151 of 151 scenes green.
 - new-game*, box-back, x1-* (18 scenes) at 402x874, 375x553, 2048x1146: 54 runs, 0 red.
 - `node crumb-robbery/rules-test.js`: 85 passed, 0 failed.
 - No check changed, no scene skipped, no wait made longer.
