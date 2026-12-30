@@ -23,15 +23,21 @@ window.PDJ = (function () { 'use strict';
   // ---- the map
   var fig = function (n) { return n === 'gold' ? { src: pic('gold'), ar: 1 } : { src: pic('guest-' + GUEST.indexOf(n)), ar: .62 }; };
   var img = function (n, x, y, w, h) { return '<image href="' + pic(n) + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '"/>'; };
+  // the trail: golden drops beside the road, from where I stand to the next stop
+  function drops(M, s) {
+    var k = list.findIndex(function (c) { return !st(c).beaten; }); if (k < 0 || k > 18) return ''; var q = GXJ.segs([M.start].concat(M.stops))[k + 1], h = '';
+    [.30, .42, .54, .66, .78].forEach(function (t, i) { var u = 1 - t, p = [0, 1].map(function (a) { return u * u * u * q[0][a] + 3 * u * u * t * q[1][a] + 3 * u * t * t * q[2][a] + t * t * t * q[3][a]; }), z = s * .40; h += '<ellipse cx="' + p[0] + '" cy="' + (p[1] + z * .14) + '" rx="' + z * .44 + '" ry="' + z * .2 + '" fill="#5a2600" opacity=".5"/><g class="pdj-drop">' + img('thing-drop', p[0] - z / 2, p[1] - z * .72, z, z) + '</g>'; }); return h;
+  }
   function place(k) {
     var M = JMAP[k], P = M.pad, s = k === 'tall' ? 62 : 80, end = M.stops[M.stops.length - 1];
-    return { w: M.w, h: M.h, stops: M.stops, start: M.start, signs: M.signs, boss: M.boss, bleed: '#20130c', under: function () { return img('map-' + k, -P[0], -P[1], M.w + 2 * P[0], M.h + 2 * P[1]); },
-      over: function () { return list.map(function (c, i) { var d = M.dish[i]; return st(c).beaten && !st(c).passed ? '<g class="pdj-dish">' + img('dish-' + i, d[0] - s / 2, d[1] - s * .74, s, s) + '</g>' : ''; }).join('') + (st(list[list.length - 1]).beaten ? img('gold', end[0] - s * 1.9, end[1] - s * 1.5, s * 1.3, s * 1.3) : ''); } };   // the long breakfast: one dish more for every race won
+    return { w: M.w, h: M.h, stops: M.stops, start: M.start, signs: M.signs, boss: M.boss, bleed: '#20130c', near: 2600, quiet: M.dish.map(function (d) { return [d[0] - s * .55, d[1] - s * .6, d[0] + s * .55, d[1] + s * .45]; }), under: function () { return img('map-' + k, -P[0], -P[1], M.w + 2 * P[0], M.h + 2 * P[1]); },
+      over: function () { return list.map(function (c, i) { var d = M.dish[i], on = st(c).beaten && !st(c).passed, e = function (r, x) { return '<ellipse cx="' + d[0] + '" cy="' + d[1] + '" rx="' + s * r + '" ry="' + s * r * .74 + '" ' + x + '/>'; };
+        return on ? '<g class="pdj-dish">' + e(.60, 'fill="#1a0c04" opacity=".35" transform="translate(3 5)"') + e(.58, 'fill="#8a4a00"') + e(.55, 'fill="#ffc22e"') + e(.46, 'fill="#fff6df"') + img('dish-' + i, d[0] - s * .55, d[1] - s * .66, s * 1.1, s * 1.1) + '</g>' : '<g class="pdj-free">' + e(.52, 'fill="#1a0c04" opacity=".45"') + e(.52, 'fill="none" stroke="#fff6df" stroke-width="3"  stroke-dasharray="7 6" opacity=".85"') + '<g class="pdj-shade">' + img('dish-' + i, d[0] - s * .5, d[1] - s * .62, s, s) + '</g></g>'; }).join('') + drops(M, s) + img('thing-bell', M.bell[0] - s * .55, M.bell[1] - s * .9, s * 1.1, s * 1.1) + '<g class="' + (st(list[list.length - 1]).beaten ? '' : 'pdj-who') + '">' + img('gold', M.gold[0] - s * .75, M.gold[1] - s * 1.4, s * 1.5, s * 1.5) + '</g>' + (st(list[list.length - 1]).beaten ? '' : '<text class="pdj-q" x="' + M.gold[0] + '" y="' + (M.gold[1] - s * .38) + '" font-size="' + s * .8 + '">?</text>'); } };   // the long breakfast: an empty place beside every stop, a dish on a golden plate for every race won
   }
   var hooks = {
     markName: 'pancake', done: 'Twenty dishes, one long table, and nobody under glass.', figure: fig, me: function () { return fig('you'); }, showReward: function (u) { return u.type === 'table'; },
     mark: function (on) { return [[14.5, '#a8602a', '#8b8074'], [10.5, '#e2a24a', '#c9bfae'], [7, '#a8602a', '#8b8074'], [4.8, '#f2c063', '#ddd4c4']].map(function (e) { return '<ellipse cx="12" cy="' + e[0] + '" rx="10.500" ry="4.300" fill="' + (on ? e[1] : e[2]) + '"/>'; }).join('') + (on ? '<rect x="8.500" y="2" width="7" height="4" rx="1.200" fill="#fff0a0"/>' : ''); },
-    whoLine: function (d) { var n = d.setup.seats - 2; return d.opponent.personality + ' ' + { easy: 'Easy rivals', normal: 'Good rivals', hard: 'Sharp rivals' }[d.opponent.aiLevel] + ', ' + (n + 1) + ' in all.'; },
+    whoLine: function (d) { var n = d.setup.seats - 2; return d.opponent.personality + (n ? ' ' + (n + 1) + ' rivals at the table.' : ''); },
     levelSetup: function (d, l) { var n = d.setup.noise[l]; d.noise = n; d.opponent.aiLevel = n > 4.5 ? 'easy' : n > 1.6 ? 'normal' : 'hard'; },
     startLine: function (d) { var c = d.setup.coins; return c ? 'You have ' + c[0] + ' coins, everybody else ' + c[1] + '.' : ''; },
     lostLine: function (c) { return 'The road stays closed for today. ' + c.goal.text; },
