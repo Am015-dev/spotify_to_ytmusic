@@ -1,6 +1,8 @@
-# Builds the game as one page plus its pictures (film/play: the train, film/art/cards: the tickets). python3 build.py [folder], default games/test/crumb-robbery.
+# Builds the game as one page plus its pictures (film/play: the train, film/art/cards: the tickets). python3 build.py <folder>. Without a folder it stops: the site's own folder is the coordinator's.
 import base64, json, os, re, shutil, sys
-D = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(D, '..', '..')); OUT = os.path.join(ROOT, sys.argv[1] if len(sys.argv) > 1 else 'games/test/crumb-robbery')
+D = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(D, '..', '..')); 
+if len(sys.argv) < 2: sys.exit('build.py needs a folder, e.g. python3 build.py /tmp/crumb')
+OUT = os.path.join(ROOT, sys.argv[1])
 rd = lambda *p: open(os.path.join(D, *p), encoding='utf-8').read(); mini = lambda *p: json.dumps(json.loads(rd(*p)), separators=(',', ':'), ensure_ascii=False)
 os.makedirs(os.path.join(OUT, 'media'), exist_ok=True)
 shutil.rmtree(os.path.join(OUT, 'scene'), ignore_errors=True); shutil.copytree(os.path.join(D, 'film', 'play'), os.path.join(OUT, 'scene'))

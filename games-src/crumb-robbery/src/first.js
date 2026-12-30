@@ -7,13 +7,13 @@ const FIRST = (() => {
     { name: 'Two rounds on your own', goal: 'Most crumbs after round 5' }];
   const INTRO = [   // one short sentence each, the aim first
     '<h2>Steal the most crumbs in five rounds</h2><p class="aim">' + ['bag', 'cherry', 'tin'].map(k => `<span>${ART.loot(k)}${{ bag: '250 to 500', cherry: 500, tin: 1000 }[k]}</span>`).join('') + '</p><p>Lay one card a turn: your raccoon\'s plan.</p><p>Then all plans run, in the order laid.</p>',
-    '<h2>Now hit a rival</h2><p><b>Pop</b>: the rival you hit gets a useless card.</p><p>Most corks shot wins 1000 at the end.</p>',
-    '<h2>Now dodge the cat</h2><p>He is the <b>Inspector</b>.</p><p>Caught by him? You take a useless card.</p>',
-    '<h2>Now play on your own</h2><p>Two rounds are left. Most crumbs wins.</p>'];
+    '<h3>Next: hit a rival</h3><p><b>Pop</b>: the rival you hit gets a useless card.</p><p>Most corks shot wins 1000 at the end.</p>',
+    '<h3>Next: dodge the cat</h3><p>He is the <b>Inspector</b>.</p><p>Caught by him? You take a useless card.</p>',
+    '<h3>Next: play on your own</h3><p>Two rounds are left. Most crumbs wins.</p>'];
   const fresh = st => ({ st, tip: '', turns: 0, hits: 0, tix: 0, seen: {} });
-  const card = (n, done) => `${done || ''}${INTRO[n]}<div class="col"><button class="btn main" data-v="go">${n ? 'Go on' : 'Start'}</button>${n && n < 3 ? '<button class="quiet" data-v="skip">I know this, stop helping</button>' : ''}</div>`;
+  const card = (n, done) => `${n ? `<h2>Stage ${n} of 4 is finished</h2>` : ''}${done || ''}${INTRO[n]}<div class="col"><button class="btn main" data-v="go">${n ? 'Go on' : 'Start'}</button>${n && n < 3 ? '<button class="quiet" data-v="skip">I know this, stop helping</button>' : ''}</div>`;
   async function round(S, e) {
-    const F = S.first, n = e.n; if (n === 1) { await WIN.open(card(0), { must: 1 }); return; } if (n > 4 || F.st > 2) return true; const mine = S.V.b[0]; F.loot = mine.n.bag + mine.n.cherry + mine.n.tin; F.sum = mine.sum; const s = ST[F.st], ok = s.test(F), top = OOPS.html(OOPS.best(), 'Mishap of the round') + `<p class="done">${s.show(F)}</p>` + (F.st ? `<p class="fired">${ART.S.cork} Cork hits so far: ${S.V.b.map(b => `${b.seat ? SAY.NAME[b.who] : 'You'} ${6 - b.corks}`).join(', ')}. Most gets 1000.</p>` : ''); SND.play(ok ? 'win' : 'lose');
+    const F = S.first, n = e.n; if (n === 1) { await WIN.open(card(0), { must: 1 }); return; } if (n > 4 || F.st > 2) return true; const mine = S.V.b[0]; F.loot = mine.n.bag + mine.n.cherry + mine.n.tin; F.sum = mine.sum; const s = ST[F.st], ok = s.test(F), top = OOPS.html(OOPS.best(), 'Mishap of the round') + `<p class="done">${s.show(F)}</p>` + (F.st ? `<p class="fired">${ART.S.cork} Cork hits so far: ${S.V.b.map(b => `${b.seat ? SAY.NAME[b.who] : 'You'} ${6 - b.corks}`).join(', ')}. Most wins 1000 at the end.</p>` : ''); SND.play(ok ? 'win' : 'lose');
     const v = await WIN.open(card(F.st + 1, top), { must: 1 }), st = v === 'skip' ? 3 : F.st + 1; Object.assign(F, fresh(st), { seen: F.seen }); GAME.save();
   }
   function see(S, e) { const F = S.first, m = i => i !== undefined && S.G.b[i].seat === 0; if ((e.e === 'pop' || e.e === 'shove') && m(e.b)) F.hits++; if (e.e === 'ticket' && m(e.b)) F.tix++; }

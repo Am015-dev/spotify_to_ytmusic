@@ -16,7 +16,7 @@ const JOURNEY = (() => {
     const s = c.setup, w = s.who.map(x => SAY.NAME[x]).concat((s.boxes || []).includes('x2') ? 'the Inspector' : []); if (s.n > 3) return (s.who[0] === 'quickpaw' ? '' : `Today you are ${w[0]}. `) + `Against ${names(w.slice(1))}.`;
     return `You and ${w[1]} against ${names([w.slice(2, 4).join(' and '), w.slice(4).join(' and ')].filter(Boolean)).replace(' and ' + w.slice(4).join(' and '), w[4] ? ', and against ' + w.slice(4).join(' and ') : '')}.`;
   }
-  function start(def) { if (quiet) return; const f = async () => { if (!await WIN.keeps()) return; GAME.start({ seats: def.setup.n, raccoons: def.setup.n, x2: (def.setup.boxes || []).includes('x2'), who: def.setup.who, level: [def.id, def.level].concat(def.easy ? 'easier' : []).join('.'), fix: CRJ.setup(def) }); }; if (GAME.S.view) return f(); const t = setInterval(() => { if (GAME.S.view) { clearInterval(t); f(); } }, 50); }
+  function start(def) { if (quiet) return; const f = async () => { if (!await WIN.keeps('Start this stop')) return; GAME.start({ seats: def.setup.n, raccoons: def.setup.n, x2: (def.setup.boxes || []).includes('x2'), who: def.setup.who, level: [def.id, def.level].concat(def.easy ? 'easier' : []).join('.'), fix: CRJ.setup(def) }); }; if (GAME.S.view) return f(); const t = setInterval(() => { if (GAME.S.view) { clearInterval(t); f(); } }, 50); }
   const on = S => CRJ.read(S && S.level);
   function goal(S) { const j = on(S); return j ? [`Stop ${D.chapters.indexOf(j.c) + 1}, goal`, j.c.goal.text + (j.c.boss ? ' ' + j.c.stop.new : '')] : null; }
   const where = s => { const j = on(s); return j ? `Stop ${D.chapters.indexOf(j.c) + 1}, round ${s.G.round + 1} of 5` : ''; };
@@ -34,7 +34,7 @@ const JOURNEY = (() => {
     ['hush', 'ledger', 'dimple', 'quickpaw', 'upshot', 'kickback', 'insp', 'me'].forEach(n => { const i = new Image(); i.onload = () => AR[n] = i.naturalWidth / i.naturalHeight; i.src = pic(n); });
     GXC.init({ game: 'crumb-robbery', data: D, startChapter: start, isWon: (G, d) => CRJ.won(G, d), metrics: CRJ.metrics, onExit: () => GAME.title(),
       starsEarned: G => { const c = D.chapters.find(c => c.id === GXC.active().id), M = CRJ.metrics(G); return CRJ.won(G, c) ? c.stars.filter(s => CRJ.test(s.test, M)).length : 0; },
-      journey: { wide: place('wide'), tall: place('tall'), figure: size, face: n => ({ src: ART.src(n, 'face'), ar: 1 }), me: () => size('me'), mark: lamp, markName: 'lamp', done: 'Table for seven. Every lamp you light stays on.',
+      journey: { wide: place('wide'), tall: place('tall'), figure: size, face: n => ({ src: ART.src(n, 'face'), ar: 1 }), me: () => size('me'), mark: lamp, markName: 'lamp', passL: 'Skip this stop', done: 'Table for seven. Every lamp you light stays on.',
         buttons: () => { const b = document.createElement('button'), n = done().filter(Boolean).length; b.type = 'button'; b.className = 'j-feast'; b.setAttribute('aria-label', `The table at the end of the line: ${n} of ${N} things. Show it`); b.innerHTML = `<img alt="" src="media/loot_tin.webp"><span>${n} of ${N}</span>`; b.addEventListener('click', () => { const m = document.querySelector('.gxj-map'), t = document.querySelector('.j-table'); m.scrollTo({ top: 0, behavior: 'smooth' }); t.classList.remove('see'); void t.getBoundingClientRect(); t.classList.add('see'); }); return [b]; },
         whoLine: d => table(d), levelSetup: () => {}, showReward: () => false,
         lostLine: () => near + 'The train comes round again.',

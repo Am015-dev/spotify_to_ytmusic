@@ -971,5 +971,32 @@
    "won": "S.G.over.win.indexOf(0)>=0&&S.G.over.win.length===1",
    "note": "The game prints no hint; the stand-in is the Normal rival's own thinking in my seat."
   }
+ },
+ "crumb-robbery": {
+  "play": "New game, Play: the printed base game, you and three computer players on Normal",
+  "start": [
+   "[data-go=new]",
+   "#win [data-v=play]"
+  ],
+  "line": "#say",
+  "lit": "#hand [data-g],#hand .pick,.tgt",
+  "go": "[data-lay],[data-draw],[data-done],[data-pass]",
+  "pri": "[data-lay]",
+  "pop": "#win[open]",
+  "skip": "^(back|undo|✕|leave)",
+  "mine": "!!(GAME.S.turn||GAME.S.asking||document.querySelector('#win[open]'))",
+  "move": "[GAME.S.G.round,GAME.S.G.at,GAME.S.G.step]",
+  "state": "GAME.S.G",
+  "over": "GAME.S.G.phase==='over'",
+  "sim": {
+   "init": "({G:CREngine.newGame({seats:4,seed:seed}),me:0})",
+   "mine": "CREngine.toMove(S.G)===S.me",
+   "legal": "CREngine.legal(S.G,S.me)",
+   "rival": "CRAi.choose(CREngine.view(S.G,CREngine.toMove(S.G)),level,S.G.rng^(S.G.at*31+S.G.step*7+S.G.round*1009))",
+   "hint": "CRAi.choose(CREngine.view(S.G,S.me),'normal',S.G.rng^(S.G.at*31+S.G.step*7+S.G.round*1009))",
+   "apply": "CREngine.act(S.G,CREngine.toMove(S.G),m)",
+   "over": "S.G.phase==='over'",
+   "won": "S.G.result.winners.includes(S.me)"
+  }
  }
 }
