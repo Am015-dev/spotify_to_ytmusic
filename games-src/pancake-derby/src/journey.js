@@ -30,7 +30,7 @@ window.PDJ = (function () { 'use strict';
   }
   function place(k) {
     var M = JMAP[k], P = M.pad, s = k === 'tall' ? 62 : 80, end = M.stops[M.stops.length - 1];
-    return { w: M.w, h: M.h, stops: M.stops, start: M.start, signs: M.signs, boss: M.boss, bleed: '#20130c', near: 2600, quiet: M.dish.map(function (d) { return [d[0] - s * .55, d[1] - s * .6, d[0] + s * .55, d[1] + s * .45]; }), under: function () { return img('map-' + k, -P[0], -P[1], M.w + 2 * P[0], M.h + 2 * P[1]); },
+    return { w: M.w, h: M.h, stops: M.stops, start: M.start, signs: M.signs, boss: M.boss, bleed: '#20130c', near: 2600, quiet: M.dish.map(function (d) { return [d[0] - s * .4, d[1] - s * .4, d[0] + s * .4, d[1] + s * .3]; }), under: function () { return img('map-' + k, -P[0], -P[1], M.w + 2 * P[0], M.h + 2 * P[1]); },
       over: function () { return list.map(function (c, i) { var d = M.dish[i], on = st(c).beaten && !st(c).passed, e = function (r, x) { return '<ellipse cx="' + d[0] + '" cy="' + d[1] + '" rx="' + s * r + '" ry="' + s * r * .74 + '" ' + x + '/>'; };
         return on ? '<g class="pdj-dish">' + e(.60, 'fill="#1a0c04" opacity=".35" transform="translate(3 5)"') + e(.58, 'fill="#8a4a00"') + e(.55, 'fill="#ffc22e"') + e(.46, 'fill="#fff6df"') + img('dish-' + i, d[0] - s * .55, d[1] - s * .66, s * 1.1, s * 1.1) + '</g>' : '<g class="pdj-free">' + e(.52, 'fill="#1a0c04" opacity=".45"') + e(.52, 'fill="none" stroke="#fff6df" stroke-width="3"  stroke-dasharray="7 6" opacity=".85"') + '<g class="pdj-shade">' + img('dish-' + i, d[0] - s * .5, d[1] - s * .62, s, s) + '</g></g>'; }).join('') + drops(M, s) + img('thing-bell', M.bell[0] - s * .55, M.bell[1] - s * .9, s * 1.1, s * 1.1) + '<g class="' + (st(list[list.length - 1]).beaten ? '' : 'pdj-who') + '">' + img('gold', M.gold[0] - s * .75, M.gold[1] - s * 1.4, s * 1.5, s * 1.5) + '</g>' + (st(list[list.length - 1]).beaten ? '' : '<text class="pdj-q" x="' + M.gold[0] + '" y="' + (M.gold[1] - s * .38) + '" font-size="' + s * .8 + '">?</text>'); } };   // the long breakfast: an empty place beside every stop, a dish on a golden plate for every race won
   }
@@ -60,7 +60,7 @@ window.PDJ = (function () { 'use strict';
   // a race of the journey is over: what came of it, on the stage and on the map
   function finished(G) { var d = GXC.active(), m = PDJR.metrics(G), best = Math.max.apply(null, G.p.slice(1).map(function (p) { return p.coins; })); if (!d) return PDT.open(); d.end = W.coin(m.coins) + ', ' + (m.place > 3 ? m.place + 'th' : ['', '1st', '2nd', '3rd'][m.place]) + ' of ' + G.seats + '.' + (d.goal.wrong !== undefined ? ' Wrong tickets: ' + m.wrong + '.' : '') + (d.goal.nap ? ' Napkin: ' + m.nap + '.' : '') + (d.goal.cam ? ' Camera: ' + m.cam + '.' : ''); d.close = m.place === 1 && G.p[0].coins - best < 2; PDS.play(PDJR.won(G, d.goal) ? 'win' : 'lose'); return GXC.finish(G); }
   function resume() { var s = PDG.saved(); back = s.cfg.stop; GXC.play(back.id, { easy: back.easy }); }
-  var ON = false;   // the button on the title: on when the final pictures are in; ?journey or a test scene shows it before
+  var ON = false;   // the button on the title; false hides the journey, ?journey still shows it
   var api = { on: ON || /[?&](journey|scn|story)\b/.test(location.search), open: function () { GXC.open(); }, resume: resume, finished: finished, seat: seat, goal: goal, now: now, where: where, line: line };
   return api;
 })();
