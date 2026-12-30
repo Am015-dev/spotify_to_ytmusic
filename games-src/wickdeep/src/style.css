@@ -1168,7 +1168,7 @@ html:not(.desk) #board:has(#modc:not([hidden])) #foeplan{visibility:hidden}   /*
 /* the turn is mine: TURN in ui2.js */
 html.desk #order{display:flex!important}
 #board #order{gap:4px;align-items:flex-start;pointer-events:none}
-#board #order .ord{all:unset;box-sizing:border-box;pointer-events:auto;position:relative;display:flex;flex-direction:column;align-items:center;width:46px;min-height:44px;cursor:pointer;transition:transform .25s,filter .25s}
+#board #order .ord{all:unset;box-sizing:border-box;pointer-events:auto;position:relative;display:flex;flex-direction:column;align-items:center;min-width:46px;min-height:44px;cursor:pointer;transition:transform .25s,filter .25s}
 #board #order .ord canvas{position:static;width:40px;height:40px;border-radius:50%;background:#2a1a10;border:3px solid var(--hc,#c0392b);box-sizing:border-box;box-shadow:0 2px 4px rgba(0,0,0,.6)}
 #board #order .ord.mon canvas{border-radius:9px 9px 16px 16px;border-color:#b5342a}
 #board #order .ord b{position:static;margin-top:-9px;padding:0 5px;min-width:18px;text-align:center;border-radius:7px;background:#1d1008;color:#ffe9b8;font-size:14px;line-height:18px;white-space:nowrap}
