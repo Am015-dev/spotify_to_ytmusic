@@ -1,5 +1,6 @@
 # [PANCAKE] RULES AND BOXES: every rule right, every expansion found
 BINDING, read first: games-src/orch/WORKER-PLAYBOOK.md and games-src/styles/race-table.md. Then `BRIEF-COMPLETE.md` (all of it: order, table, sources) and Skills boardgame-builder, karpathy-guidelines, ponytail (full), i-have-adhd. Model: SONNET.
+SPEED (owner, 30 Dec: "wasting tokens and time doing what playing like a human ???"): every test, film and measure runs at machine speed: `scripts/turbo.js` (turbo, tick, budget 60 s) or `scripts/quick-shots.js`, or the rules alone without a page. `waitForTimeout` over 300 ms is forbidden, in throwaway scripts too. "By taps" = taps sent by code, at once.
 Owner, 30 Dec, on the live game: "Pancake derby search for expansions and also make sure all rules apply correctly, also I see no journey with difficulty increase gradually". The journey is another worker's job (`orch/briefs/pancake-journey.md`), after yours.
 Repo branch alex/brave-carson-rbpmlk. Start: `cd games-src && npm ci --ignore-scripts`. Your files: `pancake-derby/engine.js, ai.js, sim.js, rules-test.js, content/, rules-notes.md, coverage.json, src/rules.js, words.js, title.js, dock.js, play.js` (only what a rule needs). NEVER write into `games/`; the coordinator publishes.
 ## 1. The rules, checked anew and not from our own notes
