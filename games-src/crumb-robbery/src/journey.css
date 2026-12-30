@@ -1,0 +1,12 @@
+/* the journey in the colours of the night train: cream paper, wine red, brass */
+.gxc.gxj-on{--gxj-card:#fff3d6;--gxj-ink:#2a2030;--gxj-dim:#5d4a4c;--gxj-line:#e3cfa0;--gxj-go:#b8271f;--gxj-road:none;--gxj-road-edge:none;--gxj-ahead:none;--gxj-walk:#ffd24a;--gxj-walk-edge:#ff9a2e;--gxj-next:#d62f26;--gxj-done:#c98a1a;--gxj-head:#1d2340;font-family:Bree,Georgia,serif;font-weight:400;-webkit-user-select:none;user-select:none}
+.gxj-on b,.gxj-on h2,.gxj-on h3,.gxj-on dt,.gxj-on button.gxj-go,.gxj-on button.gxj-sec,.gxj-on .gxj-lv button,.gxj-on .gxj-lock{font-weight:400!important}.gxj-on button{font-family:inherit}
+/* the rails are in the picture; where I have been they glow */
+.gxj-on .gxj-road .walk-e{stroke-opacity:.38}.gxj-on .gxj-road .walk{stroke-width:4!important;stroke-opacity:.95}.j-lit,.gxj-on .gxj-road{pointer-events:none}.j-loot{filter:drop-shadow(0 2px 1px #0007)}
+.gxj-on .gxj-puck.done .rim{fill:#6f4208}.gxj-on .gxj-puck.done .in{fill:#ffcf5e}.gxj-on .gxj-puck.next .rim{fill:#84180f}.gxj-on .gxj-puck.next .in{fill:#ff7a5c}.gxj-on .gxj-puck.locked .top{fill:#efe2c2}.gxj-on .gxj-puck.locked .in{fill:#d9c79e}
+.gxj-on .gxj-face{background:#2d3764;object-fit:cover;border-radius:14px}.gxj-on .gxj-lv{background:#0f1428}
+.j-table{fill:none;stroke:#ffd24a;stroke-width:5;opacity:0;pointer-events:none}.j-table.see{animation:jsee 2.4s ease-out}@keyframes jsee{0%{opacity:0}25%,70%{opacity:1}100%{opacity:0}}
+.gxc.gxj-on .gxj-bx .j-feast{display:flex;align-items:center;gap:4px;padding:2px 12px 2px 4px;font-weight:400;white-space:nowrap}.j-feast img{width:40px;height:40px;object-fit:contain;margin:-4px 0}
+.j-built{margin-left:auto;display:grid;justify-items:center;gap:2px;font-size:17px;text-align:center}.j-built img{width:92px;height:92px;object-fit:contain}
+.cr-story{--gxs-room:#141a30;--gxs-cloth:#a8324a;--gxs-cloth2:#862338;--gxs-sky:#1d2340;--gxs-paper:#fff3d6;--gxs-ink:#2a2030;--gxs-go:#b8271f;--gxs-mark:#b8271f;--gxs-mark-off:#e3cfa0;--gxs-font:Bree,Georgia,serif}
+@media (max-width:899px){.gxj-who.res{gap:10px}.gxj-who.res .gxj-face{height:76px}.gxj-who.res .gxj-marks svg{width:40px;height:34px}.j-built{font-size:15px;max-width:104px}.j-built img{width:64px;height:64px}}

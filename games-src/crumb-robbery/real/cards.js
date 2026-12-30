@@ -1,7 +1,7 @@
 // The cards, portraits and loot pictures, taken from the live robbers (src/live.js) in one studio light: node real/cards.js [who,...]  -> film/art/cards/*.webp . Then build.py.
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), D = path.join(__dirname, '..'), OUT = path.join(D, 'film/art/cards');
 const shoot = async who => {
-  const N = 640, toy = ['bag', 'cherry', 'tin', 'cork'].includes(who), cv = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }, black = cv(4, 4), o = [0, .84, 7], l = Math.hypot(.32, 7), z = [0, .32 / l, 7 / l], out = {};
+  const N = 640, toy = ['sack', 'bag', 'cherry', 'tin', 'cork'].includes(who), cv = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }, black = cv(4, 4), o = [0, .84, 7], l = Math.hypot(.32, 7), z = [0, .32 / l, 7 / l], out = {};
   black.getContext('2d').fillRect(0, 0, 4, 4);
   const e = []; for (let x = 0; x < 5; x++) for (let h = 0; h < 3; h++) e.push(.20, .22, .30, .34, .25, .17, .34, .33, .36, .13, .09, .06, .52, .45, .38, .05, .05, .07);
   const place = { e, see: Array(15).fill(0).map((v, i) => i % 3 === 2 ? .35 : 1) }, light = { lamps: [[-1.25, 2.25, .86, 5.2, 3.9, 2.6], [1.1, 1.7, 2.6, 4.2, 3.9, 3.6]] }; for (const k of ['r', 'i']) for (let c = 0; c < 2; c++) light[k + c] = place;
