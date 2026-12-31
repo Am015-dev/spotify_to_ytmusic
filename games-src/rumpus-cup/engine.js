@@ -15,6 +15,7 @@
     const n = o.seats, L = (o.robot || {}).level || 1, solo = !!(o.robot || {}).solo;
     if (!(n >= 1 && n <= 8)) throw new Error('1 to 8 seats'); if (n > 1 && (L > 3 || solo)) throw new Error('levels 4, 5 and the extra cards are for one player'); if (L < 1 || L > 5) throw new Error('level 1 to 5');
     const G = { v: 1, rng: (o.seed || 1) | 0, seats: n, k: [], round: 1, phase: 'draft', p: [], m: [], hist: [] }; if (o.stake) G.stake = 1; // our own rule, off unless asked for: a bet worth one fan (settle)
+    if (o.hold) G.hold = 1; // our own rule, off unless asked for: once a match a turned card may go under the pile (STEP.play)
     G.sets = o.sets ? o.sets.slice() : shuffle(G, SETS.slice()).slice(0, 5);
     if (G.sets.length !== 5 || new Set(G.sets).size !== 5 || G.sets.some(s => !SETS.includes(s))) throw new Error('five different sets of six');
     G.pile = {}; G.disc = {}; for (const l of LV) { G.pile[l] = shuffle(G, copies(c => c.lv === l && (c.set === 'shore' || G.sets.includes(c.set))).map(id => make(G, id))); G.disc[l] = []; }
@@ -146,7 +147,8 @@
   const STEP = {
     open(G, M, s) { const x = reveal(G, M, s, 'open'); if (!x) return; M.raft = { side: s, x, under: [] }; climbed(G, M, s, x.c); M.q.unshift(['effect', s, x], ['got', s], ['turn', 1 - s]); },
     turn(G, M, s) { M.line = []; M.q.push(['play', s]); if (M.ev) say(M, { e: 'turn', side: s, need: pow(G, M, 1 - s, M.raft.x, false) }); },
-    play(G, M, s) { const x = reveal(G, M, s, 'attack'); if (!x) return; x.nx = M.next[s]; M.next[s] = 0; M.line.push(x); M.q.unshift(['effect', s, x], ['check', s]); },
+    play(G, M, s) { const x = reveal(G, M, s, 'attack'); if (!x) return; M.pend = { s, x }; M.q.unshift(['go', s]); if (G.hold && !(M.used || (M.used = []))[s] && M.deck[s].length && !G.p[M.seat[s]].bot) ask(G, M, { side: s, from: s, by: x.c, act: 'hold', cards: [x.c], min: 0, max: 1 }); },
+    go(G, M, s) { const x = M.pend.x; M.pend = null; x.nx = M.next[s]; M.next[s] = 0; M.line.push(x); M.q.unshift(['effect', s, x], ['check', s]); },
     effect(G, M, s, x) { const k = kind(G, x.c); if (k.on === 'now') { DO[k.do](G, M, s, x); if (x.imm) say(M, { e: 'bonus', side: s, c: x.c, n: x.imm }); } },
     check(G, M, s) {
       const r = M.raft, need = pow(G, M, r.side, r.x, false), got = sum(G, M, s), won = got >= need;
@@ -181,17 +183,19 @@
   function answers(a) { const L = [], go = got => { if (got.length >= a.min) L.push({ a: 'answer', cards: got }); if (got.length < a.max) for (const c of a.cards) if (!got.includes(c) && (a.act === 'home' ? !got.length || a.cards.indexOf(c) > a.cards.indexOf(got[got.length - 1]) : true)) go([...got, c]); }; go([]); return L; }
   function answer(G, M, cards) {
     const a = M.ask; if (!Array.isArray(cards) || cards.length < a.min || cards.length > a.max || new Set(cards).size !== cards.length || cards.some(c => !a.cards.includes(c))) throw new Error('not allowed: ' + JSON.stringify(cards));
-    M.ask = null; if (cards.length) effectOn(G, M, a, cards); else say(M, { e: 'pass', side: a.side, by: a.by }); run(G, M);
+    M.ask = null; if (a.act === 'hold') { if (cards.length) under(M, a.side, cards[0]); } else if (cards.length) effectOn(G, M, a, cards); else say(M, { e: 'pass', side: a.side, by: a.by }); run(G, M);
   }
 
+  function under(M, s, c) { M.pend = null; M.used[s] = 1; M.deck[s].unshift(c); M.q[0] = ['play', s]; say(M, { e: 'held', side: s, c }); } // the turned card goes under, the next one is turned
   // ---- what a seat may know ----
   function side(G, M, s) { // open table of a match for one side; its own question with the cards it is shown
     const o = 1 - s; return { k: G.k, round: G.round, won: [G.p[M.seat[s]].won.length, G.p[M.seat[o]].won.length], bench: [M.bench[s], M.bench[o]], left: [M.deck[s].length, M.deck[o].length], home: [M.home[s], M.home[o]], line: M.line, mine: M.raft && M.raft.side === s, attack: M.line.length > 0, ask: M.ask && M.ask.side === s ? M.ask : null,
+      pile: M.ask && M.ask.side === s && M.ask.act === 'hold' ? M.deck[s].filter(c => !M.hid.includes(c)).sort((a, b) => a - b) : undefined,
       need: M.raft && M.raft.side !== s ? pow(G, M, o, M.raft.x, false) : 0, got: M.raft && M.raft.side !== s ? sum(G, M, s) : 0 };
   }
   function view(G, s) {
     const p = G.p[s], m = G.m.find(m => m.ask && m.seat[m.ask.side] === s), unseen = new Set(G.m.flatMap(m => m.over ? [] : m.hid.filter(c => m.deck[0].includes(c) || m.deck[1].includes(c)))), deck = p.deck.filter(c => !unseen.has(c)), known = new Set([...deck, ...(p.d && p.d.hand || [])]);
-    const V = { seat: s, stake: G.stake, round: G.round, phase: G.phase, sets: G.sets, tables: G.p.length, deck, unseen: p.deck.length - deck.length, d: p.d, fans: p.fans, won: p.won, final: G.final, others: G.p.map((q, i) => ({ seat: i, bot: !!q.bot, fans: q.fans, won: q.won.map(w => G.p.length === 2 || i === s ? w : { r: w.r }) })), legal: legal(G, s), match: null };
+    const V = { seat: s, stake: G.stake, hold: G.hold, round: G.round, phase: G.phase, sets: G.sets, tables: G.p.length, deck, unseen: p.deck.length - deck.length, d: p.d, fans: p.fans, won: p.won, final: G.final, others: G.p.map((q, i) => ({ seat: i, bot: !!q.bot, fans: q.fans, won: q.won.map(w => G.p.length === 2 || i === s ? w : { r: w.r }) })), legal: legal(G, s), match: null };
     if (m) { V.match = side(G, m, m.ask.side); for (const x of [...m.bench.flat().flatMap(b => b.c), ...m.home.flat(), ...m.line.map(x => x.c), ...(m.raft ? [m.raft.x.c] : []), ...m.ask.cards]) known.add(x); }
     V.k = {}; known.forEach(c => V.k[c] = G.k[c]); if (V.match) V.match.k = V.k; return JSON.parse(JSON.stringify(V));
   }
@@ -205,7 +209,7 @@
   }
   function check(G) { // every card is in exactly one place
     const all = [...LV.flatMap(l => [...G.pile[l], ...G.disc[l]]), ...G.p.flatMap(p => [...p.deck, ...(p.d && p.d.hand || [])])]; if (new Set(all).size !== all.length) throw new Error('a card is in two places');
-    for (const m of G.m) if (!m.over || G.phase === 'match') for (const s of [0, 1]) { if (m.bench[s].length > T.bench) throw new Error('bench too long'); if (m.over) continue; const on = [...m.deck[s], ...benched(m, s), ...m.home[s], ...(m.raft && m.raft.side === s ? [...(m.raft.gone ? [] : [m.raft.x.c]), ...m.raft.under] : m.line.map(x => x.c))].sort((x, y) => x - y), d = G.p[m.seat[s]].deck.slice().sort((x, y) => x - y); if (on.join() !== d.join()) throw new Error('match cards are not the deck'); }
+    for (const m of G.m) if (!m.over || G.phase === 'match') for (const s of [0, 1]) { if (m.bench[s].length > T.bench) throw new Error('bench too long'); if (m.over) continue; const on = [...m.deck[s], ...benched(m, s), ...m.home[s], ...(m.pend && m.pend.s === s ? [m.pend.x.c] : []), ...(m.raft && m.raft.side === s ? [...(m.raft.gone ? [] : [m.raft.x.c]), ...m.raft.under] : m.line.map(x => x.c))].sort((x, y) => x - y), d = G.p[m.seat[s]].deck.slice().sort((x, y) => x - y); if (on.join() !== d.join()) throw new Error('match cards are not the deck'); }
     return true;
   }
   const API = { pays, K, SETS, START, T, copies, newGame, legal, act, toAct, view, side, duel, check, settle, points, table, place, pairs, inner: { match, run, answer, pow, parts, make, answers, base, kind } };
