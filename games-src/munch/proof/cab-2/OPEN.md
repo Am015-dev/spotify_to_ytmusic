@@ -9,3 +9,4 @@
 8. Haze and torchlight both strong, the wall is as loud as the cards: darken the wall behind them.
 9. Flame tips end in thin curls like drawn lines.
 10. Ours: passes 3, 9 and 12 not seen; a tap on the hero's card does nothing; on phones the darkest third is not bluer than red when the page's signs are counted; speed on a real device.
+11. Law 1 on the wide table: 12 far distances with the switch, 4 without; find which touches (longest 1585).

@@ -10,9 +10,9 @@
 4. The barred opening itself is outside the picture. One sees its beam and the shadow of its bars.
 5. Passes 3, 9 and 12 were not seen by the reader; pass 10 was left out.
 6. The grey sheet (step 1) was not made: camera, cards and light were drafted in one step.
-7. In a fight on the wide table the buttons stand before the right plinth. On phones the cards cover part of the decks.
+7. **Law 1 on the wide table is worse with the switch on**: 12 far distances against 4, longest 1585 against 923. Cause not found; moving the fight buttons beside the line of text took it only from 14 to 12. On phones the cards cover part of the decks.
 8. Tried only here, without a graphics chip: one picture took 0.08 to 0.15 s at 402x724 and 1.8 s at 2048x1146. Nothing is known about speed on a real device.
-9. After the second judge one fault of his was repaired (the empty holder blinked out for some pictures while the monster's card was being printed). No judge has seen that repair.
+9. Changed after the second judge, seen by no judge: the empty holder no longer blinks out while the monster's card is being printed; the fight buttons on the wide table (from 1700 wide, one rival a side) stand beside the line, the right plinth is free.
 
 ## Marks (fresh judge each time, blind beside the train)
 | | hero | light | depth | material | colour | one world | movement | sticker or real thing |
@@ -32,6 +32,19 @@
 | two monsters, 402x724 | 85 | 30 % | 31 23 23 |
 
 Over the limit of 15 points: mean of the shut door by 1, dark share of the wide table (17) by 2, mean of the wide table (17) by 2. **Blue is NOT stronger than red in the two phone fights**: the page's brown plates and the brown card frames count there. Without the page's signs, measured on the draft: 40 35 46.
+
+## Laws 1 and 2, measured with the switch (`scripts/measure-laws.js --only eye`, 35 touches a size)
+| | median | far | longest | silent |
+|---|---|---|---|---|
+| wide, `munch/laws.json` | 319 | 4 | 923 | 0 |
+| wide, switch off, today here | 412 | 4 | 936 | 9, stopped early |
+| wide, switch on, before the buttons moved | 324 | 14 | 1585 | 0 |
+| wide, switch on, now | 342 | 12 | 1585 | 1 |
+| phone, `munch/laws.json` | 167 | 5 | 328 | 0 |
+| phone, switch off, today here | 179 | 2 | 363 | 4 |
+| phone, switch on, now | 161 | 0 | 344 | 3 |
+
+The three silent waits on the phone in the first run: the line "Too many cards: discard one" moves up when the page's own list of cards grows; nothing of the room touches that. The two last runs ran beside each other, without a graphics chip. `munch/laws.json` was not changed.
 
 ## The twelve passes
 One reader who knew neither code nor key; sides mixed. Pairs A to K in `7-passes.jpg`, `8-passes.jpg`.
@@ -55,7 +68,7 @@ One reader who knew neither code nor key; sides mixed. Pairs A to K in `7-passes
 |---|---|---|
 | 1 skills first | yes | karpathy-guidelines, ponytail, film-look, game-look loaded, i-have-adhd read |
 | 2 his own picture first | yes | the train beside ours in both judge rounds, `1-today-first-now-train.jpg` |
-| 3 four laws | LAWS |
+| 3 four laws | no | law 1 on the wide table is worse with the switch on, table below |
 | 4 measure, change, measure | yes | light table above, before and after the cool lamp |
 | 5 no tricks | yes | rules untouched: same seed, same 200 moves, same game (`cab/cab-test.js off`) |
 | 6 tests by code | no | scenes, one touch each, but some runs took longer than a minute without a graphics chip |
@@ -73,7 +86,7 @@ One reader who knew neither code nor key; sides mixed. Pairs A to K in `7-passes
 - `cab-door`, `cab-kick`, `cab-fight`, `cab-two`, `cab-dice` at 402x874, 402x724, 375x553, 2048x1146: each of the 20 green in its last run. In the first run, with four pages at once, 5 never became ready and 1 kick got stuck; alone they were green. New checks in them: the cards touch neither each other nor the edge (two monsters), a tap on the standing card opens the big card.
 - The game's own fonts were loaded for the scenes and all pictures.
 - 20 times off the table and back: one graphics context, memory 7.5 to 7.8 MB, level; at rest nothing is drawn. Reduced motion: still pictures.
-- The repair of fault 9 came after those runs. LAST
+- The repair of fault 9 came after those runs. Run again after it, all green: cab-kick and cab-fight at 402x874, all five scenes at 2048x1146, reduced motion. Not run again: 402x724, 375x553, 20 times off the table.
 - Weight 1.8 MB of pictures, limit 3. The pictures for the pass check are extra and never loaded in play.
 - Switch off: the page differs from the untouched source only in the lines that load the look. Green: rules (58), logic (202), cards, x, wilds, saddle, cellars, printed, fossils, hooves. Red here and also red on the untouched source: extras-check (a card twice in one place) and turn-test at 402 (6 taps time out). Red and NOT compared with the untouched source this time: tutor-test, newcomer-fix-test (both were red there on the first try's report) and random-test (2 of 60 games without a winner).
 - Not checked: the game's own scenes with the switch off, a real phone, a real graphics chip, online play, landscape phones, three or more monsters, a helper in the room, boss clips.
@@ -84,6 +97,6 @@ One reader who knew neither code nor key; sides mixed. Pairs A to K in `7-passes
 3-kick.jpg | eight moments of the kick | at .58 s dust hides the door just when it swings
 4-fight.jpg | one monster, 402x874 | thin contact under the holders, the monster covers the treasure deck
 5-two.jpg | two monsters, 402x724 | the middle card hides the doorway
-6-wide.jpg | fight, 2048x1146 | buttons before the right plinth
+6-wide.jpg | fight, 2048x1146, after the buttons moved | the card faces are as bright in the beam as beside it
 7-passes.jpg | passes 1 to 6 with and without | 3 not to be seen
 8-passes.jpg | passes 7, 8, 9, 11, 12 with and without | 9 and 12 not to be seen
