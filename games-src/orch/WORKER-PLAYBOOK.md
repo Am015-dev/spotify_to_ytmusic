@@ -1,15 +1,15 @@
 # The playbook for EVERY worker (one page; binding; owner 29 Dec 00:21: "tell all the workers to follow the playbook")
 
 **PUBLISH, DO NOT TEST LONG (owner, 29 Dec 02:17: "you must publish, not that extensive testing, and no need to play like human but in extreme fast mode"). Overrules older briefs and M50:**
-- **NEVER PLAY A GAME THROUGH ON THE PAGE, not by hand, not by robot (owner, 30 Dec: "wtf playing the game ?"; playbook 6.17, how: `knowledge/testing.md`). Overrules every brief that says "play", "robot to the end", "by taps to the end".** Rules: without a page, state built by hand, one move, compare. Screen: prepared scenes `?scn=<id>` in `src/scn.js`, one touch each. Fewer than 8 scenes: write them first.
+- **NEVER PLAY A GAME THROUGH ON THE PAGE, not by hand, not by robot (owner, 30 Dec: "wtf playing the game ?"; playbook/testing.md, how: `knowledge/testing.md`). Overrules every brief that says "play", "robot to the end", "by taps to the end".** Rules: without a page, state built by hand, one move, compare. Screen: prepared scenes `?scn=<id>` in `src/scn.js`, one touch each. Fewer than 8 scenes: write them first.
 - One check before publishing: the game's scenes at phone size, no error, nothing missing or covered. Then publish. No judge has to give 7 before a page goes online; judges only say what comes next.
 - A step that is better than what is online goes online the same half hour; the rest goes on behind it.
 
-**JUDGES ARE A TO-DO LIST (owner, 29 Dec 02:51). Overrules "three rounds, then stop" everywhere:** each fault a judge names is a numbered line; repair, show the moment to a fresh judge, tick. Same way failed twice = another way. What stays open at the end goes into `OPEN.md` beside the report.
+**JUDGES ARE A TO-DO LIST (owner, 29 Dec 02:51). Overrules "three rounds, then stop" everywhere:** each fault a judge names is a numbered line; repair, show the moment to a fresh judge, tick. Same way failed twice = another way. What stays open at the end goes into `OPEN.md` beside the report. **Limit (owner, 29 Dec 09:00 and 13:42, newer): two rounds a job, three for a fault he named himself; then stop, open list, coordinator.**
 
-**YOUR OWN BRANCH (owner, 31 Dec; playbook 6.18). Overrules every brief that says "push to alex/brave-carson-rbpmlk":** work and push only on `job/<game>-<task>`, made from the newest `alex/brave-carson-rbpmlk`; merge that branch in before you hand in, never push to it, never touch `games/`. A new feature sits behind a switch that starts off. Last act = merge request: branch, commit, what the player sees, switch, checks, open faults.
+**YOUR OWN BRANCH (owner, 31 Dec; playbook/workers.md). Overrules every brief that says "push to alex/brave-carson-rbpmlk":** work and push only on `job/<game>-<task>`, made from the newest `alex/brave-carson-rbpmlk`; merge that branch in before you hand in, never push to it, never touch `games/`. A new feature sits behind a switch that starts off. Last act = merge request: branch, commit, what the player sees, switch, checks, open faults.
 
-**COST (owner, 29 Dec 09:00; PLAYBOOK-MISTAKES 6.16):** one judge a round, two rounds, then stop and report; no helpers of your own for what one command answers; stop at 400k tokens. Write the standard look into the game's source, never only into the test page. Nothing that wins less than the version online is pushed as finished.
+**COST (owner, 29 Dec 09:00; playbook/cost.md):** one judge a round, two rounds, then stop and report; no helpers of your own for what one command answers; stop at 400k tokens. Write the standard look into the game's source, never only into the test page. Nothing that wins less than the version online is pushed as finished.
 
 **PICTURES (owner, 29 Dec 02:00: "not 100 screenshots of the same spot, they all look identical, how are you going to spot mistakes"). Overrules every brief that asks for more, or for "a picture every 2 s":**
 - At most 8 pictures a round, each a DIFFERENT situation: start, moving, first enemy or choice, hit, most crowded moment, another place, win or loss, menu. Never the same spot twice, except one pair before | after.
@@ -23,7 +23,7 @@ Read this first, then your job. Where the job says something else, this page win
 ## 1. Everybody
 1. Skills first: karpathy-guidelines, ponytail, i-have-adhd (`.claude/skills/<name>/SKILL.md`); games also fun-game-design.
 2. Look at the owner's own picture and words of the job; the thing they named is repaired FIRST and shown in the same place, same phone.
-3. Four laws (`games-src/PLAYBOOK-MISTAKES.md`): the eye stays; always clear what next; doing nothing or random taps lose; nothing missing.
+3. Four laws (`games-src/playbook/laws.md`): the eye stays; always clear what next; doing nothing or random taps lose; nothing missing.
 4. Measure first, then change, then measure the same again. A cause counts when switching exactly it makes the fault come and go.
 5. Never repair a sign by a trick (bent shots, help that drives, hidden parts). Repair the rule that makes it.
 6. Tests by code at machine speed, once on the same code, each under a minute. Phone = 402x874, touch, the iPhone's own name, in play.

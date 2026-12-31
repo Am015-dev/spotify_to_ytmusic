@@ -3,7 +3,8 @@ One folder, plain text, one page a topic. Open it in Obsidian as a vault, or rea
 
 | I want to ... | Page |
 |---|---|
-| **work on a certain game: START HERE** | one page a style: [games-src/styles](../games-src/styles/) |
+| **know the rules and what the owner decided: START HERE** | [the playbook map](../games-src/PLAYBOOK.md) |
+| **work on a certain game** | one page a style: [games-src/styles](../games-src/styles/) |
 | make a game look like a film, in 3D | [3D look](3d-look/README.md) |
 | make a game fun, not only pretty | [Fun](fun.md) |
 | teach a new player | [Teaching](teaching.md) |

@@ -28,4 +28,4 @@ Picture-book animals. Why: owner: drawn animal style everywhere.
 - Code map: `games-src/scripts/find.sh --maps`. Content count: `games-src/coverage/wildhaven.md`.
 
 ## Finding for other games
-He had asked for the animal style before and it was lost: write every owner order in PLAYBOOK-MISTAKES section 0.
+He had asked for the animal style before and it was lost: write every owner order down at once ([where](../../games-src/playbook/owner.md)).

@@ -21,7 +21,7 @@ def pack(files, base):   # files: {source: place in the package}
         d.write_text(x, 'utf8')
 look = {p: p.name for p in K.glob('3d-look/*.md')}
 plays = [G / f for f in ('PLAYBOOK-FILM-LOOK.md', 'PROMPTS-FILM-LOOK.md', 'PLAYBOOK-MISTAKES.md', 'BRIEF-TEMPLATE.md', 'BRIEF-GAMEFEEL.md', 'BOARD-FEEL.md', 'STORY-BIBLE-STANDARD.md', 'UI-BAR.md') if (G / f).exists()]
-wiki = {**{p: 'wiki/' + p.name for p in K.glob('*.md')}, **{p: 'wiki/3d-look/' + n for p, n in look.items()}, **{p: 'wiki/sources/' + p.name for p in K.glob('sources/*.md')}, **{p: 'wiki/playbooks/' + p.name for p in plays}}
+wiki = {**{p: 'wiki/' + p.name for p in K.glob('*.md')}, **{p: 'wiki/playbooks/playbook/' + p.name for p in G.glob('playbook/*.md')}, **{p: 'wiki/3d-look/' + n for p, n in look.items()}, **{p: 'wiki/sources/' + p.name for p in K.glob('sources/*.md')}, **{p: 'wiki/playbooks/' + p.name for p in plays}}
 pack(wiki, T)
 s = T / 'wiki/START.md'; x = s.read_text('utf8'); x = re.sub(r'^\| know where a game stands.*\n', '', x, flags=re.M); x = re.sub(r'\n`archive/` holds.*', '', x)
 s.write_text(x.replace('# Knowledge of the Game Night Shelf: start here', '# Wiki: start here').replace('| avoid what went wrong', '| read the long playbooks and the prompts word for word | [Film look](playbooks/PLAYBOOK-FILM-LOOK.md), [prompts](playbooks/PROMPTS-FILM-LOOK.md), [mistakes](playbooks/PLAYBOOK-MISTAKES.md), [brief](playbooks/BRIEF-TEMPLATE.md) |\n| avoid what went wrong'), 'utf8')
