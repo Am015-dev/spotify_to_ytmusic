@@ -444,3 +444,4 @@ html.dk-asked:not(.ph) #dkCard{top:auto;right:auto;bottom:300px;left:calc(50% - 
 html.rd.ph-p .mine .hand.row.rdgrid>.card .cn{display:block!important;overflow-wrap:normal!important;word-break:normal!important;hyphens:none;line-height:1.2!important}
 html.rd.ph-p .mine .hand.row.rdgrid.rdgrid>.card .cn{height:auto!important;min-height:max-content!important;max-height:none!important;-webkit-line-clamp:unset!important}
 html.rd.ph-p .mine .hand.row.rdgrid>.card .aw{flex:1 1 0!important;height:auto!important}
+html.rd.ph-p .mine .hand.row.rdgrid.rdgrid.rdgrid>.card .cn{padding-left:0!important;padding-right:0!important;letter-spacing:0!important;margin-left:0!important;margin-right:0!important;width:100%!important;box-sizing:border-box}
