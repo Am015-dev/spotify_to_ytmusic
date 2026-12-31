@@ -10,15 +10,15 @@ if what == 'base':
     for s in ('shut', 'open'):
         raw(f'{k}-{s}.rgba', w, h).convert('RGB').save(f'{O}/{k}-{s}.webp', quality=84, method=6)
         p = raw(f'{k}-{s}.part', w, h); p.convert('RGB').resize((w // 2, h // 2), 1).save(f'{O}/{k}-{s}-part.webp', quality=70, method=6)
-        if s == 'open': p.getchannel('A').resize((w // 2, h // 2), 1).convert('RGB').save(f'{O}/{k}-wet.webp', quality=60, method=6)
+    a, b = [raw(f'{k}-{s}.part', w, h).getchannel('A').resize((w // 2, h // 2), 1) for s in ('shut', 'open')]; Image.merge('RGB', (a, b, b)).save(f'{O}/{k}-wet.webp', quality=80, method=6)   # red: water before the door is broken, green: with the splinters in it
     j = json.load(open(f'{R}/{k}-shut.json')); f = f'{O}/{k}.json'; j['kick'] = json.load(open(f)).get('kick') if os.path.exists(f) else None; json.dump(j, open(f, 'w'), separators=(',', ':'))
 if what == 'kick':
-    k, w, h = sys.argv[4], int(sys.argv[5]), int(sys.argv[6]); x, y, cw, ch = map(int, sys.argv[7].split(',')); W = Image.new('RGB', (cw * 4, ch * 3))
-    for i in range(12): W.paste(raw(f'{k}-k{i}.rgba', cw, ch).convert('RGB'), (cw * (i % 4), ch * (i // 4)))
+    k, w, h = sys.argv[4], int(sys.argv[5]), int(sys.argv[6]); x, y, cw, ch = map(int, sys.argv[7].split(',')); W = Image.new('RGB', (cw * 4, ch * 4))
+    for i in range(16): W.paste(raw(f'{k}-k{i}.rgba', cw, ch).convert('RGB'), (cw * (i % 4), ch * (i // 4)))
     W.save(f'{O}/{k}-kick.webp', quality=72, method=6); j = json.load(open(f'{O}/{k}.json')); j['kick'] = [x / w, y / h, cw / w, ch / h]; json.dump(j, open(f'{O}/{k}.json', 'w'), separators=(',', ':'))
 if what == 'off':
     for n in range(13):
         for s in ('shut', 'open'):
             if os.path.exists(f'{R}/off-{s}{n}.rgba'): raw(f'off-{s}{n}.rgba', 780, 700).convert('RGB').save(f'{O}/off-{s}{n}.webp', quality=74, method=6)
-        if os.path.exists(f'{R}/off-kick{n}.rgba'): W = Image.new('RGB', (294 * 4, 358 * 3)); W.paste(raw(f'off-kick{n}.rgba', 294, 358).convert('RGB'), (0, 0)); W.save(f'{O}/off-kick{n}.webp', quality=74, method=6)   # one moment of the kick, for the check only
+        if os.path.exists(f'{R}/off-kick{n}.rgba'): W = Image.new('RGB', (294 * 4, 358 * 4)); W.paste(raw(f'off-kick{n}.rgba', 294, 358).convert('RGB'), (0, 0)); W.save(f'{O}/off-kick{n}.webp', quality=74, method=6)   # one moment of the kick, for the check only
 if what == 'ledge': raw('ledge.rgba', 1536, 460).convert('RGB').save(f'{O}/ledge.webp', quality=78, method=6)

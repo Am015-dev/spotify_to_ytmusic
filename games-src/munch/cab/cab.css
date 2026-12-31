@@ -54,3 +54,5 @@ html.cabin.cabin.cabin .mine .hand .card{filter:drop-shadow(0 1px 0 #b9a67c) dro
 @media (min-width:1700px){html.cabin.cabin.cabin:not(.ph) .gx-dock,html.cabin.cabin.cabin:not(.ph) .gx-dock-body{pointer-events:none}html.cabin.cabin.cabin:not(.ph) #prompt{pointer-events:auto}html.cabin.cabin.cabin:not(.ph) .gx-dock-body{width:620px!important}
 html.cabin.cabin.cabin:not(.ph) .felt:not(:has(.rmat+.rmat))>.arena:has(>.vs)>.fbtns{inset:auto auto 18px calc(50% + 270px)!important;width:320px!important}
 html.cabin.cabin.cabin:not(.ph) .felt:not(:has(.rmat+.rmat)):has(>.arena>.vs)>.rmats{translate:232px 0}html.cabin.cabin.cabin:not(.ph) .felt:not(:has(.rmat+.rmat)):has(>.arena>.vs)>.rmats.l{translate:-232px 0}}
+/* wide table, two monsters: their words stand beside the second card, not on it */
+html.cabin.cabin.cabin.cab2:not(.ph) .arena .row.mons{right:1.5%!important}
