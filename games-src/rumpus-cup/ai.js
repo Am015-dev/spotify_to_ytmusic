@@ -32,7 +32,17 @@
     return t / n;
   }
   const without = (D, id) => { const a = D.slice(); a.splice(a.indexOf(id), 1); return a; };
+  // the bet (stake only): the name that most often takes the raft twice in practice matches. Easy takes the one it has most of
+  function bet(V, level, seed) {
+    const D = V.deck.map(c => V.k[c]); if (!D.length) return null; const many = id => D.filter(q => K[q].name === K[id].name).length, most = K[D.slice().sort((a, b) => many(b) - many(a) || K[b].p - K[a].p)[0]].name; if (level === 'easy') return most;
+    const r = V.phase === 'lasttrim' ? 8 : V.round, f = F[r - 1], P = pool(V.sets), n = LEVEL[level].n * 2, t = {};
+    for (let i = 0; i < n; i++) { const R = E.duel(D, f[(i * 7 + seed) % f.length], { seed: seed * 911 + i * 53, round: Math.min(7, r), won: [V.won.length, Math.round((r - 1) / 2)], choose: pol, pool: P }); for (const n of R.paid) t[n] = (t[n] || 0) + 1; }
+    return Object.keys(t).sort((a, b) => t[b] - t[a])[0] || most;
+  }
   function choose(V, level, seed) {
+    const a = pickOne(V, level, seed); return V.stake && !V.match && a.a === 'done' && V.d.step === 'trim' ? { a: 'done', bet: bet(V, level, seed) } : a;
+  }
+  function pickOne(V, level, seed) {
     const o = LEVEL[level], rnd = (() => { let s = (seed * 7919 + 13) | 0; return () => (s = Math.imul(s ^ s >>> 15, 0x2c1b3c6d) + 0x6D2B79F5 | 0, (s >>> 0) / 4294967296); })();
     const L = V.legal; if (V.match) { return o.slip && rnd() < o.slip ? L[Math.floor(rnd() * L.length)] : { a: 'answer', cards: answer(V.match) }; }
     const d = V.d, D = V.deck.map(c => V.k[c]), sd = 1 + Math.floor(rnd() * 900), W = x => worth(V, x, o.n, sd), one = a => { const s = new Set(); return a.filter(x => !s.has(V.k[x.c]) && s.add(V.k[x.c])); };
@@ -48,5 +58,5 @@
     const now = W(D), s = cuts.map(x => [x, W(without(D, V.k[x.c]))]).sort((x, y) => y[1] - x[1])[0];
     return stop && (!s || s[1] < now + (d.step === 'pay' ? -.02 : level === 'easy' ? .05 : .004)) ? stop : s[0];
   }
-  const API = { choose, answer, worth, LEVEL, setField: f => F = f }; if (node) module.exports = API; else root.RCAi = API;
+  const API = { choose, bet, answer, worth, LEVEL, setField: f => F = f }; if (node) module.exports = API; else root.RCAi = API;
 })(this);

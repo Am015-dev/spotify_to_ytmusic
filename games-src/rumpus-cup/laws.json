@@ -1,20 +1,20 @@
 {
  "slug": "rumpus-cup",
- "commit": "1c1ef265b",
+ "commit": "7b822114",
  "eye": {
   "laptop": {
    "touches": 35,
-   "median": 340,
-   "far": 0,
-   "worst": 684,
-   "jumps": 64,
+   "median": 343,
+   "far": 1,
+   "worst": 753,
+   "jumps": 62,
    "scrolled": 0
   },
   "phone": {
    "touches": 35,
    "median": 173,
-   "far": 0,
-   "worst": 341,
+   "far": 1,
+   "worst": 392,
    "jumps": 62,
    "scrolled": 0
   }
@@ -22,9 +22,7 @@
  "next": {
   "pictures": 10,
   "waits": 70,
-  "silent": 0,
-  "right": 10,
-  "who": "two fresh judges, ten pictures only, 30 Dec: next step 10 of 10 twice (proof/choices/REPORT.md)"
+  "silent": 0
  },
  "emptyTouch": 25.7,
  "random": {
@@ -37,22 +35,22 @@
   "decisions": 1690
  },
  "own": {
-  "commit": "dc1c2ffb",
+  "commit": "1c1ef265b",
   "eye": {
    "laptop": {
     "touches": 35,
     "median": 340,
     "far": 0,
-    "worst": 680,
-    "jumps": 60,
+    "worst": 684,
+    "jumps": 64,
     "scrolled": 0
    },
    "phone": {
     "touches": 35,
-    "median": 171,
+    "median": 173,
     "far": 0,
-    "worst": 360,
-    "jumps": 59,
+    "worst": 341,
+    "jumps": 62,
     "scrolled": 0
    }
   },
@@ -61,7 +59,7 @@
    "waits": 70,
    "silent": 0,
    "right": 10,
-   "who": "fresh helper, ten pictures only, 28 Dec, fourth round: 10 of 10, picture 02 (film moment) answered \"wait\" with a \"not sure\". Earlier rounds: 9 (joke frame had no sign to wait), 10 (older pictures), 9 (attack line did not say turn)"
+   "who": "two fresh judges, ten pictures only, 30 Dec: next step 10 of 10 twice (proof/choices/REPORT.md)"
   },
   "emptyTouch": 25.7,
   "random": {
@@ -70,7 +68,7 @@
    "normal": 0,
    "easy": 0,
    "hint": 15,
-   "empty": 14.2,
+   "empty": 14.3,
    "decisions": 1690
   }
  }

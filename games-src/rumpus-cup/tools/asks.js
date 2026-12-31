@@ -1,0 +1,4 @@
+// How often do rounds 1 to 3 ask me anything inside a match? Without a page: node tools/asks.js [cups]. Seat 0 and all rivals play as Normal.
+const E = require('../engine.js'), A = require('../ai.js'); let M = 0, Q = 0, C = 0, N = +process.argv[2] || 400;
+for (let g = 0; g < N; g++) { const G = E.newGame({ seats: 8, seed: 500 + g }); let i = 0; const asked = new Set(); while (G.phase !== 'over' && G.round <= 3) { const s = E.toAct(G)[0], m = G.m.find(m => m.ask && m.seat[m.ask.side] === s); if (s === 0 && m) asked.add(m); const r = G.round; E.act(G, s, A.choose(E.view(G, s), 'normal', g * 1000 + ++i)); } M += 3; Q += asked.size; C += !asked.size; }
+console.log(`cups ${N}, my matches in rounds 1-3: ${M}, with a question: ${Q} (${(100 * Q / M).toFixed(0)} %), cups with none: ${C} (${(100 * C / N).toFixed(0)} %)`);
