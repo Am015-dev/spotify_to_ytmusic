@@ -42,8 +42,8 @@ Goal reached, %. Medium 400 games a cell (plus or minus 5), Easy, Hard and the l
 | 4 Lamp Post Lane | 87 | 74 | 60 |
 | 5 Kickback's Corner | 90 | 71 | 53 |
 | 6 Paperback Pass | 86 | 74 | 60 |
-| 7 Dictionary Drop | 85 | 73 | 56 |
-| 8 Atlas Bridge | 91 | 75 | 53 |
+| 7 Dictionary Drop | 71 | 59 | 38 |
+| 8 Atlas Bridge | 78 | 58 | 48 |
 | 9 Comic Canyon | 77 | 65 | 52 |
 | 10 The Ledger | 74 | 61 | 43 |
 | 11 Under the Sofa | 79 | 67 | 48 |
