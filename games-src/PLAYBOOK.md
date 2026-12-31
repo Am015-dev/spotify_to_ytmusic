@@ -42,6 +42,9 @@ Then: `python3 games-src/scripts/style-gate.py <game>` (his faults for that game
 - Story mode is a journey with a story, never the zig zag map. 22 Dec [journeys](playbook/journeys.md)
 - All expansions, counted, with a table of covered and missing. 22 Dec [content](playbook/content.md)
 - "i do not want films i want games". 28 Dec [film](playbook/film.md)
+- Use workers efficiently: cheapest model that can do it, few, one job each. 31 Dec [cost](playbook/cost.md)
+- 3D looks: "The cab example and the make it realistic rules". 31 Dec [film](playbook/film.md)
+- His phone: 402x874 is the whole screen, 402x724 what the browser leaves; check both. 22 and 29 Dec [table](playbook/table.md)
 - "Scans and blender is allowed" (CC0 or MIT). 29 Dec [film](playbook/film.md)
 
 ## The four laws ([numbers](playbook/laws.md); `scripts/laws.py` stops publishing)

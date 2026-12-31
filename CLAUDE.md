@@ -16,7 +16,8 @@ COORDINATOR: `games-src/COORDINATOR-PROTOCOL.md`, `HANDOFF.md`. UI: `games-src/U
 - Before pushing: `git fetch origin alex/brave-carson-rbpmlk && git merge`; never force-push; `git add` explicit paths.
 - Blocked command: never try another way; do the rest, push, report in one line. Never ask or wait; decide, act, one-line
   report (owner 24 Nov). Red gate: `games-src/scripts/save-work.sh`.
-- Screenshots vs benchmarks (URLs); no visual deploy unless every critic row >= 7 and the orchestrator saw the shots.
+- Judges' marks order the next work, they stop no repair (29 Dec); a new LOOK stays switched off until the owner's yes, and the
+  orchestrator saw the shots.
 - Nightrun RELEASE (owner, 31 Oct): playable, sellable at $5. Freeze lifted for WORKER-RULES.md 19; rules 15-18 stay.
 
 ## How we work (details: the pages in `games-src/playbook/`)

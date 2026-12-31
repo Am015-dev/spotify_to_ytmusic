@@ -5,7 +5,7 @@
 - One check before publishing: the game's scenes at phone size, no error, nothing missing or covered. Then publish. No judge has to give 7 before a page goes online; judges only say what comes next.
 - A step that is better than what is online goes online the same half hour; the rest goes on behind it.
 
-**JUDGES ARE A TO-DO LIST (owner, 29 Dec 02:51). Overrules "three rounds, then stop" everywhere:** each fault a judge names is a numbered line; repair, show the moment to a fresh judge, tick. Same way failed twice = another way. What stays open at the end goes into `OPEN.md` beside the report.
+**JUDGES ARE A TO-DO LIST (owner, 29 Dec 02:51). Overrules "three rounds, then stop" everywhere:** each fault a judge names is a numbered line; repair, show the moment to a fresh judge, tick. Same way failed twice = another way. What stays open at the end goes into `OPEN.md` beside the report. **Limit (owner, 29 Dec 09:00 and 13:42, newer): two rounds a job, three for a fault he named himself; then stop, open list, coordinator.**
 
 **YOUR OWN BRANCH (owner, 31 Dec; playbook/workers.md). Overrules every brief that says "push to alex/brave-carson-rbpmlk":** work and push only on `job/<game>-<task>`, made from the newest `alex/brave-carson-rbpmlk`; merge that branch in before you hand in, never push to it, never touch `games/`. A new feature sits behind a switch that starts off. Last act = merge request: branch, commit, what the player sees, switch, checks, open faults.
 

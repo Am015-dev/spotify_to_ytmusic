@@ -1,4 +1,5 @@
 # Playbook: film look (owner, 28 Dec: "try more advanced graphics 3d"; third version, with what eight trials of 28 Dec taught us)
+> **Since 29 Dec free scans (CC0, MIT) and Blender by script are allowed ([film](playbook/film.md)); where this page says otherwise it is old.**
 Example: github.com/ezjones/cab-9-chase (MIT), a taxi chase through neon rain, 37.5 s of film. Every source file read on 28 Dec, very long lines only in part. **No Blender, no models, no textures, no engine: all is code.**
 **The full knowledge base (wiki and working code) is the skill `film-look`: `.claude/skills/film-look/`.** This file is the short way through it.
 Numbers below are the example's own, as a starting point. Ours: skill page `wiki/10-what-we-learned.md`; our code to take over: `wiki/11-our-code.md`. How to build: `briefs/film-look.md`.
