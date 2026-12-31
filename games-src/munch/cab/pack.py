@@ -17,7 +17,7 @@ if what == 'kick':
     for i in range(12): W.paste(raw(f'{k}-k{i}.rgba', cw, ch).convert('RGB'), (cw * (i % 4), ch * (i // 4)))
     W.save(f'{O}/{k}-kick.webp', quality=72, method=6); j = json.load(open(f'{O}/{k}.json')); j['kick'] = [x / w, y / h, cw / w, ch / h]; json.dump(j, open(f'{O}/{k}.json', 'w'), separators=(',', ':'))
 if what == 'off':
-    for n in range(1, 13):
+    for n in range(13):
         for s in ('shut', 'open'):
             if os.path.exists(f'{R}/off-{s}{n}.rgba'): raw(f'off-{s}{n}.rgba', 780, 700).convert('RGB').save(f'{O}/off-{s}{n}.webp', quality=74, method=6)
         if os.path.exists(f'{R}/off-kick{n}.rgba'): W = Image.new('RGB', (294 * 4, 358 * 3)); W.paste(raw(f'off-kick{n}.rgba', 294, 358).convert('RGB'), (0, 0)); W.save(f'{O}/off-kick{n}.webp', quality=74, method=6)   # one moment of the kick, for the check only

@@ -1,8 +1,8 @@
 /* The cab look (?look=cab, off by default; fetched by look3d.js only then): one real room, traced once by our own code (cab/trace.cpp), and in it, live and in the same light,
    the owner's card pictures as printed standees, their shadows, the flames, the puddle and the die (cab.glsl). Drawing only: it reads G after every render and never touches a rule.
-   Everything that moves is a function of the clock; a tap ends it; nothing is drawn while nothing moves; reduced motion gets stills. ?pass=N takes pass N of twelve away. */
+   Everything that moves is a function of the clock; a tap ends it; nothing is drawn while nothing moves; reduced motion gets stills. ?pass=N takes pass N of twelve away (small pictures, for the check; ?pass=0 is the same size with all twelve). */
 (function(){'use strict';
-const V='@V@',DIR='cab/',Q=k=>(new RegExp('[?&]'+k+'=([^&]*)').exec(location.search)||[])[1],PASS=+Q('pass')||0,$1=s=>document.querySelector(s),HTML=document.documentElement;
+const V='@V@',DIR='cab/',Q=k=>(new RegExp('[?&]'+k+'=([^&]*)').exec(location.search)||[])[1],PQ=Q('pass'),PASS=+PQ||0,$1=s=>document.querySelector(s),HTML=document.documentElement;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),soft=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,out3=t=>1-Math.pow(1-t,3),mix=(a,b,t)=>a+(b-a)*t;
 const calm=()=>!BF.motion(),phone=()=>HTML.classList.contains('ph'),now=()=>typeof PB!=='undefined'&&PB.cur&&PB.cur.o||G;
 let frozen=null,R=null,dead=false,FS='';const clock=()=>frozen!=null?frozen:performance.now(),STATS={draws:0,ms:0};
@@ -41,7 +41,7 @@ function open(){const cv=document.createElement('canvas');cv.id='cab';cv.setAttr
   g.uniform1i(r.u.tFig,6);NAMES.forEach((k,i)=>g.uniform1i(r.u[k],i));g.uniform1fv(r.u.uInv,INV);g.uniform1i(r.u.uPass,PASS);return r}
 function close(){if(!R)return;const r=R;R=null;cancelAnimationFrame(r.raf);clearTimeout(r.idle);clearTimeout(r.late);if(r.ro)r.ro.disconnect();HTML.classList.remove('cab','cabin','cab2');r.cv.remove();const x=r.g.getExtension('WEBGL_lose_context');Object.values(r.tex).forEach(t=>r.g.deleteTexture(t));r.g.deleteTexture(r.arr);r.g.deleteProgram(r.p);if(x)x.loseContext();r.cv.width=r.cv.height=1}
 const sets={};
-function set(kind){return sets[kind]||(sets[kind]=Promise.all([fetch(DIR+kind+'.json?v='+V).then(r=>r.json()),...['shut','open','shut-part','open-part','wet','kick'].map(n=>image(DIR+(PASS&&kind==='phone'&&(n==='shut'||n==='open'||n==='kick')?'off-'+n+PASS:kind+'-'+n)+'.webp?v='+V))]))}
+function set(kind){return sets[kind]||(sets[kind]=Promise.all([fetch(DIR+kind+'.json?v='+V).then(r=>r.json()),...['shut','open','shut-part','open-part','wet','kick'].map(n=>image(DIR+(PQ!=null&&kind==='phone'&&(n==='shut'||n==='open'||n==='kick')?'off-'+n+PASS:kind+'-'+n)+'.webp?v='+V))]))}
 function dress(kind){const r=R;r.kind=kind;r.ready=false;set(kind).then(a=>{if(R!==r||r.kind!==kind)return;const g=r.g,J=r.J=a[0],u=r.u;NAMES.forEach((k,i)=>{if(r.tex[k])g.deleteTexture(r.tex[k]);const t=r.tex[k]=g.createTexture();g.activeTexture(g.TEXTURE0+i);g.bindTexture(g.TEXTURE_2D,t);g.texImage2D(g.TEXTURE_2D,0,g.RGB8,g.RGB,g.UNSIGNED_BYTE,a[i+1]);for(const [b,c] of [[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR],[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE]])g.texParameteri(g.TEXTURE_2D,b,c)});
     g.uniform3fv(u.uO,J.o);g.uniform3fv(u.uX,J.x);g.uniform3fv(u.uY,J.y);g.uniform3fv(u.uZ,J.z);g.uniform1f(u.uH,J.h);g.uniform2f(u.uPic,J.w,J.ht);g.uniform1f(u.uF,J.f);g.uniform4fv(u.uPl,J.p);g.uniform4fv(u.uCrop,J.kick);const L=J.lamps;g.uniform1i(u.uL,L.length);g.uniform4fv(u.uLp,new Float32Array(L.flatMap(l=>[l[0],l[1],l[2],l[7]])));g.uniform4fv(u.uLc,new Float32Array(L.flatMap(l=>[l[3],l[4],l[5],l[6]])));
     r.ready=true;HTML.classList.add('cabin');wake()}).catch(e=>{console.warn('cab',e);dead=true;close();if(G)render()})}
@@ -87,7 +87,7 @@ const proj=(J,x,y,z)=>{const q=[x-J.o[0],y-J.o[1],z-J.o[2]],d=(a,b)=>a[0]*b[0]+a
 function draw(){if(!R)return;R.raf=0;if(!R.cv.isConnected||document.hidden||!R.ready)return;const t0=performance.now(),t=clock();run(t);if(!R)return;const kind=innerWidth>innerHeight&&!phone()?'laptop':'phone';if(kind!==R.kind){dress(kind);return}
   const v=fit();if(!v)return;const g=R.g,u=R.u,J=R.J,px=Math.min(phone()?2.5:2,window.devicePixelRatio||1)*(typeof GFX!=='undefined'&&GFX.level==='low'?.7:1),cw=Math.round(v.W*px),ch=Math.round(v.H*px);if(R.cv.width!==cw||R.cv.height!==ch){R.cv.width=cw;R.cv.height=ch}g.viewport(0,0,cw,ch);
   let tk=(t-R.kick)/1000,kon=tk>=0&&tk<1.52,op=R.open,sx=0,sy=0;if(R.fade){const k=clamp((t-R.fade.t)/380,0,1);op=mix(R.fade.a,R.fade.b,soft(k));if(k>=1)R.fade=null}
-  if(kon){op=1;let i=0;while(i<10&&TIMES[i+1]<tk)i++;g.uniform1f(u.uKick,PASS&&R.kind==='phone'?0:i+clamp((tk-TIMES[i])/(TIMES[i+1]-TIMES[i]),0,1));g.uniform1f(u.uRest,clamp((tk-1.16)/.34,0,1));const a=3.2*Math.exp(-tk*11);sx=a*Math.sin(tk*95)*px;sy=a*.8*Math.cos(tk*80)*px}
+  if(kon){op=1;let i=0;while(i<10&&TIMES[i+1]<tk)i++;g.uniform1f(u.uKick,PQ!=null&&R.kind==='phone'?0:i+clamp((tk-TIMES[i])/(TIMES[i+1]-TIMES[i]),0,1));g.uniform1f(u.uRest,clamp((tk-1.16)/.34,0,1));const a=3.2*Math.exp(-tk*11);sx=a*Math.sin(tk*95)*px;sy=a*.8*Math.cos(tk*80)*px}
   else if(R.kick>t&&R.kick-t<2e3)op=0;
   g.uniform1i(u.uKickOn,kon?1:0);g.uniform1f(u.uOpen,op);g.uniform2f(u.uSize,cw,ch);g.uniform1f(u.uS,v.s*px);g.uniform2f(u.uOff,v.x*px+sx,v.y*px+sy);g.uniform1f(u.uT,calm()?1.7:t/1000%600);
   g.uniform1f(u.uTorch,kon?flick(tk):1);g.uniform1f(u.uDust,calm()?0:kon?Math.min(1,tk*4):clamp(1-(t-R.awake-1500)/2500,0,1)*.55);
