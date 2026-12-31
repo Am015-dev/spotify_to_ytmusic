@@ -3,6 +3,7 @@
 
 ## What he decided
 - "Keep in mind to use the workers efficiently" (31 Dec). Own branches, merge request, switches off (31 Dec, 6.18).
+- **M74** "Are you applying the playbook map designed ?" (31 Dec): the Doorkick briefs named feature pages, not the map. Every brief names `games-src/PLAYBOOK.md` first; `playbook-check.py brief` refuses it otherwise.
 - "you left me hanging", "why you now lag", "you left workers hanging" (28 Dec).
 - "why do you keep bothering me?" (22 Dec): nobody asks him for a go-ahead.
 
