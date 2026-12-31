@@ -1,0 +1,7 @@
+// One picture of one scene: node proof/clear-2/shot.js <build folder> <scene> <w> <h> <out.png> [js to print]
+const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
+const G = path.resolve(__dirname, '../..'), { turbo } = require(G + '/../scripts/turbo'), { UA } = require(G + '/../scripts/scn-run');
+const [dir, id, w, h, out, js] = process.argv.slice(2), types = { '.html': 'text/html', '.webp': 'image/webp', '.js': 'text/javascript' };
+const srv = http.createServer((q, r) => { let f = path.join(dir, decodeURIComponent(q.url.split('?')[0])); if (f.endsWith('/')) f += 'index.html'; fs.readFile(f, (e, d) => { r.writeHead(e ? 404 : 200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }); r.end(d); }); });
+srv.listen(0, async () => { const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), phone = +w < 500, c = await b.newContext({ viewport: { width: +w, height: +h }, hasTouch: phone, isMobile: phone, userAgent: phone ? UA : undefined, deviceScaleFactor: phone ? 2 : 1 }); await turbo(c, 2); const p = await c.newPage(); p.on('pageerror', e => console.log('ERR', e.message));
+  await p.goto(`http://localhost:${srv.address().port}/?scn=${id}`); await p.waitForFunction(() => window.GXSCN && window.GXSCN.ready, null, { timeout: 60000 }); await p.waitForLoadState('networkidle'); await p.waitForTimeout(300); await p.screenshot({ path: out }); if (js) console.log(await p.evaluate(js)); await b.close(); srv.close(); });

@@ -978,6 +978,7 @@
    "[data-go=new]",
    "#win [data-v=play]"
   ],
+  "after": "GAME.prefs.pace=8;GAME.keep()",
   "line": "#say",
   "lit": "#hand [data-g],#hand .pick,#game:not(:has(#hand .pick)) .tgt",
   "go": "[data-lay],[data-draw],[data-done],[data-pass]",
