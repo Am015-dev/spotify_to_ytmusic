@@ -1,14 +1,14 @@
 {
  "slug": "doorkick-dungeon",
  "owner_yes": "\"Publish all now\" (owner, 23 Dec 04:25 UTC), after he was told at 04:22 UTC that most games still break some laws and would go out with their numbers",
- "commit": "cc539f7a",
+ "commit": "1acd715b",
  "eye": {
   "laptop": {
-   "touches": 35,
-   "median": 263,
-   "far": 0,
-   "worst": 543,
-   "jumps": 61,
+   "touches": 24,
+   "median": 330,
+   "far": 1,
+   "worst": 760,
+   "jumps": 44,
    "scrolled": 0
   },
   "phone": {
@@ -22,10 +22,12 @@
  },
  "next": {
   "pictures": 10,
-  "waits": 77,
-  "silent": 0
+  "waits": 69,
+  "silent": 1,
+  "right": 10,
+  "who": "one fresh helper (small model) that saw only the ten pictures, taken one commit before the last two display fixes: 10 of 10 a usable next step; unsure in three (which class to take; twice whether to play a card first or tap Ready)"
  },
- "emptyTouch": 2.6,
+ "emptyTouch": 2.9,
  "random": {
   "games": 40,
   "unfinished": 1,
@@ -73,5 +75,8 @@
    "empty": 16.5,
    "decisions": 4544
   }
- }
+ },
+ "stopped": [
+  "laptop: nothing left to touch after 31 touches"
+ ]
 }
