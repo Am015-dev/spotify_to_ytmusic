@@ -22,7 +22,9 @@
  "next": {
   "pictures": 10,
   "waits": 43,
-  "silent": 0
+  "silent": 0,
+  "right": 10,
+  "who": "one fresh helper, pictures only, 31 Dec"
  },
  "random": {
   "games": 40,
