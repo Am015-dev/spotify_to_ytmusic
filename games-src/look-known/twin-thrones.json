@@ -8,8 +8,10 @@
 "tt-boxes-phone.json",
 "tt-hud-phone.json",
 "tt-journey-phone.json",
+"tt-play-start-phone.json",
 "tt-result-phone.json",
 "tt-select-phone.json",
+"tt-stage-end-phone.json",
 "tt-story-phone.json"
 ]
 }
