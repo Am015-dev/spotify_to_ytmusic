@@ -26,7 +26,9 @@ html.cabin.cabin.cabin .rollbox .dwrap{display:none!important}
 html.cabin.cabin.cabin.ph .felt>.arena>.rollbox{grid-area:auto!important;position:absolute!important;inset:auto 0 86px!important;margin:auto!important;width:max-content!important;max-width:94%!important;z-index:4;background:#140c08e6!important;color:#f6e7c4!important;border-radius:9px;padding:5px 12px!important}
 /* the finding of a card that is no monster: our own door has just opened, the page shows only the card */
 html.cabin.cabin.cabin .bfrev .bfd3,html.cabin.cabin.cabin .bfrev .bfburst{visibility:hidden!important}
-/* wide table */
+/* wide table: the room reaches down to the hand, the line of text lies on its dark floor */
+html.cabin.cabin.cabin:not(.ph) .table>.felt{height:calc(100% + 126px)!important;max-height:none!important}html.cabin.cabin.cabin:not(.ph) .gx-dock,html.cabin.cabin.cabin:not(.ph) .gx-dock-body,html.cabin.cabin.cabin:not(.ph) #prompt{background:none!important;border-color:transparent!important;box-shadow:none!important}html.cabin.cabin.cabin:not(.ph) .gx-dock-body{background:radial-gradient(closest-side,#0a0706d8,#0a070690 55%,#0a070600)!important;width:760px!important;margin:auto!important}
+
 html.cabin.cabin.cabin:not(.ph) .arena .row.mons{inset:auto 7% 66px auto!important;width:360px!important;flex-direction:column;align-items:stretch!important}html.cabin.cabin.cabin:not(.ph) .arena .row.mons .mon{flex:none;max-width:none}html.cabin.cabin.cabin:not(.ph) .arena .row.mons .card.stg .cn{font-size:22px!important}html.cabin.cabin.cabin:not(.ph) .arena .row.mons .card.stg .cx{font-size:17px!important}html.cabin.cabin.cabin:not(.ph) .arena .row.mons .card.stg .cx .bad{display:block!important;margin-left:0}
 @media (max-height:600px){html.cabin.cabin.cabin.ph .arena>.sline .sd{display:none!important}html.cabin.cabin.cabin.ph .arena .row.mons .card.stg .cn{font-size:15px!important}html.cabin.cabin.cabin.ph .arena .row.mons .card.stg .cx{font-size:12px!important}}
 @media (max-height:600px){html.cabin.cabin.cabin.ph .arena .row.mons .card.stg .tag{width:26px!important;height:28px!important;font-size:15px!important}}

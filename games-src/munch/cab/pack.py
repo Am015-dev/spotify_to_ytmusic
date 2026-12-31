@@ -11,7 +11,7 @@ if what == 'base':
         raw(f'{k}-{s}.rgba', w, h).convert('RGB').save(f'{O}/{k}-{s}.webp', quality=84, method=6)
         p = raw(f'{k}-{s}.part', w, h); p.convert('RGB').resize((w // 2, h // 2), 1).save(f'{O}/{k}-{s}-part.webp', quality=70, method=6)
         if s == 'open': p.getchannel('A').resize((w // 2, h // 2), 1).convert('RGB').save(f'{O}/{k}-wet.webp', quality=60, method=6)
-    open(f'{O}/{k}.json', 'w').write(open(f'{R}/{k}-shut.json').read())
+    j = json.load(open(f'{R}/{k}-shut.json')); f = f'{O}/{k}.json'; j['kick'] = json.load(open(f)).get('kick') if os.path.exists(f) else None; json.dump(j, open(f, 'w'), separators=(',', ':'))
 if what == 'kick':
     k, w, h = sys.argv[4], int(sys.argv[5]), int(sys.argv[6]); x, y, cw, ch = map(int, sys.argv[7].split(',')); W = Image.new('RGB', (cw * 4, ch * 3))
     for i in range(12): W.paste(raw(f'{k}-k{i}.rgba', cw, ch).convert('RGB'), (cw * (i % 4), ch * (i // 4)))
