@@ -95,7 +95,7 @@ function rdHand(){const hd=document.querySelector('.mine .hand');if(!hd)return;c
   // portrait phone: one row of cards big enough to read, always whole: more than fit are pages (swipe, or the tab at the edge that says how many more)
   const row=ph&&innerHeight>=innerWidth;if(row)w=innerHeight<600?84:innerHeight<700?100:124;
   const per=innerWidth<350?2:3;let paged=row&&n>per;if(paged){const p=Math.ceil((innerWidth-hd.getBoundingClientRect().left-4)/per);w=Math.min(w,innerWidth-40-(per-1)*p);hd.style.setProperty('--rdpg',p-w+'px')}  // the next page starts past the screen edge
-  const grid=row&&n>per&&document.documentElement.classList.contains('bf-handpick');hd.classList.toggle('rdgrid',grid);if(grid){paged=false;w=Math.min(100,Math.floor((room-gap*(Math.ceil(n/2)-1))/Math.ceil(n/2)))}
+  const grid=row&&n>per&&(document.documentElement.classList.contains('bf-handpick')||document.documentElement.classList.contains('bf-toss'));hd.classList.toggle('rdgrid',grid);if(grid){paged=false;w=Math.min(100,Math.floor((room-gap*(Math.ceil(n/2)-1))/Math.ceil(n/2)))}
   hd.classList.toggle('paged',paged);
   // grid of the whole hand: a long name gets smaller letters, never a broken word
   setTimeout(()=>hd.querySelectorAll(':scope>.card .cn').forEach(x=>{x.style.fontSize='';for(let f=13;grid&&f>11&&x.scrollWidth>x.clientWidth;)x.style.setProperty('font-size',(f-=.5)+'px','important')}),0);

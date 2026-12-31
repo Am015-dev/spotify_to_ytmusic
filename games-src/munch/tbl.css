@@ -428,7 +428,7 @@ html.rd.ph-p .mine .hand.row.rdgrid>.card .cn{flex:none;height:auto!important;ma
 @media (max-width:380px){html.rd.ph-p .mine .hand.row.rdgrid>.card .aw{height:24px!important}html.rd.ph-p .mine .hand.row.rdgrid>.card .cn{font-size:12px!important;padding-left:1px;padding-right:1px}}
 
 /* 31 Dec: one gold edge on every card that can be thrown away; the card in hand is raised and lit, the others are not */
-html.bf-handpick.bf-handpick:not(.bf-holding) .mine .hand>.card.play{box-shadow:0 0 0 3px #ffd76a!important;filter:none!important}
+html.bf-handpick.bf-handpick:not(.bf-holding) .mine .hand>.card.play,html.bf-toss.bf-toss:not(.bf-holding) .mine .hand>.card.play{box-shadow:0 0 0 3px #ffd76a!important;filter:none!important}
 html.bf-holding.bf-holding.bf-holding .mine .hand>.card:not(.bf-picked){box-shadow:none!important;filter:saturate(.35) brightness(.55)!important}
 html.bf-holding.bf-holding.bf-holding .mine .hand>.card.bf-picked{filter:brightness(1.1)!important}
 html.rd.ph.bf-holding.bf-holding .mine .hand>.card.bf-picked{translate:0 -14px!important;rotate:0deg!important}
@@ -442,5 +442,5 @@ html.dk-asked:not(.ph) #dkCard{top:auto;right:auto;bottom:300px;left:calc(50% - 
 #dkCard .qback{position:sticky;bottom:-16px;margin-top:12px;padding:6px 0 10px;text-align:center;background:var(--gx-panel,#fbf3df);z-index:2}
 #dkCard .qback .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 html.rd.ph-p .mine .hand.row.rdgrid>.card .cn{display:block!important;overflow-wrap:normal!important;word-break:normal!important;hyphens:none;line-height:1.2!important}
-html.rd.ph-p.bf-handpick.bf-handpick .mine .hand.row.rdgrid>.card .cn{height:auto!important;min-height:max-content!important;max-height:none!important;-webkit-line-clamp:unset!important}
+html.rd.ph-p .mine .hand.row.rdgrid.rdgrid>.card .cn{height:auto!important;min-height:max-content!important;max-height:none!important;-webkit-line-clamp:unset!important}
 html.rd.ph-p .mine .hand.row.rdgrid>.card .aw{flex:1 1 0!important;height:auto!important}

@@ -241,7 +241,8 @@ function bfAfter(S){if(!G){BF.snap=null;BF.pick=null;bfFinger(null);return}
   {const me=viewSeat();const mine=me>=0&&sideToAct()===me&&!G.winner;document.documentElement.classList.toggle('bf-wait',!mine);
     document.querySelectorAll('.mine .hand .card.play').forEach(c=>{const id=+c.dataset.card,ms=mine&&!bfNoGlow(me,id)?bfMoves(me,id):[];if(!ms.length){c.classList.remove('play','sug');c.classList.add('bf-no');return}
       const cb=G.cb,myF=cb&&(cb.who===me||cb.help===me);const mean=ms.every(x=>x.z[0]==='p'||(!myF&&(x.z==='ms'||x.z[0]==='m'))||(!myF&&x.z==='fh'&&false));c.classList.toggle('bf-mean',mean)})
-    const hp=bfHandPick(me);document.documentElement.classList.toggle('bf-handpick',hp);if(hp){const l=G.q.opts.map(id=>document.querySelector(`.mine .hand [data-card="${id}"]`)).filter(Boolean);l.forEach(c=>{c.classList.add('play');c.classList.remove('bf-no')})}
+    const hp=bfHandPick(me);document.documentElement.classList.toggle('bf-handpick',hp);
+    document.documentElement.classList.toggle('bf-toss',!hp&&mine&&G.phase==='charity'&&!G.q&&validMoves(me).some(m=>m.act==='toss'));if(hp){const l=G.q.opts.map(id=>document.querySelector(`.mine .hand [data-card="${id}"]`)).filter(Boolean);l.forEach(c=>{c.classList.add('play');c.classList.remove('bf-no')})}
     // the lit card is brought into view by the hand itself
     const hd=document.querySelector('.mine .hand'),lit=hd&&[...hd.querySelectorAll('.card.play')];if(lit&&lit.length&&hd.scrollWidth>hd.clientWidth+1){const R=hd.getBoundingClientRect();if(!lit.some(c=>{const r=c.getBoundingClientRect();return r.left>=R.left-4&&r.right<=R.right+4}))dkReveal(lit[0])}}
   document.querySelectorAll('.mine .gear .gchip.eqoff').forEach(c=>{if(!c.querySelector('.bfx'))c.insertAdjacentHTML('beforeend','<span class="bfx" aria-hidden="true">✗ not worn</span>')});const N=bfSnap();BF.snap=N;bfMark();bfDiff(S,N);const me=viewSeat();setTimeout(()=>{try{bfTeach(me)}catch(e){}},30)}
