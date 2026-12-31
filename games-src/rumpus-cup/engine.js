@@ -14,7 +14,7 @@
   function newGame(o) {
     const n = o.seats, L = (o.robot || {}).level || 1, solo = !!(o.robot || {}).solo;
     if (!(n >= 1 && n <= 8)) throw new Error('1 to 8 seats'); if (n > 1 && (L > 3 || solo)) throw new Error('levels 4, 5 and the extra cards are for one player'); if (L < 1 || L > 5) throw new Error('level 1 to 5');
-    const G = { v: 1, rng: (o.seed || 1) | 0, seats: n, k: [], round: 1, phase: 'draft', p: [], m: [], hist: [] };
+    const G = { v: 1, rng: (o.seed || 1) | 0, seats: n, k: [], round: 1, phase: 'draft', p: [], m: [], hist: [] }; if (o.stake) G.stake = 1; // our own rule, off unless asked for: a bet worth one fan (settle)
     G.sets = o.sets ? o.sets.slice() : shuffle(G, SETS.slice()).slice(0, 5);
     if (G.sets.length !== 5 || new Set(G.sets).size !== 5 || G.sets.some(s => !SETS.includes(s))) throw new Error('five different sets of six');
     G.pile = {}; G.disc = {}; for (const l of LV) { G.pile[l] = shuffle(G, copies(c => c.lv === l && (c.set === 'shore' || G.sets.includes(c.set))).map(id => make(G, id))); G.disc[l] = []; }
@@ -61,7 +61,7 @@
       if (d.step === 'pay' && !--d.pay.left) { d.left++; delete d.pay; next(); }
     } else if (d.step === 'pay') { delete d.pay; next(); }
     else if (d.step === 'pick') { drop(); d.step = 'trim'; }
-    else { d.step = 'ready'; if (G.p.every(q => !q.d || q.d.step === 'ready')) kickoff(G); }
+    else { d.step = 'ready'; if (G.stake) p.bet = x.bet || null; if (G.p.every(q => !q.d || q.d.step === 'ready')) kickoff(G); }
     return G;
   }
   function kickoff(G) {
@@ -74,6 +74,7 @@
   function settle(G) { // all matches over: trophies, next round, final, end
     if (!/^(match|final)$/.test(G.phase) || G.m.some(m => !m.over)) return G;
     if (G.phase === 'final') { G.champ = G.m[0].seat[G.m[0].winner]; G.phase = 'over'; return G; }
+    if (G.stake) G.m.forEach(m => m.seat.forEach((w, s) => { const p = G.p[w]; if (p.bet && pays(m, s).includes(p.bet)) { p.fans++; (m.paid = m.paid || [])[s] = 1; } })); // the bet, won or lost: the name I said took the raft twice = one fan more
     for (const m of G.m) { const w = m.seat[m.winner], f = G.cups[m.at][G.round - 1]; m.cup = f; if (!G.p[w].bot || G.seats === 1) G.p[w].won.push({ r: G.round, f }); G.hist.push({ r: G.round, at: m.at, seat: m.seat, win: w, why: m.why }); }
     const o = table(G), two = G.p.length === 2;
     if (two && (points(G.p[o[0]]) - points(G.p[o[1]]) >= T.lead || G.round === 7)) { G.champ = o[0]; G.early = G.round < 7; G.phase = 'over'; return G; }
@@ -84,7 +85,7 @@
 
   // ---- a match ----  sides 0 and 1; bench = places {n: name, c: [cards]}; an x is a card in play: {c, imm: bonus that stays, nx: bonus for this attack}
   function match(G, a, b, at) {
-    const M = { seat: [a, b], at, deck: [a, b].map(s => shuffle(G, G.p[s].deck.slice())), bench: [[], []], home: [[], []], raft: null, line: [], next: [0, 0], q: [], hid: [], ask: null, over: false, winner: null, why: null, ev: [] };
+    const M = { seat: [a, b], at, deck: [a, b].map(s => shuffle(G, G.p[s].deck.slice())), bench: [[], []], home: [[], []], raft: null, line: [], next: [0, 0], q: [], hid: [], took: [{}, {}], ask: null, over: false, winner: null, why: null, ev: [] };
     const h = [a, b].map(s => best(G.p[s])), s = h[0] === h[1] ? (rnd(G) < .5 ? 0 : 1) : h[0] > h[1] ? 0 : 1;
     say(M, { e: 'start', side: s, why: h[0] === h[1] ? 'toss' : 'trophy' }); M.q.push(['open', s]); return M;
   }
@@ -143,7 +144,7 @@
   const sendHome = (M, s, c, by) => { if (c != null) { M.home[s].push(c); say(M, { e: 'home', side: s, c, by }); } };
   function gift(G, M, s, l, by, under) { const c = top(G, l); if (c == null) return; own(G, M, s, c); M.hid.push(c); if (under) M.deck[s].unshift(c); else M.deck[s].push(c); say(M, { e: 'gift', side: s, l, by, under: !!under }); }
   const STEP = {
-    open(G, M, s) { const x = reveal(G, M, s, 'open'); if (!x) return; M.raft = { side: s, x, under: [] }; M.q.unshift(['effect', s, x], ['got', s], ['turn', 1 - s]); },
+    open(G, M, s) { const x = reveal(G, M, s, 'open'); if (!x) return; M.raft = { side: s, x, under: [] }; climbed(G, M, s, x.c); M.q.unshift(['effect', s, x], ['got', s], ['turn', 1 - s]); },
     turn(G, M, s) { M.line = []; M.q.push(['play', s]); if (M.ev) say(M, { e: 'turn', side: s, need: pow(G, M, 1 - s, M.raft.x, false) }); },
     play(G, M, s) { const x = reveal(G, M, s, 'attack'); if (!x) return; x.nx = M.next[s]; M.next[s] = 0; M.line.push(x); M.q.unshift(['effect', s, x], ['check', s]); },
     effect(G, M, s, x) { const k = kind(G, x.c); if (k.on === 'now') { DO[k.do](G, M, s, x); if (x.imm) say(M, { e: 'bonus', side: s, c: x.c, n: x.imm }); } },
@@ -160,12 +161,14 @@
       else DO[k.do](G, M, s, x);
     },
     splash(G, M, s) { const r = M.raft; for (const c of [...(r.gone ? [] : [r.x.c]), ...r.under]) if (!seatOne(G, M, s, c, 'knocked')) return; },
-    take(G, M, s) { const x = M.line.pop(); M.raft = { side: s, x, under: M.line.map(y => y.c) }; M.line = []; x.nx = 0; if (M.ev) say(M, { e: 'raft', side: s, c: x.c, holds: pow(G, M, s, x, false) }); },
+    take(G, M, s) { const x = M.line.pop(); M.raft = { side: s, x, under: M.line.map(y => y.c) }; M.line = []; x.nx = 0; climbed(G, M, s, x.c); if (M.ev) say(M, { e: 'raft', side: s, c: x.c, holds: pow(G, M, s, x, false) }); },
     got(G, M, s) { // the book: as soon as it takes the raft, so before the knocked cards look for a place; the taker is still the last card of the line then
       const x = M.line.length ? M.line[M.line.length - 1] : M.raft.x, k = kind(G, x.c); if (k.on !== 'got') return; if (k.do !== 'push') return fans(G, M, s, +k.do.slice(4), x.c);
       const c = M.deck[1 - s].pop(); if (c != null) { say(M, { e: 'pushed', side: 1 - s, c, by: x.c }); seatOne(G, M, 1 - s, c, 'pushed'); }
     }
   };
+  const climbed = (G, M, s, c) => { const t = (M.took || (M.took = [{}, {}]))[s], n = kind(G, c).name; t[n] = (t[n] || 0) + 1; }; // how often a name took the raft
+  const TWICE = 2, pays = (M, s) => Object.keys(M.took[s]).filter(n => M.took[s][n] >= TWICE); // the names a bet would have paid on
   function reveal(G, M, s, how) { if (!M.deck[s].length) { end(M, s, 'cards'); return null; } const c = M.deck[s].pop(); say(M, { e: 'play', side: s, c, how, left: M.deck[s].length }); return { c, imm: 0, nx: 0 }; }
   function run(G, M) { while (!M.over && !M.ask) { const [t, s, x] = M.q.shift(); STEP[t](G, M, s, t === 'effect' ? live(M, x) : undefined); } }
   const live = (M, x) => M.line.find(y => y.c === x.c) || (M.raft && M.raft.x.c === x.c ? M.raft.x : x); // after a save and load the copies are two objects
@@ -188,7 +191,7 @@
   }
   function view(G, s) {
     const p = G.p[s], m = G.m.find(m => m.ask && m.seat[m.ask.side] === s), unseen = new Set(G.m.flatMap(m => m.over ? [] : m.hid.filter(c => m.deck[0].includes(c) || m.deck[1].includes(c)))), deck = p.deck.filter(c => !unseen.has(c)), known = new Set([...deck, ...(p.d && p.d.hand || [])]);
-    const V = { seat: s, round: G.round, phase: G.phase, sets: G.sets, tables: G.p.length, deck, unseen: p.deck.length - deck.length, d: p.d, fans: p.fans, won: p.won, final: G.final, others: G.p.map((q, i) => ({ seat: i, bot: !!q.bot, fans: q.fans, won: q.won.map(w => G.p.length === 2 || i === s ? w : { r: w.r }) })), legal: legal(G, s), match: null };
+    const V = { seat: s, stake: G.stake, round: G.round, phase: G.phase, sets: G.sets, tables: G.p.length, deck, unseen: p.deck.length - deck.length, d: p.d, fans: p.fans, won: p.won, final: G.final, others: G.p.map((q, i) => ({ seat: i, bot: !!q.bot, fans: q.fans, won: q.won.map(w => G.p.length === 2 || i === s ? w : { r: w.r }) })), legal: legal(G, s), match: null };
     if (m) { V.match = side(G, m, m.ask.side); for (const x of [...m.bench.flat().flatMap(b => b.c), ...m.home.flat(), ...m.line.map(x => x.c), ...(m.raft ? [m.raft.x.c] : []), ...m.ask.cards]) known.add(x); }
     V.k = {}; known.forEach(c => V.k[c] = G.k[c]); if (V.match) V.match.k = V.k; return JSON.parse(JSON.stringify(V));
   }
@@ -198,13 +201,13 @@
     const G = { rng: o.seed | 0, seats: 2, k: [], o: [], round: o.round, pile: {}, disc: { A: [], B: [], C: [] } }; G.p = [a, b].map((d, i) => ({ deck: d.map(id => make(G, id)), fans: 0, won: Array(o.won[i]).fill({ r: 0, f: 0 }) }));
     for (const l of LV) G.pile[l] = []; if (o.pool) G.from = o.pool; // practice draws a random card instead of shuffling whole piles
     const M = match(G, 0, 1, 'G'); M.ev = null; run(G, M); while (!M.over) answer(G, M, o.choose(side(G, M, M.ask.side)).cards);
-    return { win: M.winner, fans: [G.p[0].fans, G.p[1].fans], why: M.why };
+    return { win: M.winner, fans: [G.p[0].fans, G.p[1].fans], why: M.why, paid: pays(M, 0) };
   }
   function check(G) { // every card is in exactly one place
     const all = [...LV.flatMap(l => [...G.pile[l], ...G.disc[l]]), ...G.p.flatMap(p => [...p.deck, ...(p.d && p.d.hand || [])])]; if (new Set(all).size !== all.length) throw new Error('a card is in two places');
     for (const m of G.m) if (!m.over || G.phase === 'match') for (const s of [0, 1]) { if (m.bench[s].length > T.bench) throw new Error('bench too long'); if (m.over) continue; const on = [...m.deck[s], ...benched(m, s), ...m.home[s], ...(m.raft && m.raft.side === s ? [...(m.raft.gone ? [] : [m.raft.x.c]), ...m.raft.under] : m.line.map(x => x.c))].sort((x, y) => x - y), d = G.p[m.seat[s]].deck.slice().sort((x, y) => x - y); if (on.join() !== d.join()) throw new Error('match cards are not the deck'); }
     return true;
   }
-  const API = { K, SETS, START, T, copies, newGame, legal, act, toAct, view, side, duel, check, settle, points, table, place, pairs, inner: { match, run, answer, pow, parts, make, answers, base, kind } };
+  const API = { pays, K, SETS, START, T, copies, newGame, legal, act, toAct, view, side, duel, check, settle, points, table, place, pairs, inner: { match, run, answer, pow, parts, make, answers, base, kind } };
   if (node) module.exports = API; else root.RCEngine = API;
 })(this);
