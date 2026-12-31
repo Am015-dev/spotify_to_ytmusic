@@ -1,40 +1,82 @@
 {
  "slug": "doorkick-dungeon",
  "owner_yes": "\"Publish all now\" (owner, 23 Dec 04:25 UTC), after he was told at 04:22 UTC that most games still break some laws and would go out with their numbers",
- "commit": "f56fdfb4",
+ "commit": "1acd715b",
  "eye": {
   "laptop": {
-   "touches": 35,
-   "median": 319,
-   "far": 4,
-   "worst": 923,
-   "jumps": 58,
+   "touches": 24,
+   "median": 330,
+   "far": 1,
+   "worst": 760,
+   "jumps": 44,
    "scrolled": 0
   },
   "phone": {
    "touches": 35,
-   "median": 167,
-   "far": 5,
-   "worst": 328,
-   "jumps": 55,
-   "scrolled": 5
+   "median": 177,
+   "far": 0,
+   "worst": 354,
+   "jumps": 57,
+   "scrolled": 0
   }
  },
  "next": {
   "pictures": 10,
-  "waits": 77,
-  "silent": 0,
-  "right": 7,
-  "who": "second small model that saw only the ten pictures; unsure in three: two short captions that go on by themselves, and a picked card while Kick! was still lit (Kick! is dimmed since). The first stranger, on the pictures before the last wording: 8"
+  "waits": 69,
+  "silent": 1,
+  "right": 10,
+  "who": "one fresh helper (small model) that saw only the ten pictures, taken one commit before the last two display fixes: 10 of 10 a usable next step; unsure in three (which class to take; twice whether to play a card first or tap Ready)"
  },
- "emptyTouch": 2.6,
+ "emptyTouch": 2.9,
  "random": {
   "games": 40,
-  "unfinished": 0,
-  "normal": 0,
-  "easy": 2.5,
-  "hint": 45,
-  "empty": 16.5,
-  "decisions": 4544
- }
+  "unfinished": 1,
+  "normal": 2.5,
+  "easy": 0,
+  "hint": 32.5,
+  "empty": 12,
+  "decisions": 4916
+ },
+ "own": {
+  "owner_yes": "\"Publish all now\" (owner, 23 Dec 04:25 UTC), after he was told at 04:22 UTC that most games still break some laws and would go out with their numbers",
+  "commit": "f56fdfb4",
+  "eye": {
+   "laptop": {
+    "touches": 35,
+    "median": 319,
+    "far": 4,
+    "worst": 923,
+    "jumps": 58,
+    "scrolled": 0
+   },
+   "phone": {
+    "touches": 35,
+    "median": 167,
+    "far": 5,
+    "worst": 328,
+    "jumps": 55,
+    "scrolled": 5
+   }
+  },
+  "next": {
+   "pictures": 10,
+   "waits": 77,
+   "silent": 0,
+   "right": 7,
+   "who": "second small model that saw only the ten pictures; unsure in three: two short captions that go on by themselves, and a picked card while Kick! was still lit (Kick! is dimmed since). The first stranger, on the pictures before the last wording: 8"
+  },
+  "emptyTouch": 2.6,
+  "random": {
+   "games": 40,
+   "unfinished": 0,
+   "normal": 0,
+   "easy": 2.5,
+   "hint": 45,
+   "empty": 16.5,
+   "decisions": 4544
+  }
+ },
+ "stopped": [
+  "laptop: nothing left to touch after 31 touches"
+ ]
 }
