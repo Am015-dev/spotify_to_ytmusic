@@ -32,6 +32,7 @@ Then: `python3 games-src/scripts/style-gate.py <game>` (his faults for that game
 - Nobody plays a game through on the page, human or robot. 30 Dec [testing](playbook/testing.md)
 - "excessively testing the same things is not allowed". 23 Dec [testing](playbook/testing.md)
 - "you must publish, not that extensive testing". 29 Dec [publishing](playbook/publishing.md)
+- Autonomous: a job he ordered goes on by itself, round after round. 31 Dec [never ask](playbook/asking.md)
 - Never ask him for a go-ahead: decide, act, one line. 22 Dec, 24 Nov [never ask](playbook/asking.md)
 - "You must always read the playbook". 30 Dec [mistakes](PLAYBOOK-MISTAKES.md)
 - "Every failure gets written down where the next session will read it." 31 Dec [workers](playbook/workers.md)

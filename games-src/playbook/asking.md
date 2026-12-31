@@ -2,6 +2,7 @@
 [Back to the map](../PLAYBOOK.md) · [workers](workers.md)
 
 ## What he decided
+- "Why you stopped I told you autonomous wtf" (31 Dec): a job he ordered goes on round after round by itself; a report never ends it, the next worker starts in the same turn and the next check is planned.
 - "why do you keep bothering me?" (22 Dec). Never ask or wait; decide, act, one-line report (24 Nov).
 
 ## Why
@@ -17,3 +18,4 @@ Our own rules contradicted each other and the owner was asked three times to typ
 
 ## Mistakes
 - **M19** "Deploy is blocked for the coordinator" was repeated for three days as a fixed fact. It was a judgement on single commands of 19 Dec: two deploys that day went through, the next ones, first with the picture check switched off (VIS_SLUGS=","), were refused, and it was not looked at again. He said: "why were the others not blocked, what have you changed?". Now: 6.12: say what was refused, when and why; never switch a check off in a deploy
+- **M73** 31 Dec 09:28: the coordinator wrote "one last round, I suggest" and stopped, with no check planned; a finished worker stood open for 26 minutes. Now: next step known = started, not suggested. A check that is refused: say so at once and look by hand.
