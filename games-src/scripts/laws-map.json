@@ -926,7 +926,7 @@
      "[data-t=play]"
    ],
    "after": "RCTitle.prefs.tempo=8",
-   "pop": "#read:not([hidden]),body[data-scr=match] #app:has(.ask),body[data-scr=cup] #app,body[data-scr=after] #app",
+   "pop": "#win:not([hidden]):has(.benchpic),#read:not([hidden]),body[data-scr=match] #app:has(.ask),body[data-scr=cup] #app,body[data-scr=after] #app",
    "popline": "#line",
    "pri": ".go",
    "skip": "^(hint|menu|the cup:|undo|keep|swap|watch again|last standings|to the title|pause|turn for me|skip to the end|to the end|hurry|show that|how to|boxes)",
