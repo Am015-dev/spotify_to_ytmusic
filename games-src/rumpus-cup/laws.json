@@ -1,20 +1,20 @@
 {
  "slug": "rumpus-cup",
- "commit": "7b822114",
+ "commit": "87ab75bc",
  "eye": {
   "laptop": {
    "touches": 35,
-   "median": 343,
-   "far": 1,
-   "worst": 753,
+   "median": 323,
+   "far": 0,
+   "worst": 683,
    "jumps": 62,
    "scrolled": 0
   },
   "phone": {
    "touches": 35,
-   "median": 173,
-   "far": 1,
-   "worst": 392,
+   "median": 163,
+   "far": 0,
+   "worst": 339,
    "jumps": 62,
    "scrolled": 0
   }
@@ -22,7 +22,9 @@
  "next": {
   "pictures": 10,
   "waits": 70,
-  "silent": 0
+  "silent": 0,
+  "right": 10,
+  "who": "one fresh helper, ten pictures only, 31 Dec: next step 10 of 10 (proof/hold/REPORT.md)"
  },
  "emptyTouch": 25.7,
  "random": {

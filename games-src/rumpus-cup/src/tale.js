@@ -19,6 +19,7 @@
     else if (e.e === 'gone') off(e.c);
     else if (e.e === 'lift') { off(e.c); T.left[s]++; }
     else if (e.e === 'gift') T.left[s]++;
+    else if (e.e === 'held') { T.line = T.line.filter(c => c !== e.c); T.left[s]++; }
     else if (e.e === 'pushed') T.left[s]--;
     else if (e.e === 'raft') { T.raft = { side: s, c: e.c, under: T.line.filter(c => c !== e.c), holds: e.holds }; T.line = []; T.sum = null; T.gone = false; }
     else if (e.e === 'fans') T.fans[s] += e.n;
@@ -43,6 +44,7 @@
       case 'bench': { const T = at(ev, i, n), B = T.bench[e.side], g = B.find(b => b.n === n(e.c)); return e.why === 'pushed' || g.c.length < 2 ? `${x} sits down: ${B.length} of 6 seats taken${B.length > 4 ? '. A seventh name loses' : ''}.` : `${x} shares a seat with its double: still ${B.length} of 6.`; }
       case 'nobench': return `No seat left for ${x}: six other names sit there.`;
       case 'home': return `${my} ${x} goes home${e.by != null && e.by !== e.c ? ` (${n(e.by)})` : ''}.`;
+      case 'held': return `${my} ${x} goes under the pile.`;
       case 'lift': return `${my} ${x} goes from the bench back on the deck.`;
       case 'gift': return `${v('get', 'gets')} an unseen card of pile ${e.l}, ${e.under ? 'at the bottom' : 'on top'} (${n(e.by)}).`;
       case 'fans': return `${v('win', 'wins')} ${e.n} ${e.n === 1 ? 'fan' : 'fans'} (${x}).`;

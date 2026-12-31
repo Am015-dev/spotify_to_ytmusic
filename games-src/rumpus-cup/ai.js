@@ -10,7 +10,10 @@
     const k = K[S.k[c]]; let p = k.do === 'round' ? S.round : k.p; if (k.do === 'atk2') p += 2; else if (k.do === 'atkTrophies') p += S.won[1]; else if (k.do === 'perEmpty') p += 6 - S.bench[0].length; else if (k.do === 'anyOne' || k.do === 'anyGarden') p += 2;
     for (const b of S.bench[0]) for (const h of b.c) { const q = K[S.k[h]]; if (HELP(q)) p += +helps(q, k, true); } return p;
   }
+  // "under the pile, once": play a helper, and a card that takes the raft with at most 1 to spare; the first other card goes under
+  function holds(S) { const c = S.ask.cards[0], spare = est(S, c) - (S.need - S.got); return !HELP(K[S.k[c]]) && !(spare === 0 || spare === 1); }
   function answer(S) { // a question inside a match
+    if (S.ask.act === 'hold') return holds(S) ? S.ask.cards : [];
     const a = S.ask, d = S.mine ? 0 : S.need - S.got, by = (f, L = a.cards) => L.slice().sort((x, y) => f(y) - f(x)), e = {}; for (const c of a.cards) e[c] = est(S, c);
     if (a.act === 'under') { if (a.cards.length > 2) { const three = a.cards.slice(0, 3); return [by(c => -e[c], three)[0]]; } const [x, y] = by(c => e[c]); return [d > 0 && e[y] >= d ? x : y]; }
     if (a.act === 'fetch') return [by(c => e[c])[0]];
@@ -58,5 +61,5 @@
     const now = W(D), s = cuts.map(x => [x, W(without(D, V.k[x.c]))]).sort((x, y) => y[1] - x[1])[0];
     return stop && (!s || s[1] < now + (d.step === 'pay' ? -.02 : level === 'easy' ? .05 : .004)) ? stop : s[0];
   }
-  const API = { choose, bet, answer, worth, LEVEL, setField: f => F = f }; if (node) module.exports = API; else root.RCAi = API;
+  const API = { holds, choose, bet, answer, worth, LEVEL, setField: f => F = f }; if (node) module.exports = API; else root.RCAi = API;
 })(this);

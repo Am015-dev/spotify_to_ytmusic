@@ -136,3 +136,8 @@ html:not(.lamp) .e1{display:none!important}
 /* seven kinds: the hand gets the room of its own warning, so that nothing hangs under the screen */
 @media(max-width:899px) and (min-height:601px){.lamp body[data-scr=draft] #app:has(.shelf[data-over]){--du:140px}.lamp body[data-scr=draft] #deck .shelf[data-over]{margin-top:19px;padding-bottom:2px}}
 @media(max-width:899px) and (max-height:600px){.lamp body[data-scr=draft] #app:has(.shelf[data-over]){--du:126px}.lamp body[data-scr=draft] #deck .shelf[data-over]{margin-top:17px;padding-bottom:0}}
+/* phones before the final: all eight teams in sight */
+@media(max-width:899px) and (max-height:800px){.lamp .cupb.fin .stand li{min-height:31px;font-size:16px}.lamp .cupb.fin .stand li img,.lamp .cupb.fin .stand li svg{max-height:28px}}
+@media(max-height:600px){.lamp .cupb.fin .duel{display:none}.lamp .cupb.fin .stand li{min-height:27px;font-size:15px}.lamp .cupb.fin .stand li img{max-height:24px}}
+/* choosing: two facts and the number; what the card does is read after a touch */
+.lamp .offer .slab:not(.sel) .fx{display:none}
