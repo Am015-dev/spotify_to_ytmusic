@@ -6,6 +6,7 @@
 - One picture style per game. Yes per game: paper (gloamwar), paper craft (hoardbreakers, "Yes, paper craft"), tavern table (emberclimb, "Tavern look, yes"), comic birds (perch-and-plume), fabric AND the old look ("Keep both looks", stitchwise), drawn animals (wildhaven, "like childrens book or toys"), train by night in the cab style (crumb-robbery).
 - "nothing is shown before its own picture is ready, never an old one first" (gloamwar, 22 Dec).
 - One game style = one page: [styles](../styles/), shown by `scripts/style-gate.py <game>`; it stops publishing.
+- An info page is a slip at the side, never over the board (gloamwar, 22 Dec).
 
 ## Why
 Right parts in white boxes, small flat pieces, half the screen empty: rejected again and again.
