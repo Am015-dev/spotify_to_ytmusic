@@ -16,7 +16,8 @@ float fb(vec3 p) { return .5 * ns(p) + .3 * ns(p * 2.1 + 7.) + .2 * ns(p * 4.3 +
 float lin1(float v) { v = clamp(v, 0., 1.) * 256.; int i = min(255, int(v)); return mix(uInv[i], uInv[i + 1], v - float(i)); }
 vec3 lin(vec3 c) { return vec3(lin1(c.r), lin1(c.g), lin1(c.b)); }
 vec3 film(vec3 c) { c = max(c, 0.) * .72; if (uPass == 1) return pow(clamp(c * .75, 0., 1.), vec3(1. / 2.2)); c = clamp((c * (2.51 * c + .03)) / (c * (2.43 * c + .59) + .14), 0., 1.); c = pow(c, vec3(1. / 2.2)); return mix(c, c * c * (3. - 2. * c), .45); }
-float wetAt(vec2 u) { vec2 w = texture(tWet, u).rg; return mix(w.r, w.g, uOpen); }
+float broken() { return uKickOn ? smoothstep(.55, .90, uHit.w) : uOpen; }   // the floor before the door gets its splinters when they have landed, not at the hit
+float wetAt(vec2 u) { vec2 w = texture(tWet, u).rg; return mix(w.r, w.g, broken()); }
 float pw(int i) { return uLc[i].w < .5 ? uTorch : uLc[i].w < 1.5 ? .5 + .5 * uTorch : uLc[i].w < 2.5 ? uOpen : 1.; }
 float arch(float x) { return 1.62 + sqrt(max(0., 1. - x * x)); }
 // the set, simplified: floor, wall with its hole, plinths. Good enough to know where a shadow falls
@@ -78,9 +79,9 @@ vec4 flame(vec2 u, float seed, float k) { u.y += .16; if (abs(u.x) > .6 || u.y <
 vec3 flames(vec2 P, bool front, inout vec3 under) { vec3 s = vec3(0); for (int i = 0; i < uL; i++) { if (uLc[i].w > 1.5) continue; bool tor = uLc[i].w < .5; if ((uLp[i].z > 1.6) != front) continue; vec3 q = uLp[i].xyz - uO; float z = -dot(q, uZ), k = uF / (2. * uH * z); vec2 c = vec2(uPic.x, uF) * .5 + vec2(dot(q, uX), -dot(q, uY)) * k; vec2 u = vec2(P.x - c.x, c.y - P.y) / k; float sz = tor ? .62 : .034 + uLp[i].w * 5.2; float pwr = pw(i); if (uPass != 12) { float r = length(u); s += uLc[i].rgb * pwr * (tor ? .011 * exp(-r * 2.2) + .15 * exp(-r * 6.) : .006 * exp(-r * 7.) + .10 * exp(-r * 24.)); }
     if (dot(u, u) < sz * sz * 2.) { vec4 f = flame((u + vec2(0, tor ? .20 : sz * .42)) / (sz * (.75 + .25 * pwr)), float(i) * .37, uT * (tor ? 1. : .6)); under *= 1. - f.a * .85; s += f.rgb * (uPass == 12 ? .22 : 1.) * (.4 + .6 * pwr); } } return s; }
 void main() { vec2 css = vec2(gl_FragCoord.x, uSize.y - gl_FragCoord.y), P = (css - uOff) / uS, uv = P / uPic; vec3 d = normalize(uX * ((P.x - uPic.x * .5) * 2. / uF * uH) + uY * ((uF * .5 - P.y) * 2. / uF * uH) - uZ), o = uO;
-  vec2 cu = clamp(uv, .001, .999); vec3 cs = texture(tShut, cu).rgb, co = texture(tOpen, cu).rgb, c = mix(cs, co, uOpen); vec3 part = mix(texture(tShutP, cu).rgb, texture(tOpenP, cu).rgb, uOpen); vec3 L = lin(c);
+  vec2 cu = clamp(uv, .001, .999); vec3 cs = texture(tShut, cu).rgb, co = texture(tOpen, cu).rgb, c = mix(cs, co, broken()); vec3 part = mix(texture(tShutP, cu).rgb, texture(tOpenP, cu).rgb, broken()); vec3 L = lin(c);
   L *= 1. - (1. - uTorch) * clamp(part.r + .5 * part.g + .45 * (1. - part.r - part.g - part.b), 0., 1.);
-  if (uKickOn) { vec2 k = (uv - uCrop.xy) / uCrop.zw; vec2 e = min(k, 1. - k); float m = smoothstep(0., .09, min(e.x, e.y)); if (m > 0.) { float f = clamp(uKick, 0., 14.999), i0 = floor(f); vec2 in_ = vec2(.002) + k * .996; vec3 a = texture(tKick, (vec2(mod(i0, 4.), floor(i0 / 4.)) + in_) / vec2(4, 4)).rgb, b = texture(tKick, (vec2(mod(i0 + 1., 4.), floor((i0 + 1.) / 4.)) + in_) / vec2(4, 4)).rgb; L = mix(L, lin(mix(a, b, smoothstep(.2, .8, f - i0))), m * (1. - uRest)); } }
+  if (uKickOn) { vec2 k = (uv - uCrop.xy) / uCrop.zw; vec2 e = min(k, 1. - k); float m = smoothstep(0., .09, min(e.x, e.y)); if (m > 0.) { float f = clamp(uKick, 0., 14.999), i0 = floor(f); vec2 in_ = vec2(.002) + k * .996; vec3 a = texture(tKick, (vec2(mod(i0, 4.), floor(i0 / 4.)) + in_) / vec2(4, 4)).rgb, b = texture(tKick, (vec2(mod(i0 + 1., 4.), floor((i0 + 1.) / 4.)) + in_) / vec2(4, 4)).rgb; L = mix(L, lin(mix(a, b, smoothstep(.38, .62, f - i0))), m * (1. - uRest)); } }
   { vec3 w = o + d * ((-.05 - o.z) / d.z); inHole = abs(w.x) < .97 && w.y < arch(w.x) - .03 && w.y > .02; }
   vec3 n, p = setAt(o, d, n);
   // shadows the live things throw on the set
