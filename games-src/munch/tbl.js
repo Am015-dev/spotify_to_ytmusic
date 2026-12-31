@@ -94,9 +94,10 @@ function rdHand(){const hd=document.querySelector('.mine .hand');if(!hd)return;c
   if(ph&&innerWidth>innerHeight)w=Math.min(w,Math.max(50,Math.floor((innerHeight-250)*.34)));  // phone landscape: cards sized to the free band under the board
   // portrait phone: one row of cards big enough to read, always whole: more than fit are pages (swipe, or the tab at the edge that says how many more)
   const row=ph&&innerHeight>=innerWidth;if(row)w=innerHeight<600?84:innerHeight<700?100:124;
-  const per=innerWidth<350?2:3,paged=row&&n>per;if(paged){const p=Math.ceil((innerWidth-hd.getBoundingClientRect().left-4)/per);w=Math.min(w,innerWidth-40-(per-1)*p);hd.style.setProperty('--rdpg',p-w+'px')}  // the next page starts past the screen edge
+  const per=innerWidth<350?2:3;let paged=row&&n>per;if(paged){const p=Math.ceil((innerWidth-hd.getBoundingClientRect().left-4)/per);w=Math.min(w,innerWidth-40-(per-1)*p);hd.style.setProperty('--rdpg',p-w+'px')}  // the next page starts past the screen edge
+  const grid=row&&n>per&&document.documentElement.classList.contains('bf-handpick');hd.classList.toggle('rdgrid',grid);if(grid){paged=false;w=Math.min(100,Math.floor((room-gap*(Math.ceil(n/2)-1))/Math.ceil(n/2)))}
   hd.classList.toggle('paged',paged);
-  const big=!ph&&innerWidth>=1700&&innerHeight>=1000;if(big)w=Math.min(205,Math.max(150,Math.floor((Math.min(room,1420)-gap*(n-1))/n)),Math.max(w,Math.floor((room-gap*(n-1))/n)));   // at most 1420 px wide: the outer cards stay near the line   // a big screen has the room for cards with their text
+  const big=!ph&&innerWidth>=1700&&innerHeight>=1000;if(big){w=Math.min(205,Math.max(150,Math.floor((Math.min(room,1300)-gap*(n-1))/n)));const ov=Math.min(0,Math.floor((Math.min(room,1300)-n*w-(n-1)*gap)/Math.max(1,n-1)));hd.style.setProperty('--rdhgap',(ov<0?Math.max(0,gap+ov):gap)+'px');hd.style.setProperty('--rdhov',Math.min(0,gap+ov)+'px')}   // at most 1300 px wide (more cards overlap): the outer cards stay near the line   // a big screen has the room for cards with their text
   hd.classList.toggle('rdrow',row);hd.classList.toggle('scrolls',row);hd.classList.toggle('rdtxt',row&&innerHeight>=700||big&&w>=150);
   hd.style.setProperty('--rdhw',w+'px');
   hd.classList.remove('rdfan');const shortPh=ph&&!row&&matchMedia('(max-height:700px)').matches;
@@ -138,8 +139,9 @@ function rdLift(){document.querySelectorAll('.rd-lift').forEach(x=>x.remove());c
     c.style.setProperty('--w',r.width+'px');['.cn','.tag','.gold','.aw'].forEach(q=>{const a=e.querySelectorAll(q),b=c.querySelectorAll(q);a.forEach((x,k)=>{if(b[k]){const cs=getComputedStyle(x);b[k].style.fontSize=cs.fontSize;if(q==='.aw')b[k].style.height=cs.height}})});   // the copy keeps the hand card's own text sizes
     document.body.appendChild(c);return}
   e.style.setProperty('--ls',s.toFixed(3));e.style.setProperty('--lx',x.toFixed(1)+'px');e.style.setProperty('--ly',y.toFixed(1)+'px')}
-// phone: the fight's Run / Help / Fight! go to the bottom bar, above the one-line status (the stage keeps the room for the card)
-function rdBtns(){if(!document.documentElement.classList.contains('ph'))return;const f=document.querySelector('.arena>.fbtns'),pr=document.querySelector('#prompt');if(f&&pr)pr.prepend(f)}
+// the fight's Run / Help / Fight! lie with the line that names them (phone: above it in the bottom bar; laptop: under it, over my hand)
+function rdBtns(){const pr=document.querySelector('#prompt');if(!pr)return;let f=document.querySelector('.arena>.fbtns');if(f)RD.fb=f;else if(RD.fb&&!RD.fb.isConnected&&!pr.querySelector('.fbtns')&&String(($('#app')||{})._h).includes('class="fbtns"'))f=RD.fb;
+  if(f)pr[document.documentElement.classList.contains('ph')?'prepend':'append'](f)}
 
 // a short note next to something that cannot act right now (a deck, a greyed-out button), so no tap goes unanswered
 function rdTip(el,txt){document.querySelectorAll('.rd-tip').forEach(x=>x.remove());if(!el||!txt)return;const r=el.getBoundingClientRect();const t=document.createElement('div');t.className='rd-tip';t.setAttribute('role','status');t.textContent=txt;document.body.appendChild(t);
@@ -151,8 +153,8 @@ document.addEventListener('click',()=>{RD.clicked=Date.now()},true);
 document.addEventListener('pointerdown',e=>{const el=e.pointerType==='mouse'?null:e.target.closest(RD.TAPSEL);RD.pd=el?{el,x:e.clientX,y:e.clientY,t:Date.now()}:null},true);
 document.addEventListener('pointerup',e=>{const d=RD.pd;RD.pd=null;if(!d||Date.now()-d.t>600||Math.hypot(e.clientX-d.x,e.clientY-d.y)>12||!d.el.contains(e.target))return;const t0=Date.now();setTimeout(()=>{if(!(RD.clicked>=t0)&&d.el.isConnected)d.el.click()},90)},true);
 document.addEventListener('click',e=>{if(!G||BF.pick!=null||BF.drag)return;const pl=e.target.closest('.pile');if(!pl||e.target.closest('[data-card],.bf-tgt')||pl.classList.contains('bf-tgt'))return;
-  const me=viewSeat();if(pl.classList.contains('pl')){if(me>=0&&validMoves(me).some(m=>m.act==='kick')){bfKick();return}rdTip(pl,`Door deck: ${G.door.length} cards left, ${G.dd.length} thrown away.`)}
-  else rdTip(pl,`Treasure deck: ${G.tr.length} cards left, ${G.td.length} thrown away.`)});
+  const me=viewSeat();if(pl.classList.contains('pl')){if(me>=0&&e.target.closest('.stack')&&validMoves(me).some(m=>m.act==='kick')){bfKick();return}rdTip(pl,`Door deck: ${G.door.length} cards left, ${G.dd.length} thrown away.${G.dd.length?' Top: '+cname(G.dd[G.dd.length-1])+'.':''}`)}
+  else rdTip(pl,`Treasure deck: ${G.tr.length} cards left, ${G.td.length} thrown away.${G.td.length?' Top: '+cname(G.td[G.td.length-1])+'.':''}`)});
 // phone: a tap on the board outside an open panel closes the panel (and does nothing else), like any phone sheet
 document.addEventListener('pointerdown',e=>{if(!document.documentElement.classList.contains('ph')||typeof GX==='undefined'||!GX.open||!G)return;if(e.target.closest('.gx-drawer,.gx-bar,.dlg,#modal,.gx-reopen'))return;GX.close();BF.eat=Date.now()+450},true);
 // ---- laptop: the line and its buttons lie between the table and my hand; a card opens next to the place I touched, on the side of the middle ----
