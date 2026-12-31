@@ -1,4 +1,4 @@
-# HANDOFF 30 Dec 2026, 16:34 UTC (one page; at 150k tokens the coordinator renews it and a fresh chat goes on). Older: ../knowledge/archive/HANDOFF-29DEC.md
+# HANDOFF 31 Dec 2026, 00:50 UTC (one page; at 150k tokens the coordinator renews it and a fresh chat goes on). Older: ../knowledge/archive/HANDOFF-29DEC.md
 
 ## Start (new coordinator, in this order, nothing more)
 1. This page. 2. CLAUDE.md. 3. `PLAYBOOK-MISTAKES.md`: THE FOUR LAWS, ALL of THE MISTAKES, BEFORE I ANSWER, THE GATES, chapter 6 (owner, 30 Dec: "You must always read the playbook"); before a brief the chapter of its subject. 4. `python3 scripts/style-gate.py <game>` for the games at work. Do not read old briefs, reports or this page's archive.
@@ -25,19 +25,20 @@ Then one short message to the owner: you have taken over, what is online, what w
 - Table games: `scripts/publish-cloud.sh <slug>` (after his yes), about 6 minutes each, one after the other.
 - Pictures taken from a file show the ship black; players do not see that. Use http.
 
-## State, 30 Dec 16:34 UTC
+## State, 31 Dec 00:50 UTC
 - **Numbers from the owner today:** 12:28 "Ignore the costs I have limit of 54% usage so go on" (no price questions for the jobs below; the meter cannot be seen from here), 12:28 "Use max 50 workers" (above every "3" on this page and in 6.16), 12:27 "You must always read the playbook", 12:29 "wtf playing the game ?" (playbook 6.17, `knowledge/testing.md`: no game is played through on the page).
 - **Taken over 13:33 by a fresh coordinator; state 14:21.** Collected and archived: nightrun-foes-4 (NOT passed, two judges no), crumb-boxes-small (x3 in, x4 to x8 not), crumb x2 (in, 6 round cards not public and off, not judged).
-- **Running, 16:34**: nothing, no timer. Archived since: crumb-join (judges 6 and 6 of 10, 7 wanted; 444 scene runs, 5 red repaired; open list `crumb-robbery/proof/join/OPEN.md`).
-- **Next steps, fixed already:** Nightrun: avenue-game.js is split (14:02), trial build made (stage 13 5 of 8, foot red: a foe covers another 9 %, limit 5); blind judge 14:23: new flight clearly better (5 to 6 against 3 to 4), neither good enough; robot 115 of 120 against 118 online, so it stays off. Repair list: one-step flip from nose to belly, hanging boss, stages 1, 8, 13, overlap on stage 1. No fifth job (his no, 30 Dec 22:36). Crumb Robbery: ready, laws PASS: his yes, then publish (fifteenth game). `orch/check/dr.cjs` misses its file dr.js (never committed): part of the Overdrive check does not run. Every finished worker: files on the branch, `playbook-check.py` on the report, `styles/faults.json` (only the coordinator writes it), archive.
-- **Better than online, wait for his yes** (asked 12:45, 12:58, 13:08; then `scripts/publish-cloud.sh`, one after the other, about 6 minutes each): dome-sweet-dome, eternal-decks, stitchwise, wildhaven (its two films again afterwards), crown-city-smash, vale-of-banners, hoardbreakers, gloamwar, perch-and-plume, twin-thrones, wickdeep, nebula-aces; since 13:25 rumpus-cup (needs `rumpus-cup/media/tb-*.webp`; laws PASS). Since 15:22 pancake-derby (rules, 2 boxes, journey; scene test 43 of 45, one repaired after, one is a kit screen the game never shows; laws PASS).
+- **Running, 31 Dec 00:50**: nothing, no timer, no worker.
+- **Published 30 Dec 22:38 to 31 Dec 00:44 on his "Ok"**: the fifteen better games (row in DEPLOYS.md); each page compared with the branch and started once on an imitated phone, no error. Way back for one game: `git log -- games/<slug>`, checkout of the commit before "Live: <slug>".
+- **Next steps, fixed already:** Nightrun: avenue-game.js is split (14:02), trial build made (stage 13 5 of 8, foot red: a foe covers another 9 %, limit 5); blind judge 14:23: new flight clearly better (5 to 6 against 3 to 4), neither good enough; robot 115 of 120 against 118 online, so it stays off. Repair list: one-step flip from nose to belly, hanging boss, stages 1, 8, 13, overlap on stage 1. No fifth job (his no, 30 Dec 22:36).  `orch/check/dr.cjs` misses its file dr.js (never committed): part of the Overdrive check does not run. Every finished worker: files on the branch, `playbook-check.py` on the report, `styles/faults.json` (only the coordinator writes it), archive.
+- Open after publishing: the two films of wildhaven still show the old letters (record again); crumb-robbery `proof/join/OPEN.md` and the coach over the price label of car 6; pancake-derby `proof/journey/OPEN.md`.
 - **Not passed, stopped:** Nightrun on foot, four jobs, last marks punch 5, struck man 5, shield man 4, turn 5 (new way off, `?clip=1`). Nightrun one world: shots repaired, look 5. Overdrive fun-3 (14:23): 2 of 6 points done, no judge asked, better by numbers; archived, a fourth job only on his word (open list: `overdrive-film/next/proof/fun-3/REPORT.md`).
 - Tools to repair when there is time: `xw/sweep.js` and others in build-all that play whole battles on the page (against 6.17); `build-all.py --out` still copies pictures into `games/` (seen 13:25 on rumpus-cup).
 - Money today by `cost_usd`: finished workers about 95 dollars; the coordinator's own is not shown to him.
 - Live before today's work: Nightrun of 30 Dec 12:16 (way back `git checkout fed0ee49 -- games/mainhattan-nightrun`), Redline with engine sound 11:43, Overdrive 29 Dec 12:03.
 
 ## Waiting for the owner's word
-1. Publish the thirteen better games, Pancake Derby and Crumb Robbery (fifteen)? Asked 14:24 to 16:34, no answer yet.
+1. Are his old complaints gone in Vale of Banners, Gloamwar, Perch & Plume, Wickdeep, Rumpus Cup? Only he can say.
 2. Rumpus: may the bet before a match win one fan? It would be a rule of ours, with a switch to turn it off. Without it both judges call the bet empty (recommended: yes).
 3. Nightrun flight: he said NO to a fifth job, 30 Dec 22:36: "No the game is unfortunately very bad for steam". No Steam, no new Nightrun job without his word.
 Overdrive: a next job on the open list of fun-3, with a judge? (recommended: yes)
