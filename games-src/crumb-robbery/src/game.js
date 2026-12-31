@@ -84,7 +84,7 @@ const GAME = (() => {
   const unnote = () => document.querySelectorAll('.note,.twin').forEach(e => e.remove());
   function notes() {   // the lesson's one sentence beside a price, "or more" or a car number, never over the line or the cards
     unnote(); const L = S.mode === 'plan' && S.turn && S.view && S.view.loot && (S.first || /^grab/.test(S.sel || '')) && S.G.p[0].hand.some(c => S.G.c[c].k === 'grab') ? here() : [];   // two pieces where I stand: each is ringed before I touch, I pick
-    if (L.length > 1) for (const t of L) { const p = S.view.loot(t); if (p[0] < 0) continue; const e = document.createElement('i'); e.className = 'twin'; e.style.left = p[0] + 'px'; e.style.top = p[1] + 'px'; $('#marks').append(e); }
+    if (L.length > 1) for (const t of L) { const p = S.view.loot(t); if (!p || p[0] < 0) continue; const e = document.createElement('i'); e.className = 'twin'; e.style.left = p[0] + 'px'; e.style.top = p[1] + 'px'; $('#marks').append(e); }
     const n = S.mode === 'plan' && S.first && FIRST.note(S); if (!n) return; const e = document.createElement('span'); e.className = 'note'; e.textContent = n.text; $('#marks').append(e); e.style.left = Math.max(6, Math.min(innerWidth - 6 - e.offsetWidth, n.x - e.offsetWidth / 2)) + 'px'; e.style.top = Math.min($('#line').getBoundingClientRect().top - e.offsetHeight - 4, n.y) + 'px';
   }
   function all() { document.body.dataset.mode = S.mode; order(); seats(); S.mode === 'run' ? runCards() : hand(); you(); notes(); }
@@ -93,7 +93,7 @@ const GAME = (() => {
 
   /* ---- the view: the train on the shelf ---- */
   function layout() {
-    if (!S.V) return; const t = S.mode === 'title', H = innerHeight, box = t ? [$('#title h1').getBoundingClientRect().bottom - 6, H - $('#title .acts').getBoundingClientRect().top] : [$('#plank').getBoundingClientRect().bottom + 14, H - $('#line').getBoundingClientRect().top + (H < 500 ? -2 : H < 640 ? 38 : 20)];
+    if (!S.V) return; const t = S.mode === 'title', H = innerHeight, box = t ? [$('#title h1').getBoundingClientRect().bottom - 6, H - $('#title .acts').getBoundingClientRect().top] : [$('#plank').getBoundingClientRect().bottom + 14, H - $('#line').getBoundingClientRect().top + (H < 500 ? -2 : H < 640 ? 38 : H < 740 ? 23 : 20)];
     const k = [innerWidth, H, S.mode === 'title', S.V.cars.join(), S.V.b.map(b => b.who).join()].join('|'); if (k === S.built) return S.view.sync(S.V); S.built = k; S.view.build(S.V, box); LOOP.poke();
   }
   const redraw = () => { if (S.mode === 'title') return; you(); notes(); if (S.asking) S.asking.draw(); };   // the pictures have come: labels find their figures
