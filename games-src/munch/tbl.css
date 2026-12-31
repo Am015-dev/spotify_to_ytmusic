@@ -426,3 +426,22 @@ html.rd.ph-p .mine .hand.row.rdgrid>.card :is(.cx,.gold){display:none!important}
 html.rd.ph-p .mine .hand.row.rdgrid>.card .aw{height:40px!important;min-height:0!important;flex:none}
 html.rd.ph-p .mine .hand.row.rdgrid>.card .cn{flex:none;height:auto!important;max-height:none!important;font-size:13px!important}
 @media (max-width:380px){html.rd.ph-p .mine .hand.row.rdgrid>.card .aw{height:24px!important}html.rd.ph-p .mine .hand.row.rdgrid>.card .cn{font-size:12px!important;padding-left:1px;padding-right:1px}}
+
+/* 31 Dec: one gold edge on every card that can be thrown away; the card in hand is raised and lit, the others are not */
+html.bf-handpick.bf-handpick:not(.bf-holding) .mine .hand>.card.play,html.bf-toss.bf-toss:not(.bf-holding) .mine .hand>.card.play{box-shadow:0 0 0 3px #ffd76a!important;filter:none!important}
+html.bf-holding.bf-holding.bf-holding .mine .hand>.card:not(.bf-picked){box-shadow:none!important;filter:saturate(.35) brightness(.55)!important}
+html.bf-holding.bf-holding.bf-holding .mine .hand>.card.bf-picked{filter:brightness(1.1)!important}
+html.rd.ph.bf-holding.bf-holding .mine .hand>.card.bf-picked{translate:0 -14px!important;rotate:0deg!important}
+html.rd.ph-p.bf-holding.bf-holding .mine .hand.row.rdgrid>.card.bf-picked{translate:0 -8px!important;z-index:8;box-shadow:0 0 0 3px #ffd76a,0 10px 18px #000c!important}
+html.bf-holding.bf-holding #prompt .acts.armed .btn{opacity:1;filter:none}
+#prompt .acts.armed{justify-content:center}
+.mine .bfhero{cursor:pointer}
+html.rd:not(.ph) .mine .hand>.card.bf-picked.dk-armed{transform:translateY(-24px)!important}
+/* a card looked at while a question waits: the window stands over the answers, with the same answers in it */
+html.dk-asked:not(.ph) #dkCard{top:auto;right:auto;bottom:300px;left:calc(50% - min(320px,18vw));max-height:calc(100vh - 380px)}
+#dkCard .qback{position:sticky;bottom:-16px;margin-top:12px;padding:6px 0 10px;text-align:center;background:var(--gx-panel,#fbf3df);z-index:2}
+#dkCard .qback .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+html.rd.ph-p .mine .hand.row.rdgrid>.card .cn{display:block!important;overflow-wrap:normal!important;word-break:normal!important;hyphens:none;line-height:1.2!important}
+html.rd.ph-p .mine .hand.row.rdgrid.rdgrid>.card .cn{height:auto!important;min-height:max-content!important;max-height:none!important;-webkit-line-clamp:unset!important}
+html.rd.ph-p .mine .hand.row.rdgrid>.card .aw{flex:1 1 0!important;height:auto!important}
+html.rd.ph-p .mine .hand.row.rdgrid.rdgrid.rdgrid>.card .cn{padding-left:0!important;padding-right:0!important;letter-spacing:0!important;margin-left:0!important;margin-right:0!important;width:100%!important;box-sizing:border-box}

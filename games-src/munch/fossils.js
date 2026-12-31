@@ -191,7 +191,7 @@ Object.assign(P1,{
   rps(p){const l=alive().filter(o=>o!==p&&!o.dead).map(o=>o.i);if(l.length)choose(p.i,'cave',l,{k:'p1',f:'i_foe',p:p.i},'Rock, paper, scissors: against whom?')},
   slips(){slips();if(G.q||G.ops.length||G.then||G.winner)return;
     for(const p of G.pl){if(p.eq.some(e=>duck(cd(e.id))&&cd(e.id).k!=='xi-p-quack'))G.duck=true;
-      const feet=p.eq.filter(e=>e.on&&!e.hb&&e.cheat==null&&cd(e.id).slot==='foot'&&!cd(e.id).over2);if(feet.length>1&&!P1.twoFeet(p))feet[1].on=false;
+      const feet=p.eq.filter(e=>e.on&&own(e)&&cd(e.id).slot==='foot'&&!cd(e.id).over2);if(feet.length>1&&!P1.twoFeet(p))feet[1].on=false;
       const t=p.eq.find(e=>cd(e.id).tyr&&!e.pick);if(t){t.pick=1;choose(p.i,'p1',['A steed','A hireling'],{k:'p1',f:'i_tyrant',p:p.i,id:t.id},'Tiny-Arm Tyrant: what is it for you?');if(G.q)return}}
     const r=G.lastRoll;if(r&&r.v===1&&!r.bit){r.bit=1;bite(r.who);runOps()}},
   ai(p,opts,c){switch(c&&c.f){

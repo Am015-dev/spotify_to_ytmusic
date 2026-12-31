@@ -34,12 +34,13 @@ function bfEls(z){const q=s=>[...document.querySelectorAll(s)].filter(e=>e.getCl
 const bfCap=(t,n)=>{const w=String(t).split(/\s+/),k=x=>x.split(/[-–—]+/).filter(Boolean).length||1;let tot=0;w.forEach(x=>tot+=k(x));if(tot<=n)return String(t);let c=0,i=0;while(i<w.length&&c+k(w[i])<=n-1){c+=k(w[i]);i++}return w.slice(0,i).join(' ')+'…'};
 const bfShort=t=>{t=String(t).replace(/<[^>]+>/g,'').replace(/ \(.*\)$/,'');return t.length>26?t.slice(0,25)+'…':t};
 function bfMark(){document.querySelectorAll('.askf').forEach(x=>x.remove());if(typeof rdLift==='function')setTimeout(rdLift,0);document.querySelectorAll('[data-bfz]').forEach(e=>{e.removeAttribute('data-bfz');e.removeAttribute('data-bfl');e.classList.remove('bf-tgt','bf-over')});
-  document.querySelectorAll('.bf-picked').forEach(e=>e.classList.remove('bf-picked'));document.documentElement.classList.remove('bf-holding');
+  document.querySelectorAll('.bf-picked').forEach(e=>e.classList.remove('bf-picked','dk-armed'));document.documentElement.classList.remove('bf-holding');
   if(BF.ask){const me=viewSeat();const asks=me>=0&&!G.q?validMoves(me).filter(m=>m.act===askAct()):[];if(!asks.length){BF.ask=null;UI.askFirst=false}else{document.documentElement.classList.add('bf-holding');
     const offs=helpOffers(me,askAct());BF.askN={};for(const o of offs){const ns=asks.filter(m=>m.tgt===o.i).map(m=>m.opt);BF.askN[o.i]=o.yes!=null?o.yes:Math.max(...ns);
       const lab=o.yes!=null?`+${o.str} ✓ yes`:o.wins?`+${o.str} (will say no)`:`+${o.str} not enough`;
       bfEls('p'+o.i).forEach(e=>{e.dataset.bfz='ask'+o.i;e.classList.add('bf-tgt');e.dataset.bfl=lab})}
     bfSay('Tap a rival to ask for help');const row=document.querySelector('#prompt .fbtns')||document.querySelector('#prompt');if(row&&validMoves(me).some(m=>m.act==='ask2'))row.insertAdjacentHTML('beforeend',`<div class="acts askf">${firstBtn()}</div>`);return}}
+  {const me=viewSeat();if(UI.arm!=null&&!dkThrow(me,UI.arm))UI.arm=null;if(UI.arm!=null&&!BF.drag){document.documentElement.classList.add('bf-holding');document.querySelectorAll(`.mine .hand [data-card="${UI.arm}"]`).forEach(e=>e.classList.add('bf-picked','dk-armed'));bfSay(`Tap it again to ${dkThrowVerb().toLowerCase()} it`);return}}
   const id=BF.drag?BF.drag.id:BF.pick;const back=()=>{const t=bfNow(viewSeat());if(t)bfSay(t)};if(id==null){back();return}const me=viewSeat();const ms=bfMoves(me,id);if(!ms.length){BF.pick=null;back();return}
   document.documentElement.classList.add('bf-holding');document.querySelectorAll(`.mine [data-card="${id}"]`).forEach(e=>e.classList.add('bf-picked'));
   const seen={};for(const x of ms){if(seen[x.z])continue;seen[x.z]=1;const lab=x.m.act==='trouble'?'Fight it':x.m.card!=null&&cd(x.m.card).sp==='portal'?'Open it':ms.filter(y=>y.z===x.z).length>1?bfShort(moveLabel(x.m)).replace(/ .*/,'')+'…':bfShort(moveLabel(x.m));
@@ -221,27 +222,34 @@ function bfAv(p,cls){const kind=classes(p)[0]||(races(p)[0]==='halfling'?'half':
     if(G&&!G.cb&&(G.phase==='main'||G.phase==='window')&&G.kicked==null){const a=curPl();UI.arRes=40;return `<div class="bfstage"><div class="bfdoor small" aria-hidden="true"><span class="bfdi">${typeof cardBack==='function'?cardBack('door'):''}</span></div><div class="bfcap">${isMe(a.i)?'Your':esc(a.nm)+'’s'} door</div></div>${rollHTML()}`}
     return _arena.apply(this,arguments)};
   const _mine=mineHTML;mineHTML=function(me){const h=_mine(me);if(me<0||!G.pl[me])return h;const p=P(me);const av=bfAv(p,'bfav');
-    return h.replace('<div class="top">',`<div class="top"><span class="bfhero" style="--c:${PCOL[p.i]}">${av}<b class="bfstr" aria-label="strength ${pStr(p)}">${pStr(p)}</b></span>`)};
+    return h.replace('<div class="top">',`<div class="top"><span class="bfhero" data-opp="${p.i}" role="button" tabindex="0" aria-label="Your gear and cards" style="--c:${PCOL[p.i]}">${av}<b class="bfstr" aria-label="strength ${pStr(p)}">${pStr(p)}</b></span>`)};
   const _prompt=promptHTML;promptHTML=function(me){const sp=storyPrompt(me);if(sp)return sp;let h=_prompt(me);const line=bfNow(me),xt=xTell(me),xs=!!xt&&BF.pick==null;
     if(G&&G.cb&&G.phase==='combat'&&G.cb.stage==='act'&&!G.q&&me>=0&&sideToAct()===me&&P(me).human){h=h.replace(/<button class="btn[^"]*" data-mv='\{&quot;act&quot;:&quot;(?:fight|run)&quot;\}'>.*?<\/button>/g,'').replace(/<button class="btn[^"]*" data-a="askmenu">.*?<\/button>/g,'').replace(/<div class="acts main">\s*<\/div>/,'')}
     h=h.replace('<div id="prompt">',`<div id="prompt" class="${G&&G.q&&!bfHandPick(me)?'bfq':''}">`+(/autonote/.test(h)?'':autoNoteHTML()));
     h=h.replace(/✨ Play suggested cards? \((\d+)\)/,'✨ Auto ($1)').replace(/🏃 Run away \((?:need \d\+: )?([^)]*)\)/,'🏃 Run ($1)').replace('🏃 Run (this monster can’t be escaped)','🏃 Run (no chance)').replace('🙋 Ask for help','🙋 Get help').replace('🚪 Kick open the door','🚪 Kick!').replace('💰 Sell items','💰 Sell');
+    const am=UI.arm!=null?dkThrow(me,UI.arm):null;if(am){h=h.replace(/<button class="btn[^"]*" data-a="autocharity">.*?<\/button>/,'');const b=`<div class="acts armed"><button class="btn primary" data-mv='${esc(JSON.stringify(am))}'>${dkThrowVerb()} ${esc(cname(UI.arm))}</button></div>`,k=h.lastIndexOf('</div>');h=h.slice(0,k)+b+h.slice(k)}
     const i=h.indexOf('<p class="say">');const tag=`<p class="bfline${xs?' xtell x-'+xt.x3:''}">${esc(line)}</p>`;
     if(i>=0)h=h.slice(0,i)+tag+h.slice(i);else h=h.replace(/(<div class="who">.*?<\/div>)/,'$1'+tag);return h};
   const _render=render;render=function(){const S=BF.snap;const r=_render.apply(this,arguments);try{bfAfter(S)}catch(e){UI.lastErr='bf '+e}return r}})();
 function bfNoGlow(me,id){const ls=window.DKLS&&DKLS();if(ls&&ls.no&&ls.no(id))return true;const c=cd(id);return !!c.steed&&steedIds(P(me)).some(o=>o!==id&&(cd(o).b||0)>=(c.b||0))}
 const bfHandPick=me=>{const q=G&&G.q;return !!(q&&q.kind==='pick'&&me>=0&&sideToAct()===me&&P(me).human&&q.opts.length&&q.opts.every(v=>P(me).hand.includes(v)))};
+// the move that throws away (or hands over) this card of my hand, if that is what the game asks for right now
+function dkThrow(me,id){if(me<0||!G||sideToAct()!==me||!P(me).human)return null;if(bfHandPick(me)){const i=G.q.opts.indexOf(id);return i<0?null:{act:'pick',opt:i}}
+  return G.phase==='charity'&&!G.q?validMoves(me).find(m=>m.act==='toss'&&m.card===id)||null:null}
+const dkThrowVerb=()=>G.q&&/\b(give|gets?)\b/i.test(G.q.text)&&!/discard/i.test(G.q.text)?'Give':'Discard';
 function bfAfter(S){if(!G){BF.snap=null;BF.pick=null;bfFinger(null);return}
   {const me=viewSeat();const mine=me>=0&&sideToAct()===me&&!G.winner;document.documentElement.classList.toggle('bf-wait',!mine);
     document.querySelectorAll('.mine .hand .card.play').forEach(c=>{const id=+c.dataset.card,ms=mine&&!bfNoGlow(me,id)?bfMoves(me,id):[];if(!ms.length){c.classList.remove('play','sug');c.classList.add('bf-no');return}
       const cb=G.cb,myF=cb&&(cb.who===me||cb.help===me);const mean=ms.every(x=>x.z[0]==='p'||(!myF&&(x.z==='ms'||x.z[0]==='m'))||(!myF&&x.z==='fh'&&false));c.classList.toggle('bf-mean',mean)})
-    const hp=bfHandPick(me);document.documentElement.classList.toggle('bf-handpick',hp);if(hp){const l=G.q.opts.map(id=>document.querySelector(`.mine .hand [data-card="${id}"]`)).filter(Boolean);l.forEach(c=>{c.classList.add('play');c.classList.remove('bf-no')})}
+    const hp=bfHandPick(me);document.documentElement.classList.toggle('bf-handpick',hp);
+    document.documentElement.classList.toggle('bf-toss',!hp&&mine&&G.phase==='charity'&&!G.q&&validMoves(me).some(m=>m.act==='toss'));if(hp){const l=G.q.opts.map(id=>document.querySelector(`.mine .hand [data-card="${id}"]`)).filter(Boolean);l.forEach(c=>{c.classList.add('play');c.classList.remove('bf-no')})}
     // the lit card is brought into view by the hand itself
     const hd=document.querySelector('.mine .hand'),lit=hd&&[...hd.querySelectorAll('.card.play')];if(lit&&lit.length&&hd.scrollWidth>hd.clientWidth+1){const R=hd.getBoundingClientRect();if(!lit.some(c=>{const r=c.getBoundingClientRect();return r.left>=R.left-4&&r.right<=R.right+4}))dkReveal(lit[0])}}
   document.querySelectorAll('.mine .gear .gchip.eqoff').forEach(c=>{if(!c.querySelector('.bfx'))c.insertAdjacentHTML('beforeend','<span class="bfx" aria-hidden="true">✗ not worn</span>')});const N=bfSnap();BF.snap=N;bfMark();bfDiff(S,N);const me=viewSeat();setTimeout(()=>{try{bfTeach(me)}catch(e){}},30)}
 // ---- input: tap to pick up / tap a glowing spot; or drag with a finger or mouse ----
 document.addEventListener('click',e=>{if(Date.now()<BF.eat){e.stopPropagation();e.preventDefault();return}
-  const t=e.target;if(!G)return;{const me=viewSeat(),c=bfHandPick(me)&&t.closest('.mine .hand [data-card]'),i=c?G.q.opts.indexOf(+c.dataset.card):-1;if(i>=0){e.stopPropagation();e.preventDefault();uiAct({act:'pick',opt:i});return}}
+  const t=e.target;if(!G)return;{const c=t.closest('.mine .hand [data-card]'),m=c&&!UI.sell?dkThrow(viewSeat(),+c.dataset.card):null;if(m){e.stopPropagation();e.preventDefault();BF.pick=null;
+    if(UI.arm===+c.dataset.card){UI.arm=null;uiAct(m)}else{UI.arm=+c.dataset.card;if(typeof sfx==='function')sfx('click');render()}return}}
   const k=t.closest('[data-a="bfkick"]')||(()=>{const b=t.closest('[data-mv]');try{return b&&JSON.parse(b.dataset.mv).act==='kick'?b:null}catch(x){return null}})();
   if(k){e.stopPropagation();e.preventDefault();if(BF.pick!=null&&bfMoves(viewSeat(),BF.pick).some(x=>x.z==='door')){bfDrop(BF.pick,'door',null);return}BF.pick=null;bfKick();return}
   if(BF.ask&&t.closest('[data-a="askfirst"]')){e.stopPropagation();e.preventDefault();UI.askFirst=!UI.askFirst;bfMark();return}
