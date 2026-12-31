@@ -16,7 +16,7 @@
     let n = 0; for (const j of N.here(G, i)) { const x = G.b[j], t = x.loot.find(t => G.tok[t].k === 'cherry'); if (t === undefined) continue; x.loot.splice(x.loot.indexOf(t), 1); gain(G, i, t); n++; ev(G, 'snatch', { b: i, from: j, tok: t, k: 'cherry', why: 'Velvet' }); }
     if (!n) N.nothing(G, i, 'grab', 'nobody here has a cherry');
   }
-  N.npc({ id: 'x3', name: 'Velvet', about: 'Velvet runs itself and wants the cherries. It charms you closer and takes them.', says: '8 plan cards and 7 cherries', news: 'Velvet joins: guard your cherries.',
+  N.npc({ id: 'x3', name: 'Velvet', like: 'kickback', about: 'Velvet runs itself and wants the cherries. It charms you closer and takes them.', says: '8 plan cards and 7 cherries', news: 'Velvet joins: guard your cherries.',
     rules: 'Velvet is a seventh pair of paws run by the game, and it can win. It starts with a cherry, one more lies in every car. It stays beside the Inspector. It never takes the Top Popper prize. Three corks on it stop its next plan.',
     text: { move: ['Sneak', 'Towards the most cherries lying about, to the front on a tie. On a roof up to three cars.'], punch: ['Shove', 'Everybody beside it drops loot, cherry first, then tin, then bag, and slides one car back.'], rob: ['Grab', 'One piece from its place: cherry first, then tin, then bag.'], charm: ['Charm', 'Everybody comes one step closer: one car, or up or down.'], theft: ['Pickpocket', 'One cherry from every raccoon beside it.'] },
     cards: [['move', 2, 'dash'], ['punch', 1, 'shove'], ['rob', 2, 'grab'], ['charm', 2, 'whistle'], ['theft', 1, 'grab']], bags: 0,
