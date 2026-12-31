@@ -1,5 +1,5 @@
 # [DOORKICK] ALWAYS CLEAR WHAT NEXT, AND THE EYE STAYS (the game as it is online)
-Read first, nothing else big: games-src/orch/WORKER-PLAYBOOK.md, games-src/styles/battle.md, playbook/laws.md, playbook/table.md, `REVIEWS/laws/doorkick-dungeon.md`, `munch/MODULES.md`. Skills boardgame-builder, karpathy-guidelines, ponytail, i-have-adhd. Model: SONNET (measured faults, described repair). Two rounds, stop at 250k tokens.
+Read first, nothing else big: games-src/PLAYBOOK.md, games-src/orch/WORKER-PLAYBOOK.md, games-src/styles/battle.md, playbook/laws.md, playbook/table.md, `REVIEWS/laws/doorkick-dungeon.md`, `munch/MODULES.md`. Skills boardgame-builder, karpathy-guidelines, ponytail, i-have-adhd. Model: SONNET (measured faults, described repair). Two rounds, stop at 250k tokens.
 SPEED: `scripts/turbo.js`, no wait over 300 ms. TEST: prepared scenes `?scn=`, rules without a page, knowledge/testing.md; the game is never played through on the page except by the law tool, once at the start and once at the end.
 Owner, 31 Dec: "let's improve the current ones", "Start with doorkick dungeon", "I told you autonomous". His law: "no eye flying, no gamer being lost on what to do next".
 Measured (23 Dec, old: measure once first): laptop 4 far jumps, longest 923 px; phone 5 because the hand scrolls; a stranger right in 7 of 10 pictures.

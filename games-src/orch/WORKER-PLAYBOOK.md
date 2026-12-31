@@ -1,5 +1,7 @@
 # The playbook for EVERY worker (one page; binding; owner 29 Dec 00:21: "tell all the workers to follow the playbook")
 
+**FIRST `games-src/PLAYBOOK.md` (the map and what the owner has decided), then the ONE page it names for your job, then this page.**
+
 **PUBLISH, DO NOT TEST LONG (owner, 29 Dec 02:17: "you must publish, not that extensive testing, and no need to play like human but in extreme fast mode"). Overrules older briefs and M50:**
 - **NEVER PLAY A GAME THROUGH ON THE PAGE, not by hand, not by robot (owner, 30 Dec: "wtf playing the game ?"; playbook/testing.md, how: `knowledge/testing.md`). Overrules every brief that says "play", "robot to the end", "by taps to the end".** Rules: without a page, state built by hand, one move, compare. Screen: prepared scenes `?scn=<id>` in `src/scn.js`, one touch each. Fewer than 8 scenes: write them first.
 - One check before publishing: the game's scenes at phone size, no error, nothing missing or covered. Then publish. No judge has to give 7 before a page goes online; judges only say what comes next.

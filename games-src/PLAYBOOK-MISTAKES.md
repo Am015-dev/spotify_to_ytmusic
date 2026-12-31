@@ -79,6 +79,7 @@ A new mistake: one row here the same hour, the full story in its page. A complai
 | M71 | whole games by robot | scenes and rules tests | [testing](playbook/testing.md) |
 | M72 | release missed a file | check the release (release-check.py) | [testing](playbook/testing.md) |
 | M73 | stopped at a report although he had said autonomous | next step known = started in the same turn | [never ask](playbook/asking.md) |
+| M74 | the Doorkick briefs never named the map PLAYBOOK.md; the owner had to ask | `playbook-check.py brief` refuses a brief without it | [workers](playbook/workers.md) |
 
 ## Old number -> new place
 | Old numbers (chapters, rules, gates) | New page |
