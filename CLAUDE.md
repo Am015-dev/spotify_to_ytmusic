@@ -1,8 +1,8 @@
 # Game Night Shelf: read first (keep under 3 KB)
 
 Browser board games, live from `games/` at https://am015-dev.github.io/spotify_to_ytmusic/. Branch `alex/brave-carson-rbpmlk`,
-never main. COORDINATOR: first `games-src/COORDINATOR-PROTOCOL.md`. Next: `games-src/HANDOFF.md`. How: `knowledge/START.md`,
-`games-src/PLAYBOOK.md`. UI: `games-src/UI-BAR.md`.
+never main. EVERYBODY: first `games-src/PLAYBOOK.md` (map, his decisions), then the one page for the job.
+COORDINATOR: `games-src/COORDINATOR-PROTOCOL.md`, `HANDOFF.md`. UI: `games-src/UI-BAR.md`.
 
 ## Hard rules
 - Never write an original game's, publisher's or designer's name in repo or site. No model names, Co-Authored-By,
@@ -19,21 +19,9 @@ never main. COORDINATOR: first `games-src/COORDINATOR-PROTOCOL.md`. Next: `games
 - Screenshots vs benchmarks (URLs); no visual deploy unless every critic row >= 7 and the orchestrator saw the shots.
 - Nightrun RELEASE (owner, 31 Oct): playable, sellable at $5. Freeze lifted for WORKER-RULES.md 19; rules 15-18 stay.
 
-## How we work (more: `knowledge/working.md`)
-- COST (owner, 29 Dec; PLAYBOOK-MISTAKES 6.16): at most 3 workers, one game at a time; no worker starts by itself; two rounds a game,
-  then the owner plays; no night rounds or timers without his order and a limit; more than 3 workers or $50: price in one line, his yes.
-- One task = ~30 min, ONE deliverable, briefed fully (games-src/BRIEF-TEMPLATE.md); 5 report lines, stop. No idle workers.
-- Always set the model: HAIKU = mechanical (tests, bisect, copy, list, wiring, data tables). SONNET = specified code, bugs,
-  tuning to a gate, research. OPUS = open design/feel, cross-system, review scoring, twice failed. Up one tier after a fail.
-- TEST ONCE (owner, 23 Dec; PLAYBOOK-MISTAKES 6.13): no passed test again on the same code; test what changed, full set once
-  before push, publishing = one `--deploy`. Unfinished work is off by a flag, so nothing gets reverted.
-- Done = the independent audit (games-src/scripts/ui-audit.spec.js), never a self-report.
-- Orchestrator: deploys at most every 30 min, under 100k tokens of context (HANDOFF note), reports to owner once per round, UTC.
-- Read less: `games-src/scripts/find.sh --maps`, the game's MODULES.md, only lines you change; never built html, x.js or
-  joined ui.js. Edit the file that owns the function.
-- Own branch `job/<game>-<task>` for each worker, merge request to the coordinator, who alone merges and publishes; new features
-  behind a switch that starts off, the owner turns them on (6.18).
-- Prove a change on one game, owner says yes, roll out. Shared/shell changes: all games in ONE build-all call.
-- Stamp deployed files (stamp-copyright.py). Deploys that pass their checks are pre-approved.
+## How we work (details: the pages in `games-src/playbook/`)
+- COST (owner, 29 Dec): at most 3 workers, one game at a time (`cost.md`). Always set the model.
+- Own branch `job/<game>-<task>` per worker; only the coordinator merges and publishes; new features start switched off (`workers.md`).
+- TEST ONCE (owner, 23 Dec); no game is played through on the page (`testing.md`).
 - EVERY worker: first `games-src/orch/WORKER-PLAYBOOK.md`; its table in the report or the work is not accepted (`scripts/playbook-check.py`).
 - Skills, you and every worker: karpathy-guidelines, ponytail, i-have-adhd (read its SKILL.md).
