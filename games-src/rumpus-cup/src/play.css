@@ -138,3 +138,5 @@ html:not(.lamp) .e1{display:none!important}
 @media(max-width:899px) and (max-height:600px){.lamp body[data-scr=draft] #app:has(.shelf[data-over]){--du:126px}.lamp body[data-scr=draft] #deck .shelf[data-over]{margin-top:17px;padding-bottom:0}}
 /* the smallest phone before the final: all eight teams in sight */
 @media(max-height:600px){.lamp .cupb.fin .stand li{min-height:30px;font-size:15px}.lamp .cupb.fin .stand li img,.lamp .cupb.fin .stand li svg{max-height:28px}}
+/* choosing: two facts and the number; what the card does is read after a touch */
+.lamp .offer .slab:not(.sel) .fx{display:none}
