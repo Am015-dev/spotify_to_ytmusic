@@ -1,5 +1,32 @@
 [
  {
+  "date": "2026-12-31",
+  "game": "doorkick-dungeon",
+  "title": "Clearer turns",
+  "items": [
+   "Discarding takes two taps, and the button names the card.",
+   "The card you hold is lit, the others go dark.",
+   "When a rival plays, the line says: Just watch.",
+   "Games no longer get stuck over a second pair of shoes.",
+   "Tap your own portrait to see your own gear."
+  ],
+  "check": "Hold too many cards, then discard one",
+  "scn": [
+   "dk-clear-discard",
+   null,
+   null,
+   null,
+   null
+  ],
+  "ask": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
   "date": "2026-12-28",
   "game": "mainhattan-nightrun",
   "title": "Leaving the game no longer floods the graphics card",
