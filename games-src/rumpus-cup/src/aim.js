@@ -8,7 +8,7 @@ function strip() { var L = [['<span class="cb"></span>', 'Turn your cards'], ['<
 // f: see aimBar in game.js -> [what this match is worth, what that does to my place]
 function bar(f) {
   if (f.scr === 'champ') return [f.champ ? 'The cup is yours!' : 'The cup is over', 'You: ' + f.now + ' of ' + f.n + ' in fans'];
-  if (f.fin) return f.inFinal ? ['Win: the cup is yours!', 'The final. Fans no longer count'] : ['You missed the final', f.now + ' of ' + f.n + '. The top 2 play it'];
+  if (f.fin) return f.inFinal ? ['One match for the cup', 'The final. Fans no longer count'] : ['You missed the final', f.now + ' of ' + f.n + '. The top 2 play it'];
   if (f.two) return f.scr === 'after' ? [f.won ? '+' + f.won + ' fans for you' : 'No trophy this time', 'You ' + f.my + ', they ' + f.they + '. 11 ahead wins'] : ['Prize: ' + f.prize + ' fans', 'You ' + f.my + ', they ' + f.they + '. 11 ahead wins'];
   if (f.scr === 'after') return [f.won ? '+' + f.won + ' fans for you' : 'No trophy this time', 'You are ' + f.now + ' of ' + f.n + '. The top 2 get the final'];
   return ['Prize: ' + f.prize + ' fans', f.start ? 'Top 2 after 7 rounds play for the cup' : f.now === f.then ? (f.now === '1st' ? 'A win keeps you 1st of ' + f.n + '. Top 2: final' : 'Even a win leaves you ' + f.now + ' of ' + f.n + '. Top 2: final') : 'A win lifts you from ' + f.now + ' to ' + f.then + ' of ' + f.n + '. Top 2: final']; }
