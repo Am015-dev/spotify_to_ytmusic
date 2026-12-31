@@ -30,6 +30,12 @@ cut=json.load(open('cut3d/outlines.json'));cut['src']='data:image/webp;base64,'+
 room='\n;\n'.join([three,open('../shell/gx-glb.js',encoding='utf-8').read(),'window.CUT3D='+json.dumps(cut,separators=(',',':')),open('cast3d.js',encoding='utf-8').read(),open('room3d.js',encoding='utf-8').read()])+'\n'
 M3='../../games/doorkick-dungeon/models';os.makedirs(M3,exist_ok=True);open(M3+'/room3d.js','w',encoding='utf-8').write(room)
 import hashlib;b=b.replace('@V@',hashlib.md5(room.encode('utf-8')).hexdigest()[:8])
+# ?look=cab: its own folder, fetched only with that address; the pictures come from cab/make.sh
+C='../../games/doorkick-dungeon/cab';os.makedirs(C,exist_ok=True);import shutil
+cabf=[('cab/'+f,f) for f in ('cab.js','cab-scn.js','cab.glsl','cab.css')]+[('cut3d/'+f,f) for f in ('outlines.json','outlines.webp')]+[('cab/pics/'+f,f) for f in sorted(os.listdir('cab/pics'))]
+cabv=hashlib.md5(b''.join(open(a,'rb').read() for a,_ in cabf)).hexdigest()[:8];b=b.replace('@C@',cabv)
+for a,f in cabf: shutil.copyfile(a,C+'/'+f)
+s=open('cab/cab.js',encoding='utf-8').read();open(C+'/cab.js','w',encoding='utf-8').write(s.replace('@V@',cabv))
 out=h+b
 open('doorkick.html','w').write(out)
 js='\n'.join(re.findall(r'<script>(.*?)</script>',out,re.S))
