@@ -15,6 +15,7 @@ PLAYBOOK-MISTAKES 6.14 and 6.16, nothing else: collect, archive, publish what pl
 Open jobs: `orch/QUEUE.md`, updated at each start and end of a job. Questions: numbered in HANDOFF.md with a recommendation; build that behind a flag and go on. Every brief ends: "last act: one message of 5 lines to the session that started you". A turn does not end with ready rows and free places without a reason in the row.
 
 ## Workers
+Own branch and worktree each, merge request to you, you alone merge, switch on only by his word, publish: playbook 6.18.
 At most 3 (playbook 6.16), one game and one deliverable each, model by difficulty, brief = playbook chapter 6 + the faults of this game seen by hand, with rule numbers.
 Before sending: no order in it may protect something of ours against a published rule (3.5c), and it says what to do when a gate is red (6.11).
 

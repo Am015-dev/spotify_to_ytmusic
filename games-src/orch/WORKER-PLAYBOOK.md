@@ -7,6 +7,8 @@
 
 **JUDGES ARE A TO-DO LIST (owner, 29 Dec 02:51). Overrules "three rounds, then stop" everywhere:** each fault a judge names is a numbered line; repair, show the moment to a fresh judge, tick. Same way failed twice = another way. What stays open at the end goes into `OPEN.md` beside the report.
 
+**YOUR OWN BRANCH (owner, 31 Dec; playbook 6.18). Overrules every brief that says "push to alex/brave-carson-rbpmlk":** work and push only on `job/<game>-<task>`, made from the newest `alex/brave-carson-rbpmlk`; merge that branch in before you hand in, never push to it, never touch `games/`. A new feature sits behind a switch that starts off. Last act = merge request: branch, commit, what the player sees, switch, checks, open faults.
+
 **COST (owner, 29 Dec 09:00; PLAYBOOK-MISTAKES 6.16):** one judge a round, two rounds, then stop and report; no helpers of your own for what one command answers; stop at 400k tokens. Write the standard look into the game's source, never only into the test page. Nothing that wins less than the version online is pushed as finished.
 
 **PICTURES (owner, 29 Dec 02:00: "not 100 screenshots of the same spot, they all look identical, how are you going to spot mistakes"). Overrules every brief that asks for more, or for "a picture every 2 s":**

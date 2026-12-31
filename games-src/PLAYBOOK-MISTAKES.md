@@ -30,7 +30,7 @@ reviews while assistants, free actions and an aim were missing. Work in the orde
 |---|---|---|---|
 | M1 | Left out or invented rules, noted it as "simplified on purpose", tested our own invention (Nine Sleepers, Vinegrave) | "not the rules of the real game" | gate A; 3.5, 3.13 |
 | M2 | Said "all five expansions are in" without counting: 52 to 59 cards a set instead of about 112 | "you miss several cards" | count against the published set, then speak; 3.5 |
-| M3 | New content behind switches that start off, with old pictures | "I do not see many new cards" | on by default, seen in the first turns, looks new; 3.14 |
+| M3 | New content behind switches that start off, with old pictures | "I do not see many new cards" | once the owner has turned it on: seen in the first turns, looks new; 3.14. Merged but still off is said to him in one line (6.18) |
 | M4 | Told the player the best move ("Best aim", three idea cards, "+N" flags, "Safest") and called it clarity | "just tap anywhere, no strategy" | show the situation, not the answer; 3.12, 3.13 |
 | M5 | Never showed what wins the game or what the rival is up to | "no aim, nothing to understand", "stiff and boring" | 3.12, 3.13 |
 | M6 | Right parts in white boxes, small flat pieces, half the screen empty | "a spreadsheet, not a fun game" | 4.14; calm is not empty (4.9) |
@@ -100,6 +100,7 @@ reviews while assistants, free actions and an aim were missing. Work in the orde
 | M69 | 30 Dec 11:58: "You are not following the playbook you are wasting tokens and time doing what playing like a human ???" True: the coordinator's own throwaway scripts waited 7 to 18 s a run in real time, four new jobs did not name turbo.js, he tested by hand what workers should do, and his chat stood at 765,000 tokens (34 dollars by itself, never told to the owner) | playbook-check.py refuses a job without the speed line. The coordinator runs no games. His own cost stands in every cost line. At 150,000 tokens he writes HANDOFF.md and a fresh session goes on, without being asked |
 | M70 | 30 Dec 12:26: "You took over and my request on crump you ignored"; then: "You must always read the playbook". The new coordinator had read only M50 to M69, as the handoff told it, and never read the handoff again after 12:02, so it missed his order of 12:20 and asked him about Nightrun after his yes | The whole short version (FOUR LAWS, all MISTAKES, BEFORE I ANSWER, THE GATES, 6.) is read at every start, and the chapter of the job (tutorial: 2) before a brief is written. After taking over: `git fetch` and HANDOFF.md again before EVERY answer until the old chat is silent; his orders of the last hour are listed in the first message |
 | M71 | 30 Dec 12:29: "wtf playing the game ? Look up in the web how other projects do it". The rule said "play by robot, fast"; so every job still ordered whole games by taps, a robot instead of a human. `?scn=` (jump to the moment) was there, two games at work had 2 scenes each | 6.17: nobody plays a game through on the page, no human, no robot. knowledge/testing.md |
+| M72 | Another project's failure, told by the owner 31 Dec: all tests passed and the site still went down, because the tests ran on the full project and a new file was missing from the release | - | The release is checked, not the folder: `scripts/release-check.py` (every file a game loads is in git) runs in publish-cloud.sh before the commit; after it each page is compared with the branch and started once. 31 Dec: 29 games, 5047 files, 0 missing |
 
 ## BEFORE I ANSWER (22 Dec; for the coordinator and every worker report)
 One cause behind all false answers: an old note was repeated as if it had just been checked. So:
@@ -316,7 +317,7 @@ What the evidence says (read 22 Dec), so nobody turns this into dogma:
       15 points of each other. Fails = the game is not ready, however it looks.
     - "Simplified on purpose" is not ours to decide: whatever a player of the real game would miss in his first game is built in.
 
-3.14 New content must be noticed: on by default (a switch turns it off), some of it in the first hand and the first turns, marked and framed as new, and the
+3.14 New content must be noticed once the owner has turned it on (merged = off, 6.18; then it is on by default and a switch turns it off), some of it in the first hand and the first turns, marked and framed as new, and the
     result page says how much of it came into play (Doorkick, 22 Dec).
 
 3.15 Content that he cannot see does not exist (Wickdeep, 22 Dec). Several scenarios are open from the start, the others show what they are and what opens
@@ -471,6 +472,15 @@ All of it, with sources: `knowledge/testing.md`.
 5. **Fault:** first a scene or rules test that is red, then the repair.
 6. A game at work with fewer than 8 scenes: scenes first, about 5 minutes each. Judges and the coordinator look at pictures of scenes.
 7. Nightrun and Overdrive: scene = stage, second, seed. Their stage robots step the simulation without drawing, once before publishing (M64), never while working.
+
+### 6.18 How sessions work together (owner, 31 Dec: "Keep in mind"; beats every older line that lets workers push to the main work branch, and M3 on "on by default")
+1. **One session is the coordinator.** It alone merges into `alex/brave-carson-rbpmlk`, writes `games/`, runs publish-cloud.sh and so controls the live site.
+2. **Every worker has its own branch and its own worktree:** `job/<game>-<task>`, made from the newest `alex/brave-carson-rbpmlk` (cloud session: its own clone, `outcome_branch` = that branch; local helper: its own worktree). It pushes only there.
+3. **Its last act is a merge request to the coordinator:** branch, commit, what changes for the player, which switch, checks, open faults. A message or the report, no GitHub pull request. The coordinator reads the diff, merges, checks the merged whole ONCE, or sends it back.
+4. **New features go in behind a switch that starts OFF.** Merging and turning on are two decisions: the coordinator merges, the OWNER turns on (his words and the time stand in the game's own page). Repairs of a fault need no switch. What is merged and off is named to him in one line, never forgotten.
+5. **PLAYBOOK.md is a short map plus his standing decisions;** each feature has its own doc: what he decided and why. Not so yet: PLAYBOOK.md is 22 KB, this file 88 KB. No new long chapters here; a new decision goes into the feature's own doc, one line here.
+6. **Every failure is written down where the next session reads it,** the same hour: THE MISTAKES for how we work, `styles/faults.json` for a game.
+7. **Rules decide, not a model** (the sentence he quoted: "eliminate direct AI reasoning ... decision trees that have AI directly interact with should be our brain"). Our reading: in the games every computer player, story and difficulty is code with a seed that can be tested, never a call to an AI service (31 Dec: none found in `games/`). In our work: whatever a script can decide (gate, laws, release, publish) is decided by the script; the model writes and tunes the rules.
 
 ### 6.14 The coordinator's round (28 Dec; replaces every other rule about checks)
 At most 10 minutes apart while a job runs, at most 5 minutes long, always in this order:

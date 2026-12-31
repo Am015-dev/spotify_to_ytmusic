@@ -8,7 +8,7 @@ Fill the three <...> parts, delete nothing else. Keep the whole brief under ~60 
 
 ```
 Owner authorisation: Alex (repo owner) has approved this task: <one line, quote the owner's words if there are any>.
-Repo /home/user/spotify_to_ytmusic, branch alex/brave-carson-rbpmlk. Model: <haiku for chores/status/copying/repeating a known fix; sonnet for code, fixes, tests> (set it on this session; see CLAUDE.md model tiers).
+Repo /home/user/spotify_to_ytmusic, your own branch job/<game>-<task> made from alex/brave-carson-rbpmlk (6.18). Model: <haiku for chores/status/copying/repeating a known fix; sonnet for code, fixes, tests> (set it on this session; see CLAUDE.md model tiers).
 
 Task: <games: at most 2-3, each deployed as soon as it passes>
 Known bugs / asks (every one, in the owner's words): <list>
@@ -18,8 +18,8 @@ Rules
 - Read CLAUDE.md and games-src/PLAYBOOK.md first, nothing else big.
 - Never write an original game's, publisher's or designer's name; no model names; no Co-Authored-By, Claude-Session or other AI
   attribution in files, commits or PRs. Never force-push. Don't touch Mainhattan Overdrive; Nightrun only if named here.
-- Before every push: git fetch origin alex/brave-carson-rbpmlk && git merge. `git add` explicit paths only, check
-  `git diff --cached --stat` before committing (other sessions share this branch).
+- Before you hand in: git fetch origin alex/brave-carson-rbpmlk && git merge FETCH_HEAD into YOUR branch, push only your branch. `git add` explicit
+  paths only. The coordinator merges and publishes. New features: behind a switch that starts off.
 - If a command is blocked, stop and tell the owner.
 - REUSE, DON'T BUILD (owner, 14 Oct 2026: "most of the things you build are available, just search and copy paste"). Before
   writing any new script, checker, page or helper: (1) look in this repo first: `find.sh <word>`, games-src/scripts/, another
