@@ -12,6 +12,11 @@ A miniature dungeon somebody built and lit: a corridor of worn, damp stone block
 Not yours: rules, cards, computer players, the journey, sounds, other rooms, other screens (they come after his yes to this one).
 Order (M43): camera and sizes in grey, then the ONE light, then surfaces, then movement. Look at the train beside ours after each step.
 
+## The "make it realistic" rules (owner, 31 Dec: "The cab example and the make it realistic rules"; BINDING, page 17)
+All twelve passes, in the order of that page, ONE at a time, on the same three pictures (door, kick, fight): 1 film curve and light first, 2 noise, 3 normal mapping, 4 roughness, 5 dark corners, 6 soft shadows, 7 light through thin things (cobwebs, torn cloth, card edge), 8 mirror (the puddle), 9 caustics (ripples of the puddle on the wall, faint), 10 rim light on standees only, 11 fog and dust in the torch light and in the room behind the door, 12 glow of torches and embers. Each has a switch `?pass=N` that takes only it away.
+A pass counts only when somebody who does not know the code SEES the difference between with and without (M39); not seen = wired wrong or too weak, seen first = halve it. Table in the report: pass | start value | value now | seen by whom, on which picture. A pass that does not fit the place: say why, never tick it.
+After them page 17 "What it hides from the player": every card colour, number and monster can still be named in the final picture.
+
 ## Done when
 - Scenes `cab-door`, `cab-kick` (3 moments of it), `cab-fight`, `cab-two` (two monsters) green at all sizes; the game's existing rules tests and scenes green once at the end with the switch off, and the touched scenes with it on.
 - Weight: at most 3 MB more, loaded only with the switch; one graphics context, nothing drawn while nothing moves; leave the table and come back 20 times: memory level (nightrun/qa/exit-test.js is the pattern). No real graphics chip here: say so, claim no speed.
