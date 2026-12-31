@@ -99,7 +99,7 @@ function draw(){if(!R)return;R.raf=0;if(!R.cv.isConnected||document.hidden||!R.r
   const busy=R.tw.length||kon||R.kick>t||R.fade;if(busy)wake();else if(!calm()&&frozen==null&&t-R.awake<4000){clearTimeout(R.idle);R.idle=setTimeout(wake,60)}}   // after four quiet seconds the flames stand still and nothing is drawn
 function wake(){if(R&&!R.raf&&frozen==null)R.raf=requestAnimationFrame(draw)}
 /* the page's own signs go where their things lie in the room: the numbers of the two decks */
-function pin(v){const f=$1('.felt'),J=R.J,a=[proj(J,-J.p[0],J.p[3]+.28,J.p[1]),proj(J,J.p[0],J.p[3]+.28,J.p[1])],k=J.f/(2*J.h*11);f.style.setProperty('--cabs',(v.s*k).toFixed(1)+'px');a.forEach((q,i)=>{f.style.setProperty('--px'+i,(q[0]*v.s+v.x).toFixed(1)+'px');f.style.setProperty('--py'+i,(q[1]*v.s+v.y).toFixed(1)+'px')})}
+function pin(v){const f=$1('.felt'),J=R.J,a=[proj(J,-J.p[0],J.p[3]+.28,J.p[1]),proj(J,J.p[0],J.p[3]+.28,J.p[1])],k=J.f/(2*J.h*11);f.style.setProperty('--cabs',(v.s*k).toFixed(1)+'px');a.forEach((q,i)=>{f.style.setProperty('--px'+i,clamp(q[0]*v.s+v.x,44,v.W-44).toFixed(1)+'px');f.style.setProperty('--py'+i,(q[1]*v.s+v.y).toFixed(1)+'px')})}
 
 /* ---------- hooks: the page draws first, then the room looks ---------- */
 function after(){if(dead)return;const f=G&&$1('.felt');if(!f){close();return}if(!R&&!open())return;HTML.classList.add('cab');if(R.cv.parentNode!==f)f.appendChild(R.cv);if(R.felt!==f&&window.ResizeObserver){R.felt=f;if(!R.ro)R.ro=new ResizeObserver(wake);R.ro.disconnect();R.ro.observe(f)}clearTimeout(R.late);R.late=setTimeout(wake,420);if(!R.kind)dress(innerWidth>innerHeight&&!phone()?'laptop':'phone');sync()}
