@@ -59,6 +59,6 @@ html.cabin.cabin.cabin.cab2:not(.ph) .arena .row.mons{right:1.5%!important}
 /* wide table: the open discard stands small beside its plinth, on the side of the door: it hides neither deck nor gear and is near the line of text */
 html.cabin.cabin.cabin:not(.ph) .felt>.pile>.card{position:absolute!important;top:calc(100% + var(--pg) - 34px)!important;left:calc(50% + 200px)!important;margin:0!important;transform:translateX(-50%) scale(.5)!important;transform-origin:50% 0!important}html.cabin.cabin.cabin:not(.ph) .felt>.pile.pr>.card{left:calc(50% - 200px)!important}
 /* wide table, law 1: the window of a card opens in the middle, between hand and line, with one Close in its middle: a hand's breadth from the card touched and from the next button */
-html.cabin.cabin.cabin:not(.ph) #dkCard{left:50%!important;right:auto!important;margin-left:-316px!important}html.cabin.cabin.cabin:not(.ph) #dkCard .gx-drawer-head button{display:none!important}html.cabin.cabin.cabin:not(.ph) #dkCard .acts{display:flex!important;justify-content:center!important}
+html.cabin.cabin.cabin:not(.ph) #dkCard{left:50%!important;right:auto!important;margin-left:-316px!important;transform:none!important}html.cabin.cabin.cabin:not(.ph) #dkCard .gx-drawer-head button{display:none!important}html.cabin.cabin.cabin:not(.ph) #dkCard .acts{display:flex!important;justify-content:center!important}
 /* wide fight: a rival with gear has a high plate; the monster's words stand above it */
 html.cabin.cabin.cabin:not(.ph) .felt:has(>.rmats.r .rmt)>.arena .row.mons{bottom:156px!important}
