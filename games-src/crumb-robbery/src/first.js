@@ -33,15 +33,15 @@ const FIRST = (() => {
   const here = S => { const b = S.G.b[0]; return Object.entries(S.V.spot).filter(([t, p]) => p !== 'side' && p[0] === b.car && !!p[1] === !!b.roof).map(([t]) => t); };   // the loot where I stand
   const inHand = S => S.G.p[0].hand.map(c => S.G.c[c].k);
   function turn(S) {   // what the line says on my turn: at most one new rule, told the first time it matters, with its reason
-    const F = S.first, H = inHand(S); F.tip = F.last = F.note = ''; F.turns++; help(S);
+    const F = S.first, H = inHand(S); F.tip = F.last = F.note = ''; F.peek = 0; F.turns++; help(S);
     const r = F.st < 3 && rules(S).find(([k, st, now, card]) => F.st >= st && now && !F.seen[k] && (!card || H.includes(card)));
     if (r) { F.seen[r[0]] = 1; F.last = r[0]; F.tip = r[3]; }
     // the first round of a first game: two cards lit, each with a fact on it; which one is mine to say
     const two = F.st === 0 && S.G.round === 0 ? (here(S).length ? ['grab', 'dash'] : ['dash', 'climb']).filter(k => H.includes(k)) : [];
-    if (two.length === 2) F.tip = two.join(' ');
+    if (two.length === 2) F.tip = two.join(' '); F.quiet = F.turns === 1 && two.length === 2;   // the very first turn: two cards speak, the rest is silent
     // one thing on the table explained, the first time it matters: a price, "or more", a car number
     const n = here(S).length && !F.seen.n_price ? 'n_price' : F.turns > 1 && S.V.b.some(b => b.seat && b.n.bag) && !F.seen.n_more ? 'n_more' : /whistle|dash/.test(F.tip) && !F.seen.n_car ? 'n_car' : '';
-    if (n) { F.seen[n] = 1; F.note = n; }
+    if (n && !(F.quiet && n === 'n_car')) { F.seen[n] = 1; F.note = n; }
     return two.length === 2 ? two[0] === 'grab' ? 'Lit: Grab takes, Dash moves.' : 'Lit: Dash moves, Climb goes up.' : r ? r[4] : '';
   }
   function note(S) {   // { text, x, y } beside the thing, or null. A card for Dash or Whistle in my hand makes the car numbers matter too

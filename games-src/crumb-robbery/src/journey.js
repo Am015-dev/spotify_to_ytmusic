@@ -20,8 +20,19 @@ const JOURNEY = (() => {
   const on = S => CRJ.read(S && S.level);
   function goal(S) { const j = on(S); return j ? [`Stop ${D.chapters.indexOf(j.c) + 1}, goal`, j.c.goal.text + (j.c.boss ? ' ' + j.c.stop.new : '')] : null; }
   const where = s => { const j = on(s); return j ? `Stop ${D.chapters.indexOf(j.c) + 1}, round ${s.G.round + 1} of 5` : ''; };
+  function nearly(c, M, best) {   // a lost stop in one thing to do, and why. "Would have done it" only when that one thing was all that was missing
+    const t = c.stars[0].test, bad = (t.all || [t]).filter(p => !CRJ.test(p, M)), p = bad[0], one = bad.length === 1; if (!p) return '';
+    const loot = (d, why) => `${one && d <= 250 ? 'One more bag would have done it' : one && d <= 500 ? 'One more cherry would have done it' : 'Grab more loot'}: ${why}.`, them = `${best || 'a rival'} had ${M.crumbs - M.margin}, you had ${M.crumbs}`;
+    if (p.k === 'crumbs') return loot(p.v - M.crumbs, `you had ${M.crumbs} of ${p.v} crumbs`);
+    if (p.k === 'won') return M.margin > 0 ? 'Grab more loot: somebody else took the night.' : loot(1 - M.margin, them);
+    if (p.k === 'margin') return loot(p.v - M.margin, them);
+    if (p.k === 'place') return loot(M.second - M.crumbs + 1, `two rivals had more than your ${M.crumbs} crumbs`);
+    if (p.k === 'shot') return `${one && p.v - M.shot === 1 ? 'One cork hit would have done it' : 'Hit more rivals with Pop'}: you hit ${M.shot}, the goal is ${p.v}.`;
+    if (p.k === 'taken') return `Take fewer useless cards: you took ${M.taken}, the goal allows ${p.v}.`;
+    return '';
+  }
   function end(G, level) {   // the game is over and counted: the stage, then the map. After a reload the stop is taken up again first
-    const j = CRJ.read(level); const now = GXC.active(); if (!now || now.id !== j.c.id) { const d = GXJ.prepare(j.c, j.easier, String(level).split('.')[1]); quiet = true; api.start(d); quiet = false; } const M = CRJ.metrics(G), W = G.result.winners, best = W.length === 1 && !(G.result.guard && G.result.guard.s === W[0]) && G.b.filter(b => b.seat === W[0]).map(b => SAY.NAME[b.who]).join(' and '); near = `You came ${['first', 'second', 'third', 'fourth', 'fifth', 'last'][M.place - 1]} with ${M.crumbs} crumbs${M.place > 1 && best ? `, ${best} won with ${M.crumbs - M.margin}` : ''}. `; return GXC.finish(G);
+    const j = CRJ.read(level); const now = GXC.active(); if (!now || now.id !== j.c.id) { const d = GXJ.prepare(j.c, j.easier, String(level).split('.')[1]); quiet = true; api.start(d); quiet = false; } const M = CRJ.metrics(G), W = G.result.winners; M.second = G.result.seats.slice(1).map(x => x.crumbs).sort((a, b) => b - a)[1]; const best = W.length === 1 && !(G.result.guard && G.result.guard.s === W[0]) && G.b.filter(b => b.seat === W[0]).map(b => SAY.NAME[b.who]).join(' and '); near = nearly(j.c, M, best || '') + ' '; return GXC.finish(G);
   }
   function init() {
     const at = GXJ.attach; GXJ.attach = a => { api = a; at(a); };
@@ -37,11 +48,11 @@ const JOURNEY = (() => {
       journey: { wide: place('wide'), tall: place('tall'), figure: size, face: n => ({ src: ART.src(n, 'face'), ar: 1 }), me: () => size('me'), mark: lamp, markName: 'lamp', passL: 'Skip this stop', done: 'Table for seven. Every lamp you light stays on.',
         buttons: () => { const b = document.createElement('button'), n = done().filter(Boolean).length; b.type = 'button'; b.className = 'j-feast'; b.setAttribute('aria-label', `The table at the end of the line: ${n} of ${N} things. Show it`); b.innerHTML = `<img alt="" src="media/loot_tin.webp"><span>${n} of ${N}</span>`; b.addEventListener('click', () => { const m = document.querySelector('.gxj-map'), t = document.querySelector('.j-table'); m.scrollTo({ top: 0, behavior: 'smooth' }); t.classList.remove('see'); void t.getBoundingClientRect(); t.classList.add('see'); }); return [b]; },
         whoLine: d => table(d), levelSetup: () => {}, showReward: () => false,
-        lostLine: c => near + (c.boss ? c.stop.new : 'The train comes round again.'),
+        lostLine: c => near + (c.boss ? c.stop.new : ''),
         built: d => { const i = D.chapters.findIndex(c => c.id === d.id), n = done().filter(Boolean).length; return `<div class="j-built"><img alt="" src="media/loot_${loot(i)}.webp"><span>For the table: ${n} of ${N}</span></div>`; },
         beforeStop: story.beforeStop, afterStop: story.afterStop } });
   }
   const open = () => { GAME.title(); GXC.open(); };
   init();
-  return { open, on, goal, where, end, line: () => { const P = GXC.progress().ch, k = D.chapters.findIndex(c => !(P[c.id] && P[c.id].beaten)); return k < 0 ? 'All 20 stops done' : k ? `Stop ${k + 1} of ${N}` : 'Twenty robberies, one mystery'; } };
+  return { near: nearly, open, on, goal, where, end, line: () => { const P = GXC.progress().ch, k = D.chapters.findIndex(c => !(P[c.id] && P[c.id].beaten)); return k < 0 ? 'All 20 stops done' : k ? `Stop ${k + 1} of ${N}` : 'Twenty robberies, one mystery'; } };
 })();
