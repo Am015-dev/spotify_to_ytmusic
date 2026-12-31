@@ -422,3 +422,7 @@ html.rd.ph-p .mine .hand.row.rdgrid>.card{height:92px!important;min-height:0!imp
 html:not(.ph) #prompt.bfq{max-width:820px;margin:0 auto;text-align:center}
 html:not(.ph) #prompt.bfq .acts.main{justify-content:center;flex-wrap:wrap;margin:6px auto 0!important;width:100%}
 .bfrev .bfgo{pointer-events:auto;cursor:pointer}
+html.rd.ph-p .mine .hand.row.rdgrid>.card :is(.cx,.gold){display:none!important}
+html.rd.ph-p .mine .hand.row.rdgrid>.card .aw{height:40px!important;min-height:0!important;flex:none}
+html.rd.ph-p .mine .hand.row.rdgrid>.card .cn{flex:none;height:auto!important;max-height:none!important;font-size:13px!important}
+@media (max-width:380px){html.rd.ph-p .mine .hand.row.rdgrid>.card .aw{height:24px!important}html.rd.ph-p .mine .hand.row.rdgrid>.card .cn{font-size:12px!important;padding-left:1px;padding-right:1px}}

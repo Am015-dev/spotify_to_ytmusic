@@ -196,6 +196,7 @@ function qLine(me){const q=G.q;switch(q.kind){
   case 'glue':return 'Make them roll again?';case 'lawyer':return 'Swap 2 treasures for 2 new?';case 'fetch':return 'Throw it to escape?'}return 'Choose one.'}
 function bfLine(me){const s=sideToAct();if(!G||G.winner)return '';if(s<0)return '';const p=P(s);const mine=me>=0&&s===me&&P(me).human;
   if(!mine){if(p.human)return 'Waiting for '+p.nm+'…';const cb=G.cb;if(cb&&cb.who!==s&&cb.help!==s)return p.nm+' may meddle in the fight…';return p.nm+'’s turn…'}
+  if(bfHandPick(me))return /give/i.test(G.q.text||'')?'Too many cards: tap one to give away':'Too many cards: tap one to discard';
   if(G.q)return qLine(me);const vm=validMoves(me);const ls=window.DKLS&&DKLS();if(ls&&ls.say&&G.phase===ls.at)return ls.say;const cardy=vm.some(m=>m.card!=null&&m.act!=='sell'&&!bfHarm(m)&&bfZone(m,me));const cb=G.cb;
   switch(G.phase){
     case 'setup':return vm.some(m=>m.card!=null&&!bfHarm(m)&&bfZone(m,me)==='hero')?(vm.some(m=>m.card!=null&&cd(m.card).t==='curse')?'Tap or drag items here, curses onto rivals':'Tap or drag glowing cards onto your hero'):cardy?'Tap or drag a curse onto a rival':'All set? Tap Ready';
@@ -234,7 +235,7 @@ function bfAfter(S){if(!G){BF.snap=null;BF.pick=null;bfFinger(null);return}
   {const me=viewSeat();const mine=me>=0&&sideToAct()===me&&!G.winner;document.documentElement.classList.toggle('bf-wait',!mine);
     document.querySelectorAll('.mine .hand .card.play').forEach(c=>{const id=+c.dataset.card,ms=mine&&!bfNoGlow(me,id)?bfMoves(me,id):[];if(!ms.length){c.classList.remove('play','sug');c.classList.add('bf-no');return}
       const cb=G.cb,myF=cb&&(cb.who===me||cb.help===me);const mean=ms.every(x=>x.z[0]==='p'||(!myF&&(x.z==='ms'||x.z[0]==='m'))||(!myF&&x.z==='fh'&&false));c.classList.toggle('bf-mean',mean)})
-    const hp=bfHandPick(me);document.documentElement.classList.toggle('bf-handpick',hp);if(hp){const l=G.q.opts.map(id=>document.querySelector(`.mine .hand [data-card="${id}"]`)).filter(Boolean);l.forEach(c=>{c.classList.add('play');c.classList.remove('bf-no')});bfSay(/give/i.test(G.q.text||'')?'Tap a lit card to give it away':'Tap a lit card to discard it')}
+    const hp=bfHandPick(me);document.documentElement.classList.toggle('bf-handpick',hp);if(hp){const l=G.q.opts.map(id=>document.querySelector(`.mine .hand [data-card="${id}"]`)).filter(Boolean);l.forEach(c=>{c.classList.add('play');c.classList.remove('bf-no')})}
     // the lit card is brought into view by the hand itself
     const hd=document.querySelector('.mine .hand'),lit=hd&&[...hd.querySelectorAll('.card.play')];if(lit&&lit.length&&hd.scrollWidth>hd.clientWidth+1){const R=hd.getBoundingClientRect();if(!lit.some(c=>{const r=c.getBoundingClientRect();return r.left>=R.left-4&&r.right<=R.right+4}))dkReveal(lit[0])}}
   document.querySelectorAll('.mine .gear .gchip.eqoff').forEach(c=>{if(!c.querySelector('.bfx'))c.insertAdjacentHTML('beforeend','<span class="bfx" aria-hidden="true">✗ not worn</span>')});const N=bfSnap();BF.snap=N;bfMark();bfDiff(S,N);const me=viewSeat();setTimeout(()=>{try{bfTeach(me)}catch(e){}},30)}
