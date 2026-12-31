@@ -84,10 +84,10 @@ body[data-mode=title] #desk:before{display:none}body[data-mode=title] #top,body[
 /* the row: my own steps large and numbered, the rivals' small in their colours */
 #order b{font-weight:400;font-size:17px;line-height:1}@media(min-height:721px){#order{padding:0 6px}#order i{flex-basis:19px;height:24px;grid-template-rows:24px;align-self:end}#order .mine{flex:0 0 27px;height:42px;grid-template-rows:20px 20px}#order .mine.past{flex:0 1 12px;height:20px;grid-template-rows:20px}#order .past b{display:none}#order .on{margin:0 5px}}@media(max-height:720px){#order b{display:none}}
 @media(min-width:900px) and (min-height:721px){#order i{flex-basis:25px;height:27px}#order .mine{flex-basis:32px;height:44px}}
-.twin{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:3px solid #ffd24a;box-shadow:0 0 0 2px #2a2030,inset 0 0 0 2px #2a2030;pointer-events:none}
+.twin{position:absolute;width:26px;height:26px;margin:-24px 0 0 -13px;border-radius:50%;border:3px solid #ffd24a;box-shadow:0 0 0 2px #2a2030,inset 0 0 0 2px #2a2030;pointer-events:none}
 .card .fact{position:absolute;left:2px;right:2px;top:3px;z-index:1;font-size:11px;line-height:1.05;text-align:center;background:#fff3d6;color:#2a2030;border-radius:5px;padding:2px 1px}
 .hits i small{display:block;font-size:11px;line-height:1.05;max-width:54px}
-body:has(#hand .pick) #order{visibility:hidden}
+body:has(#hand .pick) #order,body:has(#marks.asking) #order{visibility:hidden}
 #gxBoxes .bpo>span{display:none}
 .hits{position:absolute;left:5px;top:5px;display:flex;flex-direction:column;gap:2px;z-index:1}.card .hits img{position:static;transform:none;width:23px;height:23px;margin:0;border-radius:50%;background:var(--c);box-shadow:0 0 0 1.5px #fff3d6;mix-blend-mode:normal;filter:none;object-fit:cover}.hits i{font-style:normal;font-size:12px;line-height:1;padding:3px 5px;border-radius:7px;background:#2a2030;color:#fff3d6}@media(min-width:900px){.card .hits img{width:32px;height:32px}.hits i{font-size:15px}}   /* whom Pop and Shove would hit now */
 @media(min-width:900px){body{--k:clamp(104px,13.5vh,170px)}#desk{gap:4px;padding-top:30px}}   /* laptop: the train gets the room, not the planks */
