@@ -36,10 +36,13 @@ const FIRST = (() => {
     const F = S.first, H = inHand(S); F.tip = F.last = F.note = ''; F.turns++; help(S);
     const r = F.st < 3 && rules(S).find(([k, st, now, card]) => F.st >= st && now && !F.seen[k] && (!card || H.includes(card)));
     if (r) { F.seen[r[0]] = 1; F.last = r[0]; F.tip = r[3]; }
+    // the first round of a first game: two cards lit, each with a fact on it; which one is mine to say
+    const two = F.st === 0 && S.G.round === 0 ? (here(S).length ? ['grab', 'dash'] : ['dash', 'climb']).filter(k => H.includes(k)) : [];
+    if (two.length === 2) F.tip = two.join(' ');
     // one thing on the table explained, the first time it matters: a price, "or more", a car number
     const n = here(S).length && !F.seen.n_price ? 'n_price' : F.turns > 1 && S.V.b.some(b => b.seat && b.n.bag) && !F.seen.n_more ? 'n_more' : /whistle|dash/.test(F.tip) && !F.seen.n_car ? 'n_car' : '';
     if (n) { F.seen[n] = 1; F.note = n; }
-    return r ? r[4] : '';
+    return two.length === 2 ? two[0] === 'grab' ? 'Lit: Grab takes, Dash moves.' : 'Lit: Dash moves, Climb goes up.' : r ? r[4] : '';
   }
   function note(S) {   // { text, x, y } beside the thing, or null. A card for Dash or Whistle in my hand makes the car numbers matter too
     const F = S.first; if (!F || !S.turn || !S.view || !S.view.drawn) return null; if (/^(dash|whistle)/.test(S.sel || '') && !F.seen.n_car) { F.seen.n_car = 1; F.note = 'n_car'; }

@@ -1,72 +1,80 @@
 {
  "slug": "crumb-robbery",
- "commit": "e3e87818",
+ "commit": "452652cd",
  "eye": {
   "laptop": {
-   "touches": 35,
-   "median": 334,
+   "touches": 8,
+   "median": 373,
    "far": 0,
-   "worst": 549,
-   "jumps": 53,
+   "worst": 596,
+   "jumps": 12,
    "scrolled": 0
   },
   "phone": {
    "touches": 35,
    "median": 172,
-   "far": 0,
-   "worst": 305,
-   "jumps": 52,
+   "far": 1,
+   "worst": 363,
+   "jumps": 51,
    "scrolled": 0
   }
  },
  "next": {
   "pictures": 10,
-  "waits": 70,
+  "waits": 43,
   "silent": 0,
   "right": 10,
-  "who": "two fresh helpers, pictures only, 30 Dec: 8 of 10 at 16:13; the two of the rivals' moves (02, 03) got \"Just watch\" and were both read right by the second at 16:33"
+  "who": "one fresh helper, pictures only, 31 Dec"
  },
  "random": {
   "games": 40,
   "unfinished": 0,
   "normal": 0,
   "easy": 0,
-  "hint": 30,
-  "empty": 0.8,
-  "decisions": 1084
+  "hint": 12.5,
+  "empty": 0.6,
+  "decisions": 1088
  },
  "own": {
-  "commit": "test page, 28 Dec, calm table round 3",
+  "commit": "e3e87818",
   "eye": {
    "laptop": {
-    "touches": 46,
-    "median": 83,
+    "touches": 35,
+    "median": 334,
     "far": 0,
-    "most": 486
+    "worst": 549,
+    "jumps": 53,
+    "scrolled": 0
    },
    "phone": {
-    "touches": 53,
-    "median": 60,
+    "touches": 35,
+    "median": 172,
     "far": 0,
-    "most": 295
-   },
-   "note": "own tool (tools/play.js), whole first game on the live table, 402x670 and 1366x768; the shared tool knows only shelf games. Where a car is far from the line, cards below the line offer the same cars; the tool takes those"
+    "worst": 305,
+    "jumps": 52,
+    "scrolled": 0
+   }
   },
   "next": {
-   "pictures": 12,
-   "right": 12,
-   "waits": 0,
+   "pictures": 10,
+   "waits": 70,
    "silent": 0,
-   "who": "fresh helper, twelve phone pictures only, 28 Dec, round 3 of the calm table. Waits and silent waits were not counted by a tool"
+   "right": 10,
+   "who": "two fresh helpers, pictures only, 30 Dec: 8 of 10 at 16:13; the two of the rivals' moves (02, 03) got \"Just watch\" and were both read right by the second at 16:33"
   },
   "random": {
    "games": 40,
+   "unfinished": 0,
    "normal": 0,
    "easy": 0,
-   "hint": 17.5,
-   "empty": 1.2,
-   "note": "node laws-test.js 40. hint = always the choice of the Normal rival, 40 games with four seats (29 Dec); the game itself shows no best move"
-  }
+   "hint": 30,
+   "empty": 0.8,
+   "decisions": 1084
+  },
+  "emptyTouch": 47.1
  },
- "emptyTouch": 47.1
+ "emptyTouch": 44.2,
+ "stopped": [
+  "laptop: the game stood still: nothing to press after 8 touches"
+ ]
 }

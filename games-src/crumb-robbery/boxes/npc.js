@@ -48,7 +48,7 @@
       setup(G, o) {
         if (G.boxes.length > 1) throw new Error(def.name + ' rides with the base box only');
         const n = G.seats, i = G.b.length, free = E.WHO.filter(w => !G.b.some(b => b.who === w)); if (!def.fig && !free.length) throw new Error('no raccoon figure left for ' + def.name);
-        const b = { who: def.fig || shuffle(G, free)[0], npc: def.id, seat: n, car: G.train.length - 1 - n % 2, roof: false, loot: [], corks: [], hit: 0 }; G.b.push(b); b.corks = range(def.corks || E.T.corks).map(() => card(G, { k: 'cork', b: i }));
+        const b = { who: def.fig || (f => f.includes(def.like) ? def.like : f[0])(shuffle(G, free)), npc: def.id, seat: n, car: G.train.length - 1 - n % 2, roof: false, loot: [], corks: [], hit: 0 }; G.b.push(b); b.corks = range(def.corks || E.T.corks).map(() => card(G, { k: 'cork', b: i }));
         const deck = def.cards.flatMap(([own, k, base]) => range(k).map(() => card(G, { k: base, own, b: i, s: n })));
         G.p.push({ deck: shuffle(G, deck), hand: [], disc: [], first: false }); G.x.npc = { id: def.id, i, s: n, chair: G.first, front: [], gone: [] };
         for (let j = 0; j < (def.bags === undefined ? 1 : def.bags); j++) { b.loot.push(tok(G, 'bag', E.T.startBag, [n])); }
