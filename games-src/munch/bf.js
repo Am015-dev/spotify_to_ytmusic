@@ -78,7 +78,7 @@ function bfRevealCard(id,who){const c=cd(id);const me=viewSeat();const mine=who=
   const E=BF.ev=BF.ev||{door0:0,door1:0,card:0};const dimg=o.querySelector('.bfd3 img');
   const open=()=>{if(opened||!o.isConnected)return;opened=true;E.door1=E.door1||performance.now();E.card=performance.now();o.classList.add('open');
     if(typeof sfx==='function')sfx(kind==='mon'?'roar':kind==='curse'?'curse':'click');
-    const close=()=>{if(!o.isConnected)return;o.classList.add('out');bfHold(0);setTimeout(()=>o.remove(),260)};BF.revClose=close;if(p2Wait()&&!tut)o.insertAdjacentHTML('beforeend','<div class="bfgo" data-law="line">Tap to continue</div>');else setTimeout(close,dur);
+    const close=()=>{if(!o.isConnected)return;o.classList.add('out');bfHold(0);setTimeout(()=>o.remove(),260)};BF.revClose=close;if(p2Wait()&&!tut)o.insertAdjacentHTML('beforeend','<div class="bfgo" data-law="line"><span data-law="go">Tap to continue</span></div>');else setTimeout(close,dur);
     if(!mine&&typeof UI!=='undefined')UI.hold=Math.max(UI.hold||0,Date.now()+dur)};
   BF.revClose=()=>{if(!o.isConnected)return;o.remove();bfHold(0)};
   E.door0=performance.now();o.classList.add('door');
