@@ -93,7 +93,7 @@ const GAME = (() => {
 
   /* ---- the view: the train on the shelf ---- */
   function layout() {
-    if (!S.V) return; const t = S.mode === 'title', H = innerHeight, box = t ? [$('#title h1').getBoundingClientRect().bottom - 6, H - $('#title .acts').getBoundingClientRect().top] : [$('#plank').getBoundingClientRect().bottom + 14, H - $('#line').getBoundingClientRect().top + (H < 500 ? -2 : H < 640 ? 38 : H < 740 ? 23 : 20)];
+    if (!S.V) return; const t = S.mode === 'title', H = innerHeight, box = t ? [$('#title h1').getBoundingClientRect().bottom - 6, H - $('#title .acts').getBoundingClientRect().top] : [$('#plank').getBoundingClientRect().bottom + 14, H - $('#line').getBoundingClientRect().top + (H < 500 ? -2 : H < 640 ? 38 : H < 740 && S.V.x1 ? 23 : 20)];
     const k = [innerWidth, H, S.mode === 'title', S.V.cars.join(), S.V.b.map(b => b.who).join()].join('|'); if (k === S.built) return S.view.sync(S.V); S.built = k; S.view.build(S.V, box); LOOP.poke();
   }
   const redraw = () => { if (S.mode === 'title') return; you(); notes(); if (S.asking) S.asking.draw(); };   // the pictures have come: labels find their figures
