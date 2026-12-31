@@ -95,8 +95,10 @@ function rdHand(){const hd=document.querySelector('.mine .hand');if(!hd)return;c
   // portrait phone: one row of cards big enough to read, always whole: more than fit are pages (swipe, or the tab at the edge that says how many more)
   const row=ph&&innerHeight>=innerWidth;if(row)w=innerHeight<600?84:innerHeight<700?100:124;
   const per=innerWidth<350?2:3;let paged=row&&n>per;if(paged){const p=Math.ceil((innerWidth-hd.getBoundingClientRect().left-4)/per);w=Math.min(w,innerWidth-40-(per-1)*p);hd.style.setProperty('--rdpg',p-w+'px')}  // the next page starts past the screen edge
-  const grid=row&&n>per&&document.documentElement.classList.contains('bf-handpick');hd.classList.toggle('rdgrid',grid);if(grid){paged=false;w=Math.min(100,Math.floor((room-gap*(Math.ceil(n/2)-1))/Math.ceil(n/2)))}
+  const grid=row&&n>per&&(document.documentElement.classList.contains('bf-handpick')||document.documentElement.classList.contains('bf-toss'));hd.classList.toggle('rdgrid',grid);if(grid){paged=false;w=Math.min(100,Math.floor((room-gap*(Math.ceil(n/2)-1))/Math.ceil(n/2)))}
   hd.classList.toggle('paged',paged);
+  // grid of the whole hand: a long name gets smaller letters, never a broken word
+  setTimeout(()=>hd.querySelectorAll(':scope>.card .cn').forEach(x=>{x.style.fontSize='';for(let f=13;grid&&f>11&&x.scrollWidth>x.clientWidth;)x.style.setProperty('font-size',(f-=.5)+'px','important')}),0);
   const big=!ph&&innerWidth>=1700&&innerHeight>=1000;if(big){w=Math.min(205,Math.max(150,Math.floor((Math.min(room,1240)-gap*(n-1))/n)));const ov=Math.min(0,Math.floor((Math.min(room,1240)-n*w-(n-1)*gap)/Math.max(1,n-1)));hd.style.setProperty('--rdhgap',(ov<0?Math.max(0,gap+ov):gap)+'px');hd.style.setProperty('--rdhov',Math.min(0,gap+ov)+'px')}   // at most 1240 px wide (more cards overlap): the outer cards stay near the line   // a big screen has the room for cards with their text
   hd.classList.toggle('rdrow',row);hd.classList.toggle('scrolls',row);hd.classList.toggle('rdtxt',row&&innerHeight>=700||big&&w>=150);
   hd.style.setProperty('--rdhw',w+'px');

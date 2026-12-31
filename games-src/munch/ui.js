@@ -66,7 +66,8 @@ function render(){const root=$('#app');if(!root)return;syncMenu();if(typeof netR
   setHTML($('#dkLogBody'),logHTML());setHTML($('#dkOppBody'),oppsFullHTML(me));if(GX.open==='dkTrade')setHTML($('#dkTradeBody'),tradeHTML(me));
   // card details / card actions: a closable popup
   const cardOn=(UI.menu&&UI.menu.card!=null)||UI.zoom!=null;
-  if(cardOn&&UI.pass==null&&!G.winner){const cid=UI.menu&&UI.menu.card!=null?UI.menu.card:UI.zoom;setHTML($('#dkCardBody'),UI.menu&&UI.menu.card!=null?menuHTML(me):zoomHTML());const t=$('#dkCard h2');if(t)t.textContent=cname(cid);if(GX.open!=='dkCard')GX.show('dkCard')}
+  if(cardOn&&UI.pass==null&&!G.winner){const cid=UI.menu&&UI.menu.card!=null?UI.menu.card:UI.zoom;setHTML($('#dkCardBody'),UI.menu&&UI.menu.card!=null?menuHTML(me):zoomHTML());const t=$('#dkCard h2');if(t)t.textContent=cname(cid);
+    const qa=G.q&&me>=0&&sideToAct()===me&&!bfHandPick(me)&&$('#prompt .acts');document.documentElement.classList.toggle('dk-asked',!!qa);if(qa)$('#dkCardBody').insertAdjacentHTML('beforeend',`<div class="qback"><p>${esc(G.q.text||($('#prompt .say')||{}).textContent||'')}</p>${qa.outerHTML}</div>`);$('#dkCardBody')._h='';if(GX.open!=='dkCard')GX.show('dkCard')}
   else{if(cardOn){UI.menu=null;UI.zoom=null}if(GX.open==='dkCard')GX.close()}
   let m='';if(UI.pass!=null&&!G.winner)m=passHTML(UI.pass);else if(G.winner)m=endHTML();if(G.mode==='net'&&typeof netModalHTML==='function')m=netModalHTML()||m;
   if(m&&GX.open)GX.close();
@@ -93,9 +94,9 @@ function oppsHTML(me){const n=G.pl.length-(me>=0?1:0);return `<div class="opps n
 // phone only (CSS shows it instead of the mini cards): one readable row per card, tap = the big card
 function phList(p){const ids=p.race.concat(p.cls).concat(heroCards(p)).concat(p.hire!=null?[p.hire]:[]).concat(p.hire2!=null?[p.hire2]:[],p.pet!=null?[p.pet]:[]).concat(p.tame!=null?[p.tame]:[]).map(id=>({id,on:true})).concat(p.eq.map(e=>({id:e.id,on:e.on})));
   return `<ul class="phlist">${ids.map(x=>{const c=cd(x.id);const t=tagOf(c).replace(/<[^>]+>/g,'');return `<li><button class="gchip ${c.d==='door'?'door':'tr'} ${x.on?'':'eqoff'}" data-card="${x.id}" aria-label="${esc(c.n)}: ${esc(c.x||'')}${x.on?'':' (carried, not worn)'}"><b>${esc(c.n)}</b>${t?' '+esc(t):''}${x.on?'':' (not worn)'}</button></li>`}).join('')||'<li class="small muted">No items yet.</li>'}</ul>`}
-function oppsFullHTML(me){const ps=G.pl.filter(p=>p.i!==me);const f=UI.oppView;ps.sort((a,b)=>(b.i===f)-(a.i===f));if(!ps.length)return '<p class="muted">No rivals.</p>';
+function oppsFullHTML(me){const f=UI.oppView;const ps=G.pl.filter(p=>p.i!==me||f===me);ps.sort((a,b)=>(b.i===f)-(a.i===f));if(!ps.length)return '<p class="muted">No rivals.</p>';
   return ps.map(p=>{const act=p.i===G.active;return `<div class="oppfull paper ${act?'active':''}"><span class="lv" aria-label="level">${p.lvl}</span>
-   <div class="nm">${ptok(p.i)} ${esc(heroTitle(p))} ${p.human?'':'<span class="small muted">(computer'+(p.lv!=='normal'?' · '+p.lv:'')+')</span>'}${act?' <span class="chip" style="background:#ffd43b;color:#2b2233">their turn</span>':''}</div>
+   <div class="nm">${ptok(p.i)} ${esc(heroTitle(p))} ${p.human?'':'<span class="small muted">(computer'+(p.lv!=='normal'?' · '+p.lv:'')+')</span>'}${act?' <span class="chip" style="background:#ffd43b;color:#2b2233">'+(p.i===me?'your':'their')+' turn</span>':''}</div>
    <div class="small">⚔ strength ${pStr(p)} (level ${p.lvl} + items ${itemBonus(p)}). ${p.sex==='m'?'♂':'♀'} · ${handIc()} ${p.hand.length} card${p.hand.length===1?'':'s'} in hand${p.dead?' · 💀 dead':''}</div>${PERSONA[p.nm]?`<div class="small muted">${esc(PERSONA[p.nm][1])}.</div>`:''}${(()=>{const me=viewSeat();const rv=me>=0&&me!==p.i&&G.mode!=='ai'?(((G.rv||{})[me]||{})[p.i]):null;return rv&&(rv.curse+rv.boost+rv.stab)?`<div class="small warn">Against you so far: ${rv.curse} curse${plural(rv.curse)}, ${rv.boost} monster boost${plural(rv.boost)}, ${rv.stab} backstab${plural(rv.stab)}.${rv.curse>=2?' Payback?':''}</div>`:''})()}
    <div class="chips">${races(p).concat(classes(p)).map(r=>`<span class="chip">${esc(TRAITNAME[r]||r)}</span>`).join('')}${p.curse.map(id=>`<span class="chip" style="background:#e9ecef;color:#2b2233">☁ ${esc(cname(id))}</span>`).join('')}</div>
    <div class="tableau">${p.race.concat(p.cls).concat(heroCards(p)).concat(p.hire!=null?[p.hire]:[]).concat(p.hire2!=null?[p.hire2]:[],p.pet!=null?[p.pet]:[]).concat(p.tame!=null?[p.tame]:[]).map(id=>cardHTML(id,{size:'xs'})).join('')}${p.eq.map(e=>cardHTML(e.id,{size:'xs',cls:e.on?'':'eqoff'})).join('')||'<span class="small muted">No items yet.</span>'}</div>${phList(p)}</div>`}).join('')}
@@ -326,7 +327,7 @@ function exFirst(k){if(!DEFEX[k])return '';let s={};try{s=JSON.parse(localStorag
 // ---- input ----
 function uiAct(m){p2Flush();if(UI.lessonNow){learnDone(UI.lessonNow);UI.lessonNow=null}const me=viewSeat();const s=m.seat!=null?m.seat:me;UI.menu=null;if(m.act==='sell')UI.sell=null;if(G&&G.mode==='net'&&typeof netAct==='function'){netAct(m);render();return}const ok=gameAct(m,s);if(!ok)render()}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-mv],[data-a],[data-card],[data-start],[data-set],[data-opp]');if(!t)return;
-  if(t.dataset.mv){uiAct(JSON.parse(t.dataset.mv));return}
+  if(t.dataset.mv){if(t.closest('#dkCard'))UI.zoom=null;uiAct(JSON.parse(t.dataset.mv));return}
   const a=t.dataset.a;
   if(typeof netClick==='function'&&(a&&/^net/.test(a)||(a==='new'&&G&&G.mode==='net'))){netClick(a==='new'?'netnew':a);return}
   if(a==='close'){UI.menu=null;UI.zoom=null;UI.rules=false;if(GX.open==='dkCard')GX.close();render();return}
@@ -363,7 +364,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-mv],[data-
   if(a==='mmus'&&typeof toggleMusic==='function'){toggleMusic();renderMusic();return}
   if(a==='mus'&&typeof toggleMusic==='function'){toggleMusic();syncMenu();return}
   if(t.dataset.set){const k=t.dataset.set,v=t.dataset.v;if(k==='n')UI.n=+v;else if(k==='mode')UI.mode=v;else if(k==='lvl')UI.lvl=v;else if(k==='ex'){if(v==='all'||v==='on'||v==='base'){const on=v==='on'||(v==='all'&&!exAllOn());EXPS.forEach(e=>DEFEX[e.k]=on);if(v==='base')DEFEX.ep=false;UI.exNote=''}else{DEFEX[v]=!DEFEX[v];UI.exNote=exFirst(v)}try{localStorage.setItem('dkd_ex2',JSON.stringify(DEFEX))}catch(e){}}render();return}
-  if(t.dataset.opp!=null&&t.dataset.card===undefined){UI.oppView=+t.dataset.opp;render();GX.show('dkOpp');const d=$('#dkOpp .gx-drawer-body');if(d)d.scrollTop=0;return}
+  if(t.dataset.opp!=null&&t.dataset.card===undefined){UI.oppView=+t.dataset.opp;render();GX.show('dkOpp');const oh=$('#dkOpp h2');if(oh)oh.textContent=UI.oppView===viewSeat()?'Your gear and cards':'Rivals: gear and cards';const d=$('#dkOpp .gx-drawer-body');if(d)d.scrollTop=0;return}
   if(t.dataset.start){UI.pass=null;UI.lastSeat=-1;newGame(t.dataset.start,UI.n||DEFN);if(G){G.learn=UI.learn===true&&t.dataset.start!=='ai';render()}return}
   if(t.dataset.card!==undefined&&G){const id=+t.dataset.card;const me=viewSeat();
     if(t.closest('.dlg')||t.closest('#dkCard')){return}
