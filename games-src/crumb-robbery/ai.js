@@ -2,7 +2,7 @@
 // They deal the hidden cards at random, play the round to its end many times and take what turns out best on average.
 (function (root) {
   const node = typeof module !== 'undefined', E = node ? require('./engine.js') : CREngine, { rnd, shuffle, isPlan } = E.inner;
-  const LEVEL = { easy: { n: 2, slip: .3 }, normal: { n: 14, slip: 0 }, hard: { n: 160, slip: 0 } }, WISH = { grab: 4, dash: 2, climb: 1.5, pop: 1.5, shove: 1.5, whistle: .8, idea: 1.5, catch: 3, ride: 1.8 }, BAG = 330;
+  const LEVEL = { easy: { n: 2, slip: .3 }, normal: { n: 14, slip: 0 }, hard: { n: 160, slip: 0 } }, WISH = { grab: 4, dash: 2, climb: 1.5, pop: 1.5, shove: 1.5, whistle: .8, idea: 1.5, catch: 3, ride: 1.8 }, BAG = 330, NEED = 260;
   const each = (G, h) => (G.boxes || []).map(id => E.BOX[id]).filter(b => b[h]);
   const all = Object.entries(E.T.loot.bag.worth).flatMap(([v, n]) => Array(n).fill(+v));
   const copy = G => ({ ...G, tok: G.tok, b: G.b.map(b => ({ ...b, loot: b.loot.slice(), corks: b.corks.slice() })), p: G.p.map(p => ({ deck: p.deck.slice(), hand: p.hand.slice(), disc: p.disc.slice() })), train: G.train.map(c => ({ id: c.id, in: c.in.slice(), on: c.on.slice() })), tickets: G.tickets.slice(), stack: G.stack.slice(), pick: G.pick && G.pick.slice(), keep: G.keep && G.keep.slice(), x: G.x && JSON.parse(JSON.stringify(G.x)) });
@@ -56,6 +56,7 @@
     if (V.phase === 'plan') { const got = new Set(); L = L.filter(m => { const c = V.c[m.c], k = m.a + (c ? c.k + c.b + (c.plus ? '+' : '') : '') + !!m.down + (m.a === 'flask' ? m.t : ''); return !got.has(k) && got.add(k); }); if (L.length < 2) return L[0]; }
     if (o.slip && rnd(r) < o.slip) return L[Math.floor(rnd(r) * L.length)];
     const sum = L.map(() => 0); for (let i = 0; i < o.n; i++) { const g = guess(V, (rnd(r) * 1e9) | 0); L.forEach((m, j) => { const G = copy(g); E.act(G, me, m); sum[j] += value(finish(G), me); }); }
+    if (V.phase === 'run' || V.phase === 'box') { const have = new Set(V.b.filter(b => b.seat === me).flatMap(b => b.loot.map(t => V.tok[t] && V.tok[t].k))); L.forEach((m, j) => { const x = V.ask && V.ask.k === 'grab' && V.ask.opts[m.i]; if (x && V.tok[x.tok] && !have.has(V.tok[x.tok].k)) sum[j] += NEED * o.n; }); }   // among loot of about the same worth, take the kind I have none of: rivals then hold different things, and a shove is a real pick
     return L[sum.indexOf(Math.max(...sum))];
   }
   const API = { choose, guess, copy, value, LEVEL }; if (node) module.exports = API; else root.CRAi = API;
