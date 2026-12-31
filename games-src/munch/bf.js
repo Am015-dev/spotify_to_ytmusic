@@ -73,12 +73,12 @@ function bfRevealCard(id,who){const c=cd(id);const me=viewSeat();const mine=who=
   const ban=c.asMon&&G.q&&G.q.kind==='wild'?'A WILD STEED!':c.sp==='portal'?'It opens at once!':c.sp==='divine'?'It works at once!':kind==='mon'?'A MONSTER!':kind==='curse'?'CURSED!':mine?'Into your hand':'Into '+P(who).nm+'’s hand';
   const sub=c.sp==='portal'||c.sp==='divine'?esc(c.x):kind==='mon'?`Level ${c.lvl}`+(G.cb&&!mine?` · ${P(who).nm} must fight`:G.cb?` · you: ${sideStr(G.cb)}`:''):kind==='curse'?esc(c.x||'').slice(0,60):c.asMon&&G.q&&G.q.kind==='wild'?'Ride it, or fight it?':'No monster this time';
   let o=document.getElementById('bfrev');if(o)o.remove();o=document.createElement('div');o.id='bfrev';o.className=`bfrev k-${kind}${mine?' own':''}`;o.setAttribute('role','status');
-  o.innerHTML=`<div class="bfburst"></div><div class="bfd3"><img src="models/door${innerWidth<700?'@512':''}.webp" alt="" draggable="false" onerror="this.remove()"><i class="bfdust" style="--dx:-90px;--dy:-10px"></i><i class="bfdust" style="--dx:90px;--dy:-24px"></i><i class="bfdust" style="--dx:-50px;--dy:-60px"></i><i class="bfdust" style="--dx:60px;--dy:-70px"></i><i class="bfdust" style="--dx:0px;--dy:-96px"></i></div><div class="bfwho">${mine?'You kick':esc(P(who).nm)+' kicks'} the door…</div><div class="bfrc">${cardHTML(id,{attr:'tabindex="-1"',notitle:1})}</div><div class="bfban">${ban}</div><div class="bfsub">${sub}</div>`;
+  o.innerHTML=`<div class="bfburst"></div><div class="bfd3"><img src="models/door${innerWidth<700?'@512':''}.webp" alt="" draggable="false" onerror="this.remove()"><i class="bfdust" style="--dx:-90px;--dy:-10px"></i><i class="bfdust" style="--dx:90px;--dy:-24px"></i><i class="bfdust" style="--dx:-50px;--dy:-60px"></i><i class="bfdust" style="--dx:60px;--dy:-70px"></i><i class="bfdust" style="--dx:0px;--dy:-96px"></i></div><div class="bfwho">${p2Wait()?'':'Just watch: '}${mine?'you kick':esc(P(who).nm)+' kicks'} the door…</div><div class="bfrc">${cardHTML(id,{attr:'tabindex="-1"',notitle:1})}</div><div class="bfban">${ban}</div><div class="bfsub">${sub}</div>`;
   document.body.appendChild(o);const tut=typeof tutOn==='function'&&tutOn();const dur=tut?(mine?1700:1000):kind==='curse'?3400:2600;let opened=false;
   const E=BF.ev=BF.ev||{door0:0,door1:0,card:0};const dimg=o.querySelector('.bfd3 img');
   const open=()=>{if(opened||!o.isConnected)return;opened=true;E.door1=E.door1||performance.now();E.card=performance.now();o.classList.add('open');
     if(typeof sfx==='function')sfx(kind==='mon'?'roar':kind==='curse'?'curse':'click');
-    const close=()=>{if(!o.isConnected)return;o.classList.add('out');bfHold(0);setTimeout(()=>o.remove(),260)};BF.revClose=close;if(p2Wait()&&!tut)o.insertAdjacentHTML('beforeend','<div class="bfgo">Tap to continue</div>');else setTimeout(close,dur);
+    const close=()=>{if(!o.isConnected)return;o.classList.add('out');bfHold(0);setTimeout(()=>o.remove(),260)};BF.revClose=close;if(p2Wait()&&!tut)o.insertAdjacentHTML('beforeend','<div class="bfgo" data-law="line"><span data-law="go">Tap to continue</span></div>');else setTimeout(close,dur);
     if(!mine&&typeof UI!=='undefined')UI.hold=Math.max(UI.hold||0,Date.now()+dur)};
   BF.revClose=()=>{if(!o.isConnected)return;o.remove();bfHold(0)};
   E.door0=performance.now();o.classList.add('door');
@@ -196,6 +196,7 @@ function qLine(me){const q=G.q;switch(q.kind){
   case 'glue':return 'Make them roll again?';case 'lawyer':return 'Swap 2 treasures for 2 new?';case 'fetch':return 'Throw it to escape?'}return 'Choose one.'}
 function bfLine(me){const s=sideToAct();if(!G||G.winner)return '';if(s<0)return '';const p=P(s);const mine=me>=0&&s===me&&P(me).human;
   if(!mine){if(p.human)return 'Waiting for '+p.nm+'…';const cb=G.cb;if(cb&&cb.who!==s&&cb.help!==s)return p.nm+' may meddle in the fight…';return p.nm+'’s turn…'}
+  if(bfHandPick(me))return /give/i.test(G.q.text||'')?'Too many cards: tap one to give away':'Too many cards: tap one to discard';
   if(G.q)return qLine(me);const vm=validMoves(me);const ls=window.DKLS&&DKLS();if(ls&&ls.say&&G.phase===ls.at)return ls.say;const cardy=vm.some(m=>m.card!=null&&m.act!=='sell'&&!bfHarm(m)&&bfZone(m,me));const cb=G.cb;
   switch(G.phase){
     case 'setup':return vm.some(m=>m.card!=null&&!bfHarm(m)&&bfZone(m,me)==='hero')?(vm.some(m=>m.card!=null&&cd(m.card).t==='curse')?'Tap or drag items here, curses onto rivals':'Tap or drag glowing cards onto your hero'):cardy?'Tap or drag a curse onto a rival':'All set? Tap Ready';
@@ -223,20 +224,25 @@ function bfAv(p,cls){const kind=classes(p)[0]||(races(p)[0]==='halfling'?'half':
     return h.replace('<div class="top">',`<div class="top"><span class="bfhero" style="--c:${PCOL[p.i]}">${av}<b class="bfstr" aria-label="strength ${pStr(p)}">${pStr(p)}</b></span>`)};
   const _prompt=promptHTML;promptHTML=function(me){const sp=storyPrompt(me);if(sp)return sp;let h=_prompt(me);const line=bfNow(me),xt=xTell(me),xs=!!xt&&BF.pick==null;
     if(G&&G.cb&&G.phase==='combat'&&G.cb.stage==='act'&&!G.q&&me>=0&&sideToAct()===me&&P(me).human){h=h.replace(/<button class="btn[^"]*" data-mv='\{&quot;act&quot;:&quot;(?:fight|run)&quot;\}'>.*?<\/button>/g,'').replace(/<button class="btn[^"]*" data-a="askmenu">.*?<\/button>/g,'').replace(/<div class="acts main">\s*<\/div>/,'')}
-    h=h.replace('<div id="prompt">',`<div id="prompt" class="${G&&G.q?'bfq':''}">`+(/autonote/.test(h)?'':autoNoteHTML()));
+    h=h.replace('<div id="prompt">',`<div id="prompt" class="${G&&G.q&&!bfHandPick(me)?'bfq':''}">`+(/autonote/.test(h)?'':autoNoteHTML()));
     h=h.replace(/✨ Play suggested cards? \((\d+)\)/,'✨ Auto ($1)').replace(/🏃 Run away \((?:need \d\+: )?([^)]*)\)/,'🏃 Run ($1)').replace('🏃 Run (this monster can’t be escaped)','🏃 Run (no chance)').replace('🙋 Ask for help','🙋 Get help').replace('🚪 Kick open the door','🚪 Kick!').replace('💰 Sell items','💰 Sell');
     const i=h.indexOf('<p class="say">');const tag=`<p class="bfline${xs?' xtell x-'+xt.x3:''}">${esc(line)}</p>`;
     if(i>=0)h=h.slice(0,i)+tag+h.slice(i);else h=h.replace(/(<div class="who">.*?<\/div>)/,'$1'+tag);return h};
   const _render=render;render=function(){const S=BF.snap;const r=_render.apply(this,arguments);try{bfAfter(S)}catch(e){UI.lastErr='bf '+e}return r}})();
 function bfNoGlow(me,id){const ls=window.DKLS&&DKLS();if(ls&&ls.no&&ls.no(id))return true;const c=cd(id);return !!c.steed&&steedIds(P(me)).some(o=>o!==id&&(cd(o).b||0)>=(c.b||0))}
+const bfHandPick=me=>{const q=G&&G.q;return !!(q&&q.kind==='pick'&&me>=0&&sideToAct()===me&&P(me).human&&q.opts.length&&q.opts.every(v=>P(me).hand.includes(v)))};
 function bfAfter(S){if(!G){BF.snap=null;BF.pick=null;bfFinger(null);return}
   {const me=viewSeat();const mine=me>=0&&sideToAct()===me&&!G.winner;document.documentElement.classList.toggle('bf-wait',!mine);
     document.querySelectorAll('.mine .hand .card.play').forEach(c=>{const id=+c.dataset.card,ms=mine&&!bfNoGlow(me,id)?bfMoves(me,id):[];if(!ms.length){c.classList.remove('play','sug');c.classList.add('bf-no');return}
-      const cb=G.cb,myF=cb&&(cb.who===me||cb.help===me);const mean=ms.every(x=>x.z[0]==='p'||(!myF&&(x.z==='ms'||x.z[0]==='m'))||(!myF&&x.z==='fh'&&false));c.classList.toggle('bf-mean',mean)})}
+      const cb=G.cb,myF=cb&&(cb.who===me||cb.help===me);const mean=ms.every(x=>x.z[0]==='p'||(!myF&&(x.z==='ms'||x.z[0]==='m'))||(!myF&&x.z==='fh'&&false));c.classList.toggle('bf-mean',mean)})
+    const hp=bfHandPick(me);document.documentElement.classList.toggle('bf-handpick',hp);if(hp){const l=G.q.opts.map(id=>document.querySelector(`.mine .hand [data-card="${id}"]`)).filter(Boolean);l.forEach(c=>{c.classList.add('play');c.classList.remove('bf-no')})}
+    // the lit card is brought into view by the hand itself
+    const hd=document.querySelector('.mine .hand'),lit=hd&&[...hd.querySelectorAll('.card.play')];if(lit&&lit.length&&hd.scrollWidth>hd.clientWidth+1){const R=hd.getBoundingClientRect();if(!lit.some(c=>{const r=c.getBoundingClientRect();return r.left>=R.left-4&&r.right<=R.right+4}))dkReveal(lit[0])}}
   document.querySelectorAll('.mine .gear .gchip.eqoff').forEach(c=>{if(!c.querySelector('.bfx'))c.insertAdjacentHTML('beforeend','<span class="bfx" aria-hidden="true">✗ not worn</span>')});const N=bfSnap();BF.snap=N;bfMark();bfDiff(S,N);const me=viewSeat();setTimeout(()=>{try{bfTeach(me)}catch(e){}},30)}
 // ---- input: tap to pick up / tap a glowing spot; or drag with a finger or mouse ----
 document.addEventListener('click',e=>{if(Date.now()<BF.eat){e.stopPropagation();e.preventDefault();return}
-  const t=e.target;if(!G)return;const k=t.closest('[data-a="bfkick"]')||(()=>{const b=t.closest('[data-mv]');try{return b&&JSON.parse(b.dataset.mv).act==='kick'?b:null}catch(x){return null}})();
+  const t=e.target;if(!G)return;{const me=viewSeat(),c=bfHandPick(me)&&t.closest('.mine .hand [data-card]'),i=c?G.q.opts.indexOf(+c.dataset.card):-1;if(i>=0){e.stopPropagation();e.preventDefault();uiAct({act:'pick',opt:i});return}}
+  const k=t.closest('[data-a="bfkick"]')||(()=>{const b=t.closest('[data-mv]');try{return b&&JSON.parse(b.dataset.mv).act==='kick'?b:null}catch(x){return null}})();
   if(k){e.stopPropagation();e.preventDefault();if(BF.pick!=null&&bfMoves(viewSeat(),BF.pick).some(x=>x.z==='door')){bfDrop(BF.pick,'door',null);return}BF.pick=null;bfKick();return}
   if(BF.ask&&t.closest('[data-a="askfirst"]')){e.stopPropagation();e.preventDefault();UI.askFirst=!UI.askFirst;bfMark();return}
   if(BF.ask&&!t.closest('#bulbbtn')){const z=t.closest('[data-bfz^="ask"]');e.stopPropagation();e.preventDefault();BF.ask=null;

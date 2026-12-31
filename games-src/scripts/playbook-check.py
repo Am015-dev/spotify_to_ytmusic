@@ -4,7 +4,7 @@ playbook-check.py <REPORT.md> [--look]      the hand-in has all 15 rules (and th
 import re, sys
 a = sys.argv[1:]
 if len(a) == 2 and a[0] == 'brief':
-    t = open(a[1]).read()[:2500]; miss = [w for w, k in (('games-src/orch/WORKER-PLAYBOOK.md', 'WORKER-PLAYBOOK.md'), ('the style page of the game, games-src/styles/<style>.md', 'styles/'), ('the line on machine speed: scripts/turbo.js, no waits', 'turbo.js')) if k not in t]
+    t = open(a[1]).read()[:2500]; miss = [w for w, k in (('the map and his decisions, games-src/PLAYBOOK.md', 'games-src/PLAYBOOK.md'), ('games-src/orch/WORKER-PLAYBOOK.md', 'WORKER-PLAYBOOK.md'), ('the style page of the game, games-src/styles/<style>.md', 'styles/'), ('the line on machine speed: scripts/turbo.js, no waits', 'turbo.js')) if k not in t]
     print('ok' if not miss else 'MISSING in the first lines: ' + '; '.join(miss)); sys.exit(bool(miss))
 if not a: sys.exit(__doc__)
 rows = [[c.strip() for c in l.strip().strip('|').split('|')] for l in open(a[0]) if l.count('|') >= 2]

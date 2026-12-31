@@ -464,4 +464,36 @@
       checks: [{ kind: 'fn', name: 'a centre card or the door is on the table', fn: stageOk }]
     });
   });
+
+  // ---- clear steps (31 Dec): line, buttons and lit cards together; what goes on by itself looks untouchable ----
+  var mid = function (e) { var r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+  var settle = function () { return new Promise(function (r) { setTimeout(function () { if (BF.revClose) { BF.revClose(); BF.revClose = null; } var o = document.getElementById('bfrev'); if (o) o.remove(); setTimeout(r, 500); }, 400); }); };
+  var losing = function () { table(61); G.active = 0; var m = pull(monOfLv(10, 13)); takeKicked(P(0), m); UI.pause = true; render(); return settle(); };
+  var monOfLv = function (a, b) { return Object.keys(G.C).map(Number).filter(function (i) { var c = cd(i); return c.t === 'monster' && c.lvl >= a && c.lvl <= b && !c.sp && G.door.indexOf(i) >= 0; })[0]; };
+  GXS.add({ id: 'dk-clear-line', name: 'Losing fight: Run lies by the line', ask: 'Are the line and Run together?', ls: { dkd_offer: '1' }, seed: 61, when: booted, setup: losing,
+    checks: [
+      { kind: 'fn', name: 'Run is in the same block as the line, within half a phone screen / 700 px', fn: function () { var b = document.querySelector('#prompt .runb'), l = document.querySelector('#prompt .bfline'); if (!b || !l) return 'Run not by the line'; var a = mid(b), c = mid(l), d = Math.hypot(a[0] - c[0], a[1] - c[1]); return d <= (innerWidth < 700 ? 362 : 700) || 'far ' + Math.round(d); } },
+      { kind: 'fn', name: 'a redraw keeps Run by the line', fn: function () { document.querySelector('#side')._h = ''; render(); return !!document.querySelector('#prompt .runb') || 'Run lost'; } },
+      { kind: 'fn', name: 'while the door card is shown nothing under it looks touchable', fn: function () { var h = document.documentElement; h.classList.add('bf-rev'); var v = getComputedStyle(document.querySelector('.runb')).visibility; h.classList.remove('bf-rev'); return v === 'hidden' || 'Run shows under the reveal'; } }
+    ] });
+  GXS.add({ id: 'dk-clear-watch', name: 'A rival acts: Just watch', ask: 'Does the line say to just watch?', ls: { dkd_offer: '1' }, seed: 62, when: booted,
+    setup: function () { table(62); PB.gid = G.gid; PB.me = 0; PB.cur = { s: 1, t: P(1).nm + ' takes Cleric', g: JSON.stringify(G) }; render(); },
+    checks: [
+      { kind: 'fn', name: 'the line says Just watch', fn: function () { var l = document.querySelector('#prompt .bfline'); return !!l && /^Just watch/.test(l.textContent) || 'line: ' + (l && l.textContent); } },
+      { kind: 'fn', name: 'my cards are dimmed', fn: function () { var c = document.querySelector('.mine .hand .card'); return /brightness/.test(getComputedStyle(c).filter) || 'filter ' + getComputedStyle(c).filter; } }
+    ] });
+  GXS.add({ id: 'dk-clear-held', name: 'A card picked up: the other buttons are dim', ask: 'Is only the target lit?', ls: { dkd_offer: '1' }, seed: 61, when: booted,
+    setup: function () { return losing().then(function () { document.documentElement.classList.add('bf-holding'); }); },
+    checks: [{ kind: 'fn', name: 'Run is dim while a card is held', fn: function () { var b = document.querySelector('.runb'); return +getComputedStyle(b).opacity < 0.7 || 'opacity ' + getComputedStyle(b).opacity; } }] });
+  var toss = function () { table(63); G.active = 0; while (P(0).hand.length < 8) P(0).hand.push(G.tr.pop()); ehAsk(P(0), 'toss', P(0).hand.slice(), 'Too many cards now: discard one.', function () { return P(0).hand[0]; }, { op: 'ehtoss' }); render(); return new Promise(function (r) { setTimeout(r, 600); }); };
+  var litAll = function () { return [].slice.call(document.querySelectorAll('.mine .hand .card.play')); };
+  GXS.add({ id: 'dk-clear-discard', name: 'Discard one: the cards themselves, all in sight', ask: 'Can you see and tap the card to throw away?', ls: { dkd_offer: '1' }, seed: 63, when: booted, setup: toss,
+    checks: [
+      { kind: 'fn', name: 'all eight cards lit and on the screen, no list of names', fn: function () { var l = litAll(); if (l.length !== 8) return l.length + ' lit'; var out = l.filter(function (c) { var r = c.getBoundingClientRect(); return r.left < 0 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1; }); if (out.length) return out.length + ' off the screen'; var a = document.querySelector('#prompt .acts.main'); if (a && a.getClientRects().length) return 'name buttons still shown'; var cut = l.filter(function (c) { var n = c.querySelector('.cn'), r = n.getBoundingClientRect(), k = c.getBoundingClientRect(); return n.scrollHeight > n.clientHeight + 2 || r.bottom > k.bottom + 1; }); return !cut.length || cut.length + ' names cut'; } },
+      { kind: 'play', name: 'tap a lit card: it is thrown away', snap: function () { return { n: P(0).hand.length }; }, steps: [{ sel: '.mine .hand .card.play' }], idle: function () { return P(0).hand.length < 8; },
+        verify: function (b, a) { return a.n === b.n - 1 || 'hand ' + b.n + ' -> ' + a.n; } }
+    ] });
+  GXS.add({ id: 'dk-clear-pile', name: 'A thrown-away card takes no touch of its own', ask: 'Does the pile answer with its name?', ls: { dkd_offer: '1' }, seed: 64, when: booted,
+    setup: function () { table(64); G.td.push(G.tr.pop()); render(); },
+    checks: [{ kind: 'fn', name: 'laptop: the discard card passes the touch to its pile', fn: function () { if (innerWidth < 700) return true; var c = document.querySelector('.pile.pr>.card'); if (!c) return 'no discard card'; return getComputedStyle(c).pointerEvents === 'none' || 'it still takes touches'; } }] });
 })();
