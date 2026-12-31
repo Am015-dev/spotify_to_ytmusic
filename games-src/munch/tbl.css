@@ -413,7 +413,7 @@ html.rd:not(.ph) #prompt>.fbtns .btn{flex:0 0 auto!important;min-height:48px;fon
 html.bf-holding #prompt .acts .btn,html.bf-holding .fbtns .btn{opacity:.45;filter:saturate(.3)}
 html.bf-rev #prompt>*,html.bf-rev .fbtns{visibility:hidden}
 html:has(#prompt.p2cap) .mine .hand .card{filter:saturate(.4) brightness(.6)!important;box-shadow:none!important}
-html.bf-handpick #prompt .acts.main{display:none!important}
+html.bf-handpick.bf-handpick #prompt .acts.acts.main.main{display:none!important}
 html:not(.ph) .pile>.card:not(.bf-tgt){pointer-events:none}
 html:not(.ph) #dkCard.near:has(.gx-drawer-body [data-a="close"]) .gx-x{display:none}
 html.rd.ph-p .mine .hand.row.rdgrid{flex-wrap:wrap!important;overflow:visible!important;justify-content:center!important;align-content:flex-start;row-gap:6px}
