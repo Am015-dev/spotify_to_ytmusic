@@ -34,7 +34,7 @@ function face(key,src){if(!faces.has(key))faces.set(key,image(src).then(im=>{con
 /* ---------- the one graphics context ---------- */
 const NAMES=['tShut','tOpen','tShutP','tOpenP','tWet','tKick'];
 function open(){const cv=document.createElement('canvas');cv.id='cab';cv.setAttribute('aria-hidden','true');const g=cv.getContext('webgl2',{antialias:false,alpha:false,depth:false,powerPreference:'high-performance'});if(!g){dead=true;return null}
-  const r=R={cv,g,ready:false,figs:[],tw:[],key:'',openAt:0,open:0,kick:-1e9,raf:0,awake:clock(),slots:Array(5).fill(null),tex:{},u:{},kind:'',die:null};
+  const r=R={cv,g,ready:false,figs:[],tw:[],key:'',openAt:0,open:0,kick:-1e9,raf:0,awake:clock(),slots:Array(5).fill(null),tex:{},u:{},kind:'',die:null,q:1,slow:0,was:0};
   cv.addEventListener('webglcontextlost',e=>{e.preventDefault();if(R===r){dead=true;close();if(G)render()}});
   const sh=(t,s)=>{const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS)&&!g.isContextLost())throw Error('cab '+g.getShaderInfoLog(o));return o};
   const p=r.p=g.createProgram();g.attachShader(p,sh(g.VERTEX_SHADER,'#version 300 es\nvoid main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);gl_Position=vec4(p,0,1);}'));g.attachShader(p,sh(g.FRAGMENT_SHADER,FS));g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS)&&!g.isContextLost())throw Error('cab '+g.getProgramInfoLog(p));
@@ -87,7 +87,8 @@ function fit(){const f=$1('.felt');if(!f)return null;const W=Math.round(f.client
   return {W,H,s,x:(W-J.w*s)/2,y:clamp(ph?Math.min(bot-B*s,fight?1e9:top-A*s+(H>300?26:4)):(H-J.ht*s)*.5,H-J.ht*s,0)}}
 const proj=(J,x,y,z)=>{const q=[x-J.o[0],y-J.o[1],z-J.o[2]],d=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],k=J.f/(2*J.h*-d(q,J.z));return [J.w/2+d(q,J.x)*k,J.f/2-d(q,J.y)*k]};
 function draw(){if(!R)return;R.raf=0;if(!R.cv.isConnected||document.hidden||!R.ready)return;const t0=performance.now(),t=clock();run(t);if(!R)return;const kind=innerWidth>innerHeight&&!phone()?'laptop':'phone';if(kind!==R.kind){dress(kind);return}
-  const v=fit();if(!v)return;const g=R.g,u=R.u,J=R.J,px=Math.min(phone()?2.5:2,window.devicePixelRatio||1)*(typeof GFX!=='undefined'&&GFX.level==='low'?.7:1),cw=Math.round(v.W*px),ch=Math.round(v.H*px);if(R.cv.width!==cw||R.cv.height!==ch){R.cv.width=cw;R.cv.height=ch}g.viewport(0,0,cw,ch);
+  const v=fit();if(!v)return;const g=R.g,u=R.u,J=R.J,go_=R.tw.length||t-R.kick<1500;if(go_&&R.was&&frozen==null&&t-R.was>110){if(++R.slow>2){R.q=Math.max(.35,R.q*.6);R.slow=0}}R.was=go_?t:0;   // too slow: what moves is drawn smaller, what rests stays sharp
+  const px=(go_?R.q:1)*Math.min(phone()?2.5:2,window.devicePixelRatio||1)*(typeof GFX!=='undefined'&&GFX.level==='low'?.7:1),cw=Math.round(v.W*px),ch=Math.round(v.H*px);if(R.cv.width!==cw||R.cv.height!==ch){R.cv.width=cw;R.cv.height=ch}g.viewport(0,0,cw,ch);
   let tk=(t-R.kick)/1000,kon=tk>=0&&tk<1.52,op=R.open,sx=0,sy=0;if(R.fade){const k=clamp((t-R.fade.t)/380,0,1);op=mix(R.fade.a,R.fade.b,soft(k));if(k>=1)R.fade=null}
   if(kon){op=1;let i=0;while(i<10&&TIMES[i+1]<tk)i++;g.uniform1f(u.uKick,PQ!=null&&R.kind==='phone'?0:i+clamp((tk-TIMES[i])/(TIMES[i+1]-TIMES[i]),0,1));g.uniform1f(u.uRest,clamp((tk-1.16)/.34,0,1));const a=5*Math.exp(-tk*10);sx=a*Math.sin(tk*95)*px;sy=a*.8*Math.cos(tk*80)*px}
   else if(R.kick>t&&R.kick-t<2e3)op=0;
