@@ -22,7 +22,9 @@
  "next": {
   "pictures": 10,
   "waits": 70,
-  "silent": 0
+  "silent": 0,
+  "right": 10,
+  "who": "one fresh helper (small model), ten pictures only, 1 Jan: 10 of 10 a usable next step; unsure in four (twice which card is best, twice what a piece of loot is worth)"
  },
  "random": {
   "games": 40,
