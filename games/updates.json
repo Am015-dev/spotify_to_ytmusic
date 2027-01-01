@@ -1,5 +1,53 @@
 [
  {
+  "date": "2027-01-01",
+  "game": "crumb-robbery",
+  "title": "A quieter first turn",
+  "items": [
+   "The title says what the game is: play cards to rob the train, most loot wins.",
+   "In your first turn two cards are lit, the others stay dark.",
+   "A rival's plan says what it may do to you.",
+   "Each extra says what changes in the game."
+  ],
+  "check": "Start Learn to play",
+  "scn": [
+   null,
+   "clear2-first",
+   null,
+   null
+  ],
+  "ask": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "date": "2027-01-01",
+  "game": "rumpus-cup",
+  "title": "Plainer words, one sign for who holds the raft",
+  "items": [
+   "A gold sign shows which card holds the raft.",
+   "The final shows all eight teams: one match for the cup.",
+   "Fewer facts on each card while you choose.",
+   "The bet that won nothing is gone."
+  ],
+  "check": "Choose two of five cards",
+  "scn": [
+   null,
+   null,
+   "rc-first-cards",
+   null
+  ],
+  "ask": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
   "date": "2026-12-31",
   "game": "doorkick-dungeon",
   "title": "Clearer turns",

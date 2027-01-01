@@ -2,6 +2,10 @@
 A refusal is about ONE command at ONE time. Never write "blocked" without the row it comes from.
 | When (UTC) | Command | Result |
 |---|---|---|
+| 1 Jan 15:29 to 15:39 | crumb-robbery, publish-cloud.sh, all checks on, second try | published; live page equals the branch, opened twice on an imitated iPhone, no error |
+| 1 Jan 15:21 | crumb-robbery, all checks on (owner, 1 Jan: "Publish") | stopped by our own touch check: two touch spots on the loot overlapped; repaired |
+| 1 Jan 15:15 to 15:21 | rumpus-cup, all checks on, second try | published; live page equals the branch, opened twice on an imitated iPhone, no error |
+| 1 Jan 15:09 | rumpus-cup, all checks on (owner, 1 Jan: "Publish") | stopped by a fault in our own release check (M75), check corrected |
 | 31 Dec 13:56 to 14:03 | doorkick-dungeon, publish-cloud.sh, all checks on (owner, 31 Dec 13:55: "Ok publish Doorkick") | published; live page equals the branch, opened four times on an imitated iPhone, no error, nothing missing; room off, `?look=cab` works |
 | 30 Dec 22:38 to 31 Dec 00:44 | 15 games, publish-cloud.sh, all checks on: crumb-robbery, pancake-derby, rumpus-cup, dome-sweet-dome, wildhaven, hoardbreakers, stitchwise, eternal-decks, crown-city-smash, vale-of-banners, gloamwar, perch-and-plume, twin-thrones, wickdeep, nebula-aces (owner, 30 Dec about 22:35: "Ok") | published; crumb-robbery at the second try (three scenes red at 390x763 first); GitHub's own queue held everything from 22:57 to 23:42 |
 | 29 Dec 09:15 to 10:40 | dome-sweet-dome, crumb-robbery, redline-rally, nebula-aces, rumpus-cup, pancake-derby, hoardbreakers, all checks on (owner, 29 Dec: "Publish and update playbook") | published; Rumpus, Pancake and Hoardbreakers after repairs |
